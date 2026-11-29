@@ -169,7 +169,7 @@
   "p": 0.35,
   "move": 0.0,
   "horizon": 30,
-  "status": "open",
+  "status": "killed",
   "driver": "Non-reliance on FY2025 and five quarterly reports due to misstated revenue from China customer agreements; the restatement is already priced in, so the short case rests on reverse-split mechanics and dilution",
   "mechanism": "Restated revenue reduces 2026 revenue (Q2 2026 $11.985M, 99.6% from Customer D NeoTensr; H1 2026 $14.7M). Receivables are impaired (Starshine $8.8M with collections agent, allowance $9.5M; NeoTensr $13.3M due Sep 24, 2026). Cash of $36.8M at June 30 against about $20M per quarter burn leaves an estimated $0-15M. Market cap about $22M (about 145M shares at $0.155). Dilution risk comes from the new CFO's reported $60M raise target and the reverse split, which the Series B preferred's 1,000,000 votes per share effectively pre-arranges.",
   "checks": [
@@ -251,7 +251,7 @@
   "p": 0.0,
   "move": 0.0,
   "horizon": 30,
-  "status": "open",
+  "status": "killed",
   "driver": "Restatement of FY2025 and five quarterly reports after non-reliance 8-K, due to revenue from agreements with China customers",
   "mechanism": "Most reported revenue may be reversed; cash is probably single-digit millions and the company has going-concern warning; reverse split and post-split dilution outweigh the accounting news",
   "checks": [
@@ -948,5 +948,158 @@
   },
   "cap_reasons": null,
   "note": "**Verdict: PASS / WATCH, no trade.** The dilution is real, but the specific driver in the lead, the Series B converting into about 276M shares, can't happen inside six weeks under the deal's own terms. And at -99% over 60 days, the market has already priced the dilution pattern.\n\n## Driver as a mechanism\nVivakor would pay for Direct Midstream with $1M of common stock and $29M of Series B preferred. The idea is that the preferred converts at the 5-day VWAP with no floor, flooding the share count and pushing the price down further. The source filing (the purchase agreement, or MIPA) changes three parts of that story:\n\n1. **Conversion is not at the seller's option.** The Series B is convertible only \"at the mutual agreement of the Purchaser and Seller,\" at the 5-day VWAP, and subject to the Exchange Cap until shareholders approve. Vivakor's board effectively holds a veto on each conversion. This is not a standard toxic preferred the holder can convert at will.\n2. **The Exchange Cap delays issuance rather than ending it.** Common stock above 19.99% of the shares outstanding at signing \"shall instead be issued in Purchaser Preferred Stock.\" The value the seller is owed stays the same. Before approval, that means at most about 2M new common shares, against roughly 10.8M outstanding before the split.\n3. **The timeline sits outside our window.** The deal hasn't closed; the deadline to close is **Jan 31, 2027**. After closing, the proxy is due within 60 days and the shareholder meeting within 90 days. The dividend steps up 4 points if approval isn't obtained within 120 days. So uncapped Series B issuance comes, at the earliest, roughly 3 months after closing. That's well beyond the 42-day horizon.\n\nThe 276M-share figure is a fair illustration of the eventual ratio (about 26x the current base, and the ratio survives the Dec 1 1-for-15 split). It is not a near-term flow.\n\n## Checks\n- **real_and_size:** Real and enormous relative to a market cap of about $1.1M. But the Series B piece isn't acting now. The dilution happening now comes from the RBW notes (about $11.3M left, per the 10-Q) and the reverse-split cycle.\n- **noticed:** Fully. The stock is -92.7% over 20 days, -99.2% over 60 days, -53% over 5 days, with 410% annualized volatility. The stock has fallen sharply after each split announcement (-25% in July, -43% in September).\n- **transmission:** The Series B dilution reaches per-share value only after closing plus shareholder approval. Not within six weeks.\n- **reversal:** Mutual consent on conversion, the cap converting into more preferred, and a possible renegotiation could all stretch the timeline further.\n- **override:** Bigger forces swamp this one: going-concern status, $0.4M of cash against a $51.6M working-capital deficit, RBW note conversions, and the Dec 1 split, which mechanically resets the price and often causes squeezes in low-float names.\n- **reaction:** The market already treats every issuance as a death-spiral signal. There's no fresh information edge left.\n\n## Mandatory diligence\n- **filings:** 8-K/MIPA (Nov 21\u201325) verified. 10-Q (Nov 20) share counts and note terms come from the dossier and are **unverified**. Form 4 and 13D/13G filings not reviewed (**unverified**). The Certificate of Designation (Exhibit C) hasn't been filed in final form.\n- **earnings quality:** **Unverified.** Q3 revenue of $303.6M is almost entirely low-margin crude trading, and the company carries going-concern language.\n- **product scope:** Not applicable. Direct is a Permian saltwater-disposal and produced-water operator; the New Mexico assets are estimated at over $2M a year, subject to approvals (unverified).\n- **buyer channel:** Not applicable for a short. The relevant question is who can short it. Borrow availability and cost are **unverified** and probably prohibitive for a stock near $0.11, or about $1.6 after the split.\n- **materiality:** $29M of preferred plus a 6% stock dividend (about $1.7M a year) against a market cap of about $1.1M. Massive, but deferred.\n- **competition:** Not applicable.\n- **consensus and guidance:** No analyst coverage. The deal was disclosed on Nov 21\u201325.\n\n## Catalyst and kill criteria\n- **Catalyst, outside the window:** a closing 8-K, then the proxy filing and the approval vote.\n- **Kill / no-go:** the deal is terminated or renegotiated; no borrow, or borrow costs over about 100% a year; a squeeze after the split.\n- **Upgrade to small short:** the deal closes and the proxy is filed early, the RBW conversion pace speeds up after the split, and borrow is confirmed.\n\n## Monitor\n- Queries: \"Vivakor closing Direct Midstream\", \"Vivakor proxy stockholder approval Series B\", \"Vivakor RBW conversion\", \"Vivakor reverse split Nasdaq deficiency\".\n- URLs: EDGAR filing index https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1450704 (watch for 8-K Items 2.01/3.02/5.03, a PRE 14A or DEF 14A, and new 424B filings); Nasdaq listing status and the threshold list; the desk's borrow screen for VIVK.\n- Reconcile: the RBW conversions at about $0.23 versus the stated $0.37 floor, which may mean the floor was split-adjusted or waived. That matters more for near-term dilution than the Series B does.\n\n---\ndirection: short (lean only)\ntier: watch\nhorizon_days: 42 (but the Series B driver falls outside it; re-evaluate when the deal closes)\nconfidence: low\nsize: none\nkey_risk: the move is already priced in after a 99% fall; borrow is probably unavailable; squeeze risk after the Dec 1 split; conversion needs mutual consent; the Exchange Cap pushes Series B issuance past the window\nkill_criteria: deal terminated or renegotiated; no borrow, or borrow above about 100% a year; deal not closed by Jan 31, 2027\ndiligence_status: partial (MIPA verified; 10-Q figures, Form 4s, borrow, and the final Certificate of Designation unverified), so capped at watch"
+ },
+ {
+  "id": 13,
+  "opened": "2026-11-29 00:52:42.173881",
+  "ticker": "GLXY",
+  "type": "datacenter-lease-landlord",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 0,
+  "status": "open",
+  "driver": "CoreWeave credit stress reaching landlord rent via a missed payment, lease rejection, or restructuring",
+  "mechanism": "CoreWeave's wide CDS and falling bond prices are real, but rent only reaches the landlords if CoreWeave misses rent or rejects or restructures a lease, which the note sees as not happening within six weeks. Conditional short on GLXY (primary) and CORZ (secondary) if the Meta-backed DDTL is pulled, downsized, priced well outside 7-7.5%, needs a full parent guarantee, or its secured loans fall below par.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "concern",
+    "reasoning": "Real; large only if CoreWeave defaults. CDS rose from a record 982bp to 1,194.5 and then 1,314, but CoreWeave raised its annual revenue forecast and said existing contract cash flows would cover debt repayments and expects about $9 billion in prepayments over the next three months."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "Fully priced. GLXY is down more than CRWV over 20 and 60 days, CORZ is -15% over 5 days and -32% over 60 days, and all three are 60-68% below 52-week highs."
+   },
+   {
+    "name": "transmission",
+    "verdict": "fail",
+    "reasoning": "None within six weeks. Collateral sits in project companies, secured loans backed by GPU contracts continued trading close to par while unsecured bonds fell, and rent flows through lockboxes."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "High risk. CRWV fell 11.8% to $42.61 on November 24 a day after a sharp rise, CORZ closed up about 11% in sympathy after earnings, and 20-day realised volatility is 126-160%."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "Yes. AI infrastructure and Nvidia sentiment drive these stocks day to day, GLXY carries bitcoin and crypto exposure, and CORZ has AMD and neocloud leases still to start."
+   },
+   {
+    "name": "reaction",
+    "verdict": "fail",
+    "reasoning": "Skewed against a short. A clean Meta-backed DDTL print would read as the market still funding CoreWeave, and a squeeze would hit the landlords hardest."
+   }
+  ],
+  "catalysts": [
+   "Meta-backed DDTL launch, pricing and 8-K, reportedly as soon as the week of 30 Nov, not finalized"
+  ],
+  "kill": [
+   "The loan prices within talk and non-recourse",
+   "CDS falls back below roughly 1,150bp",
+   "CORZ or GLXY confirm rent is current and the CORZ 15 Nov amortization payment was made"
+  ],
+  "summary": "WATCH. No position now. CoreWeave's credit stress is real, but the stocks have already priced most of it, and the market has nothing concrete yet to reprice the landlords on. The likeliest catalyst, the Meta-backed loan, is more likely to clear than fail, which would hurt a short. Most mandatory diligence is unverified because the search limit was hit, so the most this can reach is small. Confidence is moderate that there is no edge now.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "CoreWeave has filed no Item 1.01 8-K since 1 Nov; its only 8-K was on 10 Nov, followed by Form 4/144 filings on 20 and 24 Nov. CORZ 10-Q filed 5 Nov added a moratorium risk factor. Other CORZ and GLXY filings since results are unverified.",
+   "earnings_quality": "Unverified for CORZ and GLXY.",
+   "product_scope": "Not applicable (leases, not a regulated product). CORZ leases about 590MW to CoreWeave, of which about 485MW is billing.",
+   "buyer_channel": "CoreWeave is the only colocation tenant. CORZ's take-or-pay contracts are mostly 12 years long, worth $10.2 billion, or about $850 million a year.",
+   "materiality": "CORZ is about 84% of revenue. GLXY's Helios coupon is above its 2027 scheduled minimum rent. Market caps are unverified.",
+   "competition": "Not applicable to a credit thesis. Other landlords (IREN, Hut 8, Cipher) have higher-quality tenants.",
+   "consensus_and_guidance": "Needham reiterated its Buy and $35 target on CORZ (price $11.36). Brokers remain bullish, so downgrades have not happened. CoreWeave's guidance was raised on 10 Nov, before the latest CDS widening.",
+   "unverified": [
+    "Prices of the CORZ and GLXY secured notes",
+    "Helios debt-service coverage ratio (DSCR)",
+    "15 Nov CORZ payment",
+    "Borrow cost and availability",
+    "Conflicting 2031 coupon (9% vs 9.75%) and 2027 maturities ($10.97B in 10-Q vs $6.2B in press)",
+    "Meta-backed DDTL interest covering the full $4.5B (press, unverified)"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**Verdict: WATCH. No position now.** CoreWeave's credit stress is real, but the stocks have already priced most of it. The market sees the trouble but has nothing concrete yet to reprice the landlords on. The likeliest catalyst, the Meta-backed loan, is more likely to clear than to fail, and that would hurt a short. Most of the mandatory diligence is unverified because I hit the search limit, so the most this can reach is small.\n\n---\n\n## 1. Driver as a mechanism\n\n- **What's happening:** The cost of insuring CoreWeave's debt keeps setting records. On November 25 its \nfive-year credit default swap (CDS) spread rose to 1,314 basis points, reflecting a default probability near 68%\n. \nCoreWeave's October 2031 bonds dropped 1.92 cents on the dollar to 74.23 cents, pushing the yield to 17.91%, according to Tradeweb data cited by Reuters.\n\n- **How it would reach the landlords:** Rent from CoreWeave is most of their revenue.\n  - Core Scientific's (CORZ) 10-Q says \nCoreWeave represented approximately 84% of its total revenue for the nine months ended 30 September.\n That rent is \npaid into a lockbox tied to $3.3 billion of senior secured notes due 2031\n.\n  - Galaxy's Helios project notes cost about \nUS$346 million a year, which exceeds the US$259 million of minimum rent Galaxy has scheduled from Helios in 2027\n (that is one analyst's arithmetic). The parent company carries uncapped completion risk: \nGDH LP guarantees completion on both the notes and the Deutsche Bank loan, and the 10-Q states the notes guarantee \"is not limited in amount\"\n.\n- **Size:** Very large if CoreWeave stops paying or walks away from leases. Close to zero until then.\n- **Timeline: this is where the thesis breaks.** A wide CDS spread doesn't reduce a landlord's revenue. That only happens if CoreWeave misses rent or rejects or restructures a lease, and nothing suggests that within six weeks. The next scheduled CoreWeave results are \ndue in February 2027\n.\n\n## 2. Check verdicts\n\n| Check | Verdict |\n|---|---|\n| **real_and_size** | **Real; large only if CoreWeave defaults.** The CDS has climbed in steps: \na record 982 basis points\n in mid-October, then \n1,194.5\n, then 1,314. On the other side, CoreWeave \nraised its annual revenue forecast and eased financing concerns by indicating that cash flows from existing contracts would cover its debt repayments\n, and \nexpects about $9 billion in prepayments over the next three months\n. |\n| **noticed** | **Fully.** The lead says the landlords are the less-priced legs. The data says otherwise: GLXY is down more than CRWV over 20 days (\u221235.5% vs \u221227.3%) and 60 days (\u221251.4% vs \u221245.4%). The tenant link was public in October, when \nGalaxy plunged nearly 30% over two weeks on concerns about CoreWeave's mounting debt\n. CORZ is \u221215% over 5 days and \u221232% over 60 days, and its CoreWeave dependence is in the 10-Q headlines. All three stocks are 60\u201368% below their 52-week highs. |\n| **transmission** | **None within six weeks.** There's a structural shield too. At least some of the lenders' collateral, the GPUs and contracts, sits in project companies. The existing loans backed by those GPU contracts \ncontinued trading close to par\n while the unsecured bonds fell (dossier, Bloomberg via press, unverified). Rent flows through lockboxes. |\n| **reversal** | **High risk.** CRWV \nfell 11.8% to $42.61 on Tuesday, November 24, 2026\n, and \nthe fall came a day after a sharp rise\n. After earnings, CORZ \nclosed up about 11% at $14.57\n in sympathy with CRWV. Realised volatility over 20 days is 126\u2013160%. |\n| **override** | **Yes.** Sentiment on AI infrastructure and Nvidia drives these stocks day to day. GLXY also carries bitcoin and crypto exposure. CORZ has \nAMD and neocloud leases\n still to start. |\n| **reaction** | **Skewed against a short.** The Meta-backed loan, a delayed-draw term loan (DDTL), is \nsecured by contracts for Nvidia AI chips and a Meta Platforms agreement, offering a yield between 7% and 7.5%\n. An analyst says \nit prices 1.15 to 1.65 points over Meta's notes\n. The press reports interest covering the full $4.5B (dossier, unverified). A clean print would read as \"the market still funds CoreWeave,\" and a squeeze would hit the landlords hardest. |\n\n**The APLD leg is dead.** The lead treats the restructuring as a sign of stress, but it ran the other way. Applied Digital moved its leases \nthrough a creditworthy CoreWeave SPV\n tied to refinancing that \nreceived an investment-grade A3 rating (compared to CoreWeave Inc.'s BB rating)\n. The move improved credit quality rather than signalling distress.\n\n## 3. Catalyst and kill criteria\n\n- **Catalyst:** The Meta-backed loan launches and prices, reportedly as soon as the week of 30 Nov. It is \nnot finalized\n.\n- **Conditional short trigger** (GLXY first, CORZ second, over 10\u201320 trading days), only if one of these happens:\n  - the deal is pulled or downsized below $4B;\n  - it prices well outside 7\u20137.5%;\n  - it needs a full parent guarantee at a spread like the earlier DDTL 5.5 (Term SOFR+5.50%) instead of the non-recourse structure of the earlier Meta-backed DDTL 4.0;\n  - or the secured loans that now trade near par fall below par.\n- **Kill criteria:** The loan prices within talk and non-recourse, and the CDS falls back below roughly 1,150bp. Or CORZ/GLXY confirm rent is current and the CORZ 15 Nov amortization payment was made.\n\n## 4. Mandatory diligence (mostly unverified, so small at most)\n\n- **filings:** Partly verified. CoreWeave has filed no Item 1.01 8-K (the form that would announce the loan) since 1 Nov; its only 8-K was on 10 Nov, followed by insider-sale forms (Form 4/144) on 20 and 24 Nov. CORZ 10-Q filed 5 Nov added a moratorium risk factor. The other CORZ and GLXY filings since results (8-K, 13D/13G, Form 4, proxy) are unverified.\n- **earnings quality:** Unverified for CORZ and GLXY.\n- **product scope:** Not applicable (leases, not a regulated product). CORZ leases about 590MW to CoreWeave, of which about 485MW is billing.\n- **buyer channel:** Core"
+ },
+ {
+  "id": 14,
+  "opened": "2026-11-29 00:54:19.242184",
+  "ticker": "CRWV (PRIMARY), NBIS (SECONDARY)",
+  "type": "neocloud equity",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.35,
+  "move": 0.0,
+  "horizon": 30,
+  "status": "open",
+  "driver": "Credit stress from funding a neocloud build-out. Unsecured debt at 17-18% versus 7-7.5% for Meta-backed secured debt, plus about $9.9bn a quarter of funding need.",
+  "mechanism": "Equity holders carry whatever is left of the business after the lenders. The real channel to the equity is the cost and dilution of the next unsecured or equity dollar raised.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "Real and material. Bonds are at 75-81 cents. Debt is about 2.8x market cap. The funding need is about $9.9bn a quarter against about $24bn of market cap."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "Fully noticed. CNBC and Bloomberg have covered it, stocks are down 45-56% over 60 days, brokers have cut targets, and short interest is 21-26% of float. The desk rule fired mid-October to mid-November, so the note would be late."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "Mostly already in the price. Wider unsecured spreads reach the equity only through a new raise. No dated unsecured or equity raise was found. A fresh convert or ATM programme was unverified."
+   },
+   {
+    "name": "reversal",
+    "verdict": "fail",
+    "reasoning": "High risk of reversal. CRWV jumped 22.3% on 23 Nov then fell 11.8% the next day. A relief rally followed on 27 Nov. At 160% volatility with a quarter of the float short, any good headline hurts shorts."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "Yes. The broad AI-beta factor dominates the sector tape, so company credit news moves the stock less than sector news."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "The Meta loan is effectively binary and the record leans toward it clearing. The note puts the chance of pricing inside talk at roughly 65-75%."
+   }
+  ],
+  "catalysts": [
+   "Meta $4.5bn loan, launching the week of 30 Nov: final pricing and size",
+   "Nvidia 10-Q on 4 Dec: receivables, customer concentration and terms of roughly $118bn of guarantees",
+   "Any CRWV filing of a convert, high-yield deal or equity raise (8-K or 424B)"
+  ],
+  "kill": [
+   "Meta loan prices at or below 7.5% and the 2031 notes recover above 85 cents",
+   "CDS falls below 1,000bp",
+   "Nebius refinances the Citi bridge into term debt early"
+  ],
+  "summary": "WATCH, no trade. Credit stress at CoreWeave is real and large but already noticed and largely priced. The Meta-backed loan is the one dated near-term catalyst and more likely helps a short squeeze than hurts the stock. Short lean is not actionable. Triggers to get short are a dilutive unsecured raise or the Meta loan failing, not more bond widening. Confidence 0.35 that a short pays within six weeks. Filings unverified, so any position cap is small.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Unverified. CRWV Q3 8-K and 10-Q seen only through secondary readings (Trefis). Form 4, 13D/13G and post-Q3 8-K not checked. Nebius 22 Oct release on the bridge was seen.",
+   "earnings_quality": "Q3 revenue was $3.66bn (+168%) and adjusted operating margin was 10%. Net interest expense was $846m and the company still made a net loss. No one-off gains identified. Unverified in detail.",
+   "product_scope": "GPU cloud capacity. No licence or label limits apply. US export rules (SEA rule) affect where displaced GPUs could be resold. Impact not verified.",
+   "buyer_channel": "Meta, Microsoft, OpenAI and AI labs under take-or-pay contracts. Backlog is $132.5bn, with about 36% more than four years out.",
+   "materiality": "Quarterly funding need of about $9.9bn is about 40% of market cap. Unsecured principal of $20.8bn is about 0.9x market cap. Nebius bridge is about 15-20% of its estimated $20-23bn market cap.",
+   "competition": "IREN, Nebius, Oracle and hyperscalers' own builds compete. Secured financing is open to anyone with an investment-grade customer, so financing is no shortage unique to CoreWeave.",
+   "consensus_and_guidance": "CRWV raised 2026 guidance and set capex at $37-39bn on 10 Nov, before the late-November bond selloff. Average price target of about $116 is stale but falling. Nebius cut guidance on 12 Nov.",
+   "unverified": [
+    "CRWV Q3 8-K and 10-Q primary filings",
+    "Form 4, 13D/13G and any post-Q3 8-K",
+    "Fresh convert or ATM programme",
+    "SEA export rule impact on resale of GPUs",
+    "Earnings quality detail"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "# Research note: neocloud credit leading equity (CRWV, NBIS)\n\n## Bottom line\nThe credit stress is real and large, but it is no longer a hidden driver. The equity has already priced most of it, and the one dated catalyst in the next week (the Meta-backed loan) more likely helps a short-squeeze than hurts the stock. **Verdict: WATCH, no trade.** If anything, the near-term risk favours the shorts getting squeezed. The trigger that would get us short is a dilutive unsecured raise, or the Meta loan failing. It is not more bond widening.\n\n## 1. The driver as a mechanism\n- **What is happening:** CoreWeave's unsecured debt is pricing like distressed debt. On 24 Nov its 9% 2031 notes fell to about 76.4\u201376.6 cents and its 9.625% 2032 notes to about 74.9, both record lows. Yields are about 17\u201318% (KuCoin/TRACE, 27 Nov). Five-year CDS is about 1,233bp (Bloomberg, via aiweekly) to 1,332bp (FactSet, via TIKR). Secured paper backed by Meta's contract still prices at about 7\u20137.5% (Bloomberg, via TIKR and FourWeekMBA).\n- **How it reaches the stock:** Equity holders carry whatever is left of the business after the lenders.\n  - Debt including leases was $66.2bn at 30 Sep, against a market value of about $23.8bn on 24 Nov (Trefis).\n  - Unsecured notes and converts at the parent total $20.8bn of principal (TIKR).\n  - If CoreWeave keeps building, it needs about $9.9bn of new money this quarter. Loans due by end-2027 total $13.4bn, against $9.8bn of cash and unused credit (Trefis, from the Q3 10-Q).\n  - The real channel to the equity is the cost and dilution of that next unsecured or equity dollar.\n- **Nebius:** It has a 364-day, $3.5bn senior secured Citi bridge at SOFR+275bp, stepping up 25bp every 90 days, prepayable without penalty and due October 2027 (Nebius release of 22 Oct; Blockspace). The step-ups cost little. The maturity is about 11 months away, outside our six-week window. Third-party capacity delays, including the New Jersey site serving Microsoft, pushed 2026 revenue to the low end of $3.0\u20133.4bn. The company says the contracts are still in place (Reuters, 12 Nov).\n\n## 2\u20133. Interrogation\n\n| Check | Verdict |\n|---|---|\n| **real_and_size** | **Real and material.** Bonds are at 75\u201381 cents. Debt is about 2.8x market cap. The funding need is about $9.9bn a quarter against about $24bn of market cap. |\n| **noticed** | **Fully noticed.** CNBC has covered CRWV bond yields since 15 Oct (above 15%) and again on 6 Nov (above 16%). Bloomberg broke the Meta loan story. CRWV is down 45% over 60 days and 68% from its 52-week high. NBIS is down 56% over 60 days and 48% over 20. Brokers have already cut targets: Stifel to $60, DA Davidson to $45, Barclays to $85, Evercore to $80. Short interest is about 24\u201326% of float for CRWV and about 21% for NBIS, with borrow cost about 0.5\u20130.6% (ORTEX, Oct\u2013Nov). The desk's rule fires (\"delayed third-party capacity\" plus sour bank headlines means avoid or short), but it fired in mid-October to mid-November. We would be late. |\n| **transmission** | **Mostly already in the price.** Wider unsecured spreads reach the equity only through a new raise. No dated unsecured or equity raise was found. (Unverified: my search budget ran out before I could check for a fresh convert or ATM programme.) |\n| **reversal** | **High risk of reversal.** On 23 Nov CRWV jumped 22.3% when Jensen Huang was reinstated at Nvidia, then fell 11.8% the next day. On 27 Nov CRWV rose about 8% and NBIS about 9.5% in a relief rally. At 160% volatility with a quarter of the float short, any good headline hurts shorts. |\n| **override** | **Yes.** The broad AI-beta factor dominates: Nvidia's CEO saga, Anthropic trading below its IPO price, the 4 Dec Nvidia 10-Q. Company credit news moves the stock less than the sector tape does. |\n| **reaction** | The Meta loan is effectively a binary event, and the record leans toward it clearing. It is secured by Meta's contract and expected to be rated investment grade. The March deal priced at about 5.9% with an A3 rating. A print at or below 7.5% is the stated kill case for the short and would read as \"the funding window is open.\" I put the chance of it pricing inside talk at roughly 65\u201375%. |\n\n## 4. Catalysts and kill criteria\n- **Catalysts:**\n  - The Meta $4.5bn loan, launching the week of 30 Nov: final pricing and size.\n  - The Nvidia 10-Q on 4 Dec: receivables of $81bn per the CFO (DSO 64), customer concentration, and terms of the roughly $118bn of guarantees (Kress said a guarantee lapses if a build is delayed).\n  - Any CRWV filing of a convert, high-yield deal or equity raise (8-K or 424B).\n- **What would get us short (upgrade to small or medium):**\n  - The Meta loan is pulled, downsized, or prices above about 8.5%.\n  - CRWV raises unsecured money at above 12% or sells equity or a convert at a discount.\n  - The 2031 notes break below about 70 cents.\n  - Microsoft or another hyperscaler cuts third-party capacity.\n  - The CRWV or NBIS cancellable-contract disclosures get worse.\n- **What kills the short idea entirely:**\n  - The Meta loan prices at or below 7.5% and the 2031 bonds climb back above about 85 cents, or CDS drops below 1,000bp.\n  - Nebius refinances the Citi bridge into term debt early.\n\n## Diligence (required fields)\n- **filings:** Unverified. The CRWV Q3 8-K (press release) and 10-Q were seen only through secondary readings (Trefis). Form 4, 13D/13G and any post-Q3 8-K were not checked. Nebius's 22 Oct release on the bridge was seen.\n- **earnings quality:** Q3 revenue was $3.66bn (+168%) and adjusted operating margin was 10%. Net interest expense was $846m and the company still made a net loss. The beat was on revenue, and no one-off gains were identified. Unverified in detail.\n- **product scope:** GPU cloud capacity. No licence or label limits apply. US export rules (the SEA rule) affect where displaced GPUs could be resold. Impact not verified.\n- **buyer channel:** Meta, Microsoft, OpenAI and AI labs under take-or-pay contracts. The backlog is $132.5bn, w"
  }
 ]

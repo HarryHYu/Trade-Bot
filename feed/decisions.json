@@ -4685,5 +4685,802 @@
     }
    ]
   }
+ },
+ {
+  "ts": "2026-11-28 21:46:37.275841",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "CORZ",
+      "GLXY"
+     ],
+     "direction_lean": "short",
+     "driver": "Single-tenant CoreWeave landlords carry its credit risk. CORZ has about 84% revenue concentration and amortizing 7.75% 2031 notes, and its first interest and amortization date was 15 Nov. GLXY has an uncapped parent completion guarantee on Helios II. CoreWeave unsecured paper yields about 18% and its CDS is at a record, while the Meta-linked $4.5B DDTL is about to launch.",
+     "why_now": "The Meta-backed DDTL could be sold from the week of 30 Nov at 7-7.5% talk. Its pricing and reception will show whether lenders separate contract-backed from parent credit. Oracle-linked construction debt already clears two-tier, with about 85 cents at HSBC against asks above 90 at SocGen. The group sold off in mid-November, so the entry needs a bounce or a fresh confirming datapoint rather than a chase.",
+     "angle": "First confirm whether CORZ paid or deferred the 15 Nov first installment, using the 8-K and the 10-Q liquidity note. Then check the GLXY Helios II completion-guarantee size and the funding already drawn. Compare the equity moves since 11 Nov to see how much is already priced. Kills: the Meta DDTL clears tight and CRWV CDS tightens; CoreWeave moving the leases to an A3-rated subsidiary with a letter of credit, as it did for APLD, would protect the landlords. Prefer the pair or relative-value framing against CRWV bonds and converts.",
+     "measurable_by": "CRWV 5-year CDS and bond yields; DDTL pricing and allocations; CORZ and GLXY 8-Ks and the 10-Q note on the notes; Helios II draw schedule",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000030/core-20260930.htm",
+      "https://www.sec.gov/Archives/edgar/data/1859392/000185939226000079/glxy-20260728.htm",
+      "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [],
+     "from_missions": [
+      844,
+      843,
+      848
+     ]
+    },
+    {
+     "tickers": [
+      "IREN",
+      "NBIS"
+     ],
+     "direction_lean": "short",
+     "driver": "Neocloud funding wall. IREN has about $6B of FY27 capex dependent on markets, and its October ATM tranche sold at about $40 against a current price in the low teens. Nebius non-current debt rose about 3.4x in nine months to $14.0B, with a $3.5B Citi bridge due around Oct 2027 and a $40-45B 2027 capex plan. Microsoft is reportedly trimming its neocloud roster and delaying deliveries.",
+     "why_now": "The 8-Q filings and bank-lending headlines are turning sour, with the Oracle-linked loan clearing at a discount and ING's bids-wanted auction getting no clearing bid. Both stocks fell about 27-31% from 11 to 18 Nov, so part of the move is done. New information (a raise, an ATM tranche or a hyperscaler delay) is needed to re-enter.",
+     "angle": "Verify the IREN ATM usage and remaining capacity in the 10-Q, and watch for the next 424B filing. Confirm the Nebius buyback claim against the AGM filing, since it conflicts with the price tool. Check how much of the IREN and Nebius capex is covered by customer prepayments; IREN says customers prepay 90% of chips. Kill: prepayment-funded or asset-backed financing closes at tolerable cost, or Microsoft confirms the contracts.",
+     "measurable_by": "IREN 10-Q and ATM prospectus supplements; Nebius 6-K and 20-F debt notes; convertible and asset-backed financing announcements",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/iren-20260930.htm",
+      "https://247wallst.com/investing/2026/11/06/iren-says-new-ai-cloud-customers-are-prepaying-90-of-the-chips/"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      847,
+      842
+     ]
+    },
+    {
+     "tickers": [
+      "AVGO"
+     ],
+     "direction_lean": "unclear",
+     "driver": "Q4 FY26 print on 9 Dec. Open questions: the AI-rack backstops (maximums of about $29B in June and about $43B in October, possibly additive); next-12-month RPO of about $44.8B against a $115B FY27 AI revenue target; distributor share of 50% of Q3 revenue; receivables up to $13.7B from $7.1B; and a second-hand report of a TPU 8i cut.",
+     "why_now": "The print is inside six weeks and Marvell reports on 1 Dec, so it gives a read-through ahead of AVGO. Credit stress across AI infrastructure makes the backstop disclosure the swing factor. Fade-or-buy needs the implied move, which was not retrieved.",
+     "angle": "Read 10-Q Note 10 and the June and October 8-Ks to settle whether the backstops are additive. Reconcile RPO against the revenue target. Check the Marvell 1 Dec print and MediaTek October sales on 10 Dec. Pull options-implied move before sizing. Kill: the backstops are confirmed as the same facility, or the RPO is explained by long-dated visibility.",
+     "measurable_by": "AVGO 10-Q Note 10, June and October 8-Ks, Q4 earnings release and RPO disclosure; MRVL results on 1 Dec; MediaTek monthly sales",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000080/avgo-20260802.htm",
+      "https://www.sec.gov/Archives/edgar/data/1730168/000119312526434271/d148323d8k.htm"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      845
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "NVDA",
+     "lean": "unclear",
+     "reason": "The 10-Q deadline of about 4 Dec has not passed, so silence cannot be tested. The SB Energy guarantee has no Nvidia-rating trigger. The stock is highly headline-driven after the CEO reinstatement, and the desk already holds the Megaspeed thread. Revisit only if an NT 10-Q appears.",
+     "idea": "Nvidia 10-Q filed, NT 10-Q or silence after 4 Dec"
+    },
+    {
+     "ticker": "SMCI",
+     "lean": "short",
+     "reason": "There is no defensible revenue-at-risk figure. Asia is only 5.5% of sales, and the exposure runs through tenants and financing. The Taiwan ODM pull-forward test needs November sales data that is not yet out. Watch.",
+     "idea": "SE Asia AI chip licence rule: Dell, Supermicro and Taiwan ODM exposure"
+    },
+    {
+     "ticker": "FRO",
+     "lean": "short",
+     "reason": "The premise is only half right. The group is flat over 60 days and the Cal-27 FFA could not be retrieved, so the claim that normalisation is priced is unverified. Frontline management says rates have bottomed. A mixed signal with no clear edge.",
+     "idea": "Hormuz tanker equities vs freight divergence"
+    },
+    {
+     "ticker": "AER",
+     "lean": "unclear",
+     "reason": "Norse is small for AerCap and the 787-9 re-lease market is tight. No lessor disclosure has been found, so the loss is not material and not measurable.",
+     "idea": "Norse Atlantic bankruptcy: 787-9 lessor losses"
+    },
+    {
+     "ticker": "",
+     "lean": "long",
+     "reason": "Avio/ICEYE is pre-filing, with a Consob filing, golden power and Leonardo decisions all still open and months away. The 4.8% spread is a slow-leg takeover, which the desk rules exclude. Leonardo's 10 Dec board is only a possible meeting.",
+     "idea": "Avio/ICEYE EUR 41 tender"
+    },
+    {
+     "ticker": "SCLX",
+     "lean": "short",
+     "reason": "Late filers: BZAI and CRMT were already researched or rejected. SCLX and DVLT are small and illiquid, probably failing the tradability filter, and the AAON restatement lacks a transmission to a catalyst within six weeks.",
+     "idea": "Late filers and restatement flags: Scilex, Datavault, AAON"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-11-28 22:46:35.349489",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "NVDA"
+     ],
+     "direction_lean": "short",
+     "driver": "Q3 FY27 10-Q due about Dec 4 will formally certify $118.0B maximum guarantee exposure (up from $108.5B), $105B tied to SB Energy/OpenAI PORTS-Pike, a new unnamed $9.5B line, receivables up to $81B from $38.5B, and new warrants/forwards. S&P AA is on CreditWatch negative (Nov 25), and the SEC/DOJ scrutiny reports are secondary.",
+     "why_now": "The filing deadline is about 4 Dec, within a week. A late filing (NT 10-Q), a legal or Item 4 wording change, or a named counterparty would reprice credit and equity. NVDA fell from 206.7 to 166.2 earlier in November, so some of this is priced; the 10-Q is the new information.",
+     "angle": "Check EDGAR daily from Dec 1 for the 10-Q or NT 10-Q. First verify the guarantee table, the counterparty behind the $9.5B line, receivable and DSO trends, and the legal proceedings and controls language. Kill if the 10-Q is filed on time with clean wording and the guarantees match the CFO commentary. Compare against the CDS and S&P actions. The scorecard warns against fading a bare headline, so trade only on the filing text.",
+     "measurable_by": "NVDA 10-Q and any NT 10-Q or 8-K on EDGAR; the guarantee footnote; accounts receivable; NVDA 5-year CDS; S&P rating action.",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvda-20261111.htm",
+      "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm",
+      "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/nvda-20261117.htm"
+     ],
+     "urgency": "now",
+     "priority": 5,
+     "from_leads": [],
+     "from_missions": [
+      853
+     ]
+    },
+    {
+     "tickers": [
+      "IREN",
+      "CRWV"
+     ],
+     "direction_lean": "short",
+     "driver": "Neocloud funding wall. IREN sold ATM shares at $13.61 in October versus a roughly $40 average earlier in the tranche, has about $2.3B ATM capacity left, and Microsoft deliveries slipped to Jan/Feb 2027. CoreWeave CDS spiked to 1,407bp, its $4.5B Meta-linked DDTL is not yet launched or priced (talk of 7-7.5%), and SPV-level priming looks uncapped in the 2032 indenture.",
+     "why_now": "The CoreWeave DDTL launch or pricing and further ATM issuance are near-term. Microsoft's pullback and record CDS prints are visible now. The movers-bank rule says to move from wait to avoid or short when hyperscalers delay capacity and bank-lending headlines sour.",
+     "angle": "Start with IREN: ATM usage in 424B filings and 8-Ks, cash versus capex, and the Microsoft contract timing. For CRWV, check whether the DDTL launches and at what spread, then the 10-Q for SPV debt. The kill is a priced DDTL near or below 7% with a Meta-backed guarantee, or Nvidia backstops. Note the rally on Huang's return and the Nvidia guarantee read-through. Check borrow cost and squeeze risk.",
+     "measurable_by": "IREN 10-Q and ATM prospectus supplements; CRWV DDTL pricing, ratings presale and CDS; CRWV 2031 and 2032 note prices; Microsoft delivery announcements.",
+     "sources": [
+      "IREN 10-Q and Q1 call (5 Nov)",
+      "Nebius Q3 results (12 Nov)",
+      "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000291/exhibit41.htm",
+      "Bloomberg-sourced reports (secondary)"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [],
+     "from_missions": [
+      858,
+      854,
+      855
+     ]
+    },
+    {
+     "tickers": [
+      "AER",
+      "2588.HK"
+     ],
+     "direction_lean": "unclear",
+     "driver": "Norse Atlantic's Norwegian operating subsidiary was declared bankrupt on 27 Nov after lessors terminated leases on all 12 787-9s. The lessee of record may be the listed parent, which sits outside the estate, and AerCap and BOC Aviation may hold the head leases. The creditors' meeting is 1 Dec and the delayed Q3 report is due 30 Nov.",
+     "why_now": "The creditors' meeting on 1 Dec, the Q3 report on 30 Nov and the trustee's stance on the terminations are all dated within days. No price hit is visible yet at AER ($171.20) or BOC Aviation (HK$79.00).",
+     "angle": "First verify who the lessee of record is and how many aircraft each lessor holds. Then check whether the trustee accepts the terminations and whether the aircraft are recovered. Size the exposure against AerCap's fleet: 6 aircraft is small, so this is likely immaterial. Kill if exposure is under 1% of the fleet and re-leasing demand is strong. The more useful read may be widebody re-lease demand.",
+     "measurable_by": "Norse Q3 report and lease note; trustee statements; Agder court filings; aircraft ferry and registration tracking; AerCap and BOC Aviation disclosures.",
+     "sources": [
+      "https://news.cision.com/norse-atlantic-airways-as/r/norse-atlantic-asa--norwegian-operating-subsidiary-filing-for-bankruptcy,c4430282",
+      "https://e24.no/energi-og-klima/i/8P6lxr/bostyrer-om-norse-masse-arbeid-foran-oss",
+      "https://airlinerworld.com/norse-atlantic-boeing-787-lease-terminations/"
+     ],
+     "urgency": "now",
+     "priority": 2,
+     "from_leads": [],
+     "from_missions": [
+      861
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "CRMT",
+     "lean": "short",
+     "reason": "Already rejected in the last 7 days; Chapter 11 and delisting are known, with trading suspended 2 Dec, and the stock is untradable.",
+     "idea": "America's Car-Mart Chapter 11, delisting and ABS trusts passing to the buyer"
+    },
+    {
+     "ticker": "BZAI",
+     "lean": "short",
+     "reason": "Already held, researched and killed in the last 7 days; no material new information.",
+     "idea": "Blaize restatement and late 10-Q"
+    },
+    {
+     "ticker": "CYTK",
+     "lean": "long",
+     "reason": "The nHCM sNDA is not confirmed as filed and there is no near-term dated catalyst. The data is old and it is a cross-trial comparison. The BMY read-through is small, about 3% of revenue.",
+     "idea": "Cytokinetics aficamten nHCM upside not priced"
+    },
+    {
+     "ticker": "AVIO.MI",
+     "lean": "long",
+     "reason": "Pre-filing stage with no Consob document or golden power decision. The spread of about 4.8% rests on self-derived probabilities. Takeover hopes are a slow leg, and the Leonardo board date conflicts with management comments.",
+     "idea": "Avio/ICEYE EUR 41 tender spread"
+    },
+    {
+     "ticker": "2317.TW",
+     "lean": "unclear",
+     "reason": "No November prints are out yet, figures are single-source, and share prices are not tracking prints. Dec 5 and Dec 10 are the first test. Keep as a watch.",
+     "idea": "Taiwan ODM November sales and AI-server read"
+    },
+    {
+     "ticker": "AVGO",
+     "lean": "unclear",
+     "reason": "The notes contain no verified facts, only a plan.",
+     "idea": "Broadcom Dec 9 print"
+    },
+    {
+     "ticker": "GLXY",
+     "lean": "unclear",
+     "reason": "The notes are unverified, with no source text or URLs, and the CoreWeave link is not described.",
+     "idea": "CoreWeave landlords Galaxy Helios II and Core Scientific termination triggers"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-11-28 23:16:24.309850",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "PEN.AX",
+     "lean": "short",
+     "reason": "Already researched and held as an open watch in the last 7 days, with no new information. The cyberattack headline is not yet measurable in production or financial data. There is no confirmed duration of the shutdown, no quantified lost output, and no filing on contract-delivery impact. Peninsula is also a small-cap, so liquidity and size rules apply.",
+     "idea": "Peninsula Energy shut its Lance in-situ uranium operation in Wyoming after a cyberattack. Production at its main asset is halted while it investigates."
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-11-28 23:46:39.857646",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "CRWV",
+      "CORZ",
+      "GLXY"
+     ],
+     "direction_lean": "short",
+     "driver": "CoreWeave credit stress (5y CDS at a record ~1,314bp, 2031/32 unsecured notes ~18% yield) is moving down the chain. CORZ draws ~84% of nine-month revenue from CoreWeave and its $3.3bn secured note has lease-termination amortization and par-redemption terms. GLXY Helios II carries a DSCR-linked par redemption and a parent completion guarantee described as uncapped. APLD's CoreWeave lease has already been partly restructured.",
+     "why_now": "The new ~$4.5B Meta-linked DDTL is expected to launch as early as the week of 30 Nov, so its pricing and guarantee terms will be the first read on whether the market funds CoreWeave. The 8-K and term sheet are visible within days. The CDS is already at a record, so the landlords and the unsecured paper are the less-priced legs.",
+     "angle": "First read the DDTL 8-K Item 1.01: is it non-recourse (like DDTL 4.0) or parent-guaranteed (like DDTL 5.0/5.5), and what is the spread versus the 7-7.5% reported? Then check the CORZ 10-Q (period ended 30 Sep) for the amortization schedule and the 15 Nov payment, and the GLXY Helios II note indenture for the guarantee cap and DSCR. Kills the idea: a tightly priced, non-recourse deal with CDS retracing, or evidence the landlord notes are shielded by Meta/AWS-type tenants. Check liquidity and borrow before choosing the short leg.",
+     "measurable_by": "CRWV 5y CDS and 2031/32 note prices; DDTL 8-K and pricing; CORZ and GLXY secured-note prices; CORZ 10-Q amortization and redemption language; GLXY DSCR disclosures",
+     "sources": [
+      "https://finance.yahoo.com/markets/stocks/articles/coreweave-default-odds-hit-record-153526048.html",
+      "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000030/core-20260930.htm",
+      "https://finance.yahoo.com/markets/stocks/articles/coreweave-borrow-7-against-meta-111911580.html"
+     ],
+     "urgency": "now",
+     "priority": 5,
+     "from_leads": [],
+     "from_missions": [
+      866,
+      868
+     ]
+    },
+    {
+     "tickers": [
+      "IREN",
+      "NBIS"
+     ],
+     "direction_lean": "short",
+     "driver": "Neocloud funding gap. IREN has an open FY27 need of ~$6B and a Microsoft-linked delivery slip with credit consequences through the Hardware 3 parent guarantee and a 1.05x DSCR covenant. Nebius has 2027 capex of $40-45B against $7.4B cash and negative Q3 operating cash flow, driven by a $3.76B receivables build. Microsoft is trimming neocloud exposure selectively.",
+     "why_now": "CoreWeave's CDS blowout and the DDTL pricing in the first week of December set the funding cost for the whole group. Dilution via ATM or convertibles is a likely near-term response.",
+     "angle": "Verify from IREN's 10-Q the Hardware 3 guarantee terms and the Microsoft tranche status. Check for an ATM or convertible filing (424B5, 8-K) for both names. Treat the $13.61 ATM price and $2.3B ATM balance as unverified. Pair IREN against the CoreWeave DDTL read. Kills the idea: the CRWV DDTL prices tight and IREN/NBIS announce funded tranches or an investment-grade-backed facility.",
+     "measurable_by": "IREN 10-Q/8-Ks and Hardware 3 documents; NBIS Q3 cash flow statement; 424B5/ATM filings; convertible pricing; Microsoft commentary",
+     "sources": [
+      "IREN Q1 FY27 release, 5 Nov 2026",
+      "IREN 10-Q filed 5 Nov 2026",
+      "IREN Q1 FY27 call transcript"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      869
+     ]
+    },
+    {
+     "tickers": [
+      "ORCL",
+      "BE"
+     ],
+     "direction_lean": "short",
+     "driver": "Oracle's Project Jupiter bank loans trade in the mid-80s. Oracle's CDS is at a record 356bp, FCF is negative while dividends and buybacks continue, and Jupiter's power switched to Bloom fuel cells, which concentrates delivery risk on BE. SoftBank's turbine cancellation shows the reservation book unwinding.",
+     "why_now": "Oracle prints in December and the Jupiter marks and CDS are already moving. Failed debt auctions and force majeure headlines are current.",
+     "angle": "Confirm loan marks and the CDS level from first-hand quotes. Check Oracle's 10-Q for the capex plan and funding. For BE, check the Oracle contract disclosure and customer concentration, plus the delivery status. Several figures conflict across sources, so verify before sizing. Kills the idea: Jupiter refinanced near par, or Oracle prints a clean funded capex plan.",
+     "measurable_by": "Oracle 5y CDS; Jupiter loan marks; Oracle 10-Q and December print; BE filings and delivery updates",
+     "sources": [
+      "https://bisnow.com/news/national/data-center/-500m-data-center-debt-auction-fizzles-leaving-dutch-bank-to-shop-for-buyers",
+      "https://finance.yahoo.com/technology/articles/oracle-invokes-force-majeure-project-190200317.html"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      876
+     ]
+    },
+    {
+     "tickers": [
+      "AER",
+      "2588.HK"
+     ],
+     "direction_lean": "unclear",
+     "driver": "Norse Atlantic's operating subsidiary filed for bankruptcy on 27 Nov and lessors terminated leases on all 12 aircraft (6 each at AerCap and BOC Aviation). The 787-9 re-lease market is reportedly extremely tight and BOC's appraised values are 17% above net book, so impairment risk looks limited.",
+     "why_now": "The 30 Nov Q3 report and 1 Dec creditors' meeting are due. The market may overreact to lessor exposure, so any dip could be a long entry.",
+     "angle": "First establish which entity is the lessee of record, then check the aircraft return and re-lease timeline. Check whether AerCap or BOC disclose the Norse exposure. Kills the idea: the exposure is immaterial relative to the size of both lessors, in which case it is just a watch.",
+     "measurable_by": "Norse Atlantic bankruptcy filings and RNS; lessor disclosures; widebody lease rates; aircraft re-delivery announcements",
+     "sources": [
+      "https://news.cision.com/norse-atlantic-airways-as/r/norse-atlantic-asa--termination-notices-received-from-aircraft-lessors,c4430070",
+      "https://e24.no/energi-og-klima/i/8P6lxr/bostyrer-om-norse-masse-arbeid-foran-oss"
+     ],
+     "urgency": "now",
+     "priority": 2,
+     "from_leads": [],
+     "from_missions": [
+      871
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "AVGO",
+     "lean": "unclear",
+     "reason": "The 9 Dec print is eleven days out and the backstop exposure is the author's own upper-bound figure with no aggregate disclosed. The TPU 8i cut rests on a single analyst's unconfirmed survey, so there is no hard data yet.",
+     "idea": "Broadcom pre-print on backstops and the $115B target"
+    },
+    {
+     "ticker": "NVDA",
+     "lean": "short",
+     "reason": "The 10-Q is not yet visible and the $118B guarantee figure is unconfirmed in primary form. The CEO saga and S&P CreditWatch are already priced, and the desk has covered the story. It stays on watch until the filing is read.",
+     "idea": "Nvidia late 10-Q guarantee table and controls"
+    },
+    {
+     "ticker": "PEN.AX",
+     "lean": "unclear",
+     "reason": "Already on the desk's watch list and nothing material has changed. Spot uranium has not reacted and there is no quantified production or contract impact.",
+     "idea": "Peninsula Energy cyberattack at Lance"
+    },
+    {
+     "ticker": "BZAI",
+     "lean": "short",
+     "reason": "Already researched and rejected by the desk in the last 7 days, with no new information.",
+     "idea": "Blaize restatement and reporting red flags"
+    },
+    {
+     "ticker": "AVIO.MI",
+     "lean": "long",
+     "reason": "The spread is only ~4.8% and rests on golden power, the threshold and timing, which are months away. The 10 Dec Leonardo board is likely just an information session, so the slow legs don't count under the desk rules.",
+     "idea": "Avio/ICEYE EUR 41 tender"
+    },
+    {
+     "ticker": "2371.T",
+     "lean": "unclear",
+     "reason": "Special situations are mostly slow or already priced, and several prices could not be retrieved. Kakaku trades above the offer and Oatly is a non-event. The sweep itself says nothing here is a trade recommendation.",
+     "idea": "Foreign tender and squeeze-out sweep"
+    },
+    {
+     "ticker": "BABA",
+     "lean": "unclear",
+     "reason": "The notes have no sourced findings and no URLs; the Alibaba Singapore blacklist claim is unverified.",
+     "idea": "BIS SE Asia chip licence rule"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-11-29 00:38:55.594220",
+  "kind": "lead_dismissed",
+  "ref": "520",
+  "payload": {
+   "reason": "Verdict: watch, no position. The short thesis does not hold. Direction is none: short rejected; conditional long-relief or short-on-NT-10-Q only. Tier watch, conviction low, horizon 12 days. Driver partially real (probe is real; receivables framing is wrong). Noticed: fully priced. Catalyst: 10-Q around Dec 4 (NT 10-Q deadline about Dec 9); Senate hearing Dec 3. Kill: clean 10-Q by Dec 4 with no restatement or control-weakness language. The real live risk noted is export controls rather than accounting. Probability and expected move were not stated in the note. Research tool limit reached before checking the Singapore disclosure change, EDGAR index and Southeast Asia revenue size; all three unverified.\n\nmonitor: Searches: \"Nvidia 10-Q filed\"; \"Nvidia NT 10-Q\"; \"Nvidia material weakness\"; \"Nvidia SEC subpoena\"; \"Nvidia Southeast Asia shipments resume\"; \"Megaspeed indictment\"; \"Nvidia Q4 guidance cut\". Pages: EDGAR filings index for CIK 1045810; federalregister.gov BIS notices; Senate Banking Committee hearing page for Dec 3; investor.nvidia.com press releases."
+  }
+ },
+ {
+  "ts": "2026-11-29 00:40:59.699684",
+  "kind": "lead_dismissed",
+  "ref": "527",
+  "payload": {
+   "reason": "No trade. Watch only, for a reactive short if a real accounting break shows up. Direction is none and the short lean is rejected; the schema's direction field is set to short only because it allows no other value and the note's sole directional lean was short."
+  }
+ },
+ {
+  "ts": "2026-11-29 00:46:38.492510",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "OTLY"
+     ],
+     "direction_lean": "short",
+     "driver": "Oatly roughly doubled after Verlinvest's technical tender at $4.13 per ADS, which the board recommends not tendering. The offer sits about 42% below the prior close, so the rally prices in a bump the board has not secured.",
+     "why_now": "The tender is live and has a defined expiry. The price is far above the only firm bid, so the gap closes within weeks, either by the tender completing or by the price falling back. The board's rejection is the only support.",
+     "angle": "First read the Schedule TO and the board's 14D-9 for the expiry date, any minimum-acceptance condition and Verlinvest's stake. Then check whether a withdrawal, an extension or a higher bid is possible. Check borrow availability and cost for the shorts, and the share price against the $4.13 offer. Kill the short if Verlinvest raises the offer or signals it will go higher. Also check the ADS liquidity, since the price may have moved on thin volume.",
+     "measurable_by": "SC TO-I and SC 14D9 filings on EDGAR, the OTLY price against $4.13, ADS volume and short interest.",
+     "sources": [
+      "https://uk.finance.yahoo.com/news/oatly-board-recommends-shareholders-not-111000349.html"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": []
+    },
+    {
+     "tickers": [
+      "2382.TW",
+      "SMCI",
+      "3231.TW"
+     ],
+     "direction_lean": "unclear",
+     "driver": "The BIS interim final rule, effective 19 Nov 2026, requires licences for advanced chips going to Indonesia, Malaysia, Singapore, Thailand and Brazil. There is an unconfirmed report that Nvidia halted server shipments to four Southeast Asian countries. Taiwan ODMs and SMCI are the transmission.",
+     "why_now": "Taiwan November monthly sales come out in the first ten days of December. Dell, SMCI and the ODMs will give SEA commentary soon. This will show whether the halt has any real effect.",
+     "angle": "First verify the halt through Nvidia or an ODM statement, or through a BIS licence FAQ. Then size the SEA shipment share for each name: Quanta's Thai capex, Wistron and Foxconn consignment, and SMCI's 5.5% Asia sales. Kill it if the November sales are strong and the halt is denied. The Wiwynn and SMCI figures conflict across sources, so use primary filings only.",
+     "measurable_by": "TWSE monthly revenue filings for November (due by about 10 Dec), the Federal Register rule text, and SMCI and Dell 10-Q geographic splits.",
+     "sources": [
+      "https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23529.htm",
+      "https://www.datacenterdynamics.com/en/news/nvidia-halts-server-shipments-to-malaysia-singapore-thailand-and-indonesia-in-wake-of-new-dept-of-commerce-export-rule-report/",
+      "https://www.thaiexaminer.com/thai-news-foreigners/2026/11/27/thai-firm-at-the-centre-of-white-house-throttling-of-southeast-asias-data-centre-boom-links-nvidia/"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": []
+    },
+    {
+     "tickers": [
+      "AVGO"
+     ],
+     "direction_lean": "short",
+     "driver": "Broadcom's disclosed AI backstops total up to about $72B against $24.0B of cash. Visible RPO covers at most about 39% of the FY27 AI target. The Q4 revenue guide of $34.8B is below the $35.03B consensus. The TPU 8i cut is unconfirmed.",
+     "why_now": "Broadcom reports on 9 Dec, inside the six-week window. Marvell reports on 1 Dec and will give an early read on Google custom-chip volume. The AI credit complex is under stress (Oracle CDS, CoreWeave).",
+     "angle": "Establish from the 10-Q and 8-Ks whether the June and October backstops are additive, and what the triggers are. Next, check the market-implied move and AVGO's price drift into the print, because a long fall beforehand would reduce the edge. Marvell's 1 Dec print is the first read. Kill it if AVGO has already fallen sharply or if the TPU 8i cut is denied. The Kuo claim is unconfirmed, so do not rely on it.",
+     "measurable_by": "AVGO 10-Q and 8-K backstop terms, RPO, the 9 Dec print and MRVL's 1 Dec results.",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/0001730168/000173016826000080/avgo-20260802.htm",
+      "https://www.sec.gov/Archives/edgar/data/1730168/000119312526434271/d148323d8k.htm"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": []
+    },
+    {
+     "tickers": [
+      "AER.AX",
+      "AER",
+      "BOC.HK"
+     ],
+     "direction_lean": "unclear",
+     "driver": "Norse Atlantic Airways AS filed for bankruptcy on 27 Nov. AerCap and BOC Aviation own six of the twelve 787-9s each and issued termination notices, which Norse disputes. The question is whether the lessors recover the aircraft quickly or take reserve and termination hits.",
+     "why_now": "The aircraft ferry and repossession news is moving now. The parent reports Q3 on 30 Nov, and the court docket has dates in coming weeks.",
+     "angle": "The lessor exposure is small relative to either company's size, and no deposit figures are public. Check the AerCap and BOC Aviation announcements, the court filings, and where the aircraft physically are. The most likely outcome is a minor read for lessors and a bigger story for the Norse ASA equity. A real candidate needs a tradable instrument, so check the liquidity of NORSE on Oslo and any short-borrow availability. Treat it as a watch unless new information shows material exposure.",
+     "measurable_by": "Bankruptcy court filings, the Norse ASA Q3 report on 30 Nov, and AerCap and BOC Aviation exchange announcements.",
+     "sources": [
+      "aerospaceglobalnews, 27 Nov",
+      "aviacionline, 27 Nov"
+     ],
+     "urgency": "soon",
+     "priority": 2,
+     "from_leads": [],
+     "from_missions": []
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "PEN.AX",
+     "lean": "unclear",
+     "reason": "Already on the desk's watch list. Guidance was withdrawn before the attack, there is no restart date and no spot-purchase disclosure, and no material change has been found.",
+     "idea": "Peninsula Energy cyberattack and Lance shutdown"
+    },
+    {
+     "ticker": "BZAI",
+     "lean": "short",
+     "reason": "Already researched and killed by the desk within the last week, and on the rejected list. No new information.",
+     "idea": "Blaize restatement and DOJ and SEC subpoenas"
+    },
+    {
+     "ticker": "NVDA",
+     "lean": "short",
+     "reason": "Rejected within the last week. The 10-Q is not due until about 4 Dec and the rating risk is governance-driven, so there is no new data.",
+     "idea": "Nvidia guarantee table and legal note"
+    },
+    {
+     "ticker": "ORCL",
+     "lean": "short",
+     "reason": "The CDS is already at a record and the loans have been sold at discounts, so it is priced. The SoftBank turbine cancellation is not an Oracle unwind, and Oracle's own December disclosures were not reached.",
+     "idea": "Oracle Jupiter debt and Bloom delivery risk"
+    },
+    {
+     "ticker": "CRWV",
+     "lean": "short",
+     "reason": "CDS at about 1,300-1,400bp and a yield near 18% are already widely priced. No TRACE prints were found, so the landlord-note thesis cannot be measured.",
+     "idea": "CoreWeave credit chain and landlord notes"
+    },
+    {
+     "ticker": "IREN",
+     "lean": "short",
+     "reason": "The funding gap is unfunded capex rather than a near-term maturity, with nothing dated inside six weeks.",
+     "idea": "Neocloud funding wall at IREN, Nebius and Nscale"
+    },
+    {
+     "ticker": "AVIO.MI",
+     "lean": "long",
+     "reason": "This is a merger-arbitrage spread of about 4.8% gated on golden power and Leonardo's stake. The bump rests on one broker's view and the main decision is months away.",
+     "idea": "Avio/ICEYE EUR 41 tender spread"
+    },
+    {
+     "ticker": "TBLD.L",
+     "lean": "long",
+     "reason": "The desk already holds it on a driver and price divergence. A 2.1m-share volume spike came before the fall with no news found, and no new confirming data.",
+     "idea": "tinyBuild fall despite a hit game"
+    },
+    {
+     "ticker": "2371.T",
+     "lean": "long",
+     "reason": "The price is above every live bid, which is a takeover-hope setup that cannot be the entry reason. The next bid deadline of 10 Dec is a slow leg.",
+     "idea": "Kakaku.com trading above the tender bids"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-11-29 00:52:42.175042",
+  "kind": "thesis_opened",
+  "ref": "13",
+  "payload": {
+   "tier": "watch",
+   "ticker": "GLXY",
+   "summary": "WATCH. No position now. CoreWeave's credit stress is real, but the stocks have already priced most of it, and the market has nothing concrete yet to reprice the landlords on. The likeliest catalyst, the Meta-backed loan, is more likely to clear than fail, which would hurt a short. Most mandatory diligence is unverified because the search limit was hit, so the most this can reach is small. Confidence is moderate that there is no edge now.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-11-29 00:54:19.243314",
+  "kind": "thesis_opened",
+  "ref": "14",
+  "payload": {
+   "tier": "watch",
+   "ticker": "CRWV (PRIMARY), NBIS (SECONDARY)",
+   "summary": "WATCH, no trade. Credit stress at CoreWeave is real and large but already noticed and largely priced. The Meta-backed loan is the one dated near-term catalyst and more likely helps a short squeeze than hurts the stock. Short lean is not actionable. Triggers to get short are a dilutive unsecured raise or the Meta loan failing, not more bond widening. Confidence 0.35 that a short pays within six weeks. Filings unverified, so any position cap is small.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-11-29 01:46:38.779006",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "AVGO"
+     ],
+     "direction_lean": "unclear",
+     "driver": "Broadcom reports on 9 Dec. About $72B of stacked customer backstops (about 72% of Q3 book equity) is not yet in the filed record, FY27 purchase commitments are $52.7B, and trade receivables roughly doubled while factoring fell.",
+     "why_now": "The print is 10 days away. Marvell reports 1 Dec and MediaTek's November sales are due, so cross-checks arrive within the week. The desk saw an AI/chip wipeout on 5 Nov and the Nvidia governance shock, so positioning is fragile.",
+     "angle": "Read the 10-Q Note 10 and the 26 Oct 8-K to size the backstop and recovery terms (72.5% vs 85%). Check whether receivables and DSO growth are channel build or credit risk. Compare FY27 and FY28 purchase commitments with the $115B AI target. Look at the MRVL 1 Dec print for custom-silicon read-through. The TPU 8i cut rests on one Kuo survey, so verify it before relying on it. It dies if the backstops are disclosed as contingent with no recorded liability and guidance beats.",
+     "measurable_by": "Broadcom 10-Q Note 10 and 8-K (26 Oct), 10-K liability recognition, receivables and factoring lines, Marvell 1 Dec results, MediaTek November sales",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000080/avgo-20260802.htm",
+      "https://www.sec.gov/Archives/edgar/data/1730168/000119312526434271/d148323d8k.htm"
+     ],
+     "urgency": "soon",
+     "priority": 4,
+     "from_leads": [],
+     "from_missions": [
+      892
+     ]
+    },
+    {
+     "tickers": [
+      "AER",
+      "2588.HK"
+     ],
+     "direction_lean": "short",
+     "driver": "Norse Atlantic's operating company is in Norwegian bankruptcy. AerCap and BOC Aviation each lease six 787-9s and issued termination notices on 27 Nov. The head leases appear to sit at the parent, which is outside the filing, so the lessors face a legal fight, downtime and reconfiguration costs.",
+     "why_now": "The 1 Dec creditors' meeting and the 30 Nov Q3 report fall inside the window. Repossession has already started and the lessors' claims against the parent are unresolved.",
+     "angle": "Establish which entity signed the head leases and whether a parent guarantee exists. Size the cost per aircraft against each lessor's earnings: AerCap is large, so the impact is probably immaterial, while BOC Aviation is more exposed. Reconcile the roughly $120m gap in lease-liability figures. Check the re-leasing market for 787-9s: IndiGo ended six 787-9 ACMI leases on 1 Nov and PIA cancelled its Norse flights, so more supply is hitting the market. Likely kills the idea: AerCap at about $171 shows no stress, so a short needs a clear materiality case. Otherwise treat it as a watch.",
+     "measurable_by": "Agder court filings and trustee statements, Norse Q3 report on 30 Nov, lessor ASX/HKEX/NYSE disclosures, 787-9 lease-rate data",
+     "sources": [
+      "https://news.cision.com/norse-atlantic-airways-as/r/norse-atlantic-asa--norwegian-operating-subsidiary-filing-for-bankruptcy,c4430282",
+      "https://aeromorning.com/en/norse-atlantic-the-collapse-of-its-norwegian-airline-the-loss-of-indigo-and-pia-and-the-fate-of-12-boeing-787s/"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      895
+     ]
+    },
+    {
+     "tickers": [
+      "DHT",
+      "FRO",
+      "STNG"
+     ],
+     "direction_lean": "long",
+     "driver": "Tanker equities fell 13-16% over 20 sessions while Cal-27 TD3C forward freight rose 48% since 10 Nov. The TD3C/TD34 Worldscale ratio widened from 1.6x to 3.1x, and FRO has Q4 spot contracted at about $562,600/day.",
+     "why_now": "The equity and forward-freight divergence is visible today and Q4 earnings and dividend declarations are close. Hormuz headlines are two-sided, so the equities may be pricing normalisation that the forward curve does not.",
+     "angle": "Verify the divergence with raw FFA data, the Baltic TD3C assessments, and Kpler or other transit counts. They conflict at 54% vs near pre-war, so the core input is unsettled. Prefer the name with the most fixed-rate cover (FRO) or the best dividend visibility. Treat the pending Baltic High Court TD3C ruling as a binary risk. It dies if Hormuz reopens and the premium collapses. Pair against COSCO or China Merchants only if sanctions relief is confirmed.",
+     "measurable_by": "TD3C and TD34 FFA curves, Baltic Exchange assessments, Kpler Hormuz transit counts, FRO and DHT Q4 fixed-rate cover and dividends",
+     "sources": [
+      "https://sg.news.yahoo.com/iran-reviews-us-peace-proposals",
+      "https://cnbctv18.com"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      900
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "NVDA",
+     "lean": "unclear",
+     "reason": "Rejected by the desk within the last 7 days. The 10-Q is not yet filed, but its deadline is 4 Dec, so this is a test, not a late filing. The $118B guarantee and $81B receivables figures are unverified.",
+     "idea": "Nvidia 10-Q filing: guarantee table, legal note, controls"
+    },
+    {
+     "ticker": "CRWV",
+     "lean": "short",
+     "reason": "Already held or researched by the desk this week (CRWV, GLXY). No landlord note prices were found, so the wide-of-CoreWeave-paper hypothesis is untested.",
+     "idea": "CoreWeave Meta DDTL launch and landlord notes (CORZ, GLXY)"
+    },
+    {
+     "ticker": "PEN.AX",
+     "lean": "unclear",
+     "reason": "Already on the desk's open watch list. No restart date or guidance update has appeared, and the sourcing is mostly secondary. Ur-Energy's deferral is not attributed to Peninsula.",
+     "idea": "Peninsula Energy Lance restart and uranium supply read-through"
+    },
+    {
+     "ticker": "ORCL",
+     "lean": "short",
+     "reason": "The Jupiter loan price is one small sale and not a market quote. The CDS level is unresolved (3.56% vs 3.77%) and the Q2 report date is not announced, so there is no dated catalyst inside six weeks.",
+     "idea": "Oracle Project Jupiter capex-financing chain"
+    },
+    {
+     "ticker": "CYTK",
+     "lean": "unclear",
+     "reason": "The ACACIA-HCM read-out was modest and already priced. The stock is at a 52-week low and the nHCM sNDA is guided for Q4 2026 but not confirmed filed, so there is no near-term catalyst.",
+     "idea": "Cytokinetics ACACIA-HCM and Camzyos read-through"
+    },
+    {
+     "ticker": "SMCI",
+     "lean": "short",
+     "reason": "The Nvidia server halt to Southeast Asia is single-sourced (FT via Reuters) and unconfirmed. There is no shipment data, and the Taiwan ODMs show strong sales, so no measurable driver yet.",
+     "idea": "BIS Southeast Asia chip licence rule: OEM/ODM transmission"
+    },
+    {
+     "ticker": "2371.T",
+     "lean": "unclear",
+     "reason": "Special-situation notes are undated and second-hand, and the 'market expects a bump' reading is speculative. Nothing in them is a trade recommendation.",
+     "idea": "Tender and squeeze-out sweep (Kakaku, S-TEC, Oatly, Avio and others)"
+    },
+    {
+     "ticker": "NBIS",
+     "lean": "short",
+     "reason": "The mission had no research notes, so there was nothing to evaluate. NBIS and CRWV are already on the desk's watch list.",
+     "idea": "Neocloud funding wall: IREN, Nebius, Nscale, TeraWulf, APLD"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-11-29 02:46:35.100814",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "AVGO"
+     ],
+     "direction_lean": "short",
+     "driver": "Broadcom's 9 Dec print: receivables nearly doubled while factoring fell ~30%. Backstops (~$29B June, ~$43B Oct) plus a $42B customer convertible-notes facility concentrate credit exposure on Anthropic, whose prospectus reportedly lets payment defaults accelerate leases. FY28 purchase commitments ($73B) exceed FY27 ($52.7B). The Q4 guide is ~0.7-0.9% below consensus.",
+     "why_now": "The print is about 10 days away. The 10-Q disclosures are already public, and the market is risk-off on AI financing (neocloud/CoreWeave credit stress).",
+     "angle": "First, read 10-Q Note 3 and the MD&A on receivable ageing and DSO against the factoring decline. Second, test whether the two backstops are additive; the $72B figure is only a ceiling. Third, confirm the Anthropic default terms from the S-1/prospectus itself, not Reuters. Kill it if DSO normalises or the backstops prove non-additive and unused. Check the price run-up and consensus positioning before entry, and size for event gap risk.",
+     "measurable_by": "AVGO 10-Q receivables, factoring, commitments and backstop notes; the 9 Dec 8-K and print; Anthropic prospectus covenant text; MediaTek's 10 Dec sales update",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/0001730168/000173016826000080/avgo-20260802.htm",
+      "https://www.sec.gov/Archives/edgar/data/1730168/000119312526434271/d148323d8k.htm"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [],
+     "from_missions": [
+      905
+     ]
+    },
+    {
+     "tickers": [
+      "CORZ",
+      "IREN"
+     ],
+     "direction_lean": "short",
+     "driver": "Neocloud and landlord funding stress. CoreWeave CDS is ~1,300-1,400bp and its 2032 unsecured bonds trade near 75 cents. CORZ's 2030 note service (~$635M by the dossier's own arithmetic) roughly equals run-rate lease revenue (~$862M), so a ~26% rent cut breaks coverage. IREN's cash is down to $3.5B against $10.0B of debt and $18.9B of commitments, with continuing ATM dilution, 9.0-9.5% GPU debt, and Microsoft-requested delays that push revenue out.",
+     "why_now": "Record-low CoreWeave bonds, Microsoft tightening oversight of neoclouds, and the Dec Hardware 3 DSCR test and quarterly filings. Peers fall on any tenant-credit headline.",
+     "angle": "Verify CORZ lease terms and cash flow in the 10-Q (opex, the 2029 convert, and whether the note indenture restricts amending CoreWeave agreements). Find CORZ note TRACE prices. For IREN, look for a DSCR result and the ATM issuance pace. Check borrow cost and short interest. Kill it if CoreWeave closes the Meta-backed loan at par or the DDTLs stay near par. Prefer the weaker balance sheet; CORZ has the AMD warrant as an offset. GLXY is on the desk watch list, so skip it.",
+     "measurable_by": "CORZ and IREN 10-Q and 8-K debt terms; CRWV CDS and bond prices; ATM filings; Meta loan pricing news",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000030/core-20260930.htm",
+      "https://www.sec.gov/Archives/edgar/data/0001878848/000187884826000066/iren-20260930.htm",
+      "https://finance.yahoo.com/markets/stocks/articles/coreweave-default-odds-hit-record-153526048.html"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      903,
+      904
+     ]
+    },
+    {
+     "tickers": [
+      "AER",
+      "2588.HK"
+     ],
+     "direction_lean": "unclear",
+     "driver": "Norse Atlantic's opco was declared insolvent on 27 Nov. AerCap and BOC Aviation terminated all 12 leases, which Norse disputes. Six 787-9s sit in each lessor's pool.",
+     "why_now": "Repossession and redelivery news is flowing now. BOC Aviation reportedly fell 6.3%, reason unconfirmed.",
+     "angle": "Exposure is probably immaterial for AerCap: 6 aircraft against a fleet of ~1,700. For BOC Aviation it is small but unsized. The only trade is a repricing of the 787-9 lease market. Verify whether the stock moves were about Norse at all, then size exposure from the 2026 annual or interim filings. If it cannot be sized as material, pass.",
+     "measurable_by": "Lessor filings, Agder court record, 787-9 lease rate data, aircraft registry changes",
+     "sources": [
+      "E24",
+      "Reuters"
+     ],
+     "urgency": "soon",
+     "priority": 1,
+     "from_leads": [],
+     "from_missions": [
+      907
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "NVDA",
+     "lean": "short",
+     "reason": "NVDA was rejected in the last 7 days. The 10-Q has not been filed and there is no new data beyond the governance reversal; the question is a known watch item.",
+     "idea": "Nvidia delayed 10-Q and guarantee table"
+    },
+    {
+     "ticker": "FRO",
+     "lean": "unclear",
+     "reason": "Mixed signals: equities have not fully priced the spot peak, but the Cal-27 forward versus spot gap depends on Hormuz and sanctions headlines, and there is no clear dated catalyst within six weeks. Two-sided oil headlines.",
+     "idea": "Tanker equities versus TD3C forwards"
+    },
+    {
+     "ticker": "NBIS",
+     "lean": "short",
+     "reason": "Already on the desk watch list; the Citi bridge matures Oct 2027, which is too far away for an act-now driver.",
+     "idea": "Nebius refinancing wall"
+    },
+    {
+     "ticker": "CRWV",
+     "lean": "short",
+     "reason": "Already held or researched in the last week; the stress is priced into the CDS and bonds with no new data.",
+     "idea": "CoreWeave credit stress"
+    },
+    {
+     "ticker": "GLXY",
+     "lean": "short",
+     "reason": "On the desk watch list, covered by the CORZ and IREN landlord/neocloud theme.",
+     "idea": "Galaxy Helios completion guarantee"
+    }
+   ]
+  }
  }
 ]
