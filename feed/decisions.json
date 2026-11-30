@@ -5482,5 +5482,657 @@
     }
    ]
   }
+ },
+ {
+  "ts": "2026-11-30 00:42:07.208805",
+  "kind": "thesis_opened",
+  "ref": "15",
+  "payload": {
+   "tier": "watch",
+   "ticker": "CRWV",
+   "summary": "No trade now; keep CRWV on watch. Credit stress is real but already priced, and the Meta-backed loan launch in the week of 30 Nov will most likely go against a short. Short only if a trigger fires (loan pulled, delayed, cut or priced above about 8.5%, or discounted raise), sized small due to squeeze risk. No long, since the loan is already priced in. Horizon 10\u201315 days. Note gives no numeric probability or expected move; those fields are set to 0 as not stated.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-11-30 00:43:40.186520",
+  "kind": "thesis_opened",
+  "ref": "16",
+  "payload": {
+   "tier": "watch",
+   "ticker": "CRWV",
+   "summary": "Verdict: no trade; downgrade from tier 2 to watch. Credit stress is real and worsening, but widely known and the stocks have already fallen hard. The dated catalyst, CoreWeave's Meta-backed loan, is more likely to squeeze shorts than break the stock. Conviction low; tier watch; horizon 14 days; diligence partial, and the idea caps at small even if triggered. Probability and expected move are not stated in the note, so they are recorded as 0.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-11-30 00:54:13.202462",
+  "kind": "lead_dismissed",
+  "ref": "561",
+  "payload": {
+   "reason": "Note verdict is watch with no position before the 9 Dec print. Driver is not live: backstop is real but not material to results in the window, and the TPU cut is unverified and about 2027. Treated as an earnings-event bet with direction unclear and low confidence, slightly long-skewed only if post-print conditions are met. Probability and hedge are not stated in the note. Re-check after the 1 Dec Marvell print. Expected move \u00b113.6% from options."
+  }
+ },
+ {
+  "ts": "2026-11-30 01:16:40.879801",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "SGRO.L"
+     ],
+     "direction_lean": "long",
+     "driver": "Prologis has made an $18.7B bid for Segro and the Segro board has said it will recommend it. The question is where the spread settles and whether a rival bid or regulatory friction emerges.",
+     "why_now": "The bid was announced today and the board backing is fresh. Merger-arb pricing is set in the first sessions, and the gap to the offer price is measurable now.",
+     "angle": "First, pull the Rule 2.7 offer terms (cash vs stock mix, price per share) and compare them with the current SGRO.L price to get the gross spread. Then check for a competing bidder (Blackstone, GLP and similar), shareholder pushback on valuation, and the UK/EU competition angle. Also check PLD's leverage and whether PLD shares fall on the deal, since a stock component makes the arb pair-based. Kill it if the spread is under about 3% with no rival interest. Note the no-sympathy-chase rule: do not buy after a pop without a spread that still pays.",
+     "measurable_by": "RNS offer announcement (Rule 2.7), SGRO.L vs offer price spread, PLD share price reaction, CMA/regulatory filings",
+     "sources": [
+      "https://news.google.com/rss/articles/CBMijAFBVV95cUxOY1M1NzNDLTBuNTJUcU50M0JVdWhXaU4xZHByYlFSNU5hZE9RRXYwQl9TQnRtME5Vb0lNOWR5RVNycHAyeXBGLWUzVlFGU3RFMDJPcFVhbjQ1TUN3aUFJT3dSeDFXQml2TnNKTUVJMHdrSGppSW5WQURNcExzWU4tWk9ERnZZeUJ0MnlNdA?oc=5"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [
+      612
+     ],
+     "from_missions": []
+    },
+    {
+     "tickers": [
+      "FRO",
+      "DHT",
+      "INSW",
+      "STNG"
+     ],
+     "direction_lean": "long",
+     "driver": "Multiple Iranian-claimed tanker hits and mine strikes in Hormuz push up tanker war-risk premiums and spot rates. Product and crude tanker owners benefit from longer routes and tighter ship supply. The desk already notes the weekend oil picture is two-sided, with a possible reopening proposal.",
+     "why_now": "Several incident reports are arriving at once, and rate and insurance repricing happens within days. The offset is the possible deal to reopen the strait.",
+     "angle": "First verify the incidents independently (UKMTO, JWC listed-area notices, Lloyd's List) because the IRGC claims are unverified. Then check the Baltic VLCC TD3C rate, Hormuz war-risk premium as % of hull value, and the share price moves already made in FRO/DHT/INSW. Prefer the name with the most spot exposure (DHT and FRO are VLCC-heavy; INSW has a mixed fleet) and check fixed-charter cover. Kill it if there are no rate moves in 3 days or a reopening deal is confirmed. Do not chase if the stocks have already popped.",
+     "measurable_by": "Baltic Exchange TD3C/TD25 rates, war-risk insurance quotes, UKMTO advisories, AIS transit counts through Hormuz",
+     "sources": [
+      "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1CY1JfYVJJRzZPOWdwNWxJYms3Mmt0N09mTWREZDFha2EyTmowM2VVMWpMcjA1OVFHSW51TjlINzhnU3NOb0VEamRZNGlxYllpdEwyVQ?oc=5",
+      "https://news.google.com/rss/articles/CBMijgFBVV95cUxOVWs1a3VBMGdUTzUtRzBPNko4UjIybWFvLWdEZVZ3WnJraHRkcVFOY2dWbWZQQzNkTzhEdjBhZ3VqWUFab016VlBweEJJY3drZkJXZWc0cG0wQmNDd29pWHZWT2wyd2hYNnFYaEVPMVVERFgzZm1SM1NydlNKT3EwaTRLck0yaXVFY1kzQlp3?oc=5"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [
+      620,
+      616,
+      619,
+      615,
+      617,
+      618
+     ],
+     "from_missions": []
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "CAPR",
+     "lean": "short",
+     "reason": "The CRL and its 'unfixable' data-integrity language are already out, so the stock has most likely gapped down. There is no further measurable driver, and the remaining downside is a post-gap drift, which is weak. Check liquidity and the price move first.",
+     "idea": "Short Capricor after the second FDA rejection of deramiocel"
+    },
+    {
+     "ticker": "SMMT",
+     "lean": "short",
+     "reason": "Rejected by the desk within the last 7 days, and no new information is provided. The setback is narrow in scope and the news is already out.",
+     "idea": "Short Summit/Akeso after the FDA declined ivonescimab in a narrow lung cancer setting"
+    },
+    {
+     "ticker": "9926.HK",
+     "lean": "short",
+     "reason": "Same news as the Summit lead, a narrow setting, so the effect on Akeso is limited. The Summit side was already rejected.",
+     "idea": "Short Akeso on the ivonescimab FDA rejection"
+    },
+    {
+     "ticker": "CRWV",
+     "lean": "short",
+     "reason": "CRWV is on the recent rejected list and is already held or researched as open watches. The Meta contract, CDS spike and convertible/ATM news add no clearly new, measurable information beyond what the desk already tracks.",
+     "idea": "CoreWeave: Meta $21bn contract vs CDS-implied default and convertible/ATM dilution"
+    },
+    {
+     "ticker": "WBD",
+     "lean": "unclear",
+     "reason": "The outcome depends on a shareholder vote and a bid months away, which makes it a slow event-driven situation rather than an act-now driver. The board rejection is already known.",
+     "idea": "WBD board urges rejection of the Paramount Skydance bid"
+    },
+    {
+     "ticker": "NVDA",
+     "lean": "unclear",
+     "reason": "On the rejected list, and the desk already has a detailed watch note, with no new information in these flags.",
+     "idea": "Nvidia financing backstop comment tied to CoreWeave credit stress"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-11-30 01:46:28.796883",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "CRWV",
+     "lean": "short",
+     "reason": "Already researched and held on the desk's watch (CRWV open entries) and rejected in the last 7 days. The convert/ATM and CDS widening (1,194 vs 1,314 bps, conflicting figures) are not new information, and the stock has likely already repriced in the Nov 5 AI/chip wipeout. No new data on hyperscaler capacity delays.",
+     "idea": "CoreWeave $3B convertible plus 35M-share ATM, CDS blowout, so short on financing stress"
+    },
+    {
+     "ticker": "NVDA",
+     "lean": "short",
+     "reason": "Rejected within the last week and already heavily covered on the desk (CEO resignation, Megaspeed probe, 206.7 to 166.2). The CRWV financing link is indirect and already priced. Nothing new before the Nov 17 print.",
+     "idea": "CoreWeave credit stress hurts GPU supplier demand"
+    },
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "The mine claim is unverified and the desk notes Oil is two-sided (Iran saying the strait could reopen within two days). Tanker rates are not measured in first-hand data here, and the headline may already be priced. Watch for confirmed incidents and Baltic TD3C rates.",
+     "idea": "Hormuz mine strikes lift tanker rates"
+    },
+    {
+     "ticker": "DHT",
+     "lean": "long",
+     "reason": "Same as FRO: unverified IRGC claim, conflicting diplomacy signals, no measured rate data. Watch only.",
+     "idea": "Hormuz tanker disruption raises VLCC rates"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-11-30 03:16:22.363615",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "Headline is a single drone strike; the desk's watch list already carries the Hormuz/mines story with conflicting signals (IRGC claims of tanker hits vs. Iran saying the strait could reopen within two days). Brent has already moved sharply (-8.7% then +4%), so the risk premium is partly priced. No first-hand transit or tanker-rate data supplied. It would need AIS transit counts or VLCC spot rates to qualify.",
+     "idea": "Tanker owners (FRO, STNG) benefit from Hormuz mine risk raising tanker rates"
+    },
+    {
+     "ticker": "USO",
+     "lean": "long",
+     "reason": "The oil direction is two-sided and depends on diplomacy. The desk's prior OIL-AFTER-MIDTERMS call was already made, and this flag adds no new measurable data. A single drone interdiction is not a new escalation versus the IRGC tanker-hit claims already logged.",
+     "idea": "Long crude on Hormuz mine risk premium"
+    },
+    {
+     "ticker": "XOM",
+     "lean": "long",
+     "reason": "A large-cap integrated name is a diluted, obvious oil proxy and shows no non-obvious transmission. It is also exposed to the broad market selloff. No edge.",
+     "idea": "Long XOM as a Hormuz crude-risk beneficiary"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-11-30 04:16:22.990012",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "The mine-laying strike is a headline with no first-hand data on transit disruption, and the desk watch list already shows two-sided oil news (IRGC claims of tanker mine hits vs Iran saying the strait could reopen). Tanker rates and the oil move are likely priced after weeks of conflict. The no-sympathy-chase rule applies. A real candidate would need AIS transit counts or war-risk insurance premiums showing a break.",
+     "idea": "Tanker owners (FRO, STNG) long on the US strike on an Iranian mine-laying drone in Hormuz"
+    },
+    {
+     "ticker": "XOM",
+     "lean": "long",
+     "reason": "Brent has fallen 8.7% to 94.62 after the midterms and the story is two-sided, so one drone strike is not new information. Majors are low-beta, the effect on them is diluted, and there is no measured driver.",
+     "idea": "Oil majors (XOM, CVX) long on Hormuz escalation"
+    },
+    {
+     "ticker": "USO",
+     "lean": "long",
+     "reason": "The desk's recent oil call was a short after the midterms and it worked. The mine headline has no confirmed shipping disruption and a possible reopening deal is pending, so a long on this headline alone is not supported. Revisit if Brent breaks above its Nov 5 bounce on verified transit data.",
+     "idea": "Long crude via USO on the mine-laying strike"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-11-30 04:46:28.285493",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "The mine-strike claim is an unverified IRGC statement, and the desk's own watch note says the weekend was two-sided (a reopening proposal within two days). There is no first-hand rate or insurance data in the flag. Tanker equities likely moved already, and a reopening would reverse them. Watch for Baltic tanker rate indices, war-risk premium quotes and Lloyd's JWC listings before it qualifies.",
+     "idea": "Long tankers (FRO, STNG, DHT) on reported mine strikes on a third tanker in the Strait of Hormuz"
+    },
+    {
+     "ticker": "STNG",
+     "lean": "long",
+     "reason": "Same driver as FRO: unverified, binary on diplomacy, and likely already priced. The desk already called the oil direction after the midterms, and Brent has since fallen. No measured rate data yet.",
+     "idea": "Product tanker long on Hormuz disruption"
+    },
+    {
+     "ticker": "DHT",
+     "lean": "long",
+     "reason": "Crude tanker exposure to Hormuz, but headline-driven and reversible within days. It needs verified rate prints (VLCC TD3C) and insurer notices to qualify.",
+     "idea": "VLCC long on Hormuz mine strikes"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-11-30 06:46:29.106101",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "The headline is an official claim that a mine-laying drone was destroyed, which shows the risk but not a rate move. The desk's notes already carry an oil view with two-sided strait news (IRGC claims of tankers hit by mines vs Iran saying the strait could reopen). Brent has already fallen and bounced on the same story. No fresh first-hand series is attached (Hormuz transit counts, VLCC spot rates, war-risk premiums). Tanker equities likely price the chokepoint risk already. It would need new data, such as rate prints or an actual transit halt, to qualify.",
+     "idea": "Long tanker operators (FRO, DHT, STNG, INSW) on US destruction of an Iranian mine-laying vessel in Hormuz"
+    },
+    {
+     "ticker": "STNG",
+     "lean": "long",
+     "reason": "The same single headline drives this idea, and the product-tanker link is even less direct. Nothing is measured and the desk's oil narrative is already two-sided. Revisit if VLCC and product-tanker rate indices spike or Hormuz transits drop.",
+     "idea": "Long product tanker names on Hormuz mine risk"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-11-30 07:16:23.034546",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "MU",
+     "lean": "long",
+     "reason": "The driver is a management comment about 2027-28 supply, which is a 'might' with its catalyst 12+ months away. It fails the six-week act-now test and is a slow leg. After the Nov 5 AI/chip wipeout, any rebound is sector beta rather than new information. The desk also has no first-hand DRAM contract-price data in this batch to measure the claim.",
+     "idea": "Micron signals tighter DRAM supply in 2027-2028, supporting memory pricing for MU, SK Hynix (000660.KS) and Samsung (005930.KS)"
+    },
+    {
+     "ticker": "000660.KS",
+     "lean": "long",
+     "reason": "Same driver as MU: a distant supply outlook with no measurable near-term repricing event. It is a sympathy trade on a headline, and the desk's rules forbid sympathy chases.",
+     "idea": "SK Hynix as a DRAM peer benefiting from tighter 2027-28 supply"
+    },
+    {
+     "ticker": "005930.KS",
+     "lean": "long",
+     "reason": "Samsung's exposure is diluted across phones, foundry and displays, so the DRAM-pricing transmission is weak. The catalyst is far off and there is no dated data point within six weeks.",
+     "idea": "Samsung as a DRAM peer benefiting from tighter 2027-28 supply"
+    },
+    {
+     "ticker": "",
+     "lean": "short",
+     "reason": "The device-maker squeeze is speculative. There is no named company, no measured memory cost data, and the effect is years away.",
+     "idea": "Short device makers that buy memory on rising DRAM prices"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-11-30 08:46:29.757170",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "The Hormuz mine headline is one US military statement. The desk watch list already shows two-sided oil (IRGC claims of tanker mine hits vs Iran saying the strait could reopen within two days), and Brent has already moved sharply since the midterms. No first-hand data in hand showing transit or freight rates repricing. This is a headline with no measured driver and is likely partly priced, so it is a watch.",
+     "idea": "Tanker owners long on Hormuz mine-laying risk"
+    },
+    {
+     "ticker": "STNG",
+     "lean": "long",
+     "reason": "Same driver as FRO. No tanker transit counts, war-risk insurance quotes or freight-rate series were provided to confirm repricing. The headline is a single destroyed drone boat, which is not a closure. No-sympathy-chase rule applies.",
+     "idea": "Product tanker owners long on Hormuz disruption risk"
+    },
+    {
+     "ticker": "XOM",
+     "lean": "long",
+     "reason": "A mega-cap with a diluted oil beta and no non-obvious transmission. A single headline is not material to XOM. Oil has been two-sided on deal-versus-escalation news, so direction is unclear.",
+     "idea": "Oil major long on Hormuz mine-laying headline"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-11-30 09:16:28.193753",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "AVIO.MI"
+     ],
+     "direction_lean": "long",
+     "driver": "ICEYE reported EUR2.05B takeover bid for Avio. Whether it is a formal tender offer or only an approach, and the terms, determine the premium and the odds of completion.",
+     "why_now": "The bid headline is fresh. Any filing under Italian takeover rules (Consob/Borsa), board response or golden-power review could land within weeks. The stock may already have gapped, so the price needs checking first.",
+     "angle": "First verify the offer status and terms from the Avio/ICEYE press release and Consob filings: cash vs shares, price per share, premium to the undisturbed price, and the conditions. Then compare AVIO.MI today with the offer price; if the spread is thin, the stock has priced it in. Check the shareholder register (Leonardo holds roughly 29%, in my recollection; confirm) and Italian golden-power risk, since Avio is a strategic launcher and defence asset. A government veto, a refusal by Leonardo or a board rejection would kill the idea. Also check whether a private company can fund EUR2B.",
+     "measurable_by": "Avio and ICEYE press releases, Consob offer document or Rule 102 notice, the AVIO.MI price vs offer price spread, and Italian government golden-power statements.",
+     "sources": [
+      "https://news.google.com/rss/articles/CBMioAFBVV95cUxNNjltclNPZzlLU3B2eUg3M2JFdExkVGRMald3cGlpSUY1elc5N3BWSmt2RERjQUE1aEVMU2NaSGtKcXhnNU9LTW9LRzNtWm1HZV8weXlBVVVZa2U4ZE41U0NJQlhTU3hXQWZQNVZvT3R2N0RQVkMtRTJiSGtIOFotUVhPUTQ2YlZPcmg0azBiX0Y4aDg2eXkyZjlDak5DdDRD?oc=5"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [
+      639
+     ],
+     "from_missions": []
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "The mine-laying strike is a headline, not new data. The desk already tracks the oil/Hormuz story, with two-sided weekend news (IRGC claims vs a reopening proposal). Tanker equities have likely priced the risk, and there is no first-hand freight-rate series in hand showing a repricing underway.",
+     "idea": "Tanker names (FRO, STNG) long on the Hormuz mine strike"
+    },
+    {
+     "ticker": "XOM",
+     "lean": "long",
+     "reason": "Oil is two-sided and Brent fell after the midterms. A mega-cap's earnings are barely sensitive to one headline, and the transmission is unclear.",
+     "idea": "Buy XOM on Hormuz disruption risk"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-11-30 10:16:21.427265",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "",
+     "lean": "unclear",
+     "reason": "InTiCa Systems SE is a micro-cap with no tickers supplied; it fails the liquidity filter (likely under $1 and well below $2M a day). The insolvency filing is already out, so the repricing has happened. No dossier shows OEM customers are materially exposed, and no listed supplier link was identified. An insolvency headline is not a tradable driver without a named customer or competitor read-through.",
+     "idea": "InTiCa Systems insolvency filing as a signal of automotive supplier distress and read-through to OEM customers"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-11-30 10:46:27.264476",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "IS7.F",
+     "lean": "short",
+     "reason": "Insolvency filing is already announced, so the equity is likely repriced to near zero. It is a micro-cap and fails the tradability filter (price above $1, ~$2M+ daily value). It is also a German-listed stock with a doubtful Yahoo symbol. There is no data on a transmission to listed suppliers or customers, so no non-obvious link can be verified.",
+     "idea": "InTiCa Systems SE insolvency filing and withdrawn 2026 forecast: short the equity or look for knock-on effects on suppliers and customers"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-11-30 11:16:20.780416",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "ANVS",
+     "lean": "short",
+     "reason": "Already rejected by the desk in the last 7 days with no new information. The Item 3.01 8-K is a routine listing-standard notice, and delisting risk is typically known and priced. A cure period normally runs 180 days, so it does not fit a six-week window. The tradability filter (price above $1 and about $2M a day) is also doubtful for a micro-cap with a deficiency notice.",
+     "idea": "Annovis Bio Item 3.01 continued-listing deficiency notice: short on delisting risk"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-11-30 11:46:27.648402",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "4174.TWO",
+     "lean": "long",
+     "reason": "Phase 3 unblinding passed but launch is targeted for 2028, so there is no repricing driver within six weeks. The trading halt means the news is already out and may be priced on reopening. Liquidity on the Taiwan OTC board is likely thin and the dossier has no first-hand data on price or volume. This is a slow leg, not an act-now trigger.",
+     "idea": "OBI Pharma botulinum toxin drug passes Phase 3 unblinding, 2028 launch target"
+    },
+    {
+     "ticker": "BIOBV.HE",
+     "lean": "short",
+     "reason": "The profit warning is already public and the stock likely reacted on the release. There are no details on the size of the cut, no price action to check, and it is a micro-cap Finnish name probably below the liquidity threshold. No non-obvious transmission link and nothing new to add.",
+     "idea": "Biohit cuts 2026 net sales guidance and refines profitability guidance"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-11-30 12:16:21.579882",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "CORZ",
+     "lean": "unclear",
+     "reason": "The 8-K flag has no terms (size, rate, use of proceeds, counterparty), so there is no measurable driver and no clear transmission yet. The desk already holds or has researched the neocloud/AI-capex cluster (CRWV, NBIS, GLXY) in the last week. A financing after the Nov 5 AI/chip selloff could be either a funded-growth positive or a dilution/stress negative, and the filing alone doesn't say which. It is a watch until the 8-K text shows whether it is convertible, dilutive or a CoreWeave-linked lease. Re-check the filing text first.",
+     "idea": "Core Scientific 8-K material definitive agreement creating a direct financial obligation (debt or lease financing for mining and data center capacity)"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-11-30 12:46:28.417935",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "SLGL",
+     "lean": "long",
+     "reason": "Positive Phase 3 headline is already out and likely priced in; micro-cap with liquidity risk. The event is done and the commercial path is months away. No-sympathy-chase rule applies, and a pullback entry needs new data.",
+     "idea": "Sol-Gel patidegib Phase 3 met primary endpoint in Gorlin syndrome"
+    },
+    {
+     "ticker": "LIND",
+     "lean": "unclear",
+     "reason": "The 8-K header gives no terms. Without knowing whether it is financing, M&A or a commercial deal there is no measurable driver. Read the filing text first; it is a watch, not a candidate.",
+     "idea": "Lindblad Expeditions 8-K material definitive agreement"
+    },
+    {
+     "ticker": "GOVX",
+     "lean": "short",
+     "reason": "A Nasdaq deficiency notice is a slow-moving process with a months-long cure period. It is likely a sub-$1 or sub-liquidity name, so it fails the tradability filter. The compliance process is not an act-now driver.",
+     "idea": "GeoVax Nasdaq listing deficiency notice and officer change"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-11-30 13:16:22.217282",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "ABL",
+     "lean": "short",
+     "reason": "Nasdaq deficiency notice with a listing transfer is a procedural step, not delisting. The transfer is likely already known. No first-hand data on liquidity or price impact, and no clear buyer or transmission. Small-cap liquidity risk with no measured driver.",
+     "idea": "Abacus Global Management Nasdaq continued-listing deficiency notice and listing transfer"
+    },
+    {
+     "ticker": "SLGL",
+     "lean": "long",
+     "reason": "Positive Phase 3 readout is a headline pop already underway, so the no-sympathy-chase rule applies. Needs the price reaction and cash runway/dilution check first. A rare-disease topical filing is months away, which fails the six-week test. Likely a small-cap with liquidity and financing (equity raise) risk after the pop.",
+     "idea": "Sol-Gel patidegib gel meets Phase 3 primary endpoint in Gorlin syndrome"
+    },
+    {
+     "ticker": "SASN.NR",
+     "lean": "short",
+     "reason": "Profit warning is already public. Nairobi listing is illiquid and likely fails the $2M/day and >$1 price tradability filter. Falling tea and coffee prices are a slow commodity driver, already priced after the warning.",
+     "idea": "Sasini profit warning on lower tea and coffee prices"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-11-30 14:46:26.960548",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "DV",
+     "lean": "unclear",
+     "reason": "Deal closed and the stock is delisted. Holders get fixed consideration, so there is no repricing left to trade and the stock is no longer tradable. At most a merger-arb residual, which has ended.",
+     "idea": "DoubleVerify acquisition completion and delisting (8-K)"
+    },
+    {
+     "ticker": "PROP",
+     "lean": "unclear",
+     "reason": "The 8-K snippet gives no terms, so there is no first-hand data on size, pricing or dilution. That makes it a watch, not a candidate. Open the filing and exhibits first; revisit only if the terms show heavy dilution or a distressed financing. Liquidity is also unverified.",
+     "idea": "Prairie Operating material agreement and modified security holder rights"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-11-30 15:16:21.285519",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "CADL",
+     "lean": "short",
+     "reason": "The FDA 'insufficient' headline is already out, so the repricing is probably underway and there is no new information. Candel is a micro-cap and likely fails the liquidity filter (about $2M a day of traded value, and under $300M market cap means half size at most). There is no dated catalyst within six weeks, and the lead came with only a 0.13 probability and no first-hand FDA document or price data. A short after the gap down is a sympathy chase. Revisit only if the FDA meeting minutes or a company 8-K show the full extent of the BLA delay, the cash runway, and price and volume that confirm tradability.",
+     "idea": "Candel Therapeutics CAN-2409 BLA FDA says proposed application insufficient"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-11-30 15:46:27.311772",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "Single unverified headline (WHP Harrisburg) with no tanker-rate, insurance or transit data. The watch list shows Brent already fell 8.7% after the midterms, and the weekend news was two-sided (IRGC claims of mine hits vs a possible reopening). A mine-laying vessel being destroyed lowers the mining risk, and there is no measured driver. Not a candidate until freight rates or war-risk premiums confirm it.",
+     "idea": "Tanker owner long on Hormuz mine-laying incident"
+    },
+    {
+     "ticker": "XOM",
+     "lean": "long",
+     "reason": "The headline name is obvious and the oil move is already priced and two-sided. XOM has no measurable transmission from a single incident, and Brent has been falling on political shifts rather than rising on supply risk.",
+     "idea": "Oil major long on Hormuz supply risk"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-11-30 19:16:21.306731",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "Hormuz mine headline is already on the desk's watch list (IRGC claims, a possible reopening proposal). Oil is two-sided, and Brent fell 8.7% after the midterms. The new information is unverified, so tanker rates are not confirmed as moving. A tanker long would be a sympathy chase of a headline with no first-hand rate data, and a reopening would reverse it.",
+     "idea": "Tanker owners (FRO, DHT, TNK) long on Iran mine strikes in Hormuz"
+    },
+    {
+     "ticker": "XOM",
+     "lean": "long",
+     "reason": "Brent is already sensitive to the headline and swings between war and deal news. Within a 6-week window the direction is a coin flip. XOM is too large for the move to be material, and no data series confirms a supply cut.",
+     "idea": "XOM long on crude supply risk from Hormuz"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-11-30 20:16:21.050620",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "BOW",
+     "lean": "unclear",
+     "reason": "The 8-K excerpt lists generic items (change of control, delisting notice, charter amendments) with no specifics, no price action and no data. Direction is unknown and no buyer or transmission is identified. It is a watch until the filing text shows what actually happened, such as the acquirer, price and premium. If it is a take-private at a fixed price, the upside is capped and there is no edge.",
+     "idea": "Bowhead Specialty Holdings 8-K reporting change of control, completed acquisition/disposition, delisting notice, termination of a material agreement and officer/director changes"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-11-30 20:46:28.034376",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "XCUR",
+     "lean": "short",
+     "reason": "Nasdaq deficiency notice and listing transfer are a known micro-cap distress pattern. A sub-$1 or illiquid micro-cap fails the tradability filter (price above $1, roughly $2M+ traded a day). The dossier has no price or volume data, and the listing move is likely already reflected in the price.",
+     "idea": "Exicure Nasdaq continued-listing deficiency and listing transfer"
+    },
+    {
+     "ticker": "PEN.AX",
+     "lean": "unclear",
+     "reason": "Already on the desk's 7-day watch list (open, twice) with no new information given. The cyberattack halt is real, but the duration of the outage, the production impact and the share price reaction are unverified. Direction is unclear, and there is no first-hand data on the restart date. Resubmit only if the company's ASX announcements show a restart date or a quantified production loss.",
+     "idea": "Peninsula Energy Wyoming ISR operations halted by cyberattack"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-11-30 21:16:20.905737",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "AQB",
+     "lean": "short",
+     "reason": "Nasdaq listing-deficiency notices are routine and typically carry a 180-day cure period, so the delisting risk is months away and fails the six-week test. The stock is likely under $1 and illiquid, which fails the tradability filter. Little remains for a short to capture.",
+     "idea": "AquaBounty Nasdaq continued-listing deficiency notice"
+    },
+    {
+     "ticker": "CTRI",
+     "lean": "unclear",
+     "reason": "The 8-K excerpt does not name the counterparty or the terms of the terminated agreement. Item 1.02 can be a routine credit-facility refinancing, and the Item 5.02 officer change is unspecified. With no measurable driver, this is a watch until the full filing is read, not a candidate.",
+     "idea": "Centuri Holdings Item 1.02 agreement termination plus Item 5.02 officer change"
+    }
+   ]
+  }
  }
 ]
