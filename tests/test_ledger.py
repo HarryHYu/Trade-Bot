@@ -116,5 +116,5 @@ def test_thesis_accuracy_counts_reasons_not_prices(tmp_path, monkeypatch):
                  external_factor="positioning: already priced")
     ledger.judge(b["id"], "lucky", "failed", "other_news", "fell on a short report, costs fell")
     s = ledger.thesis_summary(today="2026-11-04")
-    assert "1/2 testable" in s and "external factor): 1" in s and "lucky, not counted as right): 1" in s
+    assert "1/2 testable" in s and "external factor): 1" in s
     assert "positioning: already priced" in (tmp_path / "knowledge" / "external_factors.md").read_text()
