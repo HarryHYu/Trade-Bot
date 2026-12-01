@@ -599,7 +599,7 @@ def report(today: str | None = None, chart: bool = True) -> str:
         rows.append(f"| {t['id']} | {t['ticker']} | {t['side']} | {t['opened']} | {t['entry']:.4g} | "
                     f"{t['status']}{' ' + t['exit_reason'] if t['exit_reason'] else ''} | {px:.4g} | {_fmt(r)} | "
                     f"{_fmt(rm, False)} | {_fmt(r - (b if t['side'] == 'long' else -b))} | {t['conviction']} |")
-        if t["status"] == "closed":
+        if t["status"] == "closed" and "informal" not in (t.get("tags") or []):
             closed_stats.append(dict(r=r, rm=rm, alpha=r - (b if t["side"] == "long" else -b), conv=t["conviction"],
                                      days=(dt.date.fromisoformat(t["closed"]) - dt.date.fromisoformat(t["opened"])).days))
     out += ["## Trades", "", "| id | ticker | side | opened | entry | status | last/exit | return | R | vs benchmark | conv |",
@@ -615,10 +615,16 @@ def report(today: str | None = None, chart: bool = True) -> str:
                 f"average return {_fmt(st.mean(s['r'] for s in closed_stats))} | average R {avg_r} | profit factor {pf} | "
                 f"average vs benchmark {_fmt(st.mean(s['alpha'] for s in closed_stats))} | "
                 f"average hold {st.mean(s['days'] for s in closed_stats):.0f} days", ""]
-    curve = _equity_curve(trades, today)
+    official = [x for x in trades if "informal" not in (x.get("tags") or [])]
+    informal = [x for x in trades if "informal" in (x.get("tags") or [])]
+    curve = _equity_curve(official, today)
     if curve:
-        out += [f"**Paper equity:** ${curve[-1][1]:,.0f} from ${START_EQUITY:,.0f} "
+        out += [f"**Paper equity (official record, informal trades excluded):** ${curve[-1][1]:,.0f} from ${START_EQUITY:,.0f} "
                 f"({_fmt(curve[-1][1] / START_EQUITY - 1)})", ""]
+    if informal:
+        pnl = sum(x["notional"] * _ret(x, x["exit"] if x["status"] == "closed" else last_close(x["ticker"])[1]) for x in informal)
+        out += [f"**Informal / backdated trades** ({len(informal)}, tagged 'informal', rule-based, hindsight-prone): "
+                f"P&L ${pnl:+,.0f} on ${sum(x['notional'] for x in informal):,.0f} notional. Not part of the official record.", ""]
 
     # predictions
     res = [p for p in preds if p["status"] == "resolved"]
@@ -687,7 +693,7 @@ def report(today: str | None = None, chart: bool = True) -> str:
     text = "\n".join(out) + "\n"
     _dir().mkdir(parents=True, exist_ok=True)
     (_dir() / "REPORT.md").write_text(text)
-    if chart and curve:
+    if chart and curve and official:
         import matplotlib
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
