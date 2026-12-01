@@ -6,5 +6,6 @@ COPY pyproject.toml uv.lock README.md ./
 COPY src ./src
 RUN uv sync --frozen --no-dev
 COPY config ./config
+COPY ledger ./ledger
 ENV PATH="/app/.venv/bin:$PATH"
 CMD ["tradebot", "run"]

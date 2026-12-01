@@ -109,13 +109,20 @@ def run_tool(name: str, inp: dict[str, Any], ctx: Ctx) -> str:
         if _engine is None:
             init_db()
         from . import db as dbmod
-        with dbmod._engine.connect() as c:
-            if c.dialect.name == "sqlite":
-                c.execute(sqltext("PRAGMA query_only = ON"))
-            rows = c.execute(sqltext(q)).mappings().fetchmany(100)
-            if c.dialect.name == "sqlite":
-                c.execute(sqltext("PRAGMA query_only = OFF"))
-        return json.dumps([dict(r) for r in rows], default=str)[:30000]
+        if dbmod._engine.dialect.name == "sqlite":
+            # A separate read-only connection: nothing about it can leak into the pool the bot writes with.
+            import sqlite3
+            path = dbmod._engine.url.database
+            con = sqlite3.connect(f"file:{path}?mode=ro", uri=True, timeout=10)
+            try:
+                con.row_factory = sqlite3.Row
+                rows = [dict(r) for r in con.execute(q).fetchmany(100)]
+            finally:
+                con.close()
+        else:
+            with dbmod._engine.connect() as c:
+                rows = [dict(r) for r in c.execute(sqltext(q)).mappings().fetchmany(100)]
+        return json.dumps(rows, default=str)[:30000]
     if name == "list_knowledge":
         return "\n".join(str(p.relative_to(_kroot())) for p in sorted(_kroot().rglob("*")) if p.is_file())[:20000]
     if name == "read_knowledge":

@@ -101,3 +101,20 @@ def test_reply_includes_quoted_bot_message(monkeypatch):
     telegram._chat({"chat": {"id": 42}, "text": "why this one?", "from": {"id": 1},
                     "reply_to_message": {"text": "[SMALL] OSUR LONG ...", "from": {"is_bot": True}}})
     assert "OSUR LONG" in seen["t"] and "why this one?" in seen["t"]
+
+
+def test_failed_sql_query_never_leaves_the_database_read_only(tmp_path):
+    from tradebot import chat, db
+    db.init_db(f"sqlite:///{tmp_path}/c.db")
+    assert "error" in str(_safe(lambda: chat.run_tool("sql_query", {"sql": "select * from no_such_table"}, chat.Ctx()))).lower()
+    for _ in range(5):   # every pooled connection must still write
+        with db.session() as s:
+            s.add(db.ChatTurn(thread="t", role="user", text="hi"))
+    assert '"text": "hi"' in chat.run_tool("sql_query", {"sql": "select text from chat_turns limit 1"}, chat.Ctx())
+
+
+def _safe(fn):
+    try:
+        return fn()
+    except Exception as e:
+        return f"error: {e}"

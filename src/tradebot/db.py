@@ -229,6 +229,10 @@ def init_db(url: str | None = None) -> None:
         @event.listens_for(_engine, "connect")
         def _wal(conn, _):
             conn.execute("PRAGMA journal_mode=WAL")
+
+        @event.listens_for(_engine, "checkout")
+        def _writable(conn, *_):
+            conn.execute("PRAGMA query_only = OFF")   # no pooled connection may stay read-only
     else:
         _engine = create_engine(url, pool_pre_ping=True)
     Base.metadata.create_all(_engine)
