@@ -313,6 +313,13 @@ def add_lead(ticker: str, stance: str, flagged: str, idea: str, acted: bool = Fa
     """stance: long / short / watch_long / watch_short (direction we leaned, maybe not traded) / avoid (said do not buy now)
     / pass or watch (no directional view; recorded but not scored)."""
     rows = load("leads")
+    src = extra.get("source")
+    if src in ("sonnet", "haiku", "filter", "sonnet_emergency"):
+        cutoff = (dt.date.fromisoformat(flagged) - dt.timedelta(days=3)).isoformat()
+        dup = next((r for r in rows if r["ticker"] == ticker and r.get("source") == src and r["stance"] == stance
+                    and r["flagged"] >= cutoff), None)
+        if dup:   # the same story re-flagged: one idea, not ten
+            return dup
     lead = dict(id=_next_id(rows, "L"), ticker=ticker, stance=stance, flagged=flagged, idea=idea, acted=acted,
                 ref=ref if ref is not None else close_on(ticker, flagged), benchmark=benchmark_for(ticker), **extra)
     rows.append(lead)
@@ -346,7 +353,11 @@ def _lead_score(lead: dict[str, Any], today: str) -> dict[str, Any]:
     """move/edge in %, plus sigma: the market-adjusted move in units of the stock's own normal volatility over the period,
     so a 6% move in a utility and a 40% move in a crypto miner compare fairly. |sigma| > 2 is a real surprise."""
     now = close_on(lead["ticker"], today)
-    move = now / lead["ref"] - 1
+    try:   # split-adjusted history on both ends, so reverse splits don't show up as +1000% moves
+        ref = close_on(lead["ticker"], lead["flagged"])
+    except Exception:
+        ref = lead["ref"]
+    move = now / ref - 1
     bmove = close_on(lead["benchmark"], today) / close_on(lead["benchmark"], lead["flagged"]) - 1
     sign = sign_of(lead)
     days = max(len([r for r in history(lead["ticker"]) if lead["flagged"] < r[0] <= today]), 1)
