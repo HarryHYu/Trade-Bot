@@ -77,7 +77,8 @@ def build(hours: int = 24) -> str:
         if lesson:
             lines.append(f"  LESSON {tk}: {lesson[:160]}")
 
-    # scorecard
+    # scorecard: thesis accuracy first, price outcomes second
+    lines.append("\nThesis accuracy (was our reason right?):\n" + ledger.thesis_summary(today))
     trades = ledger.load("trades")
     closed_t = [t for t in trades if t["status"] == "closed" and t.get("exit")]
     if closed_t:

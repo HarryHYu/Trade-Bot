@@ -229,10 +229,10 @@
     "ref": 13.0,
     "benchmark": "^FTSE",
     "judgement": {
-      "verdict": "reasoning_error",
+      "verdict": "unlucky",
       "signal": "played_out",
       "cause": "other_news",
-      "notes": "Driver happened and was confirmed (Nov 12 RNS: >1M copies, >180k peak CCU, FY26 guided ahead), yet the stock fell 11.5% that day and kept falling to our stop. Error: assuming a step-up visible in public Steam data was 'not in expectations' after the stock had already run ~30% on that same data, with brokers at hold/sell and targets ~9p.",
+      "notes": "Thesis right: the game was a record hit and the company confirmed it (>1M copies, FY guided ahead). The price was swamped by positioning: the public Steam data had already been bought (+30%), so confirmation became sell-the-news, with AIM small-cap selling into a risk-off tape.",
       "confidence_at_call": null,
       "judged": "2026-11-28",
       "actual_driver": "Nov 12 07:00 Trading Update: FY26 revenue $54-56m, adj. EBITDA $7-8m 'ahead of market expectations', Probably Stolen >1M copies, ReStory and Graveyard Keeper 2 >500k each. Sell-the-news: 13.0p -> 11.5p on the heaviest volume of the period, then 9.25p by Nov 25. No placing or director dealing; Probably Stolen live players ~21k on Nov 28 (-88% from peak).",

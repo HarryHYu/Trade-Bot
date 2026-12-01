@@ -17,6 +17,11 @@ earnings calls), `pipeline.json` (funnel and spend by stage), `missions_3d.json`
 Also read `knowledge/tuning_log.md` (what was changed before and why) so changes are judged, not repeated.
 
 ## 2. Evaluate (be quantitative, then explain the mechanism)
+**Success = was our reason right, not did the price go our way.** A thesis whose driver happened and whose reasoning held is a
+success even if an external factor (market selloff, positioning, an unrelated deal) moved the price against it: record that
+factor with `--external-factor` (it goes to `knowledge/external_factors.md`) and treat it as a weighting/sizing/hedging lesson,
+not a thesis failure. A price win for the wrong reason is `lucky` and does not count as right. The headline number is
+REPORT's "Thesis accuracy"; price statistics are evidence for judging, never the verdict.
 - **Trades:** win rate, average R, vs benchmark; for each closed trade: right thesis/bad timing, wrong thesis, sizing, luck.
 - **Every stage separately** (REPORT "By source" and "Rejected ideas"): Haiku discards, Sonnet shortlist vs Sonnet passes,
   Opus theses vs Opus dismissals, risk blocks. Which stage adds value, which throws away winners? Read the rejection reasons

@@ -380,7 +380,7 @@ DRIVER_TYPES = ["earnings_beat_or_miss", "guidance_change", "input_cost_shift", 
 @_locked
 def judge(lead_id: str, verdict: str, signal: str, cause: str, notes: str, confidence_at_call: float | None = None,
           when: str | None = None, actual_driver: str = "", driver_type: str = "", early_signs: str = "",
-          look_for: str = "", sources: list[str] | None = None) -> dict[str, Any]:
+          look_for: str = "", sources: list[str] | None = None, external_factor: str = "") -> dict[str, Any]:
     """Record a review shift's judgement of an idea (kept or rejected).
     verdict: reasoning_error (our reasoning was wrong given what we knew), signal_missed (the evidence was there, we did not
              weigh it), right_reason (right, and for the reason we gave), lucky (right for the wrong reason),
@@ -399,6 +399,8 @@ def judge(lead_id: str, verdict: str, signal: str, cause: str, notes: str, confi
     save("leads", rows)
     if actual_driver:
         _file_mover(lead)
+    if external_factor:
+        _file_external(lead)
     # Also keep it in the knowledge base (git-tracked, mounted on the server) so the server's live ledger picks it up.
     jf = _judgements_file()
     allj = json.loads(jf.read_text()) if jf.exists() else {}
@@ -444,6 +446,56 @@ def _file_mover(lead: dict[str, Any]) -> None:
         nxt = text.find("\n## ", start + 2)
         text = text[:start] + (text[nxt:] if nxt != -1 else "")
     f.write_text(text + entry)
+
+
+def _file_external(lead: dict[str, Any]) -> None:
+    """Theses that were right but got swamped: what swamped them. This is what weighting and hedging must account for."""
+    j = lead["judgement"]
+    f = _movers_dir().parent / "external_factors.md"
+    if not f.exists():
+        f.write_text("# External factors\nTimes our thesis was right but something outside it moved the price. Not thesis failures:\n"
+                     "they tell us what to weigh, size for, or hedge against.\n")
+    marker = f"## {lead['ticker']} from {lead['flagged']}:"
+    text = f.read_text()
+    if marker in text:
+        start = text.index(marker) - 1
+        nxt = text.find("\n## ", start + 2)
+        text = text[:start] + (text[nxt:] if nxt != -1 else "")
+    f.write_text(text + f"\n{marker} {lead['stance']} ({lead.get('stage') or lead.get('source', 'manual')})\n"
+                 f"- Thesis: {lead['idea'][:200]} (signal {j['signal']})\n- What swamped it: {j['external_factor']}\n"
+                 f"- Look for next time: {j.get('look_for') or '-'}\n")
+
+
+def thesis_summary(today: str | None = None) -> str:
+    """PRIMARY success measure: was our reason right? From review-shift judgements, not prices. Price agreement is shown
+    separately; a right thesis swamped by an external factor counts as right, with the factor recorded."""
+    judged = [l for l in load("leads") if l.get("judgement")]
+    if not judged:
+        return "No ideas judged yet: the review shift judges the biggest ones (tradebot ledger tojudge)."
+    rows = []
+    for l in judged:
+        j = l["judgement"]
+        try:
+            s = _lead_score(l, today or _today())
+            price_ok = (s["edge"] or 0) > 0 if s["edge"] is not None else None
+        except Exception:
+            price_ok = None
+        rows.append((l, j, price_ok))
+    testable = [r for r in rows if r[1]["signal"] in ("played_out", "failed")]
+    right = [r for r in testable if r[1]["signal"] == "played_out" and r[1]["verdict"] not in ("reasoning_error",)]
+    swamped = [r for r in right if r[2] is False]
+    lucky = [r for r in rows if r[1]["verdict"] == "lucky"]
+    by_src: dict[str, list[bool]] = {}
+    for l, j, _ in testable:
+        by_src.setdefault(l.get("stage") or l.get("source", "manual"), []).append(j["signal"] == "played_out" and j["verdict"] != "reasoning_error")
+    lines = [f"Thesis right (our stated reason happened and our reasoning held): {len(right)}/{len(testable)} testable "
+             f"({len(rows) - len(testable)} still unclear)",
+             f"- right thesis, price went against us (external factor): {len(swamped)}",
+             f"- price went our way for the wrong reason (lucky, not counted as right): {len(lucky)}"]
+    lines += [f"- {src}: {sum(v)}/{len(v)} theses right" for src, v in sorted(by_src.items())]
+    for l, j, _ in swamped[:5]:
+        lines.append(f"  swamped: {l['ticker']}: {j.get('external_factor') or j.get('actual_driver', '')[:140]}")
+    return "\n".join(lines)
 
 
 def movers_digest(max_chars: int = 5000) -> str:
@@ -613,6 +665,8 @@ def report(today: str | None = None, chart: bool = True) -> str:
         if t["status"] == "closed" and "informal" not in (t.get("tags") or []):
             closed_stats.append(dict(r=r, rm=rm, alpha=r - (b if t["side"] == "long" else -b), conv=t["conviction"],
                                      days=(dt.date.fromisoformat(t["closed"]) - dt.date.fromisoformat(t["opened"])).days))
+    out += ["## Thesis accuracy (primary measure: was our reason right?)", "", thesis_summary(today), "",
+            "Everything below is price outcome: evidence for judging theses, not the verdict itself.", ""]
     out += ["## Trades", "", "| id | ticker | side | opened | entry | status | last/exit | return | R | vs benchmark | conv |",
             "|---|---|---|---|---|---|---|---|---|---|---|", *rows, ""]
     if closed_stats:

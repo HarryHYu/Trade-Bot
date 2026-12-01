@@ -146,12 +146,13 @@ def ledger_judge(lead_id: str, verdict: str, signal: str, cause: str, notes: str
                  driver_type: str = typer.Option("", help="earnings_beat_or_miss, guidance_change, input_cost_shift, ..."),
                  early_signs: str = typer.Option("", help="what was observable beforehand, and where"),
                  look_for: str = typer.Option("", help="what to watch for next time"),
-                 source: list[str] = typer.Option(None)):
+                 source: list[str] = typer.Option(None),
+                 external_factor: str = typer.Option("", help="if the thesis was right but the price went against us: what swamped it")):
     """Judge an idea on its signal and reasoning. verdict: reasoning_error | signal_missed | right_reason | lucky | unlucky |
     unrelated. signal: played_out | failed | unclear. cause: driver | market | other_news | unknown."""
     from . import ledger
     print(ledger.judge(lead_id, verdict, signal, cause, notes, confidence, None, actual_driver, driver_type, early_signs,
-                       look_for, source))
+                       look_for, source, external_factor))
 
 
 @ledger_app.command("tojudge")
