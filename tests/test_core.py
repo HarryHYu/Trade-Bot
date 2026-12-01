@@ -98,3 +98,9 @@ def test_regime_cuts_size_against_the_index_trend():
     assert risk.regime_multiplier("short", falling, r)[0] == 1.0
     rising = [dict(c=100 + i) for i in range(60)]
     assert risk.regime_multiplier("long", rising, r)[0] == 1.0
+
+
+def test_clean_ticker():
+    assert brain.clean_ticker("CRWV (PRIMARY), NBIS (SECONDARY)") == "CRWV"
+    assert brain.clean_ticker("VIVAKOR (TICKER NOT STATED IN NOTE)", ["VIVK"]) == "VIVK"
+    assert brain.clean_ticker("pen.ax") == "PEN.AX"

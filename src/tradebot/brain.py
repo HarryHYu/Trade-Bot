@@ -287,7 +287,7 @@ def research_lead(lead_id: int, fast: bool = False) -> int | None:
         return None
     with session() as db:
         lead = db.get(Lead, lead_id)
-        th = Thesis(lead_id=lead_id, ticker=out.ticker.upper(), security_type=out.security_type,
+        th = Thesis(lead_id=lead_id, ticker=clean_ticker(out.ticker, lead.tickers), security_type=out.security_type,
                     driver=out.driver, mechanism=out.mechanism, direction=out.direction,
                     probability=out.probability, expected_move_pct=out.expected_move_pct,
                     horizon_days=out.horizon_days, tier=tier, checks=[c.model_dump() for c in out.checks],
@@ -341,6 +341,15 @@ def recheck_watch(days: int = 5, limit: int = 2) -> int:
             th.status = "closed"   # the re-check produces a new thesis if it is still alive
             made += 1
     return made
+
+
+def clean_ticker(raw: str, fallback: list[str] | None = None) -> str:
+    """'CRWV (PRIMARY), NBIS (SECONDARY)' -> 'CRWV'; a name with no symbol falls back to the lead's first ticker."""
+    import re
+    for tok in re.split(r"[\s,;/()]+", (raw or "").upper()):
+        if re.fullmatch(r"[A-Z0-9]{1,6}([.][A-Z]{1,2})?|[A-Z]{2,5}-USD", tok) and tok not in {"PRIMARY", "SECONDARY", "TICKER", "NOT", "STATED", "NOTE", "IN"}:
+            return tok
+    return (fallback or ["UNKNOWN"])[0].upper()
 
 
 def untradable(ticker: str) -> str | None:
