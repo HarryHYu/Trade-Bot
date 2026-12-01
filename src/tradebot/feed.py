@@ -16,7 +16,7 @@ from sqlalchemy import func
 
 from . import ledger
 from .config import get_settings
-from .db import ApiUsage, Decision, Lead, Mission, Proposal, Thesis, select, session, utcnow
+from .db import ApiUsage, ArmedOrder, Decision, Lead, Mission, Proposal, Thesis, select, session, utcnow
 
 log = logging.getLogger(__name__)
 BRANCH = "desk-feed"
@@ -58,6 +58,10 @@ def bundle(days: int = 30) -> dict[str, str | bytes]:
                                                                       "thesis_opened", "earnings_predicted", "earnings_scored"]),
                                                   Decision.ts >= since).order_by(Decision.id)).all()
         files["decisions.json"] = _j([dict(ts=d.ts, kind=d.kind, ref=d.ref, payload=d.payload) for d in evals])
+        files["armed_orders.json"] = _j([dict(id=o.id, thesis=o.thesis_id, ticker=o.ticker, direction=o.direction, kind=o.kind,
+                                              op=o.op, level=o.level, keywords=o.keywords, description=o.description,
+                                              status=o.status, created=o.created_at, fired=o.fired_at, note=o.note)
+                                         for o in db.scalars(select(ArmedOrder).order_by(ArmedOrder.id)).all()])
         missions = db.scalars(select(Mission).where(Mission.finished_at >= utcnow() - dt.timedelta(days=3))
                               .order_by(Mission.id)).all()
         files["missions_3d.json"] = _j([dict(id=m.id, kind=m.kind, angle=m.angle, status=m.status,

@@ -100,6 +100,8 @@ def run() -> None:
     sch.add_job(_safe(_job("inbox", inbox_cycle)), "interval", minutes=5, max_instances=1, next_run_time=now + dt.timedelta(minutes=1))
     sch.add_job(_safe(_job("research", research_cycle)), "interval", minutes=30, max_instances=1)
     sch.add_job(_safe(trade_cycle), "interval", minutes=1, max_instances=1)
+    from . import armed
+    sch.add_job(_safe(armed.check), "interval", minutes=3, max_instances=1)
     sch.add_job(_safe(heartbeat), "interval", minutes=5)
     sch.add_job(_safe(_job("reviews", reflection.post_mortems)), "cron", hour=7, minute=0)
     sch.add_job(_safe(_job("earnings", earnings.run_protocol)), "cron", hour=6, minute=0)

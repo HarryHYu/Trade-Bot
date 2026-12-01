@@ -122,6 +122,11 @@ Method:
 4. Name the catalyst that forces repricing, and the kill criteria that would prove you wrong.
 5. List what the desk should keep watching for this driver (monitor): news search queries and specific URLs
    (status pages, trackers, regulator pages) whose changes would confirm or kill it.
+6. If the verdict is watch (not yet, but could be), arm it: give up to 3 concrete triggers that would turn it into a
+   trade, each checkable by a machine. Price triggers: a close above/below a level (in the stock's own currency) with
+   the direction to trade. Event triggers: 2-4 keywords that would all appear in the headline of the news that fires it
+   (e.g. "CoreWeave", "loan", "pulled"), with the direction. A price trigger trades automatically at small size; an
+   event trigger sends the idea straight back to you for a fast check. Do not arm ideas you would never trade.
 
 MANDATORY DILIGENCE before any tier above watch. Do these from primary sources, not headlines, and
 fill every diligence field. If you cannot verify one, say "unverified" and the thesis caps at small.
@@ -157,6 +162,16 @@ class Diligence(BaseModel):
     unverified: list[str] = Field(description="diligence items that could not be verified")
 
 
+class Trigger(BaseModel):
+    kind: Literal["price", "event"]
+    direction: Literal["long", "short"]
+    op: Literal["close_above", "close_below", "none"] = "none"
+    level: float | None = None
+    keywords: list[str] = Field(default_factory=list)
+    description: str
+    expires_days: int = 30
+
+
 class ThesisOut(BaseModel):
     has_thesis: bool
     ticker: str
@@ -172,6 +187,7 @@ class ThesisOut(BaseModel):
     kill_criteria: list[str]
     hedge_idea: str
     monitor: list[str] = Field(default_factory=list, description="news search queries or URLs to keep watching for this driver")
+    triggers: list[Trigger] = Field(default_factory=list, description="armed triggers for a watch verdict (see the note's section 6)")
     diligence: Diligence
     situation_updates: list[str] = Field(description="new forces acting on the company to add to its situation doc")
     summary: str
@@ -309,6 +325,9 @@ def research_lead(lead_id: int, fast: bool = False) -> int | None:
     for m in out.monitor[:5]:
         kind = "web_page" if m.startswith("http") else "news_query"
         reg.add(kind, m, ticker=out.ticker, reason=f"thesis {tid}: {out.driver[:120]}", added_by="research")
+    if tier == "watch" and out.triggers:
+        from . import armed
+        armed.arm(tid, out.triggers)
     from . import recorder
     recorder.on_thesis(tid)
     return tid

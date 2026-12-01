@@ -168,7 +168,7 @@ def _settings_text() -> str:
 
 
 HELP = ("Just talk to me, or send photos and files.\n"
-        "/status  /positions  /halt  /flatten  /resume  /pause  /unpause  /missions  /scorecard  /ledger  /budget  /selftest  /export  /mode manual|threshold|auto  /new (fresh chat)\n"
+        "/status  /positions  /halt  /flatten  /resume  /pause  /unpause  /missions  /scorecard  /ledger  /budget  /selftest  /export  /armed  /mode manual|threshold|auto  /new (fresh chat)\n"
         "/settings  /set NAME value  /setkey NAME value (secrets; message auto-deleted)  /resetpaper [cash]")
 
 
@@ -241,6 +241,11 @@ def _command(text: str, thread: str) -> str:
         day = float(a["equity"]) - float(a["last_equity"])
         return (f"Equity ${float(a['equity']):,.0f}  day {day:+,.0f}\nOpen theses {open_th}  mode {mode}  "
                 f"{'HALTED' if halted else 'running'}\nBroker: {__import__('tradebot.broker', fromlist=['x']).broker_label()}")
+    if cmd == "/armed":
+        from .db import ArmedOrder
+        with session() as db:
+            rows = db.scalars(select(ArmedOrder).order_by(ArmedOrder.id.desc()).limit(15)).all()
+            return "\n".join(f"{o.status:9} {o.ticker} {o.direction} {o.kind}: {o.description[:90]}" for o in rows) or "No armed orders yet."
     if cmd == "/export":
         from . import feed
         try:

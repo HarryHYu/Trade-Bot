@@ -194,6 +194,27 @@ class ChatTurn(Base):
     text: Mapped[str] = mapped_column(Text)
 
 
+class ArmedOrder(Base):
+    """A standing order from a watch thesis: when its condition is met, the idea becomes a trade (price) or goes straight
+    back to Opus for a fast check (event)."""
+    __tablename__ = "armed_orders"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime, default=utcnow)
+    thesis_id: Mapped[int | None] = mapped_column(ForeignKey("theses.id"))
+    ticker: Mapped[str] = mapped_column(String(32), index=True)
+    direction: Mapped[str] = mapped_column(String(8))           # long | short
+    kind: Mapped[str] = mapped_column(String(8))                # price | event
+    op: Mapped[str] = mapped_column(String(16), default="")      # close_above | close_below (price)
+    level: Mapped[float | None] = mapped_column(Float)            # in the security's own currency
+    keywords: Mapped[list[Any]] = mapped_column(default=list)     # event: all must appear in one new item
+    tier: Mapped[str] = mapped_column(String(16), default="small")
+    description: Mapped[str] = mapped_column(Text, default="")
+    expires_at: Mapped[dt.datetime] = mapped_column(DateTime)
+    status: Mapped[str] = mapped_column(String(16), default="armed", index=True)  # armed|fired|expired|cancelled
+    fired_at: Mapped[dt.datetime | None] = mapped_column(DateTime)
+    note: Mapped[str] = mapped_column(Text, default="")
+
+
 class Mission(Base):
     """One exploration job: Sonnet picks the angle, a Haiku explorer digs and files a dossier."""
     __tablename__ = "missions"

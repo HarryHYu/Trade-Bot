@@ -187,3 +187,28 @@ def test_emergency_lane_goes_through_sonnet_then_opus(world, monkeypatch):
     assert order.index("evaluate_emergency") < order.index("research_fast")
     assert dict(seen)["evaluate_emergency"].startswith("claude-sonnet") and dict(seen)["research_fast"].startswith("claude-opus")
     assert brain.fast_lane() == []          # the same flag is never re-checked
+
+
+def test_armed_price_trigger_turns_watch_into_trade(world, monkeypatch):
+    fake, prices = world
+    from tradebot import armed
+    monkeypatch.setattr(armed, "_local_price", lambda s: prices[s])
+    with db.session() as s:
+        th = db.Thesis(ticker="XYZ", driver="credit stress", mechanism="m", direction="short", probability=0.4,
+                       expected_move_pct=15, horizon_days=10, tier="watch", checks=[], summary="s")
+        s.add(th)
+        s.flush()
+        tid = th.id
+    assert armed.arm(tid, [brain.Trigger(kind="price", direction="short", op="close_below", level=95,
+                                         description="breaks 95 support"),
+                           brain.Trigger(kind="event", direction="short", keywords=["xyz", "loan", "pulled"],
+                                         description="loan pulled")]) == 2
+    assert armed.check() == []               # 100 > 95: nothing fires
+    prices["XYZ"] = 94.0
+    assert len(armed.check()) == 1
+    with db.session() as s:
+        statuses = sorted(o.status for o in s.scalars(db.select(db.ArmedOrder)))
+        assert statuses == ["cancelled", "fired"]
+        p = s.scalars(db.select(db.Proposal)).one()
+        assert p.side == "sell" and p.state == "approved"
+    assert any(l["source"] == "opus_armed" for l in ledger.load("leads"))

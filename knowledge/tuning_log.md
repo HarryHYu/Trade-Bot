@@ -26,3 +26,7 @@ Every change made by a review shift: date | change | evidence | expected effect 
   non-emergencies stay in the normal queue; emergency picks scored as source "sonnet_emergency" | owner request; the
   Haiku-only lane wasted all Opus research on micro-cap filings | fast reaction to real breaking news without junk |
   emergency runs per day, their tiers, and the outcome of emergency trades vs the normal queue.
+- 2026-12-02 | Armed orders: Opus gives up to 3 machine-checkable triggers on watch verdicts; price triggers trade small
+  automatically, event triggers (keywords in new items) send the idea back to Opus fast; checked every 3 min | 16/16 Opus
+  theses were watch with explicit "would short if X" conditions (e.g. CoreWeave loan pulled or priced >8.5%), 0 trades |
+  watch ideas convert to trades when their conditions hit | fired triggers per week and the outcome of armed trades.
