@@ -395,7 +395,7 @@ def judge(lead_id: str, verdict: str, signal: str, cause: str, notes: str, confi
     lead["judgement"] = dict(verdict=verdict, signal=signal, cause=cause, notes=notes[:600],
                              confidence_at_call=confidence_at_call, judged=when or _today(), actual_driver=actual_driver[:600],
                              driver_type=driver_type, early_signs=early_signs[:600], look_for=look_for[:400],
-                             sources=(sources or [])[:8])
+                             sources=(sources or [])[:8], external_factor=external_factor[:500])
     save("leads", rows)
     if actual_driver:
         _file_mover(lead)
@@ -452,6 +452,7 @@ def _file_external(lead: dict[str, Any]) -> None:
     """Theses that were right but got swamped: what swamped them. This is what weighting and hedging must account for."""
     j = lead["judgement"]
     f = _movers_dir().parent / "external_factors.md"
+    f.parent.mkdir(parents=True, exist_ok=True)
     if not f.exists():
         f.write_text("# External factors\nTimes our thesis was right but something outside it moved the price. Not thesis failures:\n"
                      "they tell us what to weigh, size for, or hedge against.\n")
@@ -482,12 +483,14 @@ def thesis_summary(today: str | None = None) -> str:
             price_ok = None
         rows.append((l, j, price_ok))
     testable = [r for r in rows if r[1]["signal"] in ("played_out", "failed")]
-    right = [r for r in testable if r[1]["signal"] == "played_out" and r[1]["verdict"] not in ("reasoning_error",)]
+    def ok(j: dict[str, Any]) -> bool:   # our stated driver happened and our reasoning held
+        return j["signal"] == "played_out" and j["verdict"] not in ("reasoning_error", "signal_missed")
+    right = [r for r in testable if ok(r[1])]
     swamped = [r for r in right if r[2] is False]
-    lucky = [r for r in rows if r[1]["verdict"] == "lucky"]
+    lucky = [r for r in rows if r[1]["signal"] != "played_out" and r[2] is True]
     by_src: dict[str, list[bool]] = {}
     for l, j, _ in testable:
-        by_src.setdefault(l.get("stage") or l.get("source", "manual"), []).append(j["signal"] == "played_out" and j["verdict"] != "reasoning_error")
+        by_src.setdefault(l.get("stage") or l.get("source", "manual"), []).append(ok(j))
     lines = [f"Thesis right (our stated reason happened and our reasoning held): {len(right)}/{len(testable)} testable "
              f"({len(rows) - len(testable)} still unclear)",
              f"- right thesis, price went against us (external factor): {len(swamped)}",

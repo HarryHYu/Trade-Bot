@@ -4,11 +4,11 @@ Paper ledger: fixed notional per trade, prices from Yahoo closes. Regenerate wit
 
 ## Thesis accuracy (primary measure: was our reason right?)
 
-Thesis right (our stated reason happened and our reasoning held): 6/9 testable (1 still unclear)
+Thesis right (our stated reason happened and our reasoning held): 5/9 testable (1 still unclear)
 - right thesis, price went against us (external factor): 1
-- price went our way for the wrong reason (lucky, not counted as right): 3
-- manual: 6/9 theses right
-  swamped: TBLD.L: Nov 12 07:00 Trading Update: FY26 revenue $54-56m, adj. EBITDA $7-8m 'ahead of market expectations', Probably Stolen >1M copies, ReStory and
+- price went our way for the wrong reason (lucky, not counted as right): 1
+- manual: 5/9 theses right
+  swamped: TBLD.L: Positioning: the driver was public data already priced (+30% run, broker targets ~9p), so the confirming RNS was sold; plus AIM small-cap risk-off.
 
 Everything below is price outcome: evidence for judging theses, not the verdict itself.
 
@@ -103,7 +103,7 @@ Edge = move relative to the benchmark in the direction of our stance (avoid coun
 | L38 | 2026-11-12 | AMD | avoid | no | 585.3 | 463.7 | -20.8% | -2.4% | +18.4% | Rotation winner already priced after +21% week |
 | L39 | 2026-11-12 | GDS | pass | no | 20.05 | 13.62 | -32.1% | -2.4% | - | Possible Megaspeed data-centre link (speculative) |
 | L40 | 2026-11-12 | CRCL | watch_long | no | 63.82 | 49.52 | -22.4% | -2.4% | -20.0% | Stablecoin rule effective Jan 18 vs beaten-down issuer |
-| L41 | 2026-11-13 | BTC-USD | pass | no | 6.825e+04 | 6.023e+04 | -11.8% | -2.0% | - | No position: long on weekly close > 75k, risk-off < 58.5k |
+| L41 | 2026-11-13 | BTC-USD | pass | no | 6.825e+04 | 6.025e+04 | -11.7% | -2.0% | - | No position: long on weekly close > 75k, risk-off < 58.5k |
 
 **Directional leads:** 20/30 right vs benchmark | average edge +4.2%
 By source:

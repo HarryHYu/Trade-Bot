@@ -106,3 +106,15 @@ def test_judgement_files_the_real_cause_in_the_movers_bank(tmp_path, monkeypatch
                  driver_type="fraud_or_short_report", look_for="x")
     text = (tmp_path / "knowledge" / "movers" / "fraud_or_short_report.md").read_text()
     assert text.count("## XYZ from 2026-11-02") == 1 and "Updated cause" in text
+
+
+def test_thesis_accuracy_counts_reasons_not_prices(tmp_path, monkeypatch):
+    _setup(tmp_path, monkeypatch)
+    a = ledger.add_lead("XYZ", "long", "2026-11-02", "game hit", ref=10.2)
+    b = ledger.add_lead("XYZ", "short", "2026-11-02", "costs rise", ref=10.2)
+    ledger.judge(a["id"], "unlucky", "played_out", "other_news", "hit confirmed, sold the news",
+                 external_factor="positioning: already priced")
+    ledger.judge(b["id"], "lucky", "failed", "other_news", "fell on a short report, costs fell")
+    s = ledger.thesis_summary(today="2026-11-04")
+    assert "1/2 testable" in s and "external factor): 1" in s and "lucky, not counted as right): 1" in s
+    assert "positioning: already priced" in (tmp_path / "knowledge" / "external_factors.md").read_text()
