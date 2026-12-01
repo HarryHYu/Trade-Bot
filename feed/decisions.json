@@ -6134,5 +6134,245 @@
     }
    ]
   }
+ },
+ {
+  "ts": "2026-11-30 21:46:22.069705",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "FBLG",
+     "lean": "short",
+     "reason": "Micro-cap with a Nasdaq deficiency notice and an unregistered equity sale. The financing stress is real, but the dilution is likely already known and the stock probably trades under the liquidity bar (under ~$2M a day / low market cap). The 8-K summary gives no terms for the material agreement. A deficiency notice is also a slow process with months before any delisting. Fails the liquidity filter and has no measurable repricing within six weeks.",
+     "idea": "FibroBiologics 8-K: material agreement, Nasdaq continued-listing deficiency, unregistered equity sale"
+    },
+    {
+     "ticker": "",
+     "lean": "short",
+     "reason": "No ticker is given in the flag and no listed security was verified. A listing-deficiency notice is a slow process. Likely a sub-$1 micro-cap that fails the tradability filter.",
+     "idea": "CloudAstructure 8-K Item 3.01 delisting notice"
+    },
+    {
+     "ticker": "LGN",
+     "lean": "unclear",
+     "reason": "The filing summary gives no terms for the credit facility, so there is no measurable driver. Likely routine refinancing after the IPO. This is a watch at best, with no direction and no transmission to price.",
+     "idea": "Legence Corp. 8-K Items 1.01 and 2.03 new debt facility"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-11-30 22:16:26.872435",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "SDOT",
+     "lean": "unclear",
+     "reason": "The 8-K summary names no counterparty or economics, so there is no measurable driver, buyer or transmission. It is a micro-cap with likely thin liquidity. Fails the act-now data test; it is a watch at most until the exhibits are read.",
+     "idea": "Sadot Group Item 1.01 material definitive agreement"
+    },
+    {
+     "ticker": "AAME",
+     "lean": "short",
+     "reason": "The rule breached is not stated. Nasdaq deficiencies usually come with a 180-day cure period, so forced selling is not imminent. The company is a small-cap insurer, probably illiquid and below the $2M/day tradability bar. No first-hand data shows repricing within six weeks.",
+     "idea": "Atlantic American Nasdaq continued-listing deficiency"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-11-30 23:46:20.716802",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "CRMT",
+     "lean": "short",
+     "reason": "CRMT was rejected by the desk within the last 7 days and is on the do-not-resubmit list. The dossier gives no new information beyond the Chapter 11 headline, and a bankruptcy filing is already in the price. No first-hand data on receivables recovery, lender exposure, or the DIP terms is provided, and no listed lender is named. It may also fail the tradability filter after the filing.",
+     "idea": "America's Car-Mart Chapter 11 filing: equity wipeout risk and impairment of in-house auto loan receivables, with possible read-across to lenders."
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-01 01:16:26.237907",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "SMMT",
+     "lean": "unclear",
+     "reason": "Rejected within the last 7 days and no new information is given. The HARMONi-3 PFS readout has no confirmed date, and the flag puts it at p=0.13. Without a dated catalyst within about six weeks it is a binary event, not a measurable driver. Outcome direction is unclear, and any run-up into the readout would add downside if it disappoints.",
+     "idea": "Summit Therapeutics ahead of the HARMONi-3 Phase 3 ivonescimab PFS readout"
+    },
+    {
+     "ticker": "9926.HK",
+     "lean": "unclear",
+     "reason": "This is the Akeso partner leg of the same binary readout. The readout date is unconfirmed, no first-hand data is available, and the idea is not distinct from the rejected SMMT thesis. Skip unless a dated readout or topline release appears.",
+     "idea": "Akeso as a read-through on the ivonescimab HARMONi-3 outcome"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-01 02:16:26.630436",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "DRX.L",
+     "lean": "long",
+     "reason": "The lead has no price-action data, no detail on what drove the EBITDA upgrade, and no measured driver such as power prices, ROC/CfD terms or hedge cover. The upgrade is already public, so any pop is likely priced within hours, and the no-sympathy-chase rule applies. It stays a watch until the upgrade size, the price reaction and the hedge book are checked.",
+     "idea": "Drax Global raised its 2026 EBITDA outlook in a trading update; long on stronger UK biomass generation earnings."
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-01 02:46:20.507706",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "ENK.DE",
+     "lean": "short",
+     "reason": "Single low-confidence flag (p=0.16) with no dossier, no price action and no first-hand data on the scope of the BaFin review. A BaFin examination can take months, so a restatement outcome is not an act-now catalyst within six weeks. The profit warning is probably already priced. Revisit only if BaFin publishes an error finding or the company discloses audit or restatement details.",
+     "idea": "Energiekontor BaFin accounts examination after profit warning: restatement and confidence risk"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-01 03:46:22.066900",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "LEU",
+     "lean": "short",
+     "reason": "Silex's US approval is a slow-leg event: the plant is years from producing, so there is no measurable repricing within six weeks. Centrus is sheltered by Russian-import bans and HALEU contracts, and Silex's laser technology has no commercial-scale proof yet. No first-hand data (contract awards, prices) was supplied that shows the news hurting Centrus. Price action and coverage are also unknown, so a short has no timed catalyst.",
+     "idea": "Silex $2.7b US enrichment plant approval pressures Centrus"
+    },
+    {
+     "ticker": "SLX.AX",
+     "lean": "long",
+     "reason": "The approval is a headline that the market has likely priced already. The dossier has no price action or financing evidence, and any value comes from construction and funding steps months away. That fails the act-now test and the no-sympathy-chase rule.",
+     "idea": "Silex long on US government approval of enrichment plant"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-01 04:46:21.662772",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "BCP.BK",
+     "lean": "unclear",
+     "reason": "The only flag is a single Reuters headline, with no first-hand data. The fire shut the Bangkok refinery until Jan 8, so the outage is a known, dated event of roughly 6-7 weeks and is likely priced already. We have no price action, no crack-spread data, no Thai inventory or import figures, and no information on insurance cover or on how much of Bangchak's throughput the plant represents. No transmission is evidenced. Higher Thai margins might offset lost volume, and any restart before Jan 8 would be a likely upside surprise. Without data this is a watch, not a candidate.",
+     "idea": "Bangchak Bangkok refinery fire shutdown until Jan 8: long or short BCP.BK or Thai fuel-supply beneficiaries"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-01 07:16:26.730105",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "CINCL.ST",
+     "lean": "long",
+     "reason": "Phase 3 primary endpoint hit is a binary readout already out; the stock has likely repriced on the headline, and the desk bars sympathy or headline chasing within 3 sessions without new confirming data. No price action or coverage data was provided to show it is unpriced. The next steps (NDA filing, regulatory review) are months away, which fails the six-week act-now test. There is no first-hand measurable driver beyond the press release, and no non-obvious link (supplier, competitor or substitute) was identified. The company is a small-cap Swedish biotech, so liquidity is also unverified.",
+     "idea": "Cinclus Pharma long after Phase 3 linaprazan glurate met its primary endpoint (lead#677)"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-01 09:16:26.567783",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "SMMT",
+     "lean": "long",
+     "reason": "SMMT was rejected by the desk in the last 7 days and nothing material has changed. The raw flag has only a headline (Phase 3 met primary endpoint, regulatory talks planned), with no data on effect size, safety or the filing timeline. The topline is likely already priced, and the NO SYMPATHY CHASE rule bars entry within 3 sessions of a headline pop. Regulatory talks only lead to an approval event months away, which fails the six-week test.",
+     "idea": "Summit Therapeutics Phase 3 trial meets primary endpoint; rerating of lead drug candidate"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-01 10:16:26.709089",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "Single unverified Iranian claim (p=0.12). The desk watch list already shows a two-sided oil picture: IRGC claims of mine strikes against talk that the strait could reopen within two days. Brent is already down 8.7% on the midterms. There is no first-hand data on rates, insurance premia or transits, and the tanker equities' reaction is unchecked. Without confirmed AIS transit or war-risk premium data it is a watch, not an act-now candidate.",
+     "idea": "Long tanker owners (FRO, DHT, TNK) on Hormuz mine strikes lifting rates and rerouting costs"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-01 11:16:28.825257",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "VISM",
+     "lean": "short",
+     "reason": "Item 4.02 non-reliance is a real filing, but VISM is a sub-$1 OTC micro-cap that fails the tradability filter (price above $1, roughly $2M+ traded a day). The restatement is probably priced, and the shares are hard to borrow.",
+     "idea": "Visium Technologies Item 4.02 restatement: earnings-quality and credibility short"
+    },
+    {
+     "ticker": "MU",
+     "lean": "long",
+     "reason": "The 3Q26 DRAM revenue rise is a lagging, public TrendForce-type datapoint and is already visible in memory pricing and stocks. After the Nov 5 AI/chip wipeout and the NVDA CEO and Megaspeed headlines, the real risk is slower data-centre build. There is no fresh, unpriced transmission, and the desk already rejected NVDA and AVGO-type chip ideas.",
+     "idea": "Long Micron on DRAM revenue +24.5% QoQ from North American cloud service provider orders"
+    },
+    {
+     "ticker": "000660.KS",
+     "lean": "long",
+     "reason": "This is the same lagging DRAM datapoint as MU, with no new information and no non-obvious link. A chip-sector drawdown and data-centre capex fears dominate near-term price action.",
+     "idea": "Long SK Hynix on DRAM revenue growth"
+    },
+    {
+     "ticker": "005930.KS",
+     "lean": "long",
+     "reason": "Same stale sector datapoint, and the diversified Samsung exposure dilutes the DRAM effect. Nothing here is measurable on a six-week horizon.",
+     "idea": "Long Samsung Electronics on DRAM pricing and volume"
+    }
+   ]
+  }
  }
 ]
