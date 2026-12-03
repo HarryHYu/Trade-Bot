@@ -6374,5 +6374,405 @@
     }
    ]
   }
+ },
+ {
+  "ts": "2026-12-03 00:03:20.640654",
+  "kind": "thesis_opened",
+  "ref": "17",
+  "payload": {
+   "tier": "watch",
+   "ticker": "6669.TW",
+   "summary": "The rule is real and in force, but the author cannot show it is big enough to move Dell or Supermicro, and the market has already seen it and bid both stocks up. Verdict: watch. Pass on DELL and SMCI; watch 6669.TW (Wiwynn) only, with event triggers, and no trade now. Horizon 40 days. Quanta here is 2382.TW (Quanta Computer), not Quanta Services.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-03 00:05:32.732039",
+  "kind": "thesis_opened",
+  "ref": "18",
+  "payload": {
+   "tier": "watch",
+   "ticker": "CORZ",
+   "summary": "Verdict: watch, not a trade. The lead as written fails this week. Loan demand for the Meta-linked CoreWeave loan was strong, easing near-term pressure on CoreWeave. The equity market has already priced landlord risk, and nothing is likely to make CoreWeave's credit hit CORZ or GLXY reported numbers within six weeks. Direction short is conditional, confidence low (0.25), tier watch.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-03 00:26:48.604723",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "AER",
+      "2588.HK"
+     ],
+     "direction_lean": "short",
+     "driver": "Norse Atlantic's operating company is bankrupt and its parent has filed. AerCap and BOC Aviation terminated all 12 787-9 leases (six each). The lease-termination dispute and repossession/storage costs are the transmission channel. BOC Aviation's gross exposure is roughly 8.6-12.9% of equity at illustrative values; AerCap's is about 2.7-4.1%.",
+     "why_now": "The bankruptcy and lease terminations happened 27-30 Nov. Lessor provisioning is not yet visible, and the creditors' meeting date is unresolved (26 Jan 2027 per one dossier). The research did not find evidence of a price reaction.",
+     "angle": "First, verify lessee entity, parent guarantees and whether any security deposits or LC cover exist. Second, check whether BOC Aviation or AerCap has made an exchange announcement on the write-down or on the repossession status (registrations at Tarbes/Shannon/Teruel). Third, value the aircraft with independent appraisals, since the sizing rests on illustrative values. Kill the idea if 787-9 remarketing is quick with lease rates firm (reported), because then the hit is only carrying cost. Long/short bias is weak: AerCap's base is big, so the hit matters mostly for BOC Aviation (about 70% owned by Bank of China, so check liquidity). Check Hong Kong trading volume.",
+     "measurable_by": "Aircraft registration and ADS-B tracking of the 12 787-9s; AerCap and BOC Aviation exchange filings and provisions; Norwegian bankruptcy court docket and trustee reports; Cirium/IBA 787-9 lease-rate and value data",
+     "sources": [
+      "Aviacionline",
+      "Aviation Week, 30 Nov",
+      "RTE, 27 Nov",
+      "e24.no (trustee Wiker)"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [
+      708
+     ],
+     "from_missions": [
+      968,
+      952,
+      942,
+      927
+     ]
+    },
+    {
+     "tickers": [
+      "AVGO"
+     ],
+     "direction_lean": "unclear",
+     "driver": "Broadcom reports Q4 FY26 on 9 Dec. Its own filings state the Anthropic backstop inconsistently: 85% and about $29B in the 10-Q versus 72.5% and about $43B in the 27 Oct 8-K. Receivables rose from $7.1B to $13.7B in nine months while factoring fell, and purchase commitments are $52.7B (FY27) and $73B (FY28). A reported Google TPU 2027 cut adds supply-side risk.",
+     "why_now": "The print is six days away and the stock has rebounded from the 20 Nov drop of about 12%. The first-hand disclosure (receivables, backstop text, factoring, FY27 guide) lands inside the window.",
+     "angle": "AVGO appears in the recently rejected list, so this is a resubmission on new information only: the dated print and the unreconciled backstop figures. Reconcile the 10-Q and 8-K backstop terms and check whether the two structures add or overlap. Check whether receivables sit with the SPV rather than Anthropic. Look for the first non-AVGO plays with the cleaner mapping: lessors Riot, TeraWulf and Hut 8, which carry Anthropic leases that are non-cancellable and financing clauses that flip risk back to the lessor. Kill if the print shows receivables flat and backstop clarified.",
+     "measurable_by": "AVGO 10-Q (receivables, factoring, commitments), 27 Oct 8-K, and the 9 Dec release and 10-K disclosures; Anthropic S-1 lease terms",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000080/avgo-20260802.htm",
+      "https://www.sec.gov/Archives/edgar/data/1730168/000119312526434271/d148323d8k.htm"
+     ],
+     "urgency": "now",
+     "priority": 2,
+     "from_leads": [],
+     "from_missions": [
+      966,
+      949,
+      937,
+      917,
+      950
+     ]
+    },
+    {
+     "tickers": [
+      "FRO",
+      "DHT",
+      "TNK",
+      "INSW"
+     ],
+     "direction_lean": "long",
+     "driver": "Cal-27 TD3C forwards rose about 48% from 10 Nov to late November while tanker equities stayed roughly flat. New tanker mine strikes were reported by Iran (2-3 tankers), Trump said on 2 Dec that no deal is near, and the blockade stays. Q4 VLCC bookings: DHT 68% covered. TNK management ties near-term earnings to Hormuz inefficiency.",
+     "why_now": "The 2 Dec statement points away from a near-term deal. Equities are 15-23% off the October highs, which implies they price mean reversion while freight paper prices persistence.",
+     "angle": "A risk: the Cal-27 absolute level was not retrieved, so first get TD3C and TD34 spot and the curve from Baltic/FFA data. Note TD34 (Gulf of Oman) collapsed after its 8 Oct peak while TD3C held up, so the premium sits on the transit route, not the whole market, and beta to equities is not clean. The TD3C benchmark is under legal challenge (Mercuria v Baltic). Check Q4 coverage and spot share per company (DHT highest spot share). Kill if a deal headline or sanctions relief emerges, since TNK and others are exposed to a deal. Also the sanctions-relief risk and the exit of the shadow fleet.",
+     "measurable_by": "Baltic Exchange TD3C/TD34 daily assessments and FFA curve; company Q4 bookings in the quarterly releases; war-risk insurance quotes; Hormuz transit counts (AIS is a poor proxy)",
+     "sources": [
+      "https://oilprice.com/Latest-Energy-News/World-News/Brent-Tops-96-as-Iran-Reports-Two-More-Tanker-Mine-Strikes.html",
+      "https://www.rivieramm.com/news-content-hub/vlcc-hormuz-transit-premium-holds-firm-despite-wider-rate-normalisation-90715",
+      "https://www.lloydslist.com/LL1159350/VLCC-suezmax-and-aframax-rates-rise-in-tandem-yet-again"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [
+      716,
+      717,
+      729,
+      682,
+      693,
+      709,
+      710
+     ],
+     "from_missions": [
+      969,
+      958,
+      970
+     ]
+    },
+    {
+     "tickers": [
+      "VLO"
+     ],
+     "direction_lean": "long",
+     "driver": "Ukrainian drone strikes reportedly nearly halved Russian refining output in November, tightening global diesel and product supply, while products are more constrained than crude. VLO is 22.4% below its 52-week high.",
+     "why_now": "Crude spiked on the 2 Dec Brent move above $96 intraday, and the product/crude divergence is visible now.",
+     "angle": "Check weekly diesel crack (or CRAK ETF) and the US distillate inventory data first. The movers bank says refiners selling off on record beats while cracks fall off peak and supply responds is a short confirmation, so verify the crack is still widening and no export quota or restart is visible. Check the VLO print date and hedging. Kill if the crack narrows. Low confidence: the Reuters 'sources' basis is a witness-level source.",
+     "measurable_by": "EIA weekly distillate inventories and refinery runs; NY Harbor ULSD crack spread; Russian refinery run data; VLO price action",
+     "sources": [
+      "https://news.google.com/rss/articles/CBMivAFBVV95cUxQOWZxREZPaThlNEtsN1Z2V2s3bVpMbkpiOEYyV19nS2paZndRczh0SG5pcURzTmFSMzYyNDlPbDJFRTIwZTBScFpSLUVrMDNtWm9xMndPT1JHdk00WTFNVlZOdGE1LS1TdHJJX0hsMXI4eEV2cEhEVTkzWVp6ZkNxWVdMbl9lS2FqRnl3TWlEbnRDb1NqLU1iYmtvSkxDa19GWEJpckk1bEI3U09TcDdvQ1ViS25jRXZTZ1U5RA?oc=5"
+     ],
+     "urgency": "soon",
+     "priority": 2,
+     "from_leads": [
+      706
+     ],
+     "from_missions": [
+      970
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "HZO",
+     "lean": "unclear",
+     "reason": "The 8-K lacks deal terms; the likely take-private means the price is pinned near the offer, with no data on the spread.",
+     "idea": "MarineMax change-in-control 8-K"
+    },
+    {
+     "ticker": "INV",
+     "lean": "short",
+     "reason": "Chapter 11 equity wipeout is already largely priced on the filing, and illiquid at a tiny size.",
+     "idea": "Innventure Chapter 11 sale"
+    },
+    {
+     "ticker": "CRWV",
+     "lean": "short",
+     "reason": "Already rejected or held on the desk list within the last week, and no material new information beyond a CDS record.",
+     "idea": "CoreWeave CDS record"
+    },
+    {
+     "ticker": "CORZ",
+     "lean": "long",
+     "reason": "The desk already holds a watch; the option exercise is already known, and the funding wall research argues build and financing risk.",
+     "idea": "Core Scientific 120 MW CoreWeave option"
+    },
+    {
+     "ticker": "SMMT",
+     "lean": "long",
+     "reason": "Rejected in the last 7 days, with no new information; the data is also already out.",
+     "idea": "Summit HARMONi-3 squamous result"
+    },
+    {
+     "ticker": "NVDA",
+     "lean": "short",
+     "reason": "Rejected in the last 7 days; regulatory threads are known, and the 10-Q (due 4 Dec) is an unknown event with an unclear direction.",
+     "idea": "Nvidia Megaspeed/SEA fallout"
+    },
+    {
+     "ticker": "PEN.AX",
+     "lean": "unclear",
+     "reason": "Already researched and killed this week; Lance output is small against global supply.",
+     "idea": "Peninsula Energy cyber restart"
+    },
+    {
+     "ticker": "ORCL",
+     "lean": "short",
+     "reason": "The stress is already in the CDS and loan marks; no dated catalyst inside six weeks beyond known items, and the equity rallied on the funded claim without a measurable new trigger.",
+     "idea": "Oracle Jupiter debt"
+    },
+    {
+     "ticker": "BKG.L",
+     "lean": "short",
+     "reason": "A profit warning is already priced on the day, and no first-hand follow-up data in the next six weeks.",
+     "idea": "Berkeley Group profit warning"
+    },
+    {
+     "ticker": "NST.AX",
+     "lean": "long",
+     "reason": "A renewed bid is already in the price, and any move needs a new bid term.",
+     "idea": "Gold Fields renewed bid for Northern Star"
+    },
+    {
+     "ticker": "MYR.AX",
+     "lean": "long",
+     "reason": "Rejected in the last 7 days; the desk already holds a watch on the David Jones fallout.",
+     "idea": "Myer / David Jones"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-03 00:33:16.035952",
+  "kind": "thesis_opened",
+  "ref": "19",
+  "payload": {
+   "tier": "watch",
+   "ticker": "IREN",
+   "summary": "Verdict WATCH: no short now, pass on CRWV. The funding gap is real (about $6B of $15B FY27 capex, close to the whole $6.9B market cap), but the market has already priced it and the stock is in a squeeze rally with no dated catalyst. The CRWV kill condition has fired (loan priced near 7%). The lead's $13.61 ATM price is contradicted by the 10-Q, which shows about $36 for post-quarter sales. Short would be revived by a discounted IREN raise, a Microsoft contract change, a pulled or wider CRWV loan, or a close below $11.50-$11.75. Probability and expected move are not stated in the note.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-03 00:35:03.761690",
+  "kind": "lead_dismissed",
+  "ref": "625",
+  "payload": {
+   "reason": "Verdict: pass. The lead is stale: the board backed the offer on 22 July, the firm offer was announced on 4 August, and shareholders approved it on 28 September. What remains is a slow, low-yield merger-arbitrage spread tied to PLD's share price and GBP/USD. Nothing is expected to force a reprice within six weeks, and a rival bid is effectively ruled out. Gross spread about 3.6%, net about 2.5% over 4\u20137 months. Tier: none. Triggers: none armed."
+  }
+ },
+ {
+  "ts": "2026-12-03 00:56:32.691907",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "IREN"
+     ],
+     "direction_lean": "unclear",
+     "driver": "IREN announced $2.8bn of new AI cloud contracts and raised its 2026 ARR target above $4bn, while also saying a customer request delays about $4bn of annualized revenue. It closed $3.65bn of financing for the Microsoft contract and has $3.0bn of 2033 converts. The headlines conflict, so the net effect on timing is unclear.",
+     "why_now": "The announcements are fresh and the repricing is underway. IREN is on the desk watch list as open. The Microsoft delivery slip fits the desk's 'delayed third-party capacity' warning for capex-heavy neoclouds. The contract win, the delay and the financing all landed together, so the first move may be noise.",
+     "angle": "First, read the primary press release and 8-K to establish whether the $4bn delayed is the same capacity as the $2.8bn new contracts, and which customer requested the delay. Second, get the new ARR timing: when the $4bn ARR is billed, and what is contracted versus guided. Third, check the financing terms (the $3.65bn tranche, any GPU-backed debt, convert dilution) against capex funded to date. Last, check the price reaction over the last 3 sessions and any no-sympathy-chase issue. Kill it if the delay is only a few weeks and the ARR target holds, or if the stock has already moved more than 15% on the headlines.",
+     "measurable_by": "IREN 8-K and press release (contract values, ARR schedule, financing terms), the next monthly update, GPU delivery milestones, and the Microsoft contract's revenue start date.",
+     "sources": [
+      "https://news.google.com/rss/articles/CBMihwJBVV95cUxNVTRyR0FvRVROdEF6elRDb3JJUkJMd1RXd0ZZdmd6WmV2QmhfSEJvQWt1dGZLQ3p1SklsbU9xd0IxVUMzUC11aWhxbjkzUDNCYmY0N2xadmVpdnIzcFpxeU1YRDQtb3dBeG5vd2dUMGFuV0U0eW9KX3dWY0E2SnIwTUJmVlpLVl9GWDlIY045Y0RNSXk1N3cwY1Bza3ppYlEzV2RVWFMtcXRLWmRnRmxGTDNndS1yQktoWER4THRXekZiUGVScUVjbndwWnFtOHVtdnpsMTZ5NmR0akxBMTRlY2xnN2FxNHBaSXhIdUhOS1liVl9kRU81aE54MzRSYmVGZ2p6VkFLaw?oc=5",
+      "https://news.google.com/rss/articles/CBMidEFVX3lxTE1iak1TdV9VYjNuOUVBc2I2RGdLNk9aX3dNc0U1QXBYUndsY2EwUlBHeV9ZQkZJWHRyblJSOEswSnEyUWtNbEpid0xQMEE2V0NOUmM3eWRQc2t1R3V0aWNBWUhqa1NKX0VZa3gtUmJENzNiTm1s0gF6QVVfeXFMUEpwaFM2dHFuNDlYaF9fX0hMYVBHbjNJVWlPSnNLYXVBdkhQM2N0SUFqWE8zSUN2eXdscXB5SFpkdTVIdzhtY2N4UnUwZXFDb3FPU3VHaGJyaDlub2p0d0lKWktxRjRnbHZOM2FQckQ5aXg3cDRBVUllalE?oc=5"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [
+      755,
+      756,
+      757
+     ],
+     "from_missions": [
+      979
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "AVGO",
+     "lean": "unclear",
+     "reason": "Rejected in the last 7 days and no new information. The 9 Dec earnings date sits inside the window, but the backstop question is unresolved and there is no measurable repricing driver before the print.",
+     "idea": "Broadcom Anthropic backstop inconsistency before 9 Dec earnings"
+    },
+    {
+     "ticker": "NVDA",
+     "lean": "short",
+     "reason": "Rejected in the last 7 days and no new information. Most negatives (SEC probe, shipment halt) rest on single sources, and the stock has already fallen 26% over 20 days.",
+     "idea": "Nvidia post-Huang Megaspeed read-across"
+    },
+    {
+     "ticker": "CRWV",
+     "lean": "short",
+     "reason": "Already held or researched and rejected recently. CORZ and CRWV financing stress is real but is a slow-burn story, with the next test in early 2027.",
+     "idea": "Neocloud/miner financing stress via CORZ and CRWV"
+    },
+    {
+     "ticker": "CORZ",
+     "lean": "short",
+     "reason": "Already on the watch list. Sole-customer exposure and bridge-loan terms are slow legs, and there is no confirmed cancellation. The 10 Dec ERCOT decision is a possible catalyst but is not yet measurable.",
+     "idea": "Core Scientific liquidity and CoreWeave dependence"
+    },
+    {
+     "ticker": "VIVK",
+     "lean": "short",
+     "reason": "Researched and killed recently. Going-concern risk is clear, but liquidity is too thin to trade and nothing material has changed.",
+     "idea": "Vivakor Direct Midstream guidance"
+    },
+    {
+     "ticker": "INV",
+     "lean": "short",
+     "reason": "Trades at about $0.05, below the $1 tradability floor. Equity is junior to the debt stack and is likely worthless, so it cannot be shortlisted.",
+     "idea": "Innventure Chapter 11 equity"
+    },
+    {
+     "ticker": "AI",
+     "lean": "short",
+     "reason": "The reaction already happened (-16% to -20%), and the guidance withdrawal is priced. No fresh data to support another leg down.",
+     "idea": "C3.ai guidance withdrawal"
+    },
+    {
+     "ticker": "VLO",
+     "lean": "unclear",
+     "reason": "Supply-shock evidence is mixed: European diesel cracks are falling and 'halved' is a late-period run-rate. The forward curve needed to judge mispricing is missing, so it is a watch, not a candidate.",
+     "idea": "Russian refining outage and diesel crack"
+    },
+    {
+     "ticker": "FRO",
+     "lean": "short",
+     "reason": "Q4 is largely covered at high rates, so the equity exposure is to 2027 and a deal. TD3C is under a legal dispute and is not a clean read, so there is no six-week repricing.",
+     "idea": "TD3C forwards vs tanker equities gap"
+    },
+    {
+     "ticker": "AER",
+     "lean": "unclear",
+     "reason": "Exposure to Norse is undisclosed and likely small against a roughly $61bn lease asset base. The rally predates the news.",
+     "idea": "Norse Atlantic 787 lease terminations"
+    },
+    {
+     "ticker": "DJT",
+     "lean": "unclear",
+     "reason": "The bitcoin-secured loan with no equity issued is a deleveraging step, not a mispricing, and margin-call risk is not measurable now.",
+     "idea": "Trump Media bitcoin-secured loan refinancing"
+    },
+    {
+     "ticker": "EYPT",
+     "lean": "long",
+     "reason": "The cash floor is a slow leg and the DME program is binary. The desk rule says cash floors cannot be the reason to enter now.",
+     "idea": "EyePoint trading below cash"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-03 01:03:42.315494",
+  "kind": "thesis_opened",
+  "ref": "20",
+  "payload": {
+   "tier": "watch",
+   "ticker": "MYR.AX",
+   "summary": "Passing on SCG.AX: the lost rent (about 2% of FFO before re-letting) is real but already sold and bought back. Putting MYR.AX on watch without trading now: the extra David Jones sales story is not believed by the market, MYR has fallen through the desk kill level of $0.20, and the benefit will not show before the Christmas clearance period ends. Verdict fields: SCG.AX pass; MYR.AX watch; confidence low; horizon 35 days. Probability and expected move were not stated in the note and are set to 0 as placeholders.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-03 01:06:03.460086",
+  "kind": "thesis_opened",
+  "ref": "21",
+  "payload": {
+   "tier": "watch",
+   "ticker": "FRO",
+   "summary": "Verdict: watch, leaning short; not a trade today. Tier none, direction short, 30-day horizon. Arm only for a peace or Hormuz reopening headline. Q4 record rates are locked in, but the lead's facts are outdated: Gulf freight rates have firmed and the peace track broke down 1-2 Dec. Probability and expected move are not stated in the note and are set to 0 as placeholders. Hedge idea is not stated. Tickers FRO (primary) and DHT.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-03 01:14:11.575966",
+  "kind": "thesis_opened",
+  "ref": "22",
+  "payload": {
+   "tier": "watch",
+   "ticker": "FRO",
+   "summary": "Watch, no trade on this headline. FRO stays on watch with no position. The headline is a reprint of a months-old Qatari call for an Oman\u2013Iran deal, not news that a deal has been reached, and it does not move the reopening driver forward. Leaning short on a real reopening, only if a trigger is confirmed. No price trigger. Confidence high that the headline is not a catalyst; low that a reopening comes within six weeks. The note gives no probability or expected move figures, so those fields are set to 0.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-03 01:25:54.287492",
+  "kind": "thesis_opened",
+  "ref": "23",
+  "payload": {
+   "tier": "watch",
+   "ticker": "FRO",
+   "summary": "FALSE TRIGGER, NO POSITION. Verdict: watch, with a short only on a verified reopening. No action on Trigger 1. The article that fired it is a Reuters story dated 12 Sept 2026 (about 81 days old) saying no signed Hormuz deal is expected from the Oman meeting, the opposite of what the trigger was set to catch. Trigger 1 has now fired falsely twice. Confidence: very high that this is a false trigger; low that a reopening comes within six weeks. Any trade is capped at small size. The note gives no numeric probability or expected move; both fields are 0 as placeholders.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-03 01:26:22.269519",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "IREN",
+     "lean": "short",
+     "reason": "IREN is already on the desk watch list (open) and was rejected within the last week. The only new information is the Microsoft-requested delay to the $9.7B Texas build, which is a single flag with no first-hand data on the size of the delay or the revenue shift. The AI/chip wipeout on Nov 5 has probably priced much of it already. It would need a filing giving timing or revenue-start dates, or a financing headline, to requalify.",
+     "idea": "IREN says Microsoft changes delayed its $9.7B Texas AI data center build, pushing back capacity timing. Short lean on neocloud financing/delay risk."
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-03 01:36:43.498719",
+  "kind": "lead_dismissed",
+  "ref": "762",
+  "payload": {
+   "reason": "Verdict: watch, no action on this trigger. The Al Arabiya Hormuz corridor headline is a stale re-index of a September 7 promise that was never signed, so the trigger is a false fire. FRO stays on watch with no position. Short only on a verified reopening, with any trade capped at small. Confidence is high that this is a false trigger; the unverified KRGV 'MoU signed' page needs one check; confidence is low that a reopening comes within six weeks. The trigger 'signed' keyword set is dropped and replaced by three armed event triggers. No price trigger, because of the dividend carry."
+  }
  }
 ]

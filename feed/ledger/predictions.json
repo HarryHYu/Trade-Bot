@@ -1,1 +1,29 @@
-[]
+[
+ {
+  "id": "P1",
+  "subject": "6669.TW",
+  "question": "Falls 10% within 40 trading days (thesis #17, watch)",
+  "kind": "probability",
+  "made": "2026-12-03",
+  "resolve_by": "2027-01-28",
+  "low": null,
+  "high": null,
+  "point": null,
+  "consensus": null,
+  "direction": null,
+  "probability": 0.3,
+  "notes": "",
+  "status": "open",
+  "actual": null,
+  "outcome": null,
+  "score": null,
+  "auto": {
+   "symbol": "6669.TW",
+   "op": "move_pct_le",
+   "level": 10.0,
+   "ref": 1555.0,
+   "mode": "any"
+  },
+  "thesis_id": 17
+ }
+]

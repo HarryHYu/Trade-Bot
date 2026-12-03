@@ -1254,5 +1254,539 @@
   },
   "cap_reasons": null,
   "note": "# CRWV / NBIS: the neocloud financing wall\n\n**Verdict: no trade. Downgrade from tier 2 to watch.** The credit stress is real and getting worse. But it's widely known, the stocks have already fallen hard, and the one dated catalyst in the window, CoreWeave's Meta-backed loan, is more likely to squeeze shorts than break the stock.\n\n## 1. The driver\nCoreWeave's unsecured bonds trade around 74\u201377 cents and yield about 18%. Its 5-year credit default swaps (CDS, the price of insuring its debt against default) closed at a record 1,314bp on 25 Nov, which implies roughly a 68% chance of default within five years. The bear case runs like this: if lenders stop funding a $37\u201339bn capex year, CoreWeave has to slow growth, issue new shares or face refinancing stress. For Nebius, 2027 capex guidance is $40\u201345bn against revenue guidance of $12\u201313bn and expected customer prepayments of $17\u201320bn. That leaves a gap that is our own estimate, not company guidance, and it points to dilution or more secured debt.\n\n**This is a slow problem, not a six-week trigger.** CoreWeave owes $10.97bn of principal in 2027, mostly loan amortisation paid from contracted customer cash. Its next results are on 26 Feb 2027, outside our horizon. Nebius's $3.5bn Citi facility matures 16 Oct 2027.\n\n## 2. Corroboration\n- **Loan launch:** Bloomberg (via Benzinga/Yahoo and StockAnalysis) reports Morgan Stanley and MUFG could launch about $4.5bn as soon as the week of 30 Nov at 7\u20137.5%. Two details matter. The money sits in escrow and is drawn as Meta GPUs are bought for a Dalton, Georgia data centre. And investors have reportedly already shown interest matching the full deal size.\n- **Bonds and CDS:** prints come from Trace, Tradeweb and Reuters/S&P (24\u201326 Nov). Reuters, Seeking Alpha and Benzinga all covered the CDS record, so the market has seen it.\n- **Nebius:** the Citi facility is confirmed by the company's newsroom and the 6-K. The step-up terms and collateral package are still unverified in primary documents.\n- **Source error:** the lead's SEC link (CIK 1513845) is Nebius's Citi 6-K, not CoreWeave's 10-Q. CoreWeave's CIK is 1769628.\n\n## 3. Checks\n- **real_and_size: yes.** The stress is real. The $4.5bn loan is about 12% of 2026 capex.\n- **noticed: yes, heavily.** CRWV is down 45% over 60 days and 68% from its high. NBIS is down 48% in 20 days. CRWV closed last week at $44.15, up 11.7% off its 52-week low. It jumped more than 8% premarket on the loan news, then gave it back. (Our 5-day number of \u22121.7% uses a different window.) Short interest was about 25% of the free float in late October, so the trade is crowded.\n- **transmission: slow.** Higher funding costs show up in interest expense and capex pacing over quarters, not weeks.\n- **reversal: risk is to the upside.** The comparable deal, DDTL 5.0, priced 50bp inside its initial talk. The CFO has guided to a \"high investment-grade\" rating for this kind of facility. A clean deal would show lenders are still open to CoreWeave.\n- **override: yes.** The broader AI-credit tape (Oracle CDS at a record, the Bank of England's AI financing warning) and the new Commerce rules on Nvidia chips for Chinese renters drive both names more than one loan does.\n- **reaction: skews to relief.** If the loan prices at or inside talk, expect a squeeze. A ring-fenced special-purpose vehicle (SPV) structure only formalises what bondholders already know: they sit behind the asset-level debt.\n\n## 4. Catalyst and kill\n- **Catalyst:** the loan launches, syndicates and prices, probably 30 Nov to mid-Dec.\n- **Short trigger:** the deal is pulled, delayed past about 15 Dec, or prices wider than 7.5%, *and* CDS holds above 1,400bp.\n- **Kill the short idea:** the deal is oversubscribed and prices inside talk, and CDS drops below 1,000bp.\n\n## 5. Diligence\n- **Filings:** the Q3 10-Q is dated 12 Nov. Form 4s from 20 Nov (Intrator 13,753 shares at $42.28, plus Jain, Goldberg, Baker and McBee) were all tax-withholding sales on vesting stock, with no purchases. 13D/13G filings are unverified. No 8-K for the loan yet.\n- **Earnings quality:** Q3 revenue was $3.7bn, up 168% and above guidance. 2026 revenue guidance was raised to $13.0\u201313.3bn. Margins are still negative. Whether one-offs helped is unverified.\n- **Product scope:** GPU cloud capacity. The new Commerce restrictions tied to Chinese renters have an unverified impact on CoreWeave.\n- **Buyer channel:** Meta pays for the Dalton capacity under contract, and its payments are meant to service the loan.\n- **Materiality:** $4.5bn of loan against $37\u201339bn of 2026 capex and $10.97bn of 2027 principal. Market cap is unverified.\n- **Competition:** Nebius, IREN, Nscale and the hyperscalers compete for compute buyers. Peers backed by investment-grade leases (WULF, APLD) can raise money more cheaply.\n- **Consensus and guidance:** of 43 analysts, 31 rate it buy or overweight. Recent targets include Barclays $85, Evercore $80, Cantor $96 and Goldman $106. The average target of about $116 is far above $44. Guidance was set on 10 Nov, before the late-November credit leg.\n\n## 6. Monitor\n- **Searches:** \"CoreWeave delayed draw term loan priced\", \"CoreWeave CDS\", \"CoreWeave bonds cents\", \"Nebius asset-backed financing\", \"Nebius equity offering\".\n- **URLs:**\n  - CoreWeave filings: sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1769628\n  - Nebius filings: sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1513845\n  - nebius.com/newsroom\n  - polymarket.com/event/coreweave-announces-bankruptcy-by (currently 21% for bankruptcy by end-2027)\n  - chartexchange.com/symbol/nasdaq-crwv/borrow-fee/\n  - app.ortex.com/s/Nasdaq/CRWV/short-interest\n\n---\n**VERDICT**\n- **ticker:** CRWV (NBIS secondary)\n- **direction:** none now. Conditional short on a failed or wide loan deal.\n- **tier:** watch\n- **horizon_days:** 14 (loan syndication window)\n- **conviction:** low\n- **catalyst:** the Meta-backed loan launches and prices, week of 30 Nov\n- **kill:** the loan prices inside 7% with oversubscription a"
+ },
+ {
+  "id": 17,
+  "opened": "2026-12-03 00:03:20.639100",
+  "ticker": "6669.TW",
+  "type": "AI-server ODM (Wiwynn); context also DELL, SMCI, 2382.TW",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.3,
+  "move": 10.0,
+  "horizon": 40,
+  "status": "open",
+  "driver": "A licence requirement that hits non-US-headquartered AI-server buyers in SE Asia, plus a reported Nvidia shipment pause. This defers ODM and OEM shipments, and Wiwynn's Johor/YTL business is the most direct exposure.",
+  "mechanism": "Interim rule at 91 FR 74970 (effective 19 Nov) requires a licence to ship, re-ship or transfer 3A090/4A090 advanced AI chips and servers to Indonesia, Malaysia, Singapore, Thailand and Brazil. Exemption if end user, consignee or ultimate parent is US-headquartered and the exporter files monthly reports. Non-US neoclouds and sovereign buyers are caught. Transmission is delayed shipments, then revenue pushed to later quarters, and lost revenue only if buyers cancel or lose funding.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "concern",
+    "reasoning": "Real but small for DELL and SMCI. Dell does not report SE Asia sales; author estimates under about 2% of quarterly revenue, deferred. SMCI Asia fell to 5.5% of sales per 10-Q. Wiwynn has direct exposure via Johor assembly and YTL GB200 supply, but is unsized."
+   },
+   {
+    "name": "noticed",
+    "verdict": "concern",
+    "reasoning": "Market noticed and faded it. DELL +12.7% since 27 Nov close, SMCI up 13% over 5 days, Wiwynn -10.4% since the item and -37% over 60 days, which already reflects some risk and the broader AI-server selloff."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "A delay, not a loss, and slow to show. Dell COO statement on 24 Nov predates the pause report. First hard data point is ODM December revenue around 10 Jan."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "Likely to ease via licences and the US-headquartered exemption. Reported blanket pause goes further than the rule requires."
+   },
+   {
+    "name": "override",
+    "verdict": "fail",
+    "reasoning": "Yes; AI-capex and semiconductor sector swings (SOX +4.7% on 27 Nov), Dell 133% 20-day volatility and Nvidia governance saga swamp the driver."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "Licence or resumption headlines would read as relief; only cancellations or Dell/SMCI quantifying a hit would make the market sell."
+   }
+  ],
+  "catalysts": [
+   "Wiwynn and Quanta November revenue (around 10 Dec) and December revenue (around 10 Jan)",
+   "Any statement from Nvidia, Dell or Supermicro",
+   "BIS guidance or licence approvals"
+  ],
+  "kill": [
+   "Shipments resume, or the exemption is confirmed to cover the bulk of flows",
+   "Wiwynn December revenue holds up",
+   "Licences are granted before mid-January"
+  ],
+  "summary": "The rule is real and in force, but the author cannot show it is big enough to move Dell or Supermicro, and the market has already seen it and bid both stocks up. Verdict: watch. Pass on DELL and SMCI; watch 6669.TW (Wiwynn) only, with event triggers, and no trade now. Horizon 40 days. Quanta here is 2382.TW (Quanta Computer), not Quanta Services.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Unverified: Form 4, 8-K and 13D/G not reviewed; SMCI and Dell filings not pulled due to search cap. SMCI 10-Q in dossier shows Asia 5.5% of sales vs 46.2% prior. Dell Q3 FY27: revenue $54.9bn (+103%), AI-server revenue $22bn, AI backlog $132.3bn, FY guidance raised to $202bn and EPS $29.68.",
+   "earnings_quality": "Dell's Q3 FY27 beat came from AI-server volume, which looks real; one-offs unverified.",
+   "product_scope": "3A090 (excluding .c) and 4A090 items and related .z items; the five countries (Indonesia, Malaysia, Singapore, Thailand, Brazil); remote-access end-use control worldwide.",
+   "buyer_channel": "Non-US neoclouds and sovereign buyers in SE Asia now need licences; US-headquartered end users are exempt with monthly reports. Wiwynn supplies GB200 NVL72 to YTL (Malaysian, not exempt).",
+   "materiality": "DELL about 2% of quarterly revenue, deferred (author estimate on an assumed 5% AI-server deferral); SMCI Asia 5.5% of sales against about $17bn market cap; Wiwynn unverified.",
+   "competition": "None can serve without a licence; the same rule binds all Nvidia-based OEMs and ODMs (HPE, Gigabyte and others). Quanta Thailand plant mainly makes motherboards, not controlled items; exposure likely smallest.",
+   "consensus_and_guidance": "Dell set guidance on 24 Nov, before the pause report; analyst targets such as Bernstein's $650 sit well above the price.",
+   "unverified": [
+    "Dell and SMCI filings (Form 4, 8-K, 13D/G)",
+    "Taiwan monthly revenue for Wiwynn and Quanta",
+    "Wiwynn sizing of Johor/YTL exposure",
+    "Dell SE Asia share of AI-server revenue",
+    "Whether licences are granted or shipments resume"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "# SE Asia AI-chip licence rule vs DELL, SMCI, Quanta (2382.TW) and Wiwynn (6669.TW): pass on the short; watch Wiwynn only\n\n**Bottom line:** The rule is real and in force. But I can't show that it is big enough to move Dell or Supermicro, and the market has already seen it and bid both stocks up anyway. The short dies for DELL and SMCI. The only name that may have real direct exposure is Wiwynn, and I can't size that from primary sources. So it stays on watch with event triggers and is not traded now.\n\nNote on research limits: I hit the search tool's usage cap partway through. I could not pull the SMCI or Dell filings, check Form 4s, or read Taiwan monthly revenue. Those diligence fields are marked \"unverified\" below.\n\n## 1. Driver as a mechanism\n- **The rule:** the interim rule at 91 FR 74970 took effect on 19 Nov. It requires a licence to ship, re-ship or transfer within the country advanced AI chips and servers (3A090/4A090) to Indonesia, Malaysia, Singapore, Thailand and Brazil.\n- **The exemption:** no licence is needed if the end user, consignee or its ultimate parent is headquartered in the US and the exporter files monthly reports. The Federal Register text and law-firm notes (Akin, A&O Shearman, MoFo, Katten) agree on this.\n- **Who is actually caught:** non-US neoclouds and sovereign buyers in those countries, such as YTL in Johor and Aolani in Singapore. US hyperscaler sites there are not caught.\n- **How it would reach the numbers:** delayed shipments, then revenue pushed into later quarters, then (only if buyers cancel or lose funding) lost revenue. Data centres already serving China-type customers must *hold* a licence within 90 days, by about 17 Feb, which is outside the 6-week window.\n\n## 2. Corroboration\n- **Rule:** primary source, verified.\n- **Nvidia pause:** one original FT report on 26 Nov, which Reuters and WSJ also carried, citing three unnamed people. Everything else repeats it. Nvidia declined to comment and Dell and Supermicro said nothing.\n- **Partial confirmation from Nvidia:** its 1 Dec announcement of an expanded compliance programme is described in coverage alongside the SE Asia halt. Its customer rules also cap revenue from Chinese clients at 49% for neocloud operators.\n- **Earlier report (23 Nov, Crypto Briefing):** at least two server partners had paused shipments, but one was still shipping and only plans to seek licences for orders placed after the rule.\n- **Governments:** Malaysia's trade ministry (MITI) said on 30 Nov it will support and comply with the US rules. Singapore's Deputy PM said he could not confirm a halt.\n\n## 3. Checks\n- **real_and_size: real, but small for DELL and SMCI.**\n  - Dell does not report SE Asia sales. Q3 FY27 revenue was $54.9bn (+103%), AI-server revenue $22bn, and AI backlog a record $132.3bn. Full-year guidance went up to $202bn and EPS guidance to $29.68.\n  - Even if 5% of AI-server revenue were deferred, that is about $1.1bn a quarter, roughly 2% of revenue, and pushed back rather than lost. That 5% is my assumption, not disclosed.\n  - SMCI: per the 10-Q in the dossier, Asia fell to 5.5% of sales from 46.2%. With a market value of about $17bn, the at-risk sales are a small slice of a business near $20bn in annualised revenue.\n  - Wiwynn: assembles racks in Johor (mass production since 2023) and supplies GB200 NVL72 systems to YTL's Johor project. YTL is Malaysian, so it is not exempt and that is direct exposure, but I can't size it.\n  - Quanta Computer: its Thailand plant mainly makes motherboards (TrendForce), which are not controlled items. Its exposure is likely the smallest.\n- **noticed: yes, and the market faded it.**\n  - Dell rose 6.7% to $316.96 on 27 Nov, the day after the report. It is now $357.15, up another 12.7% and 21% over 5 days. Bernstein's target is $650.\n  - SMCI is up 13% over 5 days, including +8% on 1 Dec on a storage-server launch with VAST Data.\n  - Only Wiwynn has sold off: \u221210.4% since the item and \u221237% over 60 days. That already reflects some of this risk and the broader AI-server selloff.\n- **transmission: a delay, not a loss, and slow to show.**\n  - Dell COO Jeff Clarke said \"We've had no customers reschedule business\", but that was on the 24 Nov call, before the pause was reported.\n  - The first hard data point is the ODMs' December revenue (around 10 Jan). November revenue (out around 10 Dec) only covers about a week of the pause.\n- **reversal: likely to ease.** Licences, plus the US-headquartered exemption, should restart much of the flow. The reported blanket pause goes further than the rule requires, and Nvidia's motive is compliance optics while lawmakers investigate it.\n- **override: yes, and it swamps the driver.** The bigger forces are AI-capex and semiconductor sector swings (the SOX index rose 4.7% on 27 Nov), Dell's 133% 20-day volatility, and Nvidia's governance and investigation saga (S&P negative watch, congressional testimony). This matches the desk's lesson to fade one-event spikes rather than short into a sector bid.\n- **reaction:** any headline about licences being granted or shipments resuming would read as relief. Only cancellations, or Dell/SMCI quantifying a hit, would make the market sell.\n\n## 4. Catalyst and kill criteria\n- **Catalysts:**\n  - Wiwynn and Quanta November revenue (around 10 Dec) and December revenue (around 10 Jan).\n  - Any statement from Nvidia, Dell or Supermicro.\n  - BIS guidance or licence approvals.\n- **Kill criteria (most already met for DELL and SMCI):**\n  - Shipments resume, or the exemption is confirmed to cover the bulk of flows.\n  - Wiwynn's December revenue holds up.\n  - Licences are granted before mid-January.\n\n## 5. Monitor\n- **News searches:**\n  - \"Nvidia resume shipments Malaysia\"\n  - \"Wiwynn Malaysia licence\"\n  - \"YTL Nvidia GB200 export licence\"\n  - \"BIS advanced computing licence Southeast Asia guidance\"\n  - \"Dell Southeast Asia orders cancelled\"\n  - \"Aolani financing\"\n- **URLs:**\n  - Federal Register rule page: https://www.federalregister."
+ },
+ {
+  "id": 18,
+  "opened": "2026-12-03 00:05:32.730695",
+  "ticker": "CORZ",
+  "type": "data-centre landlord equity",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.25,
+  "move": 0.0,
+  "horizon": 30,
+  "status": "open",
+  "driver": "CoreWeave credit stress feeding into its single-tenant landlords. It is real but not transmitting: rent is current, landlord notes don't recourse to the parent, and the Meta-linked loan was about 1.9x covered and closed early.",
+  "mechanism": "CoreWeave's credit gets worse, so the market prices in a chance of unpaid rent or ended leases. Equity in the landlords that rely on it then gets marked down.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "The exposure is real and large (84% concentration; GLXY guarantee uncapped). For it to move numbers within six weeks, CoreWeave would have to miss payments, and nothing suggests that."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "Fully noticed. CoreWeave CDS and Lehman headlines have been everywhere since October. CORZ is down 31% and GLXY 54% over 60 days. Needham already discussed tenant credit. The 5-day bounce was relief on the loan news. Shorting now would mean selling a relief rally on old news."
+   },
+   {
+    "name": "transmission",
+    "verdict": "fail",
+    "reasoning": "None in the window. Rent flows, the notes are non-recourse to the parent, and termination triggers are optional for the issuer."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "The driver is fading right now, as the loan demand shows."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "CORZ: ERCOT audit results for Pecos and Hunt expected around 10 December (unverified, from a user post on Simply Wall St). The bridge refinancing also hangs over the stock. GLXY: crypto prices dominate; Helios is too small a share of the story to trade on CoreWeave credit."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "Both stocks trade as leveraged CoreWeave stock. A short here is just CoreWeave beta with extra company noise; if the desk wants CoreWeave credit risk, it should trade CoreWeave directly."
+   }
+  ],
+  "catalysts": [
+   "A CoreWeave payment or restructuring event: missed coupon or rent payment, hiring restructuring advisers, or lease amendment or deferral (none scheduled)"
+  ],
+  "kill": [
+   "CoreWeave 5-year CDS below about 1,000bp",
+   "Leases moved to a highly rated subsidiary backed by a letter of credit",
+   "CORZ refinances the bridge with long-term debt and no equity"
+  ],
+  "summary": "Verdict: watch, not a trade. The lead as written fails this week. Loan demand for the Meta-linked CoreWeave loan was strong, easing near-term pressure on CoreWeave. The equity market has already priced landlord risk, and nothing is likely to make CoreWeave's credit hit CORZ or GLXY reported numbers within six weeks. Direction short is conditional, confidence low (0.25), tier watch.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "CORZ 10-Q (5 Nov), 8-K Q3 results (5 Nov), 8-K bridge loan (event 23 Nov, filed 30 Nov), COO hire announced 1 Dec. Form 4 and 13D/G filings unverified. No 8-K about a deferral or default on the 15 November payment date. GLXY Helios II 8-K (28 Jul); later GLXY filings unverified.",
+   "earnings_quality": "Unverified. CORZ results have swung on warrant and convertible-note fair-value marks (Q1 2026 net loss of $347M).",
+   "product_scope": "Data-centre leases at CORZ (to CoreWeave and AMD), some assigned to a CoreWeave subsidiary (CW SPV) where CoreWeave stays primary obligor. GLXY Helios has a 15-year CoreWeave lease; Phase I (133 MW) delivered, Phase II under construction.",
+   "buyer_channel": "CoreWeave pays the rent. CoreWeave in turn is paid by hyperscalers, including Meta order forms of about $14.2B and $21B.",
+   "materiality": "About 84% of CORZ revenue. $7.5B of undiscounted future payments on leases already running, against about $4.4B of debt (unverified) plus the $925M bridge. The GLXY guarantee is uncapped, against a market value of about $4.9B.",
+   "competition": "Not relevant to a credit thesis. Peer landlords (APLD, IREN and others) carry the same tenant risk.",
+   "consensus_and_guidance": "Sell-side is bullish (Needham $35 against $12.91). The concentration and leverage were already known before the driver.",
+   "unverified": [
+    "CORZ share count",
+    "Latest CoreWeave 5-year CDS level (last print 1,314bp on 25 November)",
+    "Bitcoin trend",
+    "CoreWeave interest payment from a primary source",
+    "ERCOT audit date and 19 January governor change",
+    "CORZ debt of about $4.4B",
+    "Form 4 and 13D/G filings",
+    "GLXY filings after 28 July"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**Verdict: watch, not a trade. The lead as written fails this week.** Its main test was how lenders received the Meta-linked loan. Demand was strong, which eases the near-term pressure on CoreWeave. The equity market has already priced the landlord risk, and nothing is likely to make CoreWeave's credit hit Core Scientific's (CORZ) or Galaxy's (GLXY) reported numbers within six weeks.\n\n**1. The proposed mechanism**\nCoreWeave's credit gets worse, so the market prices in a chance of unpaid rent or ended leases. Equity in the landlords that rely on it then gets marked down.\n- **CORZ:** CoreWeave was about 84% of revenue in the first nine months of 2026. 485 MW is billing now and 590 MW is leased in total. The $3.3B of 7.75% 2031 notes are backed by the project companies, not by the CORZ parent.\n- **GLXY:** The Helios II notes ($3.507B at 9.875%) are still in construction, so no rent is paid yet. The live exposure is Galaxy's uncapped parent completion guarantee.\n\nIn both cases, a lease-termination event gives the issuer an optional redemption right. It does not make the notes due early.\n\nThe mechanism holds up on paper. But it only reaches reported numbers if CoreWeave misses or defers payments. Nothing on file points to that within six weeks. CoreWeave beat estimates in Q3 and is paying rent. I found no filed 8-K reporting a missed or deferred CORZ payment on 15 November. A secondary write-up of the 10-Q says principal repayments only start once rent begins on the related leases, so the lead overstates the \"first amortization\" pressure. I could not confirm interest payment from a primary source.\n\n**2. What changed this week (this is the main finding)**\n- **Meta-linked loan:** It launched at $4.3B, SOFR + 3.25% at 98.5\u201399, and is expected to be rated investment grade. Orders passed $8B (about 1.9x the deal), and the order book was closed early on 3 December (Startup Fortune and Benzinga, both citing Bloomberg). CoreWeave stock rose about 7% on 30 November and 3% on 2 December. A KKR-backed STT GDC loan was delayed in the same week, so lenders are being selective rather than shutting AI borrowers out.\n- **Two-tier pricing:** Lenders are pricing loans backed by the Meta contract separately from CoreWeave's own unsecured debt, whose 2032 bond yields about 15.7%. That two-tier pricing is real, but it does not hurt the landlords' equity over our horizon. One of the lead's kill conditions has fired (the loan cleared tight). The other, CoreWeave's 5-year default-swap spread tightening, I could not check; the last print I have is 1,314bp on 25 November.\n- **CORZ 8-K (event 23 Nov, filed 30 Nov):**\n  - New $1.125B 364-day bridge loan, $925M drawn, at SOFR + 3.50%. The margin steps up by 0.25 points at 90 days and 0.50 points each at 180 and 270 days.\n  - 100% of any equity raise must go to repaying it, so a takeout financing, probably including equity, is coming within the year.\n  - It also requires a market value of at least $3B before each draw.\n  - This is a CORZ funding and dilution issue, not CoreWeave credit transmission. The stock rose on it.\n\n**3. Checks**\n- **Real and size:** The exposure is real and large (84% concentration; GLXY guarantee uncapped). For it to move numbers within six weeks, CoreWeave would have to miss payments, and nothing suggests that.\n- **Noticed:** Fully. The CoreWeave CDS and \"Lehman\" headlines have been everywhere since October. CORZ is down 31% and GLXY 54% over 60 days; both are 56\u201364% below their 52-week highs. Needham's note already discussed tenant credit, with a $35 target against a $12.91 price. The 5-day bounce (+17.5% CORZ, +7.7% GLXY) was relief on the loan news. Shorting now would mean selling a relief rally on old news.\n- **Transmission:** None in the window. Rent flows, the notes are non-recourse to the parent, and termination triggers are optional for the issuer.\n- **Reversal:** The driver is fading right now, as the loan demand shows.\n- **Override:**\n  - CORZ: ERCOT audit results for its Pecos and Hunt sites are expected around 10 December. That date and the 19 January governor change come from a user post on Simply Wall St, so unverified. The bridge refinancing also hangs over the stock.\n  - GLXY: crypto prices dominate (it just made a $103M purchase of SKY tokens). Helios is too small a share of the story to trade on CoreWeave credit.\n- **Reaction:** Both stocks trade as leveraged CoreWeave stock. A short here is just CoreWeave beta with extra company noise; if the desk wants CoreWeave credit risk, it should trade CoreWeave directly.\n\n**4. Catalyst and kill**\nThe only real catalysts would be a CoreWeave payment event: a missed coupon or rent payment, hiring restructuring advisers, or a lease amendment or deferral. The thesis dies if CoreWeave's CDS falls below about 1,000bp, or if the leases are moved to a highly rated subsidiary backed by a letter of credit.\n\n---\n\n**Verdict fields**\n- **ticker:** CORZ (primary), GLXY (not armed)\n- **direction:** short (conditional)\n- **tier:** watch\n- **confidence:** low (0.25)\n- **horizon_days:** 30\n- **driver:** CoreWeave credit stress feeding into its single-tenant landlords. It is real but not transmitting: rent is current, landlord notes don't recourse to the parent, and the Meta-linked loan was about 1.9x covered and closed early.\n- **catalyst:** a CoreWeave payment or restructuring event (none scheduled)\n- **kill_criteria:** CoreWeave 5-year CDS below about 1,000bp; leases moved to a highly rated subsidiary with a letter of credit; CORZ refinances the bridge with long-term debt and no equity\n- **diligence:**\n  - *filings:* CORZ 10-Q (5 Nov), 8-K Q3 results (5 Nov), 8-K bridge loan (event 23 Nov, filed 30 Nov), COO hire announced 1 Dec. Form 4 and 13D/G filings unverified. No 8-K about a deferral or default on the 15 November payment date. GLXY Helios II 8-K (28 Jul); later GLXY filings unverified.\n  - *earnings_quality:* unverified. CORZ results have swung on warrant and convertible-note fair-value marks (Q1 "
+ },
+ {
+  "id": 19,
+  "opened": "2026-12-03 00:33:16.035198",
+  "ticker": "IREN",
+  "type": "neocloud-ai-infrastructure",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 30,
+  "status": "open",
+  "driver": "Neocloud funding gap: about $6B of FY27 capex of roughly $15B is unfunded, leaving the company to raise it through equity or convertibles",
+  "mechanism": "Dilution through sales under the remaining ~$2.3B at-the-market programme or new convertibles. At $16 that is about 140M shares, roughly 33% dilution. Microsoft-requested network design changes pushed deliveries into 2027 with no delay credits, and the $4B+ run-rate target moved to Jan/Feb 2027.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "Real and large for IREN: a $6B gap against a $6.9B market cap. For CRWV it is now financed."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "Fully noticed. IREN is down 65% over 60 days and 76% from its high. The 30 Sep 10-Q already showed the dilution math. B. Riley cut its target to $50 from $64 but kept Buy. Short interest was 26-31% of free float in Oct-Nov (ORTEX)."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "Dilution reaches the share price through ATM sales. Sales since 30 Oct will not show until the next 10-Q, though a new convertible or equity deal would be announced."
+   },
+   {
+    "name": "reversal",
+    "verdict": "fail",
+    "reasoning": "Fatal. The CRWV loan shows lenders will buy loans backed by GPUs serving creditworthy take-or-pay customers. It was 2x covered and rated investment grade though CoreWeave is junk. IREN already has $3.6B of GPU financing for the Microsoft contract, and a new customer is prepaying about 90% of related GPU cost. The CRWV result is a positive read-through for IREN's funding of contracted capacity."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "Sentiment has turned. IREN closed at $16.30 on Dec 1, up more than 9%, as neoclouds rallied after Huang returned to Nvidia. The stock moves at about 170% annualised volatility."
+   },
+   {
+    "name": "reaction",
+    "verdict": "fail",
+    "reasoning": "A short now means selling into a squeeze with no dated catalyst. The next ATM data only arrives with the next 10-Q."
+   }
+  ],
+  "catalysts": [
+   "Next IREN 10-Q: ATM sales after 30 Oct become visible",
+   "IREN equity or convertible issuance",
+   "Microsoft contract change or cutback",
+   "CRWV DDTL loan pricing, pull, or re-pricing",
+   "IREN Jan/Feb 2027 run-rate target",
+   "Horizons 2-4 Microsoft delivery in 2027"
+  ],
+  "kill": [
+   "CRWV kill condition has fired: priced DDTL near 7% (loan at about 7.23% versus 16.57% on CoreWeave's 9.75% 2031 bonds), so CRWV is a pass",
+   "Revive the short if IREN issues equity or a convertible at a deep discount",
+   "Revive the short if Microsoft changes or cuts back the IREN contract",
+   "Revive the short if the CRWV loan is pulled, re-priced wider, or trades below issue price",
+   "Revive the short if IREN closes below its $11.75 low",
+   "Kill for good if IREN announces project-level GPU debt or prepayments covering the $6B gap",
+   "Kill for good if IREN signs a second hyperscaler contract"
+  ],
+  "summary": "Verdict WATCH: no short now, pass on CRWV. The funding gap is real (about $6B of $15B FY27 capex, close to the whole $6.9B market cap), but the market has already priced it and the stock is in a squeeze rally with no dated catalyst. The CRWV kill condition has fired (loan priced near 7%). The lead's $13.61 ATM price is contradicted by the 10-Q, which shows about $36 for post-quarter sales. Short would be revived by a discounted IREN raise, a Microsoft contract change, a pulled or wider CRWV loan, or a close below $11.50-$11.75. Probability and expected move are not stated in the note.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "10-Q for 30 Sep reviewed, including the subsequent-events ATM note: $3.0B of $6.0B ATM sold by 30 Sep (59.4M shares, about $50 average); after quarter-end 17.37M shares sold for about $630M at about $36 (not $13.61), bringing total to $3.7B and 76.8M shares by 30 Oct. Other 10-Q figures: cash $3.52B plus restricted cash $2.26B; total cash fell $1.84B in quarter; capital commitments $18.9B; convertible notes $6.75B due 2029-33; Dell GPU orders of $6.7B delivering from H2 2027.",
+   "earnings_quality": "Q1 revenue $228M ($200M AI). Quarter lost $263M. Operating cash flow of $529M likely includes customer prepayments, so it overstates underlying cash generation.",
+   "product_scope": "AI cloud and data-centre leases at Childress. Microsoft contract in delivery: Horizon 1 accepted, Horizons 2-4 slipped into 2027.",
+   "buyer_channel": "Of the $20.3B backlog, $9.6B is Microsoft, $3.4B Nvidia and $7.2B other customers. Microsoft is consolidating its neocloud suppliers.",
+   "materiality": "The $6B gap equals about 87% of market cap ($6.9B at 424.4M shares x $16.26). The remaining ATM equals about 33%.",
+   "competition": "CoreWeave, Nebius, TeraWulf and Applied Digital, plus hyperscalers building their own capacity.",
+   "consensus_and_guidance": "B. Riley target is $50. The $15B / $6B plan was set on Nov 5, after the Microsoft delay was known. Broader consensus unverified.",
+   "unverified": [
+    "Form 4s, 13D/13G and any 424B or 8-K from November",
+    "Broader consensus estimates"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**IREN / CRWV: neocloud funding wall. Verdict: WATCH (no short now; pass on CRWV)**\n\nThe funding gap is real, but there is no trade today. The CRWV leg hit its own kill condition this week. The IREN leg rests on a price fact that the 10-Q contradicts, the market has already priced the gap, and a short now would mean selling into a squeeze rally with nothing to force the next drop.\n\n**1. Driver as a mechanism**\n- **IREN:** About $15B of FY27 capex is left. Management says about $9B is covered by cash, committed GPU financing and customer prepayments, which leaves about $6B to raise (Nov 5 results, via CryptoSlate). At about $6.9B market cap (424.4M shares \u00d7 $16.26), that gap is close to the whole company.\n- **How it hits the stock:** Share sales through the remaining ~$2.3B at-the-market (ATM) programme, or new convertibles. At $16 that is about 140M shares, roughly 33% dilution.\n- **Revenue delay:** Microsoft asked for a network design change, so further deliveries slipped into 2027. Under the contract IREN pays no delay credits for Microsoft-requested changes (10-Q). The $4B+ run-rate target moved from year-end to Jan/Feb 2027.\n\n**2. Corroboration (primary sources first)**\n- **The 10-Q contradicts the lead's key fact:**\n  - $3.0B of the $6.0B ATM was sold by 30 Sep (59.4M shares, about $50 average).\n  - After quarter-end IREN sold another 17.37M shares for about $630M, about **$36 a share, not $13.61**. That brings the total to $3.7B and 76.8M shares by 30 Oct.\n  - I found no filing showing sales at $13.61. Treat that number as wrong unless a November filing shows it.\n- **Other 10-Q figures:** cash $3.52B plus restricted cash $2.26B; total cash fell $1.84B in the quarter; capital commitments $18.9B; convertible notes $6.75B due 2029\u201333; Dell GPU orders of $6.7B delivering from H2 2027.\n- **CRWV loan \u2014 the kill condition has fired:**\n  - Morgan Stanley and MUFG launched the loan on Nov 30 as a $4.3B six-year term loan at SOFR+325, issued at 98.5\u201399 (UltraThink, MLQ).\n  - Fitch expects to rate it A-, stable outlook (Cryptonews).\n  - Orders topped $8B, about twice the deal, so books close five hours early on Dec 3 (Bloomberg, Dec 2).\n  - CNBC puts the loan at about 7.23%, against 16.57% on CoreWeave's own 9.75% 2031 bonds.\n  - That is exactly the stated kill: \"priced DDTL near 7%.\"\n\n**3. The checks**\n- **real_and_size:** Real and large for IREN (a $6B gap against a $6.9B market cap). For CRWV it is now financed.\n- **noticed:** Fully. IREN is down 65% over 60 days and 76% from its high. The 30 Sep 10-Q already showed the dilution math. B. Riley cut its target to $50 from $64 but kept Buy. Short interest was 26\u201331% of free float in Oct\u2013Nov (ORTEX).\n- **transmission:** Dilution reaches the share price through ATM sales. Any sales since 30 Oct won't show until the next 10-Q, though a new convertible or equity deal would be announced.\n- **reversal (fatal):** Lenders have just shown that loans backed by GPUs serving creditworthy, take-or-pay customers can be sold. That loan was 2\u00d7 covered and rated investment grade even though CoreWeave itself is junk.\n  - IREN already has $3.6B of GPU financing for the Microsoft contract.\n  - Management says a new customer is prepaying about 90% of the related GPU cost (Nov 5).\n  - The CRWV result is a positive read-through for IREN's ability to fund contracted capacity.\n- **override:** Sentiment has turned. IREN closed at $16.30 on Dec 1, up more than 9%, as neoclouds rallied after Huang returned to Nvidia. The stock moves at about 170% annualised volatility.\n- **reaction:** A short now means selling into a squeeze with no dated catalyst. The next ATM data only arrives with the next 10-Q.\n\n**4. Catalyst and kill**\n- **What would revive the short:**\n  - IREN issues equity or a convertible at a deep discount.\n  - Microsoft changes the IREN contract or cuts it back.\n  - The CRWV loan is pulled, re-priced wider, or trades below its issue price.\n  - IREN closes below its $11.75 low.\n- **What kills it for good:** IREN announces project-level GPU debt or prepayments covering the $6B gap, or a second hyperscaler contract.\n\n**MANDATORY DILIGENCE**\n- **filings:** 10-Q (30 Sep) reviewed, including the subsequent-events ATM note. Form 4s, 13D/13G and any 424B or 8-K from November are unverified.\n- **earnings quality:** Q1 revenue was $228M ($200M AI). The quarter lost $263M. Operating cash flow of $529M likely includes customer prepayments, so it overstates underlying cash generation.\n- **product scope:** AI cloud and data-centre leases at Childress. The Microsoft contract is in delivery: Horizon 1 was accepted, Horizons 2\u20134 slipped into 2027.\n- **buyer channel:** Of the $20.3B backlog, $9.6B is Microsoft, $3.4B Nvidia and $7.2B other customers. Microsoft is consolidating its neocloud suppliers.\n- **materiality:** The $6B gap equals about 87% of market cap. The remaining ATM equals about 33%.\n- **competition:** CoreWeave, Nebius, TeraWulf and Applied Digital, plus hyperscalers building their own capacity.\n- **consensus/guidance:** The B. Riley target is $50. The $15B / $6B plan was set on Nov 5, after the Microsoft delay was known. The broader consensus is unverified.\n\n**VERDICT FIELDS**\n- **verdict:** watch | **direction:** short (IREN only) | **tier:** none (watch) | **horizon_days:** 30\n- **tickers:** IREN (primary), CRWV (pass: kill fired)\n- **triggers:**\n  1. Price: IREN closes below $11.50 \u2192 short.\n  2. Event: \"IREN\", \"offering\", \"convertible\" \u2192 short. Send back for a fast check on pricing and discount.\n  3. Event: \"CoreWeave\", \"loan\", \"pulled\" (or \"widened\") \u2192 short IREN/CRWV, fast check.\n- **monitor:** news queries \"IREN Microsoft contract\", \"IREN financing prepayment\", \"IREN at-the-market\", \"CoreWeave loan pricing\", \"neocloud Microsoft capacity\"\n- **monitor URLs:** EDGAR IREN filings (CIK 1878848); EDGAR CRWV filings; ORTEX IREN short interest page; Fitch CoreWeave DDTL rating page."
+ },
+ {
+  "id": 20,
+  "opened": "2026-12-03 01:03:42.314779",
+  "ticker": "MYR.AX",
+  "type": "retail-department-store",
+  "tier": "watch",
+  "direction": "long",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 35,
+  "status": "open",
+  "driver": "David Jones voluntary administration and closure of 19 of its 38 stores, with Myer picking up sales from closed stores",
+  "mechanism": "Myer captures sales from closed David Jones stores (MST Marquee estimates up to $180m, 8-10% of which may reach EBIT), but the gains start only after closures and the market is currently fading the story",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "concern",
+    "reasoning": "Real but unproven. The $180m is a broker ceiling and the UBS figure of 9 Myer stores in closing centres is below the desk trigger of 10+; the stores themselves are unverified."
+   },
+   {
+    "name": "noticed",
+    "verdict": "concern",
+    "reasoning": "The market is fading the story: down 14.7% since the item, down 26% over 20 days, below the 50-day average, on low volume (0.5x)."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "Not before the 1H27 result (around March 2027). The AGM update on 10 Dec covers mostly the period when David Jones is clearing stock."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "A buyer keeping 19 stores would cut the uplift. Hilco-funded discounting (it added $40m of stock) is hurting Myer through Christmas."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "Weak consumer spending: Myer Apparel Brands comparable sales fell 5.9% in the first 8 weeks of 1H27, Myer cut prices more than planned and paid no final dividend. A Myer bid for David Jones is a separate risk."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "A soft AGM update is likely. The desk movers bank rule applies: discount share gain from a competitor's collapse until the company actually reports revenue growth."
+   }
+  ],
+  "catalysts": [
+   "David Jones shortlist or bidder names (late and not yet public)",
+   "Myer AGM and trading update on 10 Dec",
+   "Scentre announcing replacement tenants (SCG context)",
+   "Scentre FY result in February 2027 (outside horizon)"
+  ],
+  "kill": [
+   "MYR closes below A$0.17 (52-week low area)",
+   "Myer confirms a bid for David Jones",
+   "Negative Myer Retail comparable-sales figure at the AGM"
+  ],
+  "summary": "Passing on SCG.AX: the lost rent (about 2% of FFO before re-letting) is real but already sold and bought back. Putting MYR.AX on watch without trading now: the extra David Jones sales story is not believed by the market, MYR has fallen through the desk kill level of $0.20, and the benefit will not show before the Christmas clearance period ends. Verdict fields: SCG.AX pass; MYR.AX watch; confidence low; horizon 35 days. Probability and expected move were not stated in the note and are set to 0 as placeholders.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "SCG 4 Nov 2026 operating update and Myer FY26 result of 23 Sep 2026 verified from primary ASX documents. Director dealing notices (Appendix 3Y) and substantial holder notices not checked for either company.",
+   "earnings_quality": "Myer underlying NPAT $42.5m, down 32.1% pro forma. Statutory loss $276.5m after $279.6m impairment. Net cash $100m and undrawn facilities $200m.",
+   "product_scope": "Leasing and retail, not licensed products.",
+   "buyer_channel": "Scentre buyers are replacement tenants; only Tuggerah confirmed (JD Sports and rebel), Marks & Spencer unverified. For Myer, sales from closed David Jones stores; stores themselves unverified.",
+   "materiality": "Myer market value about $332m (1.73bn shares x $0.192). $180m ceiling is 4.4% of FY26 sales of $4.09bn; 8-10% to EBIT gives $15-18m against underlying EBIT of $139m.",
+   "competition": "The 19 remaining David Jones stores, Kmart, Big W, specialty stores, The Iconic and other online sellers, and clearance stock itself.",
+   "consensus_and_guidance": "Broker consensus unverified. Myer has given no FY27 guidance, only the cautious trading update with its FY26 result.",
+   "unverified": [
+    "Broker consensus",
+    "Director dealing notices (Appendix 3Y) for Myer and Scentre",
+    "Substantial holder notices; Premier/Solomon Lew holding of about 30% per older reporting is unverified",
+    "Replacement tenant Marks & Spencer at Scentre (anonymous sources only)",
+    "The 10 Myer stores in closing centres (UBS figure)",
+    "McGrathNicol creditor page exact URL"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "I recommend passing on SCG.AX and putting MYR.AX on watch without trading it now. The rent loss at Scentre is real, but the market already sold it and then bought it back. For Myer, the extra sales from David Jones closing are a story the market currently doesn't believe. MYR has fallen through the desk's own kill level ($0.20), and the extra sales won't show up before the Christmas clearance period ends.\n\n## 1. The driver\n\nDavid Jones went into voluntary administration on 5 Nov. Its receivers, FTI, confirmed on 10\u201311 Nov that 19 of its 38 stores will close, with most stopping trading by around year-end. Non-binding bids were due on 30 Nov. As of 3 Dec I found no public shortlist and no named bidder.\n\n**SCG (negative channel): lost rent reduces funds from operations (FFO).** Scentre's own ASX update of 4 Nov says:\n- David Jones is in 17 Westfield centres, about 200,000 m\u00b2.\n- It pays $45m a year of gross rent (Scentre's share), or $352/m\u00b2 against a portfolio average of $942/m\u00b2.\n- That is 1.8% of gross rent and 3.6% of annualised FFO.\n- About $30m of bank guarantees (Scentre's share) cover roughly 8 months of rent.\n- Rent was paid up to 30 Sep, and the 2026 FFO target of at least 23.79c was reaffirmed.\n\nNine of the 17 stores are closing. Pro rata, that is about $22\u201325m of gross rent, roughly 2% of FFO before any re-letting. Morgan Stanley estimates the shortfall at $17m in 2027 and $30m in 2028, which it puts at about a 2.5% profit hit by 2028. UBS expects replacement tenants to pay about $650/m\u00b2, which is more than David Jones paid.\n\n**MYR (positive channel): Myer picks up sales from closed David Jones stores.** MST Marquee estimates \"up to\" $180m. That is 4.4% of FY26 sales of $4.09bn. If 8\u201310% of it reaches operating profit (EBIT), that is $15\u201318m against underlying EBIT of $139m. It is material, but it is a ceiling, not a base case. The gains start only after the stores close, so from January into the second half of FY27.\n\n## 2. Checks\n\n| Check | SCG | MYR |\n|---|---|---|\n| real_and_size | Real and confirmed by the company. About 2% of FFO, partly covered by guarantees until about mid-2027. | Real but unproven. The $180m is a broker ceiling, and the UBS figure of 9 Myer stores in closing centres is below the desk's trigger of 10+ (the stores themselves are unverified). |\n| noticed | Fully. The stock fell 4.4% to $3.45 on the news, and it is now $3.74, up 4.2% since the item, above its 50-day average and on 2x volume. The fall has already reversed. | The market is fading it: down 14.7% since the item, down 26% over 20 days, below its 50-day average, and on low volume (0.5x). |\n| transmission | Through FY27 rent, softened by the guarantees. Nothing reaches reported numbers before the February 2027 result, which is beyond 6 weeks. | Not before the 1H27 result (around March 2027). The AGM update on 10 Dec covers mostly the period when David Jones is clearing stock. |\n| reversal | Replacement tenants are already arriving at Tuggerah (JD Sports and rebel). Marks & Spencer is rumoured, but only from anonymous sources. | A buyer that keeps 19 stores would cut the uplift. Hilco-funded discounting (it added $40m of stock) is hurting Myer through Christmas. |\n| override | Bond yields and REIT sector moves are far bigger than a 2% FFO hit. | Weak consumer spending: Myer Apparel Brands comparable sales fell 5.9% in the first 8 weeks of 1H27, Myer cut prices more than planned, and paid no final dividend. A Myer bid for David Jones is a separate risk: Myer declined to comment. |\n| reaction | Probably \"manageable\", as the reaffirmed guidance already signals. | A soft AGM update is likely. The desk's movers bank rule applies: discount \"share gain from a competitor's collapse\" until the company actually reports revenue growth. |\n\n## 3. Diligence\n\n- **Filings:**\n  - SCG's 4 Nov operating update and Myer's FY26 result of 23 Sep are verified from the primary ASX documents.\n  - I did not check director dealing notices (Appendix 3Y) or substantial holder notices for either company: unverified. Premier/Solomon Lew holds about 30% of Myer per older reporting; the current figure is unverified.\n- **Earnings quality:**\n  - Myer's underlying NPAT was $42.5m, down 32.1% on a pro forma basis.\n  - Its statutory loss was $276.5m after a $279.6m impairment.\n  - It had net cash of $100m and undrawn facilities of $200m.\n  - Scentre's FFO is clean, with occupancy at 99.8%.\n- **Product scope / buyer channel:** These are leasing and retail, not licensed products. Scentre's buyers are replacement tenants. Only Tuggerah is confirmed (JD Sports and rebel); Marks & Spencer is unverified.\n- **Materiality:**\n  - Scentre's market value is about $19.4bn (on roughly 5.2bn securities). About $24m of rent capitalised is about $0.4bn, or around 2%, before re-letting.\n  - Myer's market value is about $332m (1.73bn shares \u00d7 $0.192).\n- **Competition for the lost David Jones sales:** the 19 remaining David Jones stores, Kmart and Big W, specialty stores, The Iconic and other online sellers, and the clearance stock itself.\n- **Consensus:** Broker consensus is unverified. Scentre's guidance was reaffirmed after it disclosed the David Jones exposure. Myer has given no FY27 guidance, only the cautious trading update with its FY26 result.\n\n## 4. Catalysts and kill criteria\n\n- **Catalysts:**\n  - The David Jones shortlist or bidder names. This is late and not yet public.\n  - Myer's AGM and trading update on 10 Dec.\n  - Scentre announcing replacement tenants.\n  - Scentre's FY result in February 2027, which is outside the horizon.\n- **Kill (MYR):** a close below $0.20 has already happened. Further kills would be Myer confirming a bid, or a negative Myer Retail comparable-sales figure at the AGM.\n\n## 5. What to monitor\n\n**News searches:**\n- \"David Jones shortlist\"\n- \"David Jones preferred bidder\"\n- \"Myer David Jones bid\"\n- \"Myer AGM trading update\"\n- \"Westfield David Jones replacement tenant\"\n- \"Marks & Spencer Scentre\"\n\n**Pages:**\n- https://www.asx"
+ },
+ {
+  "id": 21,
+  "opened": "2026-12-03 01:06:03.458560",
+  "ticker": "FRO",
+  "type": "tanker-shipping",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 30,
+  "status": "open",
+  "driver": "Hormuz reopening or US-Iran agreement lowering Gulf VLCC freight rates",
+  "mechanism": "If Hormuz reopens, rates fall and the market prices FRO off a weaker Q1 2027 rather than the locked-in record Q4 2026",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "concern",
+    "reasoning": "The locked-in Q4 book is real (68% of Q4 days booked at $562,600/day), but the '64% down' figure refers to the Gulf of Oman-China route, which has rebounded to WS336.94 on 27 Nov. The TD3C main Gulf route climbed to W1033.75 ($1,100,100/day TCE). Rates outside the Gulf are about $270-280k/day, roughly twice Frontline's Q3 average."
+   },
+   {
+    "name": "noticed",
+    "verdict": "concern",
+    "reasoning": "Q4 bookings were published 19-20 Nov and the move is priced. One analyst moved to Hold; Pareto upgraded to Buy with a $51.20 target versus a $49.42 price. The stock is 16.5% below its 52-week high and below its 50-day average."
+   },
+   {
+    "name": "transmission",
+    "verdict": "fail",
+    "reasoning": "Q4 results come around late February, outside the six-week window, and will be a record rather than a disappointment. Estimated Q4 EPS is $8-9 against a dividend of about 17% of the share price, so a short carries a large dividend."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "The peace track is going backwards: on 1 Dec the IRGC reported three more tankers hit by mines (disputed by a US official), Trump said an agreement may no longer be needed, and Iran threatened to block Gulf oil exports."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "Escalation risk outweighs the normalization case. The last Hormuz blockade attempt pushed Frontline down more than 3%, and easing fears also sent tanker stocks lower, so a reopening headline is the one thing that would trigger a short."
+   },
+   {
+    "name": "reaction",
+    "verdict": "fail",
+    "reasoning": "No confirming event is expected within six weeks. The upcoming print is a known record-dividend quarter. A peace deal would reprice the shares but is not observable today."
+   }
+  ],
+  "catalysts": [
+   "US-Iran agreement or verified Hormuz reopening, with Kpler transits recovering toward the pre-war 17 mb/d"
+  ],
+  "kill": [
+   "TD34 (Gulf of Oman-China) rate goes back above WS400",
+   "TD3C (main Gulf-China) rate holds above $1M/day",
+   "Confirmed mine hits",
+   "Iran moves against Gulf exports",
+   "FRO closes above its 52-week high of about $59"
+  ],
+  "summary": "Verdict: watch, leaning short; not a trade today. Tier none, direction short, 30-day horizon. Arm only for a peace or Hormuz reopening headline. Q4 record rates are locked in, but the lead's facts are outdated: Gulf freight rates have firmed and the peace track broke down 1-2 Dec. Probability and expected move are not stated in the note and are set to 0 as placeholders. Hedge idea is not stated. Tickers FRO (primary) and DHT.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Only a Hemen 13D/A disclosing a total-return swap from March 2026 was found. No filings since the Q3 results could be confirmed.",
+   "earnings_quality": "Reported profit is real but includes a one-off. Adjusted profit was $530.9 million, or $2.38 per share, versus a headline $2.88 that includes gains from two sold 2017-built VLCCs. The Q3 dividend equals the adjusted figure.",
+   "product_scope": "Not applicable: spot and time-charter tanker hire across 40 VLCCs, 19 Suezmaxes and 18 LR2/Aframaxes.",
+   "buyer_channel": "Oil majors and traders charter the ships and fixtures are being done. Not a constraint.",
+   "materiality": "A $100k/day move across the spot fleet is roughly $0.6-0.7B a quarter against a market value of about $11B. The driver is large but its direction is unclear and its timing falls outside the window.",
+   "competition": "The global VLCC fleet; every owner earns the same rates (DHT booked Q4 at $579,900/day).",
+   "consensus_and_guidance": "No forward guidance beyond the bookings. Ballast days will make full-Q4 earnings lower than the spot TCEs currently contracted. Consensus Buy, about 3.3x forward P/E.",
+   "unverified": [
+    "Filings since the Q3 results",
+    "November low underlying the $44.50 trigger level"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "I'm passing on the lead as a short, keeping it on watch, and arming it only for a peace or reopening headline. Q4 really is locked in at record rates. But the lead's main facts are out of date or misread: Gulf freight rates have firmed again, and the peace track broke down on 1\u20132 Dec. Even rates well below the Q4 bookings would still pay a big dividend, and I can't find anything in the next six weeks that would force the stock lower.\n\n**1. The driver as stated.** Frontline's Q4 earnings are locked in at record levels. If Hormuz reopens, rates fall, and the market prices the stock off a weaker Q1 2027 rather than Q4.\n\n**2. Checks**\n\n- **real_and_size: real but misread.**\n  - The locked-in Q4 book is real. Frontline reported Q3 VLCC spot earnings of $148,500/day and \n68% of Q4 2026 days booked at $562,600 per day\n.\n  - The \"64% down\" figure is wrong for the main route. It refers to \nVLCCs carrying oil from the Gulf of Oman to China\n, which fell to 308 on 13 Nov.\n  - That route has since rebounded: on 27 Nov it \nedged up 8.44 points higher to WS336.94, equating to a round-trip TCE of $336,098/day\n.\n  - The main Gulf route didn't collapse either. \nThe TD3C (270,000 mt Middle East Gulf/China) climbed 10 points to W1033.75, generating a daily round-trip TCE of $1,100,100\n.\n  - Rates outside the Gulf are about $270\u2013280k/day. So the \"faded\" market is still roughly twice Frontline's Q3 average.\n  - Management itself said \nmarkets currently look fairly normalized with VLCCs at $200,000 to $300,000 per day\n.\n- **noticed: yes, it's priced.**\n  - The Q4 bookings were published on 19\u201320 Nov.\n  - One Seeking Alpha analyst moved to Hold, noting that the \n3.3x forward P/E may mask a 70% adjusted earnings decline by 2028\n.\n  - On the other side, Pareto \nupgraded from a \"hold\" rating to a \"buy\" rating\n with a target of $51.20. The stock is at $49.42.\n  - The stock is 16.5% below its 52-week high and below its 50-day average.\n- **transmission: the timing is wrong for a short.**\n  - Q4 results come out around late February, which is outside our six-week window. That print will be a record, not a disappointment.\n  - Rough sensitivity: Frontline has about 3,300 VLCC spot days a quarter, so each $10k/day change in rates is about $33M, or roughly $0.15 per share.\n  - By my estimate Q4 earnings will be about $8\u20139 per share. A pre-quarter analyst estimate put the \nQ4 EPS and dividend near $9\n.\n  - A short would be carrying a dividend of about 17% of the share price.\n- **reversal: the peace track is going backwards.**\n  - On 1 Dec, \nIran's Revolutionary Guards said three more tankers had exploded on naval mines\n. A US official disputes this.\n  - The same day Trump said \n\"We don't think we need an agreement any longer\"\n.\n  - Iran has also \nthreatened to block oil exports by Gulf countries\n.\n- **override: escalation risk outweighs the normalization case.** The last attempt to blockade Hormuz did hurt tanker stocks: \nFrontline fell more than 3%, while VLCC specialist DHT Holdings dropped 2.5%\n. Easing fears have also sent them down: \nDHT fell 5.6%... after easing fears of a wider war\n. So a reopening headline is the one thing that would actually trigger a short.\n- **reaction: no confirming event within six weeks.** The upcoming print is a known, record-dividend quarter. A peace deal would reprice the shares, but it is not observable today.\n\n**3. Diligence** (anything I couldn't confirm is marked unverified, which would cap any trade at small size)\n\n- **Filings:** I could only find a Hemen 13D/A disclosing a total-return swap from March 2026. I couldn't confirm any filings since the Q3 results. **Unverified.**\n- **Earnings quality:** The reported profit is real, but the headline included a one-off. Adjusted profit was \n$530.9 million... or $2.38 per share\n. The headline $2.88 includes gains from \ntwo VLCCs built in 2017\n that were sold. The Q3 dividend equals the adjusted figure, $2.38.\n- **Product scope:** Not applicable; this is spot and time-charter tanker hire across 40 VLCCs, 19 Suezmaxes and 18 LR2/Aframaxes.\n- **Buyer channel:** Oil majors and traders charter the ships, and fixtures are being done. Not a constraint.\n- **Materiality:** A $100k/day move across the whole spot fleet is roughly $0.6\u20130.7B a quarter, against a market value of about $11B. The driver is large, but the direction is unclear and the timing falls outside our window.\n- **Competition:** The global VLCC fleet; every owner earns the same rates (DHT booked Q4 at $579,900/day).\n- **Consensus and guidance:** There is no forward guidance beyond the bookings. Frontline said ballast days will make full-Q4 earnings \nlower than the spot TCEs currently contracted\n.\n\n**4. Catalyst and kill criteria.** The only catalyst would be a US\u2013Iran agreement or a verified Hormuz reopening, with Kpler transits recovering toward the pre-war 17 mb/d. Anyone short should cover if the main Gulf route keeps firming or if attacks escalate.\n\n---\n- **verdict:** watch, leaning short. Not a trade today.\n- **direction:** short\n- **tier:** none\n- **horizon_days:** 30\n- **tickers:** FRO (primary), DHT\n- **catalyst:** A US\u2013Iran deal or a verified Hormuz reopening. The Q4 print in late February is outside the window and is a record-dividend event, not a short catalyst.\n- **kill_criteria:** The Gulf of Oman\u2013China rate (TD34) goes back above WS400, or the main Gulf\u2013China rate (TD3C) holds above $1M/day; confirmed mine hits; Iran moves against Gulf exports; the stock closes above its 52-week high of about $59.\n- **monitor:**\n  - Searches: \"Hormuz reopen\", \"Iran US agreement Qatar\", \"VLCC rates\", \"Baltic Exchange weekly report\", \"Frontline fourth quarter results date\"\n  - URLs: thedcn.com.au Baltic weekly reports; frontlineplc.cy press releases; UKMTO and JMIC advisories; sec.gov filings for Frontline (CIK 913290) and DHT (CIK 1331284)\n- **triggers:**\n  1. Event, short: headline contains \"Iran\", \"agreement\", \"Hormuz\"\n  2. Event, short: headline contains \"Hormuz\", \"reopen\", \"tankers\"\n  "
+ },
+ {
+  "id": 22,
+  "opened": "2026-12-03 01:14:11.574586",
+  "ticker": "FRO",
+  "type": "tanker-shipping",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 30,
+  "status": "killed",
+  "driver": "Reopening of the Strait of Hormuz through a signed Oman\u2013Iran or US\u2013Iran agreement",
+  "mechanism": "A real reopening, followed by verified tanker transits, would pull VLCC rates (TD3C) down from current levels and reduce Frontline's earnings outlook. The Qatar headline is a call for an agreement, not an agreement, and does not move this driver.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "fail",
+    "reasoning": "As a reopening signal the headline is not real: no new agreement and no change in ship traffic. Gulf VLCC rates still pay far above Frontline's Q3 average of $148.5k/day."
+   },
+   {
+    "name": "noticed",
+    "verdict": "pass",
+    "reasoning": "The stock is up 6.4% in 5 days on low volume (0.68x its 60-day average). That is not a de-escalation sell-off, so the market is not treating this as news either."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "Unchanged. Q4 is roughly 68% booked at about $563k/day. The record print lands around late February, outside the six-week window."
+   },
+   {
+    "name": "reversal",
+    "verdict": "fail",
+    "reasoning": "The peace track was going backwards as of 1\u20132 Dec. Iran's Revolutionary Guards reported tanker mine hits, and Trump said an agreement is no longer needed. Earlier in November, CNN reported Iran demanding seven preconditions before reopening the strait."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "Escalation risk and the dividend carry (roughly 17% yield) still dominate. Shorting into that cost needs a real reopening, not talk about one."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "Even a real deal reaches traffic slowly. After the June US\u2013Iran deal was announced, Argus found no change in Hormuz tanker traffic in the following days because shipowners were waiting. Any short entry should be gated on verified transits, not on the headline alone."
+   }
+  ],
+  "catalysts": [
+   "A signed Oman\u2013Iran or US\u2013Iran Hormuz agreement, followed by verified tanker transits recovering toward the pre-war level of about 17 mb/d (Kpler/Bloomberg AIS)"
+  ],
+  "kill": [
+   "More mine or tanker attacks",
+   "TD3C holding above $500k/day",
+   "Iran repeating its preconditions or the talks collapsing",
+   "FRO making a new 52-week high"
+  ],
+  "summary": "Watch, no trade on this headline. FRO stays on watch with no position. The headline is a reprint of a months-old Qatari call for an Oman\u2013Iran deal, not news that a deal has been reached, and it does not move the reopening driver forward. Leaning short on a real reopening, only if a trigger is confirmed. No price trigger. Confidence high that the headline is not a catalyst; low that a reopening comes within six weeks. The note gives no probability or expected move figures, so those fields are set to 0.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Nothing has changed since the earlier note. No new filings are reported in this note.",
+   "earnings_quality": "Q3 average of $148.5k/day. Q4 roughly 68% booked at about $563k/day. Record print expected around late February.",
+   "product_scope": "Not stated in the note.",
+   "buyer_channel": "Not stated in the note.",
+   "materiality": "Dividend carry of roughly 17% yield. Driver revenue versus company revenue and market cap not stated in the note.",
+   "competition": "Not stated in the note.",
+   "consensus_and_guidance": "Not stated in the note.",
+   "unverified": [
+    "Exact date of the L'Orient Today item that fired the trigger (search budget ran out)",
+    "Checks that could not be confirmed in the earlier note remain unconfirmed"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "I'm not acting on this trigger. FRO stays on watch with no position. The headline is a reprint of a months-old call for an Oman\u2013Iran deal, not news that a deal has been reached. It doesn't move the reopening driver forward at all.\n\n**What the headline actually is**\n- It is Qatar's foreign ministry spokesman, Majed al-Ansari, saying an Oman\u2013Iran deal on Hormuz could reopen the stalled US\u2013Iran talks. That is a call for an agreement, not an agreement.\n- The same message has been coming from Doha since August:\n  - Euronews, 11 Aug: Qatar saw \"positive\" signs as Iran\u2013Oman talks reached the \"technical stage\".\n  - The New Arab and investingLive, about 106 days ago: the same statement as this headline.\n  - pizzint.watch, about 92 days ago: mediators were waiting for Oman and Iran to reach a deal first.\n- The L'Orient Today item that fired the trigger appears to be a recycled or late-indexed copy of that story. I ran out of search budget before I could confirm its exact date. Even if it is new, the content is not.\n- Every one of those earlier statements came and went without any reopening. Rates went on to set records after them: TD3C broke $1M/day about 75 days ago.\n\n**Checks**\n- **real_and_size:** As a reopening signal, it isn't real. No new agreement, no change in ship traffic. Gulf VLCC rates still pay far above Frontline's Q3 average of $148.5k/day.\n- **noticed:** The stock is up 6.4% in 5 days on low volume (0.68x its 60-day average). That is not a de-escalation sell-off, so the market isn't treating this as news either.\n- **transmission:** Unchanged. Q4 is roughly 68% booked at about $563k/day. The record print lands around late February, outside our six-week window.\n- **reversal:** The peace track was going backwards as of 1\u20132 Dec. Iran's Revolutionary Guards reported tanker mine hits, and Trump said an agreement is no longer needed. Earlier in November, CNN reported Iran demanding seven preconditions before it would reopen the strait.\n- **override:** Escalation risk and the dividend carry (roughly 17% yield) still dominate. Shorting into that cost needs a real reopening, not talk about one.\n- **reaction:** Even a real deal reaches traffic slowly. When the June US\u2013Iran deal was announced, Argus found no change in Hormuz tanker traffic in the following days because shipowners were waiting. Any short entry should be gated on verified transits, not on the headline alone.\n\n**Diligence:** Nothing has changed since the earlier note, and the checks I couldn't confirm there are still unconfirmed. Any trade would be capped at small size.\n\n**Fixing the trigger:** It fired because \"Iran / agreement / Hormuz\" also matches calls for an agreement, and Doha has been making those for months. The keywords need tightening so this doesn't keep happening.\n\n---\n- **verdict:** watch (leaning short on a real reopening); no trade on this headline\n- **direction:** short (only if a trigger is confirmed)\n- **horizon_days:** 30\n- **catalyst:** A signed Oman\u2013Iran or US\u2013Iran Hormuz agreement, followed by verified tanker transits recovering toward the pre-war level of about 17 mb/d (Kpler/Bloomberg AIS).\n- **kill_criteria:** More mine or tanker attacks; TD3C holding above $500k/day; Iran repeating its preconditions or the talks collapsing; FRO making a new 52-week high.\n- **monitor:** Queries: \"Hormuz agreement signed\", \"Oman Iran Hormuz deal reached\", \"Hormuz transits Kpler\", \"TD3C Baltic VLCC\", \"Frontline FRO\". URLs: Argus Hormuz traffic coverage (argusmedia.com), Hellenic Shipping News weekly VLCC reports, Qatar MOFA briefings, Frontline investor relations (frontline.bm).\n- **triggers (armed):**\n  1. Event, short: \"Iran\", \"Oman\", \"Hormuz\", \"signed\". Needs a signed deal, not a call for one.\n  2. Event, short: \"Hormuz\", \"reopened\", \"tankers\", \"transit\". Needs reported ship movement.\n  3. Event, short: \"US\", \"Iran\", \"ceasefire\", \"agreed\".\n  - No price trigger. I wouldn't put on a short automatically while carrying a roughly 17% dividend yield without the event behind it.\n- **confidence:** high that this headline is not a catalyst; low that a reopening comes within six weeks."
+ },
+ {
+  "id": 23,
+  "opened": "2026-12-03 01:25:54.286672",
+  "ticker": "FRO",
+  "type": "tanker-shipping",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 30,
+  "status": "killed",
+  "driver": "Signed Hormuz reopening agreement (Oman-Iran or US-Iran) followed by verified tanker transits recovering toward pre-war levels",
+  "mechanism": "A reopening would restore ship traffic and lower tanker rates from current very high levels, reducing FRO's earnings power",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "fail",
+    "reasoning": "As a reopening driver it is not real. The headline is about 81 days old and says no deal is expected."
+   },
+   {
+    "name": "noticed",
+    "verdict": "concern",
+    "reasoning": "Not relevant. The stock is up 6.4% in 5 days on light volume (0.68x its 60-day average), which is not a reaction to this."
+   },
+   {
+    "name": "transmission",
+    "verdict": "fail",
+    "reasoning": "None. Q4 earnings power is already fixed at very high rates."
+   },
+   {
+    "name": "reversal",
+    "verdict": "fail",
+    "reasoning": "The peace track went backwards in early December: IRGC mine hits, Trump saying an agreement is no longer needed, and Iran's seven preconditions."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "Escalation risk and the roughly 17% dividend carry still dominate any short."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "A real deal would still reach ship traffic slowly. After the June deal, Argus saw no change in traffic for days."
+   }
+  ],
+  "catalysts": [
+   "A signed Oman-Iran or US-Iran Hormuz agreement, followed by verified tanker transits recovering toward the pre-war level of about 17 mb/d (Kpler/Bloomberg AIS)."
+  ],
+  "kill": [
+   "New mine or tanker attacks",
+   "TD3C holding above $500k/day",
+   "Iran repeating its preconditions or talks collapsing",
+   "FRO making a new 52-week high"
+  ],
+  "summary": "FALSE TRIGGER, NO POSITION. Verdict: watch, with a short only on a verified reopening. No action on Trigger 1. The article that fired it is a Reuters story dated 12 Sept 2026 (about 81 days old) saying no signed Hormuz deal is expected from the Oman meeting, the opposite of what the trigger was set to catch. Trigger 1 has now fired falsely twice. Confidence: very high that this is a false trigger; low that a reopening comes within six weeks. Any trade is capped at small size. The note gives no numeric probability or expected move; both fields are 0 as placeholders.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Nothing has changed since the earlier note. No specific filings are itemized.",
+   "earnings_quality": "Q4 is 68% of VLCC days booked at $562.6k/day and 69% of Suezmax days at $324.3k/day. Earnings power is already fixed at very high rates.",
+   "product_scope": "Not stated in the note.",
+   "buyer_channel": "Not stated in the note.",
+   "materiality": "Not stated in the note.",
+   "competition": "Not stated in the note.",
+   "consensus_and_guidance": "Not stated in the note.",
+   "unverified": [
+    "Several diligence checks are still unverified; the note does not itemize them."
+   ]
+  },
+  "cap_reasons": null,
+  "note": "I'm not trading this: it's a false trigger. FRO stays on watch with no position. The article that fired it says the opposite of what the trigger was set to catch. It's also about 81 days old.\n\n**What fired the trigger**\n- The headline is \"No signed Hormuz deal expected yet from Oman meeting on Monday.\" It is a Reuters story dated **12 Sept 2026**. Yahoo, US News, Business Recorder and TBS carried the same copy, all about 81 days old. A senior Iranian official said the Iran\u2013Gulf meeting in Oman, held Monday 14 Sept, would discuss Hormuz but was **not expected to produce a signed agreement**.\n- The trigger matched on \"Iran / Oman / Hormuz / signed\", but the word \"signed\" was being denied. The Jerusalem Post link is a late-indexed copy, not new news.\n- We already know how it turned out. The 14 Sept meeting produced no deal. About 79 days ago, Seatrade reported VLCC rates from the Gulf to Asia above $600k/day, with Frontline's Front Otra fixed to Vitol at $530k/day. About 11 days ago, Lloyd's List reported Frontline saying rates are \"rising again as Hormuz flow falters.\" Q4 is 68% of VLCC days booked at $562.6k/day and 69% of Suezmax days at $324.3k/day.\n\n**Checks**\n- **real_and_size:** As a reopening driver, it isn't real. The headline is old and says no deal is coming.\n- **noticed:** Not relevant. The stock is up 6.4% in 5 days on light volume (0.68x its 60-day average), which isn't a reaction to this.\n- **transmission:** None. Q4 earnings power is already fixed at very high rates.\n- **reversal:** The peace track went backwards in early December: IRGC mine hits, Trump saying an agreement is no longer needed, and Iran's seven preconditions.\n- **override:** Escalation risk and the roughly 17% dividend carry still dominate any short.\n- **reaction:** A real deal would still reach ship traffic slowly. After the June deal, Argus saw no change in traffic for days.\n\n**Diligence:** Nothing has changed since the earlier note, and several checks are still unverified, so any trade is capped at small size.\n\n**Fixing the trigger:** Trigger 1 has now fired falsely twice: once on a Qatari call for a deal, and now on a denial. Changes:\n- Require the words \"signed\" or \"agreement reached\".\n- Exclude headlines that contain \"no\", \"not expected\", \"yet\" or \"calls for\".\n- Ignore anything published more than 72 hours ago.\n- Better still, replace it with a trigger on ship movement, such as \"Hormuz\", \"transits\", \"resume\", \"tankers\".\n\n---\n- **verdict:** watch (short only on a verified reopening); no action on this trigger\n- **direction:** short (only if a trigger is confirmed)\n- **horizon_days:** 30\n- **catalyst:** A signed Oman\u2013Iran or US\u2013Iran Hormuz agreement, followed by verified tanker transits recovering toward the pre-war level of about 17 mb/d (Kpler/Bloomberg AIS).\n- **kill_criteria:** New mine or tanker attacks; TD3C holding above $500k/day; Iran repeating its preconditions or talks collapsing; FRO making a new 52-week high.\n- **monitor:**\n  - Queries: \"Hormuz agreement signed\", \"Hormuz transits resume Kpler\", \"TD3C VLCC rate\", \"Frontline FRO fixtures\", \"Iran Oman Hormuz talks\".\n  - URLs: argusmedia.com (Hormuz traffic), lloydslist.com (tanker coverage), seatrade-maritime.com/tankers, hellenicshippingnews.com (weekly VLCC), frontline.bm (investor relations).\n- **triggers (armed, revised):**\n  1. Event, short: \"Hormuz\", \"agreement\", \"signed\", with headlines containing \"no\" or \"not expected\" excluded and only items from the last 72 hours counted.\n  2. Event, short: \"Hormuz\", \"tankers\", \"transits\", \"resume\".\n  3. Event, short: \"US\", \"Iran\", \"ceasefire\", \"agreed\".\n  - No price trigger, because of the dividend carry.\n- **confidence:** very high that this is a false trigger; low that a reopening comes within six weeks."
  }
 ]

@@ -1,1 +1,338 @@
-[]
+[
+ {
+  "id": 1,
+  "thesis": 17,
+  "ticker": "6669.TW",
+  "direction": "long",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "nvidia",
+   "resume",
+   "southeast asia"
+  ],
+  "description": "Long 6669.TW (fast check) on Nvidia resumption headline",
+  "status": "armed",
+  "created": "2026-12-03 00:03:20.668432",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 2,
+  "thesis": 17,
+  "ticker": "6669.TW",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "wiwynn",
+   "malaysia",
+   "licence"
+  ],
+  "description": "Short 6669.TW (fast check) on confirmed Wiwynn Malaysia licence exposure",
+  "status": "armed",
+  "created": "2026-12-03 00:03:20.668442",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 3,
+  "thesis": 17,
+  "ticker": "6669.TW",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "dell",
+   "southeast asia",
+   "cancel"
+  ],
+  "description": "Short DELL (fast check) on Dell Southeast Asia cancellations",
+  "status": "armed",
+  "created": "2026-12-03 00:03:20.668445",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 4,
+  "thesis": 18,
+  "ticker": "CORZ",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "coreweave",
+   "missed",
+   "payment"
+  ],
+  "description": "Event, short CORZ: CoreWeave, missed, payment",
+  "status": "armed",
+  "created": "2026-12-03 00:05:32.758440",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 5,
+  "thesis": 18,
+  "ticker": "CORZ",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "coreweave",
+   "restructuring",
+   "advisers"
+  ],
+  "description": "Event, short CORZ: CoreWeave, restructuring, advisers",
+  "status": "armed",
+  "created": "2026-12-03 00:05:32.758446",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 6,
+  "thesis": 18,
+  "ticker": "CORZ",
+  "direction": "short",
+  "kind": "price",
+  "op": "close_below",
+  "level": 10.4,
+  "keywords": [],
+  "description": "Price, short CORZ: close below $10.40. Breaks the late-November low and nears the bridge's $3B market-value condition. Per-share level approximate; share count unconfirmed.",
+  "status": "armed",
+  "created": "2026-12-03 00:05:32.758448",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 7,
+  "thesis": 19,
+  "ticker": "IREN",
+  "direction": "short",
+  "kind": "price",
+  "op": "close_below",
+  "level": 11.5,
+  "keywords": [],
+  "description": "IREN closes below $11.50 \u2192 short",
+  "status": "armed",
+  "created": "2026-12-03 00:33:16.056860",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 8,
+  "thesis": 19,
+  "ticker": "IREN",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "iren",
+   "offering",
+   "convertible"
+  ],
+  "description": "Event: IREN offering or convertible \u2192 short. Send back for a fast check on pricing and discount.",
+  "status": "armed",
+  "created": "2026-12-03 00:33:16.056868",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 9,
+  "thesis": 19,
+  "ticker": "IREN",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "coreweave",
+   "loan",
+   "pulled",
+   "widened"
+  ],
+  "description": "Event: CoreWeave loan pulled (or widened) \u2192 short IREN/CRWV, fast check.",
+  "status": "armed",
+  "created": "2026-12-03 00:33:16.056871",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 10,
+  "thesis": 21,
+  "ticker": "FRO",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "iran",
+   "agreement",
+   "hormuz"
+  ],
+  "description": "Headline contains Iran, agreement, Hormuz",
+  "status": "fired",
+  "created": "2026-12-03 01:06:03.485639",
+  "fired": "2026-12-03 01:13:13.469982",
+  "note": "news: Qatar calls for an Oman-Iran agreement on the Strait of Hormuz to pave the way for Iran-US talks. - L'Orient Today https://news.google.com/rss/articles/CBMi4wFBVV95cUxOZ1NjYXdDUl9uMFVGLThJTTBuS3hQSmRmRTFRaTA5M1JMRlYzODBITWtxQlhvdW51SWdDcEh3Z0JYaUtpRWpRdDBPX2RRMFlldGtXV2xZX2lzTG9VaVFQbkVXZDU3UDR5ek9INU1jalVlXzNyVmJodk01Mnh2Mkx2RVdnTDdadjhJdy16ZVhRNTJCQjdLVEtuV1RPRmNQQXl2TzdlQVJKcFRLSlk0TTdpY09kUjMzc0xqbkFPZlB3NGItc004YVk3SDlTdzJOT0NWWW95NjNybWF6MmJTdERYU1BHWQ?oc=5"
+ },
+ {
+  "id": 11,
+  "thesis": 21,
+  "ticker": "FRO",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "hormuz",
+   "reopen",
+   "tankers"
+  ],
+  "description": "Headline contains Hormuz, reopen, tankers",
+  "status": "cancelled",
+  "created": "2026-12-03 01:06:03.485648",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 12,
+  "thesis": 21,
+  "ticker": "FRO",
+  "direction": "short",
+  "kind": "price",
+  "op": "close_below",
+  "level": 44.5,
+  "keywords": [],
+  "description": "FRO closes below $44.50 (USD); level is the note's own rough estimate, and the November low is unverified",
+  "status": "cancelled",
+  "created": "2026-12-03 01:06:03.485651",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 13,
+  "thesis": 22,
+  "ticker": "FRO",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "iran",
+   "oman",
+   "hormuz",
+   "signed"
+  ],
+  "description": "Needs a signed deal, not a call for one.",
+  "status": "fired",
+  "created": "2026-12-03 01:14:11.595595",
+  "fired": "2026-12-03 01:25:14.058590",
+  "note": "news: No signed Hormuz deal expected yet from Oman, Gulf States meeting on Monday, Iranian official says - The Jerusalem Post https://news.google.com/rss/articles/CBMiakFVX3lxTE1rUWVYSzYtRFA0UEZyT195OE5iYXZSa05DMFBUazhkQmJIYXp0SDNhSWl1Y01sU0ZvSS13VmFfYmppQVJnX1ZqbVZfNnpEV0Jra3hJZHlyMjhzbm9ZY2pTMnNnT1RTdHQ4NHc?oc=5"
+ },
+ {
+  "id": 14,
+  "thesis": 22,
+  "ticker": "FRO",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "hormuz",
+   "reopened",
+   "tankers",
+   "transit"
+  ],
+  "description": "Needs reported ship movement.",
+  "status": "cancelled",
+  "created": "2026-12-03 01:14:11.595599",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 15,
+  "thesis": 22,
+  "ticker": "FRO",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "us",
+   "iran",
+   "ceasefire",
+   "agreed"
+  ],
+  "description": "US\u2013Iran ceasefire agreed.",
+  "status": "cancelled",
+  "created": "2026-12-03 01:14:11.595601",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 16,
+  "thesis": 23,
+  "ticker": "FRO",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "hormuz",
+   "agreement",
+   "signed"
+  ],
+  "description": "Event, short: Hormuz, agreement, signed, with headlines containing 'no' or 'not expected' excluded and only items from the last 72 hours counted.",
+  "status": "fired",
+  "created": "2026-12-03 01:25:54.305771",
+  "fired": "2026-12-03 01:34:13.880869",
+  "note": "news: Iran says new Strait of Hormuz corridor agreement to be signed in coming days - Al Arabiya English https://news.google.com/rss/articles/CBMi0AFBVV95cUxOVHlTcGthbHBhVmZ1clFOS1ZjOXVIRk9FQ2NPcE5WaHF2OTZzcEMzTzRvclQ0WVZENmJIX0Zybkd2VFZpUDF6cEJ1YUpfLVBuR1RaOXIwVW5IajBkMmtGQXBfZUxpMFBMckN1WTJvX1o2cmpWUmxlMFZyR3lIcGNiV2E2SVdBdmRWVkJEVXpZTlU4SndRaTBRTXp1RjlvWjlnNlI0MS1vUW1HN1IxbXhqQTBycWx6Mi1MRHF6c0xvdkMtX2dEMFNLNE5RV2JvR0J30gHWAUFVX3lxTE5YZGJIX0JVaW5IZ05wTU5EYmJaYU1Ndkt6TE5fNHJ3ZzRRQ0dtUW4xSzR6am"
+ },
+ {
+  "id": 17,
+  "thesis": 23,
+  "ticker": "FRO",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "hormuz",
+   "tankers",
+   "transits",
+   "resume"
+  ],
+  "description": "Event, short: Hormuz, tankers, transits, resume.",
+  "status": "fired",
+  "created": "2026-12-03 01:25:54.305775",
+  "fired": "2026-12-03 01:36:43.619615",
+  "note": "news: Hormuz Traffic Slowly Picking Up as Oil and LNG Tankers Resume Transits - gCaptain https://news.google.com/rss/articles/CBMimAFBVV95cUxQcXZKLTlRSTJNa09qOGd0RG9PbDNMNGxGRngzWFBiNHg1Q3N0UVoyTExLSmNUTUM0YjhWUU12Q2hZbk5PRjFDUjZKeVNyWkRDSVp0R2RMZWh6LTd1VlJzQzY2Q3FXOU1xS3VYSkdxTGxYUXNRdmxhY3lycko2OG5HcnZjYnpOVEN0LVNjYmdDLUdkSGEtcXBmOA?oc=5"
+ },
+ {
+  "id": 18,
+  "thesis": 23,
+  "ticker": "FRO",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "us",
+   "iran",
+   "ceasefire",
+   "agreed"
+  ],
+  "description": "Event, short: US, Iran, ceasefire, agreed.",
+  "status": "cancelled",
+  "created": "2026-12-03 01:25:54.305777",
+  "fired": null,
+  "note": ""
+ }
+]
