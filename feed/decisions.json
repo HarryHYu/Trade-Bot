@@ -6774,5 +6774,1885 @@
   "payload": {
    "reason": "Verdict: watch, no action on this trigger. The Al Arabiya Hormuz corridor headline is a stale re-index of a September 7 promise that was never signed, so the trigger is a false fire. FRO stays on watch with no position. Short only on a verified reopening, with any trade capped at small. Confidence is high that this is a false trigger; the unverified KRGV 'MoU signed' page needs one check; confidence is low that a reopening comes within six weeks. The trigger 'signed' keyword set is dropped and replaced by three armed event triggers. No price trigger, because of the dividend carry."
   }
+ },
+ {
+  "ts": "2026-12-04 00:03:05.387811",
+  "kind": "thesis_opened",
+  "ref": "24",
+  "payload": {
+   "tier": "watch",
+   "ticker": "CACC",
+   "summary": "Verdict: watch, not a trade. Direction short, armed only. Tier none, no position. Horizon 0 days now, 42 if a trigger fires. Confidence 0.25 that a tradeable leg remains within 6 weeks. The $291M cut is real and the 2026 vintage is slipping, but the stock fell about 19% on the print, directors bought at $485 to $505, funding is at its cheapest since 2021, and the next forcing event is about 8 weeks away. The lead's kill rule (cut already in the price) is met. Armed triggers: close below $405 (short, small size); event 'Credit Acceptance'+'downgrade'+'ABS' (short, send back for fast check); event 'Credit Acceptance'+'forecast'+'reduce' (short, send back for fast check). Expected move is not stated in the note.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-04 00:05:23.925642",
+  "kind": "thesis_opened",
+  "ref": "25",
+  "payload": {
+   "tier": "watch",
+   "ticker": "AVIO.MI",
+   "summary": "WATCH, no trade today. The arbitrage case has weakened: the gap to the \u20ac41 offer is 3.5% (down from 4.9%), and closing needs approvals from Italy, France, the UK, the EU and the US, unlikely before Q2 2027, so holding to completion is outside the roughly six-week window. The near-term trade is a few dated events deciding the direction: Leonardo's board (by about 10 Dec), the Consob filing (about 7 Dec), and golden power (about Jan). Direction is stated as unclear in the note (long on a Leonardo tender or higher bid; short on a veto or heavy conditions); long is recorded here because the schema requires long or short. Confidence 0.45 is recorded as probability. Expected move of 3.5% is the stated remaining upside to the offer. Size is capped at small.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-04 00:26:34.433573",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "MSTR"
+     ],
+     "direction_lean": "short",
+     "driver": "Crypto-treasury stress: Strategy's enterprise mNAV is about 0.98x, so equity issuance is dilutive, and its cash is going to preferred repurchases instead of BTC. That removes the marginal spot buyer.",
+     "why_now": "Late-November 8-Ks show DATs and miners (MARA, Riot) selling BTC to cut loan exposure. Trump Media (DJT) refinanced with BTC-backed loans. The DJT shareholder meeting is 14 Dec and BTCS's Series V preferred tender expires 15 Dec. Crypto-linked financing is visibly tightening now.",
+     "angle": "Verify first: the 8-K and weekly purchase disclosures for MSTR, covering BTC bought versus preferred repurchased, plus mNAV and the preferred dividend burden. Then check BTC trend and spot ETF flows. Kill it if mNAV recovers above 1.1x or MSTR resumes large BTC buying. Check price action first, because a pair or relative-value trade against BTC may be cleaner. Also check borrow and liquidity.",
+     "measurable_by": "MSTR weekly 8-K (BTC purchases, ATM issuance, preferred buybacks), mNAV, BTC spot and ETF flow data, MARA and Riot BTC sale disclosures",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1050446/000119312526480940/mstr-20261130.htm",
+      "https://www.sec.gov/Archives/edgar/data/1849635/000143774926038691/djt20261201_8k.htm"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      994,
+      993
+     ]
+    },
+    {
+     "tickers": [
+      "INSW",
+      "TNK"
+     ],
+     "direction_lean": "short",
+     "driver": "Tanker equities carry a Hormuz premium (TD3C over TD34) while VLCC rates have already fallen about 25-60% from their October peak. Trump said on 1 Dec that no US deal is needed. A reopening or a fade in the premium would hit the highest-leverage names. INSW has the highest per-share rate sensitivity at about $3.57 per $10k/day.",
+     "why_now": "New mine-strike claims (mostly unverified Iranian claims) and a pending Baltic/Mercuria judgment keep the benchmark volatile. FRO is excluded because it is held, researched, and rejected; this is the next-best expression via non-obvious names.",
+     "angle": "Check the weekly TD3C and TD34 spread, the INSW and TNK Q4 booked-day disclosures, and the share price versus a TD3C-implied NAV. First work out whether the equities already discount the peak, since INSW is flat over 20 days, which argues against a short. Kill it if TD3C re-spikes or a Hormuz closure is verified. It may end up a watch or a pair against DHT.",
+     "measurable_by": "Baltic Exchange TD3C and TD34 daily assessments, ICE VLCC freight futures, company Q4 fixture disclosures",
+     "sources": [
+      "https://www.rivieramm.com/news-content-hub/vlcc-hormuz-transit-premium-holds-firm-despite-wider-rate-normalisation-90715",
+      "https://www.reuters.com/business/energy/supertanker-rates-plunge-more-than-60-record-highs-2026-11-16/"
+     ],
+     "urgency": "soon",
+     "priority": 2,
+     "from_leads": [
+      775,
+      786,
+      765
+     ],
+     "from_missions": [
+      986,
+      985
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "INV",
+     "lean": "short",
+     "reason": "Chapter 11 is already filed; the equity move is done and the stock is likely illiquid and below the $1 threshold.",
+     "idea": "Innventure bankruptcy and Section 363 sale of the Accelsius stake"
+    },
+    {
+     "ticker": "AI",
+     "lean": "short",
+     "reason": "The guidance withdrawal is already public and has probably been priced. There is no first-hand data on the transmission, so it is a watch.",
+     "idea": "C3.ai withdraws its full-year forecast"
+    },
+    {
+     "ticker": "BZAI",
+     "lean": "short",
+     "reason": "Already researched and killed in the last 7 days, with no new information.",
+     "idea": "Blaize restatement and non-reliance on financials"
+    },
+    {
+     "ticker": "AVIO.MI",
+     "lean": "long",
+     "reason": "Already on the watch list; the bid premium was announced and the golden-power review is a slow event.",
+     "idea": "Iceye \u20ac2bn bid for Avio"
+    },
+    {
+     "ticker": "AVGO",
+     "lean": "short",
+     "reason": "Rejected in the last 7 days; the 9 Dec print is binary and there are no new facts.",
+     "idea": "Broadcom pre-print supply-side backstop risk"
+    },
+    {
+     "ticker": "IREN",
+     "lean": "short",
+     "reason": "Already on the watch list and rejected recently; the delay is known and the stock already fell.",
+     "idea": "IREN ARR target slip"
+    },
+    {
+     "ticker": "CORZ",
+     "lean": "unclear",
+     "reason": "Already on the watch list; the plan terms are still being negotiated.",
+     "idea": "Core Scientific Chapter 11 plan settlement"
+    },
+    {
+     "ticker": "ORA",
+     "lean": "unclear",
+     "reason": "The filing contradicts the power-for-AI premium thesis; there is no near-term repricing driver.",
+     "idea": "Ormat Coso acquisition"
+    },
+    {
+     "ticker": "DJT",
+     "lean": "short",
+     "reason": "Margin-call levels are unpublished, so there is no measurable trigger. The 14 Dec date is a shareholder vote, not a BTC sale.",
+     "idea": "Trump Media bitcoin-backed loans"
+    },
+    {
+     "ticker": "TBLD.L",
+     "lean": "short",
+     "reason": "The desk already holds the position, the driver is public Steam data, and the sell-the-news pattern is already known.",
+     "idea": "tinyBuild sell-the-news after Probably Stolen"
+    },
+    {
+     "ticker": "AER",
+     "lean": "short",
+     "reason": "No lessor provision was found, and the repossession count is contested; there are no hard numbers on materiality.",
+     "idea": "Norse 787 repossessions hitting lessors"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-04 00:33:20.593583",
+  "kind": "thesis_opened",
+  "ref": "26",
+  "payload": {
+   "tier": "watch",
+   "ticker": "VIVK",
+   "summary": "Verdict: pass, nothing armed. The Series B no-floor dilution lead was read correctly (no conversion floor; conversion is mutual), but the Series B is not the driver acting now and the share collapse it predicts is already happening through other instruments. Direction leans short but there is no tradable edge: the deal is contingent with a 31 Jan 2027 outside date, the stock is fully priced after four reverse splits, dilution is already in the price via the RBW notes, J.J. Astor notes, equity line and Series A preferred, and borrow is almost certainly unavailable. Horizon not applicable; Series B issuance is at least 60-120 days away. Triggers: none.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-04 00:56:32.745250",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "MSTR",
+      "STRC"
+     ],
+     "direction_lean": "short",
+     "driver": "Strategy is spending cash on buying back its own STRC preferred (about $227.1M vs about $71.5M on BTC in 23-29 Nov), has sold BTC at about $60.8K against a roughly $75.4K cost, and has issued common below about 1x mNAV. It was dropped from MSCI USA after the Nov 30 close and BTC is at or near its realized price.",
+     "why_now": "The 8-K filed Nov 30 shows the buyback-over-BTC shift. BTC is at a cycle low, the 3 Dec quantum shock hit MSTR, COIN and DJT together, and the MSCI exit is effective now. Preferred holders depend on the buyback bid.",
+     "angle": "First, get an authoritative BTC close for 3-4 Dec and compute true mNAV from the 8-K share count and BTC holdings (the 0.98x figure is unconfirmed). Then check the weekly 8-K for any buyback-funded BTC sale and STRC price against par. Pick the cleanest expression: short MSTR common, or STRC below par if borrow and liquidity allow. Kill if mNAV is clearly above 1.1x with BTC bouncing, or if Strategy resumes large BTC buys funded by common sold at a premium.",
+     "measurable_by": "Strategy Monday 8-Ks (BTC holdings, ATM and buyback tables), STRC price vs $100 par, BTC spot vs realized price, MSTR mNAV.",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1050446/000119312526480940/mstr-20261130.htm",
+      "https://www.sec.gov/Archives/edgar/data/1050446/000105044626000060/mstr-20260930.htm",
+      "https://protos.com/strategys-strc-slides-6-8-below-par-erases-half-a-year-of-dividends/"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [],
+     "from_missions": [
+      1005,
+      997
+     ]
+    },
+    {
+     "tickers": [
+      "DJT",
+      "COIN"
+     ],
+     "direction_lean": "short",
+     "driver": "Trump Media has BTC-backed loans from Coinbase and Blockchain.com, which hold title to the pledged BTC, and reported liquidation risk near $49k-51.5k. BTC is at about $51-57k depending on the source, so the buffer is thin. The debt was used to repay convertible holders early.",
+     "why_now": "BTC touched its realized price on 3 Dec, the quantum shock hit DJT and COIN, and the margin buffer is a few percent. This is a non-obvious credit link rather than the headline MSTR trade.",
+     "angle": "First, pin down the loan terms in DJT's 8-K/10-Q: LTV trigger, collateral BTC count, and cure rights. Compute the liquidation price against a verified BTC print. Check whether DJT's cash and treasury cover a top-up. DJT is the short; the lender side, COIN, is an optional pair only if the loans are material to it, which is unlikely. Kill if DJT posts collateral or the triggers sit well below $45k.",
+     "measurable_by": "DJT 8-K and 10-Q loan disclosures, BTC spot, and DJT wallet or collateral movements.",
+     "sources": [
+      "https://protos.com/strategys-strc-slides-6-8-below-par-erases-half-a-year-of-dividends/",
+      "https://www.sec.gov/Archives/edgar/data/1050446/000119312526480940/mstr-20261130.htm"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1005
+     ]
+    },
+    {
+     "tickers": [
+      "RIOT",
+      "MARA"
+     ],
+     "direction_lean": "short",
+     "driver": "Miners are selling BTC into a weak market while hashprice falls. MARA sold about 40% of its holdings and added secured notes. Riot's sales-to-production ratio is about 4.3x, and the Corsicana lease depends on about $5.5B of capex that is not yet funded.",
+     "why_now": "BTC is at its realized price, the Nasdaq fell about 5.5% on 5 Nov on AI-capex fears, and the desk's lessons say unfunded-capex disclosures and sour bank headlines mean avoid or short.",
+     "angle": "First, check the Riot 10-Q and MARA 8-K for cash, BTC held and funding commitments for the capex, and compute months of runway at current hashprice. Compare each stock's move since 5 Nov to see what is priced. Prefer the name with the largest unfunded commitment relative to its market cap. Kill on a funded Corsicana financing or a BTC rebound above $65k.",
+     "measurable_by": "Hashprice index, Riot and MARA monthly production and sales releases, 10-Q liquidity and capex tables, MARA 8-K of 17 Nov.",
+     "sources": [
+      "https://bitcoinmagazine.com/news/bitcoin-miners-hashprice-difficulty-cut",
+      "https://cointelegraph.com/news/publicly-mining-sold-btc-q1-2026-all-2025",
+      "https://crypto.news"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1008
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "AVIO.MI",
+     "lean": "long",
+     "reason": "Already on the desk watch list. The spread to EUR 41 is about 3.4%, and the outcome depends on Rome's golden power decision with no dated catalyst inside six weeks.",
+     "idea": "ICEYE bid arbitrage on Avio"
+    },
+    {
+     "ticker": "JAGX",
+     "lean": "short",
+     "reason": "The Dec 6 forced cashless exercise is real, but the stock is likely under $1 and illiquid and fails the tradability filter. It is also a Nasdaq delisting case.",
+     "idea": "Jaguar Health warrant reset dilution"
+    },
+    {
+     "ticker": "BZAI",
+     "lean": "short",
+     "reason": "Researched and killed repeatedly this week. The stock is below $1 and untradable.",
+     "idea": "Blaize restatement"
+    },
+    {
+     "ticker": "VWAV",
+     "lean": "short",
+     "reason": "Reverse-split mechanics on a micro-cap; share-count data conflicts, there is no clear borrow, and it fails the liquidity test.",
+     "idea": "VisionWave 1-for-200 reverse split Dec 7"
+    },
+    {
+     "ticker": "INSW",
+     "lean": "short",
+     "reason": "Q4 days are locked in and the reopening risk falls mainly on Q1 2027, which is outside the six-week window. Cal-27 FFA figures are unverified and FRO has already been killed.",
+     "idea": "Tanker Hormuz premium fade"
+    },
+    {
+     "ticker": "CORZ",
+     "lean": "short",
+     "reason": "The bridge loan is due around Nov 2027 and project bonds are expected in early 2027, so the trigger is far off. CORZ is already on the watch list.",
+     "idea": "Core Scientific refinancing"
+    },
+    {
+     "ticker": "WILLAMAGOR",
+     "lean": "short",
+     "reason": "Illiquid Indian small-cap; the JCF petition looks like a negotiated step inside a signed restructuring and no data confirms a repricing within six weeks.",
+     "idea": "McLeod Russel insolvency read-across"
+    },
+    {
+     "ticker": "OHB.DE",
+     "lean": "unclear",
+     "reason": "Bromo and SATCOMBw are driven by EU review timing, which is slow and uncertain. The recent listed moves were driven by Safran-Theon, not space fundamentals.",
+     "idea": "European defence-space consolidation"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-04 01:02:11.838177",
+  "kind": "thesis_opened",
+  "ref": "27",
+  "payload": {
+   "tier": "watch",
+   "ticker": "CORZ",
+   "summary": "Verdict: watch (unchanged). The short trigger (CoreWeave, missed, payment) fired on the desk's own Galaxy re-check memo, not on news, so it is a false positive and the desk should not act on it. No trade. Independent news search could not be run because the search tool hit its usage limit. Tier: watch, no position. Direction short is conditional on a real CoreWeave payment event. Confidence that the alert is noise: high on the trigger text; medium overall. Probability and expected move are not stated in the note. Thesis is capped at small if ever upgraded because diligence is unverified.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-04 01:26:24.024598",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "CORZ",
+     "lean": "unclear",
+     "reason": "CORZ is already on the open watch list and was researched in the last 7 days. The flags add no new first-hand data on price or contract terms. The ERCOT approvals are conditional, so the power would take months to come online. The exit from bitcoin mining is slow-leg news, and the capex-financing risk the desk has flagged for neoclouds and miners is unresolved. The Nov 5 AI/chip selloff has probably repriced the story.",
+     "idea": "Core Scientific conditional ERCOT approvals for up to 1,402 MW, and a largely complete pivot from bitcoin mining to AI hosting"
+    },
+    {
+     "ticker": "IREN",
+     "lean": "unclear",
+     "reason": "IREN is on the open watch list and was rejected in the last 7 days. The flag is a secondary-source headline, and the 8-K claim is not verified in the flag itself. No new information changes the case. The pivot depends on financing and hyperscaler contracts, not on a near-term measurable driver.",
+     "idea": "IREN planning to largely exit bitcoin mining by year-end and redirect capacity to AI hosting"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-04 01:56:32.756893",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "RIOT"
+     ],
+     "direction_lean": "short",
+     "driver": "Riot has a $573M Morgan Stanley bridge due 31 Dec 2026. Hashprice hit a record low of $23.08/PH/day on 3 Dec and BTC is near $51k. The Corsicana build needs about $5.5B, and the Anthropic-anchored lease carries a 12% rent-credit fallback. The bridge refinancing or an equity or convertible raise is likely within weeks.",
+     "why_now": "The hard deadline falls in 4 weeks. Bank lending to speculative AI projects is tightening, and miners are selling BTC into a falling hashprice.",
+     "angle": "First pull the latest Riot 8-K and 10-Q for bridge terms, extension options, and any announced take-out financing. Then check BTC holdings and monthly production reports against the hashprice. Check Anthropic lease conditions, in particular whether the financing-contingent or rent-credit terms make the tenant fund the build. Kill the short if a bridge refinancing or investment-grade project debt is announced, or if BTC rebounds sharply. Also check borrow, liquidity and the price action since 3 Dec.",
+     "measurable_by": "Riot 8-Ks and monthly production updates, the Morgan Stanley bridge agreement, hashprice indices (record $23.08/PH/day), the BTC price, and any ATM or convertible prospectus filings.",
+     "sources": [
+      "Mission#1013 notes (Bitcoin Magazine, cryptonews, Glassnode via Observatorio Blockchain)",
+      "Mission#1020 sweep"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [],
+     "from_missions": [
+      1013,
+      1020
+     ]
+    },
+    {
+     "tickers": [
+      "APLD"
+     ],
+     "direction_lean": "short",
+     "driver": "Applied Digital is a CoreWeave landlord at Polaris Forge 1. Its financing cost is about 2.6x base rent, so the headline lease value overstates net economics. It needs financing in Q1 2027, which implies dilution or expensive debt. CoreWeave unsecured 2032 notes trade at about 74.9 cents with record CDS.",
+     "why_now": "Banks are tightening on neocloud counterparties and speculative projects. CoreWeave credit is distressed, and APLD's Q1 2027 funding need comes while the market is repricing the sector.",
+     "angle": "Verify the lease and financing terms in APLD filings: rent per MW, the debt coupon, credit enhancements, the CoreWeave share of contracted revenue (about 30%), and hyperscaler lease dilution. Check the price action since the 20 Nov fall of 12%, and whether the stock is already priced for the stress. Kill the short if a hyperscaler-backed investment-grade financing closes or the CoreWeave bonds rally.",
+     "measurable_by": "APLD 10-Q and 8-K filings, financing prospectuses, CoreWeave bond prices and CDS, and the APLD share count and price.",
+     "sources": [
+      "Mission#1020 notes (Yahoo, Business Wire)",
+      "Mission#1010 (bondterminal.com/issuers/coreweave-inc, TIKR)"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1020,
+      1010
+     ]
+    },
+    {
+     "tickers": [
+      "CIFR"
+     ],
+     "direction_lean": "unclear",
+     "driver": "Cipher is an AWS tenant with about $5.6bn of debt and an $850m convertible. The stock is down about 58% in a month. It absorbed about $359m of tenant design changes at Barber Lake, and the lease is with a leading AI lab, possibly Anthropic. The risk is an overshoot against the hyperscaler-backed tenant credit.",
+     "why_now": "The stock has had a 58% drawdown in a month, so the question is whether the funding stress is already priced. A tenant-credit or financing headline could swing it either way within weeks.",
+     "angle": "Check the stock's drawdown against the quality of the tenant contracts. Verify the AWS Stingray lease terms and the Barber Lake tenant identity and credit support. Check the convertible terms and the debt maturity schedule. A long needs evidence that debt service is covered by hyperscaler-grade rent; a short needs a funding gap or a tenant renegotiation. Test both sides first.",
+     "measurable_by": "Cipher 8-Ks and 10-Qs, lease disclosures, the convertible indenture, and the daily price and volume.",
+     "sources": [
+      "Mission#1020 notes (Yahoo, PR Newswire)",
+      "Mission#1013 notes"
+     ],
+     "urgency": "soon",
+     "priority": 2,
+     "from_leads": [],
+     "from_missions": [
+      1020,
+      1013
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "GPMT",
+     "lean": "short",
+     "reason": "It is already delisted to OTC Pink and trades near 4% of book value, so the forced-selling event has occurred. It also fails the liquidity and price filters.",
+     "idea": "Granite Point after the NYSE suspension"
+    },
+    {
+     "ticker": "BFLR",
+     "lean": "short",
+     "reason": "Micro-cap with the suspension already known and scheduled for 8 Dec. It fails the tradability filter.",
+     "idea": "BlueFlare Nasdaq suspension"
+    },
+    {
+     "ticker": "JAGX",
+     "lean": "short",
+     "reason": "Warrant repricing and cashless exercise are known, the cashless exercise is on 6 Dec, and the dilution is not quantified. It is likely a sub-$1 name that fails the liquidity filter.",
+     "idea": "JAGX warrant repricing dilution"
+    },
+    {
+     "ticker": "MSTR",
+     "lean": "short",
+     "reason": "Discretionary, not forced, pressure. The runway figures conflict, the next 8-K is a pure 'might' with unverified data, and index exclusion flows are small.",
+     "idea": "Strategy STRC buyback and BTC sales"
+    },
+    {
+     "ticker": "DJT",
+     "lean": "short",
+     "reason": "The margin-call LTV is redacted and sales would be private and invisible. It cannot be measured first-hand, and the stock has already fallen about 9%.",
+     "idea": "Trump Media Blockchain.com loan liquidation"
+    },
+    {
+     "ticker": "AVIO.MI",
+     "lean": "unclear",
+     "reason": "It is already held on the desk's watch list. The 3.5% spread is flat, there is no new information, and the golden power timing is unconfirmed.",
+     "idea": "Iceye bid for Avio"
+    },
+    {
+     "ticker": "CORZ",
+     "lean": "short",
+     "reason": "The missed-payment premise could not be verified, and the desk already researched and killed the idea. It is a watch.",
+     "idea": "Core Scientific CoreWeave exposure"
+    },
+    {
+     "ticker": "GLXY",
+     "lean": "short",
+     "reason": "The desk closed its watch and it was rejected in the last week. There is no new information beyond the single-tenant CoreWeave exposure already known.",
+     "idea": "Galaxy Helios landlord to CoreWeave"
+    },
+    {
+     "ticker": "FRO",
+     "lean": "unclear",
+     "reason": "Already researched and killed several times this week. There is no forward-curve data to test equity against FFA.",
+     "idea": "Tanker Hormuz premium"
+    },
+    {
+     "ticker": "DLHC",
+     "lean": "short",
+     "reason": "Distress is slow-moving. The refinancing trigger is Sept 2027 and the covenant holiday runs to Q3 2027. It is not an act-now driver.",
+     "idea": "DLH covenant holiday and contingent fee"
+    },
+    {
+     "ticker": "FTFT",
+     "lean": "short",
+     "reason": "A micro-cap with reverse splits and unconfirmed price adjustments. It likely fails the liquidity filter and the pricing data is unreliable.",
+     "idea": "Future FinTech dilution"
+    },
+    {
+     "ticker": "BZAI",
+     "lean": "short",
+     "reason": "Researched and killed repeatedly in the last week, and on the rejected list. The restatement size is still unquantified.",
+     "idea": "Blaize restatement"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-04 02:56:35.727963",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "MSTR"
+     ],
+     "direction_lean": "short",
+     "driver": "Strategy is funding STRC buybacks from USD cash ($810.6M at 29 Nov, $227.1M used in the latest week) against $893.3M of remaining authorization. Cash and authorization run out in about 3-4 weeks, so BTC sales become the marginal funder. BTC near $51-53K is below the $75,424 average cost, and the stock hit a 52-week low on 3 Dec.",
+     "why_now": "The weekly 8-K is expected 7 Dec and will show whether USD cash fell further and whether any BTC was sold. A year-end tax-loss sale is a speculative extra motive. Sale disclosure would hit BTC spot and MSTR directly.",
+     "angle": "Read the 7 Dec 8-K first: USD cash change, STRC repurchases, BTC count versus 852,500. Check STRC price versus the $100 par and the mNAV from the 10-Q share count. Kill the idea if the cash reserve is replenished via ATM or if the 8-K shows no buyback pace. Be wary of a drop that has already priced the sale (a 15% fall on 3 Dec), and avoid chasing it. Note the conflicting Bitcoin Magazine claim of no sales since May, which the 10 Aug 8-K shows is wrong.",
+     "measurable_by": "Strategy weekly 8-K (BTC held, USD cash, STRC repurchase amounts); STRC price versus par; BTC spot",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1050446/000119312526480940/mstr-20261130.htm",
+      "https://news.bitcoin.com/finance/saylor-strategy-shrink-strc-5-billion-sell-bitcoin/"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [],
+     "from_missions": [
+      1024
+     ]
+    },
+    {
+     "tickers": [
+      "DJT",
+      "COIN"
+     ],
+     "direction_lean": "short",
+     "driver": "Trump Media's $200M Blockchain.com loan transferred title of the pledged bitcoin to the lender, and Sept-30 figures leave only about 3 BTC unencumbered. That conflicts with the stated sales plan. BTC near $50k adds balance-sheet pressure.",
+     "why_now": "BTC is at multi-month lows and the next DJT 8-K or 10-K disclosure could reveal sales, lender actions or impairment. Earliest maturity is around May 2027, so this is a disclosure-driven setup, not a maturity-driven one.",
+     "angle": "Verify the 1 Dec 8-K loan terms: collateral top-up triggers, LTV, who holds title, and whether any BTC is free. Check the DJT cash runway versus the BTC mark. Treat COIN (lender to DJT, custodian for Metaplanet) as secondary and only if direct exposure is shown. Kill if the loan has no margin trigger and DJT has ample cash. DJT may already price BTC beta, so check the price action and short interest.",
+     "measurable_by": "DJT 8-K of 1 Dec; BTC-USD spot; DJT 10-Q/8-K digital asset disclosures",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1849635/000143774926038691/djt20261201_8k.htm"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1025
+     ]
+    },
+    {
+     "tickers": [
+      "RIOT"
+     ],
+     "direction_lean": "short",
+     "driver": "The $573M Rockdale bridge facility (Morgan Stanley agent) matures 31 Dec 2026 with only $20.8M drawn, so the real cash due is small. The bigger problems are liquidity of about $950M against $4.4-4.9B of project debt for Corsicana, BTC sales at 4.3x production, and the 2030 convertible notes becoming convertible in Q4. The $50M revolver has no headroom.",
+     "why_now": "The maturity is within four weeks, and an extension, takeout, equity raise or ATM use is likely to be disclosed by then. BTC near $50k and falling hashprice weaken self-funding.",
+     "angle": "Check the 8-Ks since 4 Nov for an extension or amendment. Compute the dilution via ATM use (a $500M ATM is about 6.7% at $20). Verify whether Anthropic's credit supports the Corsicana project financing, and the 12% rent-credit fallback. Kill if financing is announced or if the bridge is simply extended or repaid with the $20.8M drawn. Check for crowding in the short and the price move since the October drop.",
+     "measurable_by": "RIOT 8-Ks and 10-Q Note 11; ATM prospectus filings; BTC sales in monthly production updates; hashprice",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm",
+      "https://www.sec.gov/Archives/edgar/data/1167419/000110465926097330/riot-20260810x8k.htm"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1023,
+      1026
+     ]
+    },
+    {
+     "tickers": [
+      "BWET"
+     ],
+     "direction_lean": "short",
+     "driver": "BWET holds about 90% TD3C and rose about 20% over 20 days while listed tanker equities were flat to down. The Hormuz transit premium widened (TD3C/TD34 from about 1.6x to about 3.1x) even though freight outside the strait fell about 61%, so the ETF looks stretched.",
+     "why_now": "A Hormuz reopening or a TD3C methodology change or suspension (Mercuria v Baltic judgment pending) could compress the premium. The divergence is visible today.",
+     "angle": "Check BWET's price versus the TD3C FFA curve, roll and contango costs, and liquidity (the ETF may be thin; confirm it clears $2M a day). Verify the Mercuria v Baltic judgment date. Kill if the TD3C premium keeps widening or the ETF does not clear the liquidity threshold. Compare with INSW, TNK and DHT, which have Q4 booked at high rates but trade flat.",
+     "measurable_by": "Baltic TD3C and TD34 assessments; BWET NAV and price; Hormuz transit counts (SARI and trackers)",
+     "sources": [
+      "https://cyprusshippingnews.com/2026/11/26/good-times-bad-times-the-premium-stays-with-the-strait/",
+      "https://www.rivieramm.com/news-content-hub/vlcc-hormuz-transit-premium-holds-firm-despite-wider-rate-normalisation-90715"
+     ],
+     "urgency": "soon",
+     "priority": 2,
+     "from_leads": [],
+     "from_missions": [
+      1029
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "AVIO.MI",
+     "lean": "long",
+     "reason": "Already on the desk watch list. The spread is about 3.5% and depends on Leonardo's decision and golden power clearance, with a thin merger-arb payoff and unverified filings.",
+     "idea": "Iceye-Avio tender spread trade"
+    },
+    {
+     "ticker": "CORZ",
+     "lean": "short",
+     "reason": "Already researched and held or killed. There is no evidence of a CoreWeave missed payment, and it has the smallest drawdown of the landlords, which makes the price ambiguous.",
+     "idea": "CoreWeave landlord chain and missed-payment trigger"
+    },
+    {
+     "ticker": "GLXY",
+     "lean": "short",
+     "reason": "Researched and rejected in the last 7 days with no new information. Already down 53% over 60 days.",
+     "idea": "Galaxy Helios single-tenant risk"
+    },
+    {
+     "ticker": "APLD",
+     "lean": "short",
+     "reason": "Large CoreWeave lease but credit-wrapped, no near-term trigger, and already down about 40%.",
+     "idea": "APLD CoreWeave lease exposure"
+    },
+    {
+     "ticker": "VWAV",
+     "lean": "short",
+     "reason": "Micro-cap that does not meet the tradability filter, and the reverse-split event is effective Dec 7 with the warrant reset possibly already passed.",
+     "idea": "VWAV reverse split and warrant overhang"
+    },
+    {
+     "ticker": "IZM",
+     "lean": "short",
+     "reason": "Thin float, the hearing deadline is today, and it is too illiquid to trade.",
+     "idea": "ICZOOM Nasdaq suspension"
+    },
+    {
+     "ticker": "CORZ",
+     "lean": "unclear",
+     "reason": "The ERCOT 10 Dec and PUCT 17 Dec gates are conditional classifications, the rules could not be read, and the governor's moratorium pledge is political. This is a watch, not a measured driver.",
+     "idea": "ERCOT large-load gating for miners and AI sites"
+    },
+    {
+     "ticker": "CAN",
+     "lean": "short",
+     "reason": "The clean equipment-only exposure, but the unit error and unverified figures mean there is no measured driver.",
+     "idea": "Hashprice record low and miner capitulation"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-04 03:56:35.254270",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "DJT"
+     ],
+     "direction_lean": "short",
+     "driver": "Trump Media's $200M Blockchain.com loan is a title transfer with an 87% LTV liquidation trigger and a custodian sweep that reaches Yield Program BTC. With BTC near $52.5k, implied LTV is roughly 81-85%. The 14 Dec TAE merger vote adds a dated catalyst.",
+     "why_now": "BTC is at realized price (~$52.9k) and about 4% above $50k. A further 2-5% drop would put the loan at or near the trigger. The stock is already down ~65% from its high, but the collateral mechanics are new information. The 14 Dec vote is within six weeks.",
+     "angle": "First, rebuild the post-refinancing BTC count and the collateral split from the 8-K and exhibits, including how much is in the title-transferred pool versus the Coinbase collar and the Yield Program. Compute the BTC price that triggers 87% LTV and any cure rights. Then check borrow availability and cost, plus the TAE vote and consent-solicitation terms. Kill it if the company posts extra collateral or discloses a large unencumbered BTC balance, or if BTC bounces well above $58k.",
+     "measurable_by": "BTC spot against the computed 87% LTV trigger price; DJT 8-Ks and the 14 Dec proxy; Blockchain.com and custodian disclosures; short borrow fee.",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1849635/000143774926038691/djt20261201_8k.htm",
+      "https://www.sec.gov/Archives/edgar/data/1849635/000143774926038692/ex_1053279.htm"
+     ],
+     "urgency": "now",
+     "priority": 5,
+     "from_leads": [],
+     "from_missions": [
+      1037,
+      1038
+     ]
+    },
+    {
+     "tickers": [
+      "RIOT"
+     ],
+     "direction_lean": "short",
+     "driver": "The $573M Morgan Stanley bridge matures 31 Dec with only ~$20.8M drawn, and the Corsicana project debt is not yet raised. Q3 BTC sales were ~6.5x mined output, so the BTC cushion is nearly exhausted. The 2030 convert conversion window is open, and the company intends to settle in common stock, about 40M shares if fully converted.",
+     "why_now": "The bridge expiry is inside the six-week window. Hashprice is at a record low and BTC is at ~$52k. The movers bank flags neocloud and miner capex funding stress as a move from wait to avoid or short.",
+     "angle": "Check EDGAR daily for an 8-K on a bridge extension or refinancing and for any ATM or conversion settlement filings. Verify the cash burn and capex schedule against the $669M cash at 30 Sep. Quantify Anthropic tenant concentration and the contingent reimbursement liability. Confirm borrow cost and the stock's drawdown so far. Kill it if project financing closes at reasonable terms or the bridge is extended without dilution.",
+     "measurable_by": "Riot 8-Ks and 10-Q liquidity note, the conversion and settlement notices, the bridge amendment, BTC sale disclosures in monthly updates, and hashprice.",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm",
+      "https://www.sec.gov/Archives/edgar/data/1167419/000110465926097330/riot-20260810x8k.htm"
+     ],
+     "urgency": "soon",
+     "priority": 4,
+     "from_leads": [],
+     "from_missions": [
+      1035,
+      1036
+     ]
+    },
+    {
+     "tickers": [
+      "MSTR"
+     ],
+     "direction_lean": "short",
+     "driver": "mNAV has fallen to ~0.7-0.9x after the MSCI deletion. Strategy is funding ~$220M/week of STRC buybacks, and buybacks since October exceed BTC purchases. Cash plus the remaining authorization covers only about 4 weeks. A ~$1.04B reserve-to-cash reclassification is unexplained. August 8-K showed BTC was sold to fund buybacks.",
+     "why_now": "The weekly 8-K on 7 Dec will show whether BTC was sold to fund the buybacks. BTC near $50k is a stress test for the preferred stack, and the stock is down ~64% from its high.",
+     "angle": "Read the 7 Dec 8-K for BTC sold and USD cash and reserve changes. Compute mNAV using diluted share counts and net debt plus preferreds. Check the unexplained reclassification and the dividend obligations. Because the stock has already fallen ~50% in 20 days, check the crowding and borrow cost, and avoid chasing. Kill it if the cash reserve is rebuilt or buybacks stop.",
+     "measurable_by": "Strategy weekly 8-Ks (BTC held, BTC sold, USD cash and reserve, STRC repurchases), BTC price, mNAV.",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1050446/000119312526480940/mstr-20261130.htm"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [],
+     "from_missions": [
+      1034,
+      1038
+     ]
+    },
+    {
+     "tickers": [
+      "AVIO.MI"
+     ],
+     "direction_lean": "unclear",
+     "driver": "The ICEYE EUR 41.00 tender offer for Avio trades at EUR 39.60, implying ~80% deal probability. Open items are Consob approval, golden power review, the 66.67% minimum acceptance and Leonardo's 18.04% stake decision.",
+     "why_now": "Italian state involvement is now in the press. A Leonardo board decision or Consob approval would reprice the spread within weeks.",
+     "angle": "The desk already holds an open watch, so only proceed if something material changed. Check Consob filings for the offer document and golden power notices. Map the holders to gauge the 66.67% threshold: Leonardo 18.04%, Advent 6.54%, Goldman 5.33%, Barclays 3.77%, Delfin 3.49%. The financing and guarantee terms are unpublished. Kill it if the spread moves to a binary outcome without new data.",
+     "measurable_by": "Consob offer document, Presidency of the Council golden power decision, Leonardo board press release, spread to EUR 41.",
+     "sources": [
+      "milanofinanza.it",
+      "Il Sole 24 Ore"
+     ],
+     "urgency": "soon",
+     "priority": 2,
+     "from_leads": [],
+     "from_missions": [
+      1043
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "CIFR",
+     "lean": "long",
+     "reason": "The 58% move is stale and the stock is already up ~34% in five days. The main drivers (Texas permit risk, dilution) are unverified, and the bond and borrow pricing is missing.",
+     "idea": "Cipher Mining oversold vs AWS tenant credit"
+    },
+    {
+     "ticker": "APLD",
+     "lean": "short",
+     "reason": "It has ample cash today and the funding gap lies ahead. Conflicting figures remain unreconciled and there is no dated catalyst.",
+     "idea": "Applied Digital financing cost vs rent"
+    },
+    {
+     "ticker": "CORZ",
+     "lean": "short",
+     "reason": "No CoreWeave missed payment was confirmed. The desk already researched and killed this idea, and the $1.125B bridge loan is not a default.",
+     "idea": "CORZ armed trigger on CoreWeave missed payment"
+    },
+    {
+     "ticker": "NBIS",
+     "lean": "unclear",
+     "reason": "The desk already holds it as a closed watch. The thesis rests on headline-only sources and the dossier flags the $9.9bn figure as unsourced.",
+     "idea": "Neocloud funding market winners and losers"
+    },
+    {
+     "ticker": "BWET",
+     "lean": "short",
+     "reason": "The Cal-27 FFA curve and borrow fees needed for the decision are missing, and the Hormuz premium is binary. INSW pays an ex-dividend on 9 Dec, which complicates a pair.",
+     "idea": "Tanker equities vs BWET Hormuz premium unwind"
+    },
+    {
+     "ticker": "FUN",
+     "lean": "long",
+     "reason": "The insider buying came into a rebound, with no measured near-term driver.",
+     "idea": "Six Flags insider buying cluster"
+    },
+    {
+     "ticker": "BFLR",
+     "lean": "short",
+     "reason": "The stock was already at $0.02 and fails the tradability filter. Forced selling is essentially over.",
+     "idea": "Nasdaq suspension of BlueFlare and Aimei"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-04 04:56:39.217945",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "DJT"
+     ],
+     "direction_lean": "short",
+     "driver": "Trump Media's BTC-collateralised loans (Blockchain.com liquidation LTV 87%, margin-call level redacted) sit roughly 82-86% LTV at ~$51.8K BTC. A further 1-5% BTC fall reaches liquidation, and the lender takes title to the coins with sweep and rehypothecation rights. Shares are near the 52-week low of $3.37.",
+     "why_now": "BTC is testing $50k and touched its lowest since Aug 2024 on 3 Dec. The 2 Dec 8-K is fresh. The TAE merger vote is on 14 Dec, and a forced sale or margin-call 8-K could land within days.",
+     "angle": "First, re-derive LTV from the 2 Dec 8-K and Exhibit 10.2 Schedule 4 at BTC $48k, $50k and $52k. Check for any margin-call 8-K or on-chain transfers from the TMTG wallets to Coinbase, Crypto.com or Blockchain.com. Read the Coinbase collar terms (blank in the exhibit). Confirm whether the IBIT holding exists, since the $433M cash condition depends on it. Resolve the 14 Dec meeting time and whether the TAE vote is by written consent. Check borrow and short interest and liquidity. Kill it if BTC reclaims $58k+ or the company posts extra collateral. Treat the short as BTC beta with a convex tail; the stock is already near its lows, so size small.",
+     "measurable_by": "BTC spot against the LTV threshold; the 2 Dec 8-K (sec.gov/\u2026/000143774926038691) and Exhibit 10.2; any new 8-K; on-chain wallet flows.",
+     "sources": [
+      "2 Dec 8-K (sec.gov/\u2026/000143774926038691) and Exhibit 10.2 Schedule 4",
+      "Filed Coinbase Initial Loan Confirmation exhibit",
+      "Blockchain.com term sheet"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [],
+     "from_missions": [
+      1046,
+      1054
+     ]
+    },
+    {
+     "tickers": [
+      "RIOT"
+     ],
+     "direction_lean": "short",
+     "driver": "A $573M Morgan Stanley delayed-draw bridge for Rockdale matures 31 Dec 2026 with only $20.8M drawn at 30 Sep and no disclosed take-out. The 0.75% 2030 convert ($594.4M) has an open Q4 conversion window with stated intent to settle in shares, roughly 40M new shares at about $14.86. Corsicana rent starts 28 Jun 2027 and Rockdale capacity Dec 2027, and the lease carries a 12% rent-credit fallback if project financing is unavailable.",
+     "why_now": "The bridge expires in 4 weeks. BTC at ~$52k pressures mining cash flow. Financing news (draw, extension, ATM, S-3 or conversion notice) is likely before year-end, in a tape where neocloud financing is souring.",
+     "angle": "Verify from the 10-Q Note 11 and the 8-K of 14 Aug whether the facility has extension options and whether undrawn amounts are simply allowed to lapse (a low draw weakens the maturity risk). Search EDGAR for ATM prospectus supplements, S-3 filings and conversion notices since 18 Nov. Check price action over 3-4 Dec and the borrow. Kill it if a refinancing is announced or the facility is shown to be undrawn and non-binding. Do not chase if the stock already dropped hard with BTC.",
+     "measurable_by": "RIOT 8-K, 424B5 and S-3 filings; 10-Q Note 11 and Note 3; BTC price; hashprice (~$23/PH/day).",
+     "sources": [
+      "8-K filed 14 Aug 2026 (sec.gov) and 10-Q Note 11 and MD&A",
+      "10-Q Note 3 and Part II Item 5 (sec.gov); Q3 2026 release"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1047,
+      1048
+     ]
+    },
+    {
+     "tickers": [
+      "MARA",
+      "CLSK"
+     ],
+     "direction_lean": "short",
+     "driver": "Forced or debt-funded BTC selling among miners as hashprice sits near $23/PH/day and BTC is ~$52k. CLSK has $2.276B 7.875% secured notes (first interest due 1 Apr 2027) and sells new BTC. MARA faces 2027 convertible put pressure and will sell BTC to meet puts, while authorising $500M of buybacks at 0.74x book. An estimated -5.58% difficulty cut is due ~11-12 Dec.",
+     "why_now": "Hashprice is at multi-year lows, BTC is testing $50k, and the next monthly production and treasury updates plus the difficulty adjustment fall within the window.",
+     "angle": "Pull the latest monthly production releases and 10-Q figures for BTC held, sold, cash and debt, and compute cash cost per BTC against $52k. Confirm hashprice from a single source (the record-low claim is unverified). Check short interest and borrow, since both are crowded miner shorts. Kill it if BTC rebounds above ~$58k or difficulty drops more than expected. Prefer the name where forced selling is documented in filings (CLSK).",
+     "measurable_by": "mempool.space difficulty adjustment API; hashprice index; monthly production releases and 8-Ks; BTC price.",
+     "sources": [
+      "https://mempool.space/api/v1/difficulty-adjustment",
+      "https://bitcoinmagazine.com/news/bitcoin-miners-hashprice-difficulty-cut",
+      "https://www.crowdfundinsider.com/2026/11/324245-bitcoin-mining-hashrate-returns-above-1-zh-s-while-hashprice-hits-multi-year-lows/"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1048,
+      1054
+     ]
+    },
+    {
+     "tickers": [
+      "BWET",
+      "INSW"
+     ],
+     "direction_lean": "short",
+     "driver": "The Hormuz transit premium in TD3C (Ras Tanura to China) has held or widened while freight outside the strait has collapsed (TD3C is 3.1x TD34). The Mercuria v Baltic case could declare that TD3C should not have been published, and a panellist has quit the panel. BWET is about 90% TD3C front strip.",
+     "why_now": "Oil is two-sided on reports that the strait could reopen within two days under a new proposal. Any reopening collapses the premium, and the legal ruling is a further catalyst.",
+     "angle": "Check the TD3C and TD34 spread daily and the BWET NAV against the futures curve. Quantify how much backwardation is already priced; a short must beat the roll. Confirm the BWET fee, cash and share-creation structure (10-Q) and its liquidity and borrow. Treat INSW as a secondary expression (Q4 rates locked in, so the risk is to 2027 expectations). FRO is in the held/killed list, so do not use it. Kill it if the strait stays closed or TD3C is re-endorsed.",
+     "measurable_by": "Baltic TD3C and TD34 daily assessments; BWET NAV and holdings (10-Q); Brent and Hormuz news flow; court docket in Mercuria v Baltic.",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1610940/000121390026119638/ea0310670-10q_amplify.htm",
+      "https://seekingalpha.com/article/4973973-bwet-a-unique-etf-offering-exposure-to-tanker-freight-futures"
+     ],
+     "urgency": "soon",
+     "priority": 2,
+     "from_leads": [],
+     "from_missions": [
+      1052
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "MSTR",
+     "lean": "short",
+     "reason": "No BTC sales in the latest 8-K. The $893M preferred buyback would need only ~2% of holdings, and the cushion is large. The stock already fell ~15% on 3 Dec. Watch the next Monday 8-K only.",
+     "idea": "Strategy next 8-K: BTC sales as marginal funder"
+    },
+    {
+     "ticker": "CORZ",
+     "lean": "short",
+     "reason": "CORZ was recently researched and killed or held on the watch list, and nothing material changed. The Pecos Batch Zero and Texas moratorium items are months away.",
+     "idea": "Core Scientific and IREN exit from mining, ERCOT approvals"
+    },
+    {
+     "ticker": "IREN",
+     "lean": "unclear",
+     "reason": "On the open watch list and on the rejected list. The Microsoft delay and EBITDA cut are already known and the analyst target cuts are in the price.",
+     "idea": "IREN Microsoft Childress delay"
+    },
+    {
+     "ticker": "CRWV",
+     "lean": "short",
+     "reason": "No confirmed default, and the stress is already in bonds and CDS. It is rejected and watched, with no new data. Landlord read-across is thin and unverified (Cipher tenancy unconfirmed).",
+     "idea": "CoreWeave credit and landlord read-across"
+    },
+    {
+     "ticker": "APLD",
+     "lean": "short",
+     "reason": "The 2.6x financing-to-rent claim could not be reproduced and no overshoot was evidenced. Project finance is not expected until Q1 2027, so the catalyst is too far out. Borrow and bond quotes are missing.",
+     "idea": "Applied Digital and Cipher: financing cost vs headline leases"
+    },
+    {
+     "ticker": "CIFR",
+     "lean": "short",
+     "reason": "Dilution is real but known (6.89% effective rate on the converts). No near-term catalyst and no pricing evidence.",
+     "idea": "Cipher dilution from zero-coupon converts"
+    },
+    {
+     "ticker": "MCLEODRUSS.NS",
+     "lean": "unclear",
+     "reason": "The NCLT petition text, hearing date and stock reaction are unchecked. The data conflicts (OTS vs 793 crore, pledge data, auditor status) and NCLT timelines are slow. The stock is already 51% off its high and the name is likely illiquid. A watch.",
+     "idea": "McLeod Russel Section 7 petition"
+    },
+    {
+     "ticker": "AVIO.MI",
+     "lean": "long",
+     "reason": "Already on the open watch list. The spread is only ~3.5% with no confirmed Consob filing or golden power notification, and the deal probability is not clearly mispriced.",
+     "idea": "ICEYE-Avio tender spread"
+    },
+    {
+     "ticker": "MSTR",
+     "lean": "short",
+     "reason": "Duplicate of the Strategy idea above. BTC-beta expressions are better made through the weaker balance sheets (DJT, miners).",
+     "idea": "BTC $50k put wall and ETF flows"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-04 05:56:36.712332",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "DJT"
+     ],
+     "direction_lean": "short",
+     "driver": "Trump Media's bitcoin-backed loans (Blockchain.com and Coinbase Credit, dated 30 Nov) use title transfer with a 12-hour margin cure. Derived LTV is about 83-87% against an 87% liquidation trigger, so a small BTC drop could force collateral action. BTC is at about $51.5k and below the $52.9k realized price.",
+     "why_now": "BTC is falling and sits near the derived trigger. The 14 Dec TAE merger vote is a dated catalyst. An Item 2.04 or a margin-call disclosure could come any day, and DJT reportedly is considering BTC sales.",
+     "angle": "Verify first: the 8-K loan terms, the pledged BTC quantity (the derived ~4,463-4,675 BTC against 4,260.73 BTC in the 10-Q), and the actual trigger level, which is redacted. Then compute the BTC price at which LTV hits 87%. Check DJT borrow availability and short interest, and how much of the fall is already priced. Kill if BTC rebounds above about $56k, if the lenders or DJT cure by adding collateral, or if the merger vote changes the capital structure.",
+     "measurable_by": "DJT 8-K (30 Nov/1 Dec) and any Item 2.04 filing; BTC spot price against the derived trigger; on-chain wallet movements from DJT custody addresses; the 14 Dec TAE vote result.",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1849635/000143774926038691/djt20261201_8k.htm",
+      "https://cointelegraph.com/news/trump-media-reveals-bitcoin-backed-loan-terms-as-btc-plunges-12"
+     ],
+     "urgency": "now",
+     "priority": 5,
+     "from_leads": [],
+     "from_missions": [
+      1058,
+      1065
+     ]
+    },
+    {
+     "tickers": [
+      "MSTR"
+     ],
+     "direction_lean": "short",
+     "driver": "The Strategy 8-K due 7 Dec is a hard-data test of whether BTC is being sold or USD Cash is being drawn down. Baseline USD Cash is $810.6M, and estimated runway is about 3-3.6 weeks at current burn. MSCI removal creates $1.1B-$2.8B of passive selling pressure. BTC is below the realized price.",
+     "why_now": "The filing lands on the next trading day (7 Dec). MSTR is already down about 50% over 20 days, so the setup depends on the filing content, not the drift.",
+     "angle": "Check the 7 Dec 8-K for four things: a BTC Sold row, the USD Cash change, STRC buyback and ATM activity, and any reserve-to-cash transfer. A reserve-to-cash move of up to $1.0B is the non-sale route and would be the bearish-thesis killer. Compute mNAV from share count and market cap, which are unverified. A BTC Sold row would confirm the short. If cash rises through a reserve transfer with no sales, the idea is dead. Check how much of the fall is already priced.",
+     "measurable_by": "Strategy 8-K filed 7 Dec (BTC Sold row, USD Cash, STRC authorization); MSTR share count and mNAV; MSCI implementation date; IBIT/BTC flows.",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1050446/000119312526480940/mstr-20261130.htm",
+      "https://www.sec.gov/Archives/edgar/data/1050446/000119312526470961/mstr-20261123.htm",
+      "https://news.bitcoin.com/finance/saylor-strategy-shrink-strc-5-billion-sell-bitcoin/"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [],
+     "from_missions": [
+      1057,
+      1065
+     ]
+    },
+    {
+     "tickers": [
+      "CLSK",
+      "MARA"
+     ],
+     "direction_lean": "short",
+     "driver": "Hashprice is at record lows near $23-26 per PH/s per day, and the December difficulty cut looks modest at about -5% to -12%, which gives little relief. CleanSpark has said it will sell nearly all newly mined BTC. MARA has already sold about 13,597 BTC after Q3 while also running a buyback. Miner margins are compressed while BTC sits below the realized price.",
+     "why_now": "Hashprice is at record lows today and the December difficulty adjustment is imminent. Miner BTC sales add to the supply overhang when ETF flows are already negative.",
+     "angle": "Verify the monthly production and holdings updates for November, which are due in early December. Compare the difficulty adjustment with hashprice. Look for rig price cuts and any CryptoQuant miner outflow data. Stay aware that outflows do not equal sales. Check CLSK versus MARA relative performance, borrow cost, and how much is already priced after the 20-day drop. Kill if BTC rebounds above $56k or if the difficulty cut exceeds 12%.",
+     "measurable_by": "Monthly production/holdings releases from CLSK and MARA; Hashrate Index hashprice; the difficulty adjustment (coinwarz); CryptoQuant miner flows; BTC spot price.",
+     "sources": [
+      "tokenpost",
+      "Pickaxe",
+      "Cointelegraph",
+      "CryptoQuant",
+      "Glassnode"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1060
+     ]
+    },
+    {
+     "tickers": [
+      "RIOT"
+     ],
+     "direction_lean": "short",
+     "driver": "The $573M Rockdale bridge matures 31 Dec 2026, with $20.8M drawn at 30 Sep. No extension, takeout or backstop has been disclosed. Unused dilution routes are the $500M ATM and the 2030 convert (about 40M shares on full share settlement). The Corsicana tenant reimbursement fallback converts to rent credits at 12% interest if financing cannot be raised.",
+     "why_now": "The maturity is within four weeks, and any 8-K, ATM draw or extension would land before year-end. Peers are already moving toward debt financing at high coupons.",
+     "angle": "Verify first the drawn amount, the extension options and the bridge terms in the 10-Q and 8-Ks. Watch for an ATM prospectus supplement, an 8-K on refinancing, or a convert notice. The bridge is ring-fenced to the subsidiary, so a missed refinancing would hit the Rockdale asset rather than the parent. If the drawn amount is small, this is a weak driver and the thesis becomes dilution-only. Kill if a bridge extension or takeout is announced or if AMD-linked financing closes.",
+     "measurable_by": "Riot 8-Ks and 10-Q; ATM prospectus supplements; convert notices; the Rockdale bridge agreement; AMD lease milestones.",
+     "sources": [
+      "Riot Form 10-Q filed Nov 4 2026",
+      "sec.gov/\u2026/000110465926097330/riot-20260810x8k.htm",
+      "sec.gov/\u2026/000110465926111003/riot-20260921x8k.htm"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1059
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "MYR.AX",
+     "lean": "unclear",
+     "reason": "Already researched and on the desk watch list. The stock is already below the 0.21-0.22 band at 0.195. The 19-closure list is confirmed but was anticipated, and the AGM on 10 Dec is the only near-term catalyst. The 22% fall over 20 days is unexplained and no bid is confirmed.",
+     "idea": "Myer on the David Jones closure list and AGM"
+    },
+    {
+     "ticker": "SCG.AX",
+     "lean": "long",
+     "reason": "DJ is only about 1.8% of gross rent. Re-letting economics are weak and guarantees may run into mid-2027. No near-term measurable driver. This is a slow leg.",
+     "idea": "Scentre re-letting of closing David Jones stores"
+    },
+    {
+     "ticker": "AVIO.MI",
+     "lean": "long",
+     "reason": "Already on the desk watch list. The spread is about 3.5% and has been flat for two weeks. Timing for Leonardo and golden power is disputed, with no confirmed filing, and there is no new information.",
+     "idea": "ICEYE-Avio merger arbitrage"
+    },
+    {
+     "ticker": "BWET",
+     "lean": "short",
+     "reason": "The thesis is narrowed. Mercuria's claim is now a declaration only, so a court-ordered suspension is less likely. FFA curve and borrow data are unverified. The judgment date is unknown.",
+     "idea": "BWET and the TD3C index risk"
+    },
+    {
+     "ticker": "APLD",
+     "lean": "short",
+     "reason": "The bond marks are stale. The 2.6x interest-to-rent claim does not hold under standard definitions. The stock just bounced 30%, and the sector has been researched and rejected this week.",
+     "idea": "Applied Digital and Cipher landlord credit repricing"
+    },
+    {
+     "ticker": "CORZ",
+     "lean": "short",
+     "reason": "No confirmed CoreWeave missed payment. CORZ held up better than peers. Already researched and killed or open on the desk list.",
+     "idea": "CoreWeave missed payment and landlord exposure"
+    },
+    {
+     "ticker": "3350.T",
+     "lean": "short",
+     "reason": "Metaplanet sale permission is a policy change, but there is no dated trigger or confirmed sale. Related to the DAT theme, where DJT is the cleaner trigger.",
+     "idea": "Metaplanet bitcoin sales"
+    },
+    {
+     "ticker": "IBIT",
+     "lean": "unclear",
+     "reason": "The options ladder, dealer gamma sign and max pain are unverified, so there is no measurable edge. The ETF flow data is a watch item only.",
+     "idea": "Bitcoin $50k options and ETF flows"
+    },
+    {
+     "ticker": "",
+     "lean": "unclear",
+     "reason": "The dossier is empty, so there is no data.",
+     "idea": "Texas power gating ERCOT and PUCT"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-04 06:56:36.711406",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "MSTR",
+      "STRC"
+     ],
+     "direction_lean": "short",
+     "driver": "Strategy's USD cash ($810.6M) is below remaining STRC buyback authorization ($893.3M). It spent $227.1M on STRC buybacks in one week, roughly four weeks of runway. STRC trades at $93-95 vs $100 par, mNAV hit a record-low 0.88x, MSTR was dropped from MSCI, and BTC sits at its realized price. Strategy has sold BTC before to fund STRC buybacks (10 Aug 8-K).",
+     "why_now": "BTC is at about $52-53k, MSTR is near its 52-week low of $70.37, the next 8-K lands Monday 7 Dec, and the Fed meets on 9 Dec. A BTC sales row or a cash drawdown would be new information. The January STRC dividend rate is also still to be announced.",
+     "angle": "First read the Monday 8-K for USD Cash, the BTC Sold row, ATM issuance and STRC repurchases. Check the January STRC rate announcement. Compute mNAV and the dividend funding gap. The thesis dies if MSTR issues common at a premium, if BTC holds above $54k on the weekly close, or if the buyback stops without BTC sales. Do not chase after the 3 Dec -16% drop; prefer a bounce entry.",
+     "measurable_by": "Strategy weekly 8-Ks (USD Cash, BTC Sold, STRC buyback), STRC price vs par, mNAV, STRC dividend rate announcement",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1050446/000119312526480940/mstr-20261130.htm",
+      "https://www.sec.gov/Archives/edgar/data/1050446/000119312526341297/mstr-20260810.htm"
+     ],
+     "urgency": "now",
+     "priority": 5,
+     "from_leads": [],
+     "from_missions": [
+      1069,
+      1077,
+      1078
+     ]
+    },
+    {
+     "tickers": [
+      "DJT",
+      "COIN"
+     ],
+     "direction_lean": "short",
+     "driver": "DJT drew $450M in BTC-backed loans on 30 Nov: $200M from Blockchain.com at 74% LTV with no collar, and $250M from Coinbase Credit at 70% LTV with a collar. BTC is only about 1.5% above the estimated top of the Blockchain.com liquidation band ($49.2-51.5k). The lender takes title to the collateral. The margin-call level is redacted.",
+     "why_now": "BTC is at about $52.4k, and a break of the weekly close or a move on the 9 Dec Fed would put DJT in the band. The 14 Dec special meeting on the TAE merger is also close. DJT rose 18.8% over 5 days while BTC fell, which looks like a divergence the market has not priced.",
+     "angle": "Check for an Item 2.04 filing or any 8-K. Compute the band against spot daily. Read Exhibit 10.5 on the 87% sale right. Look at the custody overlap with the yield program. Kill it if BTC recovers above $58k or if DJT discloses a top-up. COIN is the lender but the exposure is small, so it is only a sympathy name. The main trade is DJT.",
+     "measurable_by": "DJT 8-K and Exhibit 10.5, any Item 2.04 filing, BTC spot vs estimated liquidation band",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1849635/000143774926038691/djt20261201_8k.htm",
+      "https://www.sec.gov/Archives/edgar/data/1849635/000143774926038691/ex_1052752.htm"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [],
+     "from_missions": [
+      1070,
+      1078,
+      1077
+     ]
+    },
+    {
+     "tickers": [
+      "MARA",
+      "CLSK",
+      "RIOT"
+     ],
+     "direction_lean": "short",
+     "driver": "Hashprice hit a record low of $23.08/PH/day on 3 Dec, BTC is down 46% from its high, and fees are under 1.2% of rewards. The difficulty cut of about 5% is due around 11-12 Dec. AI-pivoting miners are selling BTC to fund debt service, AI capex and 2027 convert puts (MARA). CleanSpark is delivering BTC via call options.",
+     "why_now": "The retarget lands within about a week, the Monday 8-Ks and monthly production updates will show sales, and the Fed is on 9 Dec. BTC at its realized price is a stress point.",
+     "angle": "Compare monthly production reports for BTC sold vs mined and holdings. Check the 2027 convert put schedule at MARA and liquidity at Riot, including the open Corsicana delivery date discrepancy (June vs September 2027). Weigh against a BTC bounce, which hits miners with high beta. Best used as a paired or relative trade vs HUT. CORZ is already on the desk list so is excluded.",
+     "measurable_by": "mempool.space difficulty adjustment, hashprice index, miner monthly production and treasury updates, 10-Q liquidity notes",
+     "sources": [
+      "https://mempool.space/api/v1/mining/hashrate/1m",
+      "https://cryptoslate.com/bitcoin-miners-are-shutting-down-machines-but-mining-just-got-even-harder/",
+      "https://phemex.com/news/article/bitcoin-hashprice-crashes-to-record-low-as-miners-face-worst-margins-in-history-105573"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1072,
+      1078
+     ]
+    },
+    {
+     "tickers": [
+      "WULF"
+     ],
+     "direction_lean": "unclear",
+     "driver": "TeraWulf's roughly $5B Kentucky bond is the live test of whether secured, customer-wrapped AI data-center debt stays open. It depends on an Anthropic investment-grade rating not yet in hand, and Anthropic traded below its $83 IPO price in late November.",
+     "why_now": "The bond is in marketing now. Pricing or a pull will show within days and will reprice neocloud and miner financing across the sector (CIFR, APLD, IREN).",
+     "angle": "Track the bond's size, coupon, spread and whether it prices. Verify the Anthropic or Google backstop terms and ratings. A pulled or wide-priced deal means short WULF and weaker peers; a clean tight print means the secured market is open, so the short thesis on the sector weakens. Pick a direction only after pricing. CRWV, IREN and CORZ are held or rejected already.",
+     "measurable_by": "Bond pricing and rating announcements, 8-Ks, Bloomberg or Reuters deal coverage, spreads vs CoreWeave's Meta-backed loan at about 7.6%",
+     "sources": [
+      "Bloomberg-based coverage (aggregator)",
+      "Yahoo/TIKR"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1079
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "AVIO.MI",
+     "lean": "long",
+     "reason": "Already on the desk watch list. Spread is thin (\u20ac39.60 vs \u20ac41), and completion depends on golden power and Leonardo's decision, which could take months. No new information.",
+     "idea": "ICEYE-Avio tender spread"
+    },
+    {
+     "ticker": "LDO.MI",
+     "lean": "unclear",
+     "reason": "The board decision on the 18.04% stake is due by 10 Dec, but it is a binary event with no data, and the stock has already moved.",
+     "idea": "Leonardo stake in the Avio tender"
+    },
+    {
+     "ticker": "BWET",
+     "lean": "unclear",
+     "reason": "The legal and panel risk is real but the instrument is a niche ETF, and tanker equities do not follow it. There is no clear transmission to a tradable name.",
+     "idea": "TD3C Mercuria v Baltic"
+    },
+    {
+     "ticker": "MYR.AX",
+     "lean": "short",
+     "reason": "Already on the desk watch list and rejected recently. David Jones collapse mostly priced, and the AGM date is unconfirmed.",
+     "idea": "Myer and Scentre after David Jones"
+    },
+    {
+     "ticker": "PLBY",
+     "lean": "long",
+     "reason": "Insider buying and Russell effects are small and illiquid. Little data on float and no measured driver within six weeks.",
+     "idea": "Russell reconstitution and microcap special situations"
+    },
+    {
+     "ticker": "DDC",
+     "lean": "short",
+     "reason": "Halted and reverse split, so not tradable under the liquidity filter. Judgment of weakest balance sheet is inferred, not confirmed.",
+     "idea": "Weakest bitcoin treasury balance sheet"
+    },
+    {
+     "ticker": "NAKA",
+     "lean": "short",
+     "reason": "Debt above market cap is based on mid-November press, not filings, and there is no near-term trigger. Collateral terms undisclosed.",
+     "idea": "Nakamoto Kraken loan"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-04 07:56:29.367603",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "DJT"
+     ],
+     "direction_lean": "short",
+     "driver": "Trump Media's Blockchain.com bitcoin-backed loan is roughly 86% LTV at spot near $51.3k, about 1% from a reported 87% liquidation line (second-hand, unverified). A liquidation or re-pledge would hit DJT and add forced BTC supply.",
+     "why_now": "BTC is under realized price (~$52.9k) and the Dec 6 weekly close and Dec 9 Fed decision fall inside the window. The margin trigger sits within 1-2% of spot.",
+     "angle": "First, verify the loan terms in the Dec 1 8-K exhibits: collateral BTC count, LTV and liquidation thresholds, and whether the lender can re-pledge. Then locate the 4,259 BTC moved in November and look for any Item 2.04 or 8-K. Kill it if BTC reclaims $55k or DJT posts top-up collateral. Check borrow and liquidity before shorting. Treat Terrain Labs claims as unverified.",
+     "measurable_by": "DJT 8-K filings (Item 2.04, loan exhibits), BTC spot vs the ~$50.7-51.1k trigger, on-chain wallet movements of the 4,259 BTC, Coinglass liquidation map",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1849635/000143774926038691/djt20261201_8k.htm",
+      "https://terrainlabs.substack.com/p/djt-trump-media-technology-group-corp-new-facility-ihbl",
+      "https://www.coinglass.com/currencies/BTC?type=spot"
+     ],
+     "urgency": "now",
+     "priority": 5,
+     "from_leads": [],
+     "from_missions": [
+      1082,
+      1083
+     ]
+    },
+    {
+     "tickers": [
+      "MARA",
+      "CLSK"
+     ],
+     "direction_lean": "short",
+     "driver": "Hashprice is at record lows (~$23-26 per PH per day against ~$30 in November). The expected -5.3% difficulty cut is small by comparison. MARA sold 13,597 BTC in about six weeks and holds ~$924M of puts due 2027. CleanSpark is selling nearly all newly mined BTC to fund opex, carries $2.276B of 7.875% notes, and has pledged-collateral rehypothecation risk at Coinbase.",
+     "why_now": "BTC is below realized price, which squeezes miner margins further. The Dec 11 retarget and Dec 9 Fed decision are inside six weeks, and miner BTC sales add to supply.",
+     "angle": "Compute breakeven hashprice per miner from the latest 10-Q/10-K cash cost per BTC. Compare fleet EH/s and power cost per MWh, since MARA is the largest holder and the largest potential seller. Check the latest monthly production updates for BTC sold versus held, then the debt maturity and covenant schedule. Kill it if BTC reclaims $55k+ or hashprice recovers above $30. Short the weaker balance sheet, which is probably CLSK, rather than a miner already exiting to AI.",
+     "measurable_by": "Luxor Hashrate Index hashprice, mempool.space difficulty retarget, monthly miner production reports, 8-K BTC holdings and sales",
+     "sources": [
+      "Bitcoin Magazine citing Luxor",
+      "CryptoSlate citing Luxor Hashrate Index",
+      "mempool.space"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [],
+     "from_missions": [
+      1085,
+      1083
+     ]
+    },
+    {
+     "tickers": [
+      "MSTR",
+      "STRC"
+     ],
+     "direction_lean": "short",
+     "driver": "Strategy is spending heavily on STRC buybacks (~$667M over three weeks against ~$134.5M of BTC buying). It raised the buyback ceiling to $4B, and STRC trades at ~$94-95 against $100 par, which threatens the 12% rate mechanism. The stock fell 16% on Dec 3.",
+     "why_now": "STRC below par plus BTC below realized price creates reflexive pressure. The next weekly 8-K, due Dec 7, will show BTC sold or the USD reserve drawn. The CFO is reportedly leaving.",
+     "angle": "Check the Nov 30 8-K for USD cash ($810.6M), reserve use and mNAV. Estimate how many weeks the reserve can fund buybacks at the current pace. Kill it if mNAV rebounds above 1 with STRC back at par. Note the stock has already dropped sharply, so size for a squeeze risk.",
+     "measurable_by": "MSTR weekly 8-K (BTC held, USD reserve, STRC buybacks), STRC price versus $100 par, mNAV",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1050446/000119312526480940/mstr-20261130.htm",
+      "https://cryptoslate.com/strategy-raises-its-buyback-ceiling-to-4-billion-as-mstr-shares-sink-21/"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1081
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "CIFR",
+     "lean": "unclear",
+     "reason": "The premise was corrected: the 58% drawdown ended Nov 25, the stock is up ~14% over 20 sessions and rebounded to $7.39, the AWS-at-Barber-Lake premise is wrong, and the APLD financing figures are unverified. No fresh dated catalyst.",
+     "idea": "Cipher/Applied Digital landlord repricing on tenant credit"
+    },
+    {
+     "ticker": "APLD",
+     "lean": "short",
+     "reason": "The 2.6x financing-to-rent ratio is not verified against the 10-Q and the Q1 2027 raise is unverified. The thesis is slow and CoreWeave concentration is covered by the earlier CRWV work.",
+     "idea": "Applied Digital financing cost versus base rent"
+    },
+    {
+     "ticker": "WULF",
+     "lean": "unclear",
+     "reason": "The ~$5B bond has no launch or pricing yet and the equity already fell ~32%. The outcome hinges on an Anthropic rating event with no confirmed date, so it's a watch.",
+     "idea": "TeraWulf Kentucky bond contingent on Anthropic investment grade"
+    },
+    {
+     "ticker": "RIOT",
+     "lean": "short",
+     "reason": "The $573M bridge is ~96% undrawn, management says no equity is expected, the ATM has been dormant, and no 8-K has appeared. The headline overstates the near-term cash need.",
+     "idea": "Riot Dec 31 bridge maturity, convert and equity raise"
+    },
+    {
+     "ticker": "COIN",
+     "lean": "short",
+     "reason": "Already down 11% on Dec 3 and 52% YTD, so a lot is priced. It sits on both sides of the DJT loan and is better treated as a read-through than a standalone candidate.",
+     "idea": "Coinbase as DJT lender and exchange exposed to crypto drawdown"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-04 08:26:25.637403",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "Already researched and rejected or killed by the desk in the last 7 days. The Hormuz headline is not new information. The desk's own note shows oil two-sided over the weekend (IRGC mine claims vs a possible reopening in two days) and Brent already -8.7% post-midterms. Tanker rates would need fresh data to justify reopening the idea.",
+     "idea": "Tanker owner long on Iran keeping Hormuz closed until seven conditions are met"
+    },
+    {
+     "ticker": "STNG",
+     "lean": "long",
+     "reason": "Same tanker thesis as FRO with no new first-hand data (no rate prints or transit counts). The source is a single state-aligned agency headline and the flag's own probability is low (p=0.12). Chasing a headline when the desk notes two-sided oil is a sympathy chase.",
+     "idea": "Product tanker long on prolonged Hormuz closure"
+    },
+    {
+     "ticker": "XOM",
+     "lean": "long",
+     "reason": "A mega-cap with a tiny oil beta to one headline. Brent has been falling post-midterms, and a reopening deal is plausibly near. It is the obvious name, not a non-obvious link, and nothing is measurable that is not already priced.",
+     "idea": "Oil major long on Hormuz disruption supporting crude"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-04 09:56:19.165418",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "Already researched and killed or rejected on prior days. The mine claim is a single unverified IRGC statement, and the desk note says the weekend was two-sided, with Iran saying the strait could reopen within two days. There is no first-hand data such as Lloyd's or JWC war-risk premia, AIS transit counts or tanker rates. The no-sympathy-chase rule also applies.",
+     "idea": "Tanker owners (FRO, STNG, DHT) rally on IRGC claim that three tankers hit mines in Hormuz"
+    },
+    {
+     "ticker": "BNO",
+     "lean": "long",
+     "reason": "The claim is unverified and contradicted by reopening talk. Brent has already fallen 8.7% after the midterms and bounced, so the direction is two-sided. A long needs confirmed transit disruption through AIS data or insurer notices, which is not yet available.",
+     "idea": "Long Brent via BNO on Hormuz mine strikes"
+    },
+    {
+     "ticker": "STNG",
+     "lean": "long",
+     "reason": "This is a sympathy chase on an unconfirmed headline, and the tanker names have been researched and rejected this week. It needs verified closure or war-risk premium data to requalify.",
+     "idea": "Product tanker owner STNG as a Hormuz disruption beneficiary"
+    },
+    {
+     "ticker": "DHT",
+     "lean": "long",
+     "reason": "A crude tanker proxy for the same unverified headline, with no new first-hand data. It is the same thesis as FRO, which is already killed.",
+     "idea": "VLCC owner DHT rate spike on Hormuz mines"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-04 10:26:25.167495",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "Already researched and rejected or killed on the desk within the last 7 days, and no new information. The IRGC mine claim is unverified and two-sided: the desk notes say Iran also floated reopening the strait within two days. It has no first-hand data series, such as confirmed damage or Lloyd's JWC listing changes, and the move is likely already in the price.",
+     "idea": "Tanker owners (FRO, DHT, INSW, TNK, CMBT) rally on IRGC claim that three tankers hit mines in Hormuz"
+    },
+    {
+     "ticker": "XOM",
+     "lean": "long",
+     "reason": "Headline-only crude risk premium trade on an unverified claim. Brent has already swung on the oil/midterms narrative, and the stock is a weak, diluted proxy for crude. It fails the measurable and non-obvious tests.",
+     "idea": "Long XOM on Hormuz mine strike crude spike"
+    },
+    {
+     "ticker": "DHT",
+     "lean": "long",
+     "reason": "Same driver as FRO, which was rejected within the week. The claim is unverified, and a sympathy chase within 3 sessions of the headline is barred without confirming data such as VLCC spot rates or AIS transit counts.",
+     "idea": "VLCC owner long on Hormuz mine claim"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-04 10:56:18.520910",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "Hormuz tanker mine claim is unverified and two-sided (Iran also says the strait could reopen within two days). FRO was already researched and killed in the last 7 days and is on the rejected list, with no new first-hand data such as rates or transits. Brent also fell 8.7% after the midterms, so the headline is not a clean act-now driver.",
+     "idea": "Long crude tankers (FRO, DHT, STNG, TNK) on Iran's claim that three tankers hit mines in the Strait of Hormuz"
+    },
+    {
+     "ticker": "DHT",
+     "lean": "long",
+     "reason": "Same unverified, two-sided headline. Nothing measurable yet (VLCC spot rates, war-risk premiums, AIS transit counts). The sympathy-chase rule applies, and the desk already holds or has killed FRO on this theme.",
+     "idea": "Long VLCC owner DHT on Hormuz mine risk"
+    },
+    {
+     "ticker": "STNG",
+     "lean": "long",
+     "reason": "Product-tanker exposure to the Hormuz headline has no confirming data, and the claim is contradicted by Iran's reopening proposal. Wait for rate or transit data before treating it as a candidate.",
+     "idea": "Long product tanker STNG on Hormuz disruption"
+    },
+    {
+     "ticker": "TNK",
+     "lean": "long",
+     "reason": "Headline-only, unverified driver with no first-hand data. Overlaps the killed FRO thesis and gives no non-obvious edge.",
+     "idea": "Long Teekay Tankers on Hormuz disruption"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-04 11:26:27.009303",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "DHT",
+     "lean": "long",
+     "reason": "Same Hormuz mine headline as the FRO thesis, which the desk already researched and killed this week. The claim is unverified and the desk's own note shows Iran saying the strait could reopen within two days, so the move is two-sided. No new first-hand data such as freight rates, AIS transits or insurance quotes. Under the no-sympathy-chase rule this fails.",
+     "idea": "Tanker owners (DHT, STNG, TNK, INSW) long on Iran's claim that 3 tankers hit mines in Hormuz"
+    },
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "FRO is on the recently-rejected list and was researched and killed this week. The headline repeats the same unverified IRGC claim, so nothing material has changed.",
+     "idea": "Frontline long on Hormuz mine strikes"
+    },
+    {
+     "ticker": "XOM",
+     "lean": "unclear",
+     "reason": "Large, diversified major with little exposure to a short-lived Hormuz risk premium. Brent already fell 8.7% after the midterms and has been choppy since. No clear transmission.",
+     "idea": "Exxon as a beneficiary of Hormuz disruption"
+    },
+    {
+     "ticker": "PWFL",
+     "lean": "unclear",
+     "reason": "The 8-K summary gives no terms. A new agreement and a termination are not measurable and carry no direction, so this is a watch at best. Needs the filing text first.",
+     "idea": "Powerfleet 8-K new material agreement and termination"
+    },
+    {
+     "ticker": "NNUP",
+     "lean": "unclear",
+     "reason": "Micro-cap, likely below the $2M daily value and $300M market cap thresholds, so it fails the liquidity filter. The filing is a small asset acquisition with an unregistered equity sale, and there is no evidence the news is material or unpriced.",
+     "idea": "Nocopi 8-K asset acquisition and unregistered equity sale"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-04 12:26:28.683040",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "Hormuz tanker thesis already researched and rejected or killed by the desk in the last 7 days, and FRO is on the rejected list. The new flags add no fresh first-hand data: mine claims are unverified and the desk's own notes show two-sided headlines, with Iran saying the strait could reopen within two days.",
+     "idea": "Hormuz attacks and mines lift tanker rates (FRO)"
+    },
+    {
+     "ticker": "STNG",
+     "lean": "long",
+     "reason": "Same Hormuz headline cluster as FRO. Transit at a third of pre-war levels is already known, and the flags offer no freight-rate series showing a new move. Reopening talk is a two-way risk, and an already-run tanker group needs new information to qualify.",
+     "idea": "Product tanker rates on Hormuz disruption (STNG)"
+    },
+    {
+     "ticker": "INSW",
+     "lean": "long",
+     "reason": "Duplicate of the Hormuz tanker theme with no new first-hand data. The reopening proposal could reverse the move within days, so it is not a clean six-week driver.",
+     "idea": "Tanker capacity tightening on Hormuz traffic (INSW)"
+    },
+    {
+     "ticker": "DHT",
+     "lean": "long",
+     "reason": "Same Hormuz theme as the other tanker names. There is no freight or fixture data in the flag, and the desk has already rejected the cluster.",
+     "idea": "VLCC rates on Hormuz attacks (DHT)"
+    },
+    {
+     "ticker": "XOM",
+     "lean": "unclear",
+     "reason": "Large-cap with weak oil sensitivity. Brent has already moved on two-sided headlines, so the flags give no specific transmission or edge.",
+     "idea": "Oil price risk from Hormuz (XOM)"
+    },
+    {
+     "ticker": "APRE",
+     "lean": "unclear",
+     "reason": "Header-only 8-K with no terms. A reverse split or charter change is a possible dilution signal but is unmeasured, and the flag's own probability was 0.15. Treat as a watch until the filing text shows the action.",
+     "idea": "Aprea 8-K charter and security holder rights amendments"
+    },
+    {
+     "ticker": "FSP",
+     "lean": "unclear",
+     "reason": "Header-only 8-K with no terms for the Item 1.01 agreement or the officer changes, so the mechanism is unknown. Small-cap with no measured driver.",
+     "idea": "Franklin Street Properties material agreement and officer changes"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-04 12:56:19.340160",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "Already researched and killed within the last 7 days and rejected by the filter. The mine headline is an unverified Iran/IRGC claim, and the watch list shows the weekend news was two-sided (Iran also said the strait could reopen within two days). No new first-hand data such as VLCC rates or insurance quotes is provided.",
+     "idea": "Tanker owner long on Hormuz mine strikes"
+    },
+    {
+     "ticker": "DHT",
+     "lean": "long",
+     "reason": "Same unverified headline as FRO, with no rate or war-risk premium data. A sympathy trade on a two-sided, possibly reversing story, and the desk's no-sympathy-chase rule applies. Needs confirmed Lloyd's JWC listings or VLCC TD3C rate spikes first.",
+     "idea": "VLCC owner long on Hormuz mine strikes"
+    },
+    {
+     "ticker": "INSW",
+     "lean": "long",
+     "reason": "Dependent on the same unconfirmed mine claim. The sector peer FRO was recently killed, and there is no measured freight or insurance series showing repricing underway.",
+     "idea": "US-flag/Intl Seaways tanker long on Hormuz risk"
+    },
+    {
+     "ticker": "TNK",
+     "lean": "long",
+     "reason": "Same story duplicated across three syndicated leads, with no independent verification. Oil fell 8.7% post-midterms and a reopening proposal is on the table, so the risk skews to a fade.",
+     "idea": "Teekay Tankers long on Hormuz mine strikes"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-04 13:26:31.156205",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "PLCE"
+     ],
+     "direction_lean": "unclear",
+     "driver": "The Children's Place filed Chapter 11 and is closing all US stores. Equity is likely worthless, and landlords, lenders and apparel vendors take the losses. Listed exposure beyond PLCE is not identified in the flags.",
+     "why_now": "The filing is today's news. Liquidation sales and lease rejections will show up in court filings within weeks.",
+     "angle": "First, check that PLCE is tradable (price above $1, about $2M+ a day) and whether it still trades or is halted or delisted. If it is tradable and not already near zero, the short is only worth taking while a borrow exists. Then use the 8-K and first-day motions to identify secured lenders, DIP terms, the lease schedule and the largest landlords. Look for listed mall REITs and vendors with material rent or receivable exposure, where the move is not yet priced. Kill it if the equity is already pennies or untradable and no listed counterparty has material exposure.",
+     "measurable_by": "Chapter 11 petition and first-day motions (creditor list, DIP terms, lease rejection schedule), 8-K, PLCE price and volume, landlord REIT filings",
+     "sources": [
+      "https://news.google.com/rss/articles/CBMipAFBVV95cUxNTXo5Z2R1YndvdEl5UFR3VjJBU3FVaGRmR3NKZFh0OVZJbkpSQnIzMlFFYzFON2VsLXlLdUJJajlQdFFxV2VwWk91ZTFrOHFpWUFleDN6cWxlMmtqeVh2Z01oSEZfV0IxUlowQy1LSGVQZ2hMTkpibWJqOW5WcWNjVHR2UUpKQk8tODVwLUppMjNxZEpHVS0xZnJrMW9ETlUzbldvRdIBuAFBVV95cUxOLThQZFplSVJSYS1vNmVQZ00yclhBRW53dy11M3N4N3p2UGR1WFZ2Yk93SUtiaFhPWU5TUkpWQlVacTZ4RFlmMnp0dC1vZEZCeENacE5xVFNnaVVlQkpyRDJZUjV6OVlLbmwtd3BsUW9nemxsSzBJZ3I5RGlGdzRqY204cGtBRy1sYW10M1ZmUV9RR0NUMVJjSnFlTUVmSGtHQ1FhZzMzbHd6SEVGNlVEUnJraWxfYVlP?oc=5"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [
+      858
+     ],
+     "from_missions": []
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "Hormuz tanker headlines are two-sided (reopening proposal versus mine claims, unverified). FRO is on the desk's open and killed lists, and the desk rejected it within the last 7 days with no new information. DHT, STNG, TNK and INSW are the same trade.",
+     "idea": "Tanker names on Iran mine and Hormuz closure headlines"
+    },
+    {
+     "ticker": "IDCC",
+     "lean": "unclear",
+     "reason": "The 8-K excerpt has no terms. An equity sale or agreement is not a measurable driver until the terms are read. This is a watch.",
+     "idea": "InterDigital material agreement and unregistered equity sale"
+    },
+    {
+     "ticker": "ACHR",
+     "lean": "unclear",
+     "reason": "The Item 2.05 exit-cost scope and size are unknown, and nothing is measurable yet. Check the 8-K text first.",
+     "idea": "Archer restructuring or exit costs"
+    },
+    {
+     "ticker": "NAKA",
+     "lean": "short",
+     "reason": "The terms of the new obligation are not visible. BTC is falling, so there is possible leverage risk, but the driver is a might. Read the 8-K first.",
+     "idea": "Nakamoto new direct financial obligation"
+    },
+    {
+     "ticker": "XOM",
+     "lean": "long",
+     "reason": "Oil headlines are two-sided, and Brent has already fallen after the midterms. XOM has a weak, indirect link to the Hormuz news.",
+     "idea": "Oil major on Iran strait closure"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-04 13:56:18.783647",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "Tanker names already researched and rejected or killed in the last 7 days, with FRO also on the open watch list. The Hormuz mine claim is unverified and two-sided: the IRGC says 4 tankers hit mines, while Iran says the strait could reopen within two days. The desk's last scorecard shows Brent already fell after the midterms. No new first-hand data such as freight rates or transit counts is supplied, so nothing material has changed.",
+     "idea": "Crude tanker operators (FRO, INSW, TNK, DHT) long on Iran's claim that three tankers struck mines in the Strait of Hormuz"
+    },
+    {
+     "ticker": "INSW",
+     "lean": "long",
+     "reason": "Same driver as the FRO idea, so it fails the same tests: unverified headline, a possible reopening within days, and no freight-rate or transit data to measure the repricing. DHT, TNK and INSW have no fresh dossier. A sympathy chase on a headline is barred within 3 sessions without new confirming data.",
+     "idea": "Non-FRO tanker basket (INSW, TNK, DHT) as a Hormuz transit-risk freight play"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-04 14:56:17.667448",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "Already researched and rejected this week, with multiple watch and killed entries. The IRGC mine claim is unverified and the weekend news is two-sided: Iran also said the strait could reopen within two days. The headline is a likely pop that would fade, and no new first-hand data such as freight rates or war-risk quotes has arrived.",
+     "idea": "Tanker mine strikes in Hormuz lift VLCC freight rates and war-risk premiums"
+    },
+    {
+     "ticker": "DHT",
+     "lean": "long",
+     "reason": "Same driver as FRO, an unverified IRGC claim, and the desk already rejected the tanker theme. There is no measured freight or insurance data, and the 'no sympathy chase' rule applies. Reopening talk cuts the other way.",
+     "idea": "VLCC owner benefits from Hormuz disruption"
+    },
+    {
+     "ticker": "TNK",
+     "lean": "long",
+     "reason": "Same unverified headline driver, already covered under the FRO rejection. A product-tanker name adds no non-obvious link, and nothing new has changed.",
+     "idea": "Teekay Tankers rides Hormuz mine-risk freight spike"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-04 15:26:24.960868",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "FRO was researched and killed several times in the past week and rejected by Opus. The lone flag is an unverified Iranian claim of mine strikes, which the desk watch list already notes is two-sided (IRGC claims vs a possible reopening within two days). The headline names are already covered and no new first-hand data (war-risk premium quotes, transit counts) has arrived.",
+     "idea": "Tanker equities (FRO, DHT, INSW, TNK) long on Hormuz mine strikes"
+    },
+    {
+     "ticker": "USO",
+     "lean": "long",
+     "reason": "Oil is already repricing on the midterms and the Hormuz news (Brent fell to 94.62, then bounced). The claim is unverified and two-sided, so there is no clean measurable driver. It is a macro headline trade with no non-obvious link.",
+     "idea": "Long crude via USO on Hormuz mine strikes"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-04 15:56:16.957784",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "KPTI",
+     "lean": "short",
+     "reason": "Chapter 11 headline is a single unverified Google News item with no dossier. Equity is likely already collapsed and probably sub-$1 or illiquid, so it fails the tradability filter. Shorting a stock already in bankruptcy is crowded, with borrow and halt risk, and the DIP is the news itself. The explorer has produced nothing on the capital structure or the plan. Re-submit only with the first-day filings, the equity price and volume, and the treatment of existing equity.",
+     "idea": "Short Karyopharm equity after Chapter 11 filing with $110M DIP financing"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-04 16:56:17.143297",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "The flag's Hormuz mine story is already known to the desk. FRO was researched and killed in the last 7 days and rejected by Opus. The watch list calls the oil weekend two-sided (IRGC claims unverified vs Iran saying the strait could reopen within two days). Nothing new and verified has arrived.",
+     "idea": "Tanker owners FRO and DHT rise on Iran's claim that three tankers struck mines in the Strait of Hormuz"
+    },
+    {
+     "ticker": "DHT",
+     "lean": "long",
+     "reason": "Same unverified, two-sided Hormuz headline as FRO. No first-hand rate data (VLCC spot rates) is attached, and a possible reopening within two days would unwind the move. Tanker names were rejected recently and nothing material has changed.",
+     "idea": "DHT as a tanker-rate beneficiary of Hormuz disruption"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-04 17:26:25.774613",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "Rejected by the desk within the last 7 days and researched several times (open and killed). The new Iran mine claim is unverified and the watch note shows two-sided weekend news, with Iran also saying the strait could reopen within two days. No new first-hand data such as freight rates or transit counts. Brent already fell 8.7% after the midterms.",
+     "idea": "Iran claims three tankers struck mines in Hormuz, so buy tanker names on war-risk premiums and freight rates."
+    },
+    {
+     "ticker": "DHT",
+     "lean": "long",
+     "reason": "Same unverified mine claim and conflicting reopening headlines. The desk's tanker work on FRO was killed or rejected, and there is no measured freight-rate or insurance data to show repricing within six weeks. A sympathy chase on a headline is barred by the rules.",
+     "idea": "VLCC owner DHT as a Hormuz disruption beneficiary."
+    },
+    {
+     "ticker": "STNG",
+     "lean": "long",
+     "reason": "Product-tanker exposure to the Hormuz claim is unverified. The desk has no new confirming data (transit counts, war-risk quotes, spot rates), and it is in the same crowded tanker trade already rejected.",
+     "idea": "Scorpio Tankers as a Hormuz war-risk and freight beneficiary."
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-04 18:56:18.238358",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "The desk already researched FRO this week (open and killed entries) and it was rejected in the last 7 days. The Hormuz mine-laying strike gives no new first-hand data on tanker rates or transit counts. The oil move around the Iran headlines is two-sided and the desk's scorecard shows Brent already repricing, so there is no new information to qualify it.",
+     "idea": "Tanker owner long on Hormuz mine-laying escalation (CENTCOM strikes second Iranian sea drone)"
+    },
+    {
+     "ticker": "STNG",
+     "lean": "long",
+     "reason": "This is a sympathy trade on a headline and fails the no-sympathy-chase rule. The flag has no measured driver such as VLCC or product-tanker spot rates, Hormuz transit counts or war-risk premiums. Reopening talk (a proposal that could reopen the strait within two days) makes the direction two-sided.",
+     "idea": "Product tanker long on Hormuz risk"
+    },
+    {
+     "ticker": "XOM",
+     "lean": "long",
+     "reason": "XOM is the obvious headline name. A mega-cap's earnings are barely sensitive to a mine-laying headline, and Brent has already swung with the news (-8.7% after the midterms, then a +4% bounce). There is no measurable transmission to XOM and no non-obvious link.",
+     "idea": "Oil major long on Hormuz supply risk"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-04 19:26:24.415085",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "Already researched and held on the watch list in the last 7 days (open and killed entries) and rejected by Opus/tradability filter. The Hormuz mine-laying headline adds no new first-hand data, and the desk watch list shows oil two-sided (Iran says strait could reopen within two days). Tanker rates need a measured series (spot TD3C rates) before re-entry.",
+     "idea": "Tanker rates spike on Iranian sea drones laying mines in Strait of Hormuz"
+    },
+    {
+     "ticker": "STNG",
+     "lean": "long",
+     "reason": "Same driver as FRO, with no new data on rates or transit volumes. Headline is two-sided, and an unverified IRGC claim sits against a reopening proposal. A sympathy chase within 3 sessions of the headline is barred by the desk rules.",
+     "idea": "Product tanker operator benefits from Hormuz disruption"
+    },
+    {
+     "ticker": "XOM",
+     "lean": "long",
+     "reason": "Crude risk premium is already fading (Brent -8.7% to 94.62 after the midterms), and the headline is a weak, indirect transmission for a mega-cap. No measurable driver is material to XOM's size.",
+     "idea": "Oil major rises on Hormuz crude risk premium"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-04 21:26:24.320968",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "FTHM"
+     ],
+     "direction_lean": "short",
+     "driver": "8-K Item 2.04 acceleration of a direct financial obligation plus Item 3.01 Nasdaq continued-listing notice at the same time. This points to a covenant or default event and listing risk at a small-cap brokerage.",
+     "why_now": "The filing is fresh (flagged 'now'). Debt acceleration plus a listing notice usually forces a financing or restructuring outcome within weeks, and the market may not have fully repriced it yet.",
+     "angle": "Read the 8-K body first: which facility was accelerated, the amount, the lender, and whether there is a forbearance or waiver. Then check the cash balance and the Nasdaq deficiency type (bid price or equity) with its cure deadline. Check the 1-2 day price reaction and whether the stock still passes the >$1 and $2M/day tradability filter. Kill the idea if it trades below $1 or is illiquid, if the debt is waived or refinanced, or if the amount is small relative to cash. Check agent-count and commission-split trends in the 10-Q for operating stress.",
+     "measurable_by": "8-K Items 2.04 and 3.01 text, the debt agreement exhibits, the latest 10-Q cash and debt figures, and the Nasdaq deficiency letter dates",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1753162/000143774926038929/0001437749-26-038929-index.htm"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [
+      874
+     ],
+     "from_missions": []
+    },
+    {
+     "tickers": [
+      "MYPS"
+     ],
+     "direction_lean": "unclear",
+     "driver": "8-K Item 2.05 exit/disposal costs and Item 2.06 material impairment at PLAYSTUDIOS, signalling restructuring and an asset write-down in mobile gaming.",
+     "why_now": "The filing is fresh. The size of the charge and the savings would show whether this is a reset or a sign of deteriorating bookings.",
+     "angle": "Extract the charge size, the headcount cut, the annualised savings, and what was impaired (a game or goodwill). Compare to market cap and cash. Check app-store revenue and rank trends for the main titles on Sensor Tower or similar. If the cuts follow a fall in DAU or bookings, lean short. If savings are large relative to EBITDA and cash is solid, lean long. Verify tradability first, as a cap near or below $300M means half size.",
+     "measurable_by": "8-K Items 2.05 and 2.06 text, quarterly bookings and DAU, app-store grossing ranks",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1823878/000182387826000076/0001823878-26-000076-index.htm"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [
+      875
+     ],
+     "from_missions": []
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "CNTY",
+     "lean": "short",
+     "reason": "A Nasdaq listing notice alone is usually a slow-burn issue with a 180-day cure period. There is no operating driver visible, and a casino operator is unlikely to be delisted.",
+     "idea": "Short Century Casinos on the Nasdaq continued-listing deficiency notice"
+    },
+    {
+     "ticker": "ZCMD",
+     "lean": "short",
+     "reason": "The offering size and terms are unknown, the filing body is not visible, and the stock is a probable micro-cap with a tradability risk.",
+     "idea": "Short Zhongchao on the 424B5 dilution"
+    },
+    {
+     "ticker": "FBLG",
+     "lean": "short",
+     "reason": "Dilutive biotech financing is routine and typically priced on the day. No measurable driver.",
+     "idea": "Short FibroBiologics on the unregistered equity sale"
+    },
+    {
+     "ticker": "UAL",
+     "lean": "unclear",
+     "reason": "There are no terms in the excerpt. It is likely a routine financing or definitional agreement, and the size is immaterial relative to UAL.",
+     "idea": "United Airlines 8-K material agreement and modification of security holder rights"
+    },
+    {
+     "ticker": "DCGO",
+     "lean": "unclear",
+     "reason": "The target and size are unknown, and the equity-funded acquisition is likely small. No measurable driver.",
+     "idea": "DocGo acquisition with equity consideration"
+    },
+    {
+     "ticker": "NOTE",
+     "lean": "unclear",
+     "reason": "A routine restructuring with no stated size, and FiscalNote is a micro-cap with liquidity concerns. Not a clear transmission.",
+     "idea": "FiscalNote Item 2.05 restructuring"
+    }
+   ]
+  }
  }
 ]

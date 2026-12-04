@@ -25,5 +25,32 @@
    "mode": "any"
   },
   "thesis_id": 17
+ },
+ {
+  "id": "P2",
+  "subject": "AVIO.MI",
+  "question": "Rises 4% within 40 trading days (thesis #25, watch)",
+  "kind": "probability",
+  "made": "2026-12-04",
+  "resolve_by": "2027-01-29",
+  "low": null,
+  "high": null,
+  "point": null,
+  "consensus": null,
+  "direction": null,
+  "probability": 0.45,
+  "notes": "",
+  "status": "open",
+  "actual": null,
+  "outcome": null,
+  "score": null,
+  "auto": {
+   "symbol": "AVIO.MI",
+   "op": "move_pct_ge",
+   "level": 3.5,
+   "ref": 39.599998474121094,
+   "mode": "any"
+  },
+  "thesis_id": 25
  }
 ]

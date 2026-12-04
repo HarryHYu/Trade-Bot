@@ -959,7 +959,7 @@
   "p": 0.0,
   "move": 0.0,
   "horizon": 0,
-  "status": "open",
+  "status": "closed",
   "driver": "CoreWeave credit stress reaching landlord rent via a missed payment, lease rejection, or restructuring",
   "mechanism": "CoreWeave's wide CDS and falling bond prices are real, but rent only reaches the landlords if CoreWeave misses rent or rejects or restructures a lease, which the note sees as not happening within six weeks. Conditional short on GLXY (primary) and CORZ (secondary) if the Meta-backed DDTL is pulled, downsized, priced well outside 7-7.5%, needs a full parent guarantee, or its secured loans fall below par.",
   "checks": [
@@ -1035,7 +1035,7 @@
   "p": 0.35,
   "move": 0.0,
   "horizon": 30,
-  "status": "open",
+  "status": "closed",
   "driver": "Credit stress from funding a neocloud build-out. Unsecured debt at 17-18% versus 7-7.5% for Meta-backed secured debt, plus about $9.9bn a quarter of funding need.",
   "mechanism": "Equity holders carry whatever is left of the business after the lenders. The real channel to the equity is the cost and dilution of the next unsecured or equity dollar raised.",
   "checks": [
@@ -1788,5 +1788,300 @@
   },
   "cap_reasons": null,
   "note": "I'm not trading this: it's a false trigger. FRO stays on watch with no position. The article that fired it says the opposite of what the trigger was set to catch. It's also about 81 days old.\n\n**What fired the trigger**\n- The headline is \"No signed Hormuz deal expected yet from Oman meeting on Monday.\" It is a Reuters story dated **12 Sept 2026**. Yahoo, US News, Business Recorder and TBS carried the same copy, all about 81 days old. A senior Iranian official said the Iran\u2013Gulf meeting in Oman, held Monday 14 Sept, would discuss Hormuz but was **not expected to produce a signed agreement**.\n- The trigger matched on \"Iran / Oman / Hormuz / signed\", but the word \"signed\" was being denied. The Jerusalem Post link is a late-indexed copy, not new news.\n- We already know how it turned out. The 14 Sept meeting produced no deal. About 79 days ago, Seatrade reported VLCC rates from the Gulf to Asia above $600k/day, with Frontline's Front Otra fixed to Vitol at $530k/day. About 11 days ago, Lloyd's List reported Frontline saying rates are \"rising again as Hormuz flow falters.\" Q4 is 68% of VLCC days booked at $562.6k/day and 69% of Suezmax days at $324.3k/day.\n\n**Checks**\n- **real_and_size:** As a reopening driver, it isn't real. The headline is old and says no deal is coming.\n- **noticed:** Not relevant. The stock is up 6.4% in 5 days on light volume (0.68x its 60-day average), which isn't a reaction to this.\n- **transmission:** None. Q4 earnings power is already fixed at very high rates.\n- **reversal:** The peace track went backwards in early December: IRGC mine hits, Trump saying an agreement is no longer needed, and Iran's seven preconditions.\n- **override:** Escalation risk and the roughly 17% dividend carry still dominate any short.\n- **reaction:** A real deal would still reach ship traffic slowly. After the June deal, Argus saw no change in traffic for days.\n\n**Diligence:** Nothing has changed since the earlier note, and several checks are still unverified, so any trade is capped at small size.\n\n**Fixing the trigger:** Trigger 1 has now fired falsely twice: once on a Qatari call for a deal, and now on a denial. Changes:\n- Require the words \"signed\" or \"agreement reached\".\n- Exclude headlines that contain \"no\", \"not expected\", \"yet\" or \"calls for\".\n- Ignore anything published more than 72 hours ago.\n- Better still, replace it with a trigger on ship movement, such as \"Hormuz\", \"transits\", \"resume\", \"tankers\".\n\n---\n- **verdict:** watch (short only on a verified reopening); no action on this trigger\n- **direction:** short (only if a trigger is confirmed)\n- **horizon_days:** 30\n- **catalyst:** A signed Oman\u2013Iran or US\u2013Iran Hormuz agreement, followed by verified tanker transits recovering toward the pre-war level of about 17 mb/d (Kpler/Bloomberg AIS).\n- **kill_criteria:** New mine or tanker attacks; TD3C holding above $500k/day; Iran repeating its preconditions or talks collapsing; FRO making a new 52-week high.\n- **monitor:**\n  - Queries: \"Hormuz agreement signed\", \"Hormuz transits resume Kpler\", \"TD3C VLCC rate\", \"Frontline FRO fixtures\", \"Iran Oman Hormuz talks\".\n  - URLs: argusmedia.com (Hormuz traffic), lloydslist.com (tanker coverage), seatrade-maritime.com/tankers, hellenicshippingnews.com (weekly VLCC), frontline.bm (investor relations).\n- **triggers (armed, revised):**\n  1. Event, short: \"Hormuz\", \"agreement\", \"signed\", with headlines containing \"no\" or \"not expected\" excluded and only items from the last 72 hours counted.\n  2. Event, short: \"Hormuz\", \"tankers\", \"transits\", \"resume\".\n  3. Event, short: \"US\", \"Iran\", \"ceasefire\", \"agreed\".\n  - No price trigger, because of the dividend carry.\n- **confidence:** very high that this is a false trigger; low that a reopening comes within six weeks."
+ },
+ {
+  "id": 24,
+  "opened": "2026-12-04 00:03:05.386649",
+  "ticker": "CACC",
+  "type": "subprime-auto-lending",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.25,
+  "move": 0.0,
+  "horizon": 0,
+  "status": "open",
+  "driver": "In Q3 2026 Credit Acceptance cut forecast net cash flows by $291.2M (2.5%) after changing its forecasting method",
+  "mechanism": "The cut flows through Q3 provisions ($193.8M from the forecast change, producing a $56.6M GAAP loss) and later as lower yield spread over remaining loan lives, concentrated in older vintages (2022 to 2026)",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "The driver is real. It is the second method reset in about 18 months, and the 2026 vintage lost 1.8 pts in one quarter while lending volume grew 51%. But the effect plays out over quarters, not six weeks."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "The market noticed fully. The stock fell 19.3% on the print, about five times the direct per-share hit, so the trend risk is priced."
+   },
+   {
+    "name": "transmission",
+    "verdict": "fail",
+    "reasoning": "Transmission already happened through Q3 provisions. The remaining effect is lower yield over several years."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "Not applicable. The vintage damage is permanent but already marked."
+   },
+   {
+    "name": "override",
+    "verdict": "fail",
+    "reasoning": "Funding is wide open: $1.2B liquidity, a $600M securitization at its tightest spreads since late 2021, $161.6M of Q3 buybacks, and the AG settlement removes an overhang. This cannot become a funding-stress short."
+   },
+   {
+    "name": "reaction",
+    "verdict": "fail",
+    "reasoning": "The next forcing event is Q4 results, estimated January 28, 2027, about 55 days away and outside the six-week window."
+   }
+  ],
+  "catalysts": [
+   "Q4 results, estimated January 28, 2027 (too far out for the window)",
+   "Another forecast cut before then",
+   "A sharp decline in the loan trusts' monthly performance data before then"
+  ],
+  "kill": [
+   "The stock holds the low $470s to $480s on continued buybacks and insider buying",
+   "Securitization spreads stay tight"
+  ],
+  "summary": "Verdict: watch, not a trade. Direction short, armed only. Tier none, no position. Horizon 0 days now, 42 if a trigger fires. Confidence 0.25 that a tradeable leg remains within 6 weeks. The $291M cut is real and the 2026 vintage is slipping, but the stock fell about 19% on the print, directors bought at $485 to $505, funding is at its cheapest since 2021, and the next forcing event is about 8 weeks away. The lead's kill rule (cut already in the price) is met. Armed triggers: close below $405 (short, small size); event 'Credit Acceptance'+'downgrade'+'ABS' (short, send back for fast check); event 'Credit Acceptance'+'forecast'+'reduce' (short, send back for fast check). Expected move is not stated in the note.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Q3 8-K and 10-Q. Form 4s after the print show director open-market purchases (Tryforos 3,000 shares at $485.20 on Nov 2; Quinn 500 shares at $505 on Nov 12) and a CEO tax-withholding disposal on Nov 13. An 8-K filed Dec 1 covering a Nov 24 event is likely a funding deal. Summer sales by a 10% holder and executives under trading plans were noted. No 13D or activist found.",
+   "earnings_quality": "The adjusted EPS beat ($13.01 vs. $12.82 expected) relies on the non-GAAP yield adjustment. Buybacks added $0.83 to adjusted EPS year to date. The GAAP loss is the honest number.",
+   "product_scope": "Licensed indirect subprime auto lender. The attorneys-general settlement is resolved (about $700M in debt relief, restitution and penalties, September 17).",
+   "buyer_channel": "Payers are bond buyers in its loan securitizations and its warehouse (bank credit) lenders. Both are actively funding it at tight spreads.",
+   "materiality": "The $291M cut is about 6% of the ~$5.0B market value and about 19% of the ~$1.55B GAAP equity. The stock gave up about $1.1B of value on the print.",
+   "competition": "CPSS, Westlake, Exeter, Santander Consumer and ACA. Car-Mart is shrinking from 154 to 94 dealerships. CPSS reports improving delinquencies and record volume.",
+   "consensus_and_guidance": "The company gives no guidance. Analyst targets of $470 to $600 were reset after the print (TD Cowen cut from $590 to $470 on Oct 30). The average target is about $535.",
+   "unverified": [
+    "Text of the Dec 1 8-K (\"new financial obligation\"); likely a funding deal but unverified"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "I'm passing on this lead as a trade and arming a light watch. The driver is real, but the market priced it on the print, five weeks ago. Most leads die here, and this one should too.\n\n# CACC: $291M forecast cut\n\n## 1. The driver\nIn Q3 2026 Credit Acceptance cut forecast net cash flows by $291.2M (2.5%), after changing its forecasting method. The cut flows into the numbers two ways:\n- **Provisions now:** Q3 provisions were $410.9M, of which $193.8M came from the forecast change. That produced a GAAP loss of $56.6M (\u2212$5.43 per share).\n- **Lower yield later:** the company's adjusted earnings measure spreads the shortfall over the remaining life of the loans as a lower yield.\n\nThe cut is concentrated in older loans. Each yearly batch of loans (vintage) is now expected to collect less than first forecast:\n\n| Vintage | Change vs. first forecast |\n|---|---|\n| 2022 | \u22128.3 pts |\n| 2023 | \u22125.1 pts |\n| 2024 | \u22123.6 pts |\n| 2025 | \u22122.1 pts |\n| 2026 | \u22121.8 pts in one quarter |\n\n**Size:** the cut is about 6% of the ~$5.0B market value and about 19% of GAAP equity (~$1.55B, roughly $150 per share). As a rough estimate, the direct after-tax hit is about $21 per share.\n\n## 2. Has the market already priced it? Yes.\n- **The print move:** the stock fell 19.3% (about $111 per share) after the October 29 release, and was down 16% intraday to about $483. That is about five times the direct per-share hit, so the market priced the trend risk, not just the write-down.\n- **Since then:** \u22123.8% since the item, at $480, on light volume (5-day volume is 0.59\u00d7 the 60-day average). There is no follow-through selling.\n- **Insiders bought after the print:** director Tryforos bought 3,000 shares at $485.20 (~$1.46M) on Nov 2, and director Quinn bought 500 at $505 on Nov 12. The CEO's Form 4 on Nov 13 was only shares withheld for tax, not a sale.\n- **Analysts:** TD Cowen cut its target from $590 to $470 on Oct 30. The average target is about $535, above the price. Analysts have already reset, so there is nothing left for them to discover.\n- The desk's rule fits: the bad number was public, the stock re-rated on it, and what's left is drift.\n\n## 3. Checks\n- **real_and_size: real.** This is the second method reset in about 18 months; the first, in Q2 2024, cut forecasts by $147.2M. Management admitted it had been booking \"small but consistent\" underperformance every quarter before the reset. The real bear point is the 2026 vintage: it lost 1.8 pts within a single quarter while lending volume grew 51% year over year. That is growth into weakening credit. But it plays out over quarters, not six weeks.\n- **noticed: fully.** See above.\n- **transmission: already happened.** It went through Q3 provisions. The remaining effect is lower yield over several years.\n- **reversal: not applicable.** The damage to the vintages is permanent, but it is already marked.\n- **override: funding is wide open, so this cannot become a funding-stress short.**\n  - $1.2B of liquidity at September 30.\n  - A $600M securitization (sale of loan-backed bonds), matching the company's largest, at its lowest credit spreads since late 2021.\n  - $161.6M of buybacks in Q3 (2.6% of shares).\n  - The multistate attorneys-general case was settled on September 17 (~$700M in debt relief, restitution and penalties). The company says it requires no material change to operations, which removes one overhang.\n- **reaction:** the next forcing event is Q4 results, estimated January 28, 2027. That is about 55 days away, outside the six-week window.\n- **Peers:** CPSS reports improving delinquencies and record loan volume. Car-Mart's bankruptcy looks like a capital-structure failure at one company, and its exit probably helps CACC's lending volume.\n\n## Diligence\n- **filings:** Q3 8-K and 10-Q. Form 4s after the print are director open-market purchases (bullish) and a CEO tax-withholding disposal. An 8-K filed Dec 1 (\"new financial obligation\", covering an event on Nov 24) is likely a funding deal, but the text is unverified. In the summer, a 10% holder (Jill Foss Watson) sold at $640\u2013653 and executives sold under pre-set trading plans at about $630. I found no 13D or activist.\n- **earnings quality:** the adjusted EPS beat ($13.01 vs. $12.82 expected) relies on the company's non-GAAP yield adjustment. Buybacks added $0.83 to adjusted EPS year to date. The GAAP loss is the honest number.\n- **product scope:** not applicable; the company is a licensed indirect subprime auto lender. The attorneys-general settlement is resolved.\n- **buyer channel:** the payers are bond buyers in its loan securitizations and its warehouse (bank credit) lenders. Both are actively funding it at tight spreads.\n- **materiality:** $291M cut against ~$5.0B market value (~6%) and $1.55B equity (~19%). The stock gave up about $1.1B of value on the print.\n- **competition:** CPSS, Westlake, Exeter, Santander Consumer and ACA. Car-Mart is shrinking from 154 to 94 dealerships.\n- **consensus and guidance:** the company gives no guidance. Analyst targets of $470\u2013600 were reset after the print.\n\n## Catalyst and kill\n- **Catalyst:** Q4 print (~Jan 28, 2027, too far out), or another forecast cut or a sharp decline in its loan trusts' monthly performance data before then.\n- **Kill for any short:** the stock holds the low $470s\u2013$480s on continued buybacks and insider buying, or securitization spreads stay tight.\n\n## Monitor\n- **Queries:** \"Credit Acceptance forecast collection\", \"Credit Acceptance Auto Loan Trust\", \"Credit Acceptance downgrade\", \"subprime auto ABS delinquency Fitch\".\n- **URLs:**\n  - EDGAR filings index for CIK 885550: monthly trust reports (10-D), Form 4s and 8-Ks.\n  - https://www.ir.creditacceptance.com/news-releases\n  - http://openinsider.com/CACC\n\n## Armed triggers (watch)\n1. Price: a close below $405 (the 52-week low), meaning the market sees fresh deterioration \u2192 **short**, small size.\n2. Event: \"Credit Acceptance\" + \"downgrade\" + \"ABS\" \u2192 **short**; send back for a fast check.\n3. Event: \"Credit Accepta"
+ },
+ {
+  "id": 25,
+  "opened": "2026-12-04 00:05:23.924238",
+  "ticker": "AVIO.MI",
+  "type": "takeover-arbitrage",
+  "tier": "watch",
+  "direction": "long",
+  "p": 0.45,
+  "move": 3.5,
+  "horizon": 40,
+  "status": "open",
+  "driver": "ICEYE (via Iris 2) cash tender offer of \u20ac41 per share for up to 50.06m Avio shares (about \u20ac2.05bn), a 21.3% premium to the 16 Nov close of about \u20ac33.8",
+  "mechanism": "The stock either converges to \u20ac41 or a higher bid if the deal proceeds, or falls back toward its pre-bid level if the deal breaks. Conditions: acceptances of at least 66.67% (waivable by ICEYE), Italian golden power clearance without materially changing conditions, and clearance in France, the UK, the EU and the US (CFIUS). At \u20ac39.60 the gap to the offer is 3.5%, and the downside is much larger than the remaining upside. LDO.MI is not a thesis.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "Real. ICEYE published the formal offer notice on 17 Nov, covering the whole equity."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "Fully noticed. The stock jumped about 15% on the bid and is up 30% over 20 days, the gap has narrowed, and sell-side targets (\u20ac44 to \u20ac48) sit above the offer. The market is already partly pricing a raise."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "Passes through the offer price only after the Consob document, then golden power (45-day clock from notification), then four other regulators. Cash arrives in 2027."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "Political noise is building: CGIL/Filctem unions want golden power used, the opposition is attacking the deal, and elections are due in 2027."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "The government is the override. Rome is not opposed in principle but wants protections over solid-propellant motor technology and wants Leonardo to stay in. ICEYE says it is open to a state-linked shareholder."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "Two-sided. If Leonardo tenders, the gap narrows by about 2-3%. If Leonardo stays in, ICEYE needs over 80% of other shares, forcing either a higher bid (up 15-30%) or failure (down about 12-15% toward \u20ac33-36)."
+   }
+  ],
+  "catalysts": [
+   "Leonardo board meeting, expected by about 10 Dec",
+   "Consob filing of the offer document, about 7 Dec",
+   "Golden power decision around mid/late Jan if notified in early December"
+  ],
+  "kill": [
+   "Long side: Leonardo declares it will not tender with no structure to bridge the gap, a government veto, or conditions ICEYE calls material",
+   "Short side: Leonardo commits to tender, or golden power is cleared with light conditions"
+  ],
+  "summary": "WATCH, no trade today. The arbitrage case has weakened: the gap to the \u20ac41 offer is 3.5% (down from 4.9%), and closing needs approvals from Italy, France, the UK, the EU and the US, unlikely before Q2 2027, so holding to completion is outside the roughly six-week window. The near-term trade is a few dated events deciding the direction: Leonardo's board (by about 10 Dec), the Consob filing (about 7 Dec), and golden power (about Jan). Direction is stated as unclear in the note (long on a Leonardo tender or higher bid; short on a veto or heavy conditions); long is recorded here because the schema requires long or short. Confidence 0.45 is recorded as probability. Expected move of 3.5% is the stated remaining upside to the offer. Size is capped at small.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "17 Nov offer notice (Art. 102) verified from ICEYE's own site. Offer document filing with Consob unverified (deadline about 7 Dec). Golden power notification to Palazzo Chigi unverified; in mid-Nov government sources said nothing had been received, and on 18 Nov Crosetto said it would come in the coming days. Holders in the notice: Leonardo 18.04%, Advent 6.54% (bought about \u20ac33.40 in Sept), Goldman 5.33%, Barclays 3.77%, Delfin 3.49%.",
+   "earnings_quality": "Berenberg raised its target after the 9-month results and forecasts 2026 revenue of \u20ac614m against guidance of \u20ac560-590m. Not checked against the primary filing: unverified.",
+   "product_scope": "Vega C launcher, solid rocket motors (including Ariane 6 boosters), defence propulsion, and a US motor plant (Virginia per one secondary source, which brings in CFIUS). Verified.",
+   "buyer_channel": "Buyer is ICEYE, a private company, funded by its own cash plus acquisition debt; Goldman Sachs is financial adviser. Whether the required bank guarantee is in place: unverified.",
+   "materiality": "Offer \u20ac2.05bn against market value of about \u20ac1.98bn, or about 104% of market value. Leonardo's 18% stake (about \u20ac370m) is roughly 1% of its ~\u20ac31bn market value. Size is capped at small.",
+   "competition": "Leonardo CEO Mariani has ruled out a counter-offer, and Equita says one would use up Leonardo's M&A capacity. No other bidder is visible.",
+   "consensus_and_guidance": "All three broker targets found (\u20ac44-48) are above \u20ac41. Equita's \u20ac40 cited in MF looks like a pre-bid target. Berenberg says a raise to \u20ac50-55 would be more balanced.",
+   "unverified": [
+    "Consob offer document filing",
+    "Golden power notification to Palazzo Chigi",
+    "Bank guarantee before document publication",
+    "Berenberg 2026 revenue forecast versus primary filing",
+    "Goldman and Barclays stakes as arbitrage or derivative positions"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**Avio (AVIO.MI) / ICEYE takeover offer: WATCH, no trade today**\n\nThe arbitrage case has weakened. At \u20ac39.60 the gap to the \u20ac41 offer is now 3.5%, down from 4.9%. Closing needs approvals from Italy, France, the UK, the EU and the US (CFIUS), so it is unlikely before Q2 2027. Holding to completion is outside our roughly six-week window, and the downside is much bigger than the remaining upside. The near-term trade is narrower: a few dated events that decide which way it breaks. The first is Leonardo's board, expected to meet by 10 Dec.\n\n**1. Driver as a mechanism**\n- **What it is:** ICEYE, through its Italian vehicle Iris 2, offers \u20ac41 cash for up to 50.06m shares, about \u20ac2.05bn in total. That is a 21.3% premium to the 16 Nov close of about \u20ac33.8.\n- **Conditions:** acceptances of at least 66.67% (ICEYE can waive this). Italian state approval (\"golden power\" review) without conditions that materially change the deal; two secondary sources say this, consistent with ICEYE's own notice. Clearance in France, the UK, the EU and the US.\n- **How it reaches the price:** the stock either converges to \u20ac41 (or a higher bid) or falls back toward its pre-bid level if the deal breaks.\n- **Size:** the offer is about 104% of the current market value (~\u20ac1.98bn). This is the whole story for the stock.\n- **LDO.MI is not a thesis.** Leonardo's 18% would bring in about \u20ac370m, roughly 1% of its ~\u20ac31bn market value.\n\n**2. Checks**\n\n| Check | Verdict |\n|---|---|\n| real_and_size | Real. ICEYE published the formal offer notice on 17 Nov. It covers the whole equity. |\n| noticed | Fully. The stock jumped about 15% on the bid, is up 30% over 20 days, and the gap has narrowed. Sell-side targets sit above the offer: Mediobanca \u20ac44, Intesa \u20ac47 (buy rating kept 3 Dec), Berenberg \u20ac48. Berenberg says a raise to \u20ac50\u201355 would be \"more balanced\". The market is already partly pricing a raise. |\n| transmission | Through the offer price, but only after the Consob document, then golden power (45-day clock from notification), then four other regulators. Cash arrives in 2027. |\n| reversal | Political noise is building. CGIL/Filctem unions want golden power used and an urgent meeting at the industry ministry (3 Dec). The opposition is attacking the deal, and elections are due in 2027. |\n| override | The government is the override. Reuters sources (20 Nov) say Rome is not opposed in principle but wants protections over solid-propellant motor technology and wants Leonardo to stay in. On 1 Dec ICEYE said it is open to a state-linked shareholder in Avio or in ICEYE itself. |\n| reaction | Two-sided. If Leonardo tenders, the gap narrows by about 2\u20133%. If Leonardo stays in, ICEYE needs over 80% of all other shares (MF's maths). That forces either a higher bid (up 15\u201330%) or failure (down about 12\u201315% toward \u20ac33\u201336). Equita and a lawyer quoted in MF read the signals as approval with conditions, not a veto. |\n\n**3. Mandatory diligence**\n- **Filings:** the 17 Nov offer notice (Art. 102) is verified from ICEYE's own site. Filing of the offer document with Consob is **unverified**; the deadline is about 7 Dec. Golden power notification to the Prime Minister's office (Palazzo Chigi) is **unverified**. In mid-Nov, government sources said nothing had been received, and on 18 Nov Defence Minister Crosetto said it would come \"in the coming days\". Holders listed in the notice: Leonardo 18.04%, Advent 6.54% (bought at about \u20ac33.40 in Sept, so in profit; stance unknown), Goldman 5.33%, Barclays 3.77%, Delfin 3.49%. The Goldman and Barclays stakes are likely arbitrage or derivative positions.\n- **Earnings quality:** Berenberg raised its target after the 9-month results and forecasts 2026 revenue of \u20ac614m against guidance of \u20ac560\u2013590m. Not checked against the primary filing: **unverified**.\n- **Product scope:** Vega C launcher, solid rocket motors (including Ariane 6 boosters), defence propulsion, and a US motor plant (in Virginia per one secondary source, which brings in CFIUS).\n- **Buyer channel:** the buyer is ICEYE, a private company, funded by its own cash plus acquisition debt; Goldman Sachs is its financial adviser. Whether the bank guarantee required before the document is published is in place: **unverified**.\n- **Materiality:** offer \u20ac2.05bn against a market value of about \u20ac1.98bn.\n- **Competition:** Leonardo CEO Mariani has ruled out a counter-offer, and Equita says one would use up Leonardo's M&A capacity. No other bidder is visible.\n- **Consensus:** all three broker targets I found (\u20ac44\u201348) are above \u20ac41, which supports holders waiting for more. Equita's \u20ac40 cited in MF looks like a pre-bid target.\n\n**4. Catalysts within the window**\n- Leonardo board by about 10 Dec (MF, 20 Nov and 3 Dec).\n- Consob filing by about 7 Dec.\n- Golden power decision around mid/late Jan if notified in early December.\n\n**Kill criteria**\n- Long side: Leonardo declares it will not tender with no structure to bridge the gap, a government veto, or conditions ICEYE calls material.\n- Short side: Leonardo commits to tender, or golden power is cleared with light conditions.\n\n**5. What to watch**\n- **News searches:** \"Avio Iceye golden power\", \"Leonardo cda Avio\", \"Iris 2 documento di offerta Consob\", \"Avio Iceye rilancio\".\n- **Pages:** ICEYE's offer page (iceye.com/hubfs, the 102 notice), Consob's tender-offer notices page, Avio's investor-relations press releases, Leonardo's press releases, and the government's golden power decisions (governo.it). I haven't checked the exact URLs for these pages.\n\n**Note on sources:** I hit the search-tool limit before confirming the Consob filing or the golden power notification, so both stay \"unverified\". I've attributed claims to sources by name because I couldn't attach formal citations.\n\n---\n**VERDICT FIELDS**\n- ticker: AVIO.MI (LDO.MI: no thesis)\n- tier: watch\n- direction: unclear (long on a Leonardo tender or a higher bid; short on a veto or heavy conditions)\n- horizon_days: 40\n- confidence: 0.45\n- catalyst: Leonardo board (by about"
+ },
+ {
+  "id": 26,
+  "opened": "2026-12-04 00:33:20.592663",
+  "ticker": "VIVK",
+  "type": "toxic-convertible-microcap",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 0,
+  "status": "open",
+  "driver": "Series B no-floor convertible preferred issued for the Direct Midstream acquisition",
+  "mechanism": "Vivakor pays $40M for Direct Midstream: $1M in common stock, about $29M of Series B preferred ($1,000 stated value each), and $10M cash to be invested within 120 days of closing. Series B pays 6% a year in quarterly common stock at the 5-day VWAP (about $435K a quarter). Conversion has no floor, at the 5-day VWAP, and requires mutual agreement of Vivakor and the seller, so management holds a veto over the 264M-share scenario. Before shareholder approval, issuance is capped at about 2.0M shares (19.99%); any excess common is issued as preferred. Proxy due within 60 days of closing; if approval is not obtained within 120 days the dividend rate rises by 4 points. Exhibit C (certificate of designation) is not filed and the terms come partly from the Section 6.14 summary. Authorized shares are 500M against 10,030,240 outstanding.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "concern",
+    "reasoning": "Real but not active. Closing is conditional ('if the transaction closes'), the outside date is 31 Jan 2027, and closing needs the $10M plus payoff of Direct Midstream debt. Vivakor had $0.4M cash, a $51.6M working-capital deficit and a going-concern warning. First Series B dividend would come after Q1 2027 at the earliest; any large conversion needs closing, shareholder approval and Vivakor consent, all outside six weeks."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "Fully priced. Stock down 99.3% over 60 days and 82% over 20 days. Fourth reverse split of 2026 (1-for-200, 1-for-20, 1-for-15, and another 1-for-15 effective 1 Dec). Market cap roughly $1-14M; unclear whether the $1.30 quote is before or after the split."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "Dilution is already transmitting into the price through the RBW notes, J.J. Astor notes, the $100M standby equity line and the Series A preferred. If the Series B is announced it adds very little on top."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "Not addressed in the note."
+   },
+   {
+    "name": "override",
+    "verdict": "fail",
+    "reasoning": "Much bigger dilution is already running. RBW notes: about $11M of $15M principal still outstanding, convertible at the greater of a $0.37 floor and 80% of the lowest VWAP, with conversions at about $0.23 and $0.218 below that floor (roughly 50M shares at those prices against 10M outstanding). J.J. Astor notes became 6.2M shares between 5 Oct and 6 Nov; about 9.4M of 10.03M shares outstanding were issued after 5 Oct. $100M standby equity line with 270M shares registered. Series A preferred ($96.7M stated value, 6% paid in stock) costs about 4 times more each year than the Series B."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "Dilution is already going straight into the price through the notes, so the Series B announcement would add little. Tradability is poor: well below the desk's $300M cap threshold, borrow almost certainly unavailable or very expensive, volatility about 383%, and fresh reverse splits bring squeeze risk."
+   }
+  ],
+  "catalysts": [
+   "Closing 8-K plus the Certificate of Designation filing",
+   "Proxy under Nasdaq Rule 5635"
+  ],
+  "kill": [
+   "Deal terminates at the 31 Jan 2027 outside date",
+   "Filed certificate shows a floor or conversion only at the holder's option",
+   "No financing for the $10M is announced"
+  ],
+  "summary": "Verdict: pass, nothing armed. The Series B no-floor dilution lead was read correctly (no conversion floor; conversion is mutual), but the Series B is not the driver acting now and the share collapse it predicts is already happening through other instruments. Direction leans short but there is no tradable edge: the deal is contingent with a 31 Jan 2027 outside date, the stock is fully priced after four reverse splits, dilution is already in the price via the RBW notes, J.J. Astor notes, equity line and Series A preferred, and borrow is almost certainly unavailable. Horizon not applicable; Series B issuance is at least 60-120 days away. Triggers: none.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "All 8-Ks since the 10-Q filed 20 Nov were checked: the MIPA, the RBW conversion and the reverse split. Form 4s and 13Ds were not checked. CEO Ballengee is the controlling holder and a related party.",
+   "earnings_quality": "Unverified. Headline is Q3 revenue of $303.6M, up 17x. Related-party revenue was $5.6M, related-party receivables rose from $1.4M to $16.0M, and operating loss was $0.7M.",
+   "product_scope": "Not applicable; this is a financing thesis.",
+   "buyer_channel": "Not applicable; this is a financing thesis.",
+   "materiality": "The $29M Series B is 2 to 20 times the market cap but is contingent. The live RBW overhang is about $11M.",
+   "competition": "Not applicable.",
+   "consensus_and_guidance": "No coverage.",
+   "unverified": [
+    "Exhibit C (certificate of designation) not filed; Series B terms partly from Section 6.14 summary",
+    "Earnings quality",
+    "Form 4s and 13Ds not checked",
+    "Whether the $1.30 quote is before or after the 1 Dec reverse split"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**VIVK: Series B \"no-floor\" dilution lead. Verdict: pass, nothing armed.**\n\nThe lead read the terms correctly: there is no conversion floor. But the Series B isn't the driver acting now, and the share collapse it predicts is already happening for other reasons.\n\n**1. The mechanism as written (primary source: the 8-K's Ex. 10.1 and Section 6.14 summary terms)**\n- **Size.** Vivakor pays $40M for Direct Midstream: $1M in common stock, about $29M of Series B preferred ($1,000 stated value each), and $10M of cash it must invest in the business within 120 days of closing. Nothing is paid to the seller in cash.\n- **Dividends.** 6% a year, paid quarterly in common stock at the 5-day VWAP. That is about $435K a quarter.\n- **Conversion.** No floor, at the 5-day VWAP. The lead was right that it is **mutual**: it needs the agreement of both Vivakor and the seller. The seller cannot force conversion, so management has a veto over the 264M-share scenario.\n- **The 19.99% cap.** Before shareholder approval, no more than about 2.0M shares can be issued under the deal. Any common stock above the cap is issued as preferred instead, so the lead's point that the cap moves value into the preferred is right. Vivakor must file a proxy within 60 days of closing. If approval isn't obtained within 120 days, the dividend rate rises by 4 points.\n- **Exhibit C** (the certificate of designation) is not filed. Under Section 3.8(i), all exhibits are deliverables due before closing. The terms above come from the Section 6.14 summary, so they are partly unverified.\n- **Authorized shares.** 500M authorized against 10,030,240 outstanding as of execution. That fits the lead's point that authorized shares run out near $0.059.\n\n**2. Why it dies**\n- **real_and_size: real but not active.** The 8-K says \"if the transaction closes\". The outside date is 31 Jan 2027. Closing needs $10M plus payoff of Direct Midstream's debt. Vivakor had $0.4M of cash, a $51.6M working-capital deficit and a going-concern warning. The agreement only says the parties are \"working collaboratively to secure the funds\". The first Series B dividend would come after Q1 2027 at the earliest, and any large conversion needs closing, shareholder approval and Vivakor's consent. All of that falls outside six weeks.\n- **override: much bigger dilution is already running.**\n  - The RBW notes: $15M principal, of which about $3.7M had been converted by 18 Nov. They convert at the holder's option at the greater of a $0.37 floor and 80% of the lowest VWAP. The filings show conversions at about $0.23 on 12\u201313 Nov and $0.218 on 23 Nov, below that floor. Roughly $11M is left, which is about 50M shares at those prices, against 10M outstanding.\n  - The J.J. Astor notes became 6.2M shares between 5 Oct and 6 Nov. About 9.4M of the 10.03M shares outstanding were issued after 5 Oct.\n  - There is a $100M standby equity line with 270M shares registered for it.\n  - The Series A preferred ($96.7M stated value, 6% paid in stock) costs about 4 times more each year than the Series B would.\n- **noticed: fully priced.** The stock is down 99.3% over 60 days and 82% over 20 days. This is the fourth reverse split of 2026: 1-for-200, 1-for-20, 1-for-15, and now another 1-for-15 effective 1 Dec. I couldn't tell whether the $1.30 quote is before or after that split. Either way the market cap is roughly $1\u201314M.\n- **transmission and reaction.** Dilution is already going straight into the price through the notes. If the Series B is announced it adds very little on top.\n- **Tradability.** The company is well below the desk's $300M cap threshold. Borrow is almost certainly unavailable or very expensive, volatility is about 383%, and fresh reverse splits bring squeeze risk.\n\n**3. Diligence**\n- **Filings:** All 8-Ks since the 10-Q filed 20 Nov were checked: the MIPA, the RBW conversion and the reverse split. Form 4s and 13Ds were not checked. CEO Ballengee is the controlling holder and a related party.\n- **Earnings quality:** Unverified. The headline is Q3 revenue of $303.6M, up 17x. Related-party revenue was $5.6M, related-party receivables rose from $1.4M to $16.0M, and the operating loss was $0.7M.\n- **Product scope and buyer channel:** Not applicable; this is a financing thesis.\n- **Materiality:** The $29M Series B is 2 to 20 times the market cap, but it is contingent. The live RBW overhang is about $11M.\n- **Competition:** Not applicable.\n- **Consensus and guidance:** No coverage.\n\n**Verdict fields**\n- **Verdict:** pass. The direction leans short, but there's no tradable edge.\n- **Direction:** short (not actionable).\n- **horizon_days:** not applicable. Series B issuance is at least 60\u2013120 days away.\n- **Catalyst:** a closing 8-K plus the Certificate of Designation filing, then a proxy under Nasdaq Rule 5635.\n- **Kill criteria:** the deal terminates at the 31 Jan 2027 outside date, the filed certificate shows a floor or conversion only at the holder's option, or no financing for the $10M is announced.\n- **Triggers:** none. The desk would not trade this short at this size and borrow.\n- **Monitor:**\n  - EDGAR filings for CIK 1450704: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1450704&type=8-K, plus the DEF 14A proxy and any S-1 for the equity line.\n  - News searches: \"Vivakor Direct Midstream closing\", \"Vivakor Series B certificate of designation\", \"Vivakor RBW conversion\", \"Vivakor Nasdaq delisting\", \"Vivakor reverse split\".\n  - Section 3.3(c) penalty: if the $10M isn't funded, the seller gets that amount in extra Series B, which adds to the overhang.\n\n**Desk-profile note:** VIVK is a serial reverse-split, toxic-convertible company. Treat any new financing lead here as already priced unless borrow is confirmed."
+ },
+ {
+  "id": 27,
+  "opened": "2026-12-04 01:02:11.837436",
+  "ticker": "CORZ",
+  "type": "not stated in note",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 42,
+  "status": "killed",
+  "driver": "CoreWeave missed or deferred payment (conditional; not confirmed, and the trigger that fired was a false positive)",
+  "mechanism": "If CoreWeave misses or defers rent or coupon payments, CORZ's exposure is about 84% of revenue from CoreWeave in the first nine months of 2026. The note states transmission is still nothing: rent is current, the $3.3B notes are backed by project companies with no claim on the CORZ parent, and a lease termination only gives CORZ an option to redeem the notes.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "fail",
+    "reasoning": "No new driver. Exposure is unchanged and large: CoreWeave was about 84% of CORZ revenue in the first nine months of 2026, with 485 MW billing now. It only matters if CoreWeave actually misses a payment."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "Already priced. CORZ is at $12.91, down 31% over 60 days and 56% below its 52-week high, and up 17.5% over 5 days on relief from the Meta-linked loan."
+   },
+   {
+    "name": "transmission",
+    "verdict": "fail",
+    "reasoning": "Still nothing. Rent is current, the $3.3B notes are backed by the project companies with no claim on the CORZ parent, and a lease termination only gives CORZ an option to redeem the notes."
+   },
+   {
+    "name": "reversal",
+    "verdict": "fail",
+    "reasoning": "CoreWeave's credit pressure eased. The $4.3B Meta-linked loan drew more than $8B of orders and the order book closed early on 3 December."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "Two bigger company-specific forces: the $1.125B bridge loan has margin step-ups and must be repaid in full from any equity raise, and it needs at least $3B of market value before each draw. ERCOT audit results are expected around 10 December, a date from an unverified user post."
+   },
+   {
+    "name": "reaction",
+    "verdict": "fail",
+    "reasoning": "Shorting now would mean selling a relief rally on a signal that doesn't exist."
+   }
+  ],
+  "catalysts": [
+   "A CoreWeave missed or deferred payment confirmed by a primary source (8-K, Bloomberg or Reuters)",
+   "CoreWeave hiring restructuring advisers"
+  ],
+  "kill": [
+   "CoreWeave 5-year CDS below about 1,000bp",
+   "Leases moved to a letter-of-credit-backed highly rated subsidiary",
+   "Rent confirmed current in the next CORZ filing"
+  ],
+  "summary": "Verdict: watch (unchanged). The short trigger (CoreWeave, missed, payment) fired on the desk's own Galaxy re-check memo, not on news, so it is a false positive and the desk should not act on it. No trade. Independent news search could not be run because the search tool hit its usage limit. Tier: watch, no position. Direction short is conditional on a real CoreWeave payment event. Confidence that the alert is noise: high on the trigger text; medium overall. Probability and expected move are not stated in the note. Thesis is capped at small if ever upgraded because diligence is unverified.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Not done; nothing above watch is proposed. Fields carried from thesis #18 unchanged.",
+   "earnings_quality": "Not done; carried from thesis #18 unchanged.",
+   "product_scope": "Not done; carried from thesis #18 unchanged.",
+   "buyer_channel": "Not done; carried from thesis #18 unchanged.",
+   "materiality": "Not done; carried from thesis #18 unchanged.",
+   "competition": "Not done; carried from thesis #18 unchanged.",
+   "consensus_and_guidance": "Not done; carried from thesis #18 unchanged.",
+   "unverified": [
+    "All diligence fields carried from thesis #18 (unverified for any upgrade)"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**CORZ: the short trigger fired on our own note, not on news. No trade; the thesis stays on watch.**\n\n## What fired the trigger\nThe armed event trigger was the keywords **CoreWeave + missed + payment**, direction short. The text that set it off is listed as \"news: Re-check watch: GLXY\". That is the desk's own re-check memo on Galaxy, not a news article. The memo contains all three words in phrases like \"a missed or deferred CORZ payment\" and \"if CoreWeave misses or defers payments\". Those sentences say a missed payment has **not** happened. The trigger matched our wording, not a real event.\n\nI tried to confirm independently with searches for a CoreWeave missed payment, default, restructuring advisers or lease deferral. The search tool hit its usage limit before returning anything. So I can't rule out a real payment event from a fresh check. What I can say is that the item that fired is not evidence of one. The trade decision below rests on that.\n\n## Checks\n- **Real and size:** No new driver. The exposure is unchanged and large: CoreWeave was about 84% of CORZ revenue in the first nine months of 2026, with 485 MW billing now. It only matters if CoreWeave actually misses a payment.\n- **Noticed:** Already priced. CORZ is at $12.91, down 31% over 60 days and 56% below its 52-week high. It is up 17.5% over 5 days on relief from the Meta-linked loan.\n- **Transmission:** Still nothing. Rent is current, the $3.3B notes are backed by the project companies with no claim on the CORZ parent, and a lease termination only gives CORZ an option to redeem the notes.\n- **Reversal:** CoreWeave's credit pressure eased. The $4.3B Meta-linked loan drew more than $8B of orders and the order book closed early on 3 December.\n- **Override:** Two bigger company-specific forces:\n  - The $1.125B bridge loan has margin step-ups and must be repaid in full from any equity raise. It also needs at least $3B of market value before each draw.\n  - ERCOT audit results are expected around 10 December. That date comes from an unverified user post.\n- **Reaction:** Shorting now would mean selling a relief rally on a signal that doesn't exist.\n\n## Diligence\nNot done, because nothing above watch is being proposed. All fields stay as they were in thesis #18 and count as unverified for any upgrade.\n\n## Fix the trigger\nKeyword matching on our own memos will keep producing false alarms like this one. Re-arm with these changes:\n1. Only count headlines from outside sources, and exclude the desk's own \"Re-check\" or \"watch\" items.\n2. Use tighter keyword sets: (\"CoreWeave\", \"misses\", \"interest payment\"), (\"CoreWeave\", \"grace period\"), (\"CoreWeave\", \"restructuring\", \"advisers\"), and keep (direction short).\n\n## Monitor\n- **News searches:** \"CoreWeave missed coupon\", \"CoreWeave grace period\", \"CoreWeave restructuring advisers\", \"Core Scientific lease amendment CoreWeave\", \"Core Scientific 8-K\", \"ERCOT audit Core Scientific\", \"CoreWeave CDS\".\n- **Pages to watch:** the SEC EDGAR filing lists for CORZ and CRWV (any 8-K under Item 1.01, 2.04 or 2.06), and the CORZ investor relations press page.\n\n## Kill / confirm\n- **Confirms the short:** a primary source (a CoreWeave or CORZ 8-K, or Bloomberg or Reuters) reports a missed or deferred rent or coupon payment, or that CoreWeave has hired restructuring advisers.\n- **Kills the thesis:** CoreWeave's 5-year CDS goes below about 1,000bp, or the leases move to a highly rated subsidiary backed by a letter of credit.\n\n---\n**Verdict fields**\n- **ticker:** CORZ\n- **verdict:** watch (unchanged). The trigger was a false positive and the desk should not act on it.\n- **direction:** short (conditional on a real CoreWeave payment event)\n- **tier:** watch, no position\n- **horizon_days:** 42\n- **catalyst:** a CoreWeave missed or deferred payment confirmed by a primary source, or CoreWeave hiring restructuring advisers\n- **kill_criteria:** CoreWeave 5-year CDS below about 1,000bp; leases moved to a letter-of-credit-backed highly rated subsidiary; rent confirmed current in the next CORZ filing\n- **armed_triggers (max 3):**\n  1. Event, short: \"CoreWeave\", \"misses\", \"payment\" (outside news sources only)\n  2. Event, short: \"CoreWeave\", \"restructuring\", \"advisers\"\n  3. Price, short: CORZ closes below $10.50 (back under the pre-relief range, with funding and dilution worries taking over)\n- **diligence:** unverified, so the thesis is capped at small if it is ever upgraded\n- **confidence that this alert is noise:** high on the trigger text; medium overall because the independent news check could not be run"
  }
 ]

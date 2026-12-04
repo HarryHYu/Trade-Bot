@@ -70,10 +70,10 @@
    "payment"
   ],
   "description": "Event, short CORZ: CoreWeave, missed, payment",
-  "status": "armed",
+  "status": "fired",
   "created": "2026-12-03 00:05:32.758440",
-  "fired": null,
-  "note": ""
+  "fired": "2026-12-04 01:01:13.996970",
+  "note": "news: Re-check watch: GLXY "
  },
  {
   "id": 5,
@@ -89,7 +89,7 @@
    "advisers"
   ],
   "description": "Event, short CORZ: CoreWeave, restructuring, advisers",
-  "status": "armed",
+  "status": "cancelled",
   "created": "2026-12-03 00:05:32.758446",
   "fired": null,
   "note": ""
@@ -104,7 +104,7 @@
   "level": 10.4,
   "keywords": [],
   "description": "Price, short CORZ: close below $10.40. Breaks the late-November low and nears the bridge's $3B market-value condition. Per-share level approximate; share count unconfirmed.",
-  "status": "armed",
+  "status": "cancelled",
   "created": "2026-12-03 00:05:32.758448",
   "fired": null,
   "note": ""
@@ -332,6 +332,116 @@
   "description": "Event, short: US, Iran, ceasefire, agreed.",
   "status": "cancelled",
   "created": "2026-12-03 01:25:54.305777",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 19,
+  "thesis": 25,
+  "ticker": "AVIO.MI",
+  "direction": "long",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "leonardo",
+   "avio",
+   "aderisce"
+  ],
+  "description": "Leonardo tenders into the ICEYE offer",
+  "status": "armed",
+  "created": "2026-12-04 00:05:23.952733",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 20,
+  "thesis": 25,
+  "ticker": "AVIO.MI",
+  "direction": "long",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "iceye",
+   "avio",
+   "rilancio"
+  ],
+  "description": "ICEYE raises its offer",
+  "status": "armed",
+  "created": "2026-12-04 00:05:23.952741",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 21,
+  "thesis": 25,
+  "ticker": "AVIO.MI",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "golden power",
+   "avio",
+   "veto"
+  ],
+  "description": "Government blocks the deal",
+  "status": "armed",
+  "created": "2026-12-04 00:05:23.952744",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 22,
+  "thesis": 27,
+  "ticker": "CORZ",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "coreweave",
+   "misses",
+   "payment"
+  ],
+  "description": "Event, short: CoreWeave, misses, payment (outside news sources only)",
+  "status": "armed",
+  "created": "2026-12-04 01:02:11.855797",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 23,
+  "thesis": 27,
+  "ticker": "CORZ",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "coreweave",
+   "restructuring",
+   "advisers"
+  ],
+  "description": "Event, short: CoreWeave, restructuring, advisers",
+  "status": "armed",
+  "created": "2026-12-04 01:02:11.855803",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 24,
+  "thesis": 27,
+  "ticker": "CORZ",
+  "direction": "short",
+  "kind": "price",
+  "op": "close_below",
+  "level": 10.5,
+  "keywords": [],
+  "description": "Price, short: CORZ closes below $10.50 (back under the pre-relief range, with funding and dilution worries taking over)",
+  "status": "armed",
+  "created": "2026-12-04 01:02:11.855805",
   "fired": null,
   "note": ""
  }
