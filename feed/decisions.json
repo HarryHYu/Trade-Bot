@@ -8654,5 +8654,276 @@
     }
    ]
   }
+ },
+ {
+  "ts": "2026-12-04 21:56:28.739442",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "PLCE",
+     "lean": "short",
+     "reason": "Chapter 11 plus full store closures is already public. The equity is likely near-zero and probably untradable, and the story is a headline pop with no new data. Any short is priced, with borrow and liquidity risk. The non-obvious links (mall landlords, suppliers) are not named in the flag and are unverified.",
+     "idea": "Children's Place Chapter 11 and nationwide store closures"
+    },
+    {
+     "ticker": "MDIA",
+     "lean": "short",
+     "reason": "The filing excerpt gives no amount, lender or cure terms. It is a micro-cap with likely thin liquidity and an unmeasured driver. A watch until the exhibit details are read.",
+     "idea": "Mediaco Holding acceleration of a direct financial obligation"
+    },
+    {
+     "ticker": "BCDA",
+     "lean": "short",
+     "reason": "Routine Nasdaq deficiency notices carry a 180-day cure period, so the repricing is not within six weeks. These are sub-$1 or illiquid micro-caps and fail the tradability filter. The notices are already public and likely priced.",
+     "idea": "Batch of Nasdaq continued-listing deficiency notices (BCDA, FCTL, GROV, FFIE, WETG, FTCI, DVLT, WKSP, SHPH, NMTC)"
+    },
+    {
+     "ticker": "EVFM",
+     "lean": "short",
+     "reason": "Dilutive financing at a distressed micro-cap. Terms are unknown, the stock is illiquid, and the filing was only just made, so any move has probably already happened. It fails the liquidity rule.",
+     "idea": "Evofem material agreement and unregistered equity issuance"
+    },
+    {
+     "ticker": "TEAD",
+     "lean": "unclear",
+     "reason": "Item 2.05 gives no size or detail in the snippet. There is no measured driver or direction, so it stays a watch until the exit-cost amounts are read.",
+     "idea": "Teads restructuring under Item 2.05"
+    },
+    {
+     "ticker": "KBR",
+     "lean": "unclear",
+     "reason": "This is most likely a routine credit facility at a large-cap. Terms are unspecified and it is not material relative to the company's size.",
+     "idea": "KBR new direct financial obligation"
+    },
+    {
+     "ticker": "CNTY",
+     "lean": "unclear",
+     "reason": "Details sit in exhibits that are not shown. Direction and materiality are unknown, so no data supports a candidate.",
+     "idea": "Century Casinos asset transaction and material agreement"
+    },
+    {
+     "ticker": "BFAI",
+     "lean": "short",
+     "reason": "Item 3.03 is a micro-cap security-holder rights change with unknown terms. It is illiquid and slow-moving, and fails the tradability filter.",
+     "idea": "BullFrog AI modification of security holder rights"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-04 22:26:19.145840",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "AIRE",
+     "lean": "short",
+     "reason": "Likely a sub-$1 or micro-cap name that fails the tradability filter. A Nasdaq deficiency notice is routine and gives a 180-day cure period, so there is no repricing within six weeks. Nothing in the flag is measurable beyond the notice itself.",
+     "idea": "reAlpha Nasdaq continued-listing deficiency notice"
+    },
+    {
+     "ticker": "FLL",
+     "lean": "short",
+     "reason": "Nasdaq notice details are unknown. These notices usually give a 180-day cure window, so there is no near-term forced event. Any lender or holder pressure is not shown in the filing, and there is no data series to track. Unverified.",
+     "idea": "Full House Resorts Nasdaq listing notice"
+    },
+    {
+     "ticker": "SKYX",
+     "lean": "short",
+     "reason": "Routine deficiency notice with a long cure period. No measurable driver and no transmission to forced selling within six weeks. Index-eligibility loss is speculative.",
+     "idea": "SKYX Nasdaq listing notice"
+    },
+    {
+     "ticker": "HNRG",
+     "lean": "unclear",
+     "reason": "Item 1.01 agreement with unspecified details. This is a story without data, so it is a watch at best until the filing text is read.",
+     "idea": "Hallador material agreement"
+    },
+    {
+     "ticker": "VIVK",
+     "lean": "short",
+     "reason": "Already researched and killed several times in the last 7 days. Another Item 3.02 filing is not enough new information.",
+     "idea": "Vivakor unregistered equity sale"
+    },
+    {
+     "ticker": "IGC",
+     "lean": "short",
+     "reason": "Routine micro-cap financing with dilution already likely priced. No dated catalyst or measurable driver, and liquidity is thin.",
+     "idea": "IGC Pharma financing and unregistered equity sale"
+    },
+    {
+     "ticker": "MBOT",
+     "lean": "unclear",
+     "reason": "Terminated agreement of unknown nature, with no data on materiality or buyer. It is a watch, not a candidate.",
+     "idea": "Microbot Medical terminated agreement"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-04 22:56:24.352914",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "INV",
+     "lean": "short",
+     "reason": "Single 8-K Item 3.01 flag with p=0.12 and no dossier. The notice type is unknown, and bid-price or market-value deficiencies normally carry 180-day cure periods, so there is no repricing inside six weeks. There is no first-hand data on the deficiency and no stated transmission. Tradability is unverified, since a stock near or below $1 or with thin volume fails the filter. Any dilution or reverse-split effect is a slow leg. Go back to the filing for the specific rule and cure deadline if new information appears.",
+     "idea": "Short Innventure on the Nasdaq continued-listing deficiency notice"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-04 23:26:16.053254",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "INV",
+     "lean": "short",
+     "reason": "Chapter 11 and Nasdaq delisting are already public. The equity is likely trading at pennies, below the $1 price and $2M daily value tradability floor. Most of the loss has happened, and there is no non-obvious link or fresh measurable driver.",
+     "idea": "Short Innventure after its Chapter 11 filing and Nasdaq delisting notice."
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-05 00:03:55.088537",
+  "kind": "thesis_opened",
+  "ref": "28",
+  "payload": {
+   "tier": "watch",
+   "ticker": "DJT",
+   "summary": "Trump Media (DJT): the lead fails as a trade today. Verdict: watch (short lean), with three triggers armed. The lead's core argument has already played out: the 87% LTV limit on the Blockchain.com loan was tested on 3-4 December, the company covered a margin call with about $25M and still has spare bitcoin, so selling pledged coins at worst forces a loss at the low and is not a solvency event. The stock now mostly tracks bitcoin with 127% volatility, a Trump-related meme premium and a fusion-merger vote on 14 December, which is not an edge for an issue-specific short. Confidence low-moderate.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-05 00:06:36.296310",
+  "kind": "thesis_opened",
+  "ref": "29",
+  "payload": {
+   "tier": "watch",
+   "ticker": "DJT",
+   "summary": "Pass on the lead for now and keep DJT on watch, leaning short with low conviction, 10-day horizon through the 14 Dec TAE vote and bitcoin's path. Driver is a forced bitcoin sale under the Blockchain.com loan. The first margin call was met, and the loan risk is small next to the balance sheet. The note gives no probability or expected move, so the zero values here are placeholders. No price trigger; the note does not recommend shorting on price alone without knowing the borrow cost. Any trade is capped at small.\n\nMonitor searches: 'Trump Media liquidation Blockchain.com', 'Trump Media margin call', 'Trump Media sells bitcoin', 'Trump Media TAE vote'. Monitor URLs: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1849635&type=8-K ; https://www.cfbenchmarks.com/data/indices/BRTI ; https://intel.arkm.com (Trump Media entity).\n\nTriggers: (1) event, short: 'Trump Media', 'liquidat', 'Blockchain.com'; (2) event, short: 'Trump Media', 'margin call', 'second'; (3) event, review: 'Trump Media', 'TAE', 'vote' for a fast re-check.\n\nTier: watch. Conviction: low.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-05 00:14:09.848755",
+  "kind": "thesis_opened",
+  "ref": "30",
+  "payload": {
+   "tier": "watch",
+   "ticker": "DJT",
+   "summary": "Verdict stays watch with a short lean. The trigger was a false positive: the Truth API revenue story is a rehash of Q3 news and adds nothing. The existing thesis is unchanged, with the real dilution risk being a share sale after the 14 December TAE vote. The trigger keyword sets are tightened and all triggers remain armed. Diligence caps the idea at small even if it upgrades.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-05 00:26:24.811409",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "BWET"
+     ],
+     "direction_lean": "short",
+     "driver": "BWET is about 90% TD3C by notional. The Mercuria v Baltic judgment is pending, so a ruling or suspension of TD3C would leave BWET's indicative value stale. The ETF is up 1,400%+ with ~83% annualised volatility, while INSW and TNK are only 15-17% off their highs.",
+     "why_now": "The three-week trial ended in mid-November and judgment could land any day. Hormuz rate normalisation fears are already hitting tanker equities (INSW -12.4% in a week). BWET has run far more than the equities.",
+     "angle": "First check BWET's current holdings and TD3C weighting from the fund's latest filings, and the premium to NAV/IFV. Then read the case docket and Baltic notices for a judgment date. Mercuria narrowed its remedy to a declaration, which makes outright suspension less likely, so the kill is a declaration-only ruling or a Hormuz re-escalation that lifts TD3C. Check borrow availability and fees. Hunter Group and DHT are second-order plays on the ruling.",
+     "measurable_by": "Daily TD3C assessment from the Baltic Exchange against BWET price/NAV, the BWET prospectus and holdings filings, and the High Court judgment listing in FL-2026-000015.",
+     "sources": [
+      "https://splash247.com/baltic-exchange-and-mercuria-await-verdict-in-landmark-tanker-index-trial/",
+      "https://gcaptain.com/nonsense-rate-iran-war-exposes-turmoil-behind-key-tanker-benchmark/",
+      "https://www.briefs.co/news/mercuria-challenges-td3c-publishing-as-hunter-s-100-million/"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1088
+     ]
+    },
+    {
+     "tickers": [
+      "CIFR",
+      "RIOT",
+      "IREN"
+     ],
+     "direction_lean": "short",
+     "driver": "The ERCOT grid-connection pause for new large loads remains in place. ERCOT delivers its audit findings to the PUCT on Dec 10 and the PUCT discusses them Dec 17. Conditional Batch Zero slots are not final approvals, and Hinojosa takes office Jan 19 promising a moratorium on approvals.",
+     "why_now": "There are two dated catalysts inside six weeks, Dec 10 and Dec 17. CIFR and RIOT are up about 26% over 20 days, which prices in approvals, while CIFR's 2.6 GW and RIOT's 910 MW Corsicana lease are conditional only.",
+     "angle": "Pull the ERCOT Batch Zero list to see which projects are final versus conditional and where each name sits. Compare the exposed MW with each company's lease or financing dependence. Prefer RIOT or CIFR over IREN, which has already fallen 20%. The kill is a PUCT meeting that approves conditional slots as final. Check whether the January moratorium risk is already in the price.",
+     "measurable_by": "ERCOT large-load queue and Batch Zero classifications, PUCT Dec 17 open meeting agenda and filings, and company 8-Ks.",
+     "sources": [
+      "Community Impact (Dec 3)",
+      "Texas Tribune (Nov 17)",
+      "gov.texas.gov (Abbott directive)"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1092
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "DJT",
+     "lean": "short",
+     "reason": "Already on the desk's watch list three times. A custody move is not a confirmed sale, and the move was already reported by CoinDesk.",
+     "idea": "Trump Media moves $342M of bitcoin to Crypto.com"
+    },
+    {
+     "ticker": "MYR.AX",
+     "lean": "unclear",
+     "reason": "On the desk's open watch list and rejected last week. The pop has already faded, and the AGM date and bid role are unverified.",
+     "idea": "Myer and the David Jones administration bids"
+    },
+    {
+     "ticker": "SCG.AX",
+     "lean": "long",
+     "reason": "Limited materiality at 1.8% of rent, already analysed, and it needs a closure list that has not been confirmed.",
+     "idea": "Scentre as landlord beneficiary of David Jones closures"
+    },
+    {
+     "ticker": "AVIO.MI",
+     "lean": "long",
+     "reason": "Already held on the desk watch list. A 2.6% spread depends on Leonardo's decision, which is months away, so it is not an act-now driver.",
+     "idea": "ICEYE tender for Avio at EUR 41"
+    },
+    {
+     "ticker": "CABO",
+     "lean": "short",
+     "reason": "The distress story is well known, and the Russell forced flow only starts after Dec 11 with unverified deletion lists.",
+     "idea": "Russell deletion pre-positioning and Cable One distress"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-05 00:26:47.412292",
+  "kind": "thesis_opened",
+  "ref": "31",
+  "payload": {
+   "tier": "watch",
+   "ticker": "DJT",
+   "summary": "Verdict: watch (short lean). The trigger fired on news already known (the $25M Blockchain.com margin call). The new fact is bitcoin at about $45k after Friday's close, which raises the odds of a forced sale, but DJT is not yet responding to bitcoin. The note gives no probability or expected move, so those fields are set to 0 as placeholders. Armed triggers: event short on 'Trump Media' + 'Blockchain.com' + 'liquidated'; event short on 'at-the-market' / 'registered direct' / 'share offering'; price short when DJT closes below $3.40.\n\nTriggers:\n1. Event short: Trump Media + Blockchain.com + liquidated\n2. Event short: Trump Media + at-the-market / registered direct / share offering\n3. Price short: DJT closes below $3.40\n\nMonitor: EDGAR for DJT (CIK 1849635) for an 8-K on a collateral sale or default, an S-3/424B5 share sale, or Form 4s; bitcoin spot against $46k and $44k; Arkham outflows from DJT and Blockchain.com wallets; news queries 'Trump Media liquidated', 'Trump Media second margin call', 'Trump Media Coinbase margin', 'TAE merger vote result'.",
+   "cap_reasons": null
+  }
  }
 ]

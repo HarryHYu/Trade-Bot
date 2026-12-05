@@ -444,5 +444,111 @@
   "created": "2026-12-04 01:02:11.855805",
   "fired": null,
   "note": ""
+ },
+ {
+  "id": 25,
+  "thesis": 28,
+  "ticker": "DJT",
+  "direction": "short",
+  "kind": "price",
+  "op": "close_below",
+  "level": 3.5,
+  "keywords": [],
+  "description": "DJT closes below $3.50, breaking the November lows of about $3.73.",
+  "status": "cancelled",
+  "created": "2026-12-05 00:03:55.107632",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 26,
+  "thesis": 28,
+  "ticker": "DJT",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "trump media",
+   "blockchain.com",
+   "liquidated"
+  ],
+  "description": "Headline contains Trump Media, Blockchain.com and liquidated. Fast re-check.",
+  "status": "cancelled",
+  "created": "2026-12-05 00:03:55.107637",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 27,
+  "thesis": 28,
+  "ticker": "DJT",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "trump media",
+   "offering"
+  ],
+  "description": "Headline contains Trump Media and offering. Dilution.",
+  "status": "fired",
+  "created": "2026-12-05 00:03:55.107639",
+  "fired": "2026-12-05 00:13:14.559503",
+  "note": "news: Trump Media sees its revenue triple after offering faster access to president\u2019s posts for a fee - The Independent https://news.google.com/rss/articles/CBMirgFBVV95cUxNQ3BCSDRXTTNMZTV0UDNRU2JzcjZURVNhbnlTZ2h6cUFoYXNMRUlJWm9rbjB6cUVxZnpLd2lJUFppY0pNN1NrcDNoMWVFMFc3Yk5sWDBMalEzbDVCZ2p2WnR3enpMRk03OGlXVzJROTB2aWpvYTFINnQyZmhRSTdUWUFxLURHcnhoZy1KdUhNN2trcTJhdEhwZngtU3RGWndhSUI3bDluTUE0TXNkYUE?oc=5"
+ },
+ {
+  "id": 28,
+  "thesis": 30,
+  "ticker": "DJT",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "trump media",
+   "share offering",
+   "at-the-market",
+   "registered direct"
+  ],
+  "description": "Trump Media plus share offering, at-the-market or registered direct",
+  "status": "cancelled",
+  "created": "2026-12-05 00:14:09.866832",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 29,
+  "thesis": 30,
+  "ticker": "DJT",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "trump media",
+   "liquidat",
+   "bitcoin"
+  ],
+  "description": "Trump Media plus liquidat plus bitcoin",
+  "status": "fired",
+  "created": "2026-12-05 00:14:09.866838",
+  "fired": "2026-12-05 00:25:15.880466",
+  "note": "news: Trump Media reportedly hit by margin call on bitcoin-backed $200 million loan - CoinDesk https://news.google.com/rss/articles/CBMixgFBVV95cUxQc0x3U2Qwa25hdkFHSV81NmxRWWxjcUs0LVdLZTBpdThHQl9vMTJMUlRXbE5nbDlCUnBWVHdlN21CeGRSclFLajJNR3VoM05CUDRReHVfTl9rUHlLUlFXRlBuMHBEUklDNWZFUXkyRl8tME5PLUkyNTZjNVRSbGd2UWk3SkZHNUk1UnNOS3hMNkxYbndHOVJwUUtlU2VpWEtKSEZiZXpuMVBWY29RRG1PTTJpXzQwUTZpbzI4RnJYVnhVWVdrTFE?oc=5"
+ },
+ {
+  "id": 30,
+  "thesis": 30,
+  "ticker": "DJT",
+  "direction": "short",
+  "kind": "price",
+  "op": "close_below",
+  "level": 3.4,
+  "keywords": [],
+  "description": "DJT closes below $3.40",
+  "status": "cancelled",
+  "created": "2026-12-05 00:14:09.866839",
+  "fired": null,
+  "note": ""
  }
 ]

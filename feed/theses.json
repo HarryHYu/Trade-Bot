@@ -1112,7 +1112,7 @@
   "p": 0.0,
   "move": 0.0,
   "horizon": 10,
-  "status": "open",
+  "status": "closed",
   "driver": "Credit stress at CoreWeave from borrowing to buy GPUs before revenue, shown by unsecured bond yields near 18% and 5-year CDS above 1,000bp",
   "mechanism": "Stress spreads to the shares through higher cost of new money (unsecured, convertible or equity funding), dilution if debt is too dear, and slower growth from less funding for the build-out",
   "checks": [
@@ -1191,7 +1191,7 @@
   "p": 0.0,
   "move": 0.0,
   "horizon": 14,
-  "status": "open",
+  "status": "closed",
   "driver": "Neocloud financing wall: credit stress from CoreWeave's funding needs, with the Meta-backed loan as the dated test",
   "mechanism": "If lenders stop funding a $37-39bn 2026 capex programme, CoreWeave must slow growth, issue new shares, or face refinancing stress. Nebius faces a similar gap between capex guidance and revenue plus prepayments.",
   "checks": [
@@ -2083,5 +2083,314 @@
   },
   "cap_reasons": null,
   "note": "**CORZ: the short trigger fired on our own note, not on news. No trade; the thesis stays on watch.**\n\n## What fired the trigger\nThe armed event trigger was the keywords **CoreWeave + missed + payment**, direction short. The text that set it off is listed as \"news: Re-check watch: GLXY\". That is the desk's own re-check memo on Galaxy, not a news article. The memo contains all three words in phrases like \"a missed or deferred CORZ payment\" and \"if CoreWeave misses or defers payments\". Those sentences say a missed payment has **not** happened. The trigger matched our wording, not a real event.\n\nI tried to confirm independently with searches for a CoreWeave missed payment, default, restructuring advisers or lease deferral. The search tool hit its usage limit before returning anything. So I can't rule out a real payment event from a fresh check. What I can say is that the item that fired is not evidence of one. The trade decision below rests on that.\n\n## Checks\n- **Real and size:** No new driver. The exposure is unchanged and large: CoreWeave was about 84% of CORZ revenue in the first nine months of 2026, with 485 MW billing now. It only matters if CoreWeave actually misses a payment.\n- **Noticed:** Already priced. CORZ is at $12.91, down 31% over 60 days and 56% below its 52-week high. It is up 17.5% over 5 days on relief from the Meta-linked loan.\n- **Transmission:** Still nothing. Rent is current, the $3.3B notes are backed by the project companies with no claim on the CORZ parent, and a lease termination only gives CORZ an option to redeem the notes.\n- **Reversal:** CoreWeave's credit pressure eased. The $4.3B Meta-linked loan drew more than $8B of orders and the order book closed early on 3 December.\n- **Override:** Two bigger company-specific forces:\n  - The $1.125B bridge loan has margin step-ups and must be repaid in full from any equity raise. It also needs at least $3B of market value before each draw.\n  - ERCOT audit results are expected around 10 December. That date comes from an unverified user post.\n- **Reaction:** Shorting now would mean selling a relief rally on a signal that doesn't exist.\n\n## Diligence\nNot done, because nothing above watch is being proposed. All fields stay as they were in thesis #18 and count as unverified for any upgrade.\n\n## Fix the trigger\nKeyword matching on our own memos will keep producing false alarms like this one. Re-arm with these changes:\n1. Only count headlines from outside sources, and exclude the desk's own \"Re-check\" or \"watch\" items.\n2. Use tighter keyword sets: (\"CoreWeave\", \"misses\", \"interest payment\"), (\"CoreWeave\", \"grace period\"), (\"CoreWeave\", \"restructuring\", \"advisers\"), and keep (direction short).\n\n## Monitor\n- **News searches:** \"CoreWeave missed coupon\", \"CoreWeave grace period\", \"CoreWeave restructuring advisers\", \"Core Scientific lease amendment CoreWeave\", \"Core Scientific 8-K\", \"ERCOT audit Core Scientific\", \"CoreWeave CDS\".\n- **Pages to watch:** the SEC EDGAR filing lists for CORZ and CRWV (any 8-K under Item 1.01, 2.04 or 2.06), and the CORZ investor relations press page.\n\n## Kill / confirm\n- **Confirms the short:** a primary source (a CoreWeave or CORZ 8-K, or Bloomberg or Reuters) reports a missed or deferred rent or coupon payment, or that CoreWeave has hired restructuring advisers.\n- **Kills the thesis:** CoreWeave's 5-year CDS goes below about 1,000bp, or the leases move to a highly rated subsidiary backed by a letter of credit.\n\n---\n**Verdict fields**\n- **ticker:** CORZ\n- **verdict:** watch (unchanged). The trigger was a false positive and the desk should not act on it.\n- **direction:** short (conditional on a real CoreWeave payment event)\n- **tier:** watch, no position\n- **horizon_days:** 42\n- **catalyst:** a CoreWeave missed or deferred payment confirmed by a primary source, or CoreWeave hiring restructuring advisers\n- **kill_criteria:** CoreWeave 5-year CDS below about 1,000bp; leases moved to a letter-of-credit-backed highly rated subsidiary; rent confirmed current in the next CORZ filing\n- **armed_triggers (max 3):**\n  1. Event, short: \"CoreWeave\", \"misses\", \"payment\" (outside news sources only)\n  2. Event, short: \"CoreWeave\", \"restructuring\", \"advisers\"\n  3. Price, short: CORZ closes below $10.50 (back under the pre-relief range, with funding and dilution worries taking over)\n- **diligence:** unverified, so the thesis is capped at small if it is ever upgraded\n- **confidence that this alert is noise:** high on the trigger text; medium overall because the independent news check could not be run"
+ },
+ {
+  "id": 28,
+  "opened": "2026-12-05 00:03:55.087805",
+  "ticker": "DJT",
+  "type": "bitcoin-treasury",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 21,
+  "status": "open",
+  "driver": "Blockchain.com ownership-transfer loan with an 87% LTV liquidation limit, tested by bitcoin at about $48k. The margin call was met with about $25M; the estimated new liquidation price is about $45-46k.",
+  "mechanism": "On 30 November DJT drew $450M of bitcoin-backed loans and used them, plus cash, to repay all $883.5M of its 0% 2028 notes. The $200M Blockchain.com loan transfers bitcoin ownership to the lender at 8.15% with starting LTV 74%, no fixed maturity, and a lender sale right at 87% LTV; the custodian can also move excess bitcoin including Yield Program coins to the lender. The $250M Coinbase loan is a normal pledge at starting LTV 70% with a put/call collar, maturing 27 September 2027. Estimated bitcoin near $47.5k on 4-5 December put the Blockchain.com loan at roughly 89-93% LTV before top-up. Reuters, citing one source, reports $25M moved to meet a margin call; on-chain trackers show 575.5 BTC left DJT wallets, leaving about 8,773.5 BTC in known wallets. The note estimates a full cure at $48k would need roughly $45-55M, so another call is likely if bitcoin stays there.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "concern",
+    "reasoning": "Real, but small relative to the business. The company has spare bitcoin (about 4,000+ BTC free on the note's estimate) to meet further calls."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "Yes. CNBC, Bloomberg, CoinDesk, Reuters and Yahoo covered it on 3-4 December. DJT is down 9.1% since the item and 55% over 60 days. The first margin call is already public."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "Through NAV and the Q4 mark-to-market only. Q4 should show a loss of roughly $550M+, but that is mechanical and expected."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "A bounce in bitcoin above about $55-58k defuses it immediately."
+   },
+   {
+    "name": "override",
+    "verdict": "fail",
+    "reasoning": "Bitcoin itself dominates. On 4 December Strategy fell 16% and DJT only 7%. The 14 December TAE vote is a fusion-story squeeze risk that cuts against a short."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "An actual forced sale would be a one-day headline. Dilution would hurt more than liquidation, but an equity raise would contradict the CEO's stated position against issuing additional equity."
+   }
+  ],
+  "catalysts": [
+   "an actual forced sale or sweep of Yield Program coins by Blockchain.com",
+   "an equity raise",
+   "bitcoin closing below about $45k (estimated new liquidation price)",
+   "14 December TAE merger vote"
+  ],
+  "kill": [
+   "Bitcoin closes back above $58k",
+   "An 8-K shows a large free bitcoin balance or a full cure",
+   "DJT closes above $4.75 on the TAE vote, with the stock rallying on the vote"
+  ],
+  "summary": "Trump Media (DJT): the lead fails as a trade today. Verdict: watch (short lean), with three triggers armed. The lead's core argument has already played out: the 87% LTV limit on the Blockchain.com loan was tested on 3-4 December, the company covered a margin call with about $25M and still has spare bitcoin, so selling pledged coins at worst forces a loss at the low and is not a solvency event. The stock now mostly tracks bitcoin with 127% volatility, a Trump-related meme premium and a fusion-merger vote on 14 December, which is not an edge for an issue-specific short. Confidence low-moderate.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "8-K filed 2 December (loans and note repurchase), which says DJT intends to seek opportunities to convert unencumbered bitcoin to cash. Also 8-K/425 of 30 November (repurchase release), 425 of 9 November (Q3 call), and 424B3 of 4 November (merger proxy). Form 4, 13D and 13G not verified.",
+   "earnings_quality": "Poor. Q3 net income of $409.7M was almost all bitcoin mark-to-market. Revenue was about $3M and adjusted EBITDA was -$12.3M.",
+   "product_scope": "Not applicable. This is a bitcoin treasury plus Truth Social.",
+   "buyer_channel": "Not applicable. The relevant counterparty is the lender: Blockchain.com's affiliate holds the coins, and DJT has only an unsecured claim to get them back.",
+   "materiality": "The Blockchain.com coins are about $230M against a $1.1B market cap. Interest on both loans is about $30M a year, against roughly $12M a year of revenue.",
+   "competition": "Not applicable. Strategy (MSTR) or bitcoin itself are cleaner ways to short bitcoin.",
+   "consensus_and_guidance": "No meaningful sell-side coverage or guidance found (unverified).",
+   "unverified": [
+    "Form 4, 13D and 13G filings",
+    "Consensus and guidance",
+    "Borrow cost (under 1% in mid-2026 per a Substack post; current borrow not checked)",
+    "Bitcoin pledged across both loans: CryptoBriefing says about 4,259 BTC versus about 10.5k implied by the LTVs",
+    "Post-refinancing collateral split"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**Trump Media (DJT): the lead fails as a trade today. Verdict: watch (short lean), with three triggers armed.**\n\nThe lead's core argument has already played out. The 87% loan-to-value (LTV) limit on the Blockchain.com loan was tested on 3\u20134 December. The company covered a margin call with about $25M and still has spare bitcoin. Selling the pledged coins at worst forces a loss at the low; it is not a solvency event. The story is widely covered, and the stock now mostly tracks bitcoin with 127% volatility, a Trump-related meme premium and a fusion-merger vote on 14 December. That is not an edge for an issue-specific short.\n\n**1. The driver as a mechanism (from the 8-K and exhibits)**\n- **What changed:** on 30 November DJT drew $450M of bitcoin-backed loans and used them, plus cash, to repay all $883.5M of its 0% 2028 notes (8-K, sec.gov \u2026038691).\n- **Blockchain.com loan ($200M):**\n  - Ownership of the bitcoin passes outright to the lender.\n  - Rate 8.15%, starting LTV 74%, no fixed maturity.\n  - Exhibit 10.2: after a margin call DJT has 12 hours to bring LTV back to 74%. At 87% the lender can sell the coins without any call.\n  - Section 5.5: the custodian can move \"excess\" bitcoin, including Yield Program coins, to the lender.\n- **Coinbase loan ($250M):** a normal pledge rather than an ownership transfer, starting LTV 70%. It includes a put/call collar, so its downside is hedged. It matures 27 September 2027.\n- **My trigger maths (estimate):**\n  - Collateral at signing was $200M \u00f7 0.74 = $270M, about 4,460\u20134,675 BTC at the $57.8\u201360.6k price on signing.\n  - The liquidation price was about $49\u201351.5k. Bitcoin hit about $47.5k on 4\u20135 December (Coinbase price page, ChainCatcher, CryptoBriefing). That put the loan at roughly 89\u201393% LTV before any top-up.\n- **What happened next:**\n  - Reuters, via investing.com and CryptoBriefing, citing one source: DJT moved $25M to meet a Blockchain.com margin call.\n  - On-chain trackers (TokenPost, PANews): 575.5 BTC left DJT wallets on Friday evening. 150 BTC went to Binance and 425.5 BTC to another wallet, leaving about 8,773.5 BTC in known wallets.\n  - With about 500 extra BTC posted, I estimate the new liquidation price at about $45\u201346k. A full cure back to 74% at $48k would need roughly $45\u201355M, so another call is likely if bitcoin stays here.\n- **Size relative to the business (my rough numbers):**\n  - DJT held 15,649 BTC at 30 September, about 11,385 of them in the Yield Program, plus 7M IBIT shares (Q3 call transcript, Form 425 filed 9 November).\n  - At $48k that is about $751M of bitcoin, plus possibly about $190M of IBIT if it was not sold, against $450M of loans. Net assets are roughly $0.5B, or about $1.75 a share, versus a $1.1B market cap ($3.94 \u00d7 278M shares).\n  - A forced sale of the Blockchain.com coins (about $215\u2013245M) would repay the loan and lock in the loss. The NAV hit is tens of millions, not existential.\n- **Unresolved:** CryptoBriefing says about 4,259 BTC is pledged across both loans. That conflicts with about 10.5k implied by the LTVs, so the post-refinancing collateral split is not verified.\n\n**2. Checks**\n- **Real and size:** Real, but small relative to the business. The company has spare bitcoin (about 4,000+ BTC free on my estimate) to meet further calls.\n- **Noticed:** Yes. CNBC, Bloomberg, CoinDesk, Reuters and Yahoo all covered it on 3\u20134 December. DJT is down 9.1% since the item and 55% over 60 days. The first margin call is already public.\n- **Transmission:** Through NAV and the Q4 mark-to-market only. Q4 should show a loss of roughly $550M+ (bitcoin went from $84k to about $48k on about 15.6k BTC), but that is mechanical and expected.\n- **Reversal:** A bounce in bitcoin above about $55\u201358k defuses it immediately.\n- **Override:** Bitcoin itself dominates. On 4 December Strategy fell 16% and DJT only 7%, so DJT is less sensitive to bitcoin than the obvious proxy. The 14 December TAE vote is a fusion-story squeeze risk that cuts against a short. Trump owns about 41% (PBS), so the vote is very likely to pass, and DJT and TAE holders each end up with about 50%.\n- **Reaction:** An actual forced sale would be a one-day headline. Dilution would hurt more than liquidation: an equity raise would contradict the CEO's \"not inclined to issue any additional equity\".\n\n**3. Diligence**\n- **Filings:**\n  - 8-K filed 2 December (loans and note repurchase). It adds that DJT \"intends to seek opportunities to convert unencumbered bitcoin to cash\" to fund operations, which means planned bitcoin selling.\n  - 8-K/425 of 30 November (repurchase release), 425 of 9 November (Q3 call), 424B3 of 4 November (merger proxy).\n  - Form 4, 13D and 13G: unverified.\n- **Earnings quality:** Poor. Q3 net income of $409.7M was almost all bitcoin mark-to-market. Revenue was about $3M and adjusted EBITDA was \u2013$12.3M.\n- **Product scope:** Not applicable. This is a bitcoin treasury plus Truth Social.\n- **Buyer channel:** Not applicable. The relevant counterparty is the lender: Blockchain.com's own affiliate holds the coins, and DJT has only an unsecured claim to get them back.\n- **Materiality:** The Blockchain.com coins are about $230M against a $1.1B market cap. Interest on both loans is about $30M a year, against roughly $12M a year of revenue.\n- **Competition:** Not applicable. Strategy (MSTR) or bitcoin itself are cleaner ways to short bitcoin.\n- **Consensus and guidance:** No meaningful sell-side coverage or guidance found (unverified).\n- **Borrow cost:** Unverified. It was under 1% in mid-2026 per a Substack post; I ran out of searches before checking current borrow.\n\n**4. Catalyst and kill criteria**\n- **Catalyst:** an actual forced sale or sweep of Yield Program coins by Blockchain.com, an equity raise, or a further bitcoin breakdown below about $45k (the estimated new liquidation price).\n- **Kill:**\n  - Bitcoin closes back above $58k.\n  - An 8-K shows a large free bitcoin balance or a full cure.\n  - The stock rallies on the TAE vote and closes above $4.75.\n\n**"
+ },
+ {
+  "id": 29,
+  "opened": "2026-12-05 00:06:36.295481",
+  "ticker": "DJT",
+  "type": "equity",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 10,
+  "status": "open",
+  "driver": "A forced sale of bitcoin under the Blockchain.com loan as bitcoin falls (lender can sell at 87% of collateral value, 12-hour cure)",
+  "mechanism": "Falling bitcoin forces Trump Media to post more coins or have them sold at a low price. A sale would show up as a headline or an 8-K.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "concern",
+    "reasoning": "Real but small. A margin call happened and was met. Even a full forced sale would mostly lock in a bitcoin loss the stock already reflects. Collateral above the $200M owed is about $30-35M."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "Yes, noticed. Reuters, CNBC, Decrypt, Cointelegraph and Yahoo covered it. The stock fell 9.1% on 4 Dec to $3.94 and is down 55% over 60 days."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "Only through bitcoin's price and the optics of a forced sale. Each further 10% fall in bitcoin means roughly $25-30M more collateral, which the company can post."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "A bitcoin bounce above about $52-53k ends the pressure. Bitcoin is very volatile right now."
+   },
+   {
+    "name": "override",
+    "verdict": "fail",
+    "reasoning": "Two bigger forces swamp this: bitcoin's own direction, and the roughly $6B all-stock merger with TAE voted on 14 Dec, which redefines what the shares are worth."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "The next margin call would probably be read as routine, since the first was met within 12 hours. Only an actual sale or a filing about one would move the stock."
+   }
+  ],
+  "catalysts": [
+   "Reporting of an actual liquidation",
+   "A filing showing coins were sold or taken",
+   "Bitcoin closing below about $46k",
+   "A second margin call Trump Media fails to meet"
+  ],
+  "kill": [
+   "Bitcoin closes above $53k",
+   "Trump Media confirms it posted more coins or repaid",
+   "Merger approved with bitcoin set aside to fund TAE"
+  ],
+  "summary": "Pass on the lead for now and keep DJT on watch, leaning short with low conviction, 10-day horizon through the 14 Dec TAE vote and bitcoin's path. Driver is a forced bitcoin sale under the Blockchain.com loan. The first margin call was met, and the loan risk is small next to the balance sheet. The note gives no probability or expected move, so the zero values here are placeholders. No price trigger; the note does not recommend shorting on price alone without knowing the borrow cost. Any trade is capped at small.\n\nMonitor searches: 'Trump Media liquidation Blockchain.com', 'Trump Media margin call', 'Trump Media sells bitcoin', 'Trump Media TAE vote'. Monitor URLs: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1849635&type=8-K ; https://www.cfbenchmarks.com/data/indices/BRTI ; https://intel.arkm.com (Trump Media entity).\n\nTriggers: (1) event, short: 'Trump Media', 'liquidat', 'Blockchain.com'; (2) event, short: 'Trump Media', 'margin call', 'second'; (3) event, review: 'Trump Media', 'TAE', 'vote' for a fast re-check.\n\nTier: watch. Conviction: low.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "8-K (filed 2 Dec): both loans, notes repaid, plan to sell unencumbered bitcoin for cash. Q3 10-Q: 15,649 BTC, of which 11,385 pledged to the yield programme. Proxy (19 Nov): 14 Dec meetings. TAE merger registration effective 5 Nov. Form 4 and 13D/13G unverified.",
+   "earnings_quality": "Unverified. Results are dominated by fair-value marks on bitcoin.",
+   "product_scope": "Not applicable. Loan terms: title transfer, lender may re-lend the coins, sale at 87%, 12-hour cure, margin-call level redacted, collar strikes undisclosed.",
+   "buyer_channel": "Not applicable. The counterparties are the two lenders, which also hold the company's bitcoin.",
+   "materiality": "About $30-35M of collateral above the debt at risk, against roughly $750M of bitcoin and $450M of debt. Market value unverified.",
+   "competition": "Not applicable. Other bitcoin-treasury names (MSTR, NAKA, Metaplanet) are alternative short candidates on bitcoin stress.",
+   "consensus_and_guidance": "No meaningful analyst coverage; set before the driver.",
+   "unverified": [
+    "Short interest and borrow cost for DJT",
+    "Insider filings (Form 4, 13D/13G)",
+    "Share count and market value",
+    "Coinbase collar strike prices",
+    "Whether the shareholder vote is a formality (reports of $13M spent soliciting votes)"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "I'd pass on this lead for now and keep it on watch, leaning short with low conviction. What the lead warned about has already happened and been reported. Trump Media got a margin call, paid it, and the stock fell 9% on the news. The loan-specific risk is also small next to the company's balance sheet. What's left is mostly bitcoin's price moves, plus noise around the 14 Dec merger vote.\n\n**1. How the loan risk works.** On 30 Nov Trump Media borrowed $450M: $200M from Blockchain.com and $250M from Coinbase Credit. It used that money plus cash on hand to buy back all $883.5M of its convertible notes. This is confirmed in the 8-K.\n- **Blockchain.com loan:** Trump Media handed over the bitcoin outright rather than pledging it. It borrowed 74% of the coins' value, and the lender can sell the coins at 87%. The level that triggers a margin call is redacted, and Trump Media has 12 hours to meet one.\n- **Coinbase loan:** it started at 70% of collateral value and includes an options hedge (a collar), whose put protects against bitcoin falling. Its terms on liquidation are not disclosed.\n- **How it hits the stock:** falling bitcoin forces Trump Media to post more coins or have them sold at a low price. That sale would show up as a headline or an 8-K.\n- **Size:** at 87%, the collateral worth more than the $200M owed is only about 13% of the collateral, roughly $30\u201335M. For comparison, Trump Media held about 15,649 BTC on 30 Sep, worth about $750M at $47.8k, against $450M of debt.\n\n**2. What has happened since the lead.**\n- **Margin call, met:** Reuters (one unnamed source, 4 Dec) says Blockchain.com issued a margin call and Trump Media sent $25M to cover it. On-chain trackers saw 481.3 BTC (about $25.5M) leave a Trump Media wallet on 3 Dec. That matches, so the call was met.\n- **Bitcoin kept falling:** the price index the loan uses was about $47.8k late on 4 Dec, and bitcoin traded as low as $47,560. Decrypt and CNBC estimate the original sale level at roughly $49.2k\u201351.5k.\n- **My estimate of where it stands now** (assumes about 4,510 BTC at the start, priced near $59.9k, plus the 481 BTC; interest ignored):\n  - About 4,990 BTC \u00d7 $47.8k is about $239M of collateral, so the loan sits near 84% of collateral value.\n  - The lender can sell at about **$46k BTC** unless Trump Media adds coins.\n  - Getting back to 74% needs about $30M more.\n- **Room to cure:** after collateral for both loans, roughly 4,500\u20134,700 BTC (about $220M) look free to post. That would hold off a sale down to roughly $24\u201330k BTC. This depends on whether the coins in the yield programme can actually be recalled. A loan clause (section 5.5) reportedly lets Blockchain.com take spare bitcoin itself, including those coins, which makes a top-up almost automatic.\n\n**3. Checks**\n- **Real and big enough:** it's real but small. A margin call happened. Even a full forced sale would mostly lock in a bitcoin loss the stock already reflects, not destroy shareholder value.\n- **Noticed:** yes. Reuters, CNBC, Decrypt, Cointelegraph and Yahoo have all covered it. The stock fell 9.1% on 4 Dec to $3.94 and is down 55% over 60 days.\n- **Transmission:** only through bitcoin's price and the optics of a forced sale. Each further 10% fall in bitcoin means roughly $25\u201330M more collateral, which the company can post.\n- **Reversal:** a bitcoin bounce above about $52\u201353k ends the pressure. Bitcoin is very volatile right now.\n- **Override:** two bigger forces swamp this. One is bitcoin's own direction. The other is the roughly $6B all-stock merger with fusion company TAE, voted on 14 Dec, which redefines what the shares are worth.\n- **Reaction:** the next margin call would probably be read as routine, since the first one was met within 12 hours. An actual sale or a filing about one is the only new information that would move the stock.\n\n**4. Catalyst and kill criteria.**\n- **Catalyst:** reporting of an actual liquidation, a filing showing coins were sold or taken, or bitcoin closing below about $46k.\n- **Kill:** bitcoin closes above $53k, Trump Media confirms it posted more coins, or the merger is approved and the bitcoin is set aside to fund TAE.\n\n**5. What I couldn't verify (this caps any trade at small).**\n- Short interest and borrow cost for DJT, insider filings (Form 4, 13D/13G), share count and market value.\n- The Coinbase collar strike prices.\n- Whether the shareholder vote is a formality. There are reports that Trump Media spent $13M soliciting votes.\n\nThese came after I hit the search limit, so they're open diligence items, not settled facts. A DJT short is also essentially a bitcoin short with merger noise and an unknown borrow cost, so expressing a bitcoin view through bitcoin itself is cleaner.\n\n---\n\n**Verdict fields**\n- **ticker:** DJT\n- **direction:** short (lean)\n- **tier:** watch\n- **conviction:** low\n- **horizon_days:** 10 (through the 14 Dec vote and bitcoin's path)\n- **driver:** a forced sale of bitcoin under the Blockchain.com loan as bitcoin falls (lender can sell at 87% of collateral value, 12-hour cure)\n- **catalyst:** a reported liquidation, a filing showing coins sold or taken, or a second margin call Trump Media fails to meet\n- **kill_criteria:** bitcoin closes above $53k; Trump Media confirms it added collateral or repaid; merger approved with bitcoin set aside to fund TAE\n- **diligence:**\n  - *filings:* 8-K (filed 2 Dec): both loans, notes repaid, plan to sell unencumbered bitcoin for cash. Q3 10-Q: 15,649 BTC, of which 11,385 pledged to the yield programme. Proxy (19 Nov): 14 Dec meetings. TAE merger registration effective 5 Nov. Form 4 and 13D/13G unverified.\n  - *earnings quality:* unverified. Results are dominated by fair-value marks on bitcoin.\n  - *product scope:* not applicable. Loan terms: title transfer, lender may re-lend the coins, sale at 87%, 12-hour cure, margin-call level redacted, collar strikes undisclosed.\n  - *buyer channel:* not applicable. The counterparties are the two lenders, which also hold the company's bitco"
+ },
+ {
+  "id": 30,
+  "opened": "2026-12-05 00:14:09.848021",
+  "ticker": "DJT",
+  "type": "equity",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 30,
+  "status": "killed",
+  "driver": "Bitcoin-backed loan stress plus possible share dilution after the merger vote. The Truth API revenue story is not a driver.",
+  "mechanism": "Bitcoin price declines trigger margin calls and forced bitcoin sales on the Blockchain.com loan, and a share sale after the 14 December TAE vote would dilute holders.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "fail",
+    "reasoning": "Truth API revenue is real but immaterial: about $1M to $3M a quarter, roughly 2% of the $1.1B market cap, and it does not cover the Q3 adjusted EBITDA of -$12.3M."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "The revenue story is about four weeks old and has been covered by the Washington Post, NBC and Fortune since August; the stock is down 55% over 60 days."
+   },
+   {
+    "name": "transmission",
+    "verdict": "fail",
+    "reasoning": "The revenue effect is already in the Q3 numbers."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "Not stated in the note."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "Bitcoin and the Blockchain.com loan still drive the stock; CoinDesk reports a margin call as bitcoin traded around $47.8k, but CNBC and TFTC say the details are unconfirmed."
+   },
+   {
+    "name": "reaction",
+    "verdict": "fail",
+    "reasoning": "No reaction is expected because a rehash of old revenue news does not create a catalyst."
+   }
+  ],
+  "catalysts": [
+   "14 December TAE fusion merger vote",
+   "any share-sale filing",
+   "a second margin call or forced sale if bitcoin stays below about $46k"
+  ],
+  "kill": [
+   "Bitcoin closes back above about $58k",
+   "DJT sells bitcoin to repay the Blockchain.com loan in full",
+   "The merger closes with no share sale and a fusion re-rating"
+  ],
+  "summary": "Verdict stays watch with a short lean. The trigger was a false positive: the Truth API revenue story is a rehash of Q3 news and adds nothing. The existing thesis is unchanged, with the real dilution risk being a share sale after the 14 December TAE vote. The trigger keyword sets are tightened and all triggers remain armed. Diligence caps the idea at small even if it upgrades.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "The 8-K of 2 December and 425s are reviewed. No new equity offering, S-3, at-the-market programme or 424B prospectus for December 2026 was found. Dilution results are old: 2024 Yorkville share-sale filings and a warrant S-3 about 613 days ago.",
+   "earnings_quality": "Poor (bitcoin mark-to-market).",
+   "product_scope": "Not applicable.",
+   "buyer_channel": "Truth API buyers are trading firms and news organisations paying $60,000\u2013$100,000 a month (NBC).",
+   "materiality": "API revenue is about 2% of the $1.1B market cap.",
+   "competition": "Not applicable.",
+   "consensus_and_guidance": "No meaningful revenue coverage.",
+   "unverified": [
+    "Form 4, 13D and 13G filings",
+    "Second margin call",
+    "Current bitcoin price",
+    "Margin call details (unconfirmed per CNBC and TFTC)"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**DJT: this trigger was a false positive. No new driver; verdict stays watch with a short lean, and the triggers remain armed with one tightened.**\n\n**What fired:** The armed trigger matched \"Trump Media\" plus \"offering\" in an Independent headline. In that headline \"offering\" means a product, not a share sale: the \"Truth API\" sells fast access to Trump's posts. The search results show:\n- Trading firms and news organisations pay **$60,000\u2013$100,000 a month** for the feed (NBC).\n- This is the **Q3 revenue story from about 9 November** (Washington Post, NBC, both dated 24 days ago). The Independent headline is a re-circulation of it.\n- I found **no new equity offering, S-3, at-the-market sale programme or 424B prospectus** for December 2026. The dilution results that came up are old: the Yorkville share-sale filings from 2024 (about 885\u2013899 days ago) and a warrant S-3 from about 613 days ago.\n\n**Does the revenue news matter? No.**\n- **Real and size:** Real, but immaterial. Revenue triples from about $1M to about $3M a quarter. Even 20 API clients at $100k a month is about $24M a year. That is roughly 2% of the $1.1B market cap and doesn't cover the cash burn (adjusted EBITDA \u2013$12.3M in Q3).\n- **Noticed:** Fully. It is about four weeks old and covered by the Washington Post, NBC and Fortune since August. The stock is down 55% over 60 days anyway.\n- **Transmission:** Already in the Q3 numbers.\n- **Override:** Bitcoin and the Blockchain.com loan still drive the stock. Coverage over the last day confirms the margin call story: CoinDesk reports a call as bitcoin traded around $47.8k; CNBC and TFTC say the details are unconfirmed. Next comes the 14 December TAE fusion merger vote.\n- **Reaction:** None expected. A rehash of old revenue news doesn't create a catalyst.\n\n**The existing thesis is unchanged:**\n- The first Blockchain.com margin call was met with about $25M, and DJT still has spare bitcoin.\n- The 2 December 8-K says DJT plans to sell unencumbered bitcoin for cash, which makes a share sale less likely in the near term.\n- The real dilution risk is a share sale (at-the-market programme or registered direct) after the TAE vote. Management said it is \"not inclined\" to issue equity, so an actual filing would contradict that and be new information. That is still the event worth trading.\n- One open item: I couldn't run follow-up searches for a second margin call or the current bitcoin price, because the tool limit was hit. Check both before the next session.\n\n**Diligence:** Same as the prior note. Form 4, 13D and 13G filings are still unverified, so the idea caps at small even if it upgrades.\n\n**Trigger fix:** \"Trump Media\" plus \"offering\" is too loose; it matches product stories. Replace it with keyword sets that only appear in share-sale headlines.\n\n**Monitor:**\n- EDGAR filings for DJT (CIK 1849635): S-3, 424B5, 8-K Item 3.02, Form 4: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1849635\n- Queries: \"Trump Media margin call\", \"Trump Media liquidation Blockchain.com\", \"Trump Media at-the-market\", \"TAE merger vote result\"\n- On-chain DJT wallet outflows (Arkham), BTC spot price.\n\n---\n- **verdict:** watch (short lean). The trigger was a false positive and adds nothing.\n- **driver:** Bitcoin-backed loan stress plus possible share dilution after the merger vote. The Truth API revenue story is not a driver.\n- **horizon_days:** 30\n- **catalyst:** 14 December TAE vote; any share-sale filing; a second margin call or forced sale if bitcoin stays below about $46k.\n- **kill_criteria:** Bitcoin closes back above about $58k; DJT sells bitcoin to repay the Blockchain.com loan in full; the merger closes with no share sale and a fusion re-rating.\n- **armed_triggers:**\n  1. Event, short: \"Trump Media\" + \"share offering\" / \"at-the-market\" / \"registered direct\"\n  2. Event, short: \"Trump Media\" + \"liquidat\" + \"bitcoin\"\n  3. Price, short: DJT closes below $3.40\n- **diligence:** Filings: 8-K of 2 December and 425s are reviewed; Form 4, 13D and 13G unverified. Earnings quality: poor (bitcoin mark-to-market). Product scope and buyer channel: not applicable (Truth API buyers are trading firms and media). Materiality: API revenue is about 2% of market cap. Competition: not applicable. Consensus: no meaningful revenue coverage."
+ },
+ {
+  "id": 31,
+  "opened": "2026-12-05 00:26:47.411435",
+  "ticker": "DJT",
+  "type": "bitcoin-treasury equity",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 30,
+  "status": "killed",
+  "driver": "Bitcoin-backed loan stress (risk of the lender selling or a second margin call below about $46k), plus possible share dilution after the merger vote.",
+  "mechanism": "Bitcoin fell to about $45,500 after Friday's close, below the estimated $46k forced-sale level. If it holds there, Blockchain.com may sell the bitcoin collateral or give Trump Media 12 hours to pay down debt or post more collateral. The TAE merger likely anchors most of the value, so bitcoin moves feed through weakly.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "concern",
+    "reasoning": "The loan stress is real but sits on a thin cushion. About $704M of bitcoin at $45k against $450M of loans leaves about $254M of bitcoin equity against a market cap of about $1.1B. The holding is uncertain (CoinGecko shows 11,542 BTC versus 15,649)."
+   },
+   {
+    "name": "noticed",
+    "verdict": "concern",
+    "reasoning": "This is the most-covered DJT story of the week, but the $25M margin call is already known. Several outlets trace back to one unnamed Reuters source, and no outlet reports a forced sale. DJT is down only 0.5% over 5 days while bitcoin fell from about $60k to $45k, so the stock is not tracking bitcoin one for one."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "The bigger force is the TAE merger (vote December 14, 2026; about 50% ownership each on a fully diluted basis). That likely anchors most of the $1.1B value, so bitcoin moves feed through weakly. The note therefore won't chase a Monday gap."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "If bitcoin bounces above about $50k, the loan stress goes away quickly."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "The TAE merger likely anchors most of the $1.1B value and overrides the bitcoin-driven loan stress as the main force on the stock."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "A confirmed forced sale, or a share sale after the vote, would be a sentiment hit. Another liquidation-risk article would not. Volatility is 127% and political and meme holders make a squeeze into the vote a real risk for a short."
+   }
+  ],
+  "catalysts": [
+   "A confirmed sale of collateral by Blockchain.com, or a second margin call",
+   "The 14 December 2026 TAE merger vote",
+   "Any share-sale filing"
+  ],
+  "kill": [
+   "Bitcoin closes back above about $50k (above $58k for a full kill)",
+   "The Blockchain.com loan is repaid",
+   "The merger closes with no share sale and the stock re-rates on fusion"
+  ],
+  "summary": "Verdict: watch (short lean). The trigger fired on news already known (the $25M Blockchain.com margin call). The new fact is bitcoin at about $45k after Friday's close, which raises the odds of a forced sale, but DJT is not yet responding to bitcoin. The note gives no probability or expected move, so those fields are set to 0 as placeholders. Armed triggers: event short on 'Trump Media' + 'Blockchain.com' + 'liquidated'; event short on 'at-the-market' / 'registered direct' / 'share offering'; price short when DJT closes below $3.40.\n\nTriggers:\n1. Event short: Trump Media + Blockchain.com + liquidated\n2. Event short: Trump Media + at-the-market / registered direct / share offering\n3. Price short: DJT closes below $3.40\n\nMonitor: EDGAR for DJT (CIK 1849635) for an 8-K on a collateral sale or default, an S-3/424B5 share sale, or Form 4s; bitcoin spot against $46k and $44k; Arkham outflows from DJT and Blockchain.com wallets; news queries 'Trump Media liquidated', 'Trump Media second margin call', 'Trump Media Coinbase margin', 'TAE merger vote result'.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Filings since last results: 8-K of 2 December and the 425s reviewed. Form 4, 13D and 13G not verified.",
+   "earnings_quality": "Poor (bitcoin marked to market).",
+   "product_scope": "Not applicable.",
+   "buyer_channel": "Not applicable.",
+   "materiality": "About $254M of bitcoin equity at $45k (holding unconfirmed) against a $1.1B market cap.",
+   "competition": "Not applicable.",
+   "consensus_and_guidance": "No meaningful coverage; the TAE deal terms dominate the valuation.",
+   "unverified": [
+    "Form 4, 13D and 13G filings",
+    "True bitcoin holding (15,649 vs 11,542 BTC)",
+    "Coinbase loan terms",
+    "Weekend bitcoin price",
+    "Whether a second margin call occurred"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**DJT: the trigger confirmed news we already had. It is not a new driver. The verdict stays watch with a short lean, and I've tightened the triggers so they stop firing on rehashes like this one.**\n\n**What fired:** The headline is the same $25M Blockchain.com margin call that is already in the situation file. CoinDesk says \nbitcoin's steep plunge since triggered a $25 million margin call on Friday evening, Reuters reported\n. That traces back to one unnamed Reuters source. CNBC still says \nit's unclear whether Trump Media reached the liquidation threshold, received a margin call or posted additional collateral\n. No outlet reports a forced sale. Several outlets reporting it are still one source.\n\n**What is actually new: bitcoin kept falling after the market closed.**\n- \nBy the close of the U.S. stock market on Friday, the price had plunged to $48,000, and in the hours since has tumbled further to the current $45,500.\n\n- That is below our estimated forced-sale level of about $46k, which assumed the loan was topped up after the $25M call. If bitcoin holds there, a second call or a sale by the lender is likely. \nBlockchain.com would have the ability to sell the bitcoin collateral, or give Trump Media 12 hours to pay some of the debt or post more collateral.\n\n- DJT's last price of $3.94 is Friday's close, before that slide. Expect a lower open Monday.\n- I couldn't check the weekend bitcoin price or look for a second margin call; the tool limit was hit again.\n\n**Checks:**\n- **Real and size:** The loan stress is real but sits on a thin cushion.\n  - CoinDesk says DJT put up \na sizable portion of its 15,649 bitcoin as collateral\n for $450M of loans.\n  - At $45k that is about $704M of bitcoin, so about $254M of bitcoin equity against a market cap of about $1.1B.\n  - Treasury trackers disagree on the holding (CoinGecko shows \n11,542 BTC\n), so treat the cushion as uncertain.\n- **Noticed:** Yes, very. This is the most-covered DJT story of the week. The odd part: bitcoin fell from about $60k to about $45k this week, yet DJT is down only 0.5% over 5 days. The stock is not tracking bitcoin one for one.\n- **Transmission and override:** The bigger force is the TAE merger. The vote is on \nDecember 14, 2026\n, and ownership after closing is \nabout 50% each\n on a fully diluted basis. That likely anchors most of the $1.1B value, so bitcoin moves feed through weakly. That is why I won't chase a Monday gap.\n- **Reversal:** If bitcoin bounces above about $50k, the loan stress goes away quickly.\n- **Reaction:** A confirmed forced sale, or a share sale after the vote, would be a sentiment hit. Another \"liquidation risk\" article would not. Volatility is 127% and the stock has political and meme holders, so a squeeze into the vote is a real risk for a short.\n\n**Diligence:** Still incomplete. Form 4, 13D and 13G filings are unverified, the true bitcoin count is unconfirmed, and I couldn't confirm the Coinbase loan terms. Even an upgrade would be capped at small size.\n\n**Monitor:**\n- EDGAR filings for DJT (CIK 1849635), watching for an 8-K on a collateral sale or default, an S-3/424B5 share sale, or Form 4s: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1849635\n- Bitcoin spot price against the $46k and $44k levels.\n- Arkham on-chain outflows from DJT and Blockchain.com wallets.\n- News queries: \"Trump Media liquidated\", \"Trump Media second margin call\", \"Trump Media Coinbase margin\", \"TAE merger vote result\".\n\n---\n- **verdict:** watch (short lean). The trigger fired on news we already had. The new fact, bitcoin at about $45k after Friday's close, raises the odds of a forced sale, but the price is not yet responding to bitcoin.\n- **driver:** Bitcoin-backed loan stress (risk of the lender selling or a second margin call below about $46k), plus possible share dilution after the merger vote.\n- **horizon_days:** 30\n- **catalyst:** A confirmed sale of collateral by Blockchain.com, or a second margin call; the 14 December TAE vote; any share-sale filing.\n- **kill_criteria:** Bitcoin closes back above about $50k (above $58k for a full kill); the Blockchain.com loan is repaid; the merger closes with no share sale and the stock re-rates on fusion.\n- **armed_triggers:**\n  1. Event, short: \"Trump Media\" + \"Blockchain.com\" + \"liquidated\". This replaces the looser \"liquidat\", which fires on any \"liquidation risk\" story.\n  2. Event, short: \"Trump Media\" + \"at-the-market\" (also \"registered direct\" / \"share offering\").\n  3. Price, short: DJT closes below $3.40.\n- **diligence:** Filings: 8-K of 2 December and the 425s reviewed; Form 4, 13D and 13G unverified. Earnings quality: poor (bitcoin marked to market). Product scope and buyer channel: not applicable. Materiality: about $254M of bitcoin equity at $45k (holding unconfirmed) against a $1.1B market cap. Competition: not applicable. Consensus: no meaningful coverage; the TAE deal terms dominate the valuation."
  }
 ]
