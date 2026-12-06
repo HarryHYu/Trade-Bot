@@ -8925,5 +8925,1481 @@
    "summary": "Verdict: watch (short lean). The trigger fired on news already known (the $25M Blockchain.com margin call). The new fact is bitcoin at about $45k after Friday's close, which raises the odds of a forced sale, but DJT is not yet responding to bitcoin. The note gives no probability or expected move, so those fields are set to 0 as placeholders. Armed triggers: event short on 'Trump Media' + 'Blockchain.com' + 'liquidated'; event short on 'at-the-market' / 'registered direct' / 'share offering'; price short when DJT closes below $3.40.\n\nTriggers:\n1. Event short: Trump Media + Blockchain.com + liquidated\n2. Event short: Trump Media + at-the-market / registered direct / share offering\n3. Price short: DJT closes below $3.40\n\nMonitor: EDGAR for DJT (CIK 1849635) for an 8-K on a collateral sale or default, an S-3/424B5 share sale, or Form 4s; bitcoin spot against $46k and $44k; Arkham outflows from DJT and Blockchain.com wallets; news queries 'Trump Media liquidated', 'Trump Media second margin call', 'Trump Media Coinbase margin', 'TAE merger vote result'.",
    "cap_reasons": null
   }
+ },
+ {
+  "ts": "2026-12-06 00:04:41.768196",
+  "kind": "thesis_opened",
+  "ref": "32",
+  "payload": {
+   "tier": "watch",
+   "ticker": "MSTR",
+   "summary": "Verdict: watch, armed only for Strategy-specific news. The note says the lead's driver does not hold up: the cash constraint is soft because the board can reallocate the $3.71B USD Reserve, and a precedent exists from 23 Nov. The real driver is the weekend BTC crash to about $43k on quantum-computing fear plus the 9 Dec Fed hike, mostly priced at Monday's open with a gap of 15-25%. Shorting after a -20% gap at extreme fear means chasing. The note gives no probability; probability is set to 0 because none is stated. Expected move of 20 is the midpoint of the 15-25% gap estimate.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-06 00:07:20.744792",
+  "kind": "thesis_opened",
+  "ref": "33",
+  "payload": {
+   "tier": "watch",
+   "ticker": "MSTR",
+   "summary": "Note is a WATCH, leaning short MSTR (primary) with STRC as secondary, not a trade yet. Thesis: STRC buybacks exhaust USD Cash and authorization around early January, forcing BTC sale, Reserve draw, dilution, or abandoning STRC support, all bad for common. Horizon 30 days. Note states no numeric probability or expected move, so those fields are 0 as placeholders. Diligence incomplete (Form 4/13D, consensus unverified), so no tier assigned.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-06 00:14:33.356789",
+  "kind": "lead_dismissed",
+  "ref": "925",
+  "payload": {
+   "reason": "No trade; verdict is watch. The trigger was a false trigger fired by a stale 11 May 2026 headline, with no new BTC sale confirmed as of 6 Dec. Note lists direction as none, which the schema cannot express, so direction is recorded as short, the note's only downside trigger path. Enterprise mNAV is about 1.20x (above 1); market-cap mNAV is 0.80x (below 1). Event triggers are re-armed to fire only on news under 48 hours old. Diligence gaps (Form 4, 13D/G, broker targets) cap any idea at small."
+  }
+ },
+ {
+  "ts": "2026-12-06 00:26:38.180059",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "TEAD"
+     ],
+     "direction_lean": "short",
+     "driver": "Teads has about $279M of non-cash impairments against an estimated $13-18M market cap, goodwill written to zero, and a Nasdaq bid-price deficiency (deadline 2027-02-08). A new $23-29M mostly cash cost program runs alongside $27.9M of Q3 operating cash burn. A $125M non-recourse receivables facility carries acceleration triggers tied to the 2030 secured notes.",
+     "why_now": "The restructuring 8-K and impairments were filed this week. The balance-sheet and liquidity stress is visible in filings now, and the reverse-split or financing response is likely within weeks.",
+     "angle": "First confirm price, market cap and daily dollar volume against the tradability filter (price above $1, about $2M+ traded a day). The $13-18M market cap is an estimate and may not hold. Then read the A/R facility terms and the secured-note acceleration trigger (more than $35M outstanding 90 days before maturity), and check cash of $90.3M against the burn. Kill it if it is untradable, if the stock has already collapsed, or if the notes or facility are amended.",
+     "measurable_by": "Teads 8-K and 10-Q (impairments, cash, A/R facility terms), Nasdaq deficiency notice, daily price and volume",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1823878/000182387826000076/myps-20261201.htm"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1098
+     ]
+    },
+    {
+     "tickers": [
+      "FLL",
+      "CNTY"
+     ],
+     "direction_lean": "short",
+     "driver": "Both casino operators fail the Nasdaq market-value-of-publicly-held-shares (MVLS) test despite more than $150M of quarterly revenue. Equity value is collapsing against heavy leverage. FLL needs to refinance its 2028 notes. CNTY has a restatement and a VICI lease amendment, and its stock is down about 73% over 250 days.",
+     "why_now": "The FLL 8-K is dated Dec 2 and the CNTY restatement-driven late-filing clocks are running. Listing and refinancing news is likely within the six-week window.",
+     "angle": "Check each name's tradability and the size of the move already taken. Read the FLL 8-K for the compliance deadline and the status of the 2028 notes refinancing. Read the CNTY restatement scope, the VICI amendment and the Marnell put right. Kill the short if a refinancing prices cleanly or the stock is already down so far that the news is priced.",
+     "measurable_by": "FLL and CNTY 8-Ks, Nasdaq notices, bond prices and yields on the 2028 notes, 10-Q filing timeliness",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/891482/000089148226000053/fll-20261202x8k.htm",
+      "https://www.sec.gov/Archives/edgar/data/891482/000089148226000044/fll-20261021x8k.htm"
+     ],
+     "urgency": "soon",
+     "priority": 2,
+     "from_leads": [],
+     "from_missions": [
+      1096
+     ]
+    },
+    {
+     "tickers": [
+      "MDIA"
+     ],
+     "direction_lean": "short",
+     "driver": "MediaCo is in open payment default on its first lien term loan (WhiteHawk is agent; payment due 2026-11-30 missed). HPS holds the second lien at about $32.9M and may cross-default. A going-concern warning is in place. No acceleration or remedies exercised yet, and the company has relied on short-dated amendments and waivers.",
+     "why_now": "The Dec 4 8-K confirms the default. The next amendment or forbearance expiry, or an acceleration, would reprice the equity within weeks.",
+     "angle": "Verify tradability first, since this is a micro-cap and may fail the liquidity filter. Read the 8-K for the forbearance or waiver end date and the cross-default terms, and check the Series B and warrant structure. Kill it if lenders grant a longer waiver or a recapitalization is announced with equity preserved. Note that the Standard General lender attribution is unsupported.",
+     "measurable_by": "MDIA 8-Ks (accession 0001784254-26-000059), Q3 10-Q debt notes, lender amendment filings",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1784254/000178425426000059/mdia-20261130.htm",
+      "https://www.sec.gov/Archives/edgar/data/1784254/000178425426000053/mdia-20260930.htm"
+     ],
+     "urgency": "now",
+     "priority": 2,
+     "from_leads": [],
+     "from_missions": [
+      1095
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "PLCE",
+     "lean": "short",
+     "reason": "Already in Chapter 11 and liquidating, so the equity outcome is largely known. The non-obvious landlord and CRI angles are unquantified and no REIT disclosure was found naming PLCE.",
+     "idea": "Children's Place liquidation: short the equity or play landlords and competitors"
+    },
+    {
+     "ticker": "FTHM",
+     "lean": "short",
+     "reason": "Nasdaq suspension is set for Dec 7 with the stock near $0.05, so it fails the price-above-$1 tradability filter and the move is priced.",
+     "idea": "Fathom Holdings payment default and Nasdaq suspension"
+    },
+    {
+     "ticker": "DJT",
+     "lean": "short",
+     "reason": "On the rejected list and already held or researched. No new information beyond the bitcoin-backed loan and repayment facts already known.",
+     "idea": "Trump Media bitcoin-backed loan and liquidation risk"
+    },
+    {
+     "ticker": "MSTR",
+     "lean": "short",
+     "reason": "Held and researched already, and the stock fell 16% on Dec 3, so the news is largely priced. No new information.",
+     "idea": "Strategy bitcoin sale and USD reserve framework"
+    },
+    {
+     "ticker": "NVDA",
+     "lean": "short",
+     "reason": "On the rejected list with no new information. The ICFR and board probe news is widely covered and the stock has already fallen.",
+     "idea": "Nvidia Megaspeed fallout and control weaknesses"
+    },
+    {
+     "ticker": "BWET",
+     "lean": "short",
+     "reason": "The judgment date is unknown, so it needs an event that may be months away. Borrow and short interest data are unverified, and the ETF's very large run-up is hard to short safely.",
+     "idea": "BWET fragility around Mercuria v Baltic ruling"
+    },
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "Already held or killed, and the driver is a headline-level Hormuz mine threat with no verified mines. Brent's reaction faded within two sessions.",
+     "idea": "Hormuz mine-laying benefit for tanker owners"
+    },
+    {
+     "ticker": "VIR",
+     "lean": "long",
+     "reason": "Phase 3 data are already announced and likely priced, and no first-hand price data or catalyst within six weeks was shown.",
+     "idea": "Vir hepatitis delta Phase 3 win"
+    },
+    {
+     "ticker": "BZAI",
+     "lean": "short",
+     "reason": "On the rejected list with no new information.",
+     "idea": "Blaize restatement"
+    },
+    {
+     "ticker": "ZCMD",
+     "lean": "short",
+     "reason": "The stock already fell about 80% after the offering and is a sub-$1 name that fails the tradability filter.",
+     "idea": "Zhongchao dilutive warrant offering"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-06 00:33:23.374793",
+  "kind": "lead_dismissed",
+  "ref": "811",
+  "payload": {
+   "reason": "Verdict: watch (lead as framed is a pass). Direction short only if a trigger fires. Tier none, no trade. Conviction low. The stated driver is misframed: the bridge is mostly undrawn and non-recourse, and Corsicana funding starts in 2027. Two event triggers kept: convertible or equity raise. Third trigger: rent credits invoked. Kill: investment-grade Rockdale debt, bridge extension, or sharp bitcoin rebound."
+  }
+ },
+ {
+  "ts": "2026-12-06 00:35:17.066579",
+  "kind": "thesis_opened",
+  "ref": "34",
+  "payload": {
+   "tier": "watch",
+   "ticker": "RIOT",
+   "summary": "WATCH, leaning short only if a confirming event comes. Not a trade today. The driver is real but overstated in size and timing; bitcoin crash and Starboard activism are the bigger current forces. Conviction low (0.3). Any short is mainly a bet on bitcoin falling further; gate on BTC trend and do not chase Monday's gap.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-06 00:56:28.745670",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "TEAD"
+     ],
+     "direction_lean": "short",
+     "driver": "Teads has a $(318.2)M equity deficit after goodwill was fully impaired. Its own Level II mark puts the $628.2M 10% 2030 secured notes at about 28c. The revolver is 40% drawn, exactly at the springing test line, with the test date Dec 31. The $125M receivables facility carries a $50M minimum liquidity covenant tested at all times, and a roughly $31M coupon is due Feb 15, 2027.",
+     "why_now": "The springing leverage test is Dec 31, inside six weeks. The Nasdaq bid-price deadline is Feb 8. A covenant waiver, amendment, or exchange or restructuring announcement is likely soon. The equity is a thin residual behind the notes.",
+     "angle": "Check first that the stock is still above $1 and meets the liquidity filter. The reported price near $0.17 would fail it, so the candidate may be untradable. Then verify the revolver drawn amount and the Dec 31 test in the 10-Q. Look for an 8-K on a waiver, amendment, or going-concern language. It dies if a sponsor or lender injects liquidity, or if a pre-emptive amendment resets the covenants.",
+     "measurable_by": "Teads 10-Q and 8-Ks (revolver draw, covenant test, Sound Point facility terms), notes price marks, and Nasdaq deficiency notices.",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1454938/000145493826000077/tead-20260930.htm"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1107,
+      1116
+     ]
+    },
+    {
+     "tickers": [
+      "MDIA"
+     ],
+     "direction_lean": "short",
+     "driver": "MediaCo missed a Nov 30 first-lien payment and is in an open event of default. The $10M delayed-draw tranche is extended only to Dec 31 or an earlier acceleration. The HPS second lien faces cross-default risk.",
+     "why_now": "The Dec 31 key date and the 3-day gap before disclosure suggest lender action or a restructuring announcement is likely within weeks.",
+     "angle": "Read the 4 Dec 8-K and the Fourth Amendment for acceleration and forbearance terms. Reconcile the debt classification. Check liquidity and price: MDIA may be a micro-cap and may fail the $1 and $2M-a-day filter. Check for any lender-to-equity precedent like Cumulus. It dies if lenders grant a long forbearance or HPS injects capital.",
+     "measurable_by": "MDIA 8-Ks and the 10-K, the credit agreement amendments, and the Dec 31 DDTL deadline.",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1784254/000178425426000059/mdia-20261130.htm"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1108,
+      1116
+     ]
+    },
+    {
+     "tickers": [
+      "TSQ"
+     ],
+     "direction_lean": "unclear",
+     "driver": "Townsquare faces a live unsolicited Hoffmann bid and a proposed rights offering, with possible Hoffmann majority control. This is the concrete read-through from radio credit stress and the MediaCo default.",
+     "why_now": "The bid is live, and radio distress is accelerating as MediaCo's Dec 31 date approaches. A board response or a terms change could come soon.",
+     "angle": "Pull the bid letter, rights offering terms, and Townsquare's debt maturities. Establish whether the bid sets a floor under the price or whether the rights offering dilutes holders. Check the price reaction already seen. It dies if the bid is withdrawn at a low price or the price already sits at the bid.",
+     "measurable_by": "SEC filings (SC 13D amendments, 8-Ks) on the Hoffmann bid and rights offering, plus the debt schedule.",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1784254/000178425426000059/mdia-20261130.htm"
+     ],
+     "urgency": "soon",
+     "priority": 2,
+     "from_leads": [],
+     "from_missions": [
+      1108
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "RIOT",
+     "lean": "long",
+     "reason": "Already rejected and held on the desk. The big lease headlines are known and the stock has likely re-rated, with no new information beyond the lease reports and conflicting MW and $ figures.",
+     "idea": "Riot Platforms AI lease with Anthropic ($9B+)"
+    },
+    {
+     "ticker": "NVDA",
+     "lean": "short",
+     "reason": "Recently rejected and covered by the desk watch list. The late 10-Q and Megaspeed news are already priced, with the stock down 7.8% on Dec 4.",
+     "idea": "Nvidia Megaspeed and late 10-Q"
+    },
+    {
+     "ticker": "MSTR",
+     "lean": "short",
+     "reason": "Held and rejected within the last week. Forced selling is not confirmed, and the latest 8-K shows a net purchase.",
+     "idea": "Strategy bitcoin sale and mNAV mechanics"
+    },
+    {
+     "ticker": "DJT",
+     "lean": "short",
+     "reason": "Already held, researched and killed on the desk. Margin trigger levels are undisclosed and the claims are unverified.",
+     "idea": "Trump Media bitcoin-backed loan margin call"
+    },
+    {
+     "ticker": "CABO",
+     "lean": "short",
+     "reason": "Equity under $50M versus about $675M cash points to a strange setup, but it is a micro-cap and a missed coupon with a grace period to Dec 16 could resolve by payment. Not enough detail on liquidity.",
+     "idea": "Cable One missed coupon"
+    },
+    {
+     "ticker": "VIR",
+     "lean": "unclear",
+     "reason": "The data win is already priced, and the offering has been done. The next binary event is Q1 2027, which is too far away.",
+     "idea": "Vir HDV Phase 3 win"
+    },
+    {
+     "ticker": "FLL",
+     "lean": "short",
+     "reason": "Trades near $0.40, below the $1 liquidity filter. A reverse split does not fix the MVLS test.",
+     "idea": "Full House Resorts and Century Casinos Nasdaq MVLS failure"
+    },
+    {
+     "ticker": "NAKA",
+     "lean": "short",
+     "reason": "The forced-seller setup is tight, but the figures are second-hand and the price is likely below the tradability filter.",
+     "idea": "Nakamoto Kraken collateral"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-06 01:03:32.214411",
+  "kind": "thesis_opened",
+  "ref": "35",
+  "payload": {
+   "tier": "watch",
+   "ticker": "MARA",
+   "summary": "Verdict: watch, do not short MARA or CLSK now. Direction is a short lean, no position (tier none), horizon 30 days, confidence low. The driver is bitcoin beta via hashprice, already priced in, with a crowded short. Catalysts are a dilutive MARA financing or a CLSK collateral call. The note gives no explicit probability or expected move, so those fields are set to 0 as placeholders.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-06 01:05:19.048072",
+  "kind": "lead_dismissed",
+  "ref": "487",
+  "payload": {
+   "reason": "Verdict: reject. No trade, short or long. The lead fails on all three tests: the China premise is wrong (ROSETTA Phase 3 is global with US sites), the PFS-only endpoint risk is real but already known since about May, and HARMONi-3 (60% Western PFS events) swamped it and BNTX has already rallied. No catalyst within 6 weeks; ROSETTA readout is in 2027. Confidence the lead is dead: high. Primary ticker BNTX. No triggers armed."
+  }
+ },
+ {
+  "ts": "2026-12-06 01:26:30.708681",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "CLSK"
+     ],
+     "direction_lean": "unclear",
+     "driver": "CleanSpark announced a $6.6B lease alongside FQ3 2026 results, converting a bitcoin miner into contracted infrastructure revenue. The raw flag does not say who the tenant is, the lease term or the capex needed to deliver the capacity.",
+     "why_now": "The lease and results landed today. The market is repricing in a risk-off tape in which AI/data-centre names were hit hard on build-slowdown fears and BTC fell 5%. Peers IREN, CORZ, MARA, RIOT are already on the watch or rejected lists, so CLSK is the one miner with a fresh, official, dated contract not yet covered.",
+     "angle": "Verify first in the 8-K or press release: tenant identity and credit quality, lease term, annual rent and NOI, the capex and financing needed (dilution or convertible risk), and delivery dates. Compare $6.6B total contract value with market cap and EV. Check the day's price reaction and volume: if the stock already jumped 15%+, wait for a pullback under the no-sympathy-chase rule. Kill it if the tenant is weak or unnamed, or if financing is heavily dilutive. This is a short candidate if the capex is unfunded and the stock ran.",
+     "measurable_by": "CleanSpark 8-K and FQ3 2026 earnings release and shareholder letter (lease terms, capex, financing), plus the CLSK price and volume reaction",
+     "sources": [
+      "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQVk5ldU9ZRVEza1NneEZlQlRaREJUNUVManZZN3piYlo3ZzdJeXZ3c2Rkc0gzTEdwOVVYaTIyY2V6cFZ2S19rcHZwcFpjZ2FpUlVVQU1xY3hMOURzZUczRDQxUk02QlRJcE42aTItTFEtYkVMWkR1UmtLQzFuWWN0MEY1enBKRUxyb2F5b2phNzI2WTg2anpzX21UVlZ6c1FRN1VSSDNZc2lia09UQTVKR3FMYVpsdXJXZ2VCb1d1ckVudw?oc=5"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [
+      946
+     ],
+     "from_missions": []
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "FRO has been researched and killed several times in the past week and is still on the open watch list. DHT is the same Hormuz freight trade, and the Kpler data alone adds nothing new. The oil story is two-sided, with a possible strait reopening within two days.",
+     "idea": "Hormuz transits fall on renewed US-Iran attacks, so crude tanker freight rates rise (FRO, DHT)"
+    },
+    {
+     "ticker": "DHT",
+     "lean": "long",
+     "reason": "Same driver as FRO. Hormuz news is two-sided, with the strait possibly reopening, and a rate spike is not confirmed in first-hand data. A freight-rate series would be needed to upgrade it.",
+     "idea": "Crude tanker freight rates rise as Hormuz transits fall"
+    },
+    {
+     "ticker": "MARA",
+     "lean": "short",
+     "reason": "MARA is already an open watch and was previously researched. The BTC sale is a past, disclosed event that deleverages the balance sheet. The sale-size reports conflict (13,597 vs 15,000 BTC), and the sell-side supply effect is likely already in the 5% BTC drop.",
+     "idea": "MARA sells 13.6-15k BTC to repay $750M of debt, adding sell-side BTC supply"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-06 01:56:28.654416",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "OPTU"
+     ],
+     "direction_lean": "short",
+     "driver": "CSC Holdings missed about $76M of interest on Dec 1, its second miss after November. The 30-day grace period runs to about Dec 31, after which an event of default and a restructuring path open up.",
+     "why_now": "The grace period expires inside the six-week window. Equity is up 27.5% over 20 days despite the default, so it may not price the restructuring outcome. A bounce into the deadline is a better entry than a sympathy chase.",
+     "angle": "First, read the Dec 1 8-K for the missed-coupon details, the cross-default and acceleration terms, and which entity missed (CSC vs the parent). Then check for a forbearance or RSA announcement and for creditor group (co-op) formation. Confirm that the OPTU equity sits structurally subordinated to CSC Holdings debt. Check borrow availability and short interest, plus liquidity and debt maturities. Kill it if a forbearance or an asset-sale or exchange deal with creditors lands, or if the miss was cured or paid inside the grace period.",
+     "measurable_by": "Optimum Communications 8-Ks (the Dec 1 filing, then any forbearance or RSA 8-K), bond prices (TRACE), and the Dec 31 grace expiry.",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1702780/000170278026000080/optu-20261201.htm"
+     ],
+     "urgency": "soon",
+     "priority": 4,
+     "from_leads": [],
+     "from_missions": []
+    },
+    {
+     "tickers": [
+      "VIR"
+     ],
+     "direction_lean": "short",
+     "driver": "The ECLIPSE 1 headline of 79% HDV RNA target-not-detected overstates the stricter 44% primary composite. Vir would be second to market in the US behind Gilead's Hepcludex, approved in May 2026. Mirum's brelovitug has two Phase 3 wins, and the $150M raise at $10 adds dilution.",
+     "why_now": "The data-day pop has already round-tripped to the $10 raise price. The next catalysts are ECLIPSE 2 and 3 in Q1 2027, which is outside six weeks. Treat this as a thesis test, not a confirmed setup.",
+     "angle": "Verify the pre-data baseline and the current price vs $10. Compare the primary endpoint definitions across the Vir, Gilead bulevirtide and Mirum trials. Reconcile the conflicting cash figures against the 10-Q. Kill it if the price is already below the raise price with no new negative information, or if a partner or buyout bid appears. Note the thin dated near-term catalyst, which makes this a watch unless the angle finds one.",
+     "measurable_by": "Vir ECLIPSE 1 press release and data, the 10-Q cash figure, the raise prospectus supplement, and Mirum and Gilead trial disclosures.",
+     "sources": [
+      "https://investors.vir.bio/news/news-details/2026/Vir-Biotechnology-Announces-Primary-Endpoint-Met-in-Pivotal-Phase-3-ECLIPSE-1-Trial-for-Elebsiran-and-Tobevibart-in-Chronic-Hepatitis-Delta/default.aspx",
+      "https://www.hcplive.com/view/elebsiran-plus-tobevibart-suppresses-hdv-rna-in-phase-3-eclipse-1-trial"
+     ],
+     "urgency": "slow",
+     "priority": 2,
+     "from_leads": [],
+     "from_missions": []
+    },
+    {
+     "tickers": [
+      "TWO"
+     ],
+     "direction_lean": "unclear",
+     "driver": "Placeholder removed; see passed_on.",
+     "why_now": "n/a",
+     "angle": "n/a",
+     "measurable_by": "n/a",
+     "sources": [],
+     "urgency": "slow",
+     "priority": 1,
+     "from_leads": [],
+     "from_missions": []
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "RIOT",
+     "lean": "short",
+     "reason": "Held or researched in the last 7 days and rejected. The Dec 31 Morgan Stanley bridge maturity is interesting, but nothing materially new has been found.",
+     "idea": "Riot $573M Rockdale bridge maturing Dec 31 with no public takeout"
+    },
+    {
+     "ticker": "FTHM",
+     "lean": "short",
+     "reason": "Rejected recently; near-zero equity, below the tradability filter.",
+     "idea": "Fathom secured convertible default and delisting"
+    },
+    {
+     "ticker": "FFAI",
+     "lean": "short",
+     "reason": "Equity-only distress with a suspension date of Dec 9; likely priced and illiquid at low prices.",
+     "idea": "Faraday Future delisting"
+    },
+    {
+     "ticker": "MSTR",
+     "lean": "short",
+     "reason": "Held or rejected in the last 7 days, and the 8-K shows net purchases, not sales.",
+     "idea": "Strategy BTC monetization and mNAV below 1x"
+    },
+    {
+     "ticker": "DJT",
+     "lean": "short",
+     "reason": "Held and killed recently; no new information.",
+     "idea": "Trump Media BTC collateral trigger"
+    },
+    {
+     "ticker": "MARA",
+     "lean": "short",
+     "reason": "Already held; the BTC sale is old news and the price has moved.",
+     "idea": "Miner treasury selling"
+    },
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "Held and killed recently; Brent and freight have retraced, so the transit premium is not clearly priced as a new driver.",
+     "idea": "Hormuz transit shock to tankers"
+    },
+    {
+     "ticker": "CLSK",
+     "lean": "short",
+     "reason": "Tenant and guarantee unconfirmed in primary documents; no dated catalyst within six weeks.",
+     "idea": "CleanSpark Sandersville lease coverage"
+    },
+    {
+     "ticker": "",
+     "lean": "unclear",
+     "reason": "Dossiers contain no verified content.",
+     "idea": "FLL/CNTY casino stress, MediaCo/Townsquare, Teads covenant"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-06 02:56:32.496090",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "CABO"
+     ],
+     "direction_lean": "short",
+     "driver": "Cable One skipped a ~$10M coupon on its 4.00% 2030 notes; the 30-day grace period expires about Dec 15-16. Bloomberg reports it is preparing for a possible Chapter 11. A CoBank TRO blocks the $480M Mega Broadband purchase, with a court deadline of Dec 9.",
+     "why_now": "Several dated filing and court events fall within about 10 days (Dec 9 court, Dec 15 lawyer-stated default point, ~Dec 16 grace expiry). Rising pre-bankruptcy price moves (+3.9% over 5 days) with elevated volume suggest the distress is not fully priced, and a bounce offers a better entry. CABO is a mid-cap on NYSE, so liquidity should pass the filter.",
+     "angle": "Verify first in the 8-K the exact grace expiry, the cross-default and acceleration terms, and the CoBank facility covenants. Then check the TRO docket for the Dec 9 hearing and the bond prices. Confirm that no forbearance, RSA or financing is signed. Kill if CoBank is relieved, a financing is announced, or the bonds are bid up. Check borrow and short interest, since an RSA could squeeze equity either way. Compare equity value against the debt stack to see what remains for equity in a Chapter 11.",
+     "measurable_by": "SEC 8-K and 8-K/A filings, court docket for the CoBank TRO, bond prices (TRACE), and the coupon payment or grace-period expiry date.",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1632127/000095015726001261/form8-k.htm",
+      "https://www.lightreading.com/finance/cable-one-preps-for-bankruptcy-as-mega-broadband-fight-drags-on-report",
+      "https://broadbandbreakfast.com/cable-one-asks-judge-to-make-cobank-post-a-480-million-bond-if-tro-stays-in-place/"
+     ],
+     "urgency": "now",
+     "priority": 5,
+     "from_leads": [],
+     "from_missions": [
+      1139,
+      1130
+     ]
+    },
+    {
+     "tickers": [
+      "OPTU"
+     ],
+     "direction_lean": "short",
+     "driver": "CSC Holdings/Optimum missed two batches of interest, about $102.5M (Nov 16 batch, grace expiry ~Dec 16) and about $76M (Dec 1 batch, grace ~Dec 31). The equity is at about $0.65-0.73 with an NYSE below-$1 notice outstanding. Fraudulent-transfer claims centre on Lightpath and Optimum East.",
+     "why_now": "The first grace expiry is about 10 days away. No RSA or bond prices were found, so the market state is unknown. Over $1B of cash points to a negotiating strategy rather than liquidity stress, so an RSA could be near.",
+     "angle": "The first problem is tradability: the equity trades under $1, so confirm price and daily dollar volume against the filter. If it fails, look for a liquid proxy such as the bonds or CABO. Then confirm the exact grace dates in the indentures. Check whether an RSA or forbearance exists, and use bond prices to see how much is already priced. Kill if an RSA or forbearance leaves equity with a recovery.",
+     "measurable_by": "8-K filings (optu-20261116, optu-20261201), indenture grace terms, bond prices, and any RSA or forbearance 8-K.",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1702780/000170278026000077/optu-20261116.htm",
+      "https://www.sec.gov/Archives/edgar/data/1702780/000170278026000080/optu-20261201.htm",
+      "https://www.lightreading.com/finance/optimum-skips-another-interest-payment-as-debt-deal-talks-continue"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1130
+     ]
+    },
+    {
+     "tickers": [
+      "TEAD"
+     ],
+     "direction_lean": "short",
+     "driver": "Teads is under liquidity pressure. The revolver is effectively closed at 40% drawn, the A/R facility has a $50M liquidity floor with cross-default, and Q3 adjusted EBITDA was negative. The notes trade near 28c, goodwill was fully written off, and equity was negative. The ~$31.4M Feb 15 coupon is the next test.",
+     "why_now": "The notes at 28c show credit stress that the equity may not fully reflect. Possible Dec 31 test dates and a liquidity-floor breach could force a restructuring headline sooner. No ad hoc group was found, so the next event would be new information.",
+     "angle": "Verify the springing covenant test date and trigger in the 10-Q and credit agreement. Compute liquidity against the $50M floor from the Q3 balance sheet. Check the equity price and volume against the filter. Kill if an amendment or waiver, new capital, or an asset sale is announced. Treat the author's recovery numbers as unverified and rebuild them from filings.",
+     "measurable_by": "The 10-Q for the period ended 2026-09-30, 8-Ks on the credit agreement or A/R facility, bond prices, and liquidity disclosures.",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1454938/000145493826000077/tead-20260930.htm",
+      "https://www.sec.gov/Archives/edgar/data/1454938/000145493826000070/tead-20260930.htm"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1133
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "FTHM",
+     "lean": "short",
+     "reason": "Previously rejected, and the Dec 7 suspension is already known. Micro-cap, below the tradability filter.",
+     "idea": "Fathom note default and Dec 7 suspension"
+    },
+    {
+     "ticker": "INV",
+     "lean": "short",
+     "reason": "Already in Chapter 11 with a 363 sale and Nasdaq suspension Dec 11. Shares are likely illiquid or sub-$1, so there is little edge.",
+     "idea": "Innventure 363 sale"
+    },
+    {
+     "ticker": "FFAI",
+     "lean": "short",
+     "reason": "Reverse-split vote is a mechanical event and the data is unverified. Sub-$1 stock.",
+     "idea": "Faraday delisting hearing and reverse split"
+    },
+    {
+     "ticker": "RIOT",
+     "lean": "short",
+     "reason": "Already held, researched and rejected within the last week. The Dec 31 bridge maturity is real, but there is nothing materially new.",
+     "idea": "Riot bridge maturity and Anthropic concentration"
+    },
+    {
+     "ticker": "CLSK",
+     "lean": "short",
+     "reason": "The Sandersville build is funded and Meta guarantees rent. The parent stress is a slow leg with no dated catalyst within six weeks, and there is dilution risk but no measured driver.",
+     "idea": "CleanSpark funding gap"
+    },
+    {
+     "ticker": "DJT",
+     "lean": "short",
+     "reason": "Already held and rejected repeatedly. The margin-call claims rest on single sources and nothing new was presented.",
+     "idea": "Trump Media BTC-collateral margin call"
+    },
+    {
+     "ticker": "MSTR",
+     "lean": "short",
+     "reason": "Held and rejected within the last week. No forced-sale trigger was found and no sales appear after Aug 9.",
+     "idea": "Strategy BTC sales and mNAV"
+    },
+    {
+     "ticker": "MARA",
+     "lean": "short",
+     "reason": "Held. It is a voluntary seller, and the 2027 convertible puts are not an act-now driver.",
+     "idea": "Miner BTC selling"
+    },
+    {
+     "ticker": "DHT",
+     "lean": "unclear",
+     "reason": "The Hormuz data conflict by source and are second-hand. There is no court ruling and tanker equities are off highs, so there is no measured driver. FRO was rejected recently.",
+     "idea": "Hormuz tanker rates and the DHT Puma chain"
+    },
+    {
+     "ticker": "VIR",
+     "lean": "unclear",
+     "reason": "The ECLIPSE 1 primary endpoint is known. The stock is already back at the $10 raise price and options data is unavailable, so there is no new catalyst within six weeks.",
+     "idea": "Vir ECLIPSE 1 and the HDV race"
+    },
+    {
+     "ticker": "FLL",
+     "lean": "short",
+     "reason": "Sub-$1 and fails the tradability filter. Nasdaq deadlines fall in 2027 and no refinancing was priced, so the event is too far off.",
+     "idea": "Casino leverage at FLL and CNTY"
+    },
+    {
+     "ticker": "GLPI",
+     "lean": "short",
+     "reason": "The Bally's liquidity covenant on Dec 31 is a plausible catalyst, but the exposure is small and no concession has been found.",
+     "idea": "Bally's landlord and lender exposure"
+    },
+    {
+     "ticker": "",
+     "lean": "unclear",
+     "reason": "The notes contain no sources or body text, so there is no conclusion to act on.",
+     "idea": "MediaCo default and Townsquare/Hoffmann"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-06 03:56:29.789803",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "CABO"
+     ],
+     "direction_lean": "short",
+     "driver": "Cable One missed a ~$10M coupon on its 2030 notes (8-K, 16 Nov). The grace period expires ~15-16 Dec. The SDNY judge set a 9 Dec deadline for a financing deal with CoBank before ruling on the TRO blocking the $480M MBI put. Counsel told the court the company is at bankruptcy's doorstep, and Bloomberg reports early Chapter 11 preparations.",
+     "why_now": "Two hard dates fall inside the window: the 9 Dec court deadline and the ~15-16 Dec grace expiry. Equity was about $1.81 on 3 Dec, so a wipeout or heavy dilution in a lender-led deal is the base case. The company held ~$675M cash at 30 Sep, so the skip may be a lever and a deal could squeeze the short. Check the price after the 9 Dec ruling.",
+     "angle": "First check what happened at the 9 Dec hearing: a financing deal, a TRO dissolved, or an adjournment. Then read the 8-Ks for a waiver, forbearance, RSA or DIP. Reconcile the notes outstanding ($503M in the 8-K vs ~$570M implied by the 10-Q). Find bond and convertible prices to see where the fulcrum sits. Check borrow availability and liquidity; the stock is a ~98% faller, so the equity is small and may be hard to borrow. It also may already price the wipeout. Kill the short if a lender-backed financing leaves equity with real value, or if the stock has already collapsed on the news.",
+     "measurable_by": "CABO 8-Ks and the SDNY docket (CoBank TRO ruling), the grace expiry date, 2030 note and convertible prices, NYSE compliance plan due ~28 Dec.",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1632127/000095015726001261/form8-k.htm",
+      "https://broadbandbreakfast.com/judge-gives-cable-one-cobank-five-days-to-reach-a-deal/",
+      "https://www.sec.gov/Archives/edgar/data/1632127/000163212726000038/cabo-20260930.htm"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [],
+     "from_missions": [
+      1141,
+      1142
+     ]
+    },
+    {
+     "tickers": [
+      "OPTU"
+     ],
+     "direction_lean": "short",
+     "driver": "CSC Holdings/Optimum skipped ~$178M of coupons across two batches (8-Ks of 16 Nov and 1 Dec), with grace dates of ~16 Dec and ~31 Dec. Lenders are suing over asset transfers covering about two-thirds of 2025 EBITDA. A reported creditor proposal would give lenders at least 90% of reorganized equity against Drahi's roughly $3B ask.",
+     "why_now": "The first grace date is about 10 days away. The stock rose 18.5% on the Nov 16 skip on deal hopes, so equity may be pricing a better outcome than the 90%-to-lenders proposal implies. A bankruptcy filing is reportedly being prepared. Check the current price against that squeeze risk.",
+     "angle": "Verify the grace dates against the indenture. Get bond prices to identify the fulcrum. Test the reported 90% creditor proposal against the equity's remaining value. The company holds ~$1.1B cash, so it can pay; the risk to a short is a negotiated RSA that leaves the equity something. Check OPTU's share price and borrow. Kill the short if a signed RSA gives existing equity real value.",
+     "measurable_by": "OPTU 8-Ks (the 16 Nov and 1 Dec filings and any later ones), indenture grace terms, bond prices, court dockets in the creditor suit and the company's counter-suit.",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1702780/000170278026000077/optu-20261116.htm",
+      "https://www.sec.gov/Archives/edgar/data/1702780/000170278026000080/optu-20261201.htm",
+      "https://www.datacenterdynamics.com/en/news/creditors-sue-optimum-patrick-drahi-over-its-us-restructuring/"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [],
+     "from_missions": [
+      1143,
+      1142
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "TEAD",
+     "lean": "short",
+     "reason": "The first trip is the A/R liquidity floor in late Q1 2027 in the stress case, or the Aug 2027 coupon in the base case, which is months away. The Dec 31 test is not a clear trigger, and the notes at 28c carry the real expression. The equity is likely small and illiquid; revisit on a waiver or covenant 8-K.",
+     "idea": "Teads Dec 31 springing revolver test and a debt-for-equity exchange"
+    },
+    {
+     "ticker": "MSTR",
+     "lean": "short",
+     "reason": "The desk already holds and has rejected MSTR. The mission brief's premise was stale: the $216M sale was in July, and no forced selling is confirmed. Wait for the Dec 7 8-K for new information.",
+     "idea": "MSTR weekly 8-K, USD reserve and mNAV"
+    },
+    {
+     "ticker": "VIR",
+     "lean": "unclear",
+     "reason": "ECLIPSE 2 and 3 are Q1 2027, which is too far away. The data was positive but the stock already sits below its pre-data reference after the offering. Key figures are unverified.",
+     "idea": "Vir ECLIPSE 1 aftermath and the hepatitis delta race"
+    },
+    {
+     "ticker": "CLSK",
+     "lean": "unclear",
+     "reason": "No research notes were attached, so nothing is verified. The Nov 24 shelf and Dec 4 Form 144 items are only the requester's descriptions. The desk also holds RIOT and MARA in related ideas.",
+     "idea": "Miner-to-AI leases and the Anthropic concentration"
+    },
+    {
+     "ticker": "NVDA",
+     "lean": "short",
+     "reason": "Already rejected in the last 7 days. The late 10-Q is a governance overhang, not distress. A late-filing headline for a mega-cap has no clear buyer or transmission.",
+     "idea": "Nvidia late 10-Q with material weaknesses"
+    },
+    {
+     "ticker": "CRMT",
+     "lean": "short",
+     "reason": "Already rejected in the last 7 days. The Dec 17 bid deadline is a known sale process with no new information.",
+     "idea": "America's Car-Mart equity recovery in the prepackaged plan"
+    },
+    {
+     "ticker": "HUBG",
+     "lean": "short",
+     "reason": "The Dec 31 filing deadline is weeks away, and the panel can grant an extension to Mar 12, 2027. The risk is slow, not an act-now driver.",
+     "idea": "Hub Group delisting and late-filing risk"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-06 04:56:36.801789",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "CABO"
+     ],
+     "direction_lean": "short",
+     "driver": "Cable One missed a ~$10M coupon on the 2030 notes (grace expires ~Dec 15-16). SDNY Judge Marrero set Dec 9 as the deadline for a CoBank financing deal, or he rules on dissolving the TRO that blocks the $480M MBI purchase. Chapter 11 prep is reported.",
+     "why_now": "Hard dated events inside the window: Dec 9 court deadline and Dec 15-16 grace expiry. Equity is down ~98% YTD, so the question is whether a ~$2 stock still has downside or squeezes on a deal.",
+     "angle": "First confirm tradability: price near $2 passes the >$1 test, but check daily dollar volume and borrow availability. Read the SDNY docket and any 8-K after Dec 9. Work out the capital structure: a CoBank deal paying GTCR with new debt would prime the unsecured notes and the 2028 convert, and that is subordination, not a wipe-out. Read the convert indenture directly (fundamental change, make-whole, 2027 conversion window). Kill if a CoBank deal is announced with a standstill; the equity would then squeeze. Consider the equity short versus a 2030s/convert-focused view. With the stock near $2, a squeeze is a real risk, so size small.",
+     "measurable_by": "SDNY docket (Cable One v. CoBank), Cable One 8-Ks, trustee/grace-period notices, NYSE notices, 2030 note prices (~23)",
+     "sources": [
+      "https://broadbandbreakfast.com/judge-gives-cable-one-cobank-five-days-to-reach-a-deal/",
+      "https://www.lightreading.com/finance/cable-one-preps-for-bankruptcy-as-mega-broadband-fight-drags-on-report",
+      "https://broadbandbreakfast.com/cable-one-asks-judge-to-make-cobank-post-a-480-million-bond-if-tro-stays-in-place/"
+     ],
+     "urgency": "now",
+     "priority": 5,
+     "from_leads": [],
+     "from_missions": [
+      1152,
+      1154
+     ]
+    },
+    {
+     "tickers": [
+      "OPTU"
+     ],
+     "direction_lean": "short",
+     "driver": "Optimum skipped ~$76M of interest on Dec 1 after an earlier $102.5M delay. S&P cut it to CCC-. Lenders would take at least 90% of reorganized equity, so the existing equity is heavily diluted or wiped out. Grace periods expire ~Dec 16 and Dec 31, and the stock is under the NYSE $1 threshold.",
+     "why_now": "Grace expiries fall within about 10-25 days, and Chapter 11 prep is reported. The equity is near $0.65-0.73, which is below the desk's $1 tradability floor, so the equity may fail the filter.",
+     "angle": "First check the tradability filter: the price is below $1, so the equity likely fails. If it does, treat this as a read-through to the CABO and cable credit view or as a lender-structure watch. Verify the lender term sheet and whether the equity gets any recovery. The ~90% lender equity terms imply near-zero common value. Look at the guaranteed (~49) vs non-guaranteed (~15) bond gap. The kill is a Drahi deal that preserves equity value. Check for a listed non-obvious link: MS as Lightpath co-owner (immaterial to MS) and JPM (immaterial). Likely a pass for trading and kept only as context.",
+     "measurable_by": "8-K filings, bond price quotes, grace-period notices, NYSE listing notices, bankruptcy docket if filed",
+     "sources": [
+      "https://www.bankruptcydata.com/article/optimum--csc-holdings-lenders-seek-to-unwind-cablevision-asset-transfers-ahead-of-62-billion-2027-maturity-wall",
+      "https://stockstory.org/us/stocks/nyse/optu/news/why-up-down/why-optimum-communications-stock-is-falling-today"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1153,
+      1154
+     ]
+    },
+    {
+     "tickers": [
+      "TSQ"
+     ],
+     "direction_lean": "unclear",
+     "driver": "Townsquare board rejected Hoffmann's $2.03 cash bid on Nov 23. Hoffmann then proposed a $25-30M rights offering at $1/share with two board seats and a backstop, about half his bid. Change of control needs lender consent or refinancing. The read-through to MediaCo's default is negative for radio.",
+     "why_now": "The bid and the rights-offering proposal are live and the board response is pending. MediaCo's Dec 31 extension is also in the window.",
+     "angle": "Check the share price relative to the $2.03 rejected bid and the $1 rights price. Check market cap and liquidity against the desk's $300M floor. Read the Hoffmann 13D amendment and the TSQ credit agreement change-of-control clause. Work out the dilution math: $25-30M at $1/share against the current share count. Decide the direction only after seeing the board response; kill if TSQ is illiquid.",
+     "measurable_by": "Hoffmann 13D amendments, TSQ 8-Ks, credit agreement change-of-control terms, share price versus the $1 rights price",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1784254/000178425426000059/mdia-20261130.htm"
+     ],
+     "urgency": "soon",
+     "priority": 2,
+     "from_leads": [],
+     "from_missions": [
+      1158
+     ]
+    },
+    {
+     "tickers": [
+      "CLSK",
+      "CIFR"
+     ],
+     "direction_lean": "short",
+     "driver": "ERCOT Dec 10 verification and audit reports and the PUCT Dec 17 discussion gate AI-site grid allocation. CleanSpark's Sealy and Brazoria Texas exclusivities have expired. Galaxy paused Helios II leasing. CIFR has 2.6 GW conditional with unleased Odessa and Reveille sites. A January moratorium promise from Governor-elect Hinojosa could overtake the December outcomes.",
+     "why_now": "Dated events on Dec 10 and Dec 17. Customer-side pauses are the most concrete near-term slip, and miner stocks are already weak with BTC around $42-45K.",
+     "angle": "Read the ERCOT Dec 10 filings to see whether Batch Zero allocations are touched. Check how much Texas capacity CLSK and CIFR have unleased and whether any tenant has signed since. Compare the price move since Nov 5 to see how much is priced. Kill if a tenant signs for Sealy, Odessa or Reveille, or if PUCT clarifies base load as not conditional. Do not use RIOT, IREN or GLXY, which are on the desk's rejected or held lists.",
+     "measurable_by": "ERCOT large-load filings, PUCT docket (Dec 17), CLSK and CIFR 8-Ks and lease announcements, ERCOT interconnection queue",
+     "sources": [
+      "ERCOT (via research notes)",
+      "PUCT rule text (via research notes)",
+      "Gibson Dunn (via research notes)"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1160,
+      1159
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "MSTR",
+     "lean": "short",
+     "reason": "On the rejected and held lists; the latest 8-K shows net buying and the $216M sale is a July item, so there is no new information.",
+     "idea": "Strategy forced bitcoin sale and mNAV compression"
+    },
+    {
+     "ticker": "DJT",
+     "lean": "short",
+     "reason": "On the rejected and held lists; the margin trigger is undisclosed and the pledged BTC count is unconfirmed, so it is not measurable.",
+     "idea": "Trump Media forced bitcoin seller via Blockchain.com loan"
+    },
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "Held and rejected recently; the dossier shows equities flat despite record bookings, and the sources on transit data disagree by a wide margin.",
+     "idea": "Hormuz transit premium tanker long"
+    },
+    {
+     "ticker": "TEAD",
+     "lean": "short",
+     "reason": "The Dec 31 revolver test and Feb 15 coupon are slow legs, the restructuring timing is the author's inference, and the real exposure is in the notes rather than the equity.",
+     "idea": "Teads springing revolver test and 28c notes"
+    },
+    {
+     "ticker": "CRMT",
+     "lean": "unclear",
+     "reason": "Rejected recently and equity near $0.18 fails the $1 price filter.",
+     "idea": "America's Car-Mart sale to bidder tied to former management"
+    },
+    {
+     "ticker": "FTHM",
+     "lean": "short",
+     "reason": "Rejected recently and no new information; small default of about $5.4M.",
+     "idea": "Fathom Holdings notes default and Nasdaq suspension"
+    },
+    {
+     "ticker": "PLCE",
+     "lean": "short",
+     "reason": "The equity is near zero after the Chapter 11 spike, there is no listed vendor exposure, and the landlords are unidentified.",
+     "idea": "Children's Place liquidation and landlord read-through"
+    },
+    {
+     "ticker": "MDIA",
+     "lean": "short",
+     "reason": "Dec 31 extension with reserved rights makes the key event outside the window, and it is small and likely illiquid.",
+     "idea": "MediaCo payment default and HPS cross-default"
+    },
+    {
+     "ticker": "CHDN",
+     "lean": "unclear",
+     "reason": "Research is incomplete: the Q3 call notes are outstanding and there is no sourced driver.",
+     "idea": "Churchill Downs leverage and sale timing"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-06 05:56:33.196601",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "CABO"
+     ],
+     "direction_lean": "short",
+     "driver": "Cable One is in a financing standoff with CoBank over the $480M MBI/GTCR payment. A court TRO is in place. The company says it will be in default if no new financing closes by about Dec 15-16. The Nov 16 coupon was missed. The Judge Marrero deadline is Dec 9.",
+     "why_now": "Dec 9 is the court deadline and Dec 15-16 is the grace cliff, both inside two weeks. The bonds trade near 24c and the converts near 29.5c, so credit already prices distress. The equity may not fully price a wipeout, and a deal path through new debt for the $480M payment remains open.",
+     "angle": "Check first whether the Dec 9 TRO ruling or a financing or forbearance 8-K has been filed. Then work out equity value against the debt stack, using term loans near 78 vs bonds near 24. Kill the short if CoBank and Cable One announce a new-debt deal that closes the $1.3B refinancing. Also check borrow cost and short interest, since the equity may already be trading at option-like levels, and confirm that liquidity clears the thresholds.",
+     "measurable_by": "SDNY docket and order; Cable One 8-Ks (Item 8.01, 1.01, 2.04); bond and term-loan quotes; NYSE notice",
+     "sources": [
+      "https://broadbandbreakfast.com/judge-gives-cable-one-cobank-five-days-to-reach-a-deal",
+      "Cable One 8-K filed 2026-11-16, sec.gov, Item 8.01",
+      "lightreading.com/finance/cable-one-preps-for-bankruptcy-as-mega-broadband-fight-drags-on-report"
+     ],
+     "urgency": "now",
+     "priority": 5,
+     "from_leads": [],
+     "from_missions": [
+      1164,
+      1167
+     ]
+    },
+    {
+     "tickers": [
+      "OPTU"
+     ],
+     "direction_lean": "short",
+     "driver": "CSC Holdings skipped the Nov 16 coupon (~$102.5M) and a Dec 1 coupon (~$76M) despite about $1.1B cash. The grace period ends Dec 16. Bloomberg reports lenders would get at least 90% of reorganized equity, which would heavily dilute existing equity. Chapter 11 has not been ruled out.",
+     "why_now": "The Dec 16 grace expiry and a further Dec 31 expiry fall inside the window. Raymond James downgraded OPTU on Dec 1 and S&P cut to CCC-. An RSA or forbearance 8-K could land any day.",
+     "angle": "Confirm what the equity is worth after a 90% lender takeover, and whether the listed OPTU equity is the parent or a separate entity. Check any post-Dec 1 8-K. Estimate how much dilution is already priced by comparing the price move since the Bloomberg report. Kill the short if the equity is already near zero or borrow is unavailable. The 8-K says the skipped coupons do not cross-default other CSC debt, which limits contagion.",
+     "measurable_by": "OPTU 8-Ks (grace expiry, RSA or forbearance); trustee notices; tranche quotes; share price and borrow data",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1702780/000170278026000080/optu-20261201.htm",
+      "https://www.sec.gov/Archives/edgar/data/1702780/000170278026000077/optu-20261116.htm",
+      "https://nypost.com/2026/12/02/business/long-island-cable-giant-optimum-misses-76m-bill-as-default-looms/"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [],
+     "from_missions": [
+      1165,
+      1167
+     ]
+    },
+    {
+     "tickers": [
+      "TEAD"
+     ],
+     "direction_lean": "short",
+     "driver": "The revolver was redrawn to exactly 40%, the level that triggers the springing covenant test at quarter-end Dec 31. No forbearance, RSA or paydown has been filed. A lender-side adviser joined the board on Sept 29. $628M of 10% secured notes are due 2030. The A/R facility has a $50M liquidity floor and an early-termination trigger tied to the 2030 maturity.",
+     "why_now": "The first test falls on Dec 31, and an amendment, waiver or advisor hiring would come in December. The Nasdaq compliance deadline is Feb 8.",
+     "angle": "Verify the springing-covenant leverage threshold and the headroom on current EBITDA from the 10-Q. Check for any 8-K on waivers or advisers, and for a lender 13D. The thesis dies if a waiver or amendment is filed, or if the revolver is repaid below 40%. Check liquidity first: share price above $1 and daily dollar volume.",
+     "measurable_by": "Q3 2026 10-Q covenant note; 8-Ks; revolver drawn balance; Nasdaq notices",
+     "sources": [
+      "Q3 2026 10-Q",
+      "8-K Oct 5, 2026 and Q3 2026 10-Q Note 8"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1170
+     ]
+    },
+    {
+     "tickers": [
+      "IHRT"
+     ],
+     "direction_lean": "short",
+     "driver": "The radio credit chain is stressed. MediaCo is in payment default with a Dec 31 delayed-draw deadline. iHeart has collapsed to about $0.34 against about $5B of debt, and Townsquare is at about $1.14 amid a rights offering fight.",
+     "why_now": "MediaCo's Dec 31 deadline and the Townsquare/Hoffmann follow-up are dated. The sector read-through is active now.",
+     "angle": "IHRT is below $1, so it fails the tradability rule. Use the chain for TSQ or MDIA instead, checking the price filter, and verify the change-of-control default on the Townsquare facility. Kill if daily dollar volume is below $2M or a Hoffmann 13D shows a deal.",
+     "measurable_by": "MDIA and TSQ 8-Ks; Hoffmann 13D; credit agreements",
+     "sources": [
+      "https://radioink.com/2026/12/05/mediaco-misses-loan-payment-default-whitehawk-hps/",
+      "https://www.sec.gov/Archives/edgar/data/1784254/000178425426000059/mdia-20261130.htm"
+     ],
+     "urgency": "soon",
+     "priority": 2,
+     "from_leads": [],
+     "from_missions": [
+      1171
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "BALY",
+     "lean": "short",
+     "reason": "The Dec 31 covenant and the $500M second lien expiry are dated, but the $560M financing is committed by affiliates of existing lenders, which makes a failure unlikely. Takeover completion on Jan 1 muddies the picture.",
+     "idea": "Bally's covenant miss"
+    },
+    {
+     "ticker": "FLL",
+     "lean": "short",
+     "reason": "The Nasdaq deficiency is slow (180-day cure) and the 2028 notes are far off. No act-now driver.",
+     "idea": "Full House Resorts deficiencies"
+    },
+    {
+     "ticker": "CNTY",
+     "lean": "unclear",
+     "reason": "The restatement is accounting-driven with stable operations, and the catalysts are slow.",
+     "idea": "Century Casinos restatement"
+    },
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "Already researched and killed on the desk. Cal-27 forwards up 48% and Q4 bookings are priced in.",
+     "idea": "Tanker equities on Hormuz"
+    },
+    {
+     "ticker": "MIRM",
+     "lean": "unclear",
+     "reason": "The 79% vs 44% comparison is an endpoint mismatch with no near-term catalyst and no short-interest data.",
+     "idea": "Vir vs Mirum HDV"
+    },
+    {
+     "ticker": "VIR",
+     "lean": "short",
+     "reason": "The stock already trades at the $10 offer price after the raise, with no dated catalyst.",
+     "idea": "Vir post-offering"
+    },
+    {
+     "ticker": "MSTR",
+     "lean": "short",
+     "reason": "Already held or rejected. Recent funding comes from USD cash, not BTC sales.",
+     "idea": "Strategy mNAV below 1"
+    },
+    {
+     "ticker": "CLSK",
+     "lean": "unclear",
+     "reason": "The ERCOT audit contents and the Dec 17 agenda are unverified. This is a watch, not a measured driver.",
+     "idea": "ERCOT Batch Zero audit"
+    },
+    {
+     "ticker": "RIOT",
+     "lean": "unclear",
+     "reason": "The dossier has no verified findings, and RIOT is already on the held and rejected lists.",
+     "idea": "Miner-to-AI lease economics"
+    },
+    {
+     "ticker": "CRMT",
+     "lean": "short",
+     "reason": "Already delisted and in Chapter 11; the equity is untradable and was recently rejected.",
+     "idea": "Car-Mart bankruptcy"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-06 06:26:23.469681",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "RIOT",
+     "lean": "long",
+     "reason": "Already held as an open watch and rejected by Opus or the tradability filter within the last 7 days. The $9.1B Rockdale lease and Corsicana LOI come from Q2 earnings, so the headline is stale and likely priced. Nov 5 AI/data-centre risk-off and the Nvidia/Megaspeed headlines add to the risk. The dossiers give no new information or price data.",
+     "idea": "Riot Platforms $9.1B, 191 MW AI/HPC lease at Rockdale plus 1 GW Corsicana LOI, disclosed with Q2 earnings"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-06 06:56:31.347327",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "CABO"
+     ],
+     "direction_lean": "short",
+     "driver": "Cable One missed a ~$10M coupon on its 4.00% 2030 notes on Nov 16. The 30-day grace period ends Dec 15-16. Judge Marrero's Dec 9 deadline for a CoBank/Cable One financing deal falls first, and Bloomberg reports early Chapter 11 preparations.",
+     "why_now": "Two dated cliffs fall inside six weeks: Dec 9 (deal or TRO ruling) and Dec 15-16 (grace expiry). Equity is already down about 98% YTD, so the question is whether any value remains for shareholders.",
+     "angle": "Check first: (1) the Dec 9 outcome via the SDNY docket and any 8-K, (2) whether the coupon was paid or a forbearance signed, and (3) the price and liquidity of the 2030 notes and 2028 converts, which may offer a cleaner expression than the equity. Confirm the stock clears $1 and ~$2M/day, and that borrow exists. Kill: coupon paid, forbearance, or a CoBank/GTCR financing deal. Also note the $503M outstanding vs $571M arithmetic gap; check the 8-K.",
+     "measurable_by": "SEC 8-Ks (grace-period and forbearance disclosures), SDNY docket on the TRO, the 2030 notes' trade prices (TRACE), and the Dec 15-16 coupon payment status.",
+     "sources": [
+      "https://broadbandbreakfast.com/judge-gives-cable-one-cobank-five-days-to-reach-a-deal/",
+      "https://www.sec.gov/Archives/edgar/data/1632127/000095015726001261/form8-k.htm"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [],
+     "from_missions": [
+      1176,
+      1186
+     ]
+    },
+    {
+     "tickers": [
+      "OPTU"
+     ],
+     "direction_lean": "short",
+     "driver": "CSC Holdings skipped ~$102.5M due Nov 16 (grace to Dec 16) and ~$76M due Dec 1 (grace to Dec 31). Reported terms give lenders at least 90% of reorganized equity. Chapter 11 is being prepared and S&P is at CCC-.",
+     "why_now": "The Dec 16 grace expiry falls inside the window. Roughly $1.1B of cash could cover the coupons, so the next step is either payment (a deal or forbearance signal) or an RSA/Chapter 11.",
+     "angle": "Verify first whether the Dec 16 payment is made and whether any RSA or forbearance 8-K appears. Equity is near $0.51, so check the stock is above $1 and the liquidity filter before proceeding; if it fails, drop it or express the view elsewhere (e.g. via CSC bonds). Kill: payment plus a forbearance that preserves equity, or a settlement with Drahi at a better equity share than 10%. Note the insider buy of 267k shares at $0.51 on Nov 16.",
+     "measurable_by": "OPTU 8-Ks (Nov 16 and Dec 1 filings and follow-ups), the Dec 16 and Dec 31 payment status, bankruptcy docket, CSC bond prices.",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1702780/000170278026000080/optu-20261201.htm",
+      "https://www.lightreading.com/finance/optimum-skips-another-interest-payment-as-debt-deal-talks-continue"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1177,
+      1183,
+      1186
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "CRWV",
+     "lean": "short",
+     "reason": "Already researched and rejected in the last 7 days, and no new information. The secured/unsecured debt split is already visible in prices.",
+     "idea": "CoreWeave unsecured 2032 bonds at distress levels; 2027 maturities"
+    },
+    {
+     "ticker": "APLD",
+     "lean": "short",
+     "reason": "The transmission via the CoreWeave-linked lease is speculative, with no dated catalyst inside six weeks.",
+     "idea": "Applied Digital notes underpinned by a CoreWeave lease"
+    },
+    {
+     "ticker": "RIOT",
+     "lean": "unclear",
+     "reason": "On the recent rejected list. The $573M bridge matures Dec 31, but a refinancing or extension is likely given the lease backing, and nothing material has changed.",
+     "idea": "Riot $573M bridge maturing Dec 31 before Rockdale rent starts"
+    },
+    {
+     "ticker": "CLSK",
+     "lean": "short",
+     "reason": "The tenant identity rests on unreadable slide images, the first coupon is Apr 2027, and there is no near-term catalyst.",
+     "idea": "CleanSpark $6.6B lease vs $2.276B 7.875% notes"
+    },
+    {
+     "ticker": "TEAD",
+     "lean": "short",
+     "reason": "Equity is a ~$16-17M market cap, which fails the liquidity filter. The Dec 31 covenant test is also outside the useful window and the ratio is undisclosed.",
+     "idea": "Teads Dec 31 springing covenant and 28c notes"
+    },
+    {
+     "ticker": "VIR",
+     "lean": "unclear",
+     "reason": "The Phase 3 premium has already unwound, and the next catalyst (ECLIPSE 2/3 topline) is in Q1 2027, which is too far out.",
+     "idea": "Vir hepatitis delta valuation"
+    },
+    {
+     "ticker": "DJT",
+     "lean": "short",
+     "reason": "Already held or researched and rejected, and the margin-call news is already out. The Dec 14 date is a shareholder vote, not a forced-sale trigger.",
+     "idea": "Trump Media BTC-backed margin loans"
+    },
+    {
+     "ticker": "DHT",
+     "lean": "unclear",
+     "reason": "The transit-premium data is unverified, the Mercuria judgment is reserved with no date, and the tanker group was already researched with FRO killed.",
+     "idea": "Hormuz transits and the Mercuria v Baltic case"
+    },
+    {
+     "ticker": "CIFR",
+     "lean": "unclear",
+     "reason": "The Dec 10 ERCOT reports are not yet public. This is a watch until the data appears, and its Texas sites reportedly sit outside Batch Zero.",
+     "idea": "ERCOT Batch Zero audit results"
+    },
+    {
+     "ticker": "PLCE",
+     "lean": "short",
+     "reason": "Already in Chapter 11, with equity likely impaired and the listing venue unclear. There is nothing left to reprice.",
+     "idea": "Children's Place asset sale and store closures"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-06 07:26:25.289077",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "FRO was already researched in the last 7 days (open watch, two kills) and rejected by Opus. The single AzerNews item is an unverified Iranian claim of mine strikes, and the desk's weekend notes show the IRGC claim was two-sided: the strait could reopen within two days under a new proposal. There is no first-hand data (tanker rates, insurance quotes, transit counts), and Brent was already volatile (-8.7% then +4%). Revisit only if Lloyd's JWC listings, war-risk premiums or AIS transit counts confirm a disruption.",
+     "idea": "Tanker equities (FRO, DHT, INSW, TNK) long on Iran claiming five tankers hit mines in Hormuz"
+    },
+    {
+     "ticker": "DHT",
+     "lean": "long",
+     "reason": "Same unverified headline with no measured driver and no new information beyond what the desk already holds. The tanker group is a sympathy chase on a headline, and the desk rule bars entry within 3 sessions of a pop without confirming data. VLCC spot rates (Baltic TD3C) and insurance premiums must move first.",
+     "idea": "Tanker peers DHT, INSW, TNK as Hormuz mine-strike beneficiaries"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-06 07:56:35.972375",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "CABO"
+     ],
+     "direction_lean": "short",
+     "driver": "Dec 9 court deadline on the CoBank TRO blocking the $480M MBI sale, then Dec 16 grace-period expiry on a missed ~$10M coupon on the $503M 4.00% 2030 notes. Reports say Cable One has contacted bankruptcy law firms. No waiver, forbearance or settlement has been disclosed.",
+     "why_now": "Two dated, filing-driven catalysts fall inside 10 days (Dec 9 and Dec 16). Equity is near $2.15 with the MBI stake carried at zero. The outcome is binary: a settlement or sale closing would squeeze shorts, while a default or Chapter 11 would likely wipe out the equity.",
+     "angle": "Verify first: (1) the latest docket and the Dec 9 ruling outcome (TRO extended, dissolved or settled); (2) 8-Ks for any waiver, forbearance or RSA; (3) borrow availability, short interest and daily dollar volume (price is above $1 but liquidity is unconfirmed). Check whether the equity is already priced for zero, and compare the notes at about 23 and the converts at about 27 (both second-hand TRACE) against the equity. A short in the common has capped downside and squeeze risk, so consider the 2028 converts or 2030 notes if they are accessible. Kills: a CoBank deal, a grace waiver, or the court letting the sale close with proceeds paying down debt.",
+     "measurable_by": "Court docket for the CoBank TRO and the Dec 9 hearing; Cable One 8-Ks (coupon, grace period, forbearance); TRACE prices on the 2030 notes and 2028 converts; indenture default notices.",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1632127/000095015726001058/form8-k.htm",
+      "https://www.sec.gov/Archives/edgar/data/1632127/000095015726001261/form8-k.htm",
+      "https://www.fierce-network.com/broadband/judge-halts-cable-ones-480m-mega-broadband-deal",
+      "https://www.lightreading.com/finance/cable-one-preps-for-bankruptcy-as-mega-broadband-fight-drags-on-report",
+      "https://broadbandbreakfast.com/judge-gives-cable-one-cobank-five-days-to-reach-a-deal/"
+     ],
+     "urgency": "now",
+     "priority": 5,
+     "from_leads": [],
+     "from_missions": [
+      1188
+     ]
+    },
+    {
+     "tickers": [
+      "TEAD"
+     ],
+     "direction_lean": "short",
+     "driver": "The $100M revolver sits at the 40% springing-covenant trigger after a $40M draw on Oct 22. The Dec 31 quarter-end test matters if the draw is still outstanding. Stockholders' equity was about -$318M at Sept 30 after a $272M goodwill impairment. The 2030 10% secured notes ($628.2M) were about 28c at Sept 30 on a Level II estimate. The Dec 4 8-K describes a cost program, not a default notice.",
+     "why_now": "Quarter-end is 3.5 weeks away, so a repayment, amendment or waiver would have to come in December. The next filings (8-K, covenant disclosure) could reprice the equity quickly, and the Feb coupon adds pressure.",
+     "angle": "Verify first: the exact covenant definition (40% utilization, whether letters of credit count, the liquidity definition) in the credit agreement exhibits. Then check whether the $40M has been repaid, and look for an amendment 8-K, any noteholder group or 13D, and the current price of the 2030 notes. Check the equity's liquidity and borrow cost. Kills: repayment of the draw before Dec 31, a covenant amendment, or evidence the test is not triggered at 40%. The notes may already be priced for distress, so the edge is in timing.",
+     "measurable_by": "Teads 8-Ks and the 10-K/10-Q covenant disclosure; the credit agreement exhibits; revolver draw balance; TRACE prices on the 10% 2030 notes.",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/0001454938/000145493826000077/tead-20260930.htm",
+      "https://www.sec.gov/Archives/edgar/data/1454938/000145493826000070/tead-20260930.htm"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1190
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "",
+     "lean": "unclear",
+     "reason": "No confirmed mine strike by UKMTO, JMIC or Reuters. Transit series differ up to 10x, and there is no equity or freight data. The desk's FRO work is already killed or watch, and FRO is a weak proxy. The basis for a trade is not measurable today.",
+     "idea": "Hormuz mines claim and tanker equities (FRO, DHT, INSW, TNK)"
+    },
+    {
+     "ticker": "",
+     "lean": "unclear",
+     "reason": "The dossier is empty and nothing is verified, so there is no measurable driver.",
+     "idea": "Radio credit chain: MediaCo, Townsquare, iHeart"
+    },
+    {
+     "ticker": "OPTU",
+     "lean": "short",
+     "reason": "The dossier is empty, with no research on the Dec 16 grace expiry or RSA odds. The only link is adjacent headlines, which are unverified.",
+     "idea": "Optimum/CSC Dec 16 grace expiry and RSA odds"
+    },
+    {
+     "ticker": "GOOGL",
+     "lean": "unclear",
+     "reason": "The Teads litigation against Google is immaterial to Google and has no near-term catalyst.",
+     "idea": "Google as Teads antitrust litigation counterparty"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-06 08:56:31.898832",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "INDIGO.NS"
+     ],
+     "direction_lean": "long",
+     "driver": "SpiceJet is suspending scheduled flights for six days because of a cash crunch (Reuters). Its domestic passengers get displaced onto rivals, mainly IndiGo, and fares on overlapping routes may rise.",
+     "why_now": "The suspension is announced and the six-day window is imminent, so the demand shift and any fare spike show up in the next one to two weeks of data. Whether the market has priced the headline is not yet checked.",
+     "angle": "First, size the shift: SpiceJet's daily domestic departures and market share (about 3-5%, to be verified against DGCA) against IndiGo's seat capacity. If SpiceJet's share is that small, the gain is immaterial to IndiGo and the idea dies. Second, check the INDIGO.NS price reaction since the headline; if it already popped, skip it under the no-sympathy-chase rule. Third, check whether other rivals (Air India group, Akasa) absorb the demand. Fourth, check the fuel and rupee backdrop, since falling oil would matter more to IndiGo than SpiceJet's grounding. Kill it if overlap routes show no fare increase, or if SpiceJet resumes flying early after a funding injection.",
+     "measurable_by": "DGCA monthly domestic traffic and market share data; daily fares and seat capacity on SpiceJet-overlap routes from the airline and aggregator booking sites; SpiceJet's BSE/NSE filings on the suspension and funding; the INDIGO.NS price series.",
+     "sources": [
+      "https://news.google.com/rss/articles/CBMivwFBVV95cUxNck9YWlRrazFDWURFMThhZklwTzR5bDdpVE5XQkdwalRYY2NKMTZOYklpbnRFUzhxYmF4aFdDakpXMHVhbWFERHRPUTlSSnRtNjFocG4tU0wxcWpLMGhGUmxaSTZCdjR6RkhTZ2xpelRnc0kwOERrV2lBYlhFTjJ1cVIxNzdOMjdhQjhrb1JzbFhXU01HcWtib0tiVU1mN2ZXNDF2bWJiUzltRzkxcFJVZno5ME5lQl9tUnBUTjZmNA?oc=5"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [
+      971
+     ],
+     "from_missions": []
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "SPICEJET.NS",
+     "lean": "short",
+     "reason": "The cash crunch is already public and the stock is likely distressed and thinly valued, so a short has limited remaining edge. It is also hard to borrow and possibly illiquid. The grounding is a known event, and the real information is whether it gets funding.",
+     "idea": "Short SpiceJet on the six-day flight suspension"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-06 09:26:16.650974",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "RIOT",
+     "lean": "long",
+     "reason": "RIOT was rejected in the last 7 days and is already on the desk's open watch list, so it cannot be resubmitted without new information. The $9.1B, 191 MW Rockdale lease and the 1 GW Corsicana LOI are the Q2 earnings headline, which is not new. The desk's own notes say AI and data-centre names sold off hard on Nov 5 on fears of a slower build, and BTC fell 5%. The desk rules also bar sympathy chasing and entries on distant, LOI-stage catalysts. The LOI is not a signed contract, so the Corsicana leg is a 'might' and does not qualify.",
+     "idea": "Riot Platforms AI/HPC hosting lease at Rockdale ($9.1B, 191 MW) and 1 GW Corsicana LOI"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-06 12:26:17.463692",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "Already researched and killed or watched in the last 7 days and rejected by Opus/tradability filter. The mine claim is unverified and two-sided (Iran says the strait could reopen within two days), with no new first-hand data such as tanker rates or insurance quotes. Brent is already volatile after the midterms.",
+     "idea": "Tanker equities long on Iranian army claim of a tanker hitting a mine east of Hormuz"
+    },
+    {
+     "ticker": "DHT",
+     "lean": "long",
+     "reason": "Same single unverified headline, with no measured driver like VLCC spot rates or war-risk premiums. The desk already held a two-sided oil view, and the FRO analogue was killed. The headline is chased sympathy with no new confirming data.",
+     "idea": "VLCC owner long on Hormuz mine risk"
+    },
+    {
+     "ticker": "INSW",
+     "lean": "long",
+     "reason": "Same as FRO and DHT: unverified claim, no rate or insurance data shown, and the sector theme was recently rejected. The desk's no-sympathy-chase rule applies.",
+     "idea": "US-flag/crude tanker long on Hormuz mine claim"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-06 12:56:28.876297",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "RIOT",
+     "lean": "long",
+     "reason": "RIOT was rejected by Opus or the tradability filter within the last 7 days, and the desk already holds an open watch on it. The flag brings no new information beyond the headline, and the lead gives no price action or coverage notes to test whether the deal is priced. The tape is also hostile: the AI and data-centre complex sold off on Nov 5 and BTC fell 5%. Without the deal terms in a filing (8-K), or a pullback entry, this fails the no-sympathy-chase and priced-in tests.",
+     "idea": "Anthropic reportedly signed a $9.1B, 20-year compute deal with Riot Platforms, converting part of Riot's mining sites to AI hosting."
+    },
+    {
+     "ticker": "688331.SS",
+     "lean": "unclear",
+     "reason": "The data is an interim Phase 3 efficacy claim for a China-listed biotech, relayed by a secondary aggregator (BigGo). There is no first-hand data such as a trial registry entry, an exchange filing or a company disclosure, and no readout detail (hazard ratio, comparator). Padcev is not a near-term threat: any Chinese approval or global launch is many months away, so the six-week repricing test fails. For Pfizer (PFE) and Astellas (4503.T) the exposure is immaterial. 688331.SS is a STAR Market listing and likely not tradable for the desk.",
+     "idea": "Mabwell's Nectin-4 ADC hit Phase 3 interim efficacy targets in urothelial and cervical cancer, a competitive threat to Padcev (Pfizer/Astellas)."
+    },
+    {
+     "ticker": "PFE",
+     "lean": "short",
+     "reason": "Padcev is a small part of Pfizer's revenue, and a distant, unproven Chinese competitor is not a measurable driver within six weeks. This is a slow-burn story with no data.",
+     "idea": "Short Pfizer on Padcev competition from Mabwell's Nectin-4 ADC."
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-06 13:26:19.231978",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "KIO.JO",
+     "lean": "short",
+     "reason": "Single headline flag (p=0.16) with no dossier, no data on duration or volumes affected, and no price action to check. Force majeure may be brief or limited to IT systems, so the rail and port stoppage is unmeasured. Kumba's exposure runs via the Sishen-Saldanha line, which is a separate Transnet Freight Rail corridor, and the damage is unquantified. Without first-hand data (port throughput, rail volumes, Transnet statements) this is a watch, not a candidate.",
+     "idea": "Short Kumba Iron Ore on Transnet force majeure after cyber incident"
+    },
+    {
+     "ticker": "EXX.JO",
+     "lean": "short",
+     "reason": "Coal exports via Richards Bay depend on Transnet, but there is no evidence of duration or volume loss, and no price action was provided. Exxaro is large and diversified, with domestic coal sales to Eskom, so the exposure is not clearly material. A cyber incident could be resolved within days. Needs first-hand data on Richards Bay loadings before it qualifies.",
+     "idea": "Short Exxaro on Transnet force majeure"
+    },
+    {
+     "ticker": "AAL.L",
+     "lean": "unclear",
+     "reason": "Anglo's South African exposure (Kumba, manganese, PGMs) is a small part of a large diversified group, so any transmission is immaterial at group level. No data on the severity of the disruption.",
+     "idea": "Anglo American hit by Transnet force majeure"
+    },
+    {
+     "ticker": "GLEN.L",
+     "lean": "unclear",
+     "reason": "Glencore's South African chrome and coal exposure is small relative to the group, and the disruption is unquantified. Possible upside from tighter chrome or manganese supply is speculative, with no data to support it.",
+     "idea": "Glencore exposure to Transnet disruption (chrome/coal)"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-06 14:56:26.372190",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "WULF",
+     "lean": "long",
+     "reason": "Kentucky approval of the 482 MW power deal is a regulatory step that was widely expected and is a slow-leg build-out item, not a measured repricing driver within six weeks. It also sits in the neocloud/miner basket the desk already holds or rejected (CORZ, IREN, RIOT, MARA, CRWV). The sector is under AI/data-centre risk-off pressure, and financing and dilution risk for capex-heavy names is a short-side lesson, not a long. Needs new data, such as a signed financing, a lease milestone, or the price reaction, before a slot.",
+     "idea": "TeraWulf long on Kentucky clearing 482 MW power supply for the Anthropic AI campus"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-06 15:26:17.513982",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "PLCE",
+     "lean": "short",
+     "reason": "Equity is already effectively wiped out and the liquidation is public. Any remaining price is a sub-$1 stub with no tradable liquidity, and the 'now' flag has a low probability (0.14). It also fails the tradability filter (price above $1 and about $2M+ traded a day). No non-obvious link (landlords, suppliers) was researched, so there is nothing to attack yet.",
+     "idea": "Children's Place Chapter 11 and full store liquidation: short PLCE equity"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-06 15:56:25.896989",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "DJT",
+     "lean": "short",
+     "reason": "DJT was researched and rejected in the last 7 days, with open and killed watches. The $25M margin-call top-up is a single headline with no new first-hand data, such as a filing showing bitcoin collateral levels or liquidation thresholds. The flag's own probability is low at 0.14. The desk rules say not to resubmit without new information.",
+     "idea": "Trump Media transferred $25M to meet a margin call on a $200M bitcoin-backed loan from Blockchain.com, which may signal balance-sheet stress or forced selling."
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-06 20:26:17.427640",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "CORZ",
+     "lean": "long",
+     "reason": "Core Scientific is already on the desk's open watch list and has a killed entry in the last 7 days. CRWV is also in the rejected list. Nothing new here: the final CoreWeave option was already expected, and the contract is a headline with no measured data. The desk's NO SYMPATHY CHASE rule applies, and the AI/chip sell-off on Nov 5 over fears of a slower data-centre build argues against chasing. Resubmit only with new information such as pricing, financing terms, or the price reaction.",
+     "idea": "Core Scientific hosting revenue from CoreWeave's exercise of its final ~120 MW option"
+    },
+    {
+     "ticker": "CRWV",
+     "lean": "unclear",
+     "reason": "CRWV was rejected within the last week and its watch entries are closed. The option exercise expands capacity that needs capex funding, and the desk's financing/dilution lesson points to caution on neoclouds. No new measured data (financing or lender headlines) has arrived, so there is no entry.",
+     "idea": "CoreWeave capacity expansion via the Core Scientific option"
+    }
+   ]
+  }
  }
 ]

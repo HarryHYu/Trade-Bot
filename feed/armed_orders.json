@@ -550,5 +550,167 @@
   "created": "2026-12-05 00:14:09.866839",
   "fired": null,
   "note": ""
+ },
+ {
+  "id": 31,
+  "thesis": 32,
+  "ticker": "MSTR",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "strategy",
+   "sells",
+   "bitcoin"
+  ],
+  "description": "Strategy sells bitcoin; fast check whether mNAV is below 1 and the size of the sale",
+  "status": "fired",
+  "created": "2026-12-06 00:04:41.788455",
+  "fired": "2026-12-06 00:13:15.400293",
+  "note": "news: Bitcoin (BTC) News: Saylor Says Strategy Will Buy 20x More Bitcoin Than It Sells - 24/7 Wall St. https://news.google.com/rss/articles/CBMivgFBVV95cUxONU9xR1dhb2k3c2IweXRrc3ZraEt2M2dSQnJEM3hzRkRDWWZWckRaU2NBU0pBcXZSUW16OWF4RGtvelplLW41bDR3NnFIOXo2OG9yenBaeUZSRnZXdW5lanI3MHh6cmo5VWtuYTRHbGM3Z0ZvWERoV2lyaUItWFVaOTd3X0N3YXlNMHd3N0hjaE8zVWVtMTJHcG00ZlVaVVFjRHI2MFFXQ2U4ZTQwd2xzSkVuWVU1eHg0X1BOMWtR?oc=5"
+ },
+ {
+  "id": 32,
+  "thesis": 32,
+  "ticker": "MSTR",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "strategy",
+   "dividend",
+   "suspend"
+  ],
+  "description": "Strategy suspends dividend",
+  "status": "cancelled",
+  "created": "2026-12-06 00:04:41.788462",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 33,
+  "thesis": 32,
+  "ticker": "MSTR",
+  "direction": "short",
+  "kind": "price",
+  "op": "close_below",
+  "level": 45.0,
+  "keywords": [],
+  "description": "MSTR closes below 45.00 USD, about sub-0.9x mNAV and BTC below about $40k, reflexive regime",
+  "status": "cancelled",
+  "created": "2026-12-06 00:04:41.788465",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 34,
+  "thesis": 34,
+  "ticker": "RIOT",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "riot",
+   "offering"
+  ],
+  "description": "Equity or convertible raise before the Rockdale takeout",
+  "status": "armed",
+  "created": "2026-12-06 00:35:17.108553",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 35,
+  "thesis": 34,
+  "ticker": "RIOT",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "riot",
+   "loan",
+   "morgan stanley"
+  ],
+  "description": "Back to me for a fast check; short only if bridge lapses or defaults",
+  "status": "armed",
+  "created": "2026-12-06 00:35:17.108560",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 36,
+  "thesis": 34,
+  "ticker": "RIOT",
+  "direction": "short",
+  "kind": "price",
+  "op": "close_below",
+  "level": 15.0,
+  "keywords": [],
+  "description": "Close below $15.00, short small (rally fails below the $14.86 conversion price and the 24-Nov base)",
+  "status": "armed",
+  "created": "2026-12-06 00:35:17.108563",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 37,
+  "thesis": 35,
+  "ticker": "MARA",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "mara",
+   "convertible",
+   "exchange"
+  ],
+  "description": "MARA + convertible + exchange -> short (fast check)",
+  "status": "armed",
+  "created": "2026-12-06 01:03:32.235140",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 38,
+  "thesis": 35,
+  "ticker": "MARA",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "mara",
+   "offering",
+   "shares"
+  ],
+  "description": "MARA + offering + shares -> short",
+  "status": "armed",
+  "created": "2026-12-06 01:03:32.235148",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 39,
+  "thesis": 35,
+  "ticker": "MARA",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "cleanspark",
+   "margin",
+   "collateral"
+  ],
+  "description": "CleanSpark + margin + collateral -> short",
+  "status": "armed",
+  "created": "2026-12-06 01:03:32.235150",
+  "fired": null,
+  "note": ""
  }
 ]

@@ -2392,5 +2392,305 @@
   },
   "cap_reasons": null,
   "note": "**DJT: the trigger confirmed news we already had. It is not a new driver. The verdict stays watch with a short lean, and I've tightened the triggers so they stop firing on rehashes like this one.**\n\n**What fired:** The headline is the same $25M Blockchain.com margin call that is already in the situation file. CoinDesk says \nbitcoin's steep plunge since triggered a $25 million margin call on Friday evening, Reuters reported\n. That traces back to one unnamed Reuters source. CNBC still says \nit's unclear whether Trump Media reached the liquidation threshold, received a margin call or posted additional collateral\n. No outlet reports a forced sale. Several outlets reporting it are still one source.\n\n**What is actually new: bitcoin kept falling after the market closed.**\n- \nBy the close of the U.S. stock market on Friday, the price had plunged to $48,000, and in the hours since has tumbled further to the current $45,500.\n\n- That is below our estimated forced-sale level of about $46k, which assumed the loan was topped up after the $25M call. If bitcoin holds there, a second call or a sale by the lender is likely. \nBlockchain.com would have the ability to sell the bitcoin collateral, or give Trump Media 12 hours to pay some of the debt or post more collateral.\n\n- DJT's last price of $3.94 is Friday's close, before that slide. Expect a lower open Monday.\n- I couldn't check the weekend bitcoin price or look for a second margin call; the tool limit was hit again.\n\n**Checks:**\n- **Real and size:** The loan stress is real but sits on a thin cushion.\n  - CoinDesk says DJT put up \na sizable portion of its 15,649 bitcoin as collateral\n for $450M of loans.\n  - At $45k that is about $704M of bitcoin, so about $254M of bitcoin equity against a market cap of about $1.1B.\n  - Treasury trackers disagree on the holding (CoinGecko shows \n11,542 BTC\n), so treat the cushion as uncertain.\n- **Noticed:** Yes, very. This is the most-covered DJT story of the week. The odd part: bitcoin fell from about $60k to about $45k this week, yet DJT is down only 0.5% over 5 days. The stock is not tracking bitcoin one for one.\n- **Transmission and override:** The bigger force is the TAE merger. The vote is on \nDecember 14, 2026\n, and ownership after closing is \nabout 50% each\n on a fully diluted basis. That likely anchors most of the $1.1B value, so bitcoin moves feed through weakly. That is why I won't chase a Monday gap.\n- **Reversal:** If bitcoin bounces above about $50k, the loan stress goes away quickly.\n- **Reaction:** A confirmed forced sale, or a share sale after the vote, would be a sentiment hit. Another \"liquidation risk\" article would not. Volatility is 127% and the stock has political and meme holders, so a squeeze into the vote is a real risk for a short.\n\n**Diligence:** Still incomplete. Form 4, 13D and 13G filings are unverified, the true bitcoin count is unconfirmed, and I couldn't confirm the Coinbase loan terms. Even an upgrade would be capped at small size.\n\n**Monitor:**\n- EDGAR filings for DJT (CIK 1849635), watching for an 8-K on a collateral sale or default, an S-3/424B5 share sale, or Form 4s: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1849635\n- Bitcoin spot price against the $46k and $44k levels.\n- Arkham on-chain outflows from DJT and Blockchain.com wallets.\n- News queries: \"Trump Media liquidated\", \"Trump Media second margin call\", \"Trump Media Coinbase margin\", \"TAE merger vote result\".\n\n---\n- **verdict:** watch (short lean). The trigger fired on news we already had. The new fact, bitcoin at about $45k after Friday's close, raises the odds of a forced sale, but the price is not yet responding to bitcoin.\n- **driver:** Bitcoin-backed loan stress (risk of the lender selling or a second margin call below about $46k), plus possible share dilution after the merger vote.\n- **horizon_days:** 30\n- **catalyst:** A confirmed sale of collateral by Blockchain.com, or a second margin call; the 14 December TAE vote; any share-sale filing.\n- **kill_criteria:** Bitcoin closes back above about $50k (above $58k for a full kill); the Blockchain.com loan is repaid; the merger closes with no share sale and the stock re-rates on fusion.\n- **armed_triggers:**\n  1. Event, short: \"Trump Media\" + \"Blockchain.com\" + \"liquidated\". This replaces the looser \"liquidat\", which fires on any \"liquidation risk\" story.\n  2. Event, short: \"Trump Media\" + \"at-the-market\" (also \"registered direct\" / \"share offering\").\n  3. Price, short: DJT closes below $3.40.\n- **diligence:** Filings: 8-K of 2 December and the 425s reviewed; Form 4, 13D and 13G unverified. Earnings quality: poor (bitcoin marked to market). Product scope and buyer channel: not applicable. Materiality: about $254M of bitcoin equity at $45k (holding unconfirmed) against a $1.1B market cap. Competition: not applicable. Consensus: no meaningful coverage; the TAE deal terms dominate the valuation."
+ },
+ {
+  "id": 32,
+  "opened": "2026-12-06 00:04:41.767210",
+  "ticker": "MSTR",
+  "type": "bitcoin-treasury-equity",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 20.0,
+  "horizon": 30,
+  "status": "open",
+  "driver": "BTC weekend crash to about $43k on quantum-computing fear, plus a Fed hike on 9 Dec, mostly priced at Monday open",
+  "mechanism": "BTC price times about 1.6x leverage on MSTR equity; a BTC sale reaches only the narrative, not bitcoin value per share",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "fail",
+    "reasoning": "The cash gap is real on paper but the board can close it at will, and it is immaterial next to the BTC price move."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "The driver is fully noticed: MSTR is down 50% over 20 days and 67% from its 52-week high, with volume at 2.4x normal, and the weekly 8-K is closely watched."
+   },
+   {
+    "name": "transmission",
+    "verdict": "fail",
+    "reasoning": "A BTC sale reaches only the narrative, not the bitcoin value per share. The real channel is BTC price times about 1.6x leverage on MSTR equity."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "Reversal risk is high: Fear & Greed is at 9, about $4B of positions were liquidated in one day, the rumour behind the low was denied, Saylor says he is holding, and Bitcoin Core aims to publish post-quantum proposals by end-January."
+   },
+   {
+    "name": "override",
+    "verdict": "fail",
+    "reasoning": "Yes, the quantum panic and a Fed hike swamp anything about Strategy's cash."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "A BTC Sold row in an 8-K would be read as a reflexive warning sign only if MSTR trades below 1.0x mNAV, which is Strategy's stated funding rule threshold for selling BTC rather than issuing shares."
+   }
+  ],
+  "catalysts": [
+   "7 Dec 8-K",
+   "January STRC rate announcement (mid-December, likely a hike, immaterial at about $70M a year per 100bp)",
+   "Fed meeting on 9 Dec",
+   "CPI on 10 Dec"
+  ],
+  "kill": [
+   "BTC weekly close above $50k",
+   "MSTR issues common stock above 1x mNAV",
+   "Buybacks continue funded by another reserve transfer with no BTC sold"
+  ],
+  "summary": "Verdict: watch, armed only for Strategy-specific news. The note says the lead's driver does not hold up: the cash constraint is soft because the board can reallocate the $3.71B USD Reserve, and a precedent exists from 23 Nov. The real driver is the weekend BTC crash to about $43k on quantum-computing fear plus the 9 Dec Fed hike, mostly priced at Monday's open with a gap of 15-25%. Shorting after a -20% gap at extreme fear means chasing. The note gives no probability; probability is set to 0 because none is stated. Expected move of 20 is the midpoint of the 15-25% gap estimate.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Weekly 8-Ks of 23 Nov and 30 Nov reviewed. The 30 Nov 8-K shows no BTC sold, $227.1M of STRC buybacks funded from cash, and $22.8M of new MSTR shares sold.",
+   "earnings_quality": "Q3 operating income of $21B was a non-cash fair-value markup on BTC. Q4 will show a very large unrealized loss; it reports around early February, outside the horizon.",
+   "product_scope": "Not applicable. This is a BTC treasury company and the software segment is immaterial.",
+   "buyer_channel": "Not applicable in the usual sense. Relevant buyers are those of new MSTR/STRC issuance (ATM demand and yield retail for STRC). The MSCI exit affecting about 13M passive shares is already done.",
+   "materiality": "Buybacks of about $227M a week are about 1% of market value. A $200-300M BTC sale is about 0.5% of 852,500 BTC.",
+   "competition": "Spot BTC ETFs make it easy to arbitrage any premium in MSTR away.",
+   "consensus_and_guidance": "Broker targets are unverified.",
+   "unverified": [
+    "Form 4, 13D/G and proxy filings",
+    "Broker targets"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**Strategy (MSTR / STRC): the cash runway and forced BTC sales lead, checked as of 6 Dec 2026**\n\n**Bottom line:** The driver in the lead doesn't hold up. Strategy's cash is not actually limited to the $810.6M. A different force, bitcoin crashing over the weekend, is what will reprice MSTR, and most of that move will happen at Monday's open, before the desk can act. Shorting after a -20% gap, at a level of fear seen near past lows, means chasing. Verdict: **watch**, armed only for news specific to Strategy.\n\n**1. The driver as stated.** The lead argues that cash ($810.6M) is below the remaining STRC buyback authorization ($893.3M), so Strategy runs out in about four weeks, has to sell BTC, and the sale reprices MSTR. The constraint isn't binding:\n- **The board can move money between pots, and already has.** On 23 Nov it moved $1B from the USD Reserve into USD Cash and raised the preferred buyback program from $3B to $4B (Decrypt; company press release).\n- **The reserve is large.** It still held $3.71B on 29 Nov (30 Nov 8-K, primary). Annual interest plus dividends are $1.378B (Strategy dashboard), so the reserve covers about 2.7 years.\n- **The 30 Nov 8-K is clean.** No BTC sold. $227.1M of STRC buybacks came from cash, and $22.8M of new MSTR shares were sold.\n- **The size is small.** A $200\u2013300M BTC sale is about 0.5% of 852,500 BTC. That only matters as a headline, and there is already a precedent (the 10 Aug 8-K sale of 1,690 BTC).\n\n**2. What has actually changed: bitcoin fell after MSTR closed on Friday.**\n- **Friday:** MSTR closed at $64.40 (-9.2%) and STRC at $87.06. BTC then fell about 13% in roughly 35 minutes after 5:30pm ET, from about $48.1k to about $42k. Fear over quantum computing breaking bitcoin's encryption drove the selling, and an unverified rumour about OpenAI was denied only after the low (The Crypto Desk, CNBC, Yahoo). BTC is now about $43k.\n- **Model (my arithmetic):** about 429.9M shares (derived from the dashboard: $36.1B market cap at $83.97). Debt is $6.71B, preferred $12.25B, and USD assets about $4.5B.\n  - At $64.40 with BTC at $43k, MSTR trades at about 1.15x its bitcoin value (mNAV).\n  - At 1.0x, the share price would be about **$52**. At the record-low 0.88x it would be about **$41.5**.\n  - Monday's open probably carries a gap of 15\u201325%.\n- **The Fed** is about 95% priced to *hike* on 9 Dec, and CPI follows on 10 Dec.\n\n**3. Checks**\n- **real_and_size:** The cash gap is real on paper but the board can close it at will. It is immaterial next to the BTC price move.\n- **noticed:** Fully. MSTR is -50% over 20 days, -67% from its 52-week high, with volume at 2.4x normal. STRC is -12% in 5 days. The weekly 8-K is closely watched.\n- **transmission:** A BTC sale reaches only the narrative, not the bitcoin value per share. The real channel is BTC price times about 1.6x leverage on MSTR's equity.\n- **reversal:** High. Sentiment is at extreme fear (Fear & Greed index 9), a record ~$4B of positions were liquidated in one day, and the rumour behind the low was denied. Saylor says he is holding. Bitcoin Core developers aim to publish post-quantum proposals by end-January. Standard Chartered cut its forecast but still has $60k for year-end.\n- **override:** Yes. The quantum panic and a Fed hike swamp anything about Strategy's cash.\n- **reaction:** A \"BTC Sold\" row in an 8-K would be read as a reflexive warning sign only if MSTR trades below 1.0x mNAV. Strategy's stated funding rule is to sell BTC rather than issue shares below 1x.\n\n**4. Catalysts and kill criteria**\n- **Catalysts:** the 7 Dec 8-K; the January STRC rate announcement (mid-December, likely a hike, which is immaterial at about $70M a year per 100bp); the Fed on 9 Dec.\n- **A short is wrong if:** BTC gets back above $50k, MSTR issues common stock above 1x mNAV, or buybacks continue funded by another reserve transfer with no BTC sold.\n\n**Diligence**\n- **Filings:** Weekly 8-Ks were reviewed (23 Nov and 30 Nov). Form 4, 13D/G and proxy filings are unverified.\n- **Earnings quality:** Q3 \"operating income of $21B\" was a non-cash fair-value markup on BTC. Q4 will show a very large unrealized loss; it reports around early February, outside the horizon.\n- **Product scope:** Not applicable. This is a BTC treasury company, and the software segment is immaterial.\n- **Buyer channel:** Not applicable in the usual sense. The relevant buyers are those of new MSTR/STRC issuance (ATM demand and yield retail for STRC). The MSCI exit, which affected about 13M passive shares, is already done.\n- **Materiality:** Buybacks of about $227M a week are about 1% of market value.\n- **Competition:** Spot BTC ETFs make it easy to arbitrage any premium in MSTR away.\n- **Consensus and guidance:** Broker targets are unverified.\n\n**Alternative worth noting, not underwritten:** STRC at $87 yields about 13.8%, and the company is buying it back with a stated $99\u2013100 objective. Its BTC coverage at $43k is roughly 3x (my estimate, scaled down from the dashboard's 4.7x at $64.5k).\n\n```\nverdict: watch\ndirection: short (MSTR)\ntier: none (no position)\nhorizon_days: 30\ndriver_valid: no \u2014 cash constraint is soft (board reallocates $3.71B reserve; precedent 23 Nov)\nreal_driver: BTC weekend crash to ~$43k (quantum panic) + Fed hike 9 Dec; mostly priced at Monday open\ncatalyst: 7 Dec 8-K (BTC Sold row, USD Cash, reserve transfer); Jan STRC rate; FOMC 9 Dec\nkill: BTC weekly close >$50k; MSTR common issued above 1x mNAV; buybacks funded by reserve transfer with no BTC sale\ntriggers:\n  - event: [\"Strategy\",\"sells\",\"bitcoin\"] -> short MSTR (fast check: mNAV <1? size of sale?)\n  - event: [\"Strategy\",\"dividend\",\"suspend\"] -> short MSTR\n  - price: MSTR close below 45.00 USD -> short (\u2248 sub-0.9x mNAV / BTC < ~$40k; reflexive regime)\nmonitor_urls:\n  - https://www.strategy.com/  (mNAV, USD Reserve/Cash, debt/pref)\n  - https://www.strategy.com/strc  and  https://www.strategy.com/strc/dividends\n  - https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1050446&type=8"
+ },
+ {
+  "id": 33,
+  "opened": "2026-12-06 00:07:20.743699",
+  "ticker": "MSTR",
+  "type": "bitcoin-treasury-equity",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 30,
+  "status": "open",
+  "driver": "STRC buybacks drain USD Cash ($810.6M) and buyback authorization ($893.3M) in about 4 weeks, forcing a choice between Reserve draws, BTC sales, common dilution, or abandoning the STRC bid, with BTC at about $42K versus a $75,424 average cost",
+  "mechanism": "Strategy uses most spare cash to buy back STRC to hold it near $100 par. At roughly $230M a week, USD Cash and remaining authorization run out around early January, forcing one of four bad options for the common stock: Reserve draw, BTC sale, sub-1x mNAV common sale, or losing STRC support.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "Real. The cash drain is about $1B a month against $4.5B of cash."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "Fully noticed. Down 50% in 20 days, sub-1x mNAV widely covered, MSCI exit forecast for weeks, so not an edge."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "Transmission is through the price only. The early-January cash crunch shows up in weekly Monday 8-Ks."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "High risk. BTC had its worst week since FTX and sharp rebounds are likely; MSTR bounced on 2 Dec."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "BTC price swamps everything else. A Fed hike, about 95% priced for 9 Dec, adds pressure."
+   },
+   {
+    "name": "reaction",
+    "verdict": "pass",
+    "reasoning": "A BTC sale in a Monday 8-K or STRC losing support would be read as forced selling and hurt both. A common buyback would trigger a squeeze."
+   }
+  ],
+  "catalysts": [
+   "Monday 8-Ks on 7, 14 and 21 Dec showing BTC sales, moves from the USD Reserve, or the buyback authorization being raised"
+  ],
+  "kill": [
+   "BTC back above $55K",
+   "Strategy announces common buybacks",
+   "STRC closes back above $95",
+   "mNAV above 1.1x while BTC is rising"
+  ],
+  "summary": "Note is a WATCH, leaning short MSTR (primary) with STRC as secondary, not a trade yet. Thesis: STRC buybacks exhaust USD Cash and authorization around early January, forcing BTC sale, Reserve draw, dilution, or abandoning STRC support, all bad for common. Horizon 30 days. Note states no numeric probability or expected move, so those fields are 0 as placeholders. Diligence incomplete (Form 4/13D, consensus unverified), so no tier assigned.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "30 Nov 8-K covering 23-29 Nov and Q3 10-Q. Forms 4, 13D/G and proxy unverified.",
+   "earnings_quality": "Q3 net income of $19.5B came almost entirely from a $20.9B fair-value gain on BTC; nine-month result was a $1.23B loss. Q4 unrealized loss reports in February, outside the window.",
+   "product_scope": "Not applicable. BTC holding company with STRC at a 12% dividend rate and $100 par.",
+   "buyer_channel": "Strategy itself is STRC's main buyer. MSCI index funds have left the common stock.",
+   "materiality": "About $1B a month of buybacks against $4.5B of cash and roughly $27B market value.",
+   "competition": "Not applicable. STRC competes with Strive's higher-yielding SATA preferred.",
+   "consensus_and_guidance": "Unverified.",
+   "unverified": [
+    "Forms 4, 13D/G and proxy",
+    "Broker price targets",
+    "Trump Media loan status",
+    "Consensus and guidance"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**MSTR / STRC: Watch, leaning short, not a trade yet**\n\nThe lead's facts check out, but the market already knows them. MSTR is down 50% in 20 days and 21% in 5 days, the MSCI removal has already happened, and the move from buying bitcoin to buying back its own STRC preferred has been widely reported since mid-November. What actually drives the stock right now is the price of bitcoin, and anyone can see that. The one part of the lead that may still be ahead of us is that Strategy is running out of cash for the STRC buybacks. That is not a trade until a filing or an announcement forces it.\n\nI hit the search tool limit before I could check insider filings, broker targets or Trump Media's loan status. Those are marked unverified below, and that alone keeps this at watch.\n\n**1. The driver as a mechanism**\nStrategy now uses most of its spare cash to buy back STRC, which helps hold STRC up near its $100 par value. In the 8-K for 23\u201329 Nov (primary source, sec.gov \u2026000119312526480940) it:\n- spent $227.1M on STRC buybacks, all from its \"USD Cash\" pool, and $71.5M on 1,195 BTC;\n- had $810.6M of USD Cash and $3.71B in its separate USD Reserve left;\n- had $893.3M left under the buyback authorization;\n- holds 852,500 BTC at an average cost of $75,424;\n- sold 254,144 common shares for $22.8M, about $90 a share.\n\nAt roughly $230M a week, both the USD Cash and the remaining authorization run out in about 3.5\u20134 weeks, around early January. At that point Strategy has to do one of four things:\n- move more money from the Reserve, as it did with $1B on 23 Nov;\n- sell BTC, which its monetization program allows. It sold about 7,000 BTC at $59\u201365K in June\u2013August, so there is precedent;\n- sell common stock at roughly 1x mNAV (mNAV = what the company is valued at \u00f7 the value of its BTC);\n- let STRC lose its buyback support.\n\nEvery one of these is bad for the common stock. This is the only part of the lead that falls within our six-week window.\n\n**2. mNAV, worked out from filings**\nInputs:\n- Convertible debt: $6.71B (Q3 10-Q).\n- Preferred stock at face value: about $12.3B. STRC was $8.39B on 25 Oct, minus about $1.0B of buybacks I estimated; STRF $1.28B, STRE \u20ac775M (about $0.9B), STRK $1.40B, STRD $1.40B.\n- Cash: $4.52B.\n- Debt and preferred minus cash: about **$14.5B**.\n- Shares: about 427M. That is 422.4M on 25 Oct plus ATM sales; the exact count is not verified.\n\nResults:\n- **Friday close ($64.40, BTC about $48.1K):** company valued at about $42.0B against $41.0B of BTC, so mNAV \u2248 **1.02x**. The 0.98x in the lead is roughly right.\n- **Weekend move:** BTC fell to about $41\u201343K after Friday's close (TheStreet; a Coinbase print of $41,430 on Saturday). At $64.40 that puts mNAV at about 1.15x.\n- **What the shares are worth at $43K BTC:** BTC value minus debt and preferred \u2248 **$50\u201352 a share**. Expect Monday to open around $52\u201356. That gap is mechanical and everyone can see it coming, so it is not our edge.\n\n**Checks**\n\n| Check | Verdict |\n|---|---|\n| real_and_size | Real. The cash drain is about $1B a month against $4.5B of cash. |\n| noticed | Fully. Down 50% in 20 days, sub-1x mNAV widely covered, MSCI exit forecast for weeks (JPMorgan estimated up to $2.8B of forced selling). |\n| transmission | Through the price only. The early-January cash crunch shows up in the weekly Monday 8-Ks. |\n| reversal | High risk. BTC just had its worst week since FTX: about $4B of realized losses in one day and a quantum-computing scare that OpenAI has denied. Sharp rebounds are likely; MSTR bounced on 2 Dec. |\n| override | BTC's price swamps everything else. A Fed hike, about 95% priced for 9 Dec, adds pressure. |\n| reaction | A BTC sale in a Monday 8-K, or STRC losing support, would be read as forced selling and hurt both. A common-stock buyback (Strategy has $1.0B authorized) would trigger a squeeze. |\n\n**Diligence**\n- **Filings:** I read the 30 Nov 8-K and the Q3 10-Q. Forms 4, 13D/G and the proxy are unverified.\n- **Earnings quality:** Q3 net income of $19.5B came almost entirely from a $20.9B fair-value gain on BTC; the nine-month result was a $1.23B loss. Q4 will show a large unrealized loss, but that reports in February, outside our window.\n- **Product scope:** Not applicable. This is a BTC holding company with STRC at a 12% dividend rate and $100 par.\n- **Buyer channel:** Strategy itself is STRC's main buyer. MSCI index funds have left the common stock.\n- **Materiality:** About $1B a month of buybacks against $4.5B of cash and a roughly $27B market value.\n- **Competition:** Not applicable. STRC competes with Strive's higher-yielding SATA preferred.\n- **Consensus and guidance:** Unverified.\n\n**Expression**\n- **Short STRC:** The short has to pay the 12% dividend (about 1%/month), borrow is likely tight, and Strategy is actively buying. Not clean.\n- **Short MSTR:** Effectively a leveraged short on BTC after an 80% fall from the peak. That needs a trigger, not a gap chase.\n\n**Catalyst:** the Monday 8-Ks on 7, 14 and 21 Dec, showing BTC sales, moves from the Reserve, or the buyback authorization being raised.\n\n**Kill:**\n- BTC back above $55K;\n- Strategy announces common buybacks;\n- STRC closes back above $95;\n- mNAV above 1.1x while BTC is rising.\n\n**What to monitor**\n- EDGAR filings for CIK 1050446\n- strategy.com (dashboard and /strc/dividends)\n- mnav.com/mnav/strategy (it showed 1.11x, which is stale or calculated differently)\n- Trump Media's EDGAR filings: its loan liquidation range was estimated at $49\u201351.5K, and BTC is now below that.\n\n```\nverdict: watch\ndirection: short\ntickers: MSTR (primary), STRC\nhorizon_days: 30\ntier: none (diligence incomplete: Form 4/13D, consensus unverified)\ndriver: STRC buybacks drain USD Cash ($810.6M) and authorization ($893.3M) in ~4 weeks; forced choice of reserve draw / BTC sale / dilution / abandoning STRC bid; BTC $42K vs $75,424 cost\nnoticed: yes, largely priced (MSTR -50% 20d; BTC-driven Monday gap to ~$52-56 is mechanical, not edge)\ncatalyst: weekly Monday 8-K showing BTC sold or reserve m"
+ },
+ {
+  "id": 34,
+  "opened": "2026-12-06 00:35:17.065270",
+  "ticker": "RIOT",
+  "type": "bitcoin-miner-ai-hosting",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.3,
+  "move": 0.0,
+  "horizon": 35,
+  "status": "open",
+  "driver": "Bridge loan expiry on 31 Dec and unfinanced Rockdale/Corsicana debt forcing dilution",
+  "mechanism": "Bridge loan expires 31 Dec, Corsicana debt is not raised and the bitcoin cushion is gone, so Riot is forced to dilute and the stock reprices down within six weeks",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "concern",
+    "reasoning": "Real but mis-sized. The Dec-31 event is $20.8M drawn. The real exposure is a 2027 cash-equity need of $0.8-1.5B against about $670M cash plus about $100M BTC, with mining margins squeezed by record-low hashprice."
+   },
+   {
+    "name": "noticed",
+    "verdict": "pass",
+    "reasoning": "Yes. Crowdfund Insider covered the bridge in October, KBW downgraded on 12 Nov, other outlets flag the bridge, and short interest is about 14-15% of float."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "Only if no extension or permanent financing is announced by around 31 Dec to early Jan, or Riot raises equity or a convertible."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "Likely in the market's favour. Morgan Stanley arranged the bridge, little is drawn, and investment-grade support is described as in finalization. Extension or replacement is the base case, which would be a relief rally."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "Yes, bitcoin. BTC fell about 12-19% in 24 hours to about $42-45k, and it swamps the bridge story. Starboard activism toward AI is also a counter-force."
+   },
+   {
+    "name": "reaction",
+    "verdict": "fail",
+    "reasoning": "An extension or financing 8-K would be read as removing risk (up). Silence past 31 Dec or an ATM or convertible raise would be read as dilution (down). Weighting the record, the odds favour the relief case, so a short placed now is skewed against us."
+   }
+  ],
+  "catalysts": [
+   "8-K on the bridge (extension, replacement or lapse) around 31 Dec",
+   "Rockdale permanent financing announcement"
+  ],
+  "kill": [
+   "Rockdale credit support or permanent bond closes",
+   "Bridge is extended without equity"
+  ],
+  "summary": "WATCH, leaning short only if a confirming event comes. Not a trade today. The driver is real but overstated in size and timing; bitcoin crash and Starboard activism are the bigger current forces. Conviction low (0.3). Any short is mainly a bet on bitcoin falling further; gate on BTC trend and do not chase Monday's gap.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "10-Q filed 4 Nov; 8-K on 29 Oct (NYDIG custody agreement terminated, Q3 materials attached). No bridge amendment, ATM or convertible notice found after 4 Nov.",
+   "earnings_quality": "Q3 revenue $181.4M (+1% YoY): mining $116.0M, engineering $47.0M, data centre $18.4M. Net income driven by bitcoin mark-to-market; Q3 profit unverified.",
+   "product_scope": "Three leases: AMD at Rockdale (25 MW); tenant at Rockdale (191 MW Tier 3, $9.1B); Corsicana powered land (910 MW, $28B, $130/kW-month, triple net, energised May 2027 to July 2028).",
+   "buyer_channel": "Riot calls the tenant a Frontier AI Lab; press says Anthropic, not confirmed by Riot. About 96-98% of contract value sits with that one tenant. No credit support disclosed for Corsicana.",
+   "materiality": "Bridge drawn $20.8M vs ~$7.0B market cap. Undrawn $552M vs $2.1-2.3B Rockdale capex. Convertible 40M shares (~10.6%). Corsicana debt $4.4-4.9B, about 0.65x market cap.",
+   "competition": "TeraWulf has a Google backstop and live lease revenue; Core Scientific has more than $24B contracted; miners as a group have signed about $114B of AI leases.",
+   "consensus_and_guidance": "Management does not expect to issue equity for announced projects, guidance predating the BTC crash. 21 of 22 brokers rate buy or overweight, consensus target ~$32.5 (range $23-50). FY results due 24 Feb 2027.",
+   "unverified": [
+    "Q3 profit",
+    "Starboard 13D or 13G",
+    "Form 4s",
+    "EDGAR index review"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "# Research note: RIOT, refinancing and dilution overhang (lead mission #1035)\n\n**Verdict: WATCH, leaning short only if a confirming event comes. Not a trade today.** The lead's facts are mostly right, but it overstates their size and timing. Two bigger forces are moving the stock right now: a bitcoin crash and an activist investor.\n\n## 1. The driver as a mechanism\nThe claim is that the bridge loan expires 31 Dec, the Corsicana debt isn't raised and the bitcoin cushion is gone, so Riot is forced to dilute and the stock reprices down within six weeks. Checking each part:\n\n- **Bridge loan.** It is a delayed-draw facility, meaning Riot borrows from it only as needed. Only **$20.8M** was drawn at 30 Sep, against $669M of cash (10-Q). Maturity forces repayment of $20.8M, about 0.3% of the ~$7.0B market cap. The real risk is losing the undrawn ~$552M, which is the construction line for Rockdale, a project costing $2.1\u20132.3B. The bridge exists to cover Rockdale until investment-grade credit support from a third party is signed and permanent financing (likely a bond) replaces it. EAA Partners (16 Nov) says that support is still unsigned.\n- **Corsicana debt (~$4.4\u20134.9B).** This is a 2027 to mid-2028 need. Riot's earnings call says the financing process \"launch[es] ahead of first-phase delivery.\" The lease also caps the cost if financing fails: Riot can pay the tenant in rent credits at 12% a year instead. This is not a six-week driver.\n- **2030 convertible (~40.0M shares, ~10.6%).** The notes' fair value (~$0.9B at 30 Sep) is above what holders would get by converting. Converting early throws away that time value, so arbitrage holders rarely do it. The 40M shares are already in diluted share counts and largely hedged by arbitrage shorts. If conversions happen, that is mechanics, not news.\n- **Bitcoin cushion.** It really is nearly gone: 2,418 BTC is about $105M at ~$43.5k. But that was the plan. The 10-Q says Riot will sell substantially all BTC it mines, and the 9-month sales were widely reported (Cryptonomist, The Inference, KuCoin).\n\n## 2. Checks\n| Check | Verdict |\n|---|---|\n| real_and_size | Real but mis-sized. The Dec-31 event is $20.8M. The real exposure is a 2027 cash-equity need of $0.8\u20131.5B (EAA) against ~$670M cash plus ~$100M BTC, with mining margins squeezed by record-low hashprice. |\n| noticed | Yes. Crowdfund Insider ran \"shares fall sharply as $573M bridge nears maturity\" in October. KBW downgraded on 12 Nov. EAA, Simply Wall St and others all flag the bridge. Short interest is ~14\u201315% of float (Oct 30). |\n| transmission | Only if no extension or permanent financing is announced by around 31 Dec\u2013early Jan, or Riot raises equity or a convertible. |\n| reversal | Likely in the market's favour. Morgan Stanley arranged the bridge, little is drawn, and Riot describes the investment-grade support as \"in finalization.\" Extension or replacement is the base case, and that would be a relief rally, not a hit. |\n| override | **Yes, bitcoin.** BTC fell about 12\u201319% in 24 hours to ~$42\u201345k (Coinbase, CoinGecko, TradingView) after Washington and big tech warned AI threatens some encryption. RIOT fell 8.7% Friday to $18.63, and BTC fell further after the close, so Monday probably gaps down. On the other side, Starboard is publicly pushing Riot toward AI. Both swamp the bridge story. |\n| reaction | An extension or financing 8-K would be read as removing a risk, so up. Silence past 31 Dec, or an ATM/convertible raise, would be read as dilution, so down. Weighting the record, the odds favour the relief case, so a short placed now is skewed against us. |\n\n**Price vs. targets:** 21 of 22 brokers rate it buy or overweight, with a consensus target of ~$32.5 (range $23\u201350). The stock is up ~26% over 20 days and down 35% from its 52-week high. Borrow is cheap (~0.26% fee, ~5.3M shares available per shortinteresttracker).\n\n## 3. Diligence (caps any trade at small)\n- **filings:** 10-Q filed 4 Nov. 8-K on 29 Oct (NYDIG custody agreement terminated, Q3 materials attached). I found no bridge amendment, ATM or convertible notice after 4 Nov. **Unverified:** a Starboard 13D or 13G, and Form 4s. My tool budget ran out before I could pull the EDGAR index.\n- **earnings quality:** Q3 revenue was $181.4M (+1% year on year): mining $116.0M, engineering $47.0M, data centre $18.4M. Net income is driven by bitcoin mark-to-market changes; Q3 profit was **unverified**.\n- **product scope:** Three leases. AMD at Rockdale (25 MW). The tenant at Rockdale (191 MW Tier 3, $9.1B). Corsicana powered land (910 MW, $28B, $130/kW-month, triple net, energised May 2027 to July 2028).\n- **buyer channel:** Riot calls the tenant a \"Frontier AI Lab\"; press says Anthropic, which Riot has not confirmed. About 96\u201398% of contract value sits with that one tenant. No credit support has been disclosed for Corsicana.\n- **materiality:** Bridge drawn $20.8M against ~$7.0B market cap. Undrawn $552M against $2.1\u20132.3B Rockdale capex. Convertible 40M shares, ~10.6%. Corsicana debt $4.4\u20134.9B, about 0.65x market cap.\n- **competition (for capital and tenants):** TeraWulf already has a Google backstop and live lease revenue. Core Scientific has more than $24B contracted. Miners as a group have signed about $114B of AI leases.\n- **consensus/guidance:** Management says it does not expect to issue equity for announced projects. That guidance predates the BTC crash. FY results are due 24 Feb 2027.\n\n## 4. Catalyst and kill criteria\n- **Catalyst:** an 8-K on the bridge (extension, replacement or lapse) around 31 Dec, or a Rockdale permanent financing announcement.\n- **Kill the short lean if:** the Rockdale credit support or bond closes, or the bridge is extended without equity.\n- **Confirm the short if:** an ATM, equity or new convertible is filed before the Rockdale debt is refinanced; the bridge lapses with no replacement; or there is a Corsicana financing or delay notice.\n\n## 5. What to monitor\n- **Searches:** \"Riot Platforms Rockdale financing\", \"Riot Morgan Sta"
+ },
+ {
+  "id": 35,
+  "opened": "2026-12-06 01:03:32.213594",
+  "ticker": "MARA",
+  "type": "bitcoin-miner",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 30,
+  "status": "open",
+  "driver": "Bitcoin price, transmitted through hashprice (mining revenue per unit of hashrate)",
+  "mechanism": "Lower bitcoin lowers mining revenue against costs that do not move, causing cash losses at MARA; fair-value markdowns on held bitcoin show up in results reported in February; possible forced bitcoin sales or dilutive capital raises. The stocks are heavily shorted and have already fallen 55-61% in 60 days.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "Yes for MARA, where mining now loses cash (about -$0.7M/day at estimated 60 EH/s and ~$19.5 hashprice). Smaller for CLSK, whose equity is mainly backed by the 20-year, $6.6B Sandersville AI data-center lease."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "Fully noticed. Hashprice is public, both stocks are down 55-61% in 60 days, MARA fell about 13% on Friday alone, and short interest is about 31% of free float at MARA and 31-44% at CLSK."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "Cash loss from mining is gradual. The markdowns land with Q4 results in late February, beyond the six-week window. MARA's 2027 note puts are also outside the window."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "The Dec 11 difficulty cut helps miners slightly and hashrate is already down 8% year on year. A bitcoin bounce on the Dec 9 Fed decision or an easing of the quantum scare would hit shorts; a short squeeze is the main risk."
+   },
+   {
+    "name": "override",
+    "verdict": "fail",
+    "reasoning": "Bitcoin itself. Hashprice is just bitcoin with a lag, so there is no separate driver specific to these companies."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "Bad news is expected. The next bad data point is likely to be read as capitulation, not news."
+   }
+  ],
+  "catalysts": [
+   "A dilutive MARA financing, such as a convertible exchange or share sale",
+   "A CLSK collateral or margin call at Coinbase"
+  ],
+  "kill": [
+   "Bitcoin reclaims $55k",
+   "Hashprice goes back above $30",
+   "MARA's 2027 notes are refinanced without dilution"
+  ],
+  "summary": "Verdict: watch, do not short MARA or CLSK now. Direction is a short lean, no position (tier none), horizon 30 days, confidence low. The driver is bitcoin beta via hashprice, already priced in, with a crowded short. Catalysts are a dilutive MARA financing or a CLSK collateral call. The note gives no explicit probability or expected move, so those fields are set to 0 as placeholders.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "MARA 10-Q on Nov 9: after the quarter it sold 13,597 BTC and repaid all $750M of bitcoin-backed loans. MARA 8-Ks on Nov 16-17 cover Long Ridge and $185M of 8.75% 2032 secured notes; it has a $500M buyback and a $2B at-the-market programme, of which $46.5M was used. CLSK 10-K and results on Nov 24: share count fell from 284.3M to 260.5M. CLSK director Form 4s dated Sep 30 are routine exercises.",
+   "earnings_quality": "Low at both. MARA Q3 net income of $632M was a bitcoin fair-value gain, and revenue of $164M missed the ~$182M consensus. CLSK Q4 adjusted EBITDA of $345M was the same kind of gain; it lost $987M for the full year.",
+   "product_scope": "Bitcoin rewards are paid by the network, so there are no sales or buyer limits. Both companies take the market price.",
+   "buyer_channel": "Not applicable; the network pays the rewards.",
+   "materiality": "MARA: mining loses about $0.7M/day (~$250M/yr) against a market value of about $1.97B. CLSK: about 36 EH/s x $19.5 = ~$256M/yr revenue, roughly break-even on cash. Bitcoin markdowns from Sep 30 to $43k: MARA about -$0.83B on 20,415 BTC; CLSK about -$0.55B on 13,530 BTC.",
+   "competition": "The global hashrate. Rigs switched off worldwide will partly lift hashprice back up.",
+   "consensus_and_guidance": "No hashprice guidance. Broker price targets unverified.",
+   "unverified": [
+    "13D/13G filings",
+    "CLSK actual cost per PH",
+    "Broker price targets",
+    "Live Luxor hashprice series (estimate used)",
+    "MARA operating EH/s (~60 is an estimate; energized is 71.2)"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**Verdict: watch. Don't short MARA or CLSK now.** Bitcoin miner profits per unit of computing power (\"hashprice\") really are at record lows. But that's just the bitcoin price working through, and the market has already priced it in. Both stocks are down 55\u201361% in 60 days, both are heavily shorted, and bitcoin fell another ~15% over the weekend. The lead also names the wrong target. CleanSpark (CLSK) is the miner moving into AI. MARA is the one losing the most cash on mining.\n\n**1. The driver as a mechanism**\n- **What's happening:** bitcoin was about $51k on Dec 4. It hit $40.9k early Saturday Dec 5 (Yahoo/Cryptoprowl) and was trading at about $42\u201345k. Reports tie the drop to an NSA warning about frontier AI and encryption, which set off a quantum-computing scare.\n- **Hashprice:** about $23 at $51k BTC (Bitcoin Magazine). Scaled to $43k, that's roughly $19\u201320 per PH per day. That figure is my estimate; I didn't fetch Luxor's live series.\n- **How it reaches the numbers:**\n  - Lower mining revenue against costs that don't move.\n  - Fair-value markdowns on the bitcoin they hold, which first show up in results reported in February.\n  - Possible forced bitcoin sales or dilutive capital raises.\n- **MARA mining cost:** cash cost per PH per day was $30.8 in Q3 (10-Q). At about $19.5 hashprice and roughly 60 operating EH/s (my estimate; energized is 71.2), mining loses about $0.7M a day, or ~$250M a year. That compares with a market value of about $1.97B (387.4M shares \u00d7 $5.08). MARA will switch off its weakest rigs to cut that loss.\n- **CLSK mining:** about 36 EH/s \u00d7 $19.5 \u2248 $256M a year of revenue. That's roughly break-even on cash at 14.8 J/TH; CLSK's actual cost per PH is unverified.\n- **Bitcoin markdowns from Sep 30 to $43k:**\n  - MARA: about \u2212$0.83B on 20,415 BTC (The Block's count after its sales).\n  - CLSK: about \u2212$0.55B on 13,530 BTC.\n\n**2. Checks**\n- **Real and big enough:** yes for MARA, where mining now loses cash. It's smaller for CLSK. Its equity is mainly backed by the 20-year, $6.6B Sandersville AI data-center lease with an investment-grade tenant, paid for by $2.276B of 7.875% notes. The first data hall is due November 2027.\n- **Already noticed:** fully. Hashprice is public data and the stocks have fallen 55\u201361% in 60 days. MARA fell about 13% on Friday alone. Short interest is about 31% of free float at MARA (Ortex, Nov 3) and 31\u201344% at CLSK (various sources, Nov). Borrowing is cheap (0.6\u20130.7%), which shows the short is easy and crowded. Monday will probably open lower again.\n- **Transmission:** the cash loss from mining is gradual. The markdowns land with Q4 results in late February, beyond our six-week window. MARA's $924M of 2027 note puts (June 2027 $291.6M; December 2027 $632.5M) are also outside the window.\n- **Reversal:** the Dec 11 difficulty cut (expected \u22125.3%, and probably larger now) helps miners slightly. Hashrate is already down 8% year on year (Glassnode). Any bitcoin bounce on the Dec 9 Fed decision or an easing of the quantum scare would hit shorts in stocks with ~117% volatility and 30\u201340% short interest. A short squeeze is the main risk.\n- **Override:** bitcoin itself. Hashprice is just bitcoin with a lag, so there's no separate driver specific to these companies.\n- **Market reaction:** bad news is expected. The next bad data point is likely to be read as capitulation, not news.\n\n**3. Diligence**\n- **Filings:**\n  - MARA: 10-Q on Nov 9. After the quarter it sold 13,597 BTC and repaid all $750M of bitcoin-backed loans. 8-Ks on Nov 16\u201317 cover Long Ridge and the $185M of 8.75% 2032 secured notes. It has a $500M buyback and a $2B at-the-market share programme, of which $46.5M had been used.\n  - CLSK: 10-K and results on Nov 24. Share count fell from 284.3M to 260.5M. The director Form 4s dated Sep 30 are routine exercises.\n  - 13D/13G filings: unverified.\n- **Earnings quality:** low at both. MARA's Q3 net income of $632M was a bitcoin fair-value gain, and revenue of $164M missed the ~$182M consensus. CLSK's Q4 adjusted EBITDA of $345M was the same kind of gain; it lost $987M for the full year.\n- **Product scope and buyer channel:** bitcoin rewards are paid by the network, so there are no sales or buyer limits. Both companies simply take the market price.\n- **Competition:** the global hashrate. Rigs being switched off worldwide will partly lift hashprice back up.\n- **Consensus and guidance:** no hashprice guidance; broker price targets unverified.\n\n**4. Catalyst and kill criteria**\n- **What would force repricing:** a funding event specific to one company, such as a MARA convertible exchange or share sale, or a CLSK collateral or margin call at Coinbase.\n- **Kill it if:**\n  - bitcoin reclaims $55k, or\n  - hashprice goes back above $30, or\n  - MARA's 2027 notes are refinanced without dilution.\n\n**5. What to keep monitoring**\n- **Searches:** \"MARA convertible\", \"CleanSpark collateral\", \"bitcoin miner curtail\", \"hashprice Luxor\".\n- **URLs:**\n  - https://mempool.space/mining\n  - https://hashrateindex.com\n  - https://www.theblock.co/treasuries/mara\n  - EDGAR 8-Ks for MARA (CIK 1507605) and CLSK (CIK 827876)\n  - Ortex short interest pages for MARA and CLSK\n\n**6. Triggers (events only; I wouldn't short on price after this fall)**\n- \"MARA\" + \"convertible\" + \"exchange\" \u2192 short (fast check)\n- \"MARA\" + \"offering\" + \"shares\" \u2192 short\n- \"CleanSpark\" + \"margin\" + \"collateral\" \u2192 short\n\n---\n- verdict: watch\n- direction: short (lean)\n- tier: none, no position\n- horizon_days: 30\n- catalyst: a dilutive MARA financing or a CLSK collateral call\n- kill: BTC \u2265 $55k; hashprice > $30; non-dilutive refinancing of the 2027 puts\n- confidence: low (driver is just bitcoin beta, already priced in, crowded short)"
  }
 ]
