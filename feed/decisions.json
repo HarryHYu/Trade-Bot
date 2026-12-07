@@ -10401,5 +10401,1579 @@
     }
    ]
   }
+ },
+ {
+  "ts": "2026-12-06 21:56:18.641533",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "FRO was researched and killed within the last 7 days and is on the rejected list; the single unverified mine-strike headline is not new information. The desk's own note says oil is two-sided: IRGC claims of mine hits against Iran saying the strait could reopen within two days. A 13% probability flag and no first-hand data on rates or transits mean this is a watch, not a candidate.",
+     "idea": "Tanker explosion near Hormuz lifts tanker rates (FRO)"
+    },
+    {
+     "ticker": "INSW",
+     "lean": "long",
+     "reason": "This is a sympathy trade on a headline with no measured driver. A tanker rates series, such as the Baltic TD3C, or Hormuz transit counts would have to show a sustained move first. Brent has fallen after the midterms, and the strait may reopen. Under the no-sympathy-chase rule, it needs confirming data.",
+     "idea": "Tanker explosion near Hormuz lifts tanker rates (INSW)"
+    },
+    {
+     "ticker": "DHT",
+     "lean": "long",
+     "reason": "This is the same headline-driven VLCC sympathy idea as FRO and INSW. It has no first-hand rate data and an unverified claim, the desk already covered the theme and killed FRO, and a possible reopening of the strait cuts against it.",
+     "idea": "Tanker explosion near Hormuz lifts tanker rates (DHT)"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-07 00:03:04.125147",
+  "kind": "thesis_opened",
+  "ref": "36",
+  "payload": {
+   "tier": "watch",
+   "ticker": "MYR.AX",
+   "summary": "Verdict: watch on MYR, pass on SCG and VCX. No clean driver is expected to move these prices within six weeks. MYR is a watch with diligence incomplete, capped at watch/small; confidence 0.3. Note gives no separate probability or expected move, so 0.3 is the stated confidence and expected move is 0 (not stated). Note gives direction as unclear until the AGM print; long is the mechanism's direction. The third trigger (headline with Myer, sales and AGM) has no direction in the note and is omitted. Per-check verdicts are not given in the note's table, so checks is empty.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-07 00:26:38.037489",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "LILA"
+     ],
+     "direction_lean": "short",
+     "driver": "Liberty Puerto Rico is rated CC and has liquidity stress, and a 2027 maturity wall hangs over the sector. CoBank's use of a TRO to block a sale shows lenders are now acting aggressively. LILA is a non-obvious cable-credit name that the desk has not researched or rejected.",
+     "why_now": "Optimum's grace period ends around Dec 31 and Cable One's around Dec 16. Sector credit headlines are live, and a standalone Liberty Puerto Rico restructuring or amend-and-extend could surface in weeks.",
+     "angle": "First, size Liberty Puerto Rico against LILA consolidated EBITDA and net debt, and read the debt docs for non-recourse versus parent guarantee. Check the maturity schedule and covenant headroom, and confirm whether any lender talks or forbearance have been disclosed. Kill the idea if debt is ring-fenced and equity value sits mostly in other assets (Chile, UK stakes, VodafoneZiggo), or if a refinancing is announced. Check borrow and liquidity before entry.",
+     "measurable_by": "LILA 10-Q and 8-Ks (Liberty Puerto Rico debt, covenants, maturities), rating agency actions, Liberty Puerto Rico loan and bond prices, FCC and Puerto Rico subscriber data.",
+     "sources": [
+      "mission#1199 cable broadband sector sweep"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1199
+     ]
+    },
+    {
+     "tickers": [
+      "APO"
+     ],
+     "direction_lean": "short",
+     "driver": "Apollo owns Brightspeed, which is weighing bankruptcy and seeking $2-3B of new money. Apollo's stock is 21% below its 52-week high. Arini, down about 32% YTD, is a forced seller of the CCC debt in a thin market. The question is whether Apollo takes a hit or has to inject equity.",
+     "why_now": "Brightspeed has engaged restructuring advisers and a funding or in-court decision is likely within weeks. The Verizon-Fidium talks also set a read-through valuation for fiber assets.",
+     "angle": "First, size Brightspeed against Apollo: the fund-level mark, the share of Apollo's AUM and fee-related earnings that it represents, and whether the exposure is held mainly in private funds and so is immaterial to Apollo's earnings. If immaterial, kill it. Then check Brightspeed debt prices, any DIP or new-money term sheet, and whether Apollo is injecting capital. Check whether the Verizon-Fidium deal confirms or undermines fiber valuations.",
+     "measurable_by": "Brightspeed bond and loan prices, Chapter 11 petition or DIP filings, Apollo 8-Ks and fund marks, Verizon-Fidium 8-K or announcement.",
+     "sources": [
+      "mission#1194 Brightspeed and fiber overbuilder distress"
+     ],
+     "urgency": "soon",
+     "priority": 2,
+     "from_leads": [],
+     "from_missions": [
+      1194
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "CABO",
+     "lean": "short",
+     "reason": "Rejected in the last 7 days and no new information; the CoBank TRO fight is already known.",
+     "idea": "Cable One CoBank litigation"
+    },
+    {
+     "ticker": "OPTU",
+     "lean": "short",
+     "reason": "Recently rejected. Equity at about $0.73 is below the $1 tradability floor and already priced for a lender takeover.",
+     "idea": "Optimum default and Chapter 11"
+    },
+    {
+     "ticker": "VIR",
+     "lean": "unclear",
+     "reason": "The next catalyst, ECLIPSE 2/3 data, is in Q1 2027, which is too far out. The offering has already priced near current levels.",
+     "idea": "Vir hepatitis delta race"
+    },
+    {
+     "ticker": "WULF",
+     "lean": "short",
+     "reason": "Financing terms are unconfirmed, and the desk already has CRWV, CORZ, IREN and RIOT on watch or rejected. Little that is new and measurable.",
+     "idea": "Neocloud and miner AI financing strain"
+    },
+    {
+     "ticker": "RIOT",
+     "lean": "short",
+     "reason": "Rejected recently and already held on watch. The bridge maturity is known and the backstop is still undisclosed.",
+     "idea": "Riot $573M Rockdale bridge maturing Dec 31"
+    },
+    {
+     "ticker": "DJT",
+     "lean": "short",
+     "reason": "Already held or killed on the desk several times in the last week. No new information on the Blockchain.com loan threshold.",
+     "idea": "Trump Media BTC loan liquidation"
+    },
+    {
+     "ticker": "MSTR",
+     "lean": "short",
+     "reason": "Rejected and held. No near-term forced selling on disclosed terms; the put dates are in 2027.",
+     "idea": "Strategy BTC discount and forced selling"
+    },
+    {
+     "ticker": "CRMT",
+     "lean": "short",
+     "reason": "Recently rejected. The equity is already priced for roughly $2.5M recovery.",
+     "idea": "Car-Mart Chapter 11 sale"
+    },
+    {
+     "ticker": "FTHM",
+     "lean": "short",
+     "reason": "Recently rejected, and it was suspended from Nasdaq on Dec 7, so it is no longer tradable.",
+     "idea": "Fathom Nasdaq suspension"
+    },
+    {
+     "ticker": "CHTR",
+     "lean": "short",
+     "reason": "The impairment and 2027 maturities are slow-leg items with no near-term repricing catalyst.",
+     "idea": "Charter franchise impairment"
+    },
+    {
+     "ticker": "MIRM",
+     "lean": "unclear",
+     "reason": "BLA is in H1 2027 and launch in Q4 2027, too far away for the six-week window.",
+     "idea": "Mirum HDV competitor to Vir"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-07 00:56:31.568961",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "OCSL"
+     ],
+     "direction_lean": "short",
+     "driver": "Brightspeed (Apollo-owned) missed junior-note interest and told lenders on Dec 2 that Chapter 11 is an option. OCSL reportedly carried the position well above market levels at mid-year, so a further write-down is expected when it reports its fiscal-year-end quarter. Trade prices are about 66 on the DDTL and about 17 on the PIK facility.",
+     "why_now": "Brightspeed restructuring is live, with a possible filing or new-money deal within weeks. Marks at quarter-end (Dec 31) and the next BDC NAV disclosures will reprice the loan. The marking gap against market prices is non-obvious and not tied to the headline names.",
+     "angle": "First verify OCSL's actual Brightspeed holding and fair value from its latest 10-Q/10-K schedule of investments (par, cost, FV, tranche). Then compute the NAV hit at 66 and at 17 against NAV per share. Check whether OCSL is trading at a discount that already prices this, and check the price action over the last month. Kill it if the position is small (<1% of NAV) or already marked near 60 or below, or if a consensual new-money deal lifts the DDTL.",
+     "measurable_by": "OCSL 10-Q/10-K schedule of investments and NAV per share; Brightspeed loan trade prices (DDTL/PIK) via LCD/9fin; Brightspeed 8-K or court filings.",
+     "sources": [
+      "https://www.bdccreditreporter.com/connect-holding-ii-llc/",
+      "https://www.9fin.com/insights/brightspeed-creditors-haircut-exchange-money-check",
+      "https://www.lightreading.com/broadband/brightspeed-swaps-ceos-as-it-reportedly-nears-bankruptcy"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1206,
+      1201
+     ]
+    },
+    {
+     "tickers": [
+      "DHT",
+      "INSW"
+     ],
+     "direction_lean": "unclear",
+     "driver": "The Mercuria v Baltic judgment on TD3C publication is pending. TD3C carries a Hormuz transit premium that other routes lack. Tanker equities fell 13-17% from Oct 14 to Nov 25, with a low beta to freight. DHT is a direct counterparty through the DHT Puma charter. Iran claimed attacks on tankers on Dec 5-6, including a verified projectile hit on a VLCC off Fujairah.",
+     "why_now": "The verdict can land any day, and Hormuz incident flow is live. No freight reaction data has been found yet for the week of Dec 5. Equities may not have repriced to the new incident risk or to a TD3C reset.",
+     "angle": "Pull December TD3C and FFA prints, BWET moves, and DHT/INSW prices from Dec 1-7 to see whether the Dec 5-6 incidents moved anything. Read the DHT Puma charter disclosure for exposure to the dispute. Decide the direction by what the verdict implies: if TD3C is discredited, spot earnings linked to it fall. Kill it if there is no freight reaction and the equities show no sensitivity. Note FRO was recently killed and rejected, so use DHT/INSW as the non-obvious names.",
+     "measurable_by": "Baltic TD3C daily index, ICE TD3C/TD34 FFA settlements, BWET price, DHT 20-F and charter disclosures, court docket for the judgment.",
+     "sources": [
+      "splash247.com/baltic-exchange-and-mercuria-await-verdict-in-landmark-tanker-index-trial/",
+      "UKMTO advisory via houseofsaud",
+      "Lloyd's List LL1158818"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1210,
+      1203
+     ]
+    },
+    {
+     "tickers": [
+      "WULF",
+      "CORZ"
+     ],
+     "direction_lean": "short",
+     "driver": "AI-capex credit is bifurcating. Unsecured neocloud and miner debt prices at 15%+, Oracle CDS is at a record of 384.87bp, and banks are discounting Oracle-linked loans. WULF fell 13% on Dec 4 on its $5B high-yield plan with a Google backstop. CORZ's $1.125B bridge has step-ups, which signals pressure on project-bond takeouts.",
+     "why_now": "The OpenAI concentration report is hitting the sector right now (CLSK -10%, CBRS -15%). Year-end financing windows are closing, and delay risk is shifting from hyperscalers to neoclouds.",
+     "angle": "Check whether the WULF high-yield deal prices and at what yield, and read the CORZ bridge step-up schedule and maturity in its 8-K. Compare the moves so far against each name's funding gap. CORZ is a prior watch-killed name, so go ahead only if the bridge terms or deal pricing are new information. Kill it if the Google-backed WULF tranche clears with strong demand.",
+     "measurable_by": "WULF and CORZ 8-Ks (bridge and notes terms), high-yield deal pricing and order books, Oracle CDS, CRWV bond yields.",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1083301/000162828026069810/wulf-20261104.htm",
+      "https://finance.yahoo.com/markets/stocks/articles/banks-dumping-ai-debt-hsbc-121938872.html"
+     ],
+     "urgency": "now",
+     "priority": 2,
+     "from_leads": [],
+     "from_missions": [
+      1209
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "CABO",
+     "lean": "short",
+     "reason": "Rejected in the last 7 days and nothing material has changed. Equity is about $12M implied, so it is not tradable, and the Dec 9/15 binary is priced.",
+     "idea": "Cable One TRO and Chapter 11 risk"
+    },
+    {
+     "ticker": "OPTU",
+     "lean": "short",
+     "reason": "Already rejected. Equity is near zero, the framework is known, and a consensual deal or extension is possible.",
+     "idea": "Optimum grace-period expiry on Dec 16"
+    },
+    {
+     "ticker": "FTHM",
+     "lean": "short",
+     "reason": "Rejected before, and a sub-$1 microcap fails the tradability filter.",
+     "idea": "Fathom default and Nasdaq suspension"
+    },
+    {
+     "ticker": "MSTR",
+     "lean": "short",
+     "reason": "Already held or researched, no confirmed forced sale, and MSCI exit fears did not materialise.",
+     "idea": "Bitcoin treasury forced-selling"
+    },
+    {
+     "ticker": "DJT",
+     "lean": "short",
+     "reason": "Held and previously killed. The margin-call report is unverified and the idea is not new.",
+     "idea": "Trump Media margin call"
+    },
+    {
+     "ticker": "APO",
+     "lean": "short",
+     "reason": "The Brightspeed exposure is unverified and the 21% drawdown is not attributable to it. Sector marks dominate.",
+     "idea": "Apollo Brightspeed equity injection"
+    },
+    {
+     "ticker": "MARA",
+     "lean": "short",
+     "reason": "Already held on watch. Miners are rallying on AI leases and the BTC sale is old news.",
+     "idea": "Miner BTC reserve selling"
+    },
+    {
+     "ticker": "GPMT",
+     "lean": "short",
+     "reason": "NYSE suspension is already known and there is no clear transmission to other names.",
+     "idea": "Granite Point suspension"
+    },
+    {
+     "ticker": "CRWV",
+     "lean": "short",
+     "reason": "Rejected in the last 7 days and no new information.",
+     "idea": "CoreWeave unsecured bond stress"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-07 01:56:29.012904",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "373220.KS"
+     ],
+     "direction_lean": "short",
+     "driver": "Flag says a cyberattack halted LG Energy Solution battery production at all sites worldwide with no restart date. The only support is one Korean headline (Maeil Business). Verification is the first job.",
+     "why_now": "The flag is fresh and the repricing, if real, would happen within days. No price action is in hand, so it is unclear whether it is priced. The probability on the flag is low (p=0.22) and the source is labelled 'witness', so it could be a false or garbled report.",
+     "angle": "First, confirm the event: LGES KRX disclosure (DART), company statement, and Reuters/Yonhap/Korea Herald. Check the 373220.KS price and volume reaction and any trading halt. If real, size the damage: days of lost output against roughly 2-3 weeks of inventory, customer deliveries (GM Ultium JV, Tesla, Stellantis), and whether the JV plants are on separate IT. Look for read-across to SK On, Samsung SDI (006400.KS) and Panasonic as substitute suppliers, which would be longs. Kill it if the company denies it, if only some sites are affected, or if production restarts within about 48 hours.",
+     "measurable_by": "DART/KRX disclosure, LGES press statement, 373220.KS intraday price and volume, customer plant downtime notices",
+     "sources": [
+      "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9Kc1VIZGxhUEtQMHkteV9TYzh5LWYzZk12Vnd2RXVUeEtheGVsTmpha0tUeGNoYmZWR2lPN2xQcFd3LXNPUElRVnhZRQ?oc=5"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [
+      988
+     ],
+     "from_missions": []
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "CABO",
+     "lean": "short",
+     "reason": "Rejected in the last 7 days, with no new information. The Dec 9 court deadline and mid-December default are already widely telegraphed.",
+     "idea": "Cable One default and Chapter 11"
+    },
+    {
+     "ticker": "OPTU",
+     "lean": "short",
+     "reason": "Rejected in the last 7 days. The grace period runs to Dec 31, which is a slow leg, and the restructuring is widely known.",
+     "idea": "Optimum interest grace period and debt-for-equity restructuring"
+    },
+    {
+     "ticker": "BALY",
+     "lean": "short",
+     "reason": "The Dec 31 covenant test is more than 3 weeks away, and the company itself has already flagged the probable miss, so it is largely priced.",
+     "idea": "Bally's minimum liquidity covenant miss"
+    },
+    {
+     "ticker": "WULF",
+     "lean": "short",
+     "reason": "It already fell about 13% on Dec 4, the attribution of the move is conflicting, and the bond pricing date is unknown. Sector peers (CORZ, IREN) are already held or watched.",
+     "idea": "TeraWulf $5B high-yield bond and equity raise"
+    },
+    {
+     "ticker": "APLD",
+     "lean": "unclear",
+     "reason": "The 2030 secured notes were marked above par, which conflicts with the stress thesis, and the first coupon on Dec 15 is a small event. No unsecured bond data was found at 15% or higher.",
+     "idea": "Neocloud unsecured debt stress"
+    },
+    {
+     "ticker": "APO",
+     "lean": "short",
+     "reason": "Brightspeed exposure is small relative to Apollo's size, and the $2-3B figure was a creditor ask, not an Apollo commitment. The drawdown is driven by private-credit redemptions.",
+     "idea": "Apollo Brightspeed write-down"
+    },
+    {
+     "ticker": "OCSL",
+     "lean": "short",
+     "reason": "Exposure is only about 1% of NAV, and a further mark costs about 0.2% of NAV. The December 31 mark is not material.",
+     "idea": "OCSL Brightspeed mark"
+    },
+    {
+     "ticker": "BWET",
+     "lean": "unclear",
+     "reason": "The Mercuria v Baltic judgment is expected in several months, so it fails the six-week test. The case seeks only a declaration, not damages.",
+     "idea": "Mercuria v Baltic TD3C judgment"
+    },
+    {
+     "ticker": "DHT",
+     "lean": "long",
+     "reason": "The Hormuz tanker strikes produced no visible price move (Brent fell), no verified closes exist for the tanker equities, and FRO is already held or killed.",
+     "idea": "Hormuz tanker incidents"
+    },
+    {
+     "ticker": "NVDA",
+     "lean": "short",
+     "reason": "Rejected in the last 7 days. The Megaspeed dossier has only one unverified secondary figure and no new filings.",
+     "idea": "Nvidia-Megaspeed China/SEA exposure"
+    },
+    {
+     "ticker": "MSTR",
+     "lean": "short",
+     "reason": "Held and rejected recently. No confirmed forced liquidation, and the exchange inflows are ambiguous. The Dec 14 DJT merger vote is a watch item, not a candidate.",
+     "idea": "Bitcoin treasury forced sellers"
+    },
+    {
+     "ticker": "TBLD.L",
+     "lean": "short",
+     "reason": "Steam concurrency is public data and has already decayed, and the liquidity and market cap are too small. No move is confirmed.",
+     "idea": "tinyBuild Probably Stolen decay"
+    },
+    {
+     "ticker": "CLCO.L",
+     "lean": "unclear",
+     "reason": "The move was explained by a same-day trading update RNS, so it fails the no-news test.",
+     "idea": "Small caps moving on no news"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-07 02:26:27.133683",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "373220.KS",
+     "lean": "short",
+     "reason": "Headline-only: the two flags rest on Yonhap and Korea Times reports with no first-hand data on outage length, plants affected or customer shipments. The dossier section is empty. A cyber-related shutdown usually lasts days to weeks, so a short risks a rebound on restart and a long risks continued disruption. Nothing is measurable yet and the price reaction is unchecked. Move it to watch and look for a DART disclosure, restart confirmation and customer (GM, Stellantis, Tesla) production notices.",
+     "idea": "LG Energy Solution suspends global battery production after cyberattack"
+    },
+    {
+     "ticker": "051910.KS",
+     "lean": "unclear",
+     "reason": "LG Chem owns about 80% of LGES, so it is only an indirect link. Its own businesses (petrochemicals, materials) dilute the exposure, and there is no data showing any supplier hit. The LGES driver is unconfirmed, so this adds nothing.",
+     "idea": "LG Chem as a parent-company sympathy play on the LGES cyberattack"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-07 02:56:30.490073",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "006400.KS",
+      "096770.KS"
+     ],
+     "direction_lean": "long",
+     "driver": "LGES halted production at all global plants after a cyberattack on Dec 6, confirmed in a Dec 7 DART filing. Samsung SDI is the main paper beneficiary on ESS and LFP orders, and SK Innovation is a possible substitute via SK On Georgia.",
+     "why_now": "The halt was disclosed on Dec 7 and has no restart date. LGES fell as much as 5.5% intraday, while Samsung SDI showed no Dec 7 print in the notes, so the substitute move may not be priced yet. Order shifts and restart news will come within days to weeks.",
+     "angle": "First check Samsung SDI and SK Innovation price action on Dec 7-8 against LGES and the KOSPI. Then check for customer statements on supply diversion. Kill it if LGES announces a restart within days, since a short outage means no share shift. Also kill it if the substitute names have already rallied. Separately, size LGES itself: a halt of about a week against its roughly 32% disclosed-operations revenue base is likely a timing hit, not a loss. Treat SK Innovation as lower-confidence because its listing proxy is unverified and it is a conglomerate with refining exposure.",
+     "measurable_by": "DART disclosure on LGES restart and status, daily KRX prices for 006400.KS, 096770.KS and 373220.KS, and customer and plant statements (Ultium, Honda Ohio, Hyundai).",
+     "sources": [
+      "https://www.koreaherald.com/article/10961127",
+      "https://www.koreatimes.co.kr/business/tech-science/20261207/lg-energy-solution-suspends-global-production-after-cyberattack",
+      "https://www.bloomberg.com/news/articles/2026-12-07/lg-energy-halts-all-global-output-after-cyberattack-shares-drop",
+      "https://www.yna.co.kr/view/AKR20261207056351003"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [
+      993,
+      994
+     ],
+     "from_missions": [
+      1225,
+      1224
+     ]
+    },
+    {
+     "tickers": [
+      "373220.KS"
+     ],
+     "direction_lean": "unclear",
+     "driver": "Direct hit to LGES from a global production halt, with the restart date, ransom demand and data exposure all unconfirmed.",
+     "why_now": "The stock fell 2-5% on Dec 7, and the market may be underpricing a multi-week outage if it is ransomware. Equally, a quick restart would reverse the drop.",
+     "angle": "Establish the duration scenario first. A restart within 3-5 days means a small cost and a fade of the dip, so a long is possible. A week or more means missed deliveries and possible customer penalties. Check whether the Ochang plants and North American JVs (Ultium, Honda Ohio, NextStar) were actually halted. Compare the loss with the KRW 7.66tn disclosed-operations revenue base, which is not a loss estimate. Avoid confusing it with the Nov 2025 Akira story.",
+     "measurable_by": "DART filings and amendments, plant restart reports, and daily 373220.KS price and volume.",
+     "sources": [
+      "https://www.yna.co.kr/view/AKR20261207056351003",
+      "https://www.bloomberg.com/news/articles/2026-12-07/lg-energy-halts-all-global-output-after-cyberattack-shares-drop"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [
+      992,
+      993
+     ],
+     "from_missions": [
+      1224,
+      1225
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "CABO",
+     "lean": "short",
+     "reason": "Rejected within the last 7 days, and no new information beyond the known Dec 9 and Dec 16 deadlines. The default clocks are already widely known and priced.",
+     "idea": "Cable One payment default around Dec 15-16 and the CoBank financing deadline of Dec 9"
+    },
+    {
+     "ticker": "OPTU",
+     "lean": "short",
+     "reason": "Previously rejected; a restructuring support agreement giving lenders at least 90% of the equity is already reported, so the downside is largely priced.",
+     "idea": "Optimum missed interest payments and grace periods around Dec 16 and Dec 31"
+    },
+    {
+     "ticker": "LILA",
+     "lean": "short",
+     "reason": "Slow-leg driver: the forcing date is October 2027, with no event inside six weeks, so it is a watch not a candidate.",
+     "idea": "Liberty Puerto Rico CC rating and 2027 maturity wall"
+    },
+    {
+     "ticker": "ORCL",
+     "lean": "short",
+     "reason": "Credit stress is already visible in the record CDS, and this is a theme without a dated catalyst. CRWV and NVDA were rejected in the last week.",
+     "idea": "AI-capex credit bifurcation, Oracle CDS record"
+    },
+    {
+     "ticker": "APO",
+     "lean": "short",
+     "reason": "No new equity commitment to Brightspeed was found. The Q4 redemption data is pending and the exposure is second-hand, so there is no measured driver yet.",
+     "idea": "Apollo private-credit gating and Brightspeed exposure"
+    },
+    {
+     "ticker": "OCSL",
+     "lean": "short",
+     "reason": "The exposure is only about 1% of NAV, roughly $2.2m of mark gap, which is immaterial to the company.",
+     "idea": "Brightspeed mark-down at Oaktree Specialty Lending"
+    },
+    {
+     "ticker": "DHT",
+     "lean": "unclear",
+     "reason": "The Mercuria v Baltic judgment is reserved with a ruling months away, and Mercuria narrowed its claim to a declaration only. FRO was recently rejected.",
+     "idea": "Mercuria v Baltic TD3C judgment positioning in tanker equities"
+    },
+    {
+     "ticker": "INSW",
+     "lean": "long",
+     "reason": "Hormuz attacks drew a muted market reaction, Brent fell, and freight is down over 60% from record highs. Facts are unverified and second-hand.",
+     "idea": "Tanker equities on Hormuz attacks"
+    },
+    {
+     "ticker": "FLL",
+     "lean": "unclear",
+     "reason": "The cure deadline is June 2027, which is too distant. The 14% move has no verified driver, and the sweep was not a full-market screen.",
+     "idea": "Full House Resorts no-news mover"
+    },
+    {
+     "ticker": "CNTY",
+     "lean": "unclear",
+     "reason": "The rally is explained by the sale and lease amendment, so it fails the no-news test and is already priced.",
+     "idea": "Century Casinos rent cut"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-07 03:56:35.946257",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "006400.KS",
+      "096770.KS"
+     ],
+     "direction_lean": "long",
+     "driver": "LG Energy Solution halted all global plants after a cyberattack on Dec 6 with no restart date. If the outage lasts, EV and ESS customers may shift orders to Samsung SDI and SK On (SK Innovation). Evidence of a peer rally is missing so far.",
+     "why_now": "The halt is live, but nothing has repriced the peers yet. Dec 7 sources show security names gained and no battery peer rallied. The next 1-2 weeks of restart news, automaker notices and DART filings will decide whether there is a transfer.",
+     "angle": "Verify first: (1) restart status in DART or LGES releases; (2) any customer notices from GM Ultium, Stellantis NextStar, Tesla or Hyundai about line stoppages; (3) peer Dec 7 and Dec 8 closes. Kill it if restart comes within days, since a short outage means no order shift, or if the halt is contained to IT systems. Note that LFP and ESS contracts predate the halt and Samsung SDI had a big Q3 beat, so the move may be partly priced. Do not chase a pop within 3 sessions of the headline.",
+     "measurable_by": "DART disclosures from LGES (restart and revenue impact), customer production notices, KRX daily closes for 006400.KS and 096770.KS, and US plant status at Ultium and NextStar.",
+     "sources": [
+      "https://investinglive.com/stocks/lg-energy-solution-halts-global-battery-production-after-cyberattack-shares-fall-5-5/",
+      "https://en.sedaily.com/business/2026/12/07/lg-group-shuts-intranet-for-emergency-security-checks-after",
+      "https://finance.yahoo.com/markets/stocks/articles/lg-energy-solution-shares-hit-023724675.html"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [
+      997,
+      998,
+      999,
+      1000
+     ],
+     "from_missions": [
+      1235,
+      1236
+     ]
+    },
+    {
+     "tickers": [
+      "ORCL",
+      "WULF"
+     ],
+     "direction_lean": "short",
+     "driver": "AI-capex credit stress. Oracle 5-year CDS hit a record of about 385bp on Dec 3-4 after reports that OpenAI missed its Q4 revenue target. Oracle's Nov notes carry coupons of 7-8.65%, and its Jupiter project loan trades in the mid-80s to low-90s. The planned ~$5bn TeraWulf bond leans on a Google backstop that starts only after the final data hall opens and does not cover construction risk.",
+     "why_now": "Oracle reports fiscal Q2 on Dec 14, inside the six-week window. The financing stress shows up in the paper, and there are dated catalysts: the TeraWulf bond pricing and Oracle's capex and debt commentary.",
+     "angle": "Verify first: Oracle's capex guide, RPO and OpenAI concentration, and free cash flow on Dec 14. For WULF, check the bond pricing and the exact Google backstop language in 8-Ks. Kill it if the Oracle print shows funded capex and CDS tightens sharply, or if the TeraWulf bond prices easily. Note that ORCL is down 43% this year, so much of the move is priced. A CDS-to-equity pair or a post-print setup is better than a naive short. Check whether the neocloud names already on the desk's watch list (IREN, CORZ) overlap before sizing.",
+     "measurable_by": "Oracle 5-year CDS and Nov bond yields, the Dec 14 10-Q and call, TeraWulf bond pricing and 8-K, and Jupiter loan marks.",
+     "sources": [
+      "https://www.fool.com/investing/2026/12/04/oracle-is-down-43-this-year-debt-is-the-number-to-watch-on-dec-14/",
+      "https://www.sec.gov/Archives/edgar/data/1341439/000119312526447507/d131790d8k.htm",
+      "https://financefeeds.com/oracle-664-billion-backlog-and-18-billion-in-debt/"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [],
+     "from_missions": [
+      1242
+     ]
+    },
+    {
+     "tickers": [
+      "DHT",
+      "INSW",
+      "TNK"
+     ],
+     "direction_lean": "long",
+     "driver": "Tanker attacks at the Fujairah and Khor Fakkan anchorages on Dec 4-6, which are the Hormuz bypass and ship-to-ship relay hub, could lift freight rates and VLCC and product tanker equities if war-risk premiums rise. Equities have only moved modestly (5-day +0.8% to +3.2%).",
+     "why_now": "The attacks are recent, and a freight or insurance repricing would show within days. The evidence is mixed: Brent direction on Dec 5-6 is contradictory, and there are two-sided signals on a possible strait reopening.",
+     "angle": "Verify first: daily TD3C and TD1 prints after Dec 2, Joint War Committee listed-area changes and war-risk premium quotes, and UKMTO and JMIC advisories. Kill it if Iran's reopening proposal is accepted or freight softens. FRO is excluded because it was recently researched and killed; DHT and INSW are the alternatives. Both go ex-dividend or pay out around Dec 9, so check the dividend adjustment. This is a freight read, not a Brent view.",
+     "measurable_by": "Baltic TD3C and TD1 daily indices, JWC listed-area notices, UKMTO incident log, and daily closes for DHT, INSW and TNK.",
+     "sources": [
+      "https://gcaptain.com/100-million-tanker-dispute-raises-stakes-in-mercurias-baltic-exchange-lawsuit/"
+     ],
+     "urgency": "now",
+     "priority": 2,
+     "from_leads": [],
+     "from_missions": [
+      1237,
+      1238
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "373220.KS",
+     "lean": "short",
+     "reason": "The halt headline is already priced, with an intraday low of 293,500 won and a recovery to about 303,500 won. There is no restart date, so the duration is unknown, and a short after the pop has an asymmetric risk if production resumes.",
+     "idea": "Short LG Energy Solution on the global production halt"
+    },
+    {
+     "ticker": "NVDA",
+     "lean": "short",
+     "reason": "The desk rejected NVDA in the last 7 days and nothing new beyond the NT 10-Q is a tradable catalyst. The stock has already fallen from about 207 to 166, and the DOJ scope is unclear.",
+     "idea": "Short Nvidia on Megaspeed, the NT 10-Q and material weaknesses"
+    },
+    {
+     "ticker": "MYR.AX",
+     "lean": "unclear",
+     "reason": "Already on the desk's watch list and rejected recently, with no new information. The David Jones closure list and AGM update are the only catalysts, and the first pop typically fades.",
+     "idea": "Myer and Scentre on David Jones closures"
+    },
+    {
+     "ticker": "SCG.AX",
+     "lean": "long",
+     "reason": "Exposure is small (3.6% of FFO), the closure list is not out yet, and the benefit is a slow leg.",
+     "idea": "Scentre long on David Jones store hand-backs"
+    },
+    {
+     "ticker": "TBLD.L",
+     "lean": "unclear",
+     "reason": "Micro-cap with thin liquidity. The 23% drop despite an upgrade is unexplained, and the desk's rule is that confirming Steam data after a re-rating is sell-the-news.",
+     "idea": "tinyBuild on Probably Stolen player counts"
+    },
+    {
+     "ticker": "DJT",
+     "lean": "short",
+     "reason": "The desk holds or has repeatedly researched and killed it. The margin-call triggers and pledged coin counts are undisclosed, so the driver is unmeasurable.",
+     "idea": "Trump Media forced bitcoin selling"
+    },
+    {
+     "ticker": "NAKA",
+     "lean": "short",
+     "reason": "The collateral terms are unverified and there is no measured trigger. Liquidity is unclear.",
+     "idea": "Nakamoto liquidation on Kraken collateral"
+    },
+    {
+     "ticker": "APO",
+     "lean": "short",
+     "reason": "Brightspeed has no petition or restructuring support agreement yet, and the exposure is small relative to Apollo's size. The loan marks are early-November quotes.",
+     "idea": "Apollo and Brightspeed bankruptcy"
+    },
+    {
+     "ticker": "OCSL",
+     "lean": "short",
+     "reason": "Disclosed Brightspeed exposure is small, and BDC discounts are already wide at 24-46%.",
+     "idea": "BDC short on private-credit redemption pressure"
+    },
+    {
+     "ticker": "",
+     "lean": "unclear",
+     "reason": "The Cable One and Optimum notes lack sources, and the evaluator has no data on the grace period outcome.",
+     "idea": "Cable credit after the Dec 9-16 grace period"
+    },
+    {
+     "ticker": "PLCEQ",
+     "lean": "short",
+     "reason": "Equity is already largely wiped out and has no residual value to short. Docket dates conflict across sources.",
+     "idea": "Children's Place Chapter 11"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-07 04:26:28.872075",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "373220.KS",
+     "lean": "unclear",
+     "reason": "Only a single unverified headline with no dossier: no outage duration, customer exposure, price action or filing to measure. LGES is a large cap, so a short production halt is likely small versus annual output. Order-shift to peers needs weeks to show up in data, so it fails the act-now and measurability tests. Watch for a Korean exchange disclosure on the outage and restart date.",
+     "idea": "LG Energy Solution cyberattack halts global battery plants, orders may shift to competitors"
+    },
+    {
+     "ticker": "006400.KS",
+     "lean": "long",
+     "reason": "Samsung SDI as a substitute beneficiary is speculative: no evidence of any customer re-allocation, and cell supply contracts are long-term and qualified per platform, so orders do not move within six weeks.",
+     "idea": "Competing battery makers gain orders from LGES outage"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-07 04:56:33.225867",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "006400.KS"
+     ],
+     "direction_lean": "long",
+     "driver": "LGES halted production at all global sites after a cyberattack detected Dec 6, with a phased restart and no date set. Uncommitted ESS and EV volume and customer inventory buffers are the fastest channels for reallocation to Samsung SDI. A Q4 ESS-over-EV revenue crossover is also reported for Samsung SDI.",
+     "why_now": "The halt is live and the restart is phased with no date. Customer inventory and reallocation decisions will show within days to weeks. Peer price data for Dec 7 is not verified, so the reaction may not be priced yet.",
+     "angle": "Verify first whether Samsung SDI moved on Dec 7-8 and by how much; if it is up more than 5%, require new information. Then check the DART filing directly for the halt scope and restart language. Look for customer statements from GM, Tesla and Stellantis on supply. Check for a restart announcement, which would kill the trade and fade any peer pop. Treat new-order headlines as PR until volume data appears. The LGES short side is the cleaner expression only if the restart slips past about 2 weeks, with the Q4 revenue-recognition shift confirmed in guidance.",
+     "measurable_by": "DART filings from LGES and Samsung SDI, restart announcements, KRX daily prices and volume for 006400.KS vs 373220.KS, and OEM supply statements from GM Ultium, Tesla Lansing and Stellantis NextStar.",
+     "sources": [
+      "https://biz.heraldcorp.com/article/10961013",
+      "https://www.koreatimes.co.kr/business/tech-science/20261207/lg-energy-solution-suspends-global-production-after-cyberattack",
+      "https://en.yna.co.kr/view/AEN20261207004051320"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [
+      1005
+     ],
+     "from_missions": [
+      1248,
+      1247
+     ]
+    },
+    {
+     "tickers": [
+      "373220.KS"
+     ],
+     "direction_lean": "short",
+     "driver": "Global all-site production halt at LGES with no restart date. The phased, entity-by-entity restart after security verification implies lost output and delayed revenue recognition, with ESS most exposed.",
+     "why_now": "The halt began Dec 6 and the restart is phased, so Q4 shipments are at risk. A Nov 27 vendor breach may be linked. Any extension of the halt would show in filings and customer statements within days.",
+     "angle": "Check how much the stock fell on Dec 7: if it fell more than 8%, the easy move is done, and the trade needs a restart slip beyond about 10 days. Estimate lost output per day from the 7.66tn won domestic sales figure, which is not a loss estimate. Kill the trade on a restart announcement within days, or if ransomware is ruled out and the halt proves precautionary and short. Check the Korean market structure for short-selling limits and liquidity.",
+     "measurable_by": "DART disclosures, restart announcements by site, OEM supply statements, KRX price and volume, and Q4 shipment commentary.",
+     "sources": [
+      "https://biz.heraldcorp.com/article/10961013",
+      "https://www.digitaltoday.co.kr/en/view/135779/lg-energy-solution-preemptively-halts-domestic-overseas-production-systems-after-cyberattack",
+      "https://startupfortune.com/lg-energy-solution-halts-production-at-every-plant-after-a-cyberattack/"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [
+      1005
+     ],
+     "from_missions": [
+      1247
+     ]
+    },
+    {
+     "tickers": [
+      "ORCL"
+     ],
+     "direction_lean": "short",
+     "driver": "Record CDS and bond yields, falling Project Jupiter loan marks (89-91 to about 85), OpenAI RPO concentration, a $20bn financing cap that looks used, and operating cash flow flattered by $11.4bn of prepayments. Positive FCF is only expected from H2 FY28.",
+     "why_now": "The Dec 14 print is about 1 week away, inside the 6-week window. Credit is already stressed and the print could confirm or relieve it.",
+     "angle": "Check whether the equity has already priced the credit stress, via its price action since Dec 4, and the CDS level versus peers. Read the 10-Q and the Nov 2 8-K for the financing headroom. Look at RPO concentration, capex guidance and any off-balance-sheet lease totals. The desk notes the OpenAI miss was partly an existing data point. Kill the trade if the equity has already dropped sharply or if management announces new financing or a prepayment-funded cushion. Consider the print as two-sided and size accordingly.",
+     "measurable_by": "Markit CDS, bond spreads, the Dec 14 results and 10-Q, loan marks on Jupiter, and the 8-Ks filed.",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1341439/000119312526447507/d131790d8k.htm",
+      "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1249
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "AVGO",
+     "lean": "short",
+     "reason": "Rejected within the last 7 days; no new information beyond the print on Dec 9, and the Fed hike makes it a coin flip.",
+     "idea": "Broadcom Dec 9 print and contingent Anthropic/OpenAI liabilities"
+    },
+    {
+     "ticker": "NVDA",
+     "lean": "short",
+     "reason": "Already rejected in the last 7 days; the 10-Q delay is known and the stock already fell, with conflicting data on Singapore and China.",
+     "idea": "Nvidia delayed 10-Q and Megaspeed export-control issues"
+    },
+    {
+     "ticker": "CABO",
+     "lean": "short",
+     "reason": "Rejected in the last 7 days; Dec 9 is a deal deadline, not a ruling, and no new data.",
+     "idea": "Cable One CoBank dispute and Chapter 11 risk"
+    },
+    {
+     "ticker": "OPTU",
+     "lean": "short",
+     "reason": "Previously rejected; grace periods are known and the company holds cash, which gives it negotiating leverage.",
+     "idea": "Optimum grace-period expiries on Dec 16 and Dec 31"
+    },
+    {
+     "ticker": "DJT",
+     "lean": "short",
+     "reason": "Held and rejected repeatedly; the margin call dates to Dec 4 and the data is unverified.",
+     "idea": "Trump Media bitcoin loan forced liquidation"
+    },
+    {
+     "ticker": "TBLD.L",
+     "lean": "long",
+     "reason": "The catalyst is public, the stock already fell about 30%, and it is a micro-cap and illiquid; the driver is a Steam CCU decay.",
+     "idea": "tinyBuild after Probably Stolen"
+    },
+    {
+     "ticker": "WULF",
+     "lean": "short",
+     "reason": "The bond is not launched or priced, so there is no measurable data yet; peers like CRWV, IREN and GLXY were already rejected.",
+     "idea": "TeraWulf $5bn bond and neocloud financing stress"
+    },
+    {
+     "ticker": "DHT",
+     "lean": "long",
+     "reason": "Freight and equity impacts were not tested with dated data; related names are on the watch list and killed repeatedly.",
+     "idea": "Hormuz tanker attacks"
+    },
+    {
+     "ticker": "OCSL",
+     "lean": "short",
+     "reason": "Exposure is only about 1% of NAV and a mark cut would be about 0.15%, which is immaterial; no filing yet.",
+     "idea": "Brightspeed Chapter 11 and BDC marks"
+    },
+    {
+     "ticker": "",
+     "lean": "unclear",
+     "reason": "There is no listed security for the Baltic Exchange; the judgment is reserved for months, which is not an act-now catalyst.",
+     "idea": "Mercuria v Baltic TD3C judgment"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-07 05:26:25.769789",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "373220.KS",
+     "lean": "short",
+     "reason": "Single unverified headline from a low-tier outlet (p=0.19) with no dossier, no confirmation of the halt, its duration, or price action. Nothing measurable in first-hand data yet (no company filing or KRX disclosure). Cyber halts usually last days, and cell inventories and the production-loss share of annual output are unknown. Reaction is probably already visible in the share price. Without confirmation it is a watch, not a candidate. Revisit if a KRX disclosure confirms the scope and duration, or if customers such as GM or Tesla, or Samsung SDI and SK On, show order shifts.",
+     "idea": "LG Energy Solution halted global production after a cyberattack, disrupting cell supply to EV and ESS customers; short LGES or long competitors Samsung SDI (006400.KS) and SK Innovation."
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-07 05:56:28.747358",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "247540.KQ",
+      "066970.KS",
+      "003670.KS"
+     ],
+     "direction_lean": "short",
+     "driver": "LGES global production halt after a cyberattack with no restart date. Korean cathode suppliers (EcoPro BM, L&F, POSCO Future M) depend on LGES volumes and may see call-offs paused or deferred.",
+     "why_now": "The halt was confirmed 6-7 Dec and restart is undated. Peers' reactions so far are intraday only. Cathode names were already hit by the 4 Dec KOSDAQ sell-off, and broker target cuts have started on EcoPro BM.",
+     "angle": "First, check the DART filing and each supplier's LGES revenue share, then look for any supplier statement or call-off notice. Second, check how much of the drop is already in the price: L&F is down 67% from its high, so POSCO Future M or EcoPro BM may be cleaner than L&F. Kill if LGES announces a restart within about a week or a sequential plant restart begins. Also check liquidity on each name.",
+     "measurable_by": "DART disclosures from LGES and the cathode makers; LGES restart notices; daily closes and volumes on the KRX/KOSDAQ names; monthly Korean battery-material export data",
+     "sources": [
+      "https://www.newspim.com/news/view/20261207000473",
+      "https://en.infomaxai.com/news/articleView.html?idxno=151849",
+      "https://www.koreatimes.co.kr/business/tech-science/20261207/lg-energy-solution-suspends-global-production-after-cyberattack"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [
+      1010
+     ],
+     "from_missions": [
+      1270,
+      1259,
+      1260
+     ]
+    },
+    {
+     "tickers": [
+      "006400.KS",
+      "096770.KS"
+     ],
+     "direction_lean": "unclear",
+     "driver": "Competing ESS suppliers (Samsung SDI, SK On) could take awarded ESS deliveries if the LGES outage drags on. LGES has leverage and ESS delivery risk, and its claim that ESS is mostly secured through 2028 rests on planned capacity.",
+     "why_now": "Restart is undated and no customer has confirmed a line stop. Peers' moves on 7 Dec were mixed: SDI fell intraday, SK Innovation was flat.",
+     "angle": "Test whether SDI has spare capacity and whether ESS customers (DTE and others) are re-sourcing. SK On has idle lines, but ESS readiness is unconfirmed. This is a pair or relative-value idea against LGES. Kill if the restart comes quickly or if there is no sign of customer re-sourcing in the next 2 weeks. Do not rely on the 32% revenue figure, which was a misreading.",
+     "measurable_by": "DART filings for ESS contract awards; customer statements; the Korean ESS tender results; the LGES restart notice",
+     "sources": [
+      "https://news.sbs.co.kr/english/article.do?news_id=N1008880965",
+      "https://www.koreaherald.com/article/10960562"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1260
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "373220.KS",
+     "lean": "short",
+     "reason": "Already down about 5.5% on the news and about 38% from its high. The restart date could come at any time, so the risk of a sharp rebound is high. The 32% revenue figure is a misreading.",
+     "idea": "Short LGES directly on the cyberattack halt"
+    },
+    {
+     "ticker": "051910.KS",
+     "lean": "short",
+     "reason": "The parent read-through is indirect and the halt is the headline name, which is already priced.",
+     "idea": "Short LG Chem as a parent exposure to LGES"
+    },
+    {
+     "ticker": "COGT",
+     "lean": "long",
+     "reason": "The FDA approval flag is unverified and no dossier backs it. The stock probably already moved on the news, and this is a watch at best.",
+     "idea": "Long Cogent on bezuclastinib approval in GIST"
+    },
+    {
+     "ticker": "NVDA",
+     "lean": "short",
+     "reason": "Rejected in the last 7 days. The late 10-Q is known and the Dec 9 deadline is binary, with no new information.",
+     "idea": "Short Nvidia on the late 10-Q and material weaknesses"
+    },
+    {
+     "ticker": "ORCL",
+     "lean": "short",
+     "reason": "Record CDS is already visible and the data is mostly second-hand. Dec 14 is unconfirmed, so it is not clearly actionable beyond what is priced.",
+     "idea": "Short Oracle on credit stress"
+    },
+    {
+     "ticker": "OCSL",
+     "lean": "short",
+     "reason": "The exposure is only 0.16% of NAV, which is too small, and the bankruptcy timing is unconfirmed.",
+     "idea": "Short Oaktree Specialty Lending on Brightspeed marks"
+    },
+    {
+     "ticker": "CABO",
+     "lean": "short",
+     "reason": "Rejected in the last 7 days, and the notes are already near 24 cents with no new information.",
+     "idea": "Short Cable One on missed interest and cross-default"
+    },
+    {
+     "ticker": "DJT",
+     "lean": "short",
+     "reason": "Already researched and rejected. The loan margin terms are unpublished, so there is no measurable trigger.",
+     "idea": "Short DJT on forced bitcoin selling"
+    },
+    {
+     "ticker": "DHT",
+     "lean": "long",
+     "reason": "The post-attack freight prints are not yet available and tanker equities rose on the attack day. No clear measurable transmission, and FRO has been rejected before.",
+     "idea": "Long VLCC owners on Hormuz and Fujairah attacks"
+    },
+    {
+     "ticker": "TBLD.L",
+     "lean": "long",
+     "reason": "This is a sell-the-news fade, but the stock is a micro-cap with liquidity too low to meet the tradability filter.",
+     "idea": "Short tinyBuild after the Probably Stolen peak"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-07 06:56:30.096263",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "ORCL"
+     ],
+     "direction_lean": "short",
+     "driver": "Oracle's funding path is under stress. 5y CDS hit a record 384.87bp on 4 Dec, with the stock at $97.52. The WSJ report says OpenAI revenue is ~20% below its internal Q4 target. $288bn of lease commitments sit outside reported borrowings, and almost half of Q1 operating cash flow came from customer prepayments.",
+     "why_now": "The Q2 FY27 print is on 14 Dec, inside the six-week window. The credit tape is already stressed, and the Dec 9 AVGO print and OpenAI funding headlines land first. Equity may not yet price the funding risk. HSBC sold Jupiter loan slices at mid-80s.",
+     "angle": "First, pull the current stock price and implied move after the 4 Dec drop, and check how much is already priced. Then read the Q2 10-Q for borrowings (should rise ~$10bn; flat or lower would be a surprise), lease commitments, capex pace vs the $90-95bn plan, prepayment share of operating cash flow, and the 2H FY28 positive-FCF timeline. Check RPO conversion (only ~13% within 12 months). Kill it if the CDS retraces sharply, OpenAI funding closes, or the implied move already exceeds the downside. Consider a put spread or a relative trade vs hyperscalers, since Oracle's operating numbers are strong.",
+     "measurable_by": "Oracle 5y CDS (Tradeweb/Markit), Oracle 10-Q and 8-K for borrowings, leases, capex and FCF, OpenAI round headlines, Oracle options implied move",
+     "sources": [
+      "Reuters via IDNFinancials (Markit data)",
+      "Oracle 8-K (sec.gov)",
+      "Bloomberg via Yahoo",
+      "thenextweb.com"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [],
+     "from_missions": [
+      1275,
+      1276
+     ]
+    },
+    {
+     "tickers": [
+      "WULF",
+      "APLD"
+     ],
+     "direction_lean": "short",
+     "driver": "Neocloud and miner financing strain. WULF plans a ~$5B high-yield bond that would roughly double its debt. Its Google backstop is only effective once each data hall commences and ends if Anthropic is rated IG for 3 months, so it is not live during construction. APLD has a ~$108.6M coupon due 15 Dec on 9.25% 2030 notes. CORZ's bridge margin steps up on fixed dates. WULF fell on 4 Dec mainly on the OpenAI report.",
+     "why_now": "The bond pricing or pull is imminent, the APLD coupon is due 15 Dec, and the OpenAI revenue-miss story is live. Hyperscaler capacity and bank-lending headlines are turning sour, which the desk's movers bank flags as the cue to move from wait to avoid or short.",
+     "angle": "Verify whether the WULF bond has actually launched, and its coupon, size and covenants. Check the 8-K for Google backstop terms and Anthropic's rating status. Confirm APLD's coupon payment against its cash balance and the status of its bridge loan and project bonds. Do not touch CORZ (held or killed in the last week). Kill if the bond prices tight with strong demand, as the Meta-backed CoreWeave loan did. Pick the cleaner name: WULF is the better fit and APLD is the secondary.",
+     "measurable_by": "WULF 8-Ks and prospectus, high-yield pricing (coupon and spread), APLD 8-K and coupon payment on 15 Dec, bond prices of the 2030 notes",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1083301/000162828026069810/wulf-20261104.htm",
+      "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000033/core-20261123.htm"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1277,
+      1276
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "373220.KS",
+     "lean": "short",
+     "reason": "The halt looks priced and the restart is likely quick (one outlet reports a partial Ochang restart on 7 Dec). Direct cathode supplier exposure over a 1-2 week halt is small. The damage estimate and restart date are unknown, so this is a watch.",
+     "idea": "LG Energy Solution cyberattack halt"
+    },
+    {
+     "ticker": "247540.KQ",
+     "lean": "short",
+     "reason": "Moves reflect sector weakness and company-specific news rather than the halt. Whether LGES cuts Q1 2027 call-offs is unverified.",
+     "idea": "Cathode suppliers EcoPro BM, L&F and POSCO Future M"
+    },
+    {
+     "ticker": "053800.KQ",
+     "lean": "long",
+     "reason": "Chasing a sentiment rally within 3 sessions of the headline breaks the no-sympathy-chase rule. Several moves have no disclosure behind them, and liquidity is thin for the small caps.",
+     "idea": "Korean cyber-security small caps (AhnLab, Piolink, Genians)"
+    },
+    {
+     "ticker": "KIO.JO",
+     "lean": "short",
+     "reason": "Transnet force majeure hits container terminals only. No bulk or rail impact is reported, and there is no price reaction in any listed name. Kumba's decline is structural.",
+     "idea": "Transnet cyberattack read-across to bulk miners (KIO, EXX, S32, GLEN)"
+    },
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "Already researched and killed several times this week, and rejected. The evidence is thin and contradictory: Brent fell on 4 Dec, freight is flat, and the post-attack window is empty.",
+     "idea": "Hormuz tanker equities (FRO, STNG, TRMD, DHT, INSW)"
+    },
+    {
+     "ticker": "ICE",
+     "lean": "short",
+     "reason": "No judgment is expected for months and the claim has been narrowed, so this needs an event far outside the six-week window.",
+     "idea": "Mercuria v Baltic TD3C judgment"
+    },
+    {
+     "ticker": "OCSL",
+     "lean": "short",
+     "reason": "Public BDC exposure is under 1% of the debt and immaterial to OCSL. No Chapter 11 filing yet, and trade marks are press-sourced and unverified.",
+     "idea": "Brightspeed distress and BDC marks"
+    },
+    {
+     "ticker": "MDIA",
+     "lean": "short",
+     "reason": "MediaCo's default is already known. Liquidity and size are doubtful, and FTHM and INV are rejected or illiquid distress names.",
+     "idea": "Dec 8 distress filings (INV, FTHM, MDIA)"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-07 07:26:32.018170",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "373220.KS",
+      "051910.KS"
+     ],
+     "direction_lean": "short",
+     "driver": "Reported global production shutdown at LG Energy Solution after a cyberattack, which would halt cell output and shipments to EV and energy-storage customers. Only two media reports are cited, p=0.17, and neither is confirmed by the company.",
+     "why_now": "The headline is fresh and the outage is ongoing if true. The repricing would come over days to weeks as the company confirms the duration, and any delayed deliveries or Q4 shipment hits would follow.",
+     "angle": "First, verify the report against first-hand sources: a KRX disclosure or DART filing, an LGES statement, and the Korean-language press. Check whether this is a real company-wide shutdown or a partial IT disruption. If the company denies it or says production has resumed, kill the idea. Then check the 373220.KS price action since the headline and the LG Chem (051910.KS) reaction, since LG Chem holds a stake in LGES. Size materiality: a few days' lost output against quarterly revenue, and whether customers have inventory buffers. Look for non-obvious beneficiaries, namely competing cell makers (Samsung SDI, SK On, CATL, Panasonic) if customers re-source. Check the liquidity gate: both are large caps, so liquidity is fine.",
+     "measurable_by": "KRX/DART disclosures and company statements on production status; daily 373220.KS and 051910.KS price and volume; customer or OEM production notices (GM Ultium, Hyundai, Tesla, ESS integrators); Korean exports data.",
+     "sources": [
+      "https://news.google.com/rss/articles/CBMirwFBVV95cUxNU0oxOEZMcjJQMXVvUlJLQ0tvX3dieDYzNFpjdHBISVBqMmxoa1VwQTFUSlp6OXdZWFEwQm5hOXJ2aUlCRzJwd2J0Y2Y4VjhYZ2hWbkUzUFNoU2FVR2pFM1BjWDdtdGV6U3ZydTFGRHR5bmlxTGlZV0ZxUmlFbXpFMmViNEZTY1NHcmV6ajRGSXFlRUxNY2FXZnNUcnJ5T1E1TzZKbXFtTVQzY2p3RnVJ?oc=5",
+      "https://news.google.com/rss/articles/CBMiygFBVV95cUxPVnV6RG9rSzVrT0dQekRZT0dVTGRQUUtmWEJIU0hBaHptdHc2TlIwYlprRVdETDdYN0xFYjYxMTZTa3hueVNWLVIxeElWOFJTZFktRDA2UWtadW16V3NIdjYwZm9FR0RMR3ltTy1MTnloS0lRMElrdXNqbUJrZ0ZXbXNSU1M0eUZhQXJnZlplRjBQaEN3N3Y1OXZKSHBCSFhjUVpDOGtHM3l3Z3lXMy1ZX0dWaWF4N2s2T25vNnc0bDRwazYzbHl6ZUVB?oc=5"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [
+      1018,
+      1019
+     ],
+     "from_missions": []
+    }
+   ],
+   "passed_on": []
+  }
+ },
+ {
+  "ts": "2026-12-07 07:56:41.628468",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "ORCL"
+     ],
+     "direction_lean": "short",
+     "driver": "Fiscal Q2 FY27 10-Q on a reported Dec 14 after-close date. The $20bn FY27-FY30 capital-markets cap looks fully used by the November $10bn stock issue plus $10bn notes. FCF is negative while about $1.5bn a quarter of dividends continues. $288bn of uncommenced leases and the Jupiter force majeure notice add risk. Banks (HSBC, ING, SocGen) are selling Jupiter and data-centre loans.",
+     "why_now": "The print is about one week away. The OpenAI revenue miss (WSJ, Dec 4) and the Jupiter loan sell-down are live now. The stock fell about 9% in five days to about $97.52, below the roughly $116 issue price.",
+     "angle": "First confirm the Dec 14 date from an Oracle release or 8-K. Then check the 10-Q for post-quarter financing, lease commitments, RPO quality and the share of OpenAI in RPO. Check whether the deferred revenue doubling is customer prepayments and whether it reverses. Compare the price drop with options-implied move and skew so the short is not already priced. Kill it if Oracle announces new funding that covers the gap, or if RPO and cash conversion beat. ORCL was not in the recent rejected list, but it is held in the OpenAI chain, so check overlap with the CRWV and AVGO rejections.",
+     "measurable_by": "Oracle 10-Q and 8-Ks (capex, lease commitments, debt and equity issuance, RPO, deferred revenue); loan-sale pricing quotes for Jupiter debt; ORCL CDS.",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm",
+      "https://thenextweb.com/news/openai-revenue-target-wsj-ai-stocks-fall"
+     ],
+     "urgency": "now",
+     "priority": 5,
+     "from_leads": [],
+     "from_missions": [
+      1283,
+      1288
+     ]
+    },
+    {
+     "tickers": [
+      "CBRS"
+     ],
+     "direction_lean": "short",
+     "driver": "Cerebras's November 10-Q disclosed late OpenAI deliveries and service credits, which is first-hand deferral evidence. OpenAI is also a lender and warrant holder to Cerebras. The reported 20% OpenAI revenue miss and the funding round cut from $30B to $20B raise the odds that OpenAI slows payments or deliveries.",
+     "why_now": "The WSJ story broke Dec 4 and the market is repricing the OpenAI counterparty chain. Cerebras's disclosure predates the story, so it may not be fully priced.",
+     "angle": "Check the 10-Q for OpenAI share of revenue and backlog, the size of the service credits, and warrant and loan terms. Check the price move since Dec 4 and the liquidity and borrow cost. Kill it if OpenAI confirms the contract schedule or funding closes at full size. The tradability filter has not been run on CBRS.",
+     "measurable_by": "Cerebras 10-Q and 8-Ks (customer concentration, RPO, credits); OpenAI funding announcements.",
+     "sources": [
+      "https://thenextweb.com/news/openai-revenue-target-wsj-ai-stocks-fall"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1288
+     ]
+    },
+    {
+     "tickers": [
+      "WULF"
+     ],
+     "direction_lean": "short",
+     "driver": "TeraWulf's reported ~$5bn high-yield bond had not launched as of Dec 7, with no filing, pricing or rating action found. Neocloud credit is repricing wider: CoreWeave CDS is at a record, Anthropic is expected to be rated junk, and there is a data-centre bond drought. The Google backstop on the Hawesville leases is not live during construction.",
+     "why_now": "The deal is pending and the market is wider, so the funding is at risk of failing or pricing much higher. Hyperscalers have flagged third-party capacity delays, which matches the desk's movers-bank signal for neocloud financing stress.",
+     "angle": "Verify whether the deal has launched by checking 8-Ks and Bloomberg or IFR headlines, and the pricing against recent neocloud comparables rather than the Cipher 6.00% deal. Check cash runway and construction capex needs. Kill it if the bond prices at a tolerable coupon and is well covered. CORZ and IREN were recently watched or rejected, so use WULF as the cleaner expression of the same theme.",
+     "measurable_by": "WULF 8-Ks and 424B filings; the bond's launch, pricing and rating; CoreWeave CDS; APLD notes yields.",
+     "sources": [
+      "https://finance.yahoo.com/technology/ai/articles/terawulf-plans-5b-bond-sale-151700047.html",
+      "https://www.sec.gov/Archives/edgar/data/1083301/000162828026069810/wulf-20261104.htm"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1287
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "NVDA",
+     "lean": "short",
+     "reason": "The NT 10-Q and the Dec 9 deadline are known, and NVDA is already in the rejected list with no new information beyond what is priced. The Audit Committee did not withdraw reliance on the financial statements. The stock is already down sharply from 206.7 to 166.2 since early November.",
+     "idea": "Nvidia 10-Q delay, material weaknesses and export-rule fallout"
+    },
+    {
+     "ticker": "DJT",
+     "lean": "short",
+     "reason": "Already held, researched and rejected. The margin call is unconfirmed by any filing, and the Dec 14 vote is a merger vote, not a loan decision.",
+     "idea": "Trump Media bitcoin-backed loan liquidation"
+    },
+    {
+     "ticker": "RIOT",
+     "lean": "short",
+     "reason": "Already held and recently rejected. The Dec 31 maturity is more than six weeks away and the status of the bridge loan is unknown.",
+     "idea": "Riot $573M bridge maturity Dec 31"
+    },
+    {
+     "ticker": "MSTR",
+     "lean": "short",
+     "reason": "Already held and rejected. Its 8-Ks show no BTC sales and it has a cash cushion of about $4.5B.",
+     "idea": "Strategy forced selling"
+    },
+    {
+     "ticker": "373220.KS",
+     "lean": "long",
+     "reason": "There is no evidence of customer order transfers or call-off cuts. Seven plants restarted within about 30 hours and the market partly priced the outage. The cyber attack looks short-lived.",
+     "idea": "LGES halt: beneficiaries Samsung SDI and SK On, or Korean materials suppliers"
+    },
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "Already researched and killed several times. The Dec 4 rise does not track spot freight, and the Dec 5-7 prices are missing. The INSW dividend adjustment is mechanical.",
+     "idea": "Hormuz tanker equities"
+    },
+    {
+     "ticker": "EXX.JO",
+     "lean": "unclear",
+     "reason": "The Transnet incident affects container terminals and the NAVIS system, not bulk coal or iron ore. There is no bulk disruption and no price data.",
+     "idea": "Transnet cyber force majeure impact on bulk exporters"
+    },
+    {
+     "ticker": "OPTU",
+     "lean": "short",
+     "reason": "The cable credit note is unverified, has no sources and gives no dated driver. It is in the recently rejected list and Lightpath's status is unchecked.",
+     "idea": "Optimum/Altice USA Lightpath silo and cable credit calendar"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-07 09:26:16.430577",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "950160.KQ",
+     "lean": "short",
+     "reason": "The Phase 3 failure was already announced, so the move is likely priced or underway. There is no first-hand data on price action, coverage or liquidity. A KOSDAQ biotech may also face tradability and borrow limits for shorts. The pipeline catalyst is gone and nothing new is pending within six weeks.",
+     "idea": "Kolon TissueGene TG-C (Invossa) failed its second Phase 3 trial, so short on the lost US approval path."
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-07 10:26:18.519137",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "373220.KS",
+     "lean": "short",
+     "reason": "Single lead with p=0.12, a low-probability flag, and the source is a Yahoo Finance headline aggregate with no first-hand confirmation (no company filing, KRX disclosure or outage duration). The dossiers contain nothing on it. Impact is unmeasured: no data on halt length, inventory buffers, or customer line stoppages. A cyber outage typically lasts days, and a short without a measured driver would fade quickly. It would qualify only if a KRX disclosure confirms a multi-week halt or an automaker announces a production cut.",
+     "idea": "LG Energy Solution global production halt after cyberattack; short LGES or play automaker customers and supply chain"
+    },
+    {
+     "ticker": "051910.KS",
+     "lean": "unclear",
+     "reason": "LG Chem is only a parent-holding proxy for LGES and the link is indirect. There is no evidence of material exposure from the halt, and the underlying event is unverified.",
+     "idea": "LG Chem as a sympathy name on the LGES cyberattack"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-07 10:56:27.056838",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "DJT",
+     "lean": "unclear",
+     "reason": "DJT was researched and rejected within the last 7 days, and the desk holds open and killed entries on it. The S-4 filing is a procedural step toward a merger already known, with no new measurable driver or price data. Closing is also likely beyond six weeks.",
+     "idea": "Trump Media S-4 filing for the TAE Fusion merger"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-07 11:26:17.811085",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "950160.KQ",
+     "lean": "short",
+     "reason": "Phase 3 failure headline is likely already priced, with no new data to act on. Liquidity on KOSDAQ is uncertain and the source flag is low-probability (p=0.22). Any further short would need new information, such as a trading halt or a financing event.",
+     "idea": "Kolon TissueGene Invossa (TG-C) failed both US Phase 3 trials"
+    },
+    {
+     "ticker": "373220.KS",
+     "lean": "short",
+     "reason": "The cyberattack and global production halt rest on a single witness-grade source (p=0.18) and are unverified. No official filing or customer data is available to measure impact. If confirmed, the key check would be the duration of the halt and customer deliveries, so it stays a watch until then.",
+     "idea": "LG Energy Solution halts global production after cyberattack"
+    },
+    {
+     "ticker": "BHF",
+     "lean": "unclear",
+     "reason": "The 8-K Item 1.02 summary does not name the counterparty or economics, so there is no direction and no measurable driver. Read the filing text first. It is not a candidate until the content is known.",
+     "idea": "Brighthouse Financial 8-K terminating a material definitive agreement"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-07 12:56:27.687485",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "NVO",
+     "lean": "short",
+     "reason": "Headline-only lead: retatrutide is a Phase 3 read-out, Lilly's own tirzepatide is the comparator, and there is no first-hand price, prescription or order data showing repricing within six weeks. Competitive pressure on Novo is widely anticipated, and the lead gives no price action or coverage notes to test whether it is priced. Retatrutide launch is likely a year or more away, so the driver needs an event months out. Watch for weekly US script data on Zepbound vs Wegovy and any Novo guidance change.",
+     "idea": "Short Novo Nordisk on Lilly's retatrutide Phase 3 outperformance versus Zepbound"
+    },
+    {
+     "ticker": "LLY",
+     "lean": "long",
+     "reason": "Data likely priced on the day; no sympathy chase within 3 sessions of a headline pop, and the commercial benefit of retatrutide is a distant event (filing, approval, launch). No measurable near-term driver beyond weekly prescription trends already in the stock.",
+     "idea": "Long Eli Lilly on retatrutide Phase 3 beating Zepbound"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-07 13:26:16.361419",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "SPICEJET.NS",
+     "lean": "short",
+     "reason": "Auditor resignation is a real governance red flag, but the tickers lack liquidity and tradability data. The stock is likely already weak and has been distressed for years. The dossier has no first-hand data on lender or lessor exposure, price action, or timing of repricing. SpiceJet is also an Indian small-cap, probably with restricted shorting and no clear 6-week catalyst. Needs filings (auditor letter, delayed results, lessor actions) before it qualifies.",
+     "idea": "SpiceJet auditor resigns citing persistent lack of information; short SpiceJet or hit lessors and lenders."
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-07 13:56:33.669361",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "ADMCM.HE"
+     ],
+     "direction_lean": "short",
+     "driver": "Admicom Oyj profit warning: 2026 guidance specified lower (inside information release). Matches the pattern of micro-caps mid-ERP/DC cutover warning before AGM.",
+     "why_now": "Warning released today; the repricing is underway. The desk needs to see how much of the cut is already in the opening move.",
+     "angle": "Read the release first: old vs new guidance range for revenue and EBITDA, and the stated cause (customer churn, delayed deliveries, a cost step-up, one-offs). Check the price reaction and volume today; if the stock already fell 15%+ it is priced, so only take a fade of the bounce if the cause looks structural. Verify liquidity: market cap and daily value likely sit under the $2M/day tradability bar, so confirm before spending time. Kill if the cut is a timing shift or one-off.",
+     "measurable_by": "Admicom stock exchange release (inside information), Q3 interim report, Nasdaq Helsinki price and volume data",
+     "sources": [
+      "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOdDJjRS1uNUFkYUljT2s3TWdyQ0VnSTVMNVZRS0ROX05RQUFMaFl2azc1N0JSZU1rSHJTbGxqNDJoQVUwMDcteGljdnBxUzhPVHctaDdKLVExdlhYTGNFWDFpOWFCRFQ1M0MwNnJha3NCTWhfdFpLZ213bk1WSGk1NFNkMGJ6Tk1FbWdZN2FEVFc5VmZPcjlZVE1XVFA2QXM1YlNPSUcwWU9VQ0k4VzkySC1KbkdwZVlDdHdKdzNEX1RxYmZxVTZCVm9JRVFkanA2d2xydFBZcw?oc=5"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": []
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "LLY",
+     "lean": "long",
+     "reason": "Head-to-head retatrutide data is a headline pop with no measurable repricing left in six weeks; the large-cap move is likely priced. NVO and VKTX effects are second-order, and no new information beyond the press release.",
+     "idea": "Lilly retatrutide beats Zepbound in Phase 3; long LLY, short NVO/VKTX"
+    },
+    {
+     "ticker": "NVO",
+     "lean": "short",
+     "reason": "Competitive read-through is already widely known; no dated, measurable catalyst inside six weeks.",
+     "idea": "Short Novo on retatrutide superiority"
+    },
+    {
+     "ticker": "BRTX",
+     "lean": "short",
+     "reason": "Nasdaq deficiency notice is routine with a 180-day cure period, so the delisting event is months away. Micro-cap, likely illiquid and hard to borrow.",
+     "idea": "BioRestorative Nasdaq listing deficiency"
+    },
+    {
+     "ticker": "HEPA",
+     "lean": "unclear",
+     "reason": "Terminated agreement is unidentified, so there is no measurable driver or clear transmission. Micro-cap shell-like biotech, probably below the liquidity bar.",
+     "idea": "Hepion Item 1.02 termination of material agreement"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-07 16:26:16.973601",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "373220.KS",
+     "lean": "unclear",
+     "reason": "Single unverified headline (p=0.17) with no dossier, no data on the duration of the halt, customer order shifts, or price reaction. No measurable first-hand series, and the buyer channel is unproven. Cell-maker switching takes quarters, not six weeks, so it is a watch until LGES confirms scope and duration in a filing.",
+     "idea": "LG Energy Solution halts global production after a cyberattack; customers may shift to rival cell makers"
+    },
+    {
+     "ticker": "006400.KS",
+     "lean": "long",
+     "reason": "Samsung SDI as a substitute beneficiary is speculative. Qualification contracts for automotive cells take many months, so a short outage would not move orders. No data shows any order transfer.",
+     "idea": "Competing cell makers (e.g. Samsung SDI) gain share from LGES outage"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-07 17:26:17.336928",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "Single unverified Iran claim; the desk already researched and killed FRO several times this week. The watch list says the oil weekend is two-sided (IRGC mine claims vs Iran saying the strait could reopen within two days). There is no first-hand freight data, and no new information has arrived.",
+     "idea": "Tanker names FRO/DHT/INSW rally on Iran's claim that five tankers hit mines in Hormuz"
+    },
+    {
+     "ticker": "DHT",
+     "lean": "long",
+     "reason": "Same unverified headline with no confirming data such as VLCC spot rates or AIS transits. Sympathy chase rule applies, and the move may reverse if the strait reopens.",
+     "idea": "VLCC owner DHT benefits from Hormuz disruption tightening tanker supply"
+    },
+    {
+     "ticker": "INSW",
+     "lean": "long",
+     "reason": "No measured driver yet. Claim is unverified and conflicts with reopening reports. Would need Baltic/VLCC rate data and war-risk insurance premiums to qualify.",
+     "idea": "International Seaways long on Hormuz mine incident"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-07 17:56:28.204661",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "BDTX",
+     "lean": "long",
+     "reason": "Phase 2 readout is already public, so the pop is likely priced and sympathy chasing is barred within 3 sessions. The data is a company press release, not a measured series. There is no dated catalyst within 6 weeks, and the liquidity and market cap are unverified for a small-cap biotech. Needs price action and trial data (response rate, durability vs. approved options) before it qualifies.",
+     "idea": "Black Diamond silevertinib positive Phase 2 in frontline NSCLC with EGFR non-classical mutations"
+    },
+    {
+     "ticker": "PUBC",
+     "lean": "short",
+     "reason": "An auditor change at a micro-cap is a 'might' signal with no measured driver. The stock is likely under $1 and illiquid, so it fails the tradability filter. An Item 4.01 filing does not show disagreements unless the 8-K says so, and it has no clear transmission or near-term repricing event.",
+     "idea": "Purebase auditor change (8-K Item 4.01) as a going-concern or accounting red flag"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-07 18:26:18.582260",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "950160.KQ",
+     "lean": "short",
+     "reason": "The Month 12 miss is already public, so the stock has likely gapped. Liquidity and tradability on KOSDAQ are unverified, and no dossier or price data supports a short today.",
+     "idea": "Kolon TissueGene TG-C phase 3 missed both pain and function endpoints"
+    },
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "FRO was researched and killed within the last week and is currently held on the watch list. The IRGC claim is unverified and the desk notes Iran said the strait could reopen within two days. No material new information, and the other tanker names are the same sympathy trade.",
+     "idea": "Hormuz tanker explosions lifting tanker rates (FRO, DHT, INSW, TNK, STNG)"
+    },
+    {
+     "ticker": "LLY",
+     "lean": "long",
+     "reason": "The head-to-head result is a headline pop with no first-hand data series to measure over six weeks. Sympathy entries within 3 sessions are barred, and the desk has no dossier on it. The NVO short is likely priced in after the long-running incretin share loss.",
+     "idea": "Retatrutide beats Zepbound in a head-to-head phase 3 trial, pressuring NVO"
+    },
+    {
+     "ticker": "XOM",
+     "lean": "unclear",
+     "reason": "The Iran mine claim is unverified and oil is two-sided, with Brent already down 8.7% post-midterms. XOM is a headline name with no clear transmission and no new data.",
+     "idea": "Iran says four tankers hit mines in Hormuz"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-07 18:56:26.717945",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "GOVX",
+     "lean": "short",
+     "reason": "A 424B4 filing means the offering has already priced, so the dilution drop has likely happened already. GeoVax is a micro-cap that probably fails the liquidity and price filter (>$1 and ~$2M+ traded a day). The raw flag carries no first-hand data on price action, deal size or discount to show an unpriced move, and no non-obvious transmission link.",
+     "idea": "Short GeoVax Labs on dilution from the final prospectus (424B4) for a registered offering"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-07 20:26:27.003569",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "EGLX",
+     "lean": "short",
+     "reason": "Insolvency/SISP is a slow legal process. The filing is official, but no near-term repricing catalyst is dated within six weeks. Equity is likely a sub-$1, illiquid microcap that fails the tradability filter (price above $1, ~$2M/day). The impairment is probably already priced. No dossier data on price, liquidity or bid deadlines was provided.",
+     "idea": "Enthusiast Gaming Holdings court-supervised sale and investment solicitation process; equity likely impaired"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-07 21:26:18.320590",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "Already researched and killed twice this week and on the rejected list; the Hormuz tanker strike gives no new first-hand data. The Oil/Hormuz story is two-sided (reopening proposal vs mines), and the 12% probability flag is weak. Needs new information to resubmit.",
+     "idea": "Tanker strike in the Strait of Hormuz off Oman lifts tanker/shipping-risk premia"
+    },
+    {
+     "ticker": "LNG",
+     "lean": "long",
+     "reason": "Headline-only: the lead is a single unverified strike with no measured flows or LNG spot/freight data. Brent already fell 8.7% post-midterms on deal hopes, so the direction is unclear. Not measurable in first-hand data, so it is a watch, not a candidate.",
+     "idea": "Cheniere as an LNG supply-disruption beneficiary after the Hormuz LNG tanker fire"
+    },
+    {
+     "ticker": "ACUR",
+     "lean": "unclear",
+     "reason": "The 8-K summary has no operating details, no price or volume evidence, and no clear transmission. Likely a micro-cap that fails the liquidity and tradability filter (under $2M a day), and the new debt and acquisition size are unknown.",
+     "idea": "Acura Pharmaceuticals asset acquisition and new direct financial obligation per 8-K"
+    }
+   ]
+  }
  }
 ]

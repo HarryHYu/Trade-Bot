@@ -712,5 +712,39 @@
   "created": "2026-12-06 01:03:32.235150",
   "fired": null,
   "note": ""
+ },
+ {
+  "id": 40,
+  "thesis": 36,
+  "ticker": "MYR.AX",
+  "direction": "long",
+  "kind": "price",
+  "op": "close_above",
+  "level": 0.225,
+  "keywords": [],
+  "description": "MYR closes above A$0.225 after the AGM, meaning it has recovered its pre-item level. Small size.",
+  "status": "armed",
+  "created": "2026-12-07 00:03:04.152022",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 41,
+  "thesis": 36,
+  "ticker": "MYR.AX",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "myer",
+   "david jones",
+   "raising"
+  ],
+  "description": "Headline contains Myer, David Jones and raising (or placement). Sent back for a fast check.",
+  "status": "armed",
+  "created": "2026-12-07 00:03:04.152031",
+  "fired": null,
+  "note": ""
  }
 ]
