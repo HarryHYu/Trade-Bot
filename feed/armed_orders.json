@@ -13,7 +13,7 @@
    "southeast asia"
   ],
   "description": "Long 6669.TW (fast check) on Nvidia resumption headline",
-  "status": "armed",
+  "status": "cancelled",
   "created": "2026-12-03 00:03:20.668432",
   "fired": null,
   "note": ""
@@ -32,10 +32,10 @@
    "licence"
   ],
   "description": "Short 6669.TW (fast check) on confirmed Wiwynn Malaysia licence exposure",
-  "status": "armed",
+  "status": "fired",
   "created": "2026-12-03 00:03:20.668442",
-  "fired": null,
-  "note": ""
+  "fired": "2026-12-08 00:40:13.554367",
+  "note": "news: Re-check watch: 6669.TW "
  },
  {
   "id": 3,
@@ -51,7 +51,7 @@
    "cancel"
   ],
   "description": "Short DELL (fast check) on Dell Southeast Asia cancellations",
-  "status": "armed",
+  "status": "cancelled",
   "created": "2026-12-03 00:03:20.668445",
   "fired": null,
   "note": ""
@@ -406,10 +406,10 @@
    "payment"
   ],
   "description": "Event, short: CoreWeave, misses, payment (outside news sources only)",
-  "status": "armed",
+  "status": "fired",
   "created": "2026-12-04 01:02:11.855797",
-  "fired": null,
-  "note": ""
+  "fired": "2026-12-08 00:40:17.437048",
+  "note": "news: Re-check watch: CORZ "
  },
  {
   "id": 23,
@@ -425,10 +425,10 @@
    "advisers"
   ],
   "description": "Event, short: CoreWeave, restructuring, advisers",
-  "status": "armed",
+  "status": "fired",
   "created": "2026-12-04 01:02:11.855803",
-  "fired": null,
-  "note": ""
+  "fired": "2026-12-08 00:40:19.325062",
+  "note": "news: Armed trigger fired: CORZ "
  },
  {
   "id": 24,
@@ -440,7 +440,7 @@
   "level": 10.5,
   "keywords": [],
   "description": "Price, short: CORZ closes below $10.50 (back under the pre-relief range, with funding and dilution worries taking over)",
-  "status": "armed",
+  "status": "cancelled",
   "created": "2026-12-04 01:02:11.855805",
   "fired": null,
   "note": ""
@@ -744,6 +744,113 @@
   "description": "Headline contains Myer, David Jones and raising (or placement). Sent back for a fast check.",
   "status": "armed",
   "created": "2026-12-07 00:03:04.152031",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 42,
+  "thesis": 37,
+  "ticker": "ORCL",
+  "direction": "short",
+  "kind": "price",
+  "op": "close_below",
+  "level": 88.0,
+  "keywords": [],
+  "description": "Close below $88.00: the market is rejecting the print and breaking below the Dec 7 low of $92.28.",
+  "status": "cancelled",
+  "created": "2026-12-08 00:03:32.244943",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 43,
+  "thesis": 37,
+  "ticker": "ORCL",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "oracle",
+   "downgrade",
+   "junk"
+  ],
+  "description": "Downgrade to junk: a cut would force index selling of its bonds.",
+  "status": "fired",
+  "created": "2026-12-08 00:03:32.244950",
+  "fired": "2026-12-08 00:13:15.660644",
+  "note": "news: Barclays downgrades Oracle's debt rating: Cash may run out by November next year, potentially becoming \"junk bonds.\" - Longbridge https://news.google.com/rss/articles/CBMiUkFVX3lxTE1DSkw3V2s0NnhjajFmckVRZWc2ZlhySm1DR1huOG05bjk2VDdqZVhpVVlJNzhVSVk4SWszWmxGOUpLV002ZkNEd0hEVTNCTjJiZWc?oc=5"
+ },
+ {
+  "id": 44,
+  "thesis": 37,
+  "ticker": "ORCL",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "oracle",
+   "openai",
+   "contract",
+   "cut"
+  ],
+  "description": "Counterparty channel that would actually hit the numbers.",
+  "status": "cancelled",
+  "created": "2026-12-08 00:03:32.244953",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 45,
+  "thesis": 38,
+  "ticker": "ORCL",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "oracle",
+   "moody's",
+   "downgrade"
+  ],
+  "description": "Headline contains Oracle, Moody's and downgrade and is dated after Dec 8, 2026. A headline saying junk or Ba1 makes it urgent.",
+  "status": "armed",
+  "created": "2026-12-08 00:14:19.806993",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 46,
+  "thesis": 38,
+  "ticker": "ORCL",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "oracle",
+   "s&p",
+   "bb+"
+  ],
+  "description": "Headline contains Oracle, S&P and BB+.",
+  "status": "armed",
+  "created": "2026-12-08 00:14:19.807000",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 47,
+  "thesis": 38,
+  "ticker": "ORCL",
+  "direction": "short",
+  "kind": "price",
+  "op": "close_below",
+  "level": 85.0,
+  "keywords": [],
+  "description": "ORCL closes below $85.00 after Dec 14, a breakdown below the Dec 7 low of $92.28 after the print. Trade at small size.",
+  "status": "armed",
+  "created": "2026-12-08 00:14:19.807004",
   "fired": null,
   "note": ""
  }

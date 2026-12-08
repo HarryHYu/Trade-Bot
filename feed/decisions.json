@@ -11975,5 +11975,1595 @@
     }
    ]
   }
+ },
+ {
+  "ts": "2026-12-07 21:56:32.653369",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "373220.KS"
+     ],
+     "direction_lean": "short",
+     "driver": "Cyberattack reportedly disrupting LG Energy Solution's global battery production (BleepingComputer). Production halts hit deliveries to automakers and ESS customers and could cause a guidance or earnings miss.",
+     "why_now": "The report is fresh and the disruption is ongoing, so the scope and duration of the outage are being priced now. The market is also risk-off, with VIX around 26.",
+     "angle": "First verify the scope: which plants are down, for how long, and whether LGES has issued a KRX disclosure or statement confirming it. Check the 373220.KS price reaction and volume since the report. Then look at customers (GM Ultium, Stellantis, Tesla, Honda) for production-stoppage notices. Also look at non-obvious beneficiaries: Samsung SDI, SK On, CATL and Panasonic. Kill it if LGES says production is restored within days or the impact is immaterial, or if the stock has already dropped hard. Cyber outages usually resolve quickly, so size small and keep the time horizon short.",
+     "measurable_by": "KRX/DART disclosures from LGES, company statements, customer plant-status notices, 373220.KS price and volume, and Q4 guidance commentary.",
+     "sources": [
+      "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPMTdDdzJzTGo4aTlUSlJRdEp4dmdrQ3E4VzkzbkIyYlZMQTN6YlZPMlpyOHkzemRMVnhGVmVGRmJHWTg3Z1hmZFpNRmFlc3JKajNfQ3FQOTBHdmxZcG9oam9seTFzQ0JRVWpmMGEzbVhrNjZIM3FfWTVGS1h5QUUzaHpNRHlrQ19IcFdocmYtaDhod01MaWE1czBIdXdYc0ZkZ0s2Ul82M2k?oc=5"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [
+      1050
+     ],
+     "from_missions": []
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "GDC",
+     "lean": "short",
+     "reason": "Nasdaq deficiency notices are routine and usually carry a 180-day cure period. The stock is a likely sub-$1 micro-cap that fails the tradability filter, and the catalyst is months away.",
+     "idea": "GD Culture Group Nasdaq continued-listing deficiency notice"
+    },
+    {
+     "ticker": "",
+     "lean": "short",
+     "reason": "No ticker is given and it is a new shell-like filer with no listed security to trade. The company is transferring its listing, so the notice is not an act-now driver.",
+     "idea": "AIAI Holdings delisting notice and listing transfer"
+    },
+    {
+     "ticker": "BCTX",
+     "lean": "short",
+     "reason": "The filing body is not shown, so the size and terms of the financing are unknown. Dilution from small-cap biotech financings is generic and the stock may be illiquid. This is a watch until the terms are confirmed.",
+     "idea": "BriaCell 8-K material agreement and unregistered equity sales"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-07 22:26:23.061661",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "ALB"
+     ],
+     "direction_lean": "unclear",
+     "driver": "8-K disclosing exit or disposal costs and a material impairment tied to Albemarle's lithium operations. This is an official filing, so the size and location of the writedown are checkable today.",
+     "why_now": "The 8-K is fresh and the market has not yet digested the size or the asset. Lithium economics and the sharp risk-off tape add to the uncertainty. The reaction to the filing is likely within days.",
+     "angle": "Read the 8-K Items 2.05 and 2.06 first. Pull the impairment amount, which assets or sites are affected, the cash vs non-cash split, and any capex or volume cuts. Then check whether it was pre-announced on the last earnings call, and look at ALB's price action since the filing. It is a long if the cuts are supply-disciplined and cash-positive. It is a short if the impairment signals a lower price deck or covenant pressure. Kill it if the charge is non-cash, small relative to the asset base and already guided.",
+     "measurable_by": "ALB 8-K (Items 2.05/2.06) and the following 10-Q or earnings release; spot lithium carbonate/hydroxide prices (GFEX, Fastmarkets)",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/915913/000091591326000136/0000915913-26-000136-index.htm"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [
+      1057
+     ],
+     "from_missions": []
+    },
+    {
+     "tickers": [
+      "MAT"
+     ],
+     "direction_lean": "short",
+     "driver": "8-K Item 2.04 triggering event that accelerates or increases a direct financial obligation, which could pull debt repayment forward and squeeze liquidity or credit terms.",
+     "why_now": "The filing is fresh and was not covered in the notes. It lands in a risk-off market (VIX ~26) just ahead of the holiday toy season, when working capital is most stretched.",
+     "angle": "Read the 8-K to see what triggered the event. Check whether it is a covenant breach, a ratings trigger, or a technical or cross-default matter, and whether a waiver has been obtained. Then size the accelerated amount against cash and revolver availability. Check the bond and CDS reaction, and any rating action. Kill it if the trigger is technical and waived or refinanced, or if liquidity is ample.",
+     "measurable_by": "MAT 8-K Item 2.04 and exhibits; revolver and credit agreement terms in the 10-K/10-Q; bond prices (TRACE); rating agency actions",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/63276/000006327626000016/0000063276-26-000016-index.htm"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [
+      1055
+     ],
+     "from_missions": []
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "RIOT",
+     "lean": "long",
+     "reason": "RIOT was rejected in the last 7 days and is already on the desk's open watch list. The $9.1B Anthropic deal is a headline pop with no new information, and the no-sympathy-chase rule applies. Capex-heavy neocloud financing risk is also a concern.",
+     "idea": "Anthropic $9.1B data center hosting deal shifts Riot toward AI compute leasing"
+    },
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "FRO was researched and killed several times this week and is also open on the watch list. The Hormuz mine reports are two-sided and unverified: Iran says the strait could reopen within two days. Tanker equities are likely already priced for the headline. DHT and INSW are the same trade.",
+     "idea": "Tankers hitting mines in the Strait of Hormuz lift tanker charter earnings (FRO, DHT, INSW)"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-07 22:56:29.357949",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "Tanker mine headline is two-sided and unverified (IRGC claim vs Iran saying the strait could reopen in two days). FRO was researched and killed within the last week and rejected by the filter. No new first-hand freight or insurance data is provided.",
+     "idea": "Tanker owners (FRO, INSW, DHT, STNG, TNK) long on Iran claim of three tankers hitting mines in Hormuz"
+    },
+    {
+     "ticker": "NST.AX",
+     "lean": "unclear",
+     "reason": "Board rejection of a bid is a slow-leg takeover hope. Outcome depends on events more than six weeks away and no measurable first-hand driver is given. A rejected-bid premium may already be priced.",
+     "idea": "Northern Star after board rejected Gold Fields' sweetened takeover proposal"
+    },
+    {
+     "ticker": "GFI",
+     "lean": "unclear",
+     "reason": "Acquirer-side reaction is unmeasured. The thesis depends on whether a renewed bid appears, which is speculative and has no dated catalyst.",
+     "idea": "Gold Fields as bidder for Northern Star"
+    },
+    {
+     "ticker": "REFR",
+     "lean": "short",
+     "reason": "A Nasdaq deficiency notice is routine and gives a long compliance window (typically 180 days), so delisting is not an act-now repricing. Likely a sub-$300M micro-cap and illiquid, which fails the tradability rules.",
+     "idea": "Short Research Frontiers on the Nasdaq continued-listing deficiency notice"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-07 23:26:18.723821",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "The only flag is an unverified Iranian claim, and the desk's own watch note says the weekend was two-sided: IRGC claims of mine strikes against Iran saying the strait could reopen within two days. FRO has been researched and killed or held within the past week and was also rejected by Opus. No new first-hand data such as tanker rates or insurance quotes has arrived.",
+     "idea": "Tanker owners (FRO, INSW, DHT) rally on Iran's claim that three tankers hit mines in Hormuz, via higher war-risk insurance and tanker rates."
+    },
+    {
+     "ticker": "INSW",
+     "lean": "long",
+     "reason": "The claim is unconfirmed, with a low probability score (0.12). The oil market is already pricing a possible deal. There is no VLCC rate or war-risk premium data, so it is a story without a measured driver, and the tanker trade has been worked repeatedly this week.",
+     "idea": "Tanker owners (FRO, INSW, DHT) rally on Iran's claim that three tankers hit mines in Hormuz, via higher war-risk insurance and tanker rates."
+    },
+    {
+     "ticker": "DHT",
+     "lean": "long",
+     "reason": "Same reasoning as INSW. The claim is unverified, the lead is a sympathy-type headline, and the first move is likely to fade if the strait reopens. Revisit only with confirmed incident reports from UKMTO or Lloyd's and a visible jump in VLCC spot rates.",
+     "idea": "Tanker owners (FRO, INSW, DHT) rally on Iran's claim that three tankers hit mines in Hormuz, via higher war-risk insurance and tanker rates."
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-08 00:03:32.224909",
+  "kind": "thesis_opened",
+  "ref": "37",
+  "payload": {
+   "tier": "watch",
+   "ticker": "ORCL",
+   "summary": "WATCH, leaning short. Do not short into the print. The funding stress is real, but the market already sees it: the stock is down 37% in 60 days, sits below the November issue price, and credit spreads are at a record. The print is a two-way bet priced for a 13% move. Nothing in the next six weeks forces Oracle to raise money.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-08 00:05:12.238223",
+  "kind": "lead_dismissed",
+  "ref": "989",
+  "payload": {
+   "reason": "Verdict: reject. The cyberattack is real but small and already resolving (13 of 15 plants back by 8 Dec 08:00 KST, meeting the lead's own 48-hour kill rule), and the stock has already fallen by more than the plausible damage. No trade and no triggers armed. The note lists direction as none; the evaluator's lean was short, which is killed, and the schema requires long or short, so short is shown here. Probability and expected move are 0 and horizon is 0 because the note gives none."
+  }
+ },
+ {
+  "ts": "2026-12-08 00:14:19.785272",
+  "kind": "thesis_opened",
+  "ref": "38",
+  "payload": {
+   "tier": "watch",
+   "ticker": "ORCL",
+   "summary": "Verdict WATCH, no trade. The armed trigger fired on a stale 13-month-old Barclays underweight call from Nov 11, 2025, which was a bank research call, not a rating cut. The trigger is re-armed on agency names and headline recency. Probability and expected move are not stated in the note and are set to 0. Hedge idea is not stated. The note's kill criteria conflict between the body (Q2 FCF worse than -$12bn) and the verdict fields (Q2 FCF better than -$8bn), and both are listed. Tier is capped at watch.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-08 00:26:22.261613",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "NST.AX"
+     ],
+     "direction_lean": "short",
+     "driver": "Northern Star rejected a revised A$25.9B Gold Fields takeover proposal. The bid premium may unwind if Gold Fields walks away or the board cannot get a higher price.",
+     "why_now": "The rejection headline is fresh. The next steps are Gold Fields raising, going hostile or withdrawing, and the response from either side sets the price within weeks.",
+     "angle": "First check the NST.AX move since the approach and where it trades relative to the implied offer value. Then read the ASX announcements for the terms (scrip or cash mix, exclusivity, due diligence, any walk-away deadline). Finally check Gold Fields' own price, since a scrip offer ties the implied value to GFI. Kill the short if Gold Fields raises or the board engages, or if the stock already trades below an undisturbed price with a bump likely. This is a slow-leg takeover story, so only act on the spread data.",
+     "measurable_by": "ASX announcements and Gold Fields/Northern Star statements, the NST.AX price vs implied offer value, and the gold price.",
+     "sources": [
+      "https://news.google.com/rss/articles/CBMic0FVX3lxTE4zOHdiNVl1SDFfUkRBNEcwTVpjVDVSTVc2ZkhxZm96ZjFoUGRZWENPRGpQZ0hmcjFfSlRMNnU5aVZVYThZQ3pueGVTRjVFQ3M2LWlhVlFGcjJVRmxhSDJZV0dNOWRtZXJvRTI5alVvZ0FsV2c?oc=5"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [
+      1066
+     ],
+     "from_missions": []
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "ORCL",
+     "lean": "short",
+     "reason": "Oracle is already on the desk's watch list (two open entries). The force majeure item concerns a single New Mexico project, and the lead's own probability is low (0.14). It does not add new information beyond a headline, and a loan-level covenant or lender filing would be needed to upgrade it.",
+     "idea": "Oracle invoking force majeure on Project Jupiter signals AI data-center financing stress"
+    },
+    {
+     "ticker": "INV",
+     "lean": "short",
+     "reason": "The Chapter 11 filing is already public and the stock presumably reflects it. It is a bankruptcy event with no tradable edge left, and liquidity is likely thin.",
+     "idea": "Innventure Chapter 11 distress"
+    },
+    {
+     "ticker": "TBLD.L",
+     "lean": "long",
+     "reason": "The desk already holds it. The Probably Stolen driver is public Steam data and the stock has re-rated, then dropped 23%. No new confirming data was provided.",
+     "idea": "tinyBuild post-launch drop vs record Steam players"
+    },
+    {
+     "ticker": "GPRO",
+     "lean": "unclear",
+     "reason": "Pending merger proxy and delisting-threshold risk; the terms have not been checked and the deal makes the direction unclear. The filing review is still open.",
+     "idea": "GoPro delisting risk vs merger proxy"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-08 00:39:41.158248",
+  "kind": "lead_dismissed",
+  "ref": "995",
+  "payload": {
+   "reason": "PASS. The lead is dead. The kill test (LGES restart within days) has been met, with restart taking about a day and a half. Batteries cannot be switched between suppliers within six weeks, and the market treated the event as negative for the whole sector. No trade in Samsung SDI (006400.KS) or SK Innovation (096770.KS). Driver status: dead. Triggers: none. Hedge: none."
+  }
+ },
+ {
+  "ts": "2026-12-08 00:56:41.416272",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "OWL"
+     ],
+     "direction_lean": "short",
+     "driver": "Oracle's force majeure notice on Project Jupiter lets Oracle defer rent, which shifts timing risk to the owner side (Blue Owl/Stack). Blue Owl also has lender-side losses on New Mexico paper, which lenders have marked to about 85-91 cents. Reported bank sale of about $18B of New Mexico loans.",
+     "why_now": "Setbacks are live (gas pipeline slipped to 1 Feb 2027, air permit, water and county agreement issues). An unverified 7 Dec report says banks are exploring a sale of the New Mexico loans. Blue Owl is a non-obvious owner-side name, not the headline ORCL name, which the desk has already rejected. BDC redemption pressure adds to the stress.",
+     "angle": "Verify first: the actual Jupiter equity and debt size and the rent-deferral terms, then how much of Blue Owl's fee-related earnings and NAV this touches. Check loan marks, any sale announcement, and Blue Owl BDC redemption or gating filings. Check how much of the move already happened (-3.6% on notice day, about -45% over a year). Kill it if Oracle cures the notice, if a loan sale prices near par, or if Blue Owl shows a clean exit or refinancing.",
+     "measurable_by": "Loan trading levels (Bisnow, Bloomberg, DCD reports), Blue Owl 8-Ks and BDC redemption filings, Oracle 10-Q rent and lease disclosures, and Energy Transfer Green Chile pipeline progress.",
+     "sources": [
+      "https://www.datacenterdynamics.com/en/news/oracle-issues-force-majeure-notice-to-blue-owl-following-series-of-setbacks-at-project-jupiter-data-center-campus-report/",
+      "https://www.bisnow.com/news/national/data-center-capital-markets/hsbc-sells-300m-of-data-center-debt-at-steep-discount",
+      "https://247wallst.com/investing/2026/09/24/bad-news-keeps-piling-up-for-blue-owl-as-oracle-sends-force-majeure-letter-to-lender-stock-already-down-over-45-in-the-last-year/"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [
+      1069
+     ],
+     "from_missions": [
+      1296,
+      1305
+     ]
+    },
+    {
+     "tickers": [
+      "BE"
+     ],
+     "direction_lean": "short",
+     "driver": "Bloom Energy fuel-cell supply for Jupiter is tied to the 2027 timeline, which is now slipping. Redburn has an oversupply thesis on turbine and onsite-power speed premiums. A single-campus delay or loan sale hits a supplier whose valuation rests on AI power demand.",
+     "why_now": "Jupiter is delayed, the gas pipeline is pushed to Feb 2027, and credit is repricing faster than equities. The 4 Dec OpenAI revenue shortfall report adds to the risk. Bloom is a second-order name the desk hasn't touched.",
+     "angle": "Verify Bloom's Jupiter order size and backlog share, plus its customer mix (Oracle, AEP, Brookfield). Check how much revenue is recognised in the next two quarters versus 2027. Check price action since the notice, short interest and borrow. Kill it if backlog and orders are diversified beyond Oracle or if Bloom announces new hyperscaler orders.",
+     "measurable_by": "Bloom 10-Q backlog and customer concentration, Oracle/Bloom order announcements, Redburn note, and Bloom share price and short interest.",
+     "sources": [
+      "https://www.datacenterdynamics.com/en/news/oracle-issues-force-majeure-notice-to-blue-owl-following-series-of-setbacks-at-project-jupiter-data-center-campus-report/",
+      "https://www.ad-hoc-news.de/boerse/news/unternehmensnachrichten/oracle-s-data-center-debt-discount-exposes-the-gap-between-ai-orders-and-operational-reality/70528743"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [
+      1069
+     ],
+     "from_missions": [
+      1296,
+      1305
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "ORCL",
+     "lean": "short",
+     "reason": "Desk already holds and recently rejected it. No new Moody's, S&P or Fitch action in the last 48 hours, so the junk-downgrade trigger is not live. The S&P cut to BBB- came in July and has a stable outlook.",
+     "idea": "Oracle junk-downgrade or index forced-selling short"
+    },
+    {
+     "ticker": "CORZ",
+     "lean": "short",
+     "reason": "Recently researched and killed. The trigger was a CoreWeave keyword hit on a different ticker, and no confirmed payment miss or adviser hire turned up.",
+     "idea": "CoreWeave payment miss and restructuring trigger"
+    },
+    {
+     "ticker": "6669.TW",
+     "lean": "short",
+     "reason": "Researched and closed this week, and the trigger fired on old Megaspeed/Malaysia news with nothing new.",
+     "idea": "Wiwynn Malaysia licence exposure short"
+    },
+    {
+     "ticker": "RIOT",
+     "lean": "short",
+     "reason": "Held and rejected recently. The Dec 31 bridge is about the build, not Anthropic credit, and no new information has appeared.",
+     "idea": "Riot Corsicana tenant-credit short"
+    },
+    {
+     "ticker": "MAT",
+     "lean": "unclear",
+     "reason": "The Item 2.04 filing is a benign voluntary par call. The stock move comes from takeover reports, which are slow and unconfirmed.",
+     "idea": "Mattel debt acceleration"
+    },
+    {
+     "ticker": "ALB",
+     "lean": "short",
+     "reason": "The Kemerton write-off is a sunk cost on a plant idle since February, so it is already absorbed. There is no clear bottom or supply-tightening signal.",
+     "idea": "Albemarle impairment lithium read-across"
+    },
+    {
+     "ticker": "373220.KS",
+     "lean": "long",
+     "reason": "Rejected recently. 13 of 15 plants are back online, ahead of the two-week threshold, and the broker scenarios are stale.",
+     "idea": "LGES cyberattack disruption"
+    },
+    {
+     "ticker": "LNG",
+     "lean": "long",
+     "reason": "The market is not pricing the LNG strike as a supply event, with gas and freight falling. The cause and attacker are unverified, there is no data-backed transmission, and the stock is near its high.",
+     "idea": "Hormuz LNG tanker strike chain"
+    },
+    {
+     "ticker": "NST.AX",
+     "lean": "long",
+     "reason": "The takeover premium is a moving target tied to GFI's price. The board rejected the bid and no walk-away date exists. This is a slow M&A leg.",
+     "idea": "Northern Star rejection of Gold Fields bid"
+    },
+    {
+     "ticker": "",
+     "lean": "short",
+     "reason": "The Nasdaq small caps are mostly sub-$1 or illiquid and fail the tradability filter.",
+     "idea": "Distressed Nasdaq listings sweep (REFR, GDC, AIAI)"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-08 01:56:49.858415",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "950160.KQ"
+     ],
+     "direction_lean": "short",
+     "driver": "Kolon TissueGene's TG-C (Invossa) failed to show efficacy in its US Phase 3 trial. This undermines the company's lead, and nearly sole, regulatory asset.",
+     "why_now": "The result was reported today. A Korean biotech priced for FDA approval could re-rate sharply, and the move may not be complete if the market has not fully absorbed the topline details.",
+     "angle": "First check the price action since the headline and whether the stock is already limit-down. Read the company's disclosure (DART) for primary and secondary endpoint detail and any subgroup or regulatory-path claims management is pushing. Confirm that borrowing and shorting are possible in Korea and that daily value exceeds $5M. Kill the idea if the stock is already down 30% or more, or if the company shows a credible path such as an FDA meeting or an alternative filing.",
+     "measurable_by": "DART filing and topline release for Phase 3 endpoints, KOSDAQ price and volume, any FDA communication, and short-interest data.",
+     "sources": [
+      "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5SZXpYdzFiOE8wcHZJTmw2MFktWlVuR0lfQ1BqOHFPaWxiaTdNZnVzY3gwcy1RNXQ1Q3pDQUdScVlyZzMyblE2NEZTNG9MaF95Nzlvag?oc=5"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [
+      1081
+     ],
+     "from_missions": []
+    },
+    {
+     "tickers": [
+      "CRWV",
+      "APLD",
+      "GLXY"
+     ],
+     "direction_lean": "short",
+     "driver": "Capacity slippage in the neocloud and developer tier. Microsoft's CFO said third-party GPU providers were running behind, and Bloomberg Intelligence cut its 2027-2030 neocloud capex forecast by about 40%. Debt financing is tightening: CoreWeave's $4.3B loan was marketed at a discount and its 2031 notes trade at 76 cents. Landlords APLD and GLXY carry CoreWeave-linked project debt.",
+     "why_now": "The Microsoft comment, the 7 Dec CoreWeave release and the bond and CDS stress are all current. The Nasdaq-100 removal chatter is a possible near-term flow. The desk's mover-bank pattern calls for avoiding or shorting capex-heavy neoclouds when delayed-capacity comments and bank-lending headlines turn sour. IREN and CORZ were researched this week, so the idea moves to the non-obvious names.",
+     "angle": "Prefer the landlords and project-debt names, where tenant concentration is highest (APLD about 70% of contracted revenue tied to CoreWeave or one hyperscaler; GLXY Helios single tenant). Verify the delivery-schedule language in the latest 10-Qs. Check borrow cost and whether the price has already fallen on the 7 Dec news. Kill the idea if Microsoft or CoreWeave confirms on-time delivery, or if a financing closes at par.",
+     "measurable_by": "CoreWeave bond prices and CDS, APLD and GLXY 8-Ks and 10-Qs for lease milestones, the Nebius 6-K on delayed capacity, Nasdaq-100 reconstitution announcements, and Microsoft capex commentary.",
+     "sources": [
+      "https://www.aol.com/articles/coreweave-nebius-iren-stocks-sink-155017000.html",
+      "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126238/nbis-20261112x6k.htm",
+      "https://www.datacenterdynamics.com/en/news/fermi-does-600mw-power-deal-with-hyperscaler-but-tensorwave-lease-is-officially-dead/"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [],
+     "from_missions": [
+      1317,
+      1306,
+      1311
+     ]
+    },
+    {
+     "tickers": [
+      "BE"
+     ],
+     "direction_lean": "short",
+     "driver": "Bloom's 10-Q shows remaining performance obligations of $661.2M, far below the $20B backlog cited in media. The Oracle Jupiter slip (pipeline start moved to 1 Feb 2027) and a possible turbine glut hit the time-to-power premium. Insiders are selling, and the SpaceX 4.3 GW plan is unconfirmed.",
+     "why_now": "The stock has been trading on headlines (-16% on 5 Nov, +18% on 1 Dec on an unconfirmed SpaceX filing, then lower on 4-7 Dec). Oracle's 14 Dec earnings and its force majeure notice are the catalysts within about six weeks.",
+     "angle": "Check the backlog definition against the 10-Q and any Oracle comment on Jupiter timing. Confirm whether the SpaceX air-permit filing converts to an order. Review the Form 4 insider sales and the Hunterbrook-related shareholder suit. The short is killed by a signed SpaceX order, a firm Oracle schedule, or a squeeze after the +18% pop.",
+     "measurable_by": "The Bloom 10-Q RPO figure, Form 4 filings, the Energy Transfer FERC docket for the Green Chile pipeline, Oracle's 14 Dec earnings commentary, and any SpaceX air permit or order disclosure.",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1664703/000162828026066931/be-20260930.htm",
+      "https://www.briefs.co/news/energy-transfer-presses-ferc-for-quick-ok-on-new-mexico-gas/",
+      "https://www.tikr.com/blog/redburn-sees-a-substantial-oversupply-of-gas-turbines-bloom-energy-has-a-big-problem"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1310,
+      1317
+     ]
+    },
+    {
+     "tickers": [
+      "EB5.SI"
+     ],
+     "direction_lean": "short",
+     "driver": "Nestle and Bunge, two major buyers, placed First Resources on a no-buy list over suspected sustainability violations. This risks cutting off sales channels, and further buyers could follow.",
+     "why_now": "The Reuters report is fresh, and other buyers typically follow a no-buy decision within weeks. Lead probability is low at 0.12, so the first step is to establish how much volume is actually affected.",
+     "angle": "Establish the share of First Resources' sales that goes to Nestle and Bunge. Palm oil is fungible, so it may simply be redirected to other buyers at a modest discount. Check the company's SGX response, RSPO or NGO reports, and whether other buyers have joined. Kill the idea if the company shows low direct exposure or the share price has already fallen.",
+     "measurable_by": "SGX announcements, First Resources' sustainability and sales-by-customer disclosures, the Reuters report, and statements from other buyers.",
+     "sources": [
+      "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQZ3B2SzR3RnJrZW5WaTRHQ3Z2clFiWGZ1a3RQdGtidzNIWXYwaDBjVkpBaC05aW9hekRiQkRHZ3p3eFNRMzBCdnlVOE1VZHlQRDhQNWJXZmoxR3BGOFNRcjE0MXdHMDFTNkhaMHZaZUFERERndGMtSXFtZWlwekpLOFdWbWpaX2lYbHBlRGRycGxoNUQ3TlU2ZkFWVkJjS19uT2JRZHFpNV9PNUJkR21lRUFyWjExMEliOE9BQ3V2S3V3QjVobFJSeGM3MWJoWUNQa1E?oc=5"
+     ],
+     "urgency": "now",
+     "priority": 2,
+     "from_leads": [
+      1080
+     ],
+     "from_missions": []
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "NST.AX",
+     "lean": "long",
+     "reason": "The shares already trade near the implied offer, and the bump thesis relies on a takeover that cannot be measured in first-hand data. Downside is about 16% if the bid fails.",
+     "idea": "Gold Fields v Northern Star bid"
+    },
+    {
+     "ticker": "ORCL",
+     "lean": "short",
+     "reason": "Already researched and rejected this week. An index exit needs two of three agencies to cut to junk and happens at month-end, so the 14 Dec print is not the trigger, and CDS already prices stress.",
+     "idea": "Oracle junk downgrade and index forced selling"
+    },
+    {
+     "ticker": "NVDA",
+     "lean": "short",
+     "reason": "The NT 10-Q is a major item but the substance is unverified from the filing. A mega-cap has already fallen sharply since early November, and no further primary-source information is available.",
+     "idea": "Nvidia late 10-Q and control weaknesses"
+    },
+    {
+     "ticker": "6669.TW",
+     "lean": "short",
+     "reason": "Already researched and closed this week. Brokers say Malaysian customer share is low, and the Nvidia shipment pause is denied by Asustek and Compal.",
+     "idea": "Wiwynn Malaysia licence exposure"
+    },
+    {
+     "ticker": "MYR.AX",
+     "lean": "unclear",
+     "reason": "Already researched and rejected. The Myer overlap with closing David Jones stores is unverified, and the share move is confounded by Premier's warning and clearance discounting.",
+     "idea": "David Jones closures and Myer read-through"
+    },
+    {
+     "ticker": "SCG.AX",
+     "lean": "long",
+     "reason": "Scentre says it will replace all 17 David Jones stores and exposure is small. It is a slow leg with no measurable near-term driver.",
+     "idea": "Scentre David Jones rent exposure"
+    },
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "Already researched and killed several times this week. The Hormuz mine narrative is unverified and shares rose on the attacks, so the equity reaction is to the attack, not a deal.",
+     "idea": "Hormuz tanker rates"
+    },
+    {
+     "ticker": "MAT",
+     "lean": "unclear",
+     "reason": "The 8-K is a routine par call, not an acceleration. Takeover interest is a slow leg and speculative.",
+     "idea": "Mattel notes and takeover interest"
+    },
+    {
+     "ticker": "ALB",
+     "lean": "short",
+     "reason": "The write-off is mostly non-cash, liquidity of about $3.4B against $1.9B of debt is adequate, and covenant pressure is limited. The charge is likely priced in.",
+     "idea": "Albemarle Kemerton impairment"
+    },
+    {
+     "ticker": "FTHM",
+     "lean": "short",
+     "reason": "Rejected within the last 7 days and no new information. It also fails the tradability filter.",
+     "idea": "Fathom notes default and Nasdaq suspension"
+    },
+    {
+     "ticker": "MDIA",
+     "lean": "short",
+     "reason": "Micro-cap with a first-lien payment default and a 31 Dec maturity. The default is already public and liquidity is likely insufficient to trade.",
+     "idea": "MediaCo first-lien default and cross-default"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-08 02:26:17.105659",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "Already researched and killed several times this week and rejected by the desk filter. The only new item is an unverified Iran claim of tanker mine strikes, which the desk watch notes already treat as two-sided (IRGC claims vs Iran saying the strait could reopen within two days). No new first-hand data such as freight rates or insurance quotes.",
+     "idea": "Tanker owners (FRO, INSW, DHT, TNK) rally on Iran's claim that three tankers hit mines in Hormuz"
+    },
+    {
+     "ticker": "XOM",
+     "lean": "long",
+     "reason": "Oil already fell 8.7% after the midterms and bounced, and there is no verified supply disruption. Headline-driven and two-sided, so the transmission is not measurable. Majors are too big for one headline to matter, and the desk already holds an oil view.",
+     "idea": "Majors (XOM, CVX) benefit from Hormuz tanker mine strikes tightening crude supply"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-08 02:56:44.204858",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "NVDA"
+     ],
+     "direction_lean": "short",
+     "driver": "Nvidia filed an NT 10-Q and withdrew reliance on its FY2026 ICFR conclusion and PwC's report. The deadline is around Dec 9, and the desk is already tracking the Megaspeed probe and the CEO resignation.",
+     "why_now": "The filing deadline falls Dec 9-10. An ICFR reliance withdrawal on a mega-cap is rare, and the repricing is live. A further late filing or an auditor or restatement disclosure would be new information.",
+     "angle": "Read the NT 10-Q for the stated reason: Megaspeed revenue recognition, an auditor dispute, or a control weakness. Check whether the 10-Q lands within the 5-day grace period (NT 10-Q gives 5 calendar days). Look for 8-K Item 4.02 and any debt, shelf or index implications. Check how much the stock has already fallen from 206 to about 166. Kill it if the 10-Q is filed on time with no restatement.",
+     "measurable_by": "SEC EDGAR: NT 10-Q, the 10-Q itself, any 8-K Item 4.02 or 4.01, Nasdaq notices; the NVDA price reaction.",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm"
+     ],
+     "urgency": "now",
+     "priority": 5,
+     "from_leads": [],
+     "from_missions": [
+      1328
+     ]
+    },
+    {
+     "tickers": [
+      "CRWV",
+      "APLD",
+      "NBIS"
+     ],
+     "direction_lean": "short",
+     "driver": "Neocloud capacity is slipping: Microsoft cites late third-party delivery, Bloomberg Intelligence cut its neocloud forecast, CoreWeave's CDS is at a record, its $3.1B Nvidia-backed loan has stalled, and it has just raised $3B of equity with warrants.",
+     "why_now": "Financing rationing is visible now: spot GPU prices are up while contract prices lag. CoreWeave's warrant overhang at the $95 strike and the stalled loan are fresh. The desk movers bank says hyperscaler 'delayed third-party capacity' comments should move names from wait to avoid or short.",
+     "angle": "Start with CoreWeave's 8-K and prospectus for the raise terms and covenants. Then check APLD lease-backed debt and tenant concentration on CRWV, and the NBIS guidance cut and Microsoft exposure. Pick the cleanest short or pair, for example APLD against a hyperscaler-tenanted landlord like WULF. Check short interest and price action first. Kill it if the loan closes or a hyperscaler signs on.",
+     "measurable_by": "CoreWeave 8-K and 424B filings, CRWV 5-year CDS, APLD lease and debt filings, Microsoft capex commentary, GPU rental price indices.",
+     "sources": [
+      "Bloomberg Intelligence as reported in DCD and Yahoo write-ups",
+      "CoreWeave Q3 results as reported in research notes",
+      "Nebius Q3 shareholder letter as reported in research notes"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [],
+     "from_missions": [
+      1324,
+      1328
+     ]
+    },
+    {
+     "tickers": [
+      "BE"
+     ],
+     "direction_lean": "short",
+     "driver": "Bloom Energy's GAAP remaining performance obligations are $717M against a roughly $20B company-defined backlog. Market cap is about $57.7B, about 80x RPO. Revenue is concentrated (43% from one customer, 26% from a related party). Operating cash flow is absorbed by working capital. There is a pending class action and a short-seller allegation.",
+     "why_now": "The RPO gap is in the 10-Q now. Insider 10b5-1 selling is under way. AI/chip rotation is hitting the stock. Mobile turbine competitors are also pitching on speed.",
+     "angle": "Reconcile the $20B backlog to RPO: service contracts, framework deals and tax-credit value. Check the related-party revenue and the Oracle warrant accounting. Check short interest, borrow cost and recent price action, since the stock is a crowded momentum name. Kill it if firm orders convert into RPO or a binding SpaceX or Brookfield contract is signed.",
+     "measurable_by": "10-Q RPO and contract asset disclosures, Form 4 insider sales, 8-Ks on binding orders, turbine slot pricing.",
+     "sources": [
+      "sec.gov/Archives/edgar/data/1664703/000162828026066931/be-20260930.htm"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1322
+     ]
+    },
+    {
+     "tickers": [
+      "002020.KS",
+      "102940.KS"
+     ],
+     "direction_lean": "short",
+     "driver": "Kolon TissueGene's second Phase 3 failed on Dec 7. Its convertible bonds of about 138.5bn won have holder put rights and exceed reported cash. Its parent Kolon Corp holds 39.1%, has the 60bn won exchangeable bond backed by TG-C shares, and faces impairments on about 269bn won of investment and 185bn won of goodwill-type value.",
+     "why_now": "The result came out Dec 7. The direct stock has collapsed, but the parent and affiliate repricing, the impairment recognition and the CB put dates are the second-order effects. The direct name is likely too late.",
+     "angle": "Verify the DART filing for CB put dates and the cash balance. Size the Kolon Corp impairment against its equity and its 1.1tn won of borrowings. Check how far 002020 and 102940 have already fallen since Dec 3 (pre-announcement drops). Kill it if the move is already complete or the parent backstops the CB.",
+     "measurable_by": "DART filings (CB terms, impairment disclosures), Kolon Corp and Kolon Life Science price action, Q4 results.",
+     "sources": [
+      "https://en.edaily.co.kr/news/eda202612075644/",
+      "https://news.jkn.co.kr/post/1150144",
+      "https://view.asiae.co.kr/article/2026120718135579199"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1318
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "FRO",
+     "lean": "unclear",
+     "reason": "The desk has researched and rejected it repeatedly. The rate-versus-equity link is unstable and the ex-dividend dates on Dec 9 distort the window. There is no new tradable data.",
+     "idea": "Hormuz reopening and tanker freight versus equity test"
+    },
+    {
+     "ticker": "ORCL",
+     "lean": "short",
+     "reason": "Already researched and rejected. No trigger has fired, and the index middle-of-three rule means one S&P cut would not cause fallen-angel treatment.",
+     "idea": "Oracle junk-rating trigger"
+    },
+    {
+     "ticker": "MAT",
+     "lean": "long",
+     "reason": "The takeover talk is unconfirmed and secondary-sourced. The $250M redemption is a refinancing item. Takeover hopes are a slow leg.",
+     "idea": "Mattel takeover by Authentic/Zuru and note redemption"
+    },
+    {
+     "ticker": "NST.AX",
+     "lean": "long",
+     "reason": "The arbitrage gap is small, at about 4%. It depends on the scrip price of GFI, and nothing is due within six weeks.",
+     "idea": "Northern Star vs Gold Fields bid"
+    },
+    {
+     "ticker": "EB5.SI",
+     "lean": "short",
+     "reason": "Much of the fall is already priced, with the haze probe as a cause. There is no evidence of financing repricing or of volume loss.",
+     "idea": "First Resources buyer no-buy list"
+    },
+    {
+     "ticker": "CRMT",
+     "lean": "unclear",
+     "reason": "Already rejected within the last week. It is on the Pink sheets in bankruptcy and fails the tradability filter.",
+     "idea": "America's Car-Mart Chapter 11 and DIP"
+    },
+    {
+     "ticker": "MDIA",
+     "lean": "short",
+     "reason": "Small-cap with default and a Dec 31 maturity. It has liquidity and tradability issues, and the outcome is binary and slow.",
+     "idea": "MediaCo default and HPS cross-default"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-08 03:56:38.366516",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "950160.KQ",
+      "002020.KS"
+     ],
+     "direction_lean": "short",
+     "driver": "Kolon TissueGene's second Phase 3 missed both co-primary endpoints. About 160bn won of CBs become putable from Dec 28, against about 600bn won of cash at Sept 30 and roughly 1,385bn won of unconverted CBs. Parent Kolon Corp holds 39.1% and carries about 2.7tn won of investment plus 1.8tn won of goodwill exposed to a year-end impairment test.",
+     "why_now": "The trial miss was disclosed after the Dec 7 close and the stock fell about 30% on Dec 8. The first put date is about 3 weeks away and the year-end impairment test follows. The parent has not fully repriced, and Kolon Life Science fell 15%.",
+     "angle": "Verify the CB put terms and amounts on DART (the press accounts conflict). Check whether the 160bn won tranche is still in the money after the drop. Check whether the CBs convert or are put, and whether Kolon Corp has committed to fund a redemption. Check for an investment-warning designation or trading halt, and check Kolon Corp's net debt and covenants. Prefer the parent short over the already-crashed subsidiary. Check borrow availability and liquidity on KRX. Kill if the CB holders waive or extend the puts, or if the parent announces a funded rescue.",
+     "measurable_by": "DART filings (CB terms, put exercise notices, impairment disclosures), Kolon TissueGene cash balance and the Q3 report, KRX trading notices, and Kolon Corp share price and CDS or bond spreads.",
+     "sources": [
+      "Seoul Economic Daily FN/Newsis, fnnews.com",
+      "biz.chosun.com/en",
+      "newstomato"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [],
+     "from_missions": [
+      1336
+     ]
+    },
+    {
+     "tickers": [
+      "373220.KS",
+      "006400.KS",
+      "096770.KS"
+     ],
+     "direction_lean": "unclear",
+     "driver": "LG Energy Solution's cyberattack halted all 15 plants from Dec 6. 13 of 15 had restarted by 8 Dec. The risk is a delivery shortfall, order loss in ESS and a Q4 profit hit. Samsung SDI and SK On are possible beneficiaries.",
+     "why_now": "The restart is nearly complete, so the market is deciding whether the damage was one-off. A DART correction and a 400bn won profit-cut headline conflict.",
+     "angle": "Check the DART disclosure and any loss estimate. Check Ochang status and the 2 plants still down. Look for customer statements from GM, Hyundai and Tesla. Look for ESS order shifts to Samsung SDI. If nothing shows up in orders, kill it as a one-week story.",
+     "measurable_by": "DART filings, plant restart announcements, customer statements, and ESS contract awards.",
+     "sources": [
+      "en.sedaily.com/economy/2026/12/08/hack-halts-15-plants-can-lg-energy-solution-keep-winning",
+      "newspim.com/news/view/20261208000072"
+     ],
+     "urgency": "now",
+     "priority": 2,
+     "from_leads": [],
+     "from_missions": [
+      1337
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "NVDA",
+     "lean": "short",
+     "reason": "The NT 10-Q is already known and the stock is down 14% in 5 days. The deadline of Dec 9 is the next catalyst, which is too binary. The chain names (ODMs, SMCI) have no measured driver beyond headlines.",
+     "idea": "Nvidia ICFR and late 10-Q contagion"
+    },
+    {
+     "ticker": "NST.AX",
+     "lean": "long",
+     "reason": "The takeover spread is a slow leg and the offer was rejected, with no confirmed rival bidder. The spread is driven by GFI scrip.",
+     "idea": "Northern Star vs Gold Fields arbitrage"
+    },
+    {
+     "ticker": "CRWV",
+     "lean": "short",
+     "reason": "The equity raise is priced and the credit stress is already visible. Claims of advisers and missed payment are unsourced. The desk already has a stance on neocloud names, and several related names (IREN, CORZ, RIOT) were recently rejected or closed.",
+     "idea": "CoreWeave credit stress and neocloud debt tenant premium"
+    },
+    {
+     "ticker": "MSTR",
+     "lean": "unclear",
+     "reason": "MSTR is on the desk's rejected list and is already held on watch, and no new information was found. The mission 1338 dossier has no findings.",
+     "idea": "Strategy USD reserve and STRC policy"
+    },
+    {
+     "ticker": "FTHM",
+     "lean": "short",
+     "reason": "Already rejected within the last week. The delisting and default are known and it is likely illiquid.",
+     "idea": "Fathom Holdings credit default"
+    },
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "The mine claim is unverified and did not move freight rates. The ex-dividend move is mechanical. The desk has killed FRO several times.",
+     "idea": "Hormuz tanker rates"
+    },
+    {
+     "ticker": "FRHC",
+     "lean": "short",
+     "reason": "The SEC complaint has not been read directly, so there is no verified data. Put it on watch until the complaint is read.",
+     "idea": "Freedom Holding SEC fraud complaint"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-08 04:26:16.965798",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "950160.KQ",
+     "lean": "short",
+     "reason": "The Phase 3 failure is a one-day binary event, likely already gapped down (Korean daily price limit hits). A short now would be a sympathy chase after the headline. No dossier, price action, liquidity or coverage data was given to show any residual repricing in the next six weeks, and nothing second-order (partner, supplier) is identified. Kolon Life Science and Kolon Group look like possible read-throughs, but there is no data on them. Treat as a watch for any rebound bounce or financing/delisting-risk filings.",
+     "idea": "Kolon TissueGene TG-C second US Phase 3 failure in knee osteoarthritis"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-08 04:56:45.877560",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "NVDA"
+     ],
+     "direction_lean": "unclear",
+     "driver": "Nvidia's Rule 12b-25 extension runs to Dec 9. Either the 10-Q is filed with the material-weakness disclosure, or it is late again or comes with an Item 4.02 non-reliance step. The audit committee has withdrawn reliance on its ICFR conclusions.",
+     "why_now": "The deadline is Dec 9, a day away. The stock fell 5.72% on Dec 7 to $130.87 and Citi cut its target. The Warren/Wyden response date is Dec 14, the day Oracle reports.",
+     "angle": "First check EDGAR for the 10-Q or an 8-K 4.02 on Dec 9. Then read the auditor's opinion, whether PwC's report is withdrawn, any restatement language, the Megaspeed and Singapore revenue attribution, and the indenture and covenant cure language. The press accounts conflict on restatement, so resolve that from the filing itself. Kill it if a clean 10-Q arrives with no restatement and an unqualified auditor; the stock may then gap up, so size for a two-way move. Note that the desk already held NVDA/Megaspeed from Nov 13, so the question is what has changed since then.",
+     "measurable_by": "SEC EDGAR filing index for CIK 1045810 (10-Q, 8-K Item 4.02, NT 10-Q follow-ups), the audit opinion text, and the post-filing price reaction.",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm",
+      "https://www.afr.com/world/north-america/nvidia-delays-quarterly-report-says-pwc-audit-no-longer-reliable-20261205-p61k21"
+     ],
+     "urgency": "now",
+     "priority": 5,
+     "from_leads": [],
+     "from_missions": [
+      1342,
+      1353
+     ]
+    },
+    {
+     "tickers": [
+      "EB5.SI",
+      "WIL.SI",
+      "E5H.SI"
+     ],
+     "direction_lean": "short",
+     "driver": "Nestle and Bunge have publicly excluded First Resources as a supplier. The RSPO ruling that cleared the company is now contested, and NGOs are pressing the other ~28 named buyers (Mondelez, Mars, Unilever, Cargill). A cascade of further no-buy announcements would cut the company's export outlets.",
+     "why_now": "The news broke Dec 7. First Resources fell up to 7.8% on Dec 8 and Golden Agri fell 7.7% on Dec 7, though the source gives no cause for Golden Agri's drop. Only 2 of 30 named buyers have acted, so more announcements are plausible within weeks.",
+     "angle": "First confirm the ticker (EB5 vs FRLD) and liquidity. Then check whether any SGX announcement has been made, and look for further buyer confirmations from the Mondelez, Mars, Unilever and Cargill sites. Also look for the company's loan covenant and sustainability-linked terms, which could not be found. Wilmar is a second-order link through the RAN ask to suspend sourcing across the Fangiono Group and its sustainability-linked loan exposure, but it fell only 1.4%. ANJ (IDX) is an ancillary name via the Nestle list and the Bunge block on operations acquired from ANJ. Check whether the Dec 8 drop already prices the base case. No new buyer announcements within about 10 days is the kill condition. Do not chase the sympathy move.",
+     "measurable_by": "Buyer sustainability and no-buy list pages, SGX announcements, First Resources' share price and volume, the RSPO complaint docket, and the company's financing documents.",
+     "sources": [
+      "https://www.straitstimes.com/business/stock-on-the-move-first-resources-falls-7-8-after-nestle-and-bunge-halt-purchases",
+      "Rainforest Action Network press release, 7 Dec 2026"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1352
+     ]
+    },
+    {
+     "tickers": [
+      "002020.KS",
+      "102940.KS"
+     ],
+     "direction_lean": "short",
+     "driver": "Kolon TissueGene's Phase 3 trial missed both primary endpoints on Dec 7. The 3rd CB (160\uc5b5 won) has a put window Dec 28-Jan 27, but the 4th CB (1,225\uc5b5 won) is the large exposure, with a first put in mid-2027. The 600\uc5b5 EB is exchangeable at 101,665 won, far above the current price. Kolon Corp carries ~1,847\uc5b5 won of consolidated goodwill and a ~2,689\uc5b5 won separate-statement investment tied to TissueGene, and its Q3 profit was a non-cash derivative gain that could reverse.",
+     "why_now": "Kolon Life Science fell about 15% on Dec 8, so that name has already moved. Kolon Corp has the non-obvious exposure through impairment and the derivative reversal. The CB put window opens Dec 28, within six weeks.",
+     "angle": "Verify the Kolon Corp impairment read: goodwill test timing, whether Q4 results will take the hit, how the exchangeable-bond derivative gain reverses as TissueGene's price falls, and parent support announcements on DART. 950160 itself is likely illiquid or already collapsed, so prefer Kolon Corp. Check Kolon Corp's price reaction on Dec 8 and its liquidity. Kill it if the market has already priced the impairment, or if the parent announces support that offsets it. The impairment itself is a year-end event, so the act-now case depends on the derivative mark and the put window disclosures.",
+     "measurable_by": "DART filings (CB put exercise notices, parent guarantees or support, impairment disclosures), Kolon Corp's share price, and the TissueGene price against the 3rd CB conversion price.",
+     "sources": [
+      "press9 idxno=87825",
+      "Chosun English (2026-12-04)",
+      "IB Tomato newstomato no=1316166"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1347
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "USO",
+     "lean": "short",
+     "reason": "Oil headlines are two-sided and the desk is already tracking the weekend Hormuz reports. A statement that Iran would reopen if the US meets demands is conditional, not a measured price driver, and FRO has been repeatedly researched and killed.",
+     "idea": "Short crude/tankers on Iran's statement about reopening Hormuz"
+    },
+    {
+     "ticker": "NST.AX",
+     "lean": "unclear",
+     "reason": "There is no signed deal and the spread is only about 4%. It is a slow, takeover-hope situation, and no third-party bid is verified.",
+     "idea": "Northern Star merger arbitrage after rejection of Gold Fields' proposal"
+    },
+    {
+     "ticker": "373220.KS",
+     "lean": "short",
+     "reason": "373220.KS and 006400.KS were rejected within the past week. 13 of 15 plants had restarted by Dec 8, so the loss is mostly known, the output-loss figures are broker estimates, and the competitor read-through is small.",
+     "idea": "LG Energy Solution hack restart and competitor read-through"
+    },
+    {
+     "ticker": "2382.TW",
+     "lean": "unclear",
+     "reason": "There is no monthly data yet (Wiwynn's November sales are out Dec 10), 6669.TW was researched and closed, and the shipment pause is disputed and second-hand.",
+     "idea": "Taiwan ODM exposure to the SEA licence rule"
+    },
+    {
+     "ticker": "OWL",
+     "lean": "short",
+     "reason": "The only hard price is a single stale HSBC sale in the mid-80s, and ORCL and its rating cliff were rejected or killed within the past week. The cliff needs two agencies, and Oracle reports Dec 14, a week out, so it is a watch, not a candidate.",
+     "idea": "Jupiter and Oracle credit: Blue Owl, banks and rating cliff"
+    },
+    {
+     "ticker": "CRWV",
+     "lean": "short",
+     "reason": "This is a financing story and the desk already holds neocloud ideas (IREN and CORZ researched and closed or killed). The Dec 9 settlement is largely known and nothing new is measurable, so it stays a watch.",
+     "idea": "CoreWeave Dec 9 closing and neocloud funding gaps (Nebius, APLD, CIFR)"
+    },
+    {
+     "ticker": "",
+     "lean": "unclear",
+     "reason": "There is no confirmed event date and the research gave no source URLs or data.",
+     "idea": "Bloom Energy RPO versus backlog"
+    },
+    {
+     "ticker": "FTHM",
+     "lean": "short",
+     "reason": "FTHM was rejected within the past week, and the micro-cap credit names fail the tradability filter or lack new information.",
+     "idea": "Micro-cap credit and listing stress (MediaCo, Fathom, Faraday)"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-08 05:56:45.742304",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "950160.KQ",
+      "002020.KS"
+     ],
+     "direction_lean": "short",
+     "driver": "Kolon TissueGene's second US Phase 3 failure (TGC-12301), disclosed after the 7 Dec close, leaves the convertible-bond put schedule as the binding constraint. The stock went limit-down on 8 Dec. The parent Kolon Corp holds 39.10% at a carrying value of about 2,689\uc5b5 won, so an impairment is likely.",
+     "why_now": "The failure was disclosed 7 Dec. Impairment recognition, CB holder behaviour and any funding announcement will follow within weeks. The Feb 2027 3rd-tranche put is the nearest funding point, and the dossier's arithmetic shows little cash left after it. The subsidiary has already gapped down, so the parent is the cleaner non-obvious leg.",
+     "angle": "First confirm CB terms (put dates, amounts, conversion prices) from the DART filings, because press reports conflict. Then rebuild the cash runway: about 600\uc5b5 won cash at 30 Sep, projected year-end cash of about 250\uc5b5, and the Feb put. Check whether Kolon Corp must impair its stake (the 2,689\uc5b5 carrying value) and what that does to its Q4 earnings and derivative lines. Check tradability and borrow, since the limit-down stock may be hard to short. Kill the idea if the parent or a related party announces a funding backstop, or if CB holders waive their puts.",
+     "measurable_by": "DART filings: CB put schedule, cash balance, impairment disclosure, parent Q4 results; the 950160.KQ and 002020 price series.",
+     "sources": [
+      "Kolon TissueGene disclosure, as reported in search results",
+      "Newdaily (7 Dec)",
+      "Market report cited in research notes (8 Dec)",
+      "Sedaily (27 Jul)",
+      "ebn.co.kr (21 Sep 2026)"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [],
+     "from_missions": [
+      1357
+     ]
+    },
+    {
+     "tickers": [
+      "NBIS",
+      "WULF",
+      "CIFR"
+     ],
+     "direction_lean": "short",
+     "driver": "Neocloud capex funding gap. Microsoft is reportedly pulling back from some neocloud deals over delivery delays, Bloomberg Intelligence reportedly cut neocloud spending forecasts about 40%, and Nvidia's contingent neocloud commitments fell to $32B from $36B. Nebius has the largest unfunded need relative to size, and its Vineland delivery has slipped to 2Q27. TeraWulf is raising a ~$5B project bond before its Google backstop is effective.",
+     "why_now": "Funding events are live now: the TeraWulf bond pricing and Nebius's funding needs. Delivery slippage is the confirming sign flagged in the desk's movers bank (hyperscaler comments on delayed third-party capacity, unfunded-capex disclosures). The market is also risk-off on AI build-out fears.",
+     "angle": "Pick the weakest balance sheet. Start with Nebius: size the 2027 capex gap against cash and committed financing, then read the Microsoft contract's late-delivery penalty terms ($19.4B vs $17.4B is unreconciled). Check the TeraWulf bond pricing and spread against its coverage. IREN is excluded because it is on the watch list and was rejected in the last week. Check borrow and short interest, which was not found. Kill the idea if Nebius closes large committed financing or Microsoft reaffirms the contract timetable.",
+     "measurable_by": "Nebius and TeraWulf SEC filings (8-K, 6-K, bond pricing), Microsoft capex commentary, the NBIS and WULF price series, and delivery-date changes in company disclosures.",
+     "sources": [
+      "https://www.briefs.co/news/microsoft-pulls-back-from-some-neocloud-deals-as-delivery-pr/",
+      "https://www.datacenterdynamics.com/en/news/bloomberg-intelligence-revises-neocloud-spending-forecasts-down-by-40/",
+      "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-2.htm",
+      "https://www.sec.gov/Archives/edgar/data/1819989/000119312526424297/d313847d8k.htm"
+     ],
+     "urgency": "soon",
+     "priority": 4,
+     "from_leads": [],
+     "from_missions": [
+      1360
+     ]
+    },
+    {
+     "tickers": [
+      "EB5.SI",
+      "E5H.SI"
+     ],
+     "direction_lean": "unclear",
+     "driver": "First Resources was put on no-buy lists by Nestl\u00e9 and Bunge (7-8 Dec). The stock fell about 7.8% on the news, hitting a six-month low. The sharper non-obvious read-through is Golden Agri-Resources' haze legal exposure after the NEA's 4 Dec notice (the stock fell 7.7% on 7 Dec).",
+     "why_now": "The buyer exits are confirmed and further buyers or lenders may follow. The NEA haze escalation has legal steps due soon.",
+     "angle": "Check whether other buyers (Unilever, Mondelez, Mars, PepsiCo, Cargill) follow, which so far is not reported. Verify lender exposure to First Resources. Test whether the large pre-news fall (S$4.83 to S$2.71) has already priced the buyer news, given profits are still growing. For Golden Agri, quantify the potential NEA penalty against its size. The E5H.SI ticker for Golden Agri is my own mapping and not confirmed by the dossier; check it first. A rebound is plausible if there is no further cascade.",
+     "measurable_by": "NEA notices and court filings, SGX announcements, buyer sustainability statements, RSPO complaint outcomes, and the EB5.SI and Golden Agri price series.",
+     "sources": [
+      "https://www.businesstimes.com.sg/companies-markets/first-resources-hits-six-month-low-after-being-put-nestle-bunge-no-buy-list",
+      "https://www.straitstimes.com/business/stock-on-the-move-first-resources-falls-7-8-after-nestle-and-bunge-halt-purchases",
+      "https://www.aol.com/articles/nestle-bunge-put-palm-oil-064602000.html",
+      "https://news.mongabay.com/2026/10/investigations-into-singapore-palm-oil-firm-find-family-ties-to-borneo-deforesters/"
+     ],
+     "urgency": "soon",
+     "priority": 2,
+     "from_leads": [],
+     "from_missions": [
+      1363
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "NST.AX",
+     "lean": "unclear",
+     "reason": "The spread is about 5% and depends on a further Gold Fields raise. The shares already embed some bid expectation, and the downside if the bid lapses is about 21-23%. There is no catalyst date and no rival bidder.",
+     "idea": "Northern Star merger-arbitrage spread against the Gold Fields proposal"
+    },
+    {
+     "ticker": "NVDA",
+     "lean": "short",
+     "reason": "The 10-Q deadline is a binary event around 9 Dec, and the stock already fell sharply from 206 to about 166. The outcome is not directional edge, and the move is likely already priced.",
+     "idea": "Nvidia late 10-Q, material weakness, Item 4.02 risk"
+    },
+    {
+     "ticker": "2356.TW",
+     "lean": "long",
+     "reason": "Inventec's share-price drop despite +63% November sales has no identified cause, so it is not a measurable driver. 6669.TW is closed on the watch list.",
+     "idea": "Inventec dislocation versus November sales, Taiwan ODMs and the SE Asia licence rule"
+    },
+    {
+     "ticker": "OWL",
+     "lean": "short",
+     "reason": "Stress sits in the bank lender syndicate rather than in Blue Owl's reported redemption data. The only hard price is a single $300M HSBC sale, and the stock is already down 45% from its high. ORCL is on the watch list and was rejected.",
+     "idea": "Blue Owl and Project Jupiter loan marks"
+    },
+    {
+     "ticker": "005930.KS",
+     "lean": "long",
+     "reason": "The DRAM price rise is a secondary-source headline from BigGo with low confidence. The memory price spike is likely already in the stocks, and there are no dated first-hand prices.",
+     "idea": "Samsung, SK Hynix and Micron on DRAM prices up about 20% in Q4"
+    },
+    {
+     "ticker": "",
+     "lean": "unclear",
+     "reason": "Mine claims are unverified. FRO is on the watch list and was rejected in the last week, and the freight premium is not clearly tradable beyond names already researched.",
+     "idea": "Hormuz tanker rates, TD3C premium and tanker equities"
+    },
+    {
+     "ticker": "OPTU",
+     "lean": "short",
+     "reason": "Rejected in the last 7 days and no new information. The grace period runs to about Dec 31, which is slow.",
+     "idea": "Optimum interest non-payment"
+    },
+    {
+     "ticker": "FRHC",
+     "lean": "short",
+     "reason": "The SEC complaint is already public and the CEO signals settlement. The dossier gives no measurable repricing driver within six weeks.",
+     "idea": "Freedom Holding SEC fraud complaint"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-08 06:56:43.767247",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "950160.KQ",
+      "002020.KS"
+     ],
+     "direction_lean": "short",
+     "driver": "Kolon TissueGene's second US Phase 3 miss sent it limit-down on Dec 8. Press-reported CB puts of about 138.5bn won face roughly 60bn won of cash, and the first put window opens Dec 28. The parent Kolon Corp consolidates it and funds about 96% of it.",
+     "why_now": "The Dec 9 briefing was due this week and the first put window opens Dec 28, inside six weeks. The parent's reaction (impairment, derivative loss, funding commitment) is not yet priced.",
+     "angle": "First pull DART filings to verify CB and EB terms, put dates and holders. These are press-sourced only. Then read the Dec 9 briefing for funding or redemption plans. Check whether Kolon Corp's parent-only liquidity (current ratio 6.9%) forces support or an impairment in Q4. The sign of the CB derivative effect is disputed, so resolve that. Prefer the parent or Kolon Life Science over TissueGene if the stock is already limit-down and borrow is unavailable. Kill if holders waive or extend the puts, or if the parent announces a credible funding package.",
+     "measurable_by": "DART filings (CB/EB terms, put exercise notices, cash balance, impairment disclosures), Dec 9 briefing transcript, TissueGene and Kolon Corp share price and short availability",
+     "sources": [
+      "https://www.alphabiz.co.kr/news/articleView.html?idxno=202337",
+      "https://www.press9.kr/news/articleView.html?idxno=87825",
+      "https://biz.newdaily.co.kr/site/data/html/2026/12/08/2026120850121.html"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [],
+     "from_missions": []
+    },
+    {
+     "tickers": [
+      "NVDA"
+     ],
+     "direction_lean": "unclear",
+     "driver": "NVDA's Dec 9 10-Q deadline follows an NT 10-Q citing a board investigation, two categories of ICFR material weakness and non-reliance on prior ICFR conclusions. Outcomes are a filing on time, a further delay, or an Item 4.02 8-K.",
+     "why_now": "The deadline is Dec 9. A late filing could cost S-3/WKSI eligibility, and NVDA fell on Dec 7 after the delayed filing. The outcome moves the neocloud and Taiwan ODM chain.",
+     "angle": "Check EDGAR on Dec 9-10 for the 10-Q, 10-Q/A or 8-K Items 4.01/4.02. If a further delay or non-reliance is confirmed, the downside leg is NVDA and its dependents (SMCI, CRWV). If filed cleanly with no restatement, expect a relief bounce. Do not trade before the print. The Dec 7 drop may have priced much of the risk.",
+     "measurable_by": "SEC EDGAR filings index for CIK 1045810 (10-Q, 8-K Item 4.02, NT 10-Q), Form 144 filings, NVDA price reaction",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm",
+      "https://www.fool.com/coverage/stock-market-today/2026/12/07/stock-market-today-dec-7-nvidia-falls-after-delayed-10-q-filing-discloses-material-internal-control-weaknesses/"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [],
+     "from_missions": []
+    },
+    {
+     "tickers": [
+      "CRWV",
+      "APLD",
+      "GLXY"
+     ],
+     "direction_lean": "short",
+     "driver": "Neocloud funding gap: Bloomberg Intelligence cut neocloud spending forecasts by about 40%, Nvidia trimmed neocloud commitments, and CoreWeave launched a $3B equity raise with warrants plus a $4.3B DDTL. Single-tenant landlords like Galaxy ($3.5B project debt on one CoreWeave lease) and Applied Digital (older CoreWeave lease is junk-rated) carry the credit risk.",
+     "why_now": "CoreWeave's Dec 7 preliminary prospectus supplement means dilution pricing is imminent. The first AI data-centre junk bonds (APLD, WULF) came back Dec 7. Nvidia's disclosure problems add tail risk to the backstops.",
+     "angle": "Check the final offering price and size against the $47.94 Dec 4 price, since the dossier has a conflicting $54.62 print. Compare the 7.000% APLD notes and GLXY's 9.875% project notes with CRWV bonds in secondary trading. Prefer the non-obvious landlords (GLXY, APLD) over CRWV if the dilution is already priced. IREN, CORZ and WULF were already researched or rejected, so do not resubmit them. Kill if the raise prices well and the notes trade up.",
+     "measurable_by": "CRWV final prospectus supplement and pricing 8-K, bond and note yields, APLD and GLXY filings, hyperscaler capex commentary",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1769628/000162828026077540/coreweave-prelimprosupp.htm",
+      "https://www.datacenterdynamics.com/en/news/bloomberg-intelligence-revises-neocloud-spending-forecasts-down-by-40/",
+      "https://www.prnewswire.com/news-releases/galaxy-announces-third-quarter-2026-financial-results-302920339.html"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": []
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "MU",
+     "lean": "unclear",
+     "reason": "Memory price spike is real but the rate of increase is slowing and equities have largely priced in a peak. The Samsung 3.74x figure is not a published index.",
+     "idea": "Memory pricing / DRAM supply chain (MU, SK hynix, Samsung, Nanya)"
+    },
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "Already researched or killed repeatedly. The ex-dividend gap is mechanical, and the mine claims are unverified.",
+     "idea": "Hormuz reopening trade in VLCC tankers (FRO, INSW, DHT)"
+    },
+    {
+     "ticker": "EB5.SI",
+     "lean": "short",
+     "reason": "Only Nestle and Bunge have confirmed exclusions. The stock is already about 50% off its high. No evidence of volume shifting to Golden Agri or Wilmar.",
+     "idea": "First Resources no-buy cascade and Golden Agri haze exposure"
+    },
+    {
+     "ticker": "6669.TW",
+     "lean": "unclear",
+     "reason": "Already researched and closed. No confirmed licence exposure, and November sales data were not retrieved.",
+     "idea": "Wiwynn and Taiwan ODMs on SE Asia licence rule"
+    },
+    {
+     "ticker": "BE",
+     "lean": "unclear",
+     "reason": "Preliminary dossier with one confirmed item, which is a slow-leg pipeline delay. No data for an act-now driver.",
+     "idea": "Bloom Energy RPO vs backlog and Jupiter slip"
+    },
+    {
+     "ticker": "REFR",
+     "lean": "short",
+     "reason": "Delisting is a dated catalyst, but it is a micro-cap with an expected suspension on Dec 11 that is likely already priced. Illiquid and under the tradability filter.",
+     "idea": "Distress sweep: REFR, INV, HLSQ delistings and filings"
+    },
+    {
+     "ticker": "MDIA",
+     "lean": "short",
+     "reason": "Dec 31 maturity and cross-default risk is a real dated event, but there is no borrow or lender data. A micro-cap fails the liquidity filter.",
+     "idea": "MDIA second-lien maturity cross-default"
+    },
+    {
+     "ticker": "FRHC",
+     "lean": "short",
+     "reason": "The SEC fraud complaint is already public and the stock has presumably already repriced. No new data on the auditor or filing timeline.",
+     "idea": "Freedom Holding SEC fraud complaint"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-08 07:56:44.337173",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "NVDA"
+     ],
+     "direction_lean": "unclear",
+     "driver": "Nvidia's NT 10-Q extension expires about Dec 9. The Audit Committee probe, the non-reliance determination on ICFR and disclosure controls, and the withdrawn PwC ICFR opinion all resolve in the 10-Q. A shift from billing-location to customer-HQ reporting could reveal China/Singapore exposure.",
+     "why_now": "The 10-Q is due within days. A late filing risks a Nasdaq deficiency notice, and the filing text may disclose revenue reclassification or export-control violations. The stock is already down about 7% on Dec 7 and about 20% since Nov 3, so part of the news is priced.",
+     "angle": "Check on EDGAR whether the 10-Q lands by Dec 9. Read the material-weakness items, the Singapore/China revenue split by customer HQ, any export-control reserve, and whether PwC's financial-statement opinion stays intact. It is a short if the revenue reclassification is large or the filing is late again. It is a long on a clean filing with limited China exposure and a relief rally. Kill the short if the 12b-25 extension is met with no new disclosures. Second-order exposure runs through SMCI, TSMC and the Taiwan server makers.",
+     "measurable_by": "The Nvidia Q3 FY27 10-Q on EDGAR (filing date, Item 4, segment and billing-location revenue note, legal proceedings), plus any 8-K on the PwC opinion.",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm"
+     ],
+     "urgency": "now",
+     "priority": 5,
+     "from_leads": [],
+     "from_missions": [
+      1378
+     ]
+    },
+    {
+     "tickers": [
+      "MU"
+     ],
+     "direction_lean": "short",
+     "driver": "Memory spot prices (DDR4 and NAND) are falling toward or below contract. The November DRAM contract increase slowed to about 1.8% and NAND contract has turned down. Micron reports FQ2 on Dec 17, inside the six-week window. Bernstein downgraded MU to Market Perform.",
+     "why_now": "The FQ2 print is about 9 days away. Spot is leading contract lower while PC/OEM inventory builds. However, MU is already about 44% below its high and Goldman holds a $1,100 target, so the setup is two-sided.",
+     "angle": "Verify the TrendForce DRAMeXchange contract and spot series, and Micron's guide against consensus. Test whether LTAs (SK hynix has over 50% of 2027-28 capacity covered) hold up contract prices. The module makers 3260.TW and 2451.TW carry inventory risk if spot falls faster than contract. Kill the short if December contract prices re-accelerate or Micron guides above consensus. The equity drawdown suggests the peak is largely priced, so prefer the print-gap structure or the weaker names (SNDK, Kioxia) over MU.",
+     "measurable_by": "TrendForce and DRAMeXchange contract and spot prices (DDR4, DDR5, NAND wafers), Taiwan monthly revenue prints around Dec 10, and Micron's Dec 17 FQ2 guide.",
+     "sources": [
+      "https://trendforce.com/presscenter/news/20261127-13327.html",
+      "https://www.trendforce.com/presscenter/news/20261201-13333.html",
+      "https://maerino.com/data-finder/memory_spot_prices/dram"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1387
+     ]
+    },
+    {
+     "tickers": [
+      "BE"
+     ],
+     "direction_lean": "short",
+     "driver": "Bloom Energy's GAAP RPO is about $661-717M against a company-defined backlog of about $20B. Oracle's warrant reduces revenue as systems are delivered. Oracle's credit stress and the Project Jupiter delay hit its anchor customer. The Nvidia 10-Q and neocloud capex cuts add pressure on sentiment.",
+     "why_now": "Oracle reports on Dec 14, and Jupiter's gas pipeline (FERC) and grid tie-in (NM PRC) are unresolved. BE is up about 13% over 20 days with realized volatility of about 152%, so a bounce offers a better entry.",
+     "angle": "Check the 10-Q for Oracle's contracted MW, warrant accounting and the customer-deposit jump from $78M to $661M. Look for any Oracle capex deferral on the Dec 14 call. Kill if Oracle confirms Jupiter timing and the Bloom order or the SpaceX deal is confirmed as binding. Position small given the volatility.",
+     "measurable_by": "The BE Q3 10-Q (RPO, deposits, Oracle warrant note), Oracle's Dec 14 call commentary on capex and Jupiter, and FERC and NM PRC dockets.",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1664703/000162828026066931/be-20260930.htm"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1386,
+      1382
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "Already researched and killed repeatedly this week. Mine strikes are unverified, with only IRGC claims against a verified record of projectile incidents. Ex-dividend on Dec 9 distorts price comparisons, and reopening headlines cut the other way.",
+     "idea": "Tanker equities long on Hormuz mine strikes"
+    },
+    {
+     "ticker": "INSW",
+     "lean": "long",
+     "reason": "Same two-sided Hormuz setup as FRO. The $5.05 dividend goes ex on Dec 9, and a reopening is the main downside risk. No new first-hand data.",
+     "idea": "Tanker long on Hormuz mines"
+    },
+    {
+     "ticker": "373220.KS",
+     "lean": "short",
+     "reason": "Recently rejected. 13 of 15 plants were back by Dec 8, there is no confirmed loss or customer penalty, and the thesis rests on unconfirmed ESS order shifts.",
+     "idea": "LGES hack production loss and ESS order read-through"
+    },
+    {
+     "ticker": "CRWV",
+     "lean": "short",
+     "reason": "Mostly market-priced stress. The default triggers are not met and backlog funding is covered through 2027. The Nasdaq-100 outcome comes Dec 11 but is unconfirmed, and it overlaps with the neocloud names already researched (IREN, CORZ).",
+     "idea": "CoreWeave credit stress short"
+    },
+    {
+     "ticker": "ORCL",
+     "lean": "short",
+     "reason": "Already held and researched, and rejected within the last week. The Dec 14 print is a binary event with the CDS and downgrade risk well known.",
+     "idea": "Oracle Dec 14 earnings and Jupiter fallout"
+    },
+    {
+     "ticker": "OPTU",
+     "lean": "short",
+     "reason": "Recently rejected. The grace period ends at the end of December, outside the window, and talks are ongoing.",
+     "idea": "Optimum Communications unpaid interest and CSC restructuring"
+    },
+    {
+     "ticker": "FTHM",
+     "lean": "short",
+     "reason": "Already suspended and recently rejected, and not tradable.",
+     "idea": "Fathom trading suspension after note default"
+    },
+    {
+     "ticker": "EB5.SI",
+     "lean": "short",
+     "reason": "The stock is down about 41% over 60 days, so it is largely priced. Only Nestl\u00e9 and Bunge have acted, and traders told Mongabay they kept First Resources as a supplier. The share-price reaction is unreconciled and the buyer cascade is unquantified.",
+     "idea": "First Resources no-buy cascade"
+    },
+    {
+     "ticker": "950160",
+     "lean": "short",
+     "reason": "The stock has hit limit-down twice, put-window dates conflict between sources and the DART text is unverified. Liquidity and tradability are doubtful.",
+     "idea": "Kolon TissueGene convertible bond put wall"
+    },
+    {
+     "ticker": "APLD",
+     "lean": "unclear",
+     "reason": "Neocloud landlord exposure is documented only second-hand. The 40% cut is a Bloomberg Intelligence forecast, not guidance, and no first-hand rent-start data is available.",
+     "idea": "Landlords and suppliers exposed to a neocloud slowdown"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-08 11:26:17.062080",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "FBLG",
+     "lean": "short",
+     "reason": "Nasdaq deficiency notices give a 180-day compliance window, so there is no forced selling within six weeks. The stock is a micro-cap that likely fails the $1 price and $2M daily value tradability filter. The dossier has no price or liquidity data.",
+     "idea": "FibroBiologics Item 3.01 Nasdaq continued-listing deficiency notice, delisting risk"
+    },
+    {
+     "ticker": "NBR",
+     "lean": "unclear",
+     "reason": "The 8-K summary gives no terms, so the direction is unknown. A new credit facility or refinancing is usually neutral to mildly positive and there is no measurable driver. Worth a look at the 8-K text but not a deep-dive slot today.",
+     "idea": "Nabors Industries Items 1.01/2.03 new material agreement and direct financial obligation"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-08 12:26:16.647204",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "IMNM",
+     "lean": "unclear",
+     "reason": "Phase 3 topline results are already out and the stock has presumably repriced. The flag gives no data on the outcome, so there is no measurable driver or buyer channel left to trade, and a filing is months away.",
+     "idea": "Immunic vidofludimus calcium ENSURE-1/2 Phase 3 topline in relapsing MS"
+    },
+    {
+     "ticker": "FOLD",
+     "lean": "unclear",
+     "reason": "The 8-K header shows a financing agreement but no terms. Without the size, cost or use of proceeds there is no measurable driver, so this is a watch, not a candidate.",
+     "idea": "Amicus (Fold Holdings) 8-K material definitive agreement creating a direct financial obligation"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-08 12:56:31.099827",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "IMNN",
+     "lean": "short",
+     "reason": "The Phase 3 failure is already out and the stock has presumably gapped down. The NDA is scrapped, so there is no further repricing catalyst. The ticker is also ambiguous across the flags (IMUX vs IMNN), and liquidity after the collapse is unverified. A short after the gap would be a sympathy chase, and a long on cash value is a slow leg.",
+     "idea": "Immunic vidofludimus calcium fails Phase 3 ENSURE-1/2 in relapsing MS; NDA plans scrapped"
+    },
+    {
+     "ticker": "COLL",
+     "lean": "unclear",
+     "reason": "The 8-K shows a financing agreement and unregistered equity sales, but there are no terms, size or price action. There is no measured driver and no clear transmission, so it stays a watch until the filing details are read.",
+     "idea": "Collegium Pharmaceutical 8-K: new material definitive agreement creating a direct financial obligation, plus unregistered equity sales"
+    },
+    {
+     "ticker": "POST",
+     "lean": "short",
+     "reason": "The recall scope, volumes and cost are unquantified, and cereal recalls typically cause only a brief, small sales hit. The headline is likely already priced. There is no first-hand data on lost sales or liability, and a large-cap diversified food company absorbs it. Revisit only if scanner data or filings show material sales loss.",
+     "idea": "Post Holdings recalls 22 cereal brands after choking and dental injury reports"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-08 13:26:18.674588",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "BZFD",
+     "lean": "short",
+     "reason": "Nasdaq deficiency notices come with a 180-day cure period, so delisting is months away, which fails the six-week test. The share price is likely near or below $1, which fails the tradability filter. Little first-hand data on liquidity or financing beyond the 8-K.",
+     "idea": "BuzzFeed Nasdaq continued-listing notice raises delisting risk"
+    },
+    {
+     "ticker": "IMNN",
+     "lean": "short",
+     "reason": "The Phase 3 failure is already public and the repricing has happened. Likely a collapsed price, with no non-obvious link and no new information. Shorting after the gap offers poor risk/reward and may fail the $1 and liquidity filter.",
+     "idea": "Immunic vidofludimus failed Phase 3, NDA scrapped"
+    },
+    {
+     "ticker": "DNLI",
+     "lean": "long",
+     "reason": "Topline data are already out and the stock has had the headline move. A sympathy chase within 3 sessions is barred, and the regulatory path is slow, so there is no six-week measurable driver. Revisit only if FDA feedback on accelerated approval arrives.",
+     "idea": "Denali DNL126 positive pivotal Phase 1/2 in MPS IIIA"
+    },
+    {
+     "ticker": "GOSS",
+     "lean": "short",
+     "reason": "An Item 3.02 sale with no size or price detail is a thin flag. Biotech financings are usually priced at or near the market, so the dilution is small, and there is no clear measurable driver. Needs the full 8-K terms first.",
+     "idea": "Gossamer Bio unregistered equity sale via 8-K Item 3.02"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-08 13:56:29.445304",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "IMNC",
+     "lean": "unclear",
+     "reason": "The headline is a topline readout that has already happened, and the flag gives no result. Without the data or the price reaction there is nothing to check against, and the event has likely already repriced. Small-cap biotech liquidity is also uncertain. It needs the actual results and price move before it can qualify.",
+     "idea": "Immunic Phase 3 ENSURE-1/2 vidofludimus calcium topline results in relapsing MS"
+    },
+    {
+     "ticker": "MS2I",
+     "lean": "unclear",
+     "reason": "The 8-K excerpt gives no deal size, target or terms, so there is no measurable driver or buyer channel. It is a likely illiquid micro-cap and probably fails the $1 price and $2M daily value tradability test. It is not a candidate.",
+     "idea": "M2i Global asset acquisition and new direct financial obligation per 8-K"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-08 14:26:17.314138",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "IMUX",
+     "lean": "short",
+     "reason": "Phase 3 ENSURE-1/2 miss on the primary endpoint is public and the stock has almost certainly already gapped down. A short now is a sympathy chase after the event, with no new information. The remaining upside for a short is small, and it carries squeeze and cash-floor risk. Liquidity and price above $1 are also unverified after the collapse. Both flags are the same event.",
+     "idea": "Immunic vidofludimus calcium Phase 3 MS miss (leads 1126, 1127)"
+    },
+    {
+     "ticker": "CENN",
+     "lean": "unclear",
+     "reason": "The 8-K Item 1.01 shows no counterparty or economic terms, so there is no measurable driver or clear transmission. A story without data is a watch. Revisit if the exhibits show a material contract, with size relative to company revenue.",
+     "idea": "Cenntro 8-K material definitive agreement (lead 1128)"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-08 15:26:18.297145",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "DRMA",
+     "lean": "short",
+     "reason": "Item 1.03 bankruptcy filing is public and the equity is likely already repriced or halted. Micro-cap that probably fails the $1 price and $2M/day tradability filter. Equity is typically wiped out, but there is no non-obvious link and no clean shortable entry.",
+     "idea": "Dermata Therapeutics 8-K Item 1.03 bankruptcy/receivership"
+    },
+    {
+     "ticker": "KIO.JO",
+     "lean": "short",
+     "reason": "The Transnet force majeure is real, but the flag came with p=0.12 and no data on duration or which export corridors are affected. Kumba (Sishen-Saldanha) and the other exporters carry stockpile buffers, and the cyberattack may be resolved within days. Needs port throughput data and a restoration timeline before it qualifies. The same applies to EXX.JO and IMP.JO, which are less tied to Transnet. Better treated as a watch until throughput figures show a multi-week disruption.",
+     "idea": "Transnet cyberattack force majeure hits SA bulk exports (iron ore, coal, manganese, PGMs)"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-08 15:56:29.655859",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "206650.KQ",
+     "lean": "short",
+     "reason": "The Phase 3 failure is already public and the stock has presumably repriced; the dossiers give no price action to show it is not priced. A KOSDAQ biotech is likely to be gapped or limit-down. There is no new information, no non-obvious link and no clear remaining catalyst within six weeks.",
+     "idea": "Kolon TissueGene TG-C failed two US Phase 3 knee osteoarthritis trials, removing the main approval path."
+    },
+    {
+     "ticker": "GETY",
+     "lean": "short",
+     "reason": "The Chapter 11 filing is already public, so equity is likely near zero with wide spreads. The stock may be below $1 or untradable, and the plan terms and equity treatment are unconfirmed. There is no clean transmission to a listed supplier or competitor.",
+     "idea": "Getty Images filed for Chapter 11, with creditors expected to take control and public equity wiped out or heavily diluted."
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-08 16:56:28.979151",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "NST.AX",
+     "lean": "unclear",
+     "reason": "The only lead is a rejected improved bid, so the next step is a higher offer or a standoff. That depends on target and bidder decisions with no dated first-hand data inside six weeks. The dossier has no price action, deal terms or filings, so we cannot judge whether the rejection is already priced. Takeover hopes are a slow leg under the desk rules and cannot justify entry now. Rating it a watch until a revised proposal, a board recommendation or a filing appears.",
+     "idea": "Northern Star rejected Gold Fields' improved acquisition proposal; a higher bid or standoff is possible"
+    },
+    {
+     "ticker": "GFI",
+     "lean": "unclear",
+     "reason": "As the bidder, Gold Fields has no measurable driver and no quantified transmission. A raised bid would likely hurt GFI, but we have no deal terms, premium or financing data. Without those it is a 'might'. Bidder moves on a rejected proposal are also speculative.",
+     "idea": "Gold Fields as bidder after Northern Star rejected its improved proposal"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-08 19:26:17.599390",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "IMUX",
+     "lean": "short",
+     "reason": "The failure of both phase 3 trials and the halt of development are already public, so the collapse has most likely been priced in. The stock probably trades near or below cash, leaving the short with little room and squeeze risk. No dossier, price action or liquidity data was supplied. It is likely a micro-cap near the $1 and $2M/day tradability limits. The next step is a cash-versus-market-cap check, which is a slow leg and not a driver within six weeks. Under the no-sympathy rule, a post-headline entry needs new data.",
+     "idea": "Short Immunic after both phase 3 vidofludimus calcium trials in relapsing MS missed their primary endpoints and development was halted."
+    },
+    {
+     "ticker": "",
+     "lean": "unclear",
+     "reason": "There are no listed competitors, partners or suppliers in the dossier, and no data links this readout to any other company. Sympathy trades in MS drugmakers would be a headline chase with no measurable driver.",
+     "idea": "Find non-obvious read-through to MS competitors or partners from the Immunic failure."
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-08 21:26:17.911845",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "IVA.PA",
+     "lean": "short",
+     "reason": "The delay to Q1 2027 was announced and is probably already priced. No dated catalyst falls inside six weeks, and no first-hand data series shows further repricing. The event is also unlikely to move MDGL, a competitor that is already marketed.",
+     "idea": "Inventiva delayed the NATiV3 lanifibranor MASH topline to Q1 2027, which hurts IVA and could read through to MDGL."
+    },
+    {
+     "ticker": "MDGL",
+     "lean": "unclear",
+     "reason": "The read-through is speculative and the flag gives no data. Inventiva's delay does not change Madrigal's current sales, so there is no measurable driver.",
+     "idea": "Competitor read-through from the Inventiva MASH trial update."
+    },
+    {
+     "ticker": "LCID",
+     "lean": "unclear",
+     "reason": "The Item 2.03 snippet gives no amount or terms. This is a watch until the filing is read; it only becomes a candidate if the terms show a distressed financing.",
+     "idea": "Lucid took on a new direct financial obligation, which could add debt or lender exposure."
+    },
+    {
+     "ticker": "",
+     "lean": "short",
+     "reason": "There is no ticker given, and it is probably a micro-cap that fails the liquidity and price rules (share price above $1, about $2M+ traded daily). A Nasdaq deficiency notice is typically already known and its direction is not measurable.",
+     "idea": "Borealis Foods received a Nasdaq continued-listing deficiency notice in an 8-K Item 3.01."
+    }
+   ]
+  }
  }
 ]

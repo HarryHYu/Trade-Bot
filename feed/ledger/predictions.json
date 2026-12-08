@@ -52,5 +52,32 @@
    "mode": "any"
   },
   "thesis_id": 25
+ },
+ {
+  "id": "P3",
+  "subject": "ORCL",
+  "question": "Falls 13% within 30 trading days (thesis #37, watch)",
+  "kind": "probability",
+  "made": "2026-12-08",
+  "resolve_by": "2027-01-19",
+  "low": null,
+  "high": null,
+  "point": null,
+  "consensus": null,
+  "direction": null,
+  "probability": 0.35,
+  "notes": "",
+  "status": "open",
+  "actual": null,
+  "outcome": null,
+  "score": null,
+  "auto": {
+   "symbol": "ORCL",
+   "op": "move_pct_le",
+   "level": 13.0,
+   "ref": 94.80000305175781,
+   "mode": "any"
+  },
+  "thesis_id": 37
  }
 ]
