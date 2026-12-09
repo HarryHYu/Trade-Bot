@@ -13565,5 +13565,225 @@
     }
    ]
   }
+ },
+ {
+  "ts": "2026-12-08 21:56:17.299964",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "IVA",
+     "lean": "unclear",
+     "reason": "The delay is a postponed binary readout. The new date is undated and probably more than six weeks away, so there is no measurable driver today. The re-read process is opaque. Probably already repriced on the headline (price action not provided). Liquidity and tradability unverified, and the two flags use different tickers (IVA vs IVA.PA).",
+     "idea": "Inventiva NATiV3 lanifibranor topline delayed pending FDA consultation on biopsy-slide re-read"
+    },
+    {
+     "ticker": "AMST",
+     "lean": "short",
+     "reason": "Nasdaq deficiency notice on a micro-cap, almost certainly below the $1 price and $2M daily value tradability bar. Delisting is a slow process and the notice is already public.",
+     "idea": "Amesite 8-K Nasdaq listing deficiency notice"
+    },
+    {
+     "ticker": "MIND",
+     "lean": "unclear",
+     "reason": "Earnings 8-K with no body shown, so no figures, direction or transmission mechanism are known. Not enough to justify a deep dive; a small-cap with likely thin liquidity.",
+     "idea": "MIND Technology Item 2.02 results 8-K"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-08 22:26:33.912503",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "IMUX"
+     ],
+     "direction_lean": "short",
+     "driver": "Vidofludimus calcium missed its primary endpoint in the Phase 3 ENSURE trials in relapsing MS. This is the developer's lead asset, so the stock likely gaps down and the pipeline value is impaired.",
+     "why_now": "The readout is public today. The repricing is happening now, and the cash runway, restructuring and financing consequences follow within weeks.",
+     "angle": "First check the price action. If IMUX already fell 50%+ at the open, there is no short edge left, so pass or look at the cash floor only. Then check cash versus market cap, the burn rate, any secondary offering or restructuring 8-K, and whether secondary endpoints or the progressive MS trials leave any value. Also check tradability: price above $1 and $2M+ daily volume. Kill the idea if the stock trades below cash. The failure itself is the new information, so the downside is likely already realised and this is a watch unless a dilution or strategic-alternatives filing appears.",
+     "measurable_by": "The company press release and topline data, an 8-K, IMUX price and volume, and the 10-Q cash balance.",
+     "sources": [
+      "https://news.google.com/rss/articles/CBMinAFBVV95cUxPUE1BbnhfSnR3Qmo5Und1V1h4alJqYXEtaUpmQ3JxaDhpZXJJVHFqUjVEdEV0SmY1d3M2M0luMXVoX3NFTjF2NnBzM0Y2Rk1qU3lrZjlrVUNGcjhCcUJxcHBmRG1ZWTc2N1o2TWpxNzN2bGJFWG5jT0lqWTdGU21ZQnk5eEtqcHdVdjg4cGptS05QdnljRm82N1A2R1o?oc=5"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [
+      1145
+     ],
+     "from_missions": []
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "DSS",
+     "lean": "short",
+     "reason": "The 8-K terms are not visible, there is no measured driver, and liquidity is likely thin. Revisit only if the filing shows toxic or convertible terms.",
+     "idea": "DSS new debt obligation and unregistered equity sales"
+    },
+    {
+     "ticker": "GME",
+     "lean": "unclear",
+     "reason": "The earnings exhibit contents are unknown, so there is no measured driver or edge.",
+     "idea": "GameStop 8-K results of operations"
+    },
+    {
+     "ticker": "TOMI",
+     "lean": "short",
+     "reason": "There are no specifics on the reason for the auditor change, and the company is a micro-cap with thin liquidity. This is a watch at best.",
+     "idea": "TOMI auditor change Item 4.01"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-08 22:56:18.051638",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "MPS.MI",
+     "lean": "unclear",
+     "reason": "Only a press report (Il Sole 24 Ore) of a raised bid, with no filing or offer document in hand. The 90% acceptance condition is a slow leg, and the bid is likely priced in once MPS trades near the offer. Without a price-versus-offer spread or a Consob filing there is nothing measurable to verify, and takeover hopes are not a reason to enter now. The link to ISP.MI is unclear: the acquirer typically drifts lower, but no financing or capital data is given.",
+     "idea": "Intesa Sanpaolo raised cash offer for Monte dei Paschi to EUR1.55 per share, conditional on 90% acceptance"
+    },
+    {
+     "ticker": "VEEA",
+     "lean": "short",
+     "reason": "Dilutive financing flagged from an 8-K, but there are no terms in hand (size, conversion price, discount) and no price action or liquidity check. It likely fails the tradability filter (small cap, probably under $2M a day). Without the terms it is a watch, not a candidate.",
+     "idea": "Veea Inc. 8-K disclosing a material definitive agreement creating a direct financial obligation and unregistered equity sales"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-08 23:56:15.586172",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "IVA",
+     "lean": "short",
+     "reason": "The delay was already announced and priced. There is no dated catalyst within six weeks, and the topline timing is an event months away. The dossier has no price action, liquidity or first-hand data, so it fails the act-now and measurability tests. Binary biotech risk on a small cap is also hard to size.",
+     "idea": "Inventiva NATiV3 topline delayed by unreliable biopsy readings; short or avoid lanifibranor exposure"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-09 00:03:24.722578",
+  "kind": "thesis_opened",
+  "ref": "39",
+  "payload": {
+   "tier": "watch",
+   "ticker": "NVDA",
+   "summary": "Rated watch, not a trade. The driver (deadline for the late 10-Q and possible delinquency or restatement) is real but small against Nvidia's earnings, and the market has already priced most of it. The binary Dec 9 outcome could break either way, so the note arms triggers both long above $139 and short below $125, plus a short on a restatement headline. Direction is stated as none for now in the note; the schema requires long or short, so short is recorded here as the driver's sign only. The probability of 0.5 reflects the note's coin-flip characterization, not a computed figure. Confidence is low-moderate and diligence is partly unverified.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-09 00:07:34.995275",
+  "kind": "thesis_opened",
+  "ref": "40",
+  "payload": {
+   "tier": "watch",
+   "ticker": "NVDA",
+   "summary": "Verdict WATCH: no position before the Dec 9 10-Q, triggers armed, hedge the existing NVDA/Megaspeed position through Wednesday. The note states direction as two-way with no lean; the schema allows only long or short, so long is entered as a placeholder and the first trigger's lean-long is the only directional lean in the note. The note gives no probability number; 0.5 is a placeholder for its 'slightly more likely than not' on-time filing view. Expected move 6 is the midpoint of the stated +4 to 8 percent relief scenario; the note's expected outcome is close to flat. Horizon 7 days runs Dec 9 filing through the Dec 14 Warren/Wyden deadline.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-09 00:14:16.004697",
+  "kind": "thesis_opened",
+  "ref": "41",
+  "payload": {
+   "tier": "watch",
+   "ticker": "NVDA",
+   "summary": "Watch, no trade. The trigger that fired on 'Nvidia' plus 'restatement' was a false positive: the TokenPost headline is a denial that restatement is needed, not an Item 4.02 non-reliance notice, and it reclassifies no Megaspeed revenue. The note gives no single direction ('none now; two-sided depending on Dec 9'), so direction is recorded as short to fit the schema; probability and expected move are not stated in the note and are recorded as 0. The Dec 9 EDGAR outcome is unverified and is the catalyst. The note's fix is to replace the 'Nvidia + restatement' trigger with the three listed triggers.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-09 00:15:16.953031",
+  "kind": "thesis_opened",
+  "ref": "42",
+  "payload": {
+   "tier": "watch",
+   "ticker": "NVDA",
+   "summary": "Verdict: stay at WATCH and do not add to the short. The short trigger fired, but the alert's cause could not be confirmed. Any automatic short stays at small size, with a stop on a close above $145 and a cover if a clean 10-Q is filed. No probability or expected move is stated in the note. Direction is none for now: a short only if non-reliance on past financial statements is confirmed, and a long on a clean filing. Horizon is 10 days.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-09 00:26:18.823463",
+  "kind": "thesis_opened",
+  "ref": "43",
+  "payload": {
+   "tier": "watch",
+   "ticker": "NVDA",
+   "summary": "Verdict: stay at WATCH. Don't buy. The long trigger fired on a headline saying the 10-Q may be delayed again, which is the opposite of a filing. Nothing has been filed. If the trigger opened a small automatic long, close it at no more than a scratch. No trade on this headline; don't short a delay on its own. Direction is none now: long on a clean 10-Q on EDGAR, short only on an 8-K Item 4.02 covering the financial statements. Triggers re-armed: long on a filing headline without delay/more time/deadline; short on Item 4.02 or restate; long at small size on a close above $145. Probability and expected move are not stated in the note.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-09 00:26:31.204552",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "NVDA",
+     "lean": "short",
+     "reason": "NVDA has several open watches already, and the stock has fallen from 206.7 to 166.2 since Nov 3, so much of the news looks priced. The late-filing flag adds a new fact, but the Dec 9 target date is a single event, and the flag's own probability is only 0.13. It is not enough to justify a new slot without confirmation of restatement scope.",
+     "idea": "Nvidia delayed its quarterly filing over internal control weaknesses, targeting Dec 9."
+    },
+    {
+     "ticker": "SMCI",
+     "lean": "short",
+     "reason": "The indictment names a co-founder and a Megaspeed executive, but the desk notes already treat SMCI as a separate case (Liaw trial in March 2027). The trial is months away, and there is no first-hand data showing customer losses or orders.",
+     "idea": "New DOJ indictment of a Super Micro co-founder and a Megaspeed executive implies export-control risk for SMCI."
+    },
+    {
+     "ticker": "MSTR",
+     "lean": "short",
+     "reason": "MSTR was rejected in the last 7 days and is still an open watch. The dossier adds detail on the reserve and mNAV, but the main near-term signals (the STRC rate decision, the Fed decision, weekly 8-Ks) are not yet decisive. No BTC forced-sale level was found, and the dossier's mNAV figures are estimates.",
+     "idea": "MSTR USD reserve, STRC buybacks funded by common stock, BTC sell risk."
+    },
+    {
+     "ticker": "MARA",
+     "lean": "short",
+     "reason": "MARA is already an open watch. The BTC sale to repay debt is disclosed, but the news is visible and likely priced, and the dossier offers no new data.",
+     "idea": "Miners and treasury peers selling BTC to fund debt as sector capitulation."
+    },
+    {
+     "ticker": "DJT",
+     "lean": "short",
+     "reason": "DJT was rejected in the last 7 days and is held on the watch list. The margin-call report is unconfirmed, and there is no new confirming filing.",
+     "idea": "Reported margin call on a BTC-backed loan and possible BTC sales."
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-09 00:29:24.386635",
+  "kind": "thesis_opened",
+  "ref": "44",
+  "payload": {
+   "tier": "watch",
+   "ticker": "NVDA",
+   "summary": "Watch tier, no trade. The trigger was a false positive: no Nasdaq deficiency notice exists and none can exist before the Dec 9 10-Q deadline passes. Direction is none now and could go either way after Dec 9. Probability and expected move are not stated in the note.",
+   "cap_reasons": null
+  }
  }
 ]

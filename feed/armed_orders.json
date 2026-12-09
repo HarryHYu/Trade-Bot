@@ -349,7 +349,7 @@
    "aderisce"
   ],
   "description": "Leonardo tenders into the ICEYE offer",
-  "status": "armed",
+  "status": "cancelled",
   "created": "2026-12-04 00:05:23.952733",
   "fired": null,
   "note": ""
@@ -368,7 +368,7 @@
    "rilancio"
   ],
   "description": "ICEYE raises its offer",
-  "status": "armed",
+  "status": "cancelled",
   "created": "2026-12-04 00:05:23.952741",
   "fired": null,
   "note": ""
@@ -387,10 +387,10 @@
    "veto"
   ],
   "description": "Government blocks the deal",
-  "status": "armed",
+  "status": "fired",
   "created": "2026-12-04 00:05:23.952744",
-  "fired": null,
-  "note": ""
+  "fired": "2026-12-09 00:58:13.613294",
+  "note": "news: Re-check watch: AVIO.MI "
  },
  {
   "id": 22,
@@ -851,6 +851,266 @@
   "description": "ORCL closes below $85.00 after Dec 14, a breakdown below the Dec 7 low of $92.28 after the print. Trade at small size.",
   "status": "armed",
   "created": "2026-12-08 00:14:19.807004",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 48,
+  "thesis": 39,
+  "ticker": "NVDA",
+  "direction": "long",
+  "kind": "price",
+  "op": "close_above",
+  "level": 139.0,
+  "keywords": [],
+  "description": "Close above $139.00: small long, governance discount unwinding after the filing",
+  "status": "cancelled",
+  "created": "2026-12-09 00:03:24.745031",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 49,
+  "thesis": 39,
+  "ticker": "NVDA",
+  "direction": "short",
+  "kind": "price",
+  "op": "close_below",
+  "level": 125.0,
+  "keywords": [],
+  "description": "Close below $125.00: small short, breaks the Dec 7 intraday low of $126.54 after the event",
+  "status": "cancelled",
+  "created": "2026-12-09 00:03:24.745039",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 50,
+  "thesis": 39,
+  "ticker": "NVDA",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "nvidia",
+   "restatement"
+  ],
+  "description": "Headline contains Nvidia and restatement: fast short check for an Item 4.02 or Megaspeed revenue reclassification",
+  "status": "fired",
+  "created": "2026-12-09 00:03:24.745041",
+  "fired": "2026-12-09 00:13:15.051245",
+  "note": "news: Nvidia Says Control Weaknesses Did Not Require Restatement - TOKENPOST https://news.google.com/rss/articles/CBMiWEFVX3lxTE54Zl9XTmloazlOaGV0M1JsOHgtM2ZucXMySDJ3MGZYNS1VTGdJMldWbl9XVlFxOWVReFkzc2NBRndPa19lRmtra1BNcVVHU1JLZ3JVRlEtZlo?oc=5"
+ },
+ {
+  "id": 51,
+  "thesis": 40,
+  "ticker": "NVDA",
+  "direction": "long",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "nvidia",
+   "files",
+   "10-q"
+  ],
+  "description": "Lean long; send back for a fast check of revenue, restatement language and PwC's review.",
+  "status": "cancelled",
+  "created": "2026-12-09 00:07:35.016139",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 52,
+  "thesis": 40,
+  "ticker": "NVDA",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "nvidia",
+   "restate"
+  ],
+  "description": "Short.",
+  "status": "fired",
+  "created": "2026-12-09 00:07:35.016145",
+  "fired": "2026-12-09 00:14:17.334972",
+  "note": "news: Armed trigger fired: NVDA "
+ },
+ {
+  "id": 53,
+  "thesis": 40,
+  "ticker": "NVDA",
+  "direction": "short",
+  "kind": "price",
+  "op": "close_below",
+  "level": 120.0,
+  "keywords": [],
+  "description": "Close below $120 marks a second leg down, or the market pricing in a missed deadline.",
+  "status": "cancelled",
+  "created": "2026-12-09 00:07:35.016146",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 54,
+  "thesis": 41,
+  "ticker": "NVDA",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "nvidia",
+   "non-reliance",
+   "4.02"
+  ],
+  "description": "Fast check on a non-reliance (or 4.02) notice from Nvidia",
+  "status": "cancelled",
+  "created": "2026-12-09 00:14:16.018647",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 55,
+  "thesis": 41,
+  "ticker": "NVDA",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "nvidia",
+   "nasdaq",
+   "deficiency"
+  ],
+  "description": "Fast check on a Nasdaq deficiency notice for Nvidia",
+  "status": "fired",
+  "created": "2026-12-09 00:14:16.018651",
+  "fired": "2026-12-09 00:28:15.154551",
+  "note": "news: Armed trigger fired: NVDA "
+ },
+ {
+  "id": 56,
+  "thesis": 41,
+  "ticker": "NVDA",
+  "direction": "long",
+  "kind": "price",
+  "op": "close_above",
+  "level": 139.0,
+  "keywords": [],
+  "description": "Small long on a close above $139 (relief confirmed after a clean filing)",
+  "status": "cancelled",
+  "created": "2026-12-09 00:14:16.018652",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 57,
+  "thesis": 42,
+  "ticker": "NVDA",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "nvidia",
+   "non-reliance",
+   "restate"
+  ],
+  "description": "Nvidia plus non-reliance or restate triggers a short",
+  "status": "cancelled",
+  "created": "2026-12-09 00:15:16.995556",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 58,
+  "thesis": 42,
+  "ticker": "NVDA",
+  "direction": "long",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "nvidia",
+   "files",
+   "10-q"
+  ],
+  "description": "Nvidia plus files plus 10-Q triggers a long (fast check)",
+  "status": "fired",
+  "created": "2026-12-09 00:15:16.995568",
+  "fired": "2026-12-09 00:25:16.853696",
+  "note": "news: Some Nvidia directors want more time to resolve reporting questions before the company files its delayed 10-Q. - Pluang https://news.google.com/rss/articles/CBMikgFBVV95cUxOUndlZmxoWkNYR0RXZWhWUG8wTzkzODRQQjRxdHhhZTg1OXRGVzEyeVZMWi0tWElYdU56VGwzeTRCVEN3T25UZWl2N2gtcFRFWVBxWlZVNUpwSzJPNFZEZGd1dUNONl9tQ0stTWQta1o5ZFk0MVFveGZTd3YzTlpRNDQ1S2F6XzVSSHo0Q1RYbFJYUQ?oc=5"
+ },
+ {
+  "id": 59,
+  "thesis": 42,
+  "ticker": "NVDA",
+  "direction": "long",
+  "kind": "price",
+  "op": "close_above",
+  "level": 145.0,
+  "keywords": [],
+  "description": "Close above $145 triggers a long and covers any automatic short",
+  "status": "cancelled",
+  "created": "2026-12-09 00:15:16.995571",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 60,
+  "thesis": 44,
+  "ticker": "NVDA",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "nvidia",
+   "receives",
+   "nasdaq",
+   "notice"
+  ],
+  "description": "Fast check: look at the S&P action and the size of the price reaction first",
+  "status": "armed",
+  "created": "2026-12-09 00:29:24.424285",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 61,
+  "thesis": 44,
+  "ticker": "NVDA",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "nvidia",
+   "non-reliance",
+   "4.02"
+  ],
+  "description": "Fast check",
+  "status": "armed",
+  "created": "2026-12-09 00:29:24.424293",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 62,
+  "thesis": 44,
+  "ticker": "NVDA",
+  "direction": "long",
+  "kind": "price",
+  "op": "close_above",
+  "level": 139.0,
+  "keywords": [],
+  "description": "Small long on relief after a clean filing",
+  "status": "armed",
+  "created": "2026-12-09 00:29:24.424296",
   "fired": null,
   "note": ""
  }

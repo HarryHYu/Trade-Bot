@@ -1799,7 +1799,7 @@
   "p": 0.25,
   "move": 0.0,
   "horizon": 0,
-  "status": "open",
+  "status": "closed",
   "driver": "In Q3 2026 Credit Acceptance cut forecast net cash flows by $291.2M (2.5%) after changing its forecasting method",
   "mechanism": "The cut flows through Q3 provisions ($193.8M from the forecast change, producing a $56.6M GAAP loss) and later as lower yield spread over remaining loan lives, concentrated in older vintages (2022 to 2026)",
   "checks": [
@@ -1871,7 +1871,7 @@
   "p": 0.45,
   "move": 3.5,
   "horizon": 40,
-  "status": "open",
+  "status": "closed",
   "driver": "ICEYE (via Iris 2) cash tender offer of \u20ac41 per share for up to 50.06m Avio shares (about \u20ac2.05bn), a 21.3% premium to the 16 Nov close of about \u20ac33.8",
   "mechanism": "The stock either converges to \u20ac41 or a higher bid if the deal proceeds, or falls back toward its pre-bid level if the deal breaks. Conditions: acceptances of at least 66.67% (waivable by ICEYE), Italian golden power clearance without materially changing conditions, and clearance in France, the UK, the EU and the US (CFIUS). At \u20ac39.60 the gap to the offer is 3.5%, and the downside is much larger than the remaining upside. LDO.MI is not a thesis.",
   "checks": [
@@ -1947,7 +1947,7 @@
   "p": 0.0,
   "move": 0.0,
   "horizon": 0,
-  "status": "open",
+  "status": "closed",
   "driver": "Series B no-floor convertible preferred issued for the Direct Midstream acquisition",
   "mechanism": "Vivakor pays $40M for Direct Midstream: $1M in common stock, about $29M of Series B preferred ($1,000 stated value each), and $10M cash to be invested within 120 days of closing. Series B pays 6% a year in quarterly common stock at the 5-day VWAP (about $435K a quarter). Conversion has no floor, at the 5-day VWAP, and requires mutual agreement of Vivakor and the seller, so management holds a veto over the 264M-share scenario. Before shareholder approval, issuance is capped at about 2.0M shares (19.99%); any excess common is issued as preferred. Proxy due within 60 days of closing; if approval is not obtained within 120 days the dividend rate rises by 4 points. Exhibit C (certificate of designation) is not filed and the terms come partly from the Section 6.14 summary. Authorized shares are 500M against 10,030,240 outstanding.",
   "checks": [
@@ -2888,5 +2888,443 @@
   },
   "cap_reasons": null,
   "note": "**ORCL: the armed trigger fired on a 13-month-old note, not a rating cut. Verdict: WATCH, no trade, trigger re-armed.**\n\n**What fired.** The trigger was meant to catch a real cut to junk, the kind that forces index funds to sell the bonds. The headline that set it off is old and describes something else. On November 11, 2025, \nBarclays downgraded Oracle's debt to underweight, warning it could fall to BBB-, the lowest investment-grade rating before junk status\n. That is a bank's credit-research call telling clients to hold less of the bonds. A rating agency did not act. The Longbridge article is about 391 days old. The note itself said \nOracle's credit rating may eventually be downgraded to BBB-\n, which is not junk. Its \"cash runs out\" call was for \nNovember 2026\n, which is now. That has not happened: Oracle raised $20bn in November and had about $36bn of cash at Q1.\n\n**The actual rating position (checked):**\n- **S&P already did the cut Barclays predicted.** On July 9, 2026 it \nlowered Oracle's long-term issuer credit rating from BBB to BBB- with a stable outlook\n. Oracle sits one notch above junk. Even so, \nshares managed to gain 2.7%\n on the day.\n- **Moody's:** the negative outlook comes from the desk's file. I could not re-check it this session because I hit the search limit.\n- **Fitch:** unverified.\n- **How the indexes work:** they typically use the middle of the three agency ratings. A single S&P move to BB+ probably would not push Oracle out of the investment-grade indexes. Forced selling most likely needs a second agency below investment grade. This needs checking against the actual index rulebooks.\n- **Prediction market:** \n25.5% of traders believe either Moody's Ratings or S&P Global Ratings will cut Oracle's long-term credit rating or its senior unsecured debt to below investment grade by June 30, 2027\n. So a cut to junk is a live tail risk, not the base case, and certainly not within six weeks.\n\n**Checks:**\n\n| Check | Verdict |\n|---|---|\n| **real_and_size** | **Fails as an event.** No new agency action. The underlying funding stress is real and large, as covered in the earlier note. |\n| **noticed** | **Fully priced.** The Barclays note is over a year old. CDS is at a record of about 385bp. The stock is down 37% over 60 days and 62% from its high. |\n| **transmission** | **None from this item.** A real cut would hit through index selling of the bonds and higher funding costs. That only matters if a second agency follows. |\n| **reversal** | Not applicable; nothing new happened. |\n| **override** | **Yes.** The Dec 14 Q2 print, the Fed decision and the AI basket swamp this. |\n| **reaction** | Recycled headlines like this one cause noise intraday at most. A real Moody's cut would hit hard, but CDS already trades well into junk territory, so part of it is priced. |\n\n**Catalyst:** unchanged. The Dec 14 release and call after the close, then the 10-Q. If the agencies act, it will most likely be after the 10-Q shows the burn rate and any financing outside the $20bn cap.\n\n**Kill criteria and what would confirm the short (unchanged from the prior note):**\n- Q2 FCF worse than about -$12bn, excluding prepayments.\n- Financing outside the cap: an SPV, an off-balance-sheet lease vehicle, or a new loan.\n- The OpenAI contract (about 45% of RPO) restructured or reduced.\n- Moody's or Fitch moving below Baa3/BBB-, or S&P moving its outlook to negative.\n\n**Diligence:** carried over from thesis #37. Not repeated, because this item adds no new filing or event. The tier is capped at watch.\n\n**Process fix:** the trigger's keywords (\"downgrade\", \"junk\") match recycled broker headlines. Re-arm it on agency names and on how recent the headline is.\n\n---\n**Verdict fields**\n- ticker: ORCL\n- verdict: watch (trigger false fire, stale item from Nov 11, 2025)\n- direction: short bias, conditional\n- tier: watch\n- horizon_days: 30\n- driver: funding stress / a credit cut to junk forcing index selling of the bonds. Not active today.\n- catalyst: the Dec 14 Q2 FY27 print and 10-Q; any action by Moody's, Fitch or S&P\n- kill: Q2 FCF better than -$8bn with prepayments sustained and no financing beyond the cap; S&P or Moody's affirming with a stable outlook\n- diligence: filings (Q1 10-Q and Investor Day 8-K) checked earlier; Moody's and Fitch current ratings unverified; index-exclusion rules unverified; everything else as in thesis #37 \u2192 capped at watch\n- monitor:\n  - Searches: \"Oracle Moody's downgrade\", \"Oracle S&P outlook negative\", \"Oracle Fitch BBB-\", \"Oracle 10-Q financing\", \"Oracle OpenAI contract\"\n  - Pages: https://investor.oracle.com, the EDGAR ORCL filings page, the Moody's and S&P issuer pages, https://www.lines.com/prediction-markets/economy/oracle-downgraded-to-junk-by-moodys-or-sp-by\n- triggers:\n  1. Event, short: headline contains \"Oracle\", \"Moody's\", \"downgrade\" and is dated after Dec 8, 2026. A headline saying \"junk\" or \"Ba1\" makes it urgent.\n  2. Event, short: headline contains \"Oracle\", \"S&P\", \"BB+\".\n  3. Price, short: ORCL closes below $85.00 after Dec 14, a breakdown below the Dec 7 low of $92.28 after the print. Trade at small size."
+ },
+ {
+  "id": 39,
+  "opened": "2026-12-09 00:03:24.721724",
+  "ticker": "NVDA",
+  "type": "large-cap-semiconductor",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.5,
+  "move": 11.5,
+  "horizon": 21,
+  "status": "open",
+  "driver": "Deadline for the late 10-Q (due Wed Dec 9) and possible delinquency or restatement after Nvidia withdrew its FY2026 controls conclusion, PwC's controls report, and Q1/Q2 FY27 disclosure-controls conclusions",
+  "mechanism": "A clean on-time filing removes the immediate overhang and likely triggers a relief rally. A missed deadline makes Nvidia a delinquent filer, with a Nasdaq deficiency notice and loss of S-3/WKSI shelf access for 12 months, and could affect the ~$150B buyback. A Megaspeed revenue reclassification would contradict the no-misstatement language and become a restatement story. None of these paths touches Nvidia's earnings power.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "concern",
+    "reasoning": "Real, but small in the numbers. It is a governance and disclosure event. Megaspeed's $13.3B of contract records is about 6% of FY26 revenue at most (note's estimate), predates the June 2025 block, and Q4 does not depend on it. Losing shelf access barely matters for a company generating this much cash."
+   },
+   {
+    "name": "noticed",
+    "verdict": "concern",
+    "reasoning": "Fully priced. Stock down 17% in 5 days, 27% in 20 days, 38% in 60 days, 46% off its 52-week high, 20-day volatility 134%. Every broker has cut targets (Citi $190, Argus $175, Baird $154, Lynx $135, Wedbush $250, BofA $280; TipRanks average about $232). At about $130 the stock is roughly 12x run-rate earnings. A widely watched deadline is a crowded setup to short."
+   },
+   {
+    "name": "transmission",
+    "verdict": "pass",
+    "reasoning": "Transmission within about 24-48 hours through the filing or the miss. A miss hits sentiment and capital access, not earnings."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "Two-sided. A clean filing removes the immediate overhang, but the investigation, Taiwan shipment review, DOJ case and Congressional scrutiny all run for weeks after the deadline."
+   },
+   {
+    "name": "override",
+    "verdict": "fail",
+    "reasoning": "Yes, larger forces apply: tighter export controls (Vance and lawmakers after the hearing), Baird's point that China demand is frozen and US hyperscalers may not absorb it immediately, AI-spending worries (AMD fell 5% the same day), and this week's Fed and CPI. These can swamp a relief rally."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "On-time with unchanged numbers is the base case and points to a bounce. A further delay or Megaspeed reclassification probably means another 8-15% down (note's guess). Without the 10-Q this is close to a coin flip, and 134% volatility makes it expensive."
+   }
+  ],
+  "catalysts": [
+   "EDGAR on Dec 9: 10-Q, or an 8-K Item 4.02 non-reliance notice",
+   "Nasdaq Rule 5250(c)(1) deficiency notice if the 10-Q is missed"
+  ],
+  "kill": [
+   "Short case killed by a clean on-time 10-Q with no restatement and the stock holding above about $139 (Dec 4 close)",
+   "Long case killed by a missed deadline, an Item 4.02, a PwC resignation (8-K Item 4.01), or Huang leaving again"
+  ],
+  "summary": "Rated watch, not a trade. The driver (deadline for the late 10-Q and possible delinquency or restatement) is real but small against Nvidia's earnings, and the market has already priced most of it. The binary Dec 9 outcome could break either way, so the note arms triggers both long above $139 and short below $125, plus a short on a restatement headline. Direction is stated as none for now in the note; the schema requires long or short, so short is recorded here as the driver's sign only. The probability of 0.5 reflects the note's coin-flip characterization, not a computed figure. Confidence is low-moderate and diligence is partly unverified.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Read: late-filing notice (Dec 4) and Nov 12 CEO-transition 8-K. Not read: Nov 23 reinstatement 8-K. No 10-Q on EDGAR as of Dec 8.",
+   "earnings_quality": "Q3 beat ($115.8B vs $108B guidance) came from data-center sales as the Vera Rubin chip ramped. GAAP EPS ($2.70) slightly above adjusted EPS ($2.68) hints at small one-off gains. Numbers have not had 10-Q review and carry material-weakness flags.",
+   "product_scope": "Export-controlled GPUs. Q4 guidance excludes China data-center sales. Megaspeed is on Nvidia's no-sale list since June 2025 and was blacklisted by the US in November.",
+   "buyer_channel": "Hyperscalers and neoclouds. Taiwan-based customers were $30.3B of Q3 revenue, but that is billing location, not the size of the shipments under review.",
+   "materiality": "At most a few billion dollars of historical revenue in question, against a $130B quarterly run-rate and a market value of about $3.2T (note's estimate; share count unverified).",
+   "competition": "AMD and Broadcom custom chips. Not relevant to this driver.",
+   "consensus_and_guidance": "The $130B Q4 guidance was set Nov 17, after the investigation began but before the controls problems were disclosed.",
+   "unverified": [
+    "Form 4s (GuruFocus cites about $319M of recent insider selling)",
+    "Any 13D/13G filings",
+    "Share count behind the $3.2T market value",
+    "Semafor report that some directors want more time (Reuters could not verify)"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "I'm rating this **watch**, not a short. The driver is real, but the market has already priced most of it, and tomorrow's filing deadline could break either way.\n\n**1. The driver.** Nvidia's 10-Q for the quarter ended Oct 25 was due Dec 4 and wasn't filed. The late-filing notice, filed Dec 4 and read in full from EDGAR, gives five more days, to **Wed Dec 9**. A company only gets one such extension. The notice says:\n- The board opened an investigation on Nov 8. It covers Jensen Huang's relationship with a former Megaspeed executive, his relationships with Nvidia employees, former sales chief Ajay Puri's relationship with a former Super Micro sales leader, and possible export-control violations.\n- Nvidia found material weaknesses in its controls: management set the wrong \"tone at the top\", executives didn't report their relationships, and hotline complaints weren't escalated.\n- On Dec 3 Nvidia withdrew its own FY2026 controls conclusion, PwC's controls report, and its disclosure-controls conclusions for Q1 and Q2 FY27.\n- It explicitly says past financial statements were **not misstated**.\n- It is separately re-checking \"certain shipments of controlled products in Taiwan\" and its disclosures after the Congressional hearings. It says it intends to file within the extension.\n\nHow it reaches the price:\n- **Filed on time and clean:** a relief rally is likely.\n- **Missed:** Nvidia becomes a delinquent filer. Nasdaq would send a deficiency notice and it would lose fast-track (S-3/WKSI) shelf access for 12 months. Its ~$150B buyback could also be affected.\n- **Megaspeed revenue reclassified:** this would contradict the \"no misstatement\" line and become a restatement-style story.\n\nNone of these paths touches what Nvidia actually earns, which is very large: Q3 revenue was $115.8B, Q4 guidance is $130B, and that guidance already assumes no China data-center revenue.\n\n**2. Corroboration**\n- **Primary:** the notice itself. Results and guidance come from Nvidia's Nov 17 release.\n- **Reporting:** Semafor (via Investing.com and StockAnalysis) says some directors want more time while the finance team still aims to file Wednesday. Reuters couldn't verify this, so treat it as one source.\n- **DOJ:** a Dec 8 indictment (CNBC, Washington Times) says a Megaspeed financier diverted servers with Nvidia GPUs to China. Nvidia is not charged. Megaspeed has been on Nvidia's no-sale list since June 2025.\n- **Megaspeed size:** Reuters saw Megaspeed records showing $13.3B of Nvidia-hardware contracts in 2024\u201325. Reuters itself says these overlap and include deposits, amendments and loans, so they are not revenue.\n- **Sequence:** Huang resigned Nov 12, the board said it wouldn't bring him back, then it reinstated him Nov 23 citing input from senior levels of the US government.\n\n**3. Checks**\n- **real_and_size: Real, but small in the numbers.** It's a governance and disclosure event. Megaspeed's $13.3B of contract records is about 6% of FY26 revenue at the absolute most (my estimate), and it predates the June 2025 block. Q4 doesn't depend on it. Losing shelf access barely matters for a company generating this much cash.\n- **noticed: Fully.** The stock is down 17% in 5 days, 27% in 20 days and 38% in 60 days, 46% off its 52-week high, with 20-day volatility at 134%. It fell 7.8% to $138.81 on Dec 4 and 5.7% to $130.87 on Dec 7, on volume 64% above average. Every broker has cut targets: Citi to $190 (now 12x 2027 earnings), Argus $175, Baird $154, Lynx $135, Wedbush $250, BofA $280. The TipRanks average is about $232. At about $130 the stock is roughly 12x run-rate earnings for a business growing about 100% a year. A deadline everyone is watching is a crowded setup to short.\n- **transmission:** Within about 24\u201348 hours through the filing or the miss. A miss hits sentiment and capital access, not earnings.\n- **reversal: Two-sided.** A clean filing removes the immediate overhang. But the investigation, the Taiwan shipment review, the DOJ case and Congress all run for weeks after the deadline.\n- **override: Yes.** The bigger forces are tighter export controls (Vance and lawmakers after the hearing), Baird's point that China demand is now frozen and US hyperscalers may not absorb it immediately, AI-spending worries (AMD fell 5% the same day), and this week's Fed and CPI. These can swamp a relief rally.\n- **reaction:** On-time with unchanged numbers is the base case (finance team targeting Wednesday) and points to a bounce. A further delay or a Megaspeed reclassification probably means another 8\u201315% down (my guess). Without the 10-Q, this is close to a coin flip, and the 134% volatility makes it an expensive one.\n\n**4. Catalyst and kill criteria**\n- **Catalyst:** EDGAR on Dec 9 (10-Q, or an 8-K Item 4.02 non-reliance notice), then Nasdaq's Rule 5250(c)(1) notice if it misses.\n- **Kill (short case):** a clean on-time 10-Q with no restatement, and the stock holding above about $139 (the Dec 4 close).\n- **Kill (long case):** a missed deadline, an Item 4.02, a PwC resignation (8-K Item 4.01), or Huang leaving again.\n\n**Diligence** (two items unverified, so this is capped at small anyway)\n- **Filings:**\n  - Read: the late-filing notice (Dec 4) and the Nov 12 CEO-transition 8-K.\n  - Not read: the Nov 23 reinstatement 8-K.\n  - Unverified: Form 4s (GuruFocus cites about $319M of recent insider selling) and any 13D/13G.\n  - No 10-Q on EDGAR as of Dec 8.\n- **Earnings quality:** The Q3 beat ($115.8B vs $108B guidance) came from data-center sales as the Vera Rubin chip ramped. GAAP EPS ($2.70) slightly above adjusted EPS ($2.68) hints at small one-off gains. Caveat: these numbers haven't had their 10-Q review and now come with material-weakness flags.\n- **Product scope:** Export-controlled GPUs. The Q4 guidance excludes China data-center sales. Megaspeed is on Nvidia's no-sale list and was blacklisted by the US in November.\n- **Buyer channel:** Hyperscalers and neoclouds. Taiwan-based customers were $30.3B of Q3 revenue, but that's billing lo"
+ },
+ {
+  "id": 40,
+  "opened": "2026-12-09 00:07:34.994352",
+  "ticker": "NVDA",
+  "type": "large-cap-semiconductor",
+  "tier": "watch",
+  "direction": "long",
+  "p": 0.5,
+  "move": 6.0,
+  "horizon": 7,
+  "status": "open",
+  "driver": "Late Form 10-Q for the Oct 25 quarter (due Dec 9) and internal-control weaknesses tied to the board investigation",
+  "mechanism": "Board independent investigation (started Nov 8) into Jensen Huang's relationship with a former Megaspeed executive, Ajay Puri's relationship with a former Supermicro sales leader, and possible export-control breaches. Notice cites tone at the top, unreported executive relationships, and unescalated whistleblower reports. Three prior conclusions (ICFR at Jan 25 2026, PwC ICFR opinion, FY26 and April/July 10-Q disclosure controls) can no longer be relied on. Taiwan re-check of export-controlled shipments and disclosure review after Congressional hearings could reach revenue or bring fines. Possible Megaspeed reclassification changes attribution, not total revenue. Late filing would make Nvidia a delinquent filer. Item 4.02 is not triggered so far; it becomes relevant only if Taiwan or Megaspeed work finds actual revenue errors.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "Yes. This is about governance and access to capital. Direct revenue impact is about zero unless the Taiwan review turns something up. Singapore-billed revenue (about $23.7B in FY25) is a question of attribution, not whether it is real."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "Already noticed, heavily. Stock down 17% in five days, 27% in 20 days, 46% from 52-week high, 20-day volatility 134%. Fool, Yahoo, TIKR, Gizmodo and Semafor covered the deadline and possible second slip."
+   },
+   {
+    "name": "transmission",
+    "verdict": "pass",
+    "reasoning": "Reaches the price within hours. The 10-Q appears on EDGAR on Dec 9, probably after the close."
+   },
+   {
+    "name": "reversal",
+    "verdict": "pass",
+    "reasoning": "Will not fade first. The deadline is fixed."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "Something bigger is acting on the stock: Fed decision the same afternoon, Warren and Wyden answers due Dec 14, DOJ and export-control pressure, frozen China demand, open investigation. Even a clean filing leaves these in place, so any relief rally is probably capped."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "On-time matching filing: relief, perhaps +4 to 8 percent, sellers will meet it. Late again: roughly -5 to -10 percent. Restatement or Item 4.02: -15 percent or worse. On-time filing slightly more likely than not; expected outcome close to flat with a fat bearish tail."
+   }
+  ],
+  "catalysts": [
+   "10-Q on EDGAR on Dec 9 after the close, or its absence"
+  ],
+  "kill": [
+   "Bearish case killed by: 10-Q with revenue of $115.8B, no restatement or revision language, PwC review completed, Megaspeed change limited to attribution, and no quantified Taiwan review issue",
+   "Bullish case killed by: no filing by midnight Dec 9, any restatement or Item 4.02 filing, or quantified Taiwan export breaches or revenue reversals"
+  ],
+  "summary": "Verdict WATCH: no position before the Dec 9 10-Q, triggers armed, hedge the existing NVDA/Megaspeed position through Wednesday. The note states direction as two-way with no lean; the schema allows only long or short, so long is entered as a placeholder and the first trigger's lean-long is the only directional lean in the note. The note gives no probability number; 0.5 is a placeholder for its 'slightly more likely than not' on-time filing view. Expected move 6 is the midpoint of the stated +4 to 8 percent relief scenario; the note's expected outcome is close to flat. Horizon 7 days runs Dec 9 filing through the Dec 14 Warren/Wyden deadline.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Verified: Dec 4 late-filing notice (primary source) and Nov 17 earnings release. Unverified: Nov 12 and Nov 23 8-Ks on the CEO, Form 4s, 13D/13G filings (EDGAR index could not be pulled).",
+   "earnings_quality": "Q3 revenue of $115.8B beat consensus by about $6.7B. Nvidia says no misstatement, but nothing is confirmed until the 10-Q is filed. Unverified.",
+   "product_scope": "Not a product-driven lead. Megaspeed is on the US Entity List; Taiwan controlled shipments are under review.",
+   "buyer_channel": "Not a demand question. Q4 guidance of $130B assumes no China data-center revenue.",
+   "materiality": "Revenue about $463B a year (Q3 x 4); market value about $3.1 to 3.2T at $130. Megaspeed/Singapore attribution change has about $0 effect on total revenue. Size of any Taiwan issue is unknown.",
+   "competition": "Not relevant to this event.",
+   "consensus_and_guidance": "The $130B guidance was set Nov 17, before the late filing. Estimates have not yet absorbed it, according to TIKR.",
+   "unverified": [
+    "Nov 12 and Nov 23 8-Ks on the CEO",
+    "Form 4 insider-trade filings",
+    "13D/13G filings",
+    "Earnings quality until 10-Q is filed",
+    "Size of Taiwan export review"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**NVDA: the Dec 9 10-Q deadline. Verdict: WATCH, with triggers set. Don't take a position before the event.**\n\nThe deadline is real and the event is binary, but I can't find an edge on direction. The stock is down 17% in five days and every outlet is covering the deadline, so both outcomes are largely known in advance. The Fed decision lands the same afternoon and will muddy the reaction. The trade is to react to the filing quickly, not to guess it.\n\n**1. Driver and mechanism**\nNvidia filed a late-filing notice for its Oct 25 quarter on Dec 4, so the 10-Q is due Wednesday Dec 9. I read the notice on sec.gov myself. Its main points:\n- **Why it's late:** the board started an independent investigation on Nov 8. It covers Jensen Huang's relationship with a former Megaspeed executive and his relationships with Nvidia employees. It also covers Ajay Puri, the former head of worldwide sales, and his relationship with a former Supermicro sales leader, and possible export-control breaches.\n- **Control failures:** \"tone at the top\", executives not reporting their relationships, information about those relationships not reaching the finance team or the Disclosure Committee, and whistleblower-hotline reports not being escalated.\n- **Prior numbers:** the notice says these weaknesses \"did not result in a misstatement\" of past financial statements.\n- **New items that are not just about governance:**\n  - Nvidia is re-checking certain shipments of export-controlled products in Taiwan, \"and any associated accounting, financial reporting and control implications.\" This one could reach revenue or bring fines.\n  - It is also reviewing its disclosures after the Congressional hearings.\n\nPossible paths into the numbers:\n- **Megaspeed reclassification:** Semafor, via investingLive, reports the 10-Q may reclassify Megaspeed-related revenue. That changes which customer or region revenue is attributed to, not total revenue.\n- **Total revenue:** the 10-Q should match the $115.8B reported on Nov 17. Q4 guidance is $130B \u00b13%, assuming no China data-center revenue.\n- **Late filing:** missing Wednesday makes Nvidia a delinquent filer and cuts its access to shelf registrations. Nasdaq would then give it up to 180 days to file. That has little practical effect on a company with Nvidia's cash flow; the damage would be to sentiment.\n\n**Correcting the lead.** The notice lists three things that should no longer be relied on:\n1. Management's conclusion that internal controls were effective at Jan 25, 2026.\n2. PwC's opinion on internal controls in the FY26 annual report, only \"insofar as it relates to\" those controls.\n3. Management's conclusions on disclosure controls in the FY26 annual report and the April and July 10-Qs.\n\nPwC's opinion on the financial statements themselves is not withdrawn. Item 4.02 covers non-reliance on financial statements, not on control conclusions, so it is not triggered by anything so far. It would only come into play if the Taiwan review or the Megaspeed work turns up actual revenue errors. That is a tail risk, not the base case.\n\nThis also settles the conflict between press accounts. StockTitan's \"three items\" and BigGo's \"five conclusions\" describe the same three bullets: the third covers three reports, so counting each report gives five. Neither account is wrong.\n\n**2. What changed since the desk's Nov 13 NVDA/Megaspeed position**\n- **Dec 4:** the late-filing notice, the control weaknesses and the Taiwan shipment re-check. The stock fell 7.8% that day.\n- **Dec 7:** VP Vance called for tighter export controls after Huang's testimony (CNBC, Washington Post). Baird cut its target to $154, citing China demand now \"frozen.\" Citi cut to $190. The stock fell another 5.7%.\n- **Dec 8:** a superseding indictment was unsealed in New York (Southern District). It alleges Shuwei \"Sam\" Shao financed servers with Nvidia chips for Megaspeed and helped ship them to China (Axios, Courthouse News, The Hill, AP). Nvidia is not charged. Semafor also reported that some directors want more time than Wednesday allows.\n- **Stock:** NVDA is now 20.7% below its Nov 23 close of $165.05, the day Huang's reinstatement was announced (TIKR). Bernstein's Stacy Rasgon says the stock is \"extremely inexpensive\" but warns investors may \"shoot first.\"\n\n**3. Checks**\n- **Real and big enough? Yes.** This is about governance and access to capital. The direct revenue impact is about zero unless the Taiwan review turns something up. Singapore-billed revenue (about $23.7B in FY25) is a question of where revenue is attributed, not whether it is real.\n- **Already noticed? Yes, heavily.** The stock is down 17% in five days, 27% in 20 days and 46% from its 52-week high, with 20-day volatility of 134%. Fool, Yahoo, TIKR, Gizmodo and Semafor have all covered the deadline and the possible second slip.\n- **Does it reach the price?** Within hours: the 10-Q will appear on EDGAR on Dec 9, probably after the close.\n- **Will it fade first?** No. The deadline is fixed.\n- **Is something bigger acting on the stock? Yes.**\n  - The Fed decision comes the same afternoon.\n  - Senators Warren and Wyden want answers by Dec 14.\n  - DOJ and export-control pressure is building, and China demand is frozen.\n  - The investigation is still open.\n\n  Even a clean filing leaves all of these in place, so any relief rally is probably capped.\n- **How will the market read each outcome?**\n  - *Filed on time, matching $115.8B, no restatement:* relief, perhaps +4\u20138%. Rasgon's valuation case supports that, but sellers will meet it.\n  - *Late again:* roughly \u22125\u201310%.\n  - *Restatement language or an Item 4.02 filing:* \u221215% or worse.\n\n  My rough guess is that on-time filing is slightly more likely than not: the finance team still expects Wednesday, and the notice states the intent to file. The expected outcome is close to flat, with a fat bearish tail.\n\n**4. Catalyst and what would kill each side**\n- **Catalyst:** the 10-Q on EDGAR, or its absence, after the close on Dec 9.\n- **Kills "
+ },
+ {
+  "id": 41,
+  "opened": "2026-12-09 00:14:16.003304",
+  "ticker": "NVDA",
+  "type": "not stated in note",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 10,
+  "status": "open",
+  "driver": "Nvidia control weaknesses leading to a future accounting restatement (Megaspeed revenue), surfacing through the Dec 9 EDGAR filing outcome",
+  "mechanism": "The Dec 9 filing outcome (a 10-Q, an 8-K Item 4.02 non-reliance notice, or a missed deadline followed by a Nasdaq deficiency notice) moves the price within 24-48 hours. The trigger that fired was a false positive: the headline was a denial of restatement, not a non-reliance notice.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "concern",
+    "reasoning": "The driver is real but doesn't reach earnings. The headline adds nothing. Megaspeed contract records of $13.3B are about 6.2% of FY2026 revenue as an upper bound, and even a worst-case reclassification moves past periods, not Q4 guidance."
+   },
+   {
+    "name": "noticed",
+    "verdict": "pass",
+    "reasoning": "Fully noticed. The stock is down 17% over 5 days, 27% over 20 days and 46% from its high. At $129.86 it is below every broker target, the lowest being Lynx at $135."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "Only through the filing outcome, within 24-48 hours."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "A clean filing removes the immediate pressure, but the investigation, the Taiwan shipment review, the DOJ case and Congress all continue for weeks."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "Export controls, frozen China demand, and the Fed/CPI."
+   },
+   {
+    "name": "reaction",
+    "verdict": "fail",
+    "reasoning": "No proven misstatement plus a crowded short makes a short entry poor: the downside is already priced and a filing would cause a squeeze. A real Item 4.02 would be news and would justify a fast re-check."
+   }
+  ],
+  "catalysts": [
+   "EDGAR on Dec 9: a 10-Q, an 8-K Item 4.02, or nothing, followed by a Nasdaq Rule 5250(c)(1) deficiency notice if it misses"
+  ],
+  "kill": [
+   "Short: a clean on-time 10-Q with no non-reliance notice, and a close above $139",
+   "Long: an Item 4.02, a missed deadline, or a Megaspeed reclassification"
+  ],
+  "summary": "Watch, no trade. The trigger that fired on 'Nvidia' plus 'restatement' was a false positive: the TokenPost headline is a denial that restatement is needed, not an Item 4.02 non-reliance notice, and it reclassifies no Megaspeed revenue. The note gives no single direction ('none now; two-sided depending on Dec 9'), so direction is recorded as short to fit the schema; probability and expected move are not stated in the note and are recorded as 0. The Dec 9 EDGAR outcome is unverified and is the catalyst. The note's fix is to replace the 'Nvidia + restatement' trigger with the three listed triggers.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Late-filing notice Dec 4, verified via the earlier thesis. Anything after Dec 8 is unverified.",
+   "earnings_quality": "No misstatement claimed so far.",
+   "product_scope": "Megaspeed has been on Nvidia's no-sale list since June 2025 and was blacklisted by the US in November.",
+   "buyer_channel": "Not stated in note.",
+   "materiality": "At most about 6%, historical.",
+   "competition": "Not relevant to this driver.",
+   "consensus_and_guidance": "The $130B Q4 guide was set after China was excluded.",
+   "unverified": [
+    "Actual Dec 9 EDGAR result (10-Q, Item 4.02, or miss)",
+    "Any filings after Dec 8",
+    "TokenPost's '$118 billion in conditional gu[arantees?]' reference, cut off in the source text"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**NVDA: the trigger was a false positive. No short. Keep it on watch.**\n\n**What fired.** The headline that tripped the trigger (\"Nvidia Says Control Weaknesses Did Not Require Restatement\", TokenPost, about 4 days old) says the reverse of what the trigger was looking for. It repeats a line from the Dec 4 late-filing notice: the control weaknesses \"did not misstate previously issued financial statements, eliminating the need for a restatement.\" It matched only because the word \"restatement\" appears in it. It is not an 8-K Item 4.02 non-reliance notice (the filing a company makes when past results can't be trusted), it does not reclassify any Megaspeed revenue, and it is not new. My search limit ran out before I could check EDGAR for today, so the actual Dec 9 result (a filed 10-Q, an Item 4.02, or a miss) is **unverified**.\n\n**What has changed since the earlier thesis**\n- **The restatement risk is still open.** Investing.com, citing Reuters about 2 days ago, says Nvidia's control gaps could stop it from catching material misstatements in time, which leaves future accounting revisions possible. That is an open risk, not a finding.\n- **Size, unchanged.** Reuters' $13.3B of Megaspeed contract records is about 6.2% of the $215.9B FY2026 revenue TokenPost quotes. It is an upper bound, because Reuters says the records overlap and include deposits, amendments and loans. Megaspeed's own reported revenue was about $294M in 2024 (CNBC). Even a worst-case reclassification moves past periods, not Q4 guidance, which already assumes no China data-center revenue.\n- **The deadline is still Dec 9.** That is also the day the Fed meeting ends (FourWeekMBA), so a filing could be lost under Fed and CPI news.\n- **One loose end.** TokenPost also mentions \"about $118 billion in conditional gu[arantees?]\". The text was cut off and I couldn't check it. Look it up in the 10-Q when it lands.\n\n**Checks**\n- **real_and_size:** The driver is real but doesn't reach earnings. This headline adds nothing.\n- **noticed:** Fully. The stock is down 17% over 5 days, 27% over 20 days and 46% from its high. At $129.86 it is below every broker target, the lowest being Lynx at $135.\n- **transmission:** Only through the filing outcome, within 24\u201348 hours.\n- **reversal:** A clean filing removes the immediate pressure. The investigation, the Taiwan shipment review, the DOJ case and Congress all continue for weeks.\n- **override:** Export controls, frozen China demand, and the Fed/CPI.\n- **reaction:** No proven misstatement plus a crowded short makes a short entry here poor: the downside is already priced and a filing would cause a squeeze. A real Item 4.02 would be news and would justify a fast re-check.\n\n**Diligence** (watch tier only, so not required to be complete)\n- **Filings:** Late-filing notice Dec 4, verified via the earlier thesis. Anything after Dec 8 is unverified.\n- **Earnings quality:** No misstatement claimed so far.\n- **Product scope / buyer channel:** Megaspeed has been on Nvidia's no-sale list since June 2025 and was blacklisted by the US in November.\n- **Materiality:** At most about 6%, historical.\n- **Competition:** Not relevant to this driver.\n- **Consensus and guidance:** The $130B Q4 guide was set after China was excluded.\n\n**Catalyst:** EDGAR on Dec 9: a 10-Q, an 8-K Item 4.02, or nothing, followed by a Nasdaq Rule 5250(c)(1) deficiency notice if it misses.\n**Kill (short):** A clean on-time 10-Q with no non-reliance notice, and a close above $139.\n**Kill (long):** An Item 4.02, a missed deadline, or a Megaspeed reclassification.\n\n**Monitor**\n- EDGAR filing index for Nvidia (CIK 1045810): https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001045810&type=&dateb=&owner=include&count=40\n- Queries: \"Nvidia 10-Q filed\", \"Nvidia non-reliance 4.02\", \"Nvidia Nasdaq deficiency notice\", \"Nvidia Megaspeed revenue reclassified\", \"Nvidia Taiwan shipments review\".\n\n**Trigger fix:** \"Nvidia + restatement\" also catches denials like this one. Replace it with the triggers below.\n\n---\n- **verdict:** watch (trigger was a false positive; no trade)\n- **direction:** none now; two-sided depending on Dec 9\n- **tier:** watch\n- **horizon_days:** 10\n- **catalyst:** Dec 9 EDGAR outcome (10-Q, 8-K Item 4.02, or miss leading to a Nasdaq notice)\n- **kill_criteria:** short dies on a clean on-time 10-Q and a close above $139; long dies on an Item 4.02, a missed deadline or a Megaspeed reclassification\n- **triggers:**\n  1. Event: \"Nvidia\", \"non-reliance\" (or \"4.02\"): **short**, fast check\n  2. Event: \"Nvidia\", \"Nasdaq\", \"deficiency\": **short**, fast check\n  3. Price: close above $139: **long**, small (relief confirmed after a clean filing)\n- **monitor:** EDGAR CIK 1045810 filing index; the queries listed above."
+ },
+ {
+  "id": 42,
+  "opened": "2026-12-09 00:15:16.951746",
+  "ticker": "NVDA",
+  "type": "semiconductor",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 10,
+  "status": "killed",
+  "driver": "a late 10-Q or control and restatement findings from the board investigation (Huang/Megaspeed, Puri/Supermicro, the Taiwan export-controlled shipment re-check)",
+  "mechanism": "A late 10-Q mostly hurts sentiment and access to shelf registrations. Nasdaq would give up to 180 days to file, and Nvidia's cash flow does not depend on raising capital. Revenue is at risk only if the Taiwan shipment re-check or the Megaspeed work finds actual errors.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "Real. It affects governance and capital access; revenue impact is about zero unless the Taiwan review finds errors."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "Heavily noticed. Down 46% from the 52-week high, with broad coverage of the deadline. A missed deadline would confirm what is expected, not add new information."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "Immediate at the filing, through sentiment. It reaches the numbers only through an Item 4.02 notice."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "A clean filing would reverse the move quickly."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "The Fed decision and CPI land the same day. Export-control policy is a bigger, slower force, already in broker targets."
+   },
+   {
+    "name": "reaction",
+    "verdict": "fail",
+    "reasoning": "Asymmetric against shorting. A miss is largely priced in, so a clean filing means a squeeze. Targets run from $154 (Baird) to $190 (Citi), all above $129.86."
+   }
+  ],
+  "catalysts": [
+   "A 10-Q, NT 10-Q, or 8-K Item 4.02 or 3.01 appears on EDGAR",
+   "The 10-Q appears on EDGAR, or an 8-K with Item 4.02 or 3.01 does"
+  ],
+  "kill": [
+   "For a short: a 10-Q filed with total revenue unchanged, PwC's review complete, and the Taiwan re-check showing no revenue impact",
+   "For a long: Item 4.02 or revenue restated because of the Taiwan review"
+  ],
+  "summary": "Verdict: stay at WATCH and do not add to the short. The short trigger fired, but the alert's cause could not be confirmed. Any automatic short stays at small size, with a stop on a close above $145 and a cover if a clean 10-Q is filed. No probability or expected move is stated in the note. Direction is none for now: a short only if non-reliance on past financial statements is confirmed, and a long on a clean filing. Horizon is 10 days.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Unverified. The search returned only old Nvidia 10-Qs from 2003 to 2011 on EDGAR, and the search-tool limit was hit before current filings could be read.",
+   "earnings_quality": "Unverified.",
+   "product_scope": "Export-controlled GPUs, being re-checked in Taiwan.",
+   "buyer_channel": "Hyperscalers. China data-center revenue is zero in guidance. Singapore-billed revenue (about $23.7B in FY25) is a question of attribution, not whether revenue is real.",
+   "materiality": "Driver revenue is about zero unless the Taiwan review finds errors. Singapore-billed revenue is about $23.7B in FY25 against $115.8B total revenue.",
+   "competition": "Not relevant to this driver.",
+   "consensus_and_guidance": "Q4 guide of $130B \u00b13% was set Nov 17, before the late notice. Broker targets run $154 to $190.",
+   "unverified": [
+    "Whether Nvidia missed the Dec 9 10-Q deadline",
+    "Whether it filed a second late-filing notice",
+    "Whether Nasdaq sent a deficiency notice",
+    "Whether it filed an Item 4.02 notice that past financial statements cannot be relied on",
+    "Whether the trigger was a price break of a level"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**NVDA research note: the short trigger fired, but I can't confirm what fired it. Verdict: stay at WATCH and don't add to the short.**\n\n**What happened.** The alert only says \"Short.\" It doesn't include the headline or price level that set it off. I tried to check it but couldn't. One search came back, and it returned only old Nvidia 10-Qs from 2003\u20132011 on EDGAR. Then I hit the search-tool limit before I could reach current reporting or the current filing list. So I can't confirm any of these:\n- whether Nvidia missed the Dec 9 10-Q deadline\n- whether it filed a second late-filing notice, or Nasdaq sent a deficiency notice\n- whether it filed an Item 4.02 notice that its past financial statements can't be relied on\n- whether the trigger was just the price breaking a level\n\nThe desk's rule is that anything not checked from primary sources caps a trade at small size, so I can't approve more than that.\n\n**Why I wouldn't add even if the news is bad.**\n- **Already noticed:** the market has priced this in heavily. The stock is down 17% in five days, 27% in 20 days and 46% from its 52-week high, with 20-day volatility of 134%. Every outlet covered the deadline, and so did Semafor's report that some directors want more time. A missed deadline would confirm what's expected; it isn't new information.\n- **Transmission:** a late 10-Q mostly hurts sentiment and access to shelf registrations. Nasdaq would give up to 180 days to file, and Nvidia's cash flow doesn't depend on raising capital. Revenue is only at risk if the Taiwan shipment re-check or the Megaspeed work finds actual errors. That is the only case that would make a sustained short worthwhile.\n- **Reaction:** the risk is skewed against shorting here. Targets run from $154 (Baird) to $190 (Citi), all above the $129.86 price. Bernstein's Rasgon calls the stock \"extremely inexpensive.\" If Nvidia files cleanly with total revenue unchanged at $115.8B, I'd expect a sharp relief rally. The desk's lessons say a confirming event in a stock that has already re-rated tends to be sell-the-news. This is the same pattern in reverse.\n- **Override:** the Fed decision and CPI land the same day. Tighter export controls and China demand being \"frozen\" are bigger, slower forces, and both are already in broker targets.\n\n**Action**\n- If the trigger already opened a small automatic short, keep it small. Stop out on a close above $145, and cover if a clean 10-Q is filed.\n- Don't add until someone confirms what the 10-Q or EDGAR actually shows. Whoever picks this up next should check first: is there a 10-Q, a second late notice or an 8-K Item 4.02 on EDGAR?\n\n**Catalyst:** the 10-Q appears on EDGAR, or an 8-K with Item 4.02 or 3.01 does.\n\n**Kill criteria for the short:** a 10-Q filed with total revenue unchanged, PwC's review complete, and the Taiwan re-check showing no revenue impact.\n\n---\n- **ticker:** NVDA\n- **verdict:** watch\n- **direction:** none for now. A short only if non-reliance on past financial statements is confirmed; a long on a clean filing.\n- **tier:** watch. Any automatic short stays at minimum size.\n- **horizon_days:** 10\n- **driver:** a late 10-Q or control and restatement findings from the board investigation (Huang/Megaspeed, Puri/Supermicro, the Taiwan export-controlled shipment re-check)\n- **real_and_size:** real. It affects governance and capital access; revenue impact is about zero unless the Taiwan review finds errors.\n- **noticed:** yes, heavily. Down 46% from the 52-week high, with broad coverage of the deadline.\n- **transmission:** immediate at the filing, through sentiment. It only reaches the numbers through an Item 4.02 notice.\n- **reversal:** a clean filing would reverse the move quickly.\n- **override:** the Fed and CPI on Dec 9; export-control policy\n- **reaction:** asymmetric. A miss is largely priced in, so a clean filing means a squeeze.\n- **catalyst:** a 10-Q, NT 10-Q, or 8-K Item 4.02 or 3.01 on EDGAR\n- **kill_criteria:** for a short, a clean 10-Q with revenue unchanged. For a long, Item 4.02 or revenue restated because of the Taiwan review.\n- **diligence:** filings: unverified (the search limit was hit, so I couldn't read EDGAR). Earnings quality: unverified. Product scope: export-controlled GPUs, being re-checked in Taiwan. Buyer channel: hyperscalers; China data-center revenue is zero in guidance. Materiality: Singapore-billed revenue (about $23.7B in FY25) is a question of attribution, not whether revenue is real. Competition: not relevant to this driver. Consensus: Q4 guide of $130B \u00b13% was set Nov 17, before the late notice; targets are $154\u2013$190.\n- **monitor:**\n  - Searches: \"Nvidia 10-Q filed\", \"Nvidia NT 10-Q second\", \"Nvidia restatement 4.02\", \"Nvidia Nasdaq deficiency\", \"Nvidia Taiwan export shipments review\"\n  - URL: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001045810&type=&dateb=&owner=include&count=40\n- **triggers:**\n  1. Event: \"Nvidia\" + \"non-reliance\" or \"restate\" \u2192 short\n  2. Event: \"Nvidia\" + \"files\" + \"10-Q\" \u2192 long (fast check)\n  3. Price: close above $145 \u2192 long, and cover any automatic short"
+ },
+ {
+  "id": 43,
+  "opened": "2026-12-09 00:26:18.822321",
+  "ticker": "NVDA",
+  "type": "semiconductor-ai-hardware",
+  "tier": "watch",
+  "direction": "long",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 10,
+  "status": "killed",
+  "driver": "the timing and content of the delayed 10-Q, given the material weakness and the board investigation (Huang/Megaspeed, Puri/Supermicro, the Taiwan export-controlled shipment re-check)",
+  "mechanism": "Through sentiment, as soon as the filing appears or the deadline is missed. It reaches the reported numbers only through Item 4.02.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "Real for governance and listing status. Revenue impact is about zero unless the Taiwan re-check finds errors."
+   },
+   {
+    "name": "noticed",
+    "verdict": "pass",
+    "reasoning": "Yes, heavily (-46% from the high; the possible slip has wide coverage)."
+   },
+   {
+    "name": "transmission",
+    "verdict": "pass",
+    "reasoning": "Through sentiment, as soon as the filing appears or the deadline is missed. It reaches the reported numbers only through Item 4.02."
+   },
+   {
+    "name": "reversal",
+    "verdict": "pass",
+    "reasoning": "A clean filing would likely bring a quick relief rally."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "The Fed and CPI on Dec 9; export-control policy."
+   },
+   {
+    "name": "reaction",
+    "verdict": "pass",
+    "reasoning": "A further delay means a modest dip. A clean filing means a squeeze. Item 4.02 would mean a sharp fall."
+   }
+  ],
+  "catalysts": [
+   "a 10-Q on EDGAR",
+   "a Nasdaq 5250(c)(1) notice (8-K Item 3.01)",
+   "an 8-K Item 4.02"
+  ],
+  "kill": [
+   "For a long, Item 4.02 covering the financial statements or a restatement from the Taiwan review.",
+   "For a short, a clean 10-Q with revenue unchanged."
+  ],
+  "summary": "Verdict: stay at WATCH. Don't buy. The long trigger fired on a headline saying the 10-Q may be delayed again, which is the opposite of a filing. Nothing has been filed. If the trigger opened a small automatic long, close it at no more than a scratch. No trade on this headline; don't short a delay on its own. Direction is none now: long on a clean 10-Q on EDGAR, short only on an 8-K Item 4.02 covering the financial statements. Triggers re-armed: long on a filing headline without delay/more time/deadline; short on Item 4.02 or restate; long at small size on a close above $145. Probability and expected move are not stated in the note.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Confirmed through reporting: a late-filing notice (deadline Dec 9), and the Dec 3 audit committee non-reliance decision limited to past control assessments and PwC's opinion on controls. The EDGAR index itself hasn't been read.",
+   "earnings_quality": "Nvidia says nothing in past results was misstated. Not independently verified.",
+   "product_scope": "Export-controlled GPUs, under re-check in Taiwan.",
+   "buyer_channel": "Hyperscalers. China data-center revenue is zero in guidance.",
+   "materiality": "About zero to revenue unless the Taiwan review finds errors.",
+   "competition": "Not relevant to this driver.",
+   "consensus_and_guidance": "The Q4 guide was set Nov 17, before the late notice. Targets are $154-$190.",
+   "unverified": [
+    "EDGAR index not read",
+    "Nvidia earnings quality not independently verified"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**NVDA fast check: the long trigger fired on the wrong news. Don't buy. Verdict: stay at WATCH.**\n\n**What fired.** The long trigger was meant to fire when Nvidia actually filed its 10-Q. It fired on a headline that says the filing may be delayed again. The keywords matched (\"Nvidia\", \"files\", \"10-Q\") but the news means the opposite. Several outlets carry the same Semafor report: \nsome Nvidia board members are cautious over meeting a Wednesday deadline to submit the company's delayed Form 10-Q filing and would rather take more time\n. They \nprefer more time to address questions on financial reporting and internal controls rather than rush the overdue 10-Q\n, and \nthe finance team still aims to finalize it then\n. These all repeat one Semafor report, so they count as one source. Nothing has been filed. If the trigger opened a small automatic long, close it at no more than a scratch.\n\n**What I could confirm this time.** The last note marked these \"unverified\"; I've now confirmed them through reporting, but not yet on EDGAR itself.\n- **Late notice filed.** Nvidia filed a late-filing notice. \nIts late-filing notice gives it five more days, to Wednesday, December 9.\n The stock \nclosed at $130.87, down 5.72%\n on Dec 7.\n- **Material weakness.** The weakness is tied to \nexecutives' undisclosed relationships with customers, including one involving a former Super Micro sales leader\n.\n- **What investors can't rely on.** \nFollowing a Dec. 3, 2026 determination by the audit committee, Nvidia stated that investors should no longer rely on management's prior assessment of ICFR effectiveness\n. The non-reliance applies to past *control* sign-offs, including PwC's opinion on controls. It does not apply to the financial statements themselves. Nvidia \nsaid weaknesses in its internal controls over financial reporting did not misstate previously issued financial statements\n.\n- **What's left.** The real short case still needs an 8-K Item 4.02 saying the past financial statements themselves can't be relied on. That hasn't happened.\n\n**Checks**\n- **real_and_size:** Real. A further delay past Dec 9 would most likely bring a Nasdaq deficiency notice under listing rule 5250(c)(1). That would give Nvidia 60 days to submit a plan and up to 180 days to file. It has no effect on revenue or cash.\n- **noticed:** Fully. The stock is down 17% in five days and 46% from its 52-week high, and the possible slip is already in the headlines. The bull side is public too: one analysis argues an on-time clean filing would leave a governance discount on the valuation that \nalready looks too steep\n.\n- **reaction:** A slip past Wednesday probably means a further dip of a few percent. Directors waiting so they don't file something that later needs fixing also makes the filing, when it comes, cleaner. The risk is still lopsided in favour of a clean filing: broker targets of $154\u2013$190 against a $129.86 price.\n- **override:** The Fed decision and CPI land on Dec 9, and tighter export controls are a slower, bigger force in the background.\n\n**Action:** no trade on this headline, and don't short a delay on its own. Re-arm the triggers more tightly so this mismatch can't happen again.\n\n---\n- **ticker:** NVDA\n- **verdict:** watch\n- **direction:** none now. Long on a clean 10-Q appearing on EDGAR; short only on an 8-K Item 4.02 covering the financial statements.\n- **tier:** watch. Exit any automatic position at minimum size.\n- **horizon_days:** 10\n- **driver:** the timing and content of the delayed 10-Q, given the material weakness and the board investigation (Huang/Megaspeed, Puri/Supermicro, the Taiwan export-controlled shipment re-check)\n- **real_and_size:** Real for governance and listing status. Revenue impact is about zero unless the Taiwan re-check finds errors.\n- **noticed:** Yes, heavily (\u221246% from the high; the possible slip has wide coverage).\n- **transmission:** Through sentiment, as soon as the filing appears or the deadline is missed. It reaches the reported numbers only through Item 4.02.\n- **reversal:** A clean filing would likely bring a quick relief rally.\n- **override:** the Fed and CPI on Dec 9; export-control policy\n- **reaction:** A further delay means a modest dip. A clean filing means a squeeze. Item 4.02 would mean a sharp fall.\n- **catalyst:** a 10-Q on EDGAR; a Nasdaq 5250(c)(1) notice (8-K Item 3.01); or an 8-K Item 4.02\n- **kill_criteria:** For a long, Item 4.02 covering the financial statements or a restatement from the Taiwan review. For a short, a clean 10-Q with revenue unchanged.\n- **diligence:**\n  - **Filings:** Confirmed through reporting: a late-filing notice (deadline Dec 9), and the Dec 3 audit committee non-reliance decision limited to past control assessments and PwC's opinion on controls. The EDGAR index itself hasn't been read (unverified).\n  - **Earnings quality:** Nvidia says nothing in past results was misstated. Not independently verified.\n  - **Product scope:** Export-controlled GPUs, under re-check in Taiwan.\n  - **Buyer channel:** Hyperscalers. China data-center revenue is zero in guidance.\n  - **Materiality:** About zero to revenue unless the Taiwan review finds errors.\n  - **Competition:** Not relevant to this driver.\n  - **Consensus and guidance:** The Q4 guide was set Nov 17, before the late notice. Targets are $154\u2013$190.\n- **monitor:**\n  - Searches: \"Nvidia 10-Q filed\", \"Nvidia misses extended deadline\", \"Nvidia Nasdaq notice 5250\", \"Nvidia Item 4.02 restatement\", \"Nvidia Taiwan export shipments review\"\n  - URL: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001045810&type=10-Q&dateb=&owner=include&count=40\n- **triggers (replacing the old ones):**\n  1. Event: \"Nvidia\" + \"files\" + \"quarterly report\" + \"no restatement\" \u2192 long. Also require that the headline does **not** contain \"delay\", \"more time\" or \"deadline\".\n  2. Event: \"Nvidia\" + \"4.02\" or \"restate\" + \"financial statements\" \u2192 short\n  3. Price: close above $145 \u2192 long, small size (relief rally confirmed)"
+ },
+ {
+  "id": 44,
+  "opened": "2026-12-09 00:29:24.385245",
+  "ticker": "NVDA",
+  "type": "semiconductor equity",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 10,
+  "status": "killed",
+  "driver": "Missed Nasdaq periodic filing deadline for Nvidia's 10-Q, with the extension running to Dec 9",
+  "mechanism": "If Nvidia misses the Dec 9 deadline, Nasdaq can issue a deficiency notice under Rule 5250(c)(1) after a miss, Nvidia must disclose it in an 8-K Item 3.01, and it would lose S-3 shelf eligibility for a year; credit and headline effects follow, but the note says the driver does not reach earnings or revenue",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "fail",
+    "reasoning": "No deficiency notice exists and none can exist before the Dec 9 deadline passes, so there is no event yet. Even if one comes, it is a step in a process with months of cure time and does not touch revenue."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "Every major outlet has already written the what-if story. Stock is down 17% in 5 days, 27% in 20 days and 46% from its high, and sits below the lowest broker target."
+   },
+   {
+    "name": "transmission",
+    "verdict": "fail",
+    "reasoning": "Only sentiment and headlines (a mandatory disclosure, loss of S-3 eligibility, credit spreads). It does not reach earnings."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "A filing on Dec 9 removes the risk completely."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "The Fed decision lands the same day, plus export controls and frozen China demand."
+   },
+   {
+    "name": "reaction",
+    "verdict": "fail",
+    "reasoning": "A miss is largely expected (directors reportedly wanted more time), so a notice would add little new information. Shorting a crowded, heavily sold mega-cap into a binary event that could go either way is poor risk/reward. A clean filing is the bigger surprise and would likely cause a squeeze."
+   }
+  ],
+  "catalysts": [
+   "The Dec 9 10-Q filing on EDGAR, or a miss followed by an 8-K Item 3.01 disclosing a Nasdaq Rule 5250(c)(1) notice within about 4 business days"
+  ],
+  "kill": [
+   "Short: a clean on-time 10-Q filed and a close above $139",
+   "Long: an Item 4.02 (non-reliance) filing, a miss followed by an S&P downgrade, or Megaspeed revenue being reclassified"
+  ],
+  "summary": "Watch tier, no trade. The trigger was a false positive: no Nasdaq deficiency notice exists and none can exist before the Dec 9 10-Q deadline passes. Direction is none now and could go either way after Dec 9. Probability and expected move are not stated in the note.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Filings after Dec 4 are unverified because the sec.gov fetch was blocked and the search limit was hit. Nothing else has changed from thesis #41. Interim CEO Colette Kress said on Dec 1 the filing was nearly done; three days later the company filed a Form NT 10-Q.",
+   "earnings_quality": "Megaspeed is at most about 6% of revenue and only affects past periods. Nvidia says past financial statements were not misstated.",
+   "product_scope": "",
+   "buyer_channel": "",
+   "materiality": "Megaspeed is at most about 6% of revenue.",
+   "competition": "",
+   "consensus_and_guidance": "The Q4 guide was set with China already excluded. The stock sits below the lowest broker target.",
+   "unverified": [
+    "All filings after Dec 4, including the Nasdaq/Motley Fool articles' reported notice rules, could not be checked on EDGAR"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**NVDA: the trigger was a false positive again. No deficiency notice exists, and none could exist yet. No trade; stays on watch.**\n\n**What fired.** The keywords matched articles explaining what *would* happen if Nvidia misses Wednesday's deadline, not a real notice. The Nasdaq/Motley Fool piece published today is an example: \n\"If the company misses the deadline, Nasdaq will issue a deficiency notice, which Nvidia must publicly disclose.\"\n Others say the same: \n\"Nasdaq would issue a deficiency notice under its periodic filing rule\"\n, and Nvidia would also lose S-3 shelf eligibility for a year. The timing rules a real notice out. My data runs to Dec 8 after the close (Yahoo shows NVDA \n129.86 -1.01 (-0.77%) At close\n), and the extension still \nruns to Wednesday, December 9\n. Nasdaq can only send a notice after a miss.\n\n**Where it stands (as of Dec 8 evening ET)**\n- **Why the deadline exists:** \nInterim CEO Colette Kress said on December 1 that the filing was nearly done. Three days later, the company filed a Form NT 10-Q\n.\n- **If Nvidia misses**, the mechanics are slow, not a cliff. \nNvidia must submit a plan to Nasdaq for how it will regain compliance within 60 calendar days.\n If Nasdaq accepts the plan, \nNvidia will have 180 calendar days from Dec. 9 to file its 10-Q\n.\n- **Credit:** J.P. Morgan stays Underweight on Nvidia bonds. It says a missed deadline \nwould not on its own trigger a bond default. A breach becomes an event of default only if it stays uncured for 90 days after formal notice\n. The note also says S&P is reviewing the rating. In JPM's words, the default rules \ntake some of the panic out of a missed deadline, but the headline risk stays with the stock\n.\n\n**Checks**\n- **real_and_size:** No notice exists, so there is no event yet. Even if one comes, it is a step in a process with months of cure time. It does not touch revenue.\n- **noticed:** Fully. Every major outlet has already written the \"what if\" story. The stock is down 17% in 5 days, 27% in 20 days and 46% from its high, and sits below the lowest broker target.\n- **transmission:** Only sentiment and headlines (a mandatory disclosure, loss of S-3 eligibility, credit spreads). It does not reach earnings.\n- **reversal:** A filing on Dec 9 removes the risk completely.\n- **override:** The Fed decision lands the same day, plus export controls and frozen China demand.\n- **reaction:** A miss is largely expected (directors reportedly wanted more time), so a notice would add little new information. Shorting a crowded, heavily sold mega-cap into a binary event that could go either way is poor risk/reward. A clean filing is the bigger surprise and would likely cause a squeeze.\n\n**Diligence (watch tier only):** I could not check EDGAR. sec.gov fetch was blocked and I hit my search limit, so all filings after Dec 4 are **unverified**. Nothing else has changed from thesis #41: Megaspeed is at most about 6% of revenue and only affects past periods, Nvidia says past financial statements were not misstated, and the Q4 guide was set with China already excluded.\n\n**Catalyst:** EDGAR on Dec 9. Either a 10-Q is filed, or there is a miss, followed by an 8-K Item 3.01 disclosing the Nasdaq notice within about 4 business days.\n**Kill (short):** A clean 10-Q filed on time and a close above $139.\n**Kill (long):** An Item 4.02 (the \"past results can't be relied on\" filing), a miss followed by an S&P downgrade, or Megaspeed revenue being reclassified.\n\n**Trigger fix:** \"Nvidia + Nasdaq + deficiency\" matches explainer articles, just as \"restatement\" matched denials. A real notice is disclosed in an 8-K under Item 3.01 with headlines like \"Nvidia receives Nasdaq notice\". The event triggers below require those words.\n\n---\n- **verdict:** watch. False positive; no notice can exist before the Dec 9 deadline passes.\n- **direction:** none now; could go either way after Dec 9\n- **tier:** watch\n- **horizon_days:** 10\n- **catalyst:** The Dec 9 10-Q filing, or a miss followed by an 8-K Item 3.01 disclosing a Nasdaq Rule 5250(c)(1) notice\n- **kill_criteria:** The short dies on a clean on-time 10-Q and a close above $139. The long dies on an Item 4.02, a miss plus an S&P downgrade, or a Megaspeed revenue reclassification.\n- **triggers:**\n  1. Event: \"Nvidia\", \"receives\", \"Nasdaq\", \"notice\" \u2192 **short**, fast check (look at the S&P action and the size of the price reaction first)\n  2. Event: \"Nvidia\", \"non-reliance\" (or \"4.02\") \u2192 **short**, fast check\n  3. Price: close above $139 \u2192 **long**, small (relief after a clean filing)\n- **monitor:** EDGAR filing index for CIK 1045810 (https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001045810&type=&dateb=&owner=include&count=40). Queries: \"Nvidia files 10-Q\", \"Nvidia 8-K Item 3.01\", \"Nvidia receives Nasdaq notice\", \"S&P Nvidia downgrade\", \"Nvidia non-reliance 4.02\", \"Nvidia Megaspeed reclassified\"."
  }
 ]

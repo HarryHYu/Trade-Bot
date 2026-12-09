@@ -79,5 +79,59 @@
    "mode": "any"
   },
   "thesis_id": 37
+ },
+ {
+  "id": "P4",
+  "subject": "NVDA",
+  "question": "Falls 12% within 21 trading days (thesis #39, watch)",
+  "kind": "probability",
+  "made": "2026-12-09",
+  "resolve_by": "2027-01-07",
+  "low": null,
+  "high": null,
+  "point": null,
+  "consensus": null,
+  "direction": null,
+  "probability": 0.5,
+  "notes": "",
+  "status": "open",
+  "actual": null,
+  "outcome": null,
+  "score": null,
+  "auto": {
+   "symbol": "NVDA",
+   "op": "move_pct_le",
+   "level": 11.5,
+   "ref": 129.86000061035156,
+   "mode": "any"
+  },
+  "thesis_id": 39
+ },
+ {
+  "id": "P5",
+  "subject": "NVDA",
+  "question": "Rises 6% within 7 trading days (thesis #40, watch)",
+  "kind": "probability",
+  "made": "2026-12-09",
+  "resolve_by": "2026-12-19",
+  "low": null,
+  "high": null,
+  "point": null,
+  "consensus": null,
+  "direction": null,
+  "probability": 0.5,
+  "notes": "",
+  "status": "open",
+  "actual": null,
+  "outcome": null,
+  "score": null,
+  "auto": {
+   "symbol": "NVDA",
+   "op": "move_pct_ge",
+   "level": 6.0,
+   "ref": 129.86000061035156,
+   "mode": "any"
+  },
+  "thesis_id": 40
  }
 ]
