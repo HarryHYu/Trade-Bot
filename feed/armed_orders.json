@@ -1113,5 +1113,220 @@
   "created": "2026-12-09 00:29:24.424296",
   "fired": null,
   "note": ""
+ },
+ {
+  "id": 63,
+  "thesis": 45,
+  "ticker": "MRO.L",
+  "direction": "long",
+  "kind": "price",
+  "op": "close_below",
+  "level": 615.0,
+  "keywords": [],
+  "description": "Close below 615p with no negative deal news; long, small. Spread would be about 15% with firm-offer decision within weeks.",
+  "status": "armed",
+  "created": "2026-12-10 00:33:00.818671",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 64,
+  "thesis": 45,
+  "ticker": "MRO.L",
+  "direction": "long",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "melrose",
+   "rival",
+   "offer",
+   "counterbid"
+  ],
+  "description": "Rival offer or counterbid headline; long, fast check",
+  "status": "armed",
+  "created": "2026-12-10 00:33:00.818677",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 65,
+  "thesis": 45,
+  "ticker": "MRO.L",
+  "direction": "long",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "melrose",
+   "improved",
+   "proposal",
+   "raised"
+  ],
+  "description": "Improved or raised proposal headline; long, fast check",
+  "status": "armed",
+  "created": "2026-12-10 00:33:00.818680",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 66,
+  "thesis": 46,
+  "ticker": "950160.KQ",
+  "direction": "short",
+  "kind": "price",
+  "op": "close_below",
+  "level": 8700.0,
+  "keywords": [],
+  "description": "Close below 8,700 KRW (breaks the 8,731 placement and exchange price), then short at small size if borrow is available",
+  "status": "armed",
+  "created": "2026-12-10 00:35:24.059845",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 67,
+  "thesis": 46,
+  "ticker": "950160.KQ",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "\ucf54\uc624\ub871\ud2f0\uc288\uc9c4",
+   "\uc720\uc0c1\uc99d\uc790",
+   "\ucca0\ud68c"
+  ],
+  "description": "Headline contains \ucf54\uc624\ub871\ud2f0\uc288\uc9c4 + \uc720\uc0c1\uc99d\uc790 + \ucca0\ud68c (share sale withdrawn), then short",
+  "status": "armed",
+  "created": "2026-12-10 00:35:24.059854",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 68,
+  "thesis": 46,
+  "ticker": "950160.KQ",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "\ucf54\uc624\ub871\ud2f0\uc288\uc9c4",
+   "\uad00\ub9ac\uc885\ubaa9"
+  ],
+  "description": "Headline contains \ucf54\uc624\ub871\ud2f0\uc288\uc9c4 + \uad00\ub9ac\uc885\ubaa9 (listing-risk designation, including via impairment loss), then short",
+  "status": "armed",
+  "created": "2026-12-10 00:35:24.059857",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 69,
+  "thesis": 47,
+  "ticker": "APLD",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "applied digital",
+   "notes",
+   "postpone",
+   "withdraw"
+  ],
+  "description": "Short APLD: headline contains Applied Digital, notes, postpone (or withdraw)",
+  "status": "armed",
+  "created": "2026-12-10 01:02:56.008261",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 70,
+  "thesis": 47,
+  "ticker": "APLD",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "coreweave",
+   "jane street",
+   "terminated"
+  ],
+  "description": "Short CRWV: headline contains CoreWeave, Jane Street, terminated",
+  "status": "armed",
+  "created": "2026-12-10 01:02:56.008266",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 71,
+  "thesis": 47,
+  "ticker": "APLD",
+  "direction": "short",
+  "kind": "price",
+  "op": "close_below",
+  "level": 10.78,
+  "keywords": [],
+  "description": "Short APLD: close below $10.78, the 52-week low, would mean the market is rejecting the financing story",
+  "status": "armed",
+  "created": "2026-12-10 01:02:56.008269",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 72,
+  "thesis": 48,
+  "ticker": "CRWV",
+  "direction": "short",
+  "kind": "price",
+  "op": "close_below",
+  "level": 37.4,
+  "keywords": [],
+  "description": "Close below $37.40, the 52-week low, on CRWV. A breakdown even with the financing fixed.",
+  "status": "cancelled",
+  "created": "2026-12-10 01:04:27.309813",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 73,
+  "thesis": 48,
+  "ticker": "CRWV",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "coreweave",
+   "microsoft",
+   "terminate",
+   "cancel"
+  ],
+  "description": "Headline containing CoreWeave, Microsoft and terminate (or cancel), on CRWV.",
+  "status": "cancelled",
+  "created": "2026-12-10 01:04:27.309822",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 74,
+  "thesis": 48,
+  "ticker": "CRWV",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "applied digital",
+   "coreweave",
+   "lease"
+  ],
+  "description": "Headline containing Applied Digital, CoreWeave and lease (an amendment or deferral), on APLD.",
+  "status": "fired",
+  "created": "2026-12-10 01:04:27.309825",
+  "fired": "2026-12-10 01:13:18.183655",
+  "note": "news: Applied Digital Secures $350M Revolver as CoreWeave Lease Move Takes Shape - TheEnergyMag https://news.google.com/rss/articles/CBMiwwFBVV95cUxPeWxtWG9PWlF4V3B4dkdZZVY4bnQ2UXlzYmlzWlBWZGJaNG5TSnFRZ1R2eGJsWEtJT0JjcVdGV2kzM3VXTTNpeHplSXhZN29SXy1SSmtYcC1RS19qRWlvWUxoeW0wMnZEbzRVTU5GYnF5VXhlYndfSVdqcjhQWjBhQnF1SUtvZ1pPRlQzcVgxODFGVkI0aDVHSFA3NWhxSFVRMkpHOFF5UXZZY2RPMlN3OXUyY25aeExSVFFOTS1JV1FCZzA?oc=5"
  }
 ]

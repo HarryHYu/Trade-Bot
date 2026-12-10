@@ -133,5 +133,32 @@
    "mode": "any"
   },
   "thesis_id": 40
+ },
+ {
+  "id": "P6",
+  "subject": "MRO.L",
+  "question": "Rises 4% within 28 trading days (thesis #45, watch)",
+  "kind": "probability",
+  "made": "2026-12-10",
+  "resolve_by": "2027-01-18",
+  "low": null,
+  "high": null,
+  "point": null,
+  "consensus": null,
+  "direction": null,
+  "probability": 0.775,
+  "notes": "",
+  "status": "open",
+  "actual": null,
+  "outcome": null,
+  "score": null,
+  "auto": {
+   "symbol": "MRO.L",
+   "op": "move_pct_ge",
+   "level": 3.5,
+   "ref": 537.4000244140625,
+   "mode": "any"
+  },
+  "thesis_id": 45
  }
 ]

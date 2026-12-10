@@ -2094,7 +2094,7 @@
   "p": 0.0,
   "move": 0.0,
   "horizon": 21,
-  "status": "open",
+  "status": "closed",
   "driver": "Blockchain.com ownership-transfer loan with an 87% LTV liquidation limit, tested by bitcoin at about $48k. The margin call was met with about $25M; the estimated new liquidation price is about $45-46k.",
   "mechanism": "On 30 November DJT drew $450M of bitcoin-backed loans and used them, plus cash, to repay all $883.5M of its 0% 2028 notes. The $200M Blockchain.com loan transfers bitcoin ownership to the lender at 8.15% with starting LTV 74%, no fixed maturity, and a lender sale right at 87% LTV; the custodian can also move excess bitcoin including Yield Program coins to the lender. The $250M Coinbase loan is a normal pledge at starting LTV 70% with a put/call collar, maturing 27 September 2027. Estimated bitcoin near $47.5k on 4-5 December put the Blockchain.com loan at roughly 89-93% LTV before top-up. Reuters, citing one source, reports $25M moved to meet a margin call; on-chain trackers show 575.5 BTC left DJT wallets, leaving about 8,773.5 BTC in known wallets. The note estimates a full cure at $48k would need roughly $45-55M, so another call is likely if bitcoin stays there.",
   "checks": [
@@ -2172,7 +2172,7 @@
   "p": 0.0,
   "move": 0.0,
   "horizon": 10,
-  "status": "open",
+  "status": "closed",
   "driver": "A forced sale of bitcoin under the Blockchain.com loan as bitcoin falls (lender can sell at 87% of collateral value, 12-hour cure)",
   "mechanism": "Falling bitcoin forces Trump Media to post more coins or have them sold at a low price. A sale would show up as a headline or an 8-K.",
   "checks": [
@@ -3047,7 +3047,7 @@
   "p": 0.0,
   "move": 0.0,
   "horizon": 10,
-  "status": "open",
+  "status": "killed",
   "driver": "Nvidia control weaknesses leading to a future accounting restatement (Megaspeed revenue), surfacing through the Dec 9 EDGAR filing outcome",
   "mechanism": "The Dec 9 filing outcome (a 10-Q, an 8-K Item 4.02 non-reliance notice, or a missed deadline followed by a Nasdaq deficiency notice) moves the price within 24-48 hours. The trigger that fired was a false positive: the headline was a denial of restatement, not a non-reliance notice.",
   "checks": [
@@ -3326,5 +3326,316 @@
   },
   "cap_reasons": null,
   "note": "**NVDA: the trigger was a false positive again. No deficiency notice exists, and none could exist yet. No trade; stays on watch.**\n\n**What fired.** The keywords matched articles explaining what *would* happen if Nvidia misses Wednesday's deadline, not a real notice. The Nasdaq/Motley Fool piece published today is an example: \n\"If the company misses the deadline, Nasdaq will issue a deficiency notice, which Nvidia must publicly disclose.\"\n Others say the same: \n\"Nasdaq would issue a deficiency notice under its periodic filing rule\"\n, and Nvidia would also lose S-3 shelf eligibility for a year. The timing rules a real notice out. My data runs to Dec 8 after the close (Yahoo shows NVDA \n129.86 -1.01 (-0.77%) At close\n), and the extension still \nruns to Wednesday, December 9\n. Nasdaq can only send a notice after a miss.\n\n**Where it stands (as of Dec 8 evening ET)**\n- **Why the deadline exists:** \nInterim CEO Colette Kress said on December 1 that the filing was nearly done. Three days later, the company filed a Form NT 10-Q\n.\n- **If Nvidia misses**, the mechanics are slow, not a cliff. \nNvidia must submit a plan to Nasdaq for how it will regain compliance within 60 calendar days.\n If Nasdaq accepts the plan, \nNvidia will have 180 calendar days from Dec. 9 to file its 10-Q\n.\n- **Credit:** J.P. Morgan stays Underweight on Nvidia bonds. It says a missed deadline \nwould not on its own trigger a bond default. A breach becomes an event of default only if it stays uncured for 90 days after formal notice\n. The note also says S&P is reviewing the rating. In JPM's words, the default rules \ntake some of the panic out of a missed deadline, but the headline risk stays with the stock\n.\n\n**Checks**\n- **real_and_size:** No notice exists, so there is no event yet. Even if one comes, it is a step in a process with months of cure time. It does not touch revenue.\n- **noticed:** Fully. Every major outlet has already written the \"what if\" story. The stock is down 17% in 5 days, 27% in 20 days and 46% from its high, and sits below the lowest broker target.\n- **transmission:** Only sentiment and headlines (a mandatory disclosure, loss of S-3 eligibility, credit spreads). It does not reach earnings.\n- **reversal:** A filing on Dec 9 removes the risk completely.\n- **override:** The Fed decision lands the same day, plus export controls and frozen China demand.\n- **reaction:** A miss is largely expected (directors reportedly wanted more time), so a notice would add little new information. Shorting a crowded, heavily sold mega-cap into a binary event that could go either way is poor risk/reward. A clean filing is the bigger surprise and would likely cause a squeeze.\n\n**Diligence (watch tier only):** I could not check EDGAR. sec.gov fetch was blocked and I hit my search limit, so all filings after Dec 4 are **unverified**. Nothing else has changed from thesis #41: Megaspeed is at most about 6% of revenue and only affects past periods, Nvidia says past financial statements were not misstated, and the Q4 guide was set with China already excluded.\n\n**Catalyst:** EDGAR on Dec 9. Either a 10-Q is filed, or there is a miss, followed by an 8-K Item 3.01 disclosing the Nasdaq notice within about 4 business days.\n**Kill (short):** A clean 10-Q filed on time and a close above $139.\n**Kill (long):** An Item 4.02 (the \"past results can't be relied on\" filing), a miss followed by an S&P downgrade, or Megaspeed revenue being reclassified.\n\n**Trigger fix:** \"Nvidia + Nasdaq + deficiency\" matches explainer articles, just as \"restatement\" matched denials. A real notice is disclosed in an 8-K under Item 3.01 with headlines like \"Nvidia receives Nasdaq notice\". The event triggers below require those words.\n\n---\n- **verdict:** watch. False positive; no notice can exist before the Dec 9 deadline passes.\n- **direction:** none now; could go either way after Dec 9\n- **tier:** watch\n- **horizon_days:** 10\n- **catalyst:** The Dec 9 10-Q filing, or a miss followed by an 8-K Item 3.01 disclosing a Nasdaq Rule 5250(c)(1) notice\n- **kill_criteria:** The short dies on a clean on-time 10-Q and a close above $139. The long dies on an Item 4.02, a miss plus an S&P downgrade, or a Megaspeed revenue reclassification.\n- **triggers:**\n  1. Event: \"Nvidia\", \"receives\", \"Nasdaq\", \"notice\" \u2192 **short**, fast check (look at the S&P action and the size of the price reaction first)\n  2. Event: \"Nvidia\", \"non-reliance\" (or \"4.02\") \u2192 **short**, fast check\n  3. Price: close above $139 \u2192 **long**, small (relief after a clean filing)\n- **monitor:** EDGAR filing index for CIK 1045810 (https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001045810&type=&dateb=&owner=include&count=40). Queries: \"Nvidia files 10-Q\", \"Nvidia 8-K Item 3.01\", \"Nvidia receives Nasdaq notice\", \"S&P Nvidia downgrade\", \"Nvidia non-reliance 4.02\", \"Nvidia Megaspeed reclassified\"."
+ },
+ {
+  "id": 45,
+  "opened": "2026-12-10 00:33:00.795489",
+  "ticker": "MRO.L",
+  "type": "uk-takeover-target merger-arbitrage",
+  "tier": "watch",
+  "direction": "long",
+  "p": 0.775,
+  "move": 3.5,
+  "horizon": 28,
+  "status": "open",
+  "driver": "confirmed PE bid of 700p cash plus up to 5.4p final dividend; board minded to recommend",
+  "mechanism": "takeover price: firm offer narrows spread; walk-away drops stock to about 470-520p",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "Bid is real and confirmed by the company. Values the company at \u00a38.79bn against market value of about \u00a38.16bn at 655p."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "Fully priced. At 655.2p vs 705.4p the gross spread is 7.7%, up about 40% from 468.7p on 18 November. Offer is above analysts' average target so upside left is small."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "Firm offer before 6 January would only narrow spread to about 3-4%. Completion takes months; government likely to scrutinise national security given GKN commitments."
+   },
+   {
+    "name": "reversal",
+    "verdict": "fail",
+    "reasoning": "Walk-away drops stock about 20-28% to about 470-520p; firm offer gains about 3-5%. Higher bid is the main upside."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "UK National Security and Investment Act review and political pushback are the bigger forces. Market risk is minor once a deal is pending."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "Rule 2.7 firm offer would lift stock only a few percent (sell-the-news). Rough expected value at 655p is zero or slightly negative."
+   }
+  ],
+  "catalysts": [
+   "Rule 2.7 firm offer",
+   "walk-away (Rule 2.8)",
+   "deadline extension by 6 January 2027"
+  ],
+  "kill": [
+   "consortium walks away",
+   "government flags national-security concerns",
+   "board withdraws support",
+   "lower price agreed",
+   "Melrose does not intend offer headlines",
+   "national-security intervention headlines"
+  ],
+  "summary": "Verdict: watch, no trade now. Confirmed PE bid of 700p cash plus up to 5.4p dividend; stock at 655.2p (+21.9%) leaves a 7.7% gross spread with most of the bid priced in. Risk is lopsided: walk-away downside 20-28% vs 3-5% upside on a firm offer; expected value about zero or slightly negative. Tier none. Long only via the three armed triggers. PUSU deadline 6 January 2027.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Rule 2.4 announcement (9 Dec), Takeover Panel disclosure table, 18 November trading update (guidance for full year unchanged). Form 8 dealing disclosures not reviewed.",
+   "earnings_quality": "Profit hit by Garden Grove plant incident in California; latest estimate 2026 cost \u00a370-80m, so headline profit understated rather than flattered.",
+   "product_scope": "Not relevant to a takeover. Bid covers entire issued share capital.",
+   "buyer_channel": "Buyers are two PE funds (Advent-led consortium and Bain Capital Private Equity (Europe)). Financing not disclosed until firm offer, which must include cash confirmation. Unverified.",
+   "materiality": "About 50p per share headroom to 705.4p, roughly \u00a3620m, 7.7% of market value. Walk-away puts roughly \u00a31.6-2.3bn of value at risk.",
+   "competition": "No rival bidder reported. Counterbid is speculation (unverified).",
+   "consensus_and_guidance": "Analyst targets about 659-695p before bid, at or below offer. Guidance set before approach.",
+   "unverified": [
+    "buyer financing",
+    "Form 8 dealing disclosures not reviewed",
+    "counterbid speculation"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "I recommend we pass on MRO.L. The bid is confirmed, but the stock has already priced most of it. What's left is a merger-arbitrage spread, and the risk is lopsided against us. I'd keep it on watch with three triggers.\n\n**The price data in the lead is out of date.** The 537.4p \"last\" is Tuesday's close, before the announcement. \nAt close on 9 December the stock was 655.20, up 117.80 (+21.92%)\n, with \na day's range of 538.20 to 675.60 and volume of 41,026,732 against an average of 4,451,521\n.\n\n## The driver\nThe bid is real and confirmed by the company. In a Rule 2.4 announcement on 9 December, Melrose said it had received \na conditional proposal from a consortium controlled by funds managed and/or advised by Advent International and vehicles managed by Bain Capital Private Equity (Europe)\n. The deal is \n700 pence in cash plus the right to a final dividend of up to 5.4 pence\n. The board said it would be \nminded to recommend unanimously\n and has granted confirmatory due diligence. The announcement also notes \na number of earlier proposals by the Consortium\n, so the price has already been negotiated up. The consortium must announce a firm offer or walk away \nby 5.00 p.m. on 6 January 2027\n.\n\nThe channel is straightforward: the takeover price. There are no operating numbers to transmit.\n\n## The checks\n- **real_and_size:** Yes. The bid values the company at \u00a38.79bn, against a market value of about \u00a38.16bn at 655p.\n- **noticed:** Fully. At 655.2p against 705.4p, the gross spread is 7.7%. That implies roughly a 75\u201380% chance of a firm offer. Before the leak the stock was at \n468.7p on 18 November\n, so it is already up about 40%. The offer is \ncomfortably above analysts' average price target\n, so the upside left is small.\n- **transmission and timing:** A firm offer before 6 January would only narrow the spread, probably to 3\u20134%. Completion takes months: the dividend is for the year to December 2026, and a defence review is expected. \nThe government is also likely to scrutinise national security issues, given the formal commitments Melrose made concerning GKN's aerospace operations\n. Advent's record will also come up: \nUltra Maritime was later sold to Lockheed Martin, while Cobham was soon broken up\n.\n- **reversal:** If the consortium walks, the stock probably falls 20\u201328%, back to about 470\u2013520p. On a firm offer it gains maybe 3\u20135%. A higher bid is the main upside: one analyst said the bid is only \na tiny premium to the stock's 52-week high of 685p\n, and the Guardian's Nils Pratley challenged the board to justify it against its own 2029 targets. RBC argued for \n72% upside\n before the bid.\n- **override:** The UK National Security and Investment Act review and political pushback are the bigger forces. Market risk is minor once a deal is pending.\n- **reaction:** A Rule 2.7 firm offer would lift the stock by only a few percent, a \"sell-the-news\"-sized move. Rough expected value at 655p: 60% \u00d7 +3.5% + 15% \u00d7 +13% (higher bid) \u2212 20% \u00d7 \u221222% (walk-away) \u2248 zero or slightly negative.\n\n## Diligence\n- **filings:** Checked: the Rule 2.4 announcement (9 Dec), the Takeover Panel disclosure table, and the 18 November trading update, which said \nguidance for the full year unchanged\n. I did not review the Form 8 dealing disclosures, which have only just started.\n- **earnings quality:** Profit was hit by the Garden Grove plant incident in California. The latest estimate puts its 2026 cost at \n\u00a370 million to \u00a380 million\n, so headline profit is understated rather than flattered.\n- **product scope:** Not relevant to a takeover. The bid covers the entire issued share capital.\n- **buyer channel:** The buyers are the two PE funds. Their financing is not disclosed and won't be until a firm offer, which must include a cash confirmation. Unverified.\n- **materiality:** About 50p per share of headroom to 705.4p, roughly \u00a3620m, which is 7.7% of market value. A walk-away puts roughly \u00a31.6\u20132.3bn of value at risk.\n- **competition:** No rival bidder has been reported. A counterbid is speculation (unverified).\n- **consensus and guidance:** Analyst targets were about 659\u2013695p before the bid, at or below the offer. Guidance was set before the approach.\n\n**Catalyst:** Rule 2.7 firm offer, a walk-away (Rule 2.8), or a deadline extension by 6 January 2027.\n**Kill criteria:** The consortium walks away; the government flags national-security concerns; the board withdraws its support; a lower price is agreed.\n**Monitor:** Melrose announcements on LSE/Investegate; the Takeover Panel disclosure table (thetakeoverpanel.org.uk/disclosure); searches for \"Melrose Advent Bain firm offer\", \"Melrose national security\", \"Melrose rival bid\" and \"Melrose shareholder oppose\".\n\n---\n**VERDICT FIELDS**\n- ticker: MRO.L\n- verdict: watch (no trade now)\n- direction: long, only via the triggers below\n- tier: none\n- horizon_days: 28 (PUSU 6 Jan 2027)\n- driver: confirmed PE bid of 700p cash plus up to 5.4p dividend; board minded to recommend\n- noticed: yes. +21.9% to 655.2p; spread 7.7%; offer is above consensus targets\n- key risk: walk-away or national-security / political block. Downside 20\u201328% against 3\u20135% upside on a firm offer\n- triggers (max 3):\n  1. Price: close < 615p with no negative deal news \u2192 long, small. The spread would then be about 15% with a firm-offer decision within weeks.\n  2. Event: \"Melrose\" + \"rival\" + \"offer\" (or \"counterbid\") \u2192 long, fast check\n  3. Event: \"Melrose\" + \"improved\" + \"proposal\" (or \"raised\") \u2192 long, fast check\n- kill: \"Melrose\" + \"does not intend\" + \"offer\"; or national-security intervention headlines"
+ },
+ {
+  "id": 46,
+  "opened": "2026-12-10 00:35:24.004388",
+  "ticker": "950160.KQ",
+  "type": "biotech-binary",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.5,
+  "move": 0.0,
+  "horizon": 30,
+  "status": "open",
+  "driver": "Failure of the second US Phase 3 trial (TGC-12301, 535 patients) of TG-C, reported 7 December, which missed both primary efficacy endpoints",
+  "mechanism": "TG-C is effectively the whole company with essentially no revenue, so the trial failure reaches the price only through valuation",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "The failure is real and as bad as reported; the note answers 'Real and big enough? Yes'."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "The big repricing happened after the July failure and the market already has the news, so the short thesis is undermined."
+   },
+   {
+    "name": "transmission",
+    "verdict": "pass",
+    "reasoning": "The company has essentially no revenue and TG-C is effectively the whole company, so the hit comes entirely through valuation."
+   },
+   {
+    "name": "reversal",
+    "verdict": "fail",
+    "reasoning": "The December move is almost fully reversed: the stock fell to 8,730 limit-down and rebounded to 11,360, about 9% below the pre-readout close of 12,460."
+   },
+   {
+    "name": "override",
+    "verdict": "fail",
+    "reasoning": "Kolon Corp's same-week rescue (about \u20a9100bn share sale and \u20a9100bn exchangeable bond at 8,731 won per DR) gives the stock a new floor, which the note says kills a short."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "Valuation still looks rich at about \u20a90.97\u20131.10tn market value against about \u20a9160bn cash, but the KRX short-sale ban, thin borrow, 169% volatility, heavy retail flow and controlling-shareholder defence make a short hard to execute."
+   }
+  ],
+  "catalysts": [
+   "Payment of the \u20a9100bn share sale on 22 December",
+   "FDA meeting outcome (not yet requested)",
+   "Year-end audit and possible impairment test around March"
+  ],
+  "kill": [
+   "FDA agrees a new trial design quickly",
+   "A big pharma partner or licensing deal appears",
+   "Stock holds above 8,731 while the short-sale ban continues"
+  ],
+  "summary": "Verdict WATCH, leaning short (low confidence). The second US Phase 3 failure is real and as bad as reported, but the price has already moved on it after July, the December drop is almost fully reversed, and Kolon Corp's same-week \u20a9100bn rescue sets a new floor near 8,731 won. No catalyst is expected within about six weeks; short-sale ban, thin borrow and volatility make a short hard to execute. Note gives no numeric probability, expected move or hedge idea. Armed triggers: close below 8,700, share-sale withdrawal headline, or listing-risk designation headline.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Since last results: 7 Dec topline disclosure; 9 Dec share sale to Kolon lifting its stake from 39.1% to 46.3%; Kolon Corp \u20a9100bn exchangeable bond; downward reset of convertible-bond conversion price to 37,076 won; KRX short-sale ban designation; insider buying of about \u20a9200m DRs by Kolon Group vice-chairman Lee Kyu-ho on 27 July. All from press reports; DART not directly read.",
+   "earnings_quality": "No profit. Revenue about \u20a95bn and operating loss about \u20a922bn (2025). The \u20a9193bn net loss was most likely a convertible-bond valuation loss, not confirmed.",
+   "product_scope": "TG-C is investigational only in the US. Korea revoked Invossa's licence in 2019 after a key ingredient was found to be the wrong cell type.",
+   "buyer_channel": "None; nothing can be sold.",
+   "materiality": "TG-C is 100% of value. Market value \u20a90.97\u20131.10tn against about \u20a9160bn cash after the raise.",
+   "competition": "Standard knee injections (steroids, hyaluronic acid) and other osteoarthritis drugs in development; no approved disease-modifying therapy.",
+   "consensus_and_guidance": "Korea Investment & Securities moved to neutral and says lower valuations are unavoidable (previously 150,000-won target a year ago). Original 2027 approval filing plan dropped; no new timeline given.",
+   "unverified": [
+    "DART filings, read only through press reports",
+    "Whether the \u20a9193bn net loss is a convertible-bond valuation loss",
+    "Borrow availability (stock loans 28.7bn won as of 18 September)"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**Kolon TissueGene (950160.KQ): verdict is WATCH, leaning short. The trial failure is real but already priced, and a fresh rescue now sets the price.**\n\nThe failure is real and as bad as reported. Two things kill a short here: the price has already moved on it, and Kolon Corp's same-week rescue gives the stock a new floor. Nothing that would force the stock to reprice is likely in the next six weeks.\n\n**1. Driver as a mechanism**\n- **What happened:** On 7 December the company reported topline results from the second US Phase 3 trial (TGC-12301, 535 patients). \nTG-C failed to meet both primary efficacy endpoints, raising red flags for U.S. marketing approval.\n \nThe difference in VAS scores between the TG-C group and the placebo group was -2.4 mm (p=0.427), and the difference in WOMAC total scores was -1.6 points (p=0.438).\n\n- **First failure:** This repeats July's result, when \nthe company did not report numerical treatment estimates, confidence intervals or P values in the topline results. None of the key secondary endpoints were met.\n\n- **Channel to the price:** The company has essentially no revenue, so the hit comes entirely through valuation. TG-C is effectively the whole company.\n\n**2. Real and big enough? Yes, but the market already has it.**\n- **The big repricing was in July.** After the first failure the stock fell \nfrom 62,100 won to 15,000 won, a 75.85% drop\n. It is \n94% below its May peak of 149,000 won\n.\n- **The December move is almost fully reversed.** The close before the readout was 12,460. On 8 December it fell to the daily limit at 8,730. The next day it \nrose 1,470 won (16.84%) to close at 10,200 won\n. It is now at 11,360, which is +30% from the limit-down close and only about 9% below where it stood before the readout.\n- **Why it bounced:** The trigger was \na roughly \u20a9100bn third-party share sale, with largest shareholder Kolon Corp taking all of the new shares\n.\n- **The sell-side has already cut.** Korea Investment & Securities \nsaid lower valuations are now unavoidable and kept a neutral rating\n. A year ago the same broker had a 150,000-won target.\n\n**3. Override: Kolon's rescue sets a floor**\n- **The share sale:** About 2.29 million new common shares at \u20a943,655 each, which equals \n8,731 won per depositary receipt (DR)\n. The new shares are locked up for one year, and payment is due 22 December.\n- **The exchangeable bond:** Kolon is also issuing a \u20a9100bn bond to an IMM Credit vehicle. \nIt can be exchanged into 11,453,441 TissueGene DRs at 8,731 won each, from 2 March 2027 to 26 January 2032.\n\n- **Kolon has to keep the listing alive.** If the DR deposit agreement ends, Kolon must \nrepay the full principal plus 12% annual compound interest early\n.\n- **The cash crunch is defused for now.** Before the raise, \nthe company owed 138.5 billion won in convertible bonds but held only about 60 billion won in cash at the end of September\n. The \u20a9100bn raise lifts cash to about \u20a9160bn, which covers the bonds. \nHolders of the February 2025 bonds can demand repayment from next February\n, but that tranche is only \u20a916bn.\n\n**4. Reaction and the case for a short**\n- **The valuation still looks rich.** Market value is about \u20a90.97tn today (84.97 million DRs \u00d7 11,360) and about \u20a91.10tn once the new shares count. Take off roughly \u20a9160bn of cash and about \u20a90.8\u20130.9tn is being paid for a third Phase 3 that has no date.\n- **There is no schedule.** \nThe company would not give a start date, end date or target size for the new trial, calling them matters for FDA consultation.\n Its plan rests on a post-hoc biomarker subgroup and a switch from 2:1 to 1:1 placebo randomisation.\n- **Outside view:** The CEO's claim that placebo response was unusually high is contested. \nSome analysts argue that because a separate large confirmatory trial repeated similar results, it is hard to blame the failure solely on a high placebo response.\n\n- **But no catalyst lands within ~6 weeks.** An FDA meeting has not even been requested yet. The year-end audit is in about March. If capitalised R&D is written down, the loss could again exceed half of equity, which is the Korean \"administrative issue\" listing-risk test. That is a real risk but it falls outside the horizon.\n\n**5. Can the desk actually short it?**\n- **Short-sale ban:** KRX named it an \"overheated\" short-sale stock, which bars short selling (KRX notice shown as of 9 December). \nThe notice was titled \"Kolon TissueGene short-sale overheated stock designation (short-sale ban applies)\".\n\n- **Thin borrow:** Outstanding stock loans were only \n28.7 billion won as of 18 September\n.\n- **Volatility:** 20-day annualised volatility is 169%, retail flow is heavy and the controlling shareholder is defending the stock. That is a bad mix for a short.\n- **Liquidity is fine.** Turnover was about \u20a927.7bn on 7 December and volume is about 10x normal, well above the $5M a day bar.\n\n**Diligence**\n- **Filings:** Since the last results:\n  - The 7 December topline disclosure.\n  - The 9 December share sale to Kolon, which lifts its stake from 39.1% to 46.3%.\n  - Kolon Corp's \u20a9100bn exchangeable bond.\n  - A downward reset of the convertible-bond conversion price to 37,076 won.\n  - The short-sale ban designation.\n  - Insider buying: Kolon Group vice-chairman Lee Kyu-ho bought about \u20a9200m of DRs on 27 July.\n\n  All of these come from press reports of the filings. I could not open DART itself, so filings are partly verified.\n- **Earnings quality:** There is no profit. Revenue is about \u20a95bn and the operating loss about \u20a922bn (2025). The \u20a9193bn net loss was most likely a valuation loss on the convertible bonds; I could not confirm this.\n- **Product scope:** TG-C is investigational only in the US. Korea revoked Invossa's licence in 2019 after it emerged that a key ingredient was the wrong cell type.\n- **Buyer channel:** None. Nothing can be sold.\n- **Materiality:** TG-C is 100% of the value. Market value is \u20a90.97\u20131.10tn against about \u20a9160bn of cash.\n- **Competition:** Standard knee injections (s"
+ },
+ {
+  "id": 47,
+  "opened": "2026-12-10 01:02:55.985779",
+  "ticker": "APLD",
+  "type": "neocloud / AI data-center infrastructure",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.25,
+  "move": 0.0,
+  "horizon": 30,
+  "status": "open",
+  "driver": "Neocloud build-outs are slipping and debt is getting harder to raise, which could delay CoreWeave revenue, raise its cost of capital and strain its landlords",
+  "mechanism": "Slower neocloud build-outs and harder debt markets would delay CoreWeave's revenue, push up its cost of capital and could strain its landlords. If CoreWeave defaulted or renegotiated, the landlords' project debt and valuations would come under pressure. No path into the three tickers within six weeks: the landlords' CoreWeave leases are take-or-pay, so a slowdown elsewhere does not cut rent.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "concern",
+    "reasoning": "Real for the sector, but too far off for these names. The landlords' leases are take-or-pay, and CoreWeave has just funded itself through 2027."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "Fully noticed. 60-day moves: CRWV -46%, APLD -47%, GLXY -59%; 5-day: -12% to -22%. Bloomberg Intelligence, Nasdaq-100 removal talk and the bond stress have all been widely covered."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "Slow. Landlord rent only breaks if CoreWeave defaults; next big tests are the 2027 maturities ($10.97B, mostly loan repayments covered by customer cash) and results on 26 Feb."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "The news is already turning: equity priced at a premium, the loan priced, Galaxy on schedule."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "The broad sell-off in AI stocks (OpenAI revenue-stall report on 4 Dec) and, for GLXY, crypto prices drive these stocks more than this driver does. A sidebar Fed rate hike headline was not verified."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "Upcoming headlines mostly reduce risk: APLD notes pricing, the Jane Street deal closing. Shorting at 52-week lows with 100-155% volatility and about 22% APLD short interest is a crowded, squeeze-prone trade."
+   }
+  ],
+  "catalysts": [
+   "APLD Delta Forge note offering is pulled or prices badly",
+   "Jane Street equity deal fails to close",
+   "A landlord files a lease-milestone delay or a CoreWeave default notice",
+   "Possible CRWV Nasdaq-100 removal at the December reshuffle (announcement usually mid-December; unconfirmed)",
+   "APLD results around 6 Jan"
+  ],
+  "kill": [
+   "APLD notes price cleanly (at or near par)",
+   "The Jane Street deal closes 9 Dec",
+   "CoreWeave 2031 notes recover above about 85 cents",
+   "Galaxy reconfirms Helios II on schedule"
+  ],
+  "summary": "Recommendation: no short now; stays on watch. The industry-wide neocloud slowdown is real, but the specific stress named in the lead (CoreWeave's funding and its landlords' exposure) has been partly answered by new financing in the last three days, and all three stocks have already fallen 45-59% over 60 days. Diligence is largely unverified, which caps this at watch. Verdict: watch; direction short if triggered; tickers APLD (primary), CRWV, GLXY; confidence low (0.25); horizon 30 days.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Unverified. The CRWV 8-K/424B for the Jane Street deal, the APLD notes 8-K and the GLXY Form 4 were not pulled. Search limit reached before EDGAR.",
+   "earnings_quality": "Unverified.",
+   "product_scope": "Not applicable. These are take-or-pay leases and GPU cloud contracts.",
+   "buyer_channel": "CoreWeave pays rent to the landlords. Its own large customers (Meta collateral for the loan, Jane Street, Microsoft) pay upfront. Contract terms are unverified.",
+   "materiality": "APLD's CoreWeave lease is about $11.0B against a market value near $3.9B. GLXY's Helios I tenant is CoreWeave alone. CoreWeave's 2026 capex of $37-39B is about 3x its revenue.",
+   "competition": "Not the issue. The risk is the tenant's credit, not winning demand.",
+   "consensus_and_guidance": "CRWV's 2026 guidance (revenue $13.0-13.3B, capex $37-39B, year-end ARR $20-21B) was set before the latest news and reiterated after it. Consensus figures are unverified.",
+   "unverified": [
+    "CRWV 8-K/424B for Jane Street deal",
+    "APLD notes 8-K",
+    "GLXY Form 4 (Novogratz entity purchase, not checked against EDGAR)",
+    "Lead's claim that the $4.3B loan was marketed at a discount or issued at an issue discount",
+    "APLD CoreWeave revenue share (about 30% per TIKR vs about 70% per desk's earlier figure, unreconciled)",
+    "Nasdaq-100 December removal of CRWV",
+    "Fed rate hike sidebar headline",
+    "Consensus figures"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "I recommend no short now; this stays on watch. The industry-wide slowdown is real. But in the last three days the specific stress named in the lead, CoreWeave's funding and its landlords' exposure, has been partly answered by new financing. All three stocks have also already fallen 45\u201359% over 60 days.\n\n## 1. The driver as a mechanism\nThe claim is that neocloud build-outs are slipping and debt is getting harder to raise. That would delay CoreWeave's revenue, push up its cost of capital and could strain its landlords. If CoreWeave defaulted or renegotiated, the landlords' project debt and their valuations would come under pressure.\n\n- **Real for the sector.** Microsoft says third-party GPU providers are behind. Bloomberg Intelligence cut its 2027\u20132030 neocloud capex forecast from $1.27T to $754.8B. Nebius has delayed capacity. The Oracle/OpenAI New Mexico campus is reportedly delayed about a year. Fermi's TensorWave lease is dead.\n- **No path into the three tickers within six weeks.** The landlords' CoreWeave leases are take-or-pay, so a slowdown elsewhere does not cut their rent. Only a CoreWeave default or renegotiation would, and that risk is now further away (next section).\n\n## 2. What changed since the lead was written (primary source: CoreWeave's 7 Dec release)\n- **New equity.** Jane Street is buying $3B of stock and pre-funded warrants at **$60 a share, a 25% premium** to the 4 Dec close. It also gets 50M warrants exercisable at $95. Closing is expected 9 Dec. The stock now trades at $44.87, well below the deal price.\n- **More cash:** about $650M from CoreWeave's at-the-market share sales in Q4, plus more than $1.5B expected as an upfront payment from a new customer.\n- **The $4.3B secured loan was priced at SOFR + 300bp \"amid strong investor demand.\"** That is the company's wording. I could not verify the lead's claim that it was \"marketed at a discount\", or whether lenders got an issue discount. The lead's own kill rule was \"a financing closes at par\", and this comes close.\n- **CoreWeave says it has now covered its parent-level capital needs for its existing backlog through 2027.** It reiterated 2026 guidance: revenue $13.0\u201313.3B, capex $37\u201339B, year-end ARR $20\u201321B.\n- **Galaxy (GLXY), speaking at a Goldman Sachs conference on about 8 Dec:**\n  - Helios I Phase One is delivered and collecting monthly rent from CoreWeave.\n  - Helios II is more than 50% built, fully financed and \"on time, on budget.\"\n  - Phase Three debt is needed only in late Q1 or early Q2 2027.\n  - It cited CoreWeave's loan and the Jane Street deal as signs that capital markets are reopening.\n  - A Novogratz entity bought 202k shares at $9.92 (about $2.0M) on 7 Dec. The Form 4 is not yet checked against EDGAR.\n- **Applied Digital (APLD):**\n  - About two weeks ago it signed a new 150 MW lease with an investment-grade hyperscaler.\n  - On 7 Dec it launched a $1.49B senior secured note offering for its Delta Forge site; the stock fell 8.2% that day.\n  - Results are due around 6 Jan.\n  - The CoreWeave lease at Polaris Forge 1 is worth about $11.0B, roughly 30% of $36.2B contracted revenue (TIKR). The desk's earlier figure was about 70% tied to CoreWeave or one hyperscaler; the two figures conflict and have not been reconciled.\n\n## 3. Checks\n| Check | Verdict |\n|---|---|\n| real_and_size | Real for the sector, but too far off for these names. The landlords' leases are take-or-pay, and CoreWeave has just funded itself through 2027. |\n| noticed | **Fully noticed.** 60-day moves: CRWV \u221246%, APLD \u221247%, GLXY \u221259%; 5-day: \u221212% to \u221222%. Bloomberg Intelligence, Nasdaq-100 removal talk and the bond stress have all been widely covered. |\n| transmission | Slow. Landlord rent only breaks if CoreWeave defaults, and its next big tests are the 2027 maturities ($10.97B, mostly loan repayments covered by customer cash) and results on 26 Feb. |\n| reversal | The news is already turning: equity priced at a premium, the loan priced, Galaxy on schedule. |\n| override | The broad sell-off in AI stocks (the OpenAI revenue-stall report on 4 Dec) and, for GLXY, crypto prices drive these stocks more than this driver does. A sidebar headline mentioned a Fed rate hike; I did not verify it. |\n| reaction | Upcoming headlines mostly reduce risk: APLD notes pricing, the Jane Street deal closing. Shorting at 52-week lows with 100\u2013155% volatility and about 22% APLD short interest is a crowded, squeeze-prone trade. |\n\n**Possible short-term selling pressure:** CRWV could be removed from the Nasdaq-100 at the December reshuffle (the announcement is usually around mid-December). It has been talked about since late November, so it is probably largely priced. I have not confirmed it.\n\n## 4. Diligence\nI hit the search limit before reaching EDGAR, so most fields below are unverified. That alone caps this at watch.\n- **filings:** Unverified. The CRWV 8-K/424B for the Jane Street deal, the APLD notes 8-K and the GLXY Form 4 were not pulled.\n- **earnings quality:** Unverified.\n- **product scope:** Not applicable. These are take-or-pay leases and GPU cloud contracts.\n- **buyer channel:** CoreWeave pays rent to the landlords. Its own large customers (Meta collateral for the loan, Jane Street, Microsoft) pay upfront. Contract terms are unverified.\n- **materiality:** APLD's CoreWeave lease is about $11.0B against a market value near $3.9B. GLXY's Helios I tenant is CoreWeave alone. CoreWeave's 2026 capex of $37\u201339B is about 3x its revenue.\n- **competition:** Not the issue. The risk here is the tenant's credit, not winning demand.\n- **consensus and guidance:** CRWV's 2026 guidance was set before the latest news and reiterated after it. Consensus figures are unverified.\n\n## 5. Catalyst and kill criteria\n**Catalyst for a short (none confirmed):**\n- APLD's Delta Forge note offering is pulled or prices badly.\n- Jane Street's equity deal fails to close.\n- A landlord files a lease-milestone delay or a CoreWeave default notice.\n\n**Kill (stop considering the short):**\n- APLD's no"
+ },
+ {
+  "id": 48,
+  "opened": "2026-12-10 01:04:27.282925",
+  "ticker": "CRWV",
+  "type": "ai-cloud-infrastructure",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 30,
+  "status": "open",
+  "driver": "Third-party GPU capacity (neoclouds and landlords) arriving late, pushing revenue recognition to later quarters and raising capex, interest and credit costs",
+  "mechanism": "Late third-party GPU capacity pushes revenue recognition to later quarters, keeps capex and interest running before revenue starts, and makes credit dearer. CoreWeave's credit is the channel into Applied Digital (APLD) and the bitcoin-miner landlords. The driver shifts timing rather than destroying demand.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "concern",
+    "reasoning": "The delays are real. For CoreWeave they mostly move revenue between quarters, but $10.97B of principal falls due in 2027, so timing slips matter for the credit."
+   },
+   {
+    "name": "noticed",
+    "verdict": "concern",
+    "reasoning": "Fully priced. CRWV is down 46% over 60 days and 67% from its high; APLD down 47% and NBIS down 56% over 60 days. Short interest is 18.8% of shares outstanding with 1.2 days to cover, rising 25% in the two most recent periods. Implied volatility is around 155%."
+   },
+   {
+    "name": "transmission",
+    "verdict": "fail",
+    "reasoning": "CoreWeave's next results are on 26 Feb 2027, outside the 6-week window. Nothing reported in that window would force a repricing."
+   },
+   {
+    "name": "reversal",
+    "verdict": "fail",
+    "reasoning": "Reversal is under way. The financing worries were the why-now and eased this week through the loan placement and the premium equity raise."
+   },
+   {
+    "name": "override",
+    "verdict": "fail",
+    "reasoning": "Two bigger forces are moving these stocks: a WSJ report that OpenAI was falling behind internal revenue targets, which put CoreWeave's $22.4B OpenAI contracts in focus, and Nvidia's late NT 10-Q with a board investigation and material weaknesses. AI-sector moves of this kind swamp the capacity-delay driver."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "Shorting into resolved financing with roughly 19-25% short interest carries real squeeze risk."
+   }
+  ],
+  "catalysts": [
+   "None within 6 weeks; CoreWeave's next results on 26 Feb 2027 fall outside the window"
+  ],
+  "kill": [
+   "A hyperscaler cancels or terminates a lease with CoreWeave",
+   "The Meta-backed loan fails to fund",
+   "CoreWeave pre-announces a revenue miss"
+  ],
+  "summary": "Verdict: watch (lean pass). Short bias, not actionable, tier none. The lead's stalled $3.1B Nvidia-backed loan belongs to Indonesia's Zankore, not CoreWeave, and CoreWeave's own Meta-backed loan was placed and oversubscribed. The capacity-delay driver is real but mainly shifts timing. The stock is fully priced and heavily shorted, the financing has been fixed, and no forcing catalyst falls within 6 weeks. Three triggers are armed: a close below $37.40 on CRWV, a CoreWeave/Microsoft terminate or cancel headline, and an APLD/CoreWeave lease headline. Confidence is low because diligence was incomplete. Probability and expected move were not stated in the note and are recorded as 0. Note explicitly stated horizon_days 30.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Known: the S-3ASR, the equity pricing (Dec 7) and APLD's 8-K for the notes (Dec 8). Form 4s and 13Gs were not checked. Q3 revenue was $3.66B (up 168%) and beat consensus.",
+   "earnings_quality": "Unverified. The company is loss-making.",
+   "product_scope": "GPU cloud capacity. Contracts include termination rights if delivery is late.",
+   "buyer_channel": "Microsoft, OpenAI, Meta and Jane Street, with Nvidia buying unsold capacity. Buyers are concentrated.",
+   "materiality": "Timing slips touch a few hundred million to low billions of revenue per quarter, against roughly $14B+ annualised revenue and about $21B of market value. The $66B of debt is what matters.",
+   "competition": "Hyperscalers' own builds, Nebius, IREN, Nscale, Oracle.",
+   "consensus_and_guidance": "2026 capex of $37-39B was guided after the delays were known. Consensus details are unverified.",
+   "unverified": [
+    "Form 4s and 13Gs",
+    "CoreWeave earnings quality",
+    "Consensus details",
+    "Final closing of CoreWeave's Meta-backed delayed draw term loan (prospectus says the facility remains unfinalized)",
+    "Diligence overall, incomplete because the search tool usage limit was hit"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "I recommend we pass. The lead's freshest evidence is either wrong or has already reversed, and a fully priced, heavily shorted name whose financing just got fixed is a bad short. It stays on watch with three triggers armed.\n\n## 1. The driver as a mechanism\nThird-party GPU capacity (neoclouds and landlords) is arriving late. That pushes revenue recognition to later quarters, keeps capex and interest running before revenue starts, and makes credit dearer. CoreWeave's credit is the channel into Applied Digital (APLD) and the bitcoin-miner landlords. The driver is real, but it **shifts timing rather than destroying demand**. On Microsoft's call, Hood said \n\"Some third-party capacity deliveries we expected in Q1 were delayed\"\n, and a call summary says \nshe also stressed twice that demand still exceeds supply\n. Nebius says the New Jersey delay \nwas due to discussions about expanding power capacity, not cancellation\n.\n\n## 2. Corroboration: two parts of the lead fail\n- **The \"$3.1B Nvidia-backed loan\" is not CoreWeave's.** It \nwould fund Indonesia's Zankore to buy Nvidia GPUs, backed by Nvidia's agreement to buy any unsold compute for six years\n. The evaluator attached the wrong loan to CoreWeave.\n- **CoreWeave's own loan has been placed, not stalled.** \nCoreWeave got a critical boost on Thursday when it raised US$4.347bn from lenders\n, and the arranging banks \naccelerate[d] the deadline for commitments after being inundated with more than US$10bn of orders\n. \nFitch gives CoreWeave's $4.3 billion Meta-backed delayed-draw loan an expected A- rating\n. One caveat: the prospectus \ndescribes a proposed delayed draw term loan facility of up to about $4.3 billion...but the facility remains unfinalized\n, so final closing still needs checking.\n- **The equity raise points the other way from a distress signal.** It is \n43 million pre-funded warrants at $60 a share, plus 50 million detachable warrants with an exercise price of $95\n. \nThe $60 price is a 25% premium to CoreWeave's closing stock price on Dec. 4\n. CoreWeave also \nadded that it now has sufficient capital to fund its customer backlog through 2027\n.\n- **Verified as stated:** the Bloomberg Intelligence cut (\n$754.8B from $1.27T\n), the record CDS (\n1,314 basis points, implying a 68% five-year default probability\n), and Microsoft's delay comment.\n\n## 3. Checks\n- **real_and_size:** The delays are real. For CoreWeave they mostly move revenue between quarters. That said, $10.97B of principal falls due in 2027, so timing slips do matter for the credit.\n- **noticed: fully priced.** CRWV is down 46% over 60 days and 67% from its high. APLD is down 47% over 60 days and NBIS down 56%. Short interest is \n87,470,233 shares short (18.8% of shares outstanding), 1.2 days to cover\n, and it is \nup 25% in the two most recent reporting periods\n. Implied volatility is around 155%.\n- **transmission:** CoreWeave's next results are on 26 Feb 2027, outside the 6-week window. Nothing reported in that window would force a repricing.\n- **reversal: under way.** The financing worries were the \"why now\", and they eased this week through the loan placement and the premium equity raise.\n- **override: two bigger forces are moving these stocks.**\n  - **OpenAI:** a \nWall Street Journal report that OpenAI was falling behind its internal revenue targets\n put CoreWeave's \n$22.4B OpenAI contracts in focus\n.\n  - **Nvidia:** it filed late and disclosed control issues (NT 10-Q, a board investigation, material weaknesses).\n  \n  AI-sector moves of this kind swamp the capacity-delay driver.\n- **reaction:** Shorting into resolved financing with roughly 19\u201325% short interest carries real squeeze risk.\n\n**APLD against WULF pair:** this doesn't work cleanly.\n- APLD's new $1.49B of notes do show capital getting dearer. They \nwere priced at 95.607 per cent of face value\n with an 8.5% coupon, against a prior issue of \n6.750% Senior Secured Notes due 2031 (issued at 98% of par)\n. But the deal was placed, and the new building is backed by a Meta lease, not CoreWeave.\n- TeraWulf's Google guarantee only takes effect once each data hall reaches its commencement date, starting in late 2027. So the long side carries construction risk too.\n\n## 4. Catalyst and kill criteria\nThere is no forcing catalyst within 6 weeks. The short would be proven right by:\n- a hyperscaler cancelling or terminating a lease with CoreWeave;\n- the Meta-backed loan failing to fund;\n- CoreWeave pre-announcing a revenue miss.\n\n## 5. Monitor\n**News searches:**\n- \"CoreWeave loan closes / funded\"\n- \"CoreWeave lease termination\"\n- \"OpenAI CoreWeave contract\"\n- \"Applied Digital CoreWeave lease\"\n- \"Nvidia 10-Q filed\"\n- \"Silicon Data B200 index\"\n\n**Pages to check:**\n- SEC EDGAR CoreWeave filings (CIK 1769628)\n- SEC EDGAR APLD filings (CIK 1144879)\n- Galaxy Helios ready-for-service updates. CoreWeave \ncan terminate for delays of more than 180 days past the ready-for-service dates\n.\n\n## 6. Triggers\n1. **Price, short CRWV:** a close below $37.40, the 52-week low. That would be a breakdown even with the financing fixed.\n2. **Event, short CRWV:** a headline containing \"CoreWeave\", \"Microsoft\" and \"terminate\" (or \"cancel\").\n3. **Event, short APLD:** a headline containing \"Applied Digital\", \"CoreWeave\" and \"lease\" (an amendment or deferral).\n\n## Diligence\nI couldn't finish the diligence because I hit the search tool's usage limit, so everything below is partial.\n- **filings:** The S-3ASR, the equity pricing (Dec 7) and APLD's 8-K for the notes (Dec 8) are known. I haven't checked Form 4s or 13Gs (unverified).\n- **earnings quality:** unverified. Q3 revenue was $3.66B (up 168%) and beat consensus, but the company is loss-making.\n- **product scope:** GPU cloud capacity. Contracts include termination rights if delivery is late.\n- **buyer channel:** Microsoft, OpenAI, Meta, Jane Street, with Nvidia buying unsold capacity. The buyers are concentrated.\n- **materiality:** Timing slips touch a few hundred million to low billions of revenue per quarter, agai"
  }
 ]

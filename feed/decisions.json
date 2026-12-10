@@ -13785,5 +13785,1609 @@
    "summary": "Watch tier, no trade. The trigger was a false positive: no Nasdaq deficiency notice exists and none can exist before the Dec 9 10-Q deadline passes. Direction is none now and could go either way after Dec 9. Probability and expected move are not stated in the note.",
    "cap_reasons": null
   }
+ },
+ {
+  "ts": "2026-12-10 00:07:26.267411",
+  "kind": "lead_dismissed",
+  "ref": "1012",
+  "payload": {
+   "reason": "Verdict: reject. The driver ended before the trade could start. LGES restarted every plant within about 87 hours, and the cathode makers are up 7-13% since the item, so there is nothing left to short."
+  }
+ },
+ {
+  "ts": "2026-12-10 00:09:36.976663",
+  "kind": "lead_dismissed",
+  "ref": "1075",
+  "payload": {
+   "reason": "Verdict: reject (no trade). Project Jupiter is a real problem but mainly the banks' and Oracle's problem, not Blue Owl's. It barely reaches Blue Owl's reported earnings, and the stock has already stopped trading on it. Direction none (lean short, not tradeable); tier none; horizon 0 days; no catalyst inside six weeks from this driver. No price triggers; event triggers send it back for a fast check."
+  }
+ },
+ {
+  "ts": "2026-12-10 00:26:46.040988",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "MRO.L"
+     ],
+     "direction_lean": "long",
+     "driver": "Reported ~\u00a38.8bn (~$11bn) private equity consortium approach (Advent/Bain) for Melrose, owner of GKN Aerospace. Melrose is reported as open to it and favouring the proposal. Under the UK Takeover Code, a possible-offer announcement starts a put-up-or-shut-up (PUSU) clock of 28 days.",
+     "why_now": "Multiple outlets (Reuters, FlightGlobal, City AM) reported the approach over the last day or two. The PUSU deadline falls inside the six-week window, so a firm offer, a raised bid or a walk-away is likely to be resolved quickly. Not on the desk's held or rejected list.",
+     "angle": "First check the RNS for a Rule 2.4 announcement: bid price per share, PUSU date, and whether Melrose confirmed the approach. Then compare the implied premium with the current price to see how much is already priced in. Check for rival bidders and Melrose's own valuation view. Kill if the price already trades at or above the reported terms, or if talks end.",
+     "measurable_by": "Melrose RNS (Rule 2.4 announcement, PUSU deadline, Rule 2.7 firm offer), MRO.L price vs implied offer price, Takeover Panel disclosures of dealings.",
+     "sources": [
+      "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQT0ctREZqVk1rSVhlQ3pJMGpLVVJkLWZxcWl0ZkJMZkdQNEd1Vi05WkNBWGVydFVsRFFwWWo1VkNtRWd6NGphY0VfWkltOWZFMmd0b2VYblBKdC1xYk9WRkt5SWwtZGp6b1JYTzNKSWZKUFY2bG4weEJsWWMwaHdhWmh3RlBJZkt3SGdVQmNiSVE3SmVfMi15NUtvckpiak51dWZsTTF3VDZNQmxUWWNsdXRCb0o2NGRJM1hjRHhXd1pKRVIyZktsZUFZeENZOWlxNUtwRlNTLU44OGY2WUFVb1g3bFZPQVpFTEtqMDZYRkN3eUF5MWUxcVFFUzQ3ajU2?oc=5"
+     ],
+     "urgency": "now",
+     "priority": 5,
+     "from_leads": [
+      1178,
+      1208,
+      1185,
+      1170,
+      1187
+     ],
+     "from_missions": []
+    },
+    {
+     "tickers": [
+      "IVA.PA",
+      "MDGL"
+     ],
+     "direction_lean": "unclear",
+     "driver": "Inventiva said on 8 Dec that the NATiV3 liver biopsy reads cannot be reliably interpreted. It is consulting the FDA on a slide re-read, and topline has moved from Q4 2026 to a Q1 2027 timing update. Cash runway to Q2 2027 is not extended. Warrant tranches and debt conditions depend on topline results.",
+     "why_now": "The delay was announced on 8 Dec and the stock is repricing now. The dossier notes an 11.6% drop before the release and an unconfirmed after-hours print, so how much is priced is uncertain. The financing and runway squeeze could drive a further move.",
+     "angle": "Verify the price action first. Read the 8 Dec exhibit 99.1 and the financing terms (Tranche C, Tranche 3, BlackRock/Claret debt conditions) against the Q2 2027 runway. Decide whether the setup favours a short on the financing cliff or a long on the re-read. Check Madrigal (MDGL) as a competitive-timing beneficiary, though that is a weaker link. Check liquidity before sizing. Kill if the stock already trades below cash plus the option value, or if volume is too thin.",
+     "measurable_by": "Inventiva 8 Dec press release (exh_991), 6-K and 20-F financing terms, FDA correspondence disclosures, IVA.PA price and volume.",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1756594/000117184326007960/exh_991.htm"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [
+      1169,
+      1179,
+      1165
+     ],
+     "from_missions": [
+      1394
+     ]
+    },
+    {
+     "tickers": [
+      "IMUX"
+     ],
+     "direction_lean": "long",
+     "driver": "Both Phase 3 ENSURE trials missed on 8 Dec and the stock trades below reported cash, with a strategic review under way. The Nasdaq no-cure rule for bid price deficiencies after a reverse split creates a fast delisting path.",
+     "why_now": "The failure just happened and the stock sits at a large discount to cash under most share-count assumptions. A strategic review or liquidation announcement could close the gap. Delisting and forced-selling risk is the near-term counter-risk.",
+     "angle": "First resolve the share count (15.9M post-split vs 42.8M weighted average) to get a true cash per share. Then check wind-down liabilities, severance and the $9.7M stock compensation. Confirm the price is above $1 and liquidity is adequate. The desk rules say cash floors are slow legs, so enter only if a dated catalyst appears, such as a review outcome, a tender, or a Tang-style 13D. Kill if the share count makes the price-to-cash ratio near 0.35x with large liabilities, or if the price falls below $1.",
+     "measurable_by": "Immunic 10-Q (30 Sep 2026) cash and share count, 8-K on strategic review, Nasdaq deficiency 8-K, 13D/13G filings.",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1280776/000128077626000021/vtl-20260930.htm",
+      "https://www.biospace.com/press-releases/immunic-announces-topline-results-for-phase-3-ensure-1-and-ensure-2-trials-of-vidofludimus-calcium-in-relapsing-multiple-sclerosis"
+     ],
+     "urgency": "soon",
+     "priority": 2,
+     "from_leads": [],
+     "from_missions": [
+      1393,
+      1401
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "NVDA",
+     "lean": "short",
+     "reason": "On the desk's held and rejected lists, and it has already fallen sharply. The control-failure story has been covered extensively and I found nothing new.",
+     "idea": "Nvidia delayed 10-Q, material weakness and Megaspeed probe"
+    },
+    {
+     "ticker": "AVIO.MI",
+     "lean": "unclear",
+     "reason": "Researched and closed within the last week. The 'government blocks deal' trigger needs a material change that was not shown.",
+     "idea": "Avio takeover by ICEYE blocked or advanced"
+    },
+    {
+     "ticker": "UPLD",
+     "lean": "short",
+     "reason": "Nasdaq listing deficiency is a slow leg with no dated forced-selling event inside six weeks, and no transmission data.",
+     "idea": "Upland Software Nasdaq deficiency notice"
+    },
+    {
+     "ticker": "950160.KQ",
+     "lean": "short",
+     "reason": "The Phase 3 miss is already public and likely priced. The leads are inconsistent on ticker, and a KOSDAQ small-cap is hard to trade.",
+     "idea": "Kolon TissueGene TG-C misses endpoints"
+    },
+    {
+     "ticker": "ISP.MI",
+     "lean": "unclear",
+     "reason": "Offer mechanics are unclear, the premium arithmetic does not reconcile, and acceptances are only 0.76%. No measurable near-term repricing edge.",
+     "idea": "Intesa offer for MPS with conditional top-up"
+    },
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "Already researched and killed several times in the last week, and the Hormuz mine claim is unverified.",
+     "idea": "Tanker names on Hormuz mines"
+    },
+    {
+     "ticker": "IREN",
+     "lean": "long",
+     "reason": "Held or researched recently and on the rejected list, and the financing is already announced.",
+     "idea": "IREN $3.6B Microsoft GPU financing"
+    },
+    {
+     "ticker": "BZAI",
+     "lean": "short",
+     "reason": "On the rejected list within the last week with no new information.",
+     "idea": "Blaize non-reliance on financials"
+    },
+    {
+     "ticker": "ORCL",
+     "lean": "short",
+     "reason": "On the rejected list and the desk already holds an open watch. The 14 Dec print is a binary event with the consensus EPS unclear.",
+     "idea": "Oracle funding stress before Dec 14 earnings"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-10 00:33:00.796240",
+  "kind": "thesis_opened",
+  "ref": "45",
+  "payload": {
+   "tier": "watch",
+   "ticker": "MRO.L",
+   "summary": "Verdict: watch, no trade now. Confirmed PE bid of 700p cash plus up to 5.4p dividend; stock at 655.2p (+21.9%) leaves a 7.7% gross spread with most of the bid priced in. Risk is lopsided: walk-away downside 20-28% vs 3-5% upside on a firm offer; expected value about zero or slightly negative. Tier none. Long only via the three armed triggers. PUSU deadline 6 January 2027.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-10 00:35:24.005720",
+  "kind": "thesis_opened",
+  "ref": "46",
+  "payload": {
+   "tier": "watch",
+   "ticker": "950160.KQ",
+   "summary": "Verdict WATCH, leaning short (low confidence). The second US Phase 3 failure is real and as bad as reported, but the price has already moved on it after July, the December drop is almost fully reversed, and Kolon Corp's same-week \u20a9100bn rescue sets a new floor near 8,731 won. No catalyst is expected within about six weeks; short-sale ban, thin borrow and volatility make a short hard to execute. Note gives no numeric probability, expected move or hedge idea. Armed triggers: close below 8,700, share-sale withdrawal headline, or listing-risk designation headline.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-10 00:56:30.380035",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "SGRO.L"
+     ],
+     "direction_lean": "unclear",
+     "driver": "Prologis has confirmed a possible combination with SEGRO, the UK logistics REIT. A takeover premium would reprice SEGRO and re-rate UK industrial property.",
+     "why_now": "The announcement is fresh (leads #1214 and #1216). A UK Takeover Code put-up-or-shut-up (PUSU) clock runs 28 days from the announcement, so a firm offer or walk-away lands inside about six weeks.",
+     "angle": "First read the Prologis and SEGRO RNS for the exact structure: all-share vs cash, any price indication, and the PUSU date. Then compare SGRO.L's move since the announcement with the implied premium, and check whether the stock has already run. The desk rule says no entry within 3 sessions of the pop, so look for a pullback or the spread to a likely offer. Check the PLD side: a large all-share bid is usually a drag on the acquirer. Also check read-across to UK industrial REITs (Tritax Big Box, LondonMetric) and whether the bid is hostile. Kill the idea if Prologis says it will not bid, or if the price already sits at or above plausible offer value.",
+     "measurable_by": "RNS under Rule 2.4 and Rule 2.7 on Investegate or the RNS feed, the PUSU deadline date, SGRO.L price vs NAV per share in the latest EPRA NTA, and the SGRO.L spread to any stated offer price.",
+     "sources": [
+      "https://news.google.com/rss/articles/CBMi1gFBVV95cUxObktqZE5Zcjd0cDMyZVJiRHB5UUV2d0I4RWZXWG5sdkZDRWVFOS1ieFE1ckh0ZzZpQTE2UUpCdmhScHp0WTZaNzZKVWZjZEcyUjJ0MGNRcDlXZHd4SjZWVFRxcXRybzBGb1Z0c1N1MGZfUGp1VXI0dTJvbUNnTFRlaGRuTlVhSW1zcHlvQWRscWI0VHUya3JHX2hJcnMxa3Z2alVlNzJwZTE2YXRkcFJ5cWtLT2p5UHB1X1BWcEs3LS1wWnh3bDExaXl2N2hlTnJrRWlldkxR?oc=5"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [
+      1216,
+      1214
+     ],
+     "from_missions": []
+    },
+    {
+     "tickers": [
+      "TOTT.L"
+     ],
+     "direction_lean": "unclear",
+     "driver": "The Takeover Panel statement responding to media speculation about a possible takeover of Tottenham Hotspur plc.",
+     "why_now": "Under the Takeover Code, a statement on speculation starts a possible offer period. The PUSU clock (28 days) would resolve it within about six weeks.",
+     "angle": "Read the statement to see whether it names a bidder, confirms an approach, or merely denies one. Check the controlling holder (ENIC) and the free float: thin float and an insider-controlled register make a bid depend on ENIC's willingness to sell. Check the price move and volume on the day, and liquidity against the $2M+ daily-turnover rule. Kill the idea if the statement is a denial or if ENIC says it is not selling.",
+     "measurable_by": "RNS statements on the offer period, PUSU deadline, TOTT.L daily volume and price, and ENIC's stake.",
+     "sources": [
+      "https://news.google.com/rss/articles/CBMiigFBVV95cUxNbC1URThOMlYyMXZzRm9oVTdNRXE0a21JSlZ6S252dHBFQTlDTGZvNlBfQUJjXzBzcGdmcFB5c3lITjlxLVpvc19rMVVLOUtKM1dSd3BVdjJ4bWtwVkk4cWhQMnNiQmNCLXdLdERrdm1PNmduV3FTVUI5Y2lnM0tRZkpPUUNlZ1p4VUE?oc=5"
+     ],
+     "urgency": "now",
+     "priority": 2,
+     "from_leads": [
+      1215
+     ],
+     "from_missions": []
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "950160.KQ",
+     "lean": "short",
+     "reason": "The failure of TG-C was widely reported and the stock is already at a 9-month low. The ticker is on the desk's open watch list, and no new information has appeared. A short now is chasing a priced event.",
+     "idea": "Kolon TissueGene short after the TG-C Phase 3 failure"
+    },
+    {
+     "ticker": "MRO.L",
+     "lean": "long",
+     "reason": "The stock is at 655p against a 705p headline, a 7.7% gross spread, with a PUSU deadline of 6 Jan. It is already on the desk's open watch list. The spread is the only upside, and it is a merger-arb slow leg, not a repricing.",
+     "idea": "Melrose long on the Advent/Bain bid"
+    },
+    {
+     "ticker": "NVDA",
+     "lean": "short",
+     "reason": "The 10-Q was mostly already public and the stock rose after hours. NVDA is on the rejected list with several closed and killed watches, and nothing material is new.",
+     "idea": "Nvidia governance and probe disclosures"
+    },
+    {
+     "ticker": "ORCL",
+     "lean": "short",
+     "reason": "The Dec 14 earnings reaction is a coin flip, with a 13-16% implied move and record credit default swaps already priced in. The ticker was rejected within the last week.",
+     "idea": "Oracle ahead of its Dec 14 print"
+    },
+    {
+     "ticker": "DJT",
+     "lean": "short",
+     "reason": "The loan terms are redacted, the liquidation price is the author's estimate, and no second margin call was reported when BTC broke lower. The ticker was repeatedly researched and killed.",
+     "idea": "Trump Media bitcoin loan liquidation"
+    },
+    {
+     "ticker": "MSTR",
+     "lean": "short",
+     "reason": "The thesis is slow dilution and buybacks of the preferred stock, and there is no near-term trigger. The desk already has open watches and a recent rejection.",
+     "idea": "Strategy treasury stress"
+    },
+    {
+     "ticker": "MU",
+     "lean": "unclear",
+     "reason": "The Dec 17 date is not fully verified. The Bernstein peak call and the Samsung price-hike report conflict, and the stock rose 11% on the buyback unlock, so it is an event without a measured edge.",
+     "idea": "Micron ahead of earnings"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-10 01:02:55.987211",
+  "kind": "thesis_opened",
+  "ref": "47",
+  "payload": {
+   "tier": "watch",
+   "ticker": "APLD",
+   "summary": "Recommendation: no short now; stays on watch. The industry-wide neocloud slowdown is real, but the specific stress named in the lead (CoreWeave's funding and its landlords' exposure) has been partly answered by new financing in the last three days, and all three stocks have already fallen 45-59% over 60 days. Diligence is largely unverified, which caps this at watch. Verdict: watch; direction short if triggered; tickers APLD (primary), CRWV, GLXY; confidence low (0.25); horizon 30 days.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-10 01:04:27.284085",
+  "kind": "thesis_opened",
+  "ref": "48",
+  "payload": {
+   "tier": "watch",
+   "ticker": "CRWV",
+   "summary": "Verdict: watch (lean pass). Short bias, not actionable, tier none. The lead's stalled $3.1B Nvidia-backed loan belongs to Indonesia's Zankore, not CoreWeave, and CoreWeave's own Meta-backed loan was placed and oversubscribed. The capacity-delay driver is real but mainly shifts timing. The stock is fully priced and heavily shorted, the financing has been fixed, and no forcing catalyst falls within 6 weeks. Three triggers are armed: a close below $37.40 on CRWV, a CoreWeave/Microsoft terminate or cancel headline, and an APLD/CoreWeave lease headline. Confidence is low because diligence was incomplete. Probability and expected move were not stated in the note and are recorded as 0. Note explicitly stated horizon_days 30.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-10 01:26:29.975856",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "CRWV",
+     "lean": "unclear",
+     "reason": "CRWV is already on the desk watch list (open) and was researched in the last 7 days. The raw flags are an emergency trigger on an APLD/CoreWeave lease amendment headline plus a Jane Street $7B cloud and equity deal. The dossiers contain no price action, no lease terms and no filing text, so nothing material has changed and no transmission can be verified. The Jane Street deal is a contracted-backlog positive but likely already priced on the headline. It also conflicts with the movers-bank neocloud financing/dilution lesson, because the equity component implies dilution. Re-open only when the 8-K or lease amendment text shows the changed terms and the CRWV price reaction is known.",
+     "idea": "CoreWeave: Jane Street $7B cloud purchase plus equity deal, and the Applied Digital lease amendment/deferral headline"
+    },
+    {
+     "ticker": "APLD",
+     "lean": "short",
+     "reason": "APLD is already on the watch list (open) and was researched in the last 7 days. The headline mentions a lease amendment or deferral with CoreWeave, which could hurt APLD if it delays rent or ramp. There are no first-hand terms in the dossier. The AI/chip selloff of Nov 5 has probably already priced part of it. A short needs the actual lease filing and the revenue timing shift before it earns a slot.",
+     "idea": "Applied Digital: CoreWeave lease amendment or deferral as a negative for the landlord"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-10 01:56:32.092778",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "MDGL"
+     ],
+     "direction_lean": "unclear",
+     "driver": "Inventiva's NATiV3 histology reads were declared uninterpretable on Dec 8, so the lanifibranor topline slips with no date. Madrigal's Rezdiffra is left with the MASH field to itself for longer.",
+     "why_now": "IVA fell about 84% on Dec 9. MDGL reportedly rallied, but the move looks small (5-day +2.4%, last $435.35). The market may not yet have priced a longer competitive window, or the read-through risk to other MASH sponsors.",
+     "angle": "First confirm the size of MDGL's move and whether it held. Then check Rezdiffra weekly scripts (IQVIA) and the Q3 sales trend for any share gain. Treat the whistleblower suit as the main kill risk. Check which other MASH sponsors use histology endpoints (ETNB/89bio status unverified). Kill it if no script acceleration shows up or the shares gap on suit headlines. Avoid a sympathy chase inside 3 sessions of the pop.",
+     "measurable_by": "Weekly IQVIA Rezdiffra prescription data, Madrigal 8-Ks, any FDA statement on histology re-reads, and the Inventiva 6-K and 8-K on the FDA consultation.",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1756594/000117184326007960/exh_991.htm",
+      "https://invezz.com/news/2026/12/09/inventiva-stock-falls-84-after-delay-in-drug-trial-results-analysts-downgrade-stock/"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1420
+     ]
+    },
+    {
+     "tickers": [
+      "002020.KS",
+      "102940.KQ"
+     ],
+     "direction_lean": "short",
+     "driver": "Kolon TissueGene's second US Phase 3 missed both co-primary endpoints on Dec 7. About 1,385\uc5b5 won of CB debt sits against about 600\uc5b5 won of cash. Kolon Corp is covering the gap with a 1,000\uc5b5 won rights offering and a 1,000\uc5b5 won exchangeable bond on its TissueGene shares. The EB carries a 12% contingent repayment, and the family has pledged shares.",
+     "why_now": "The put dates, the Q4 impairment and derivative P&L, and the rights offering pricing and subscription all fall within weeks. The parent's balance sheet is the non-obvious link, not the failed-trial name 950160, which is already on the rejected and held lists.",
+     "angle": "Check DART first for the CB put dates and amounts, the rights offering price and schedule, and the EB terms. Then work out the Kolon Corp impairment and derivative P&L swing, and the liquidity of 102940. Kill it if the rights offering is fully subscribed at a premium or the CB holders waive their puts. The sources conflict on the Q4 derivative effect, so resolve that before sizing. Check borrow and liquidity on both names.",
+     "measurable_by": "DART filings (rights offering, EB, CB put notices), Kolon Corp's Q4 results, and the share price against the rights offering price.",
+     "sources": [
+      "https://www.yna.co.kr/view/AKR20261207152700017",
+      "https://www.newsway.co.kr/news/view?ud=2026120811373222007",
+      "https://www.mk.co.kr/news/stock/12229123"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1419
+     ]
+    },
+    {
+     "tickers": [
+      "MU"
+     ],
+     "direction_lean": "unclear",
+     "driver": "Micron reports FQ1 on Dec 17. NAND and DDR4 spot prices are falling while Samsung is reportedly raising Q4 DRAM contract prices about 20%. The margin guide will show which series is right. Bernstein and BNP have downgraded, and Sandisk fell 11% on a memory warning.",
+     "why_now": "The print is 7 days away and Oracle's Dec 14 print sets the AI financing read just before it. Micron's implied move was last seen at only 6.3% (Sept), which looks low against the dispersion in the data.",
+     "angle": "Build the spot-versus-contract bridge: DRAMeXchange and TrendForce contract prints against the guide. Check hedging in options positioning. Pick a direction only after Oracle's Dec 14 result. Kill it if contract prices confirm the +20% and the downgrades are already priced in the tape.",
+     "measurable_by": "TrendForce and DRAMeXchange contract and spot prices, Micron's guide on Dec 17, and the options-implied move.",
+     "sources": [
+      "https://www.aol.com/articles/microns-dec-17-report-matters-005702000.html"
+     ],
+     "urgency": "now",
+     "priority": 2,
+     "from_leads": [],
+     "from_missions": [
+      1423
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "CRWV",
+     "lean": "long",
+     "reason": "Already held and open on the watch list. The contract headlines (Nvidia $6.3bn backstop, OpenAI $6.5bn, Meta $14.2bn) are already out, and the equity raise and 14-16% bond yields show the financing risk. Nothing new in the dossiers.",
+     "idea": "CoreWeave contract wins and the Nvidia capacity backstop"
+    },
+    {
+     "ticker": "CORZ",
+     "lean": "long",
+     "reason": "Already researched and killed this week. The 120 MW option exercise is a known contract and no new information is cited.",
+     "idea": "Core Scientific 120 MW CoreWeave option"
+    },
+    {
+     "ticker": "APLD",
+     "lean": "short",
+     "reason": "The lease-amendment premise is unverified in primary sources. APLD is already open on the watch list and the stock has already fallen 9%.",
+     "idea": "Applied Digital / CoreWeave lease deferral"
+    },
+    {
+     "ticker": "DJT",
+     "lean": "short",
+     "reason": "Researched and killed repeatedly this week. The liquidation level is a third-party estimate, BTC has rebounded above $50k, and no filing shows a margin call.",
+     "idea": "Trump Media bitcoin loan liquidation"
+    },
+    {
+     "ticker": "NVDA",
+     "lean": "short",
+     "reason": "Already held, watched and rejected several times. The 10-Q items are largely second-hand and nothing is new for the desk.",
+     "idea": "Nvidia 10-Q and Megaspeed probes"
+    },
+    {
+     "ticker": "ORCL",
+     "lean": "short",
+     "reason": "Already watched and killed. The Dec 14 print is a binary event with the CDS and a roughly 61% drawdown largely priced in.",
+     "idea": "Oracle pre-print credit stress"
+    },
+    {
+     "ticker": "ARTV",
+     "lean": "long",
+     "reason": "A cash-floor or activist thesis is a slow leg. It has no dated catalyst within 6 weeks and the liquidity is thin.",
+     "idea": "Post-failure biotech cash shells (Artiva, Immunic)"
+    },
+    {
+     "ticker": "CTOR",
+     "lean": "short",
+     "reason": "Micro-cap with low liquidity, likely below the $2M daily value threshold and probably hard to borrow. The warrant overhang is already disclosed.",
+     "idea": "Small-cap financing 8-K dilution shorts"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-10 02:56:31.412923",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "2376.TW"
+     ],
+     "direction_lean": "short",
+     "driver": "Gigabyte is the server maker most exposed to the Nvidia Southeast Asia shipment pause (about 20% of shipments). Bloomberg also names it as the source of diversion racks. Megaspeed/Speedmatrix are on the Entity List and Malaysia has told operators not to host them.",
+     "why_now": "The Nov 19 pause and the Entity List designations are in effect. The Dec 9 10-Q flagged a possible material export-control fine tied to an unnamed Taiwan customer. November monthly sales have just printed and the December print is due in early January, so the repricing is underway.",
+     "angle": "First, check Gigabyte's Nov and Oct monthly revenue (TWSE filings) and the SEA/Asia share of its server sales. Next, check for any Taiwan prosecutor or MOEA action naming Gigabyte. Compare the price move with the earlier -12% week to see how much is already priced. Kill it if Gigabyte discloses little SEA exposure or if the shipment pause is lifted. Also check liquidity and borrow availability on TWSE.",
+     "measurable_by": "TWSE monthly revenue filings, Gigabyte material-information announcements, BIS Entity List Federal Register notices, and the Nvidia 10-Q risk-factor text.",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+      "https://www.briefs.co/news/senators-press-nvidia-on-singapore-sales-shift-tied-to-suspe/"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1436
+     ]
+    },
+    {
+     "tickers": [
+      "002020.KS",
+      "102940.KS"
+     ],
+     "direction_lean": "short",
+     "driver": "Kolon Corp funds TissueGene through a 100bn KRW rights issue that it takes whole, while TissueGene has just failed its second Phase 3. Chairman Yi has pledged about 85% of his Kolon shares against about 66.5bn KRW of loans. The third-round TissueGene CB put window opens Dec 28. TissueGene's Q3 profit was a derivative gain that reverses as the stock falls.",
+     "why_now": "The Phase 3 failure was on Dec 7. The rights issue pays on Dec 22 and the CB put opens Dec 28, both inside the window. The EB funds the holding company only on Feb 26, so there is a timing mismatch. Possible Q4 derivative losses and impairments at Kolon Corp and Kolon Life Science are still to come.",
+     "angle": "Work with DART filings: the rights issue terms, the CB put amounts and outstanding balances, the pledge disclosures for margin-call levels, and the 12% compounded clause in the KDR deposit agreement. Quantify Kolon Corp's Q4 loss from derivatives and impairment against its equity. Pick the cleaner short between Kolon Corp and Kolon Life Science (9.03% holder; it was in VI on Dec 10). Kill it if the stock is already pricing a big discount, if borrow is unavailable, or if the CB put is mostly waived or refinanced. Note that 950160.KQ was rejected recently, so use only the parent and affiliates.",
+     "measurable_by": "DART filings (rights issue prospectus, CB put notices, large-shareholder pledge disclosures), KRX short-interest and borrow data, and Kolon Corp's Q4 results.",
+     "sources": [
+      "https://www.newspim.com/news/view/20261210000388",
+      "https://en.fnnews.com/news/202612091455483572",
+      "https://biz.chosun.com/stock/stock_general/2026/12/09/REDGTETEQVBMHBQUSBNXUOSS3M/"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1431
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "DJT",
+     "lean": "short",
+     "reason": "The desk already researched and killed or closed DJT several times in the last week. The liquidation price is not disclosed and BTC is 8-9% above the estimate. The key loan cannot receive a maturity notice before about late February 2027.",
+     "idea": "Trump Media BTC-loan margin call and liquidation"
+    },
+    {
+     "ticker": "COIN",
+     "lean": "unclear",
+     "reason": "Its exposure as lender on the $250M loan is small relative to Coinbase's size, and the collar limits the downside.",
+     "idea": "Coinbase as lender on the DJT loan"
+    },
+    {
+     "ticker": "CRWV",
+     "lean": "short",
+     "reason": "Already on the desk watch list and open. The financing stress is well covered and the 7 Dec equity raise is known. There is no new first-hand datapoint within six weeks, and the Nvidia backstop wording conflicts without resolution.",
+     "idea": "CoreWeave financing stress and dilution"
+    },
+    {
+     "ticker": "APLD",
+     "lean": "short",
+     "reason": "Already held on watch. The catalyst is the January earnings, more than six weeks away, and no new financing data has appeared.",
+     "idea": "Applied Digital as the landlord most exposed to CoreWeave credit"
+    },
+    {
+     "ticker": "GLXY",
+     "lean": "short",
+     "reason": "The Helios Phase II first halls are expected in 1H27, a slow driver. There is no near-term measurable event.",
+     "idea": "Galaxy single-tenant concentration at Helios"
+    },
+    {
+     "ticker": "NVDA",
+     "lean": "short",
+     "reason": "Researched and rejected repeatedly in the last week. The stock has already fallen from 206.7 to 166.2 and the 10-Q names no customer or fine amount. The fine is not quantifiable yet.",
+     "idea": "Nvidia governance and export-control fine"
+    },
+    {
+     "ticker": "2317.TW",
+     "lean": "short",
+     "reason": "November sales were strong and the exposure to the pause is not quantified. Hon Hai has broad diversification, so the transmission is not material.",
+     "idea": "Hon Hai exposed to the Southeast Asia shipment pause"
+    },
+    {
+     "ticker": "3231.TW",
+     "lean": "short",
+     "reason": "Record November revenue contradicts the thesis, and no exposure to the Southeast Asia pause is evidenced.",
+     "idea": "Wistron hit in the Taiwan sell-off"
+    },
+    {
+     "ticker": "SMCI",
+     "lean": "short",
+     "reason": "The Taiwan case and the Jay Puri link are indirect, and the Liaw trial is not until Mar 2027. No new datapoint.",
+     "idea": "Super Micro touched by the Taiwan case"
+    },
+    {
+     "ticker": "GDS",
+     "lean": "short",
+     "reason": "Exposure is only a minority stake in DayOne, which is itself exiting Megaspeed. The stock already fell 11% on Nov 12, and the exposure is indirect and immaterial.",
+     "idea": "GDS indirect exposure via DayOne"
+    },
+    {
+     "ticker": "CORZ",
+     "lean": "short",
+     "reason": "Killed on the desk within the last week, with no material change.",
+     "idea": "Core Scientific rent dependence on CoreWeave credit"
+    },
+    {
+     "ticker": "MSTR",
+     "lean": "short",
+     "reason": "Already held on watch and rejected in the last week, with no new information.",
+     "idea": "Strategy preferred dividend and convert put pressure"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-10 03:26:29.829067",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "VSVS.L",
+     "lean": "long",
+     "reason": "The only lead is a Takeover Code response to press speculation. The statement doesn't confirm a bidder, price or firm offer, and the dossiers give no price action, bidder identity or valuation data. A 'possible approach' is a takeover hope, and the desk's rule says takeover hopes are slow legs that cannot justify an entry now. The next dated catalyst would be a Rule 2.6 put-up-or-shut-up deadline, and nothing here confirms it. No first-hand data tracks the driver, and an unnamed bidder leaves no clear buyer. The stock has probably already jumped on the headline, and the no-sympathy-chase rule bars entry within 3 sessions of a pop without new confirming data. Move to watch. Re-open if a bidder is named, a Rule 2.7 firm offer appears, or the price dips back.",
+     "idea": "Vesuvius plc possible takeover approach after statement on media speculation"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-10 03:56:30.730529",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "MU"
+     ],
+     "direction_lean": "unclear",
+     "driver": "Micron reports FQ1 on Dec 17. Contract DRAM/NAND pricing was still rising through Sep-Nov, but NAND wafer spot fell about 20% in one week and Bernstein downgraded. The print will likely be strong; the FQ2 guide and the contract-vs-spot debate decide the move.",
+     "why_now": "Dated print within about a week. The stock trades at 3-4x forward EPS, so the market already prices a peak. Spot-weakness headlines and the downgrade are fresh.",
+     "angle": "Check first: TrendForce/DRAMeXchange contract vs spot DRAM and NAND weekly series, to see whether spot is leading contract down. Then compare FQ2 guide expectations with the contract price trajectory and hedge cover. Check price action since the Bernstein downgrade and the options-implied move (not yet obtained). Resolve the Dec 17 vs Dec 23 date conflict from the company IR page. Kill if the guide is still above consensus and spot stabilises. Consider SNDK as the more NAND-spot-exposed expression and Nanya or SK Hynix as contract-side alternatives.",
+     "measurable_by": "DRAMeXchange/TrendForce contract and spot price series, Micron 8-K and press release on Dec 17, FQ2 guidance versus consensus",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm",
+      "https://www.tipranks.com/news/micron-stock-mu-forecast-stifel-cuts-price-target-by-30-ahead-of-q1-earnings-but-stays-bullish",
+      "https://equibles.com/research/micron-technology-mu-q1-fy27-earnings-preview-and-forecast"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [],
+     "from_missions": [
+      1444
+     ]
+    },
+    {
+     "tickers": [
+      "2376.TW"
+     ],
+     "direction_lean": "short",
+     "driver": "Gigabyte paused shipments to five markets. It says SE Asia is about 20% of shipments. Its hardware is named in the Malaysian-sample Shanghai GB300 rack trace tied to Megaspeed. DayOne is terminating the 18 MW Speedmatrix contract, which removes a Malaysian end customer.",
+     "why_now": "November MOPS revenue and monthly prints arrive around Dec 10. Nikkei/FT reporting is live and Gigabyte already fell about 12% in a week in November (cause unverified). Further DOJ or export-rule news is possible within weeks.",
+     "angle": "Pull Gigabyte November and October MOPS revenue and the server segment share. Estimate how much of the SE Asia 20% is AI servers versus boards and PCs. Check whether the stock has already priced the pause (price action since Nov 12). Compare Quanta, Wistron and Wiwynn revenue, which show no pause, to test the divergence claim. Kill if November revenue holds up and the stock has fully retraced. Check borrow and liquidity in Taiwan for the short.",
+     "measurable_by": "TWSE MOPS monthly revenue filings, Gigabyte investor-conference commentary, DayOne/Speedmatrix contract notices, US DOJ and Commerce export-rule actions",
+     "sources": [
+      "https://investinglive.com/stocks/taiwan-ai-server-makers-pause-shipments-to-5-markets-but-deny-nvidia-ordered-it/",
+      "https://www.trendforce.com/news/2026/11/30/news-gigabyte-says-shanghai-gb300-rack-was-malaysian-customer-sample-denies-introducing-alice-huang-to-jensen/",
+      "https://www.cnas.org/publications/cnas-insights/cnas-insights-malaysia-shows-where-chip-export-controls-fall-short"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1443
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "VSVS.L",
+     "lean": "unclear",
+     "reason": "Recommended scheme with Cevian irrevocable at about 23%. It is a merger-arb spread tied to RHI's share price, with no mispricing identified and a completion timeline longer than six weeks.",
+     "idea": "Vesuvius takeover by RHI Magnesita"
+    },
+    {
+     "ticker": "MRO.L",
+     "lean": "long",
+     "reason": "Already on the desk watch list. Shares jumped about 26% on the Rule 2.4 news and the consortium reserves the right to lower terms, so the pop needs new information.",
+     "idea": "Melrose Advent/Bain bid"
+    },
+    {
+     "ticker": "IMB.L",
+     "lean": "long",
+     "reason": "Imperial said it has had no approach from Altria. The situation is a 'might' with only a PUSU date of Dec 24 to watch, no hard data.",
+     "idea": "Imperial Brands possible Altria offer"
+    },
+    {
+     "ticker": "NVVE",
+     "lean": "short",
+     "reason": "Trades on OTCQB with likely poor liquidity, below the tradability filter. The FirstFire conversion window opens around March 2027, which is a slow leg.",
+     "idea": "Nuvve stacked dilutive financing"
+    },
+    {
+     "ticker": "TRNR",
+     "lean": "short",
+     "reason": "Ordinary conversion price of $2.83 is far above the market price, so near-term dilution depends on Series C mechanics. The Series R floor applies only on a hostile change of control. Likely sub-$2M daily value.",
+     "idea": "TRNR dilution and Wattbike default triggers"
+    },
+    {
+     "ticker": "DJT",
+     "lean": "short",
+     "reason": "Already researched and killed repeatedly this week. The margin call was cured by BTC top-ups, there is no forced sale, and the Dec 14 TAE vote has not happened. No new information.",
+     "idea": "Trump Media bitcoin loan liquidation"
+    },
+    {
+     "ticker": "002020.KS",
+     "lean": "short",
+     "reason": "The pledge trigger terms are not public and the facts come from second-hand press. DART and KRX were not reached. The CB put and pledge issues are not yet verified in first-hand filings, and there is a short-sale ban plus a rebound of +16% then +30%. Move to watch until DART filings are checked.",
+     "idea": "Kolon put-wall and pledged chairman shares"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-10 04:56:22.578985",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "MU"
+     ],
+     "direction_lean": "unclear",
+     "driver": "Micron reports FQ1 2027 on Dec 17. Bernstein downgraded it on Dec 7 and NAND spot has fallen over 27% in two weeks, while Q4 NAND contract prices are still rising 8-13%. Over 75% of 2027 output is reportedly committed. The stock trades at about 4x forward earnings.",
+     "why_now": "The print is 5 trading days away, and the stock has already sold off into it on peak-memory fears, so the setup depends on FQ2 guidance rather than the quarter itself.",
+     "angle": "First verify consensus and the options-implied move; neither could be verified. Compare the FQ1 guide ($61.5B revenue, $38.15 EPS) with the consensus drift since Sep 30. Check whether DRAM contract prices (TrendForce, DRAMeXchange) are still rising, and whether the NAND spot-contract gap is closing. Dated print plus a stock drifting lower into it is the desk's setup pattern; lean long only if the committed-volume and contract-price data hold. Kill the idea if FQ2 pricing commentary turns or Samsung and SK Hynix contract hikes are not confirmed. Also compare SNDK and Kioxia as a NAND-spot short pair.",
+     "measurable_by": "Micron FQ1 results and FQ2 guide (Dec 17); TrendForce DRAM and NAND contract and spot series; Samsung and SK Hynix Q4 contract price disclosures",
+     "sources": [
+      "https://finance.yahoo.com/markets/stocks/articles/micron-sinks-10-bernstein-downgrades-143940977.html",
+      "https://finance.yahoo.com/markets/stocks/articles/micron-44-below-high-over-155213389.html",
+      "https://www.ad-hoc-news.de/boerse/news/unternehmensnachrichten/micron-slips-as-bernstein-flags-peak-memory-pricing-but-management-sees-tighter-market-ahead/70655572"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1454
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "DJT",
+     "lean": "short",
+     "reason": "The desk has already researched and rejected it several times in the last week. The liquidation level is an unsourced estimate, the margin call is unconfirmed by the company, and the collateral count is undisclosed, so there is no measurable new data.",
+     "idea": "Trump Media bitcoin loan liquidation at about $48k, 87% LTV"
+    },
+    {
+     "ticker": "002020.KS",
+     "lean": "short",
+     "reason": "The CB puts fall in Feb and Jul-Aug 2027, which is beyond the six-week window. DART filings were not reached, so the details rest on press reports. No forced selling of the pledged shares was found. Related ticker 950160 was already rejected in the last week.",
+     "idea": "Kolon Corp / TissueGene put wall and pledged shares"
+    },
+    {
+     "ticker": "COIN",
+     "lean": "unclear",
+     "reason": "Lender exposure is speculative. Coinbase says its institutional loans are fully collateralized, and the DJT thesis is unconfirmed.",
+     "idea": "Coinbase Credit as lender on the DJT loan"
+    },
+    {
+     "ticker": "MSTR",
+     "lean": "short",
+     "reason": "Already on the desk's open watch list and rejected in the last week, with no new information in this dossier.",
+     "idea": "MSTR stress from bitcoin sell-off"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-10 05:26:28.694705",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "950160.KQ",
+     "lean": "short",
+     "reason": "Already on the desk watch list and rejected in the last 7 days. The Phase 3 failure is a single headline with no new information shown, and the price move is likely already done. Nothing material has changed.",
+     "idea": "Kolon TissueGene TG-C failed its second Phase 3 trial in knee osteoarthritis"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-10 05:56:22.302186",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "ORCL",
+     "lean": "short",
+     "reason": "Oracle was researched and rejected in the last 7 days, and ORCL is on the held and rejected lists. The 14 Dec print is the catalyst, but the new information is mostly single-sourced or unverified (CDS levels, ratings moves, the HSBC loan sale). Nothing material has changed that would justify resubmitting it.",
+     "idea": "Oracle FQ2 and AI debt-stress read-across: negative FCF, $288B of uncommenced leases, OpenAI concentration, record CDS"
+    },
+    {
+     "ticker": "OWL",
+     "lean": "short",
+     "reason": "Blue Owl was rejected in the last 7 days. The Jupiter and Abilene exposure is the same stress thesis, and the loan discount is only reported, not confirmed in filings. No new first-hand data.",
+     "idea": "Blue Owl equity and first-loss exposure on the Oracle Jupiter and Abilene data-centre chain"
+    },
+    {
+     "ticker": "BE",
+     "lean": "short",
+     "reason": "Bloom Energy already fell about 9% then 7% on the Jupiter headlines, so a sympathy move is largely priced. The supplier link is unverified and there is no dated, measurable driver within six weeks.",
+     "idea": "Bloom Energy as Jupiter fuel-cell supplier exposed to Oracle project stress"
+    },
+    {
+     "ticker": "APLD",
+     "lean": "short",
+     "reason": "The CoreWeave lease amendment premise is unconfirmed. The verified filings concern a Meta-leased Louisiana building. APLD is already on the desk watch list and the stock fell about 6%. The 9.5-10% note yield is an estimate only. Resubmit if an 8-K confirms terms on the CoreWeave leases.",
+     "idea": "Applied Digital landlord stress from CoreWeave lease amendment and expensive new notes"
+    },
+    {
+     "ticker": "CRWV",
+     "lean": "short",
+     "reason": "CoreWeave is already an open watch. The equity and loan markets are open, which offsets the stress in the bonds and CDS. There is no dated trigger within six weeks and no new first-hand data.",
+     "idea": "CoreWeave unsecured bond and CDS stress as a funding-risk short"
+    },
+    {
+     "ticker": "CORZ",
+     "lean": "unclear",
+     "reason": "Core Scientific was killed in the last 7 days. The roughly 590 MW of CoreWeave contracts cannot be unilaterally terminated, which removes the stress channel.",
+     "idea": "Core Scientific CoreWeave contract exposure"
+    },
+    {
+     "ticker": "IREN",
+     "lean": "short",
+     "reason": "The Microsoft delivery delays are press-reported only. The shares are down about 65% YTD, so much of the bad news looks priced. There is no filing or first-hand data confirming the delays yet.",
+     "idea": "IREN Texas site and Microsoft delivery delays"
+    },
+    {
+     "ticker": "NBIS",
+     "lean": "short",
+     "reason": "The guidance cut to the low end and the capacity delays are already known. Capacity pushed to 2027 is a slow leg, and there is no new dated trigger. The Citi financing link is unverified.",
+     "idea": "Nebius guidance at the low end on capacity delays and Citi financing"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-10 06:56:27.721698",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "MDGL"
+     ],
+     "direction_lean": "unclear",
+     "driver": "Inventiva's Dec 8 NATiV3 histology-read problem removes a near-term Phase 3 rival and raises a sector-wide question about MASH histology reads, so Madrigal's relative position improves.",
+     "why_now": "The headline was Dec 8 and MDGL rose on it. The no-sympathy-chase rule bars entry within 3 sessions of the pop, so the window opens around Dec 11-12 if a pullback comes. The FDA re-read consultation and the Q1 2027 timeline update are further out.",
+     "angle": "First check how much of the pop MDGL has already kept and its Rezdiffra script trend (IQVIA weekly scripts). Then read the Inventiva 6-K to see whether the reader problem is trial-specific or an industry-wide histology issue. Kill it if the move fully held with no new script data, or if the whistleblower overhang worsens. The Rezdiffra scripts are the first-hand series, so this is a long only on a pullback.",
+     "measurable_by": "IQVIA weekly Rezdiffra prescriptions, Madrigal 8-Ks, Inventiva 6-K exh_991 and the FDA consultation outcome",
+     "sources": [
+      "https://www.biospace.com/press-releases/inventiva-provides-update-on-phase-3-nativ3-clinical-trial-of-lanifibranor-in-mash",
+      "https://www.sec.gov/Archives/edgar/data/1756594/000117184326007960/exh_991.htm"
+     ],
+     "urgency": "soon",
+     "priority": 2,
+     "from_leads": [],
+     "from_missions": [
+      1481
+     ]
+    },
+    {
+     "tickers": [
+      "COIN"
+     ],
+     "direction_lean": "short",
+     "driver": "Coinbase is the lender on bitcoin-backed loans to DJT and Smarter Web. Crypto-treasury companies are deleveraging, and Smarter Web sold 805 BTC to repay Coinbase. BTC dipped to about 42k.",
+     "why_now": "Peers (Smarter Web, GameStop, Empery, Metaplanet) are selling or surrendering bitcoin, margin-call reports on DJT came in early December, and the Dec 14 DJT/TAE vote is near. Forced selling could weigh on BTC and on crypto-linked volumes.",
+     "angle": "The CNA, 99bitcoins and coinpedia reports conflict and are second-hand, and the Dec 2 DJT 8-K is the only confirmed filing, so verify first. Check the loan size against Coinbase's balance sheet to see whether it is material; $450M likely is not, so the edge is crypto beta, not credit loss. Track BTC, USDC supply and Coinbase volumes. Kill it if BTC stabilises above the margin-call levels or if the loan exposure is immaterial. DJT and MSTR are already held, rejected or on watch, so this is the non-obvious link.",
+     "measurable_by": "BTC price against collateral thresholds, DJT and Strategy 8-Ks, Coinbase 10-Q loan disclosures, USDC supply",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1849635/000143774926038691/djt20261201_8k.htm",
+      "https://www.channelnewsasia.com/business/trump-media-transfers-25-million-cover-blockchaincom-margin-call-source-says-6606276"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1482
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "IVA",
+     "lean": "short",
+     "reason": "Already down about 84%, so the move is priced. The covenant and warrant mechanics are unverified and the market cap is small, so it fails the liquidity rule.",
+     "idea": "Short Inventiva after the histology delay"
+    },
+    {
+     "ticker": "IMUX",
+     "lean": "long",
+     "reason": "A cash-below-market-cap floor is a slow leg. The pre-funded warrant overhang and strategic review are unmeasured, and no catalyst falls within six weeks.",
+     "idea": "Long Immunic trading below cash"
+    },
+    {
+     "ticker": "ABOS",
+     "lean": "long",
+     "reason": "Net-cash support is a slow leg, there is about $26M of debt, the Chapter 11 headline is unverified, and there is no dated catalyst.",
+     "idea": "Long Acumen trading below net cash"
+    },
+    {
+     "ticker": "POLA",
+     "lean": "short",
+     "reason": "An after-hours spike on a defense MoU followed by dilution is plausible, but there is no filing yet, the stock is likely sub-$1, and it fails the tradability filter.",
+     "idea": "Short Polar Power after the defense MoU spike"
+    },
+    {
+     "ticker": "ORCL",
+     "lean": "short",
+     "reason": "Already on the watch list, and ORCL was rejected within the past week. The Dec 14 print is a dated event, but there is no material new information. The bank-side stress is unverified, and JPM, MUFG and HSBC exposure is not material to their size.",
+     "idea": "Short Oracle or the banks around the Dec 14 print on debt stress"
+    },
+    {
+     "ticker": "002020.KS",
+     "lean": "short",
+     "reason": "950160.KQ is open on the watch list and was rejected in the last week. The sources are second-hand, and the lender, margin-call ratio and short balance are unverified. The Dec 28 CB put window is outside the six-week actionable window without new data.",
+     "idea": "Short Kolon Corp on the pledged shares and rights offering"
+    },
+    {
+     "ticker": "APLD",
+     "lean": "short",
+     "reason": "Already on the watch list. The below-par note is a single data point, and there is no new information.",
+     "idea": "Short Applied Digital on the Meta-leased note priced below par"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-10 07:56:35.288348",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "2376.TW"
+     ],
+     "direction_lean": "short",
+     "driver": "Gigabyte paused sensitive AI server shipments to five SEA/LatAm markets from Nov 19 and is the only named ODM linked to the Shanghai GB300 rack via its warranty database. November revenue fell month on month while peers grew.",
+     "why_now": "December is the first full month of the pause. The Bloomberg trace and Taiwan's first official export statement are fresh. Nvidia's 10-Q says it is reviewing Taiwan shipments and fines could be material.",
+     "angle": "First check the November and December monthly revenue prints (around Jan 10) against the SEA share, and whether the 20% SEA figure is an average or a November split. Then check for Taiwan or US enforcement naming Gigabyte, and for any Nvidia allocation shift to Wistron, Quanta or Wiwynn. Kill it if December revenue rebounds or if the pause is lifted. Also check how much of the weakness is already in the price, since the stock fell about 12% in the week of Nov 13.",
+     "measurable_by": "Gigabyte monthly revenue (TWSE filings, 10th of each month); Taiwan export-control announcements; Nvidia 10-Q language; Bloomberg and Taiwan prosecutor disclosures.",
+     "sources": [
+      "https://finance.technews.tw/2026/12/07/gigabyte-2376-202611-financial-report",
+      "https://www.ad-hoc-news.de/boerse/news/nebenwerte/wistron-stock-november-revenue-hits-nt-560-867-billion-record/70658733"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1488
+     ]
+    },
+    {
+     "tickers": [
+      "8299.TW",
+      "2408.TW"
+     ],
+     "direction_lean": "short",
+     "driver": "Consumer NAND spot is down about 46% from Oct 19 to Dec 7 and trades 17-48% below contract. Buyers have leverage to push down Q1 2027 contracts. Module makers and spot-exposed inventory holders carry inventory losses.",
+     "why_now": "Q1 contract negotiations are happening now. Spot has already round-tripped, but retail SSD prices are still 1.7-3.3x year-ago levels, so there is room to fall. Phison and Winbond are building inventory into falling prices.",
+     "angle": "First, work out whether the spot-contract gap is closing through spot rising or contract falling, using weekly TrendForce spot and contract data. Compare Phison's inventory and cash position with its 70-75% coverage claim. Then check Nanya for consumer DRAM exposure and whether the broker Hold already prices the peak-quarter warning. Kill it if spot stabilises for two consecutive weeks or if Q1 contract quotes are flat or up. Avoid SNDK and MU, which are contract-cushioned and already well covered.",
+     "measurable_by": "TrendForce weekly spot and contract prices; Phison and Nanya monthly revenue and inventory in quarterly filings; Kioxia and SanDisk Q1 contract commentary.",
+     "sources": [
+      "https://www.trendforce.com/news/2026/12/09/insights-memory-spot-price-update-512gb-tlc-nand-wafer-spot-prices-tumble-20-46-amid-inventory-sell-offs/",
+      "https://www.trendforce.com/presscenter/news/20261119-13314.html"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1487
+     ]
+    },
+    {
+     "tickers": [
+      "IMB.L",
+      "MO"
+     ],
+     "direction_lean": "unclear",
+     "driver": "Altria possible offer for Imperial Brands with a Rule 2.6 PUSU deadline of Dec 24. Imperial trades about 19% above the pre-announcement close. Capital Group reportedly bought a 15.24% stake on the day of the announcement, and Japan Tobacco is rumoured as a carve-up partner.",
+     "why_now": "The PUSU deadline falls within about two weeks, so the outcome (firm offer, extension or walk-away) will be known within the window.",
+     "angle": "Check the RNS for the exact offer terms and Altria's financing capacity. Check whether the Capital Group stake is confirmed in Form 8.3 or TR-1 filings, and whether Altria shareholders object. Check how much of the premium is already priced, and whether the downside if Altria walks is back to the pre-bid close. Altria's muted reaction suggests the market doubts the deal, which would favour the walk-away leg. Kill it if there is a firm 2.7 offer or an extension with pricing.",
+     "measurable_by": "RNS and Rule 2.4/2.7 announcements, Form 8.3 filings, TR-1 holdings, PUSU extension notices.",
+     "sources": [
+      "https://markets.ft.com/data/announce/detail?dockey=1323-17810382-4ROTDO1PJ75Q67QNAAAKNN3BKH"
+     ],
+     "urgency": "now",
+     "priority": 2,
+     "from_leads": [],
+     "from_missions": [
+      1496
+     ]
+    },
+    {
+     "tickers": [
+      "VSVS.L"
+     ],
+     "direction_lean": "long",
+     "driver": "A recommended cash-and-share offer from RHI Magnesita is trading about 10% below rough implied value. The spread is wide because the share component is exposed to RHIM, which fell about 15% over 20 sessions.",
+     "why_now": "The offer period is live and the spread is open. Indian mandatory open offer terms at Rs392.44 and the Pentwater swap holdings give price anchors for the arbitrage.",
+     "angle": "First reconcile the 2.7 terms, including the exact cash and share split and the date, from primary RNS filings rather than the secondary sources used so far. Then compute the spread against the RHIM price, the timeline and the antitrust risk (especially in China and the EU). Check whether RHIM shareholders must also approve. Kill it if the terms differ from the secondary reports or if RHIM keeps falling toward a breach of the share-component value.",
+     "measurable_by": "RNS 2.7 announcement and scheme document, Form 8.3 filings, VSVS and RHIM prices, Indian open offer filings.",
+     "sources": [
+      "https://www.investegate.co.uk/index.php/announcement/rns/vesuvius--vsvs/response-to-media-speculation/9796116"
+     ],
+     "urgency": "soon",
+     "priority": 2,
+     "from_leads": [],
+     "from_missions": [
+      1496
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "MRO.L",
+     "lean": "long",
+     "reason": "Already held or watched on the desk. Rule 2.4 proposal with a PUSU of Jan 6, 2027 is outside the six-week window and the 15% pre-run is already priced. Needs a firm offer to change.",
+     "idea": "Melrose Advent/Bain proposal spread"
+    },
+    {
+     "ticker": "COIN",
+     "lean": "short",
+     "reason": "No disclosed loan-loss language or loan-book size, and Coinbase filed no 8-K on the DJT loan. DJT and MSTR are already held or rejected, and the data is secondary.",
+     "idea": "Coinbase lender exposure to crypto-treasury deleveraging"
+    },
+    {
+     "ticker": "DJT",
+     "lean": "short",
+     "reason": "Researched and rejected in the last 7 days with no new information.",
+     "idea": "Trump Media margin call on bitcoin loan"
+    },
+    {
+     "ticker": "POLA",
+     "lean": "short",
+     "reason": "Dilution is real, but the market cap and liquidity are probably below the tradability threshold. Also the 2.25x resale overhang is already disclosed.",
+     "idea": "Polar Power dilution and related-party financing"
+    },
+    {
+     "ticker": "GOVX",
+     "lean": "short",
+     "reason": "Post-split offering is already done and priced. Likely too illiquid, and the compliance date of Feb 2027 is too far away.",
+     "idea": "GeoVax discounted post-split offering"
+    },
+    {
+     "ticker": "IMUX",
+     "lean": "short",
+     "reason": "Has a dated headline behind the move, so it is already priced. The reverse split and financing are speculative.",
+     "idea": "Immunic trial failure and Nasdaq deficiency"
+    },
+    {
+     "ticker": "285A.T",
+     "lean": "unclear",
+     "reason": "Buyback from Dec 21 and the ADS filing pull in opposite directions, and the data is too thin and slow. The NAND short is expressed through Taiwan names instead.",
+     "idea": "Kioxia buyback vs SK Hynix stake"
+    },
+    {
+     "ticker": "2357.TW",
+     "lean": "short",
+     "reason": "Revenue drop is confounded by timing, and Gigabyte is the cleaner link in the Megaspeed trace.",
+     "idea": "ASUS SEA pause"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-10 08:56:29.496202",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "2376.TW"
+     ],
+     "direction_lean": "unclear",
+     "driver": "Gigabyte suspended SEA server shipments (20-25% of server business) pending US export licences; Entity List deadlines for Megaspeed-linked entities fall on 23 Dec and 10 Jan 2027; Nvidia 10-Q discloses a review of a Taiwan delivery to one unnamed customer.",
+     "why_now": "Stock has fallen far more than disclosed SEA exposure implies. The November revenue print (monthly, due ~10 Dec) and licence news land within weeks, and the Entity List deadline falls on 23 Dec.",
+     "angle": "First, get Gigabyte's November monthly revenue and compare it with Oct. Then quantify SEA share of server revenue against the drawdown to see whether the price implies more than a licensing delay. Check for licence grants. Compare peers (Quanta, Wiwynn, ASUS) for relative value: a long Gigabyte vs short ASUS pair if the pause is just timing. Kill if the revenue print shows a sharp drop, or if the Nvidia review is confirmed to be Gigabyte (enforcement/fine risk).",
+     "measurable_by": "TWSE monthly revenue filings (Nov and Dec), Gigabyte material-information announcements, BIS Entity List notices, Nvidia 10-Q/8-K.",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+      "finance.biggo.com TrendForce",
+      "Taipei Times"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [],
+     "from_missions": [
+      1500
+     ]
+    },
+    {
+     "tickers": [
+      "6742.KL",
+      "6718.KL"
+     ],
+     "direction_lean": "short",
+     "driver": "DayOne cut ties with Megaspeed unit Speedmatrix (18 MW) after US chip curbs. Named Megaspeed contract exposure sits with YTL Power (denied), and Crescendo has land-sale cash flows from buyers that are all in play (MSFusion, Damac-linked, Digital Edge).",
+     "why_now": "The Entity List deadlines of 23 Dec and 10 Jan fall inside the window, and a wider Chinese-linked tenant purge in Johor is a live risk. Malaysian data-centre names have rerated on the DC boom.",
+     "angle": "Check YTL Power's filings and disclosures for Megaspeed or Chinese-linked tenant share and any Bursa query responses. For Crescendo, pull the land-sale schedule and the MSFusion payment status from Bursa announcements. Compare price action since the 10 Dec headlines. If the stocks have not moved and there is no confirmed rent loss, downgrade to watch. Kill if YTL shows its tenants are US hyperscalers only.",
+     "measurable_by": "Bursa Malaysia announcements, YTL Power quarterly report segment data, Crescendo land-sale completion announcements, BIS Entity List notices.",
+     "sources": [
+      "https://www.straitstimes.com/asia/se-asia/dayone-cuts-ties-with-megaspeed-unit-following-us-chip-curbs",
+      "https://www.straitstimes.com/asia/se-asia/sudden-chill-amid-a-boom-how-us-chip-curbs-may-cloud-malaysias-data-centre-ambitions"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1501
+     ]
+    },
+    {
+     "tickers": [
+      "002020.KS"
+     ],
+     "direction_lean": "short",
+     "driver": "After the TissueGene Phase 3 failure on 7 Dec, Kolon Corp faces a 100bn KRW rights issue, a 100bn KRW exchangeable bond, 138.5bn KRW of Tissugene CB puts against ~60bn KRW cash, a hidden 12% compound put on DR deposit agreement termination, and ~269bn KRW of equity stake plus ~185bn KRW of goodwill exposed to impairment. The chairman's share pledge (66.5bn KRW of loans) has no published trigger.",
+     "why_now": "Dilution terms and pricing are being set now. Impairment and funding news will come with the rights issue timetable and year-end audit.",
+     "angle": "Open the DART filings (rights issue price and date, EB terms, put dates, pledge disclosures). Compute the dilution against current market cap and net cash needs. Check whether the stock has already fallen to or below the rights price, which would reduce the edge. Borrow availability and liquidity matter: verify short-selling feasibility in Korea. Kill if the rights issue is priced at a small discount and the market has already absorbed it.",
+     "measurable_by": "DART filings (rights issue, EB, pledge disclosures), KRX price and short-balance data, Tissugene KDR price.",
+     "sources": [
+      "https://www.newsworks.co.kr/news/articleView.html?idxno=906072",
+      "https://www.edaily.co.kr/News/Read?newsId=01843366645677208",
+      "https://biz.chosun.com/stock/stock_general/2026/12/09/REDGTETEQVBMHBQUSBNXUOSS3M/"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1503
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "ORCL",
+     "lean": "unclear",
+     "reason": "Desk already holds a watch, and ORCL was recently rejected or killed. The 14 Dec print is a coin-flip event with second-hand figures, and nothing new has been verified.",
+     "idea": "Oracle FQ2 print and AI lease-debt stress"
+    },
+    {
+     "ticker": "OWL",
+     "lean": "short",
+     "reason": "Recently rejected, and no new information on Jupiter exposure beyond the existing second-hand dossier.",
+     "idea": "Blue Owl Jupiter force-majeure exposure"
+    },
+    {
+     "ticker": "IVA.PA",
+     "lean": "short",
+     "reason": "Already down 84% on the delay, so the news is priced. The ADS is not a clear tradable candidate and the Q1 2027 data event is months away.",
+     "idea": "Inventiva NATiV3 delay, dilution and restructuring"
+    },
+    {
+     "ticker": "MDGL",
+     "lean": "long",
+     "reason": "Bounce is a recovery from a late-2026 low, not a new high. The rival's setback is Inventiva-specific, and the data-integrity overhang plus a possible tougher histology bar cut both ways.",
+     "idea": "Madrigal read-across from Inventiva delay"
+    },
+    {
+     "ticker": "950160.KQ",
+     "lean": "short",
+     "reason": "Recently rejected and already held on watch. The CB put wall is real, but no material change beyond what the Kolon Corp candidate already covers.",
+     "idea": "Tissugene KDR CB puts"
+    },
+    {
+     "ticker": "SMCI",
+     "lean": "short",
+     "reason": "Identification as server maker in the indictment is second-hand, and the Liaw trial in March 2027 is months away.",
+     "idea": "Super Micro second-order Megaspeed exposure"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-10 09:56:26.932895",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "IREN",
+      "NBIS"
+     ],
+     "direction_lean": "short",
+     "driver": "AI data-centre financing is repricing: Applied Digital's Meta-leased bond priced at 8.5% vs 7.0% in June, Oracle CDS at a record, and neocloud builds are slipping on power and supplier delays. IREN needs about $6B of fiscal 2027 financing, and NBIS funds 75-85% of 2027 spend from prepayments and borrowing.",
+     "why_now": "Oracle reports on 14 Dec after the close, which is inside the window. Any capex or lease-timing comment on third-party capacity transmits straight to the neoclouds. Financing headlines are already souring.",
+     "angle": "First pull the IREN and NBIS filings for unfunded capex and the financing secured so far. Then check the Microsoft contract milestones and delay language against the APLD bond terms. Check short interest and the price move over the last 20 days. Kill if IREN or NBIS closes a large financing at a coupon near 7%, or if Oracle reaffirms capex and lease timing on 14 Dec. NBIS is the cleaner case because the Vineland delay already cut 2026 revenue.",
+     "measurable_by": "Oracle FQ2 10-Q (net capex, RPO, lease commitments) on 14 Dec; IREN and NBIS 10-Q/6-K capex and financing disclosures; priced data-centre bond coupons and spreads; Oracle 5Y CDS.",
+     "sources": [
+      "mission#1519 dossier",
+      "lead#1256 Applied Digital 150 MW lease"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [
+      1256
+     ],
+     "from_missions": [
+      1519
+     ]
+    },
+    {
+     "tickers": [
+      "6742.KL",
+      "6718.KL"
+     ],
+     "direction_lean": "short",
+     "driver": "Megaspeed Entity List fallout in Southeast Asia: tenant churn (DayOne exiting Speedmatrix), banks reviewing loans, and Crescendo's Digital Edge land sale conditional period extended to 9 Jun 2027. YTL Power faces co-location tenant allegations.",
+     "why_now": "The Entity List took effect 23 Nov and the interim final rule is in force. Filed evidence of delay is already appearing, but the unconfirmed server-shipment halt and bank loan reviews could still produce more filings.",
+     "angle": "First verify liquidity, since Bursa names may fall below the tradability bar. Then check Bursa filings from YTL and Sunway for Megaspeed or Speedmatrix exposure, and quantify YTL Power's data-centre share of earnings. YTL is already down 35% over 60 sessions, so only continue if a new filing or loan headline arrives. Kill if YTL clears the allegations or if ASUS/Compal denials of a halt are confirmed by Nvidia or Dell.",
+     "measurable_by": "Bursa announcements (YTL, Crescendo, Sunway); BIS Entity List and interim final rule text; DayOne/GDS filings; Malaysian Investment Development Authority (MIDA) and TNB approvals.",
+     "sources": [
+      "mission#1513 dossier",
+      "klsescreener.com/v2/news/view/1833641",
+      "freemalaysiatoday.com 2026/11/20 YTL Power denies"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1513
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "APLD",
+     "lean": "long",
+     "reason": "Already on the desk watch list. The 150 MW lease headline is probably priced in, and the Meta-backed bond at 8.5% shows financing costs are rising. It is a no-sympathy-chase case.",
+     "idea": "Applied Digital 150 MW, 18-year lease with a tier-one tenant"
+    },
+    {
+     "ticker": "ORCL",
+     "lean": "short",
+     "reason": "Already held or killed on the watch list and rejected in the last 7 days. The 14 Dec print is a binary event with CDS already at a record; use the neoclouds as the non-obvious expression instead.",
+     "idea": "Oracle FQ2 print and credit stress"
+    },
+    {
+     "ticker": "CRWV",
+     "lean": "short",
+     "reason": "Already on the watch list, with no new information beyond junk-bond pricing pressure.",
+     "idea": "CoreWeave financing stress"
+    },
+    {
+     "ticker": "WULF",
+     "lean": "unclear",
+     "reason": "The Google backstop limits the downside. The next bond pricing is an undated test, so there is no near-term driver.",
+     "idea": "TeraWulf Anthropic/Google-backstopped bond pricing"
+    },
+    {
+     "ticker": "SMCI",
+     "lean": "short",
+     "reason": "Down 52% from its high already, and the indictment is a separate case with trial in March 2027. No new catalyst inside six weeks.",
+     "idea": "Supermicro exposure to Megaspeed/Company-1"
+    },
+    {
+     "ticker": "NVDA",
+     "lean": "short",
+     "reason": "Held or rejected repeatedly in the last 7 days, with no material new information.",
+     "idea": "Nvidia exposure to Megaspeed investigations"
+    },
+    {
+     "ticker": "CLIK",
+     "lean": "short",
+     "reason": "Price is $0.46, below the $1 tradability floor. Micro-cap dilution cases are not tradable under the desk filter.",
+     "idea": "Nasdaq bid-price deficiency and dilution screen"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-10 10:56:26.492463",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "IMB.L",
+      "MO"
+     ],
+     "direction_lean": "unclear",
+     "driver": "Altria's Rule 2.4 possible offer for Imperial Brands has a hard Rule 2.6 PUSU deadline of 5pm London on 24 Dec 2026. By then Altria must announce a firm offer or walk away, or Imperial must secure an extension. The deal may be a split with Japan Tobacco taking Imperial's US, African, Asian and CEE units.",
+     "why_now": "The deadline is about 2 weeks away, so the binary resolves inside the six-week window. IMB trades near 3,546p, between the undisturbed 2,820p and a 4,100p scenario. On the dossier's own arithmetic the implied bid probability is about 57% against a break-even near 56%, so the payoff is roughly balanced and not obviously mispriced.",
+     "angle": "Verify first what the filings actually say, using Altria's 26 Nov announcement and the Imperial RNS: any Rule 2.7 announcement, extension request or price. Then check the funding route (borrowing plus an AB InBev stake sale and a possible block repurchase of up to $10bn) and whether it is credible. Check Capital Group's roughly 16% stake and the 75% scheme vote math. Check whether JT is named as a joint bidder, and the ITG/Marlboro antitrust overlap. Compare the 3,546p price with a realistic offer range. The cleaner expression may be the non-obvious side: MO falling on leverage or shareholder pushback (-2.5% on 27 Nov), or JT as a co-bidder. Kill the idea if Altria walks, or if there is no extension and no 2.7 by 24 Dec, since IMB falls toward undisturbed.",
+     "measurable_by": "RNS announcements under the Takeover Code (Rule 2.7 or 2.6 extension) from Imperial and Altria, the Takeover Panel disclosure table, and Form 4/SC 13D and 8.3 disclosures.",
+     "sources": [
+      "https://www.imperialbrandsplc.com/content/dam/imperialbrands/corporate/documents/investor-hub/possible-offer-by-altria-group/announcements/Altria-Announcement-261126.pdf.downloadasset.pdf",
+      "https://6ix.com/news/statement-re-possible-offer-94",
+      "https://kalkinemedia.com/uk/news/announcements/capital-group-increases-stake-in-imperial-brands-to-1612-after-threshold-achievement"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": []
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "950160.KQ",
+     "lean": "short",
+     "reason": "Already on the desk's watch list and rejected by the filter in the last 7 days. The new information is second-hand Korean press, with no DART verification. The KDR is not accessible to public investors, only the 16bn KRW 3rd CB is putable now, and the risk sits at the parent. No new information that clears the bar.",
+     "idea": "Kolon TissueGene dilution/put wall after the Phase 3 failure"
+    },
+    {
+     "ticker": "002020.KS",
+     "lean": "short",
+     "reason": "Parent credit-stress thesis (156% debt-to-equity, 12% compounding clause on the EB). Figures are unverified press reports, the clause is only a hypothetical cost if the DR programme terminates, and there is no near-term trigger inside six weeks. A watch, not a candidate.",
+     "idea": "Kolon Corp as issuer of the 100bn KRW EB and subscriber to the allocation"
+    },
+    {
+     "ticker": "6742.KL",
+     "lean": "short",
+     "reason": "Allegations are unproven and denied, and no tenant loss is documented. The 18-22% fall already exceeds the documented exposure. Land-sale delays predate the chip scandal. The NVDA/Megaspeed theme is already on the desk's watch and reject lists.",
+     "idea": "YTL Power on Malaysia data-centre contagion from Megaspeed"
+    },
+    {
+     "ticker": "GDS",
+     "lean": "short",
+     "reason": "Already down about 57% over 60 sessions with the cause unverified. Only a minority DayOne stake, so no new information and the move looks priced.",
+     "idea": "GDS as holder of a minority DayOne stake after the Speedmatrix exit"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-10 11:26:29.212329",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "FORD",
+     "lean": "unclear",
+     "reason": "The 8-K excerpt gives no terms, so the size of the obligation relative to the business is unknown. There is no measurable driver and no price action or coverage context. Forward Industries is a micro-cap, so liquidity is likely thin. This is a watch until the full 8-K terms are read.",
+     "idea": "Forward Industries 8-K Items 1.01 and 2.03: a material definitive agreement and a new direct financial obligation, with terms undisclosed."
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-10 11:56:17.971655",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "LVWR",
+     "lean": "short",
+     "reason": "Chapter 11 and asset sale are already filed, so equity is likely near-zero and priced. It also fails the tradability filter, since a small-cap in bankruptcy probably trades below $2M a day and may be delisted. There is no remaining catalyst to trade.",
+     "idea": "LiveWire Group Chapter 11 (8-K Items 1.03/2.04) with an asset sale to Harley-Davidson"
+    },
+    {
+     "ticker": "HOG",
+     "lean": "unclear",
+     "reason": "Harley is the likely stalking-horse buyer of its own former unit, and LiveWire is small relative to Harley. There is no material transmission and no measurable driver, and any 8-K detail on the purchase price is unlikely to move a company of Harley's size. It could be a modest positive if Harley takes the assets cheaply, but that is not a deep-dive candidate.",
+     "idea": "Harley-Davidson exposure through its LiveWire stake and a possible asset purchase"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-10 12:26:29.104217",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "LVWR",
+     "lean": "short",
+     "reason": "Chapter 11 equity wipeout is already known. The stock is likely under $1 and thinly traded, so it fails the tradability filter. Equity is also not tradable in a practical sense, and there is no non-obvious listed link in the flags or dossiers.",
+     "idea": "LiveWire Group Chapter 11 court-supervised sale: short the equity or look for acquirers and suppliers"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-10 12:56:17.768440",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "LVWR",
+     "lean": "short",
+     "reason": "Chapter 11 filing was announced and is already public. Equity is likely near zero and any further drop is mostly priced. A small-cap, probably below the $1 and $2M daily value tradability bar. A bankrupt stock offers no clean short, with borrow and halt risk. No fresh first-hand data provided to support a repricing.",
+     "idea": "Short LiveWire equity after the Chapter 11 filing for a court-supervised sale"
+    },
+    {
+     "ticker": "HOG",
+     "lean": "unclear",
+     "reason": "LiveWire is a small, already-deconsolidated-in-spirit drag. A Chapter 11 sale likely removes losses, so the effect on HOG is ambiguous and possibly mildly positive. No measured transmission or size data was provided, and the news is already out.",
+     "idea": "Trade HOG on the fallout from its majority-owned LiveWire bankruptcy"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-10 13:26:29.013345",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "NMRA",
+     "lean": "unclear",
+     "reason": "The 8-K flags are generic: agreements entered and terminated, exit costs, unregistered equity sold. There are no terms, counterparties or price data. Biotech restructurings are usually priced at the announcement. No measurable driver, no transmission, and liquidity is doubtful. Treat as a watch until the filing text and share price action show something material.",
+     "idea": "Neumora restructuring and financing 8-K"
+    },
+    {
+     "ticker": "KSCP",
+     "lean": "unclear",
+     "reason": "The 8-K shows entry and termination of material agreements but no counterparties or terms. It could be routine financing or a customer swap. Small cap, likely under the liquidity floor, and possibly under $1. No data-backed driver, so not a candidate.",
+     "idea": "Knightscope 8-K material agreements"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-10 14:26:30.407947",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "NVDA",
+     "lean": "short",
+     "reason": "Already researched and rejected this week (open/killed watches). The 10-Q disclosure of the SEC/DOJ/Commerce probe is stale next to the desk's Nov 13 notes: Huang resigned, the stock fell 206.7 to 166.2, and the Nov 17 print is the next catalyst. No new information, and the move is largely priced.",
+     "idea": "Short NVDA on the Megaspeed regulatory and export-control investigation disclosed in the delayed 10-Q"
+    },
+    {
+     "ticker": "PETS",
+     "lean": "long",
+     "reason": "Takeover hopes are a slow leg and cannot justify entry. SilverCape says only that it is 'prepared to submit' a revised proposal, with no price or terms, so there is nothing measurable. The headline pop is likely in the price already. Small-cap liquidity may also be thin, and there is no filing or data series to verify. Watch for a formal revised bid or an SC 13D.",
+     "idea": "Long PetMed Express on a revised unsolicited SilverCape acquisition proposal"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-10 14:56:21.184742",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "SUY1V.HE"
+     ],
+     "direction_lean": "short",
+     "driver": "Profit warning: Suominen now expects 2026 comparable EBITDA below 2025, reversing a forecast of improvement. The weakness may point to nonwovens pricing or volume pressure, or to input costs.",
+     "why_now": "The warning is official and fresh. Analyst estimate cuts and a possible further de-rating are likely in the coming days to weeks. Price reaction to date is unchecked.",
+     "angle": "First, check the price move since the release and the size of the guidance gap against consensus EBITDA. If the stock already fell 15%+ in one day, the setup is sell-the-news and needs new information. Read the stock exchange release for the cause: wipes pricing, raw material costs (polypropylene, viscose), volumes or one-offs. Then check leverage and covenants, net debt/EBITDA and the dividend. Look for read-across to peers such as Glatfelter/Magnera and Ahlstrom. Kill if the cause is temporary or the stock has already re-rated down hard. Liquidity is probably thin (small cap), so size at half.",
+     "measurable_by": "Suominen stock exchange release and Q-report (comparable EBITDA, net debt), Nasdaq Helsinki price/volume, consensus revisions, and polypropylene/viscose price indices.",
+     "sources": [
+      "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNcW1RTkVYVV94dWJEMkZMWWFBVE95OEVPcHdKOXBZZTVyWHZ1d1VYdjhjQ3lUaGVXTW5VaXpBZENhMHVOcGhmZ1EyVm9Db2luVEFBcWJNOWVMT1ZybzM5bXNETnRlOVVNdlFiVEFBUG5pTTZIZXlLcE1EUGJIMUJ6dEYzZ1hoelRhdUlNLVJtQmYxSFdDRlc3bHp1XzVNX0podTB0Wm1fZmVEWFZYUm9pVlVXLXdPWmF3RTFRY3ltMGV1X2E2VjhwTGwwOHRhRkE0NnVmVUd2czJkS2w5SDNObzN5ZU14UkE?oc=5"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [
+      1270
+     ],
+     "from_missions": []
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "NNOX",
+     "lean": "short",
+     "reason": "A 424B5 is a routine shelf takedown or ATM supplement. It gives no size, price or timing and no measurable driver. Dilution is usually priced on filing day, and the idea is a generic 'might'.",
+     "idea": "Nano-X Imaging 424B5 prospectus supplement signals dilution"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-10 15:56:17.467957",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "VNDA",
+     "lean": "long",
+     "reason": "The only flag is a headline about a Bausch Health bid, with a 12% probability estimate and no first-hand data on terms, price, or a board response. The desk's rules say takeover hopes are a slow leg and not a reason to enter now. A pop on the headline means no sympathy chase within 3 sessions. No filing or offer price was provided to check the premium or what is already priced. Reconsider only if an 8-K, SC 13D or offer letter with a price and a deadline appears.",
+     "idea": "Long Vanda Pharmaceuticals on the Bausch Health takeover bid"
+    },
+    {
+     "ticker": "BHC",
+     "lean": "short",
+     "reason": "An acquirer of a target can fall, but Bausch is highly levered and the deal is unconfirmed. There is no data on financing, deal size or timing, so the short has no measurable driver within six weeks. It needs the offer terms and financing details from filings first.",
+     "idea": "Short Bausch Health as the acquirer of Vanda"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-10 16:56:16.623231",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "NVDA",
+     "lean": "short",
+     "reason": "NVDA is on the desk's researched list (several open and killed watches) and was rejected in the last 7 days. The only new item is an unverified NT 10-Q flag at p=0.14, which sits oddly beside the desk notes (Q3 FY27 results scheduled Nov 17). NVDA has already fallen from 206.7 to 166.2 on the Huang resignation and Megaspeed probe. A fresh filing would count as new information, but the lead has no first-hand source (Wisevoter via Google News) and nothing checks it against EDGAR. Verify the filing on EDGAR first; resubmit only if it is real and specific.",
+     "idea": "Nvidia NT 10-Q late-filing notice as an accounting or restatement-risk short"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-10 18:26:29.185863",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "MYSZ",
+     "lean": "short",
+     "reason": "The 8-K text gives no amounts or terms, so the dilution can't be measured. My Size is a micro-cap and likely fails the $1 price and $2M daily value tradability filter. Without terms there is no data-backed driver, so this is a watch at best.",
+     "idea": "My Size 8-K: material definitive agreement plus unregistered equity sales, possibly dilutive financing"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-10 19:26:30.345813",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "LVWR",
+     "lean": "unclear",
+     "reason": "Chapter 11 plus the parent's first bid means equity is likely wiped out or sold in a 363 process. LVWR is a thin micro-cap and likely fails the liquidity and price filters. The headline is already out and there is no first-hand data on bid terms or price action. A short has no clean entry, since the stock is probably already near zero or halted.",
+     "idea": "LiveWire Chapter 11 with Harley-Davidson stalking-horse bid"
+    },
+    {
+     "ticker": "HOG",
+     "lean": "unclear",
+     "reason": "HOG is the stalking-horse bidder, so the transmission is small: LiveWire is a minor share of Harley's value, and the write-down is likely already known and mostly priced. Nothing measurable would move HOG within six weeks. Watch the bid terms in the court docket (bid price, break-up fee, auction date) for anything material.",
+     "idea": "Harley-Davidson EV write-down from LiveWire bankruptcy"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-10 20:26:29.655893",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "CRWV",
+     "lean": "long",
+     "reason": "Already on the desk watch list (open) and researched in the last 7 days; no new information beyond the headline. The Jane Street contract is a pop-chasing setup (no entry within 3 sessions of a headline). The sector tape is risk-off: AI/chip names sold off on data-centre build fears. The movers bank says capex-heavy neoclouds carry financing and dilution risk, so a backlog headline does not clear the bar without funding detail. Verify the 8-K and contract terms for contracted revenue, financing and the Jane Street stake before reconsidering.",
+     "idea": "Jane Street ~$6B AI cloud capacity contract with CoreWeave plus increased equity stake"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-10 20:56:18.466896",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "HNRG",
+     "lean": "unclear",
+     "reason": "The plant is an $800M, 460-MW build with a multi-year timeline, so there is no repricing within six weeks. There is no first-hand data in the flag on contracted revenue or offtake terms. The 'AI demand' link is also weak after the Nov 5 AI/data-centre wipeout, when the market priced slower data-centre build. This is a slow-leg story and belongs on watch.",
+     "idea": "Hallador Energy approves $800M, 460-MW gas plant in Indiana for MISO AI data-centre demand"
+    },
+    {
+     "ticker": "REGN",
+     "lean": "short",
+     "reason": "Eylea biosimilar competition has been telegraphed for years, and multiple biosimilars and legal settlements already shape launch timing. Approval does not mean immediate US launch, since patent settlements usually gate the date, so the revenue hit is not within six weeks. Eylea HD and the price are already discounted. There is no new data in the flag showing a launch date or share loss.",
+     "idea": "FDA approves Alvotech's Eylea biosimilar Jyelei, pressuring Regeneron's Eylea pricing and share"
+    },
+    {
+     "ticker": "ALVO",
+     "lean": "long",
+     "reason": "Approval is the expected catalyst and is probably priced. The US launch timing is unverified and may be gated by settlements. Alvotech has a history of FDA manufacturing-facility issues and CRLs, which makes the long skewed. There is no measurable near-term revenue data.",
+     "idea": "Alvotech long on FDA approval of Jyelei aflibercept biosimilar"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-10 21:26:20.058063",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "VS",
+     "lean": "short",
+     "reason": "Micro-cap, almost certainly under $1 and illiquid, so fails the tradability filter. A Nasdaq deficiency notice is a known, slow process and is likely already priced.",
+     "idea": "Versus Systems Nasdaq continued-listing deficiency notice (8-K Item 3.01)"
+    },
+    {
+     "ticker": "ALLR",
+     "lean": "short",
+     "reason": "Sub-$1 micro-cap and illiquid. The filing gives no size or terms, so there is no measurable driver, and dilution is usually priced instantly.",
+     "idea": "Allarity Therapeutics financing/dilution 8-K"
+    },
+    {
+     "ticker": "HNRG",
+     "lean": "long",
+     "reason": "The $800M expansion for a 460MW gas plant is an announced capex plan, so the payoff is years away and fails the six-week window. AI/data-centre names were wiped out on Nov 5 on fears of a slower build. There is no first-hand data showing a contract or price repricing, and the funding burden and dilution risk are unverified. It is a watch, not a candidate.",
+     "idea": "Hallador Energy gas-plant expansion for AI data-centre power demand in MISO"
+    },
+    {
+     "ticker": "VERX",
+     "lean": "unclear",
+     "reason": "The Item 2.05 restructuring has no disclosed size or scope, so there is no measurable driver or clear transmission. Wait for the cost-savings figure and guidance.",
+     "idea": "Vertex Inc. exit/disposal cost 8-K"
+    },
+    {
+     "ticker": "ATCH",
+     "lean": "short",
+     "reason": "Sub-$1 micro-cap, illiquid, with undisclosed terms. Fails the tradability filter.",
+     "idea": "AtlasClear Holdings material agreement and unregistered equity issuance"
+    }
+   ]
+  }
  }
 ]
