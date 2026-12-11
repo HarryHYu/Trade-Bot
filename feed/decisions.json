@@ -15389,5 +15389,389 @@
     }
    ]
   }
+ },
+ {
+  "ts": "2026-12-10 21:56:31.066183",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "ACTU",
+     "lean": "short",
+     "reason": "Routine Nasdaq deficiency notice; no data on the cause, and the notice itself carries a 180-day cure window. A micro-cap with likely thin liquidity and no measurable driver inside six weeks. Fails the act-now and liquidity tests.",
+     "idea": "Nasdaq continued-listing deficiency notice (8-K Item 3.01)"
+    },
+    {
+     "ticker": "AHT",
+     "lean": "short",
+     "reason": "NYSE notice is a known, long-running distress story. Cure periods run months, so the forced-selling catalyst is not within six weeks. Likely already priced and a sub-$1 or illiquid name; no first-hand data on a new driver.",
+     "idea": "NYSE continued-listing standard failure notice"
+    },
+    {
+     "ticker": "TYGO",
+     "lean": "short",
+     "reason": "Listing notice alone has a long cure period (typically 180 days) and no clear forced-seller channel. Small, thin cap; nothing measurable near term beyond the filing itself.",
+     "idea": "Nasdaq Item 3.01 notice for Tigo Energy"
+    },
+    {
+     "ticker": "BNED",
+     "lean": "short",
+     "reason": "Listing notice is slow-burning and likely tied to a late filing or price/equity standard that has a cure window. No evidence of an index deletion date within six weeks, and the stock is not clearly tradable at desk thresholds. Needs the 8-K details and an actual deadline before a slot.",
+     "idea": "Exchange continued-listing notice for Barnes & Noble Education"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-10 22:26:23.377732",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "VNDA"
+     ],
+     "direction_lean": "unclear",
+     "driver": "Vanda's board rejected Bausch Health's unsolicited acquisition proposal. A higher bid, a public bear-hug or a proxy fight could follow. BHC would be the levered acquirer.",
+     "why_now": "The rejection was announced today. The next move (a raised offer, a tender or a proxy fight) usually comes within weeks, and the price is still reacting.",
+     "angle": "Before anything else, pull the proposal letter and the 8-K or press release for the per-share price, the premium to the undisturbed price, the form of consideration (cash or stock) and the financing. Then check VNDA's price against the offer, the float, daily value, and Bausch's leverage and covenant room. Kill the idea if VNDA trades at or above the offer (no spread left) or if BHC's financing looks shaky. If the offer is cash and the gap to the offer is wide, that points long VNDA. If VNDA has already jumped past the offer and BHC is falling on the news, look at BHC as the short side.",
+     "measurable_by": "The SEC 8-K, any SC 13D or DFAN14A filings, the proposal letter, and VNDA's price and volume relative to the offer price.",
+     "sources": [
+      "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNaHlYQ2M1ejRoc3lmU1pPTTNDbVEwTU1yQW44TjFHXzlxaHBkOXc0WmVSMGI0OUc3N010dERlbURCZmZ1VTJrakJvcDE2VGlUZnNqT1FxYS1YbHNwLWNfTmdkV1ZUblpkaXRoZ0EwNHUtcTVOTndFWllxSUxOekhEYTlOYS0xOGRFZDk2bVh2WlhEUEFBUlNPMm1KckYzSW02dDhCTjdSRDZidnBxMnZNM0F2a09DOGo3M3U4U28zNlZwdE8tc0tqWURjVEh6N0JNOGh3SndVYmllNWZLYTJDYzJ5RHk0dw?oc=5"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [
+      1289
+     ],
+     "from_missions": []
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "AUID",
+     "lean": "unclear",
+     "reason": "The 8-K summary gives no terms, counterparty or figures, so there is no measurable driver. It is a watch until the exhibit is read.",
+     "idea": "authID material definitive agreement (Item 1.01)"
+    },
+    {
+     "ticker": "OXBR",
+     "lean": "short",
+     "reason": "A micro-cap Nasdaq deficiency notice is a slow process (a compliance period of months). It is likely illiquid and probably fails the liquidity filter, and it is not a repricing within six weeks.",
+     "idea": "Oxbridge Re Nasdaq listing deficiency"
+    },
+    {
+     "ticker": "VOYA",
+     "lean": "unclear",
+     "reason": "The governance and bylaw amendment has no stated economic effect, and it is probably routine.",
+     "idea": "Voya 8-K bylaw and security holder rights changes"
+    },
+    {
+     "ticker": "GOVX",
+     "lean": "unclear",
+     "reason": "The filing body is unknown, so the terms are unknown. A micro-cap with a likely financing is more likely dilutive, and the stock may fail the liquidity test. Watch it until the terms are read.",
+     "idea": "GeoVax material definitive agreement"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-10 22:56:29.841447",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "TLSS",
+     "lean": "short",
+     "reason": "Only a raw flag with no dossier. Price, size of the financing, terms and discount are unknown. A micro-cap dilution 8-K is probably below the liquidity floor (about $2M a day, price above $1), and the filing details haven't been checked. It is not measurable or tradable yet, so it is a watch at best. Reopen if the 8-K shows a large toxic-convertible issuance and liquidity passes the filter.",
+     "idea": "Transportation & Logistics Systems 8-K: material definitive agreement plus unregistered equity sale, possible dilutive financing"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-11 00:03:11.902492",
+  "kind": "thesis_opened",
+  "ref": "49",
+  "payload": {
+   "tier": "watch",
+   "ticker": "NBIS",
+   "summary": "WATCH, leaning short; do not open a new short today. Nebius faces an unfunded $6-11B 2027 capex gap that is real and material, but the market has already priced it heavily and the short side is crowded, so squeeze risk is high. Catalysts are uncertain in both directions. Verdict fields cap size small: filings and current short interest/borrow are unverified. Probability (0.5) and expected move (10%, midpoint of the 5-15% reaction range) are not stated in the note; the probability is a placeholder. CIFR dropped; WULF is event-only.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-11 00:04:53.697019",
+  "kind": "lead_dismissed",
+  "ref": "1229",
+  "payload": {
+   "reason": "Verdict: pass. The takeover-premium lead is dead because the premium is already in SEGRO's price. Event triggers are armed only for deal-break risk. The note states direction as none (conditional short on a CMA Phase 2 referral); the schema allows only long or short, so short is recorded here. Conviction low; horizon 0 days (20 days conditional on triggers)."
+  }
+ },
+ {
+  "ts": "2026-12-11 00:14:33.640098",
+  "kind": "thesis_opened",
+  "ref": "50",
+  "payload": {
+   "tier": "watch",
+   "ticker": "NBIS",
+   "summary": "No trade. Thesis #49 stays on WATCH. The trigger fired on an old headline (a repost of the August 19, 2026 convertible announcement). Nothing new came out today. The gap is unchanged, the Citi facility adds refinancing pressure, and the stock is fully priced with squeeze risk. Tier: none. Short bias, small size if triggers fire.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-11 00:16:01.649584",
+  "kind": "thesis_opened",
+  "ref": "51",
+  "payload": {
+   "tier": "watch",
+   "ticker": "NBIS",
+   "summary": "Verdict is watch. Drop the short as an entry and keep it under review for a squeeze. Direction is neutral, previously leaning short, and that lean is withdrawn at $90. No trade. The 10 December drop was driven by outside sector and macro news, not Nebius-specific news. The alert trigger was not found, and news was checked only up to 10 December.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-11 00:17:22.345893",
+  "kind": "thesis_opened",
+  "ref": "52",
+  "payload": {
+   "tier": "watch",
+   "ticker": "NBIS",
+   "summary": "No trade. Thesis #50 stays on watch. The trigger fired on old Vineland delay and lawsuit news that is already priced; no new Microsoft/Vineland delay was found. Verdict: watch, short bias, tier none, horizon 42 days. The note gives no numeric probability or expected move, so those fields are placeholders set to 0.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-11 00:18:35.811790",
+  "kind": "lead_dismissed",
+  "ref": "1301",
+  "payload": {
+   "reason": "Verdict is watch, no trade. The short trigger fired on price-news headlines and an article quoting old at-the-market sales, not a new offering. No Nebius offering was found on the newsroom; 6-Ks for 11 Dec remain unverified because searches ran out. Conditions for the short are not met: the stock is 68-69% below its high, volatility is 154%, broker targets are $190-$304, and sector headlines drive the moves. Confidence 0.7 that no offering happened. The note gives no numeric probability or expected move, so those fields are set to 0."
+  }
+ },
+ {
+  "ts": "2026-12-11 00:26:22.584545",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "WULF"
+     ],
+     "direction_lean": "short",
+     "driver": "TeraWulf and its Fluidstack JV are raising $1.275B of secured notes to fund AI/HPC buildout. Debt-funded neocloud capex is a dilution and financing-stress setup. The offtake counterparty (Fluidstack) is a private, thinly capitalised credit.",
+     "why_now": "The offering is being launched now and pricing is imminent, so the terms (coupon, size, covenants) will show how the market values this credit. The Nov 5 AI/chip wipeout on fears of a slower data-centre build raises the odds of a poor reception. WULF is not on the held or rejected lists.",
+     "angle": "Read the 8-K and offering memo first for coupon, collateral, use of proceeds and who guarantees Fluidstack's lease payments (Google backstop?). Compare the coupon with peers' HPC notes. Check the WULF price reaction to the announcement, since a pop would weaken the short. Check the equity-dilution and convertible overhang. Kill if the notes price tight and are heavily oversubscribed, or if the hyperscaler backstop covers the full lease term.",
+     "measurable_by": "WULF 8-K and 144A offering press release (size, coupon, pricing); the lease and offtake terms in the filings; the WULF share price and the new notes' trading yield after pricing.",
+     "sources": [
+      "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQcy1CUnhvdGhDUEx1bTFJVi1mdEU5MGZNYlhtdjd3VF9hcUMzZXZndVlpdlB5SV91R2JVeVpDZG42M3g1V2lybllrb2cyX3pQdG1nT0duNl95YzNxcDB5MEk4QnZyWkpZcVBpT0ZnNWFHN3JneDNHemI5SW5lODZyMHdvYkx2cXAySDRfQWNfV0VzdG5oQVMtRVpkUTJyWVlVUkx3NDF1NDJYUQ?oc=5"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [
+      1302
+     ],
+     "from_missions": []
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "APLD",
+     "lean": "long",
+     "reason": "APLD and CRWV are already on the desk watch list as open. The 150MW lease is contracted news that is likely priced, and the Nov 5 AI-capex fears cut against chasing it. No new information beyond the headline.",
+     "idea": "Applied Digital's additional 150MW CoreWeave lease in North Dakota"
+    },
+    {
+     "ticker": "CRWV",
+     "lean": "unclear",
+     "reason": "Already held on watch. The lease adds a capex burden to CoreWeave, but there is no new data in the flag.",
+     "idea": "CoreWeave's expanded footprint from the APLD lease"
+    },
+    {
+     "ticker": "IVA",
+     "lean": "short",
+     "reason": "The ADS has already collapsed from $2.97 to about $0.52-0.56, so it fails the $1 price floor and the not-priced test. The Inventiva default covenant is real but priced.",
+     "idea": "Inventiva financing covenant stress after the NATiV3 histology read delay"
+    },
+    {
+     "ticker": "MDGL",
+     "lean": "short",
+     "reason": "The whistleblower suit is small and the drop already happened. The read-across is indirect and there is no dated catalyst inside six weeks.",
+     "idea": "Madrigal read-across from the MASH histology issue and the Charlton suit"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-11 00:56:45.701638",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "PSX",
+      "VLO",
+      "MPC"
+     ],
+     "direction_lean": "short",
+     "driver": "Refiners are selling off on record Q3 results while diesel cracks fall from their 2026 peaks. Brent is about $89-90 and pricing a glut despite Hormuz being largely shut. The movers bank treats this pattern as confirmation for a refiner short.",
+     "why_now": "CRAK is about 23% below its 52-week high and PSX fell 13.7% in the month after results. Cracks are still historically high, so there is room to fall further. The EIA December STEO sees inventories building, and Brent is down about 16% over 60 days.",
+     "angle": "First check the weekly EIA diesel and gasoline crack series and refinery utilisation. Then check the supply response (export quotas, restarts) and the CRAK ETF trend. Judge how much of the sector derating has already happened. The EIA's call for high distillate margins through winter and a Hormuz reopening or escalation are the kill risks. MPC's $5bn buyback is a support, so PSX or VLO are cleaner shorts. If the 3-2-1 crack stabilises, kill it.",
+     "measurable_by": "EIA weekly refinery utilisation and inventories, NYMEX ULSD and RBOB crack spreads versus Brent, CRAK ETF price, and the EIA December STEO",
+     "sources": [
+      "https://www.ogj.com/general-interest/economics-markets/news/55423792/eia-brent-to-average-85-bbl-in-2027-as-global-oil-inventories-build",
+      "https://www.zeebiz.com/markets/commodities/news-oil-prices-tumble-over-6-in-a-week-5-factors-driving-the-decline-in-brent-and-wti-406776"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1545
+     ]
+    },
+    {
+     "tickers": [
+      "HNRG"
+     ],
+     "direction_lean": "short",
+     "driver": "Hallador is a non-obvious neocloud and AI-power financing link. The $800M Turtle Creek gas plant is financed on paper but not fully funded. A commercial operation date (COD) slip would be an event of default under its KLIM lending facility. A new $75M at-the-market (ATM) share sale was filed on 4 Dec.",
+     "why_now": "Neocloud delay signals are now explicit: Nscale paused its West Virginia build, Nvidia's late 10-Q warned on neocloud partners, and Microsoft flagged late third-party capacity. Dilution via the ATM is live. Shares are down about 59% over 250 sessions despite record bilateral capacity prices of $550/MW-day, so the market is not paying for the contract book.",
+     "angle": "Read the latest 10-Q and 8-Ks for Turtle Creek notice-to-proceed status, remaining funding, KLIM covenants, COD date and the ATM usage. Check daily value against the liquidity rule, because the stock may need half size. Kill it if COD is reaffirmed with full funding, or if the shares have already collapsed so far that the short is crowded.",
+     "measurable_by": "Hallador 10-Q and 8-K filings (ATM prospectus supplements, KLIM credit agreement terms, Turtle Creek COD milestones), MISO capacity auction results, and ATM sales disclosed in the filings",
+     "sources": [
+      "https://finance.yahoo.com/energy/articles/hallador-board-approves-final-investment-110000963.html",
+      "https://www.utilitydive.com/news/miso-capacity-prices-fall-new-supply-outpaces-demand-growth/"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1544,
+      1537
+     ]
+    },
+    {
+     "tickers": [
+      "IREN",
+      "CIFR"
+     ],
+     "direction_lean": "short",
+     "driver": "Neocloud tenant and landlord credit stress. IREN fell 6-7% on Dec 10 and is down about 35% over the month. Microsoft is tightening its capacity review on Nebius, IREN and Nscale projects. CIFR carries tenant concentration risk to neocloud tenants.",
+     "why_now": "Several delay signals landed within days: the Nscale West Virginia pause on Dec 9, the Nvidia 10-Q neocloud warning, and CoreWeave CDS above 1,000bp. The Fed hiked on Dec 9, which raises financing costs for capex-heavy names.",
+     "angle": "Check IREN and CIFR filings for tenant contracts, prepayments, funded capex and Microsoft contract milestones, and compare them with the Nebius delay pattern. Prefer the name with the weakest funding and the most single-tenant exposure. Kill it if a hyperscaler contract or financing is announced, and respect the squeeze risk after a 35% fall (NBIS rallied 10-13% in one day on Dec 3).",
+     "measurable_by": "IREN and CIFR 8-Ks and 10-Qs, Microsoft contract and delivery disclosures, convertible issuance, and CoreWeave and Oracle CDS levels",
+     "sources": [
+      "https://www.aol.com/articles/nebius-group-sinks-13-4-141332000.html",
+      "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000490/crwv-20261207.htm"
+     ],
+     "urgency": "now",
+     "priority": 2,
+     "from_leads": [],
+     "from_missions": [
+      1534,
+      1537
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "NBIS",
+     "lean": "unclear",
+     "reason": "Already researched or killed several times in the last 7 days and rejected by the filter. The new flags (5GW power target, prepayments above 100%, $4.5B convertible) are company statements, and the dossier's funding-gap analysis is already known. No new information that changes the case.",
+     "idea": "Nebius demand, prepayment and convertible-offering flags"
+    },
+    {
+     "ticker": "CRWV",
+     "lean": "short",
+     "reason": "Already on the desk watch list as open. The Jane Street financing and the credit stress are known, and the dilutive raise at $60 is priced.",
+     "idea": "CoreWeave credit stress and Jane Street package"
+    },
+    {
+     "ticker": "NVDA",
+     "lean": "short",
+     "reason": "Researched repeatedly and rejected in the last 7 days. The stock fell about 14% on the SEC accounting report and the forward P/E is near 8.7x. Much of the news is priced, and primary sources could not be opened.",
+     "idea": "Nvidia accounting and Megaspeed probe"
+    },
+    {
+     "ticker": "ALVO",
+     "lean": "short",
+     "reason": "The approval spike fully reversed. Launch timing is still unannounced and Eylea is a slow erosion story, so there is no dated catalyst in the next six weeks.",
+     "idea": "Alvotech Jyelei Eylea biosimilar approval"
+    },
+    {
+     "ticker": "GEV",
+     "lean": "unclear",
+     "reason": "The Redburn oversupply call versus the backlog is a timing dispute with no measurable near-term data.",
+     "idea": "GE Vernova backlog versus oversupply call"
+    },
+    {
+     "ticker": "ALLR",
+     "lean": "short",
+     "reason": "Micro-cap dilution names fail the tradability filter: share price near or below $1 and thin daily value. The 8-K terms are clear, but the names are not tradable.",
+     "idea": "Opaque 8-K dilution batch (ALLR, AUID, TLSS, ATCH, GOVX)"
+    },
+    {
+     "ticker": "AHT",
+     "lean": "short",
+     "reason": "Already suspended and trading OTC, so there is no listed tradable security and the move has happened.",
+     "idea": "NYSE suspension of Ashford Hospitality Trust"
+    },
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "The tanker lift from attacks and freight is already visible. It depends on unverified IRGC claims and a binary diplomatic outcome, with no clear measurable edge versus the refiner short.",
+     "idea": "Tanker equities on Hormuz attacks"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-11 01:26:19.501454",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "IREN"
+     ],
+     "direction_lean": "short",
+     "driver": "Armed trigger fired on an IREN equity or convertible offering. Dilution plus a financing overhang for a capex-heavy neocloud, in a market where AI/data-centre names were just sold hard.",
+     "why_now": "The trigger fired today. Offering pricing and discount set the near-term repricing, and the desk's movers bank flags neocloud financing and dilution as a move-to-avoid or short signal.",
+     "angle": "First check the 8-K/424B for size, pricing, discount to last close, use of proceeds, and any capped call or hedging. Then check the price reaction and borrow availability. Kill it if the discount is small and the stock has already dropped 10%+ (priced), if the raise is well covered by signed contracts, or if the capped call cuts the hedging-driven pressure.",
+     "measurable_by": "SEC filings (8-K, 424B5/prospectus supplement) for offering size and price; daily price and volume vs the offer price; short borrow data.",
+     "sources": [
+      "lead#1315 armed trigger: IREN offering or convertible"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [
+      1315
+     ],
+     "from_missions": []
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "NBIS",
+     "lean": "long",
+     "reason": "The desk has researched NBIS repeatedly, and it was rejected in the last 7 days. The $27B Meta deal is a headline with no new first-hand data in this flag, and any pop is likely priced. The no-sympathy-chase rule applies.",
+     "idea": "Meta ~$27B AI infrastructure pact with Nebius lifts backlog"
+    },
+    {
+     "ticker": "META",
+     "lean": "unclear",
+     "reason": "The $27B contract is small relative to Meta's size and offers no clear repricing. The real read-through is to Nebius, which is already covered.",
+     "idea": "Meta as counterparty to the Nebius deal"
+    }
+   ]
+  }
  }
 ]

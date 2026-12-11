@@ -40,10 +40,13 @@
   "direction": null,
   "probability": 0.45,
   "notes": "",
-  "status": "open",
-  "actual": null,
-  "outcome": null,
-  "score": null,
+  "status": "resolved",
+  "actual": 41.33000183105469,
+  "outcome": "yes",
+  "score": {
+   "happened": true,
+   "brier": 0.3025
+  },
   "auto": {
    "symbol": "AVIO.MI",
    "op": "move_pct_ge",
@@ -51,7 +54,8 @@
    "ref": 39.599998474121094,
    "mode": "any"
   },
-  "thesis_id": 25
+  "thesis_id": 25,
+  "resolved": "2026-12-11"
  },
  {
   "id": "P3",
@@ -148,10 +152,13 @@
   "direction": null,
   "probability": 0.775,
   "notes": "",
-  "status": "open",
-  "actual": null,
-  "outcome": null,
-  "score": null,
+  "status": "resolved",
+  "actual": 667.8909912109375,
+  "outcome": "yes",
+  "score": {
+   "happened": true,
+   "brier": 0.0506
+  },
   "auto": {
    "symbol": "MRO.L",
    "op": "move_pct_ge",
@@ -159,6 +166,61 @@
    "ref": 537.4000244140625,
    "mode": "any"
   },
-  "thesis_id": 45
+  "thesis_id": 45,
+  "resolved": "2026-12-11"
+ },
+ {
+  "id": "P7",
+  "subject": "NBIS",
+  "question": "Falls 10% within 30 trading days (thesis #49, watch)",
+  "kind": "probability",
+  "made": "2026-12-11",
+  "resolve_by": "2027-01-22",
+  "low": null,
+  "high": null,
+  "point": null,
+  "consensus": null,
+  "direction": null,
+  "probability": 0.5,
+  "notes": "",
+  "status": "open",
+  "actual": null,
+  "outcome": null,
+  "score": null,
+  "auto": {
+   "symbol": "NBIS",
+   "op": "move_pct_le",
+   "level": 10.0,
+   "ref": 90.2300033569336,
+   "mode": "any"
+  },
+  "thesis_id": 49
+ },
+ {
+  "id": "P8",
+  "subject": "NBIS",
+  "question": "Falls 10% within 30 trading days (thesis #51, watch)",
+  "kind": "probability",
+  "made": "2026-12-11",
+  "resolve_by": "2027-01-22",
+  "low": null,
+  "high": null,
+  "point": null,
+  "consensus": null,
+  "direction": null,
+  "probability": 0.5,
+  "notes": "",
+  "status": "open",
+  "actual": null,
+  "outcome": null,
+  "score": null,
+  "auto": {
+   "symbol": "NBIS",
+   "op": "move_pct_le",
+   "level": 10.0,
+   "ref": 90.2300033569336,
+   "mode": "any"
+  },
+  "thesis_id": 51
  }
 ]

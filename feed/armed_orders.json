@@ -119,7 +119,7 @@
   "level": 11.5,
   "keywords": [],
   "description": "IREN closes below $11.50 \u2192 short",
-  "status": "armed",
+  "status": "cancelled",
   "created": "2026-12-03 00:33:16.056860",
   "fired": null,
   "note": ""
@@ -138,10 +138,10 @@
    "convertible"
   ],
   "description": "Event: IREN offering or convertible \u2192 short. Send back for a fast check on pricing and discount.",
-  "status": "armed",
+  "status": "fired",
   "created": "2026-12-03 00:33:16.056868",
-  "fired": null,
-  "note": ""
+  "fired": "2026-12-11 00:58:13.082360",
+  "note": "news: Neocloud tenant and landlord credit stress. IREN fell 6-7% on Dec 10 and is down about 35% over the month. Microsoft is tightening its capacity review on Nebius, IREN and Nscale projects. CIFR carries tenant concentration risk to neocloud tenants. https://www.aol.com/articles/nebius-group-sinks-13-4-141332000.html"
  },
  {
   "id": 9,
@@ -158,7 +158,7 @@
    "widened"
   ],
   "description": "Event: CoreWeave loan pulled (or widened) \u2192 short IREN/CRWV, fast check.",
-  "status": "armed",
+  "status": "cancelled",
   "created": "2026-12-03 00:33:16.056871",
   "fired": null,
   "note": ""
@@ -670,10 +670,10 @@
    "exchange"
   ],
   "description": "MARA + convertible + exchange -> short (fast check)",
-  "status": "armed",
+  "status": "fired",
   "created": "2026-12-06 01:03:32.235140",
-  "fired": null,
-  "note": ""
+  "fired": "2026-12-11 01:31:13.412097",
+  "note": "news: Re-check watch: MARA "
  },
  {
   "id": 38,
@@ -689,7 +689,7 @@
    "shares"
   ],
   "description": "MARA + offering + shares -> short",
-  "status": "armed",
+  "status": "cancelled",
   "created": "2026-12-06 01:03:32.235148",
   "fired": null,
   "note": ""
@@ -708,10 +708,10 @@
    "collateral"
   ],
   "description": "CleanSpark + margin + collateral -> short",
-  "status": "armed",
+  "status": "fired",
   "created": "2026-12-06 01:03:32.235150",
-  "fired": null,
-  "note": ""
+  "fired": "2026-12-11 01:31:15.551316",
+  "note": "news: Re-check watch: MARA "
  },
  {
   "id": 40,
@@ -1236,7 +1236,7 @@
    "withdraw"
   ],
   "description": "Short APLD: headline contains Applied Digital, notes, postpone (or withdraw)",
-  "status": "armed",
+  "status": "cancelled",
   "created": "2026-12-10 01:02:56.008261",
   "fired": null,
   "note": ""
@@ -1255,7 +1255,7 @@
    "terminated"
   ],
   "description": "Short CRWV: headline contains CoreWeave, Jane Street, terminated",
-  "status": "armed",
+  "status": "cancelled",
   "created": "2026-12-10 01:02:56.008266",
   "fired": null,
   "note": ""
@@ -1270,10 +1270,10 @@
   "level": 10.78,
   "keywords": [],
   "description": "Short APLD: close below $10.78, the 52-week low, would mean the market is rejecting the financing story",
-  "status": "armed",
+  "status": "fired",
   "created": "2026-12-10 01:02:56.008269",
-  "fired": null,
-  "note": ""
+  "fired": "2026-12-11 15:01:16.879961",
+  "note": "price 10.69 below 10.78"
  },
  {
   "id": 72,
@@ -1328,5 +1328,222 @@
   "created": "2026-12-10 01:04:27.309825",
   "fired": "2026-12-10 01:13:18.183655",
   "note": "news: Applied Digital Secures $350M Revolver as CoreWeave Lease Move Takes Shape - TheEnergyMag https://news.google.com/rss/articles/CBMiwwFBVV95cUxPeWxtWG9PWlF4V3B4dkdZZVY4bnQ2UXlzYmlzWlBWZGJaNG5TSnFRZ1R2eGJsWEtJT0JjcVdGV2kzM3VXTTNpeHplSXhZN29SXy1SSmtYcC1RS19qRWlvWUxoeW0wMnZEbzRVTU5GYnF5VXhlYndfSVdqcjhQWjBhQnF1SUtvZ1pPRlQzcVgxODFGVkI0aDVHSFA3NWhxSFVRMkpHOFF5UXZZY2RPMlN3OXUyY25aeExSVFFOTS1JV1FCZzA?oc=5"
+ },
+ {
+  "id": 75,
+  "thesis": 49,
+  "ticker": "NBIS",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "nebius",
+   "convertible",
+   "offering"
+  ],
+  "description": "Short NBIS (fast check: size vs gap, conversion premium)",
+  "status": "fired",
+  "created": "2026-12-11 00:03:11.927325",
+  "fired": "2026-12-11 00:13:16.245083",
+  "note": "news: Nebius Group Announces Proposed Private Offering Of $4.50 Billion Of Convertible Senior Notes - TradingView https://news.google.com/rss/articles/CBMi9AFBVV95cUxPZ2NXSG1YYzlFN0VGaXpNRm9ZMl9GLVhMRmJKNFpFcExxeXhQSEFmYUhWZ0RZWWNvYTB5OXJaaEI1Qkx0OU9tRkl4TGRTRVh6YlI0Z3ZYRmdIcUdFOU8zcmFROEEtUXV4TTBKRi1NZTh3NlhscTZFRlprX2pEVV9FZEVfWG41SG9Zd0VINXRHNU1xcnVPcVIwVjBGZUZpRWF6ZzBGeWNXRUNkcGFTWjBHc3ZxV2pCZmhOOTY3ckxiaEZMVi1yRlRRYTY4aWRYV19ZTlBGNDVtc21jU1h4bjl3bjNlZDYzVlk1VENnVllXT29YYWN1?oc=5"
+ },
+ {
+  "id": 76,
+  "thesis": 49,
+  "ticker": "NBIS",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "terawulf",
+   "bond",
+   "postponed",
+   "pulled"
+  ],
+  "description": "Short WULF",
+  "status": "cancelled",
+  "created": "2026-12-11 00:03:11.927331",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 77,
+  "thesis": 49,
+  "ticker": "NBIS",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "nebius",
+   "asset-backed",
+   "financing"
+  ],
+  "description": "Kill the short or review for a squeeze (no automatic trade)",
+  "status": "fired",
+  "created": "2026-12-11 00:03:11.927333",
+  "fired": "2026-12-11 00:14:35.064104",
+  "note": "news: Armed trigger fired: NBIS "
+ },
+ {
+  "id": 78,
+  "thesis": 50,
+  "ticker": "NBIS",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "nebius",
+   "proposed",
+   "offering"
+  ],
+  "description": "Fast check first: the release must be dated after 2026-12-11.",
+  "status": "cancelled",
+  "created": "2026-12-11 00:14:33.661163",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 79,
+  "thesis": 50,
+  "ticker": "NBIS",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "nebius",
+   "vineland",
+   "delay"
+  ],
+  "description": "Another Microsoft/Vineland delay",
+  "status": "fired",
+  "created": "2026-12-11 00:14:33.661168",
+  "fired": "2026-12-11 00:16:16.526069",
+  "note": "news: Armed trigger fired: NBIS "
+ },
+ {
+  "id": 80,
+  "thesis": 50,
+  "ticker": "NBIS",
+  "direction": "short",
+  "kind": "price",
+  "op": "close_below",
+  "level": 72.0,
+  "keywords": [],
+  "description": "Close below $72 \u2192 short, small size",
+  "status": "cancelled",
+  "created": "2026-12-11 00:14:33.661170",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 81,
+  "thesis": 51,
+  "ticker": "NBIS",
+  "direction": "long",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "nebius",
+   "asset-backed",
+   "financing"
+  ],
+  "description": "Event, long (squeeze review): headline contains Nebius, asset-backed, financing.",
+  "status": "cancelled",
+  "created": "2026-12-11 00:16:01.757993",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 82,
+  "thesis": 51,
+  "ticker": "NBIS",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "nebius",
+   "offering",
+   "shares",
+   "convertible"
+  ],
+  "description": "Event, short (fast check): headline contains Nebius, offering, shares or convertible. Only short if it is pure new shares at a discount and the stock fails to recover the same day.",
+  "status": "fired",
+  "created": "2026-12-11 00:16:01.758000",
+  "fired": "2026-12-11 00:17:23.710537",
+  "note": "news: Armed trigger fired: NBIS "
+ },
+ {
+  "id": 83,
+  "thesis": 51,
+  "ticker": "NBIS",
+  "direction": "short",
+  "kind": "price",
+  "op": "close_below",
+  "level": 73.5,
+  "keywords": [],
+  "description": "Price, short (small): close below $73.50, the 52-week low. That would mean the stock has broken support and the squeeze risk is gone.",
+  "status": "cancelled",
+  "created": "2026-12-11 00:16:01.758002",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 84,
+  "thesis": 52,
+  "ticker": "NBIS",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "vineland",
+   "injunction"
+  ],
+  "description": "Headline contains Vineland and injunction (or restraining order). A court move to restrict the site would be the first new, binary development.",
+  "status": "armed",
+  "created": "2026-12-11 00:17:22.362554",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 85,
+  "thesis": 52,
+  "ticker": "NBIS",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "microsoft",
+   "nebius",
+   "terminate"
+  ],
+  "description": "Headline contains Microsoft, Nebius and terminate (or cancel). This would be an actual reduction in the contract.",
+  "status": "armed",
+  "created": "2026-12-11 00:17:22.362558",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 86,
+  "thesis": 52,
+  "ticker": "NBIS",
+  "direction": "short",
+  "kind": "price",
+  "op": "close_below",
+  "level": 73.5,
+  "keywords": [],
+  "description": "Price trigger: a close below $73.50, the 52-week low, showing forced selling continuing as financing worries spread through the sector.",
+  "status": "armed",
+  "created": "2026-12-11 00:17:22.362560",
+  "fired": null,
+  "note": ""
  }
 ]

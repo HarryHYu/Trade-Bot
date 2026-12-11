@@ -2403,7 +2403,7 @@
   "p": 0.0,
   "move": 20.0,
   "horizon": 30,
-  "status": "open",
+  "status": "closed",
   "driver": "BTC weekend crash to about $43k on quantum-computing fear, plus a Fed hike on 9 Dec, mostly priced at Monday open",
   "mechanism": "BTC price times about 1.6x leverage on MSTR equity; a BTC sale reaches only the narrative, not bitcoin value per share",
   "checks": [
@@ -2478,7 +2478,7 @@
   "p": 0.0,
   "move": 0.0,
   "horizon": 30,
-  "status": "open",
+  "status": "closed",
   "driver": "STRC buybacks drain USD Cash ($810.6M) and buyback authorization ($893.3M) in about 4 weeks, forcing a choice between Reserve draws, BTC sales, common dilution, or abandoning the STRC bid, with BTC at about $42K versus a $75,424 average cost",
   "mechanism": "Strategy uses most spare cash to buy back STRC to hold it near $100 par. At roughly $230M a week, USD Cash and remaining authorization run out around early January, forcing one of four bad options for the common stock: Reserve draw, BTC sale, sub-1x mNAV common sale, or losing STRC support.",
   "checks": [
@@ -2553,7 +2553,7 @@
   "p": 0.3,
   "move": 0.0,
   "horizon": 35,
-  "status": "open",
+  "status": "closed",
   "driver": "Bridge loan expiry on 31 Dec and unfinanced Rockdale/Corsicana debt forcing dilution",
   "mechanism": "Bridge loan expires 31 Dec, Corsicana debt is not raised and the bitcoin cushion is gone, so Riot is forced to dilute and the stock reprices down within six weeks",
   "checks": [
@@ -2627,7 +2627,7 @@
   "p": 0.0,
   "move": 0.0,
   "horizon": 30,
-  "status": "open",
+  "status": "closed",
   "driver": "Bitcoin price, transmitted through hashprice (mining revenue per unit of hashrate)",
   "mechanism": "Lower bitcoin lowers mining revenue against costs that do not move, causing cash losses at MARA; fair-value markdowns on held bitcoin show up in results reported in February; possible forced bitcoin sales or dilutive capital raises. The stocks are heavily shorted and have already fallen 55-61% in 60 days.",
   "checks": [
@@ -3485,7 +3485,7 @@
   "opened": "2026-12-10 01:02:55.985779",
   "ticker": "APLD",
   "type": "neocloud / AI data-center infrastructure",
-  "tier": "watch",
+  "tier": "small",
   "direction": "short",
   "p": 0.25,
   "move": 0.0,
@@ -3637,5 +3637,317 @@
   },
   "cap_reasons": null,
   "note": "I recommend we pass. The lead's freshest evidence is either wrong or has already reversed, and a fully priced, heavily shorted name whose financing just got fixed is a bad short. It stays on watch with three triggers armed.\n\n## 1. The driver as a mechanism\nThird-party GPU capacity (neoclouds and landlords) is arriving late. That pushes revenue recognition to later quarters, keeps capex and interest running before revenue starts, and makes credit dearer. CoreWeave's credit is the channel into Applied Digital (APLD) and the bitcoin-miner landlords. The driver is real, but it **shifts timing rather than destroying demand**. On Microsoft's call, Hood said \n\"Some third-party capacity deliveries we expected in Q1 were delayed\"\n, and a call summary says \nshe also stressed twice that demand still exceeds supply\n. Nebius says the New Jersey delay \nwas due to discussions about expanding power capacity, not cancellation\n.\n\n## 2. Corroboration: two parts of the lead fail\n- **The \"$3.1B Nvidia-backed loan\" is not CoreWeave's.** It \nwould fund Indonesia's Zankore to buy Nvidia GPUs, backed by Nvidia's agreement to buy any unsold compute for six years\n. The evaluator attached the wrong loan to CoreWeave.\n- **CoreWeave's own loan has been placed, not stalled.** \nCoreWeave got a critical boost on Thursday when it raised US$4.347bn from lenders\n, and the arranging banks \naccelerate[d] the deadline for commitments after being inundated with more than US$10bn of orders\n. \nFitch gives CoreWeave's $4.3 billion Meta-backed delayed-draw loan an expected A- rating\n. One caveat: the prospectus \ndescribes a proposed delayed draw term loan facility of up to about $4.3 billion...but the facility remains unfinalized\n, so final closing still needs checking.\n- **The equity raise points the other way from a distress signal.** It is \n43 million pre-funded warrants at $60 a share, plus 50 million detachable warrants with an exercise price of $95\n. \nThe $60 price is a 25% premium to CoreWeave's closing stock price on Dec. 4\n. CoreWeave also \nadded that it now has sufficient capital to fund its customer backlog through 2027\n.\n- **Verified as stated:** the Bloomberg Intelligence cut (\n$754.8B from $1.27T\n), the record CDS (\n1,314 basis points, implying a 68% five-year default probability\n), and Microsoft's delay comment.\n\n## 3. Checks\n- **real_and_size:** The delays are real. For CoreWeave they mostly move revenue between quarters. That said, $10.97B of principal falls due in 2027, so timing slips do matter for the credit.\n- **noticed: fully priced.** CRWV is down 46% over 60 days and 67% from its high. APLD is down 47% over 60 days and NBIS down 56%. Short interest is \n87,470,233 shares short (18.8% of shares outstanding), 1.2 days to cover\n, and it is \nup 25% in the two most recent reporting periods\n. Implied volatility is around 155%.\n- **transmission:** CoreWeave's next results are on 26 Feb 2027, outside the 6-week window. Nothing reported in that window would force a repricing.\n- **reversal: under way.** The financing worries were the \"why now\", and they eased this week through the loan placement and the premium equity raise.\n- **override: two bigger forces are moving these stocks.**\n  - **OpenAI:** a \nWall Street Journal report that OpenAI was falling behind its internal revenue targets\n put CoreWeave's \n$22.4B OpenAI contracts in focus\n.\n  - **Nvidia:** it filed late and disclosed control issues (NT 10-Q, a board investigation, material weaknesses).\n  \n  AI-sector moves of this kind swamp the capacity-delay driver.\n- **reaction:** Shorting into resolved financing with roughly 19\u201325% short interest carries real squeeze risk.\n\n**APLD against WULF pair:** this doesn't work cleanly.\n- APLD's new $1.49B of notes do show capital getting dearer. They \nwere priced at 95.607 per cent of face value\n with an 8.5% coupon, against a prior issue of \n6.750% Senior Secured Notes due 2031 (issued at 98% of par)\n. But the deal was placed, and the new building is backed by a Meta lease, not CoreWeave.\n- TeraWulf's Google guarantee only takes effect once each data hall reaches its commencement date, starting in late 2027. So the long side carries construction risk too.\n\n## 4. Catalyst and kill criteria\nThere is no forcing catalyst within 6 weeks. The short would be proven right by:\n- a hyperscaler cancelling or terminating a lease with CoreWeave;\n- the Meta-backed loan failing to fund;\n- CoreWeave pre-announcing a revenue miss.\n\n## 5. Monitor\n**News searches:**\n- \"CoreWeave loan closes / funded\"\n- \"CoreWeave lease termination\"\n- \"OpenAI CoreWeave contract\"\n- \"Applied Digital CoreWeave lease\"\n- \"Nvidia 10-Q filed\"\n- \"Silicon Data B200 index\"\n\n**Pages to check:**\n- SEC EDGAR CoreWeave filings (CIK 1769628)\n- SEC EDGAR APLD filings (CIK 1144879)\n- Galaxy Helios ready-for-service updates. CoreWeave \ncan terminate for delays of more than 180 days past the ready-for-service dates\n.\n\n## 6. Triggers\n1. **Price, short CRWV:** a close below $37.40, the 52-week low. That would be a breakdown even with the financing fixed.\n2. **Event, short CRWV:** a headline containing \"CoreWeave\", \"Microsoft\" and \"terminate\" (or \"cancel\").\n3. **Event, short APLD:** a headline containing \"Applied Digital\", \"CoreWeave\" and \"lease\" (an amendment or deferral).\n\n## Diligence\nI couldn't finish the diligence because I hit the search tool's usage limit, so everything below is partial.\n- **filings:** The S-3ASR, the equity pricing (Dec 7) and APLD's 8-K for the notes (Dec 8) are known. I haven't checked Form 4s or 13Gs (unverified).\n- **earnings quality:** unverified. Q3 revenue was $3.66B (up 168%) and beat consensus, but the company is loss-making.\n- **product scope:** GPU cloud capacity. Contracts include termination rights if delivery is late.\n- **buyer channel:** Microsoft, OpenAI, Meta, Jane Street, with Nvidia buying unsold capacity. The buyers are concentrated.\n- **materiality:** Timing slips touch a few hundred million to low billions of revenue per quarter, agai"
+ },
+ {
+  "id": 49,
+  "opened": "2026-12-11 00:03:11.901544",
+  "ticker": "NBIS",
+  "type": "neocloud",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.5,
+  "move": 10.0,
+  "horizon": 30,
+  "status": "open",
+  "driver": "Unfunded 2027 capex gap of $6-11B for Nebius, with the Q4 spend to come out of cash",
+  "mechanism": "Gap can only be filled by new equity or convertible bonds, or by cutting capex (which would hurt the revenue path), so it leads to dilution or a higher cost of capital",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "The gap is real and material: $6-11B against about $26B of market value."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "The market has fully noticed: NBIS is down 57% over 60 days, 42% over 20 days and 68% from its high, and the price has moved fast to reflect the driver."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "Timing is uncertain. Management says it will raise opportunistically, so it may wait for a better price rather than raise in the next six weeks."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "High squeeze risk. An asset-backed deal closing, a large prepayment or Microsoft confirming the timetable would cause a sharp rally given the crowded short."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "Macro is the bigger force (OpenAI revenue and AI spending worries, rate-hike talk, Nvidia CFO caution on neoclouds). It points the same direction as the thesis, so it is not specific to Nebius."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "A convertible or equity raise at depressed prices would be read negatively (5-15% drop), but at 68% off the high a funding close is often treated as a clearing event that removes the overhang."
+   }
+  ],
+  "catalysts": [
+   "Nebius covering the $6-11B gap with equity or convertibles",
+   "TeraWulf $5.25B bond pricing or failing",
+   "Contagion from Nscale's financing"
+  ],
+  "kill": [
+   "Nebius closes asset-backed or prepayment financing of $10B or more",
+   "Microsoft confirms the Vineland schedule",
+   "WULF bond prices at full size at or below 10%"
+  ],
+  "summary": "WATCH, leaning short; do not open a new short today. Nebius faces an unfunded $6-11B 2027 capex gap that is real and material, but the market has already priced it heavily and the short side is crowded, so squeeze risk is high. Catalysts are uncertain in both directions. Verdict fields cap size small: filings and current short interest/borrow are unverified. Probability (0.5) and expected move (10%, midpoint of the 5-15% reaction range) are not stated in the note; the probability is a placeholder. CIFR dropped; WULF is event-only.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Read Nebius Q3 6-K (12 Nov) and TeraWulf Google-backstop 8-K. Did not check Nebius 6-Ks after Q3, Form 4/13D/13G filings, or current borrow and short interest. Short interest data is Aug-Oct (17-27%), not current.",
+   "earnings_quality": "Q3 revenue $981M, up 571%, with 53% adjusted EBITDA margin for AI Cloud. Not yet profit positive (pre-tax breakeven guided for end-2027). Guidance was cut, not beaten.",
+   "product_scope": "GPU cloud capacity with no regulatory label limits. Constraints are power and site delivery.",
+   "buyer_channel": "Microsoft and Meta (investment grade) plus AI labs. Microsoft is reportedly tightening oversight of these deals.",
+   "materiality": "Gap $6-11B vs about $26B market value and $12-13B of 2027 revenue guidance.",
+   "competition": "CoreWeave, IREN, Nscale and hyperscaler in-house builds. Microsoft can move work elsewhere.",
+   "consensus_and_guidance": "2027 guidance set 12 Nov, after the Vineland delay but before Nscale's pause and Bloomberg Intelligence's cut. Broker targets after the sell-off not checked.",
+   "unverified": [
+    "Market value share count (August short-interest figure)",
+    "Nebius 6-Ks after Q3",
+    "Form 4/13D/13G filings",
+    "Current borrow and short interest",
+    "Microsoft contract terms ($17.4B vs $19.4B, from memory)",
+    "Broker targets after the sell-off"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "## Research note: neocloud funding gap (NBIS / WULF / CIFR), 10 Dec 2026\n\n**Verdict: WATCH, leaning short. Don't open a new short today.** The driver is real and getting worse, and today's Nscale news adds to it. But the market has already priced it heavily, the short side is crowded, and the catalysts that could prove us right in the next six weeks are uncertain. The ones that could squeeze a short are just as likely. Chasing NBIS now means shorting a stock that has already fallen 42% in 20 days, with 154% volatility and a history of 17\u201327% short interest. That repeats the \"public data already priced\" mistake in our record.\n\n### 1. How the driver works\nNebius's Q3 shareholder letter (6-K, 12 Nov, primary source) guides to $40\u201345B of 2027 capex and $12\u201313B of 2027 revenue. It says prepayments plus asset-backed financing on existing investment-grade contracts will cover 75\u201385% of that. Cash was $7.4B at quarter-end, plus some equity stakes in other companies.\n- **The gap:** $6\u201311B is not funded, and Q4 spending is still to come out of that cash. That gap can only be filled with new equity or convertible bonds, or by cutting capex, which would hurt the revenue path.\n- **Size:** at $90, Nebius is worth roughly $26B. That figure comes from an August short-interest share count and is not verified. So the gap is about 25\u201340% of the market value. That is material.\n- **The asset-backed piece is late:** the $10\u201315B secured against the Microsoft and Meta contracts is described as coming in 1H27, tied to that capacity going live. Vineland is the delayed part of that capacity.\n- **Delays are already in the guidance:**\n  - The rest of the Microsoft capacity at Vineland, New Jersey has moved to Q2 2027 (power is switching to Bloom fuel cells).\n  - 2026 revenue was cut to the low end of the $3.0\u20133.4B range.\n  - The December ARR target has moved to February.\n- **Financing is getting harder across the sector:**\n  - Nscale paused its West Virginia Anthropic campus today over financing, and says the financing should close in Q1 2027.\n  - TeraWulf is marketing up to $5.25B of bonds at a reported 9.5\u201310%. Its October 2025 deal priced at 7.75%.\n  - Spreads on AI project bonds have moved toward single-B junk levels.\n- **Microsoft contract, $17.4B vs $19.4B:** this is most likely the original 2025 announcement, a $17.4B base that can rise to $19.4B with extra services. I'm relying on memory for that; it's not re-checked. Secondary sources say Microsoft has a termination right after a grace period, plus late-delivery penalties. I did not see the actual terms.\n\n### 2. The checks\n| Check | Verdict |\n|---|---|\n| real_and_size | **Yes.** The gap is real and material: $6\u201311B against about $26B of market value. |\n| noticed | **Fully.** NBIS is down 57% over 60 days, 42% over 20 days and 68% from its high. Bloomberg Intelligence's roughly 40% cut, the Microsoft pullback (5\u20136 Nov), Vineland and Nscale each produced their own daily sell-off headline. The price has moved fast to reflect the driver. |\n| transmission | **Uncertain timing.** It shows up through dilution or a higher cost of capital. Management says it will raise \"opportunistically\", so it may wait for a better price rather than raise in the next six weeks. |\n| reversal | **High squeeze risk.** An asset-backed deal closing, a large prepayment or Microsoft confirming the timetable would cause a sharp rally given the crowded short. |\n| override | **Macro is the bigger force:** worries about OpenAI revenue and AI spending, rate-hike talk (Morgan Stanley) and Nvidia's CFO being cautious on neoclouds. It is the same direction as our thesis, so it isn't specific to Nebius. |\n| reaction | A convertible or equity raise at depressed prices would be read negatively, a 5\u201315% drop. Once a stock is 68% off its high, though, a funding close is often treated as a clearing event that removes the overhang. |\n\n### 3. The other two names\n- **WULF ($10.20, \u221221% over 5 days):** the bond pricing is a catalyst within days. The Google backstop is real (8-K), but construction risk sits with bondholders until the final hall is delivered, targeted for mid-2028. If the bond prices at full size near 10%, that is likely relief. A pulled, downsized or wider-priced deal would be the real short trigger, so I'm handling it as an event trigger.\n- **CIFR:** up 8.5% since the item came in and up 3.8% over 20 days. It is already funded (0% convertibles due 2032) and is not trading on this driver. Dropped.\n\n### 4. Diligence\n- **filings:** partly done. I read the Nebius Q3 6-K and saw the TeraWulf Google-backstop 8-K. I did not check Nebius 6-Ks after Q3, Form 4/13D/13G filings, or current borrow and short interest. Short interest data is from Aug\u2013Oct (17\u201327%), not current. **Unverified.**\n- **earnings quality:** Q3 revenue was $981M, up 571%, with a 53% adjusted EBITDA margin for AI Cloud. Profit is not yet positive (pre-tax breakeven guided for end-2027). Guidance was cut, not beaten.\n- **product scope:** GPU cloud capacity, which has no regulatory label limits. The constraints are power and site delivery.\n- **buyer channel:** Microsoft and Meta (investment grade) plus AI labs. Microsoft is reportedly tightening oversight of these deals.\n- **materiality:** gap $6\u201311B vs about $26B market value and $12\u201313B of 2027 revenue guidance.\n- **competition:** CoreWeave, IREN, Nscale and the hyperscalers' own builds. Microsoft can move work elsewhere.\n- **consensus and guidance:** 2027 guidance was set on 12 Nov, after the Vineland delay but before Nscale's pause and Bloomberg Intelligence's cut. I did not check broker targets after the sell-off.\n\n### 5. What kills the idea\n- Nebius closes $10B or more of asset-backed financing or announces a large prepayment.\n- Microsoft confirms the Vineland timetable.\n- The WULF bond prices at full size at or below 10% with strong demand, which would signal the financing market has reopened.\n\n### 6. What to keep watching\n**News searches:**\n- \"Nebius convertible notes offe"
+ },
+ {
+  "id": 50,
+  "opened": "2026-12-11 00:14:33.639297",
+  "ticker": "NBIS",
+  "type": "GPU cloud (neocloud AI infrastructure)",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 10.0,
+  "horizon": 42,
+  "status": "killed",
+  "driver": "An unfunded 2027 capex gap of $6\u201311B, plus refinancing the 364-day $3.5B Citi line, has to be filled by dilution or costlier debt while sector credit is widening",
+  "mechanism": "The funding gap must be closed by new equity, convertible or ATM dilution, or by costlier debt, while sector credit conditions widen",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "The headline describes an old event. The funding gap is still real ($6\u201311B vs about $26B market value, not verified) and has grown by the 364-day Citi line."
+   },
+   {
+    "name": "noticed",
+    "verdict": "concern",
+    "reasoning": "Fully priced: -57% over 60 days, -42% over 20 days, -68.5% from the high."
+   },
+   {
+    "name": "transmission",
+    "verdict": "fail",
+    "reasoning": "Nothing new happened today, so nothing new reaches the numbers."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "Squeeze risk is high. Options were about 53% calls even on the -9.9% day of Dec 10."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "Sector funding stress (Nscale, the TeraWulf bond yield) is the bigger force and points the same way as the short thesis."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "A real new deal at these prices would probably drop the stock 5\u201315%. A stale repost should have no effect."
+   }
+  ],
+  "catalysts": [
+   "A real new convertible, equity or ATM raise",
+   "Another Microsoft/Vineland delay",
+   "The asset-backed financing (ABF) slipping past 1H27"
+  ],
+  "kill": [
+   "An ABF deal of at least $5B closes",
+   "A large prepayment",
+   "Microsoft confirms the Vineland timetable",
+   "The stock closes above $120 (the 50-day average area) on financing news"
+  ],
+  "summary": "No trade. Thesis #49 stays on WATCH. The trigger fired on an old headline (a repost of the August 19, 2026 convertible announcement). Nothing new came out today. The gap is unchanged, the Citi facility adds refinancing pressure, and the stock is fully priced with squeeze risk. Tier: none. Short bias, small size if triggers fire.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "August 2026 convertible notes and the October 22 Citi facility verified from company releases and the SEC 6-K; Form 4, 13G/13D unverified",
+   "earnings_quality": "Q3 revenue $981M, not yet profitable, guidance cut",
+   "product_scope": "GPU cloud with no regulatory limits",
+   "buyer_channel": "Microsoft/Meta investment-grade contracts (terms unverified)",
+   "materiality": "Gap is 25\u201340% of market value",
+   "competition": "CoreWeave, Nscale, hyperscalers",
+   "consensus_and_guidance": "2026 revenue guided to the low end of $3.0\u20133.4B, set before Nscale and the TeraWulf repricing",
+   "unverified": [
+    "Form 4 filings",
+    "13G/13D filings",
+    "Current borrow",
+    "Current short interest",
+    "Microsoft/Meta contract terms"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**Verdict: no trade. Thesis #49 stays on WATCH. The trigger fired on an old headline.**\n\n## What happened\nThe headline that fired the trigger is a TradingView/Google News repost of an announcement from August 19, 2026. Nothing new came out today.\n- **The August deal:** the Fool's market recap from that day reported NBIS \nclosed at $223.51, down 10.03%. Shares fell after Nebius announced a proposed $4.5 billion convertible-note offering.\n\n- **How it priced:** the deal was upsized to $5.0B, made up of \n$3.0 billion of 0.50% convertible notes due 2030 and $2.0 billion of 4.50% convertible notes due 2034.\n\n- **Conversion premium:** the 2030 notes convert at \napproximately $313.46 per Class A share, representing a 40.0% premium over the last reported sale price of $223.90\n.\n- **Final size:** the closing 6-K (SEC, August 24) shows the banks took up both extra-notes options in full, for $5.75B gross. At the same time, $800M of the older 2029 and 2031 converts were swapped into new paper.\n- **Nebius's own news page (checked today):** the latest releases are the Cloudflare partnership (Dec 8), the partner-ecosystem release (Dec 1) and an investor-conferences notice (Nov 30). There is no new offering. The last financing release is the October 22 Citi facility.\n\n## Fast check: size vs gap, conversion premium\n- **The gap is unchanged.** The $5.75B was raised before Q3 ended, so it is already in the $7.4B of Q3 cash that our $6\u201311B gap figure starts from. It does not close any of the gap.\n- **One new fact makes the gap slightly worse:** the October 22 Citi facility is $3.5B, senior secured, for 364 days, at SOFR + 2.75\u20133.50%. It has to be refinanced around October 2027, during the heaviest capex year. I have not checked whether Q3 cash includes any of it. It also shows management covering near-term spend with short-term secured debt rather than equity at these prices. That is consistent with \"opportunistic\" timing, so a near-term equity or convertible raise is less likely.\n- **Conversion premium is irrelevant at today's price.** At $90 the August 2030 notes are about 71% below their conversion price. They now trade like debt, so holders have little reason to short the stock as a hedge against them.\n\n## Checks (they only cover today's headline)\n| Check | Verdict |\n|---|---|\n| real_and_size | The headline describes an old event. The funding gap is still real ($6\u201311B vs about $26B market value, not verified) and has grown by the 364-day Citi line. |\n| noticed | Fully priced: \u221257% over 60 days, \u221242% over 20 days, \u221268.5% from the high. |\n| transmission | Nothing new happened today, so nothing new reaches the numbers. |\n| reversal | Squeeze risk is high. Options were about 53% calls even on the \u22129.9% day of Dec 10. |\n| override | Sector funding stress (Nscale, the TeraWulf bond yield) is the bigger force and points the same way as our short thesis. |\n| reaction | A real new deal at these prices would probably drop the stock 5\u201315%. A stale repost should have no effect. |\n\n**Diligence:** I verified the August deal and the Citi facility from primary sources (company releases and the SEC filing). I did not check Form 4 or 13G/13D filings, current borrow or current short interest; these are **unverified**. With those gaps the cap is \"small\", and today's verdict is below that anyway.\n\n**Process fix:** news triggers need a check on the original publication date. Google News reposts of old releases will keep setting this one off.\n\n**Catalyst / kill:** For the short:\n- Catalysts: a real new convertible, equity or ATM raise; another Microsoft/Vineland delay; the asset-backed financing (ABF) slipping past 1H27.\n- Kill criteria: an ABF deal of at least $5B closes, a large prepayment, or Microsoft confirms the timetable.\n\n---\n- **ticker:** NBIS\n- **verdict:** watch (the trigger fired on a stale headline; no trade)\n- **direction:** short bias\n- **tier:** none\n- **horizon_days:** 42\n- **driver:** an unfunded 2027 capex gap of $6\u201311B, plus refinancing the 364-day $3.5B Citi line, has to be filled by dilution or costlier debt while sector credit is widening\n- **catalyst:** a new dated Nebius raise (convertible, follow-on or ATM), another Microsoft/Vineland slip, or ABF failing to close\n- **kill_criteria:** an ABF or project financing of at least $5B closes; a large hyperscaler prepayment; Microsoft confirms the Vineland timetable; the stock closes above $120 (the 50-day average area) on financing news\n- **diligence:** filings: August converts and Citi facility verified, Form 4/13G/13D unverified; earnings_quality: Q3 revenue $981M, not yet profitable, guidance cut; product_scope: GPU cloud with no regulatory limits; buyer_channel: Microsoft/Meta investment-grade contracts (terms unverified); materiality: gap is 25\u201340% of market value; competition: CoreWeave, Nscale, hyperscalers; consensus: 2026 revenue guided to the low end of $3.0\u20133.4B, set before Nscale and the TeraWulf repricing\n- **monitor:** \"Nebius proposed offering\", \"Nebius asset-backed financing\", \"Nebius Vineland Microsoft\", \"neocloud bond spread\"; https://nebius.com/newsroom ; SEC EDGAR filings for CIK 1513845 (6-K)\n- **triggers:**\n  1. event: [\"Nebius\", \"proposed\", \"offering\"] \u2192 short. Fast check first: the release must be dated after 2026-12-11.\n  2. event: [\"Nebius\", \"Vineland\", \"delay\"] \u2192 short\n  3. price: close below $72 \u2192 short, small size"
+ },
+ {
+  "id": 51,
+  "opened": "2026-12-11 00:16:01.648288",
+  "ticker": "NBIS",
+  "type": "AI cloud infrastructure (neocloud)",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.5,
+  "move": 10.0,
+  "horizon": 30,
+  "status": "killed",
+  "driver": "A $6-11B unfunded 2027 capex gap, made worse by sector-wide financing stress. The gap is real but already priced, and the sector headlines are now driving the stock.",
+  "mechanism": "Transmission through a new share or convertible raise (dilution) or a higher cost of borrowing. Timing is uncertain because management says it will raise opportunistically.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "Yes. The $6-11B gap against a market value of about $26-29B is real and material."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "Fully priced, and more. The stock is down 21% over 5 days and 42% over 20 days. Every sector headline already produces its own sell-off."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "Through dilution or a higher cost of borrowing. Timing is uncertain because management says it will raise opportunistically."
+   },
+   {
+    "name": "reversal",
+    "verdict": "fail",
+    "reasoning": "High risk for a short. Any asset-backed loan closing, large prepayment or Microsoft/Meta confirmation would cause a sharp rally."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "Sector and macro forces (Nvidia's filing, Nscale, the Fed hike) are now driving the stock. They push the same way as the bear case, but there is no edge in them for Nebius specifically."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "A raise would likely mean a 5-15% drop, possibly read as clearing the overhang. A funding win would likely mean a 15-25% squeeze."
+   }
+  ],
+  "catalysts": [
+   "A new share or convertible raise (bearish)",
+   "A first asset-backed loan closing against the Microsoft or Meta contracts (bullish squeeze)",
+   "February update on annual revenue run-rate (ARR)",
+   "Any change to the Vineland delivery timeline"
+  ],
+  "kill": [
+   "An asset-backed loan or a large prepayment is announced",
+   "Microsoft confirms the Q2 2027 Vineland timeline",
+   "A close above about $116, the 3 December squeeze high"
+  ],
+  "summary": "Verdict is watch. Drop the short as an entry and keep it under review for a squeeze. Direction is neutral, previously leaning short, and that lean is withdrawn at $90. No trade. The 10 December drop was driven by outside sector and macro news, not Nebius-specific news. The alert trigger was not found, and news was checked only up to 10 December.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Not reviewed: the 6-Ks filed after Q3, the Form 4s, and Jane Street's 13G for the 5.8% stake. Q3 results were reviewed.",
+   "earnings_quality": "Q3 revenue was $981M, but the company is not yet profitable before tax and guidance was cut. No artificially boosted beat.",
+   "product_scope": "GPU cloud capacity. No regulatory limits apply.",
+   "buyer_channel": "Microsoft and Meta contracts, plus the CDW and TD SYNNEX resellers. Microsoft's termination right is unverified.",
+   "materiality": "The gap is $6-11B against a market value of about $26-29B.",
+   "competition": "CoreWeave, IREN, Nscale and the hyperscalers' own capacity.",
+   "consensus_and_guidance": "2026 revenue guided to the low end of $3.0-3.4B, cut before the latest shocks. Consensus is still Buy.",
+   "unverified": [
+    "Filings after Q3, Form 4s and Jane Street 13G",
+    "Current borrow cost and short interest",
+    "Microsoft termination right"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**Bottom line:** We should not short NBIS at $90, and we should stop treating this as a short idea for now. The stock fell further on 10 December, but on outside news rather than anything new from Nebius, and the signs of a possible squeeze are clear. The verdict stays at watch, the downside bias is weaker, and there is no trade.\n\nOne caveat first: the alert didn't say what set it off, and my search limit ran out before I could find out. I found nothing that matches the reasons we said would lift the stock: no asset-backed loan closing, no large prepayment and no Microsoft schedule confirmation. The newest news I saw is from 10 December. The note below is based on the price and the news up to that date.\n\n## What happened since the last note (10 Dec)\n\n- **The stock closed at $90.23, down $9.88 (about 10%) on 10 December.** The drop came after \nthe filing highlighted risks involving partner financing, data-center construction and access to land and power\n. That filing was Nvidia's quarterly report. It \nincluded a newly added risk disclosure warning that its neocloud partners \u2014 a group that includes Nebius \u2014 have experienced delays in planned capital raises\n.\n- **Nscale was the second sector hit.** It \nannounced a managed ramp-down of construction at its Monarch Compute Campus in West Virginia \u2014 a facility at the heart of a roughly $45 billion contract with Anthropic \u2014 after failing to close a $30 billion-plus financing package\n.\n- **Interest rates moved against capital-heavy names.** \nThe Federal Reserve raised its benchmark rate by 25 basis points to a 4.00%\u20134.25% range on Wednesday \u2014 its second hike of 2026\n.\n- **None of this is specific to Nebius.** It is sector and macro pressure that we had already listed as the main thing overriding the Nebius-specific story. Even a fairly bullish writer called the drop \nguilt by association\n.\n\n## Why we shouldn't short here\n\n**1. The stock squeezes hard and often.** These are recent moves:\n- Up about 12% on 1 December, to \n$107.13 by 12:50 p.m. ET Dec. 1 after a new partner network and multiyear GPU deal\n.\n- Up 13.2% on 3 December, its biggest gain since 23 November.\n- On 9 December it traded between \n$89.50 and $104.50\n in a single session.\n- Volatility is running at 154% a year.\n\nA stock that has fallen 68% from its high and moves like this punishes late shorts.\n\n**2. Some brokers are still buying, and one large new holder has appeared.**\n- \nCanaccord initiated coverage with a Buy rating and $190 target after Monday's 17% AI sell-off\n.\n- Rosenblatt \nkept its Buy rating and $304 target, and Jane Street disclosed a 5.8% stake\n. That is probably a passive filing tied to market-making. I have not checked it.\n- Even after a cut, \nBNP Paribas slashed its price target to $198 from $399\n, which is still more than double the current price.\n- In our past trades, broker targets far above the price combined with a crowded short is exactly the setup that got squeezed.\n\n**3. The funding gap is public and already argued over.**\n- Analysts have flagged it directly: a \npotential $6 billion to $11 billion financing gap against Nebius' planned $40 billion to $45 billion in 2027 capital expenditures\n.\n- Management has a funding plan on the table: \n$17\u201320 billion in customer prepayments next year, alongside $10\u201315 billion in prospective asset-backed financing secured primarily against its Microsoft and Meta contracts\n.\n- Nebius also raised money early. At the end of September \nit held $7.4 billion of cash and short-term investments against $16.1 billion of debt\n. In August it \nannounced the pricing of a $5.0 billion convertible senior notes offering\n, which grew to $5.75B at closing. So it is not in Nscale's position.\n\n**4. What would prove the short right is still uncertain within six weeks.** A raise of new shares or convertible bonds is the bearish event. But at roughly 68% below the high, the market could read a raise as clearing the overhang. The asset-backed loans are expected in the first half of 2027, which is mostly outside our window.\n\n## The checks\n\n| Check | Verdict |\n|---|---|\n| real_and_size | **Yes.** The $6\u201311B gap against a market value of about $26\u201329B is real and material. |\n| noticed | **Fully priced, and more.** The stock is down 21% over 5 days and 42% over 20 days. Every sector headline already produces its own sell-off. |\n| transmission | Through dilution or a higher cost of borrowing. Timing is uncertain because management says it will raise \"opportunistically\". |\n| reversal | **High risk for a short.** Any asset-backed loan closing, large prepayment or Microsoft/Meta confirmation would cause a sharp rally. |\n| override | Sector and macro forces (Nvidia's filing, Nscale, the Fed hike) are now driving the stock. They push the same way as the bear case, but there is no edge in them for Nebius specifically. |\n| reaction | A raise would likely mean a 5\u201315% drop, possibly read as clearing the overhang. A funding win would likely mean a 15\u201325% squeeze. |\n\n## Catalyst and kill criteria\n\n**Catalysts:**\n- A new share or convertible raise (bearish).\n- A first asset-backed loan closing against the Microsoft or Meta contracts (bullish squeeze).\n- February update on annual revenue run-rate (ARR).\n- Any change to the Vineland delivery timeline.\n\n**Kill criteria for any bearish leaning:**\n- An asset-backed loan or a large prepayment is announced.\n- Microsoft confirms the Q2 2027 Vineland timeline.\n- A close above about $116, the 3 December squeeze high.\n\n## Diligence\n\nAll of the following are unverified. That doesn't matter for today, because the tier is capped at watch.\n\n- **Filings:** I have not read the 6-Ks filed after Q3, the Form 4s, or Jane Street's 13G for the 5.8% stake. Current borrow cost and short interest are also not checked. **Unverified.**\n- **Earnings quality:** Q3 revenue was $981M, but the company is not yet profitable before tax and guidance was cut. No artificially boosted beat to worry about.\n- **Product scope:** GPU cloud capacity. No "
+ },
+ {
+  "id": 52,
+  "opened": "2026-12-11 00:17:22.344899",
+  "ticker": "NBIS",
+  "type": "GPU cloud",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 42,
+  "status": "killed",
+  "driver": "An unfunded 2027 capex gap of $6-11B, plus refinancing the 364-day $3.5B Citi line, has to be filled by dilution or costlier debt while sector credit widens. The Vineland lawsuit is an added risk to the Microsoft ramp.",
+  "mechanism": "The capex gap must be filled by dilution or costlier debt while sector credit widens; the Vineland lawsuit adds risk to the Microsoft ramp.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "The delay and lawsuit are real, and Vineland underpins the $17.4B Microsoft contract, so the size matters. But the delay to Q2 2027 is already in guidance, and nothing new has been reported."
+   },
+   {
+    "name": "noticed",
+    "verdict": "concern",
+    "reasoning": "Fully priced: down 21% over 5 days, 42% over 20 days and 57% over 60 days, with two big down days directly tied to these drivers."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "No new hit to reported numbers beyond the guidance cut already made. The lawsuit only matters if a court actually restricts operations, and no such order has been sought or issued as far as the note knows."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "High squeeze risk: 154% annualised volatility, the price is near the 52-week low of about $73.5, and earlier option flow leaned toward calls."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "Sector funding stress (Nscale's pause, TeraWulf borrowing at about 10%, the Fed hike) is the dominant force. It points the same way as the short, but the market is already trading it."
+   },
+   {
+    "name": "reaction",
+    "verdict": "pass",
+    "reasoning": "A real new slip, or a Microsoft move to cut or cancel, would probably mean another 10-20% down leg. The stale headline should have no effect."
+   }
+  ],
+  "catalysts": [
+   "A new dated Nebius raise",
+   "A court order restricting Vineland",
+   "Microsoft cutting or cancelling the contract or moving delivery beyond Q2 2027",
+   "The ABF failing to close"
+  ],
+  "kill": [
+   "An ABF or project financing of at least $5B closes",
+   "A large hyperscaler prepayment",
+   "Microsoft confirms the Vineland timetable",
+   "The lawsuit is settled or dismissed",
+   "The stock closes above $120 on financing news"
+  ],
+  "summary": "No trade. Thesis #50 stays on watch. The trigger fired on old Vineland delay and lawsuit news that is already priced; no new Microsoft/Vineland delay was found. Verdict: watch, short bias, tier none, horizon 42 days. The note gives no numeric probability or expected move, so those fields are placeholders set to 0.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Converts and Citi facility verified earlier. Form 4, 13D/13G and the lawsuit docket are unverified.",
+   "earnings_quality": "Q3 revenue $981M, unprofitable, guidance already cut partly because of Vineland.",
+   "product_scope": "GPU cloud with no regulatory limits, but Vineland is exposed to the generator/noise suit.",
+   "buyer_channel": "Microsoft $17.4B over 5 years; termination rights unverified.",
+   "materiality": "Gap is 25-40% of market value; Vineland is the core of the Microsoft backlog.",
+   "competition": "CoreWeave, Nscale, hyperscalers.",
+   "consensus_and_guidance": "2026 revenue guided to the low end of $3.0-3.4B, already reflecting the delay to Q2 2027.",
+   "unverified": [
+    "Form 4",
+    "13D/13G",
+    "Borrow cost and short interest",
+    "Lawsuit docket: TRO or injunction motion not checked",
+    "Microsoft termination rights"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**Verdict: no trade. Thesis #50 stays on watch.** As far as I can find, there was no new Microsoft/Vineland delay today. The trigger matched coverage of things that were already known and already in the price.\n\n## What fired the trigger\nI searched for a fresh Vineland delay. Everything I found is already known:\n- **The schedule slip is old news.** In mid-November, TechCrunch described Vineland as \"months behind schedule.\" Blockspace notes that the delays fed into Nebius's lower revenue guidance and pushed full delivery of Microsoft's capacity into Q2 2027. That slip is already in guidance.\n- **The lawsuit is about a week old.** It was filed around December 4\u20135 (6abc, Blockspace, TIKR/Yahoo). It is a proposed class action by Vineland residents against DataOne, Nebius and Microsoft over noise and pollution from the site's 62 gas generators. Among other things, it asks the court to stop the site operating unless those problems are fixed.\n- **The stock has already reacted twice.** It fell about 17% on Monday, December 7, on worries about OpenAI's revenue, Microsoft project delays and funding gaps (Benzinga). It fell another 9.9% to $90.23 on December 10, after Nvidia's 10-Q flagged risks around partner financing, construction, and access to land and power (TokenPost).\n- **Commentary is about what the delay could lead to, not a new slip.** A December 9 Substack argues that a delay does not automatically let Microsoft cancel that part of the contract. That is opinion about possible consequences, not new facts.\n\nSo most likely a repost or a late article matched the keywords. Nebius, Microsoft, the court and DataOne have announced nothing new that I could find. **One caveat:** I ran out of tool budget before I could read the full articles or check Nebius's newsroom and EDGAR again for today. If anything dated December 11 says \"delay,\" \"terminate\" or \"injunction,\" send this back to me.\n\n## Checks\n| Check | Verdict |\n|---|---|\n| real_and_size | The delay and lawsuit are real, and Vineland underpins the $17.4B Microsoft contract, so the size matters. But the delay to Q2 2027 is already in guidance, and nothing new has been reported. |\n| noticed | Fully priced: down 21% over 5 days, 42% over 20 days and 57% over 60 days, with two big down days directly tied to these drivers. |\n| transmission | No new hit to reported numbers beyond the guidance cut already made. The lawsuit only matters if a court actually restricts operations, and no such order has been sought or issued as far as I know. |\n| reversal | High squeeze risk: 154% annualised volatility, the price is near the 52-week low of about $73.5, and earlier option flow leaned toward calls. |\n| override | Sector funding stress (Nscale's pause, TeraWulf borrowing at about 10%, the Fed hike) is the dominant force. It points the same way as the short, but the market is already trading it. |\n| reaction | A real new slip, or a Microsoft move to cut or cancel, would probably mean another 10\u201320% down leg. The stale headline should have no effect. |\n\n**Diligence (carried over, nothing re-verified today):**\n- **Filings:** the August convertibles and the Citi facility were verified earlier. Form 4, 13D/13G, borrow cost and short interest are **unverified**.\n- **Lawsuit:** I have not checked the docket for a TRO or injunction motion; **unverified**.\n- **Cap:** with these gaps the thesis can be no higher than small, and the verdict is below that anyway.\n\n**Process fix (second time this has happened):** news triggers need two filters. Drop articles that only re-report events the desk has already logged (the lawsuit of about December 4, the Q2 2027 delivery date, the Nvidia 10-Q). Require an original publication date of today.\n\n## Armed triggers\n1. **Event, short:** headline contains \"Vineland\", \"injunction\" (or \"restraining order\"). A court move to restrict the site would be the first new, binary development.\n2. **Event, short:** headline contains \"Microsoft\", \"Nebius\", \"terminate\" (or \"cancel\"). This would be an actual reduction in the contract.\n3. **Price, short (small):** a close below $73.50, the 52-week low. That would show forced selling is continuing as financing worries spread through the sector.\n\n---\n- **ticker:** NBIS\n- **verdict:** watch (the trigger fired on old Vineland delay and lawsuit news that is already priced; no trade)\n- **direction:** short bias\n- **tier:** none\n- **horizon_days:** 42\n- **driver:** an unfunded 2027 capex gap of $6\u201311B, plus refinancing the 364-day $3.5B Citi line, has to be filled by dilution or costlier debt while sector credit widens. The Vineland lawsuit is an added risk to the Microsoft ramp.\n- **catalyst:** a new dated Nebius raise; a court order restricting Vineland; Microsoft cutting or cancelling the contract or moving delivery beyond Q2 2027; the ABF failing to close\n- **kill_criteria:** an ABF or project financing of at least $5B closes; a large hyperscaler prepayment; Microsoft confirms the Vineland timetable; the lawsuit is settled or dismissed; the stock closes above $120 on financing news\n- **diligence:** filings: converts and Citi facility verified earlier, Form 4/13D/13G and the lawsuit docket unverified; earnings_quality: Q3 revenue $981M, unprofitable, guidance already cut partly because of Vineland; product_scope: GPU cloud with no regulatory limits, but Vineland is exposed to the generator/noise suit; buyer_channel: Microsoft $17.4B over 5 years, termination rights unverified; materiality: gap is 25\u201340% of market value, Vineland is the core of the Microsoft backlog; competition: CoreWeave, Nscale, hyperscalers; consensus: 2026 revenue guided to the low end of $3.0\u20133.4B, already reflecting the delay to Q2 2027\n- **monitor:** news queries: \"Vineland data center injunction\", \"Nebius Microsoft terminate\", \"Nebius proposed offering\", \"Nebius asset-backed financing\", \"DataOne Vineland\". URLs: nebius.com/newsroom; SEC EDGAR NBIS 6-K filings (CIK 1513845); CourtListener / D.N.J. docket for the Vineland class act"
  }
 ]
