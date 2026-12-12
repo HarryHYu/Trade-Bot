@@ -2703,7 +2703,7 @@
   "p": 0.3,
   "move": 0.0,
   "horizon": 30,
-  "status": "open",
+  "status": "closed",
   "driver": "David Jones administration: closure of 19 DJ stores (about 30 Dec) and capture of shoppers and suppliers by Myer",
   "mechanism": "Myer picks up shoppers and suppliers from the 19 closed DJ stores. MST estimates up to about $180m of sales, about 4.4% of Myer's FY26 sales of $4.09bn. Gains only start showing in the second half of FY27. Before that, DJ's Hilco-funded clearance sales compete with Myer directly through November and December.",
   "checks": [],
@@ -3949,5 +3949,993 @@
   },
   "cap_reasons": null,
   "note": "**Verdict: no trade. Thesis #50 stays on watch.** As far as I can find, there was no new Microsoft/Vineland delay today. The trigger matched coverage of things that were already known and already in the price.\n\n## What fired the trigger\nI searched for a fresh Vineland delay. Everything I found is already known:\n- **The schedule slip is old news.** In mid-November, TechCrunch described Vineland as \"months behind schedule.\" Blockspace notes that the delays fed into Nebius's lower revenue guidance and pushed full delivery of Microsoft's capacity into Q2 2027. That slip is already in guidance.\n- **The lawsuit is about a week old.** It was filed around December 4\u20135 (6abc, Blockspace, TIKR/Yahoo). It is a proposed class action by Vineland residents against DataOne, Nebius and Microsoft over noise and pollution from the site's 62 gas generators. Among other things, it asks the court to stop the site operating unless those problems are fixed.\n- **The stock has already reacted twice.** It fell about 17% on Monday, December 7, on worries about OpenAI's revenue, Microsoft project delays and funding gaps (Benzinga). It fell another 9.9% to $90.23 on December 10, after Nvidia's 10-Q flagged risks around partner financing, construction, and access to land and power (TokenPost).\n- **Commentary is about what the delay could lead to, not a new slip.** A December 9 Substack argues that a delay does not automatically let Microsoft cancel that part of the contract. That is opinion about possible consequences, not new facts.\n\nSo most likely a repost or a late article matched the keywords. Nebius, Microsoft, the court and DataOne have announced nothing new that I could find. **One caveat:** I ran out of tool budget before I could read the full articles or check Nebius's newsroom and EDGAR again for today. If anything dated December 11 says \"delay,\" \"terminate\" or \"injunction,\" send this back to me.\n\n## Checks\n| Check | Verdict |\n|---|---|\n| real_and_size | The delay and lawsuit are real, and Vineland underpins the $17.4B Microsoft contract, so the size matters. But the delay to Q2 2027 is already in guidance, and nothing new has been reported. |\n| noticed | Fully priced: down 21% over 5 days, 42% over 20 days and 57% over 60 days, with two big down days directly tied to these drivers. |\n| transmission | No new hit to reported numbers beyond the guidance cut already made. The lawsuit only matters if a court actually restricts operations, and no such order has been sought or issued as far as I know. |\n| reversal | High squeeze risk: 154% annualised volatility, the price is near the 52-week low of about $73.5, and earlier option flow leaned toward calls. |\n| override | Sector funding stress (Nscale's pause, TeraWulf borrowing at about 10%, the Fed hike) is the dominant force. It points the same way as the short, but the market is already trading it. |\n| reaction | A real new slip, or a Microsoft move to cut or cancel, would probably mean another 10\u201320% down leg. The stale headline should have no effect. |\n\n**Diligence (carried over, nothing re-verified today):**\n- **Filings:** the August convertibles and the Citi facility were verified earlier. Form 4, 13D/13G, borrow cost and short interest are **unverified**.\n- **Lawsuit:** I have not checked the docket for a TRO or injunction motion; **unverified**.\n- **Cap:** with these gaps the thesis can be no higher than small, and the verdict is below that anyway.\n\n**Process fix (second time this has happened):** news triggers need two filters. Drop articles that only re-report events the desk has already logged (the lawsuit of about December 4, the Q2 2027 delivery date, the Nvidia 10-Q). Require an original publication date of today.\n\n## Armed triggers\n1. **Event, short:** headline contains \"Vineland\", \"injunction\" (or \"restraining order\"). A court move to restrict the site would be the first new, binary development.\n2. **Event, short:** headline contains \"Microsoft\", \"Nebius\", \"terminate\" (or \"cancel\"). This would be an actual reduction in the contract.\n3. **Price, short (small):** a close below $73.50, the 52-week low. That would show forced selling is continuing as financing worries spread through the sector.\n\n---\n- **ticker:** NBIS\n- **verdict:** watch (the trigger fired on old Vineland delay and lawsuit news that is already priced; no trade)\n- **direction:** short bias\n- **tier:** none\n- **horizon_days:** 42\n- **driver:** an unfunded 2027 capex gap of $6\u201311B, plus refinancing the 364-day $3.5B Citi line, has to be filled by dilution or costlier debt while sector credit widens. The Vineland lawsuit is an added risk to the Microsoft ramp.\n- **catalyst:** a new dated Nebius raise; a court order restricting Vineland; Microsoft cutting or cancelling the contract or moving delivery beyond Q2 2027; the ABF failing to close\n- **kill_criteria:** an ABF or project financing of at least $5B closes; a large hyperscaler prepayment; Microsoft confirms the Vineland timetable; the lawsuit is settled or dismissed; the stock closes above $120 on financing news\n- **diligence:** filings: converts and Citi facility verified earlier, Form 4/13D/13G and the lawsuit docket unverified; earnings_quality: Q3 revenue $981M, unprofitable, guidance already cut partly because of Vineland; product_scope: GPU cloud with no regulatory limits, but Vineland is exposed to the generator/noise suit; buyer_channel: Microsoft $17.4B over 5 years, termination rights unverified; materiality: gap is 25\u201340% of market value, Vineland is the core of the Microsoft backlog; competition: CoreWeave, Nscale, hyperscalers; consensus: 2026 revenue guided to the low end of $3.0\u20133.4B, already reflecting the delay to Q2 2027\n- **monitor:** news queries: \"Vineland data center injunction\", \"Nebius Microsoft terminate\", \"Nebius proposed offering\", \"Nebius asset-backed financing\", \"DataOne Vineland\". URLs: nebius.com/newsroom; SEC EDGAR NBIS 6-K filings (CIK 1513845); CourtListener / D.N.J. docket for the Vineland class act"
+ },
+ {
+  "id": 53,
+  "opened": "2026-12-12 00:02:46.767591",
+  "ticker": "MU",
+  "type": "memory-semiconductor",
+  "tier": "watch",
+  "direction": "long",
+  "p": 0.35,
+  "move": 8.7,
+  "horizon": 15,
+  "status": "open",
+  "driver": "Contract DRAM and NAND price increases versus falling spot memory prices ahead of the FQ1 FY27 print on Dec 17",
+  "mechanism": "Contract price increases set FQ1 and most of FQ2 reported numbers, overlapping 4Q26 and 1Q27 contracts. Falling spot prices reach the P&L only after contracts reset in a quarter or two, but hit the multiple by signalling a cycle peak.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "Real. Contract pricing dominates the next two quarters. The 20% fall in NAND wafer spot affects a minority of revenue and acts mainly as a sentiment signal."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "Fully noticed. Stock is 37.6% below its 52-week high and down 22.6% over 60 days. Bernstein target of $760 is about where the stock trades ($757). Options price an 8.7% move. IV about 83, put skew steepened Dec 8."
+   },
+   {
+    "name": "transmission",
+    "verdict": "pass",
+    "reasoning": "Contract increases reach FQ1 and FQ2 reported numbers. Spot weakness reaches FQ3-FQ4 at the earliest."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "Spot could find a bottom or keep falling. TrendForce says a NAND bottom is unlikely soon."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "Two forces: the $35.16B buyback could start Dec 9 (stock rose about 10% that day, no purchases disclosed), and macro/AI-beta tape with 20-day volatility of 123%. Noise swamps the spot signal."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "Two-sided. Over the last 8 prints MU moved more than the implied move only 3 times. Last print (Sep 30): 7.8% implied, 0.1% actual. Likely outcome: FQ2 guide at or above $67.4B on contract pricing, with the call turning into a debate about the 2027 peak."
+   }
+  ],
+  "catalysts": [
+   "Dec 17 print and FQ2 guide (after the close)",
+   "Management comments on long-term agreement ceilings and CY27 pricing",
+   "Long case: guide of at least $69B with gross margin above 87% and announced buyback execution pace",
+   "Short case: guide of $66B or below, or management admits CY27 contract prices are flattening"
+  ],
+  "kill": [
+   "Kill the short: spot prices stabilise (NAND wafer prices flat for 2 weeks) and the guide beats consensus",
+   "Kill the long: guide is in line and the stock still closes below $680"
+  ],
+  "summary": "Verdict WATCH, no position before the print. Reported debate with a fixed date, not a driver the market has missed; both sides already in price and the event has no clear lean. Confidence 0.35 (note's figure). The note states direction as unclear (event-driven, two-sided); the schema allows only long or short, so long is entered here only as a placeholder and does not reflect a lean. Horizon 15 days. Catalyst: MU FQ1 FY27 results and FQ2 guide, Dec 17 2026 after the close. Hedge idea: none stated.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "FQ4 8-K verified (guide $61.5B +/-1.5B, ~86% GM, $38.15 EPS). 10-K (Oct) sets buyback window from Dec 9. CEO Form 4 sales Jun-Aug under 10b5-1 plans. Did not check every filing since the 10-K; no 13D found.",
+   "earnings_quality": "86-87% gross margin driven by pricing per press release, no one-off gain apparent. Not audited line by line.",
+   "product_scope": "Commodity DRAM, NAND and HBM. Sales of HBM and DRAM into China restricted under BIS controls.",
+   "buyer_channel": "Hyperscalers, OEMs and neoclouds. More than 75% of 2027 output reportedly committed, but contracted minimum revenue covers only about 1/8 of FY27 consensus (TIKR, secondary source).",
+   "materiality": "10% ASP swing is about $6-7B revenue per quarter, roughly $5 EPS. Forward P/E about 5x. Market cap about $865B. Material, and already the central debate.",
+   "competition": "Samsung and SK Hynix; Bernstein prefers both over MU. CXMT also a competitor.",
+   "consensus_and_guidance": "FQ1 consensus about $61.8-63.8B revenue and $38.3-39.4 EPS. FQ2 about $67.4B and $41.86 EPS (TD Cowen says in line with consensus). FQ1 guide set Sep 30, before spot broke.",
+   "unverified": [
+    "Filings since the 10-K not fully checked",
+    "Gross margin quality not audited line by line",
+    "Buyer commitment figure from secondary source (TIKR)"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "# Research note: MU, FQ1 FY27 print (Dec 17). Contract vs spot memory prices\n\n**Verdict: WATCH. No position before the print.** This is a reported debate with a fixed date, not a driver the market has missed. Both sides are already in the price, and the event has no clear lean.\n\n## 1. Driver as mechanism\n- **What's happening:** Contract DRAM prices are still rising. TrendForce forecasts +10\u201315% QoQ for conventional DRAM in 4Q26 and +15\u201320% including HBM. Samsung reportedly raised 4Q DRAM prices about 20% QoQ. Spot prices are falling at the same time: 512Gb TLC NAND wafers fell 20.46% to $10.069 in the week to Dec 7, and DDR5 16Gb spot is down 5.9% over four weeks to $56.17.\n- **How it reaches the numbers:** The contract increases set FQ1 (Sep\u2013Nov) and most of FQ2 (Dec\u2013Feb), which overlaps 4Q26 and 1Q27 contracts. Falling spot prices only reach the P&L after a quarter or two, when contracts reset. In the meantime they hit the multiple, because investors read them as a sign the cycle is peaking.\n- **Size:** The FQ1 guide is $61.5B \u00b11.5B revenue, about 86% gross margin and $38.15 EPS (primary source: the FQ4 8-K). Consensus for FQ2 is about $67.4B revenue and $41.86 EPS (TD Cowen preview, which says this is in line with consensus), or roughly +10% QoQ. Market cap is about $865B (\u22481,143M diluted shares \u00d7 $757).\n- **Conclusion:** The mechanism is real, but it does not point one way within six weeks. Contract prices support FQ2, and spot prices hurt the 2027 narrative.\n\n## 2. Corroboration\n- **Date:** Dec 17 after the close is confirmed by Micron's own IR release (Nov 19). Dec 23 is a stale placeholder.\n- **Spot data:** confirmed on TrendForce's own pages.\n- **Bernstein:** analyst Mark Li moved MU to Market-Perform and cut the target to $760 from $1,300. He kept Outperform on Samsung, SK Hynix and CXMT. His view is that NAND prices peak in about 6 months and DRAM in about 12, then \"normalize\" in 2028. Reasons given: Chinese cloud providers cutting demand because of export controls, spot prices softening, and MU's tilt to conventional DRAM, which is trending worse than HBM.\n\n## 3. Checks\n| Check | Verdict |\n|---|---|\n| real_and_size | Real. Contract pricing dominates the next two quarters. The 20% fall in NAND wafer spot affects a minority of revenue and acts mainly as a sentiment signal. |\n| noticed | **Fully noticed.** The stock is 37.6% below its 52-week high and down 22.6% over 60 days. Bernstein's target ($760) is about where the stock trades ($757). Options price an 8.7% move (Bloomberg data). IV is about 83, and put skew steepened on Dec 8. |\n| transmission | Contract increases reach FQ1 and FQ2 reported numbers. Spot weakness reaches FQ3\u2013FQ4 at the earliest. |\n| reversal | Spot could find a bottom, or keep falling. TrendForce says a NAND bottom is unlikely soon. |\n| override | **Yes, two forces.** (a) The $35.16B buyback could start on Dec 9, once the CHIPS Act limits ease. The stock rose about 10% that day, though no purchases had been disclosed. (b) Macro and AI-beta tape: MU's 20-day volatility is 123%, and it rose 7% on Dec 11 on automotive LPDDR6 samples, which matter little for revenue. Noise swamps the spot signal. |\n| reaction | Two-sided. Over the last 8 prints, MU moved more than the implied move only 3 times. Last print (Sep 30): 7.8% implied, 0.1% actual. Likely outcome: the FQ2 guide comes in at or above $67.4B on contract pricing, and the call turns into a debate about the 2027 peak. |\n\n## 4. Catalyst and kill criteria\n- **Catalyst:** Dec 17 print and FQ2 guide; management comments on the long-term agreement (LTA) ceilings and on pricing for CY27.\n- **Long case:** guide \u2265$69B with gross margin above 87%, plus an announced buyback execution pace.\n- **Short case:** guide \u2264$66B, or management admits that contract prices for CY27 are flattening.\n- **Kill the short:** spot prices stabilise (NAND wafer prices flat for 2 weeks) and the guide beats consensus.\n- **Kill the long:** the guide is in line and the stock still closes below $680.\n\n## 5. Monitor\n- TrendForce DRAM spot page: trendforce.com.tw/price/dram/dram_spot\n- TrendForce weekly spot \"Insights\" posts and the NAND contract forecast for 1Q27 (expected late Dec or early Jan)\n- memoryindex.io/dram-prices\n- Micron IR and SEC EDGAR (CIK 723125): 8-K on Dec 17, any 10b5-1 or accelerated share repurchase (ASR) disclosure\n- News searches: \"Micron guidance fiscal second quarter\", \"TrendForce 1Q27 DRAM contract\", \"NAND wafer spot\", \"Micron buyback accelerated\", \"China cloud memory export controls\"\n\n## Diligence (verdict is watch, so this is not gating)\n- **filings:** FQ4 8-K verified. The 10-K (Oct) sets the buyback window from Dec 9. CEO Form 4 sales (Jun\u2013Aug) were under 10b5-1 plans. I did not check every filing since the 10-K; no 13D found. Unverified.\n- **earnings quality:** The 86\u201387% gross margin is driven by pricing per the press release, with no one-off gain apparent. Not audited line by line. Unverified.\n- **product scope:** Commodity DRAM, NAND and HBM. Sales of HBM and DRAM into China are restricted under BIS controls.\n- **buyer channel:** Hyperscalers, OEMs and neoclouds. More than 75% of 2027 output is reportedly committed, but contracted minimum revenue covers only about 1/8 of FY27 consensus (TIKR, secondary source).\n- **materiality:** A 10% ASP swing is about $6\u20137B of revenue per quarter, roughly $5 EPS. Against a forward P/E of about 5x, that is material, but it is already the central debate.\n- **competition:** Samsung and SK Hynix. Bernstein prefers both over MU. CXMT is also a competitor.\n- **consensus and guidance:** FQ1 consensus is about $61.8\u201363.8B revenue and $38.3\u201339.4 EPS. FQ2 is about $67.4B and $41.86. The FQ1 guide was set on Sep 30, before spot prices broke.\n\n## Armed triggers\n1. **Price, long:** close above **$830** (above the implied move plus the post-buyback range) \u2192 long, small size.\n2. **Price, short:** close below **$680** (below the Dec 8 low of about $669 after the print) \u2192 short, small size."
+ },
+ {
+  "id": 54,
+  "opened": "2026-12-12 00:04:40.692436",
+  "ticker": "2376",
+  "type": "AI-server-hardware",
+  "tier": "watch",
+  "direction": "long",
+  "p": 0.0,
+  "move": 20.0,
+  "horizon": 30,
+  "status": "open",
+  "driver": "US BIS export licence requirement for Nvidia-based AI servers shipped to Indonesia, Malaysia, Singapore and Thailand, from 18-19 November, pausing Gigabyte's Southeast Asia AI server sales (about 20-25% of its AI server sales)",
+  "mechanism": "Lost or delayed monthly revenue: the paused Southeast Asia business is about NT$9-11bn a month, about 15-17% of group revenue. Losing all of it permanently would cut annual net profit by about NT$6-7bn, roughly 15% of earnings. Bigger risk is Nvidia's export review of one customer, reported as Gigabyte, which could cut GPU allocation and hit the core business.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "concern",
+    "reasoning": "Real but small next to the drawdown: stock is 43% below its 52-week high (about NT$400 to NT$226), roughly NT$115bn of market value lost against an earnings hit of at most about 15%. The licensing delay alone does not explain the price."
+   },
+   {
+    "name": "noticed",
+    "verdict": "concern",
+    "reasoning": "Fully noticed: down 12.6% in five days, 20% in 20 days and 34% in 60 days. Fubon cut its target from NT$500 to NT$420 before the export rule, so part of the decline is a sector de-rating."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "Small next month, then uncertain. The direct revenue hit shows in the December print; the larger risk is Nvidia's review of one customer, reported as Gigabyte."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "The pause reverses slowly. Non-US end-user licences may take months, and the 23 December and 10 January rule deadlines tighten before they ease. US-headquartered end users have a reporting exemption, so some volume can resume sooner."
+   },
+   {
+    "name": "override",
+    "verdict": "fail",
+    "reasoning": "Enforcement risk swamps the licensing story: Bloomberg traced a GB300 rack found in Shanghai to Gigabyte, a whistleblower story alleges Chinese operators or financiers behind the buyers, and Gigabyte's Taiwan filing denial is meaningful but does not settle the question."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "Skewed, not a coin flip, and timing is unknown. Clearance or licence grants likely lift the stock 20%+ from 5x earnings; being named, Entity-Listed or cut off by Nvidia falls much further. Neither is dated within six weeks."
+   }
+  ],
+  "catalysts": [
+   "23 December: in-transit savings clause ends",
+   "About 7-10 January 2027: December revenue",
+   "10 January: Affiliates Rule pause ends",
+   "Undated: Nvidia self-report, any BIS action, licence grants"
+  ],
+  "kill": [
+   "Long kill: Gigabyte named as Nvidia's customer, added to the Entity List, or cut off by Nvidia",
+   "Long kill: December revenue falls more than 25% month on month",
+   "Short kill: Nvidia or BIS clears Gigabyte",
+   "Short kill: a material licence grant"
+  ],
+  "summary": "Verdict: watch, not a trade. The driver is real but already priced, and the deciding information (whether Gigabyte is Nvidia's customer in the review, and when licences come through) has no date inside the six-week window. Direction is unclear (long on clearance, short on being named), so direction is entered as long only as a placeholder. Probability is not stated in the note, so 0 is a placeholder. Broker target changes since 10 December and the Entity List notice text were not checked.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Gigabyte clarification filings on 29-30 November and 10 December (not notified statement); Nvidia 10-Q dated 25 October 2026, filed 9 December, carrying the review disclosure; foreign investors small net buyers 7-9 December (1,477, 637 and 69 lots). Insider dealings and buybacks unverified.",
+   "earnings_quality": "Partly verified. Q2 helped by NT$880m of FX gains. Q3 reported as a record with gross, operating and net margins all up; full Q3 breakdown unverified.",
+   "product_scope": "Nvidia GB-series and HGX AI servers and racks under US export rules. Licences needed for ID/MY/SG/TH (and Brazil) unless the end user or its parent is US-headquartered.",
+   "buyer_channel": "Cloud providers about 80% of revenue, enterprise about 20%; Southeast Asia, Asia, Europe and the Americas roughly equal. The Malaysian customer tied to the Shanghai rack was single-digit % of revenue.",
+   "materiality": "About NT$110-130bn of annual revenue paused against roughly NT$750bn run-rate. About NT$6-7bn net profit at risk against market value of roughly NT$150bn (share count estimated).",
+   "competition": "Supermicro, Quanta, Wiwynn, Wistron, Inventec and ASUS all face the same rule; demand can move between them.",
+   "consensus_and_guidance": "All guidance and pre-event targets set before the driver (US broker raised target from 487 to 492; Fubon NT$420). Target changes since 10 December unverified.",
+   "unverified": [
+    "Broker target changes since 10 December",
+    "Entity List notice text",
+    "Full Q3 breakdown",
+    "Insider dealings and buybacks",
+    "Share count (estimated)"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "I rate this a **watch, not a trade**. The driver is real but it's already priced, and the deciding information (whether Gigabyte is the customer in Nvidia's review, and when licences come through) has no date inside our six-week window. I ran out of search calls before I could check broker target changes since 10 December or the Entity List notice text.\n\n## The driver\n\n**What's happening:** On 18\u201319 November the US Bureau of Industry and Security (BIS) started requiring export licences for Nvidia-based AI servers shipped to Indonesia, Malaysia, Singapore and Thailand. \nGigabyte has fully suspended exports of controlled AI server products to Thailand, Singapore, Malaysia and Indonesia, but expects limited impact on overall operations.\n Even orders from US customers for delivery in those countries \nwill only ship after the customer obtains the latest licence documents\n. \nGigabyte estimates Southeast Asia is about 20\u201325% of its AI server sales, comparable to Europe and the US.\n\n\n**How it reaches the numbers, and how big:** Through lost or delayed monthly revenue.\n- November revenue (about NT$63bn) annualises to roughly NT$750bn. AI servers are most of that.\n- So the paused Southeast Asia business is about 15\u201317% of group revenue, or NT$9\u201311bn a month.\n- At a 5\u20136% net margin, losing all of it permanently would cut annual net profit by about NT$6\u20137bn, roughly 15% of earnings.\n\n**Timeline:**\n- The November print covered only about 11 days of the pause. \nNovember revenue was NT$62.953bn, down 6.1% from October and up 104.9% year on year.\n\n- The December print (around 7\u201310 January) is the first full month of the pause.\n- A per-shipment licence review reportedly takes up to 20 weeks, according to the dossier.\n\n## The checks\n\n- **real_and_size \u2014 Real, but small next to the drawdown.** The stock is 43% below its 52-week high (about NT$400 down to NT$226). That's roughly NT$115bn of market value lost to an earnings hit of at most about 15%. Nine-month EPS was NT$30.52, so at NT$226 the stock is about 5\u20136x full-year 2026 earnings. The licensing delay alone doesn't explain that price.\n\n- **noticed \u2014 Fully noticed.** The stock is down 12.6% in five days, 20% in 20 days and 34% in 60 days. Before any of this, \nFubon cut its target from NT$500 to NT$420\n, citing \nmarket doubts about neocloud customers' compute expansion, data-centre power limits and the supply chain\n. So part of the decline is a sector de-rating that started before the export rule.\n\n- **transmission \u2014 Small next month, then uncertain.** The direct revenue hit shows up in the December print. The larger risk is not the pause but Nvidia's review. \nNvidia's 10-Q says: \"We continue to review certain Taiwan deliveries of controlled products involving one customer to ensure compliance with U.S. export rules and regulations. If we have violated applicable export control rules and regulations with respect to these deliveries, we will self-report and could be subject to fines and penalties. We believe potential fines and penalties related to this export control compliance matter are reasonably possible and could be material.\"\n \nMedia reports identify that customer as Gigabyte.\n If Nvidia cuts Gigabyte's GPU allocation, the core business is hit, not just the 20\u201325%.\n\n- **reversal \u2014 The pause reverses slowly.** Licences for non-US end users may take months, and the 23 December and 10 January rule deadlines tighten things before they ease. US-headquartered end users have a reporting exemption, so some volume can resume sooner.\n\n- **override \u2014 Enforcement risk swamps the licensing story.**\n  - \nBloomberg traced the GB300 rack found in Shanghai to Gigabyte.\n\n  - Mirror Media ran a whistleblower story. A former Gigabyte insider \nsays he repeatedly met these buyers in Southeast Asia, and that some of the companies' real operators or financiers were from China\n.\n  - Gigabyte's defence is a formal filing on Taiwan's disclosure system: \nas of the filing date it had received no export-control concern from Nvidia about their transactions and no notice that it is the subject of the review\n. A formal filing carries legal liability, so that denial means something, but it doesn't settle the question.\n\n- **reaction \u2014 Skewed, not a coin flip, and the timing is unknown.** If Nvidia's review clears Gigabyte, or licences are granted, the stock likely jumps 20%+ from 5x earnings. If Gigabyte is named, put on the Entity List, or cut off by Nvidia, it falls a lot further. Neither outcome is dated within six weeks. The one dated event (December revenue) probably shows a bigger month-on-month drop, which is mildly negative for a long.\n\n**Pair-trade idea (long Gigabyte, short ASUS):** I'd reject it. Its premise is that the pause is just timing, but the spread is really a bet on the enforcement outcome. ASUS also has fewer AI servers in its mix and is falling for other reasons.\n\n## Diligence (caps at small: several items unverified)\n\n- **Filings:**\n  - Gigabyte made clarification filings on 29\u201330 November and 10 December (the \"not notified\" statement).\n  - Nvidia's 10-Q dated 25 October 2026 (filed 9 December, late) carries the review disclosure.\n  - Institutional flows: \nforeign investors were small net buyers on 7\u20139 December (1,477, 637 and 69 lots)\n.\n  - Insider dealings and buybacks: unverified.\n- **Earnings quality:** Partly verified. Q2 was helped by FX: \nprofit benefited from NT$880m of exchange gains\n. Q3 was reported as a record with gross, operating and net margins all up. A full Q3 breakdown is unverified.\n- **Product scope:** Nvidia GB-series and HGX AI servers and racks, controlled under US export rules. Licences are now needed for ID/MY/SG/TH (and Brazil) unless the end user or its parent is US-headquartered.\n- **Buyer channel:** \nCloud providers are about 80% of revenue and enterprise about 20%, with Southeast Asia, Asia, Europe and the Americas roughly equal.\n The Malaysian customer tied to the Shanghai rack was a single-digit % of revenue.\n- **Materiality:**"
+ },
+ {
+  "id": 55,
+  "opened": "2026-12-12 00:33:04.301698",
+  "ticker": "IREN",
+  "type": "AI cloud infrastructure (neocloud)",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 25,
+  "status": "open",
+  "driver": "AI data-centre financing repricing",
+  "mechanism": "Rising borrowing costs and lenders pulling back on AI data-centre builds lead to more dilution, higher interest cost, or slower builds, which cut the revenue run-rate.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "Real and large. IREN's funding gap is about 100% of its market value. NBIS's is about 25-50%."
+   },
+   {
+    "name": "noticed",
+    "verdict": "concern",
+    "reasoning": "Yes, heavily. IREN is down 38% over 20 days, 72% over 60 days, and 82% from its 52-week high. NBIS is down 34.5% and 61%. IREN short interest is about 27-35% of shares. The main headlines are already in the price."
+   },
+   {
+    "name": "transmission",
+    "verdict": "pass",
+    "reasoning": "Yes. Through dilution (IREN has used about $3.7B of a $6B at-the-market programme), higher interest cost, and IREN's $4B+ revenue run-rate target slipping to Jan-Feb 2027. Oracle's link to IREN/NBIS is only through sentiment and credit markets."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "High risk. IREN rose more than 9% on 1 Dec on a neocloud rally. Its Microsoft halls are the easiest assets to finance, and an analyst expects a deal of $2B or more by March. CoreWeave priced a $4.3B term loan at SOFR+325 with orders over $8B."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "AI sentiment as a whole (OpenAI revenue reports, Nvidia, Broadcom) is a bigger force than any single company's credit. Both stocks have about 146-147% annualised volatility."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "Oracle on 14 Dec is binary and skewed against a short. ORCL is at a three-year low with record CDS. If Oracle holds capex and lease timing, expect a short squeeze in neoclouds. A cut is partly priced in already."
+   }
+  ],
+  "catalysts": [
+   "Oracle Q2 results (14 Dec, after the close)",
+   "TeraWulf's ~$5B Kentucky bond pricing",
+   "IREN's Mackenzie draw deadline (31 Dec)"
+  ],
+  "kill": [
+   "IREN or NBIS closes large asset-level financing at around 7% or less",
+   "Mackenzie facility is extended",
+   "Oracle reaffirms capex and lease timing"
+  ],
+  "summary": "Watch, with triggers set. Don't short at this price. The driver is real, happening now, and reaches these companies' numbers, but the market has already priced most of it. Shorting near lows with very high short interest, a binary Oracle print on 14 Dec and a possible financing headline is poorly placed. Lean short, capped at small size because diligence is incomplete.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "IREN 10-Q for quarter to 30 Sep verified on SEC; confirms Microsoft-requested network change extending delivery dates with no delay credits. Form 4s, 13D/13G and NBIS 6-Ks since results unverified.",
+   "earnings_quality": "Unverified. IREN is loss-making with $200M of AI cloud revenue last quarter. NBIS beat by about 7% (Rosenblatt); one-offs not checked.",
+   "product_scope": "GPU cloud capacity. Not regulated, so no label limits.",
+   "buyer_channel": "IREN's $20.3B of contracts are about two-thirds investment-grade (Microsoft, Nvidia). NBIS's contracted buyers include Microsoft.",
+   "materiality": "IREN gap ~$6B is about 100% of ~$5.7-5.8B market value. NBIS gap ~$6-11B is about 25-50% of market value (~$20-25B, not verified).",
+   "competition": "CoreWeave, Applied Digital, TeraWulf and Nscale compete for the same capital. CoreWeave's cheaper debt shows lenders tiering by quality.",
+   "consensus_and_guidance": "NBIS narrowed 2026 revenue guidance to $3.0-3.2B and guided 2027 to $12-13B, set before the December credit headlines. Oracle FY27 capex unresolved: one source says $90-95B, another a $70B net cap.",
+   "unverified": [
+    "Form 4s",
+    "13D/13G filings",
+    "NBIS 6-Ks since results",
+    "IREN and NBIS earnings quality",
+    "NBIS market value",
+    "Oracle FY27 capex"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "# Research note: AI data-centre financing repricing \u2192 IREN / NBIS (lean short)\n\n**Verdict: watch, with triggers set. Don't short at this price.** The driver is real, it's happening now, and it reaches these companies' numbers. But the market has already priced most of it, and shorting near the lows with very high short interest, a binary Oracle print on 14 Dec and a possible financing headline is poorly placed.\n\n## 1. The driver as a mechanism\n- **What's happening:** borrowing costs for AI data-centre builds are rising and lenders are pulling back.\n  - Applied Digital sold $1.49B of 8.5% secured 2031 notes at 95.6 on 8 Dec (Fortune, TokenPost, The Inference). That's about 9.6% to the buyer, even with a Meta lease behind it.\n  - On 9 Dec, Nvidia's 10-Q said neocloud partners have had, and may keep having, delays or changes in planned capital raising.\n  - Nscale paused its Anthropic-linked West Virginia campus over financing (TechCrunch, 10 Dec).\n  - A Broadcom executive said on 10 Dec it won't pursue neocloud deals unless one of its five biggest customers owns the demand.\n  - Oracle's 5-year CDS hit a record 384.87bp on 4 Dec (Reuters via WNCY).\n- **How it reaches the numbers:** more dilution, higher interest cost, or slower builds, which cut the revenue run-rate.\n- **IREN:**\n  - About $15B of FY27 capex is left and about $6B is unfunded (Zacks, Fool). That is roughly equal to its whole ~$5.7\u20135.8B market value.\n  - The undrawn ~$1.5B Mackenzie GPU facility (9.0%, recourse to IREN) lapses on 31 Dec if not drawn or extended (10-Q, via Substack).\n- **NBIS:** 2027 capex is planned at $40\u201345B, and management expects prepayments plus asset-backed loans to cover 75\u201385%. That leaves roughly $6\u201311B unfunded. Market value is about $20\u201325B (not verified).\n\n## 2\u20133. Checks\n| Check | Verdict |\n|---|---|\n| real_and_size | **Real and large.** IREN's gap is about 100% of its market value. NBIS's is about 25\u201350%. |\n| noticed | **Yes, heavily.** IREN: \u221238% over 20 days, \u221272% over 60 days, \u221282% from its 52-week high. NBIS: \u221234.5% and \u221261%. IREN short interest is about 27\u201335% of shares. The main headlines (Nvidia 10-Q, Nscale, Broadcom, APLD coupon, IREN's $6B gap) are a day to five weeks old and already in the price. |\n| transmission | **Yes.** Through dilution (IREN has used ~$3.7B of a $6B at-the-market share programme), higher interest cost, and IREN's $4B+ revenue run-rate target already slipping to Jan\u2013Feb 2027. Oracle's link to IREN/NBIS is only through sentiment and credit markets: they are not big Oracle landlords. |\n| reversal | **High risk.** IREN rose more than 9% on 1 Dec on a neocloud rally. IREN's Microsoft halls are the easiest assets in its portfolio to finance, and an analyst expects a deal of $2B or more by March. CoreWeave priced a $4.3B term loan at SOFR+325 with orders over $8B, so the market is still open to stronger names. |\n| override | AI sentiment as a whole (OpenAI revenue reports, Nvidia, Broadcom) is a bigger force than any single company's credit. Both stocks have about 146\u2013147% annualised volatility. |\n| reaction | **Oracle on 14 Dec is binary and skewed against a short.** ORCL sits at a three-year low with record CDS. If Oracle holds capex and lease timing, expect a short squeeze in neoclouds. A cut is partly priced in already. |\n\n## Diligence (incomplete, so it caps at small anyway)\n- **Filings:** IREN's 10-Q for the quarter to 30 Sep is checked on SEC. It confirms the Microsoft-requested network change, which extends delivery dates with no delay credits. Form 4s, 13D/13G and NBIS 6-Ks since results are **unverified**.\n- **Earnings quality:** **unverified.** IREN is loss-making, with $200M of AI cloud revenue last quarter. NBIS beat by about 7% (Rosenblatt), but I haven't checked that beat for one-offs.\n- **Product scope:** GPU cloud capacity. Not regulated, so there are no label limits.\n- **Buyer channel:** IREN's $20.3B of contracts are about two-thirds investment-grade buyers (Microsoft, Nvidia). NBIS's contracted buyers include Microsoft.\n- **Materiality:** set out in section 1 above.\n- **Competition:** CoreWeave, APLD, TeraWulf and Nscale all compete for the same capital. CoreWeave's cheaper debt shows lenders are tiering by quality.\n- **Consensus and guidance:** NBIS narrowed 2026 revenue guidance to $3.0\u20133.2B and guided 2027 to $12\u201313B. That 2027 guide came before the December credit headlines. Oracle's FY27 capex is unresolved: one source says $90\u201395B, another a $70B net cap.\n\n## Catalyst and kill criteria\n- **Catalysts:** Oracle Q2 results (14 Dec, after the close); TeraWulf's ~$5B Kentucky bond pricing; IREN's Mackenzie draw deadline (31 Dec).\n- **The bearish case is dead if:** IREN or NBIS closes large asset-level financing at around 7% or less, Mackenzie is extended, or Oracle reaffirms capex and lease timing.\n- **The short case is confirmed if:** Oracle comments on third-party capacity or lease delays, TeraWulf prices above ~9%, or IREN issues a large share sale or convertible at these prices.\n\n## Monitor\n- **Searches:** \"IREN financing\", \"IREN Mackenzie\", \"Nebius prepayment financing\", \"TeraWulf notes priced\", \"Oracle capex lease\", \"neocloud financing paused\".\n- **URLs:**\n  - IREN filings: sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001878848\n  - Nebius newsroom: nebius.com/newsroom\n  - IREN short interest: chartexchange.com/symbol/nasdaq-iren/short-interest/\n\n```\nverdict: watch\ndirection: short (lean)\ntier: watch\nhorizon_days: 25\ntriggers:\n  - type: price; symbol: IREN; condition: close < 11.34 (below 52w low); direction: short\n  - type: event; keywords: [\"Oracle\", \"lease\", \"delay\"]; direction: short (fast check, NBIS/IREN)\n  - type: event; keywords: [\"IREN\", \"financing\", \"data center\"]; direction: long (squeeze; kills short)\ndiligence:\n  filings: partial; IREN 10-Q (Sep 30) verified; Form 4/13D/NBIS 6-K unverified\n  earnings_quality: unverified\n  product_scope: GPU cloud capacity, unregulated\n  buyer_channel: IG hyperscalers (MSFT, NVDA) under contract"
+ },
+ {
+  "id": 56,
+  "opened": "2026-12-12 00:34:43.367762",
+  "ticker": "IREN",
+  "type": "neocloud-ai-infrastructure",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 30,
+  "status": "open",
+  "driver": "Dilution overhang from unfunded fiscal-2027 capex and ongoing at-the-market share sales",
+  "mechanism": "About $6B of capex is unfunded against a market value of about $5.7-5.8B. About $2.3B remains on the $6B ATM programme, roughly 172M new shares at about $13.35 (about 40% of 424M outstanding). Each ATM sale below $20 adds dilution, a steady pressure rather than a single event.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "Real and large: the unfunded $6B is bigger than the market value."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "Fully noticed: stock down 72% over 60 days, 38% over 20 days, 17% over 5 days, 82% below high; short interest about 27%, 20-day volatility 147%; every recent story leads with funding and dilution."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "Transmits steadily through share count and financing cost; no single date forces the repricing."
+   },
+   {
+    "name": "reversal",
+    "verdict": "fail",
+    "reasoning": "High squeeze risk: stock rose more than 9% on Dec 1 on a sector bounce; consensus still Strong Buy and Citi initiated at Buy."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "Sector mood (Nvidia disclosure, Nscale, OpenAI report, rates) is moving the stock, not anything IREN-specific."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "A real deal at a deep discount would probably push it lower, but with 27% short interest and the stock near its 52-week low ($11.34), a well-covered raise could be read as funding gap closed and rally."
+   }
+  ],
+  "catalysts": [
+   "Microsoft acceptance of Horizons 2-4 and >$4B revenue run-rate, targeted for January (could slip to end-February)",
+   "Q2 fiscal-2027 results around Feb 4",
+   "How the $6B funding gap gets filled: asset-level debt bullish, ATM sales below $20 bearish"
+  ],
+  "kill": [
+   "Microsoft accepts Horizons 2-4 on time",
+   "IREN gets at least $3B of data-centre or asset-level debt",
+   "Close back above the 50-day moving average"
+  ],
+  "summary": "WATCH, no short today. Dilution overhang is real (about $6B unfunded against $5.8B market value, $2.3B left on ATM), but no new IREN offering was found, the stock is already down 72% in 60 days with 27% short interest, and the next dated catalysts (Microsoft acceptance, Feb results) lean toward a squeeze. Arm and wait. Confidence low.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Since last results: Nov 5 8-K, Q1 FY27 10-Q, proxy statement, Dec 1 8-K with AGM vote results. No new offering 8-K or prospectus supplement found, but filing list not seen directly.",
+   "earnings_quality": "No profit to question; loss-making build-out. 9.0% Blue Owl/PIMCO GPU loan is recourse to IREN.",
+   "product_scope": "GPU cloud capacity under contract: about $20.3B of contracts, two-thirds investment-grade, mainly Microsoft and NVIDIA. Delivery slipped after Microsoft asked for a network design change; no delay credits.",
+   "buyer_channel": "Microsoft has contracted and accepted Horizon 1. Demand is not the problem; funding is.",
+   "materiality": "$6B unfunded against about $5.8B market value. Remaining ATM is about 40% of shares outstanding.",
+   "competition": "CoreWeave, Nebius, Cipher, Nscale. CoreWeave priced a $4.3B loan (orders over $8B), so funding is available to stronger names.",
+   "consensus_and_guidance": "Capex cut and delayed revenue target came before this week's sector shock. Consensus still Buy-heavy.",
+   "unverified": [
+    "No new offering 8-K or prospectus supplement; SEC filing list not directly checked"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**Verdict: WATCH. No short today.** I couldn't find the offering that was supposed to have fired the trigger. Everything else about the thesis is real, but the market has already priced it in.\n\n## What I could confirm\n\n**The trigger looks like a false positive.** I searched for an IREN offering dated December 2026 and found nothing. All the IREN offering documents I found are old:\n- $1.0B of convertible notes due 2031 (Oct 2025)\n- $2.3B of convertible notes plus a $1.63B direct share sale (Dec 2025)\n- $2.6\u20133.0B of 1% convertible notes due 2033 (May 2026, conversion price about $73)\n- the $6B at-the-market (ATM) programme, under which IREN sells shares into the market over time (Mar 2026)\n\nToday's coverage (Investing.com, Unusual Whales, CNBC) puts the drop down to other things, not an IREN deal:\n- **Nvidia's late 10-Q (Dec 10):** it says its neocloud partners \"have experienced\u2026 delays or changes in planned capital raising\", and that Nvidia guarantees some partner leases. The Nasdaq fell 3% that day.\n- **Nscale** paused its West Virginia campus because financing isn't secured.\n- **The Fed hiked 25bp** on Dec 9.\n- **A WSJ report that OpenAI was missing its internal revenue targets** hit AI-infrastructure names on Dec 4.\n\nI ran out of search budget before I could read the SEC filing list directly. So \"no new 8-K or prospectus supplement\" is still **unverified**, and that alone keeps this at watch or below.\n\n## The driver as a mechanism\n\nThe real driver is a dilution overhang that is already happening, not a one-off deal:\n- **Funding gap:** about $15B of fiscal-2027 capex is left. About $9B is covered, leaving **about $6B unfunded against a market value of about $5.7\u20135.8B**.\n- **ATM programme:** about $3.7B was sold by Oct 30, leaving about $2.3B. At about $13.35 that is roughly 172M new shares, about 40% of the 424M outstanding.\n- **Debt and losses:** net debt is about $4.4B. Q1 FY27 revenue was $228M (AI cloud $200M) with a $263M net loss.\n- **Who's affected:** management cut capex because \"capital markets have become more selective\". Every ATM sale below $20 makes the dilution worse.\n- **Pace:** the ATM sells a little at a time. It's steady pressure, not a single event that resets the price.\n\n## Checks\n\n| Check | Verdict |\n|---|---|\n| real_and_size | **Real and large.** The unfunded $6B is bigger than the market value. |\n| noticed | **Fully noticed.** The stock is down 72% over 60 days, 38% over 20 days, 17% over 5 days, and 82% below its high. Short interest is about 27% of shares and 20-day volatility is 147%. Every recent story leads with funding and dilution. |\n| transmission | Through share count and financing cost, steadily. No single date forces the repricing. |\n| reversal | **High squeeze risk.** The stock rose more than 9% on Dec 1 on a sector bounce. Consensus is still \"Strong Buy\" and Citi just started coverage at Buy. |\n| override | Sector mood (Nvidia's disclosure, Nscale, OpenAI, rates) is moving the stock, not anything IREN-specific. |\n| reaction | A real deal at a deep discount would probably push it lower. But with 27% short interest and the stock near its 52-week low ($11.34), a well-covered raise could be read as \"funding gap closed\" and rally. |\n\n**Catalysts:**\n- Microsoft accepting Horizons 2\u20134 and the >$4B revenue run-rate, targeted for January (could slip to end-February).\n- Q2 fiscal-2027 results around Feb 4.\n- How the $6B gap gets filled. Asset-level debt would be bullish; ATM sales below $20 would be bearish.\n\nBoth main dated catalysts are bullish risks for a short.\n\n**Kill criteria for the short lean:**\n- Microsoft accepts Horizons 2\u20134 on time.\n- IREN gets at least $3B of data-centre or asset-level debt.\n- A close back above the 50-day moving average.\n\n## Diligence (caps the thesis at small or below)\n\n- **Filings:** Since the last results I found the Nov 5 8-K and Q1 FY27 10-Q, the proxy statement, and the Dec 1 8-K with AGM vote results. No new offering 8-K or prospectus supplement found, but I didn't see the filing list directly: **unverified**.\n- **Earnings quality:** There is no profit to question; it's a loss-making build-out. The 9.0% Blue Owl/PIMCO GPU loan is recourse to IREN.\n- **Product scope:** GPU cloud capacity under contract (about $20.3B of contracts, two-thirds investment-grade, mainly Microsoft and NVIDIA). Delivery slipped because Microsoft asked for a network design change, and IREN gets no delay credits for it.\n- **Buyer channel:** Microsoft has contracted and accepted Horizon 1. Demand isn't the problem; funding is.\n- **Materiality:** $6B unfunded against about $5.8B market value. The remaining ATM is about 40% of shares outstanding.\n- **Competition:** CoreWeave, Nebius, Cipher, Nscale. CoreWeave did just price a $4.3B loan (orders over $8B), so funding is available to the stronger names.\n- **Consensus and guidance:** The capex cut and the delayed revenue target came before this week's sector shock. Consensus is still Buy-heavy.\n\n## Monitor\n\n**News searches:**\n- \"IREN offering\" / \"IREN convertible notes pricing\"\n- \"IREN at-the-market\"\n- \"IREN Microsoft Horizon accepted\"\n- \"neocloud financing\" / \"Nscale financing\"\n- \"CoreWeave loan\"\n\n**URLs to watch:**\n- SEC EDGAR, CIK 0001878848, for 8-K and 424B5 filings\n- iren.gcs-web.com news releases\n- Nvidia 10-Q (nvda-20261025)\n\n## Armed triggers\n\n1. **Event, short:** headline containing \"IREN\", \"prices\", \"offering\". Sends it back for a fast check of size, discount and capped-call terms.\n2. **Price, short:** IREN closes below **$11.00**, under the $11.34 52-week low, confirming financing stress.\n3. **Event, long:** headline containing \"IREN\", \"Microsoft\", \"Horizon\", \"accepted\". Squeeze setup with 27% short interest.\n\n---\n- **tier:** watch\n- **direction:** short (lean), not now\n- **horizon_days:** 30\n- **confidence:** low\n- **one-line:** The dilution overhang is real (about $6B unfunded against a $5.8B market value, $2.3B left on the ATM), but I couldn't find a new IREN offering, the stock is already d"
+ },
+ {
+  "id": 57,
+  "opened": "2026-12-12 00:47:12.476172",
+  "ticker": "IREN",
+  "type": "data center operator (neocloud)",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 30,
+  "status": "killed",
+  "driver": "Financing risk on IREN's GPU build-out; the $3.65B facility is not a new event and is already in the funded figures",
+  "mechanism": "Financing and capacity-delivery risk on the Microsoft AI Cloud contract. The roughly $6B funding gap is unchanged, and the Mackenzie expiry on 31 Dec still stands",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "fail",
+    "reasoning": "Note: the fired item is not a new driver. The $3.65B was closed in June and is already in the funded figures."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "Note: fully priced. It is six months old."
+   },
+   {
+    "name": "transmission",
+    "verdict": "fail",
+    "reasoning": "Note: none new."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "Note: not applicable. The bearish financing driver is still running, as Nvidia's 10-Q and Broadcom both weighed on the stock this week."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "Note: sector-wide neocloud financing worries continue to dominate."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "Note: the market ignored the item; the stock fell 10% on the day."
+   }
+  ],
+  "catalysts": [
+   "Oracle Q2 (date needs checking: earlier note said 14 Dec after the close, but 14 Dec 2026 is a Monday, not Friday)",
+   "Mackenzie draw or extension by 31 Dec",
+   "TeraWulf Kentucky bond pricing"
+  ],
+  "kill": [
+   "Short is dead if there is new asset-level financing at about 7% or less",
+   "Short is dead if there is a Mackenzie extension",
+   "Short is dead if there is a new Microsoft-hall financing of $2B or more",
+   "Short is dead if Oracle reaffirms capex and lease timing",
+   "Short is confirmed if IREN issues a large equity or convertible at these levels",
+   "Short is confirmed if Oracle comments on delays to third-party capacity",
+   "Short is confirmed if TeraWulf prices above about 9%"
+  ],
+  "summary": "False alarm: the squeeze trigger fired on six-month-old news (the $3.65B facility). No new driver. Thesis #55 stays on watch with no trade; verdict is watch, direction none now, lean short still unarmed for entry at these lows. Confidence high that the trigger was spurious, low on direction. Horizon 30 days.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "No new filings verified. Form 4s, 13D/13G and NBIS 6-Ks remain unverified",
+   "earnings_quality": "Unverified; carried over from the earlier note",
+   "product_scope": "Not stated in note",
+   "buyer_channel": "Microsoft AI Cloud contract, which the $3.65B facility supports",
+   "materiality": "Not stated in note",
+   "competition": "Sector-wide neocloud financing worries",
+   "consensus_and_guidance": "Not stated in note",
+   "unverified": [
+    "Form 4s",
+    "13D/13G filings",
+    "earnings quality",
+    "NBIS 6-Ks"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**IREN: false alarm. The trigger fired on six-month-old news. Thesis #55 stays on watch; no trade.**\n\n## What happened\nThe \"squeeze; kills short\" trigger fired on a CoinDesk Blockspace headline about IREN's $3.65B GPU financing. That facility is not new. \nIREN announced it closed a $3.65 billion investment-grade GPU financing facility to support delivery of its AI Cloud contract with Microsoft\n, published \n01/06/2026\n. CoinDesk's podcast index lists \n\"Blockspace: Anthropic's IPO, IREN's $3.65B GPU Financing, Strategy Sells BTC, DMG's 50 MW AI Data Center\" 2026-06-02\n. Google News re-surfaced an old episode, and the keyword matcher took it for a new event.\n\nThat facility is already part of management's \"~$9B covered\" figure in our situation file. The roughly $6B funding gap is unchanged. The Mackenzie expiry on 31 Dec still stands, and I found nothing showing it has been drawn or extended.\n\n## What the tape actually says (no squeeze)\n- \nOn December 11, 2026, shares of data center operator IREN fell 10% after a 4% decline the previous day, as neocloud peers sold off following a quarterly Nvidia filing that flagged financing, power procurement and construction timing risks\n.\n- The fall came while \nthe S&P 500 and the Nasdaq Composite are up 0.7% and 1.2%, respectively.\n That makes it a stock-specific and sector problem, not a market one. Last price is $12.06.\n- Positioning is still loaded: \n27.1% of float sold short with only 1.4 days to cover\n. That squeeze fuel only matters if a real financing headline arrives, which is the one event that would end the bear case. Today's news is not that.\n\n## Checks\n| Check | Verdict |\n|---|---|\n| real_and_size | The fired item is not a new driver. The $3.65B was closed in June and is already in the funded figures. |\n| noticed | Fully priced. It is six months old. |\n| transmission | None new. |\n| reversal | Not applicable. The bearish financing driver is still running: Nvidia's 10-Q and Broadcom both weighed on the stock this week. |\n| override | Sector-wide neocloud financing worries continue to dominate. |\n| reaction | The market ignored it; the stock fell 10% on the day. |\n\n**Diligence:** unchanged from the earlier note. Form 4s, 13D/13G, earnings quality and NBIS 6-Ks are still unverified, so the thesis can't go above small.\n\n## Catalyst and kill criteria (unchanged)\n- **Catalysts:** Oracle Q2 (the date needs checking: the earlier note said 14 Dec after the close, but 14 Dec 2026 is a Monday, not Friday); Mackenzie draw or extension by 31 Dec; TeraWulf Kentucky bond pricing.\n- **The short is dead if:** there is *new* asset-level financing at about 7% or less, a Mackenzie extension, a new Microsoft-hall financing of $2B or more, or Oracle reaffirming capex and lease timing.\n- **The short is confirmed if:** IREN issues a large equity or convertible at these levels, Oracle comments on delays to third-party capacity, or TeraWulf prices above about 9%.\n\n## Fix for the trigger engine\nIgnore event hits where the item is more than 7 days old, or where it repeats an earlier deal amount ($3.65B). Re-arm with keywords that only match new events.\n\n## Monitor\n- **Searches:** \"IREN financing\", \"IREN Mackenzie\", \"IREN convertible\", \"IREN Microsoft financing\", \"Oracle third-party capacity\", \"TeraWulf notes pricing\".\n- **URLs:** IREN's SEC EDGAR filings (6-K/8-K, 424B prospectuses), iren.com/investor, and the Oracle investor relations page.\n\n---\nverdict: watch (false-positive trigger; no new driver)\ndirection: none now (lean short is still unarmed for an entry at these lows)\nhorizon_days: 30\nconfidence: high that the trigger was spurious; low on direction\ntriggers:\n1. Event, LONG (fast check): \"IREN\" + \"financing\" + \"closes\" + \"billion\". Reject if the amount is $3.65B or the item is more than 7 days old.\n2. Event, SHORT (fast check): \"IREN\" + \"convertible\" + \"offering\", or \"IREN\" + \"shares\" + \"offering\".\n3. Price, LONG at small size: a close above $16.70 (above the Dec 1 high, which would be a genuine squeeze breakout)."
+ },
+ {
+  "id": 58,
+  "opened": "2026-12-12 00:48:09.521718",
+  "ticker": "IREN",
+  "type": "neocloud",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 30,
+  "status": "killed",
+  "driver": "Roughly $6B funding gap",
+  "mechanism": "Steady ATM share sales and the cost of financing; no single date forces a repricing",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "concern",
+    "reasoning": "The roughly $6B funding gap against a market value of about $5.7B is real. The trigger event itself isn't real."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "Fully priced in. Down 72% over 60 days, about 27% of shares sold short."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "Through steady ATM share sales and the cost of financing. There is no single date that forces a repricing."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "High squeeze risk. Volatility is 147% and consensus is still Buy."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "The sector mood (Nvidia's 10-Q, Broadcom, Nscale, OpenAI) is moving the stock more than anything IREN-specific."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "A real, heavily discounted raise near the lows would probably fall further. But a large asset-level debt deal could set off a squeeze."
+   }
+  ],
+  "catalysts": [
+   "Microsoft accepting Horizons 2-4 (January to end-February)",
+   "Q2 fiscal-2027 results around Feb 4",
+   "How the $6B gap gets filled"
+  ],
+  "kill": [
+   "Microsoft accepts Horizons 2-4",
+   "IREN raises $3B or more of asset-level or data-centre debt",
+   "A close back above the 50-day moving average"
+  ],
+  "summary": "Verdict: no trade. The trigger fired on a December 2024 convertible press release, a false positive. Thesis #56 stays on watch, and no deal terms need checking. Probability and expected move are not stated in the note and are set to 0 as placeholders.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Latest 8-K found is the November 5 results filing; a Dec 1 8-K covers corporate changes and voting results; no December 2026 convertible found. Full EDGAR index not read.",
+   "earnings_quality": "Not addressed in note",
+   "product_scope": "Not addressed in note",
+   "buyer_channel": "Not addressed in note",
+   "materiality": "Roughly $6B funding gap against a market value of about $5.7B",
+   "competition": "Sector mood driven by Broadcom (neoclouds getting a shrinking share of demand from its five largest customers), Nvidia 10-Q, Nscale and OpenAI",
+   "consensus_and_guidance": "Consensus still Buy",
+   "unverified": [
+    "Filings list; no new prospectus supplement not confirmed (full EDGAR index not read)"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**Verdict: no trade. The trigger fired on a two-year-old press release, so it's a false positive. Thesis #56 stays on watch, and no deal terms need checking.**\n\n## The trigger headline is from December 2024\n\n- **It's an old deal.** The headline is \nIREN's announcement of December 4, 2024 that it had priced $400 million of 3.25% convertible notes due 2030\n. Marketscreener and Nasdaq both date it about 737 days ago. The Google News feed served up an archived copy, and our keyword match fired on it.\n- **Its terms don't matter now.** Size, discount and capped-call terms from a 2024 deal tell us nothing about the current funding gap.\n- **For reference, the latest real convertible was May 2026:**\n  - \n$2.6B of 1% notes priced on May 12, then upsized to $3.0B after buyers took the full $400M option\n.\n  - \n32.5% conversion premium and a conversion price of about $73.07\n.\n  - \nThe capped-call hedge tops out at $110.30\n.\n  - The coincidence of another \"$400 million\" figure (that over-allotment option) adds to the confusion.\n- **No new convertible turned up.** A search for a December 2026 deal returned only the May 2026 and 2025 releases. The latest 8-K I found is the November 5 results filing. The profile also lists a Dec 1 8-K on corporate changes and voting results.\n- **Filings list: still not fully verified.** I didn't read the full EDGAR index, so \"no new prospectus supplement\" remains unconfirmed. The ATM sales programme doesn't need one per sale anyway.\n\n## What is actually moving the stock\n\nThe selling is driven by the sector, not by anything IREN-specific:\n- **Dec 11:** \nIREN fell 8% after Broadcom said neoclouds are getting a shrinking share of demand from its five largest customers\n.\n- **Same day:** \nthe stock was down 9.3% at 2:19 p.m. ET while the S&P 500 and Nasdaq were up 0.7% and 1.2%\n.\n- **The month:** \nit is down 40.2% over the past month\n.\n- **Today:** it is at $12.06, close to the 52-week low of $11.34.\n\n## Thesis checks (unchanged from #56, plus the Broadcom data point)\n\n| Check | Verdict |\n|---|---|\n| real_and_size | The roughly $6B funding gap against a market value of about $5.7B is real. The trigger event itself isn't real. |\n| noticed | Fully priced in. Down 72% over 60 days, about 27% of shares sold short. |\n| transmission | Through steady ATM share sales and the cost of financing. There is no single date that forces a repricing. |\n| reversal | High squeeze risk. Volatility is 147% and consensus is still Buy. |\n| override | The sector mood (Nvidia's 10-Q, Broadcom, Nscale, OpenAI) is moving the stock more than anything IREN-specific. |\n| reaction | A real, heavily discounted raise near the lows would probably fall further. But a large asset-level debt deal could set off a squeeze. |\n\n**Diligence:** carried over from #56. The filings list is still unverified, so the thesis is capped at small or below.\n\n**Catalysts:**\n- Microsoft accepting Horizons 2\u20134 (January to end-February)\n- Q2 fiscal-2027 results around Feb 4\n- How the $6B gap gets filled\n\n**Kill criteria for a short lean:**\n- Microsoft accepts Horizons 2\u20134\n- IREN raises $3B or more of asset-level or data-centre debt\n- A close back above the 50-day moving average\n\n## Desk fix\n\n**Add a check that a headline was published within the last 48 hours to every IREN offering trigger.** IREN reuses the same \"prices upsized $X convertible notes offering\" wording, so an old article will fire the trigger again.\n\n## Monitor\n\n**News searches:**\n- \"IREN proposed offering\"\n- \"IREN prospectus supplement\"\n- \"IREN Horizon Microsoft accepted\"\n- \"IREN financing data center loan\"\n- \"neocloud financing\"\n\n**URLs:**\n- https://iren.com/investors/sec-filings\n- EDGAR CIK 1878848 (8-K and 424B filings)\n- https://www.globenewswire.com (IREN releases)\n\n## Verdict fields\n- **verdict:** watch. No trade on this trigger.\n- **direction:** short lean, small at most\n- **horizon_days:** 30\n- **tier:** watch\n- **catalyst:** a new dated IREN raise, or Microsoft accepting Horizons 2\u20134 (Jan to Feb)\n- **kill:** Horizons 2\u20134 accepted; $3B or more of asset-level debt; a close above the 50-day moving average\n- **triggers:**\n  1. Price: close below $11.00 (below the $11.34 52-week low) \u2192 short, small size.\n  2. Event: \"IREN\", \"proposed\", \"convertible\" (published within 48h) \u2192 fast check of size, discount and capped call, leaning short.\n  3. Event: \"IREN\", \"Microsoft\", \"Horizon\", \"accepted\" \u2192 fast check, leaning long or covering the short."
+ },
+ {
+  "id": 59,
+  "opened": "2026-12-12 00:50:07.698924",
+  "ticker": "IREN",
+  "type": "neocloud",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 30,
+  "status": "killed",
+  "driver": "Share dilution risk from IREN's equity and convertible financing, including the $6B ATM programme still on file; the SHORT event trigger was a false alarm and no new driver was found",
+  "mechanism": "Dilution reduces per-share value if shares are sold to fund the roughly $6B capex gap; the ATM can sell shares quietly, so an offering headline may never appear",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "concern",
+    "reasoning": "Nothing new fired. The dilution capacity is real and large ($6B ATM against a roughly $6B gap), but it isn't new."
+   },
+   {
+    "name": "noticed",
+    "verdict": "pass",
+    "reasoning": "Yes. The stock is down 38% over 20 days, 72% over 60 days, and 82% from its 52-week high, and short interest is about 27% of float. Dilution fear is largely priced in."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "Only through share count and EPS, when shares are actually sold. No evidence they are being sold now."
+   },
+   {
+    "name": "reversal",
+    "verdict": "pass",
+    "reasoning": "Not applicable."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "Sector-wide neocloud financing stress (the Nvidia 10-Q, Broadcom's comments) still dominates."
+   },
+   {
+    "name": "reaction",
+    "verdict": "pass",
+    "reasoning": "Not applicable, since there was no event."
+   }
+  ],
+  "catalysts": [
+   "Mackenzie expiry on 31 Dec (drawn, extended or lapsed)",
+   "Date of Oracle's Q2 results (still needs confirming)",
+   "TeraWulf's Kentucky bond pricing"
+  ],
+  "kill": [
+   "New asset-level financing at about 7% or less",
+   "Mackenzie extension",
+   "Microsoft-hall financing of $2B or more"
+  ],
+  "summary": "Verdict: watch (false-positive trigger; no new driver). The SHORT event trigger was a false alarm: no new share offering turned up, and matched items are old anniversary re-surfacings. Thesis #57 stays on watch with no trade. Direction is none now; the lean short stays unarmed at these lows. Confidence is high that the trigger was spurious, pending a direct EDGAR check, and low on direction. The thesis is capped at small. Probability and expected move are not stated in the note.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Dec 2025 registered direct offering and convertible notes (12 months old, false fire); ATM raised to $6B on 4 Mar 2026; $2.6B convertible upsized to $3.0B closed May 2026. No December 2026 424B, 8-K/6-K or press release found. Current 10-Q share count not verified.",
+   "earnings_quality": "Not stated in note",
+   "product_scope": "Not stated in note",
+   "buyer_channel": "Not stated in note",
+   "materiality": "Capex gap roughly $6B, about the same size as the $6B ATM programme; share count not verified",
+   "competition": "Not stated in note; sector-wide neocloud financing stress noted",
+   "consensus_and_guidance": "Not stated in note",
+   "unverified": [
+    "Form 4s",
+    "13D/13G filings",
+    "Current share count",
+    "How much of the ATM has been used",
+    "Direct EDGAR check for new offerings",
+    "Last check of this week's news",
+    "Oracle Q2 results date"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**IREN: the trigger was a false alarm. No new share offering turned up. Thesis #57 stays on watch with no trade.**\n\n## What fired\nThe SHORT event trigger (\"IREN\" + \"shares\" + \"offering\") went off. I searched for new share, convertible and at-the-market (ATM) offerings. Everything that matched is old:\n\n| Item | Date | Status |\n|---|---|---|\n| Registered direct offering: 39.7M shares at $41.12, used to buy back convertible notes (SEC 8-K/424B5) | 1\u20133 Dec 2025 | 12 months old. A Dec-2026 date filter would reject it because the month and day match. |\n| Concurrent $2B of convertible notes (0.25% due 2032 and 1.00% due 2033) | 3 Dec 2025 | 12 months old |\n| ATM programme raised to $6B (B. Riley, Cantor, Canaccord and others) | 4 Mar 2026 | 9 months old |\n| $2.6B convertible priced, later upsized and closed at $3.0B, 1.00% due 2033 | 12\u201314 May 2026 | 7 months old |\n\nThe likely cause is the same as the last false fire. The Dec 2025 releases (\"IREN Announces Proposed Offering of Ordinary Shares\u2026\") come up again in searches on the one-year anniversary, and the keyword matcher treats them as new. I found no 424B, 8-K/6-K or press release dated December 2026 for a new raise. My search allowance ran out before a last check of this week's news, so treat \"no new offering\" as **high confidence, not certain**. Before acting, the desk should open the EDGAR filing index directly (CIK 1878848).\n\n## Something the earlier notes underweighted\nThe **$6B ATM programme (March 2026) is still on file.** IREN doesn't need a headline offering to dilute. It can sell shares quietly through the ATM, and that would only show up when the next 10-Q/10-K reports shares issued. That matters for both sides of the trade:\n- **Bear side:** the roughly $6B capex gap is about the same size as the whole ATM. At $12.06, filling the gap with equity would be enormously dilutive. My rough guess is that it exceeds the current market value, but I haven't verified the share count. So waiting for an \"offering\" headline could miss the dilution entirely.\n- **Event trigger 2 is weak as written.** A dribbled ATM won't produce a matching headline. The share count in the 10-Q and any ATM increase or new shelf are better tells.\n\n## Checks\n| Check | Verdict |\n|---|---|\n| real_and_size | Nothing new fired. The dilution capacity is real and large ($6B ATM against a roughly $6B gap), but it isn't new. |\n| noticed | Yes. The stock is down 38% over 20 days, 72% over 60 days, and 82% from its 52-week high, and short interest is about 27% of float. Dilution fear is largely priced in. |\n| transmission | Only through share count and EPS, when shares are actually sold. No evidence they are being sold now. |\n| reversal | Not applicable |\n| override | Sector-wide neocloud financing stress (the Nvidia 10-Q, Broadcom's comments) still dominates. |\n| reaction | Not applicable, since there was no event. |\n\n**Diligence:** still unverified (Form 4s, 13D/13G, current share count, how much of the ATM has been used). The thesis is capped at small.\n\n## Catalysts and kill criteria (unchanged)\n- **Catalysts:** the Mackenzie expiry on 31 Dec (drawn, extended or lapsed); the date of Oracle's Q2 results (still needs confirming); TeraWulf's Kentucky bond pricing.\n- **Short confirmed by:** a dated new equity or convertible raise at these prices, a new or larger ATM or shelf, Oracle saying third-party capacity is delayed, or TeraWulf pricing above about 9%.\n- **Short killed by:** new asset-level financing at about 7% or less, a Mackenzie extension, or Microsoft-hall financing of $2B or more.\n\n## Fixes for the trigger engine\n1. Reject any item whose **publication date** (not just month and day) is more than 7 days old. Anniversary re-surfacing has now caused two false fires.\n2. Reject items that repeat known amounts or prices: $3.65B, $41.12, 39,699,102 shares, $2.6B/$3.0B, $6B ATM.\n3. Narrow the share trigger to new-event wording: \"IREN\" + \"prices\" + \"offering\", requiring a 2026-12 or later date.\n\n## Monitor\n- **Searches:** \"IREN prospectus supplement\", \"IREN at-the-market increase\", \"IREN prices offering\", \"IREN Mackenzie\", \"IREN Microsoft financing\", \"TeraWulf notes pricing\", \"Oracle third-party capacity\".\n- **URLs:** sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1878848 (watch for 424B5, 8-K/6-K and S-3ASR filings); iren.gcs-web.com news releases; Oracle investor relations.\n\n---\n- **verdict:** watch (false-positive trigger; no new driver)\n- **direction:** none now; the lean short stays unarmed at these lows\n- **horizon_days:** 30\n- **confidence:** high that the trigger was spurious (pending a direct EDGAR check); low on direction\n- **triggers:**\n  1. Event, SHORT (fast check): \"IREN\" + \"prices\" + \"offering\". Reject if the item is more than 7 days old or repeats a known amount.\n  2. Event, LONG (fast check): \"IREN\" + \"financing\" + \"closes\" + \"billion\". Reject $3.65B and items more than 7 days old.\n  3. Price, LONG at small size: a close above $16.70 (a squeeze breakout above the 1 Dec high)."
+ },
+ {
+  "id": 60,
+  "opened": "2026-12-12 00:56:16.729308",
+  "ticker": "IREN",
+  "type": "neocloud",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 30,
+  "status": "open",
+  "driver": "Roughly $6B of remaining FY27 capex still needs financing, about the size of market value",
+  "mechanism": "Funding through ATM dilution and higher financing costs; no single date forces a repricing",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "The ~$6B funding gap is real: of $15 billion in remaining planned FY27 capex, $6 billion still needs financing. The trigger event (old press release) is not real."
+   },
+   {
+    "name": "noticed",
+    "verdict": "concern",
+    "reasoning": "Fully priced in. Down 72% over 60 days and down 38% over 20 days, and funding fears are the main story everywhere."
+   },
+   {
+    "name": "transmission",
+    "verdict": "pass",
+    "reasoning": "Through ATM dilution and higher financing costs. There is no single date that forces a repricing."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "High squeeze risk. Volatility is 147%, short interest is high, and sharp rebound days already happen (e.g. Dec 1, Dec 9)."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "The sector mood (Nvidia 10-Q, Nscale, capex forecast cut, Broadcom) is what is driving the stock."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "A real, heavily discounted raise near the lows would probably fall further. A large asset-level debt deal would probably set off a squeeze."
+   }
+  ],
+  "catalysts": [
+   "A dated new raise",
+   "Mackenzie facility Dec 31 availability deadline",
+   "Microsoft accepting Horizons 2-4 (January to February)",
+   "Q2 FY27 results around early February"
+  ],
+  "kill": [
+   "Microsoft accepts Horizons 2-4",
+   "IREN raises $3B or more of asset-level debt",
+   "A close above the 50-day moving average"
+  ],
+  "summary": "No trade. The trigger fired on an old December 2025 press release, a false positive. Thesis #58 stays on watch with a small short lean. Date check needs fixing.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "8-K filed Dec 1, 2026 with final voting results from the 2026 AGM; full EDGAR index not read",
+   "earnings_quality": "Not stated in note",
+   "product_scope": "Not stated in note",
+   "buyer_channel": "Not stated in note",
+   "materiality": "About $6B funding gap against $15B remaining FY27 capex, roughly equal to market value",
+   "competition": "Not stated in note",
+   "consensus_and_guidance": "Not stated in note",
+   "unverified": [
+    "No new 424B prospectus (full EDGAR index not read)",
+    "Source and scope of the capex forecast cut (truncated)",
+    "Earnings quality, product scope, buyer channel, competition, consensus"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**Verdict: no trade. The trigger fired on an old press release, so it's a false positive. Thesis #58 stays on watch with a small short lean. This is the second time in a row an IREN offering trigger has fired on a recycled headline, so the date check needs fixing.**\n\n## The headline is from December 2025\n\n- **It's an old deal.** The press release dates itself: \n\"NEW YORK, December 1, 2025 (GLOBE NEWSWIRE) \u2013 IREN Limited\u2026 announced its intention to commence a registered direct offering of ordinary shares\u2026 to a limited number of purchasers.\"\n It ran alongside a convertible notes deal from the same day. The search index puts it about 375 days old.\n- **Its terms don't apply now.** Two days later IREN \npriced 39,699,102 ordinary shares at $41.12 per share\n. The shares were sold to buy back the \n2029 convertible notes (initial conversion price of $13.64) and 2030 convertible notes (initial conversion price of $16.81)\n. The stock is now $12.06. Size, discount and capped-call terms from a deal done at $41 tell us nothing about how the current ~$6B gap gets filled.\n- **Why it fired.** Google News handed out the Yahoo copy with a fresh date. \"Published within 48h\" was written into the trigger's instructions, but it apparently wasn't checked against the date inside the article.\n- **No new deal turned up.** Searches for a December 2026 raise found only the 2025 releases and sector commentary. The latest company filing found is \nan 8-K filed on December 1, 2026 with the final voting results from the 2026 AGM\n. I still haven't read the full EDGAR index, so \"no new 424B prospectus\" remains unverified. The $6B ATM programme can sell shares without a headline anyway.\n\n## What is actually moving the stock (sector, not company-specific)\n\n- **Today (Dec 11):** \nIREN is trading lower on worries about AI data-centre financing and construction delays.\n\n- **New since #58:**\n  - One forecaster has cut its estimate of capex by specialised AI cloud providers, including IREN and Nscale, to \n$754.8 billion for 2027\u20132030, about 40% below its previous $1.27 trillion\n. That source is truncated and I couldn't see whose forecast it is.\n  - The Nscale pause: \nNvidia-backed Nscale temporarily paused construction at its West Virginia campus because financing had not yet been secured\n.\n  - Nvidia's 10-Q: \nthe stock slipped nearly 3% premarket after Nvidia's 10-Q warned that neocloud partners face financing, power and data-centre delays\n.\n- **The move so far:** \nshares fell more than 67% this quarter, from $40.65 on Oct. 1 to $13.27 on Dec. 7\n. They're at $12.06 now, against a 52-week low of $11.34.\n\n## Thesis checks (unchanged from #58)\n\n| Check | Verdict |\n|---|---|\n| real_and_size | The ~$6B funding gap is real: \nof $15 billion in remaining planned FY27 capex, $6 billion still needs financing\n. That is about the size of the whole market value. The trigger event isn't real. |\n| noticed | Fully priced in. Down 72% over 60 days and down 38% over 20 days, and funding fears are the main story everywhere. |\n| transmission | Through ATM dilution and higher financing costs. There is no single date that forces a repricing. |\n| reversal | High squeeze risk. Volatility is 147%, short interest is high, and sharp rebound days already happen (e.g. Dec 1, Dec 9). |\n| override | The sector mood (Nvidia's 10-Q, Nscale, the capex forecast cut, Broadcom) is what's driving the stock. |\n| reaction | A real, heavily discounted raise near the lows would probably fall further. A large asset-level debt deal would probably set off a squeeze. |\n\n**Diligence:** carried over from #58. The filings list is still unverified, so the thesis is capped at small. The Mackenzie GPU facility's availability \nruns to December 31, 2026\n, so any drawdown or extension news is due within three weeks.\n\n**Catalysts:**\n- A dated new raise\n- The Mackenzie facility's Dec 31 availability deadline\n- Microsoft accepting Horizons 2\u20134 (January to February)\n- Q2 FY27 results around early February\n\n**Kill criteria for the short lean:**\n- Microsoft accepts Horizons 2\u20134\n- IREN raises $3B or more of asset-level debt\n- A close above the 50-day moving average\n\n## Desk fix (urgent)\n\n1. Take the publication date from the dateline inside the article (e.g. \"NEW YORK, Dec. 1, 2025\"), not from the RSS date. Reject anything older than 48 hours.\n2. Throw out any IREN offering headline that also mentions \"2029 Convertible Notes\" or \"2030 Convertible Notes\", or a price around $41. Those mark the 2025 deals.\n3. Check that a matching 8-K or 424B was filed on EDGAR (CIK 1878848) the same day before sending the idea back for review.\n\n## Monitor\n\n**News searches:**\n- \"IREN registered direct offering\"\n- \"IREN 424B\"\n- \"IREN Mackenzie facility\"\n- \"IREN Horizon Microsoft accepted\"\n- \"neocloud financing\"\n- \"Nscale financing\"\n\n**URLs:**\n- https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1878848\n- https://iren.gcs-web.com/news-releases\n\n## Verdict fields\n- **verdict:** watch. No trade on this trigger.\n- **direction:** short lean, small at most\n- **horizon_days:** 30\n- **tier:** watch\n- **catalyst:** a new dated IREN raise (8-K/424B the same day); Mackenzie facility status by Dec 31; Microsoft accepting Horizons 2\u20134 (January to February)\n- **kill:** Horizons 2\u20134 accepted; $3B or more of asset-level debt; a close above the 50-day moving average\n- **triggers:**\n  1. Price: close below $11.00 \u2192 short, small size.\n  2. Event: \"IREN\", \"offering\", \"ordinary shares\" (dateline within 48h and a matching EDGAR filing the same day) \u2192 fast check of size and discount, leaning short.\n  3. Event: \"IREN\", \"Microsoft\", \"Horizon\", \"accepted\" \u2192 fast check, leaning long or covering the short."
+ },
+ {
+  "id": 61,
+  "opened": "2026-12-12 00:57:15.033910",
+  "ticker": "IREN",
+  "type": "not stated",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 30,
+  "status": "open",
+  "driver": "Equity dilution and financing stress at IREN, with the funding gap that the ATM cannot close",
+  "mechanism": "ATM share sales (about $2.3B remaining) cannot close the roughly $6B funding gap at current prices, so IREN needs asset-level debt, customer prepayments, or slower capex; dilution transmits through the share count",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "concern",
+    "reasoning": "Nothing new happened; the headline is two years old. Dilution capacity is real but smaller than assumed: about $2.3B of ATM left against a $5.1B market value."
+   },
+   {
+    "name": "noticed",
+    "verdict": "pass",
+    "reasoning": "Yes. The stock is down 72% over 60 days and 82% from its 52-week high, so dilution fear is largely priced in."
+   },
+   {
+    "name": "transmission",
+    "verdict": "pass",
+    "reasoning": "Transmission is through the share count. ATM sales show up only in the 10-Q/10-K."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "Neocloud financing stress across the sector (Nvidia's 10-Q, Broadcom, Nscale) still dominates."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "Neocloud financing stress across the sector (Nvidia's 10-Q, Broadcom, Nscale) still dominates."
+   },
+   {
+    "name": "reaction",
+    "verdict": "pass",
+    "reasoning": "Not applicable, since no event happened."
+   }
+  ],
+  "catalysts": [
+   "Mackenzie expiry on 31 December",
+   "ATM increase or new shelf",
+   "Microsoft-hall financing",
+   "TeraWulf bond pricing",
+   "Oracle comments on third-party capacity"
+  ],
+  "kill": [
+   "Short killed by: asset-level financing at about 7% or less",
+   "Short killed by: Mackenzie extension",
+   "Short killed by: Microsoft-hall financing of $2B or more",
+   "Short confirmed by: larger ATM or new shelf (S-3ASR or new 424B5) at these prices",
+   "Short confirmed by: Mackenzie lapsing",
+   "Short confirmed by: TeraWulf pricing above about 9%"
+  ],
+  "summary": "Thesis #59 on IREN stays on watch with no trade. The trigger fired on a two-year-old 4 December 2024 headline, a false alarm. No new driver. Direction is none now; the lean is short but not at these lows. Confidence high that the trigger was spurious, low on direction. The 10-Q shows ATM use of about $3.7B with about $2.3B left, which cannot close the roughly $6B funding gap; asset-level financing and the Mackenzie expiry on 31 December are the real swing factors. Thesis stays capped at small.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Q3 10-Q for quarter ended 30 September 2026: no new convertible notes issued in the quarter; six series outstanding total $6,746M; 76.8M shares sold under ATM for about $3.7B by 30 October 2026. The 2024 6-K (ef20039452_ex99-2) is the source of the spurious headline.",
+   "earnings_quality": "not stated",
+   "product_scope": "not stated",
+   "buyer_channel": "not stated",
+   "materiality": "About $2.3B ATM remaining against about $5.1B market value (424.4M shares at $12.06); using the full ATM would be about 45% dilution and covers less than half of the roughly $6B funding gap.",
+   "competition": "Neocloud financing stress across the sector (Nvidia's 10-Q, Broadcom, Nscale)",
+   "consensus_and_guidance": "not stated",
+   "unverified": [
+    "Form 4 insider trades",
+    "13D/13G filings (large holders)",
+    "Any filings after 30 October 2026"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**IREN: the trigger was a false alarm again, the third one. Thesis #59 stays on watch with no trade.**\n\n## What fired\nThe headline \"IREN prices upsized $400 million convertible notes offering\" is from **4 December 2024**, two years ago. It covered 3.25% convertible notes due 2030, filed on a 6-K at the time (SEC exhibit ef20039452_ex99-2). It came back on the two-year anniversary, just as the December 2025 items did last time. It fails both of the trigger's own reject rules: it is far more than 7 days old, and $400M is an amount we already know about. The 2024 deal was $400M, and the May 2026 deal also had a $400M overallotment option.\n\nThe latest 10-Q (quarter ended 30 September 2026) backs this up. It says IREN issued no new convertible notes in the quarter, and the six series of notes outstanding total **$6,746M**. I found no December 2026 pricing release.\n\n## A useful correction from the 10-Q: the ATM is being used, and most of it is gone\n- The earlier note said a \"$6B ATM still on file.\" That is wrong. The ATM is IREN's at-the-market programme, which sells new shares quietly through brokers. By **30 October 2026, 76.8M shares had been sold under it for about $3.7B**, so only **about $2.3B is left**.\n- The sales are recent and still going. IREN sold 12.3M shares for $541M in July\u2013September, about $44 a share. After the quarter it sold another 17.4M shares for $630M, about $36 a share.\n- Shares outstanding were **424.4M** on 30 October. At $12.06 that is a **market value of about $5.1B**.\n- Using up the remaining $2.3B at about $12 would mean roughly 190M new shares, about **45% dilution**. Even that covers less than half of the roughly $6B funding gap. To raise equity at that scale, IREN would have to enlarge the ATM or file a new shelf registration, and either filing is a datable, machine-checkable event.\n- What this means for the bear case: equity alone cannot close the gap at this share price. IREN needs debt secured on its assets, or customer prepayments, or it has to slow capex. That makes the Mackenzie expiry on 31 December and any asset-level financing the real swing factors.\n\n## Checks\n| Check | Verdict |\n|---|---|\n| real_and_size | Nothing new happened. The headline is two years old. Dilution capacity is real but smaller than we assumed: about $2.3B of ATM left against a $5.1B market value. |\n| noticed | Yes. The stock is down 72% over 60 days and 82% from its 52-week high, so dilution fear is largely priced in. |\n| transmission | Through the share count. ATM sales show up only in the 10-Q/10-K. |\n| reversal / override | Neocloud financing stress across the sector (Nvidia's 10-Q, Broadcom, Nscale) still dominates. |\n| reaction | Not applicable, since no event happened. |\n\n**Diligence:** I have now verified the share count, the ATM usage and the convertible balance from the 10-Q. Form 4s (insider trades) and 13D/13G filings (large holders) are still unchecked, and so is anything filed after 30 October. The thesis stays capped at small.\n\n## Catalysts and kill criteria\n- **Catalysts:** the Mackenzie expiry on 31 December; an ATM increase or new shelf; Microsoft-hall financing; TeraWulf's bond pricing; Oracle's comments on third-party capacity.\n- **Short confirmed by:** a larger ATM or new shelf (S-3ASR or new 424B5) at these prices, Mackenzie lapsing, or TeraWulf pricing above about 9%.\n- **Short killed by:** asset-level financing at about 7% or less, a Mackenzie extension, or Microsoft-hall financing of $2B or more.\n\n## Trigger engine fix (urgent: three false fires)\n- Use the article's **publication year**, not month and day.\n- Reject any headline that matches an IREN release already in the archive.\n- Add $400M, $440M, 3.25% and \"due 2030\" to the list of known amounts.\n\n## Monitor\n- **Searches:** \"IREN prospectus supplement\", \"IREN sales agreement increase\", \"IREN Mackenzie\", \"IREN Microsoft financing\", \"TeraWulf notes pricing\".\n- **URLs:**\n  - EDGAR filing index for CIK 1878848 (watch for 424B5, S-3ASR, 6-K/8-K)\n  - iren.gcs-web.com news releases\n\n---\n- **verdict:** watch (the trigger fired on a two-year-old item; no new driver)\n- **direction:** none now; the lean is short, but not at these lows\n- **horizon_days:** 30\n- **confidence:** high that the trigger was spurious; low on direction\n- **triggers:**\n  1. Event, SHORT (fast check): \"IREN\" + \"at-the-market\" + \"increase\" (or \"prospectus supplement\"). Reject items older than 7 days by publication year and date.\n  2. Event, LONG (fast check): \"IREN\" + \"financing\" + \"closes\" + \"billion\". Reject $3.65B and items older than 7 days.\n  3. Price, LONG at small size: a close above $16.70 (squeeze breakout above the 1 December high)."
+ },
+ {
+  "id": 62,
+  "opened": "2026-12-12 00:58:04.108059",
+  "ticker": "IREN",
+  "type": "neocloud",
+  "tier": "watch",
+  "direction": "long",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 30,
+  "status": "open",
+  "driver": "Financing for the Microsoft AI cloud GPU capacity and the Mackenzie facility, with roughly $6B of funding still needed",
+  "mechanism": "The fired LONG event was a June 2026 $3.65B GPU financing already counted in management's about $9B covered figure, so it is not a new driver. Thesis #59 stays on watch with no trade until a new financing or extension, or a dated new offering, appears.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "concern",
+    "reasoning": "The fired item is real but already known (June 2026), so it is not a new driver. The roughly $6B gap is unchanged."
+   },
+   {
+    "name": "noticed",
+    "verdict": "pass",
+    "reasoning": "Fully noticed. The financing is in guidance, and the stock is down 82% from its high."
+   },
+   {
+    "name": "transmission",
+    "verdict": "fail",
+    "reasoning": "None. The item is already in the covered figure."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "Not applicable."
+   },
+   {
+    "name": "override",
+    "verdict": "fail",
+    "reasoning": "Sector-wide fear about neocloud financing is still in control and got worse this week."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "No event, so nothing to react to."
+   }
+  ],
+  "catalysts": [
+   "Mackenzie availability period expires 31 Dec 2026 and will be drawn, extended or left to lapse"
+  ],
+  "kill": [
+   "Long confirmed by a Mackenzie extension",
+   "Long confirmed by new financing for the Microsoft halls",
+   "Long confirmed by asset-level financing of $2B or more at about 7% or less",
+   "Short confirmed by a dated new equity or convertible offering",
+   "Short confirmed by a larger ATM or shelf",
+   "Short confirmed by Mackenzie lapsing undrawn",
+   "Short confirmed by Oracle or Microsoft saying third-party capacity is delayed"
+  ],
+  "summary": "Verdict: watch (false-positive trigger; no new driver). Direction: none now. Confidence: high that the fire was spurious; low on direction. The LONG event trigger fired on the June 2026 $3.65B GPU financing, which is already in the $9B covered figure. No new financing news was found this week. The thesis is capped at small size until filings are verified.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Unverified. Form 4s and 13D/13G filings since results were not checked; no new 6-K or 424B found by search.",
+   "earnings_quality": "Unverified.",
+   "product_scope": "GPU cloud capacity under the Microsoft AI Cloud contract, with deliveries slipped into 2027.",
+   "buyer_channel": "Microsoft, under contract with no delay credits.",
+   "materiality": "The fired item, $3.65B, is already in the $9B covered figure, so zero new. Known figures: 424.4M shares outstanding on 30 Oct, market value about $5.1B at $12.06, about $2.3B left on the ATM after 76.8M shares sold, a later sale of 17.4M shares at about $36, and $6.75B of convertible notes outstanding.",
+   "competition": "CoreWeave, Nscale, TeraWulf and other neoclouds.",
+   "consensus_and_guidance": "The roughly $6B gap was set at results on 3 Dec, and the fired item came before it.",
+   "unverified": [
+    "Form 4s and 13D/13G filings since results",
+    "Earnings quality",
+    "Diligence above tier watch in general"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**IREN fast check: the trigger fired on old news again. There is no new financing, and thesis #59 stays on watch with no trade.**\n\n## What fired\nThe LONG event trigger matched a Blockspace headline: \"IREN closes $3.65 billion GPU financing to back Microsoft AI cloud contract\". That is the investment-grade GPU financing that closed in **June 2026**. It is already part of management's \"about $9B covered\" figure. The trigger was set up to reject this exact amount, so it should never have fired. The likely cause is that the filter checks for the string \"$3.65B\" while the headline says \"$3.65 billion\". The Google News link also hides the publication date, so the 7-day age check probably failed too. **Engine fix:** convert amounts to a standard form before matching ($3.65B, $3.65 billion and 3,650 million should all count as the same), and take the date from the article itself, not from the RSS feed.\n\n## Was there any real financing news this week? No.\nI searched \"IREN financing December 2026\", \"IREN Mackenzie financing\", \"IREN news this week\" and \"IREN shares\". The newest items (0\u20132 days old) all say the opposite of a long trigger:\n- **Motley Fool, 11 Dec:** \"IREN still has $6 billion to raise\". The $20.3B contracted backlog doesn't close the 2027 funding gap.\n- **Investing.com, today:** shares fell 6.3% to about $12.88 on renewed doubts about whether neoclouds can get financed.\n- **TipRanks, today:** the sell-off on Friday afternoon followed comments by Elon Musk, and an earlier drop came after a Bloomberg Intelligence analysis.\n- **Zacks, 8 Dec:** \"needs $6 billion in financing\". **Substack, about 1 day old:** the Mackenzie availability period still ends on 31 Dec 2026, and the facility is recourse to IREN with cross-default provisions.\n- Nothing reports an extension of the Mackenzie facility, new asset-level financing, financing for the Microsoft halls, or a new share offering. The only governance news is that shareholders approved KPMG Australia as the Australian statutory auditor, which doesn't move the thesis.\n\n## Checks\n| Check | Verdict |\n|---|---|\n| real_and_size | The fired item is real but already known (June 2026), so it is not a new driver. The roughly $6B gap is unchanged. |\n| noticed | Fully. The financing is in guidance, and the stock is down 82% from its high. |\n| transmission | None. It is already in the \"covered\" figure. |\n| reversal | Not applicable. |\n| override | Sector-wide fear about neocloud financing (Nvidia's 10-Q, Broadcom, Nscale pausing construction, Musk's comments, lower capex forecasts) is still in control and got worse this week. |\n| reaction | No event, so nothing to react to. |\n\n**Diligence:** most fields are still unverified for any tier above watch. Known from the desk's situation notes: 424.4M shares outstanding on 30 Oct, a market value of about $5.1B at $12.06, about $2.3B left on the ATM after 76.8M shares sold, a later sale of 17.4M shares at about $36, and $6.75B of convertible notes outstanding. Form 4s and 13D/13G filings since the results are still unchecked. **That caps the thesis at small.**\n\n## Catalyst and kill criteria\n- **Main dated catalyst:** the Mackenzie expiry on **31 Dec**, about 19 days away. It will be drawn, extended or left to lapse.\n- **Long confirmed by:** a Mackenzie extension, or new financing for the Microsoft halls or asset-level financing of $2B or more at about 7% or less. Any of these would hit a crowded short (about 27% of float) in a stock down 72% over 60 days.\n- **Short confirmed by:** a dated new equity or convertible offering, a larger ATM or shelf, Mackenzie lapsing undrawn, or Oracle or Microsoft saying third-party capacity is delayed.\n\n## Monitor\n- **Searches:** \"IREN Mackenzie extension\", \"IREN Microsoft financing closes\", \"IREN prices offering\", \"IREN 6-K\", \"neocloud financing\", \"TeraWulf notes pricing\".\n- **URLs:** sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1878848 (watch for 6-K/8-K, 424B5 and S-3ASR filings); iren.gcs-web.com news releases.\n\n---\n- **verdict:** watch (false-positive trigger; no new driver)\n- **direction:** none now\n- **horizon_days:** 30\n- **confidence:** high that the fire was spurious; low on direction\n- **triggers:**\n  1. Event, LONG (fast check): \"IREN\" + \"Mackenzie\" + \"extension\". Also accept \"IREN\" + \"financing\" + \"Microsoft\" + \"closes\", but only if the amount is new: reject 3.65 / 3,650 in any format, and reject items more than 7 days old by the article's own date.\n  2. Event, SHORT (fast check): \"IREN\" + \"prices\" + \"offering\". Reject items more than 7 days old and known amounts ($41.12, $2.6B/$3.0B, $6B ATM).\n  3. Price, LONG at small size: a close above **$16.70**, a squeeze breakout above the 1 Dec high.\n- **diligence:** filings: unverified (Form 4s and 13D/13G not checked; no new 6-K/424B found by search); earnings quality: unverified; product scope: GPU cloud capacity under the Microsoft AI Cloud contract, with deliveries slipped into 2027; buyer channel: Microsoft, under contract with no delay credits; materiality: the fired item, $3.65B, is already in the $9B covered figure, so zero new; competition: CoreWeave, Nscale, TeraWulf and other neoclouds; consensus and guidance: the roughly $6B gap was set at the results on 3 Dec, and the fired item came before it."
+ },
+ {
+  "id": 63,
+  "opened": "2026-12-12 00:59:26.645422",
+  "ticker": "IREN",
+  "type": "neocloud",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 30,
+  "status": "open",
+  "driver": "Financing fear for IREN and the sector, not a new raise. The Dec 2025 offering trigger was a false positive.",
+  "mechanism": "Quiet ATM share sales (about $2.3B left) and higher financing costs, as the Fed raised rates to 4.00%-4.25% on Dec 9. Nothing on a set date forces a repricing.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "concern",
+    "reasoning": "The ~$6B funding gap is real and about the size of IREN's market value. The trigger event itself is not real."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "Fully priced in. Down 72% over 60 days, 38% over 20 days and 16.7% over 5 days. The financing fear is the main story everywhere."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "Works through quiet ATM share sales and higher financing costs. Nothing on a set date forces a repricing."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "High squeeze risk. Volatility is 147%, Street ratings are bullish, and the stock already has sharp rebound days."
+   },
+   {
+    "name": "override",
+    "verdict": "fail",
+    "reasoning": "Sector and rates (Nvidia's 10-Q, Nscale, the Fed hike) are driving the price, not anything specific to IREN."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "A discounted equity raise near $11-12 would probably fall further. A big asset-level debt deal or Microsoft accepting Horizons would set off a squeeze."
+   }
+  ],
+  "catalysts": [
+   "Any dated raise that shows up on EDGAR",
+   "The Mackenzie GPU facility's draw window closes Dec 31",
+   "Microsoft accepting Horizons 2-4 (January to February)",
+   "Q2 FY27 results, around early February"
+  ],
+  "kill": [
+   "Microsoft accepts Horizons 2-4",
+   "IREN raises $3B or more of asset-level debt",
+   "A close above the 50-day moving average"
+  ],
+  "summary": "IREN: no trade. The trigger fired on IREN's December 2025 offering release, the third false positive (after #58 and #60). There is no new raise. The stock is falling for sector-wide reasons and the market has already priced that in. Diligence is capped at unverified, so the thesis caps at small. Verdict is watch, with the short lean kept on watch and acting only on a dated, discounted raise. Probability and expected move were not stated in the note and are set to 0.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Search limit hit before the latest EDGAR filings could be listed. Only the Dec 1, 2026 AGM 8-K is confirmed. The May 2026 convertible notes ($3.0B, 1.00% due 2033) were the newest offering-type filing found.",
+   "earnings_quality": "Carried over from #58, not re-checked.",
+   "product_scope": "Main contract is the Microsoft AI Cloud deal. Deliveries have slipped into 2027 after Microsoft asked for a network design change.",
+   "buyer_channel": "Microsoft is the main contract counterparty. Horizons 2-4 acceptance is pending.",
+   "materiality": "The $6B gap against a ~$5.1B market value is roughly 1.2x.",
+   "competition": "CoreWeave and Nebius are being sold for the same reasons.",
+   "consensus_and_guidance": "Consensus is still Strong Buy and Citi initiated with a Buy. The run-rate guidance (surpassing $4B annualized revenue) was set before the slip and has been pushed from December 2026 to January or potentially February 2027.",
+   "unverified": [
+    "Filings since last results (search limit hit)",
+    "Earnings quality (carried over from #58, not re-checked)"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**IREN: no trade. The trigger fired on a press release from a year ago. The short lean stays on watch.**\n\nThe trigger fired on IREN's own December 2025 offering release, the third copy in a row (after #58 and #60). There is no new raise. The stock is falling for sector-wide reasons, and the market has already priced that in. I hit the search limit before I could list the latest EDGAR filings, so diligence stays capped at \"unverified\".\n\n## 1. What fired: the December 2025 deal again\n- **The original release:** the item comes from IREN's own exhibit, dated \nNEW YORK, December 1, 2025 (GLOBE NEWSWIRE)\n, which announced its \nintention to commence a registered direct offering of ordinary shares\n. The search index puts it at 375\u2013376 days old.\n- **How that deal ended:** the pricing release priced \n39,699,102 ordinary shares at a price of $41.12 per share\n. Its size, price and discount say nothing about a raise with the stock at $12.\n- **No new raise found:** the newest offering-type filings I found are the May 2026 convertible notes. IREN \nannounced the closing of its offering of $3.0 billion aggregate principal amount of 1.00% convertible senior notes due 2033\n in May. The newest 8-K I found covers the AGM: IREN \nfiled an 8-K with the SEC on December 1, 2026\n with the final voting results.\n- **The trigger's own condition failed:** it requires a matching EDGAR filing on the same day, and there is none. The date filter still reads the RSS date instead of the dateline inside the article.\n\n## 2. What actually moved the stock on Dec 11 (all already public)\n- **The move:** IREN \nfell 6.3% in morning trading, hitting $12.875\n and closed around \u221212%, at $12.06.\n- **Nvidia's 10-Q:** it showed \nits neocloud partners have experienced delays in planned capital raises and face mounting challenges securing land, power, and data center infrastructure\n.\n- **Nscale:** it paused construction in West Virginia because the financing wasn't in place.\n- **New since #60, IREN's own timeline:** IREN \npushed its target of surpassing $4 billion in annualized run-rate revenue from December 2026 into January or potentially February 2027\n.\n- **New since #60, rates:** the Fed \nraised its benchmark interest rate by 25 basis points to a target range of 4.00%\u20134.25% on December 9\n. That makes IREN's financing more expensive.\n- **What the market expects:** consensus is still \n\"Strong Buy\"\n, and Citi recently initiated with a Buy. That gives room for downgrades, but also fuel for a squeeze.\n\n## 3. Checks\n| Check | Verdict |\n|---|---|\n| real_and_size | The ~$6B funding gap is real and about the size of IREN's market value. The trigger event itself is not real. |\n| noticed | Fully priced in. Down 72% over 60 days, 38% over 20 days and 16.7% over 5 days. The financing fear is the main story everywhere. |\n| transmission | Through quiet ATM share sales (about $2.3B left) and higher financing costs. Nothing on a set date forces a repricing. |\n| reversal | High squeeze risk. Volatility is 147%, Street ratings are bullish, and the stock already has sharp rebound days. |\n| override | Sector and rates (Nvidia's 10-Q, Nscale, the Fed hike) are driving the price, not anything specific to IREN. |\n| reaction | A discounted equity raise near $11\u201312 would probably fall further. A big asset-level debt deal or Microsoft accepting Horizons would set off a squeeze. |\n\n**Diligence:**\n- **Filings since last results:** I couldn't list them (search limit). Only the Dec 1, 2026 AGM 8-K is confirmed. Unverified, so the thesis caps at small.\n- **Earnings quality:** carried over from #58, not re-checked.\n- **Product scope and buyer channel:** the main contract is the Microsoft AI Cloud deal. Deliveries have slipped into 2027 after Microsoft asked for a network design change.\n- **Materiality:** the $6B gap against a ~$5.1B market value is roughly 1.2\u00d7.\n- **Competition:** CoreWeave and Nebius are being sold for the same reasons.\n- **Consensus and guidance:** the run-rate guidance was set before the slip and has now been pushed back.\n\n**Catalysts:**\n- Any dated raise that shows up on EDGAR\n- The Mackenzie GPU facility's draw window closes Dec 31\n- Microsoft accepting Horizons 2\u20134 (January to February)\n- Q2 FY27 results, around early February\n\n**Kill criteria for the short lean:**\n- Microsoft accepts Horizons 2\u20134\n- IREN raises $3B or more of asset-level debt\n- A close above the 50-day moving average\n\n**Desk fix (third false positive, now urgent):**\n1. Read the date from the dateline in the article body and reject anything older than 48 hours.\n2. Drop any item that mentions \"2029/2030 Convertible Notes\" or a price of $41.12.\n3. Require a matching 424B or 8-K accession number on EDGAR (CIK 1878848), filed the same day, before sending the item back for review.\n\n## Monitor\n**Searches:**\n- \"IREN prices offering\"\n- \"IREN 424B5\"\n- \"IREN Mackenzie financing\"\n- \"IREN Microsoft Horizon accepted\"\n- \"neocloud financing\"\n- \"Nscale financing\"\n- \"Nvidia neocloud\"\n\n**URLs:**\n- https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1878848\n- https://iren.gcs-web.com/news-releases\n- https://iren.com/investors/stock\n\n## Verdict fields\n- **verdict:** watch. No trade on this trigger, which was a false positive.\n- **direction:** short lean, only on a dated, discounted raise.\n- **tier:** watch (diligence unverified, so it would cap at small)\n- **horizon_days:** 30\n- **catalyst:** A new equity or convertible raise confirmed by a same-day EDGAR 424B or 8-K, the Mackenzie availability expiry on Dec 31, and the Microsoft Horizon acceptance decisions.\n- **kill:** Microsoft accepts Horizons 2\u20134, \u2265$3B of asset-level debt, or a close above the 50-day moving average.\n- **triggers:**\n  1. Event, short: \"IREN\", \"prices\", \"offering\". Only counts with a same-day EDGAR 424B and a dateline inside 48 hours.\n  2. Event, long (squeeze check): \"IREN\", \"financing\", \"billion\". Asset-level or GPU debt only.\n  3. Price, short: a close below $11.00 (under the $11.34 52-week low)."
+ },
+ {
+  "id": 64,
+  "opened": "2026-12-12 01:00:18.219078",
+  "ticker": "IREN",
+  "type": "neocloud AI cloud infrastructure",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 30,
+  "status": "open",
+  "driver": "Roughly $6B of funding still to be raised after the $3.65B GPU financing for the Microsoft AI cloud contract, which is already counted in management's ~$9B covered figure",
+  "mechanism": "Financing stress across the neocloud sector and the unfunded ~$6B gap; the trigger fired on the excluded June 2026 $3.65B financing, which adds no new driver",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "concern",
+    "reasoning": "Nothing new happened. The $3.65B is real but was already counted in the ~$9B covered figure, so the ~$6B gap has not changed."
+   },
+   {
+    "name": "noticed",
+    "verdict": "concern",
+    "reasoning": "Not applicable; there is no new event. The stock is down 72% over 60 days and 82% from its 52-week high, so financing stress is heavily priced in."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "Not applicable."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "Financing stress across the neocloud sector still dominates: Nvidia's 10-Q warning, Nscale pausing construction, Broadcom's comments, and the Fed rate hike to 4.00-4.25%."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "Financing stress across the neocloud sector still dominates: Nvidia's 10-Q warning, Nscale pausing construction, Broadcom's comments, and the Fed rate hike to 4.00-4.25%."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "Not applicable."
+   }
+  ],
+  "catalysts": [
+   "Mackenzie deadline on 31 December",
+   "Increase to the ATM programme or a new shelf registration",
+   "Financing for the Microsoft halls",
+   "TeraWulf bond pricing"
+  ],
+  "kill": [],
+  "summary": "Thesis #61 stays on watch and the desk should not trade it. The trigger fired on the 1 June 2026 $3.65B GPU financing, which is excluded and already counted in the ~$9B covered figure, so there is no new driver. Direction is none now, with a lean short but not at these lows. Confidence is high that the trigger was spurious and low on direction; whether a newer item exists is unverified because search was capped. Probability and expected move were not stated in the note.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Share count, ATM use and convertible balance verified from the 10-Q. Form 4s, 13D/13G filings and anything filed after 30 October are unchecked.",
+   "earnings_quality": "Not stated in note.",
+   "product_scope": "Investment-grade GPU loan for the Microsoft AI cloud contract at a blended 6.00% interest cost, amount $3.65B.",
+   "buyer_channel": "Not stated in note.",
+   "materiality": "$3.65B already inside management's ~$9B covered figure; ~$6B still to be raised.",
+   "competition": "Financing stress across the neocloud sector: Nvidia 10-Q warning, Nscale pausing construction, Broadcom comments, Fed rate hike to 4.00-4.25%.",
+   "consensus_and_guidance": "Not stated in note.",
+   "unverified": [
+    "Form 4s, 13D/13G filings, and anything filed after 30 October",
+    "Any newer financing item after 12 December, because search hit its usage cap",
+    "EDGAR filing index for CIK 1878848 after 12 December, to be checked by hand"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**IREN: this is a fourth false alarm. Thesis #61 stays on watch and the desk should not trade it.**\n\n## What fired\nMy search for the trigger's terms (\"IREN financing closes billion\") turned up only one item: \"IREN closes $3.65 billion GPU financing to back Microsoft AI cloud contract\" (Yahoo Finance, dated **1 June 2026**). That is the investment-grade GPU loan for the Microsoft contract, at a blended 6.00% interest cost. The trigger's own rules reject it twice:\n- It is the $3.65B amount we told the trigger to ignore.\n- It is about six months old, well past the 7-day limit.\n\nThe money is also already counted. It sits inside management's roughly $9B \"covered\" figure, so it does nothing to the roughly $6B still to be raised.\n\n**One limit on this check:** the search tool hit its usage cap after that first query. I could not run my follow-up searches for a new December financing, a Mackenzie extension or a prepayment, and I did not reach the EDGAR filing index. So I have no positive proof that nothing new exists. All I can say is that the only item behind this trigger is the old one, which is excluded. Before the next session, someone should check the EDGAR index (CIK 1878848) by hand for any 6-K or 8-K filed after 12 December.\n\n## Checks\n| Check | Verdict |\n|---|---|\n| real_and_size | Nothing new happened. The $3.65B is real but was already counted in the ~$9B covered figure, so the ~$6B gap has not changed. |\n| noticed | Not applicable; there is no new event. The stock is down 72% over 60 days and 82% from its 52-week high, so financing stress is heavily priced in. |\n| transmission | Not applicable. |\n| reversal / override | Financing stress across the neocloud sector still dominates: Nvidia's 10-Q warning, Nscale pausing construction, Broadcom's comments, and the Fed rate hike to 4.00\u20134.25%. |\n| reaction | Not applicable. |\n\n**Diligence:** no change from the last note. Share count, ATM use and the convertible balance are verified from the 10-Q. Form 4s, 13D/13G filings and anything filed after 30 October are still unchecked, so the thesis stays capped at small.\n\n## Catalysts and kill criteria (unchanged)\n- **Catalysts:**\n  - The Mackenzie deadline on 31 December.\n  - An increase to the ATM (the programme that sells new shares through brokers) or a new shelf registration.\n  - Financing for the Microsoft halls.\n  - TeraWulf's bond pricing.\n- **Long confirmed by:** a *new* asset-level financing of $1B or more at about 7% or less, a Mackenzie extension, or a Microsoft prepayment.\n- **Short confirmed by:** a larger ATM or new shelf at these prices, Mackenzie lapsing, or TeraWulf pricing above about 9%.\n\n## Trigger engine fix (urgent: four false fires)\n- Filter by the full publication date, including the year. Drop anything more than 7 days old before checking keywords.\n- Check the amount *after* parsing: drop any headline that contains a known amount ($3.65B, $3.65 billion, $2.10bn, $400M, $440M).\n- Don't let a headline fire if it is close to one already in IREN's release archive.\n\n## Monitor\n- **Searches:** \"IREN Mackenzie\", \"IREN Microsoft prepayment\", \"IREN prospectus supplement\", \"IREN sales agreement increase\", \"TeraWulf notes pricing\".\n- **URLs:** the EDGAR filing index for CIK 1878848 (watch for 6-K, 8-K, 424B5 and S-3ASR filings), and iren.gcs-web.com news releases.\n\n---\n- **verdict:** watch (the trigger fired on a June 2026 item, which is the excluded $3.65B; no new driver)\n- **direction:** none now; the lean is short, but not at these lows\n- **horizon_days:** 30\n- **confidence:** high that this trigger was spurious; low on direction. Also low on whether a newer item exists, because search was capped.\n- **triggers:**\n  1. Event, SHORT (fast check): \"IREN\" + \"at-the-market\" + \"increase\". Reject items more than 7 days old by full date.\n  2. Event, LONG (fast check): \"IREN\" + \"financing\" + \"closes\" + \"billion\". Reject $3.65B, $2.10bn, anything dated before 12 December 2026, and anything more than 7 days old.\n  3. Price, LONG at small size: a close above $16.70."
+ },
+ {
+  "id": 65,
+  "opened": "2026-12-12 01:01:24.394327",
+  "ticker": "IREN",
+  "type": "neocloud GPU cloud capacity",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 30,
+  "status": "open",
+  "driver": "Neocloud funding gap (roughly $6B still to fund) forcing dilutive new equity",
+  "mechanism": "The roughly $6B funding gap must be closed with new equity or debt; new equity at $12-14 would be heavily dilutive, pressuring the share price",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "fail",
+    "reasoning": "The fired items are real but between 7 and 12 months old, and already in the share count and the convertible total ($6.75B). The roughly $6B funding gap is unchanged."
+   },
+   {
+    "name": "noticed",
+    "verdict": "pass",
+    "reasoning": "Fully. The stock is down 34% over 20 days and 68% over 60 days, and sits 80% below its 52-week high at $13.74."
+   },
+   {
+    "name": "transmission",
+    "verdict": "fail",
+    "reasoning": "None. There is no new security."
+   },
+   {
+    "name": "reversal",
+    "verdict": "pass",
+    "reasoning": "Not applicable."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "Sector fear about neocloud funding (Broadcom, Nvidia's 10-Q, Nscale, the Fed hike) is in control and getting worse. That suits the short thesis, but it is already in the price."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "No event. The next equity raise will probably come quietly through the roughly $2.3B left on the ATM, not as a headline prices offering, so this trigger may never catch the real dilution."
+   }
+  ],
+  "catalysts": [
+   "Mackenzie expiry on 31 Dec, about 19 days away"
+  ],
+  "kill": [
+   "Mackenzie extension (long confirmed, short killed)",
+   "New asset-level or Microsoft-hall financing of $2B or more (long confirmed, short killed)"
+  ],
+  "summary": "Verdict: watch. The SHORT trigger IREN plus prices plus offering was a false positive: the fired offerings are 7 to 12 months old and already in the share count, and no new offering was found in the last 7 days. No trade. Thesis 62 stays on watch. Current direction is none; the thesis direction is short. Probability and expected move were not stated in the note. Confidence is high that the fire was spurious and low on direction.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Unverified. EDGAR, Form 4s, 13D/13G and new 424B5s not checked directly.",
+   "earnings_quality": "Unverified.",
+   "product_scope": "GPU cloud capacity for Microsoft AI Cloud contract; deliveries have slipped into 2027.",
+   "buyer_channel": "Microsoft, under contract, with no credits owed for the delay.",
+   "materiality": "The roughly $6B gap is bigger than the roughly $5.1-5.8B market value; any new equity at $12-14 would be heavily dilutive.",
+   "competition": "CoreWeave, Nscale and other neoclouds, all competing for the same lenders.",
+   "consensus_and_guidance": "The $4B run-rate target has slipped to January or February 2027; guidance was set before the latest sell-off.",
+   "unverified": [
+    "EDGAR filings, Form 4s, 13D/13G and new 424B5s",
+    "Earnings quality"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**IREN fast check (SHORT trigger \"IREN + prices + offering\"): the trigger fired on old news. IREN has not priced a new offering. No trade; thesis #62 stays on watch.**\n\n## What fired\nI searched for \"IREN prices offering\", for convertible note pricing, for proposed offerings and for share offering news. Every hit is an offering the desk already knows about:\n- **3 Dec 2025 (373 days old):** \"IREN Prices $2 Billion Convertible Notes Offering\", priced alongside a registered direct sale of 39.7M shares at $41.12 (about $1.63B). Several copies of this came up: the iren.gcs-web.com static PDF, the SEC exhibit, Seeking Alpha, TipRanks, Investing.com and Nasdaq.\n- **12 May 2026 (214 days old):** \"IREN Prices Upsized $2.6 Billion Convertible Notes Offering\", with conversion at $73.07.\n- **4 Mar 2026:** the $6B ATM increase.\n- **Oct 2025:** the $875M convertible.\n\nThe most likely match is the undated static PDF on iren.gcs-web.com, which has no page age and so slips past the 7-day date check. It also carries \"$2 Billion\" and \"$13.64\", which aren't on the trigger's list of amounts to reject.\n\n**Engine fixes:**\n1. Reject any item with no date, or take the date from the body text (\"NEW YORK, December 3, 2025\").\n2. Add these to the list of known amounts: $2B / $2 billion, $1.63B, 39.7M / 39,699,102 shares, $875M, $85.63, $73.07 and $13.64. Match them in any format.\n3. Treat files under `iren.gcs-web.com/static-files/` as archive copies, never as news.\n\n## Was there real offering or dilution news in the last 7 days? No.\nI found 16 items no older than 3 days. They are all about the sector sell-off, and none of them mentions a new offering:\n- **Investing.com, today:** the stock fell 6.3% to about $12.88 on renewed worries about whether neoclouds can pay for their build-outs.\n- **Motley Fool, 11 Dec:** down about 9\u201310% that day as fears grew over how AI cloud companies will fund their spending.\n- **Yahoo, today:** down 8% after Broadcom's comments on neoclouds. The article repeats the roughly $6B still to fund.\n- **Unusual Whales:** a 40% slide over the past month.\n- **Benzinga:** trading near the late-November lows.\n\nNone of them reports a pricing, a new 424B5, a convertible, a registered direct sale or an ATM top-up.\n\nOne limit: I ran out of searches before I could make a dedicated pass for 424B5 filings or anything on a Mackenzie extension. EDGAR has not been checked directly.\n\n## Checks\n| Check | Verdict |\n|---|---|\n| real_and_size | The fired items are real but between 7 and 12 months old, and already in the share count and the convertible total ($6.75B). The roughly $6B funding gap is unchanged. |\n| noticed | Fully. The stock is down 34% over 20 days and 68% over 60 days, and sits 80% below its 52-week high at $13.74. |\n| transmission | None. There is no new security. |\n| reversal | Not applicable. |\n| override | Sector fear about neocloud funding (Broadcom, Nvidia's 10-Q, Nscale, the Fed hike) is in control and getting worse. That suits the short thesis, but it is already in the price. |\n| reaction | No event. One caution: the next equity raise will probably come quietly through the roughly $2.3B left on the ATM, not as a headline \"prices offering\". So this trigger may never catch the real dilution. |\n\n**Diligence (caps the thesis at small):**\n- **Filings:** unverified (EDGAR, Form 4s, 13D/13G and new 424B5s not checked directly).\n- **Earnings quality:** unverified.\n- **Product scope:** GPU cloud capacity for Microsoft. Deliveries have slipped into 2027.\n- **Buyer channel:** Microsoft, under contract, with no credits owed for the delay.\n- **Materiality:** the roughly $6B gap is bigger than the roughly $5.1\u20135.8B market value. Any new equity at $12\u201314 would be heavily dilutive.\n- **Competition:** CoreWeave, Nscale and other neoclouds, all competing for the same lenders.\n- **Consensus and guidance:** the $4B run-rate target has slipped to January or February 2027.\n\n## Catalyst and kill criteria\n- **Catalyst:** the Mackenzie expiry on **31 Dec**, about 19 days away.\n- **Short confirmed by:**\n  - a new dated equity or convertible pricing, or a new or enlarged ATM or shelf;\n  - Mackenzie lapsing without being drawn;\n  - Microsoft or Oracle calling third-party capacity delayed.\n- **Long confirmed (short killed) by:**\n  - a Mackenzie extension;\n  - new asset-level or Microsoft-hall financing of $2B or more.\n\nShort interest is about 27% of the float, so a squeeze risk sits on any short.\n\n## Monitor\n- **Searches:** \"IREN Mackenzie extension\", \"IREN 424B5\", \"IREN prospectus supplement\", \"IREN at-the-market\", \"IREN Microsoft financing closes\", \"neocloud financing\".\n- **URLs:**\n  - EDGAR company page, CIK 1878848: watch for 424B5, S-3ASR and 6-K/8-K filings.\n  - iren.gcs-web.com news releases: the dated releases only, not the static files.\n\n---\n- **verdict:** watch (the trigger was a false positive; there is no new driver)\n- **direction:** none now\n- **horizon_days:** 30\n- **confidence:** high that the fire was spurious; low on direction\n- **triggers:**\n  1. **Event, SHORT (fast check):** \"IREN\" + \"prices\" + \"offering\". Reject undated items and items more than 7 days old by the article's own date. Also reject the known amounts above in any format: $41.12, $2B, $1.63B, $2.6B, $3.0B, $875M, the $6B ATM and $13.64.\n  2. **Event, LONG (fast check):** \"IREN\" + \"Mackenzie\" + \"extension\".\n  3. **Price, LONG at small size:** a close above $16.70, as a squeeze breakout.\n- **diligence:**\n  - filings: unverified\n  - earnings quality: unverified\n  - product scope: GPU cloud capacity for the Microsoft AI Cloud contract, delivered in 2027\n  - buyer channel: Microsoft, under contract\n  - materiality: the roughly $6B gap is about 1.1x the market value\n  - competition: CoreWeave, Nscale and other neoclouds\n  - consensus and guidance: the run-rate target has slipped to early 2027, and guidance was set before the latest sell-off"
  }
 ]

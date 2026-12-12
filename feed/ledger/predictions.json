@@ -222,5 +222,32 @@
    "mode": "any"
   },
   "thesis_id": 51
+ },
+ {
+  "id": "P9",
+  "subject": "MU",
+  "question": "Rises 9% within 15 trading days (thesis #53, watch)",
+  "kind": "probability",
+  "made": "2026-12-12",
+  "resolve_by": "2027-01-02",
+  "low": null,
+  "high": null,
+  "point": null,
+  "consensus": null,
+  "direction": null,
+  "probability": 0.35,
+  "notes": "",
+  "status": "open",
+  "actual": null,
+  "outcome": null,
+  "score": null,
+  "auto": {
+   "symbol": "MU",
+   "op": "move_pct_ge",
+   "level": 8.7,
+   "ref": 756.75,
+   "mode": "any"
+  },
+  "thesis_id": 53
  }
 ]

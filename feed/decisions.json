@@ -15773,5 +15773,381 @@
     }
    ]
   }
+ },
+ {
+  "ts": "2026-12-12 00:02:46.768323",
+  "kind": "thesis_opened",
+  "ref": "53",
+  "payload": {
+   "tier": "watch",
+   "ticker": "MU",
+   "summary": "Verdict WATCH, no position before the print. Reported debate with a fixed date, not a driver the market has missed; both sides already in price and the event has no clear lean. Confidence 0.35 (note's figure). The note states direction as unclear (event-driven, two-sided); the schema allows only long or short, so long is entered here only as a placeholder and does not reflect a lean. Horizon 15 days. Catalyst: MU FQ1 FY27 results and FQ2 guide, Dec 17 2026 after the close. Hedge idea: none stated.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-12 00:04:40.693688",
+  "kind": "thesis_opened",
+  "ref": "54",
+  "payload": {
+   "tier": "watch",
+   "ticker": "2376",
+   "summary": "Verdict: watch, not a trade. The driver is real but already priced, and the deciding information (whether Gigabyte is Nvidia's customer in the review, and when licences come through) has no date inside the six-week window. Direction is unclear (long on clearance, short on being named), so direction is entered as long only as a placeholder. Probability is not stated in the note, so 0 is a placeholder. Broker target changes since 10 December and the Entity List notice text were not checked.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-12 00:26:47.451269",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "BE"
+     ],
+     "direction_lean": "short",
+     "driver": "Bloom Energy is a non-obvious link in the Oracle Project Jupiter financing stress: up to 2.45 GW of fuel cells tied to Jupiter, with air-permit delays raising financing cost. The Jupiter loan slices are trading in the mid-80s and an ING auction failed to clear.",
+     "why_now": "Oracle reports Q2 FY27 on 14 Dec, and the stock already fell 7% on 8 Dec. Lender pullback is visible in loan pricing, and a funding slip would delay or cut Bloom's fuel-cell deliveries within weeks.",
+     "angle": "Verify first how much of Bloom's backlog and guided revenue is Jupiter and Vineland (328 MW) versus other customers, and whether any of it is contractually firm or cancellable. Then check the Oracle print on 14 Dec for capex or lease commentary, and Bloom's own filings for customer concentration and prepayment terms. Kill it if Jupiter financing closes or Oracle reaffirms the timeline, or if the 7% drop is already the whole repricing. Also check short interest and the price after the 8 Dec drop, since the desk's rule bars chasing a headline pop.",
+     "measurable_by": "Oracle Q2 FY27 results and 10-Q lease and capex commitments on 14 Dec; secondary loan price quotes on Jupiter; Bloom 8-K and 10-Q backlog and customer concentration; air-permit docket filings.",
+     "sources": [
+      "https://finance.yahoo.com/markets/stocks/articles/not-good-banks-behind-oracle-132036380.html",
+      "https://www.thestar.com.my/business/business-news/2026/11/17/hsbc-sold-us300mil-troubled-data-centre-loan-at-discount",
+      "https://247wallst.com/investing/2026/09/24/oracle-declares-force-majeure-on-165-billion-project-jupiter-data-center/",
+      "https://www.briefs.co/news/ing-s-500-million-data-center-loan-auction-underwhelms-shift/"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [],
+     "from_missions": [
+      1554,
+      1548
+     ]
+    },
+    {
+     "tickers": [
+      "DELL"
+     ],
+     "direction_lean": "short",
+     "driver": "Dell carries a $20.9B financing receivables book that partly funds neocloud buyers. This is an under-watched credit channel exposed to the Nscale pause, the Nebius delays and the IREN $5.8B Dell GPU order, which was delayed rather than cancelled.",
+     "why_now": "The stock fell 5.9% on 7 Dec as neocloud financing soured. Further bank-lending and delay headlines are arriving weekly, and the next filing or earnings commentary could reveal receivable stress.",
+     "angle": "Verify first from Dell's 10-Q the size of the receivables book, how much goes to neoclouds or AI servers, and the reserve and delinquency trend. Check whether the IREN, Nebius and CoreWeave orders are on Dell's backlog and whether the delivery timing has shifted. Kill it if receivables are mostly investment-grade enterprise customers, if reserves are stable, or if the sell-off has already priced the exposure. The desk has not researched DELL in the last week.",
+     "measurable_by": "Dell 10-Q financing receivables note, allowance and past-due tables; AI server backlog disclosures; IREN and Nebius filings on GPU delivery timing.",
+     "sources": [
+      "https://finance.yahoo.com/markets/stocks/articles/not-good-banks-behind-oracle-132036380.html"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1554
+     ]
+    },
+    {
+     "tickers": [
+      "HOG"
+     ],
+     "direction_lean": "unclear",
+     "driver": "LiveWire has filed Chapter 11 with $9MM of DIP financing, and Harley-Davidson has made an opening bid for the assets. Harley is LiveWire's parent and supplier, so the question is Harley's write-down, contract exposure and cost to buy back a loss-making EV unit.",
+     "why_now": "The filing and the stalking-horse bid are public today. The sale process and bid deadlines fall in the coming weeks, and the Harley exposure has not been quantified.",
+     "angle": "Verify first from the first-day declarations and the 8-K what Harley owes or is owed (supply agreements, shareholder loans, guarantees), what its stake is, and what its opening bid is worth. Decide direction from this. If the bid is cheap and the loss-making EV drag is removed, HOG may benefit. If Harley's exposure is large, the effect could be negative. Kill it if the numbers are immaterial to Harley (likely, given its size), in which case it is only a watch.",
+     "measurable_by": "Chapter 11 first-day declaration and DIP motion on the docket, bid procedures order, LiveWire and Harley 8-Ks, Harley's consolidated stake and related-party disclosures.",
+     "sources": [
+      "https://news.google.com/rss/articles/CBMiiwFBVV95cUxONDVMSGhVQnVpTWVjZE4yYUhkanduczBIbE1mSHlWVmtxOGpneEh3Qkxtd0tfWHMwa2JlUDdzZFk4emdKRDJZTkczbkZuM0dOTVdJeGVYNEZTUU1Ia1ZoSXhjQWIydjdmMGp2RFYwUXZwZGJhcnVtMzdGMnFOWU5XcWRyTGNidW5CTGo4?oc=5"
+     ],
+     "urgency": "soon",
+     "priority": 2,
+     "from_leads": [
+      1347,
+      1359,
+      1325
+     ],
+     "from_missions": []
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "MARA",
+     "lean": "short",
+     "reason": "The desk researched and closed it this week, no research notes were supplied for the mission (#1547), and no new data is in the triggers.",
+     "idea": "MARA convertible plus margin and collateral trigger short versus CleanSpark"
+    },
+    {
+     "ticker": "NBIS",
+     "lean": "short",
+     "reason": "Rejected and killed several times in the last week, and the desk already holds it. The Meta deal and convertible are already known; no new information; short interest is 21.6% so squeeze risk is high.",
+     "idea": "Nebius guidance cut, $4.5B convertible and Microsoft delay"
+    },
+    {
+     "ticker": "IREN",
+     "lean": "short",
+     "reason": "Dossier found no new offering; the December move looks sector-driven and already down about 50% in a month, so already priced.",
+     "idea": "IREN offering and dilution"
+    },
+    {
+     "ticker": "APLD",
+     "lean": "short",
+     "reason": "Already on the desk's list as an open position and the notes are already priced (fell about 11%). The notes' pricing outcome is conflicting in the dossier.",
+     "idea": "Applied Digital $1.49B senior secured notes"
+    },
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "Iran's mine claims are unverified and the desk's own watch notes say the signal is two-sided, with the strait possibly reopening. This is a headline-driven oil move with no first-hand data on rates.",
+     "idea": "Tanker names (FRO, DHT, INSW, TNK) on Hormuz mine strikes"
+    },
+    {
+     "ticker": "WULF",
+     "lean": "long",
+     "reason": "The Kentucky approval is a modest de-risking, and there are no research notes on the landlord credit chain (#1552). The AI-chain financing is souring, so a long into it is not supported.",
+     "idea": "TeraWulf 482 MW power deal approval"
+    },
+    {
+     "ticker": "VNDA",
+     "lean": "short",
+     "reason": "The complete response letter cites third-party manufacturing, which is a fixable problem, and the stock probably moved on the day. There is no measurable driver within six weeks.",
+     "idea": "Vanda CRL for Quimilza"
+    },
+    {
+     "ticker": "THL.NZ",
+     "lean": "long",
+     "reason": "A non-binding takeover proposal is a slow leg that the desk's rules exclude as an entry reason, and the price is probably already around the offer.",
+     "idea": "Tourism Holdings revised proposal from Indie Campers"
+    },
+    {
+     "ticker": "SEAT",
+     "lean": "short",
+     "reason": "Nasdaq continued-listing notices are routine; the cause is unclear and the remedy period is long, so no catalyst within six weeks. The other microcap notices (BLBX, KAPA, CELU, BNAI, MYSZ, IMNN) are also too small or illiquid or sub-$1.",
+     "idea": "Nasdaq delisting notices (Vivid Seats and microcaps)"
+    },
+    {
+     "ticker": "NFE",
+     "lean": "unclear",
+     "reason": "King Street's activist 13D is a slow leg and does not justify entry now.",
+     "idea": "King Street activist 13D on New Fortress Energy"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-12 00:33:04.302780",
+  "kind": "thesis_opened",
+  "ref": "55",
+  "payload": {
+   "tier": "watch",
+   "ticker": "IREN",
+   "summary": "Watch, with triggers set. Don't short at this price. The driver is real, happening now, and reaches these companies' numbers, but the market has already priced most of it. Shorting near lows with very high short interest, a binary Oracle print on 14 Dec and a possible financing headline is poorly placed. Lean short, capped at small size because diligence is incomplete.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-12 00:34:43.368523",
+  "kind": "thesis_opened",
+  "ref": "56",
+  "payload": {
+   "tier": "watch",
+   "ticker": "IREN",
+   "summary": "WATCH, no short today. Dilution overhang is real (about $6B unfunded against $5.8B market value, $2.3B left on ATM), but no new IREN offering was found, the stock is already down 72% in 60 days with 27% short interest, and the next dated catalysts (Microsoft acceptance, Feb results) lean toward a squeeze. Arm and wait. Confidence low.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-12 00:47:12.477134",
+  "kind": "thesis_opened",
+  "ref": "57",
+  "payload": {
+   "tier": "watch",
+   "ticker": "IREN",
+   "summary": "False alarm: the squeeze trigger fired on six-month-old news (the $3.65B facility). No new driver. Thesis #55 stays on watch with no trade; verdict is watch, direction none now, lean short still unarmed for entry at these lows. Confidence high that the trigger was spurious, low on direction. Horizon 30 days.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-12 00:48:09.522445",
+  "kind": "thesis_opened",
+  "ref": "58",
+  "payload": {
+   "tier": "watch",
+   "ticker": "IREN",
+   "summary": "Verdict: no trade. The trigger fired on a December 2024 convertible press release, a false positive. Thesis #56 stays on watch, and no deal terms need checking. Probability and expected move are not stated in the note and are set to 0 as placeholders.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-12 00:50:07.700471",
+  "kind": "thesis_opened",
+  "ref": "59",
+  "payload": {
+   "tier": "watch",
+   "ticker": "IREN",
+   "summary": "Verdict: watch (false-positive trigger; no new driver). The SHORT event trigger was a false alarm: no new share offering turned up, and matched items are old anniversary re-surfacings. Thesis #57 stays on watch with no trade. Direction is none now; the lean short stays unarmed at these lows. Confidence is high that the trigger was spurious, pending a direct EDGAR check, and low on direction. The thesis is capped at small. Probability and expected move are not stated in the note.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-12 00:56:16.730058",
+  "kind": "thesis_opened",
+  "ref": "60",
+  "payload": {
+   "tier": "watch",
+   "ticker": "IREN",
+   "summary": "No trade. The trigger fired on an old December 2025 press release, a false positive. Thesis #58 stays on watch with a small short lean. Date check needs fixing.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-12 00:56:29.663197",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "DELL"
+     ],
+     "direction_lean": "short",
+     "driver": "Dell financing receivables hit $20.94B at Oct 30, with about 21.5% in the lower-grade tier, about 75% of it originated this fiscal year and so unseasoned. The $373M allowance is only about 8% of that tier. Nscale, a Dell lease customer (about $2.54B of DFS rent), has paused construction at Monarch, the first live test of the neocloud credit channel.",
+     "why_now": "The Europe DFS facility expires 2026-12-22, a checkable event within two weeks. The Nscale pause is live now. Dell is not on the recent-research or rejected lists, so this is a fresh angle on the neocloud credit chain.",
+     "angle": "First, reconcile the Q3 provision figure ($63M in the 10-Q vs $122M in the TIKR piece). Next, check whether the Europe DFS facility is renewed or replaced, and read the securitization and ABS filings for DFS delinquencies. Then confirm the Nscale pause and what Anthropic's termination rights mean for the Dell lease stream. Compare the price move since the 10-Q and any sell-side coverage. It dies if the facility is renewed on normal terms, if Dell's backlog stays firm with no loss signs, or if the stock has already de-rated.",
+     "measurable_by": "Dell 10-Q Notes 4 and 6 (receivables, allowance, credit tiers); DFS facility renewal 8-K or ABS filings around 2026-12-22; Nscale/Monarch project status.",
+     "sources": [
+      "Dell 10-Q for quarter ended 2026-10-30",
+      "Dell Q3 earnings call"
+     ],
+     "urgency": "soon",
+     "priority": 4,
+     "from_leads": [],
+     "from_missions": [
+      1559
+     ]
+    },
+    {
+     "tickers": [
+      "SCG.AX"
+     ],
+     "direction_lean": "long",
+     "driver": "David Jones is closing 19 stores from 19 Dec to 9 Jan, and possibly seven more. The market may be over-penalising Scentre, the most exposed landlord (nine of 17 DJ centres closing, a $30m guarantee, rent breaches). DJ paid about $352/sqm against a Scentre average of $942/sqm, so the closures hand back cheap space that can be re-let at higher rents (JB Hi-Fi, Rebel, Harvey Norman as replacement candidates).",
+     "why_now": "The closure list is now public and dates are set within the six-week window. Myer's AGM update on 10 Dec showed weak trading. The desk's watch note said to go long SCG on the closure list.",
+     "angle": "Check SCG's price reaction since the closure list and UBS's note that the damage could last three years. Quantify DJ at 1.8% of gross rent and 3.6% of FFO against the guarantee. Look for re-letting announcements, an ASX update, or a rent-recovery path through the receivers. It dies if guidance is cut, if the receivers contest the guarantee, or if the 3-year downtime view is confirmed in the data.",
+     "measurable_by": "SCG ASX announcements and guidance, DJ closure schedule, lease and guarantee disclosures, receiver (FTI) updates, SCG price.",
+     "sources": [
+      "https://www.smh.com.au/business/companies/property-giant-says-it-will-look-to-replace-david-jones-stores-in-westfield-malls-20261116-p61ef1.html",
+      "https://www.channelnews.com.au/david-jones-closures-could-hurt-major-shopping-centres-for-three-years-ubs-warns/"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1561
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "NBIS",
+     "lean": "unclear",
+     "reason": "On the rejected list and already researched several times. The prepayment and bridge-loan headlines were not new enough to override that.",
+     "idea": "Nebius customer prepayments of $17-20B and the $3.5B Citi bridge loan to fund the 2027 capex"
+    },
+    {
+     "ticker": "IREN",
+     "lean": "unclear",
+     "reason": "Held or researched five times in the last week with no material new information. The Blue Owl financing and the Nvidia B300 order are already public.",
+     "idea": "IREN $2.4B Blue Owl financing, 50,000 B300 purchase and $4bn ARR"
+    },
+    {
+     "ticker": "ORCL",
+     "lean": "short",
+     "reason": "On the rejected list and already watched. The Dec 14 print is a binary event with unverified key figures (CDS level, Jupiter marks). Better to keep it on watch than commit a slot.",
+     "idea": "Oracle Dec 14 print and Jupiter loan marks"
+    },
+    {
+     "ticker": "TAM.AX",
+     "lean": "long",
+     "reason": "The bid is non-binding and APAC controls both sides. The market already prices roughly the 8c cash level, and the primary filings were not read, so there is no edge.",
+     "idea": "Tanami Gold and MGX Resources scheme proposal"
+    },
+    {
+     "ticker": "FRO",
+     "lean": "unclear",
+     "reason": "The mine claims are unverified, and tanker equities have not reacted to them. There is no measurable driver specific to this event.",
+     "idea": "Hormuz mine incident and tanker rates (FRO, DHT, INSW)"
+    },
+    {
+     "ticker": "TOON",
+     "lean": "short",
+     "reason": "The 8-K shows no amounts, creditors or sale process, and the parent says it is not a party to the WOW proceedings. A story without data is a watch, not a candidate.",
+     "idea": "Kartoon Studios and the WOW Unlimited Media proposal filing"
+    },
+    {
+     "ticker": "CYAB",
+     "lean": "short",
+     "reason": "Dilution risk is high, but the name is tiny and almost certainly fails the tradability filter. The delisting timeline is also slower than six weeks.",
+     "idea": "Nasdaq deficiency batch, with CYAB and Vivid Seats (SEAT) ranked top for dilution"
+    },
+    {
+     "ticker": "MYR.AX",
+     "lean": "unclear",
+     "reason": "Researched in the last week and closed. Weak trading is known, and a bid for DJ would be dilutive.",
+     "idea": "Myer as competitor and potential bidder for David Jones"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-12 00:57:15.034905",
+  "kind": "thesis_opened",
+  "ref": "61",
+  "payload": {
+   "tier": "watch",
+   "ticker": "IREN",
+   "summary": "Thesis #59 on IREN stays on watch with no trade. The trigger fired on a two-year-old 4 December 2024 headline, a false alarm. No new driver. Direction is none now; the lean is short but not at these lows. Confidence high that the trigger was spurious, low on direction. The 10-Q shows ATM use of about $3.7B with about $2.3B left, which cannot close the roughly $6B funding gap; asset-level financing and the Mackenzie expiry on 31 December are the real swing factors. Thesis stays capped at small.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-12 00:58:04.108896",
+  "kind": "thesis_opened",
+  "ref": "62",
+  "payload": {
+   "tier": "watch",
+   "ticker": "IREN",
+   "summary": "Verdict: watch (false-positive trigger; no new driver). Direction: none now. Confidence: high that the fire was spurious; low on direction. The LONG event trigger fired on the June 2026 $3.65B GPU financing, which is already in the $9B covered figure. No new financing news was found this week. The thesis is capped at small size until filings are verified.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-12 00:59:26.646746",
+  "kind": "thesis_opened",
+  "ref": "63",
+  "payload": {
+   "tier": "watch",
+   "ticker": "IREN",
+   "summary": "IREN: no trade. The trigger fired on IREN's December 2025 offering release, the third false positive (after #58 and #60). There is no new raise. The stock is falling for sector-wide reasons and the market has already priced that in. Diligence is capped at unverified, so the thesis caps at small. Verdict is watch, with the short lean kept on watch and acting only on a dated, discounted raise. Probability and expected move were not stated in the note and are set to 0.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-12 01:00:18.221686",
+  "kind": "thesis_opened",
+  "ref": "64",
+  "payload": {
+   "tier": "watch",
+   "ticker": "IREN",
+   "summary": "Thesis #61 stays on watch and the desk should not trade it. The trigger fired on the 1 June 2026 $3.65B GPU financing, which is excluded and already counted in the ~$9B covered figure, so there is no new driver. Direction is none now, with a lean short but not at these lows. Confidence is high that the trigger was spurious and low on direction; whether a newer item exists is unverified because search was capped. Probability and expected move were not stated in the note.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-12 01:01:24.395471",
+  "kind": "thesis_opened",
+  "ref": "65",
+  "payload": {
+   "tier": "watch",
+   "ticker": "IREN",
+   "summary": "Verdict: watch. The SHORT trigger IREN plus prices plus offering was a false positive: the fired offerings are 7 to 12 months old and already in the share count, and no new offering was found in the last 7 days. No trade. Thesis 62 stays on watch. Current direction is none; the thesis direction is short. Probability and expected move were not stated in the note. Confidence is high that the fire was spurious and low on direction.",
+   "cap_reasons": null
+  }
  }
 ]
