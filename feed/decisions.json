@@ -16149,5 +16149,190 @@
    "summary": "Verdict: watch. The SHORT trigger IREN plus prices plus offering was a false positive: the fired offerings are 7 to 12 months old and already in the share count, and no new offering was found in the last 7 days. No trade. Thesis 62 stays on watch. Current direction is none; the thesis direction is short. Probability and expected move were not stated in the note. Confidence is high that the fire was spurious and low on direction.",
    "cap_reasons": null
   }
+ },
+ {
+  "ts": "2026-12-13 00:26:45.492811",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "FRO",
+      "INSW",
+      "DHT"
+     ],
+     "direction_lean": "long",
+     "driver": "Strait of Hormuz transit reported ~80% below pre-war levels by a UK maritime agency, with an IRGC claim of a tanker explosion south of the strait. Tanker rates and effective tonnage supply are being repriced. The two-sided weekend headlines (IRGC claims of mined tankers vs Iran saying the strait could reopen within two days) make this volatile.",
+     "why_now": "The data reading is current and measurable. Brent fell 8.7% after the midterms, so a reopening headline is a sharp reversal risk. Whether the tanker equities have already run is unchecked. Long only if rates have not fully repriced; the entry is the key judgment.",
+     "angle": "First check the UKMTO/JMIC transit counts and the exact reading date. Then compare VLCC TD3C Middle East Gulf-China rates and war-risk premiums with the FRO/DHT/INSW price moves since the war began. Check how much of each fleet is on spot vs fixed charters, since spot-heavy DHT and FRO have the most leverage. Kill if the reopening proposal is confirmed, if rates are already off their highs, or if the stocks have run more than 15% in 3 sessions without a new rate print. Avoid chasing a headline pop.",
+     "measurable_by": "UKMTO/JMIC Hormuz transit counts, Baltic Exchange TD3C VLCC rates, war-risk insurance quotes, daily Brent, and tanker company spot-rate disclosures",
+     "sources": [
+      "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQdTU1S3BJLTEydE9GRXVYaXlRRjN1ZkhEeGhfRDltX3FTVDRpVDJscmhHMzJ3bE9NUXJkTFpqbXFKcDJ2aGlhSHBuV1VKdzdDc1hjRUo0MVlndl9RYmVxSmVOTVVfUEtEdzZfQ2xNTGNteTBNOVdXQW1hWDZJUEtOTGdoMzdYUkF3TG5MaUpoTTZBSTFweHJ5RFNsZXhhWm9PSGdhWm1kSzlSVEVGSHBXUUFWQVZTU3Zpb1lWcEpTQS1nd9IBxwFBVV95cUxOQVFJU3VuZll2QTcwaTlEVTdjM2trX2xIb1JvUTdXdUU3b1dsMnlQQVM0QUtrVzFjYmlmdG15WGZ1bDN6WkNFV1dzZ0NMc2ZTZ1UzNlVsYXFPVU5EempHdGN3MHJMZkZJLUxJbnE1eUFteWM5MkdoNHVDWlFMSEZENkRPM2syVWdZZG5ZTXYtVWJWV1N0T1B6dzhqc29XTzRMdGNMTzc0SmZBRzNFSXVpQkNPYXhibnFxNFdzR0RlOWkwWklfcjNB?oc=5",
+      "https://news.google.com/rss/articles/CBMingFBVV95cUxPVjdWN0g3anhDbHdvRVczU3ptelVTSjd0U1BJMmdPUUhKaGdHRFdfSGgybGZZV3hSc29DQmxuUFM0dkl0QnNtek5sMjVwZlRreDlhVl9hNU9YQVF2U2dRdFMzQ1RwTDI5aV90TWpSTE56WF9rd0lybmUtNVRhRWJYSEN4MEZhNXdkTlR0T212OWNzdkVQbmg1RXRhb01tUQ?oc=5"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [
+      1415,
+      1417,
+      1418
+     ],
+     "from_missions": []
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "IREN",
+     "lean": "long",
+     "reason": "Eleven or more IREN flags are re-reports of financings and contracts the desk has already researched; the desk has already worked IREN repeatedly in the last 7 days (several open watches, several killed). The trigger rules reject the $3.65B, $2.1B and $9.7B items, and no new dated financing was found. Nothing material has changed.",
+     "idea": "IREN contract and financing headlines (Microsoft $9.7bn, Blue Owl $2.4bn, Nvidia $2.1bn, Dell $1.6bn, $3.65bn GPU financing)"
+    },
+    {
+     "ticker": "OWL",
+     "lean": "long",
+     "reason": "Rejected by the desk in the last 7 days, and the IREN financing is immaterial relative to Blue Owl's size.",
+     "idea": "Blue Owl as lender on the $2.4bn IREN financing"
+    },
+    {
+     "ticker": "DELL",
+     "lean": "long",
+     "reason": "A $1.6bn order is small against Dell's AI server backlog, and the AI/chip complex is in a drawdown.",
+     "idea": "Dell as supplier of Blackwell servers to IREN"
+    },
+    {
+     "ticker": "NBIS",
+     "lean": "unclear",
+     "reason": "Desk researched and killed NBIS several times this week, and the $45B plan has no near-term measurable repricing catalyst.",
+     "idea": "Nebius $45B buildout financing"
+    },
+    {
+     "ticker": "WULF",
+     "lean": "long",
+     "reason": "Revenue mix shift to AI/HPC is already known and has no dated catalyst inside six weeks. Capex-heavy neoclouds are in a risk-off tape.",
+     "idea": "TeraWulf AI revenue 83%"
+    },
+    {
+     "ticker": "IVA.PA",
+     "lean": "unclear",
+     "reason": "The update's content is unknown and a binary biotech readout is not a measurable act-now driver.",
+     "idea": "Inventiva NATiV3 trial update"
+    },
+    {
+     "ticker": "IRON",
+     "lean": "unclear",
+     "reason": "Subgroup data from a single-asset biotech with no visible repricing mechanism or data tracker.",
+     "idea": "Disc Medicine Phase 2 subgroup data"
+    },
+    {
+     "ticker": "LVWR",
+     "lean": "short",
+     "reason": "Chapter 11 is already public and priced, the equity is likely sub-$1 or illiquid, and Harley's exposure is small.",
+     "idea": "LiveWire Chapter 11 filing"
+    },
+    {
+     "ticker": "XOM",
+     "lean": "long",
+     "reason": "A diversified major dilutes the Hormuz effect, and the Brent reaction to the midterms and peace headlines is two-sided.",
+     "idea": "XOM on Hormuz disruption"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-13 00:56:31.550499",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "DELL"
+     ],
+     "direction_lean": "short",
+     "driver": "If Nvidia keeps ownership of compute supplied to regional clouds, Dell loses server sales into Southeast Asia. BIS remote-access rules and Entity List additions add to the pressure, and Gigabyte is probing shipments to Malaysia, so channel checks could confirm a wider server-OEM impact.",
+     "why_now": "Dell fell about 5% premarket on the news. The Entity List addition is the first in 410 days, the rules are live, and Dell's next print could carry the revision. The dossier does not say how much Dell revenue comes from Southeast Asia or from the Nvidia-owned model, so that has to be established before any short.",
+     "angle": "First, quantify Dell's APJ/SEA AI server revenue and backlog from the latest 10-Q and the AI server backlog disclosure. Second, read the 9 Dec 8-K and the Nvidia 10-Q for the ownership-of-compute language and whether it would route sales around OEMs. Third, check whether the 5% drop already prices the risk. Kill it if exposure is under 3% of revenue, if Nvidia clarifies it is not taking ownership, or if the stock has already fully repriced. Also compare Dell with the SMCI and HPE read-across.",
+     "measurable_by": "Dell 10-Q/10-K regional revenue and AI backlog; BIS Federal Register rules and Entity List notices; Nvidia 8-K and 10-Q disclosures; Gigabyte and Taiwan ODM monthly sales.",
+     "sources": [
+      "sec.gov/Archives/edgar/data/1045810/000104581026000100/nvda-20261207.htm (8-K)",
+      "justice.gov press release 8 Dec 2026"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": []
+    },
+    {
+     "tickers": [
+      "APLD"
+     ],
+     "direction_lean": "short",
+     "driver": "Applied Digital's $1.49B Delta Forge notes were priced at 8.5%, against 7.0% in June, so financing for Oracle-leased campuses is repricing wider. The completion guarantee is an unfunded company-level commitment sitting behind bonds that look non-recourse. Oracle's force majeure on Project Jupiter and the loan trading at 85-91 cents show lender stress. APLD also leases a North Dakota campus to Oracle.",
+     "why_now": "Oracle reports fiscal Q2 on 14 Dec. Any capex, lease-commencement or financing comments will transmit straight to the landlords and developers. The 8.5% vs 7.0% pricing gap is documented in 8-Ks.",
+     "angle": "Desk already holds APLD as 'small, open', so only proceed if something material has changed. Read the Delta Forge 8-K indenture for guarantee size and triggers, and check cash against capex to completion. Then check Oracle's Q2 commentary on lease start dates and the RPO conversion timeline. Kill it if Oracle reaffirms the timelines and the notes trade up.",
+     "measurable_by": "APLD 8-Ks and the note indenture; trading levels on the Delta Forge notes; Oracle Q2 10-Q and call commentary on lease commencement; Jupiter loan trading prices.",
+     "sources": [
+      "https://www.aol.com/articles/oracle-cites-force-majeure-shield-124445000.html",
+      "https://www.financefeeds.com/oracle-stock-hsbc-sold-its-300-million-slice-of-an-18-billion-data-center-loan-in-the-mid-80s/",
+      "https://finance.yahoo.com/markets/stocks/articles/not-good-banks-behind-oracle-132036380.html"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": []
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "ORCL",
+     "lean": "short",
+     "reason": "Already researched and killed in the last 7 days, and the print is on 14 Dec. No new information beyond the pre-print map.",
+     "idea": "Oracle funding-stress short before the fiscal Q2 report"
+    },
+    {
+     "ticker": "OWL",
+     "lean": "short",
+     "reason": "Rejected in the last 7 days. Dual landlord and equity exposure on Jupiter and Abilene is interesting, but nothing new is verified and the financing detail is second-hand.",
+     "idea": "Blue Owl concentration in Oracle-leased campuses"
+    },
+    {
+     "ticker": "NVDA",
+     "lean": "short",
+     "reason": "Heavily researched, with several kills and open watches, and the CEO turmoil is already out in the market. The reinstatement and the DOJ scope are known headlines.",
+     "idea": "Nvidia CEO and Megaspeed fallout"
+    },
+    {
+     "ticker": "SMCI",
+     "lean": "short",
+     "reason": "Trial is set for May, which is a slow leg, and the company says Megaspeed was never a customer. Nothing is measurable within six weeks.",
+     "idea": "Super Micro Liaw indictment fallout"
+    },
+    {
+     "ticker": "DHT",
+     "lean": "long",
+     "reason": "Tanker equities fell with Brent despite VLCC rates of $250-350k a day. Rates are contested, the transit-count data are not comparable and trade on reopening expectations. DHT's fleet growth and share issuance add dilution. No clean first-hand rate trigger within six weeks.",
+     "idea": "Long VLCC owners outside the Strait on Hormuz disruption"
+    },
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "Down 24% from its high and driven by oil and reopening headlines. Without a clear catalyst or rate confirmation it is a watch, not a candidate.",
+     "idea": "Tanker owner long on Hormuz STS inefficiency"
+    },
+    {
+     "ticker": "GDS",
+     "lean": "short",
+     "reason": "The Speedmatrix termination is already in the price, with GDS down sharply. Little new information.",
+     "idea": "GDS/DayOne fallout from Speedmatrix termination"
+    },
+    {
+     "ticker": "BE",
+     "lean": "short",
+     "reason": "Air-permit delay is real but the Oracle link is indirect, and Bloom's exposure is not quantified with first-hand data.",
+     "idea": "Bloom Energy Jupiter supplier exposure"
+    }
+   ]
+  }
  }
 ]

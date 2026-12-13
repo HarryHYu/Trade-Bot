@@ -1,4 +1,4 @@
-# Desk scorecard (2026-12-12)
+# Desk scorecard (2026-12-13)
 
 Paper ledger: fixed notional per trade, prices from Yahoo closes. Regenerate with `tradebot ledger report`.
 
@@ -365,12 +365,14 @@ Edge = move relative to the benchmark in the direction of our stance (avoid coun
 | L1132 | 2026-12-12 | IREN | long | no | 12.06 | 12.06 | +0.0% | +0.0% | +0.0% | armed trigger fired: Fast check: new financing close. Reject $3.65B, $2.10bn, anything dated before 12 December 2026, and anything more than 7 days old. |
 | L1133 | 2026-12-12 | IREN | short | no | 12.06 | 12.06 | +0.0% | +0.0% | -0.0% | armed trigger fired: Fast check: IREN plus prices plus offering. Reject undated items and items more than 7 days old by the article's own date. Also reject known amounts in any format: $41.12, $2B, $1.63B, $2.6B, $3.0B, $875M, the $6B ATM a |
 | L1134 | 2026-12-12 | IREN | long | no | 12.06 | 12.06 | +0.0% | +0.0% | +0.0% | armed trigger fired: Fast check: IREN plus Mackenzie plus extension. |
+| L1141 | 2026-12-13 | FRO | watch_long | no | 44.74 | 44.74 | +0.0% | +0.0% | +0.0% | Strait of Hormuz transit reported ~80% below pre-war levels by a UK maritime agency, with an IRGC claim of a tanker explosion south of the strait. Tanker rates and effective tonnage supply are being repriced. The two-sided weekend headlines |
+| L1146 | 2026-12-13 | APLD | watch_short | no | 10.66 | 10.66 | +0.0% | +0.0% | -0.0% | Applied Digital's $1.49B Delta Forge notes were priced at 8.5%, against 7.0% in June, so financing for Oracle-leased campuses is repricing wider. The completion guarantee is an unfunded company-level commitment sitting behind bonds that loo |
 
-**Directional leads:** 173/267 right vs benchmark | average edge +5.3%
+**Directional leads:** 173/269 right vs benchmark | average edge +5.2%
 By source:
 - opus: 42/62 right vs benchmark, average edge +9.3%
 - opus_armed: 15/40 right vs benchmark, average edge +1.2%
-- sonnet: 116/165 right vs benchmark, average edge +4.7%
+- sonnet: 116/167 right vs benchmark, average edge +4.7%
 Calls that teach the most (judged by a review shift on signal and reasoning, ranked by surprise x verdict x confidence):
   TO JUDGE FBLG rejected/short (sonnet, 2026-12-08): -10.1 sigma (-77.2% vs benchmark). Reason given: Nasdaq deficiency notices give a 180-day compliance window, so there is no forced selling within six weeks. The stock is a micro-cap that li
   TO JUDGE IS7.F rejected/short (sonnet, 2026-11-30): -9.2 sigma (-78.9% vs benchmark). Reason given: Insolvency filing is already announced, so the equity is likely repriced to near zero. It is a micro-cap and fails the tradability filter (p
@@ -381,42 +383,25 @@ Calls that teach the most (judged by a review shift on signal and reasoning, ran
   TO JUDGE SMMT rejected/short (sonnet, 2026-11-27): +7.1 sigma (+128.6% vs benchmark). Reason given: The CRL was on 15-16 Nov and the move is already priced, with Akeso down about 30%. BNTX rose after the CRL, which cuts against the read-thr
   TO JUDGE SMMT rejected/short (sonnet, 2026-11-28): +7.1 sigma (+128.6% vs benchmark). Reason given: The CRL happened on 13 Nov and SMMT has already fallen. The BNTX and BMY read-through is not isolable and ROSETTA is global.
 - acted on: 1/2 right, average edge +4.3%
-- not acted on: 172/265 right, average edge +5.3%
+- not acted on: 172/267 right, average edge +5.2%
 
 ## Rejected ideas (paper-tracked so we learn whether rejecting them was right)
 
 Edge here is a bet AGAINST the idea's implied direction: positive = good rejection, negative = we threw away a winner.
 
-- haiku: 55/105 rejections right, average -1.2% (negative = we threw away winners)
+- haiku: 55/114 rejections right, average -1.1% (negative = we threw away winners)
 - opus: 5/18 rejections right, average -6.7% (negative = we threw away winners)
-- sonnet: 175/416 rejections right, average -0.6% (negative = we threw away winners)
+- sonnet: 175/422 rejections right, average -0.6% (negative = we threw away winners)
   TO JUDGE FBLG rejected/short (sonnet, 2026-12-08): -10.1 sigma (-77.2% vs benchmark). Reason given: Nasdaq deficiency notices give a 180-day compliance window, so there is no forced selling within six weeks. The stock is a micro-cap that li
   TO JUDGE IS7.F rejected/short (sonnet, 2026-11-30): -9.2 sigma (-78.9% vs benchmark). Reason given: Insolvency filing is already announced, so the equity is likely repriced to near zero. It is a micro-cap and fails the tradability filter (p
   TO JUDGE IVA.PA rejected/short (sonnet, 2026-12-08): -8.8 sigma (-78.0% vs benchmark). Reason given: The delay to Q1 2027 was announced and is probably already priced. No dated catalyst falls inside six weeks, and no first-hand data series s
-- 268 rejected ideas tracked without a direction (moves recorded, not scored)
+- 270 rejected ideas tracked without a direction (moves recorded, not scored)
 
 | id | flagged | ticker | implied | stage | ref | now | move | edge | why rejected | idea |
 |---|---|---|---|---|---|---|---|---|---|---|
-| L903 | 2026-12-08 | USO | short | sonnet | 135.5 | 128.9 | -6.1% | -3.4% | Oil headlines are two-sided and the desk is already tracking the weekend Hormuz reports. A statement that Iran would reo | Short crude/tankers on Iran's statement about reopening Hormuz |
-| L904 | 2026-12-08 | 2382.TW | - | sonnet | 268 | 261.5 | -1.9% | - | There is no monthly data yet (Wiwynn's November sales are out Dec 10), 6669.TW was researched and closed, and the shipme | Taiwan ODM exposure to the SEA licence rule |
-| L905 | 2026-12-08 | OWL | short | sonnet | 9.15 | 8.92 | -3.3% | -0.6% | The only hard price is a single stale HSBC sale in the mid-80s, and ORCL and its rating cliff were rejected or killed wi | Jupiter and Oracle credit: Blue Owl, banks and rating cliff |
-| L907 | 2026-12-08 | 2356.TW | long | sonnet | 41.1 | 39.95 | -2.8% | -2.7% | Inventec's share-price drop despite +63% November sales has no identified cause, so it is not a measurable driver. 6669. | Inventec dislocation versus November sales, Taiwan ODMs and the SE Asia licence rule |
-| L908 | 2026-12-08 | 005930.KS | long | sonnet | 1.86e+05 | 1.759e+05 | -5.9% | +1.0% | The DRAM price rise is a secondary-source headline from BigGo with low confidence. The memory price spike is likely alre | Samsung, SK Hynix and Micron on DRAM prices up about 20% in Q4 |
-| L911 | 2026-12-08 | MU | - | sonnet | 678.1 | 756.8 | +13.8% | - | Memory price spike is real but the rate of increase is slowing and equities have largely priced in a peak. The Samsung 3 | Memory pricing / DRAM supply chain (MU, SK hynix, Samsung, Nanya) |
-| L912 | 2026-12-08 | BE | - | sonnet | 195.3 | 175.9 | -6.8% | - | Preliminary dossier with one confirmed item, which is a slow-leg pipeline delay. No data for an act-now driver. | Bloom Energy RPO vs backlog and Jupiter slip |
-| L913 | 2026-12-08 | INSW | long | sonnet | 108.7 | 96.6 | -12.1% | +9.5% | Same two-sided Hormuz setup as FRO. The $5.05 dividend goes ex on Dec 9, and a reopening is the main downside risk. No n | Tanker long on Hormuz mines |
-| L914 | 2026-12-08 | APLD | - | sonnet | 13.18 | 10.66 | -17.5% | - | Neocloud landlord exposure is documented only second-hand. The 40% cut is a Bloomberg Intelligence forecast, not guidanc | Landlords and suppliers exposed to a neocloud slowdown |
-| L916 | 2026-12-08 | FBLG | short | sonnet | 0.647 | 0.12 | -79.8% | -77.2% | Nasdaq deficiency notices give a 180-day compliance window, so there is no forced selling within six weeks. The stock is | FibroBiologics Item 3.01 Nasdaq continued-listing deficiency notice, delisting risk |
-| L917 | 2026-12-08 | NBR | - | sonnet | 77.19 | 70.47 | -9.3% | - | The 8-K summary gives no terms, so the direction is unknown. A new credit facility or refinancing is usually neutral to  | Nabors Industries Items 1.01/2.03 new material agreement and direct financial obligation |
-| L918 | 2026-12-08 | IMNM | - | sonnet | 18.97 | 16.41 | -7.8% | - | Phase 3 topline results are already out and the stock has presumably repriced. The flag gives no data on the outcome, so | Immunic vidofludimus calcium ENSURE-1/2 Phase 3 topline in relapsing MS |
-| L920 | 2026-12-08 | IMNN | short | sonnet | 0.29 | 0.31 | +6.9% | +9.5% | The Phase 3 failure is already out and the stock has presumably gapped down. The NDA is scrapped, so there is no further | Immunic vidofludimus calcium fails Phase 3 ENSURE-1/2 in relapsing MS; NDA plans scrapped |
-| L921 | 2026-12-08 | COLL | - | sonnet | 24.12 | 24.4 | +1.0% | - | The 8-K shows a financing agreement and unregistered equity sales, but there are no terms, size or price action. There i | Collegium Pharmaceutical 8-K: new material definitive agreement creating a direct financial obligation, plus unregistere |
-| L922 | 2026-12-08 | POST | short | sonnet | 79.8 | 78.32 | -0.9% | +1.7% | The recall scope, volumes and cost are unquantified, and cereal recalls typically cause only a brief, small sales hit. T | Post Holdings recalls 22 cereal brands after choking and dental injury reports |
-| L923 | 2026-12-08 | IMUX | - | sonnet | 7.7 | 0.757 | -29.9% | - | not shortlisted (no reason given) | Immunic has released Phase 3 ENSURE-1 and ENSURE-2 topline data for oral vidofludimus calcium in relapsing multiple scle |
-| L924 | 2026-12-08 | BZFD | short | sonnet | 0.561 | 0.571 | -1.2% | +1.4% | Nasdaq deficiency notices come with a 180-day cure period, so delisting is months away, which fails the six-week test. T | BuzzFeed Nasdaq continued-listing notice raises delisting risk |
 | L925 | 2026-12-08 | DNLI | long | sonnet | 22.72 | 22.76 | +2.5% | -5.1% | Topline data are already out and the stock has had the headline move. A sympathy chase within 3 sessions is barred, and  | Denali DNL126 positive pivotal Phase 1/2 in MPS IIIA |
 | L926 | 2026-12-08 | GOSS | short | sonnet | 10.03 | 8.53 | -11.3% | -8.7% | An Item 3.02 sale with no size or price detail is a thin flag. Biotech financings are usually priced at or near the mark | Gossamer Bio unregistered equity sale via 8-K Item 3.02 |
-| L927 | 2026-12-08 | CENN | - | sonnet | 0.09 | 0.0627 | -30.8% | - | The 8-K Item 1.01 shows no counterparty or economic terms, so there is no measurable driver or clear transmission. A sto | Cenntro 8-K material definitive agreement (lead 1128) |
+| L927 | 2026-12-08 | CENN | - | sonnet | 0.09 | 0.0627 | -30.3% | - | The 8-K Item 1.01 shows no counterparty or economic terms, so there is no measurable driver or clear transmission. A sto | Cenntro 8-K material definitive agreement (lead 1128) |
 | L928 | 2026-12-08 | DRMA | short | sonnet | 0.4435 | 0.146 | -34.8% | -32.2% | Item 1.03 bankruptcy filing is public and the equity is likely already repriced or halted. Micro-cap that probably fails | Dermata Therapeutics 8-K Item 1.03 bankruptcy/receivership |
 | L929 | 2026-12-08 | 206650.KQ | short | sonnet | 8700 | 8830 | -0.2% | +2.4% | The Phase 3 failure is already public and the stock has presumably repriced; the dossiers give no price action to show i | Kolon TissueGene TG-C failed two US Phase 3 knee osteoarthritis trials, removing the main approval path. |
 | L930 | 2026-12-08 | GETY | short | sonnet | 0.002 | 0.003 | +50.0% | +52.6% | The Chapter 11 filing is already public, so equity is likely near zero with wide spreads. The stock may be below $1 or u | Getty Images filed for Chapter 11, with creditors expected to take control and public equity wiped out or heavily dilute |
@@ -521,7 +506,7 @@ Edge here is a bet AGAINST the idea's implied direction: positive = good rejecti
 | L1073 | 2026-12-11 | META | - | sonnet | 651.2 | 687.3 | +0.0% | - | The $27B contract is small relative to Meta's size and offers no clear repricing. The real read-through is to Nebius, wh | Meta as counterparty to the Nebius deal |
 | L1078 | 2026-12-12 | MARA | short | sonnet | 4.64 | 4.64 | +0.0% | +0.0% | The desk researched and closed it this week, no research notes were supplied for the mission (#1547), and no new data is | MARA convertible plus margin and collateral trigger short versus CleanSpark |
 | L1079 | 2026-12-12 | APLD | short | sonnet | 10.66 | 10.66 | +0.0% | +0.0% | Already on the desk's list as an open position and the notes are already priced (fell about 11%). The notes' pricing out | Applied Digital $1.49B senior secured notes |
-| L1080 | 2026-12-12 | THL.NZ | long | sonnet | 2.66 | 2.66 | +0.0% | -0.0% | A non-binding takeover proposal is a slow leg that the desk's rules exclude as an entry reason, and the price is probabl | Tourism Holdings revised proposal from Indie Campers |
+| L1080 | 2026-12-12 | THL.NZ | long | sonnet | 2.66 | 3 | +12.8% | -12.8% | A non-binding takeover proposal is a slow leg that the desk's rules exclude as an entry reason, and the price is probabl | Tourism Holdings revised proposal from Indie Campers |
 | L1081 | 2026-12-12 | SEAT | short | sonnet | 1.23 | 1.23 | +0.0% | +0.0% | Nasdaq continued-listing notices are routine; the cause is unclear and the remedy period is long, so no catalyst within  | Nasdaq delisting notices (Vivid Seats and microcaps) |
 | L1082 | 2026-12-12 | NFE | - | sonnet | 4.54 | 4.54 | +0.0% | - | King Street's activist 13D is a slow leg and does not justify entry now. | King Street activist 13D on New Fortress Energy |
 | L1083 | 2026-12-12 | TOON | short | sonnet | 0.4555 | 0.456 | +0.0% | +0.0% | not shortlisted (no reason given) | Kartoon Studios filed an Item 1.03 bankruptcy or receivership 8-K, signalling a restructuring or insolvency process that |
@@ -534,7 +519,7 @@ Edge here is a bet AGAINST the idea's implied direction: positive = good rejecti
 | L1090 | 2026-12-12 | BFRI | short | sonnet | 0.505 | 0.505 | +0.0% | +0.0% | not shortlisted (no reason given) | Biofrontera Inc. filed an 8-K Item 3.01 notice of failure to satisfy a Nasdaq continued listing rule, signalling possibl |
 | L1091 | 2026-12-12 | IMNN | short | sonnet | 0.311 | 0.31 | +0.0% | +0.0% | not shortlisted (no reason given) | Imunon received a Nasdaq notice of failure to meet a continued listing rule, putting its listing at risk of delisting an |
 | L1092 | 2026-12-12 | FLUX | - | sonnet | 0.2394 | 0.239 | +0.0% | - | not shortlisted (no reason given) | Flux Power Holdings filed an 8-K disclosing a new material agreement, termination of a prior material agreement, unregis |
-| L1093 | 2026-12-12 | MITI | short | sonnet | 0.003 | 0.01 | +0.0% | +0.0% | not shortlisted (no reason given) | Mitesco, Inc. filed an 8-K disclosing a material definitive agreement and unregistered sale of equity securities, a fina |
+| L1093 | 2026-12-12 | MITI | short | sonnet | 0.003 | 0.003 | +0.0% | +0.0% | not shortlisted (no reason given) | Mitesco, Inc. filed an 8-K disclosing a material definitive agreement and unregistered sale of equity securities, a fina |
 | L1094 | 2026-12-12 | TTM.AX | - | sonnet | 0.55 | 0.55 | +0.0% | - | not shortlisted (no reason given) | Titan Minerals issued a corporate update on an acquisition proposal and board changes, implying a possible change of con |
 | L1095 | 2026-12-12 | AVD | short | sonnet | 0.7427 | 0.74 | +0.0% | +0.0% | not shortlisted (no reason given) | American Vanguard received a listing-rule noncompliance notice (Item 3.01), which may force an exchange listing transfer |
 | L1099 | 2026-12-12 | MU | long | haiku | 756.8 | 756.8 | +0.0% | -0.0% | priority 0.08 below bar: Headline-only item from a tier 3 aggregator citing TrendForce spot data; the move is a concrete | DRAM spot prices rose 8-10% as buyers stockpile ahead of expected tariffs, lifting revenue expectations for memory maker |
@@ -547,3 +532,20 @@ Edge here is a bet AGAINST the idea's implied direction: positive = good rejecti
 | L1117 | 2026-12-12 | CYAB | short | sonnet | 1.64 | 1.64 | +0.0% | +0.0% | Dilution risk is high, but the name is tiny and almost certainly fails the tradability filter. The delisting timeline is | Nasdaq deficiency batch, with CYAB and Vivid Seats (SEAT) ranked top for dilution |
 | L1118 | 2026-12-12 | MYR.AX | - | sonnet | 0.2 | 0.2 | +0.0% | - | Researched in the last week and closed. Weak trading is known, and a bid for DJ would be dilutive. | Myer as competitor and potential bidder for David Jones |
 | L1124 | 2026-12-12 | IREN | - | haiku | 12.06 | 12.06 | +0.0% | - | priority 0.10 below bar: Concrete financing of a large compute buildout reported via TipRanks; likely company-announced  | IREN secures $2.4B of compute equipment financing led by Blue Owl Capital funds, funding GPU and AI cloud capacity build |
+| L1135 | 2026-12-13 | NVDA | short | haiku | 127.5 | 127.5 | +0.0% | +0.0% | priority 0.06 below bar: Government action is confirmed and tradable, but the headline is a secondhand aggregator rewrit | A joint US-Taiwan investigation into AI servers transshipped through Taiwan to China is tightening export restrictions,  |
+| L1136 | 2026-12-13 | OWL | long | sonnet | 8.92 | 8.92 | +0.0% | -0.0% | Rejected by the desk in the last 7 days, and the IREN financing is immaterial relative to Blue Owl's size. | Blue Owl as lender on the $2.4bn IREN financing |
+| L1137 | 2026-12-13 | DELL | long | sonnet | 300.8 | 300.8 | +0.0% | -0.0% | A $1.6bn order is small against Dell's AI server backlog, and the AI/chip complex is in a drawdown. | Dell as supplier of Blackwell servers to IREN |
+| L1138 | 2026-12-13 | IVA.PA | - | sonnet | 0.573 | 0.573 | +0.0% | - | The update's content is unknown and a binary biotech readout is not a measurable act-now driver. | Inventiva NATiV3 trial update |
+| L1139 | 2026-12-13 | IRON | - | sonnet | 82.68 | 82.68 | +0.0% | - | Subgroup data from a single-asset biotech with no visible repricing mechanism or data tracker. | Disc Medicine Phase 2 subgroup data |
+| L1140 | 2026-12-13 | XOM | long | sonnet | 152.5 | 152.5 | +0.0% | -0.0% | A diversified major dilutes the Hormuz effect, and the Brent reaction to the midterms and peace headlines is two-sided. | XOM on Hormuz disruption |
+| L1142 | 2026-12-13 | FRO | long | haiku | 44.74 | 44.74 | +0.0% | -0.0% | priority 0.10 below bar: Breaking unverified claim from a party to the conflict, sourced to a single outlet; the tanker- | The IRGC says a supertanker struck a mine in the Strait of Hormuz, an unverified claim that raises risk to crude transit |
+| L1143 | 2026-12-13 | SMCI | short | sonnet | 21.58 | 21.58 | +0.0% | +0.0% | Trial is set for May, which is a slow leg, and the company says Megaspeed was never a customer. Nothing is measurable wi | Super Micro Liaw indictment fallout |
+| L1144 | 2026-12-13 | DHT | long | sonnet | 21.54 | 21.54 | +0.0% | -0.0% | Tanker equities fell with Brent despite VLCC rates of $250-350k a day. Rates are contested, the transit-count data are n | Long VLCC owners outside the Strait on Hormuz disruption |
+| L1145 | 2026-12-13 | BE | short | sonnet | 175.9 | 175.9 | +0.0% | +0.0% | Air-permit delay is real but the Oracle link is indirect, and Bloom's exposure is not quantified with first-hand data. | Bloom Energy Jupiter supplier exposure |
+| L1147 | 2026-12-13 | AVIO.MI | long | haiku | 40.9 | 40.9 | +0.0% | -0.0% | priority 0.10 below bar: Aggregator headline on a deal that Italian press has likely covered; the bid terms and Leonardo | Private Finnish satellite firm Iceye has reportedly made a roughly €2B bid for Italian space propulsion maker Avio, whil |
+| L1148 | 2026-12-13 | BMW.DE | short | haiku | 57.4 | 57.4 | +0.0% | +0.0% | priority 0.06 below bar: Guidance cut from a major automaker is a confirmed company action, but the headline comes from  | BMW cut its guidance because weak China demand is delaying the expected recovery, which pressures its auto sales and mar |
+| L1149 | 2026-12-13 | DJT | short | haiku | 3.18 | 3.18 | +0.0% | +0.0% | priority 0.06 below bar: On-chain transfer data is public and reported by aggregators, so partly known, but the flow to  | Trump Media is moving Bitcoin from its treasury to the Binance exchange, reaching 450 BTC over eight days, which suggest |
+| L1150 | 2026-12-13 | 000660.KS | short | haiku | 1.165e+06 | 1.165e+06 | +0.0% | +0.0% | priority 0.07 below bar: Share-reading from a mainstream Korean outlet, likely already visible to the market; incrementa | HBM market share gap between SK Hynix and Samsung has narrowed to single digits, indicating Samsung is regaining share i |
+| L1151 | 2026-12-13 | ORCL | short | haiku | 97.18 | 97.18 | +0.0% | +0.0% | priority 0.05 below bar: Rating-agency commentary on a widely covered contract backlog; mainstream finance press already | Moody's flags counterparty and financing risk in Oracle's roughly $300 billion of recently signed AI cloud contracts, wh |
+| L1152 | 2026-12-13 | USO | long | haiku | 128.9 | 128.9 | +0.0% | -0.0% | priority 0.10 below bar: Government claim, not yet independently confirmed; widely carried by wire-adjacent outlets so p | Iran says three tankers hit mines and caught fire in the Strait of Hormuz, threatening crude transit through a major oil |
+| L1153 | 2026-12-13 | 2186.HK | long | haiku | 1.585 | 1.585 | +0.0% | -0.0% | priority 0.07 below bar: Company-announced FDA NDA approval relayed by TradingView; it is a real regulatory event but th | FDA approval of Luye's Erzofri (paliperidone palmitate long-acting injectable) for schizophrenia and schizoaffective dis |
