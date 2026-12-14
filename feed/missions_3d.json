@@ -1,457 +1,5 @@
 [
  {
-  "id": 1532,
-  "kind": "sweep",
-  "angle": "First-hand data: Steam, app ranks and game launches",
-  "status": "failed",
-  "interest": null,
-  "summary": null,
-  "affected": null,
-  "surprises": null
- },
- {
-  "id": 1533,
-  "kind": "theme",
-  "angle": "MASH histology read-across: Madrigal and sector",
-  "status": "done",
-  "interest": 4,
-  "summary": "The NATiV3 topline delay at Inventiva stems from a trial-level histology read failure, not a Madrigal safety finding. Inventiva's biopsy-based primary endpoint is now at risk of being unreadable, and its financing package lists failure to achieve the primary composite endpoint as an event of default, so the near-term pressure falls on Inventiva's debt. Madrigal's exposure is a SOX whistleblower suit (Charlton v. Madrigal) that is small in financial terms but touches the same liver-data-integrity question. The FDA's qualification of an AI biopsy-reading tool and the FibroScan LOI point toward non-invasive endpoints, which cuts both ways across the sector.",
-  "affected": [
-   "IVA (Inventiva): trial read failure; ADS fell from $2.97 to roughly $0.52 to $0.56; debt covenant and financing timeline stressed",
-   "IVA (EPA: IVA): same listing, European exposure to the same read problem",
-   "MDGL (Madrigal): whistleblower suit, about 8% one-day drop after Q3 results; little direct financial weight",
-   "NVO (Novo Nordisk): Wegovy MASH approval rests on histology; Akero owner; non-invasive path could help or hurt",
-   "Roche: 89bio acquirer; pegozafermin Phase 3 histology timing unknown",
-   "ALT (Altimmune): PERFORMA cohort design could benefit if non-invasive cohort is accepted",
-   "SGMT (Sagimet): no histology read exposure in this window",
-   "Echosens: direct beneficiary of the FibroScan LOI",
-   "Arrowhead (ARO), CSPC, Pfizer, Ribocure: Madrigal licensors and partners",
-   "BlackRock and Claret: Inventiva lenders with acceleration rights",
-   "Blue Owl funds: Madrigal financing counterparties",
-   "Leerink and Stifel: Inventiva underwriters",
-   "Zydus: saroglitazar MASH data (title only)"
-  ],
-  "surprises": [
-   "Inventiva's financing covenant makes a histology re-read delay a direct financing risk, independent of trial outcome",
-   "The FDA's FibroScan LOI and AI biopsy-reading qualification both point toward reduced reliance on biopsy, which helps rivals and Echosens more than the incumbent trial designs",
-   "Madrigal's own move toward non-invasive risk stratification may validate the same path that threatens biopsy-defined competitors"
-  ]
- },
- {
-  "id": 1534,
-  "kind": "security",
-  "angle": "NBIS offering trigger: size, discount, Microsoft delay",
-  "status": "done",
-  "interest": 3,
-  "summary": "No new Nebius (NBIS) offering was found for December 2026. The most recent confirmed financing is the August convertible program: $5.75B closed Aug 24 after upsizing, plus a $800M principal exchange into Class A shares whose implied price (about $50.6) conflicts with the tape and is unresolved. Recent selloff drivers were the Nscale West Virginia pause on Dec 9, Nvidia 10-Q neocloud risk disclosures, Musk's warning on data-center debt, and the Vineland/Microsoft delay and class action. The most material surprise is a 2027 capex funding gap: named components of $27-35B cover only 60-80% of $40-45B capex, versus management's 75-85% claim. Nasdaq-100 removal risk could force index selling. Key unknowns are the December trigger, conversion terms, Dec 10 official close and current share count.",
-  "affected": [
-   "NBIS: direct issuer; funding gap and dilution risk from ATM, convertible and exchange shares",
-   "CRWV: sold $3B of shares around Dec 7 and is also at risk of Nasdaq-100 removal",
-   "IREN: fell 6-7% on Dec 10 alongside NBIS; down about 35% over the past month",
-   "APLD and CIFR: landlords with tenant concentration risk tied to neocloud tenants",
-   "WYFI: fell 21% on a $270M convertible in August",
-   "VRT: fell 8% on Dec 10 on Nvidia warning",
-   "CAT: fell after Nscale halted the West Virginia data center",
-   "NVDA: down about 5-8% over the period; 10-Q filed late with disclosed material weaknesses",
-   "MSFT and META: named anchor customers; MSFT down about 3.8-4% on Dec 10",
-   "Nscale (private) and Anthropic: Nscale IPO postponed; Anthropic joins Nasdaq-100 Dec 21"
-  ],
-  "surprises": [
-   "Named 2027 funding components cover only 60-80% of $40-45B capex, not the 75-85% management claims, leaving a $5-18B residual",
-   "Exchange price implied by $800M principal for 15.8M shares (about $50.6) is far below the August tape (about $184-211), suggesting a terms or data error",
-   "Operating cash flow turned negative in Q3 as capex hit $7.3B",
-   "Nvidia 10-Q flagged neocloud risk without naming Nebius, yet the stock fell on it",
-   "Dec 3 saw a 10-13% squeeze on a Dylan Patel comment, showing violent two-way moves in a heavily shorted stock"
-  ]
- },
- {
-  "id": 1535,
-  "kind": "event",
-  "angle": "TeraWulf/Fluidstack $1.275B secured notes: pricing and credit read",
-  "status": "failed",
-  "interest": null,
-  "summary": null,
-  "affected": null,
-  "surprises": null
- },
- {
-  "id": 1536,
-  "kind": "event",
-  "angle": "Vanda rejects Bausch Health bid",
-  "status": "failed",
-  "interest": null,
-  "summary": null,
-  "affected": null,
-  "surprises": null
- },
- {
-  "id": 1537,
-  "kind": "chain",
-  "angle": "Neocloud capex chain: CoreWeave, APLD, Jane Street, Hallador",
-  "status": "done",
-  "interest": 4,
-  "summary": "Neocloud capex chain as of 2026-12-11. Jane Street is both a major CoreWeave customer and financier ($6B compute commitment, $1B equity in April, and a $3B equity-plus-warrant package in December). The main weak link is credit rather than demand: CoreWeave's unsecured bonds and CDS are at records, and APLD's lease cash depends heavily on CoreWeave rent. Delay signals are now explicit, including Nscale pausing its Anthropic-linked West Virginia build, Nvidia's delayed 10-Q warning about neocloud partners, and Microsoft flagging late third-party capacity. Hallador's $800M Turtle Creek gas plant is financed on paper but not fully funded, and a COD slip would be an event of default under its lender facility.",
-  "affected": [
-   "CRWV: credit spreads, dilution from warrant overhang, Jane Street as customer and holder",
-   "APLD: lease cash flow tied to CoreWeave rent; wider financing costs on Delta Forge notes",
-   "HNRG: Turtle Creek COD risk and event-of-default exposure under KLIM facility",
-   "NBIS: capex funding gap of $6\u201311B and New Jersey Microsoft delay",
-   "Nscale (private): Monarch pause, IPO delayed to 2027",
-   "Oracle: Project Jupiter force majeure and bank loan sales",
-   "Nvidia: guarantee and buy-back exposure of neocloud capacity",
-   "Microsoft: capacity-review tightening on Nebius, IREN and Nscale projects",
-   "TeraWulf (private bonds): Hawesville financing"
-  ],
-  "surprises": [
-   "Jane Street's commitments are both revenue and equity for CoreWeave, and its warrants are struck at roughly 2x the current price.",
-   "APLD's newest 150MW lease is unnamed, yet its Delta Forge notes reportedly rest on a Meta lease, which the company has not confirmed.",
-   "Hallador's EPC contract and turbine payments depend on a plant at only limited notice-to-proceed, and its lender can call a default if COD slips.",
-   "Nvidia's 10-Q says it agreed to buy unsold neocloud capacity, linking its revenue to the same neocloud funding it warns about."
-  ]
- },
- {
-  "id": 1538,
-  "kind": "event",
-  "angle": "LiveWire Chapter 11 and Harley stalking-horse",
-  "status": "failed",
-  "interest": null,
-  "summary": null,
-  "affected": null,
-  "surprises": null
- },
- {
-  "id": 1539,
-  "kind": "event",
-  "angle": "Alvotech Eylea biosimilar approval: REGN and launch timing",
-  "status": "done",
-  "interest": 4,
-  "summary": "FDA approved Alvotech's AVT06 as Jyelei (aflibercept-cyyn) on 4 Dec 2026 as an interchangeable biosimilar to Eylea 2 mg, with Teva holding US commercial rights. The licensed US entry date under the Regeneron settlement falls in Q4 2026, but neither Alvotech nor Teva had announced a launch date or US price in the latest source. Several other aflibercept biosimilars are already launched or have settlement-based entry dates, and Alvotech's larger legal exposure is the preliminary injunction against its Simponi biosimilar AVT05.",
-  "affected": [
-   "ALVO: approval spike fully reversed; exposed to Simponi injunction appeal and PTAB/Regeneron matter",
-   "TEVA: Jyelei US commercial partner; closed $39.72 on 3 Dec and $37.22 in latest snapshot; named alongside Gomosdi in release",
-   "REGN: legacy Eylea 2 mg losing share to Eylea HD and biosimilars; Eylea HD US sales up 62% y/y in Q3",
-   "AMGN: Prolia US sales $409m in Q3; Prolia and Xgeva sales fell 45% and 47% y/y as biosimilars launched",
-   "SDZ.SW: Enzeevu launched 16 Nov 2026 with private-label channel from mid-2027",
-   "RDY: holds US rights to Alvotech denosumab products Sybdensi and Fidoncy",
-   "Biocon (Yesafili) and Amgen (Pavblu): already competing with Eylea in US aflibercept market"
-  ],
-  "surprises": [
-   "Approval-day spike in ALVO ($4.21, +19.3%) was fully reversed within days, with latest snapshot around $3.155",
-   "Jyelei's interchangeability is confirmed by Alvotech, Teva and Ophthalmology Times, but a Pharmabiz item omits the label; the discrepancy is unresolved",
-   "Alvotech's larger legal risk is the Simponi (AVT05) manufacturing-patent injunction rather than Jyelei's settlement-based entry",
-   "Teva's 20-day share drop of about 14% into the approval could be a separate driver"
-  ]
- },
- {
-  "id": 1540,
-  "kind": "sweep",
-  "angle": "Nasdaq/NYSE deficiency notices: who actually gets forced out",
-  "status": "done",
-  "interest": 4,
-  "summary": "Six listed names (AHT, BNED, TYGO, OXBR, ACTU, VS) received NYSE or Nasdaq deficiency notices in late 2026. AHT is the outlier: NYSE suspended trading immediately under its market-cap test, with no cure period, and the company is appealing. BNED's notice is a curable audit-committee vacancy on a strong operating story. The four Nasdaq bid-price names (TYGO, OXBR, ACTU, VS) have 180-day clocks running into 2027. ACTU carries a going-concern note and a heavy warrant overhang. OXBR has a suspect price and volume print. No trade calls are made; the ranking reflects how dated and clear the catalysts are.",
-  "affected": [
-   "AHT: NYSE trading suspended, OTC AHTR since Dec 7, debt and default overhang",
-   "Ashford Inc.: advisor to AHT with quarterly share-buying obligation and fee waiver",
-   "Braemar (BHR): possibly affected by Ashford situation per Aug 2026 Seeking Alpha headline, unverified",
-   "BNED: audit committee vacancy, curable; operating results strong",
-   "TYGO: Nasdaq bid-price deficiency, 2027 deadline; securities class-action solicitations, promotional",
-   "OXBR: Nasdaq bid-price deficiency, possible reverse split; AI GridWorks data-center plan",
-   "ACTU: going-concern note, offering and warrant overhang at $0.45 strike, Capital Market transfer",
-   "VS: Nasdaq bid-price deficiency, financial position unverified"
-  ],
-  "surprises": [
-   "AHT's NYSE market-cap standard produced an immediate suspension with no cure period, a different risk from a bid-price notice",
-   "BNED is a governance notice on a strong operating story; stock near 52-week high after a 21% five-day move",
-   "OXBR shows a 36.5M-share print on Dec 2 against typical volume in the thousands; CEO purchase at about $0.49 on Dec 3 does not fit the Dec 2 close of about $0.80. Treat price data as suspect",
-   "ACTU stock is about 70% below the Oct offering price of $0.71, with warrants struck well above market",
-   "AHT Series J convertible preferred adds a large diluted count (about 78M weighted shares in Q3) that may or may not count toward the NYSE global market cap test"
-  ]
- },
- {
-  "id": 1541,
-  "kind": "sweep",
-  "angle": "Opaque 8-K dilution batch: ALLR, GOVX, AUID, TLSS, ATCH",
-  "status": "done",
-  "interest": 4,
-  "summary": "Batch of five opaque 8-K dilution events as of 2026-12-11. Ranked toxic-most first: ALLR (redeemable preferred, liquidated damages, ATM sweep, reverse split condition), AUID (sub-$0.25 convertible preferred with warrants and no price-based anti-dilution), TLSS (note-to-preferred swaps, related-party overlap, 1-for-5,000 reverse split), ATCH (heavy insider and related-party issuances at $0.0529, Ark acquisition tied to a director), GOVX (conventional firm-commitment offering, with Bowery revolver and Nasdaq deadline as caveats). Contract terms come from 8-K text; prices and some context are second-hand or unverified.",
-  "affected": [
-   "ALLR: holder redemption and ATM sweep rights constrain future equity raises and compress share price",
-   "AUID: sub-$0.25 conversion and $0.23 warrants create overhang on common stock",
-   "TLSS: preferred conversions and extreme reverse split indicate heavy dilution risk",
-   "ATCH: insider and Locbox share issuances at $0.0529 dilute public holders; Ark deal is related-party",
-   "GOVX: underwritten offering and pre-funded warrants add dilution; Bowery revolver adds board influence risk",
-   "Madison Global Partners: placement agent across AUID financings",
-   "Streeterville, C/M Capital, Mercer Street: lenders with conversion and exchange rights in ALLR and TLSS"
-  ],
-  "surprises": [
-   "Madison Global Partners placed AUID's October debentures, December Series A deal and Dec 9 registered direct, all with 7% fees and warrants",
-   "AUID warrants have no price-based anti-dilution",
-   "TLSS Mercer Street is both a seller shareholder in the Patriot Glass merger and a note holder",
-   "ATCH director Robert Keyser is both trustee and seller in the Ark deal",
-   "ATCH issuances at $0.0529 occurred near a $0.05 price, so discount status is unclear",
-   "GOVX has the cleanest structure, but its Bowery revolver carries board-nominee rights"
-  ]
- },
- {
-  "id": 1542,
-  "kind": "sweep",
-  "angle": "Vertex 2.05 restructuring and Voya charter change",
-  "status": "done",
-  "interest": 1,
-  "summary": "No research notes were provided, so there is no content to summarize.",
-  "affected": [],
-  "surprises": []
- },
- {
-  "id": 1543,
-  "kind": "theme",
-  "angle": "Market state after AI wipeout: refresh Nvidia/Megaspeed and AI-capex tone",
-  "status": "done",
-  "interest": 4,
-  "summary": "As of 11 Dec 2026 the seed framing is stale. Jensen Huang was reinstated as Nvidia CEO on 23 Nov, so Kress is no longer running the company. Live issues are the Megaspeed and export-control probes, a disputed China and Southeast Asia revenue story, a sharp stock fall, and AI-debt stress spreading from neoclouds to Oracle and Meta. The Fed hiked on 9 Dec and markets sold off on 10 Dec. Several primary pages could not be opened, so some figures rest on secondary reporting and are flagged.",
-  "affected": [
-   "NVDA: revenue quality and China/SEA disclosure under probe; leadership and SEC accounting risk; receivables and financing exposure",
-   "SMCI: named in DOJ case via Liaw; stock volatile; lawsuit from former sales director",
-   "Megaspeed (private Singapore company): subject of DOJ allegations and internal probe",
-   "Oracle: record CDS, BBB- rating, Q2 results 14 Dec",
-   "CoreWeave: CDS above 1,000bp, bond stress, dilutive equity raise at $60",
-   "Nebius: delayed Microsoft capacity delivery and rapid debt growth",
-   "Meta: S&P negative outlook; lease-driven leverage and 2027 capex above $225B",
-   "AMD: spillover from short-seller claim on China exposure",
-   "Aolani Cloud and Malaysian data-centre lenders: loan freeze tied to ByteDance serving",
-   "Regional cloud providers in SEA: server shipment halt and licence requirements"
-  ],
-  "surprises": [
-   "Nvidia's 10-Q changed revenue basis to customer headquarters, making SEA look under 1% while Singapore billing previously showed 22%",
-   "Nvidia's stock fell about 14% on the SEC accounting report, its worst day since January 2025",
-   "The board reinstated Huang after Trump pressure and without consulting senior management",
-   "Receivables rose about $18B, nearly matching sequential revenue growth",
-   "Forward P/E near 8.7x, a three-year low, despite strong revenue growth",
-   "Financing stress has moved to investment-grade balance sheets through leases (Meta, Oracle)"
-  ]
- },
- {
-  "id": 1544,
-  "kind": "theme",
-  "angle": "Power for AI: gas, coal-to-gas pivots and MISO capacity",
-  "status": "done",
-  "interest": 4,
-  "summary": "Research notes as of 11 Dec 2026 on gas, coal-to-gas and MISO capacity as power for AI. MISO's 2026/27 summer auction reportedly cleared lower while bilateral firm-capacity prices hit records (Hallador Merom at $550/MW-day). Turbine backlogs are very large, but Redburn flags oversupply into the 2030s. Small and mid-cap names with data-centre power contracts have de-rated sharply, with Bloom and Solaris the least de-rated and most exposed to unsigned or single-customer demand. Many inputs are headlines only or second-hand, and the dossier flags these.",
-  "affected": [
-   "HNRG: Merom contract book and record bilateral price, but shares down about 59% over 250 sessions and new $75M ATM filed",
-   "SEI: Stateline Power revenue exposed to Colossus 2 grid connection; 29 Oct 2026 15-year contract with unnamed customer",
-   "BE: most exposed to SpaceX filing and single-customer concentration (43% and 26% of Q3 revenue); Redburn oversupply call hits its speed pitch hardest",
-   "GEV: backlog strength versus Redburn oversupply downgrade; shares about 41% below 52-week high",
-   "BW: data-centre pipeline above 6 GW; 1 GW Siemens steam turbine order",
-   "AGX: record revenue but shrinking backlog; shares about 64% below 52-week high",
-   "LBRT: 1.2 GW frontier AI lab development agreement; shares about 65% below 52-week high",
-   "FRMI: governance questions and lease delays; treated as cautionary case",
-   "NiSource/NIPSCO and Ameren Missouri: MISO-territory utilities with data-centre load and new gas generation",
-   "Caterpillar: data-centre generator demand and Anthropic deal",
-   "Doosan Enerbility and Baker Hughes: turbine orders from US data-centre clients"
-  ],
-  "surprises": [
-   "Hallador's contract book grew sharply in one quarter and its record bilateral price rose, yet its shares fell about 59%; it then filed a $75M ATM on 4 Dec",
-   "MISO's summer auction cleared lower while bilateral firm-capacity prices hit records (Hallador at $550/MW-day)",
-   "Musk's grid connection at Colossus 2 threatens Solaris's turbine-based revenue despite a seven-year contract",
-   "Anthropic obtained generator supply by taking over OnePWR's Caterpillar slots, showing equipment slots trade hands",
-   "GE Vernova's mostly sold out through 2030 claim (CEO, July) conflicts with Redburn's oversupply call; the disagreement is over timing",
-   "Argan posted record revenue with shrinking backlog while shares are roughly halved"
-  ]
- },
- {
-  "id": 1545,
-  "kind": "theme",
-  "angle": "Oil and Hormuz post-midterms: latest scorecard check",
-  "status": "done",
-  "interest": 4,
-  "summary": "As of 11 Dec 2026, Brent trades near $89-90, about 16% lower over 60 days, while the Strait of Hormuz remains largely shut. Crude is pricing a supply glut more than the chokepoint. Diplomacy is stalled: Iran's reopening offer is conditional on US concessions and the US is holding its blockade. Mine and projectile attacks are rising and lift tanker equities and freight more than crude. Product cracks have fallen from 2026 peaks but remain historically high, and refiner equities have sold off despite record Q3 results.",
-  "affected": [
-   "VLO: record Q3 earnings but shares fell with the sector on no company news",
-   "MPC: $5bn buyback and 10% dividend rise; selling St. Paul Park and Mandan to CVR",
-   "PSX: Q3 adjusted EPS beat consensus, yet stock fell 13.7% in the month after results",
-   "CVI: record Q3 but shares fell on Marathon refinery purchase and equity raise",
-   "CRAK ETF: about 23% below its 52-week high",
-   "FRO, DHT, INSW: tanker equities lifted by attacks and freight rates",
-   "OKEA, NAT, TNK: tanker names exposed to the same freight dynamics",
-   "Indian refiners: IOC posted a record quarterly profit on 30 Oct, per Rediff headline",
-   "Saudi Aramco: Jazan refinery disruption from Houthi strikes"
-  ],
-  "surprises": [
-   "Oil fell about 20% while the strait stayed blocked, and Kalshi normalcy odds fell alongside Brent; markets price a long disruption and a glut at once.",
-   "Tanker attacks lift freight and tanker stocks more than crude.",
-   "Refiners fell on record quarters; a shared sector-wide drop on 18 Nov had no company news behind it.",
-   "Diesel cracks are falling, yet US refiners run flat out and EIA expects high distillate margins through winter.",
-   "A reported $72 Brent headline (AgroSpectrum, 10 Dec) conflicts with every other source at about $89-90 and is treated as an error."
-  ]
- },
- {
-  "id": 1546,
-  "kind": "event",
-  "angle": "IREN offering: pricing, discount, convertible terms",
-  "status": "done",
-  "interest": 2,
-  "summary": "No new IREN equity or convertible offering was found in the December 2026 window. The verified deals are the March 2026 ATM and the May 2026 convertible. The December selloff appears sector-driven (Nvidia 10-Q warning, Nscale pause, Bloomberg Intelligence capex cut, Fed hike), not an IREN deal. Two leads remain unverified: a Dec 9 CoinMarketCap headline about IREN and NAKA note deals, and a possible SEC index lag.",
-  "affected": [
-   "IREN: no new offering found; dilution overhang from March ATM and May convertible remains",
-   "IREN: capped call and prepaid forward hedges; shareholder-approved share settlement preserves share count but reduces cash inflow",
-   "NAKA: possibly involved in a Dec 9 note deal headline, unverified",
-   "CoreWeave: priced equity at $60 and warrants at $95 and closed $3B sale to Jane Street; Mizuho cut target",
-   "Nebius: $4.5B convertible proposed in August and has an ATM program",
-   "Applied Digital: priced $1.49B of 8.5% senior secured notes due 2031",
-   "Cipher Digital: $850M convertible and zero-coupon notes in October"
-  ],
-  "surprises": [
-   "No new IREN offering was found, contrary to the assumed premise; the Dec 10 move looks sector-driven",
-   "Shareholder-approved stock settlement of convertible hedges preserves share count but means hedge settlement brings in stock, not cash",
-   "If counterparties settle in shares, IREN receives stock rather than cash"
-  ]
- },
- {
-  "id": 1547,
-  "kind": "event",
-  "angle": "MARA convertible and margin/collateral trigger vs CleanSpark",
-  "status": "done",
-  "interest": 1,
-  "summary": "No research notes were included with the request, so this dossier cannot yet assess any findings. The user reports that BTC-loan, convert and margin evidence is in hand but not supplied here. Hashprice figures are currently second-hand only. The user plans to check the hashprice index directly and the Dec 3 Bitcoin Magazine piece before relying on them.",
-  "affected": [],
-  "surprises": []
- },
- {
-  "id": 1548,
-  "kind": "security",
-  "angle": "NBIS: Meta $27B deal vs $4.5B convert and Microsoft delay",
-  "status": "done",
-  "interest": 4,
-  "summary": "NBIS (Nebius) signals are not contradictory: the Meta deal is a long-dated, partly up-to commitment, while the $5.0B convertible (upsized Aug 19, with a share-exchange component) and the Nov 12 Vineland delay are near-term financing and delivery facts. The shares have not recovered same-day from any major negative day checked, and recent up days came from partner, index and analyst news rather than fundamentals. Short interest is high (21.62% of float as of Nov 30), so squeeze risk is real, but no evidence yet shows it driving the tape. Dec 11 price action and options-implied move could not be verified.",
-  "affected": [
-   "CRWV: sympathetic moves on Dec 7 and Dec 10; own Nasdaq-100 removal risk; $3B equity-plus-warrant offering at $60 per package",
-   "IREN: Nasdaq-100 watch list; Microsoft contract; delays on ARR target",
-   "APLD: Meta-leased data center bond priced near 95.6 cents on 8.5%",
-   "BE: supplying 328 MW of fuel cells at Vineland; generator transition is part of lawsuit story",
-   "MSFT: named in Vineland class action; contract has termination rights",
-   "META: counterparty to the $27B arrangement",
-   "NVDA: 10-Q risk factors triggered Dec 10 selloff; invested $2B in Nebius in March",
-   "NET and DDOG: sympathy moves on Aug 24, not company-specific",
-   "Jane Street: disclosed 5.8% Class A stake as of Nov 25"
-  ],
-  "surprises": [
-   "The >100% prepayment figure is narrower than headlines suggest.",
-   "The Meta contract was announced in March, but its Dec 1 re-description drove a rally.",
-   "The Aug convertible carried a share-exchange component, so dilution is larger than the headline size.",
-   "Nasdaq-100 membership is a live squeeze or forced-selling catalyst separate from fundamentals.",
-   "Director John Boynton reportedly sold about $800K of stock near $100 in early December, shortly after the rally."
-  ]
- },
- {
-  "id": 1549,
-  "kind": "chain",
-  "angle": "Bitcoin crash to $43k: MSTR STRC funding squeeze and miner chain",
-  "status": "failed",
-  "interest": null,
-  "summary": null,
-  "affected": null,
-  "surprises": null
- },
- {
-  "id": 1550,
-  "kind": "theme",
-  "angle": "Refiner short: confirmation signals PSX VLO MPC",
-  "status": "failed",
-  "interest": null,
-  "summary": null,
-  "affected": null,
-  "surprises": null
- },
- {
-  "id": 1551,
-  "kind": "security",
-  "angle": "Hallador Turtle Creek: COD default risk and ATM",
-  "status": "failed",
-  "interest": null,
-  "summary": null,
-  "affected": null,
-  "surprises": null
- },
- {
-  "id": 1552,
-  "kind": "chain",
-  "angle": "TeraWulf/Fluidstack notes and landlord credit chain",
-  "status": "done",
-  "interest": 1,
-  "summary": "No research notes were provided, so there is no content to summarize.",
-  "affected": [],
-  "surprises": []
- },
- {
-  "id": 1553,
-  "kind": "event",
-  "angle": "Vanda/Bausch Health bear-hug follow-up",
-  "status": "failed",
-  "interest": null,
-  "summary": null,
-  "affected": null,
-  "surprises": null
- },
- {
-  "id": 1554,
-  "kind": "theme",
-  "angle": "Oracle, Microsoft and OpenAI capacity: read-through to financing stress",
-  "status": "done",
-  "interest": 4,
-  "summary": "As of 11 Dec 2026, financing stress is spreading across the Oracle-linked AI data-center chain. Lenders on Oracle's roughly $18B New Mexico Project Jupiter loans are trying to sell slices, with HSBC selling about $300M at mid-80s and an ING auction failing to clear. Oracle's 5-year CDS hit a reported record of about 385bp on 4 Dec, and it has invoked force majeure on Jupiter. Nscale paused its Monarch campus pending financing targeted for Q1 2027, and Nvidia has up to $118B in credit-support guarantees. Microsoft is tightening oversight of neoclouds and winding down an Oracle rental, but it has not walked away from its main contracts. Most figures rest on secondary aggregators and several key primary sources were unreadable, so verification is incomplete. Oracle reports Q2 FY27 on 14 Dec.",
-  "affected": [
-   "ORCL: rent timing risk from Jupiter force majeure; loan sales; CDS at record; Q2 FY27 results 14 Dec",
-   "BE (Bloom Energy): up to 2.45 GW of Jupiter fuel cells; air-permit delays raise financing cost; stock fell 7% on 8 Dec",
-   "APLD (Applied Digital): proposed $1.49B senior secured notes for Delta Forge 1; pricing outcome not found; fell about 11% on 8 Dec",
-   "NBIS (Nebius): $17.4B Microsoft deal; Vineland tranches slipped to Q2 2027; lawsuit; stock down about 34% over a month",
-   "IREN: $9.7B Microsoft contract and $5.8B Dell GPU order; delay rather than cancellation; stock down about 50% in a month",
-   "Nscale (private, IPO delayed): Monarch pause; Anthropic exit right; needs at least $30B funding",
-   "Nvidia (NVDA): up to $118B guarantees and $32B capacity buy-back; stock down about 5-6% on 10 Dec",
-   "Dell: $20.9B financing receivables partly fund neocloud buyers; fell 5.9% on 7 Dec",
-   "GE Vernova: fell about 7% on 11 Dec, possibly an equipment-supplier knock-on (link unverified)",
-   "Aker: Nscale backer; fell up to 6% in Europe",
-   "CoreWeave, Nebius, IREN, APLD and Roundhill NCLD ETF: fell at the open on 10 Dec"
-  ],
-  "surprises": [
-   "Microsoft and Anthropic hold real exit rights: Microsoft dropped a Nscale Texas option and Loughton lease and is winding down an Oracle rental, while Anthropic can terminate Monarch.",
-   "Nvidia is becoming buyer of last resort through a $32B capacity buy-back clause, so its revenue is partly tied to neocloud resale success.",
-   "Lender pullback is visible in bid-side pricing: the failed ING auction and HSBC's mid-80s sale are the clearest price evidence, though they cover a small slice of the $18B.",
-   "Oracle's rent exposure cuts both ways: a lender discount on developer debt could raise Oracle's future lease costs.",
-   "Dell is quietly financing neocloud buyers through a $20.9B receivables book, an under-watched channel."
-  ]
- },
- {
-  "id": 1555,
-  "kind": "sweep",
-  "angle": "Delisting-notice batch: forced sellers, reverse splits, bankruptcy",
-  "status": "failed",
-  "interest": null,
-  "summary": null,
-  "affected": null,
-  "surprises": null
- },
- {
-  "id": 1556,
-  "kind": "chain",
-  "angle": "Alvotech/Regeneron Eylea: launch and pricing chain",
-  "status": "failed",
-  "interest": null,
-  "summary": null,
-  "affected": null,
-  "surprises": null
- },
- {
-  "id": 1557,
-  "kind": "sweep",
-  "angle": "First-hand data sweep: Steam, app ranks and unusual web demand",
-  "status": "failed",
-  "interest": null,
-  "summary": null,
-  "affected": null,
-  "surprises": null
- },
- {
   "id": 1558,
   "kind": "chain",
   "angle": "Bloom Energy and Oracle Project Jupiter fuel-cell exposure",
@@ -1010,5 +558,436 @@
    "India's waiver directly favours China-linked owners for Gulf FOB cargoes",
    "Aramco's January discount is the widest since at least 2003 even as Saudi shipments to India rose to 785,000 bpd"
   ]
+ },
+ {
+  "id": 1588,
+  "kind": "sweep",
+  "angle": "Neocloud and data-center credit repricing sweep",
+  "status": "done",
+  "interest": 4,
+  "summary": "Recent AI data-center credit shows a split market. The 8.5% APLD ComputeCo 4 notes (priced about 8 Dec 2026, Meta-subsidiary tenant, Fitch preliminary BB-) follow a roughly two-month freeze in AI data-center junk issuance. They price wider than the Meta-linked junk bond from September (8.25%), a move of about 25 bp on a different structure and borrower. Neocloud unsecured credit, led by CoreWeave at roughly 15-18% yields, is the most stressed end. Project bonds backed by investment-grade or Google-backstopped tenants are still clearing. The pending TeraWulf Kentucky deal (about $5.25B, Anthropic lease, Google rent backstop) is the next real pricing test. Lender pullbacks, delayed loans, and Wells Fargo's comment that credit risk is beginning to translate into project delays point to tightening conditions, though the notes do not show a broad market break.",
+  "affected": [
+   "APLD: 8.5% notes priced at 95.6; Meta-subsidiary tenant; landlord shares fell about 8% on Wells Fargo note",
+   "TeraWulf (WULF): pending about $5.25B Kentucky bonds; Anthropic lease backstopped by Google rent guarantee",
+   "CoreWeave (CRWV): unsecured yields about 15-18%; $4.3B Meta-linked delayed-draw loan",
+   "Nebius (NBIS): capex plan and customer-prepayment dependence; sold off on 10 Dec",
+   "Nscale (private, UK): Monarch pause; IPO delayed",
+   "Galaxy (GLXY): Helios bonds widened 290 bp; landlord shares fell about 8%",
+   "Hut 8 (HUT): investment-grade Beacon Point notes and 6.19% Fluidstack-backed debt; tenant-quality contrast",
+   "IREN: $3B convertible; reported funding gap of about $6B against a $20B backlog",
+   "Cipher (CIFR): zero-coupon converts; $810M secured notes for AWS-leased site",
+   "Microsoft: pulled out of an Nscale UK project in October and tightened oversight of Nebius and IREN projects",
+   "Oracle: five-year CDS at a new peak on 4 Dec",
+   "Meta: retained AA- rating despite about $24.8B bond sale in early November"
+  ],
+  "surprises": [
+   "TeraWulf Kentucky bonds depend on a Google rent backstop, so the 2028 cliff when that backstop ends is the real credit risk.",
+   "KBRA reportedly rates Anthropic BB+ (citing WSJ), even as Anthropic has reportedly gone public at about $1.5T.",
+   "Neocloud unsecured notes yield about 15-16% while IG-tenant-backed project debt prices near 6%. The market is pricing the tenant, not the sector.",
+   "Musk's 'already here' post on 10 Dec came the same day as the Nscale halt and coincided with a sharp Nebius and CoreWeave selloff.",
+   "Nvidia's late 10-Q, plus reported SEC, DOJ, and Commerce probes (CNBC, 9 Dec), adds a counterparty-quality question to the backstop story."
+  ]
+ },
+ {
+  "id": 1589,
+  "kind": "event",
+  "angle": "LiveWire Chapter 11: creditors, Harley ties and stalking horse",
+  "status": "failed",
+  "interest": null,
+  "summary": null,
+  "affected": null,
+  "surprises": null
+ },
+ {
+  "id": 1590,
+  "kind": "security",
+  "angle": "Disc Medicine Phase 2 anemia subgroup readout",
+  "status": "failed",
+  "interest": null,
+  "summary": null,
+  "affected": null,
+  "surprises": null
+ },
+ {
+  "id": 1591,
+  "kind": "chain",
+  "angle": "Oracle-leased campus landlords and lenders contagion map",
+  "status": "done",
+  "interest": 4,
+  "summary": "Oracle reports fiscal Q2 2027 after the close on the day of these notes, so its print is not reflected. The map links Oracle's OpenAI-linked data center buildout to stressed credit: record Oracle CDS, a bondholder suit that survived dismissal, a force majeure notice on the New Mexico Project Jupiter site (counterparty reportedly a Blue Owl unit), and bank loan sales at discounts. Most sources are secondary press, and key items (Blue Owl's New Mexico exposure, the Vantage Frontier financing close, whether the APLD 150 MW tenant is Oracle, and the Texas 2.58 GW plant's site) remain unverified.",
+  "affected": [
+   "ORCL: anchor tenant facing record CDS, negative free cash flow, RPO concentration on OpenAI, and a bondholder suit",
+   "OWL: Stack Infrastructure is the reported force majeure counterparty; data-center book and fund redemption pressure",
+   "JPM: lead arranger on Oracle-linked debt; excess-capital estimate fell from about $40B to $30B",
+   "MUFG: co-lead arranger on the $38B Oracle-leased debt",
+   "HSBC: sold Project Jupiter loan piece at about 85 cents",
+   "ING and Societe Generale: portfolio sellers at discounts, with unsold books",
+   "Vantage Data Centers (private): Frontier and Wisconsin campuses; financing close unverified",
+   "Crusoe (private): Abilene developer and JV partner; IPO talks",
+   "Applied Digital (APLD): stock down about 78%; tenant not confirmed as Oracle",
+   "Bloom Energy (BE): fuel-cell supplier to Jupiter; gas-supply risk from pipeline delay",
+   "Vertiv (VRT): strong orders, Oracle exposure undisclosed",
+   "Energy Transfer (ET): Green Chile delay creates indirect Jupiter fuel-supply risk",
+   "Nscale and CoreWeave: adjacent credit chain showing financing stress"
+  ],
+  "surprises": [
+   "Bloomberg, via the Motley Fool, names Blue Owl's Stack as the force majeure counterparty, while CNBC and 247wallst framed the notice as going to Blue Owl. The exact legal entity is not confirmed beyond these two sources.",
+   "The HSBC loan sale at about 85 cents came roughly 7 weeks after Oracle's $38B loans, faster than the market's long-tail narrative suggests.",
+   "The Abilene 600MW expansion was dropped in March, a precedent for shrinking sites.",
+   "Bloom's SpaceX figure (4.3 GW) is the largest single number in the map, but it is a permit filing, not an order."
+  ]
+ },
+ {
+  "id": 1592,
+  "kind": "event",
+  "angle": "Nvidia Megaspeed fallout: post Nov 17 print and SEA licences",
+  "status": "failed",
+  "interest": null,
+  "summary": null,
+  "affected": null,
+  "surprises": null
+ },
+ {
+  "id": 1593,
+  "kind": "sweep",
+  "angle": "Small caps moving on no news: first-hand data sweep",
+  "status": "failed",
+  "interest": null,
+  "summary": null,
+  "affected": null,
+  "surprises": null
+ },
+ {
+  "id": 1594,
+  "kind": "event",
+  "angle": "Nvidia late 10-Q: Dec 9 deadline and controls withdrawal",
+  "status": "done",
+  "interest": 4,
+  "summary": "NVDA filed its late 10-Q on Dec 9, 2026, on the last day of the five-day extension, after an NT 10-Q on Dec 4. The filing withdraws prior ICFR and disclosure-controls conclusions and names four material weaknesses tied to tone at the top and escalation failures. Board-led probe scope covers Huang's relationships, a former EVP policy violation tied to Super Micro, and export-control compliance. The material open item is an unquantified Taiwan export-fine risk; Singapore/Megaspeed related-party restatement risk is second-hand. No delinquency notice, restatement, Item 4.02 8-K, or index/credit consequence was verified. Auditor PwC may resign per a headline only. Stock fell to about 127.53 by Dec 11, down about 34% YTD.",
+  "affected": [
+   "NVDA: non-reliance, four material weaknesses, Taiwan export-fine exposure, governance overhang",
+   "PwC: ICFR opinion withdrawn; possible resignation (headline only)",
+   "SMCI: named in the Ajay Puri policy-violation matter",
+   "CoreWeave (CRWV), Nebius (NBIS), IREN: neocloud financing risk flagged in the 10-Q",
+   "Dell: reported down on the Nscale data center pause",
+   "Nscale: paused a West Virginia data center",
+   "GIGABYTE: reportedly traced to Blackwell systems at a Shanghai data center (unverified)",
+   "Taiwan supply chain buyers: exposed to the Taiwan shipment review"
+  ],
+  "surprises": [
+   "Huang's resignation and 11-day return is a governance event separate from the accounting issues",
+   "Huang's base pay cut to $1 through FY2028 with forfeiture of about $189M in unvested awards",
+   "Megaspeed moved to Entity List per second-hand report, after internal ban in June 2025",
+   "Alleged $2.5B diversion scheme charge against a Megaspeed-linked executive (Dec 8)",
+   "Unexplained 'Poolside, Inc.' name in the 10-Q text; possible cover or XBRL artifact, not investigated",
+   "Analyst target cuts: Citi to $190 on export curbs; UBS to $170 with a buy rating (headline level)"
+  ]
+ },
+ {
+  "id": 1595,
+  "kind": "security",
+  "angle": "Bloom Energy and Jupiter: fuel-cell backlog at risk",
+  "status": "failed",
+  "interest": null,
+  "summary": null,
+  "affected": null,
+  "surprises": null
+ },
+ {
+  "id": 1596,
+  "kind": "chain",
+  "angle": "Jupiter loan sale tape and Blue Owl/Stack exposure",
+  "status": "done",
+  "interest": 4,
+  "summary": "Research notes on the Project Jupiter $18B data-centre loan package, Oracle force majeure, Blue Owl's Stack platform and redemption pressure in its credit funds. The HSBC sale of about $300M (mid-80s or under 90 cents) and the ING auction failure are reported; the SocGen sale concerns other Oracle projects, not Jupiter. The 20-bank roster, Blue Owl gating of digital-infrastructure vehicles, and several price figures remain unverified.",
+  "affected": [
+   "ORCL: lessee of Jupiter campus; force majeure notice; last price $97.18, 61% below 52-week high",
+   "OWL: Blue Owl sponsor of Stack and non-traded credit funds; Stack APAC sale shelved; last price $8.92, 44% below 52-week high",
+   "MET, PRU, BHF, APO, BX: insurers and alternative managers moved sharply on 2026-12-10, correlation only",
+   "HSBA (LSE): lender that sold about $300M of Jupiter debt at a discount",
+   "ING and SocGen: lenders with stalled or repriced Oracle-linked data-centre debt",
+   "BLK, MSFT, MGX: bidders for Stack APAC assets",
+   "Vantage Data Centers and CyrusOne: private operators with debt in ING auction"
+  ],
+  "surprises": [
+   "Blue Owl's equity is junior to $18B of bank debt on an Oracle-leased campus Oracle reportedly cannot exit",
+   "HSBC mid-80s print (Bloomberg) versus under 90 cents (Bisnow) for the same trade",
+   "Wisconsin and Texas Oracle paper reportedly trades above 90 while New Mexico (Jupiter) trades near 85",
+   "A US chip rule aimed at Chinese tenants has reportedly slowed $7.8B of Asia data-centre loans, a possible second driver of the APAC sale stall"
+  ]
+ },
+ {
+  "id": 1597,
+  "kind": "event",
+  "angle": "Oracle Dec 14 print setup: funding and capex",
+  "status": "done",
+  "interest": 4,
+  "summary": "Pre-print dossier on Oracle's Q2 FY27 results (after close Dec 14, call 4pm CT). No results found in any source. The $125.3B figure is outstanding debt, not a cap; the binding constraint is a $20B cap on new external financing through FY27-FY30. Gross FY27 capex is reported at up to $95B with up to $25B of customer repayments, against a $70B net cash capex cap. Ratings are at the BBB edge (S&P BBB-, Moody's Baa2 negative, Fitch BBB), CDS hit a record 384.87bp, and the options-implied move could not be verified.",
+  "affected": [
+   "ORCL: funding and capex constraints; FCF turns negative in Q1 FY27",
+   "BE: fuel cells for Jupiter (up to 2.45GW); air-permit delays raise financing costs",
+   "APLD: proposed $1.49B notes on a hyperscaler-leased campus; read-across for lease-backed debt pricing",
+   "CRWV: CDS above 1,000bp, more than double Oracle's record",
+   "OWL: developer of the Jupiter campus; backed out of a $10B Oracle project in Dec 2025",
+   "ET: gas pipeline for Jupiter, pending FERC fast-track approval",
+   "MS: lender exposure to Oracle and Equal-Weight analyst",
+   "SoftBank: OpenAI-exposed, down about 60% from peak (second-hand)"
+  ],
+  "surprises": [
+   "The $125.3B figure is debt, not a cap; the real constraint is the $20B external-financing cap.",
+   "Gross capex of $95B less $25B of repayments reconciles to the $70B net cap, but no source states this explicitly.",
+   "Oracle's bonds yield above S&P's BBB curve, so the bond market prices it closer to junk than the rating implies.",
+   "Morgan Stanley is Equal-Weight while most other analysts are Buy.",
+   "The Jupiter force majeure defers rent rather than cancelling the project, so it is a cash-timing issue."
+  ]
+ },
+ {
+  "id": 1598,
+  "kind": "theme",
+  "angle": "TeraWulf Kentucky $5.25B pricing test: backstop vs tenant",
+  "status": "done",
+  "interest": 4,
+  "summary": "TeraWulf's Kentucky notes have no confirmed coupon, size, or pricing date in any source checked, so the pricing test is still open. The verified comparables are Applied Digital's 8.5% 2031 notes issued at 95.607 (Meta-leased), Galaxy Helios II's 9.875% 2031 notes, Hut 8's 6.192% 2042 River Bend notes (investment-grade benchmark), and CoreWeave's high-yield notes trading at roughly 15-16% yields. The swing factor is Anthropic's credit: KBRA rates it BB+, so TeraWulf's bond depends on the Google backstop rather than the tenant's own rating.",
+  "affected": [
+   "WULF: equity down about 68% from high; debt carries Google-linked credit, equity-debt gap to test",
+   "APLD: 8.5% 2031 notes issued at 95.607; shares down about 78% from high",
+   "GLXY: Helios debt in project subsidiary; equity may be driven by CoreWeave tenant risk",
+   "HUT: investment-grade-rated non-recourse River Bend debt; parent equity down about 58% from high",
+   "CRWV: neocloud floor with yields around 15-16%",
+   "CIFR: similar Google-backed lease; fell about 9% on 10 Dec",
+   "GOOGL: second-order exposure via about $43.8B of data-center credit derivatives"
+  ],
+  "surprises": [
+   "Anthropic's own credit is the swing factor; expected junk rating makes the Google backstop the real credit for TeraWulf's bond",
+   "Equity of WULF has sold off hard despite a Google-backed structure, a gap that should narrow or widen when the deal prices",
+   "Galaxy's Helios bonds reportedly widened 290bp, far more than the 118bp median for project bonds",
+   "APLD's Fitch BB- rating despite Meta backing the rent",
+   "Nvidia 10-Q states neoclouds and frontier labs cannot currently get investment-grade financing, so tenant backstops may be the only route to market"
+  ]
+ },
+ {
+  "id": 1599,
+  "kind": "theme",
+  "angle": "Hormuz transit counts vs real flows: STS and Fujairah",
+  "status": "done",
+  "interest": 4,
+  "summary": "The 80% Hormuz traffic drop measures ship counts, not barrels. Barrel trackers (Vortexa, Kpler, IEA) put November Gulf export losses at roughly 12-28% versus pre-war, so the 80% overstates the November supply loss. December risk is skewed toward a larger loss because Fujairah and Gulf of Oman STS anchorages are under attack. The Cal-27 TD3C freight forward rallied 41% while spot TD3C fell and its benchmark faces a legal challenge, making it the more likely mispriced asset, though this is unproven. Equities have moved less and are already retracing.",
+  "affected": [
+   "MYR.AX: not identified in notes; tanker and freight sentiment proxies only",
+   "FRO: sentiment proxy; 20-day move -4.3%, rebounded 15% from post-midterm low per Lloyd's List",
+   "DHT: sentiment proxy; 20-day move -3.3%, +19% from post-midterm low",
+   "INSW: sentiment proxy; 20-day move -7.7%",
+   "ECO: sentiment proxy; 20-day move -9.4%, +9% from post-midterm low",
+   "BWET: closest listed proxy for TD3C FFA exposure; +19.3% over 20 days, -15.9% over 5 days, -31% from 52-week high",
+   "ICE: clears TD3C and TD34 FFAs",
+   "Baltic Exchange: TD3C benchmark owner under legal challenge from Mercuria",
+   "Saudi Aramco: Yanbu rerouting and Fujairah ranking shift",
+   "Cochin Port Authority: cut STS anchorage fees 80% from 1 Dec, state-owned and unlisted",
+   "Mercuria: private trader and plaintiff in Baltic case",
+   "MOL, NYK, K Line: Japanese STS operators; Lloyd's List says they could be spooked by STS attacks; unquantified"
+  ],
+  "surprises": [
+   "The 80% traffic drop counts ships, and barrel estimates put the November Gulf export loss at only 12-28%.",
+   "Fujairah now ranks first among Arabian Gulf crude exporters, ahead of Ras Tanura and Yanbu.",
+   "Spot TD3C earnings fell about 23% from October to late November while the Cal-27 forward rose 41%.",
+   "Tanker equities have moved far less than the Cal-27 freight forward and are already retracing.",
+   "Iran's Israel-port blacklist may be inflating the ship-count decline, not just attacks."
+  ]
+ },
+ {
+  "id": 1600,
+  "kind": "event",
+  "angle": "Hormuz mine claims: verify, and war-risk response",
+  "status": "failed",
+  "interest": null,
+  "summary": null,
+  "affected": null,
+  "surprises": null
+ },
+ {
+  "id": 1601,
+  "kind": "chain",
+  "angle": "Tanker equities vs freight: relative-value and Q4 prints",
+  "status": "done",
+  "interest": 3,
+  "summary": "The drawdown premise holds: the six tanker names are 18-24% below 52-week highs, while TD3C freight has stopped falling. NAV per share could not be obtained for any name, so the NAV-discount comparison is incomplete. DHT and Frontline have the most VLCC-heavy TD3C exposure, but Frontline management says listed Hormuz-shuttle operators earn about half of what TD3C implies. Sanctions relief looks small in the sources, and a peace deal is the bigger swing factor, though one has been announced and reversed before.",
+  "affected": [
+   "FRO: most VLCC-heavy TD3C exposure; 68% of Q4 VLCC days booked; cash break-even about $24,100/day",
+   "DHT: most VLCC-concentrated name; share issuance of 16.9m shares to a 9.5% holder; about 40% fleet expansion at top of cycle",
+   "INSW: mixed VLCC, Suezmax, product and LR1 exposure; Bruton VLCC deal funded with three million shares and cash",
+   "TNK: Suezmax/Aframax-weighted, so less TD3C-linked; over $1.4bn cash and no debt",
+   "STNG: least TD3C-linked as a product-tanker owner (background knowledge, not a retrieved source)",
+   "ECO: 69% scrubber fitted per notes; a charter-derisking downgrade on 13 November was reported but could not be read"
+  ],
+  "surprises": [
+   "Secondhand VLCC prices are up strongly while spot has corrected; secondhand-to-newbuild price ratio is 1.62 versus 0.94 a year earlier.",
+   "Frontline management says listed Hormuz-trade operators earn about half of what TD3C implies, undercutting a simple TD3C-beta trade.",
+   "DHT issued shares near the top of the cycle, making a 9.5% holder EPS-affiliated.",
+   "INSW CEO expects shadow-fleet exit as tensions ease, the reverse of the sanctions-relief thesis and implying supply tightening on de-escalation."
+  ]
+ },
+ {
+  "id": 1602,
+  "kind": "event",
+  "angle": "Maas Group $1.4B takeover proposal",
+  "status": "failed",
+  "interest": null,
+  "summary": null,
+  "affected": null,
+  "surprises": null
+ },
+ {
+  "id": 1603,
+  "kind": "sweep",
+  "angle": "Small caps moving on no news: first-hand data sweep",
+  "status": "done",
+  "interest": 2,
+  "summary": "Sweep of small caps moving on no news as of 14 Dec 2026, based on a stockanalysis.com gainers snapshot dated 11 Dec 2026. Only XTLB remains an unexplained mover, and RMSG has a partial explanation. SFIX and FISN have public catalysts. ZSQR fails the volume screen. No AIM or ASX names met the 15%+ and 3x-volume screen with usable data, and no listed game publisher appeared among the movers, so Steam data was not used. Volume ratios are 5-day versus 60-day averages, and market caps are unverified.",
+  "affected": [
+   "XTLB: holders of a very small, low-liquidity Nasdaq ADS with delisting and reverse-split risk",
+   "RMSG: holders of a very small, low-liquidity Nasdaq issuer facing a $1 bid-rule consolidation vote on Dec 16",
+   "SFIX: options holders and short interest into and after earnings",
+   "FISN: shareholders facing supply from the S-3/A and insider dispositions, set against NRC-settlement headlines",
+   "ZSQR: holders exposed to ATM and forward purchase agreement supply"
+  ],
+  "surprises": [
+   "Most large small-cap gains on the 11 Dec list are sub-$50M Nasdaq companies with reverse-split or listing-compliance histories.",
+   "Several movers are Asian or Cayman-domiciled issuers that file 6-Ks rather than 8-Ks, so the SEC filing check misses them.",
+   "Steam is essentially absent from the movers; none of the listed names checked is a game publisher."
+  ]
+ },
+ {
+  "id": 1604,
+  "kind": "theme",
+  "angle": "Hyperscaler capex read-through: delayed capacity and supplier wobble",
+  "status": "failed",
+  "interest": null,
+  "summary": null,
+  "affected": null,
+  "surprises": null
+ },
+ {
+  "id": 1605,
+  "kind": "chain",
+  "angle": "Nvidia China/SEA export-rule tail risk and CEO search",
+  "status": "done",
+  "interest": 4,
+  "summary": "Research notes as of 2026-12-14 on Nvidia's Southeast Asia (SEA) export-rule tail risk and the CEO search premise. The notes say the CEO search premise is out of date: Huang resigned Nov 11 and was reinstated, with salary cut to $1, and the Heidrick search looks superseded (formal status unverified). The BIS interim final rule requires remote-access licences by Feb 17, 2027. Nvidia's late 10-Q discloses a reasonably possible material export-control penalty tied to an unnamed Taiwan customer, and the Megaspeed probe has widened to DOJ indictments, FARA, Entity List action, a grand jury subpoena and a Taiwan investigation. Most exposed: Super Micro, Malaysian and Singapore data-centre operators, Alibaba via Apex, and Taiwan ODMs, with Gigabyte the most directly tied. Several key claims are second-hand or unverified and need primary-source checks.",
+  "affected": [
+   "SMCI: most exposed; independent review, customer concentration (44% of revenue), short-seller report and indictment-related employee arrests",
+   "DELL: reportedly told to halt SEA server shipments; SEA exposure not disclosed, but strong AI backlog",
+   "2376.TW Gigabyte: traced Shanghai server rack to Malaysian customer; contracts reportedly prohibit transshipment",
+   "Wiwynn and Quanta: no primary evidence of exposure found; Quanta described as a relative safe haven in one weak source",
+   "DayOne (ex-GDS International) and parent GDS: terminating Speedmatrix (Megaspeed) contracts; US IPO on hold",
+   "YTL Power (Malaysia): Johor data centre alleged to have served Alibaba via remote access; denied",
+   "Equinix and Digital Realty (Singapore): exposure downplayed; Digital Realty reviewing rules",
+   "BABA: Apex Enterprise Solutions on Entity List; Alibaba disputes designation; shareholder suit alleges concealed ties",
+   "NVDA: 10-Q disclosures, probes, shareholder suits, SEA shipment pause, stock down 5.5% on Dec 10"
+  ],
+  "surprises": [
+   "Nvidia's 10-Q names a possibly material Taiwan export-control penalty tied to an unnamed customer",
+   "Super Micro's CEO is the subject of a short-seller report alleging an FBI search of a house on his street",
+   "Remote-access KYC refusals can presumptively establish knowledge, shifting diligence burden onto tenants",
+   "Semafor and the 10-Q give conflicting accounts of how many probes target Nvidia"
+  ]
+ },
+ {
+  "id": 1606,
+  "kind": "event",
+  "angle": "NVDA armed trigger: what fired today",
+  "status": "done",
+  "interest": 3,
+  "summary": "No specific Nvidia trigger dated Dec 14, 2026 could be identified, and the Reuters Dec 14 piece would not load. The main live items are: a 10-Q filed Dec 9 inside the NT 10-Q extension that says disclosure controls were not effective and that three prior conclusions should no longer be relied upon, with no restatement; a reasonably possible Taiwan export-control fine tied to one unnamed customer; growing neocloud commitments; and a Dec 17 Senate hearing. Price timing is unverified.",
+  "affected": [
+   "NVDA: 10-Q controls disclosure and possible Taiwan export-control penalty",
+   "NVDA: neocloud counterparties carry commitments and guarantees, with $118.0B maximum guarantee exposure",
+   "Super Micro: shares fell about 10% on Dec 8 after DOJ superseding indictment named Megaspeed; Super Micro says it is not charged",
+   "Taiwan partners Gigabyte, ASUS, Compal: public responses on shipments and export rules",
+   "Megaspeed: named in DOJ superseding indictment and grand jury subpoena, not charged"
+  ],
+  "surprises": [
+   "The December 2025 grand jury subpoena was not disclosed before this filing.",
+   "The filing says allegations of undue influence have already harmed the business, without naming them.",
+   "Audit Committee determination withdraws reliance on the FY26 10-K ICFR opinion and multiple 10-Q disclosure conclusions, yet no restatement is reported."
+  ]
+ },
+ {
+  "id": 1607,
+  "kind": "security",
+  "angle": "Nvidia 10-Q legal note: Taiwan customer and SMCI link",
+  "status": "done",
+  "interest": 4,
+  "summary": "Nvidia's delayed 10-Q (filed Dec 9, 2026) says it is reviewing Taiwan deliveries of controlled products involving one unnamed customer, that it may self-report possible export violations, and that several agencies are investigating Megaspeed, customers, export controls, and internal controls. It calls potential fines reasonably possible and possibly material but gives no estimate. Nvidia's Dec 4 late-filing notice links former EVP Ajay Puri to a former Super Micro sales leader. Super Micro faces a Dec 8 SDNY superseding indictment of individuals, an Aug 24 Taiwan indictment over 130 B300 servers, and a short report from Morpheus Research. The company says it is not charged. Several key links, including the subpoena scope, the customer identity, and the short-seller claims, remain unverified.",
+  "affected": [
+   "NVDA: fines possible but unquantified; Taiwan customer review and Megaspeed probes; disclosure controls judged not effective",
+   "SMCI: named in SDNY and Taiwan cases as a former employee and sales-manager link; company says it is not charged; stock last $21.58, about 57% below its 52-week high",
+   "2382.TW Quanta: no named link to the Keelung or SDNY cases in sources read; 20-day return -0.2%",
+   "6669.TW Wiwynn: no named link found; TrendForce says it mainly serves U.S. customers; 20-day return -6.6%",
+   "2376.TW Gigabyte: probing a possible unauthorised re-export via a Malaysian customer; 20-day return -23.8%",
+   "Albatron (Taiwan-listed SMCI distributor): CEO indicted; ticker not identified",
+   "Chief Telecom (Taiwan-listed data-center operator): leased colocation space to the end-user; ticker not identified",
+   "Foxconn and Wistron: TrendForce reports them largely shielded"
+  ],
+  "surprises": [
+   "Nvidia says it cannot estimate any loss, despite describing fines as reasonably possible and potentially material",
+   "The late-filing stress is at Nvidia, not Super Micro; no SMCI auditor or 10-K delay was found",
+   "The Keelung indictment names an Nvidia Taiwan distribution manager, which conflicts with Nvidia's framing as a victim; Nvidia itself has not been charged",
+   "The Megaspeed subpoena (Dec 2025, per Fortune) predates the board probe, which began Nov 8, 2026",
+   "Nvidia's notice places a former Super Micro sales leader inside its own governance findings via Puri"
+  ]
+ },
+ {
+  "id": 1608,
+  "kind": "event",
+  "angle": "TeraWulf Kentucky notes: pricing and Google backstop terms",
+  "status": "failed",
+  "interest": null,
+  "summary": null,
+  "affected": null,
+  "surprises": null
+ },
+ {
+  "id": 1609,
+  "kind": "security",
+  "angle": "Bloom Energy exposure to Jupiter power delays",
+  "status": "failed",
+  "interest": null,
+  "summary": null,
+  "affected": null,
+  "surprises": null
+ },
+ {
+  "id": 1610,
+  "kind": "chain",
+  "angle": "Jupiter loan sale: ING, SocGen, HSBC clearing levels",
+  "status": "done",
+  "interest": 4,
+  "summary": "Only one executed Jupiter loan sale is confirmed: HSBC sold about $300M in the mid-80s (about 85c), reported by Bloomberg on Nov 16 and implying roughly $45M below face on the reported price. The Jupiter slice of ING's failed $500M BWIC was $25M and did not clear. SocGen's roughly $300M sale is tied to other Oracle projects, not Jupiter. No Jupiter clearing price after November was found, the full syndicate list is missing, and Oracle's Dec 14 results were not available. Key unknowns are the marks on the roughly $17B still held by the syndicate and whether Oracle's results address Jupiter.",
+  "affected": [
+   "HSBA: realized discount on the roughly $300M Jupiter sale",
+   "ING: $25M Jupiter slice in a failed $500M BWIC, now moving to one-on-one talks",
+   "SocGen: seeking buyers for about $300M of non-Jupiter Oracle-linked loans above 90c",
+   "ORCL: Dec 14 results, Jupiter timing and capex watch, CDS record about 385bp",
+   "OWL: stock at $8.92, down about 44% from 52-week high, with redemption pressure at OCIC and BDCs",
+   "BE: plans up to 2.45 GW of fuel cells for Project Jupiter, air-permit delay risk, stock down about 14% in a week",
+   "APLD: proposed $1.49B senior secured notes due 2031, pricing pending",
+   "CRWV: $846M of Q3 net interest expense",
+   "AMD and NBIS: named supply partners, exposure to Jupiter debt not confirmed"
+  ],
+  "surprises": [
+   "Oracle's Jupiter lease payments are deferred, not cancelled, which affects timing of rent rather than debt cash flow directly",
+   "The Jupiter slice in the failed ING auction is only $25M; the larger Oracle-linked pieces are SocGen's above 90c and the roughly $17B still held inside the syndicate",
+   "Blue Owl dropped its Stack APAC sale on Dec 10, suggesting valuation gaps in AI infrastructure assets more broadly"
+  ]
+ },
+ {
+  "id": 1611,
+  "kind": "event",
+  "angle": "Oracle Dec 14 print: pre-positioning checklist",
+  "status": "failed",
+  "interest": null,
+  "summary": null,
+  "affected": null,
+  "surprises": null
  }
 ]

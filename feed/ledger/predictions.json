@@ -13,10 +13,13 @@
   "direction": null,
   "probability": 0.3,
   "notes": "",
-  "status": "open",
-  "actual": null,
-  "outcome": null,
-  "score": null,
+  "status": "resolved",
+  "actual": 1395.0,
+  "outcome": "yes",
+  "score": {
+   "happened": true,
+   "brier": 0.49
+  },
   "auto": {
    "symbol": "6669.TW",
    "op": "move_pct_le",
@@ -24,7 +27,8 @@
    "ref": 1555.0,
    "mode": "any"
   },
-  "thesis_id": 17
+  "thesis_id": 17,
+  "resolved": "2026-12-14"
  },
  {
   "id": "P2",

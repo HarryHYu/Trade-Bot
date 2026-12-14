@@ -16334,5 +16334,267 @@
     }
    ]
   }
+ },
+ {
+  "ts": "2026-12-14 00:26:48.958687",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "FRO",
+      "INSW",
+      "DHT"
+     ],
+     "direction_lean": "short",
+     "driver": "Hormuz transit is down about 80% on UKMTO/Kpler counts, but those counts miss ship-to-ship transfers and Fujairah anchorage loading, so the supply loss looks overstated. Iran is also sending two-sided signals (mine claims vs. a reopening proposal within about 2 days). Tanker equities sit 17-24% below highs, so the market is partly pricing normalisation, but Cal-27 TD3C rebounded 41% in a month while the equities bounced far less.",
+     "why_now": "Weekend headlines are two-sided: unverified IRGC mine claims against Iran saying the strait could reopen within two days. A reopening or a failed mine claim would hit the freight premium first and the listed names second.",
+     "angle": "First check TD3C spot and Cal-27 against FRO/INSW/DHT price moves to see whether equities already discount a reopening. Then verify the mine claims against UKMTO/JMIC advisories (Captain Leon was a projectile strike, not a mine). Confirm that war-risk premia and transit counts are recovering. Kill the short if verified transits keep falling or a verified mine strike is confirmed. Size it as a pair or fade only on confirmation of reopening, not on headlines.",
+     "measurable_by": "UKMTO/JMIC advisories, Kpler transit counts, Baltic TD3C spot and Cal-27 FFA, war-risk hull premium quotes",
+     "sources": [
+      "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOZDBYZlN2bTJCZWFMeGFiR2k4TmJzZGVHMGxlUi1pd2ZsNXhocjFldE45S00tVmxKRU93STNyM0lMRjBOUnBySUgzVG1mbDVybS1pMzNaY25GN3d0TGYwSU45UjV6X01xdkc1d0FqNElxZ0pHWkwyWEh6Vzl4SE5MR3Y3UGdNbEM1UFB3QUNRQWw1UTVYbXlwU2tVVWxxcVlnU2w2eDJ3UmdaaGVGQ1dWa241ZFNHRFZTclNtMEY5RGY5dw?oc=5",
+      "mission#1586",
+      "mission#1587"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [
+      1445,
+      1447,
+      1448,
+      1427
+     ],
+     "from_missions": [
+      1586,
+      1587
+     ]
+    },
+    {
+     "tickers": [
+      "BE",
+      "OWL"
+     ],
+     "direction_lean": "short",
+     "driver": "Oracle's Project Jupiter (New Mexico, about $18B loan package) has a force majeure notice over power delays. HSBC sold about $300M of its loan exposure at about 85 cents, ING's auction failed to clear, and SocGen is seeking buyers. Bloom Energy (BE) is the fuel-cell power supplier to Jupiter (up to 2.45 GW) and fell about 9% and 7% on Dec 7-8. Blue Owl's data-center book is exposed through the reported Stack counterparty.",
+     "why_now": "Oracle reports Q2 FY27 on Dec 14 after the close. Its funding gap (the $20B cap was fully used in days) and any capex or lease commentary reprice the whole lender/landlord chain within days.",
+     "angle": "This is a non-obvious link beyond ORCL, which is already rejected. Verify Bloom's backlog and Jupiter delivery schedule in filings and the 10-Q, and check whether the power-delay notice hits BE revenue timing. For OWL, verify the entity behind the force majeure notice (Stack vs. Blue Owl) and fund redemption data. Wait for the Dec 14 print: capex guide, RPO and financing commentary. Kill if Oracle reaffirms funding and no new lender discounts appear. OWL was rejected in the last 7 days, so only resubmit it with the new loan-sale and force majeure information. The BE lead is the stronger one.",
+     "measurable_by": "Oracle Q2 FY27 release and 10-Q, loan-sale prices (HSBC/ING/SocGen), Oracle CDS, Bloom 8-Ks and backlog",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm",
+      "mission#1583",
+      "mission#1591",
+      "mission#1584"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [],
+     "from_missions": [
+      1583,
+      1591,
+      1584
+     ]
+    },
+    {
+     "tickers": [
+      "WULF",
+      "GLXY",
+      "HUT"
+     ],
+     "direction_lean": "unclear",
+     "driver": "AI data-center credit is bifurcated: neocloud unsecured debt yields about 15-18%, while IG-tenant-backed project bonds price near 6%. The market is pricing the tenant, not the sector. TeraWulf's roughly $5.25B Kentucky deal (Anthropic lease, Google rent backstop) is the next pricing test. Galaxy Helios bonds widened 290 bp, and APLD notes priced at 95.6 with a roughly 8% landlord share drop.",
+     "why_now": "Issuance had frozen for about 2 months and has just reopened. The pending TeraWulf pricing, together with Oracle's Dec 14 print, will show whether the market still funds backstopped deals.",
+     "angle": "Pick the spread winners and losers: HUT (IG Beacon Point notes) vs. WULF/GLXY, depending on the final TeraWulf pricing and terms. Verify the Kentucky bond pricing via 8-K and the Google backstop expiry (2028 cliff). Kill if the deal prices tight (near 6-7%), which would favour the long WULF leg. Do not treat IREN or NBIS as fresh, since both are held or killed. Do not trade it without a priced deal.",
+     "measurable_by": "TeraWulf Kentucky bond pricing/8-K, GLXY Helios bond spreads, HUT/WULF filings, junk-bond issuance tape",
+     "sources": [
+      "https://financefeeds.com/ai-data-center-debt-crisis-elon-musk-nscale/",
+      "mission#1588"
+     ],
+     "urgency": "soon",
+     "priority": 2,
+     "from_leads": [
+      1432,
+      1434
+     ],
+     "from_missions": [
+      1588
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "NVDA",
+     "lean": "unclear",
+     "reason": "Rejected or killed repeatedly in the last 7 days; the armed trigger gives no new information.",
+     "idea": "Armed trigger fired on NVDA"
+    },
+    {
+     "ticker": "ORCL",
+     "lean": "short",
+     "reason": "Researched and rejected this week, and the Dec 14 print is not out yet; better to attack via lenders/power suppliers.",
+     "idea": "Oracle funding gap and CDS"
+    },
+    {
+     "ticker": "RIOT",
+     "lean": "long",
+     "reason": "Contract headline is already out and priced; a 20-year slow-ramp deal does not meet the act-now test.",
+     "idea": "Anthropic $9.1B compute deal with Riot"
+    },
+    {
+     "ticker": "IREN",
+     "lean": "long",
+     "reason": "Held or killed many times this week, with no material new information; the funding gap of about $6B is already known.",
+     "idea": "IREN $9.7B Microsoft contract and Dell/B300 buys"
+    },
+    {
+     "ticker": "MRO.L",
+     "lean": "long",
+     "reason": "Already on the watch list; takeover hope is a slow leg and a conditional proposal is not a measured driver.",
+     "idea": "Advent/Bain 705.4p proposal"
+    },
+    {
+     "ticker": "SGRO.L",
+     "lean": "long",
+     "reason": "Rejected within the last 7 days and no new information provided.",
+     "idea": "Prologis combination with SEGRO"
+    },
+    {
+     "ticker": "MGH.AX",
+     "lean": "long",
+     "reason": "Insider proposal is non-binding, with limited liquidity and no first-hand data.",
+     "idea": "Wes Maas $1.4b bid for Maas Group"
+    },
+    {
+     "ticker": "950160.KS",
+     "lean": "long",
+     "reason": "Already rejected and open on watch; the claim comes from management and is unverified.",
+     "idea": "Kolon TissueGene Phase 3 TG-C results"
+    },
+    {
+     "ticker": "DELL",
+     "lean": "short",
+     "reason": "Dell's SEA exposure is not quantifiable and the reported halt is unconfirmed; Gigabyte (2376, already on watch) is the more exposed name.",
+     "idea": "Dell exposure to Nvidia SEA shipment halt"
+    },
+    {
+     "ticker": "FLNG",
+     "lean": "unclear",
+     "reason": "Down 33% over 60 days, which already cuts against the LNG-winner thesis; the idea is too diffuse without a data driver.",
+     "idea": "Hormuz insurance beneficiaries/losers among LNG carriers"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-14 00:56:30.083503",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "WULF"
+     ],
+     "direction_lean": "unclear",
+     "driver": "TeraWulf's $5.25B Kentucky notes have no confirmed coupon, size or pricing date yet. The credit rests on a Google backstop because Anthropic is rated BB+ by KBRA. Comparable pricing ranges from Applied Digital's 8.5% to Galaxy's 9.875%, and CoreWeave trades at 15-16% yields.",
+     "why_now": "The deal is expected to price in the coming weeks, while WULF equity is down about 68% from its high. Oracle/Jupiter loan stress and Nvidia's 10-Q warning that neoclouds cannot get investment-grade financing make the pricing a live test of the whole lease-backed debt market.",
+     "angle": "First, find the 8-K or 424B for the coupon, size and Google backstop terms. Compare the coupon with APLD's 8.5% and Galaxy's 9.875%. Lean long if it prices inside about 9% with a full backstop, because the equity-versus-debt gap should narrow. Lean short if it is pulled, widened, or the backstop is capped. Check dilution, convert issuance and the share of capex that is funded.",
+     "measurable_by": "TeraWulf 8-K/424B filings, the notes' pricing and yield, WULF price versus APLD/GLXY/CIFR spreads, and Galaxy Helios bond spread data",
+     "sources": [
+      "TeraWulf 8-K filing",
+      "Briefs Finance",
+      "Kroll Bond Rating Agency via Yahoo/TIKR"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [],
+     "from_missions": []
+    },
+    {
+     "tickers": [
+      "BWET",
+      "FRO",
+      "DHT"
+     ],
+     "direction_lean": "unclear",
+     "driver": "The Cal-27 TD3C freight forward rallied 41% while spot TD3C earnings fell about 23%. Hormuz ship counts are down 80%, but barrel trackers show only a 12-28% loss of November Gulf exports. Attacks on Fujairah and the Gulf of Oman STS anchorages skew December risk toward a larger loss.",
+     "why_now": "Tanker equities are 18-24% below their 52-week highs and have retraced. Spot freight has stopped falling. A peace headline or a Fujairah disruption could reprice either side within weeks.",
+     "angle": "Verify the forward-versus-spot gap on the FFA curve. Check weekly Kpler/Vortexa Fujairah and Gulf barrel flows. Note that Frontline says Hormuz-shuttle operators earn about half of TD3C, so a simple TD3C-beta trade is flawed. Kill the idea if December barrels hold at 12-28% lost, or on a peace deal. INSW's CEO expects shadow-fleet exit on easing, which would tighten supply. Prefer FRO for its 68% of Q4 days booked and the Q4 print. Check BWET liquidity first.",
+     "measurable_by": "TD3C spot and Cal-27 FFA prices (Baltic/ICE), Kpler/Vortexa weekly Gulf export barrels, Fujairah loadings, FRO/DHT price action",
+     "sources": [
+      "https://gcaptain.com/hormuz-tanker-traffic-rises-this-month-even-as-attacks-increase/",
+      "https://www.ogj.com/general-interest/economics-markets/news/55424614/iea-cuts-2027-oil-supply-forecast-as-disruptions-intensify",
+      "Frontline Q3 earnings call"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1599,
+      1601
+     ]
+    },
+    {
+     "tickers": [
+      "SMCI"
+     ],
+     "direction_lean": "short",
+     "driver": "SMCI is the name most exposed to the Nvidia/Megaspeed and Southeast Asia export probes. Nvidia's 10-Q names a Super Micro-linked policy-violation matter. SMCI has 44% customer concentration, an independent review, a short-seller report, and employee arrests tied to the indictments. BIS's remote-access licence rule comes due Feb 17, 2027.",
+     "why_now": "The DOJ indictments, an Entity List action and a grand jury subpoena are all recent. The Nvidia 10-Q came out Dec 9. Remote-access KYC rules put the diligence burden on server sellers and tenants within the window.",
+     "angle": "First, confirm SMCI's 10-K/10-Q disclosures on the review, auditor status and any DOJ or BIS subpoena. Check the price reaction since Nov 11, because it may already be priced after the Nvidia drop. Verify the share of SEA/Malaysia revenue and whether any filing names SMCI as a counterparty. Kill the idea if SMCI is cleared or if it has already fallen sharply. Use only a position size consistent with the squeeze risk.",
+     "measurable_by": "SMCI 8-K/10-Q filings, DOJ/BIS indictments and Entity List notices, SMCI price and short interest",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+      "https://www.kirkland.com/publications/kirkland-alert/2026/11/bis-closes-the-remote-access-gap",
+      "https://thenextweb.com/news/nvidia-probes-sec-doj-commerce-10-q-taiwan-fines-grand-jury"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1605,
+      1594
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "NVDA",
+     "lean": "short",
+     "reason": "The desk has researched and killed it repeatedly in the last week, and the stock has already fallen to about 127. There is no new information.",
+     "idea": "Nvidia late 10-Q material weaknesses and Taiwan export fine"
+    },
+    {
+     "ticker": "ORCL",
+     "lean": "short",
+     "reason": "Already researched, rejected and killed this week. The print was not available, and funding stress is widely known with CDS at a record.",
+     "idea": "Oracle Dec 14 print setup and funding"
+    },
+    {
+     "ticker": "OWL",
+     "lean": "short",
+     "reason": "Rejected in the last 7 days. Key price and gating facts remain unverified, and the stock is already down 44% from its high.",
+     "idea": "Blue Owl exposure to Jupiter loan and Stack"
+    },
+    {
+     "ticker": "HSBA.L",
+     "lean": "unclear",
+     "reason": "The $300M Jupiter sale is immaterial to HSBC, and the print is disputed (mid-80s vs under 90).",
+     "idea": "HSBC Jupiter loan sale"
+    },
+    {
+     "ticker": "XTLB",
+     "lean": "unclear",
+     "reason": "A sub-$50M illiquid Nasdaq ADS fails the tradability filter and has reverse-split risk.",
+     "idea": "Small-cap no-news movers sweep"
+    },
+    {
+     "ticker": "2376.TW",
+     "lean": "short",
+     "reason": "Already on the desk's watch list, and the Shanghai-to-Malaysia trace is unverified. Gigabyte has already fallen.",
+     "idea": "Gigabyte transshipment exposure"
+    }
+   ]
+  }
  }
 ]
