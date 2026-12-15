@@ -815,10 +815,10 @@
    "downgrade"
   ],
   "description": "Headline contains Oracle, Moody's and downgrade and is dated after Dec 8, 2026. A headline saying junk or Ba1 makes it urgent.",
-  "status": "armed",
+  "status": "fired",
   "created": "2026-12-08 00:14:19.806993",
-  "fired": null,
-  "note": ""
+  "fired": "2026-12-15 01:58:13.709521",
+  "note": "news: Project Jupiter lender selling at mid-80s, stalled ING auction, wider $18B package being shopped, and Blue Owl shelving the Stack APAC sale. Oracle's 'fully funded FY27-FY30' statement excludes Jupiter lender discount and rent-timing risk. CDS is at a record and the rating sits one notch above junk. https://www.datacenterdynamics.com/en/news/oracle-issues-force-majeure-notice-to-blue-owl-following-series-of-setbacks-at-project-jupiter-data-center-campus-report/"
  },
  {
   "id": 46,
@@ -834,7 +834,7 @@
    "bb+"
   ],
   "description": "Headline contains Oracle, S&P and BB+.",
-  "status": "armed",
+  "status": "cancelled",
   "created": "2026-12-08 00:14:19.807000",
   "fired": null,
   "note": ""
@@ -849,7 +849,7 @@
   "level": 85.0,
   "keywords": [],
   "description": "ORCL closes below $85.00 after Dec 14, a breakdown below the Dec 7 low of $92.28 after the print. Trade at small size.",
-  "status": "armed",
+  "status": "cancelled",
   "created": "2026-12-08 00:14:19.807004",
   "fired": null,
   "note": ""
@@ -1507,7 +1507,7 @@
    "injunction"
   ],
   "description": "Headline contains Vineland and injunction (or restraining order). A court move to restrict the site would be the first new, binary development.",
-  "status": "armed",
+  "status": "cancelled",
   "created": "2026-12-11 00:17:22.362554",
   "fired": null,
   "note": ""
@@ -1526,10 +1526,10 @@
    "terminate"
   ],
   "description": "Headline contains Microsoft, Nebius and terminate (or cancel). This would be an actual reduction in the contract.",
-  "status": "armed",
+  "status": "fired",
   "created": "2026-12-11 00:17:22.362558",
-  "fired": null,
-  "note": ""
+  "fired": "2026-12-15 01:31:15.130714",
+  "note": "news: Re-check watch: CRWV "
  },
  {
   "id": 86,
@@ -1541,7 +1541,7 @@
   "level": 73.5,
   "keywords": [],
   "description": "Price trigger: a close below $73.50, the 52-week low, showing forced selling continuing as financing worries spread through the sector.",
-  "status": "armed",
+  "status": "cancelled",
   "created": "2026-12-11 00:17:22.362560",
   "fired": null,
   "note": ""
@@ -2238,6 +2238,230 @@
   "description": "Price trigger at small size: a close above $16.70, as a squeeze breakout.",
   "status": "cancelled",
   "created": "2026-12-12 01:01:24.406843",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 126,
+  "thesis": 66,
+  "ticker": "BE",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "project jupiter",
+   "permit",
+   "denied"
+  ],
+  "description": "Headline contains Project Jupiter, permit and denied or withdrawn",
+  "status": "armed",
+  "created": "2026-12-15 00:03:19.672557",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 127,
+  "thesis": 66,
+  "ticker": "BE",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "bloom",
+   "jupiter",
+   "cancel"
+  ],
+  "description": "Headline contains Bloom, Jupiter and cancel or replace",
+  "status": "armed",
+  "created": "2026-12-15 00:03:19.672562",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 128,
+  "thesis": 66,
+  "ticker": "BE",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "oracle",
+   "jupiter",
+   "default"
+  ],
+  "description": "Headline contains Oracle, Jupiter and default or restructur",
+  "status": "armed",
+  "created": "2026-12-15 00:03:19.672564",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 129,
+  "thesis": 68,
+  "ticker": "WULF",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "terawulf",
+   "notes",
+   "postponed"
+  ],
+  "description": "Turn short if the Raylan notes are postponed",
+  "status": "armed",
+  "created": "2026-12-15 00:37:23.803212",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 130,
+  "thesis": 68,
+  "ticker": "WULF",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "terawulf",
+   "offering",
+   "downsized"
+  ],
+  "description": "Turn short if the offering is downsized",
+  "status": "armed",
+  "created": "2026-12-15 00:37:23.803217",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 131,
+  "thesis": 68,
+  "ticker": "WULF",
+  "direction": "short",
+  "kind": "price",
+  "op": "close_below",
+  "level": 7.5,
+  "keywords": [],
+  "description": "Turn short on a daily close below $7.50 (USD)",
+  "status": "armed",
+  "created": "2026-12-15 00:37:23.803219",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 132,
+  "thesis": 69,
+  "ticker": "AVIO.MI",
+  "direction": "long",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "iceye",
+   "avio",
+   "rilancia"
+  ],
+  "description": "ICEYE raises the bid: long, fast check",
+  "status": "armed",
+  "created": "2026-12-15 01:03:18.012272",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 133,
+  "thesis": 69,
+  "ticker": "AVIO.MI",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "avio",
+   "golden power",
+   "veto"
+  ],
+  "description": "Golden-power veto: short, fast check",
+  "status": "armed",
+  "created": "2026-12-15 01:03:18.012276",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 134,
+  "thesis": 69,
+  "ticker": "AVIO.MI",
+  "direction": "long",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "leonardo",
+   "iceye",
+   "accordo"
+  ],
+  "description": "Leonardo\u2013ICEYE agreement: long, fast check, only if the price is still \u2264 \u20ac41.5",
+  "status": "armed",
+  "created": "2026-12-15 01:03:18.012278",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 135,
+  "thesis": 70,
+  "ticker": "AVIO.MI",
+  "direction": "long",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "iceye",
+   "avio",
+   "rilancio"
+  ],
+  "description": "ICEYE raises the offer: fast check, long only if the stock is still well below the new price.",
+  "status": "armed",
+  "created": "2026-12-15 01:05:34.747564",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 136,
+  "thesis": 70,
+  "ticker": "AVIO.MI",
+  "direction": "long",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "leonardo",
+   "iceye",
+   "accordo"
+  ],
+  "description": "Leonardo and ICEYE agree: fast check, long.",
+  "status": "armed",
+  "created": "2026-12-15 01:05:34.747574",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 137,
+  "thesis": 70,
+  "ticker": "AVIO.MI",
+  "direction": "long",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "golden power",
+   "avio",
+   "via libera"
+  ],
+  "description": "Golden power cleared with light conditions: fast check, long if the gap has reopened above 5%.",
+  "status": "armed",
+  "created": "2026-12-15 01:05:34.747577",
   "fired": null,
   "note": ""
  }

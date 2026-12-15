@@ -3337,7 +3337,7 @@
   "p": 0.775,
   "move": 3.5,
   "horizon": 28,
-  "status": "open",
+  "status": "closed",
   "driver": "confirmed PE bid of 700p cash plus up to 5.4p final dividend; board minded to recommend",
   "mechanism": "takeover price: firm offer narrows spread; walk-away drops stock to about 470-520p",
   "checks": [
@@ -3415,7 +3415,7 @@
   "p": 0.5,
   "move": 0.0,
   "horizon": 30,
-  "status": "open",
+  "status": "closed",
   "driver": "Failure of the second US Phase 3 trial (TGC-12301, 535 patients) of TG-C, reported 7 December, which missed both primary efficacy endpoints",
   "mechanism": "TG-C is effectively the whole company with essentially no revenue, so the trial failure reaches the price only through valuation",
   "checks": [
@@ -3573,7 +3573,7 @@
   "p": 0.0,
   "move": 0.0,
   "horizon": 30,
-  "status": "open",
+  "status": "closed",
   "driver": "Third-party GPU capacity (neoclouds and landlords) arriving late, pushing revenue recognition to later quarters and raising capex, interest and credit costs",
   "mechanism": "Late third-party GPU capacity pushes revenue recognition to later quarters, keeps capex and interest running before revenue starts, and makes credit dearer. CoreWeave's credit is the channel into Applied Digital (APLD) and the bitcoin-miner landlords. The driver shifts timing rather than destroying demand.",
   "checks": [
@@ -4937,5 +4937,544 @@
   },
   "cap_reasons": null,
   "note": "**IREN fast check (SHORT trigger \"IREN + prices + offering\"): the trigger fired on old news. IREN has not priced a new offering. No trade; thesis #62 stays on watch.**\n\n## What fired\nI searched for \"IREN prices offering\", for convertible note pricing, for proposed offerings and for share offering news. Every hit is an offering the desk already knows about:\n- **3 Dec 2025 (373 days old):** \"IREN Prices $2 Billion Convertible Notes Offering\", priced alongside a registered direct sale of 39.7M shares at $41.12 (about $1.63B). Several copies of this came up: the iren.gcs-web.com static PDF, the SEC exhibit, Seeking Alpha, TipRanks, Investing.com and Nasdaq.\n- **12 May 2026 (214 days old):** \"IREN Prices Upsized $2.6 Billion Convertible Notes Offering\", with conversion at $73.07.\n- **4 Mar 2026:** the $6B ATM increase.\n- **Oct 2025:** the $875M convertible.\n\nThe most likely match is the undated static PDF on iren.gcs-web.com, which has no page age and so slips past the 7-day date check. It also carries \"$2 Billion\" and \"$13.64\", which aren't on the trigger's list of amounts to reject.\n\n**Engine fixes:**\n1. Reject any item with no date, or take the date from the body text (\"NEW YORK, December 3, 2025\").\n2. Add these to the list of known amounts: $2B / $2 billion, $1.63B, 39.7M / 39,699,102 shares, $875M, $85.63, $73.07 and $13.64. Match them in any format.\n3. Treat files under `iren.gcs-web.com/static-files/` as archive copies, never as news.\n\n## Was there real offering or dilution news in the last 7 days? No.\nI found 16 items no older than 3 days. They are all about the sector sell-off, and none of them mentions a new offering:\n- **Investing.com, today:** the stock fell 6.3% to about $12.88 on renewed worries about whether neoclouds can pay for their build-outs.\n- **Motley Fool, 11 Dec:** down about 9\u201310% that day as fears grew over how AI cloud companies will fund their spending.\n- **Yahoo, today:** down 8% after Broadcom's comments on neoclouds. The article repeats the roughly $6B still to fund.\n- **Unusual Whales:** a 40% slide over the past month.\n- **Benzinga:** trading near the late-November lows.\n\nNone of them reports a pricing, a new 424B5, a convertible, a registered direct sale or an ATM top-up.\n\nOne limit: I ran out of searches before I could make a dedicated pass for 424B5 filings or anything on a Mackenzie extension. EDGAR has not been checked directly.\n\n## Checks\n| Check | Verdict |\n|---|---|\n| real_and_size | The fired items are real but between 7 and 12 months old, and already in the share count and the convertible total ($6.75B). The roughly $6B funding gap is unchanged. |\n| noticed | Fully. The stock is down 34% over 20 days and 68% over 60 days, and sits 80% below its 52-week high at $13.74. |\n| transmission | None. There is no new security. |\n| reversal | Not applicable. |\n| override | Sector fear about neocloud funding (Broadcom, Nvidia's 10-Q, Nscale, the Fed hike) is in control and getting worse. That suits the short thesis, but it is already in the price. |\n| reaction | No event. One caution: the next equity raise will probably come quietly through the roughly $2.3B left on the ATM, not as a headline \"prices offering\". So this trigger may never catch the real dilution. |\n\n**Diligence (caps the thesis at small):**\n- **Filings:** unverified (EDGAR, Form 4s, 13D/13G and new 424B5s not checked directly).\n- **Earnings quality:** unverified.\n- **Product scope:** GPU cloud capacity for Microsoft. Deliveries have slipped into 2027.\n- **Buyer channel:** Microsoft, under contract, with no credits owed for the delay.\n- **Materiality:** the roughly $6B gap is bigger than the roughly $5.1\u20135.8B market value. Any new equity at $12\u201314 would be heavily dilutive.\n- **Competition:** CoreWeave, Nscale and other neoclouds, all competing for the same lenders.\n- **Consensus and guidance:** the $4B run-rate target has slipped to January or February 2027.\n\n## Catalyst and kill criteria\n- **Catalyst:** the Mackenzie expiry on **31 Dec**, about 19 days away.\n- **Short confirmed by:**\n  - a new dated equity or convertible pricing, or a new or enlarged ATM or shelf;\n  - Mackenzie lapsing without being drawn;\n  - Microsoft or Oracle calling third-party capacity delayed.\n- **Long confirmed (short killed) by:**\n  - a Mackenzie extension;\n  - new asset-level or Microsoft-hall financing of $2B or more.\n\nShort interest is about 27% of the float, so a squeeze risk sits on any short.\n\n## Monitor\n- **Searches:** \"IREN Mackenzie extension\", \"IREN 424B5\", \"IREN prospectus supplement\", \"IREN at-the-market\", \"IREN Microsoft financing closes\", \"neocloud financing\".\n- **URLs:**\n  - EDGAR company page, CIK 1878848: watch for 424B5, S-3ASR and 6-K/8-K filings.\n  - iren.gcs-web.com news releases: the dated releases only, not the static files.\n\n---\n- **verdict:** watch (the trigger was a false positive; there is no new driver)\n- **direction:** none now\n- **horizon_days:** 30\n- **confidence:** high that the fire was spurious; low on direction\n- **triggers:**\n  1. **Event, SHORT (fast check):** \"IREN\" + \"prices\" + \"offering\". Reject undated items and items more than 7 days old by the article's own date. Also reject the known amounts above in any format: $41.12, $2B, $1.63B, $2.6B, $3.0B, $875M, the $6B ATM and $13.64.\n  2. **Event, LONG (fast check):** \"IREN\" + \"Mackenzie\" + \"extension\".\n  3. **Price, LONG at small size:** a close above $16.70, as a squeeze breakout.\n- **diligence:**\n  - filings: unverified\n  - earnings quality: unverified\n  - product scope: GPU cloud capacity for the Microsoft AI Cloud contract, delivered in 2027\n  - buyer channel: Microsoft, under contract\n  - materiality: the roughly $6B gap is about 1.1x the market value\n  - competition: CoreWeave, Nscale and other neoclouds\n  - consensus and guidance: the run-rate target has slipped to early 2027, and guidance was set before the latest sell-off"
+ },
+ {
+  "id": 66,
+  "opened": "2026-12-15 00:03:19.655594",
+  "ticker": "BE",
+  "type": "fuel-cell energy equipment",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 45,
+  "status": "open",
+  "driver": "Stuck state air permit for the Project Jupiter fuel-cell plant in New Mexico, which could slip Bloom deliveries and revenue",
+  "mechanism": "Jupiter's fuel-cell plant cannot run until the state air permit is issued and that permit has no hearing date, so Bloom's Jupiter deliveries and revenue could slip. The note rejects the lead's loan-funding premise.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "concern",
+    "reasoning": "Real but not firm. The Q3 10-Q never mentions Jupiter or New Mexico, and contracted but undelivered orders total only $661.2M, so most of the 2.45 GW cannot be in that figure. Customer concentration is high and the 43% customer may be tied to Oracle (unconfirmed)."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "Already priced. Bloom fell 7% on Dec 8 on the Semafor loan-sale report, analysis had flagged Oracle as the main risk, the stock is down 49% from its 52-week high, and short interest is about 6% of float."
+   },
+   {
+    "name": "transmission",
+    "verdict": "fail",
+    "reasoning": "Does not reach the numbers inside six weeks. Guidance of $4.4-4.6B was raised in late October after the force majeure and permit delays had begun. Q4 reporting is about 7-8 weeks away."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "Probably fades for now. Oracle's Q2 beat, reaffirmed $90-95B capex, claimed full funding for FY27-FY30, and completed Abilene ahead of schedule. Oracle's stock rose on the print, though its backlog slipped from $664B to $638B and the earnings call's mention of Jupiter is unverified."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "Bigger forces are present. SpaceX's Texas permit filing (about 4.3 GW, no order confirmed) moved the stock sharply both ways, rates are at 4-4.25% with 3.7% inflation, 20-day volatility is about 140%, and demand exceeds Bloom's build capacity so a Jupiter slip may free capacity."
+   },
+   {
+    "name": "reaction",
+    "verdict": "fail",
+    "reasoning": "After Oracle's print the market will most likely read financing stress as easing, which argues against a short."
+   }
+  ],
+  "catalysts": [
+   "A Jupiter-specific failure such as the air permit being denied or dropped",
+   "Bloom being removed from the Jupiter project",
+   "The Jupiter loan or project being restructured"
+  ],
+  "kill": [
+   "The air permit is issued, or a hearing is set with state support",
+   "The Jupiter loan trades back to par",
+   "Bloom reiterates its Q4 guidance"
+  ],
+  "summary": "No short on Bloom Energy now. Recommendation is watch with no position, event triggers only, and no price trigger. Short only if a Jupiter-specific trigger fires. Horizon 45 days. Probability and expected move are not stated in the note, so zeros are placeholders. Search budget ran out, so several checks are unverified.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Read the Q3 10-Q only. Later 8-Ks, Form 4s and 13D/13G filings were not checked and are unverified.",
+   "earnings_quality": "Q3 revenue was $1,235.8M, up 138%. The rest of the beat's quality is unverified. A $323.9M warrant given to Oracle is booked as a reduction of revenue as Oracle systems are delivered.",
+   "product_scope": "At Jupiter, Bloom's systems cannot run until the state air permit is issued. The permit is pending with no hearing date.",
+   "buyer_channel": "The counterparty may be a project-finance affiliate, per the 10-Q. Jupiter's developer is a Blue Owl unit. Whether Bloom's Jupiter contract is firm is unverified.",
+   "materiality": "Note's estimate, not company data: 2.45 GW at about $3-4M per MW is about $7-10B over several years. Compare 2026 revenue guidance of $4.4-4.6B and market value of about $52B. Material over years; next-quarter impact unknown.",
+   "competition": "Turbines and reciprocating engines are alternatives, but Jupiter dropped turbines for air-permit reasons.",
+   "consensus_and_guidance": "Guidance was set after the driver began. Broker targets range from Morningstar's $102 to about $230 at BMO.",
+   "unverified": [
+    "Later 8-Ks, Form 4s and 13D/13G filings",
+    "Quality of the rest of the Q3 beat",
+    "Whether the 43% customer is tied to Oracle",
+    "Whether the Oracle earnings call mentioned Jupiter",
+    "Whether Bloom's Jupiter contract is firm"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "I recommend **no short on Bloom Energy (BE) now**. The lead's main premise, that Oracle can't fund its build-out, was largely answered by Oracle's results tonight. The Jupiter risk to Bloom itself is real, but it comes from a stuck state air permit, not from the loans. The market already sold Bloom on this headline, and Bloom moves so violently on other news that this driver can't show through. I'd keep it on watch with event triggers only. My search budget ran out mid-review, so several checks below are marked unverified.\n\n**1. The mechanism.** Oracle and the developer BorderPlex said in April 2026 that Bloom would supply \"up to\" 2.45 GW of fuel cells to fully power Project Jupiter in New Mexico (PR Newswire, Apr 27). The short idea runs: lenders on the roughly $18B Jupiter loans are selling at a loss, Jupiter funding slips, and Bloom's deliveries and revenue slip with it. In reality, the binding constraint is the state air permit for the fuel-cell plant:\n- The developer waived the Nov 23 permit deadline and joined the state environment department in asking to cancel the Dec 7 hearing (voltgridnews).\n- As of about Nov 26 the permit still had no hearing date. The application lists 2,462 MW of capacity but asks for a 1,600 MW operating cap.\n- The site's gas pipeline has slipped to Feb 1, 2027, and Oracle declared force majeure on Jupiter on Sep 24.\n\n**2. Checks**\n- **Real and big enough?** Real, but not firm. Bloom's Q3 10-Q (quarterly filing) never mentions Jupiter or New Mexico. Its contracted but undelivered orders total only $661.2M, expected over 1\u20132 years, so most of the 2.45 GW cannot be in that figure.\n  - Customer concentration is high: in Q3 two customers made up 43% and 26% of revenue, the second a related party. I couldn't confirm whether the 43% customer is tied to Oracle.\n  - The 10-Q itself warns that projects unable to get affordable financing may be cancelled.\n- **Already noticed?** Yes. Bloom fell 7% on Dec 8 on the Semafor loan-sale report (Yahoo), and analysis pieces had already flagged Oracle as the main risk. The stock is at $176.65, down 49% from its 52-week high and 33.5% over 60 days. Short interest is only about 6% of float.\n- **Reaches the numbers, and when?** Not inside six weeks. Bloom raised its 2026 revenue guidance to $4.4\u20134.6B in late October, after the force majeure and the permit delays had begun. So the guidance was set with this risk already known. Q4 needs about $1.35B of revenue to hit the guidance floor. Bloom reports Q4 around early February, roughly 7\u20138 weeks away.\n- **Will it fade?** Probably, for now. Oracle reported Q2 on Dec 14:\n  - Revenue was $22.1B, up 38%, a beat.\n  - It reaffirmed capex guidance of $90\u201395B.\n  - It said it is fully funded for its FY27\u2013FY30 investment cycle.\n  - It completed its gigawatt-scale Abilene campus ahead of schedule.\n\n  Oracle's stock rose on the print (CNBC). Its contract backlog did slip from $664B to $638B since August. I couldn't check whether the earnings call mentioned Jupiter.\n- **Bigger forces?** Yes:\n  - SpaceX's Texas permit filing listing about 4.3 GW of Bloom fuel cells sent the stock up about 39% in two days, then down about 23% over six days. No order has been confirmed.\n  - The Fed raised rates to 4\u20134.25% and November inflation was 3.7%, which hurts high-multiple AI-linked stocks.\n  - 20-day volatility is about 140%.\n  - Bloom's demand (SpaceX, up to 1 GW for American Electric Power, Nebius) exceeds what it can build, so a Jupiter slip may simply free capacity for other customers.\n- **Reaction when the market sees it.** After Oracle's print, the market will most likely read the financing stress as easing, which argues against a short.\n\n**3. Diligence.** Since this is watch, not a trade, I marked unchecked items as unverified.\n- **Filings since Q3:** I read the Q3 10-Q. I did not check later 8-Ks, Form 4s (insider trades) or 13D/13G (large-holder) filings. Unverified.\n- **Earnings quality:** Q3 revenue was $1,235.8M, up 138%. The rest of the beat's quality is unverified. One flag: a $323.9M warrant given to Oracle is booked as a reduction of revenue as Oracle systems are delivered.\n- **Product scope:** At Jupiter, Bloom's systems cannot run until the state air permit is issued. That permit is pending with no hearing date.\n- **Buyer channel:** The counterparty may be a project-finance affiliate (the 10-Q says so), and Jupiter's developer is a Blue Owl unit. Whether Bloom's Jupiter contract is firm is unverified.\n- **Materiality:** My estimate, not company data: 2.45 GW at roughly $3\u20134M per MW is about $7\u201310B spread over several years. That compares with 2026 revenue guidance of $4.4\u20134.6B and a market value of about $52B (295.5M shares \u00d7 $176.65). It is material over years, but the next-quarter piece is unknown.\n- **Competition:** Turbines and reciprocating engines are the alternatives, but Jupiter dropped turbines for air-permit reasons.\n- **Consensus and guidance:** Guidance was set after the driver began. Broker targets range from Morningstar's $102 to roughly $230 at BMO.\n\n**4. Verdict**\n- **Direction:** short only if a trigger fires. Tier: watch, no position. Horizon: 45 days.\n- **Catalyst:** a Jupiter-specific failure, such as the permit being denied or dropped, Bloom being removed from the project, or the loan or project being restructured.\n- **Kill criteria:** the permit is issued or a hearing is set with state support, the Jupiter loan trades back to par, or Bloom reiterates its Q4 guidance.\n\n**5. Monitor**\n- **News queries:**\n  - \"Project Jupiter air permit\"\n  - \"Yucca Growth Infrastructure NMED\"\n  - \"Jupiter loan Oracle Blue Owl\"\n  - \"Bloom Energy Oracle\"\n  - \"Bloom Energy 8-K\"\n- **URLs:**\n  - Jupiter project tracker: https://americanbuildout.com/project-jupiter/\n  - Jupiter permit coverage (voltgridnews): https://voltgridnews.com/story/oracle-s-project-jupiter-fuel-cell-plant-2-462-mw-nameplate-permit\n  - Source New Mexico coverage: https://sourcenm.com\n  - Bloom's SEC filings: https://www."
+ },
+ {
+  "id": 67,
+  "opened": "2026-12-15 00:35:11.770676",
+  "ticker": "WULF",
+  "type": "neocloud-datacentre-financing",
+  "tier": "watch",
+  "direction": "long",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 15,
+  "status": "open",
+  "driver": "Raylan Finance $5.25B senior secured notes due 2031 pricing and coupon (Justified campus / Anthropic lease)",
+  "mechanism": "The note coupon reaches the stock through cash interest. Market talk of about 10.25% at 97.5 implies roughly 9.5% cash coupon, adding about $49M a year. Justified cash flow to shareholders after the cash sweep is $67-84M a year for 2028-31, so the higher coupon cuts it by roughly a third. The Google backstop is narrower than the lead assumes, so debt prices like high-yield.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "Notes are bigger than the whole company market value (about 500M shares x $8.71 = about $4.4B). Existing debt is about $3.1B of 2030 secured notes plus about $2.1B of convertibles."
+   },
+   {
+    "name": "noticed",
+    "verdict": "concern",
+    "reasoning": "Mostly already noticed. Stock fell about 10% on launch day, is down 17.8% over 5 days and 31% over 20 days, and is at a 52-week low. KeyBanc $14 target, Yorkville $18, MarketBeat consensus about $26."
+   },
+   {
+    "name": "transmission",
+    "verdict": "fail",
+    "reasoning": "Backstop is not what the lead assumes. Google backstop only starts once the last data hall is running (Q4 2027 to Q2 2028), does not cover termination for late delivery, and is sized at the lower of a declining termination fee and debt outstanding. Investors carry construction and Anthropic risk unbacked until mid-2028."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "Pricing could go either way. Full size near talk reads as funded and could bring a relief bounce. Pulled, cut, or priced above 11% confirms funding stress and the stock likely drops sharply."
+   },
+   {
+    "name": "override",
+    "verdict": "fail",
+    "reasoning": "Bigger forces swamp it. Nscale paused its Anthropic West Virginia site for lack of financing, Nvidia 10-Q flags neocloud financing delays, Project Jupiter (Oracle) debt trades below 90, and Bitcoin is about $46.7k with extreme fear. Sector beta matters more than a 100bp coupon change."
+   },
+   {
+    "name": "reaction",
+    "verdict": "pass",
+    "reasoning": "Applied Digital 8.5% deal priced at 95.607, so real yield is well above 8.5%. About 10.25% for WULF looks like the market rate, not a shock. Galaxy 9.875%, CoreWeave 15-16% and KBRA BB+ rating could not be verified."
+   }
+  ],
+  "catalysts": [
+   "The pricing 8-K or press release for the Raylan Finance notes"
+  ],
+  "kill": [
+   "Kills the short case: full $5.25B prices at a coupon of 9.25% or lower, near par",
+   "Kills any long case: deal pulled, downsized, priced above 11% or below 96, or backstop terms cut further"
+  ],
+  "summary": "Verdict: watch, no trade today. Lead works as a long only if notes price inside about 9% with full Google backstop; neither is happening. Backstop is narrower than assumed and market talk puts yield above 9%. Pricing announcement is the catalyst but stock has already fallen a long way. Direction unclear for now: long if it prices cleanly, short if pulled. Confidence low-moderate; 10.25% talk is from a single source. Diligence partial, so cap is small even if armed. Probability and expected move not stated in note.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Since Q3 results 8-K (Nov 6): Dec 14 8-K with slides, risk factors and offering release. Nov 4 8-K with Google backstop and Fluor contract is referenced. Form 4, 13D and 13G unverified.",
+   "earnings_quality": "Poor. Q3 net income of $709.9M came from non-cash warrant value change plus $95M gain from Abernathy sale. Adjusted EBITDA was -$12.8M. About $1.2B equity raised in 2026.",
+   "product_scope": "401 MW of data-centre capacity across 3 buildings and 10 halls, delivered Q4 2027 to Q2 2028. Backstop limited as described above. Fluor contract has no fixed maximum price; budget about $4.765B before interest, DSRA and fees.",
+   "buyer_channel": "Anthropic pays the rent. Google backstops only after halls are delivered. Bond buyers are large institutional investors.",
+   "materiality": "Justified rent at full run-rate about $730-776M a year versus current annualised revenue of about $305M. Raising at 97.5 leaves about $5.12B against a $4.765B budget, thin cover for interest during construction, reserve and fees. About $4.7B of notes still to be refinanced in 2031.",
+   "competition": "Applied Digital (APLD), Galaxy, Cipher (CIFR), Nscale and Meta-backed deals competing for the same lenders.",
+   "consensus_and_guidance": "8.5625% assumption and analyst targets set before the yield talk. No interest-cost guidance known.",
+   "unverified": [
+    "Form 4, 13D and 13G filings",
+    "Galaxy 9.875% deal",
+    "CoreWeave 15-16% yield",
+    "KBRA BB+ rating for Anthropic",
+    "Interest-cost guidance"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**WULF research note: Raylan Finance $5.25B notes (Justified / Anthropic campus)**\n\n**Verdict: watch, no trade today.** The lead only works as a long if the notes price inside about 9% with a full Google backstop. Neither is happening: the backstop is narrower than the lead assumes, and market talk already puts the yield above 9%. The pricing announcement is the catalyst, but the stock has already fallen a long way ahead of it.\n\n**1. Driver as a mechanism**\n- **What's happening:** On Dec 14, TeraWulf's subsidiary Raylan Finance launched a private offering of $5.25B senior secured notes due 2031 (TeraWulf 8-K and press release).\n- **What the money is for:** Building the Justified campus in Kentucky: 401 MW leased to Anthropic for 20 years, about $19B of total rent.\n- **How it reaches the stock:** Through the coupon. The investor slides assume 8.5625%. Market talk relayed by Matthew Sigel (reported by CryptoBriefing) is about a 10.25% yield at a price of 97.5, which works out to a cash coupon of roughly 9.5%.\n  - That adds about $49M a year of cash interest, about $370M over the life of the notes.\n  - In the company's own model, Justified's cash flow to shareholders after the cash sweep is only $67\u201384M a year for 2028\u201331. The higher coupon cuts that by roughly a third.\n- **Timeline:** Pricing usually comes within about 1\u20132 weeks of launch.\n\n**2. Checks**\n- **Real and big enough? Yes.** The notes are bigger than the whole company's market value (about 500M shares \u00d7 $8.71 \u2248 $4.4B). Existing debt is already about $3.1B of 2030 secured notes plus about $2.1B of convertibles.\n- **Is the backstop what the lead assumes? No.** From the 8-K risk factors and slides:\n  - Google's backstop only starts once the last data hall in each building is running (Q4 2027 to Q2 2028).\n  - It does not cover the lease being terminated for late delivery.\n  - It is sized at the lower of a declining termination fee and the debt outstanding.\n  - So investors carry construction and Anthropic risk unbacked until mid-2028, which is why the debt is pricing like high-yield, not like Google.\n  - Fluor's building contract has no fixed maximum price yet. The budget is about $4.765B, before interest, the debt service reserve and fees. Fluor's liability is capped at 80% of its fee, and TeraWulf's parent construction guarantee is behind that.\n- **Already noticed? Mostly.** The stock fell about 10% on the launch day. It is down 17.8% over 5 days and 31% over 20 days, and is at a 52-week low. KeyBanc started coverage at Overweight with a $14 target and Yorkville at $18; the MarketBeat consensus target is about $26.\n- **Comparables:** Applied Digital's \"8.5%\" deal was priced at 95.607 (Mugglehead), so its real yield is well above 8.5%. That makes about 10.25% for WULF look like the market rate, not a shock. I could not verify Galaxy's 9.875%, CoreWeave's 15\u201316%, or the KBRA BB+ rating for Anthropic.\n- **Bigger forces swamping it? Yes.**\n  - Nscale has paused its Anthropic site in West Virginia for lack of financing.\n  - Nvidia's 10-Q warns that neocloud partners are having financing delays.\n  - Project Jupiter (Oracle) debt is trading below 90 cents.\n  - Bitcoin is about $46.7k and the crypto fear gauge reads \"extreme fear.\"\n  - Sector beta matters more than a 100bp change in the coupon.\n- **How the pricing will be read:** It could go either way.\n  - If the deal prices at full size near the talk, it counts as \"funded.\" That stands out after Nscale's pause, and with the stock this oversold a relief bounce is plausible.\n  - If the deal is pulled, cut, or priced wider (above 11%), that confirms the funding stress and the stock likely drops sharply.\n\n**3. Diligence**\n- **Filings:** Since the Q3 results 8-K (Nov 6): the Dec 14 8-K (slides, risk factors, offering release). The Nov 4 8-K with the Google backstop and Fluor contract is also referenced. Form 4, 13D and 13G filings are unverified.\n- **Earnings quality: poor.** Q3 net income of $709.9M came from a non-cash change in warrant value, plus a $95M gain from the Abernathy sale. Adjusted EBITDA was \u2013$12.8M. TeraWulf also raised about $1.2B of equity in 2026.\n- **Product scope:** 401 MW of data-centre capacity across 3 buildings and 10 halls, delivered Q4 2027 to Q2 2028. The backstop is limited as described above.\n- **Who pays:** Anthropic pays the rent. Google backstops it only after the halls are delivered. The bond buyers are large institutional investors.\n- **Materiality:** Justified rent at full run-rate is about $730\u2013776M a year, against current annualised revenue of about $305M. Raising the money at 97.5 leaves about $5.12B. After the $4.765B budget, that is thin cover for interest during construction, the reserve and fees, so some top-up from TeraWulf's roughly $2.4B cash is likely. About $4.7B of the notes still has to be refinanced in 2031.\n- **Competition for the same lenders:** Applied Digital (APLD), Galaxy, Cipher (CIFR), Nscale and Meta-backed deals.\n- **Consensus and guidance:** The 8.5625% assumption and analyst targets were set before the yield talk. I don't know of any interest-cost guidance.\n\n**4. Catalyst and kill criteria**\n- **Catalyst:** The pricing 8-K or press release.\n- **Kills the short case:** Full $5.25B prices at a coupon of 9.25% or lower, near par.\n- **Kills any long case:** The deal is pulled, downsized, priced above 11% or below 96, or the backstop terms are cut further.\n\n**5. Watch list**\n- **News searches:** \"TeraWulf notes priced\"; \"Raylan Finance\"; \"Anthropic data center financing\"; \"Nscale financing\"; \"neocloud bonds\".\n- **Pages:**\n  - SEC EDGAR, WULF 8-Ks (CIK 1083301)\n  - investors.terawulf.com press releases\n  - Matthew Sigel's posts on X\n  - Bitcoin price and the crypto fear gauge\n\n**6. Triggers (up to 3)**\n1. **Event: \"TeraWulf\", \"prices\", \"notes\"** \u2192 fast check. Lean long (small) if the coupon is 9.5% or lower at full size.\n2. **Event: \"TeraWulf\", \"notes\", \"postpone\"** \u2192 short.\n3. **Price: close above $10.25** (taking back the pre-launch "
+ },
+ {
+  "id": 68,
+  "opened": "2026-12-15 00:37:23.785504",
+  "ticker": "WULF",
+  "type": "ai-datacenter-credit",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.35,
+  "move": 0.0,
+  "horizon": 21,
+  "status": "open",
+  "driver": "AI data-centre credit stress meeting TeraWulf's $5.25B Kentucky notes. The interest cost to TeraWulf appears capped at 8.5625%, with the excess reportedly paid by Anthropic.",
+  "mechanism": "Subsidiary Raylan Finance is selling $5.25B of senior secured notes due 2031 to fund three Hawesville, Kentucky buildings leased to Anthropic for 20 years (about 401 MW, about $19.3B rent). The slides model interest payable by TeraWulf at 8.5625%, net of Covered Interest Costs; Bloomberg reports Anthropic covers yield above about 8.6%. Price talk is about 10.25% yield (97.5 issue price, about 9.5% cash coupon). The open question is whether TeraWulf bears about $370M of extra interest, which the full offering memorandum would settle and which is not public.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "The notes ($5.25B) exceed market value (about $4.4B). Modelled rent is $612M in 2028, rising to $731M in 2029. The driver is real and large."
+   },
+   {
+    "name": "noticed",
+    "verdict": "concern",
+    "reasoning": "The stock is down heavily over 5, 20 and 60 days and 70% below its 52-week high; KeyBanc initiated Overweight with a $14 target against an $8.71 price. Most of the sector-stress argument is already in the price."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "The cost hit to TeraWulf looks capped, but dilution risk is moderate: an undefined Equity Financing may be new stock, and later Google backstop payments can be made in warrants."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "Two outcomes decided within days by pricing: strong demand funds Kentucky and likely produces a relief bounce; downsizing or pulling the deal is the real short, and a smaller deal automatically cuts rent."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "Bitcoin near $46.7k with extreme fear hurts legacy mining; TeraWulf has $2.525B of its own senior debt and completion guarantees for Lake Mariner and Kentucky with no fixed maximum price. These are slow-burning risks, not acting now."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "Clean pricing is probably read as funding certainty; pricing near 11% with doubts about who pays would extend the selling."
+   }
+  ],
+  "catalysts": [
+   "Final pricing announcement and 8-K for the Raylan notes, expected within days"
+  ],
+  "kill": [
+   "Full $5.25B priced at a 9.75% coupon or lower with the excess-cost cover confirmed by the 8-K",
+   "A strong rally after pricing"
+  ],
+  "summary": "Watch only; do not short now. Verdict is watch (capped, several diligence items unverified) with a short lean only if the Raylan notes financing fails. The lead's premise that 8.5625% is the market yield is rejected: it is the rate TeraWulf pays, with excess reportedly covered by Anthropic. Confidence 0.35, horizon 21 days.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Read: 8-K of Dec 14 (bond slides, risk factors, press release); 8-K of Nov 4 (Google backstop and Fluor construction contract); 8-K of Jul 6 (Anthropic lease and Abernathy sale). Unverified: Q3 10-Q, 13D/13G filings and Form 4s; GuruFocus says insiders bought about $90k with no sales, not checked against filings.",
+   "earnings_quality": "Unverified. Trailing loss is about -$3.30 per share (GuruFocus).",
+   "product_scope": "401 MW of computing capacity leased to Anthropic for 20 years. Rent is per kW and is cut if less debt is raised. Google's backstop starts after the last data hall in each lease begins and does not cover termination for late delivery.",
+   "buyer_channel": "Anthropic pays rent. Bond buyers are institutional investors (144A private placement); Bloomberg reports enough demand.",
+   "materiality": "The $5.25B notes exceed the ~$4.4B market value. Rent is $612-776M a year from 2028, against cash left for TeraWulf of $67-84M a year. A 0.94pt coupon gap is about $49M a year if TeraWulf bears it.",
+   "competition": "Other secured data-centre bonds price between Hut 8 River Bend at 6.19% and Applied Digital at 8.5% / Galaxy Helios at 9.875%. Nscale's pause leaves Anthropic shorter of capacity, which helps TeraWulf's negotiating position.",
+   "consensus_and_guidance": "Unverified, beyond KeyBanc's Overweight and $14 target on Dec 14. The slides' projections were made before final pricing.",
+   "unverified": [
+    "Q3 10-Q",
+    "13D/13G filings",
+    "Form 4s",
+    "Consensus estimates",
+    "Full offering memorandum"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**WULF: the lead's premise is wrong. Watch only, with triggers set to short if the financing fails; do not short now.**\n\nI ran out of search calls before checking the Q3 10-Q, Form 4/13G filings and consensus. Those diligence fields are marked unverified, so this caps at watch either way.\n\n## 1. The driver as a mechanism\nTeraWulf's subsidiary Raylan Finance is selling $5.25B of senior secured notes due 2031. They fund three buildings in Hawesville, Kentucky, leased to Anthropic for 20 years (about 401 MW, about $19.3B of rent). Google backs the lease, but only after the last data hall in each lease starts (8-K, Dec 14, exhibits 99.2 and 99.3).\n\nThe lead's core claim is wrong. **8.5625% is not where the market is pricing the notes. It is the rate TeraWulf itself pays, with anything above it covered by someone else.** The bond slides model interest \"payable by TeraWulf\" at 8.5625%, \"net of any Covered Interest Costs.\" Bloomberg, via GuruFocus, reports that Anthropic covers any yield above about 8.6%. The actual price talk is about 10.25% yield (97.5 issue price, about 9.5% cash coupon), and earlier talk was near 11%. So the credit stress is real, but the lease is built to pass most of it to the tenant.\n\n- **The one open question:** Matthew Sigel (on X) reads it as TeraWulf absorbing about $370M of extra interest. The slides' wording contradicts that, but the full offering memorandum, which would settle it, is not public.\n- **Why it matters:** the slides show only about $67\u201384M a year of cash flow left for TeraWulf in 2028\u201331. An extra ~0.94pt coupon on $5.25B is about $49M a year. If TeraWulf did bear it, most of that cash flow would be gone.\n\n## 2. Checks\n- **Real and size: real, and large.** The notes ($5.25B) exceed the market value (about $4.4B). Modelled rent is $612M in 2028, rising to $731M in 2029.\n- **Noticed: yes, heavily.** The stock is \u221217.8% over 5 days, \u221231% over 20 days, \u221249% over 60 days and 70% below its 52-week high. It fell 9.4% on Dec 11 and about 10% intraday on the launch day. KeyBanc started coverage on Dec 14 at Overweight with a $14 target, against a $8.71 price. Most of the sector-stress argument is already in the price.\n- **Transmission: the cost hit to TeraWulf looks capped.** Dilution risk is moderate:\n  - The press release says TeraWulf's equity share of the project comes from \"existing capital,\" including what it has already spent.\n  - The risk factors mention an \"Equity Financing\" that, with the notes, funds the first payment to Google for its backstop. It isn't defined in what was furnished, so it can't be ruled out as new stock.\n  - Payments to Google total up to $656.25M. TeraWulf can pay later ones in Google warrants, which is dilution that has been known since Nov 4.\n- **Reversal: two ways it goes, decided within days by pricing.**\n  - If it prices with enough demand (Bloomberg says demand covers the deal), Kentucky is funded. In a stock this oversold, that looks more like a relief bounce than a further leg down.\n  - If it is downsized or pulled, that is the real short. The build would be unfunded, Anthropic can terminate the lease for long delays, and Nscale's Monarch shows that path. A smaller deal also automatically cuts the rent, because rent is set on the debt principal.\n- **Override:**\n  - Bitcoin is about $46.7k with sentiment at \"extreme fear,\" which hurts the legacy mining business.\n  - TeraWulf has $2.525B of its own senior debt.\n  - It has given two completion guarantees, one for Lake Mariner in New York and one for Kentucky. The Kentucky build has no fixed maximum price yet, and the budget is about $4.765B.\n  - These are slow-burning risks, not a driver acting now.\n- **Reaction:** a clean pricing is probably read as funding certainty. Pricing near 11% with doubts about who pays would extend the selling.\n\n## 3. Catalyst and kill criteria\n- **Catalyst:** the pricing announcement and the 8-K that follows it, expected within days.\n- **Kill the short lean if** the deal prices at the full $5.25B, the coupon is 9.75% or lower, and the 8-K confirms the excess is covered.\n- **Turn short if** the deal is pulled or postponed, cut below about $4.5B, accompanied by a stock offering, or the memorandum shows TeraWulf pays above 8.5625%.\n\n## 4. Monitor\n- **News searches:** \"TeraWulf pricing senior secured notes\"; \"Raylan Finance notes\"; \"TeraWulf equity offering\"; \"Anthropic covered interest TeraWulf\"; \"Nscale Monarch financing\"; \"data center bond pulled.\"\n- **URLs:**\n  - SEC EDGAR filings for TeraWulf (CIK 1083301): https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1083301\n  - TeraWulf press releases: https://investors.terawulf.com/news-events/press-releases\n  - TeraWulf daily prices: https://investors.terawulf.com/stock-data/historical-data\n\n---\n\n**VERDICT FIELDS**\n- verdict: watch\n- direction: short, only if the financing fails; no position now\n- tier: watch (capped; several diligence items unverified)\n- horizon_days: 21\n- confidence: 0.35\n- driver: AI data-centre credit stress meeting TeraWulf's $5.25B Kentucky notes. The interest cost to TeraWulf appears capped at 8.5625%, with the excess reportedly paid by Anthropic.\n- catalyst: final pricing announcement and 8-K for the Raylan notes (days away)\n- kill_criteria: full $5.25B priced at a 9.75% coupon or lower with the excess-cost cover confirmed; or a strong rally after pricing.\n- triggers:\n  1. Event, short: [\"TeraWulf\", \"notes\", \"postponed\"]\n  2. Event, short: [\"TeraWulf\", \"offering\", \"downsized\"]\n  3. Price, short: daily close below $7.50 (USD)\n- monitor: the searches and URLs in section 4.\n\n**Diligence**\n- **filings:**\n  - Read: 8-K of Dec 14 (bond slides, risk factors, press release); 8-K of Nov 4 (Google backstop and Fluor construction contract); 8-K of Jul 6 (Anthropic lease and Abernathy sale).\n  - Unverified: the Q3 10-Q, 13D/13G filings and Form 4s. GuruFocus says insiders bought about $90k with no sales; not checked against the filings.\n- **earnings_quality:** unverified. The tra"
+ },
+ {
+  "id": 69,
+  "opened": "2026-12-15 01:03:17.990772",
+  "ticker": "AVIO.MI",
+  "type": "merger-arbitrage tender offer",
+  "tier": "watch",
+  "direction": "long",
+  "p": 0.0,
+  "move": 16.0,
+  "horizon": 40,
+  "status": "open",
+  "driver": "Leonardo's 10 Dec board decision to raise its Avio stake from 18.04% to as much as 29.9%, and whether Leonardo, ICEYE and the government reach a co-ownership deal under golden-power conditions",
+  "mechanism": "Original idea was a merger-arbitrage long at about \u20ac39 collecting \u20ac41 on completion. Leonardo's board approved raising its stake to as much as 29.9% and ruled out a counter-bid. If Leonardo holds 29.9% and does not tender, ICEYE needs about 95.1% of other shares to reach its 66.67% minimum acceptance, up from about 81.3%. ICEYE can waive the threshold but would then lack full control of Avio's extraordinary shareholder meetings, which a delisting depends on. The real driver is now the co-ownership deal under golden-power conditions rather than acceptances.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "Yes. The offer is worth \u20ac2.05bn, against a market value of about \u20ac2.06bn."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "Fully. The stock is up 24% in 20 days and trades through the offer. Equita has a buy rating but its \u20ac40 target is below the current price. Berenberg is at \u20ac48 and sees a possible raise to \u20ac50\u201355."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "Price only, and it now depends on a negotiated settlement or a higher bid. Leonardo's buying (\u20ac200\u2013240m, about 5.9m shares) supports the price for now and stops once Leonardo reaches its target."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "Two-sided. If the deal breaks, the undisturbed price is around \u20ac33\u201334, about 17% downside. The upside is a raise to \u20ac48, about 16%. It is not clear ICEYE will pay more: Forbes.it reported ICEYE ruled out a raise, while the CEO said ICEYE will take the offer to the finish line 'including whatever may become necessary along the way'. The offer is partly debt-funded, which limits how far ICEYE can go."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "The Italian state is the controlling force, through Leonardo (Treasury owns 30.2%) and through golden power. It is acting to keep Italian control."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "A golden-power approval with conditions plus a Leonardo\u2013ICEYE governance pact would probably be a small positive, mostly already in the price. A higher bid would be a clear positive. A veto or ICEYE walking away would drop the stock toward \u20ac34\u201336, cushioned by Leonardo's buying only while it lasts."
+   }
+  ],
+  "catalysts": [
+   "Golden-power decision with conditions",
+   "Consob approval of the offer document",
+   "Avio board statement on the offer",
+   "Leonardo disclosures of shares bought",
+   "ICEYE raising the bid or signing an agreement with Leonardo"
+  ],
+  "kill": [
+   "Golden-power veto",
+   "ICEYE withdrawing the offer",
+   "Leonardo finishing its buying with no agreement in place",
+   "Leonardo reaching 29.9% with no agreement",
+   "ICEYE confirming \u20ac41 is final with no Leonardo deal"
+  ],
+  "summary": "PASS on the trade as pitched; keep on watch with event triggers only. The ~5% spread no longer exists after Leonardo's 10 Dec board decision. Avio closed at \u20ac40.90 on 11 Dec (touched \u20ac41.98) and one outlet reported \u20ac41.19 on 14 Dec, at or above ICEYE's \u20ac41 cash offer. Buying now means paying the offer or more for a deal Leonardo's move has made harder to complete. Verdict: watch, tier watch, direction neutral (lean long only if ICEYE raises), tickers AVIO.MI only, horizon 40 days. The note gives no probability figure.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Art. 102 TUF notice, 17 Nov. Offer document filed with Consob 7 Dec, not yet approved. Leonardo board release 10 Dec. Avio's Art. 103 statement not yet issued. Press-reported major holders (unverified against Consob filings): Advent 6.54%, Goldman reportedly below 5% after the bid, Barclays 3.77%, Delfin 3.49%, treasury shares 2.25%.",
+   "earnings_quality": "9M 2026 revenue \u20ac409.7m (+16.7%), order backlog about \u20ac2bn. Margin quality unverified.",
+   "product_scope": "Vega-C launcher, plus solid-propellant motors for MBDA missiles, putting Avio under golden power for both defence and space. US activities need US approvals as well.",
+   "buyer_channel": "ICEYE (cash plus an all-European bank debt package) and Leonardo's market purchases. The state decides through golden power.",
+   "materiality": "Offer \u20ac2.05bn against market value of about \u20ac2.06bn. Raise to \u20ac48: +16%. Break toward \u20ac34: \u221217%. Spread to offer now about 0 to \u22120.5%.",
+   "competition": "No rival bidder. Leonardo has ruled out a counter-bid.",
+   "consensus_and_guidance": "Equita: target \u20ac40, buy. Berenberg: \u20ac48. Intermonte: closing in Q1 2027 'highly unrealistic'.",
+   "unverified": [
+    "Advent 12-month lock-up",
+    "Major holder percentages (press figures, Consob filings unverified)",
+    "Avio margin quality",
+    "ICEYE raising its bid"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**Verdict: PASS on the trade as pitched. Keep it on watch with event triggers only.**\n\nThe lead is out of date. The ~5% spread no longer exists, because Leonardo's 10 Dec board decision closed it. Avio closed at \u20ac40.90 on 11 Dec, after touching \u20ac41.98 during the day, and one outlet reported \u20ac41.19 on 14 Dec. That is at or above ICEYE's \u20ac41 cash offer. Buying now means paying the offer or more for a deal that Leonardo's move has made much harder to complete. The desk rule says not to do that.\n\n## Research note: AVIO.MI / ICEYE tender\n\n**1. Mechanism (as it stands on 14 Dec)**\n- **Original idea:** a merger-arbitrage long. Buy at about \u20ac39, collect \u20ac41 if the deal completes, with a chance of a higher bid.\n- **What changed on 10 Dec:** Leonardo's board approved raising its Avio stake from 18.04% to as much as 29.9%, through market purchases and/or derivatives. It ruled out a counter-bid and called ICEYE's interest \"a positive signal\".\n- **Why that matters:** if Leonardo holds 29.9% and doesn't tender, ICEYE needs about 95.1% of all other shares to reach its 66.67% minimum acceptance condition. Before, it needed about 81.3%.\n- **ICEYE's alternative:** it can waive the threshold. But it would then lack full control of Avio's extraordinary shareholder meetings, which a delisting depends on.\n- **The real driver now** is whether Leonardo, ICEYE and the government reach a co-ownership deal under golden-power conditions. It is no longer about acceptances.\n\n**2. Corroboration**\n- Leonardo's board release of 10 Dec, reported consistently by Teleborsa, Il Post, Forbes.it, Aviation Week and FlightGlobal.\n- ICEYE (through its vehicle Iris 2) filed the offer document with Consob on 7 Dec. It is not yet approved and no acceptance period has been set (MF and SoldiOnline).\n- The golden-power review is \"in istruttoria\" (still under review). Meloni said on 10 Dec that she opposes \"svendere aziende strategiche\" (selling off strategic companies cheaply) (ANSA). Urso said on 4 Dec that Italy will set conditions (Reuters).\n- ICEYE's CEO says he is open to Leonardo staying in, with governance seats, or to the Italian state taking a stake (Reuters 1 Dec and 11 Dec; MF interview).\n\n**3. Checks**\n- **real_and_size: Yes.** The offer is worth \u20ac2.05bn, against a market value of about \u20ac2.06bn.\n- **noticed: Fully.** The stock is up 24% in 20 days and trades through the offer. Equita has a buy rating but its \u20ac40 target is below the current price. Berenberg is at \u20ac48 and sees a possible raise to \u20ac50\u201355.\n- **transmission: Price only, and it now depends on a negotiated settlement or a higher bid.** Leonardo's buying supports the price for now. It plans \u20ac200\u2013240m, which works out to about 5.9m shares (Intermonte/Equita estimates). That support stops once Leonardo reaches its target.\n- **reversal: Two-sided.**\n  - If the deal breaks, the undisturbed price is around \u20ac33\u201334: \u20ac33.80 before the bid, and Advent bought in at \u20ac33.40. That is about 17% downside.\n  - The upside is a raise to \u20ac48, about 16%.\n  - It isn't clear that ICEYE will pay more. Forbes.it reported that ICEYE ruled out a raise. The CEO's own words were vaguer: ICEYE will take the offer \"to the finish line, including whatever may become necessary along the way\" (MF, 14 Dec).\n  - The offer is partly debt-funded, which limits how far ICEYE can go.\n- **override: The Italian state is the controlling force.** Through Leonardo, which the Treasury owns 30.2% of, and through golden power, the state decides the outcome. It is acting to keep Italian control.\n- **reaction:**\n  - A golden-power approval with conditions plus a Leonardo\u2013ICEYE governance pact would probably be a small positive. Most of that is already in the price.\n  - A higher bid would be a clear positive.\n  - A veto, or ICEYE walking away, would drop the stock toward \u20ac34\u201336. Leonardo's buying would cushion that only while it lasts.\n\n**4. Catalyst and kill**\n- **Catalysts:** the golden-power decision, Consob approval of the offer document, Avio's board statement on the offer, Leonardo's disclosures of shares bought, and any ICEYE raise or agreement with Leonardo. Most of these are likely within about 6 weeks, but none has a fixed date.\n- **Kill:** a veto, ICEYE withdrawing the offer, or Leonardo finishing its buying with no agreement in place.\n\n**LDO.MI:** no thesis. The Avio purchase is about 0.7% of Leonardo's market value.\n\n## Verdict fields\n- **verdict:** watch (the original long-the-spread trade is dead)\n- **tier:** watch. A bigger position would need verified diligence, and several items below are unverified.\n- **direction:** neutral. Lean long only if ICEYE raises its bid.\n- **tickers:** AVIO.MI (LDO.MI is not a trade)\n- **horizon_days:** 40\n- **catalyst:** golden-power decision with conditions; Consob approval of the offer document; ICEYE raising the bid or signing a deal with Leonardo\n- **kill_criteria:** golden-power veto or ICEYE withdrawal; Leonardo reaching 29.9% with no agreement; ICEYE confirming \u20ac41 is final with no Leonardo deal\n- **diligence:**\n  - **filings:**\n    - Art. 102 TUF notice (formal tender announcement), 17 Nov.\n    - Offer document filed with Consob 7 Dec, not yet approved.\n    - Leonardo board release 10 Dec.\n    - Avio's Art. 103 statement (the target board's formal view on the offer) not yet issued. Avio's advisers are Jefferies and Chiomenti.\n    - Major holders (press figures, Consob filings unverified): Advent 6.54%, Goldman reportedly below 5% after the bid, Barclays 3.77%, Delfin 3.49%, treasury shares 2.25%.\n    - Advent's 12-month lock-up: unverified.\n  - **earnings_quality:** 9M 2026 revenue \u20ac409.7m (+16.7%), order backlog about \u20ac2bn. Margin quality is unverified.\n  - **product_scope:** Vega-C launcher, plus solid-propellant motors for MBDA missiles, which puts Avio under golden power for both defence and space. US activities need US approvals as well.\n  - **buyer_channel:** ICEYE (cash plus an all-European bank debt package) and Leonardo's market purchases. The state de"
+ },
+ {
+  "id": 70,
+  "opened": "2026-12-15 01:05:34.717810",
+  "ticker": "AVIO.MI",
+  "type": "cash-takeover-arb",
+  "tier": "watch",
+  "direction": "long",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 42,
+  "status": "open",
+  "driver": "\u20ac41 cash offer for Avio by ICEYE (Iris 2), or a higher offer",
+  "mechanism": "Cash takeover: value comes from the \u20ac41 offer or a higher offer. Price moves within six weeks would come only from a golden power decision, a Leonardo\u2013ICEYE deal, or a higher offer. Closing needs Consob approval of the offer document plus Italian, French, UK, EU and US clearances.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "concern",
+    "reasoning": "The offer is real and covers 100% of the company at \u20ac2.05bn, but the price has already reached \u20ac41."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "Fully noticed: stock hit \u20ac41.98 intraday on 11 Dec, is up 24% in 20 days, and broker average target of about \u20ac42.7 is just above the offer."
+   },
+   {
+    "name": "transmission",
+    "verdict": "fail",
+    "reasoning": "Payment needs all regulatory clearances plus a 15\u201340 trading day offer period; realistically Q2 2027 (unverified), outside a six-week window."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "Heavy golden power conditions or ICEYE walking away would send the stock back to the \u20ac33\u201336 range, a drop of 12\u201319%."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "Leonardo buying supports the price, but if it pushes the stock above \u20ac41, buying becomes a bet on a higher offer rather than arbitrage."
+   },
+   {
+    "name": "reaction",
+    "verdict": "fail",
+    "reasoning": "Buying at \u20ac40.90 earns about 0.2% if the deal closes at \u20ac41; a May 2027 dividend could make return roughly zero or negative. A higher offer is speculation."
+   }
+  ],
+  "catalysts": [
+   "Golden power decree",
+   "Leonardo\u2013ICEYE agreement",
+   "Higher offer"
+  ],
+  "kill": [
+   "Heavy golden power conditions that break ICEYE's condition",
+   "ICEYE refusing to waive the 66.67% threshold while Leonardo keeps buying toward 29.9%",
+   "ICEYE withdrawing"
+  ],
+  "summary": "Verdict: watch. The trade in this lead no longer exists: the stock sits at the \u20ac41 offer price, the arb risks about \u20ac6 to make about \u20ac0.10, and the chance the deal closes on current terms has dropped. Watch only, armed with three event triggers (ICEYE raise, Leonardo\u2013ICEYE agreement, golden power cleared with light conditions). No price trigger is set. Probability and expected move were not stated in the note, so zero is a placeholder.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "ICEYE formal offer notice (17 Nov), Consob filing (7 Dec) and Leonardo board release (10 Dec) checked through reporting. No Leonardo market purchases or derivative positions found yet in Consob disclosures. Avio filings since Q3 unverified.",
+   "earnings_quality": "Not relevant to a cash offer; unverified.",
+   "product_scope": "Vega-C launcher, solid rocket motors (P120C), and US defense rocket-motor capacity. Sensitive technologies, which is why golden power applies.",
+   "buyer_channel": "Buyer is ICEYE, reportedly paying with balance-sheet cash and acquisition debt. Payment guarantees must be lodged with Consob before the document is published; details unverified.",
+   "materiality": "Offer covers the whole company at \u20ac2.05bn. Leonardo's top-up of about 11.9% is roughly 5.9m shares, about \u20ac240m at \u20ac41.",
+   "competition": "No rival bid. Leonardo has ruled out a counter-offer and analysts don't expect one.",
+   "consensus_and_guidance": "Broker targets average about \u20ac42.7; Berenberg at \u20ac48, which assumes ICEYE raises its offer.",
+   "unverified": [
+    "Q2 2027 closing timing",
+    "Avio filings since Q3",
+    "Payment guarantee details",
+    "Earnings quality"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**AVIO.MI / ICEYE \u20ac41 offer: research note (as of 14 Dec 2026)**\n\n**Bottom line: the trade in this lead no longer exists.** The lead was built on a 5.4% gap at \u20ac38.89. Since then, Leonardo's board decision of 10 Dec put the stock at the offer price. The arb now risks about \u20ac6 to make about \u20ac0.10, and the chance the deal closes on its current terms has dropped. Verdict: **watch**, armed with event triggers only.\n\n**1. Driver as a mechanism**\nThis is a cash takeover. The value comes straight from the \u20ac41 offer, or from a higher offer. Nothing new is happening in the business itself. The deal can't close for months because Consob has to approve the offer document, and Italian, French, UK, EU and US regulators all have to clear it. So the only things that could move the price within six weeks are:\n- a decision on golden power, Italy's power to block or put conditions on foreign takeovers\n- a deal between Leonardo and ICEYE\n- a higher offer\n\n**2. What changed since the lead**\n- **Consob filing is in.** \nIris 2 (Iceye) filed the offer document with Consob; it will be published when Consob's review ends.\n \nThe acceptance period has not been set yet.\n\n- **Golden power will come with conditions.** \nIndustry Minister Urso said Italy will use golden power to set conditions on the bid, citing national security.\n Meloni said \nthe procedure is still at the review stage and she has no intention of \"selling off strategic Italian companies\".\n\n- **Leonardo moved against the 66.67% threshold.** \nLeonardo's board approved raising its stake from 18.04% to as much as 29.9%\n and \nsaid it does not intend to launch an offer for Avio.\n Intesa Sanpaolo's view: \n\"we believe Leonardo will not tender into the offer.\"\n According to Capitalist.it, \nwith Leonardo out, Iceye would need to collect 95% of the shares on the market.\n\n  - My own check, from the share count in the dossier: with Leonardo at 29.9% and 2.25% treasury shares, only about 67.9% of the capital can be tendered at all. That is barely above the 66.67% threshold, so the condition is effectively impossible unless ICEYE waives it or reaches a deal with Leonardo. Even with a waiver, ICEYE could not use the two-thirds majority it needs to merge Avio into Iris 2 and delist it.\n- **Both sides are open to a deal, but nothing is agreed.** \nIceye is willing to keep Leonardo as an Avio shareholder with a governance role.\n Mariani said \nIceye's project \"makes market sense\" and Leonardo is happy to stay a shareholder.\n Intermonte notes that \ngovernance, deal structure and golden power conditions remain to be settled.\n\n- **ICEYE is not raising the offer for now.** Its CEO said \nit is \"too early for a higher offer\".\n\n\n**3. Checks**\n- **real_and_size:** Real. The offer is for 100% of the company at \u20ac2.05bn. But the price has already reached \u20ac41.\n- **noticed:** Fully. \nOn 11 Dec the stock hit an intraday high of \u20ac41.98, then closed at \u20ac40.90.\n It is up 24% in 20 days. Brokers' average target is \nabout \u20ac42.7, just above the offer price.\n The only broker well above that is Berenberg at \u20ac48, and that number assumes ICEYE raises its offer.\n- **transmission:** Payment needs every regulatory clearance plus an offer period of 15\u201340 trading days. Realistically that means Q2 2027 (unverified), which is outside a six-week window.\n- **reversal:** Golden power conditions heavy enough to break ICEYE's condition, or ICEYE walking away because it can't reach the threshold, would send the stock back to the dossier's \u20ac33\u201336 range. That is a drop of 12\u201319%.\n- **override:** Leonardo buying shares supports the price. That flow is real, but if it pushes the stock above \u20ac41, buying here becomes a bet on a higher offer, not an arbitrage.\n- **reaction:** Buying at \u20ac40.90 earns about 0.2% if the deal closes at \u20ac41. The offer is cum-dividend, so a May 2027 dividend (\nlast one \u20ac0.15\n) paid before settlement would come off the price, making the return roughly zero or negative. A higher offer is speculation, which the brief told us not to pay for.\n\n**4. Diligence**\n- **filings:** ICEYE's formal offer notice (17 Nov), the Consob filing (7 Dec) and Leonardo's board release (10 Dec) were all checked through reporting. Leonardo's market purchases and any derivative positions will show up in Consob shareholding disclosures; none found yet. Avio's own filings since Q3 are unverified.\n- **earnings quality:** Not relevant to a cash offer; unverified.\n- **product scope:** Vega-C launcher, solid rocket motors (P120C), and US defense rocket-motor capacity. These are sensitive technologies, which is why golden power applies.\n- **buyer channel:** The buyer is ICEYE. Reports say \nit will pay with balance-sheet cash and acquisition debt\n. The payment guarantees have to be lodged with Consob before the document is published, and their details are unverified.\n- **materiality:** The offer is the whole company, \u20ac2.05bn. Leonardo's top-up of about 11.9% is roughly 5.9m shares, about \u20ac240m at \u20ac41.\n- **competition:** No rival bid. Leonardo has ruled out a counter-offer and analysts don't expect one.\n- **consensus/guidance:** Broker targets average about \u20ac42.7; Berenberg is at \u20ac48.\n\n**5. Catalyst and kill criteria**\n- Catalysts: the golden power decree, a Leonardo\u2013ICEYE agreement, or a higher offer.\n- What would kill any future long: golden power conditions that break ICEYE's condition; ICEYE refusing to waive the threshold while Leonardo keeps buying; ICEYE withdrawing.\n\n**6. Triggers to watch (event only)**\nI'm not setting a price trigger, because a drop below \u20ac38 would most likely mean the deal is in trouble, not that the gap is worth buying.\n1. ICEYE raises the offer (keywords: Iceye, Avio, rilancio) \u2192 fast check, long only if the stock is still well below the new price.\n2. Leonardo and ICEYE agree (keywords: Leonardo, Iceye, accordo) \u2192 fast check, long.\n3. Golden power cleared with light conditions (keywords: golden power, Avio, via libera) \u2192 fast check, long if the gap has reopened above 5%.\n\n---\n- verdict: watch\n-"
+ },
+ {
+  "id": 71,
+  "opened": "2026-12-15 01:32:11.712284",
+  "ticker": "NBIS",
+  "type": "not stated in note",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 42,
+  "status": "killed",
+  "driver": "an unfunded 2027 capex gap of $6\u201311B, plus refinancing the Citi line, has to be filled by dilution or costlier debt while sector credit tightens; Microsoft's right to terminate delayed tranches is the tail risk",
+  "mechanism": "the capex gap must be filled by dilution or costlier debt while sector credit tightens; a Microsoft termination of delayed tranches would cut backlog and guidance and hurt financing",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "concern",
+    "reasoning": "Note gives no explicit verdict. It says the termination right is real and material (Vineland tranches underpin the roughly $17.4B Microsoft deal, against a market cap of about $21B), but no one has used it."
+   },
+   {
+    "name": "noticed",
+    "verdict": "concern",
+    "reasoning": "Note gives no explicit verdict. It says the termination clause, Vineland slip and lawsuit have been covered for weeks, and the stock is down 34.5% over 20 days and 61% over 60 days."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "Note gives no explicit verdict. It says transmission is none yet; a real termination notice would cut backlog and 2027 guidance and hurt debt raising."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "Note gives no explicit verdict. It flags high squeeze risk: about 146% volatility, price about 15% above the 52-week low, and 70% off its high."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "Note gives no explicit verdict. It says sector credit stress drives the stock (Nscale paused campus, TeraWulf bonds at 9.5\u201310%, AI project spreads near single-B, a Fed hike, Nvidia 10-Q warning)."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "Note gives no explicit verdict. It says a genuine termination would probably mean a 20\u201335% gap down and put financing in doubt; explainer articles should have no effect."
+   }
+  ],
+  "catalysts": [
+   "an actual Microsoft termination notice or 6-K",
+   "a court order restricting Vineland",
+   "a dilutive raise"
+  ],
+  "kill": [
+   "at least $5B of ABF or project financing closes",
+   "Microsoft confirms the Vineland timetable",
+   "the lawsuit is settled"
+  ],
+  "summary": "Verdict: no trade. Thesis #52 stays on watch. The trigger fired on explainers of an old contract clause; no actual Microsoft termination was found. Sizing: the note says the cap is 'small' at most. Probability and expected move are not stated in the note, so they are recorded as 0.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "A 6-K for the $775M secured debt and the Citi $3.5B facility were verified earlier. Any 6-K from Dec 12\u201314, Form 4 and 13G filings are unverified.",
+   "earnings_quality": "Not re-checked.",
+   "product_scope": "Termination right is per tranche (GPU Service), applies only after a grace period, and can be cured with replacement capacity (per the 20-F summary).",
+   "buyer_channel": "Microsoft (per the 20-F) and Meta ($12B committed, up to $15B more, per a 6-K).",
+   "materiality": "The Microsoft contract is $17.4\u201319.4B, roughly equal to the market cap.",
+   "competition": "IREN ($9.7B Microsoft deal) and other neoclouds are alternative suppliers.",
+   "consensus_and_guidance": "Guidance was cut in November for the Vineland slip.",
+   "unverified": [
+    "Any 6-K dated Dec 12\u201314",
+    "Form 4 and 13G filings",
+    "Nebius newsroom check",
+    "Direct 'Microsoft terminates Nebius' query",
+    "Earnings quality",
+    "Borrow cost",
+    "Lawsuit docket",
+    "Today's filings"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**Verdict: no trade. Thesis #52 stays on watch.** I found no evidence that Microsoft has ended or cut any part of the Nebius contract. The trigger fired because the words \"Microsoft\", \"Nebius\" and \"terminate\" are all over coverage that explains what the contract *allows*. That coverage is weeks old.\n\n## What fired the trigger\nEvery hit for \"Nebius Microsoft terminate/cancel\" describes a contract clause, not something that happened:\n- **TechCrunch (Nov 12), The AI Insider (Nov 16), FourWeekMBA (about 40 days ago), vlsi.kr (about 19 days ago), ad-hoc-news (about 9 days ago) and the MVC Substack (about 6 days ago).** All of these repeat Nebius's own SEC summary of the Microsoft contract. If delivery dates are missed and Nebius offers no replacement capacity within a grace period, Microsoft can terminate the affected tranche, and late-delivery penalties apply. These are many retellings of one source: the 20-F contract summary. That clause has been public since the deal was signed.\n- **Commentary since the Q3 report says the opposite of a cancellation.** It notes that Microsoft cancelled nothing and that Nebius kept delivering tranches through Q3, with more planned for November and December (globalequitybriefing, about 31 days ago).\n- **The price doesn't look like a termination.** NBIS closed Dec 11 at $84.29, down 6.6% in a sector-financing selloff. On Dec 14 the day's range was $82.78\u2013$92.79, with the price around $85, above the $73.52 52-week low. Losing a large part of a contract worth $17.4\u201319.4B, which is more than half the company's contracted backlog story, would cause a gap down, not a range-bound day.\n\n**Caveat:** I hit the tool limit before I could check the Nebius newsroom, EDGAR 6-Ks dated Dec 12\u201314, or a direct \"Microsoft terminates Nebius\" query. My \"no event\" call rests on the search results above and the price action, not on a primary-source check of today's filings.\n\n## Checks\n| Check | Verdict |\n|---|---|\n| real_and_size | The right to terminate is real and material: the Vineland tranches underpin the roughly $17.4B Microsoft deal, against a market cap of about $21B at $84. But no one has used that right. Nothing has happened. |\n| noticed | Fully discussed. The termination clause, the Vineland slip to Q2 2027 and the lawsuit have all been covered for weeks. The stock is down 34.5% over 20 days and 61% over 60 days. |\n| transmission | None yet. A real termination notice would cut backlog and 2027 revenue guidance immediately, and would also hurt Nebius's ability to raise debt against contracted cash flows. |\n| reversal | High squeeze risk: about 146% volatility, the price is about 15% above the 52-week low, and the stock is 70% off its high. |\n| override | Sector credit stress drives the stock: Nscale's paused campus, TeraWulf bonds at 9.5\u201310%, AI project spreads near single-B, a Fed hike, and Nvidia's 10-Q warning that partners have delayed capital raises. |\n| reaction | A genuine termination would probably mean a 20\u201335% gap down and would put the financing plan in doubt. Explainer articles like these should have no effect. |\n\n## Diligence (carried over, nothing new verified today)\n- **Filings:** a 6-K for the $775M secured debt and the Citi $3.5B facility were verified earlier. Any 6-K from Dec 12\u201314, Form 4 and 13G filings are unverified.\n- **Earnings quality:** not re-checked.\n- **Product scope:** the termination right is per tranche (\"GPU Service\"), applies only after a grace period, and can be cured with replacement capacity (per the 20-F summary).\n- **Buyer channel:** Microsoft (per the 20-F) and Meta ($12B committed, up to $15B more, per a 6-K).\n- **Materiality:** the Microsoft contract is $17.4\u201319.4B, roughly equal to the market cap.\n- **Competition:** IREN ($9.7B Microsoft deal) and other neoclouds are alternative suppliers.\n- **Consensus and guidance:** guidance was cut in November for the Vineland slip.\n\nThe cap is \"small\" at most, because the borrow cost, the lawsuit docket and today's filings are all unverified.\n\n## Process fix (third false fire)\nContract-clause explainers keep matching this trigger. The fix is to require past-tense, event-style wording (\"terminates\", \"terminated\", \"termination notice\"). Also drop articles whose original publication date is before today.\n\n## Monitor\n- **Queries:** \"Microsoft terminates Nebius\"; \"Nebius termination notice\"; \"Nebius 6-K\"; \"Vineland injunction\"; \"Nebius financing closes\"; \"Microsoft neocloud capacity\".\n- **URLs:** EDGAR filing index for CIK 1513845; the Nebius newsroom (nebius.com/newsroom); the New Jersey (Cumberland County) court docket for the Vineland class action; blockspace.media and tikr.com for neocloud coverage.\n\n## Armed triggers\n1. **Event, short:** headline contains \"Microsoft\", \"Nebius\", \"terminates\" (or \"terminated\").\n2. **Event, short:** headline contains \"Vineland\", \"injunction\" (or \"restraining order\").\n3. **Price, short (small):** close below $73.50.\n\n---\n- **ticker:** NBIS\n- **verdict:** watch (the trigger fired on explainers of an old contract clause; I found no actual termination)\n- **direction:** short bias\n- **tier:** none\n- **horizon_days:** 42\n- **driver:** an unfunded 2027 capex gap of $6\u201311B, plus refinancing the Citi line, has to be filled by dilution or costlier debt while sector credit tightens. Microsoft's right to terminate delayed tranches is the tail risk.\n- **catalyst:** an actual Microsoft termination notice or 6-K; a court order restricting Vineland; a dilutive raise\n- **kill_criteria:** at least $5B of ABF or project financing closes; Microsoft confirms the Vineland timetable; the lawsuit is settled\n- **monitor:** the EDGAR index for CIK 1513845, the Nebius newsroom, the Vineland docket, and the queries above"
+ },
+ {
+  "id": 72,
+  "opened": "2026-12-15 01:59:26.827297",
+  "ticker": "ORCL",
+  "type": "equity",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.046,
+  "move": 6.7,
+  "horizon": 30,
+  "status": "killed",
+  "driver": "cash burn now outrunning funding: FCF \u2013$24.4bn, prepayments down to $0.5bn, RPO down $26bn, $110bn of deferrals including vendor financing. Risk of a Moody's cut to junk and of more financing.",
+  "mechanism": "A Moody's cut alone forces selling of the bonds, not the shares. For the stock to fall, the market has to price in more dilution or financing risk, not just the rating.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "concern",
+    "reasoning": "Pass for the stress, fail for the trigger event. The cash burn is real and large. There was no rating action."
+   },
+   {
+    "name": "noticed",
+    "verdict": "concern",
+    "reasoning": "Partly. CDS already trades wider than typical junk spreads, so the bond market sees it. The equity is ignoring it after hours."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "Weak and indirect. A Moody's cut forces selling of the bonds, not the shares. The S&P cut in July coincided with the stock rising 2.7%. For the stock to fall, the market has to price in more dilution or financing risk, not just the rating."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "The after-hours pop can fade once the 10-Q (expected within about 4 weeks) shows the vendor financing and lease commitments. The last 10-Q showed $288bn of lease commitments not yet started."
+   },
+   {
+    "name": "override",
+    "verdict": "fail",
+    "reasoning": "Yes. The AI basket and the macro tape (VIX 24) drive this stock more than any rating does."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "Moody's is more likely to act after the 10-Q than before it. The prediction market priced a junk cut by Dec 31 at only 4.6%. A move to Ba1 is not a coin flip within six weeks; it is a tail."
+   }
+  ],
+  "catalysts": [
+   "the Q2 10-Q (lease commitments, vendor financing, why RPO fell)",
+   "any Moody's or Fitch action",
+   "the after-hours pop failing"
+  ],
+  "kill": [
+   "Moody's affirms with a stable outlook",
+   "the 10-Q shows no new off-balance-sheet financing",
+   "RPO decline explained as a one-off",
+   "ORCL holds above $110"
+  ],
+  "summary": "WATCH, short bias, no trade tonight. The trigger was a false fire: no Moody's action, only a recycled Jupiter/force majeure story. Q2 strengthens the conditional short. Triggers re-armed.}",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Q2 release read; Q2 10-Q not yet filed; Form 4s unverified.",
+   "earnings_quality": "Clean beat. Year-ago EPS was flattered by the Ampere gain; this quarter's was not.",
+   "product_scope": "Not stated in note.",
+   "buyer_channel": "Not stated in note.",
+   "materiality": "FCF \u2013$35bn for FY27 against a market value of about $309bn.",
+   "competition": "Not stated in note.",
+   "consensus_and_guidance": "Non-GAAP EPS $2.04 vs consensus $1.89. Revenue up 38% vs guidance of 30\u201334%.",
+   "unverified": [
+    "Moody's current rating level",
+    "Fitch rating",
+    "index-exclusion rules for dropping the bonds out of investment-grade indexes",
+    "Q2 10-Q",
+    "Form 4s"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**ORCL: the trigger misfired, but tonight's Q2 numbers make the short case stronger. Verdict: WATCH, short bias, no trade tonight. Triggers re-armed.**\n\n**What fired.** I found no Moody's downgrade of Oracle, either to Baa3 or to junk (Ba1). Searches for \"Oracle Moody's downgrade\", \"Ba1\" and \"review for downgrade\" only turned up old material: the 2021 Cerner review, the move to Baa2 years ago, and Moody's negative outlook since mid-2025. The headline that set off the trigger rehashes the force majeure story. Bloomberg first reported on Sept 24 that Oracle had sent Blue Owl a force majeure notice over Project Jupiter, about 81 days ago. Datacenterdynamics re-ran it about 13 days ago with extra detail on the lenders. Nothing about the rating has changed: S&P is at BBB- with a stable outlook, and Moody's has a negative outlook. GuruFocus said the same on Dec 10. This is the second false fire on this thesis.\n\n**What did happen: the Q2 FY27 print (Dec 14, after the close).** Figures are from Oracle's release, via StockTitan and Yahoo:\n- **Beat:** revenue was $22.1bn, up 38% (guidance was 30\u201334%). Cloud infrastructure was $10.0bn, up 146%. Non-GAAP EPS was $2.04 against consensus of $1.89. That beat is clean, not one-offs: the year-ago EPS was flattered by the Ampere gain, and this quarter's was not.\n- **Credit picture is worse:**\n  - Free cash flow was **\u2013$24.4bn**: capex of $30.8bn against operating cash flow of $6.4bn. That is the seventh negative quarter in a row and the worst yet. The desk's line for confirming the short was about \u2013$12bn.\n  - Customer prepayments fell to **$0.5bn** from $11.4bn last quarter, which kills the \"prepayments are sustained\" leg of the bull case.\n  - Contracted backlog (RPO) **fell to $638bn from $664bn**, even with $42bn of new signings. The release does not explain the drop.\n  - Oracle plans to push about **$110bn** of upfront cash costs out to the second half of FY28, using customer prepayments, customer-supplied hardware and vendor financing. That is financing outside the $20bn cap, which was one of the desk's short-confirmation conditions.\n  - Debt is $134.9bn against $33.9bn of cash. Full-year FY27 FCF works out to about \u2013$35bn.\n- **Market reaction:** the stock closed at $98.61 and traded around $102\u2013103 after hours, up about 4%. The S&P 500 fell 1.15% the same day. Equity buyers are paying for revenue and looking past the cash burn.\n\n**Checks:**\n\n| Check | Verdict |\n|---|---|\n| real_and_size | **Pass for the stress, fail for the trigger event.** The cash burn is real and large. There was no rating action. |\n| noticed | **Partly.** CDS already trades wider than typical junk spreads, so the bond market sees it. The equity is ignoring it after hours. |\n| transmission | **Weak and indirect.** A Moody's cut forces selling of the bonds, not the shares. The S&P cut in July coincided with the stock rising 2.7%. For the stock to fall, the market has to price in more dilution or financing risk, not just the rating. |\n| reversal | The after-hours pop can fade once the 10-Q (expected within about 4 weeks) shows the vendor financing and lease commitments. The last 10-Q showed $288bn of lease commitments not yet started. |\n| override | **Yes.** The AI basket and the macro tape (VIX 24) drive this stock more than any rating does. |\n| reaction | Moody's is more likely to act after the 10-Q than before it. The prediction market priced a junk cut by Dec 31 at only 4.6%. A move to Ba1 is not a coin flip within six weeks; it is a tail. |\n\n**Why not short now:** the stock is rising after a real beat. The thing that would push it down, the credit event, is unlikely inside 30 days, and the July precedent shows the shares can shrug off a cut. Some diligence is still unverified: Moody's current rating level, Fitch, the index rules for dropping the bonds out of investment-grade indexes, and the Q2 10-Q. That caps it at small in any case.\n\n---\n**Verdict fields**\n- **ticker:** ORCL\n- **verdict:** watch. The trigger was a false fire: no Moody's action, only a recycled Jupiter/force majeure story. Q2 strengthens the conditional short.\n- **direction:** short, conditional\n- **tier:** watch\n- **horizon_days:** 30\n- **driver:** cash burn now outrunning funding: FCF \u2013$24.4bn, prepayments down to $0.5bn, RPO down $26bn, $110bn of deferrals including vendor financing. Risk of a Moody's cut to junk and of more financing.\n- **catalyst:** the Q2 10-Q (lease commitments, vendor financing, why RPO fell); any Moody's or Fitch action; the after-hours pop failing.\n- **kill:** Moody's affirms with a stable outlook; the 10-Q shows no new off-balance-sheet financing; RPO decline explained as a one-off; ORCL holds above $110.\n- **diligence:**\n  - filings: Q2 release read; Q2 10-Q not yet filed; Form 4s unverified.\n  - earnings quality: clean beat.\n  - materiality: FCF \u2013$35bn for FY27 against a market value of about $309bn.\n  - Moody's current rating level, Fitch, and the index-exclusion rules: unverified. Capped at watch/small.\n- **monitor:**\n  - Searches: \"Oracle Moody's\", \"Oracle Ba1\", \"Oracle 10-Q vendor financing\", \"Oracle RPO decline\", \"Oracle Fitch\"\n  - Pages: EDGAR ORCL filings page (CIK 1341439); investor.oracle.com; https://www.lines.com/prediction-markets/economy/oracle-downgraded-to-junk-by-moodys-or-sp-by\n- **triggers:**\n  1. **Event, short (urgent):** headline contains \"Oracle\", \"Moody's\" and \"Ba1\", or \"Oracle\", \"Moody's\" and \"junk\". The rule must now require an agency rating action in the headline itself, not \"downgrade\" plus a stale headline.\n  2. **Event, short:** headline contains \"Oracle\", \"Moody's\" and \"review\".\n  3. **Price, short:** ORCL closes below $92 (USD). That would mean the after-hours pop failed and the stock broke below the pre-print range."
  }
 ]

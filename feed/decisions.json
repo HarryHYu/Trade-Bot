@@ -16596,5 +16596,496 @@
     }
    ]
   }
+ },
+ {
+  "ts": "2026-12-15 00:03:19.656505",
+  "kind": "thesis_opened",
+  "ref": "66",
+  "payload": {
+   "tier": "watch",
+   "ticker": "BE",
+   "summary": "No short on Bloom Energy now. Recommendation is watch with no position, event triggers only, and no price trigger. Short only if a Jupiter-specific trigger fires. Horizon 45 days. Probability and expected move are not stated in the note, so zeros are placeholders. Search budget ran out, so several checks are unverified.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-15 00:05:05.534649",
+  "kind": "lead_dismissed",
+  "ref": "1388",
+  "payload": {
+   "reason": "Verdict: pass. Do not short DELL on the financing-receivables / Nscale credit angle. The driver is real but too small for Dell, the market has already moved far more than it, and the stock is trading on other news (Nvidia ownership model, broad AI selloff). The note states direction as none, which the schema cannot express, so direction is recorded as short (the framed direction that was rejected). Probability, expected move and horizon are not stated in the note and are recorded as 0. Event triggers reopen the idea; no price triggers."
+  }
+ },
+ {
+  "ts": "2026-12-15 00:26:52.879068",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "WULF"
+     ],
+     "direction_lean": "short",
+     "driver": "TeraWulf's $5.25B senior secured notes for the Kentucky Anthropic campus are being priced at about 8.6%. That is high-yield pricing against about 6% for investment-grade-tenant project bonds. Single-tenant concentration plus sector credit stress (QTS cut a debt sale by about 60%, Nscale paused Monarch, Volta repriced upward) points to equity pressure and dilution risk.",
+     "why_now": "The deal is pricing now and the equity reportedly fell about 9% on Dec 11. Final coupon, size and allocation are visible within days. The Nasdaq-100 removal of CoreWeave and the failed bank loan sales show sector credit appetite weakening.",
+     "angle": "First, pull the 8-K and the final pricing for the coupon, upsizing or downsizing, and covenants. Then check the lease terms with the Anthropic counterparty and Fluidstack/Google backstop status. Compare the debt service coverage ratio with the lease rent. Check how much equity the parent must contribute and whether the parent guarantees anything. Kill the short if the book is heavily oversubscribed and the coupon tightens, or if the stock has already dropped sharply so the repricing is done. Also check peer CIFR convertible and stock moves.",
+     "measurable_by": "The TeraWulf 8-K and 424B pricing terms and final notes coupon; the HY spread of the notes after issue; the stock price and borrow data; the Anthropic lease filings.",
+     "sources": [
+      "https://markets.businessinsider.com/news-release/2026/12/14/3420604/0/en/terawulf-inc-announces-proposed-offering-of-5-25-billion-of-senior-secured-notes-to-finance-justified-data-campus-pjckw4",
+      "https://financefeeds.com/ai-data-center-debt-crisis-elon-musk-nscale/"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [
+      1475,
+      1499,
+      1501
+     ],
+     "from_missions": [
+      1615
+     ]
+    },
+    {
+     "tickers": [
+      "APLD"
+     ],
+     "direction_lean": "short",
+     "driver": "Applied Digital has a proposed $1.49B senior secured notes issue due 2031, with an 8-K for a new financial obligation just filed. The Delta Forge paper sits near 8.5% on a sub-IG, CoreWeave-linked Meta lease with about $11B tied to CoreWeave. The stock already fell 8% on Dec 11 as the credit bifurcation widened.",
+     "why_now": "Pricing is pending, and the Item 1.01/2.03 8-K just landed. Sector debt sales are being cut or repriced upward, so a wide coupon or a downsized deal would signal further equity pressure within weeks.",
+     "angle": "Read the 8-K for the facility size, coupon, maturity and security package. Compare the coupon with the 8.5% prior benchmark and with Galaxy at 9.875%. Check the tenant credit link to CoreWeave and its interest burden ($846M Q3 net interest). Check capex funded versus unfunded. The desk holds APLD as a small open position, so confirm that the new information is material before any change. Kill if the deal prices tight and oversubscribed.",
+     "measurable_by": "The 8-K filed on Dec 14-15 with terms; final notes pricing and spread; CoreWeave interest expense and covenant disclosures; the Applied Digital stock reaction.",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1144879/000149315226056589/0001493152-26-056589-index.htm",
+      "https://financefeeds.com/ai-data-center-debt-crisis-elon-musk-nscale/"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [
+      1480
+     ],
+     "from_missions": [
+      1615,
+      1610
+     ]
+    },
+    {
+     "tickers": [
+      "DHT"
+     ],
+     "direction_lean": "short",
+     "driver": "DHT issued 16.9M shares to Quantum Crude Tankers (about a 9.5% holder) alongside about $991M of newbuild commitments, which raises leverage and dilution risk. Management commentary says spot rates have retreated from October peaks and the time-charter curve is backwardated. The IRGC mine claims are unverified, contradicted by CENTCOM and JMIC, and Aramco cut its OSP deeply, so a Hormuz risk premium could fade.",
+     "why_now": "Q4 bookings are strong but already known. A fade of the geopolitical headline premium and a visible spot decline would reprice tanker equities in the coming weeks. The share issuance can be tested against NAV now.",
+     "angle": "First, work out NAV per share from the fleet, with broker values for VLCCs, to see if the issue price was below NAV. Then track TD3C spot against the backwardated curve and the Q4 fixtures. Compare the DHT move with FRO, which has 68% of Q4 days booked at $562,600/day. Kill if freight rates re-accelerate or if mines are verified by satellite or insurer sources.",
+     "measurable_by": "TD3C and TD22 spot rates and FFA curves; DHT 6-K for the issuance and Hengli newbuild terms; fleet appraisals; JMIC and UKMTO incident reports; war-risk premium quotes.",
+     "sources": [
+      "https://finance.yahoo.com/markets/stocks/articles/frontline-plc-fro-q3-2026-210050604.html",
+      "https://gulfnews.com/world/mena/fact-check-iran-reports-five-tankers-hit-mines-in-hormuz-us-disputes-irgc-claim-1.500782480",
+      "https://investinglive.com/commodities/iran-claims-five-tankers-hit-hormuz-mines-us-denies-it-two-stories-for-oil-traders/"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [
+      1468,
+      1469
+     ],
+     "from_missions": [
+      1614,
+      1613
+     ]
+    },
+    {
+     "tickers": [
+      "PETRONET.NS"
+     ],
+     "direction_lean": "short",
+     "driver": "QatarEnergy declared force majeure on LNG to Petronet, which says the force majeure continues, and Qatar will cut 2027 supply by about a third. That reduces contracted volumes and regasification throughput at Dahej, which depends on Qatari supply.",
+     "why_now": "The force majeure is live and the 2027 cut was just reported, so Q3-Q4 volume data and analyst estimate changes should arrive within weeks.",
+     "angle": "First, check the Petronet exchange filing for the force majeure notice and the volumes affected. Then check the Dahej utilisation and spot LNG replacement cargoes. Petronet earns mostly tolling and regas fees with take-or-pay terms, so verify whether regas revenue is contracted regardless of volume; that would kill the short. Also check whether the stock has already dropped, and the exposure of GAIL as a buyer.",
+     "measurable_by": "The BSE/NSE filing on the force majeure; Dahej terminal throughput from PPAC monthly data; the Reuters report on Qatar's 2027 cut; Petronet's quarterly volumes.",
+     "sources": [
+      "https://news.google.com/rss/articles/CBMiowFBVV95cUxQNjhPOFNxTE1LYnF3cUV5YXNMSUhzWXcyTlVRZmlqZ19IMm9JY2JveG5oRTJZRDdfQXUtQzBVNTFObXZ2dTFkTmlkN0pNZzBnXzhlMGNOOU5HUW05UTB1MHVsWlZWVHU5aDlPU3N2ZjFXeGJWMmpjcHU0RkN2NkwyaVpLSWRLSEp2SHh4WnRDZnBzYUtCOXczaUNoSC1RSERPdHd3?oc=5"
+     ],
+     "urgency": "soon",
+     "priority": 2,
+     "from_leads": [
+      1467,
+      1473,
+      1481
+     ],
+     "from_missions": []
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "NVDA",
+     "lean": "short",
+     "reason": "The desk already researched and killed this repeatedly in the last week, and the 10-Q controls issue and the Taiwan review have no estimable loss; no material change.",
+     "idea": "Nvidia 10-Q export-control exposure"
+    },
+    {
+     "ticker": "ORCL",
+     "lean": "short",
+     "reason": "Rejected last week; Jupiter loan marks lack new post-November clearing prices. The syndicate marks are unknown.",
+     "idea": "Oracle Jupiter force majeure and loan sale"
+    },
+    {
+     "ticker": "OWL",
+     "lean": "short",
+     "reason": "Rejected in the last 7 days, and no new information beyond the Jupiter loan exposure; the Stack APAC sale drop is not enough.",
+     "idea": "Blue Owl exposure to Jupiter"
+    },
+    {
+     "ticker": "IREN",
+     "lean": "short",
+     "reason": "Desk researched it repeatedly, with many killed theses in the last week; the delay headline is already priced after a reported 65% YTD drop.",
+     "idea": "IREN delayed $4B annualized revenue"
+    },
+    {
+     "ticker": "CRWV",
+     "lean": "short",
+     "reason": "Open on the watch list, and the 8-K terms are not disclosed; already removed from the Nasdaq-100 and unsecured paper at 15-19% is largely priced.",
+     "idea": "CoreWeave new financing"
+    },
+    {
+     "ticker": "MSS",
+     "lean": "short",
+     "reason": "Item 4.02 restatement is interesting but this is an illiquid micro-cap, likely failing the tradability filter, and no data on the size of the restatement.",
+     "idea": "Maison Solutions restatement"
+    },
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "Mine claims are unverified and contradicted by CENTCOM and JMIC; Q4 bookings are already known and the curve is backwardated, so no fresh data.",
+     "idea": "Hormuz mine headlines lift tanker rates"
+    },
+    {
+     "ticker": "HOG",
+     "lean": "short",
+     "reason": "The LiveWire Chapter 11 is mostly priced, the stake in Harley is small, and the news is reported only by a minor source.",
+     "idea": "LiveWire Chapter 11 hits Harley-Davidson"
+    },
+    {
+     "ticker": "VNDA",
+     "lean": "long",
+     "reason": "A takeover contest is a slow leg and speculative, with no measurable data in the next six weeks.",
+     "idea": "Vanda rejects Bausch bid and adopts poison pill"
+    },
+    {
+     "ticker": "RFL",
+     "lean": "short",
+     "reason": "The Phase 3 miss and the listing transfer lead refer to different items; the stock is presumably already repriced and liquidity is thin.",
+     "idea": "Rafael Holdings Phase 3 miss and listing notice"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-15 00:35:11.772156",
+  "kind": "thesis_opened",
+  "ref": "67",
+  "payload": {
+   "tier": "watch",
+   "ticker": "WULF",
+   "summary": "Verdict: watch, no trade today. Lead works as a long only if notes price inside about 9% with full Google backstop; neither is happening. Backstop is narrower than assumed and market talk puts yield above 9%. Pricing announcement is the catalyst but stock has already fallen a long way. Direction unclear for now: long if it prices cleanly, short if pulled. Confidence low-moderate; 10.25% talk is from a single source. Diligence partial, so cap is small even if armed. Probability and expected move not stated in note.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-15 00:37:23.786287",
+  "kind": "thesis_opened",
+  "ref": "68",
+  "payload": {
+   "tier": "watch",
+   "ticker": "WULF",
+   "summary": "Watch only; do not short now. Verdict is watch (capped, several diligence items unverified) with a short lean only if the Raylan notes financing fails. The lead's premise that 8.5625% is the market yield is rejected: it is the rate TeraWulf pays, with excess reportedly covered by Anthropic. Confidence 0.35, horizon 21 days.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-15 00:56:27.139190",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "PETRONET.NS"
+     ],
+     "direction_lean": "short",
+     "driver": "QatarEnergy cut Petronet's 2027 contract volume by a third and Petronet has passed force majeure down to GAIL, IOC and BPCL. The stock sits near its 52-week high and does not price the cut.",
+     "why_now": "The exchange filing is dated 14 Dec. The market has not repriced it, and Asian winter demand and JKM prints will test it over the next few weeks.",
+     "angle": "Check first whether the cut is real supply loss or demand-side adjustment: Dahej throughput held up and India's November imports fell. Pull the filing text for the size and the cause. Then size the volume loss against Petronet's regasification tariff and take-or-pay income, since a tolling model may blunt the earnings hit. Kill it if the filing shows the cut is recoverable or Dahej utilisation stays high with tariff income intact. Check Indian liquidity and short-borrow before sizing.",
+     "measurable_by": "Petronet exchange filing of 14 Dec, Dahej monthly throughput, India LNG import data, JKM spot prints, Petronet quarterly results",
+     "sources": [
+      "Petronet exchange filing as reported by Business Standard / Kalkine",
+      "Mint/MENAFN filing report",
+      "Oilprice citing Reuters and Petrobangla"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1625
+     ]
+    },
+    {
+     "tickers": [
+      "REKR"
+     ],
+     "direction_lean": "short",
+     "driver": "About $15M of notes matured on 15 Dec with no agreed refinancing, and a $15M ATM was filed the same day at a sub-$0.20 price. The result is forced dilution.",
+     "why_now": "The maturity and the ATM landed on the same day, so a funding decision (default, forbearance, exchange or equity) must come within days.",
+     "angle": "Verify the price first. The tradability filter requires a share price above $1, and the dossier cites a sub-$0.20 price, so this likely fails the filter. Check the 8-K for forbearance or extension terms and ATM usage. Kill it if the price is under $1 or the noteholders extend.",
+     "measurable_by": "8-K 0001437749-26-033604, 424B5 0001193125-26-496219, 10-Q cover share count, daily volume",
+     "sources": [
+      "sec.gov 424B5 0001193125-26-496219",
+      "8-K 0001193125-26-496224",
+      "Rekor Q3 call summary"
+     ],
+     "urgency": "now",
+     "priority": 2,
+     "from_leads": [],
+     "from_missions": [
+      1626
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "BE",
+     "lean": "long",
+     "reason": "Previously rejected and already on the watch list. The Oracle 2.45-2.8GW news is headline demand, but the Project Jupiter force majeure and power delays at the same New Mexico campus cut against it. The stock fell on the Semafor report.",
+     "idea": "Bloom Energy long on the Oracle fuel-cell deployment"
+    },
+    {
+     "ticker": "WULF",
+     "lean": "short",
+     "reason": "Already on the desk watch list. The $5.25B notes at about 8.6% are backed by an Anthropic lease, so they are funded and visible rather than a new driver. The 5.25B offering is a known financing.",
+     "idea": "TeraWulf short on the secured notes leverage"
+    },
+    {
+     "ticker": "ORCL",
+     "lean": "short",
+     "reason": "Previously rejected. The Jupiter force majeure is secondhand with the notice text unpublished, and the stock is already repriced around the Dec 14 earnings.",
+     "idea": "Oracle short on Project Jupiter delays"
+    },
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "The mine claims are unconfirmed by CENTCOM or JMIC. Brent fell and VLCC rates are at a three-month low, so tanker tightness is not showing in the data.",
+     "idea": "Tankers and oil long on the Hormuz mine claims"
+    },
+    {
+     "ticker": "GPRO",
+     "lean": "short",
+     "reason": "The stock trades far below the deal cash value, which is a merger-arb setup rather than a clean short. The Jan 4 vote is within reach, but the price is about $0.47, below the $1 tradability floor.",
+     "idea": "GoPro short or arb on the Starman merger"
+    },
+    {
+     "ticker": "HOG",
+     "lean": "unclear",
+     "reason": "Harley's LiveWire exposure is small, with the credit bid at $25M, and the dossier gives no sign of a material hit. The event is mainly a Jan 25 bid-date story.",
+     "idea": "Harley-Davidson on LiveWire Chapter 11"
+    },
+    {
+     "ticker": "DJT",
+     "lean": "short",
+     "reason": "The all-stock merger roughly doubles the share count, but closing is imminent and the dilution is already known. The dossier has no new measurable driver, and the bitcoin-loan risk is slow.",
+     "idea": "Trump Media short on the TAE merger dilution"
+    },
+    {
+     "ticker": "CRWV",
+     "lean": "short",
+     "reason": "Already on the watch list. The neocloud financing stress is real, but the new $4.3B facility is investment grade, and IREN and NBIS were researched and killed repeatedly this week.",
+     "idea": "CoreWeave and neocloud financing-stress short"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-15 01:03:17.991581",
+  "kind": "thesis_opened",
+  "ref": "69",
+  "payload": {
+   "tier": "watch",
+   "ticker": "AVIO.MI",
+   "summary": "PASS on the trade as pitched; keep on watch with event triggers only. The ~5% spread no longer exists after Leonardo's 10 Dec board decision. Avio closed at \u20ac40.90 on 11 Dec (touched \u20ac41.98) and one outlet reported \u20ac41.19 on 14 Dec, at or above ICEYE's \u20ac41 cash offer. Buying now means paying the offer or more for a deal Leonardo's move has made harder to complete. Verdict: watch, tier watch, direction neutral (lean long only if ICEYE raises), tickers AVIO.MI only, horizon 40 days. The note gives no probability figure.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-15 01:05:34.719213",
+  "kind": "thesis_opened",
+  "ref": "70",
+  "payload": {
+   "tier": "watch",
+   "ticker": "AVIO.MI",
+   "summary": "Verdict: watch. The trade in this lead no longer exists: the stock sits at the \u20ac41 offer price, the arb risks about \u20ac6 to make about \u20ac0.10, and the chance the deal closes on current terms has dropped. Watch only, armed with three event triggers (ICEYE raise, Leonardo\u2013ICEYE agreement, golden power cleared with light conditions). No price trigger is set. Probability and expected move were not stated in the note, so zero is a placeholder.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-15 01:26:36.722568",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "TFI.MI",
+      "WBD.MI"
+     ],
+     "direction_lean": "long",
+     "driver": "Webuild has launched a voluntary tender offer for all Trevi ordinary shares. The offer document, price and acceptance period are filed, so the premium can be measured against the market price.",
+     "why_now": "The offer is live now. The bid-versus-market spread and the acceptance period are visible within weeks. Neither name is on the desk's held, researched or rejected lists.",
+     "angle": "First, pull the Consob offer document for the cash price, premium to the last close, acceptance window, minimum-acceptance condition and any delisting intent. Then check how much of Trevi's stock Webuild or its allies already hold, and whether the market trades at, below or above the bid (a trade above signals an expected raise). Kill if the stock has already gone past the offer price with no counter-bidder, or if the offer is conditional on a high threshold that is unlikely to be met. Check Trevi's average daily value against the liquidity rule before sizing. On Webuild, look at the funding and leverage impact, but do not short on the bid alone.",
+     "measurable_by": "Consob offer document and Trevi/Webuild press releases (price, acceptance period, conditions), plus the daily TFI.MI price against the bid price.",
+     "sources": [
+      "https://news.google.com/rss/articles/CBMixAFBVV95cUxQcFIydWRva1JURHo3a0JtM2cwX3pPQ2hYS29uMU10N0pwYTd4UjBfdXFPd1BTLUVmMmR2aDY4R09RNl9EMWl4M3BBczhtRHBTMTNxbC1tRFdaaUF2V2FaY1hhcG4wT0kwMS1EeHFERTJ3NnM5SF83T2tDRzNyLTJzR0hSV0FabkViMXlRVHNCTW1WN0ljeEN2TndYamtOanBVTDNLUXhZRk9XczY1aFpVd19KTUNpYUtHU3RPQkpQc0dDUmFy?oc=5"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [
+      1558
+     ],
+     "from_missions": []
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "WULF",
+     "lean": "unclear",
+     "reason": "WULF is already on the desk's researched/open list. The Anthropic lease and $5.25B bond are the same news already covered. Neocloud financing is also exposed to the post-midterms AI data-centre selloff, and no new information has been supplied.",
+     "idea": "TeraWulf $19B Anthropic lease and $5.25B Kentucky bond sale"
+    },
+    {
+     "ticker": "AVIO.MI",
+     "lean": "long",
+     "reason": "The ICEYE bid and golden-power filing are already researched and open on the desk, and no material change is given. The bid is likely priced in, and the golden-power review is a slow leg, not a catalyst within six weeks.",
+     "idea": "ICEYE takeover bid for Avio and golden-power filing"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-15 01:32:11.713097",
+  "kind": "thesis_opened",
+  "ref": "71",
+  "payload": {
+   "tier": "watch",
+   "ticker": "NBIS",
+   "summary": "Verdict: no trade. Thesis #52 stays on watch. The trigger fired on explainers of an old contract clause; no actual Microsoft termination was found. Sizing: the note says the cap is 'small' at most. Probability and expected move are not stated in the note, so they are recorded as 0.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-15 01:56:29.730391",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "ORCL"
+     ],
+     "direction_lean": "short",
+     "driver": "Project Jupiter lender selling at mid-80s, stalled ING auction, wider $18B package being shopped, and Blue Owl shelving the Stack APAC sale. Oracle's 'fully funded FY27-FY30' statement excludes Jupiter lender discount and rent-timing risk. CDS is at a record and the rating sits one notch above junk.",
+     "why_now": "The loan marks and CDS are moving this month, and a downgrade or further loan-sale failure could come within weeks. Oracle's messaging has shifted from 'on schedule' to 'working through permitting'.",
+     "angle": "First, check whether the CDS at 385bp and the mid-80s loan price are already in the equity (stock down ~43% over 250 days). Second, check Oracle's rating agency outlooks and any S&P/Moody's action. Third, size the Jupiter rent and capex exposure against Oracle's FY27 cash flow and debt maturities. Kill if the $18B package clears near par or S&P affirms with a stable outlook.",
+     "measurable_by": "Oracle 5-year CDS; Jupiter loan trade prices (HSBC, ING and bilateral deals); S&P and Moody's rating actions; Oracle 8-K and 10-Q capex and lease disclosures; FERC docket for the Transwestern lateral.",
+     "sources": [
+      "https://www.datacenterdynamics.com/en/news/oracle-issues-force-majeure-notice-to-blue-owl-following-series-of-setbacks-at-project-jupiter-data-center-campus-report/",
+      "https://financefeeds.com/oracle-stock-hsbc-sold-its-300-million-slice-of-an-18-billion-data-center-loan-in-the-mid-80s/",
+      "https://www.briefs.co/news/ing-s-500-million-data-center-loan-auction-underwhelms-shift/",
+      "https://finance.yahoo.com/technology/articles/blue-owl-said-shelve-25-090941699.html"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [],
+     "from_missions": [
+      1639
+     ]
+    },
+    {
+     "tickers": [
+      "CORZ",
+      "GLXY"
+     ],
+     "direction_lean": "short",
+     "driver": "Non-obvious landlords to CoreWeave. CORZ gets about 84% of revenue from CoreWeave, has $4.41bn net debt, and its Pecos delivery is due 1H27. GLXY's Helios Phase II halls are due Q2 2027 and it has $3.5B of 9.875% notes outstanding. CoreWeave's 9% 2031 bond yields about 18% and its CDS is reported at 1,314bp, which signals counterparty stress. Wells Fargo has warned of project delays.",
+     "why_now": "CoreWeave's $4.3bn DDTL filing on Dec 14 plus Nasdaq-100 removal and neocloud credit stress is live. The 8-K does not name the customer and gives only a limited-recourse guarantee. Delivery slips would be disclosed within weeks.",
+     "angle": "Verify the CORZ and GLXY exposure to CoreWeave delays and the lease terms (rent start tied to delivery). Check whether the stocks have already sold off. Look for any delivery-slip disclosure or CoreWeave late-capacity commentary. Kill if the customer is confirmed as Meta-backed with the capacity on schedule and the stocks hold.",
+     "measurable_by": "CoreWeave 8-K (Dec 11) and its exhibits; CORZ and GLXY 8-Ks and 10-Qs for delivery dates and MW energised; CoreWeave bond yield and CDS; project updates on Pecos and Helios.",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000496/crwv-20261211.htm",
+      "https://www.briefs.co/news/coreweave-credit-stress-cools-after-new-loan-but-risk-heat-l/",
+      "https://finance.yahoo.com/technology/ai/articles/coreweave-launches-4-3b-leveraged-163646088.html"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1640,
+      1632
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "ANAB",
+     "lean": "short",
+     "reason": "The CRL is already public and the stock presumably repriced on it. Imsidolimab is not the core value driver, so there is no fresh information.",
+     "idea": "AnaptysBio imsidolimab CRL"
+    },
+    {
+     "ticker": "DHT",
+     "lean": "short",
+     "reason": "The Hormuz risk premium is not fading, with four tanker strikes and strong spot rates. The dilution is small and the QCT resale overhang is only a possible supply, not measurable data, so the short is weak against strong freight.",
+     "idea": "DHT dilution and Hormuz premium fade"
+    },
+    {
+     "ticker": "NBIS",
+     "lean": "short",
+     "reason": "The termination trigger is unverified. Already researched and rejected this week, and the stock has fallen far more than the contract exposure implies.",
+     "idea": "Microsoft-Nebius termination"
+    },
+    {
+     "ticker": "IREN",
+     "lean": "short",
+     "reason": "Heavily researched and killed multiple times this week with no new information. Microsoft's network change delays go-live without penalty, and the stock is already down 64%.",
+     "idea": "Microsoft contract delay"
+    },
+    {
+     "ticker": "APLD",
+     "lean": "short",
+     "reason": "The desk already holds a small open position. Delta Forge 1 is Meta-leased via an SPV, so parent credit risk is limited.",
+     "idea": "APLD notes read-across"
+    },
+    {
+     "ticker": "WULF",
+     "lean": "short",
+     "reason": "Already on the desk watch list and open. The Google backstop and Anthropic subsidy details are unverified.",
+     "idea": "TeraWulf Kentucky bond"
+    },
+    {
+     "ticker": "OWL",
+     "lean": "short",
+     "reason": "Rejected within the last week and no new information. The Stack APAC shelving was already known.",
+     "idea": "Blue Owl Stack APAC shelved"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-15 01:59:26.829070",
+  "kind": "thesis_opened",
+  "ref": "72",
+  "payload": {
+   "tier": "watch",
+   "ticker": "ORCL",
+   "summary": "WATCH, short bias, no trade tonight. The trigger was a false fire: no Moody's action, only a recycled Jupiter/force majeure story. Q2 strengthens the conditional short. Triggers re-armed.}",
+   "cap_reasons": null
+  }
  }
 ]

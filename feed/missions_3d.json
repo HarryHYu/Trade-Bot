@@ -1,231 +1,5 @@
 [
  {
-  "id": 1558,
-  "kind": "chain",
-  "angle": "Bloom Energy and Oracle Project Jupiter fuel-cell exposure",
-  "status": "failed",
-  "interest": null,
-  "summary": null,
-  "affected": null,
-  "surprises": null
- },
- {
-  "id": 1559,
-  "kind": "security",
-  "angle": "Dell financing receivables: the hidden neocloud credit channel",
-  "status": "done",
-  "interest": 4,
-  "summary": "Dell's financing receivables reached $20,940M at Oct 30, 2026, up sharply from January. The lower-grade tier is about 21.5% of the book, mostly originated this fiscal year and so largely unseasoned. The Nscale construction pause is the first live test of the neocloud credit channel, and the IREN order looks like the best-protected exposure. The notes found no evidence that Dell's backlog is being cancelled, but the Dell-specific neocloud exposure is not disclosed.",
-  "affected": [
-   "Nscale: Dell servers and networking, about $2.54B of DFS lease rent, construction paused at Monarch",
-   "Anthropic: reported 460 MW contract at Monarch, reported termination rights",
-   "IREN: about $5.8B Dell order, Microsoft network redesign delays ARR target",
-   "Nebius: third-party colocation delays and capex of about $27B, Dell link unverified",
-   "CoreWeave: first Dell GB300 NVL72 racks shipped July 2025",
-   "Nvidia: up to $118B maximum guarantee exposure and $32B neocloud capacity commitments",
-   "HPE: contrasting stance of no neocloud financing",
-   "Super Micro: working-capital build far larger than Dell's",
-   "Microsoft: IREN end customer and about 85% of Nscale contract value with Anthropic"
-  ],
-  "surprises": [
-   "Dell's receivables are young: about 75% of the lower-grade tier was originated this fiscal year, so reserve adequacy has no loss history behind it.",
-   "Reserve math is thin: the $373M allowance is about 8% of the lower-grade tier. A 10% loss rate on that tier would be about $454M (illustrative calculation, not a forecast).",
-   "Nvidia's commitments and Nscale's Anthropic agreement are both financing-gated, so Nvidia guarantees may be what lets lenders fund neocloud GPU purchases.",
-   "The Europe DFS facility expires 2026-12-22, an imminent and checkable event.",
-   "Dell's Q3 provision figure conflicts between the 10-Q ($63M) and a Yahoo/TIKR piece ($122M); the 10-Q figure was taken as correct but the TIKR figure was not reconciled."
-  ]
- },
- {
-  "id": 1560,
-  "kind": "event",
-  "angle": "LiveWire Chapter 11 and Harley-Davidson stalking-horse bid",
-  "status": "failed",
-  "interest": null,
-  "summary": null,
-  "affected": null,
-  "surprises": null
- },
- {
-  "id": 1561,
-  "kind": "event",
-  "angle": "Myer and David Jones closures: store list and AGM trading",
-  "status": "done",
-  "interest": 4,
-  "summary": "David Jones (in administration, receivers appointed by Hilco-backed lender) is closing 19 stores between 19 Dec 2026 and 9 Jan 2027, and possibly seven more. Myer is trading weakly, has cut costs, and is a named potential bidder. Scentre is the most exposed landlord, with rent breaches, a $30m guarantee and nine of its 17 DJ centres closing. Creditor, sale-process and margin figures conflict across sources, and several key claims remain unverified.",
-  "affected": [
-   "MYR.AX: competitor and potential bidder; trading weak, cost-out underway, shares near 20c; bid would use Barrenjoey and Clayton Utz",
-   "SCG.AX: landlord to 17 DJ stores; most exposed per UBS; $30m guarantee, rent breach, nine centres closing",
-   "Vicinity Centres: about $34m annual DJ rent, only The Glen closes; ticker not checked",
-   "GPT: about $4m look-through exposure, three affected assets lose DJ; ticker not checked",
-   "Woolworths Holdings: creditor exposure via Country Road concessions (about $8m); in talks with receivers",
-   "Premier Investments: sold Just Jeans, Jay Jays, Dotti, Jacqui E and Portmans to Myer; Lew is Myer board member; ticker not checked",
-   "JB Hi-Fi and Rebel: each has more than 10 stores in closing centres; potential replacement or competitor effect",
-   "Harvey Norman: store at Westfield Hornsby, a closing site; replacement candidate",
-   "Estee Lauder, L'Oreal Australia, PVH Brands Australia, Chanel: creditors per creditor report; tickers not checked"
-  ],
-  "surprises": [
-   "DJ paid about $352/sqm against a Scentre average of $942/sqm",
-   "Myer said the DJ collapse had not delivered a sales boost despite less competition",
-   "Gift card liability rose to $46.4m across 946,072 cards, up from $33m at the first creditors meeting",
-   "Anchorage reportedly invested about $177m into the stores since March 2023",
-   "Myer's specialty brands were bought from Solomon Lew's Premier in a scrip deal worth almost $900m, with about $80m cash",
-   "Customer data breach announced during the same week as attacks on Woolworths, Bunnings and Regional Australia Bank",
-   "Hilco's clearance capital was also used to restock stores, so closing-store stock may be an inventory-recovery play rather than a simple markdown"
-  ]
- },
- {
-  "id": 1562,
-  "kind": "sweep",
-  "angle": "Nasdaq deficiency notice triage: who is really forced out",
-  "status": "done",
-  "interest": 4,
-  "summary": "Triage of a 12-name Nasdaq/NYSE American deficiency batch as of 2026-12-12. Kairos (KAPA) and Calidi (CLDI) are NYSE American, not Nasdaq; BLBX is unconfirmed as a current listing. Ranked by forced-sale and dilution risk: CYAB highest (MVLS and public-float deficiencies, extreme dilution), then SEAT and TEAD (public-float cures tied to debt-driven recapitalization), then CELU, IMNN, BFRI, MYSZ, KAPA, CLDI, CNET, BNAI. Price and market-cap figures are approximate; price data lacks timestamps.",
-  "affected": [
-   "CYAB: Nasdaq delisting determination and dilution via preferred, warrants and equity line",
-   "SEAT: lenders receive about 80% of post-deal equity",
-   "TEAD: heavy debt and shrinking revenue; public-float and bid-price cures at risk",
-   "CELU: convertible notes at $1.50 and possible reverse split",
-   "IMNN: warrant inducement dilution and possible reverse split",
-   "BFRI: negative equity and going-concern doubt",
-   "MYSZ: serial reverse splits and Guardian acquisition",
-   "KAPA: NYSE American equity deficiency, ATM-funded",
-   "CLDI: NYSE American equity deficiency, extension to Mar 2028",
-   "CNET: bid-only deficiency, equity positive",
-   "BNAI: governance and filing deficiencies, not bid or equity",
-   "TYGO: bid notice Dec 10 (headline only)",
-   "YMAT: public-float notice Dec 11 (headline only)",
-   "FFIE: requested Nasdaq hearing Dec 9 (headline only)",
-   "BZFD, CYPH, TNYA: headline-only mentions",
-   "NEXGEL: unverified link to Celularity transaction"
-  ],
-  "surprises": [
-   "Teads' equity cure is priced off its debt stack rather than its operations, despite nine-month revenue of $785.6M",
-   "Vivid Seats' operations are not the problem; the public-float deficiency is driven by the recap dilution",
-   "BFRI revenue rose about 30% year-on-year yet still carries going-concern doubt",
-   "CYAB's new president severance vests only if a $5M+ equity raise closes by February 2027"
-  ]
- },
- {
-  "id": 1563,
-  "kind": "security",
-  "angle": "Kartoon Studios Item 1.03 and insolvency chain",
-  "status": "done",
-  "interest": 4,
-  "summary": "Kartoon Studios (TOON) disclosed on 2026-12-11 an Item 1.03 8-K tied to its Canadian subsidiary WOW Unlimited Media Inc., which filed a Notice of Intention to Make a Proposal on 2026-12-07 with PwC Inc. as proposal trustee. The filing names no amounts, creditors or sale process. On your specific check: I found no evidence that PwC trustee filings or a creditor list for WOW are publicly listed. Searches turned up no PwC Canada notice, no BC Supreme Court filings and no creditor list, so this remains unverified and should be checked directly on the PwC Canada insolvency site and the Vancouver registry.",
-  "affected": [
-   "TOON: parent named in the 8-K and says it is not a party to the WOW proceedings",
-   "WOW Unlimited Media Inc.: subject of the Notice of Intention, with PwC Inc. as proposal trustee",
-   "Mainframe Studios (Vancouver): WOW's production arm, possible exposure through production facilities",
-   "Amazon Prime Video: 2026-12-08 five-year deal whose producing entity is unknown",
-   "Mattel, Bandai Namco, Playmates: named counterparties with no established WOW exposure"
-  ],
-  "surprises": [
-   "The 8-K is titled Item 1.03 but describes a Canadian subsidiary NOI with no quantified exposure",
-   "The filing came one business day after the upbeat Prime Video announcement on 2026-12-08",
-   "A secwatch headline about $30M non-dilutive production financing could not be verified",
-   "The Q3 10-Q going-concern basis sits alongside 9M net income that came from one-off litigation settlement proceeds"
-  ]
- },
- {
-  "id": 1564,
-  "kind": "event",
-  "angle": "Vanda QUIMILZA CRL: third-party manufacturing read-across",
-  "status": "failed",
-  "interest": null,
-  "summary": null,
-  "affected": null,
-  "surprises": null
- },
- {
-  "id": 1565,
-  "kind": "event",
-  "angle": "Hormuz mine incident: tankers and freight rates",
-  "status": "done",
-  "interest": 3,
-  "summary": "The specific Iranian mine claim of 11 Dec is unverified. JMIC said on 10 Dec that Iranian mine claims were not confirmed, and the independently reported incidents were projectile strikes. Rate and equity moves reflect a structural squeeze from Hormuz shuttle and STS inefficiency and owners avoiding the strait, more than this single claim. The data is too coarse to show whether FRO, DHT or INSW priced this specific event, and their share prices fell over the last five sessions.",
-  "affected": [
-   "FRO: rate and share moves fit STS and shuttle inefficiency; shares fell over the last five sessions; disclosed limits on Hormuz entry reduce direct mine exposure",
-   "DHT: CEO cites VLCC rates of $250,000-350,000/day outside the strait; disclosed limits on Hormuz entry reduce direct exposure",
-   "INSW: more exposure to Gulf trades; current disclosures not checked; shares down 8.7% over five sessions",
-   "Okeanis Eco Tankers (OET): rose 5% on 7 Dec per Lloyd's List",
-   "Nordic American Tankers and Teekay Tankers: moved on 7 Dec per Lloyd's List",
-   "Saudi Aramco: second-hand House of Saud headline (22 Oct) says it cut October oil as Hormuz war risk hit 10%; unverified",
-   "Lloyd's of London: September article cites \u00a31.4bn in Iran war losses (secondary)",
-   "Qatar insurers: Hormuz disruption threatens them beyond war claims (Intelligent Insurer, 3 Dec)",
-   "Sinokor (private Korean owner): three VLCCs reportedly hit 24 Nov; no listed link found"
-  ],
-  "surprises": [
-   "Dozens of IRGC mine claims since autumn, with official denials, have produced no visible step-change in tanker equities. Rates move on STS inefficiency and fleet availability rather than each incident.",
-   "The Gulf of Oman now appears to set VLCC pricing, so the MEG-Gulf of Oman spread may be a cleaner signal than Brent.",
-   "Oil is largely decoupled from tanker attacks: a Qatari LNG carrier fire barely moved oil, while the House vote moved Brent more."
-  ]
- },
- {
-  "id": 1566,
-  "kind": "chain",
-  "angle": "SK Hynix booked through 2029: memory chain winners and losers",
-  "status": "failed",
-  "interest": null,
-  "summary": null,
-  "affected": null,
-  "surprises": null
- },
- {
-  "id": 1567,
-  "kind": "event",
-  "angle": "Tanami Gold and MGX non-binding bid",
-  "status": "done",
-  "interest": 3,
-  "summary": "MGX Resources (ASX: MGX, formerly Mount Gibson Iron) has made a preliminary, indicative, non-binding proposal to acquire all Tanami Gold NL (ASX: TAM) shares by scheme of arrangement. Holders could take A$0.08 cash or one MGX share per 3.5 TAM shares. The terms come from secondary reports of the ASX announcements (9-10 Dec 2026), and the primary filings were not opened. APAC Resources (HK:1104), which is not a party, holds about 46.3% of Tanami and about 38.4% of MGX, so it effectively controls both sides and is central to any outcome. Tanami has formed an independent committee but has not given a formal recommendation. The Abu Dhabi MGX in the seed appears to be a different company. Sector context: Gold Fields withdrew its sweetened Northern Star bid after rejection.",
-  "affected": [
-   "TAM.AX (Tanami Gold): target; shares trade near the A$0.08 cash level, so little bid premium appears priced in",
-   "MGX.AX (MGX Resources): bidder; pivoting from Koolan Island iron ore to Central Tanami gold, with Koolan sale to Crestlink completion possibly delayed to March 2027",
-   "APAC Resources (HK:1104): common controller of about 46.3% of Tanami and about 38.4% of MGX; its MGX shares are excluded from the MGX vote",
-   "Northern Star Resources: sector read-across after the Gold Fields withdrawal and the MGX Central Tanami sale"
-  ],
-  "surprises": [
-   "APAC's common control of both companies creates a conflict of interest and may block any alternative bid",
-   "The scrip option (about 8.1c) is nearly identical to the cash option (8c), so the choice is largely cosmetic at current prices",
-   "The 9 Dec volume spike and +27% five-day move suggest part of the premium is already priced in",
-   "The 8c cash price sits close to market (roughly 0-4% spread), implying limited market expectation of a higher bid (analyst inference)"
-  ]
- },
- {
-  "id": 1568,
-  "kind": "theme",
-  "angle": "Oracle Dec 14 print setup and Jupiter loan marks",
-  "status": "done",
-  "interest": 4,
-  "summary": "The brief's $70B cap is a mislabel. The $70B is Oracle's own FY27 capex guidance, while the binding constraint is a $20B cap on new capital-market funding through FY2030. Ahead of the Dec 14 Q2 FY27 print, the live stress points are the Jupiter loan marks (mid-80s executed sale versus earlier 89-91 indicative quotes), the record CDS (reported at 384.87 bp, with a conflicting >400 bp claim), and lease-debt repricing at APLD, TeraWulf and CoreWeave. The print is a binary event with an unusually wide implied move, and several key figures remain unverified.",
-  "affected": [
-   "ORCL: first mover on a miss in FCF, capex or funding; squeeze potential on a beat with a credible FY28 FCF path",
-   "CRWV: high beta to a miss on funding; CDS above 1,000 bp",
-   "APLD: repricing datapoint at 8.5% and 95.607; parent-level completion guarantee exposure",
-   "WULF: junk-funded and exposed to Anthropic investment-grade ratings path that determines Google support",
-   "OWL: indirect exposure via Abilene and Jupiter; force majeure risk and fundraising sensitivity",
-   "HSBC, ING, SocGen, JPMorgan: marks and sale prices on Jupiter, Vantage and CyrusOne debt; low equity sensitivity",
-   "Bloom Energy: reacts to lender-sale headlines"
-  ],
-  "surprises": [
-   "The Jupiter mark was executed by HSBC in the mid-80s, below the earlier 89-91 indicative quotes.",
-   "The ING auction failed to clear, including a $25M Jupiter slice.",
-   "Oracle has $288B of off-balance-sheet data center leases not yet started.",
-   "Oracle reportedly could not terminate the Jupiter lease under any circumstances.",
-   "APLD's tenant was described as a tier-one IG hyperscaler in October but is now identified as Meta in the 8-K.",
-   "The $70B figure is capex, not a cap; the binding limit is a $20B funding cap."
-  ]
- },
- {
-  "id": 1569,
-  "kind": "sweep",
-  "angle": "Small-cap financing 8-Ks: SmartRent, Clipper, Mitesco, MAIA",
-  "status": "failed",
-  "interest": null,
-  "summary": null,
-  "affected": null,
-  "surprises": null
- },
- {
   "id": 1570,
   "kind": "event",
   "angle": "Hormuz transit collapse: tanker equity and rate repricing",
@@ -984,6 +758,533 @@
   "id": 1611,
   "kind": "event",
   "angle": "Oracle Dec 14 print: pre-positioning checklist",
+  "status": "failed",
+  "interest": null,
+  "summary": null,
+  "affected": null,
+  "surprises": null
+ },
+ {
+  "id": 1612,
+  "kind": "chain",
+  "angle": "TD3C Cal-27 forward vs spot: arbitrage and legal risk",
+  "status": "failed",
+  "interest": null,
+  "summary": null,
+  "affected": null,
+  "surprises": null
+ },
+ {
+  "id": 1613,
+  "kind": "event",
+  "angle": "Hormuz mines claims and real flows: verify with first-hand data",
+  "status": "done",
+  "interest": 4,
+  "summary": "As of 15 Dec 2026 the IRGC claim that five tankers hit mines on 13 Dec remains unverified. CENTCOM calls it false and JMIC says it is unconfirmed, and no shipowner, insurer, flag state or satellite source has identified a damaged vessel or a mine. The confirmed incidents are projectile strikes. Transit counts are down about 80% but crude barrel losses are much smaller, roughly 22-41% by my arithmetic from Kpler and Argus/Vortexa figures. The brief's 12-28% export-loss range could not be sourced.",
+  "affected": [
+   "Frontline: 68% of Q4 VLCC days booked at $562,600/day; CEO discussed shuttle voyage times",
+   "DHT Tankers: CEO says STS transfers have moved from the Gulf of Oman to India's west coast",
+   "Torm: moving into Gulf of Oman shuttle tankers on a case-by-case basis (headline only)",
+   "Sinokor VLCCs: three hit in Hormuz attacks (headline only)",
+   "Nakilat: Q-Max LNG carrier hit near Hormuz with at least one death; Nakilat called it unacceptable",
+   "Saudi Aramco: cut January Arab Light OSP to $8 below Oman/Dubai, lowest since at least 2003",
+   "Chevron: CEO Mike Wirth said attacks are not sustainable",
+   "Insurers and brokers (Beazley, Marsh, Lloyd's, Chubb, AIG, Berkshire Hathaway, Travelers, Liberty Mutual, Starr): war-risk exposure, Lloyd's syndicate-level exposure unquantified"
+  ],
+  "surprises": [
+   "The mine claim is contradicted by CENTCOM and unconfirmed by JMIC, but the recognised-lane framing means neither side has tested the other's claim, and nobody has checked the unauthorised routes the IRGC describes.",
+   "The official confirmed count (four tankers since 1 Dec per JMIC) is lower than the IRGC count (five on 13 Dec alone), and confirmed attacks are mostly projectiles.",
+   "Satellite dark-tanker counts (Windward: 25 off UAE/Oman in two days) suggest AIS undercounts flows.",
+   "Baselines diverge sharply (Argus says 85% for October; Vortexa-based figures say 59-60%), so any recovery headline depends on which baseline is used.",
+   "The 80% figure refers to different things in different places: UKMTO transit counts, Cochin port fees and Kochi's STS discount.",
+   "Premium quotes are wide and inconsistent (1-10% in December per SARI; 6-10% mid-Oct per brokers; 7-9% early Nov per Lloyd's List), and no-claims bonuses mean headline rates overstate what owners pay."
+  ]
+ },
+ {
+  "id": 1614,
+  "kind": "theme",
+  "angle": "Tanker equity NAV discount and Q4 bookings",
+  "status": "done",
+  "interest": 3,
+  "summary": "As of 15 Dec 2026 the research could not produce NAV per share or a Cal-27 freight comparison, because no company NAV decks, broker NAV tables, or Cal-27 FFA/TC curve were retrieved. Q4 bookings are strong for most listed tanker names (FRO, ECO, INSW, TNK), but management commentary says spot has retreated from October peaks and the TC curve is backwardated, which contradicts the brief's premise that forward freight is rising. The most testable item is DHT's issuance of 16.9M shares to Quantum Crude Tankers alongside ~$991M of newbuild commitments, which raises the question of whether stock was issued below NAV.",
+  "affected": [
+   "DHT: 16.9M shares issued to QCT (~9.5% holder) and ~$991M of Hengli newbuild commitments; dilution and leverage risk, and a live test of whether stock was issued below NAV",
+   "FRO: TC curve steeply backwardated; $1.4B cash; Q4 VLCC bookings at $562,600/day",
+   "ECO: 71% of Q4 fleet days covered at ~$420,000/day; management cautions against extrapolating to the uncovered 29%",
+   "INSW: over 50% of Q4 revenue days fixed at $172,000/day; Bruton acquisition paid mainly in shares",
+   "TNK: Q4-to-date Suezmax bookings at $272,000/day; special dividend possible Feb 2027",
+   "STNG: Q4 TCE update issued 1-2 Dec but figures not retrieved; smaller-tanker rates reported up, LR2s down",
+   "Peers touched but not in the brief: TK, NMM, TEN, HAFN, IMPP, CAP, TORM (all unverified or peripheral)"
+  ],
+  "surprises": [
+   "Freight-rate direction is contested: Q4 bookings look strong, but managements say spot has retreated from October peaks and the TC curve is backwardated",
+   "Stock-as-currency deals: DHT, INSW and ECO have all used shares for acquisitions; TradeWinds argues stock issuance is accretive only when a company trades above NAV, which the DHT deal can test",
+   "Frontline's CEO said listed Hormuz shuttle operators earn about half of the TD3C index, so headline-index comparisons may overstate earnings"
+  ]
+ },
+ {
+  "id": 1615,
+  "kind": "theme",
+  "angle": "AI data-center credit bifurcation: tenant vs sector",
+  "status": "done",
+  "interest": 4,
+  "summary": "As of 15 Dec 2026 the AI data-center credit market is bifurcating by borrower rather than asset class. Neocloud unsecured paper trades around 15 to 19 percent, while investment-grade-tenant project bonds such as Hut 8 River Bend clear near 6 percent. Sub-IG tenant project bonds sit in between, with Galaxy Helios near 9.875 percent and Applied Digital Delta Forge near 8.5 percent. Several gap figures come from different instruments and dates and are indicative rather than like-for-like. Recent stress includes Nscale pausing its Monarch campus, QTS cutting a private debt sale by about 60 percent, Volta repricing upward, and CoreWeave's removal from the Nasdaq-100. TeraWulf launched a $5.25B secured deal on 14 Dec, which will be the first clean read on whether Anthropic-backed secured paper clears near the Hut 8 or Galaxy level.",
+  "affected": [
+   "CRWV: unsecured paper near 15 to 19 percent; removed from Nasdaq-100 in December reconstitution",
+   "APLD: most visible equity hit, fell 8 percent on 11 Dec; Meta-leased notes at 8.5% with about $11B tied to CoreWeave",
+   "GLXY: Helios II bonds at 9.875% with spreads up 290bp; phase II fully financed; hall deliveries due Q2 2027",
+   "IREN: Microsoft-linked Texas site behind schedule; stock reportedly down about 65 percent YTD; funding gap of about $6B flagged",
+   "HUT: cleanest IG profile with bonds near 6.1 to 6.2 percent; non-recourse project debt limits parent exposure",
+   "WULF: fell about 9 percent on 11 Dec per AInvest headline; $5.25B pricing is an equity sensitivity event",
+   "CIFR: $850M 0% convertible notes due 2032 issued 14 Oct; stock reportedly lost 53.9 percent in October",
+   "Anthropic: tenant on Hut 8, TeraWulf, Nscale and Volta/Bitdeer projects, concentrating tenant risk",
+   "Meta: about $24.8B bond sale in November kept AA- rating with negative outlook",
+   "Microsoft: IREN delays linked to reported $5B capex shortfall"
+  ],
+  "surprises": [
+   "Bifurcation is by tenant credit, not asset class: IG-tenant River Bend near 6 percent versus CoreWeave-leased Helios near 9.9 percent and Meta-leased Delta Forge at 8.5 percent",
+   "Nscale Monarch was paused even though it has a reported Anthropic offtake of up to about $45B",
+   "Volta was repriced upward mid-syndication and added investor protections, a mixed signal",
+   "CoreWeave was removed from the Nasdaq-100 while Anthropic was fast-tracked in",
+   "Musk posted on 10 Dec that there is little hope for companies that are neither investment grade nor have other major income, calling the debt crisis already here",
+   "Bloomberg Intelligence reportedly cut its neocloud spending forecast by about 40 percent through 2030 to about $754.8B (secondary sources only)",
+   "SpaceX GPU leases carry about 8.28% weighted cost, far below neocloud unsecured yields"
+  ]
+ },
+ {
+  "id": 1616,
+  "kind": "chain",
+  "angle": "Southeast Asia server supply chain: licence deadline exposures",
+  "status": "failed",
+  "interest": null,
+  "summary": null,
+  "affected": null,
+  "surprises": null
+ },
+ {
+  "id": 1617,
+  "kind": "sweep",
+  "angle": "ASX and AIM small caps moving on no news: volume screen",
+  "status": "failed",
+  "interest": null,
+  "summary": null,
+  "affected": null,
+  "surprises": null
+ },
+ {
+  "id": 1618,
+  "kind": "security",
+  "angle": "TeraWulf Kentucky notes: final pricing and drift",
+  "status": "failed",
+  "interest": null,
+  "summary": null,
+  "affected": null,
+  "surprises": null
+ },
+ {
+  "id": 1619,
+  "kind": "security",
+  "angle": "Applied Digital $1.49B notes: indenture, CoreWeave cross-default",
+  "status": "failed",
+  "interest": null,
+  "summary": null,
+  "affected": null,
+  "surprises": null
+ },
+ {
+  "id": 1620,
+  "kind": "chain",
+  "angle": "Neocloud capacity delays: IREN $4B revenue and CoreWeave new debt",
+  "status": "done",
+  "interest": 4,
+  "summary": "Notes as of 2026-12-15 on neocloud capacity delays. IREN's $4B ARR delay is small and funded. The real stress is in neocloud financing, with CoreWeave bond and CDS pricing, Nscale's construction pause and a Bloomberg Intelligence capex cut as the sharpest signals. CoreWeave's $4.347B facility is investment-grade and secured, so it is not a distress signal on its own. No price action or trade calls were made.",
+  "affected": [
+   "IREN: equity hit by delay, about $6B funding gap and Broadcom remark",
+   "Nebius (NBIS): guidance cut, Vineland late-delivery penalty exposure",
+   "CoreWeave (CRWV): equity and unsecured bondholders hit by record CDS and dilution",
+   "Galaxy Digital (GLXY): single-tenant rent dependence on CoreWeave",
+   "Nscale and Anthropic: paused build, need for new backstop",
+   "Core Scientific (CORZ): rising bridge cost and CoreWeave concentration",
+   "Cipher Digital (CIFR): stock fell about 10% on Dec 11 (second-hand); rent start timing unverified",
+   "Dell: $5.8B IREN order covered; exposure is to next neocloud orders",
+   "Microsoft: gains leverage over neocloud terms through prepayments and oversight"
+  ],
+  "surprises": [
+   "The CoreWeave 8-K does not name the customer; second-hand reports tie the facility to Meta at Dalton, Georgia, which could not be confirmed from the filing.",
+   "CoreWeave DDTLs trade near par while its unsecured 9% 2031 bonds yield about 18%; secured bank-style paper prices very differently from unsecured high-yield.",
+   "A Texas governor-elect reportedly said she would ban new data-center projects until state rules pass (unverified policy; relevant to IREN and Galaxy)."
+  ]
+ },
+ {
+  "id": 1621,
+  "kind": "event",
+  "angle": "Oracle Project Jupiter force majeure: Blue Owl, Stack, lenders",
+  "status": "done",
+  "interest": 4,
+  "summary": "The Project Jupiter force majeure notice is widely reported by Reuters, citing a source, and Bloomberg, but the notice text has not been published and Oracle has confirmed it only indirectly. Loan-sale prices are second-hand from Bloomberg, FT and Semafor. The Dec 14 call transcript was not read, so what Oracle said about Jupiter on that call is unverified. Power and pipeline delays for the New Mexico campus, including the Green Chile gas lateral and FERC docket CP26-80, are the main stated trigger, and several of those details rest on a single secondary article.",
+  "affected": [
+   "ORCL: primary name; closed at $98.60 on Dec 14 before the earnings release",
+   "OWL: developer parent via Stack, which holds about $3B of equity in the project per Reuters",
+   "HSBC/HSBA.L: seller of about $300M of Jupiter-linked construction debt at a reported mid-80s price",
+   "ING and Soci\u00e9t\u00e9 G\u00e9n\u00e9rale: sellers of Jupiter and non-Jupiter Oracle-linked project debt per FT",
+   "BE (Bloom Energy): power supplier for the campus; fell about 7% on Dec 8 after the Semafor report",
+   "APLD (Applied Digital): proposed $1.49B senior secured notes due 2031 on Dec 8 and fell about 6%",
+   "ET (Energy Transfer): parent of Transwestern, which is seeking the Green Chile certificate",
+   "CRWV (CoreWeave): mentioned as a peer borrower"
+  ],
+  "surprises": [
+   "Oracle's public response confirms force majeure notices exist in general terms without publishing the notice itself",
+   "Reuters says Oracle is trying to delay payments if Jupiter fails to come online in 2028, which conflicts with Oracle's public schedule statement",
+   "Secondary marks of 89 to 91 cents reported by the FT in September for the loans overall, against a reported mid-80s price for Jupiter-specific expectations"
+  ]
+ },
+ {
+  "id": 1622,
+  "kind": "security",
+  "angle": "Bloom Energy 2.45-2.8GW Oracle deal: real backlog or Jupiter hedge",
+  "status": "failed",
+  "interest": null,
+  "summary": null,
+  "affected": null,
+  "surprises": null
+ },
+ {
+  "id": 1623,
+  "kind": "security",
+  "angle": "DHT share issue to Quantum and tanker dilution vs NAV",
+  "status": "failed",
+  "interest": null,
+  "summary": null,
+  "affected": null,
+  "surprises": null
+ },
+ {
+  "id": 1624,
+  "kind": "event",
+  "angle": "Hormuz mine claims versus official record",
+  "status": "done",
+  "interest": 4,
+  "summary": "No official source confirms a mine strike in Hormuz as of 15 Dec 2026. CENTCOM denies it, and JMIC says IRGC mine claims remain unconfirmed. Verified December incidents are projectile strikes on tankers. Iran's claimed count rose from three to five to eight while the verified count stayed flat. Brent fell to $84.77 on 11 Dec despite the attacks, and Aramco cut its January Arab Light OSP to a deep discount, both pointing to a fading premium and demand-side weakness rather than physical tightness. Dated Brent near $100 versus futures in the mid-$80s needs checking.",
+  "affected": [
+   "ACERS (Greek-managed, Antigua-flagged tanker): struck by projectile near Limah, fire reported",
+   "Greek shipowners: tonnage hit and US Treasury sanctions scrutiny on Iran links",
+   "Kuwait Oil Tanker Co.: crew dispute over war-risk bonus rules",
+   "Gulf crude exporters: about two-thirds of flows still rely on US naval escort; Yanbu and Fujairah pipelines carry the rest",
+   "Saudi Aramco: deep Arab Light OSP cut signals weak demand; Houthi claims on Jeddah and East-West pipeline unconfirmed",
+   "Qatar LNG: an LNG carrier reportedly struck 7 Dec (per Gulf News, not independently verified)",
+   "Tanker freight markets: TD3C and TD34 rates falling; VLCC rates at three-month low",
+   "Lloyd's market: war-risk consortium and rising Gulf of Oman premiums (figures not retrieved)"
+  ],
+  "surprises": [
+   "Every UKMTO-verified December strike is a projectile, not a mine, so mine headlines have outpaced the verified record.",
+   "Iran's claimed mine-strike count went 3 to 5 to 8 in about 48 hours without official confirmation of any.",
+   "Brent fell on the attacks; diplomacy and surplus expectations are driving prices rather than evidence of a safer strait.",
+   "Iran's passage regime and the IRGC's 'unauthorised route' term may be decisive, since non-Iranian ships are reportedly using Tehran's passage system.",
+   "US officials urged more transits without adding protection; industry said one ship per day is being hit."
+  ]
+ },
+ {
+  "id": 1625,
+  "kind": "chain",
+  "angle": "Qatar LNG force majeure: India's Petronet and Asian LNG chain",
+  "status": "done",
+  "interest": 4,
+  "summary": "QatarEnergy cut Petronet's 2027 contract volume by one-third and Petronet has passed force majeure down to its offtakers (GAIL, IOC, BPCL). The cut is filed, but its cause and size are reported inconsistently. The data point more to demand-side adjustment in India and Asia than to outright shortage: Petronet's Dahej throughput held up, India's imports fell in November, and spot prices eased from their October peak. A current mid-December JKM print could not be verified; the latest Asian spot figure found is from 4 December. Petronet's share price does not appear to price in the supply problem.",
+  "affected": [
+   "PETRONET.NS: volume shortfall from 2027 and force majeure pass-through liabilities to GAIL, IOC and BPCL; share price has not reflected this",
+   "GAIL.NS: shareholder and force majeure offtaker exposed to the Petronet shortfall",
+   "ATGL and Indian city gas distributors: higher LNG procurement costs and domestic gas cuts",
+   "Indian fertiliser producers: reported urea plants at about half capacity in March; fertiliser buyers reportedly cutting spot LNG purchases",
+   "Pakistan, Bangladesh and Italy: exposed to Qatari force majeure and tight supply",
+   "US LNG exporters (Cheniere, Venture Global): relative winners on contracted volumes",
+   "Flex LNG: mixed exposure to reduced Middle East LNG exports and fleet oversupply",
+   "QatarEnergy: volume recovery timeline conflicting, Orlen contract exit"
+  ],
+  "surprises": [
+   "Petronet's Dahej throughput held up even as the headline volume cut was announced",
+   "Petronet's share price is near its 52-week high despite the force majeure and volume cut",
+   "Northwest Europe deliveries are near record highs while Northeast Asia is at its lowest seasonal level since 2017",
+   "Orlen's exit appears to be the first long-term buyer to leave a Qatari contract"
+  ]
+ },
+ {
+  "id": 1626,
+  "kind": "sweep",
+  "angle": "Forced sellers: Nasdaq and NYSE deficiency notices and dilution filings",
+  "status": "done",
+  "interest": 4,
+  "summary": "Forced-seller sweep as of 15 Dec 2026 across Nasdaq and NYSE deficiency notices and dilution filings. KYTR does not exist as a filer, so Kyntra Bio (KYNB) was treated as the target. EVA and AUTH returned no SEC filer and remain unidentified. MGAM trades on OTC Pink, not an exchange with deficiency rules. Rekor (REKR) is the most acute name: about $15M of notes mature 15 Dec 2026 with no agreed refinancing, and a $15M ATM was filed the same day. Rafael (RFL) faces a NYSE notice and heavy cash burn after a failed Phase 3. Kyntra appears to trade well below reported cash. Market caps are the author's estimates and were not checked against a market-data source.",
+  "affected": [
+   "REKR: near-term note maturity and ATM dilution at a sub-$0.20 price",
+   "RFL: NYSE cure decision due 24 Dec, possible reverse split, going-concern language",
+   "KYNB: trades well below reported cash; Panel deadline 15 Mar 2027; financing overhang on roxadustat trial",
+   "WHLR: preferred-for-common exchanges could more than double common share count",
+   "ERAS: $300M offering plus Apeiron stock issuance tied to offering price",
+   "MGAM: toxic convertible note on OTC Pink, conversion at a discount to market",
+   "USA Rare Earth: $300M stock sale at 15% discount priced 14 Dec (headline only)"
+  ],
+  "surprises": [
+   "Rekor's note maturity and its ATM landed on the same day, pointing to a near-term funding decision.",
+   "Kyntra's market cap appears to sit well below its reported cash.",
+   "Erasca's Apeiron share count moves with the offering price, so its dilution is not fixed.",
+   "Rafael's NDA and the NYSE cure-intent deadline both fall within the next two weeks.",
+   "Wheeler's reported 1-for-5 reverse split effective 27 July is hard to square with its recent price history."
+  ]
+ },
+ {
+  "id": 1627,
+  "kind": "event",
+  "angle": "LiveWire Chapter 11: Harley exposure and stalking horse",
+  "status": "done",
+  "interest": 4,
+  "summary": "LiveWire Group (NYSE: LVWR) and three subsidiaries filed Chapter 11 on Dec 9, 2026 in N.D. Texas to sell substantially all assets under Section 363. Harley-Davidson (HOG) is the stalking horse with a $25.0M credit bid plus $2.5M cash, and also the DIP lender (up to $9.0M), prepetition lender (about $79.9M principal), dealer-floorplan financier via HDFS, and capped ($10.0M) warranty backstop. Bids are due Jan 25, 2027 with a possible auction Jan 28. Primary filings confirm the core deal; DIP economics, ownership stake, loan balances and the Harley write-off are second-hand or unverified, and no non-Harley bidder is named.",
+  "affected": [
+   "HOG: prepetition lender, DIP lender, stalking horse, warranty backstop capped at $10.0M, and possible write-off or deconsolidation exposure not yet disclosed",
+   "LVWR: Chapter 11 debtor, NYSE delisting proceedings, sale of substantially all assets, equity likely to be impaired",
+   "HDFS: creditor on LiveWire dealer floorplans, exposure not quantified",
+   "STACYC: excluded from Harley's bid; 2,077 independent retail partners and 16,174 units sold in nine months to Sept 30, 2026 per chapter11cases.com",
+   "Dust Moto: excluded from bid; earn-out up to $11.25M payable in stock per chapter11cases.com",
+   "PIPR: investment banker to LiveWire, adviser role only",
+   "Independent dealers and customers: electric motorcycle sales halted pre-closing under APA, warranty eligibility set by Harley",
+   "KYMCO and Taiwanese manufacturer: suppliers, not named bidders"
+  ],
+  "surprises": [
+   "Harley is simultaneously prepetition lender, DIP lender, stalking horse, warranty backstop, dealer financier and the sole named insider",
+   "Chapter11cases.com reports the only financing offer and only priming proposal came from Harley",
+   "Harley says it will not fund LiveWire losses irrespective of outcome, yet it is the DIP lender",
+   "Motorcycles are a small share of the business; STACYC drives unit volume and is excluded from Harley's bid",
+   "The APA prohibits selling new electric motorcycles before closing, affecting dealer and customer flows during the process"
+  ]
+ },
+ {
+  "id": 1628,
+  "kind": "sweep",
+  "angle": "Restructuring 8-Ks: GoPro, Trio-Tech, CHS, ANI, Planet 13",
+  "status": "done",
+  "interest": 4,
+  "summary": "Sweep of five restructuring and corporate-action 8-Ks as of 2026-12-15. GoPro is the largest exposure: a $285M Starman merger with going-concern doubt, covenant breaches, and a share price far below the cash component of the deal. CHS extended most of its 2029 notes to 2035 at a 10.25% coupon through an exchange that stripped covenants for holdouts. ANI took a term loan to fund the Egetis acquisition, with its $676M bridge terminated. Planet 13 closed into Vireo on Dec 14 and is being delisted. Trio-Tech closed its Tianjin facility and separately raised authorized shares sixfold.",
+  "affected": [
+   "GPRO: merger with Starman Optical depends on lender waivers, a financing commitment extension, and a Jan 4 2027 vote; trading far below deal cash value",
+   "CYH: exchanged holders get 10.25% coupon and 2035 maturity; holdouts lose covenant protection; added roughly $42M a year in cash interest on exchanged amount (calc)",
+   "ANIP: borrowed to fund Egetis acquisition; leverage and conditional 2031 maturity depend on 2029 convertibles",
+   "TRT: Tianjin closure reduces footprint and small operating benefit; sixfold authorized share increase creates dilution headroom",
+   "PLNH/PLTH: delisted after merger into Vireo; no residual trading exposure expected",
+   "VREO (Vireo Growth): acquirer issuing shares and adding about 37 dispensaries",
+   "EGTX (Egetis, Stockholm): target of cash offer at SEK 11.25 per share with 90% minimum acceptance",
+   "Harmony Biosciences: royalty counterparty to ANI revenue; ticker and status not verified"
+  ],
+  "surprises": [
+   "GoPro's 8-K/A restructuring amendment is small, but it sits inside a $285M merger with going-concern doubt and covenant breaches",
+   "GoPro share price of about $0.47 implies a market value well below the roughly $1.14 per share cash component of the deal (calc: about $250M cash versus market value on about 219M shares)",
+   "CHS refinancing was a maturity extension by exchange with covenant stripping for holdouts, not new money",
+   "Trio-Tech's share authorization rose sixfold at the same meeting as the closure, which matters more than the closure",
+   "ANI's bridge was terminated once the term loan amendment was signed"
+  ]
+ },
+ {
+  "id": 1629,
+  "kind": "event",
+  "angle": "Trump Media TAE merger: post-vote dynamics",
+  "status": "done",
+  "interest": 4,
+  "summary": "Trump Media (DJT) shareholders approved the all-stock TAE Technologies merger on Dec 14, 2026. The companies say closing is expected no later than the Dec 18 end date, but no closing announcement was found as of Dec 15. The main medium-term issues are about 293M new shares (roughly doubling the basic share count), a cash-poor counterparty with going-concern doubt, and a balance sheet that relies on bitcoin-collateralized loans. No PIPE was found. No listed fusion or nuclear name was identified as moving on the vote itself, and General Fusion (GFUZ) is the closest listed comparable.",
+  "affected": [
+   "DJT: about 293M new shares to TAE holders, roughly doubling the basic share count; balance sheet tied to bitcoin-collateralized loans",
+   "TAE (private): counterparty with going-concern doubt and a related-party note owed to TMTG; not directly tradeable",
+   "GFUZ: closest listed fusion comparable; possible sympathy trading",
+   "OKLO: sector-sentiment read-through only (fission)",
+   "NNE: sector-sentiment read-through only (fission)",
+   "COIN: lender to TMTG via a $250M loan secured against bitcoin"
+  ],
+  "surprises": [
+   "TAE carries a going-concern warning despite raising more than $1.7 billion",
+   "Trump Media's own loan funded the target's operations, so the cash need was met by the acquirer",
+   "TMTG's funding bridge is secured by bitcoin and carries margin-call and liquidation risk",
+   "The Truth Social spin-off was dropped in favor of a board review of legacy units",
+   "Barclays would not issue a fairness opinion because it lacked sufficient projections from Trump Media"
+  ]
+ },
+ {
+  "id": 1630,
+  "kind": "event",
+  "angle": "Microsoft-Nebius contract termination trigger: what changed",
+  "status": "done",
+  "interest": 3,
+  "summary": "No evidence that Microsoft or Nebius terminated or cancelled the Vineland contract as of 15 Dec 2026. The actual change is a delivery slip on part of the capacity, plus a Microsoft-wide pullback from third-party neocloud suppliers reported through anonymous sources. The trigger headline is unverified and likely a mischaracterization, and its source article was not found.",
+  "affected": [
+   "NBIS: delivery slip on about half of Microsoft Vineland capacity to Q2 2027, refund and prepayment exposure of up to about $7B, and possible termination of affected tranches if dates are missed",
+   "IREN: Microsoft contract of about $9.6-9.7B is about 47% of backlog; Microsoft requested network changes pushing go-live to Jan-Feb 2027 with no financial penalties; shares down about 64% in 2026",
+   "Nscale: Microsoft reportedly declined to expand its Texas contract, which remains in place per a Reuters source; Microsoft exited an England site over grid delays; a West Virginia data center supporting Anthropic was paused; planned $35B IPO affected",
+   "CoreWeave: Microsoft was 36% of Q2 revenue; backlog $132.5B; $4.3B loan on 14 Dec framed as investment-grade; Microsoft reportedly declined to extend an Oracle arrangement",
+   "Lambda (private): raised $1B of private debt to buy Nvidia chips for a Microsoft deal; not an equity read-through",
+   "Broader neocloud sector: Bloomberg Intelligence cut its 2027-2030 neocloud capex forecast by about 40% to $754.8B"
+  ],
+  "surprises": [
+   "The evidence points to Microsoft re-allocating spend toward company-run capacity rather than falling demand, yet Microsoft has not disclosed how much neocloud capacity it will replace with its own.",
+   "Microsoft's rising capex and shift to owned hardware raise a free-cash-flow question for the company.",
+   "Nebius's stock fell far more than the contract-level exposure implies, driven by sector-wide read-through and funding concerns."
+  ]
+ },
+ {
+  "id": 1631,
+  "kind": "security",
+  "angle": "TeraWulf Raylan 8.6% pricing and Anthropic tenant risk",
+  "status": "failed",
+  "interest": null,
+  "summary": null,
+  "affected": null,
+  "surprises": null
+ },
+ {
+  "id": 1632,
+  "kind": "chain",
+  "angle": "AI data-center credit stress chain: QTS, Nscale, Volta, APLD",
+  "status": "done",
+  "interest": 4,
+  "summary": "Research notes as of 15 Dec 2026 on the AI data-center credit chain. Several deals are documented, including Volta's $5B loan, the APLD Delta Forge 1 notes, TeraWulf's Kentucky bond, Nscale's Monarch financing gap, and QTS's cut private debt sale. The notes correct an earlier brief: APLD's Delta Forge 1 tenant is a Meta subsidiary, while CoreWeave is the tenant at Polaris Forge 1. The main surprise is a CoreWeave-Meta GPU loan from a sub-IG borrower that is expected to earn IG ratings on Meta-backed collateral. Several items are headline-only or unverified, including the Anthropic subsidy on TeraWulf, the Nscale lenders, and December ABS/CMBS spreads.",
+  "affected": [
+   "BTDR: listed landlord to Volta; 16-year lease with Volta Tydal AS",
+   "APLD: rent tied to CoreWeave at Polaris Forge 1; 8.5% SPV notes on Meta-leased Delta Forge 1",
+   "CRWV: sub-IG borrower; 9% 2031 bond near 18% yield; CDS reported at 1,314 bps; removed from Nasdaq-100 (headline)",
+   "WULF: $5.25B bond at 8.6% for Anthropic Kentucky campus; Google backstop starts only at last hall",
+   "ORCL: 5-year CDS at record 3.56%; bank loan sales on Project Jupiter",
+   "GLXY: $3.5B 9.875% notes to build Helios for CoreWeave; data-center unit liabilities $5.3B",
+   "CORZ: about 590 MW under CoreWeave contracts",
+   "NVDA: 10-Q flagged risks to neocloud partners (9 Dec)",
+   "NBIS, IREN: listed exposure noted without detail"
+  ],
+  "surprises": [
+   "A CoreWeave-Meta GPU loan from a junk borrower is expected to earn IG ratings because the collateral is Meta-backed GPUs, so sub-IG risk sits inside an IG-labeled instrument",
+   "Blackstone refused to pay higher QTS yields partly to avoid setting a costlier benchmark for its other debt",
+   "The Google-backed TeraWulf lease still trades at 8.6% because the backstop starts only when the last data hall opens",
+   "APLD's Delta Forge 1 is leased to Meta but financed through an SPV at 8.5%, not the parent's credit"
+  ]
+ },
+ {
+  "id": 1633,
+  "kind": "event",
+  "angle": "Webuild tender offer for Trevi: premium and arbitrage",
+  "status": "failed",
+  "interest": null,
+  "summary": null,
+  "affected": null,
+  "surprises": null
+ },
+ {
+  "id": 1634,
+  "kind": "security",
+  "angle": "Petronet pricing gap: Qatar force majeure and 2027 cut",
+  "status": "failed",
+  "interest": null,
+  "summary": null,
+  "affected": null,
+  "surprises": null
+ },
+ {
+  "id": 1635,
+  "kind": "theme",
+  "angle": "Tanker equities: DHT dilution and Hormuz risk premium fade",
+  "status": "done",
+  "interest": 4,
+  "summary": "DHT's share issue to acquire ten single-ship companies from QCT was small in dilution terms (about 9.5% stake) but priced at about $388M and paired with a resale registration that creates a possible supply overhang. DHT carries about $991M of newbuild capex commitments. Q4 spot bookings are strong across VLCC peers, though booking bases differ and are not directly comparable. The Hormuz evidence does not show a fading premium: JMIC keeps the threat at SEVERE and counts four confirmed tanker strikes since 1 December, while CENTCOM's denial is narrow. The Aramco OSP cut is a demand signal rather than a shipping-risk signal. Key gaps remain on DHT NAV per share, the forward freight or TC curve, and Scorpio and INSW Q4 bookings.",
+  "affected": [
+   "DHT: issued 16.9M shares to QCT, about 9.5% stake, $991M capex commitments, possible resale overhang",
+   "FRO: Q4 VLCC spot bookings of 68% at $562,600/day on a load-to-discharge basis",
+   "INSW: Bruton share-exchange closed 1 Nov; Pareto upgrade to Buy, $127 target",
+   "STNG: no Q4 figures retrieved",
+   "TNK: Q4-to-date Suezmax $272,000/day; debt-free with over $1.4B cash",
+   "ECO (Okeanis): cited as having issued shares above NAV earlier this year",
+   "Tanker freight ETF (BWET) at $694.62, down 15.9% over 5 days and up 19.3% over 20 days"
+  ],
+  "surprises": [
+   "The QCT resale registration may matter more than the 9.5% stake.",
+   "DHT is the only one of these names that could not issue at a premium to NAV, so the deal was dilutive relative to peers.",
+   "Eastern Pacific / Idan Ofer is private but willing to take listed equity, suggesting it wants to stay invested.",
+   "INSW's Bruton share exchange and ECO's deal were reportedly done at premiums to NAV.",
+   "Aramco's OSP cut is a demand signal, while Asian buyers' shift to STS transfers outside Hormuz keeps voyages longer and supports tonne-miles, cutting against the fade view."
+  ]
+ },
+ {
+  "id": 1636,
+  "kind": "sweep",
+  "angle": "Micro-cap forced dilution: REKR, Erasca and ATM filers",
+  "status": "failed",
+  "interest": null,
+  "summary": null,
+  "affected": null,
+  "surprises": null
+ },
+ {
+  "id": 1637,
+  "kind": "event",
+  "angle": "ICEYE bid for Avio: golden power and European defence-space M&A",
+  "status": "failed",
+  "interest": null,
+  "summary": null,
+  "affected": null,
+  "surprises": null
+ },
+ {
+  "id": 1638,
+  "kind": "chain",
+  "angle": "Bloom Energy and on-site power: Oracle 2.45-2.8GW real backlog",
+  "status": "failed",
+  "interest": null,
+  "summary": null,
+  "affected": null,
+  "surprises": null
+ },
+ {
+  "id": 1639,
+  "kind": "event",
+  "angle": "Oracle Jupiter force majeure follow-through: lenders, Blue Owl, equity",
+  "status": "done",
+  "interest": 4,
+  "summary": "The Jupiter force majeure notice is not a December event. Bloomberg, via DCD, reported on Sept 24, 2026 that Oracle sent it to Blue Owl, aiming to delay payments if the campus is not online in 2028 rather than forfeit the tenancy. December news is mostly lender selling, a FERC pipeline filing, and Blue Owl shelving the Stack APAC sale. HSBC sold about $300M of its Jupiter loan share in the mid-80s, ING's auction stalled and moved to bilateral talks, and the wider $18B package is being shopped. Oracle's Dec 14 release says FY27-FY30 is fully funded excluding refinancing, but the Jupiter lender discount and rent-timing risk sit outside that statement. The verbatim Dec 14 transcript could not be retrieved; the MarketBeat summary is paraphrase only. Outcome of the FERC CP26-80 Transwestern Green Chile lateral is not knowable as of Dec 15.",
+  "affected": [
+   "ORCL: lender discount and rent-timing risk on Jupiter; record CDS of 384.87bp on Dec 4; S&P BBB-, one notch above junk",
+   "OWL: Stack APAC sale shelved; Stack is Blue Owl's data center arm; Wells Fargo target cut to $10; stock down about 43% over 250 days",
+   "ET: Transwestern Green Chile lateral is 100% contracted to Jupiter for 17.5 years; FERC decision pending",
+   "BE: plans up to 2.45 GW of fuel cells for Jupiter; air-permit delays raise financing risk; fell 7% on Dec 8",
+   "APLD: $1.49B senior secured notes due 2031 are a pricing read-across test against its June 7.000% deal",
+   "BLK: bidder group (with IFM, AIP, Microsoft, MGX) for Stack APAC, sale now shelved",
+   "CRWV and AMD: read-across on AI credit spreads, not Jupiter-specific"
+  ],
+  "surprises": [
+   "The Jupiter force majeure story is nine months old; December news is lender selling, a pipeline filing and the Blue Owl Stack shelving.",
+   "Oracle's Dec 14 release says FY27-FY30 is fully funded, yet the Jupiter lender discount and rent-timing risk sit outside that statement.",
+   "Oracle's messaging has shifted: September said Jupiter was on schedule, October said it was not too worried, and on Dec 14 management said it was working through New Mexico permitting.",
+   "The loan sale is not one process: HSBC sold, ING stalled and moved to one-on-one talks, and the $18B package is being shopped more widely."
+  ]
+ },
+ {
+  "id": 1640,
+  "kind": "security",
+  "angle": "CoreWeave 8-K credit agreement and late-capacity read-through",
+  "status": "done",
+  "interest": 3,
+  "summary": "CoreWeave's 8-K (filed 2026-12-14, event 2026-12-11) discloses a $4.347bn delayed-draw term loan (DDTL 4.5) through CoreWeave Financing DDTL IV-V, LLC, used mainly to finance capex for a customer contract. Pricing is SOFR plus 3.00% with a 0% floor, commitments run to 2027-09-30, maturity is 2032-12-11, and a 1.15x trailing three-month DSCR test applies. The parent gives only a limited recourse guarantee for specified bad acts. The 8-K does not name the customer. Press attributes the contract to Meta, but that is second-hand and unverified. The launch terms (S+325, extra 90% LTC, 1.20x final DSCR, liquidity and DSRA tests) differ from the closing summary, and the full exhibit text was not read, so the material-contract default trigger is unconfirmed. Late-capacity risk appears concentrated in landlords (Core Scientific, Galaxy, Applied Digital), while CoreWeave itself reported capacity ahead of plan and I found no disclosed Q4 revenue delay. Parent-level stress is significant: record CDS, distressed bonds, a $2.96bn equity raise at $60, and a Nasdaq-100 exit effective 2026-12-21.",
+  "affected": [
+   "CRWV: borrower of $4.347bn DDTL 4.5 at S+300 with 1.15x DSCR; parent equity diluted by $2.96bn raise and facing Nasdaq-100 exit",
+   "CORZ: about 84% revenue from CoreWeave; Pecos delivery in 1H 2027 is the key risk; net debt $4.41bn",
+   "GLXY: Phase I delivered 133 MW; Phase II halls due Q2 2027 is the read-through risk",
+   "APLD: Polaris Forge 1 third-building slip is the watch item; $11bn CoreWeave lease backs its notes",
+   "NVDA: guarantee and capacity-purchase exposure of up to $32bn in neocloud commitments",
+   "NBIS: cut 2026 revenue outlook on capacity delays (Nov 12); read-through only",
+   "AMZN: $13bn convert issuance; borrowing-cost gap to CoreWeave near 5pp (not verified)",
+   "ANTHROPIC-linked Nscale: paused West Virginia campus on financing grounds; read-through only"
+  ],
+  "surprises": [
+   "The 8-K does not name the customer that the loan finances, while press attributes it to Meta",
+   "The 8-K shows only a limited recourse parent guarantee, not a full corporate guarantee",
+   "Wells Fargo's warning of project delays conflicts with management's ahead-of-plan capacity claim",
+   "The launch terms included extra liquidity and LTC tests that the closing summary does not mention"
+  ]
+ },
+ {
+  "id": 1641,
+  "kind": "sweep",
+  "angle": "Biotech failed trials with thin cash: 950160 TG-C and Rafael",
   "status": "failed",
   "interest": null,
   "summary": null,
