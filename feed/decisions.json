@@ -17087,5 +17087,1785 @@
    "summary": "WATCH, short bias, no trade tonight. The trigger was a false fire: no Moody's action, only a recycled Jupiter/force majeure story. Q2 strengthens the conditional short. Triggers re-armed.}",
    "cap_reasons": null
   }
+ },
+ {
+  "ts": "2026-12-16 00:03:12.425808",
+  "kind": "thesis_opened",
+  "ref": "73",
+  "payload": {
+   "tier": "watch",
+   "ticker": "SMCI",
+   "summary": "Verdict is watch with event triggers set, and no trade today. Confidence 0.35. The rule is real, but the market has largely priced it. SMCI, DELL and GDS have already fallen hard, and the diligence was not finished. The note gives no explicit direction ('unclear') and no probability or expected move. Probability uses the note's 0.35 confidence as a stand-in, and expected_move_pct is 0 because the note gives no figure. The direction field is set to short as the nearest schema value, reflecting the bearish hit to SMCI, DELL and GDS. Three triggers are armed: 2CRSi order details (long AL2SI.PA), Nvidia resuming Malaysia shipments (long DELL), and SMCI charged in an export case (short SMCI).",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-16 00:04:30.610855",
+  "kind": "lead_dismissed",
+  "ref": "518",
+  "payload": {
+   "reason": "Verdict: reject. No tradable driver for CRMT/CRMTQ (recovery capped, overbids go to lenders); AER mis-mapped; read-across names NICK, RM, and CACC fail; sector data already public and priced. Tier none, direction none, no tickers, not armed."
+  }
+ },
+ {
+  "ts": "2026-12-16 00:26:48.608833",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "GRAL",
+      "ILMN"
+     ],
+     "direction_lean": "unclear",
+     "driver": "FDA approval of Galleri as the first approved multi-cancer detection test (adults 50+). This is a binary regulatory event that is already public and widely reported.",
+     "why_now": "Approval headlines are hitting today, so the repricing is underway. The question is whether GRAL already ran or sold off on the news. The monetisation path (reimbursement, Medicare coverage, labelling limits) is not yet known.",
+     "angle": "Check first: GRAL price action since the headline and the pre-approval run-up, because a sell-the-news pattern would argue for a short or a pass. Next, read the label for indication limits (screening-adjunct vs. standalone, 50+ only, no claim of mortality benefit). Then check payer position: Medicare coverage needs legislation (the MCED Act), so there is no reimbursement yet, and self-pay volumes plus the 2026 test-count trend are the measurable drivers. Illumina is a minor second-order link. Kill: GRAL already up a large amount with no coverage path, in which case it becomes a short on fade.",
+     "measurable_by": "FDA approval letter and label; GRAL 8-K and press release; GRAL quarterly Galleri test volumes; CMS/payer coverage announcements; price and volume since the headline",
+     "sources": [
+      "https://news.google.com/rss/articles/CBMiswFBVV95cUxQNTJYcUU4bzFfWHF4RmxLRTdpMV9JTzdpTnBPam9wRlVISVRSZ2M4LWhjcGJzZjh6SmJwZTFKVU5HcW5MS3JYMFdfNVIzV21XdnpHUkNfd3BkWk9xZUNrZTBOelBpN2pyTlpKRkRxcTd0QXpmNDdVdk55TEN6b3FXdFJEdjBFUW9Zd3draGxxbnNGWWxiSkIwWFFfRnRRSG5YVktmTURzSnJHVnlqTzB4N3ZYcw?oc=5"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [
+      1634,
+      1619,
+      1599,
+      1594
+     ],
+     "from_missions": []
+    },
+    {
+     "tickers": [
+      "FRO",
+      "DHT",
+      "STNG",
+      "INSW"
+     ],
+     "direction_lean": "long",
+     "driver": "Hormuz disruption: reports of ship traffic near a halt and Iran claiming tankers struck mines. This affects tanker availability, war-risk insurance and freight rates. Desk notes are two-sided, with unverified IRGC claims against Iran saying the strait could reopen within two days.",
+     "why_now": "Transit data and freight rates are moving now. Brent fell 8.7% after the midterms, but the geopolitical headline risk is live, so tanker spot rates are the first-hand measure.",
+     "angle": "Verify with AIS transit counts through Hormuz and Baltic/VLCC TD3C rates before anything else. Confirm whether mine incidents are real (UKMTO/JMIC advisories) and how Lloyd's war-risk premiums have moved. Check whether tanker equities already priced it. Kill: a reopening deal, or freight rates flat despite the headlines. Note that a closure cuts cargoes as well as raising rates, so rate strength depends on rerouting vs. volume loss.",
+     "measurable_by": "AIS Hormuz transit counts; TD3C VLCC spot rates; UKMTO/JMIC advisories; war-risk insurance quotes; FRO/DHT price action",
+     "sources": [
+      "https://news.google.com/rss/articles/CBMid0FVX3lxTE1XeVoyUXdLM1Yxd211SjNxTHk2Zk9DY2tsdllHX0VlX05kc1lsTWdES0QxZnlKTGZRTlE2XzJ3TFhnTUdhRzFlTXY3bk01WTBiOHBNZ3VXc2tqVmswc0x5N1JTMUU5NWlhRk1vbFBiRE82b2RzX0ZV?oc=5"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [
+      1581,
+      1577,
+      1578
+     ],
+     "from_missions": []
+    },
+    {
+     "tickers": [
+      "KOD"
+     ],
+     "direction_lean": "unclear",
+     "driver": "Kodiak PEAK Phase 3 topline for tarcocimab, with reports of a 15-letter visual acuity gain. This is a de-risking event for a single-asset company.",
+     "why_now": "Data is out today and the reaction is happening now.",
+     "angle": "Check first the price reaction and whether the endpoint was non-inferiority or superiority vs. aflibercept, the control-arm design, and the safety data. Then check cash runway and the filing timeline (BLA); a financing is likely after a pop, which argues for a fade. A move of more than 20% on the day with an equity raise would be the setup for a short. Compare with the earlier GLOW and BEACON read-throughs.",
+     "measurable_by": "Kodiak press release and 8-K with topline tables; ClinicalTrials.gov PEAK record; post-data price/volume; any follow-on offering prospectus",
+     "sources": [
+      "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQMW9yOUdZSVJXLVRJNVBVZmVzY1VxWDNsSXVVZVp5dWRzbFNGU1FMejFZRjJtTEtzTjZ2d1hmUlFuX0ROdVg2V2ktMVZUb2dXYlhBTDZOTmZlYWlfVS15b2JGVHEwRGtsSlE5MFNBQWphaWhRRHZIZmJTVmUtZTZXNTNiYjhyemtjQURRQnhhU0lBYkhlUmQzNTl3MExwcUFWZ1BGaFdqRFJUSHl4ekJFOU51akN2WnI5T3pwdGljVnJudFE?oc=5"
+     ],
+     "urgency": "now",
+     "priority": 2,
+     "from_leads": [
+      1591,
+      1596,
+      1568,
+      1639
+     ],
+     "from_missions": []
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "WULF",
+     "lean": "long",
+     "reason": "Already on the desk watch list (open); the $5.25B bond is priced near 11% with Anthropic covering interest above 8.6%. It is information the desk already holds.",
+     "idea": "TeraWulf $5.25B bond with Anthropic interest support"
+    },
+    {
+     "ticker": "CRWV",
+     "lean": "short",
+     "reason": "Researched in the last week and closed; the CDS widening gives no new information. Credit stress in AI neoclouds is already covered by the desk's NBIS and IREN work.",
+     "idea": "CoreWeave CDS widening above 1,400 bps"
+    },
+    {
+     "ticker": "SMCI",
+     "lean": "short",
+     "reason": "Already held or researched as an open watch; the desk notes this is a separate case, with the Liaw trial in March 2027, so there is no near-term catalyst.",
+     "idea": "Super Micro co-founder indictment / Megaspeed"
+    },
+    {
+     "ticker": "IRON",
+     "lean": "long",
+     "reason": "Phase 3 success is announced and the stock has already risen; the NDA is months away, so it fails the act-now test and the no-chase rule.",
+     "idea": "Disc Medicine bitopertin Phase 3"
+    },
+    {
+     "ticker": "PRAX",
+     "lean": "short",
+     "reason": "The CRL is already out and priced; the company disputes the FDA's reasoning but a resolution is months away.",
+     "idea": "Praxis CRL"
+    },
+    {
+     "ticker": "ZIM",
+     "lean": "long",
+     "reason": "Non-binding takeover proposal with a slow path to a deal; takeover hopes cannot be the reason to enter now under the desk's rules.",
+     "idea": "Hapag-Lloyd/FIMI revised ZIM proposal"
+    },
+    {
+     "ticker": "AVIO.MI",
+     "lean": "long",
+     "reason": "Already researched and rejected last week.",
+     "idea": "Iceye bid for Avio"
+    },
+    {
+     "ticker": "LIPE",
+     "lean": "short",
+     "reason": "A micro-cap in bankruptcy with likely failing liquidity and price; fails the $1 price and $2M daily value tradability filter.",
+     "idea": "Lipella Item 1.03 filing"
+    },
+    {
+     "ticker": "JELD",
+     "lean": "short",
+     "reason": "Notice of listing deficiency; the 8-K excerpt gives no specifics and there is no measured driver.",
+     "idea": "JELD-WEN delisting notice"
+    },
+    {
+     "ticker": "APLD",
+     "lean": "long",
+     "reason": "Already held as a small open position; the $5.4B lease is already announced.",
+     "idea": "Applied Digital $5.4B hyperscaler lease"
+    },
+    {
+     "ticker": "IREN",
+     "lean": "short",
+     "reason": "Heavily researched, with multiple kills and an open watch; the Microsoft delay is already known.",
+     "idea": "IREN Microsoft project delay"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-16 00:33:36.256044",
+  "kind": "thesis_opened",
+  "ref": "74",
+  "payload": {
+   "tier": "watch",
+   "ticker": "GRAL",
+   "summary": "GRAL: Galleri FDA approval. Verdict: WATCH, leaning slightly short. No trade now. The approval is real but already sold; the price cut and revenue outlook reset hurt near-term revenue, with positive revenue only after 2028. Shorting after a 22% five-day fall with about 15% of float short means chasing, so the desk should wait for triggers. Tier: watch. Direction: short (weak lean). Horizon: 40 days. Confidence: low-moderate.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-16 00:35:17.215422",
+  "kind": "lead_dismissed",
+  "ref": "521",
+  "payload": {
+   "reason": "Recommendation: no short on GDS. Keep on watch, armed only for a relief long. Driver is real but GDS is the wrong instrument and the move has already happened. DUOL.PLACEHOLDER dropped. Research limited by ran-out search calls; several items unverified."
+  }
+ },
+ {
+  "ts": "2026-12-16 00:56:24.923061",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "CVI",
+      "IEP"
+     ],
+     "direction_lean": "short",
+     "driver": "CVR Energy closed the roughly $4.8B Marathon refinery purchase on Dec 15, funded by about $2.8B of secured debt, $800M of Trafigura equity and $500M of primary CVI equity. CVI shares are down more than half since early November. IEP holds about 58% of CVI and has a roughly $1.4B holdco maturity in May 2027, a B+ rating and pledged units.",
+     "why_now": "The deal closed Dec 15, Brett Icahn resigned the same day, and Trafigura's crude supply obligations began. The levered balance sheet and IEP's refinancing gap are visible in the 8-Ks now. A reported $250M pre-close secondary sale by an IEP subsidiary near double today's CVI price is a possible overhang.",
+     "angle": "Check first: (1) the CVI price path and whether the 50% drop already prices the leverage. Without new information the CVI short may be late, so IEP may be the cleaner expression. (2) IEP's indicated NAV, the pledged-unit terms and the margin or LTV triggers in its 10-Q. (3) Whether the $250M subsidiary sale actually happened, using Form 4 or 13D filings. (4) The weekly Gulf Coast and Midcon crack spreads and the CVI ABL draw. Kill if the cracks stay strong enough to delever quickly, if IEP announces a refinancing, or if there is a short squeeze after the decline.",
+     "measurable_by": "CVI and IEP 8-Ks, 10-Q and 13D/Form 4 filings; IEP unit price versus NAV; weekly refinery crack spreads (EIA); IEP bond yields.",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/813762/000110465926137429/tm2629898d3_8k.htm",
+      "https://www.sec.gov/Archives/edgar/data/1376139/000137613926000054/cvi-20261215.htm",
+      "https://www.ibtimes.com.au/cvr-energy-shares-fall-marathon-refinery-deal-1877874"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [],
+     "from_missions": [
+      1651
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "GRAL",
+     "lean": "long",
+     "reason": "The desk already holds GRAL on watch, and the headlines are unverified: three separate flags each describe a different approval scope. A long needs confirmation of the actual FDA action and the payer channel before any trade. A pop after the headline also falls under the no-sympathy-chase rule.",
+     "idea": "GRAIL Galleri FDA approval headlines"
+    },
+    {
+     "ticker": "ILMN",
+     "lean": "long",
+     "reason": "Supplier read-through is immaterial to Illumina's size, and the GRAIL approval itself is unconfirmed.",
+     "idea": "Illumina as sequencing supplier to Galleri"
+    },
+    {
+     "ticker": "PRAX",
+     "lean": "unclear",
+     "reason": "The CRL has already been absorbed, and the Jan 29 ulixacaltamide date is more than 6 weeks away. The dossier shows no clear policy shift, so the read-through is case-specific.",
+     "idea": "Praxis CRL and FDA friction read-through"
+    },
+    {
+     "ticker": "DYN",
+     "lean": "short",
+     "reason": "The Jan 21 PDUFA is outside the 6-week window, and the dossier shows no evidence the FDA is tightening on surrogate endpoints.",
+     "idea": "Dyne z-rostudirsen as surrogate-endpoint analogue"
+    },
+    {
+     "ticker": "FFAI",
+     "lean": "short",
+     "reason": "The dilution and delisting story is real, but it is probably too illiquid or sub-$1 to meet the tradability filter, and the market-cap figures are the author's estimates.",
+     "idea": "Faraday Future, Planet Green, Xcel Brands and Erasca financing 8-Ks"
+    },
+    {
+     "ticker": "FRO",
+     "lean": "unclear",
+     "reason": "The Hormuz mine claims are unconfirmed and are not the cause of the tanker equity moves. The equity drops are muddied by ex-dividend dates, so there is no clean measurable driver.",
+     "idea": "Hormuz mine claims and tanker equities"
+    },
+    {
+     "ticker": "NBIS",
+     "lean": "short",
+     "reason": "The desk has repeatedly researched and killed NBIS, and the dossier for this idea contains no findings.",
+     "idea": "Nebius unfunded 2027 capex gap"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-16 01:03:51.706025",
+  "kind": "thesis_opened",
+  "ref": "75",
+  "payload": {
+   "tier": "watch",
+   "ticker": "CVI",
+   "summary": "Watch tier, not a trade. The lean is short CVI only on a trigger, with a 30-day horizon. IEP is a pass as a trade because of its small free float, tight borrow (unverified), and possible bondholder announcements. The note gives no probability or expected move, so those fields are set to 0. Triggers are a CVR Energy/Icahn/offering headline (short), a close below $19.50 (short), and an Icahn Enterprises notes/refinancing headline (fast check with a long CVI lean). The idea is killed if IEP refinances without selling CVI stock or the diesel crack rises above $75.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-16 01:26:30.779679",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "ANNX",
+     "lean": "short",
+     "reason": "The ARCHER II extension to a month-24 primary endpoint is a company-disclosed delay, but the repricing is likely already under way or done. There is no price action or coverage data to check. The next binary event is months away, which fails the six-week test. No first-hand data series gives a measurable driver in the window. The desk's liquidity rules would also apply, and a post-drop short in a cash-funded biotech carries squeeze risk.",
+     "idea": "Annexon extends the Phase 3 ARCHER II trial of vonaprument in geographic atrophy to a month-24 primary endpoint, delaying the readout for its lead asset."
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-16 01:56:30.040922",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "ANNX"
+     ],
+     "direction_lean": "short",
+     "driver": "ARCHER II did not stop at the Month 15 interim. The trial continues to Month 24, pushing US sub-study data out about 6 months. A raise is likely, and the $200M Oxford loan tranches tied to vonaprument may be complicated. The stock fell roughly 30-36% after hours on Dec 15.",
+     "why_now": "The financing window is open and the nearer-term catalyst (tanruprubart CHMP opinion expected Jan 2027) is a likely trigger for a raise. A raise or loan-tranche disclosure could arrive within six weeks. The risk is that the drop already prices this.",
+     "angle": "First check the post-drop price and market cap against $213.4M cash (Sep 30) and liquidity. Then read the Oxford loan agreement for tranche conditions tied to vonaprument, and look for any shelf or ATM filing. Do not short a stock that has already fallen 35% unless the financing risk is not priced. It is killed if the company announces a raise at a premium, or if the tanruprubart CHMP opinion comes early and positive.",
+     "measurable_by": "8-K and 10-Q loan terms, S-3/424B filings, ATM usage, and the CHMP opinion date.",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1528115/000119312526497468/d151981d8k.htm",
+      "https://www.sec.gov/Archives/edgar/data/1528115/000119312526453585/annx-20260930.htm",
+      "https://markets.businessinsider.com/news-release/2026/12/15/3422135/0/en/annexon-announces-vonaprument-phase-3-archer-ii-trial-in-geographic-atrophy-continues-to-month-24-primary-endpoint-6hqa6t"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1658
+     ]
+    },
+    {
+     "tickers": [
+      "KOD"
+     ],
+     "direction_lean": "short",
+     "driver": "PEAK Phase 3 (KSI-101, MESI) was positive, but Kodiak launched an equity offering the same day. The shares had roughly tripled on DAYBREAK and were bid up into the readout. Analyst targets average about $135. Cash is constrained through the BLA, with a 3M-share offering and $69M of ATM sales after Q3.",
+     "why_now": "The positive readout is out, the offering priced the same day, and the stock may fade as the offering settles. A sell-the-news setup is already visible.",
+     "angle": "Verify the 15 Dec close, the offering price and size from the 424B5, and the move versus the offer price. Confirm whether the Zenkuda BLA was filed and how much runway remains. It is killed if the stock holds above the offer price on volume, or if the company confirms funding through approval.",
+     "measurable_by": "424B5 offering terms, 8-K, price and volume versus offer price, 10-Q cash and ATM disclosures.",
+     "sources": [
+      "https://www.stocktitan.net/news/KOD/keyzelody-tm-ksi-101-meets-primary-and-key-secondary-endpoints-in-lhelwqe9yiod.html",
+      "https://www.prnewswire.com/news-releases/keyzelody-ksi-101-meets-primary-and-key-secondary-endpoints-in-phase-3-peak-study-in-patients-with-macular-edema-secondary-to-inflammation-mesi-demonstrating-a-potential-new-intravitreal-biologic-therapy-with-a-fast-and-powe-302967743.html"
+     ],
+     "urgency": "now",
+     "priority": 2,
+     "from_leads": [],
+     "from_missions": [
+      1657
+     ]
+    },
+    {
+     "tickers": [
+      "ILMN"
+     ],
+     "direction_lean": "unclear",
+     "driver": "The Galleri royalty to Illumina restarts in late Dec 2026, with Q1 2027 the first full hit. Galleri was approved Dec 15, and Illumina is sole sequencing supplier and holds a 14.5% stake in GRAIL.",
+     "why_now": "The royalty restart is dated and filing-visible within the window. Approval is a real catalyst for the supplier's volume and royalty stream, but Medicare payment is not until 2029 or later.",
+     "angle": "First size the royalty against Illumina's revenue and confirm the terms from the GRAIL 8-K. If it is immaterial, drop it. GRAIL itself is already on the desk watch list, so only the non-obvious supplier leg is worth work.",
+     "measurable_by": "GRAIL 8-K dated 15 Dec 2026 (royalty terms), Illumina filings, Galleri test volumes.",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/0001699031/000162828026079335/gral-20261215.htm",
+      "https://www.fda.gov/medical-devices/recently-approved-devices/galleri-p260005"
+     ],
+     "urgency": "soon",
+     "priority": 2,
+     "from_leads": [],
+     "from_missions": [
+      1655
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "ZIM",
+     "lean": "unclear",
+     "reason": "Merger arbitrage with a roughly 9.5% spread on a pending Israeli government approval. The approval has no date inside six weeks, and the outcome is a binary political event rather than a measurable driver.",
+     "idea": "Hapag-Lloyd/FIMI revised ZIM proposal and Israel golden share"
+    },
+    {
+     "ticker": "HEI",
+     "lean": "short",
+     "reason": "The post-print drop has already happened. Cash conversion was weak, but the one-off explanations are plausible, and nothing dated is coming in the window.",
+     "idea": "HEICO earnings aftermarket read"
+    },
+    {
+     "ticker": "NBIS",
+     "lean": "short",
+     "reason": "Researched and rejected repeatedly in the last 7 days. No new information; the funding-gap thesis is already covered.",
+     "idea": "Nebius 2027 capex gap funding chain"
+    },
+    {
+     "ticker": "SMCI",
+     "lean": "short",
+     "reason": "Held by the desk and rejected recently. The new indictment is mostly priced and its paragraph-level details are second-hand.",
+     "idea": "Super Micro/Megaspeed superseding indictment"
+    },
+    {
+     "ticker": "JELD",
+     "lean": "short",
+     "reason": "The notice is a sub-$1 price notice, so there is no forced selling from it. The equity figure is unverified, and the restructuring has already been done.",
+     "idea": "Delisting notice sweep"
+    },
+    {
+     "ticker": "FRO",
+     "lean": "unclear",
+     "reason": "The 10-18% five-day drop already reflects fading headlines. The mine claims are contradicted by official sources and the freight data is mixed.",
+     "idea": "Hormuz mine claims and tanker freight"
+    },
+    {
+     "ticker": "FFAI",
+     "lean": "short",
+     "reason": "Dilution risk is high, but the stock is at about $0.11, below the $1 tradability floor.",
+     "idea": "Faraday Nasdaq delisting and reverse split"
+    },
+    {
+     "ticker": "CVI",
+     "lean": "unclear",
+     "reason": "Already on the desk watch list, and the dossier is a single unsourced note with no URLs.",
+     "idea": "CVI/IEP post-Marathon holdco squeeze"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-16 02:56:35.538352",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "KOD"
+     ],
+     "direction_lean": "short",
+     "driver": "Kodiak launched a 3,000,000-share underwritten offering on 15 Dec, the day after positive PEAK phase 3 topline data. The stock is up about 3.7x since late September to roughly $128, near the average analyst target of about $135. The data are sham-controlled with no numeric comparison to steroids or anti-VEGF agents.",
+     "why_now": "The offering is priced or pricing now, so the sell-the-news and dilution repricing plays out over the next days. Fade setups after a roughly 3.7x run into a raise fit the desk's lessons on public-data drivers that have already re-rated.",
+     "angle": "First, retrieve the final 424B5 for price, size and greenshoe, and compare the offer price with the last close. If the deal priced at a small discount and the stock holds, the short is dead. Then check Week 24 versus the Week 20/24 averaged primary endpoint, short interest and borrow, and options implied move. Kill if the stock holds above the offer price for 3 sessions with volume. Treat REGN and EYPT only as secondary read-throughs.",
+     "measurable_by": "The 424B5 and pricing press release, daily KOD price and volume against the offer price, borrow data, and the PEAK full data presentation.",
+     "sources": [
+      "https://finance.yahoo.com/healthcare/articles/kodiak-sciences-announces-proposed-public-225000929.html",
+      "https://www.stocktitan.net/news/KOD/keyzelody-tm-ksi-101-meets-primary-and-key-secondary-endpoints-in-lhelwqe9yiod.html",
+      "https://www.ibtimes.com.au/kodiak-keyzelody-phase-3-vision-results-1880545"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [],
+     "from_missions": []
+    },
+    {
+     "tickers": [
+      "ANNX"
+     ],
+     "direction_lean": "short",
+     "driver": "The Dec 15 8-K shows ARCHER II missed the Month 15 threshold and the DMC recommended continuing to Month 24. Topline data slip to Q3 2027 and the GBS BLA submission slips from Q4 2026 to Q1 2027. About $115M of ATM capacity remained at Sept 30, and the Oxford loan tranches are milestone-dependent.",
+     "why_now": "The stock fell roughly 30-36% on the news. The live ATM is the dilution channel, and the approval-linked loan money has been pushed out.",
+     "angle": "Check whether the fall has already priced the dilution. Verify cash of $213.4M against burn and runway, since the release says 'into 2028' while the 10-Q says 'at least twelve months'. Read the Oxford loan agreement to see whether the Month 15 result affects the Term B milestone. Watch daily volume for ATM selling and any 424B5, S-3 or FWP. Kill if the stock stabilises on low volume and cash covers the extended trial comfortably. Consider BIIB only as a minor relative-positive read-through.",
+     "measurable_by": "The 8-K, the 10-Q ATM disclosures, the 10-K or next 10-Q for ATM usage, the SEC index for new offerings, and the Oxford loan agreement milestone definitions.",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1528115/000119312526497468/d151981d8k.htm",
+      "https://www.sec.gov/Archives/edgar/data/1528115/000119312526453585/annx-20260930.htm"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": []
+    },
+    {
+     "tickers": [
+      "WHR"
+     ],
+     "direction_lean": "short",
+     "driver": "Whirlpool moves from the S&P MidCap 400 to the SmallCap 600 before the 21 Dec open, and its bonds and CDS are distressed, with CDS past 1,000bp. The index move itself is scheduled, but the credit deterioration is not.",
+     "why_now": "The index change takes effect within days. Passive flows are net negative for a stock leaving the 400 for the 600, unless the 600 weight outweighs the selling, and that is what needs checking. Credit stress is the potentially unpriced part.",
+     "angle": "First quantify passive flows: MidCap 400 versus SmallCap 600 passive AUM and the implied net buy or sell as a percentage of average daily volume. Then check the price action since the announcement. If the stock has already fallen or the move is a net buy, the flow edge is gone. Next verify CDS and bond levels, upcoming maturities, liquidity and covenants in the 10-Q. Kill if the net flow is positive, or if liquidity is ample with no near-term maturities and the stock has rebounded.",
+     "measurable_by": "The S&P announcement and index share-change data, WHR bond and CDS quotes, the 10-Q debt maturity table and covenants, and daily volume and price into the 21 Dec open.",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1674335/000167433526000149/jeld-20261211.htm"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": []
+    },
+    {
+     "tickers": [
+      "ZIM"
+     ],
+     "direction_lean": "long",
+     "driver": "Hapag-Lloyd and FIMI submitted a revised proposal to Israel's Government Companies Authority on 14 Dec at an unchanged $35 cash price. ZIM closed at $31.95, a gross spread of about 9.5%.",
+     "why_now": "The revised proposal restarts a new Israeli application, and Israeli approval of the revised structure is the swing event. The spread is wide for a cash deal, reflecting golden-share and foreign-ownership risk.",
+     "angle": "Verify the outside date, the termination fee and the antitrust status, since Brazil is conflicting. Read the revised proposal for the golden-share mechanics and the Gulf-shareholder (QIA, PIF) ownership issue. Check the more-than-10% shareholder group's vote demand. Estimate the downside price if the deal breaks. Kill if the break price is near $20 and the timeline runs beyond about 6 months, since the spread then gives no edge. The Hormuz ban on Israel-calling ships is an operational risk to ZIM standalone value.",
+     "measurable_by": "Israeli GCA decisions, SEC and 6-K filings and the merger agreement for outside date and termination fee, antitrust clearances, and the daily ZIM spread to $35.",
+     "sources": [
+      "https://en.globes.co.il/en/article-hapag-lloyd-fimi-again-improve-zim-offer-1001567373",
+      "https://www.freshplaza.com/north-america/article/9878300/israel-closes-review-of-original-hapag-lloyd-fimi-zim-deal-structure/",
+      "https://www.prnewswire.com/il/news-releases/zim-to-be-acquired-by-hapag-lloyd-for-35-00-per-share-in-cash-at-aggregate-cash-consideration-of-approximately-4-2-billion-new-israeli-company-new-zim-to-acquire-portion-of-zims-business-302688714.html"
+     ],
+     "urgency": "soon",
+     "priority": 2,
+     "from_leads": [],
+     "from_missions": []
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "GRAL",
+     "lean": "long",
+     "reason": "The only source is a single headline, with no official FDA confirmation and a low flag probability. The desk already holds a GRAL watch, and a headline pop is subject to the no-sympathy-chase rule. Verify on fda.gov before anything.",
+     "idea": "FDA approval of GRAIL's Galleri and read-through to Illumina"
+    },
+    {
+     "ticker": "ILMN",
+     "lean": "long",
+     "reason": "Supplier read-through is small relative to Illumina's size and depends on the unverified GRAIL approval.",
+     "idea": "Illumina as Galleri sequencing supplier"
+    },
+    {
+     "ticker": "SMCI",
+     "lean": "short",
+     "reason": "The desk already holds an open SMCI watch and it was rejected within the last week. The Dec 8 indictment adds no new dollar totals, and the Asia revenue exposure looks modest.",
+     "idea": "Super Micro export-control and governance risk"
+    },
+    {
+     "ticker": "NVDA",
+     "lean": "short",
+     "reason": "Recently rejected, with no new data. China share is already down to about 9.5%, and the Dec 15 halt of China-compliant products appears priced.",
+     "idea": "Nvidia Megaspeed and China export exposure"
+    },
+    {
+     "ticker": "CVI",
+     "lean": "short",
+     "reason": "The desk already holds a CVI watch. No signed IEP refinancing or dated catalyst inside about six weeks apart from the 18 Dec VWAP window, and cracks are still elevated.",
+     "idea": "CVI/IEP holdco squeeze after the Marathon close"
+    },
+    {
+     "ticker": "JELD",
+     "lean": "short",
+     "reason": "The restructuring is mostly settled, the equity is a sub-$1 name and fails the tradability filter, and the 2028 term loan status is unverified.",
+     "idea": "JELD-WEN sub-$1 notice and creditor leverage over equity"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-16 03:56:27.914373",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "IEP",
+      "CVI"
+     ],
+     "direction_lean": "short",
+     "driver": "IEP holdco faces a ~$1.4B 5.25% notes maturity in May 2027 with uncertain refinancing. Icahn has ~$1.3B of personal pledged-unit loans. The Dec 23 distribution may be paid in units priced off a Dec 18 VWAP, so a large number of units could be issued at depressed prices. S&P has cut to B+, and Moody's reportedly to B3. CVI took on leverage to close the ~$4.8B Marathon deal.",
+     "why_now": "The Marathon deal closed Dec 15. The Dec 18 VWAP pricing and the Dec 23 distribution are within days. Dilution mechanics and rating actions are visible now. Diesel cracks are off their September records, which matches the desk's pattern of a levered Icahn entity selling into strength with cracks normalising.",
+     "angle": "First, read the IEP 8-K and distribution terms: the unit-versus-cash election, the VWAP window and the implied unit count. Then pull the pledge margin test terms, which use indicative NAV rather than unit price, and the post-Dec 15 unit price. Check IEP CDS and bond prices on the 2027 notes. Check whether CVI's dividend and collateral terms changed, and where the CRAK crack is. IEP units are the cleaner short. The kill conditions are a refinancing or asset-sale announcement that covers the May notes, or a cash-only distribution. CVI is secondary. The desk already holds CVI as a watch, so only add it if leverage or dividend news is new. Check borrow and liquidity on the units.",
+     "measurable_by": "IEP 8-K and distribution notice (unit count and VWAP), 2027 notes price/yield, IEP unit price, Form 4 and 13D pledge filings, CVI 8-K, weekly diesel crack and CRAK ETF",
+     "sources": [
+      "sec.gov/Archives/edgar/data/813762/000110465926137429/tm2629898d3_8k.htm",
+      "sec.gov/Archives/edgar/data/1376139/000137613926000054/cvi-20261215.htm",
+      "247wallst.com/investing/2026/11/27/icahn-enterprises-warns-it-may-not-be-able-to-refinance-1-4-billion-due-in-may/",
+      "sec.gov/Archives/edgar/data/1376139/000119312526498040/xslSCHEDULE_13D_X02/primary_doc.xml"
+     ],
+     "urgency": "now",
+     "priority": 5,
+     "from_leads": [],
+     "from_missions": [
+      1679
+     ]
+    },
+    {
+     "tickers": [
+      "KOD"
+     ],
+     "direction_lean": "short",
+     "driver": "Kodiak launched a 3.0M-share primary offering (plus a 450k option) on Dec 15, the same day as the PEAK data. 61% of sham patients discontinued by Week 24, mostly for rescue, so the control comparison is weak. The stock had run ~260% in 60 days to ~$128, against a ~$135 average target. The data were disclosed as preliminary.",
+     "why_now": "Offering pricing and the post-offering tape are happening this week. Quality-of-data scrutiny from analysts and the FDA read-through are likely to land in the same window. Little upside remains to targets.",
+     "angle": "Find the 424B5 and pricing: the discount to the last price and the final size. Check the Dec 16 and 17 closes against the offer price. Dig into the missing-data handling and the sham rescue rates against the FDA's expectations for the primary endpoint. Check short interest and borrow. The kill conditions are a trade that holds above the offer price on strong volume, or an analyst consensus that accepts the sham handling. Avoid the name if borrow is expensive or there is a squeeze risk after a 260% run.",
+     "measurable_by": "424B5 and pricing press release, daily price and volume vs offer price, PEAK data tables (discontinuations, imputation method), short interest and borrow",
+     "sources": [
+      "finance.yahoo.com/healthcare/articles/kodiak-sciences-announces-proposed-public-225000929.html",
+      "prnewswire 302938390"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1678
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "GRAL",
+     "lean": "unclear",
+     "reason": "Already on the desk watch list. The FDA approval headline is public, and adoption and reimbursement are slow legs with no first-hand data yet.",
+     "idea": "GRAIL Galleri FDA approval; ILMN sequencing demand"
+    },
+    {
+     "ticker": "NBIS",
+     "lean": "short",
+     "reason": "The funding gap is third-party arithmetic. Q4 prepayments and ATM use are unreported until the February print. The desk has researched and killed NBIS repeatedly, and no new information arrived.",
+     "idea": "Nebius funding gap vs 2027 capex"
+    },
+    {
+     "ticker": "ANNX",
+     "lean": "short",
+     "reason": "The stock already fell 31-36% after hours. The price data conflict, the ATM is only a likely route, and the Oxford milestone is unconfirmed. The next catalysts are in January and later.",
+     "idea": "Annexon financing after the ARCHER II delay"
+    },
+    {
+     "ticker": "FRO",
+     "lean": "unclear",
+     "reason": "The Hormuz incident data are contested and mostly unverified. Tanker equities have already fallen 10-18% and appear to track oil and rates rather than attack headlines, so there is no clear direction.",
+     "idea": "Tanker equities on Hormuz risk and TD3C"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-16 04:56:42.568385",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "ZIM"
+     ],
+     "direction_lean": "unclear",
+     "driver": "Merger arbitrage on ZIM/Hapag-Lloyd at $35 versus about $31.95, a gross spread of about 9.5%. The Israeli golden-share approval is unresolved, and a revised proposal went to the GCA on 14 Dec. A new Iranian ban on ships calling at Israeli ports from 1 Jan 2027 adds routing risk.",
+     "why_now": "The revised proposal was filed 14 Dec and a government decision could come any time. The Iranian ban takes effect 1 Jan. The spread should move on either event within six weeks.",
+     "angle": "First, confirm the decision-maker and process, since Ynet and Globes name different ministers. Second, check whether the GCA or ministers have set a timetable. Third, check whether the $160M termination fee really excludes golden-share failure; the dossier says it does, which makes downside to the unaffected price larger. Fourth, test the 75-82% implied odds against the unaffected pre-deal price. Kill the idea if the government signals a veto or if the spread has already collapsed. The long-the-spread versus short-ZIM choice depends on those odds.",
+     "measurable_by": "ZIM price versus the $35 offer, GCA and Israeli ministry announcements, ZIM 6-K filings, Hapag-Lloyd statements, and the Outside Date mechanics in the merger agreement (17 Feb 2027, auto-extends to 30 Jun 2027).",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1654126/000117891326000483/exhibit_99-1.htm",
+      "https://www.sec.gov/Archives/edgar/data/1654126/000117891326005689/zk2636629.htm"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [],
+     "from_missions": []
+    },
+    {
+     "tickers": [
+      "FRO",
+      "DHT",
+      "STNG"
+     ],
+     "direction_lean": "unclear",
+     "driver": "Tanker equities fell 10-17% in five sessions while Hormuz transits are sharply lower but not zero. The freight premium is now a transit premium on TD3C. Outside-strait rates have normalised more than the headlines suggest. Oil is pricing surplus rather than attacks.",
+     "why_now": "Iran's conditional reopening claim and a weekend of two-sided headlines are driving the move. The dossier says freight data is stale, so a fresh TD3C print and PortWatch counts could confirm or reverse the equity drop within days.",
+     "angle": "First, get current TD3C/TD3 and TCE rates beyond the stale week to 4 Dec, plus verified AIS or PortWatch transit counts. Then decide whether the five-session drop is a buying opportunity (rates still high, per the Frontline CEO) or the start of a rate normalisation. Pass if rates fall in line with equities. Rank by spot exposure: FRO and DHT are more spot-exposed, and the refiners (MPC, VLO, PSX) are only a read-across.",
+     "measurable_by": "Baltic TD3C and TD3 prints, TCE earnings from company updates, PortWatch and AIS transit counts for Hormuz, UKMTO incident reports.",
+     "sources": [
+      "gulfnews.com, redirects-170-ships article (UKMTO weekly)",
+      "rivieramm.com, 30+ VLCCs out of service article",
+      "investingLive"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": []
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "SMCI",
+     "lean": "short",
+     "reason": "Already held on the watch list and rejected in the last 7 days. The indictment details are only from secondary sources, the 44% customer does not match Company-1, and SMCI's Asia share is now small at 5.5%. No new first-hand data.",
+     "idea": "Super Micro indictment and Nvidia channel exposure"
+    },
+    {
+     "ticker": "DELL",
+     "lean": "short",
+     "reason": "Recently rejected. Its Dec 11 drop is already priced and nothing new has been verified.",
+     "idea": "Dell read-across from the Nvidia server diversion allegations"
+    },
+    {
+     "ticker": "NVDA",
+     "lean": "unclear",
+     "reason": "Recently rejected. The reporting change obscures Southeast Asia exposure but there is no measurable near-term repricing event.",
+     "idea": "Nvidia China/SEA revenue visibility"
+    },
+    {
+     "ticker": "RFL",
+     "lean": "short",
+     "reason": "Micro-cap with illiquid, sub-$1 style names that fail the tradability filter. Evidence is filings noise and the outcome depends on slow cure paths.",
+     "idea": "Small-cap dilution and reverse-split sweep (FFAI, RFL, REKR, RANI, TYGO)"
+    },
+    {
+     "ticker": "TYGO",
+     "lean": "long",
+     "reason": "Bid-price deadline is Jun 7, 2027, which is too far away. The CFO buy is not enough on its own, and it likely fails the liquidity filter.",
+     "idea": "Tigo Energy insider buy"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-16 05:26:18.098015",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "GRAL",
+     "lean": "long",
+     "reason": "Single unverified qz.com headline via Google News RSS, with a low triage probability (p=0.17). The claim of FDA approval of Galleri for adults over 50 has no confirmation from an FDA release or a company filing. GRAIL's PMA was still under review, so approval would be a major surprise. GRAL is already on the desk's watch list (open), and a stock that ran on the news needs new information to qualify. The buyer channel is also unresolved: Medicare coverage requires separate legislation (the MCED Act), so FDA approval alone does not create a reimbursable market within six weeks. Under the desk rules, this stays a watch until the FDA database or an 8-K confirms it.",
+     "idea": "GRAIL Galleri FDA approval for adults over 50 as a single-product re-rating"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-16 05:56:47.056150",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "JELD"
+     ],
+     "direction_lean": "short",
+     "driver": "JELD-WEN equity is junior to $834M of first-lien debt after the recapitalisation. The NYSE continued-listing notice follows from that, with a cure period and a possible reverse split. Forced-selling and dilution flow continues into year-end.",
+     "why_now": "The December 8-Ks are filed and the NYSE cure clock is running. Year-end tax-loss selling and a reverse-split vote or announcement could land within six weeks.",
+     "angle": "First confirm the current price, market cap and daily dollar volume, since the dossier says price series may not be split-adjusted. Then read the Dec 1 and Dec 11 8-Ks for first-lien terms, any warrants or equity issuance, the NYSE cure deadline and the reverse-split timetable. Check short borrow cost and short interest. Kill it if the stock is below $1 or illiquid, if the equity is already priced as an option, or if the recapitalisation includes an equity cure or a debt-for-equity swap that de-risks the stub.",
+     "measurable_by": "JELD 8-Ks and NYSE notice on EDGAR, first-lien credit agreement terms, daily price and volume, borrow rate",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1674335/000167433526000149/jeld-20261211.htm",
+      "https://www.sec.gov/Archives/edgar/data/1674335/000119312526472333/d168719d8k.htm",
+      "https://www.sec.gov/Archives/edgar/data/1674335/000167433526000146/jeld-20261201.htm"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1713
+     ]
+    },
+    {
+     "tickers": [
+      "AAOI"
+     ],
+     "direction_lean": "short",
+     "driver": "AAOI has a $550M ATM, but its current 120M-share authorization cannot cover it. A special meeting to raise the authorization has not yet been scheduled. Once a proxy is filed, the overhang becomes explicit and dilution would follow.",
+     "why_now": "A preliminary or definitive proxy for the special meeting, and ATM sales under the existing authorization, would be visible in filings within weeks. Year-end flow adds pressure.",
+     "angle": "Check the 424B5 and 8-Ks for sales to date and remaining shares under the authorization. Compute dilution at the current price and compare it with the ~120M cap. Look for a proxy filing date and the vote threshold. Compare the price run-up with the dilution; if the stock has already sold off on the ATM, the edge is gone. Check borrow cost and short interest, since a squeeze is a risk for an AI-optics name. Kill it if the company raises through a convertible instead, or if large AI-optics orders reset the narrative.",
+     "measurable_by": "AAOI 424B5 and ATM sales disclosures, 8-K and proxy (DEF 14A or PRE 14A) filings, share count in the 10-Q/10-K, daily price and volume",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1697851/000119312526496219/d185374d424b5.htm"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1713
+     ]
+    },
+    {
+     "tickers": [
+      "APLD",
+      "IREN"
+     ],
+     "direction_lean": "short",
+     "driver": "Neocloud funding is becoming a timing problem. Nvidia's 10-Q flags neocloud funding delays and a possible buy-back of unsold capacity. Applied Digital's Meta-leased notes priced about 150 bps wider than its earlier 7% notes, and two APLD campuses still need Q1 2027 project finance. IREN has about $6B of FY27 capex unsecured and cash down from $7.6B to $5.8B.",
+     "why_now": "Wells Fargo says credit risk is now delaying projects. Microsoft capacity delays at IREN Texas and Nebius New Jersey are visible. APLD's financing windows fall in the next few weeks and quarters.",
+     "angle": "Both names are already held or researched (APLD small and open, IREN watch killed repeatedly), so this goes forward only if something material has changed. The new element is the wider APLD coupon and the 10-Q buy-back disclosure. Verify the APLD note terms against the earlier 7% issue, the project-finance status for the two campuses, and any Microsoft or Meta schedule changes in filings. Prefer the relative trade: APLD or IREN versus secured-funding peers such as CRWV. Kill it if project finance for the two campuses closes at reasonable terms or the stocks have already dropped sharply.",
+     "measurable_by": "APLD note prospectus and pricing 8-K, IREN 6-K and quarterly capex and cash figures, Nvidia 10-Q risk factors, Microsoft and Meta lease disclosures",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_6k.htm",
+      "Blockspace Media"
+     ],
+     "urgency": "soon",
+     "priority": 2,
+     "from_leads": [],
+     "from_missions": [
+      1711
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "REKR",
+     "lean": "short",
+     "reason": "ATM of up to roughly 59% dilution at $0.19 is attractive on paper, but the stock trades below $1, so it fails the tradability filter.",
+     "idea": "Short REKR on ATM dilution and the note deferral"
+    },
+    {
+     "ticker": "FFAI",
+     "lean": "short",
+     "reason": "Reverse-split authority up to 1-for-80 is notable, but a CEO insider buy and the pending sale of the automotive business muddy the direction. Low price and liquidity are a concern, and there is no confirmed near-dated trigger.",
+     "idea": "Short FFAI on reverse-split and restructuring"
+    },
+    {
+     "ticker": "OPTT",
+     "lean": "unclear",
+     "reason": "Conflicting share counts across sources and unverified prices make the driver unmeasurable. It is also a micro-cap with delinquent filings.",
+     "idea": "OPTT reverse splits and NYSE American delinquency"
+    },
+    {
+     "ticker": "NBIS",
+     "lean": "short",
+     "reason": "It has been researched and killed repeatedly and sits in the recent rejects. The $6-11B funding gap is not new information.",
+     "idea": "Short NBIS on the funding gap"
+    },
+    {
+     "ticker": "CRWV",
+     "lean": "short",
+     "reason": "Already researched as a watch (closed). The secured loan at about 7.4% shows the market is open for contract-backed debt, which weakens a short. The equity dilution and Nasdaq-100 exit are already known.",
+     "idea": "Short CRWV on unsecured bond yields near 18%"
+    },
+    {
+     "ticker": "NVDA",
+     "lean": "short",
+     "reason": "It is in the recent reject list, and the buy-back disclosure is already in the price after the large drawdown.",
+     "idea": "Short NVDA on neocloud guarantee exposure up to $118B"
+    },
+    {
+     "ticker": "CIFR",
+     "lean": "unclear",
+     "reason": "No secured-debt confirmation was found, so there is no measurable driver.",
+     "idea": "CIFR convert-led funding"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-16 06:26:16.730028",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "CRWV",
+     "lean": "short",
+     "reason": "CRWV was researched and closed as a watch within the last 7 days, and the flag has no new information. The CDS widening to 1,400bp is a November datapoint from a secondary source (tokenpost) and is already stale and likely priced. The desk's own notes show the AI/neocloud complex was already hit hard on Nov 5. The flag needs fresh first-hand evidence (a debt issue priced at a wider spread, an 8-K on financing, or a hyperscaler comment on delayed capacity) before it qualifies.",
+     "idea": "CoreWeave CDS above 1,400bp signals higher default risk and costlier financing for the GPU buildout; short CRWV or the neocloud complex."
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-16 06:56:43.734316",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "WHR"
+     ],
+     "direction_lean": "short",
+     "driver": "Whirlpool credit distress: CDS reportedly above 1,000bp, B1/B ratings, dividend suspended, unsecured 2030/2033 notes primed by June second-lien swap. Index migration from S&P MidCap 400 to SmallCap 600 before the open on Dec 21.",
+     "why_now": "The index change takes effect Dec 21, within a week. Credit stress is visible now and the stock is at a 17-year low. The flow is the uncertain part: a move to the SmallCap 600 usually means net buying because the weight there is larger, so the index leg may work against a short.",
+     "angle": "First size the net index flow: WHR's weight in the S&P 600 versus the 400, and how much passive money tracks each. If the flow is net buying, the short is only a post-effective-date play. Then check the Q4 cash path against the net-debt target of under $4.5bn at year end (about $6.6bn at Sept 30, with cash of $1.10bn versus Moody's above $2bn). Look at the 10-Q, the notes' covenant and collateral terms (domestic plants excluded from collateral) and the next maturities. Kill it if asset-sale proceeds close or the debt target is credibly met, or if the squeeze from index buying outweighs the credit story. Also check whether the Electrolux-Midea tie-up is a real US competitive threat, and the read-across to MYR.AX, which is not a clean link.",
+     "measurable_by": "S&P Dow Jones Indices announcement and index weights; WHR 5y CDS and bond prices (TRACE); 10-Q and 8-K filings; the net debt and cash figures reported at year end; short interest.",
+     "sources": [
+      "https://www.briefs.co/news/whirlpool-bonds-slide-as-shares-drop-to-17-year-low/",
+      "https://www.cnbctv18.com/market/whirlpool-corp-share-price-17-year-low-distressed-bonds-insuring-costs-rise-estimates-lowered-downgrades-20050101.htm",
+      "https://www.prnewswire.com/news-releases/whirlpool-corporation-announces-third-quarter-results-302919662.html",
+      "https://finance.yahoo.com/real-estate/articles/moody-cuts-whirlpool-rating-b1-202422737.html"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1719
+     ]
+    },
+    {
+     "tickers": [
+      "PBF",
+      "DK",
+      "VLO"
+     ],
+     "direction_lean": "short",
+     "driver": "Refiners at record quarters while gasoline cracks sit at multi-year lows and diesel cracks are elevated but expected to fade. The market is pricing a margin peak. The desk's mover bank reads refiners selling off on record beats with a supply response (export quotas, restarts) as confirmation for a short.",
+     "why_now": "PBF and DK are down 22-24% over 20 days, so part of the move is already priced and the entry needs care. Gasoline cracks are at multi-year lows now, and the market is trading the peak. CVI is already on the desk watch list and is excluded here.",
+     "angle": "Check the weekly NYH diesel and Gulf Coast gasoline cracks (EIA, CRAK ETF) for a continued drop. A long-diesel/short-gasoline mix by refiner matters: favour the refiners with the most gasoline-heavy yield and the least diesel. Check the Chinese export quota news and US restart and turnaround schedules. Avoid chasing: wait for a bounce. Kill if diesel cracks re-widen, or if an export ban resurfaces (it was floated, then ruled out), which would help US cracks.",
+     "measurable_by": "EIA weekly crack and inventory data, NYH diesel and RBOB futures, refinery utilisation, CRAK ETF.",
+     "sources": [
+      "https://energynewsbeat.co/diesel/iea-says-diesel-stays-tight-into-2027-even-as-prices-fall-and-holiday-travel-feels-it/",
+      "https://cyprusshippingnews.com/2026/12/10/goldman-sachs-sees-diesel-jet-cracks-staying-elevated-into-2027-as-china-limits-exports/"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1724
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "CVI",
+     "lean": "short",
+     "reason": "Already on the desk watch list and open; no new information beyond what is already held. The refiner short is carried by PBF/DK/VLO instead.",
+     "idea": "CVI weakest balance sheet among refiners, Icahn-controlled with small float"
+    },
+    {
+     "ticker": "KOD",
+     "lean": "unclear",
+     "reason": "Offering price, size and proceeds are unverified, the stock reaction is unclear and the readout is already priced. The next catalyst is Q2 2027, beyond the window. A watch only.",
+     "idea": "Kodiak offering and PEAK data"
+    },
+    {
+     "ticker": "MYR.AX",
+     "lean": "long",
+     "reason": "The link to Whirlpool's distress is weak and speculative, and the desk already treats MYR as priced on the David Jones news.",
+     "idea": "Competitor share gain from Whirlpool collapse"
+    },
+    {
+     "ticker": "GRAL",
+     "lean": "unclear",
+     "reason": "No research content provided for mission 1718 and GRAL is already on the desk watch list.",
+     "idea": "Galleri FDA approval royalty and reimbursement path"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-16 07:56:43.082936",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "PBF",
+      "DK"
+     ],
+     "direction_lean": "short",
+     "driver": "US refiner crack spreads are fading from record levels. The Asia-Pacific margin collapse (Viva Geelong margin $10.90/bbl in Nov vs $22.20 in Oct) is a leading indicator. Supply responses (restarts, deferred turnarounds, Chinese export quotas) are building. The desk's mover-bank pattern says refiners selling off on record beats while cracks fade confirms a short.",
+     "why_now": "Viva shares fell about 15.5% on 16 Dec. Diesel is falling and could drop toward 4.65 by January. PBF and DK have already drawn down the most, so the entry needs care. DK is also a controlled refiner (IEP), where the pattern is a dilutive deal or a controlling holder selling into strength.",
+     "angle": "First verify the weekly EIA diesel and gasoline cracks and the 3-2-1 crack against the Q3 print levels. Then pull verified yield mix and hedge cover for PBF, DK and VLO to rank exposure; the current ranking is only a hypothesis. Pair against PSX, which is more resilient, because CRAK is a weak hedge. Check how much of the drawdown has already happened, since a bounce on a Hormuz headline would hurt. Kill if the diesel crack re-widens, if a China export quota cut is confirmed, or if the Hormuz premium lifts product prices. DK also carries about $425M of small-refinery exemption proceeds in Q4, which cushions it.",
+     "measurable_by": "EIA weekly refinery utilisation and distillate stocks, NYMEX ULSD and RBOB cracks, Viva/Ampol margin disclosures, company 8-Ks",
+     "sources": [
+      "https://www.qcintel.com/article/us-refining-margins-hit-pre-war-levels-squeeze-out-europe-79576.html",
+      "https://energynewsbeat.co/diesel/diesel-falls-24-2-cents-to-5-695-narrowing-margins-could-put-deferred-refinery-maintenance-back-in-play/",
+      "https://www.hellenicshippingnews.com/goldman-sachs-sees-diesel-jet-cracks-staying-elevated-into-2027-as-china-limits-exports/"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1730
+     ]
+    },
+    {
+     "tickers": [
+      "DHT",
+      "FRO"
+     ],
+     "direction_lean": "unclear",
+     "driver": "Hormuz-linked tanker equities fell 10-18% in five sessions, while Gulf-loading freight (TD3C about $1.05-1.10m/day) barely moved. The equity move therefore tracks oil headlines rather than freight. Iran's navy claims a mine strike, CENTCOM denies it, and UKMTO has verified only projectiles.",
+     "why_now": "Contested mine claims and a possible reopening proposal make the transit premium two-sided. The TD3C/TD34 ratio of about 3.4x is the downside case if the premium collapses. A DHT newbuild purchase is partly paid in shares at the cycle top.",
+     "angle": "Start by checking for any TD3C print after 4 Dec and the latest daily Hormuz transit counts (floor of about 23/day). A verified mine strike, or a Lloyd's war-risk premium jump, supports the long side. A reopening deal or a TD3C collapse toward TD34 supports the short side, most clearly for FRO, which has high floating debt and Q4 booked days. Direction is not yet clear, so do not enter on the headline alone. Kill if freight and equity stay decoupled with no new data.",
+     "measurable_by": "Baltic Exchange TD3C/TD34 daily prints, Hormuz transit counts (UKMTO/Lloyd's List), war-risk insurance quotes, Brent",
+     "sources": [
+      "https://www.rivieramm.com/news-content-hub/vlcc-hormuz-transit-premium-holds-firm-despite-wider-rate-normalisation-90715",
+      "https://www.thedcn.com.au/news/baltic-exchange-weekly-report-4-december-2026",
+      "https://cyprusshippingnews.com/2026/12/09/vlcc-asset-values-keep-rising-while-freight-moves-sideways/"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [
+      1671
+     ],
+     "from_missions": [
+      1736
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "GRAL",
+     "lean": "short",
+     "reason": "The desk already holds it as a watch. Illumina is no longer a related party and the royalty is small (about $2.6M a quarter), and reimbursement is a 2028-29 story. The dilution risk is real, but the stock has already fallen post-approval.",
+     "idea": "GRAIL Galleri approval and Illumina royalty restart"
+    },
+    {
+     "ticker": "CRWV",
+     "lean": "short",
+     "reason": "The desk already researched it this week, and the neocloud names are held or closed. The key Nvidia 10-Q quotes are second-hand and unverified, and the shares are already down 60-75%. There is nothing new to add.",
+     "idea": "Neocloud funding chain stress via CRWV, IREN, NBIS, APLD, CAT"
+    },
+    {
+     "ticker": "CAT",
+     "lean": "short",
+     "reason": "No order has been confirmed as cancelled. The 7.8% drop is already priced on a headline, and it needs confirmed order data.",
+     "idea": "Caterpillar Nscale Monarch order exposure"
+    },
+    {
+     "ticker": "ANNX",
+     "lean": "short",
+     "reason": "The stock already fell 31-36% on the readout, and the funding concern is a slow leg. The insider buying before the drop is a counter-signal, and no near-term catalyst is measurable.",
+     "idea": "Annexon ARCHER II delay and funding gap"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-16 08:26:16.793324",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "CSTE",
+     "lean": "short",
+     "reason": "Chapter 11 was filed with equity expected to get little or nothing, so the news is already out and the stock has likely collapsed. Price is probably under $1 and the stock is probably not tradable. A short is a crowded, borrow-constrained move after the headline, and no new information was given. Any non-obvious links (distributors, rivals, fabricators) are not evidenced in the flags and need data first.",
+     "idea": "Caesarstone Chapter 11 sale process: equity wipeout and supply/customer disruption"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-16 08:56:39.047050",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "FRO",
+      "STNG",
+      "DHT"
+     ],
+     "direction_lean": "short",
+     "driver": "Hormuz de-escalation and weaker freight. Brent is down to $83.80, the last verified TD3C print is old (4 Dec, WS987.81) and the High Court conceded that TD3C inputs are unrepresentative. A two-day reopening is possible if the US accepts Iran's offer. About 60 VLCC deliveries are expected in 2027, with DHT adding 10 more.",
+     "why_now": "Equities are already down (FRO -17.6% over 5 days, STNG -12.7% over 20 days), but a deal headline would release the shuttle-trade tonnage and compound the newbuild supply. The unresolved question is whether the drop is already priced.",
+     "angle": "First, get the latest TD3C/TD22 prints for 11 and 16 Dec, plus PortWatch transit counts. Second, check the fixed-cover split: FRO has about 68% of Q4 days fixed at $562.6k/day, so it is cushioned, while DHT is spot-exposed and equity-funded. Prefer DHT or the more spot-heavy name over FRO, and check INSW and TNK cover. Third, confirm whether the 5-day drop has already discounted a deal. Kill if the Iran offer collapses and freight rebounds, or if there is no print confirming the rate drop.",
+     "measurable_by": "Baltic Exchange TD3C/TD22 daily prints, PortWatch/UKMTO Hormuz transit counts, company Q4 fixed-cover disclosures, and Brent.",
+     "sources": [
+      "https://www.bairdmaritime.com/shipping/tankers/mercuria-td3c-benchmark-challenge-rejected",
+      "https://www.thedcn.com.au/news/baltic-exchange-weekly-report-4-december-2026",
+      "https://invezz.com/news/2026/12/15/oil-price-today-brent-hits-lowest-since-early-august-surplus-fears/"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      1747
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "CSTE",
+     "lean": "short",
+     "reason": "Chapter 11 is already filed, so equity is likely near zero and the move has happened. Shorting is hard in practice, and there is no clear non-obvious link yet.",
+     "idea": "Caesarstone Chapter 11 sale process"
+    },
+    {
+     "ticker": "IRON",
+     "lean": "long",
+     "reason": "This is a prior-CRL biotech where NDA resubmission is a slow regulatory path, with an approval months away. The data news is likely already priced, and the buyer channel and timing don't fit the six-week window.",
+     "idea": "Disc Medicine bitopertin Phase 3 data and NDA resubmission"
+    },
+    {
+     "ticker": "IEP",
+     "lean": "short",
+     "reason": "CVI/IEP are already on the desk's watch list. The election outcome and VWAP are unknown, the refinancing is unsigned and ratings data is conflicting, so nothing new and measurable has changed.",
+     "idea": "IEP Dec 23 unit distribution and 2027 notes refinancing"
+    },
+    {
+     "ticker": "TBLD.L",
+     "lean": "short",
+     "reason": "The stock is already down 41% over 60 days, so the fade is likely priced. Liquidity is thin and the desk already holds a position.",
+     "idea": "tinyBuild fade"
+    },
+    {
+     "ticker": "REKR",
+     "lean": "short",
+     "reason": "The share price is under $1 so it fails the tradability filter, and there is no dated catalyst.",
+     "idea": "REKR ATM dilution fade"
+    },
+    {
+     "ticker": "LGCL",
+     "lean": "short",
+     "reason": "Micro-cap reverse-split decay is a generic pattern with no specific dated driver and weak liquidity.",
+     "idea": "LGCL reverse-split decay"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-16 09:26:17.430188",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "GRAL",
+     "lean": "long",
+     "reason": "Already researched and held on the watch list in the last 7 days. The flag is a single secondary-source headline (EMJ) with no first-hand FDA document. Any pop is likely already priced, and there is no new information. The reimbursement pathway is months away, so it fails the act-now test.",
+     "idea": "FDA approval of GRAIL's Galleri multi-cancer early detection test for adults 50+"
+    },
+    {
+     "ticker": "CSTE",
+     "lean": "short",
+     "reason": "Chapter 11 is already announced, so the equity gap-down is priced. A short after a bankruptcy filing offers little further edge and carries borrow and squeeze risk. Remaining equity is an option on a sale, with a likely wipeout whose timing is unclear. The stock is probably illiquid and small, so it fails the liquidity and tradability screens. No non-obvious listed counterparty was identified.",
+     "idea": "Caesarstone Chapter 11 with $35m DIP financing, seeking a sale amid silica litigation"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-16 09:56:43.750827",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "IEP"
+     ],
+     "direction_lean": "short",
+     "driver": "The $0.50 unit-or-cash distribution on Dec 23 may dilute holders by roughly 16% at the $3.08 reference price if everyone elects units. Moody's reportedly cut IEP to B3 with negative outlook on Dec 15. The 5.25% May 2027 notes are due soon and the company is spending cash on a $300M tender. CVR's Marathon deal also diluted IEP's CVR stake to about 58%.",
+     "why_now": "The Dec 18 VWAP window sets the number of new units, and the Dec 23 payment follows. The Moody's cut is fresh. A share-count and liquidity squeeze is visible in filings within days.",
+     "angle": "First read the Moody's release and the distribution 8-K or press release for the election results and the VWAP. Then check the 2027 note price and yield, and tender participation. Size the dilution at VWAPs of $2-3. Check the cash-on-hand versus the May 2027 maturity gap and any asset-sale plans. Kill it if the election is mostly cash, the VWAP bounces, or the notes trade near par. The 10-Q margin test uses NAV, not market price, so do not rely on margin calls.",
+     "measurable_by": "IEP 8-Ks and the distribution election result, the Dec 18 VWAP, the 5.25% 2027 note price, the Moody's release, and the 10-Q liquidity table.",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/813762/000110465926122308/tmb-20260930x10q.htm",
+      "prnewswire.com 302927759"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [],
+     "from_missions": []
+    },
+    {
+     "tickers": [
+      "ZIM"
+     ],
+     "direction_lean": "short",
+     "driver": "The $35 cash Hapag-Lloyd deal for ZIM still lacks Israeli golden-share approval. The Israeli competition authority ended review of the original structure in late September. A revised proposal was lodged on Dec 14. Iran has announced a 24-month Hormuz transit ban on vessels calling at Israeli ports from Jan 1, 2027. Unions call the revision repackaging. The spread is about 9.5% against $31.95.",
+     "why_now": "The revised filing and the Iran ban start date of Jan 1 are both inside six weeks. A government response or a rejection would move the spread sharply.",
+     "angle": "Treat this as event-driven spread work, not a plain short. Confirm the current ZIM price versus $35 and the deal timeline and outside date from the SEC 6-K/proxy. Check the ministerial approval path and the new German KfW guarantee, and whether Hapag-Lloyd's Haifa calls are exposed to the Iran ban. Evaluate the downside to the standalone ZIM price if the deal breaks, versus the spread capture if it is approved. Take a long on the spread only if approval signals appear. Kill it if the Israeli government signals approval.",
+     "measurable_by": "ZIM 6-K filings, Israeli government and competition authority statements, the ZIM price versus $35, and Hapag-Lloyd announcements.",
+     "sources": [
+      "https://www.prnewswire.com/news-releases/zim-to-be-acquired-by-hapag-lloyd-for-35-00-per-share-in-cash-at-aggregate-cash-consideration-of-approximately-4-2-billion-new-israeli-company-new-zim-to-acquire-portion-of-zims-business-302688714.html",
+      "https://maritime-executive.com/article/report-israel-ends-zim-deal-review-telling-hapag-lloyd-to-restart-process",
+      "https://en.globes.co.il/en/article-hapag-lloyd-fimi-again-improve-zim-offer-1001567373"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": []
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "CSTE",
+     "lean": "short",
+     "reason": "Chapter 11 is already public, so the equity is likely already repriced. Its lender and supplier links are unclear and not measurable, and liquidity is probably thin.",
+     "idea": "Caesarstone Chapter 11"
+    },
+    {
+     "ticker": "PRAX",
+     "lean": "short",
+     "reason": "The CRL is already out and the stock has repriced. No new information, and no non-obvious link.",
+     "idea": "Praxis FDA rejection"
+    },
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "Tanker equities fell sharply in five days and the freight data does not support a rate-spike thesis. TD3C was already falling and its benchmark is in doubt. It is also hard to separate headline from freight effects.",
+     "idea": "Hormuz mine tanker long"
+    },
+    {
+     "ticker": "ILMN",
+     "lean": "unclear",
+     "reason": "GRAL is already on the desk watch list. The FDA approval is a reported headline with unverified details and the stock has probably already moved.",
+     "idea": "Galleri FDA approval"
+    },
+    {
+     "ticker": "IMM.L",
+     "lean": "short",
+     "reason": "Micro-cap with poor liquidity, and the news is already out.",
+     "idea": "ImmuPharma Phase 3 hold"
+    },
+    {
+     "ticker": "CRWV",
+     "lean": "short",
+     "reason": "Neocloud financing stress is already well covered. CRWV, APLD, IREN and NBIS were researched or held recently, and NVDA and DELL were rejected, with no new data.",
+     "idea": "Neocloud funding stress"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-16 10:26:17.115992",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "WULF",
+     "lean": "unclear",
+     "reason": "WULF is already on the desk's watch list (two open watches in the last 7 days) and nothing material has changed. Both flags describe the same Anthropic interest subsidy on the $5.25bn Kentucky loan, which is already public. The dossiers contain no price action, coverage notes or first-hand data such as the loan filing, lease terms or the size of the subsidy. The news lowers financing cost and ties in a credit-strong tenant, which leans positive. But the desk's financing/dilution lesson says capex-heavy neoclouds and miners are exposed to sour bank-lending headlines, and the Nov 5 AI/chip selloff on data-centre build fears makes the direction unclear. Not a candidate without new information.",
+     "idea": "Anthropic to subsidize interest on $5.25bn TeraWulf Kentucky AI campus loan"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-16 10:56:32.976939",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "GRAL",
+     "lean": "long",
+     "reason": "Already on the desk's watch list (open) and researched within the last week. The FDA approval headline is public, so a pop is likely priced and the no-sympathy-chase rule applies. Reimbursement is a slow leg: payers and Medicare coverage need months. Nothing material has changed to justify a slot.",
+     "idea": "FDA approval of Galleri as first multi-cancer early detection test opens commercial sales and reimbursement path"
+    },
+    {
+     "ticker": "ZIM",
+     "lean": "unclear",
+     "reason": "The only source is a single press report (Haaretz, witness-grade) on Hapag-Lloyd going to Israeli officials. There is no first-hand data such as a filing, offer price or government decision, so it is a watch, not a candidate. The Israeli government's golden share gives it a veto, and timing is uncertain and likely beyond six weeks. Takeover hopes are a slow leg that cannot justify entry now, and the stock has probably already moved on bid headlines. It would qualify only with a formal offer, a government statement or a board response filing.",
+     "idea": "Hapag-Lloyd takes takeover bid for Zim directly to Israeli officials, bypassing the board"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-16 11:26:19.028923",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "GRAL",
+     "lean": "long",
+     "reason": "Already on the desk's open watch list. The headline is the approval itself, so any pop is already priced. The two flags are near-identical syndicated stories with no new data on reimbursement or the buyer channel. No payer coverage is confirmed, so it stays a watch under the buyer-channel-first rule.",
+     "idea": "FDA approval of GRAIL's Galleri multi-cancer blood test opens a US market"
+    },
+    {
+     "ticker": "NGVT",
+     "lean": "unclear",
+     "reason": "The 8-K gives no impairment amount, no counterparty and no mechanism. Direction cannot be determined. Reading the filing exhibits is a cheap check, but it is not a candidate until the numbers are known.",
+     "idea": "Ingevity material impairment charge and definitive agreement 8-K"
+    },
+    {
+     "ticker": "XOM",
+     "lean": "short",
+     "reason": "The Iran headline is conditional and two-sided, and the desk already called the oil move after the midterms. Oil is already down from its high. The driver is a statement, not measurable data (tanker transits and Brent are the only data), and it is too headline-driven to size.",
+     "idea": "Iran says it can reopen Strait of Hormuz, which would pressure crude and oil names (USO, XOM, FRO)"
+    },
+    {
+     "ticker": "AREB",
+     "lean": "short",
+     "reason": "Micro-cap with a financing 8-K and no terms. It likely fails the $1 price and $2M daily value tradability filter. The dilution is probably already priced and the filing is not first-hand data on size.",
+     "idea": "American Rebel Holdings material agreement and unregistered equity sales (dilution)"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-16 11:56:33.103241",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "CSTE",
+     "lean": "short",
+     "reason": "Chapter 11 filing is a single unverified headline. The explorer dossiers are empty and the lead is only p=0.22. The equity was likely already depressed and illiquid before the filing, so a short has little left to capture. A stock under $1 or with thin volume would also fail the tradability filter. I could not verify price, volume or market cap from the information given. There are no first-hand filings to measure, and no confirmed non-obvious supplier, lender or competitor link. Revisit if the filing, DIP terms and equity treatment are confirmed and the stock passes the liquidity screen.",
+     "idea": "Caesarstone Chapter 11 filing: equity wipeout risk, plus creditor, supplier and competitor read-through (e.g. other quartz and countertop makers gaining share)"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-16 12:26:19.466081",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "GRAL",
+     "lean": "long",
+     "reason": "GRAL is already on the desk watch list (researched in the last 7 days, open) and nothing material has changed. The FDA headline is a pop risk and the no-sympathy-chase rule applies. Reimbursement is a slow leg, and no first-hand data shows a repricing within six weeks.",
+     "idea": "FDA authorization of first multi-cancer blood test benefits the developer"
+    },
+    {
+     "ticker": "EXAS",
+     "lean": "short",
+     "reason": "The competitive pressure is speculative. A first-of-its-kind authorization does not show lost orders or volume at Exact Sciences. It lacks a measurable driver and a clear transmission, and the headline may already be priced.",
+     "idea": "Multi-cancer test approval pressures competing screening tests"
+    },
+    {
+     "ticker": "ILMN",
+     "lean": "long",
+     "reason": "Sequencing-vendor read-through is diffuse and immaterial to Illumina's size. There is no data on volume or orders, and the idea is a 'might'.",
+     "idea": "Sequencing suppliers benefit from multi-cancer screening authorization"
+    },
+    {
+     "ticker": "ACET",
+     "lean": "unclear",
+     "reason": "The Item 2.05 8-K body is unseen. A restructuring at a cash-burning biotech is usually already priced and has no measurable near-term driver. It is likely illiquid and may fail the $1 price and $2M daily value tradability filter.",
+     "idea": "Adicet Bio exit/disposal costs, likely restructuring"
+    },
+    {
+     "ticker": "EYPT",
+     "lean": "unclear",
+     "reason": "The filing gives no detail on the size or direction of the cuts. Without the 8-K body there is no measurable driver, so this is a watch at best. Read the filing first before spending analyst time.",
+     "idea": "EyePoint 8-K Item 2.05 exit costs"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-16 12:56:33.243249",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "XENE",
+     "lean": "long",
+     "reason": "The Phase 3 MDD and X-NOVA2 readouts are already public and the stock has presumably re-rated. No price action or coverage data was supplied to show it is still unpriced. The desk rule against chasing a headline pop within 3 sessions applies. The next catalyst is an NDA filing, which is months away. The two flags also seem to conflate the epilepsy and MDD trials.",
+     "idea": "Xenon azetukalner Phase 3 success in MDD and focal-onset seizures (X-NOVA2)"
+    },
+    {
+     "ticker": "PRAX",
+     "lean": "short",
+     "reason": "The CRL is already public and the stock has likely already dropped. The ulixacaltamide review is on track, so there is no dated new driver within six weeks. No price or PDUFA date data was given to judge the skew. A short after the drop has no fresh information, and a long is not supported either.",
+     "idea": "Praxis relutrigine CRL, with ulixacaltamide essential tremor NDA still on schedule"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-16 13:26:18.491803",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "GRAL",
+     "lean": "long",
+     "reason": "GRAL is already on the desk's watch list (open), so it is excluded unless something material changes. The approval and the $799 price cut come only from a tier-3 headline (Wowtale) and are unverified. The buyer channel is unclear: Galleri is self-pay and not reimbursed, so there is no payer data to measure. The headline is also a pop risk under the no-sympathy-chase rule.",
+     "idea": "GRAIL Galleri reported FDA approval as first multi-cancer early detection test, with a price cut to $799"
+    },
+    {
+     "ticker": "ILMN",
+     "lean": "long",
+     "reason": "Sequencing supplier read-through is a second-order link. Galleri volumes are tiny relative to Illumina's revenue, so the effect is immaterial, and the underlying approval is unverified.",
+     "idea": "Illumina as sequencing supplier beneficiary of Galleri volume expansion"
+    },
+    {
+     "ticker": "CRTO",
+     "lean": "unclear",
+     "reason": "The Form 425 shows only the filing header, so the counterparty, terms and direction are unknown. A story without data is a watch, not a candidate. Open the filing text first; if it shows a deal at a premium and Criteo is the target, revisit.",
+     "idea": "Criteo Form 425 business combination communication"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-16 13:56:33.941883",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "PRAX",
+     "lean": "short",
+     "reason": "The FDA rejection is already in the premarket price and the lead gives no data on the size of the move. Nothing is measurable beyond the headline, and the short is late with no new information.",
+     "idea": "FDA rejected Praxis Precision Medicines' epilepsy drug application"
+    },
+    {
+     "ticker": "GRAL",
+     "lean": "long",
+     "reason": "The desk already holds GRAL on its watch list. The FDA approval is headline news with no new data on commercial uptake, payer coverage or revenue within six weeks. Under the no-sympathy-chase rule, it needs a pullback or confirming data.",
+     "idea": "FDA approval of a multi-cancer blood screening test"
+    },
+    {
+     "ticker": "SYY",
+     "lean": "unclear",
+     "reason": "The 8-K title is a generic mix of items with no visible mechanism or size. There is no measurable driver, so it is not a candidate until the filing contents are read.",
+     "idea": "Sysco 8-K covering an acquisition or disposition, listing transfer, bylaw amendments and officer changes"
+    },
+    {
+     "ticker": "CRTO",
+     "lean": "unclear",
+     "reason": "The Rule 425 filing implies a deal, but its terms are not visible. If it is a redomicile or a merger, the spread may already be priced. It needs the actual terms and the price reaction before it earns a slot.",
+     "idea": "Criteo Rule 425 business-combination communication"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-16 14:26:20.121963",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "ZIM",
+     "lean": "long",
+     "reason": "The Hapag-Lloyd bid is a known, months-long takeover story. The state guarantee is a financing detail, and the lead has only p=0.14. Upside is capped near the offer, and Zim likely already trades close to it. Closing needs regulatory and Israeli golden-share approvals, which are months away and fail the six-week act-now test. The source is a secondary news aggregator with no filing, and no price data was supplied to show it is unpriced.",
+     "idea": "Long Zim toward the Hapag-Lloyd offer after the German state guarantee report"
+    },
+    {
+     "ticker": "HLAG.DE",
+     "lean": "unclear",
+     "reason": "The acquirer usually trades flat to down on a large bid. The state guarantee is a financing detail with no measurable driver inside six weeks, and no price or coverage data was provided.",
+     "idea": "Hapag-Lloyd as the acquirer in the Zim deal"
+    },
+    {
+     "ticker": "CRTO",
+     "lean": "unclear",
+     "reason": "A Form 425 was filed but the body was not provided, so the counterparty, terms and direction are unknown. A story without data is a watch. The filing should be read first; if it shows Criteo as a target with a premium, re-flag it.",
+     "idea": "Criteo pending business combination per Form 425"
+    },
+    {
+     "ticker": "CHRS",
+     "lean": "short",
+     "reason": "A Nasdaq deficiency notice normally comes with a 180-day cure period, so forced selling is not imminent. Index funds are not obliged to sell on the notice. The fail threshold (bid or equity) and the price relative to $1 are unknown. Liquidity and tradability are unverified, and the leads give no measurable driver within six weeks.",
+     "idea": "Short Coherus on the Nasdaq continued-listing deficiency notice"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-16 14:56:33.006033",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "XENE",
+     "lean": "long",
+     "reason": "The Phase 3 topline is already public, so the repricing has likely happened, and no price action or coverage data was provided to show otherwise. The desk rule bars sympathy or headline-pop entries within 3 sessions without new confirming data. The next measurable catalysts, such as an NDA filing and the epilepsy PDUFA, are months away and fail the six-week window. The related X-TOLE2 data is a slow leg.",
+     "idea": "Xenon azetukalner positive Phase 3 X-NOVA2 data in MDD"
+    },
+    {
+     "ticker": "ALKS",
+     "lean": "long",
+     "reason": "This is Phase 2 data in idiopathic hypersomnia, an indication extension. Any revenue is years away and nothing measurable is due within six weeks. No price reaction or competitor data was provided to judge whether it is priced. Orexin-agonist read-through is speculative, so this is a watch at best.",
+     "idea": "Alkermes alixorexton positive Phase 2 Vibrance-3 in idiopathic hypersomnia"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-16 15:26:16.299518",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "SLP.AX",
+     "lean": "short",
+     "reason": "Only one flag with no dossier. The JV termination and chrome guidance cut are already public, so the news is likely priced. The company is small, and liquidity and price-action data are missing. Chrome price and output data were not supplied, and the earnings hit is unquantified. Without a measured driver and a buyer/transmission channel this is a watch, not a candidate. It would need new information such as quarterly production data or chrome price moves.",
+     "idea": "Sylvania Platinum terminated the Thaba JV and cut chrome guidance, lowering expected chrome output and earnings."
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-16 15:56:31.766979",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "BZAI",
+     "lean": "short",
+     "reason": "Restatement headline is already out, so the first leg is likely priced. The raw flag gives no price action, float, liquidity or size of the China revenue, so tradability (price above $1, ~$2M+ daily value) is unverified. Lead probability is 0.13. A restatement of 2025 and 2026 results needs the 8-K and Item 4.02 details before it is more than a watch. The no-sympathy-chase rule also applies, and the desk's NVDA/Megaspeed China-smuggling theme is already researched and rejected.",
+     "idea": "Short Blaize after the restatement of 2025/2026 results over China-booked revenue"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-16 16:56:33.926078",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "XENE",
+     "lean": "long",
+     "reason": "Phase 3 readout is already public and the stock has presumably repriced on the headline. The desk's no-sympathy-chase rule and the sell-the-news lesson apply. The dossiers give no price action, no regulatory timeline within six weeks, and no non-obvious link. Better treated as a watch for a pullback entry.",
+     "idea": "Xenon azetukalner meets primary endpoint in Phase 3 MDD trial (X-NOVA2)"
+    },
+    {
+     "ticker": "CSTE",
+     "lean": "short",
+     "reason": "The Chapter 11 filing is already public and the equity has likely collapsed. A short on the headline name is crowded and carries squeeze and halt risk. No evidence of a listed supplier or lender with material exposure. The dossier is empty on liquidity and price action.",
+     "idea": "Caesarstone Chapter 11 with $35M DIP financing and warning of limited shareholder recovery"
+    },
+    {
+     "ticker": "NBIS",
+     "lean": "unclear",
+     "reason": "Already researched and killed several times in the last 7 days, and rejected by the filter. The financing news adds no new first-hand data, and the move has a soon timeline at best.",
+     "idea": "Nebius mapping asset-backed debt financing for $45B AI buildout tied to Microsoft contract"
+    },
+    {
+     "ticker": "MSFT",
+     "lean": "unclear",
+     "reason": "Only a counterparty to the Nebius financing story. The exposure is immaterial to Microsoft's size, so there is no transmission to its stock.",
+     "idea": "Microsoft as counterparty to Nebius contract-backed financing"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-16 17:26:21.594682",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "IEP"
+     ],
+     "direction_lean": "short",
+     "driver": "Icahn Enterprises warned it may be unable to refinance about $1.4B of debt maturing in May, raising the risk of a distressed exchange, dilutive financing or forced asset sales. The desk's movers bank also flags the controlling holder selling into strength and a levered or dilutive deal as a risk.",
+     "why_now": "The going-concern-style refinancing warning is a fresh official disclosure. The market is still absorbing it, and any exchange offer or asset-sale news would arrive well inside six weeks. I have no price data, so it is unconfirmed whether the stock has already dropped.",
+     "angle": "First check the price reaction and the debt stack: which notes mature in May, the coupons, and the current bond yields and prices. Then read the 10-K/8-K liquidity language for what IEP says it can do (asset sales, holdco cash, support from the Investment segment, CVR refinery sale proceeds). Check the NAV of the Investment segment and the depositary-unit dividend policy, since Icahn takes units in lieu of cash. Kill it if bonds are still near par, if a refinancing or a rights offering is announced, or if the stock fell more than 15% on the headline with no new information.",
+     "measurable_by": "IEP 8-K/10-K liquidity disclosures, IEP bond prices and yields (TRACE), the unit price against indicated NAV, and any exchange-offer or tender filings.",
+     "sources": [
+      "https://news.google.com/rss/articles/CBMinAFBVV95cUxQZ1hiQTQ2U1kwXzFpOGpUVmw2WUxzTlg2OVFrd281N05iNmhIYkdhdW9TMFpfZUFxRDdObTJQRWpPbUZKWW14NS1Fa2gwYmFPYzl1NTUtOTVRa3B0b2JrbDdwWDBUZHlIZV9oSUR3b3lwVU51TnR6SDU4Wk0yTmVFNkwwZGN5NmJ3Uy1GUmloTzlqQ2ExX2t3S2dGMlU?oc=5"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [
+      1724
+     ],
+     "from_missions": []
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "PRAX",
+     "lean": "short",
+     "reason": "The CRL is already out and the stock has presumably gapped down, so a short now chases a headline move. The desk's NO SYMPATHY CHASE rule applies, and there is no new data on a second leg. Also unclear whether the CRL is fixable by resubmission.",
+     "idea": "Short Praxis after the FDA complete response letter for relutrigine"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-16 17:29:47.956435",
+  "kind": "lead_dismissed",
+  "ref": "1726",
+  "payload": {
+   "reason": "The Dec 16, 2026 CVI trigger misfired on keywords. The news is about IEP's refinancing risk and the 'can be no assurance' warning, not a refinancing. The long lean is rejected. A short is also not justified because the stock is already down 54% over 60 days and 17% over 5 days, and a block sale would be announced, not leaked. Verdict: watch. Triggers are rearmed: long on an IEP deal for the 2027s, short on a CVI block sale or exchangeable. Confidence is high that the trigger misfired and low on how IEP resolves the overhang."
+  }
+ },
+ {
+  "ts": "2026-12-16 17:56:34.117335",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "GRAL",
+     "lean": "long",
+     "reason": "GRAL is already held or researched in the last 7 days (watch, open) and nothing material has changed. The FDA headline is a single-source news flag, and the stock has probably already repriced on it. The desk's no-sympathy-chase rule also applies. Reimbursement is the real buyer channel, and approval does not create payer coverage; the revenue step-change is months away.",
+     "idea": "FDA approval of Galleri as first multi-cancer early detection test"
+    },
+    {
+     "ticker": "XENE",
+     "lean": "long",
+     "reason": "A binary Phase 3 readout that is already public, so the stock has almost certainly gapped. There is no measurable driver left within six weeks (NDA filing and approval are months away), and a post-pop entry breaks the no-sympathy-chase rule. Any move beyond the gap would need new data, such as effect size and tolerability details, to justify a slot.",
+     "idea": "Azetukalner Phase 3 X-NOVA2 depression trial met primary endpoint"
+    },
+    {
+     "ticker": "ALKS",
+     "lean": "long",
+     "reason": "A Phase 2 de-risking in a secondary indication (idiopathic hypersomnia) with no near-term measurable repricing driver. It is a pipeline story that needs events months away, and ALKS is already likely to have repriced on the narcolepsy data.",
+     "idea": "Alixorexton positive Phase 2 topline in idiopathic hypersomnia"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-16 18:26:20.577048",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "GRAL",
+     "lean": "long",
+     "reason": "Already on the desk watch list (researched in the last 7 days, still open) and nothing material has changed. The flag is a headline-driven FDA approval, so the pop is likely priced in and the no-sympathy-chase rule applies. No buyer channel is shown: reimbursement and listing are unconfirmed. Revenue is slow-leg.",
+     "idea": "FDA approval of first multi-cancer detection blood test opens a new screening market; long the maker, pressure on competitors"
+    },
+    {
+     "ticker": "EXAS",
+     "lean": "short",
+     "reason": "Competitive pressure from an MCED approval is speculative with no measured driver. EXAS's core business is Cologuard, which an MCED test does not displace near term. No data confirms any repricing within six weeks.",
+     "idea": "Short competing MCED/screening developers after the approval"
+    },
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "IRGC claim is unverified and two-sided, with Iran also saying the strait could reopen within two days. Brent has already moved sharply, falling 8.7% then bouncing 4%. It is a 'might' with no first-hand data, so it is a watch. Tanker rate data (Hormuz transits, VLCC spot) should be checked before any entry.",
+     "idea": "Tankers exploded near Hormuz; long tanker owners on higher rates"
+    },
+    {
+     "ticker": "DHT",
+     "lean": "long",
+     "reason": "Same unverified geopolitical headline. It is two-sided and Brent is already volatile. Without confirmed disruption or rate data there is no act-now measured driver.",
+     "idea": "Long tanker owners on Hormuz disruption"
+    },
+    {
+     "ticker": "STNG",
+     "lean": "long",
+     "reason": "Same unverified headline. Product tanker exposure is not tied to measured rate moves. Watch only.",
+     "idea": "Long product tankers on Hormuz disruption"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-16 18:56:34.277235",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "GRAL",
+     "lean": "long",
+     "reason": "Already researched and open on the desk watch list within the last week. The raw flag gives no new first-hand data such as a price, a launch date or a payer-coverage decision. The buyer channel (payer coverage) is unconfirmed, and any pop on the headline falls under the no-sympathy-chase rule.",
+     "idea": "FDA approval of Galleri multi-cancer test expands GRAIL's addressable market"
+    },
+    {
+     "ticker": "WULF",
+     "lean": "unclear",
+     "reason": "WULF is already on the desk watch list twice, open. The $5-5.25B bond raise for the Kentucky Anthropic-leased site adds leverage, but there is no new first-hand data such as a prospectus, pricing or a rating. Neocloud and miner financing names (IREN, NBIS, CRWV) were killed or closed this week, and the Nov 5 AI/chip selloff is already in the price.",
+     "idea": "TeraWulf $5bn+ bond raise to fund Anthropic Kentucky data centre"
+    },
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "The IRGC claim is unverified and the desk's own note shows two-sided oil news: Iran said the strait could reopen within two days. Brent has already moved 8.7% down and then 4% up, so a headline-driven tanker trade is a sympathy chase. Tanker rates are measurable only if the disruption is confirmed. Revisit with AIS transit counts or Baltic tanker rate data.",
+     "idea": "Hormuz tanker fires lift tanker freight rates (FRO, DHT, STNG, TNK)"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-16 19:26:16.632677",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "GRAL",
+     "lean": "unclear",
+     "reason": "Already on the desk's watch list (open) and researched within the last week, with no new material information in today's flag. The flag cites an FDA approval with 'major questions remain'. No dossier supplies data on the reimbursement path, such as payer coverage, a CMS/Medicare coverage rule (Medicare does not yet cover MCED tests), or the test's price and volumes. The buyer channel is unconfirmed and the stock's price action is unknown, so any repricing may already have happened. Under the desk's rules this stays a watch.",
+     "idea": "FDA approves first multi-cancer early detection blood test (Grail), possibly opening a new commercial and reimbursement path."
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-16 20:26:18.376898",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "GRAL",
+     "lean": "long",
+     "reason": "Already on the desk's watch list (open) and researched in the last week. The flag is a news-headline FDA approval with no new data on reimbursement or adoption. A stock that has already moved on the headline needs new information, and none is provided.",
+     "idea": "GRAIL multi-cancer early detection test FDA approval for adults over 50"
+    },
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "The IRGC claim is unverified, and the desk watch list shows Iran signalling the strait could reopen within two days. Brent has already swung two ways. Tanker freight rates and war-risk insurance are not confirmed in first-hand data, and a headline-driven sympathy chase is barred within 3 sessions. Without a measured rate or insurance series this is a watch, not a candidate.",
+     "idea": "Tanker equities (FRO, DHT, STNG, INSW) on IRGC claim of four tankers hit near Hormuz"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-16 20:56:34.180328",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "CSTE",
+     "lean": "unclear",
+     "reason": "Chapter 11 is already public and the equity is likely near-worthless or illiquid. No first-hand data in the flag on the transmission to peers (Cambria, Cosentino, Dal-Tile/Mohawk). It also has no dossier support, and its tradability against the $1 price and $2M daily volume floor is unverified.",
+     "idea": "Caesarstone Chapter 11: short the equity, or play competitors that take U.S. quartz share."
+    },
+    {
+     "ticker": "JW.A",
+     "lean": "unclear",
+     "reason": "The 8-K text was not seen, so terms and size are unknown. It is probably routine refinancing, which makes it a story without data and not a candidate.",
+     "idea": "John Wiley 8-K: new material agreement, termination of an existing one, and a new direct financial obligation."
+    },
+    {
+     "ticker": "WULF",
+     "lean": "short",
+     "reason": "The desk already holds or researched WULF in the last week (watch, open, twice). The $5.25B debt raise is a financing headline with no material change shown, and the setup is only a 'might' until pricing or terms are filed.",
+     "idea": "TeraWulf $5.25B senior secured debt raise for the Anthropic-leased campus: leverage on a single anchor lease."
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-16 21:26:19.673796",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "RR",
+     "lean": "short",
+     "reason": "Item 3.01 notice with no terms in the flag. Nasdaq deficiency notices are usually slow, with a 180-day cure period. It is a small cap with doubtful liquidity and fails the tradability filter. No measured driver within six weeks.",
+     "idea": "Richtech Robotics Nasdaq delisting/continued listing notice"
+    },
+    {
+     "ticker": "LINK",
+     "lean": "short",
+     "reason": "Listing deficiency notice with a long cure period. Likely a micro-cap under $1 or illiquid, so fails the tradability filter. No data on the transmission.",
+     "idea": "Linkhome Holdings Nasdaq deficiency notice"
+    },
+    {
+     "ticker": "FOGH",
+     "lean": "unclear",
+     "reason": "Termination terms are unknown. Foghorn is a small-cap biotech with no measured driver. The partner funding loss may already be known. Needs the 8-K text before it earns a slot.",
+     "idea": "Foghorn Therapeutics termination of material agreement"
+    },
+    {
+     "ticker": "GRAL",
+     "lean": "unclear",
+     "reason": "Already on the desk's watch list (open). The FDA approval is public and likely priced. Clinician pushback and the buyer/reimbursement channel are not yet confirmed. Nothing material has changed.",
+     "idea": "GRAIL first multi-cancer blood test FDA approval"
+    },
+    {
+     "ticker": "VRDM",
+     "lean": "unclear",
+     "reason": "No terms disclosed. Cannot size the obligation or the rights change from the flag. A filing without numbers is a watch, not a candidate.",
+     "idea": "Veradigm material definitive agreement and security holder rights modification"
+    },
+    {
+     "ticker": "APPS",
+     "lean": "short",
+     "reason": "Micro-cap fails the liquidity and price tests. Dilution is likely already known and untradable.",
+     "idea": "APPlife Digital financing and obligation acceleration"
+    },
+    {
+     "ticker": "DVLT",
+     "lean": "unclear",
+     "reason": "Terms not given. Small cap with no measurable driver. Watch until the 8-K terms are read.",
+     "idea": "Datavault AI new debt agreement"
+    },
+    {
+     "ticker": "BCO",
+     "lean": "unclear",
+     "reason": "Routine credit facility with no terms. Immaterial for a large, stable company and has no near-term repricing driver.",
+     "idea": "Brink's new financing agreement"
+    }
+   ]
+  }
  }
 ]

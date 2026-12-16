@@ -2464,5 +2464,169 @@
   "created": "2026-12-15 01:05:34.747577",
   "fired": null,
   "note": ""
+ },
+ {
+  "id": 138,
+  "thesis": 73,
+  "ticker": "SMCI",
+  "direction": "long",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "2crsi",
+   "commandes",
+   "d\u00e9tail"
+  ],
+  "description": "2CRSi order details published. Long AL2SI.PA. Sends idea back for a fast check.",
+  "status": "armed",
+  "created": "2026-12-16 00:03:12.497083",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 139,
+  "thesis": 73,
+  "ticker": "SMCI",
+  "direction": "long",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "nvidia",
+   "resume",
+   "shipments",
+   "malaysia"
+  ],
+  "description": "Nvidia resumes shipments to Malaysia. Long DELL. Sends idea back for a fast check.",
+  "status": "armed",
+  "created": "2026-12-16 00:03:12.497088",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 140,
+  "thesis": 73,
+  "ticker": "SMCI",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "super micro",
+   "charged",
+   "export"
+  ],
+  "description": "Super Micro charged in export case. Short SMCI. Sends idea back for a fast check.",
+  "status": "armed",
+  "created": "2026-12-16 00:03:12.497090",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 141,
+  "thesis": 74,
+  "ticker": "GRAL",
+  "direction": "short",
+  "kind": "price",
+  "op": "close_below",
+  "level": 78.0,
+  "keywords": [],
+  "description": "Close below 78.00 USD: the post-approval flush keeps going, short.",
+  "status": "armed",
+  "created": "2026-12-16 00:33:36.278926",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 142,
+  "thesis": 74,
+  "ticker": "GRAL",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "grail",
+   "preliminary",
+   "fourth quarter"
+  ],
+  "description": "Preliminary Q4 update: fast check, direction depends on volume against 65,000 tests.",
+  "status": "armed",
+  "created": "2026-12-16 00:33:36.278933",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 143,
+  "thesis": 74,
+  "ticker": "GRAL",
+  "direction": "long",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "galleri",
+   "coverage",
+   "insurer"
+  ],
+  "description": "Payer coverage news for Galleri: long check.",
+  "status": "armed",
+  "created": "2026-12-16 00:33:36.278936",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 144,
+  "thesis": 75,
+  "ticker": "CVI",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "cvr energy",
+   "icahn",
+   "offering"
+  ],
+  "description": "Headline contains CVR Energy, Icahn and offering (or block). Short CVI.",
+  "status": "cancelled",
+  "created": "2026-12-16 01:03:51.730142",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 145,
+  "thesis": 75,
+  "ticker": "CVI",
+  "direction": "short",
+  "kind": "price",
+  "op": "close_below",
+  "level": 19.5,
+  "keywords": [],
+  "description": "CVI closes below $19.50, which breaks its 52-week low of $19.62. Short CVI.",
+  "status": "cancelled",
+  "created": "2026-12-16 01:03:51.730149",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 146,
+  "thesis": 75,
+  "ticker": "CVI",
+  "direction": "long",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "icahn enterprises",
+   "notes",
+   "refinanc"
+  ],
+  "description": "Headline contains Icahn Enterprises, notes and refinanc. Sends the idea back for a fast check with a long CVI lean, because the overhang would be removed.",
+  "status": "fired",
+  "created": "2026-12-16 01:03:51.730152",
+  "fired": "2026-12-16 17:28:19.548112",
+  "note": "news: Icahn Enterprises warned it may be unable to refinance about $1.4B of debt maturing in May, raising the risk of a distressed exchange, dilutive financing or forced asset sales. The desk's movers bank also flags the controlling holder selling into strength and a levered or dilutive deal as a risk. https://news.google.com/rss/articles/CBMinAFBVV95cUxQZ1hiQTQ2U1kwXzFpOGpUVmw2WUxzTlg2OVFrd281N05iNmhIYkdhdW9TMFpfZUFxRDdObTJQRWpPbUZKWW14NS1Fa2gwYmFPYzl1NTUtOTVRa3B0b2JrbDdwWDBUZHlIZV9oSUR3b3lwVU5"
  }
 ]

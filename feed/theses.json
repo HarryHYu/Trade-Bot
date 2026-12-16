@@ -3648,7 +3648,7 @@
   "p": 0.5,
   "move": 10.0,
   "horizon": 30,
-  "status": "open",
+  "status": "closed",
   "driver": "Unfunded 2027 capex gap of $6-11B for Nebius, with the Q4 spend to come out of cash",
   "mechanism": "Gap can only be filled by new equity or convertible bonds, or by cutting capex (which would hurt the revenue path), so it leads to dilution or a higher cost of capital",
   "checks": [
@@ -5476,5 +5476,237 @@
   },
   "cap_reasons": null,
   "note": "**ORCL: the trigger misfired, but tonight's Q2 numbers make the short case stronger. Verdict: WATCH, short bias, no trade tonight. Triggers re-armed.**\n\n**What fired.** I found no Moody's downgrade of Oracle, either to Baa3 or to junk (Ba1). Searches for \"Oracle Moody's downgrade\", \"Ba1\" and \"review for downgrade\" only turned up old material: the 2021 Cerner review, the move to Baa2 years ago, and Moody's negative outlook since mid-2025. The headline that set off the trigger rehashes the force majeure story. Bloomberg first reported on Sept 24 that Oracle had sent Blue Owl a force majeure notice over Project Jupiter, about 81 days ago. Datacenterdynamics re-ran it about 13 days ago with extra detail on the lenders. Nothing about the rating has changed: S&P is at BBB- with a stable outlook, and Moody's has a negative outlook. GuruFocus said the same on Dec 10. This is the second false fire on this thesis.\n\n**What did happen: the Q2 FY27 print (Dec 14, after the close).** Figures are from Oracle's release, via StockTitan and Yahoo:\n- **Beat:** revenue was $22.1bn, up 38% (guidance was 30\u201334%). Cloud infrastructure was $10.0bn, up 146%. Non-GAAP EPS was $2.04 against consensus of $1.89. That beat is clean, not one-offs: the year-ago EPS was flattered by the Ampere gain, and this quarter's was not.\n- **Credit picture is worse:**\n  - Free cash flow was **\u2013$24.4bn**: capex of $30.8bn against operating cash flow of $6.4bn. That is the seventh negative quarter in a row and the worst yet. The desk's line for confirming the short was about \u2013$12bn.\n  - Customer prepayments fell to **$0.5bn** from $11.4bn last quarter, which kills the \"prepayments are sustained\" leg of the bull case.\n  - Contracted backlog (RPO) **fell to $638bn from $664bn**, even with $42bn of new signings. The release does not explain the drop.\n  - Oracle plans to push about **$110bn** of upfront cash costs out to the second half of FY28, using customer prepayments, customer-supplied hardware and vendor financing. That is financing outside the $20bn cap, which was one of the desk's short-confirmation conditions.\n  - Debt is $134.9bn against $33.9bn of cash. Full-year FY27 FCF works out to about \u2013$35bn.\n- **Market reaction:** the stock closed at $98.61 and traded around $102\u2013103 after hours, up about 4%. The S&P 500 fell 1.15% the same day. Equity buyers are paying for revenue and looking past the cash burn.\n\n**Checks:**\n\n| Check | Verdict |\n|---|---|\n| real_and_size | **Pass for the stress, fail for the trigger event.** The cash burn is real and large. There was no rating action. |\n| noticed | **Partly.** CDS already trades wider than typical junk spreads, so the bond market sees it. The equity is ignoring it after hours. |\n| transmission | **Weak and indirect.** A Moody's cut forces selling of the bonds, not the shares. The S&P cut in July coincided with the stock rising 2.7%. For the stock to fall, the market has to price in more dilution or financing risk, not just the rating. |\n| reversal | The after-hours pop can fade once the 10-Q (expected within about 4 weeks) shows the vendor financing and lease commitments. The last 10-Q showed $288bn of lease commitments not yet started. |\n| override | **Yes.** The AI basket and the macro tape (VIX 24) drive this stock more than any rating does. |\n| reaction | Moody's is more likely to act after the 10-Q than before it. The prediction market priced a junk cut by Dec 31 at only 4.6%. A move to Ba1 is not a coin flip within six weeks; it is a tail. |\n\n**Why not short now:** the stock is rising after a real beat. The thing that would push it down, the credit event, is unlikely inside 30 days, and the July precedent shows the shares can shrug off a cut. Some diligence is still unverified: Moody's current rating level, Fitch, the index rules for dropping the bonds out of investment-grade indexes, and the Q2 10-Q. That caps it at small in any case.\n\n---\n**Verdict fields**\n- **ticker:** ORCL\n- **verdict:** watch. The trigger was a false fire: no Moody's action, only a recycled Jupiter/force majeure story. Q2 strengthens the conditional short.\n- **direction:** short, conditional\n- **tier:** watch\n- **horizon_days:** 30\n- **driver:** cash burn now outrunning funding: FCF \u2013$24.4bn, prepayments down to $0.5bn, RPO down $26bn, $110bn of deferrals including vendor financing. Risk of a Moody's cut to junk and of more financing.\n- **catalyst:** the Q2 10-Q (lease commitments, vendor financing, why RPO fell); any Moody's or Fitch action; the after-hours pop failing.\n- **kill:** Moody's affirms with a stable outlook; the 10-Q shows no new off-balance-sheet financing; RPO decline explained as a one-off; ORCL holds above $110.\n- **diligence:**\n  - filings: Q2 release read; Q2 10-Q not yet filed; Form 4s unverified.\n  - earnings quality: clean beat.\n  - materiality: FCF \u2013$35bn for FY27 against a market value of about $309bn.\n  - Moody's current rating level, Fitch, and the index-exclusion rules: unverified. Capped at watch/small.\n- **monitor:**\n  - Searches: \"Oracle Moody's\", \"Oracle Ba1\", \"Oracle 10-Q vendor financing\", \"Oracle RPO decline\", \"Oracle Fitch\"\n  - Pages: EDGAR ORCL filings page (CIK 1341439); investor.oracle.com; https://www.lines.com/prediction-markets/economy/oracle-downgraded-to-junk-by-moodys-or-sp-by\n- **triggers:**\n  1. **Event, short (urgent):** headline contains \"Oracle\", \"Moody's\" and \"Ba1\", or \"Oracle\", \"Moody's\" and \"junk\". The rule must now require an agency rating action in the headline itself, not \"downgrade\" plus a stale headline.\n  2. **Event, short:** headline contains \"Oracle\", \"Moody's\" and \"review\".\n  3. **Price, short:** ORCL closes below $92 (USD). That would mean the after-hours pop failed and the stock broke below the pre-print range."
+ },
+ {
+  "id": 73,
+  "opened": "2026-12-16 00:03:12.424912",
+  "ticker": "SMCI",
+  "type": "AI-server hardware and data-centre operators",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.35,
+  "move": 0.0,
+  "horizon": 45,
+  "status": "open",
+  "driver": "BIS chip-licence rule for Southeast Asia and Brazil (IFR 2026-23529)",
+  "mechanism": "Since 19 Nov, exporters need a US licence to send advanced chips to or within Indonesia, Malaysia, Singapore, Thailand and Brazil. US-headquartered customers are exempt if the shipper files monthly reports. The rule may delay AI-server revenue for SMCI and DELL, impair GDS's stake in DayOne, and delay 2CRSi's orders pending compliance review.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "concern",
+    "reasoning": "The rule is real. Size is unverified because the companies have not disclosed regional sales. For Dell the exposure is probably small because its AI-server buyers are mostly US-headquartered and exempt. For 2CRSi the $460m of orders is material."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "The market has had about four weeks to price the rule and has noticed fully. SMCI is down 49%, DELL 48% and GDS 64% over 60 days, with volume fading. 2CRSi is up 11% over 20 days on light volume."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "For SMCI and DELL the effect reaches reported numbers through quarterly results, expected around February. For GDS it only reaches the DayOne stake mark. For 2CRSi it depends on publishing order details, with no date given."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "The effect could fade before the reported 90-day window ends, around 17 Feb if it runs from 19 Nov, through licence grants or reporting-based relief. The window is unresolved because the rule text seen shows only a narrow 90-day carve-out."
+   },
+   {
+    "name": "override",
+    "verdict": "fail",
+    "reasoning": "Larger forces swamp the rule for SMCI and DELL. The roughly 48% falls reflect the broader AI-hardware sell-off, Nvidia turmoil and, for SMCI, the export case. For GDS, China data-centre business and financing drive the stock."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "Licence approvals or Nvidia resuming shipments would help Dell most. An indictment or charge against SMCI would push it sharply lower. For 2CRSi the outcome is binary, with confirmed customers a strong positive. The risk is that European-headquartered customers deploying in Asia do not get the exemption."
+   }
+  ],
+  "catalysts": [
+   "21 and 23 Dec savings-clause deadlines",
+   "BIS licence guidance or first approvals",
+   "2CRSi order details",
+   "Dell and SMCI next quarterly results",
+   "DayOne lender and IPO news"
+  ],
+  "kill": [
+   "BIS issues workable licence guidance and Nvidia resumes shipments, removing the bearish case",
+   "2CRSi orders confirmed as US-headquartered or exempt, removing its risk",
+   "SMCI charged, which would make it a pure legal short rather than a trade on this rule"
+  ],
+  "summary": "Verdict is watch with event triggers set, and no trade today. Confidence 0.35. The rule is real, but the market has largely priced it. SMCI, DELL and GDS have already fallen hard, and the diligence was not finished. The note gives no explicit direction ('unclear') and no probability or expected move. Probability uses the note's 0.35 confidence as a stand-in, and expected_move_pct is 0 because the note gives no figure. The direction field is set to short as the nearest schema value, reflecting the bearish hit to SMCI, DELL and GDS. Three triggers are armed: 2CRSi order details (long AL2SI.PA), Nvidia resuming Malaysia shipments (long DELL), and SMCI charged in an export case (short SMCI).",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Unverified. SMCI and Dell 8-Ks and 10-Qs, Nvidia's 10-Q due 4 Dec, and GDS 6-Ks were not read.",
+   "earnings_quality": "Unverified. One secondary source says SMCI's current deferred revenue rose to $4.3bn from $1.6bn in three months, which would mean prepaid orders.",
+   "product_scope": "Covers advanced computing items in the five countries. US-headquartered customers are exempt with reporting. Entity List additions (Megaspeed, Speedmatrix, MSFusion, Swiftdata, Apex/Alibaba and others) carry a presumption of denial.",
+   "buyer_channel": "Non-US data-centre operators in the region cannot buy without a licence, and BIS has reportedly not issued application instructions. US hyperscalers can still buy.",
+   "materiality": "2CRSi: $460m of orders against market value of roughly \u20ac450m (unverified). For Dell and SMCI the regional share is not disclosed.",
+   "competition": "Every server maker shipping Nvidia hardware faces the same rule, so no rival gains at their expense. US-headquartered operators gain share in the region.",
+   "consensus_and_guidance": "Unverified. Dell and SMCI guidance was set before the rule.",
+   "unverified": [
+    "SMCI and Dell filings",
+    "Nvidia 10-Q",
+    "GDS 6-Ks",
+    "SMCI deferred revenue figures",
+    "Regional revenue share for SMCI and Dell",
+    "2CRSi revenue and market value",
+    "Consensus and guidance for Dell and SMCI"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**Research note: BIS chip-licence rule for Southeast Asia and Brazil (IFR 2026-23529), as it hits SMCI, DELL, GDS and 2CRSi**\n\n**Bottom line:** The rule is real. But the market has had about four weeks to price it, every name has already fallen hard, and I could not finish the diligence. Verdict: **watch, with event triggers set. No trade today.** One caveat: my web-search allowance ran out partway through, so several items below are marked unverified and nothing can go above watch anyway.\n\n**1. How the rule reaches the numbers**\nSince 19 Nov, exporters need a US licence to send advanced chips to, or move them within, Indonesia, Malaysia, Singapore, Thailand and Brazil. Customers headquartered in the US are exempt if the shipper files monthly reports. Several law-firm notes confirm this independently (A&O Shearman, Arnold & Porter, Greenberg Traurig, Pillsbury, NatLawReview). The rule hits each name differently:\n- **SMCI and DELL:** Server revenue to non-US operators in those four Asian countries gets delayed. The Financial Times reported on 26 Nov that Nvidia told Dell and Supermicro to pause AI-server shipments to Malaysia, Singapore, Thailand and Indonesia. Every other article I found repeats that one report, so it counts as one source. Neither company has put out a statement.\n- **GDS:** The hit lands on the value of its stake in DayOne, not on GDS's own revenue. Bloomberg, via Free Malaysia Today on 3 Dec, says DayOne contacted lenders on 24 Nov. It told banks it will end its relationship with Speedmatrix, a Megaspeed unit on the US Entity List that rents 18 MW from DayOne, within 90 days. DayOne's US listing is reportedly delayed.\n- **2CRSi:** Its 26 Nov regulatory release says it has more than $460m of orders, all from North American and European customers, and that completing them depends on checking compliance with the new US rules. Details are promised after that review, with no date given.\n\n**2. The checks**\n- **Is it real and big enough?** Real, yes. For Dell, it's probably small: its AI-server buyers are mostly US-headquartered and so exempt. Size is unverified because the companies haven't said how much they sell into the region. For SMCI, the exposure is unsized and secondary. The bigger SMCI risk is legal: on 8 Dec the Justice Department unsealed a new indictment adding a Megaspeed-linked Chinese national, and Supermicro identified itself as the unnamed server maker in it, while saying it is not charged and has never been a target. For GDS, it matters only through the DayOne stake and IPO timing. For 2CRSi, $460m is probably more than a year's revenue (unverified), so it is material either way.\n- **Has the market noticed?** Fully. Over 60 days SMCI is down 49%, DELL 48% and GDS 64%. Trading volume is fading, which looks like sellers running out rather than fresh news. 2CRSi is up 11% over 20 days on light volume.\n- **Does it reach reported numbers, and when?** For SMCI and Dell, through quarterly results, so Dell's late-February and SMCI's early-February reports. For GDS, only by marking down the DayOne stake. For 2CRSi, when it publishes the order details, date unknown.\n- **Could it fade first?** Possibly. Licence grants or reporting-based relief could come before the reported 90-day window ends, roughly 17 Feb if it runs from 19 Nov. That window is still unresolved: the rule text I saw only shows a narrow 90-day carve-out.\n- **Is something bigger swamping it?** Yes, for SMCI and Dell. The roughly 48% falls are much bigger than this rule. They reflect the broader AI-hardware sell-off, the Nvidia turmoil (Huang resigned and was reinstated) and, for SMCI, the export case. For GDS, its China data-centre business and financing drive the stock.\n- **How will the market read new information?** Licence approvals or Nvidia resuming shipments would help Dell most. An indictment or charge against SMCI itself would push it sharply lower. For 2CRSi it's binary: confirmed customers would be a strong positive. The risk is that European-headquartered customers deploying in Asia don't get the US exemption.\n\n**3. Diligence**\n- **Filings:** Unverified. I did not read SMCI's or Dell's 8-Ks or 10-Qs, Nvidia's 10-Q due 4 Dec, or GDS's 6-Ks.\n- **Earnings quality:** Unverified. One secondary source says SMCI's current deferred revenue rose to $4.3bn from $1.6bn in three months, which would mean prepaid orders.\n- **Product scope:** The rule covers advanced computing items in those five countries. US-headquartered customers are exempt with reporting. The Entity List additions (Megaspeed, Speedmatrix, MSFusion, Swiftdata, Apex/Alibaba and others) carry a presumption of denial.\n- **Who pays:** Non-US data-centre operators in the region now can't buy without a licence, and BIS has reportedly not issued application instructions. US hyperscalers can still buy.\n- **Materiality:** $460m against 2CRSi's market value of roughly \u20ac450m (unverified) is large. For Dell and SMCI the regional share is not disclosed.\n- **Competition:** Every server maker shipping Nvidia hardware faces the same rule, so no rival gains at their expense. US-headquartered operators gain share in the region.\n- **Consensus and guidance:** Unverified. Dell's and SMCI's guidance was set before the rule.\n\n**4. Catalysts and kill criteria**\n- **Catalysts:** The 21 and 23 Dec savings-clause deadlines; BIS licence guidance or first approvals; 2CRSi's order details; Dell's and SMCI's next quarterly results; DayOne's lender and IPO news.\n- **What would kill the watch:** BIS issues workable licence guidance and Nvidia resumes shipments, which removes the bearish case. 2CRSi orders confirmed as US-headquartered or exempt removes its risk. SMCI being charged would turn it into a pure legal short, not a trade on this rule.\n\n**5. What to monitor**\n- **News searches:** \"BIS license Malaysia data center guidance\"; \"Nvidia resume shipments Malaysia\"; \"Super Micro indictment Megaspeed\"; \"DayOne IPO lenders\"; \"2CRSi commandes d\u00e9tail\".\n- **Pages:** feder"
+ },
+ {
+  "id": 74,
+  "opened": "2026-12-16 00:33:36.255318",
+  "ticker": "GRAL",
+  "type": "diagnostics",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.4,
+  "move": 0.0,
+  "horizon": 40,
+  "status": "open",
+  "driver": "FDA approval of Galleri, a multi-cancer early detection blood test for adults aged 50 and older",
+  "mechanism": "The approval is real and public but already priced. The same announcement cut the self-pay price from $949 to $799 and reset revenue guidance to total screening revenue growth of at least 15%, so it hurts revenue over the horizon. Medicare cannot pay before 2028-29, so positive revenue effect comes only after 2028.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "concern",
+    "reasoning": "Real, but no new revenue soon. The approval rests on PATHFINDER 2 (35% of cancers identified over 12 months, 99.85% negative specificity), while NHS-Galleri missed its primary endpoint for reducing late-stage cancer."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "Fully priced and sold. The approval was expected (panel voted 7-2 in September), shares fell 9% on the day and 22% over 5 days, and broker targets of $100 to $175 sit well above the $87 price."
+   },
+   {
+    "name": "transmission",
+    "verdict": "pass",
+    "reasoning": "Negative in the near term. Q3 revenue rose 14% on 24% volume growth offset by a 9% ASP decline, and Q3 revenue missed consensus of roughly $45 million. Implied Q4 screening revenue looks roughly flat year on year."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "The bigger force is no reimbursement. Medicare coverage is allowed from 2028 only if CMS agrees and after a national coverage determination, and 2026 cash burn is guided to no more than $300 million."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "The bigger force is no reimbursement. Medicare coverage is allowed from 2028 only if CMS agrees and after a national coverage determination, and 2026 cash burn is guided to no more than $300 million."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "The market reads the company as buying volume with price cuts at roughly 19x EV to trailing sales, which the note considers correct. Positioning risk runs against a short: short interest of 6,327,267 shares, about 10.3 days to cover, and about 15% of float sold short."
+   }
+  ],
+  "catalysts": [
+   "Preliminary Q4 Galleri volume and revenue update, most likely at the J.P. Morgan healthcare conference in mid-January 2027",
+   "Payer coverage announcement, including a major commercial insurer covering Galleri"
+  ],
+  "kill": [
+   "Q4 tests well above about 65,000",
+   "A major commercial insurer covers Galleri",
+   "Close back above $100"
+  ],
+  "summary": "GRAL: Galleri FDA approval. Verdict: WATCH, leaning slightly short. No trade now. The approval is real but already sold; the price cut and revenue outlook reset hurt near-term revenue, with positive revenue only after 2028. Shorting after a 22% five-day fall with about 15% of float short means chasing, so the desk should wait for triggers. Tier: watch. Direction: short (weak lean). Horizon: 40 days. Confidence: low-moderate.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "8-K of Dec 15 (approval, price cut, guidance cut); Q3 10-Q showing $788.7 million cash, equivalents and short-term securities at Sep 30, 2026; Form 4s showing only selling (sell-to-cover and 10b5-1 sales by CEO and CFO), no insider buying",
+   "earnings_quality": "Losses are real and widening. Q3 net loss widened to $103.6 million. Cost of screening revenue rose to about 59% of screening revenue as average price fell to approximately $660 per test.",
+   "product_scope": "US PMA approval for adults 50 and over not already being evaluated for cancer. An add-on to standard screening, not a replacement. GRAIL is required to conduct a postapproval study.",
+   "buyer_channel": "Mostly self-pay at $799. Medicare cannot pay before 2028-29. Commercial insurer coverage is unverified.",
+   "materiality": "Market value about $3.9B (44.75M shares x $87) against roughly $165M trailing revenue and about $0.79B cash at Sep 30. Near-term revenue effect of the driver is about zero or negative.",
+   "competition": "Abbott's Cancerguard is sold as a lab-developed test (from background knowledge, not verified this session). Galleri is the only FDA-approved test of its kind.",
+   "consensus_and_guidance": "Guidance was reset on the day of approval, so the driver is already reflected in guidance.",
+   "unverified": [
+    "13D/13G filings",
+    "Commercial insurer coverage of Galleri",
+    "Cancerguard lab-developed test status",
+    "Whether GRAIL speaks at J.P. Morgan and that the dates fall in the January window",
+    "FY2025 screening revenue base used in the Q4 arithmetic"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**GRAL: Galleri FDA approval. Verdict: WATCH, leaning slightly short. No trade now.**\n\nThe approval is real, but the market has already sold it, and the same announcement cut both the price and the revenue outlook. The good news can't reach the company's revenue within six weeks, because Medicare can't pay before 2028\u201329. That leaves only a short. But shorting a stock that has already fallen 22% in five days, with about 15% of its float sold short, means chasing the move. So the desk should wait for triggers rather than act on this lead.\n\n**1. Driver as mechanism**\n- **What happened:** \nThe FDA approved Galleri, a prescription blood test that uses a single blood draw to screen for multiple types of cancer in adults aged 50 years and older who are not already being evaluated for suspected cancer\n. It was approved \nthrough the premarket approval (PMA) pathway\n.\n- **Channel into the numbers:** In the same release, GRAIL is \nreducing the self-pay price for Galleri available at Galleri.com from $949 to $799 effective immediately\n. It now expects \ntotal screening revenue growth of at least 15% compared to 2025, reflecting the impacts of Galleri's price reductions\n.\n- **What it replaced:** After Q3, the company had guided to \nfull-year Galleri sales revenue growth guidance to 17% to 21%, citing lower average selling prices\n.\n- **Net effect in the next six weeks:** negative for revenue. The approval itself only matters for revenue once payers start paying, which is years away.\n\n**2. Checks**\n- **real_and_size: Real, but no new revenue soon.** The approval rests on PATHFINDER 2, where \nGalleri identified 35% of cancers over 12 months and returned a negative result for 99.85% of participants without cancer\n. The larger UK trial was weaker: \nNHS-Galleri missed its primary end point for reducing late-stage cancer\n.\n- **noticed: Fully priced, and sold.**\n  - The approval was expected. \nIn September, the panel voted 7-2, with one abstention\n in favour. The company had told investors to expect a decision \nby early in the first quarter of 2027\n, so it came slightly early but was not a surprise.\n  - On the day, \nshares were at $89.19 as of 3:00 p.m. ET, down 9%\n. The stock is now $87: down 22% over 5 days and 45% below its 52-week high.\n  - Broker targets sit well above the price: \nanalyst targets range widely, from $100 to $175\n. That is the opposite of the \"already re-rated\" pattern in the movers bank, because the sell-the-news move has already happened.\n- **transmission: Negative in the near term.**\n  - Q3 showed the pattern already: revenue rose 14% because \na 24% increase in Galleri sales volume\n was \npartially offset by a 9% decrease in ASP\n (average selling price per test).\n  - Q3 also missed: revenue was \nwell below the analyst consensus of roughly $45 million\n.\n  - My own arithmetic from the new guidance: at least 239,000 tests for 2026, less 174,000 sold in the first nine months, means Q4 volume of at least about 65,000, roughly +12% year on year. Q4 screening revenue then looks roughly flat year on year (about $38M, but that rests on an estimated FY2025 base I could not verify).\n- **reversal/override: The bigger force is no reimbursement.**\n  - The Medicare law \nallows, beginning in 2028, for Medicare coverage and payment for multi-cancer early detection screening tests that are approved by the FDA\n, and only if CMS agrees.\n  - Even then, CMS must still run a \nnational coverage determination, after FDA approval\n.\n  - The cash burn guidance stays at \nno more than $300 million for the full year 2026\n.\n- **reaction:** The market is reading this as a company buying volume with price cuts, at roughly 19x enterprise value to trailing sales. That reading looks correct to me. The positioning risk runs against a short: \nFINRA reported short interest of 6,327,267 shares in GRAL as of the November 30, 2026 settlement\n, about \n10.3 days to cover\n.\n\n**3. Diligence**\n- **filings:**\n  - 8-K of Dec 15: approval, price cut and guidance cut.\n  - Q3 10-Q: \ncash, cash equivalents, and short-term marketable securities totaled $788.7 million as of September 30, 2026\n.\n  - Form 4s show only selling (sell-to-cover and pre-arranged 10b5-1 sales by the CEO and CFO), no insider buying.\n  - 13D/13G filings: unverified.\n- **earnings quality:** Losses are real and widening. \nNet loss widened to $103.6 million\n in Q3. Cost of screening revenue rose to about 59% of screening revenue as the average price fell to \napproximately $660 per test\n.\n- **product scope:** US PMA approval for adults 50 and over who are not already being evaluated for cancer. It is an add-on to standard screening, not a replacement, and \nGRAIL is required to conduct a postapproval study\n.\n- **buyer channel:** Mostly self-pay at $799. Medicare cannot pay before 2028\u201329. Commercial insurer coverage is unverified.\n- **materiality:** Market value is about $3.9B (44.75M shares \u00d7 $87), against roughly $165M trailing revenue and about $0.79B cash at Sep 30. The near-term revenue effect of the driver is about zero or negative.\n- **competition:** Exact/Abbott's Cancerguard is sold as a lab-developed test. That comes from my background knowledge and was not verified this session. Galleri is the only FDA-approved test of its kind.\n- **consensus and guidance:** Guidance was reset on the day of approval, so the driver is already reflected in guidance.\n\n**4. Catalyst and kill criteria**\n- **Catalyst:** A preliminary Q4 volume or revenue update, most likely at the J.P. Morgan healthcare conference in mid-January. I did not verify that GRAIL will speak there or that the dates fall in that window.\n- **Kill for the short lean:**\n  - Q4 volume well above about 65,000 tests.\n  - A major commercial insurer covering Galleri.\n  - A close back above $100.\n\n**5. Illumina:** Not a thesis. The link is immaterial to ILMN.\n\n---\n- **tier:** watch\n- **direction:** short (weak lean)\n- **horizon_days:** 40\n- **confidence:** low\u2013moderate\n- **driver_verdict:** Real and public. Already pr"
+ },
+ {
+  "id": 75,
+  "opened": "2026-12-16 01:03:51.704972",
+  "ticker": "CVI",
+  "type": "refining-equity",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 30,
+  "status": "open",
+  "driver": "IEP faces a May 2027 refinancing and is a probable seller of CVI shares to cover its maturity, while PADD 2 refining margins are falling from a very high level",
+  "mechanism": "CVI now owns 384k bpd after the Marathon refinery deal, up from 207k, with $2.8B of new secured debt against about $3.0-3.1B of equity, so the stock is a leveraged bet on PADD 2 margins. IEP holds 58.03% of CVI, and its holdco had $921M of cash at Sep 30 against $1.4B of 5.25% notes due May 15, 2027, a gap of about $480M. IEP is therefore a probable seller of CVI shares, which is the remaining link into CVI's price. The US diesel crack fell from about $120/bbl in September to about $59.55 on Dec 11, still roughly double normal, so Q4 cash flow stays strong.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "Real. The new debt is roughly the size of CVI's equity, and IEP's CVI mark is down about $2.4B against a $3.5B NAV."
+   },
+   {
+    "name": "noticed",
+    "verdict": "concern",
+    "reasoning": "Fully noticed. CVI is down 58.6% from its 52-week high and 36% over 20 days. Bloomberg and WSJ have covered the story, Moody's cut IEP to B3 with a negative outlook, and IEP's 2029 notes trade around 60-65c."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "For CVI the leverage is priced. Forced selling by IEP would hit the price immediately, but only once it is announced."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "Cracks are still about double normal, so CVI can keep paying down debt. This argues against chasing the short."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "IEP's refinancing outcome outweighs the crack story for both stocks over the next six weeks."
+   },
+   {
+    "name": "reaction",
+    "verdict": "pass",
+    "reasoning": "A block sale at a discount sends CVI down. A secured refinancing or exchange by IEP would remove the overhang, and CVI would likely bounce."
+   }
+  ],
+  "catalysts": [
+   "An IEP liquidity move such as a CVI share sale or margin loan, an exchange offer, or a refinancing"
+  ],
+  "kill": [
+   "IEP refinances or extends the 2027 notes without selling CVI stock",
+   "The diesel crack moves back above $75"
+  ],
+  "summary": "Watch tier, not a trade. The lean is short CVI only on a trigger, with a 30-day horizon. IEP is a pass as a trade because of its small free float, tight borrow (unverified), and possible bondholder announcements. The note gives no probability or expected move, so those fields are set to 0. Triggers are a CVR Energy/Icahn/offering headline (short), a close below $19.50 (short), and an Icahn Enterprises notes/refinancing headline (fast check with a long CVI lean). The idea is killed if IEP refinances without selling CVI stock or the diesel crack rises above $75.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "IEP and CVI 8-Ks of Dec 15 show the deal closed and Brett Icahn resigned. A 424B7 registers resale of Trafigura's 15.02M shares under lock-up. A Form 4 from COO Wright shows vested shares disposed at $30.96, routine. IEP's Q3 10-Q says there is no assurance it can refinance, with no going-concern language. No new 13D activity was checked.",
+   "earnings_quality": "CVI's Q3 adjusted EPS of $4.00 (vs $2.46 consensus) was real but came from peak cracks and will not repeat. IEP's nine-month loss of $1.04B came from $917M of hedge losses.",
+   "product_scope": "Refined fuels in PADD 2 (Group 3 and Minnesota/North Dakota, running Bakken crude). No regulatory limits on where they can be sold.",
+   "buyer_channel": "Wholesale fuel markets, plus crude supply from Trafigura, which started at closing.",
+   "materiality": "Capacity rises about 1.86x. New debt of about $2.8B compares with about $3.1B of equity.",
+   "competition": "MPC, PSX, HF Sinclair and Cenovus in PADD 2.",
+   "consensus_and_guidance": "The November targets (average $47.50, range $38-53) were set before the drop and are stale. No post-close consensus was found.",
+   "unverified": [
+    "IEP units outstanding",
+    "Borrow cost on IEP",
+    "Terms of Icahn's personal loans",
+    "Short interest",
+    "Post-deal consensus",
+    "No new 13D activity"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**CVI / IEP: Marathon refinery deal closes, IEP faces a May refinancing.** Note dated Dec 15, 2026, after the close.\n\n**Bottom line:** The driver is real, but the market has already priced it. I recommend watching rather than trading. CVI is \u221251% over 60 days, so a short here comes after the move. IEP is the cleaner idea on paper, but in practice it can't be shorted safely. What's left to trade is a future event: IEP selling a block of CVI shares to cover its May maturity. I've set triggers for that and am not shorting now.\n\nMy web tool quota ran out partway through. IEP's units outstanding, the borrow cost on IEP, the terms of Icahn's personal loans, short interest and post-deal consensus are all **unverified**.\n\n### 1. The driver as a mechanism\n- **CVI:** It now owns 384k bpd, up from 207k, with $2.8B of new secured debt. Its equity is about $3.0\u20133.1B (122.7M shares at about $24.7, plus 3.36M preferred). That makes the stock a leveraged bet on PADD 2 refining margins.\n- **Margins are falling, but from a very high level.** The US diesel crack has dropped from about $120/bbl in September to about $59.55 on Dec 11 (oilpriceapi, Goodman/Bloomberg). That is still roughly double a normal level, so Q4 cash flow stays strong.\n- **IEP's link to CVI:**\n  - IEP holds 58.03% of CVI, about 71M shares worth roughly $1.76B. At Sep 30 that stake was marked at $4.2B, against a total NAV of $3.5B. So the Q4 NAV, out around late February, takes about a $2.4B hit before any gains on its refining hedges.\n  - IEP's holdco had $921M of cash at Sep 30 against $1.4B of 5.25% notes due May 15, 2027, a gap of about $480M.\n  - Icahn's funds have sold about $194M of Centuri and Monro stock since Nov 9, including Monro at less than half its cost.\n  - That makes IEP a probable seller of CVI shares, which is the remaining link into CVI's price.\n\n### 2. Checks\n| Check | Verdict |\n|---|---|\n| real_and_size | **Real.** The new debt is roughly the size of CVI's equity, and IEP's CVI mark is down about $2.4B against a $3.5B NAV. |\n| noticed | **Fully noticed.** CVI is \u221258.6% from its 52-week high and \u221236% over 20 days. IEP has 164% volatility. The story has had Bloomberg/WSJ coverage, and Moody's cut IEP to B3 with a negative outlook today (units \u221222%). Bondholders have split into two groups advised by Davis Polk and Gibson Dunn. IEP's 2029 notes trade around 60\u201365c. |\n| transmission | For CVI the leverage is priced. Forced selling by IEP would hit the price immediately, but only once it is announced. |\n| reversal | Cracks are still about double normal, so CVI can keep paying down debt. That argues against chasing the short. |\n| override | IEP's refinancing outcome outweighs the crack story for both stocks over the next six weeks. |\n| reaction | A secured refinancing or exchange by IEP would remove the overhang, and **CVI would likely bounce**. A block sale at a discount sends **CVI down**. |\n\n**Correction to the lead:** The \"$250M pre-close secondary near double today's price\" was in the preliminary prospectus (424B5, Nov 3). The pricing release priced 10,515,248 new shares at $47.55 and says the offering excluded IEP's shares, so **the sale was dropped**. IEP still holds those shares and still needs cash, so the overhang is still there.\n\n**Trafigura:** it paid about $53.27 a share (15.02M shares for $800M). It is locked up for 180 days, until about mid-June 2027. The exception is that it may pledge the shares for loans and the lender may sell if it forecloses.\n\n**Why not short IEP:**\n- Icahn owns about 87%, so the free float is small.\n- The units rose 14% and 17% on back-to-back days last week.\n- The borrow is likely tight (unverified).\n- Two bondholder groups are negotiating, so an outcome could be announced at any time, and some outcomes would send the units up sharply.\n- Icahn's 658.9M pledged units do create a risk of margin calls. If those loans are tested against NAV rather than the unit price (as I recall from the 2023 loan; unverified), the trigger is the late-February NAV, which falls outside our six-week horizon.\n\n### 3. Diligence\n- **Filings:**\n  - IEP and CVI 8-Ks of Dec 15: deal closed; Brett Icahn resigned.\n  - 424B7 registering resale of Trafigura's 15.02M shares, under lock-up.\n  - Form 4 from COO Wright: vested shares disposed at $30.96, routine.\n  - IEP Q3 10-Q: \"no assurance\" it can refinance; no going-concern language.\n  - No new 13D activity checked (unverified).\n- **Earnings quality:** CVI's Q3 adjusted EPS of $4.00 (vs $2.46 consensus) was real, but it came from peak cracks and will not repeat. IEP's nine-month loss of $1.04B came from $917M of hedge losses.\n- **Product scope:** refined fuels in PADD 2 (Group 3 and Minnesota/North Dakota, running Bakken crude). No regulatory limits on where they can be sold.\n- **Buyer channel:** wholesale fuel markets, plus crude supply from Trafigura, which started at closing.\n- **Materiality:** capacity rises about 1.86x, and new debt of about $2.8B compares with about $3.1B of equity.\n- **Competition:** MPC, PSX, HF Sinclair and Cenovus in PADD 2.\n- **Consensus:** the November targets (average $47.50, range $38\u201353) were set before the drop and are stale. I could not find a post-close consensus (unverified).\n\n### 4. Catalyst and kill criteria\n- **Catalyst:** an IEP liquidity move, such as a CVI share sale or margin loan, an exchange offer, or a refinancing.\n- **Kill the short lean if:** IEP refinances or extends the 2027 notes without selling CVI stock; or the diesel crack moves back above $75.\n\n### 5. Monitor\n- **Searches:** \"Icahn Enterprises exchange offer\", \"Icahn CVR Energy block\", \"IEP bondholders Gibson Dunn\", \"diesel crack spread\".\n- **Pages to watch:**\n  - EDGAR, CVI: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1376139\n  - EDGAR, IEP: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=813762\n  - Crack spreads: https://www.oilpriceapi.com/crack-spread\n  - Diesel crack chart: https://globaloilshock.com/en/data/diesel-crack-s"
  }
 ]
