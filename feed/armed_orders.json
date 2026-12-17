@@ -1556,10 +1556,10 @@
   "level": 830.0,
   "keywords": [],
   "description": "Close above $830 (above implied move plus post-buyback range) gives long, small size",
-  "status": "armed",
+  "status": "fired",
   "created": "2026-12-12 00:02:46.789885",
-  "fired": null,
-  "note": ""
+  "fired": "2026-12-17 15:16:14.918049",
+  "note": "price 830.8 above 830"
  },
  {
   "id": 88,
@@ -1571,7 +1571,7 @@
   "level": 680.0,
   "keywords": [],
   "description": "Close below $680 (below Dec 8 low of about $669 after the print) gives short, small size",
-  "status": "armed",
+  "status": "cancelled",
   "created": "2026-12-12 00:02:46.789890",
   "fired": null,
   "note": ""
@@ -1590,7 +1590,7 @@
    "below"
   ],
   "description": "Headline with keywords Micron, guidance, below sends back for a fast check",
-  "status": "armed",
+  "status": "cancelled",
   "created": "2026-12-12 00:02:46.789891",
   "fired": null,
   "note": ""
@@ -1605,7 +1605,7 @@
   "level": 270.0,
   "keywords": [],
   "description": "Close above NT$270, reclaiming the 30 November level from before the 10-Q",
-  "status": "armed",
+  "status": "cancelled",
   "created": "2026-12-12 00:04:40.721547",
   "fired": null,
   "note": ""
@@ -1625,7 +1625,7 @@
    "granted"
   ],
   "description": "Fast check: Gigabyte export licence granted",
-  "status": "armed",
+  "status": "cancelled",
   "created": "2026-12-12 00:04:40.721555",
   "fired": null,
   "note": ""
@@ -1645,10 +1645,10 @@
    "suspend"
   ],
   "description": "Fast check: Nvidia or Entity List action naming Gigabyte",
-  "status": "armed",
+  "status": "fired",
   "created": "2026-12-12 00:04:40.721557",
-  "fired": null,
-  "note": ""
+  "fired": "2026-12-17 00:31:15.630487",
+  "note": "news: Re-check watch: 2376 "
  },
  {
   "id": 93,
@@ -2628,5 +2628,272 @@
   "created": "2026-12-16 01:03:51.730152",
   "fired": "2026-12-16 17:28:19.548112",
   "note": "news: Icahn Enterprises warned it may be unable to refinance about $1.4B of debt maturing in May, raising the risk of a distressed exchange, dilutive financing or forced asset sales. The desk's movers bank also flags the controlling holder selling into strength and a levered or dilutive deal as a risk. https://news.google.com/rss/articles/CBMinAFBVV95cUxQZ1hiQTQ2U1kwXzFpOGpUVmw2WUxzTlg2OVFrd281N05iNmhIYkdhdW9TMFpfZUFxRDdObTJQRWpPbUZKWW14NS1Fa2gwYmFPYzl1NTUtOTVRa3B0b2JrbDdwWDBUZHlIZV9oSUR3b3lwVU5"
+ },
+ {
+  "id": 147,
+  "thesis": 76,
+  "ticker": "IEP",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "icahn",
+   "margin call"
+  ],
+  "description": "Icahn + margin call (or pledged + units + sold) -> short",
+  "status": "armed",
+  "created": "2026-12-17 00:04:10.867007",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 148,
+  "thesis": 76,
+  "ticker": "IEP",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "icahn enterprises",
+   "exchange offer",
+   "2027"
+  ],
+  "description": "Icahn Enterprises + exchange offer + 2027 -> fast re-check, short lean",
+  "status": "armed",
+  "created": "2026-12-17 00:04:10.867014",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 149,
+  "thesis": 76,
+  "ticker": "IEP",
+  "direction": "short",
+  "kind": "price",
+  "op": "close_below",
+  "level": 1.5,
+  "keywords": [],
+  "description": "IEP close below $1.50 (below estimated NAV per unit after distribution) -> short, small",
+  "status": "armed",
+  "created": "2026-12-17 00:04:10.867016",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 150,
+  "thesis": 77,
+  "ticker": "2376",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "gigabyte",
+   "entity list"
+  ],
+  "description": "Gigabyte Entity List event",
+  "status": "armed",
+  "created": "2026-12-17 00:32:04.717626",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 151,
+  "thesis": 77,
+  "ticker": "2376",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "nvidia",
+   "gigabyte",
+   "self-report"
+  ],
+  "description": "Nvidia self-report naming Gigabyte",
+  "status": "armed",
+  "created": "2026-12-17 00:32:04.717635",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 152,
+  "thesis": 77,
+  "ticker": "2376",
+  "direction": "long",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "gigabyte",
+   "export",
+   "licence",
+   "approved"
+  ],
+  "description": "Gigabyte export licence approved",
+  "status": "armed",
+  "created": "2026-12-17 00:32:04.717638",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 153,
+  "thesis": 78,
+  "ticker": "ZIM",
+  "direction": "long",
+  "kind": "price",
+  "op": "close_below",
+  "level": 29.5,
+  "keywords": [],
+  "description": "Close below 29.50 USD: long; spread widens to about 19% with break value near $26-28.",
+  "status": "cancelled",
+  "created": "2026-12-17 00:34:21.783545",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 154,
+  "thesis": 78,
+  "ticker": "ZIM",
+  "direction": "long",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "zim",
+   "golden share",
+   "approve"
+  ],
+  "description": "Fast check for leftover spread: long.",
+  "status": "cancelled",
+  "created": "2026-12-17 00:34:21.783555",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 155,
+  "thesis": 78,
+  "ticker": "ZIM",
+  "direction": "long",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "zim",
+   "hapag",
+   "reject"
+  ],
+  "description": "Re-check only: watch whether the stock settles near standalone value or a special dividend follows. No short armed.",
+  "status": "fired",
+  "created": "2026-12-17 00:34:21.783558",
+  "fired": "2026-12-17 00:46:18.375797",
+  "note": "news: Israel seen likely to reject $4.2B Hapag-Lloyd deal for ZIM (ZIM:NYSE) - Seeking Alpha https://news.google.com/rss/articles/CBMinAFBVV95cUxPUGhoLTNLb1Z4MktnMGcyY1V0STdNeExqUEl6S0hZMU1OVXdONGFQY3RZX204Z09lUE9kRzNfRmk5OHJsOFJSTGt5MWhkdzVHZmRhRFpCdG9nUmljdElCUGZKQUFmTFBmRHAxbEg1WkJXcHluZGZuSEJjODJvbThyVEEtMm5xeElCUXBIZFZsWTh0VldmR2RsTWlYQzQ?oc=5"
+ },
+ {
+  "id": 156,
+  "thesis": 79,
+  "ticker": "NBIS",
+  "direction": "short",
+  "kind": "price",
+  "op": "close_below",
+  "level": 82.0,
+  "keywords": [],
+  "description": "NBIS close below $82.00, trade short. Breaks the 11 Dec low of $82.78 and means the rebound has failed.",
+  "status": "cancelled",
+  "created": "2026-12-17 00:36:17.741578",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 157,
+  "thesis": 79,
+  "ticker": "NBIS",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "nebius",
+   "microsoft",
+   "delay"
+  ],
+  "description": "Event, short: headline with Nebius, Microsoft, delay.",
+  "status": "cancelled",
+  "created": "2026-12-17 00:36:17.741584",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 158,
+  "thesis": 79,
+  "ticker": "NBIS",
+  "direction": "long",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "nebius",
+   "financing",
+   "billion"
+  ],
+  "description": "Event, fast check (long or kill): headline with Nebius, financing, billion.",
+  "status": "fired",
+  "created": "2026-12-17 00:36:17.741586",
+  "fired": "2026-12-17 02:28:18.699721",
+  "note": "news: CoreWeave CRWV, Nebius and SanDisk Jump as $4.3 Billion Loan Eases Financing Concerns for Neo Cloud - FXLeaders https://news.google.com/rss/articles/CBMi1wFBVV95cUxQTS0tUlE1aVc4d2tORVdjaVpqR3NxRFdJT2NvVFA3N1AwZ1lqc2M0QVhjN1p2bXBNa0NaWjFKUnRxOHBVWm9ma196QzN5S0xCOGZIdVl6YnZZUnpfRkRzazdWYXpROTNiVEo5Q3JBMV9OMmFoQm5US0xCUDJjV3pYN19rZFEwUVViQVdGSVpXeEJWbEZjMVhES2ZKc3h3aVRUcm0wSlYwNDBUSGlKXzg5RkVweFMwNDVqaTVPbnR5VEhjTnhnYTRjTHd1R29fLWtBbWN5OVJ6WQ?oc=5"
+ },
+ {
+  "id": 159,
+  "thesis": 80,
+  "ticker": "ZIM",
+  "direction": "long",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "zim",
+   "golden share",
+   "approve"
+  ],
+  "description": "Catches the decision; spread to $35 is mostly gone by the time the headline is public, so a quick look rather than an automatic trade.",
+  "status": "armed",
+  "created": "2026-12-17 00:47:17.447206",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 160,
+  "thesis": 80,
+  "ticker": "ZIM",
+  "direction": "long",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "zim",
+   "special dividend"
+  ],
+  "description": "Covers the outcome after a break, where ZIM pays out its cash.",
+  "status": "armed",
+  "created": "2026-12-17 00:47:17.447216",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 161,
+  "thesis": 80,
+  "ticker": "ZIM",
+  "direction": "long",
+  "kind": "price",
+  "op": "close_below",
+  "level": 28.0,
+  "keywords": [],
+  "description": "Close below $28.00: buying near estimated standalone value and getting the chance of approval for free.",
+  "status": "armed",
+  "created": "2026-12-17 00:47:17.447218",
+  "fired": null,
+  "note": ""
  }
 ]

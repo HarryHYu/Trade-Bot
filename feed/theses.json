@@ -3955,7 +3955,7 @@
   "opened": "2026-12-12 00:02:46.767591",
   "ticker": "MU",
   "type": "memory-semiconductor",
-  "tier": "watch",
+  "tier": "small",
   "direction": "long",
   "p": 0.35,
   "move": 8.7,
@@ -4035,7 +4035,7 @@
   "p": 0.0,
   "move": 20.0,
   "horizon": 30,
-  "status": "open",
+  "status": "closed",
   "driver": "US BIS export licence requirement for Nvidia-based AI servers shipped to Indonesia, Malaysia, Singapore and Thailand, from 18-19 November, pausing Gigabyte's Southeast Asia AI server sales (about 20-25% of its AI server sales)",
   "mechanism": "Lost or delayed monthly revenue: the paused Southeast Asia business is about NT$9-11bn a month, about 15-17% of group revenue. Losing all of it permanently would cut annual net profit by about NT$6-7bn, roughly 15% of earnings. Bigger risk is Nvidia's export review of one customer, reported as Gigabyte, which could cut GPU allocation and hit the core business.",
   "checks": [
@@ -4114,7 +4114,7 @@
   "p": 0.0,
   "move": 0.0,
   "horizon": 25,
-  "status": "open",
+  "status": "closed",
   "driver": "AI data-centre financing repricing",
   "mechanism": "Rising borrowing costs and lenders pulling back on AI data-centre builds lead to more dilution, higher interest cost, or slower builds, which cut the revenue run-rate.",
   "checks": [
@@ -4192,7 +4192,7 @@
   "p": 0.0,
   "move": 0.0,
   "horizon": 30,
-  "status": "open",
+  "status": "closed",
   "driver": "Dilution overhang from unfunded fiscal-2027 capex and ongoing at-the-market share sales",
   "mechanism": "About $6B of capex is unfunded against a market value of about $5.7-5.8B. About $2.3B remains on the $6B ATM programme, roughly 172M new shares at about $13.35 (about 40% of 424M outstanding). Each ATM sale below $20 adds dilution, a steady pressure rather than a single event.",
   "checks": [
@@ -5708,5 +5708,373 @@
   },
   "cap_reasons": null,
   "note": "**CVI / IEP: Marathon refinery deal closes, IEP faces a May refinancing.** Note dated Dec 15, 2026, after the close.\n\n**Bottom line:** The driver is real, but the market has already priced it. I recommend watching rather than trading. CVI is \u221251% over 60 days, so a short here comes after the move. IEP is the cleaner idea on paper, but in practice it can't be shorted safely. What's left to trade is a future event: IEP selling a block of CVI shares to cover its May maturity. I've set triggers for that and am not shorting now.\n\nMy web tool quota ran out partway through. IEP's units outstanding, the borrow cost on IEP, the terms of Icahn's personal loans, short interest and post-deal consensus are all **unverified**.\n\n### 1. The driver as a mechanism\n- **CVI:** It now owns 384k bpd, up from 207k, with $2.8B of new secured debt. Its equity is about $3.0\u20133.1B (122.7M shares at about $24.7, plus 3.36M preferred). That makes the stock a leveraged bet on PADD 2 refining margins.\n- **Margins are falling, but from a very high level.** The US diesel crack has dropped from about $120/bbl in September to about $59.55 on Dec 11 (oilpriceapi, Goodman/Bloomberg). That is still roughly double a normal level, so Q4 cash flow stays strong.\n- **IEP's link to CVI:**\n  - IEP holds 58.03% of CVI, about 71M shares worth roughly $1.76B. At Sep 30 that stake was marked at $4.2B, against a total NAV of $3.5B. So the Q4 NAV, out around late February, takes about a $2.4B hit before any gains on its refining hedges.\n  - IEP's holdco had $921M of cash at Sep 30 against $1.4B of 5.25% notes due May 15, 2027, a gap of about $480M.\n  - Icahn's funds have sold about $194M of Centuri and Monro stock since Nov 9, including Monro at less than half its cost.\n  - That makes IEP a probable seller of CVI shares, which is the remaining link into CVI's price.\n\n### 2. Checks\n| Check | Verdict |\n|---|---|\n| real_and_size | **Real.** The new debt is roughly the size of CVI's equity, and IEP's CVI mark is down about $2.4B against a $3.5B NAV. |\n| noticed | **Fully noticed.** CVI is \u221258.6% from its 52-week high and \u221236% over 20 days. IEP has 164% volatility. The story has had Bloomberg/WSJ coverage, and Moody's cut IEP to B3 with a negative outlook today (units \u221222%). Bondholders have split into two groups advised by Davis Polk and Gibson Dunn. IEP's 2029 notes trade around 60\u201365c. |\n| transmission | For CVI the leverage is priced. Forced selling by IEP would hit the price immediately, but only once it is announced. |\n| reversal | Cracks are still about double normal, so CVI can keep paying down debt. That argues against chasing the short. |\n| override | IEP's refinancing outcome outweighs the crack story for both stocks over the next six weeks. |\n| reaction | A secured refinancing or exchange by IEP would remove the overhang, and **CVI would likely bounce**. A block sale at a discount sends **CVI down**. |\n\n**Correction to the lead:** The \"$250M pre-close secondary near double today's price\" was in the preliminary prospectus (424B5, Nov 3). The pricing release priced 10,515,248 new shares at $47.55 and says the offering excluded IEP's shares, so **the sale was dropped**. IEP still holds those shares and still needs cash, so the overhang is still there.\n\n**Trafigura:** it paid about $53.27 a share (15.02M shares for $800M). It is locked up for 180 days, until about mid-June 2027. The exception is that it may pledge the shares for loans and the lender may sell if it forecloses.\n\n**Why not short IEP:**\n- Icahn owns about 87%, so the free float is small.\n- The units rose 14% and 17% on back-to-back days last week.\n- The borrow is likely tight (unverified).\n- Two bondholder groups are negotiating, so an outcome could be announced at any time, and some outcomes would send the units up sharply.\n- Icahn's 658.9M pledged units do create a risk of margin calls. If those loans are tested against NAV rather than the unit price (as I recall from the 2023 loan; unverified), the trigger is the late-February NAV, which falls outside our six-week horizon.\n\n### 3. Diligence\n- **Filings:**\n  - IEP and CVI 8-Ks of Dec 15: deal closed; Brett Icahn resigned.\n  - 424B7 registering resale of Trafigura's 15.02M shares, under lock-up.\n  - Form 4 from COO Wright: vested shares disposed at $30.96, routine.\n  - IEP Q3 10-Q: \"no assurance\" it can refinance; no going-concern language.\n  - No new 13D activity checked (unverified).\n- **Earnings quality:** CVI's Q3 adjusted EPS of $4.00 (vs $2.46 consensus) was real, but it came from peak cracks and will not repeat. IEP's nine-month loss of $1.04B came from $917M of hedge losses.\n- **Product scope:** refined fuels in PADD 2 (Group 3 and Minnesota/North Dakota, running Bakken crude). No regulatory limits on where they can be sold.\n- **Buyer channel:** wholesale fuel markets, plus crude supply from Trafigura, which started at closing.\n- **Materiality:** capacity rises about 1.86x, and new debt of about $2.8B compares with about $3.1B of equity.\n- **Competition:** MPC, PSX, HF Sinclair and Cenovus in PADD 2.\n- **Consensus:** the November targets (average $47.50, range $38\u201353) were set before the drop and are stale. I could not find a post-close consensus (unverified).\n\n### 4. Catalyst and kill criteria\n- **Catalyst:** an IEP liquidity move, such as a CVI share sale or margin loan, an exchange offer, or a refinancing.\n- **Kill the short lean if:** IEP refinances or extends the 2027 notes without selling CVI stock; or the diesel crack moves back above $75.\n\n### 5. Monitor\n- **Searches:** \"Icahn Enterprises exchange offer\", \"Icahn CVR Energy block\", \"IEP bondholders Gibson Dunn\", \"diesel crack spread\".\n- **Pages to watch:**\n  - EDGAR, CVI: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1376139\n  - EDGAR, IEP: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=813762\n  - Crack spreads: https://www.oilpriceapi.com/crack-spread\n  - Diesel crack chart: https://globaloilshock.com/en/data/diesel-crack-s"
+ },
+ {
+  "id": 76,
+  "opened": "2026-12-17 00:04:10.843574",
+  "ticker": "IEP",
+  "type": "holding-company-depositary-units",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 30,
+  "status": "open",
+  "driver": "Holding-company liquidity squeeze: $1.38B of notes due May 2027, bonds at about 55c, NAV about halved by the CVI fall, and NAV-tested pledge loans",
+  "mechanism": "IEP's holding company owes about $1.38B on 5.25% notes due 15 May 2027 with $921M cash and a $1.37B fund stake at 30 Sep. Fund hedge losses, a CVI stake decline, and a ban on new debt shrink NAV, while Icahn's pledged-unit loans are tested against NAV, creating margin-call risk. The $300M cash tender for 2029/2030 notes uses holding-company cash ahead of the May 2027 maturity.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "The driver is real and the maturity is about the size of the equity's market value (~$1.5B)."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "Fully noticed: units down 38.6% in 20 days and 72.5% in 60 days, with CNBC, Bloomberg and Moody's coverage; IEP now trades at about NAV rather than a premium."
+   },
+   {
+    "name": "transmission",
+    "verdict": "fail",
+    "reasoning": "Markets react to news within days; the real cash test is in May, which is past the six-week window."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "A rebound in refining margins would lift CVI and NAV and squeeze shorts."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "The biggest force is refining margins working through CVI; diesel crack fell to $58.88/bbl on 8 Dec from a $110.82 September average."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "Short interest is 12.4M units (14% of float, 8.8 days to cover); float is about 100M units (~$200M); the upside tail on a refinancing announcement is violent."
+   }
+  ],
+  "catalysts": [
+   "Tender results 30 Dec and 15 Jan",
+   "Any exchange offer for the 2027 notes",
+   "Creditor actions",
+   "Margin-call or pledge filing"
+  ],
+  "kill": [
+   "Signed refinancing or asset sale that covers the May 2027 notes",
+   "Distribution paid in cash only (note's kill criterion as listed in the metadata)",
+   "CVI closes above $30 as refining margins recover"
+  ],
+  "summary": "WATCH on IEP, leaning short; do not open a short at $1.96. CVI unchanged, stays on watch. Driver is real but largely priced; the catalyst is unscheduled and not dated within six weeks; borrow unverified and units volatile, so risk/reward is poor. Probability and expected move were not stated in the note (set to 0 as placeholders).",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "8-K 15 Dec: Brett Icahn resignation, Marathon deal closed, pro forma figures. 8-K 16 Dec: $300M Dutch-auction tender for 2029/2030 notes. 10-Q 4 Nov: refinancing language, no going concern, ban on new debt. 8-K 3 Nov: $0.50 distribution, holders not electing by 11 Dec get units. CVI 13D/A: IEP holds 58.0% and made no trades in past 60 days. Form 4s and pledge amendments since 3 Nov: unverified.",
+   "earnings_quality": "Q3 net loss was $225M after $522M of fund hedge losses. The Q3 NAV gain was just a mark-up on the CVI stake, since reversed.",
+   "product_scope": "Not applicable (holding company). Instrument is the depositary unit; unit-distribution terms as stated.",
+   "buyer_channel": "Refinancing at 27-42% yields is effectively shut; ban on new debt. Paying notes depends on cash (about $620M after tender), fund redemptions, and possibly a CVI sale or loan against CVI stake.",
+   "materiality": "$1.38B due against about $1.5B market value and about $1.5B NAV (note's estimate); holding-company debt is $4.4B.",
+   "competition": "Not applicable. Alternative expressions are the bonds and CVI.",
+   "consensus_and_guidance": "Effectively no sell-side coverage. Company's 'sufficient liquidity' statement (4 Nov) came before CVI fell about 55%.",
+   "unverified": [
+    "Form 4s and pledge amendments since 3 Nov",
+    "Borrow availability and fee (IBKR data undated)"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**Verdict: WATCH on IEP, leaning short. Don't open a short at $1.96. CVI: no change, stays on watch.**\n\nThe driver is real, but the market has already priced most of it. The units have fallen 72.5% in 60 days, Moody's, CNBC and Bloomberg have all covered the story, and bondholders have organised. What's left is an unscheduled event: Carl Icahn's lenders forcing sales of his pledged units, or a restructuring that hurts the equity. Neither has a date within six weeks. Borrow is unverified and the units move 169% annualised, so a short here has a poor risk/reward.\n\n**1. How the driver works**\n- IEP's holding company owes about $1.38B to outside holders on 5.25% notes due 15 May 2027 (face $1.455B, of which $73M the company already holds). At 30 Sep it had $921M cash and a $1.37B stake in its own investment funds. Those funds lost $917M on refining hedges in the first nine months.\n- The 10-Q says the company can't add new debt except to refinance existing notes. It gives no assurance it can refinance, but has no going-concern warning.\n- Your company's estimate of asset value per unit (its \"indicative NAV\") was $3.47B at 30 Sep, and $3.63B of that was the CVI stake. That stake is now 71.2M shares \u00d7 $23.58 \u2248 $1.68B. On my estimate, NAV has fallen to roughly $1.5B, about $1.95 per unit on 772.3M units. That is about where the units trade now.\n- Icahn's personal loans are secured on 658.9M pledged units, and the margin test uses that NAV, not the unit price. A NAV halving makes margin calls a real risk.\n\n**2. What's new since the lead (8-Ks filed 15\u201316 Dec)**\n- **Brett Icahn resigned.** He was the expected successor and ran part of the funds. His co-investment money comes out of the funds within 10 days; it's small (about $17M at end-2024).\n- **Moody's cut IEP to B3 with a negative outlook** (Cbonds/Bloomberg). It doubts IEP can refinance the May 2027 notes or $2.4B due in 2029.\n- **IEP launched a $300M cash tender** for its 2029 and 2030 notes at 50\u201357 cents on the dollar, using cash on hand. It includes the 10% *secured* 2029s. It **leaves out the May 2027 notes**. Early deadline is 29 Dec (possible settlement 4 Jan); the offer expires 14 Jan.\n- Reading the tender: buying debt at about 55 cents adds roughly $250M to NAV. But it uses about a third of holding-company cash ahead of the maturity that matters, which suggests a later exchange offer for the 2027s and a fight with creditors. Units fell 17% to $1.93 on the news.\n- The 2029/30 bonds trade at about 55\u201365 cents, yielding 27\u201342%. A bondholder group has hired Davis Polk and is reportedly seeking advice from Lazard.\n\n**3. Checks**\n- **Real and big enough:** yes. The maturity is about the size of the equity's market value (~$1.5B).\n- **Noticed:** fully. The units are down 38.6% in 20 days and 72.5% in 60 days, and the CNBC, Bloomberg and Moody's coverage is all out. The case that IEP trades at a big premium to NAV is gone; it now trades at about NAV.\n- **Unit distribution:** the record date (16 Nov) has passed, so the price already reflects it. Units are valued at the five-day average price ending 18 Dec, likely about $2.0\u20132.3, so a $0.50 payout means roughly 22\u201325% more units for holders who take units. Icahn is diluting himself; the loss falls on holders who take cash. This is a small new-supply effect, not a catalyst.\n- **Transmission:** markets react to news within days. The real cash test is in May, which is past the six-week window.\n- **Reversal and override:** the biggest force is refining margins working through CVI. The diesel crack was $58.88/bbl on 8 Dec, down from a $110.82 September average, and the gasoline crack against Brent was negative. A rebound in margins would lift CVI and NAV and squeeze shorts.\n- **Reaction risk:** short interest is 12.4M units (14% of float, 8.8 days to cover, per Fintel). Float is only about 100M units, worth roughly $200M. The upside tail if a refinancing is announced is violent.\n\n**4. Diligence**\n- **Filings:**\n  - 8-K, 15 Dec: Brett Icahn resignation, Marathon deal closed, pro forma figures.\n  - 8-K, 16 Dec: $300M Dutch-auction tender for the 2029/2030 notes.\n  - 10-Q, 4 Nov: refinancing language, no going concern, ban on new debt.\n  - 8-K, 3 Nov: $0.50 distribution; holders who didn't elect by 11 Dec get units.\n  - CVI 13D/A: IEP holds 58.0% and made no trades in the past 60 days.\n  - Form 4s and pledge amendments since 3 Nov: **unverified**.\n- **Earnings quality:** the Q3 net loss was $225M, after $522M of fund hedge losses. The Q3 NAV gain was just a mark-up on the CVI stake, which has since reversed.\n- **Product scope:** not applicable (holding company). The instrument is the depositary unit; terms as above.\n- **Buyer channel:** refinancing at 27\u201342% yields is effectively shut. Paying the notes depends on cash (about $620M after the tender), fund redemptions, and possibly a CVI sale or a loan against the CVI stake.\n- **Materiality:** $1.38B due against about $1.5B market value and about $1.5B NAV (my estimate); holding-company debt is $4.4B.\n- **Competition:** not applicable. The alternative ways to express the view are the bonds and CVI.\n- **Consensus and guidance:** there is effectively no sell-side coverage. The company's \"sufficient liquidity\" statement (4 Nov) came before CVI fell about 55%.\n- **Borrow:** **unverified**. IBKR data showing a 1% fee and 550k units available is undated. Any trade is capped at small size.\n\n**5. CVI**\nPrice action already reflects the levered Marathon deal ($1.25B of 9.25% notes and a $1.0B term loan), the registration of 15.0M Trafigura shares for resale, and falling margins: the stock is down 54.8% in 60 days. A new risk is that IEP sells CVI shares or borrows against them to pay the May notes. Only act if there is an actual filing.\n\n**Catalyst:** tender results (30 Dec and 15 Jan), any exchange offer for the 2027 notes, creditor actions, or a margin-call or pledge filing.\n\n**Kill criteria:** a signed refinancing or asset sale that covers the May 2027 notes, "
+ },
+ {
+  "id": 77,
+  "opened": "2026-12-17 00:32:04.683777",
+  "ticker": "2376",
+  "type": "",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 30,
+  "status": "killed",
+  "driver": "Nvidia review of Gigabyte over controlled-product deliveries to a Taiwanese customer, with possible BIS Entity List action and Nvidia chip supply pause to Southeast Asia",
+  "mechanism": "Export-control enforcement risk: a formal Nvidia self-report or BIS Entity List naming would cut Gigabyte's Nvidia supply and revenue; clearance or granted licences would restore shipments",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "The driver is unchanged. The Southeast Asia pause is about 15\u201317% of revenue, and the enforcement tail risk is larger."
+   },
+   {
+    "name": "noticed",
+    "verdict": "concern",
+    "reasoning": "Fully priced. The stock was about NT$226 at last check, down 43% from its high and roughly 5\u20136x 2026 earnings. Today's price is unverified."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "The December revenue print (around 7\u201310 January) is the first full month of the pause. Nvidia's review has no date."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "Licences are slow to arrive, and US-headquartered end users can resume sooner."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "The Nvidia review and possible Entity List action are still the main risk. Nothing new on either."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "Lopsided both ways and undated. If Gigabyte is formally named or listed, the stock falls sharply. If it's cleared or licences are granted, it rises 20% or more."
+   }
+  ],
+  "catalysts": [
+   "Nvidia self-reports to regulators and names Gigabyte, or a BIS Entity List notice names Gigabyte (short)",
+   "Nvidia closes its review or licences are granted (long)",
+   "December revenue around 7\u201310 January"
+  ],
+  "kill": [
+   "For a long: a formal naming of Gigabyte by Nvidia or BIS",
+   "For a long: an Entity List listing",
+   "For a long: a cut to Gigabyte's Nvidia chip supply",
+   "For a long: a December revenue drop of more than 20% from November"
+  ],
+  "summary": "No new event found; the trigger looks like a false fire. Verdict: watch, tier none, no trade. Confidence low due to search limit and no price data.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Filings unverified since 12 December. The earlier clarification filings said Gigabyte had had no notice from Nvidia.",
+   "earnings_quality": "Unverified.",
+   "product_scope": "Nvidia-based AI servers need a BIS licence for Indonesia, Malaysia, Singapore and Thailand.",
+   "buyer_channel": "Southeast Asian AI-server customers, with shipments on hold until licences arrive.",
+   "materiality": "NT$9\u201311bn a month of revenue paused, against roughly NT$63bn monthly revenue.",
+   "competition": "Quanta, Wistron, Supermicro and ASUS can serve the same demand.",
+   "consensus_and_guidance": "Unverified. Fubon cut its target to NT$420 before the export rule.",
+   "unverified": [
+    "Filings since 12 December",
+    "Earnings quality",
+    "Consensus and guidance",
+    "Entity List notice text",
+    "Chinese-language Taiwanese press",
+    "MOPS company filings",
+    "Broker notes",
+    "Current price"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "# 2376 Gigabyte: fast check on the fired trigger \"Nvidia or Entity List action naming Gigabyte\"\n\n**Short answer: I found no new event. The trigger looks like a false fire, so this stays on watch with no trade.**\n\n## What fired and what I could check\n- **The trigger message doesn't describe any news.** Its body says only \"Re-check watch: 2376\" and gives no headline. That means no visible Nvidia statement naming Gigabyte, no Entity List notice and no cut to its Nvidia chip supply.\n- **My check was cut short.** I hit the search-call limit after one search, so I couldn't check the Entity List notice text, Chinese-language Taiwanese press, the Taiwan exchange's company-filing system or broker notes. I also have no price data (\"no price data\" came back for 2376).\n- **The one result I got is old news the desk already has.** It is the 10 December Focus Taiwan story. \nGigabyte Chairman Yeh Pei-chen said Thursday that the company strictly follows all export regulations, after Nvidia warned it could face material fines over deliveries of controlled products to a Taiwanese customer, identified by media reports as Gigabyte.\n \nYeh said Gigabyte's contracts explicitly prohibit transshipment, meaning products shipped to a specific country must remain in that country.\n\n- **The naming is still only by the media.** Nvidia's filing still refers to \"one customer\". Nothing I could see shows Nvidia, the US Commerce Department's export agency (BIS) or Taiwan's authorities formally naming Gigabyte.\n\n## The checks against thesis #54\n| Check | Verdict |\n|---|---|\n| real_and_size | The driver is unchanged. The Southeast Asia pause is about 15\u201317% of revenue, and the enforcement tail risk is larger. |\n| noticed | Fully priced. The stock was about NT$226 at last check, down 43% from its high and roughly 5\u20136x 2026 earnings. Today's price is unverified. |\n| transmission | The December revenue print (around 7\u201310 January) is the first full month of the pause. Nvidia's review has no date. |\n| reversal | Licences are slow to arrive, and US-headquartered end users can resume sooner. |\n| override | The Nvidia review and possible Entity List action are still the main risk. Nothing new on either. |\n| reaction | Lopsided both ways and undated. If Gigabyte is formally named or listed, the stock falls sharply. If it's cleared or licences are granted, it rises 20% or more. |\n\n## Diligence\n- **Filings:** unverified since 12 December. The earlier clarification filings said Gigabyte had had no notice from Nvidia.\n- **Earnings quality:** unverified.\n- **Product scope:** Nvidia-based AI servers need a BIS licence for Indonesia, Malaysia, Singapore and Thailand.\n- **Buyer channel:** Southeast Asian AI-server customers, with shipments on hold until licences arrive.\n- **Materiality:** NT$9\u201311bn a month of revenue paused, against roughly NT$63bn monthly revenue.\n- **Competition:** Quanta, Wistron, Supermicro and ASUS can serve the same demand.\n- **Consensus and guidance:** unverified. Fubon cut its target to NT$420 before the export rule.\n\nAll of these cap the idea at small, but it stays at watch anyway.\n\n## Catalyst and kill criteria\n- **Catalyst:** Nvidia self-reports to regulators and names Gigabyte, or a BIS Entity List notice names Gigabyte (short). Alternatively, Nvidia closes its review or licences are granted (long).\n- **Kill criteria for a long:** a formal naming, an Entity List listing, a cut to Gigabyte's Nvidia chip supply, or a December revenue drop of more than 20% from November.\n\n## What to keep watching\n- **News searches:** \"Gigabyte Entity List\", \"\u6280\u5609 \u5be6\u9ad4\u6e05\u55ae\" (Gigabyte Entity List), \"Nvidia self-report Gigabyte\", \"\u6280\u5609 \u51fa\u53e3\u7ba1\u5236 \u6388\u6b0a\" (Gigabyte export-control licence), \"Gigabyte December revenue\".\n- **URLs:**\n  - Federal Register, BIS Entity List additions: federalregister.gov\n  - Taiwan exchange company-filing system (MOPS), material announcements for 2376: mops.twse.com.tw\n  - Nvidia investor relations and SEC filings for an 8-K on the self-report\n  - Focus Taiwan business news\n\n## Triggers (re-armed)\n1. Event, short: \"Gigabyte\", \"Entity List\"\n2. Event, short: \"Nvidia\", \"Gigabyte\", \"self-report\"\n3. Event, long: \"Gigabyte\", \"export\", \"licence\", \"approved\"\n\nI'm leaving out price triggers until we have a verified price.\n\n---\n- **verdict:** watch\n- **tier:** none\n- **direction:** none (two-sided triggers above)\n- **horizon_days:** 30\n- **catalyst:** formal naming of Gigabyte by Nvidia or BIS, or the review being cleared; December revenue around 7\u201310 January\n- **confidence:** low (search limit hit, no price data)"
+ },
+ {
+  "id": 78,
+  "opened": "2026-12-17 00:34:21.744805",
+  "ticker": "ZIM",
+  "type": "merger-arbitrage-shipping-equity",
+  "tier": "watch",
+  "direction": "long",
+  "p": 0.6,
+  "move": 6.8,
+  "horizon": 45,
+  "status": "open",
+  "driver": "Israeli golden-share decision on the $35 cash takeover by Hapag-Lloyd",
+  "mechanism": "Hapag-Lloyd pays $35 cash per ZIM share. Shareholders approved on 30 Apr 2026 and Chile approved unconditionally. The remaining closing condition is the Israeli state's golden-share approval, exercised by the Finance and Transport ministers with the GCA coordinating. A fresh application under new ministers has no published timetable. A veto is not covered by ZIM's termination fee, while a $160M reverse fee applies to Hapag. Spread is $2.23 (6.8%) at $32.77.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "Real. The spread is 6.8% gross, about 15% annualised if the deal closes around May."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "Fully noticed. The stock is at its 52-week high and up 10.4% in 20 days after going ex-dividend. The revised bid, Chile approval and Hapag's Q1 guidance are already priced."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "Binary: about $35 on approval or roughly $26-28 on a veto. Waiting costs time, which the desk counts as the main cost."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "The Iran ban from 1 Jan 2027 cuts both ways. Geopolitically driven freight rates could fade and lower the break value. ZIM's direct Gulf exposure is unverified."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "Market implies roughly 70-78% approval odds. The note's own estimate is 55-65%, so it judges the market overstates approval."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "An approval headline would close most of the gap immediately and cannot be captured after the fact. A veto would gap the stock down, and lifting the special-dividend restriction might soften the fall."
+   }
+  ],
+  "catalysts": [
+   "GCA or ministerial approval or veto of the 14 Dec revised proposal"
+  ],
+  "kill": [
+   "Formal veto or GCA rejection",
+   "Hapag walks away or reprices",
+   "No decision before the 30 Jun 2027 Outside Date"
+  ],
+  "summary": "Verdict: watch. The deal and spread are real, but no repricing is likely within six weeks and at $32.77 the spread does not pay enough for the risk. Armed with one price trigger (close below 29.50 long) and one event trigger (Zim + golden share + approve, long). Confidence 0.35.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "6-K 14 Dec (revised proposal sent to GCA); 6-K 29-30 Sep (GCA closed its review); Q3 release 18 Nov. ZIM is a foreign issuer, so no Form 4s.",
+   "earnings_quality": "Reported Q3 net income of $830M is above adjusted net income of $717M, so it includes one-offs. Acquisition costs were $68M. Core is genuine: freight rates up 55%, free cash flow $1.22bn.",
+   "product_scope": "Chile approval unconditional. Israeli golden-share approval outstanding; change of control needs state consent via the two ministers.",
+   "buyer_channel": "Hapag pays cash. FIMI owns New ZIM; Germany and Hamburg would guarantee Hapag's commitments to it.",
+   "materiality": "$2.23 per share, about $270M, against a $3.96bn market value.",
+   "competition": "No competing bids visible.",
+   "consensus_and_guidance": "Price implies about 70-78% odds. Hapag guides to closing in Q1 2027; Globes says deal is back to square one.",
+   "unverified": [
+    "13D/13G holders",
+    "ZIM direct Gulf/Hormuz exposure"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**ZIM / Hapag-Lloyd merger arbitrage: research note (16 Dec 2026)**\n\n**Bottom line:** The deal is real and the spread is real, but nothing is likely to force a repricing within six weeks, and at $32.77 the spread no longer pays enough for the risk. **Verdict: watch.** It is armed with one price trigger and one event trigger.\n\n**1. The driver as a mechanism**\n- Hapag-Lloyd is paying $35 cash per ZIM share. Shareholders approved on 30 Apr 2026. Chile's competition regulator approved unconditionally a few days ago.\n- The one real condition left is the Israeli state's approval under its golden share. Under the merger agreement it is a closing condition for both sides (Section 7.1(b)(ii)).\n- Spread now: $35 \u2212 $32.77 = $2.23 (6.8%). That is about $270M across roughly 121M shares, against a $3.96bn market value. The lead's 9.5% figure is out of date; the stock has risen about 2.6% since.\n\n**2. Process and decision-maker (this resolves the Ynet vs Globes conflict)**\n- Per Globes (14 Dec), the golden share is exercised by two ministers: Finance and Transport. The Government Companies Authority (GCA) coordinates. The ZIM 6-K of 14 Dec confirms the revised proposal went to the GCA.\n- There has been a change of government. The decision has moved from Smotrich and Regev to the new ministers, Liran Avisar Ben-Horin (Finance) and Keren Terner (Transport). The two outlets weren't really contradicting each other; one was naming the old ministers.\n- There is no published timetable. The first application went in in March 2026, the state objected in September, and the GCA closed its review on 29\u201330 Sep. This is a fresh application under new ministers.\n- Hapag's CEO says closing is expected in Q1 2027. Globes says the deal is \"back to square one.\"\n- My view: a decision within six weeks is unlikely, so the timing fails the desk's horizon.\n\n**3. Contract mechanics, checked in the merger agreement (exhibit 99-1)**\n- **Outside Date:** 17 Feb 2027. It extends automatically to 30 Jun 2027 if the only open conditions are regulatory ones, which is the case now. So the deal can drag on rather than die in February.\n- **Termination fees:** Hapag pays ZIM $160M (the reverse fee), but the agreement expressly carves out failure of the golden-share approval and Israeli regulatory law, apart from Israeli competition law. **The lead's dossier is right: a golden-share veto pays ZIM nothing.** ZIM owes Hapag $150M only in a superior-proposal or change-of-recommendation scenario.\n- **Dividends:** regular dividends are allowed and special dividends are restricted. The $2.01 dividend was paid on 8 Dec, so $32.77 is the price after it.\n\n**4. Checks**\n- **real_and_size:** Real. The spread is 6.8% gross, about 15% annualised if the deal closes around May.\n- **noticed:** Fully. The stock is at its 52-week high and up 10.4% in 20 days even after going ex-dividend. The revised bid, the Chile approval and Hapag's Q1 guidance are already priced.\n- **What the price implies:** Assume the stock falls to $26\u201328 if the deal breaks; that range is my estimate. On that basis the market prices roughly 70\u201378% odds of approval. I put it at 55\u201365%:\n  - The Defense Ministry has opposed from the start. A senior defense official told Globes the problem \"transcends any specific government.\"\n  - The Histadrut transport union and the ZIM workers' committee called the new bid \"mere repackaging.\"\n  - TheMarker (via Haaretz) reports that Hapag filed the revised proposal without letting ZIM's board review it.\n  - Qatar (12.3%) and Saudi PIF (10.2%) own stakes in Hapag, which is politically sensitive in Israel.\n  - On the other side: New ZIM grows from 16 to 25 ships with about $1bn of equity, Germany and Hamburg would guarantee Hapag's commitments, the golden share would be strengthened, and the new government may be friendlier.\n- **Why the break price isn't the $15.50 \"unaffected\" price:** ZIM is in a freight boom. Q3 net income was $830M (EPS $6.88). FY guidance was raised to $3.3\u20133.5bn adjusted EBITDA. Cash net of financial debt was $3.29bn at 30 Sep, though lease liabilities are about $5bn. That puts the break value well above the agreement's $15.50 unaffected price.\n- **reversal / override:** Iran's ban takes effect 1 Jan 2027: any ship that calls at an Israeli port from that date is barred from the Strait of Hormuz for 24 months. It cuts both ways. It strengthens the argument for an Israeli-controlled fleet, which New ZIM addresses, but it also underlines why the state is wary of foreign control. ZIM's direct exposure to Gulf trade is unverified. Freight rates driven by geopolitics could fade, which would lower the break value.\n- **transmission:** Binary. The stock goes to about $35 on approval or roughly $26\u201328 on a veto. Waiting costs time, which the desk counts as the main cost.\n- **reaction:** An approval headline would close most of the gap straight away, so it can't be captured after the fact. A veto would gap the stock down, and lifting the special-dividend restriction might soften the fall.\n\n**5. Long the spread or short ZIM?** Neither works now. Going long risks \u221217% to gain +6.8%, with odds I think the market overstates and no catalyst in the window. Shorting means betting against a $35 cash bid, a 52-week high and record profits, with the downside cushioned by cash.\n\n**Catalyst:** A GCA or ministerial decision; the timing is open-ended. **Kill criteria:** a formal veto or GCA rejection, Hapag walking away or cutting the price, or a new delay that the June 2027 extension doesn't cover.\n\n**Diligence**\n- **Filings:** 6-K 14 Dec (revised proposal sent to the GCA); 6-K 29\u201330 Sep (GCA closed its review); Q3 release 18 Nov. ZIM is a foreign issuer, so there are no Form 4s. 13D/13G holders: unverified.\n- **Earnings quality:** Reported Q3 net income of $830M is above adjusted net income of $717M, so it includes one-offs. Acquisition costs were $68M. The core is genuine: freight rates were up 55% and free cash flow was $1.22bn.\n- **What needs approving"
+ },
+ {
+  "id": 79,
+  "opened": "2026-12-17 00:36:17.713725",
+  "ticker": "NBIS",
+  "type": "gpu-cloud-neocloud",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.5,
+  "move": 0.0,
+  "horizon": 40,
+  "status": "open",
+  "driver": "Debt and financing market access for neocloud capex (Nebius 2027 funding gap)",
+  "mechanism": "Neoclouds must buy GPUs and data centres before customers pay. If debt markets close, capex cannot be funded, capacity slips, revenue guidance is cut and they have to sell shares cheaply.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "Yes. The 2027 funding need is about 1.5x Nebius's roughly $26bn market cap."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "Fully noticed. NBIS is down 67% from its high and 60% over 60 days. Baird downgrade, Bloomberg Intelligence warning and Nvidia 10-Q are in the news flow. Short interest is about 22% of float (Ortex, 26 Nov); the premise that NBIS is less crowded is wrong."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "Mostly lands from 2027 onward: capacity slips, then revenue, then dilution. Within six weeks it shows up only through headlines."
+   },
+   {
+    "name": "reversal",
+    "verdict": "fail",
+    "reasoning": "High risk. Nebius has repeatedly raised money (about $5.75bn convertibles in August, Citi bridge in October, $775m GPU-backed loan in July) and holds more than $40bn of investment-grade customer contracts it can borrow against. A CoreWeave-style package is the most likely next headline."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "The whole AI group moves on sector beta. NBIS rose 9% on the day of a downgrade."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "Another delay headline is now partly priced. A financing announcement would likely squeeze a crowded short."
+   }
+  ],
+  "catalysts": [
+   "Vineland or Microsoft delivery news, or a Nebius financing announcement, before the Q4 print around 11 Feb 2027"
+  ],
+  "kill": [
+   "Nebius announces at least $3bn of asset-backed or customer-backed financing, or refinances the Citi bridge",
+   "Nebius confirms Microsoft tranche deliveries are on plan",
+   "NBIS closes above $115, reclaiming the 3 Dec rebound high"
+  ],
+  "summary": "Verdict: watch NBIS; reject the CRWV short. CoreWeave's credit catalyst has already happened and went the wrong way for a short, so the CRWV short is dropped (no action). Nebius's funding gap is real and large, but the market already has it, the short is crowded, and the most likely next event is a financing deal, which would hurt a short. NBIS goes on watch with triggers; neither is a trade today. Horizon 40 days; catalyst is Vineland or Microsoft delivery news or a Nebius financing announcement before the Q4 print around 11 Feb 2027. Confidence low-moderate. Note gives no numeric probability or expected move; the probability and expected_move_pct fields are placeholders.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Since Q3: Citi 6-K (checked, bridge $3.5bn, 364 days, SOFR+2.75% rising to 3.50% cap, secured, matures Oct 2027) and small Form 144 filings such as CFO 442 shares on 30 Nov. CoreWeave: Jane Street equity deal filing, mixed shelf, and Form 4 showing CFO sold $2.74m to cover RSU tax. Full CoreWeave 8-K set not reviewed.",
+   "earnings_quality": "NBIS trailing EPS is $0.22, about 412x earnings. Profit is thin and does not drive the thesis. Unverified.",
+   "product_scope": "GPU cloud capacity. No licence limits apply.",
+   "buyer_channel": "Microsoft's $17.4bn contract at Vineland, plus Meta and others. Take-or-pay contracts with delivery-date obligations.",
+   "materiality": "2027 funding need is about 1.5x market cap (roughly $26bn). 2026 revenue guided to the low end of $3.0\u20133.4bn.",
+   "competition": "CoreWeave, IREN, Oracle, Nscale, and the hyperscalers' own data centres.",
+   "consensus_and_guidance": "Guidance cut on 12 Nov after delays. Consensus about a $0.67 per-share loss for Q4. Average analyst target $225, so room for more downgrades.",
+   "unverified": [
+    "Earnings quality (EPS-based profit figures)",
+    "Full CoreWeave 8-K set not reviewed"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**Research note: neocloud credit stress (CRWV / NBIS)** \u00b7 16 Dec 2026\n\n**Bottom line:** CoreWeave's credit catalyst has already happened and went the wrong way for a short, so I'm dropping the CRWV short. Nebius's funding gap is real and big, but the market already has it, the short is crowded, and the most likely next event is a financing deal, which would hurt a short. NBIS goes on watch with triggers. Neither is a trade today.\n\n**1. The driver as a mechanism**\nNeoclouds have to buy GPUs and data centres before customers pay. If debt markets close, capex can't be funded, capacity slips, revenue guidance gets cut and they have to sell shares cheaply.\n- **Nebius:** 2027 capex is guided at $40\u201345bn. That compares with about $7.4bn of cash and about $14.2bn of debt at end-September (debt was $4.1bn at end-2025). Prepayments and asset-backed financing are supposed to cover 75\u201385% of 2027 capex. The asset-backed piece is mostly not placed yet.\n- **CoreWeave:** the test was whether the $4.5bn loan backed by Meta's contract would clear while its unsecured bonds yielded about 18%.\n\n**2. What happened (checked)**\n- **CoreWeave passed its test.**\n  - The loan priced at SOFR+300bp and was upsized to $4.35bn, with over $10bn of orders from more than 200 buyers. Moody's rates it Baa1; Fitch's A- is expected.\n  - Jane Street bought $3bn of shares and pre-funded warrants at $60, a 25% premium to the 4 Dec close of $47.94, plus 50m warrants exercisable at $95. The full package is above $9.5bn. Management says parent-level needs are funded through 2027.\n  - The unsecured bonds rose on the news (PitchBook).\n  - CoreWeave leaves the Nasdaq-100 before the open on 21 Dec. That is known, and the forced index selling lands at the 18 Dec close.\n  - The stock rose 13% to about $46.70 today.\n  - The \"failed or badly priced loan\" scenario the short needed is gone.\n- **Nebius bridge loan (checked against the 22 Oct 6-K):** $3.5bn from Citi, 364 days, SOFR+2.75% rising to a 3.50% cap, secured. It matures in October 2027. That is about 10 months away, well outside our six-week window.\n- **Sector signals have turned sour, and they are public:**\n  - Nvidia's late 10-Q (9 Dec) added new warnings that neocloud partners face financing delays and trouble securing land and power. Its commitments to them fell from $36bn to $32bn. NBIS fell 10% that day to $90.23.\n  - Nscale paused its West Virginia campus for Anthropic while it seeks financing.\n  - At Vineland, the rest of the Microsoft capacity slipped to Q2 2027, and residents filed a class action on 2 Dec. SemiAnalysis says Nebius pushed its $7bn annualised-revenue milestone from December to February.\n  - Baird cut NBIS to Neutral today, with a target of $110 (from $200), citing 2027 funding.\n\n**3. Checks**\n- **real_and_size:** Yes. The 2027 funding need is about 1.5x Nebius's roughly $26bn market cap.\n- **noticed:** Fully.\n  - NBIS is down 67% from its high and 60% over 60 days.\n  - The Baird downgrade, a Bloomberg Intelligence warning and the Nvidia 10-Q are all in the news flow.\n  - Short interest is about 22% of float (Ortex, 26 Nov). The lead's premise that NBIS is \"less crowded\" is wrong.\n- **transmission:** Mostly lands from 2027 onward: capacity slips, then revenue, then dilution. Within six weeks it shows up only through headlines.\n- **reversal:** High risk. Nebius has repeatedly raised money: about $5.75bn of convertibles in August, the Citi bridge in October, and a $775m loan backed by its GPUs in July. It is also sitting on more than $40bn of contracts with investment-grade customers that it can borrow against. A CoreWeave-style package is the most likely next headline, and CoreWeave's own rallied the stock.\n- **override:** The whole AI group moves on sector beta. Today NBIS rose 9% on the day of a downgrade.\n- **reaction:** Another delay headline is now partly priced. A financing announcement would likely squeeze a crowded short.\n\n**4. Catalyst and what kills each side**\n- Q4 results are expected around 11 Feb 2027, about 8 weeks out, just outside the window. That call will show whether more than half of the Microsoft capacity was delivered by year-end.\n- The short is killed by a multi-billion asset-backed deal or a takeout of the Citi bridge.\n- The short is confirmed by: another Microsoft or Vineland slip, construction paused for financing, an equity or convertible raise at a discount, or the Citi margin stepping up with no takeout.\n\n**Diligence (watch tier; not complete)**\n- **Filings:** Since Q3 I found the Citi 6-K (checked) and small Form 144 filings, such as the CFO's 442 shares on 30 Nov. CoreWeave filed the Jane Street equity deal, a mixed shelf, and a Form 4 showing the CFO sold $2.74m to cover RSU tax. I did not review the full CoreWeave 8-K set.\n- **Earnings quality:** NBIS trailing EPS is $0.22, about 412x earnings. Profit is thin and doesn't drive the thesis. Unverified.\n- **Product scope:** GPU cloud capacity. No licence limits apply.\n- **Buyer channel:** Microsoft's $17.4bn contract at Vineland, plus Meta and others. These are take-or-pay contracts with delivery-date obligations.\n- **Materiality:** The 2027 funding need is about 1.5x market cap. 2026 revenue is guided to the low end of $3.0\u20133.4bn.\n- **Competition:** CoreWeave, IREN, Oracle, Nscale, and the hyperscalers' own data centres.\n- **Consensus and guidance:** Guidance was cut on 12 Nov, after the delays. Consensus is about a $0.67 per-share loss for Q4. The average analyst target is $225, so there is room for more downgrades.\n\n**Verdict fields**\n- **verdict:** watch (NBIS); reject the CRWV short\n- **direction:** short (NBIS), conditional on the triggers\n- **tier:** watch\n- **tickers:** NBIS (primary), CRWV (no action)\n- **horizon_days:** 40\n- **catalyst:** Vineland or Microsoft delivery news, or a Nebius financing announcement, before the Q4 print around 11 Feb 2027\n- **kill_criteria:**\n  - Nebius announces at least $3bn of asset-backed or customer-backed financing, or refinances the C"
+ },
+ {
+  "id": 80,
+  "opened": "2026-12-17 00:47:17.419789",
+  "ticker": "ZIM",
+  "type": "merger-arbitrage",
+  "tier": "watch",
+  "direction": "long",
+  "p": 0.0,
+  "move": 6.8,
+  "horizon": 42,
+  "status": "killed",
+  "driver": "Israeli government decision on Hapag-Lloyd's revised 14 Dec 2026 proposal to acquire ZIM",
+  "mechanism": "Israeli ministers approve or veto the revised Hapag-Lloyd deal via the golden share; approval closes the spread to about $35, a veto leaves ZIM at roughly $26-28 with the special-dividend restriction removed",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "No change. The spread is $2.23, or 6.8%."
+   },
+   {
+    "name": "noticed",
+    "verdict": "pass",
+    "reasoning": "The old rejection story is fully priced. The stock is at $32.77, its 52-week high, so the market is not reacting to the stale headline."
+   },
+   {
+    "name": "transmission",
+    "verdict": "pass",
+    "reasoning": "No change. The outcome is binary: about $35 on approval, roughly $26-28 on a veto. A veto pays ZIM nothing, because the $160M reverse fee carves out the golden share."
+   },
+   {
+    "name": "reaction",
+    "verdict": "pass",
+    "reasoning": "No change. A veto would remove the special-dividend restriction, and ZIM holds about $3.3bn of cash net of financial debt. A decision within six weeks is unlikely."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "The Iranian ban on ships calling at Israeli ports starts 1 Jan 2027. It is still two-sided, and ZIM's direct exposure to Gulf trade remains unverified."
+   }
+  ],
+  "catalysts": [
+   "Israeli ministers (Finance and Transport) decide on Hapag-Lloyd's revised 14 Dec proposal",
+   "Special dividend only if the deal breaks"
+  ],
+  "kill": [
+   "Formal approval, so the arb is over and the spread closes",
+   "A veto with no capital-return plan and the stock below $26"
+  ],
+  "summary": "False alarm: the triggering Seeking Alpha headline dates from about 10 Aug 2026 and is stale; nothing has changed since the 16 Dec note. Verdict stays watch with no trade. The note states direction as none, which the schema does not allow, so long is entered as the only available value.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "14 Dec 6-K is the last relevant filing; deal terms checked against the merger agreement. Fresh searches found no new filing; EDGAR not checked directly.",
+   "earnings_quality": "Not assessed in this re-check.",
+   "product_scope": "Not stated in the note.",
+   "buyer_channel": "Hapag-Lloyd revised bid of 14 Dec: 25 ships instead of 16, about $1bn equity instead of $700M, new 10 percent golden share threshold, German and Hamburg state guarantees.",
+   "materiality": "Spread $2.23 or 6.8%; ZIM about $3.3bn cash net of financial debt; $160M reverse fee.",
+   "competition": "Not stated in the note.",
+   "consensus_and_guidance": "Not stated in the note.",
+   "unverified": [
+    "No decision on the revised bid and no timetable from new ministers (Avisar Ben-Horin and Terner)",
+    "ZIM direct exposure to Gulf trade",
+    "EDGAR not checked directly"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**ZIM: re-check after the armed trigger fired (17 Dec 2026)**\n\n**Bottom line:** This is a false alarm. The headline that set off the trigger is about four months old. Google News pushed out a stale link again, and there is no new decision from Israel. Nothing has changed since the 16 Dec note. **The verdict stays watch, with no trade.**\n\n**What actually fired**\n- The headline was the Seeking Alpha item \"Israel seen likely to reject $4.2B Hapag-Lloyd deal\". It dates from about 10 Aug 2026 (129 days ago). It was based on a Calcalist report on the *original* deal structure. \nShares of ZIM fell 2.6% in premarket trading on Monday after a report indicated Israel may reject the proposed sale\n. That was in August, and the market has long since absorbed it.\n- The rejection it predicted has already happened. In late September \nthe Government Companies Authority ended its review of the original proposed acquisition\n. Hapag responded with the revised bid on 14 Dec. That bid offers 25 ships instead of 16, about $1bn of equity instead of $700M, and \na new 10 percent threshold for the golden share\n. It also carries German and Hamburg state guarantees.\n- Since then the only signal is vague: \naccording to reports from Israel, opposition to the deal continues\n. I found no decision on the revised bid and no timetable from the new ministers (Avisar Ben-Horin and Terner). I also found no special dividend, and none is likely while the deal is pending, because the agreement restricts special dividends.\n\n**Checks (only what has changed from the 16 Dec note)**\n- **real_and_size:** No change. The spread is $2.23, or 6.8%.\n- **noticed:** The old rejection story is fully priced. The stock is at $32.77, its 52-week high, so the market is not reacting to the stale headline.\n- **transmission and reaction:** No change. The outcome is binary: about $35 on approval, roughly $26\u201328 on a veto. A veto pays ZIM nothing, because the $160M reverse fee carves out the golden share. On the other hand, a veto would remove the special-dividend restriction, and ZIM holds about $3.3bn of cash net of financial debt. That is the upside case after a break. As before, a decision within six weeks is unlikely.\n- **override:** The Iranian ban on ships that call at Israeli ports starts on 1 Jan 2027. It is still two-sided, and ZIM's direct exposure to Gulf trade remains unverified.\n\n**Diligence:** Not needed at the watch tier. The 14 Dec 6-K is the last relevant filing, and the deal terms were already checked against the merger agreement. My fresh searches found no new filing, but I did not check EDGAR directly.\n\n**Lesson for the desk:** Google News RSS keeps re-serving old ZIM rejection articles. Before acting on an event trigger, check the article's date against the GCA closing its review on 29\u201330 Sep 2026.\n\n**Monitor**\n- News searches: \"ZIM golden share decision\"; \"Hapag-Lloyd ZIM revised proposal Government Companies Authority\"; \"ZIM special dividend\"; \"Avisar Ben-Horin ZIM\"; \"Terner ZIM Hapag\".\n- Sources: ZIM 6-K filings (sec.gov, CIK for ZIM Integrated Shipping); the Hapag-Lloyd press page (hapag-lloyd.com/en/company/press); Globes, Calcalist and TheMarker for Israeli government leaks.\n\n**Triggers (re-armed)**\n1. Event, long (fast check): \"ZIM\", \"golden share\", \"approve\". This would catch the decision; the spread to $35 is mostly gone by the time the headline is public, so it needs a quick look rather than an automatic trade.\n2. Event, long (fast check): \"ZIM\", \"special dividend\". This covers the outcome after a break, where ZIM pays out its cash.\n3. Price, long: close below $28.00. At that level you would be buying near my estimated standalone value and getting the chance of approval for free.\n\n---\nverdict: watch\ndirection: none (no new driver; trigger was a stale August 2026 headline)\ntier: watch\nhorizon_days: 42\ncatalyst: Israeli ministers (Finance and Transport) decide on Hapag-Lloyd's revised 14 Dec proposal; a special dividend only if the deal breaks\nkill_criteria: Formal approval, so the arb is over and the spread closes; or a veto with no capital-return plan and the stock below $26\ntriggers: [event long: \"ZIM\",\"golden share\",\"approve\"], [event long: \"ZIM\",\"special dividend\"], [price long: close < 28.00 USD]"
  }
 ]

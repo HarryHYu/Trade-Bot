@@ -129,10 +129,13 @@
   "direction": null,
   "probability": 0.5,
   "notes": "",
-  "status": "open",
-  "actual": null,
-  "outcome": null,
-  "score": null,
+  "status": "resolved",
+  "actual": 137.77499389648438,
+  "outcome": "yes",
+  "score": {
+   "happened": true,
+   "brier": 0.25
+  },
   "auto": {
    "symbol": "NVDA",
    "op": "move_pct_ge",
@@ -140,7 +143,8 @@
    "ref": 129.86000061035156,
    "mode": "any"
   },
-  "thesis_id": 40
+  "thesis_id": 40,
+  "resolved": "2026-12-17"
  },
  {
   "id": "P6",
@@ -241,10 +245,13 @@
   "direction": null,
   "probability": 0.35,
   "notes": "",
-  "status": "open",
-  "actual": null,
-  "outcome": null,
-  "score": null,
+  "status": "resolved",
+  "actual": 835.0999755859375,
+  "outcome": "yes",
+  "score": {
+   "happened": true,
+   "brier": 0.4225
+  },
   "auto": {
    "symbol": "MU",
    "op": "move_pct_ge",
@@ -252,7 +259,8 @@
    "ref": 756.75,
    "mode": "any"
   },
-  "thesis_id": 53
+  "thesis_id": 53,
+  "resolved": "2026-12-17"
  },
  {
   "id": "P10",
@@ -280,5 +288,32 @@
    "mode": "any"
   },
   "thesis_id": 72
+ },
+ {
+  "id": "P11",
+  "subject": "ZIM",
+  "question": "Rises 7% within 45 trading days (thesis #78, watch)",
+  "kind": "probability",
+  "made": "2026-12-17",
+  "resolve_by": "2027-02-18",
+  "low": null,
+  "high": null,
+  "point": null,
+  "consensus": null,
+  "direction": null,
+  "probability": 0.6,
+  "notes": "",
+  "status": "open",
+  "actual": null,
+  "outcome": null,
+  "score": null,
+  "auto": {
+   "symbol": "ZIM",
+   "op": "move_pct_ge",
+   "level": 6.8,
+   "ref": 32.77000045776367,
+   "mode": "any"
+  },
+  "thesis_id": 78
  }
 ]
