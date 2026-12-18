@@ -6076,5 +6076,229 @@
   },
   "cap_reasons": null,
   "note": "**ZIM: re-check after the armed trigger fired (17 Dec 2026)**\n\n**Bottom line:** This is a false alarm. The headline that set off the trigger is about four months old. Google News pushed out a stale link again, and there is no new decision from Israel. Nothing has changed since the 16 Dec note. **The verdict stays watch, with no trade.**\n\n**What actually fired**\n- The headline was the Seeking Alpha item \"Israel seen likely to reject $4.2B Hapag-Lloyd deal\". It dates from about 10 Aug 2026 (129 days ago). It was based on a Calcalist report on the *original* deal structure. \nShares of ZIM fell 2.6% in premarket trading on Monday after a report indicated Israel may reject the proposed sale\n. That was in August, and the market has long since absorbed it.\n- The rejection it predicted has already happened. In late September \nthe Government Companies Authority ended its review of the original proposed acquisition\n. Hapag responded with the revised bid on 14 Dec. That bid offers 25 ships instead of 16, about $1bn of equity instead of $700M, and \na new 10 percent threshold for the golden share\n. It also carries German and Hamburg state guarantees.\n- Since then the only signal is vague: \naccording to reports from Israel, opposition to the deal continues\n. I found no decision on the revised bid and no timetable from the new ministers (Avisar Ben-Horin and Terner). I also found no special dividend, and none is likely while the deal is pending, because the agreement restricts special dividends.\n\n**Checks (only what has changed from the 16 Dec note)**\n- **real_and_size:** No change. The spread is $2.23, or 6.8%.\n- **noticed:** The old rejection story is fully priced. The stock is at $32.77, its 52-week high, so the market is not reacting to the stale headline.\n- **transmission and reaction:** No change. The outcome is binary: about $35 on approval, roughly $26\u201328 on a veto. A veto pays ZIM nothing, because the $160M reverse fee carves out the golden share. On the other hand, a veto would remove the special-dividend restriction, and ZIM holds about $3.3bn of cash net of financial debt. That is the upside case after a break. As before, a decision within six weeks is unlikely.\n- **override:** The Iranian ban on ships that call at Israeli ports starts on 1 Jan 2027. It is still two-sided, and ZIM's direct exposure to Gulf trade remains unverified.\n\n**Diligence:** Not needed at the watch tier. The 14 Dec 6-K is the last relevant filing, and the deal terms were already checked against the merger agreement. My fresh searches found no new filing, but I did not check EDGAR directly.\n\n**Lesson for the desk:** Google News RSS keeps re-serving old ZIM rejection articles. Before acting on an event trigger, check the article's date against the GCA closing its review on 29\u201330 Sep 2026.\n\n**Monitor**\n- News searches: \"ZIM golden share decision\"; \"Hapag-Lloyd ZIM revised proposal Government Companies Authority\"; \"ZIM special dividend\"; \"Avisar Ben-Horin ZIM\"; \"Terner ZIM Hapag\".\n- Sources: ZIM 6-K filings (sec.gov, CIK for ZIM Integrated Shipping); the Hapag-Lloyd press page (hapag-lloyd.com/en/company/press); Globes, Calcalist and TheMarker for Israeli government leaks.\n\n**Triggers (re-armed)**\n1. Event, long (fast check): \"ZIM\", \"golden share\", \"approve\". This would catch the decision; the spread to $35 is mostly gone by the time the headline is public, so it needs a quick look rather than an automatic trade.\n2. Event, long (fast check): \"ZIM\", \"special dividend\". This covers the outcome after a break, where ZIM pays out its cash.\n3. Price, long: close below $28.00. At that level you would be buying near my estimated standalone value and getting the chance of approval for free.\n\n---\nverdict: watch\ndirection: none (no new driver; trigger was a stale August 2026 headline)\ntier: watch\nhorizon_days: 42\ncatalyst: Israeli ministers (Finance and Transport) decide on Hapag-Lloyd's revised 14 Dec proposal; a special dividend only if the deal breaks\nkill_criteria: Formal approval, so the arb is over and the spread closes; or a veto with no capital-return plan and the stock below $26\ntriggers: [event long: \"ZIM\",\"golden share\",\"approve\"], [event long: \"ZIM\",\"special dividend\"], [price long: close < 28.00 USD]"
+ },
+ {
+  "id": 81,
+  "opened": "2026-12-18 00:05:17.083314",
+  "ticker": "SNDK",
+  "type": "NAND flash storage",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 40,
+  "status": "open",
+  "driver": "NAND contract prices turn down from 1Q27",
+  "mechanism": "NAND contract prices turn down from 1Q27, after spot already halved and Micron flagged near-term NAND demand \u2192 SNDK's March-quarter outlook in late January shows lower prices and margins",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "Real: Micron's own words, TrendForce and Goldman all point the same way. Size is large for a company that sells only NAND. Timing is disputed: JPMorgan still sees NAND prices up 24% for 2027 and down 23% in 2028; SK Hynix says contract prices have barely moved."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "Yes, almost completely; this is the main problem. SNDK fell 71% from its 22 June high to 86.20 on 14 Dec, trades at about 3.3-3.6x forward earnings before the bounce, and press has tied each leg down to NAND worries."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "Yes, but late. Reported numbers reflect it only from the March quarter; the late-January outlook is the first hard read."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "Possible. Large data-centre exposure and fixed-price agreements could protect SNDK. Kioxia management still expected prices to keep rising through 2027 as of November."
+   },
+   {
+    "name": "override",
+    "verdict": "fail",
+    "reasoning": "The AI and memory trade drives the stock more than NAND news. It rose 11.9% on 16 Dec on Micron's Apple deal with no SanDisk news. Recent volatility is about 133% a year, the Nasdaq rose 4% today, and squeeze risk is high."
+   },
+   {
+    "name": "reaction",
+    "verdict": "fail",
+    "reasoning": "The market has already turned Micron's comment into a sell. SNDK closed about 96.55 then traded about 6% lower after hours near 90, and most of the bounce the lead wanted to sell is already gone."
+   }
+  ],
+  "catalysts": [
+   "SNDK late-January results and January-March outlook",
+   "TrendForce January contract-price data"
+  ],
+  "kill": [
+   "SNDK guides the next quarter flat or up with stable gross margin",
+   "January NAND contract prices come in flat or up",
+   "Disclosed fixed-price agreements cover most of 2027 volume"
+  ],
+  "summary": "WATCH, not a trade today. Short, conditional. The driver is real, but the market has already priced it heavily and tonight's Micron print took back the bounce. Tier: none for now; small at most if a trigger fires, since diligence is mostly unverified. Probability and expected move are not stated in the note.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Unverified. The 8-K, 10-Q, Form 4s and 13D/13G filings could not be pulled. Known: an 8-for-1 split was approved with the September-quarter results.",
+   "earnings_quality": "Unverified in detail. Last quarter's revenue was 11.03bn, up 378%, and the growth came from prices rather than one-off gains.",
+   "product_scope": "NAND chips and SSDs (data centre, PC, embedded, consumer). No regulator approvals needed. Export-control licensing is a demand constraint, per Micron.",
+   "buyer_channel": "Hyperscalers, PC and phone makers, and retail. How much is under fixed-price agreements or prepaid is unverified.",
+   "materiality": "Each 5% price move is about 2.5bn a year of revenue, mostly profit, against roughly 110bn market value. JPMorgan's 2028 case of -23% would be about 11bn.",
+   "competition": "Samsung, SK Hynix/Solidigm, Kioxia (shares fabs with SanDisk), Micron, and YMTC, which is adding capacity.",
+   "consensus_and_guidance": "Consensus for this quarter is 12.49bn against the 12.2-12.6bn guide. The guide was set about 30 October, before TrendForce's 19 November cut.",
+   "unverified": [
+    "Filings (8-K, 10-Q, Form 4s, 13D/13G)",
+    "Earnings quality in detail",
+    "Share of volume under fixed-price agreements or prepaid",
+    "Whether the Susquehanna 275 target is before or after the split"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**SNDK: NAND price rollover short. Verdict: WATCH, not a trade today.**\n\nThe driver is real. But the market has already priced it heavily, and tonight's Micron print already took back the bounce the lead wanted to short.\n\nCaveat on method: my search budget ran out partway through. Micron's results come from its SEC filing and earnings materials. Almost everything on SNDK itself comes from secondary reporting. Several diligence items below are marked unverified, so this idea could not go above small size anyway.\n\n**1. Driver as a mechanism**\n- **What is happening:** NAND contract prices rose 8\u201313% in 4Q26. TrendForce (19 Nov) then forecast a 0\u20135% fall in 1Q27 and declines in every product from 2Q27. It had earlier expected +15\u201320% for 4Q26 and a turn only in 2Q27.\n- **Spot prices:** The 512Gb TLC wafer spot price has roughly halved, from $19.4 to about $9.38. TrendForce's 16 Dec note says the pace of decline should slow.\n- **Micron's read (17 Dec), split by timing:**\n  - Last quarter was still strong: NAND prices rose in the low 20s percent and NAND revenue was $16.6bn.\n  - The outlook is weaker for NAND. The CEO said export-control licensing and data-centre financing are hitting near-term NAND demand hardest, \"with DRAM remaining very tight\". Micron expects its NAND bit shipments to fall modestly next quarter and to grow more slowly than the industry in 2027.\n- **Channel into SNDK:** NAND is essentially all of SNDK's revenue. Its current quarter is guided at $12.2\u201312.6bn revenue and 84.5\u201385.5% gross margin. With margins that high, a 5% price cut on a roughly $50bn yearly revenue rate is about $2.5bn of yearly revenue, nearly all of it lost profit. That compares with a market value of roughly $110bn.\n- **Timeline:** 4Q26 prices were still rising, so the current quarter should come in near guidance. The rollover shows up in the outlook for the January\u2013March quarter, which SNDK gives with results in late January. That is within the six-week window.\n\n**2. The checks**\n- **Real and size: real.** Micron's own words, TrendForce and Goldman (Kioxia average prices easing from April\u2013June 2027) all point the same way. The size is large for a company that sells only NAND. But not everyone agrees on timing:\n  - JPMorgan still sees NAND prices up 24% for 2027 as a whole and down 23% in 2028.\n  - SK Hynix says contract prices, including long-term agreements, have barely moved.\n- **Noticed: yes, almost completely. This is the main problem.**\n  - SNDK fell 71% from its 22 June high of $294 to $86.20 on 14 Dec.\n  - Before the bounce it traded at about 3.3\u20133.6x forward earnings.\n  - Press has tied each leg down to NAND worries: 2 Dec (spot prices cracking), 7 Dec (peak-price warnings), 10 Dec (UBS NAND-before-DRAM call, and a report of four new YMTC factories, \u22128.9%).\n  - Broker targets sit far above the price; one report has Susquehanna cutting to $275. I could not confirm whether that figure is before or after the share split.\n  - This is the short-side version of the desk's \"public data already priced\" lesson.\n- **Transmission:** yes, but late. The reported numbers only reflect it from the March quarter. The late-January outlook is the first hard read.\n- **Reversal:** possible. SNDK has large data-centre exposure and fixed-price agreements could protect it. Kioxia management still expected prices to keep rising through 2027 as of November.\n- **Override:** The AI and memory trade drives the stock more than NAND news does. It rose 11.9% on 16 Dec on Micron's ~$8.5bn Apple deal with no SanDisk news of its own. The deal is for DRAM starting in 2028, so it is no real driver for NAND. Recent volatility is about 133% a year. The Nasdaq rose 4% today. Squeeze risk is high.\n- **Reaction:** The market has already turned Micron's comment into a sell. SNDK closed about $96.55, up about 5% on the day, then traded about 6% lower after hours, near $90. Micron fell 5\u20136% after hours despite a beat and a guide of $68bn. Most of the bounce the lead wanted to sell is already gone.\n\n**3. Catalyst and kill criteria**\n- **Catalyst:** SNDK's late-January results and its January\u2013March outlook, plus TrendForce's January contract-price data.\n- **Kill the short if:**\n  - SNDK guides the next quarter flat or up with stable gross margin.\n  - January contract prices come in flat or up.\n  - Disclosed fixed-price agreements cover most of 2027 volume.\n\n**Diligence (most of it unverified, so small size at most)**\n- **Filings:** unverified. I could not pull the 8-K, 10-Q, Form 4s or 13D/13G filings. Known: an 8-for-1 split was approved with the September-quarter results.\n- **Earnings quality:** unverified in detail. Last quarter's revenue was $11.03bn, up 378%, and the growth came from prices rather than one-off gains.\n- **Product scope:** NAND chips and SSDs (data centre, PC, embedded, consumer). No regulator approvals are needed. Export-control licensing is a demand constraint, per Micron.\n- **Buyer channel:** hyperscalers, PC and phone makers, and retail. How much is under fixed-price agreements or prepaid is unverified.\n- **Materiality:** each 5% move in price is about $2.5bn a year of revenue, mostly profit, against roughly $110bn of market value. JPMorgan's 2028 case of \u221223% would be about $11bn.\n- **Competition:** Samsung, SK Hynix/Solidigm, Kioxia (which shares fabs with SanDisk), Micron, and YMTC, which is adding capacity.\n- **Consensus and guidance:** consensus for this quarter is $12.49bn against the $12.2\u201312.6bn guide. The guide was set about 30 October, before TrendForce's 19 November cut.\n\n**Verdict fields**\n- **verdict:** watch\n- **direction:** short, conditional\n- **tier:** none for now; small at most if a trigger fires (diligence unverified)\n- **horizon_days:** 40\n- **driver_mechanism:** NAND contract prices turn down from 1Q27, after spot already halved and Micron flagged near-term NAND demand \u2192 SNDK's March-quarter outlook in late January shows lower prices and margins\n- **catalyst:** SNDK results and outlook (late Janu"
+ },
+ {
+  "id": 82,
+  "opened": "2026-12-18 00:33:18.176548",
+  "ticker": "GDS",
+  "type": "data-centre-operator",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 45,
+  "status": "open",
+  "driver": "US BIS rule (section 744.24) requiring a US licence before data centres give large amounts of advanced compute to China-headquartered companies, hitting DayOne (ByteDance about 69% of revenue)",
+  "mechanism": "The rule is real and hits DayOne, but GDS holds only a 19.4% minority stake and books it as a single equity pick-up line (about 1% of quarterly revenue). The link is valuation and deleveraging, since GDS relied on DayOne's IPO to value and sell down the stake, and that IPO is now on hold. The market has already priced the news.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "The BIS rule is real and DayOne is directly in its path, with ByteDance (China-headquartered) about 69% of its revenue."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "The market has fully noticed: ADRs fell from 21.41 with lows near 12.5, coverage ties the fall to DayOne, and brokers treat the stake as free exposure."
+   },
+   {
+    "name": "transmission",
+    "verdict": "fail",
+    "reasoning": "The link to GDS is weak: minority 19.4% stake, about 1% of revenue, and the real link is only valuation and deleveraging via the paused IPO."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "The IPO pause is officially about valuation, not the rule, and licences are reviewed case by case, so a grant for DayOne tenants is a real upside risk to any short."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "The China core business is unaffected and guidance is unchanged; the bigger forces are leverage (about 5.1x net debt to EBITDA, about $622m convertibles due within a year) and general China tech selling, not the rule."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "The stock has absorbed the rule, the IPO pause and the results sell-off, but DayOne's lending banks remain an unresolved tail risk because the loan covenants are redacted."
+   }
+  ],
+  "catalysts": [
+   "90-day deadline for existing operators to obtain licences on 17 February 2027, followed by licence decisions or ByteDance moving capacity out"
+  ],
+  "kill": [
+   "Licences granted for DayOne or ByteDance sites",
+   "DayOne refinancing its debt",
+   "Any announced monetisation of the stake",
+   "What kills a long: a DayOne covenant breach or waiver request, or ByteDance cutting back in Johor"
+  ],
+  "summary": "Verdict: WATCH, not a trade. The BIS rule is real and hits DayOne (about 69% ByteDance revenue), but GDS owns a 19.4% minority stake worth about 1% of revenue, the market has already priced it, and brokers treat the stake as free. The short is late; wait for a lender or covenant event or a new low. Direction as led: short; asymmetry now leans neutral to long. Tier: none. Confidence: low. The note gives no probability or expected move, so those fields are 0 as placeholders.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "GDS Q3 results 6-K (25 November) showing net income of RMB28.5m, below the RMB38.6m DayOne pick-up; DayOne F-1 prospectus",
+   "earnings_quality": "Weak. Core business was a small loss in Q3; the beat was against expectations of a larger loss.",
+   "product_scope": "Section 744.24 applies to data centres anywhere serving China-headquartered companies, and adds licences for advanced chips shipped to Malaysia, Singapore, Thailand, Indonesia and Brazil. GDS China facilities sit under existing China controls.",
+   "buyer_channel": "About 69% of DayOne revenue comes from ByteDance, which now needs a licence. Malaysia's government will support and comply with US rules, so no help from there.",
+   "materiality": "Negligible to GDS P&L (about 1% of revenue). Large to sum-of-parts value, but the market already treats the stake as close to zero.",
+   "competition": "Bridge Data Centres and other ByteDance hosts are hit the same way. ByteDance can move capacity to China or the Middle East.",
+   "consensus_and_guidance": "Guidance was set before the rule and kept after it. Capex guidance cut to RMB8.5bn, which management attributed to supplier payment timing.",
+   "unverified": [
+    "Board-composition clarification posted to HKEX on 3 December, not read",
+    "13D/13G holder filings, not checked",
+    "DayOne amended loan agreement covenants, redacted in F-1 exhibits"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**GDS Holdings (GDS / 9698.HK): US remote-access chip rule hits DayOne. Short lead is late. Verdict: WATCH, not a trade.**\n\n**The driver**\nThe US Commerce Department's export-control bureau (BIS) issued a rule, live since 19 November, that requires a US licence before a data centre can give large amounts of advanced compute to China-headquartered companies. DayOne is directly in its path. Its filing for a US listing (the F-1 prospectus) shows how concentrated it is: \nMalaysia generated roughly 87% of first-half 2026 revenue for DayOne, while ByteDance alone was estimated to account for nearly 70% of the operator's total sales.\n ByteDance is a China-headquartered company, so it falls squarely under the new licence requirement. The rule is real.\n\nThe way it reaches GDS is weak:\n- **Ownership:** GDS no longer controls DayOne. It owns a minority stake: \nGDS now holds 19.4% of its shares\n, after \nin January 2026 DayOne conducted a share repurchase of ordinary shares from GDS for a consideration of US$385 million\n.\n- **Earnings:** GDS books its share of DayOne's profit in one line. In Q3 that line was \nan income of RMB38.6 million (US$5.8 million), mainly arising from the equity pick-up of our investment in DayOne\n. That is about 1% of quarterly revenue of $474m.\n- **What actually links them:** valuation and deleveraging. GDS was counting on DayOne's IPO to put a value on the stake and let it sell down. That IPO is now on hold.\n\n**Has the market noticed? Yes, fully.**\n- **The fall:** GDS ADRs were \n$21.41\n on 10 November. The stock \ntumbled 14.69% after the U.S. government issued strict new rules limiting overseas data centers from offering advanced AI computing power to Chinese technology companies\n. It then hit lows of about $12.5 after Q3 results. It is now $14.40, up 15% in five days.\n- **Coverage:** Others have already tied the fall to DayOne: \nGDS's minority stake in DayOne (formerly GDS International) is central to the repricing\n.\n- **Brokers:** Jefferies says \ninvestors effectively have free exposure to GDS's 19.9% stake in DayOne\n. Broker \nprice targets range from $30 to nearly $60\n.\n\nIf the market already values the stake at roughly zero, a short has little left to make from the DayOne story. This is the same \"public data already priced\" pattern in our movers bank.\n\n**Remaining checks**\n- **Reversal:** The IPO pause is officially about valuation. \nBloomberg cites AI valuations; Asia Tech Review ties it to the Nov. 16 US chip rule. Neither report quotes DayOne on the reason.\n Licences are reviewed case by case, so a grant for DayOne's tenants is a real upside risk to any short.\n- **Override:** The China core business is unaffected and still growing. GDS \nconfirms that its revised guidance of total revenues and adjusted EBITDA provided in the second quarter of 2026 remains unchanged\n. The bigger forces on the stock are leverage (net debt about 5.1x EBITDA, ~$622m of convertible bonds due within a year) and general selling of China tech, not the rule.\n- **Reaction:** The stock has already absorbed the BIS rule, the IPO pause and a sell-off on results. One unresolved tail risk is DayOne's lending banks. The amended loan agreements in the F-1 exhibits are redacted, so I could not read the covenants.\n\n**Diligence**\n- **Filings:** GDS's Q3 results (6-K, 25 November); a board-composition clarification posted to HKEX on 3 December, which I did not read; DayOne's F-1. GDS is a foreign private issuer, so it files no Form 4s. I could not check 13D/13G holder filings.\n- **Earnings quality:** Weak. Q3 net income of RMB28.5m was smaller than the RMB38.6m DayOne pick-up, so the core business was a small loss. The \"beat\" was against expectations of a larger loss.\n- **Product scope:** The rule (new section 744.24) applies to data centres anywhere in the world that serve China-headquartered companies. It also adds licences for advanced chips shipped to Malaysia, Singapore, Thailand, Indonesia and Brazil. GDS's China facilities sit under the existing China controls.\n- **Buyer channel:** About 69% of DayOne's revenue comes from ByteDance, a China-headquartered tenant that now needs a licence. Malaysia's government \nwill support and comply with rules set by the US\n, so no help is coming from there.\n- **Materiality:** Negligible to GDS's P&L (about 1% of revenue). Large to the sum-of-parts value, but the market already treats the stake as close to zero.\n- **Competition:** Bridge Data Centres and other ByteDance hosts are hit the same way. ByteDance can move capacity to China or the Middle East.\n- **Consensus and guidance:** Guidance was set before the rule and kept after it. Capex guidance was cut to RMB8.5bn, which management put down to supplier payment timing.\n\n**Catalyst and kill criteria**\n- **Catalyst:** The 90-day deadline for existing operators to get licences is 17 February 2027, followed by licence decisions or ByteDance moving capacity out.\n- **What kills a short:** licences granted for DayOne/ByteDance sites; DayOne refinancing its debt; any announced monetisation of the stake.\n- **What kills a long:** a DayOne covenant breach or waiver request; ByteDance cutting back in Johor.\n\n**What to monitor**\n- News searches: \"DayOne ByteDance licence\", \"DayOne waiver lenders\", \"BIS 744.24 licence granted Malaysia\", \"GDS convertible repurchase\".\n- Pages: federalregister.gov/documents/2026/11/19/2026-23529; the BIS press page; DayOne's EDGAR filings (CIK 2118192) for any F-1 amendment or withdrawal; GDS's HKEX announcements; MIDA/MITI statements.\n\n**Triggers (armed)**\n1. **Price, short:** GDS ADR closes below $12.40, a new low after a failed bounce.\n2. **Event, short:** headline containing \"DayOne\", \"lenders\", \"waiver\".\n3. **Event, long (send back for a fast check):** headline containing \"DayOne\", \"licence\", \"granted\".\n\n---\n- **verdict:** watch\n- **direction:** short (as led). Asymmetry now leans neutral to long.\n- **tier:** none\n- **horizon_days:** 45\n- **confidence:** low\n- **one_line:** The BIS rule rea"
+ },
+ {
+  "id": 83,
+  "opened": "2026-12-18 08:59:21.986283",
+  "ticker": "BE",
+  "type": "fuel-cell-power",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 30,
+  "status": "killed",
+  "driver": "Project Jupiter's stalled air permit, and more broadly AI data-center financing stress (Nscale/Monarch) delaying Bloom deliveries. The trigger that fired was a false match on a Caterpillar/Nscale headline with nothing new about Bloom.",
+  "mechanism": "Jupiter's permit delays push back Bloom's 2.45 GW deployment pipeline and its revenue timing; a permit denial, withdrawal or cancellation, or a disclosed lost or deferred order would confirm the short.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "Real, and still slow. Project Jupiter at 2.45 GW is the single largest deployment pipeline attached to the backlog; the hearing was vacated and an air permit still has no hearing date."
+   },
+   {
+    "name": "noticed",
+    "verdict": "pass",
+    "reasoning": "Already noticed. Jefferies calls it open-ended timeline risk, not cancellation; the Sep 24 force majeure notice does not cancel the lease or Bloom's 2.4 GW fuel-cell contract."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "Somewhat. The Nscale pause is financing stress, but it hits a different customer and a different supplier than Bloom."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "The market is moving the other way: BE up 17.7% over 5 days and 24% over 20 days, now above its 50-day average. If the market were going to sell on the Nscale news, it would have done so a week ago."
+   },
+   {
+    "name": "override",
+    "verdict": "fail",
+    "reasoning": "Bigger forces swamp the Jupiter driver: SpaceX and data-center headlines, the Fed hike, and 20-day volatility of about 143%."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "A further permit slip is already priced. Only an outright cancellation or permit denial would be new."
+   }
+  ],
+  "catalysts": [
+   "A Jupiter permit denial, withdrawal or cancellation",
+   "Bloom disclosing a lost or deferred order"
+  ],
+  "kill": [
+   "A permit hearing is scheduled and the permit approved",
+   "A firm SpaceX order is confirmed",
+   "Bloom reaffirms Jupiter timing"
+  ],
+  "summary": "No trade on Bloom Energy (BE). The trigger fired by mistake. Verdict is watch with a conditional short; the watch stays open and is re-armed with tighter triggers. Probability and expected move are not stated in the note, so they are entered as 0. Jupiter is not expected to reach the numbers within six weeks.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Post-Q3 8-Ks, Form 4s and 13D/13G filings were not verified.",
+   "earnings_quality": "Partly checked: Oracle warrant booked against revenue.",
+   "product_scope": "Jupiter systems can't run until the air permit is issued.",
+   "buyer_channel": "The Jupiter counterparty is a project affiliate; contract firmness is unverified.",
+   "materiality": "About $7\u201310B over several years against a ~$63B market value; near-term revenue impact unknown.",
+   "competition": "Turbines and reciprocating engines.",
+   "consensus_and_guidance": "Guidance of $4.4\u20134.6B was set after the delays began; Q4 results come early February. Finviz average target is about $290.",
+   "unverified": [
+    "8-Ks, Form 4s and 13D/13G filings since the Q3 10-Q",
+    "How firm Bloom's Jupiter contract is",
+    "Whether its biggest customer is tied to Oracle",
+    "What drove the 10.5% jump today"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "I recommend **no trade on Bloom Energy (BE)**. The trigger fired by mistake. Keep the watch open and re-arm it with tighter triggers.\n\n**What fired.** The headline behind this trigger isn't about Bloom or Project Jupiter. It's about Caterpillar: \nCaterpillar's stock fell as much as 6.8% after Nscale paused construction at its Monarch Compute Campus in West Virginia, citing delays in lining up financing\n. That site is \nbehind a $45 billion compute deal with Anthropic\n. The gas generators there are Caterpillar's, not Bloom's. \"Bloom\", \"Jupiter\" and \"replace\" most likely matched older articles from April, when \nOracle said the new power design would replace Jupiter's previously planned gas turbines and diesel generators\n. So there's no new fact about Bloom here.\n\n**Does the Nscale pause read across to Bloom?** Somewhat. It's the kind of signal our movers bank lists under financing stress: capex-heavy AI data-center builders struggling to get funded. But it hits a different customer and a different supplier. The market is going the other way on Bloom: up 17.7% over 5 days and 24% over 20 days, now at $212.21, above its 50-day average. \nBloom was up 17.0%, or $32.69, to $225.11 on one day about 16 days ago\n. On Dec 7 it \nclosed at $195.27, down 9.36%, pulling back after a sharp rally fueled by reports of a potential SpaceX Texas AI power\u2026\n deal. If the market was going to sell Bloom on the Nscale news, it would have done so a week ago, and it didn't.\n\n**Jupiter itself (the original thesis) hasn't changed:**\n- **Real and big enough?** Real, and still slow. \nProject Jupiter, at 2.45 GW, is the single largest deployment pipeline attached to that backlog\n. In November, the state and the developers \nfiled a request to vacate a hearing scheduled for December, noting the agency has not completed a necessary technical review\n. As of about three weeks ago there was still \nan air permit with no hearing date\n.\n- **Already noticed?** Yes. Analysts have it covered: \nJefferies believes the project has not been canceled, but what was an annual catalyst event has now become open-ended timeline risk\n. The Sep 24 force majeure notice \ndoes not cancel the lease or Bloom's 2.4-gigawatt fuel-cell contract\n.\n- **Reaches the numbers in time?** Not within six weeks. Guidance of $4.4\u20134.6B was set after these delays began, and Q4 results come in early February.\n- **Bigger forces:** SpaceX and data-center headlines, the Fed hike, and 20-day volatility of about 143%. These swamp the Jupiter driver.\n- **Reaction if it surfaces:** A further permit slip is already priced. Only an outright cancellation or permit denial would be new.\n\n**Diligence:** This stays at watch, so the gaps don't block anything. Unverified: 8-Ks, Form 4s and 13D/13G filings since the Q3 10-Q; how firm Bloom's Jupiter contract is; whether its biggest customer is tied to Oracle. The search budget ran out before I could check what drove the 10.5% jump today. Finviz's consensus target is about $290, well above the price.\n\n**Monitor**\n- Searches: \"Project Jupiter air permit hearing\"; \"Project Jupiter cancel\"; \"Bloom Energy order cancel\"; \"Nscale financing\"; \"Oracle Jupiter force majeure\"; \"SpaceX Bloom fuel cell order\".\n- Sources: the New Mexico Environment Department's Jupiter hearing docket; the NM Supreme Court docket; voltgridnews.com, sourcenm.com and searchlightnm.org coverage of Jupiter; Bloom's SEC filings page.\n\n**Kill or confirm:** A permit hearing date and approval kills the short idea. A permit denial, an application withdrawal, Oracle exiting the lease, or Bloom disclosing a cancelled order would confirm it.\n\n---\nverdict: watch\ntier: none\ndirection: short (conditional)\nhorizon_days: 30\ndriver: Jupiter's stuck state air permit and, more broadly, AI data-center financing stress (Nscale/Monarch) delaying Bloom deliveries. Today's trigger was a false match on a Caterpillar/Nscale headline; nothing new about Bloom.\ncatalyst: A Jupiter permit denial, withdrawal or cancellation, or Bloom disclosing a lost or deferred order\nkill_criteria: A permit hearing is scheduled and the permit approved; a firm SpaceX order is confirmed; Bloom reaffirms Jupiter timing\ntriggers:\n1. event: [\"Jupiter\", \"permit\", \"denied\"] \u2192 short (fast re-check)\n2. event: [\"Bloom\", \"Jupiter\", \"cancel\"] \u2192 short (fast re-check)\n3. price: BE close below 175 USD \u2192 short, small size (breaks the low after the December loan-sale report)\ndiligence: filings unverified (post-Q3 8-Ks, Form 4s, 13D/13G); earnings quality partly checked (Oracle warrant booked against revenue); product scope: Jupiter systems can't run until the air permit is issued; buyer channel: Jupiter counterparty is a project affiliate and contract firmness is unverified; materiality: about $7\u201310B over several years against a ~$63B market value, with near-term revenue impact unknown; competition: turbines and reciprocating engines; consensus: 2026 guidance set after the delays began, average target about $290."
  }
 ]

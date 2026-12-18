@@ -2255,7 +2255,7 @@
    "denied"
   ],
   "description": "Headline contains Project Jupiter, permit and denied or withdrawn",
-  "status": "armed",
+  "status": "cancelled",
   "created": "2026-12-15 00:03:19.672557",
   "fired": null,
   "note": ""
@@ -2274,10 +2274,10 @@
    "cancel"
   ],
   "description": "Headline contains Bloom, Jupiter and cancel or replace",
-  "status": "armed",
+  "status": "fired",
   "created": "2026-12-15 00:03:19.672562",
-  "fired": null,
-  "note": ""
+  "fired": "2026-12-18 08:58:14.758095",
+  "note": "news: Nscale Monarch construction pause with financing targeted for Q1 2027. Caterpillar's roughly 2 GW genset order is at risk, with the order size unconfirmed at $1.4B to $3.4B. Anthropic can terminate tranches on late delivery. https://www.power-eng.com/onsite-power/caterpillar-engines-to-support-2-gw-of-onsite-power-at-west-virginia-data-center-campus-tied-to-microsoft-nvidia/"
  },
  {
   "id": 128,
@@ -2293,7 +2293,7 @@
    "default"
   ],
   "description": "Headline contains Oracle, Jupiter and default or restructur",
-  "status": "armed",
+  "status": "cancelled",
   "created": "2026-12-15 00:03:19.672564",
   "fired": null,
   "note": ""
@@ -2893,6 +2893,112 @@
   "description": "Close below $28.00: buying near estimated standalone value and getting the chance of approval for free.",
   "status": "armed",
   "created": "2026-12-17 00:47:17.447218",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 162,
+  "thesis": 82,
+  "ticker": "GDS",
+  "direction": "short",
+  "kind": "price",
+  "op": "close_below",
+  "level": 12.4,
+  "keywords": [],
+  "description": "GDS ADR closes below $12.40, a new low after a failed bounce",
+  "status": "armed",
+  "created": "2026-12-18 00:33:18.196666",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 163,
+  "thesis": 82,
+  "ticker": "GDS",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "dayone",
+   "lenders",
+   "waiver"
+  ],
+  "description": "Headline containing DayOne, lenders, waiver",
+  "status": "armed",
+  "created": "2026-12-18 00:33:18.196671",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 164,
+  "thesis": 82,
+  "ticker": "GDS",
+  "direction": "long",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "dayone",
+   "licence",
+   "granted"
+  ],
+  "description": "Headline containing DayOne, licence, granted; send back for a fast check",
+  "status": "armed",
+  "created": "2026-12-18 00:33:18.196673",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 165,
+  "thesis": 83,
+  "ticker": "BE",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "jupiter",
+   "permit",
+   "denied"
+  ],
+  "description": "Jupiter permit denied: short, fast re-check",
+  "status": "armed",
+  "created": "2026-12-18 08:59:22.008354",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 166,
+  "thesis": 83,
+  "ticker": "BE",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "bloom",
+   "jupiter",
+   "cancel"
+  ],
+  "description": "Bloom Jupiter cancellation: short, fast re-check",
+  "status": "armed",
+  "created": "2026-12-18 08:59:22.008359",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 167,
+  "thesis": 83,
+  "ticker": "BE",
+  "direction": "short",
+  "kind": "price",
+  "op": "close_below",
+  "level": 175.0,
+  "keywords": [],
+  "description": "BE close below 175 USD: short, small size (breaks the low after the December loan-sale report)",
+  "status": "armed",
+  "created": "2026-12-18 08:59:22.008362",
   "fired": null,
   "note": ""
  }
