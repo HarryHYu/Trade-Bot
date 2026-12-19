@@ -6300,5 +6300,79 @@
   },
   "cap_reasons": null,
   "note": "I recommend **no trade on Bloom Energy (BE)**. The trigger fired by mistake. Keep the watch open and re-arm it with tighter triggers.\n\n**What fired.** The headline behind this trigger isn't about Bloom or Project Jupiter. It's about Caterpillar: \nCaterpillar's stock fell as much as 6.8% after Nscale paused construction at its Monarch Compute Campus in West Virginia, citing delays in lining up financing\n. That site is \nbehind a $45 billion compute deal with Anthropic\n. The gas generators there are Caterpillar's, not Bloom's. \"Bloom\", \"Jupiter\" and \"replace\" most likely matched older articles from April, when \nOracle said the new power design would replace Jupiter's previously planned gas turbines and diesel generators\n. So there's no new fact about Bloom here.\n\n**Does the Nscale pause read across to Bloom?** Somewhat. It's the kind of signal our movers bank lists under financing stress: capex-heavy AI data-center builders struggling to get funded. But it hits a different customer and a different supplier. The market is going the other way on Bloom: up 17.7% over 5 days and 24% over 20 days, now at $212.21, above its 50-day average. \nBloom was up 17.0%, or $32.69, to $225.11 on one day about 16 days ago\n. On Dec 7 it \nclosed at $195.27, down 9.36%, pulling back after a sharp rally fueled by reports of a potential SpaceX Texas AI power\u2026\n deal. If the market was going to sell Bloom on the Nscale news, it would have done so a week ago, and it didn't.\n\n**Jupiter itself (the original thesis) hasn't changed:**\n- **Real and big enough?** Real, and still slow. \nProject Jupiter, at 2.45 GW, is the single largest deployment pipeline attached to that backlog\n. In November, the state and the developers \nfiled a request to vacate a hearing scheduled for December, noting the agency has not completed a necessary technical review\n. As of about three weeks ago there was still \nan air permit with no hearing date\n.\n- **Already noticed?** Yes. Analysts have it covered: \nJefferies believes the project has not been canceled, but what was an annual catalyst event has now become open-ended timeline risk\n. The Sep 24 force majeure notice \ndoes not cancel the lease or Bloom's 2.4-gigawatt fuel-cell contract\n.\n- **Reaches the numbers in time?** Not within six weeks. Guidance of $4.4\u20134.6B was set after these delays began, and Q4 results come in early February.\n- **Bigger forces:** SpaceX and data-center headlines, the Fed hike, and 20-day volatility of about 143%. These swamp the Jupiter driver.\n- **Reaction if it surfaces:** A further permit slip is already priced. Only an outright cancellation or permit denial would be new.\n\n**Diligence:** This stays at watch, so the gaps don't block anything. Unverified: 8-Ks, Form 4s and 13D/13G filings since the Q3 10-Q; how firm Bloom's Jupiter contract is; whether its biggest customer is tied to Oracle. The search budget ran out before I could check what drove the 10.5% jump today. Finviz's consensus target is about $290, well above the price.\n\n**Monitor**\n- Searches: \"Project Jupiter air permit hearing\"; \"Project Jupiter cancel\"; \"Bloom Energy order cancel\"; \"Nscale financing\"; \"Oracle Jupiter force majeure\"; \"SpaceX Bloom fuel cell order\".\n- Sources: the New Mexico Environment Department's Jupiter hearing docket; the NM Supreme Court docket; voltgridnews.com, sourcenm.com and searchlightnm.org coverage of Jupiter; Bloom's SEC filings page.\n\n**Kill or confirm:** A permit hearing date and approval kills the short idea. A permit denial, an application withdrawal, Oracle exiting the lease, or Bloom disclosing a cancelled order would confirm it.\n\n---\nverdict: watch\ntier: none\ndirection: short (conditional)\nhorizon_days: 30\ndriver: Jupiter's stuck state air permit and, more broadly, AI data-center financing stress (Nscale/Monarch) delaying Bloom deliveries. Today's trigger was a false match on a Caterpillar/Nscale headline; nothing new about Bloom.\ncatalyst: A Jupiter permit denial, withdrawal or cancellation, or Bloom disclosing a lost or deferred order\nkill_criteria: A permit hearing is scheduled and the permit approved; a firm SpaceX order is confirmed; Bloom reaffirms Jupiter timing\ntriggers:\n1. event: [\"Jupiter\", \"permit\", \"denied\"] \u2192 short (fast re-check)\n2. event: [\"Bloom\", \"Jupiter\", \"cancel\"] \u2192 short (fast re-check)\n3. price: BE close below 175 USD \u2192 short, small size (breaks the low after the December loan-sale report)\ndiligence: filings unverified (post-Q3 8-Ks, Form 4s, 13D/13G); earnings quality partly checked (Oracle warrant booked against revenue); product scope: Jupiter systems can't run until the air permit is issued; buyer channel: Jupiter counterparty is a project affiliate and contract firmness is unverified; materiality: about $7\u201310B over several years against a ~$63B market value, with near-term revenue impact unknown; competition: turbines and reciprocating engines; consensus: 2026 guidance set after the delays began, average target about $290."
+ },
+ {
+  "id": 84,
+  "opened": "2026-12-19 00:03:32.729809",
+  "ticker": "IMB.L",
+  "type": "tobacco-takeover-target",
+  "tier": "watch",
+  "direction": "long",
+  "p": 0.55,
+  "move": 8.0,
+  "horizon": 10,
+  "status": "open",
+  "driver": "Altria and JT have made a non-binding \u00a338 cash approach for Imperial Brands; the firm-offer-or-walk deadline is 24 Dec 5pm London",
+  "mechanism": "Altria-owned bidder vehicle, funded by Altria and JT, would buy Imperial; JT would then buy Imperial's US business. Altria's leverage limit and its shareholders' pressure decide whether the bid rises.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "Real. Equity value is about \u00a328.8bn at \u00a338 and enterprise value about \u00a337.6bn."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "Fully noticed. Stock up 30.6% in 20 days and 46% in 60 days; analysts expect a deal at about \u00a340\u201341; Jefferies standalone target is 2,850p."
+   },
+   {
+    "name": "transmission",
+    "verdict": "pass",
+    "reasoning": "Instant, through the takeover announcement."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "If Altria walks away it is normally barred from bidding for six months; walk-away implies about -13% to -16% for IMB."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "Altria's appetite for that much debt and pressure from its own shareholders, not Imperial's value, decides whether the bid goes up."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "Rough odds: fourth bid around \u00a340 with due diligence and extension ~45% (+8%); walk-away ~35% (-13% to -16%); extension with no new bid ~10% (flat); hostile firm offer at \u00a338 ~10% (+5%). Expected value around zero, with more room to fall than rise."
+   }
+  ],
+  "catalysts": [
+   "By 5pm London on 24 Dec: a firm offer, a walk-away statement, or a Panel extension"
+  ],
+  "kill": [
+   "For a long: a walk-away statement, the bidders calling \u00a338 final, or Altria publicly saying it will stay disciplined on leverage",
+   "For waiting: the board granting due diligence or saying it is minded to recommend; either would mean a deal is close, making the gap worth buying"
+  ],
+  "summary": "Verdict WATCH, no position before the 24 Dec 5pm deadline. Bidders made three non-binding proposals in five days (\u00a336.40, \u00a337.40, \u00a338.00 cash); the board rejected \u00a338 but remains willing to consider further proposals. IMB closed about 3,579p on 18 Dec against an offer-plus-final-dividend value of about 3,842p (7.3% gap). Weekend news of 19\u201320 Dec was not checked; verify the Imperial and Altria announcement feeds before acting.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Bidders' 26 Nov and 16 Dec statements and Imperial's 17 Dec statement seen. Altria 8-Ks (financing or bridge loans), dealing disclosures and Form 8s not checked; unverified.",
+   "earnings_quality": "FY26 adjusted operating profit of about \u00a34.13bn, of which US is \u00a31.21bn, from secondary sources; unverified. Doesn't apply to a takeover.",
+   "product_scope": "Doesn't apply; this is a takeover. Split of Altria (non-US) and JT (US) keeps Marlboro and Imperial US brands apart, so antitrust risk looks manageable; unverified.",
+   "buyer_channel": "The bidders are the buyer; committed financing not shown and would be required for a firm offer; unverified.",
+   "materiality": "\u00a328.8bn equity; each \u00a31 a share is about \u00a30.76bn; reaching a \u00a340\u201341 clearing price costs Altria and JT another $2\u20133bn.",
+   "competition": "No rival bidder reported; PMI or BAT unlikely to step in.",
+   "consensus_and_guidance": "Street expects a deal at about \u00a340\u201341; pre-deal ceiling of about 3,700\u20133,750p looks priced in.",
+   "unverified": [
+    "Altria 8-Ks on financing or bridge loans",
+    "Form 8s and dealing disclosures",
+    "FY26 earnings figures from secondary sources",
+    "Committed financing for the bid",
+    "Weekend news of 19\u201320 Dec: Panel extension, fourth bid or due-diligence grant"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**IMB.L / Altria\u2013JT \u00a338 approach: verdict WATCH, no position before the 24 Dec deadline**\n\nI ran out of search budget before the last pass. I could not check for news from the weekend (19\u201320 Dec), so I don't know whether a Panel extension, a fourth bid or a due-diligence grant has happened. Check the Imperial and Altria announcement feeds before acting on any of this.\n\n**What I found**\n- **The offer:** The bidders' 16 Dec release says this is the third non-binding proposal in five days: \u00a336.40, then \u00a337.40, then \u00a338.00 in cash. Each rise was smaller than the last (+100p, then +60p). Imperial has not given them due diligence. Due diligence is a pre-condition, but the bidders say they can waive it.\n- **The price is a floor.** Under the takeover rules, \u00a338 is now the lowest price they can offer unless the board agrees to less. The bidders have not called it final, so they can still raise it.\n- **The board:** It rejected the offer unanimously and said it \"remains willing to consider any further proposal\". That is how a board negotiates; it is not a shut door.\n- **Deal structure:** A company owned by Altria, funded by both bidders, would buy Imperial. JT would then buy Imperial's US business. Altria had about $2.7bn of cash, so it would have to borrow heavily. Trefis estimates its debt would rise from 1.9x to about 4x yearly profit, and each extra \u00a31 a share costs roughly $1bn. Altria fell about 2% on the day the bid went public.\n- **Price now:** IMB closed just under \u00a336 on Friday 18 Dec, about 3,579p (down 1.1% on the day). The 3,620p in our price table is out of date.\n- **Dividend detail:** The 41.68p third interim dividend went ex on about 26 Nov. A buyer today gets \u00a338 plus the final dividend of up to 41.68p, about 3,842p in total. That is a 7.3% gap from 3,579p. The bidders' \"\u00a338.83\" figure counts both dividends, so it only applies to people who already held the shares.\n\n**Checks**\n- **real_and_size:** Real. Equity value is about \u00a328.8bn at \u00a338, and enterprise value about \u00a337.6bn.\n- **noticed:** Fully. The stock is up 30.6% in 20 days and 46% in 60 days, and the story is everywhere. Analysts and investors expect a deal at about \u00a340\u201341 (Jefferies base case about \u00a341, RBC up to \u00a342). Framtiden, a top-100 shareholder, wants about \u00a352. Jefferies' standalone target is only 2,850p.\n- **transmission:** Instant, through the takeover announcement.\n- **reversal:** If Altria walks away it is normally barred from bidding for six months.\n- **override:** Altria's appetite for that much debt and pressure from its own shareholders. This, not Imperial's value, decides whether the bid goes up.\n- **reaction:** A rough guess at the odds:\n\n| Outcome | Chance | IMB move |\n|---|---|---|\n| Fourth bid around \u00a340, due diligence and an extension | ~45% | about +8% |\n| Walk-away | ~35% | about \u221213% to \u221216% (undisturbed price was 3,030p, about 2,990p after the dividend) |\n| Extension with no new bid | ~10% | about flat |\n| Hostile firm offer at \u00a338 | ~10% | about +5% |\n\n  Expected value comes out around zero, with more room to fall than to rise. The bids getting smaller each time and Altria's leverage limit make it close to a coin flip, which the market already prices.\n- **Timing:** London trades only until 12:30 on 24 Dec and the deadline is 5pm. The next session is 29 Dec, so we would have to sit through a four-day holiday gap we can't trade.\n\n**Catalyst:** By 5pm London on 24 Dec: a firm offer, a walk-away statement, or a Panel extension (usually requested when the board starts engaging).\n\n**Kill criteria:**\n- For a long: a walk-away statement, the bidders calling \u00a338 final, or Altria saying publicly it will stay disciplined on leverage.\n- For waiting: the board granting due diligence or saying it is \"minded to recommend\". Either would mean a deal is close, which makes the gap worth buying.\n\n**Diligence**\n- **Filings:** I saw the bidders' 26 Nov and 16 Dec statements and Imperial's 17 Dec statement. I did not check Altria 8-Ks (financing or bridge loans), dealing disclosures or Form 8s. Unverified.\n- **Earnings quality:** FY26 adjusted operating profit of about \u00a34.13bn, of which the US is \u00a31.21bn, comes from secondary sources. Unverified.\n- **Product scope:** Doesn't apply; this is a takeover. Splitting the business between Altria (non-US) and JT (US) keeps Marlboro and Imperial's US brands apart, so the antitrust risk looks manageable. Unverified.\n- **Buyer channel:** The bidders are the buyer. Committed financing has not been shown, and a firm offer would require it. Unverified.\n- **Materiality:** \u00a328.8bn equity. Each \u00a31 a share is about \u00a30.76bn, so getting to a \u00a340\u201341 clearing price costs Altria and JT another $2\u20133bn.\n- **Competition:** No rival bidder has been reported. PMI or BAT are unlikely to step in.\n- **Consensus:** The street expects a deal at about \u00a340\u201341, and a pre-deal ceiling of about 3,700\u20133,750p looks priced in.\n\n**Monitor**\n- Searches: \"Imperial Brands Altria extension\", \"Imperial Brands due diligence\", \"Altria does not intend Imperial\", \"Altria bridge loan Imperial\", \"Japan Tobacco Imperial\".\n- Pages:\n  - londonstockexchange.com/stock/IMB/imperial-brands-plc/company-page (announcements)\n  - thetakeoverpanel.org.uk/disclosure (disclosure table)\n  - investor.altria.com and businesswire.com (Altria)\n  - jt.com/investors (JT)\n  - sec.gov EDGAR for Altria (CIK 764180), looking for financing 8-Ks\n\n**Triggers (armed)**\n1. Event, LONG IMB.L: [\"Imperial\", \"minded to recommend\"]. A board ready to recommend means a firm offer is likely, and the gap becomes a low-risk trade.\n2. Event, LONG IMB.L: [\"Imperial\", \"due diligence\", \"extension\"]. The board engaging after a higher bid.\n3. Event, SHORT IMB.L: [\"Altria\", \"Imperial\", \"does not intend\"]. Comes back to me for a quick check of how far it gaps; selling by merger-arbitrage funds can push it toward 3,000p.\n\n---\n```\nticker: IMB.L\ndirection: none (watch)\ntier: watch\nhorizon_days: 10\ndriver: Altria and JT have made a \u00a338 cash approach that is not binding, an"
  }
 ]
