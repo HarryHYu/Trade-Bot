@@ -617,7 +617,7 @@
    "offering"
   ],
   "description": "Equity or convertible raise before the Rockdale takeout",
-  "status": "armed",
+  "status": "cancelled",
   "created": "2026-12-06 00:35:17.108553",
   "fired": null,
   "note": ""
@@ -636,10 +636,10 @@
    "morgan stanley"
   ],
   "description": "Back to me for a fast check; short only if bridge lapses or defaults",
-  "status": "armed",
+  "status": "fired",
   "created": "2026-12-06 00:35:17.108560",
-  "fired": null,
-  "note": ""
+  "fired": "2026-12-20 10:58:13.352348",
+  "note": "news: Hut 8's FalconX loan is collateralised by bitcoin. With BTC near $47k, the collateral arithmetic may be close to the 130% margin trigger. It also carries $460.7M of American Bitcoin lease obligations and related-party exposure. Second-hand Phemex summary of Hut 8 10-Q"
  },
  {
   "id": 36,
@@ -651,7 +651,7 @@
   "level": 15.0,
   "keywords": [],
   "description": "Close below $15.00, short small (rally fails below the $14.86 conversion price and the 24-Nov base)",
-  "status": "armed",
+  "status": "cancelled",
   "created": "2026-12-06 00:35:17.108563",
   "fired": null,
   "note": ""
@@ -2312,7 +2312,7 @@
    "postponed"
   ],
   "description": "Turn short if the Raylan notes are postponed",
-  "status": "armed",
+  "status": "cancelled",
   "created": "2026-12-15 00:37:23.803212",
   "fired": null,
   "note": ""
@@ -2331,10 +2331,10 @@
    "downsized"
   ],
   "description": "Turn short if the offering is downsized",
-  "status": "armed",
+  "status": "fired",
   "created": "2026-12-15 00:37:23.803217",
-  "fired": null,
-  "note": ""
+  "fired": "2026-12-20 01:16:14.875445",
+  "note": "news: Re-check watch: WULF "
  },
  {
   "id": 131,
@@ -2346,7 +2346,7 @@
   "level": 7.5,
   "keywords": [],
   "description": "Turn short on a daily close below $7.50 (USD)",
-  "status": "armed",
+  "status": "cancelled",
   "created": "2026-12-15 00:37:23.803219",
   "fired": null,
   "note": ""
@@ -2963,10 +2963,10 @@
    "denied"
   ],
   "description": "Jupiter permit denied: short, fast re-check",
-  "status": "armed",
+  "status": "fired",
   "created": "2026-12-18 08:59:22.008354",
-  "fired": null,
-  "note": ""
+  "fired": "2026-12-20 00:31:19.771139",
+  "note": "news: Re-check watch: BE "
  },
  {
   "id": 166,
@@ -2982,10 +2982,10 @@
    "cancel"
   ],
   "description": "Bloom Jupiter cancellation: short, fast re-check",
-  "status": "armed",
+  "status": "fired",
   "created": "2026-12-18 08:59:22.008359",
-  "fired": null,
-  "note": ""
+  "fired": "2026-12-20 00:32:09.312520",
+  "note": "news: Re-check watch: BE "
  },
  {
   "id": 167,
@@ -2997,7 +2997,7 @@
   "level": 175.0,
   "keywords": [],
   "description": "BE close below 175 USD: short, small size (breaks the low after the December loan-sale report)",
-  "status": "armed",
+  "status": "cancelled",
   "created": "2026-12-18 08:59:22.008362",
   "fired": null,
   "note": ""
@@ -3055,6 +3055,59 @@
   "description": "Comes back for a quick check of how far it gaps; merger-arbitrage selling can push it toward 3,000p.",
   "status": "armed",
   "created": "2026-12-19 00:03:32.755608",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 171,
+  "thesis": 87,
+  "ticker": "BE",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "jupiter",
+   "permit",
+   "denied"
+  ],
+  "description": "Fast re-check if Jupiter permit is denied (replaces old trigger #2)",
+  "status": "armed",
+  "created": "2026-12-20 00:33:03.523431",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 172,
+  "thesis": 87,
+  "ticker": "BE",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "oracle",
+   "jupiter",
+   "terminates"
+  ],
+  "description": "Fast re-check if Oracle terminates Jupiter (replaces old trigger #2)",
+  "status": "armed",
+  "created": "2026-12-20 00:33:03.523442",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 173,
+  "thesis": 87,
+  "ticker": "BE",
+  "direction": "short",
+  "kind": "price",
+  "op": "close_below",
+  "level": 175.0,
+  "keywords": [],
+  "description": "BE close below 175 USD: short, small size (below the Dec 15 base of about $178)",
+  "status": "armed",
+  "created": "2026-12-20 00:33:03.523446",
   "fired": null,
   "note": ""
  }
