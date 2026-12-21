@@ -5487,7 +5487,7 @@
   "p": 0.35,
   "move": 0.0,
   "horizon": 45,
-  "status": "open",
+  "status": "closed",
   "driver": "BIS chip-licence rule for Southeast Asia and Brazil (IFR 2026-23529)",
   "mechanism": "Since 19 Nov, exporters need a US licence to send advanced chips to or within Indonesia, Malaysia, Singapore, Thailand and Brazil. US-headquartered customers are exempt if the shipper files monthly reports. The rule may delay AI-server revenue for SMCI and DELL, impair GDS's stake in DayOne, and delay 2CRSi's orders pending compliance review.",
   "checks": [
@@ -5568,7 +5568,7 @@
   "p": 0.4,
   "move": 0.0,
   "horizon": 40,
-  "status": "open",
+  "status": "closed",
   "driver": "FDA approval of Galleri, a multi-cancer early detection blood test for adults aged 50 and older",
   "mechanism": "The approval is real and public but already priced. The same announcement cut the self-pay price from $949 to $799 and reset revenue guidance to total screening revenue growth of at least 15%, so it hurts revenue over the horizon. Medicare cannot pay before 2028-29, so positive revenue effect comes only after 2028.",
   "checks": [
@@ -5644,7 +5644,7 @@
   "p": 0.0,
   "move": 0.0,
   "horizon": 30,
-  "status": "open",
+  "status": "closed",
   "driver": "IEP faces a May 2027 refinancing and is a probable seller of CVI shares to cover its maturity, while PADD 2 refining margins are falling from a very high level",
   "mechanism": "CVI now owns 384k bpd after the Marathon refinery deal, up from 207k, with $2.8B of new secured debt against about $3.0-3.1B of equity, so the stock is a leveraged bet on PADD 2 margins. IEP holds 58.03% of CVI, and its holdco had $921M of cash at Sep 30 against $1.4B of 5.25% notes due May 15, 2027, a gap of about $480M. IEP is therefore a probable seller of CVI shares, which is the remaining link into CVI's price. The US diesel crack fell from about $120/bbl in September to about $59.55 on Dec 11, still roughly double normal, so Q4 cash flow stays strong.",
   "checks": [
@@ -6600,5 +6600,229 @@
   },
   "cap_reasons": null,
   "note": "I recommend **no trade on Bloom Energy (BE)**. This is the second false fire in a row. There is no Jupiter cancellation and no new negative fact about Bloom. Keep the watch open, but change the trigger that keeps matching an old headline.\n\n**What matched.** The only result that contains \"Bloom\", \"Jupiter\" and \"cancel\" is a Business Insider story from about 226 days ago, \"Oracle Cancels Project Jupiter Gas Plant.\" That story was good news for Bloom: \nOracle is ditching a contentious plan to construct a natural gas plant to power one of its newest data centers. Instead, Oracle said last week that it will partner with fuel-cell maker Bloom Energy to generate on-site electricity\n. Trigger #2 will keep firing on it, so it needs new keywords.\n\n**Is there anything new on Jupiter? No. The latest news points the other way:**\n- **Permit:** Still stuck, with no change. About six weeks ago, \nNew Mexico regulators and Project Jupiter's developer requested more time to review revisions to the air permit\n. Before that, \nthe New Mexico Supreme Court granted a temporary stay that pauses proceedings on a crucial permit\n.\n- **Oracle's commitment:** It looks firmer, not weaker. About 17 days ago, \nOracle is proposing nearly $600 million in additional community benefits tied to Project Jupiter in Dona Ana County\n. In September, Oracle told the county \nthat Project Jupiter is 26% complete as its air permit faces a New Mexico Supreme Court pause\n. A company about to walk away doesn't offer $600M in community benefits.\n- **Analysts:** The risk is already known. \nJefferies believes the project has not been canceled, but what was an annual catalyst event has now become open-ended timeline risk\n.\n\n**Checks**\n- **Real and big enough?** The Jupiter risk is real: 2.45 GW, roughly $7\u201310B over several years. But this fire carries no new information.\n- **Already noticed?** Yes. The delays are public and in analysts' notes.\n- **Reaches the numbers in time?** No. Nothing lands within six weeks, and Q4 results are due in early February.\n- **Will it reverse?** Not applicable; there's no new event to fade.\n- **Bigger forces:** These dominate. The stock is up about 19% in three sessions: \n$178.16\n on Dec 15, then \n$212.87 +0.28%\n at the Dec 18 close. 20-day volatility is about 143%.\n- **Reaction:** Another permit slip is already priced. Only a denial, an Oracle exit or a cancelled order disclosed by Bloom would be new.\n- **Price vs. targets:** \nBased on 18 Wall Street analysts offering 12-month price targets for BE in the last three months. $351.00\n. That is about 65% above the price, so analysts are not leaning short.\n\n**Diligence:** Unverified, because the search budget ran out. This covers post-Q3 8-Ks, Form 4s and 13D/13G filings, how firm the Jupiter contract is, and what drove the Dec 16\u201318 rally. None of it matters at watch.\n\n**Monitor**\n- **Searches:** \"Project Jupiter air permit hearing\"; \"Jupiter permit denied\"; \"Oracle Jupiter terminate lease\"; \"Bloom Energy 8-K order\"; \"Nscale financing\".\n- **Sources:** NMED Jupiter hearing docket; NM Supreme Court docket; sourcenm.com; abqjournal.com Jupiter coverage; Bloom's SEC EDGAR filings; Oracle's Jupiter newsroom.\n\n---\n- **verdict:** watch\n- **tier:** none\n- **direction:** short (conditional)\n- **horizon_days:** 30\n- **driver:** Jupiter's air permit is stuck (NM Supreme Court stay, then the hearing was delayed again) and could put Bloom's 2.45 GW contract at risk. This fire was a false match on a pro-Bloom headline from about 226 days ago. Oracle's recent moves (a ~$600M benefits proposal, construction 26% complete) show more commitment, not less.\n- **catalyst:** Permit denied, application withdrawn, Oracle or Stack ending the lease, or Bloom filing an 8-K that discloses a cancelled or deferred order.\n- **kill_criteria:** A hearing is scheduled and the permit is approved; the NM Supreme Court lifts the stay in the developer's favour; Bloom reaffirms Jupiter timing on its Q4 call.\n- **triggers** (replace old #2, which matches the old April headline):\n  1. event: [\"Jupiter\", \"permit\", \"denied\"] \u2192 short (fast re-check)\n  2. event: [\"Oracle\", \"Jupiter\", \"terminates\"] \u2192 short (fast re-check)\n  3. price: BE close below 175 USD \u2192 short, small size (below the Dec 15 base of about $178)\n- **diligence:**\n  - **filings:** unverified\n  - **earnings quality:** partly checked (Oracle warrant booked against revenue)\n  - **product scope:** Jupiter fuel cells can't run until the air permit is issued\n  - **buyer channel:** project affiliate of Oracle/Stack (Blue Owl); contract firmness unverified\n  - **materiality:** about $7\u201310B over several years against a ~$63B market value\n  - **competition:** turbines and reciprocating engines\n  - **consensus:** 18 analysts with an average target of $351; 2026 guidance set after the delays began"
+ },
+ {
+  "id": 88,
+  "opened": "2026-12-21 00:03:15.815777",
+  "ticker": "INSW",
+  "type": "tanker-equities",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.3,
+  "move": 8.0,
+  "horizon": 30,
+  "status": "open",
+  "driver": "A verified Hormuz reopening, or a US\u2013Iran deal, removes the transit premium and caps Q1-27 bookings.",
+  "mechanism": "Hormuz spot rates keep falling, or a verified reopening removes the transit premium. That cuts Q1-27 earnings, and the stocks drop back from their headline-driven 4\u20137% bounce.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "The escalation is real, not just a headline. Reuters (Dec 17) reported at least eight tankers hit in 24 hours, six carrying crude. UKMTO logged 12 incidents in the week to Dec 16, eight in the Strait. Traffic is about 80% below pre-war levels. The verified mechanism is projectile and drone strikes, not mines."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "At current prices the equities already assume a sharp fade. DHT trades at about 5.2x trailing earnings and the average analyst target is about $27 against $22.34 now. Q4 bookings are already locked in."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "The stocks do not track spot rates; they track how long the war lasts. Q4 TCE revenue is largely booked, so the rate decline does not flow straight to near-term earnings."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "Even a real reopening is a modest move, not a collapse. After the June 2026 framework deal tanker portfolios fell about 8% in the week. With 50\u201358% volatility and a record-attack war tape, the risk is lopsided against a short."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "The war itself dominates everything. Rate data and Q4 earnings are second-order until it moves."
+   }
+  ],
+  "catalysts": [
+   "Announcement of a US\u2013Iran agreement or Strait reopening confirmed by UKMTO or CENTCOM with resumed transits",
+   "Baltic TD3C below about $600k/day with TD34 below $250k for two weeks"
+  ],
+  "kill": [
+   "Attacks continue at or above 8 per week and TD3C firms back above $1m",
+   "Q4 releases (February) show Q1 VLCC bookings above $400k/day",
+   "Iran's crude exports stay blockaded and Gulf loadings fall again",
+   "The stocks break to new 52-week highs"
+  ],
+  "summary": "WATCH, leaning short, but don't short now. The idea that tanker stocks have run ahead of falling freight rates does not hold up. The escalation is verified, de-escalation is not live, and the stocks already price a fade. Stand aside and arm a trigger for a real reopening.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Q3 releases reviewed: DHT 6-K Nov 9, INSW Q3 10-Q / press release Nov 4, FRO Q3 Nov 20. Form 4 and 13D/13G filings since then were not checked. Unverified.",
+   "earnings_quality": "Frontline's Q3 profit of $641.4m includes items above its adjusted $530.9m. INSW's Q3 net income of $344m includes gains; adjusted is about $291m. DHT's $270.9m appears clean. Core earnings at all three come from real freight, not accounting.",
+   "product_scope": "Not applicable (unregulated freight). War-risk insurance and transit advisories limit which ships can go through Hormuz.",
+   "buyer_channel": "Gulf exporters and traders chartering on spot or term. Hormuz crude exports were about 8.6 mb/d in early December, roughly 60% of pre-war (Vortexa via GuruFocus).",
+   "materiality": "For DHT, one Q4 is roughly 13\u201318% of its ~$3.6bn market cap. Frontline cites $4.4B cash generation potential against a market cap of roughly $10.6bn. The rate driver is very material but already locked in for Q4.",
+   "competition": "The whole VLCC fleet can serve this demand. The orderbook is about 16% of the fleet (INSW management; not verified). Ships that avoid Hormuz earn Gulf of Oman or Atlantic rates.",
+   "consensus_and_guidance": "Q4 bookings were disclosed in November, before the December rate drop and escalation. DHT target (about $27) and FRO targets ($58\u201370) sit above current prices. No formal guidance; Q1 bookings come with February results, outside the window.",
+   "unverified": [
+    "Form 4 and 13D/13G filings since Q3 were not checked",
+    "INSW orderbook at about 16% of fleet (management claim, not verified)"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**Verdict: WATCH, leaning short, but don't short now.** The idea that tanker stocks have run ahead of falling freight rates doesn't hold up. The lead says the December bounce rests on unverified headlines and that a de-escalation deal is live this week. The evidence contradicts both.\n\n## Research note: Hormuz risk premium vs. tanker equities (INSW / DHT / FRO)\n\n**1. The driver as a mechanism**\nThe proposed short works like this: Hormuz spot rates keep falling, or a verified reopening removes the transit premium. That cuts Q1-27 earnings, and the stocks drop back from their headline-driven 4\u20137% bounce.\n\nThe rate decline is real. TD3C (the Gulf-to-China route through the Strait) fell from $1.37m/day in Baltic Exchange week 42 to $1.035m on Dec 11. An independent weekly tanker report (ETI, Dec 18) then has it down another 18.44% to $849,751/day. The drop came from weaker Gulf-to-China cargo flow and more ships available east of Suez. The same report shows TD2 holding at about $1.11m/day. So the weakness is specific to certain routes, not a collapse across the market.\n\n**2. Checks**\n\n- **real_and_size: the escalation is real, not just a headline.**\n  - The IRGC's mine claims are still disputed; CENTCOM says the main lanes are clear.\n  - But Reuters (Dec 17), citing maritime security sources, reported Iran had hit at least eight tankers in 24 hours. That is the most in one day since the war began. Six were carrying crude.\n  - UKMTO logged 12 incidents in the week to Dec 16, eight of them in the Strait. Traffic is still about 80% below pre-war levels (AND Magazine brief, Dec 19).\n  - The verified mechanism is projectile and drone strikes, not mines. The stocks rose on real damage.\n\n- **The de-escalation catalyst is not live.**\n  - On Dec 15 Araghchi offered to go back to the June deal, but conditionally. Tampa Free Press reported the 48-hour reopening \"remains conditional,\" with no agreement from either government.\n  - On Dec 17\u201318 an Iranian military official said on state TV that the Strait would not reopen soon. He said the decision rests with the Supreme Leader (CGTN).\n  - Araghchi has also said no serious negotiations with Washington are under way.\n  - The US naval blockade, reinstated after talks stalled in July, is still in place.\n\n- **noticed / transmission: the stocks don't track spot rates; they track how long the war lasts.**\n  - At current prices the equities already assume a sharp fade. DHT trades at about 5.2x trailing earnings (GuruFocus, Dec 11). The average analyst target is about $27, against $22.34 now.\n  - Q4 bookings are already locked in. DHT has 630 of 930 spot days booked at $579,900/day, plus 1,174 time-charter days at $100,200 (Q3 release). Frontline has 68% of its VLCC days booked at $562,600/day.\n  - My rough estimate of DHT's Q4 TCE revenue is $570\u2013740m, against $290m in Q3. That implies EPS of roughly $3\u20134 against a $22 share price. One quarter's earnings is about 13\u201318% of the market cap.\n  - DHT pays out 100%, so a record Q4 dividend gets declared in early February. A short pays that dividend and runs into record prints.\n\n- **reaction: even a real reopening is a modest move, not a collapse.** When the June 2026 framework deal was signed, tanker portfolios fell about 8% in the week. Frontline closed down 5% on a day it set an intraday high, then fell another 6%. That is the realistic payoff if de-escalation comes. Against that, 50\u201358% volatility and a record-attack war tape make the risk lopsided against a short.\n\n- **override:** The war itself dominates everything. The rate data and Q4 earnings are second-order until it moves.\n\n- **TD3C as a proxy:** The benchmark is still a usable read. Mercuria's legal challenge to it was rejected. But one week's print is volatile; TD3C swung about 18% in a single week.\n\n**3. Ranking if it ever fires**\nFRO is the cleanest short: it is the highest-beta, most spot-exposed of the three and moved most on the June deal. DHT has a meaningful time-charter cushion. INSW is diversified across segments and its Q4 bookings are lower, at about $172k/day blended, so it is the least clean.\n\n**Why not trade now:** Most of the lead's premise is wrong. The escalation is verified, de-escalation is off the table for now, and the stocks already price a fade. The next scheduled catalyst (Q4 results and dividends in February) is positive for the stocks. Opportunity cost says stand aside and arm a trigger for a real reopening.\n\n---\n\n## Verdict fields\n\n- **verdict:** watch\n- **direction:** short (conditional)\n- **tier:** none / watch (would be small if triggered)\n- **horizon_days:** 30\n- **confidence:** low (0.3)\n- **driver:** A verified Hormuz reopening, or a US\u2013Iran deal, removes the transit premium and caps Q1-27 bookings.\n- **catalyst:** Announcement of a US\u2013Iran agreement or Strait reopening that UKMTO or CENTCOM confirm with resumed transits. Secondary: Baltic TD3C below about $600k/day with TD34 below $250k for two weeks.\n- **kill_criteria:**\n  - Attacks continue at or above 8 per week and TD3C firms back above $1m.\n  - Q4 releases (February) show Q1 VLCC bookings above $400k/day.\n  - Iran's crude exports stay blockaded and Gulf loadings fall again.\n  - The stocks break to new 52-week highs.\n\n**monitor:**\n- Search queries:\n  - \"Hormuz reopen agreement Iran US\"\n  - \"UKMTO tanker struck Hormuz\"\n  - \"Baltic Exchange tanker report TD3C\"\n  - \"Araghchi negotiations Washington\"\n  - \"Frontline fixtures VLCC rate\"\n  - \"DHT fourth quarter 2026 results\"\n- URLs:\n  - https://www.balticexchange.com/en/data-services/WeeklyRoundup/tanker/news/2026/tanker-report-week-51.html (and following weeks)\n  - https://etint.substack.com/\n  - https://www.kpler.com/blog\n  - https://www.ukmto.org/\n  - https://www.centcom.mil/MEDIA/PRESS-RELEASES/\n  - https://www.khaleejtimes.com/world/mena/is-hormuz-open-today-what-to-know-about-the-latest-shipping-disruptions\n\n**triggers (max 3):**\n1. Event, short: \"Hormuz\" + \"reopen\" + \"agreement\". Send back for a fast check that the dea"
+ },
+ {
+  "id": 89,
+  "opened": "2026-12-21 00:05:07.507237",
+  "ticker": "CORZ",
+  "type": "not stated",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 30,
+  "status": "open",
+  "driver": "The $3B market-value test on bridge and revolver draws, plus the 100% equity sweep",
+  "mechanism": "A close below $9.31 on the day before a draw breaches the $3.0B market-capitalization test, blocking up to about $300M of draws ($200M left on the bridge plus the revolver). Any asset sale, new debt, equity raise, or development fee must prepay the bridge.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "concern",
+    "reasoning": "Real, but small. The loan terms are real, but the blocked $300M is about 8% of market value, meaningful pressure but not a funding cliff."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "Yes, already noticed. The loan is spread across many sources, and analyst targets came down a week before the rally (Wells Fargo cut to $17 from $28, KeyBanc initiated at $17)."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "It only bites if the stock closes below $9.31 on the day before a draw. The 100% equity sweep is a known overhang, not a fresh driver."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "The news is now positive. The 431 MW Hunt site won ERCOT base load approval, the stock rose more than 8% intraday, and some call options jumped 900%."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "Short interest is about 59M shares, 22.99% of float with 2.63 days to cover, a crowded short going into a squeeze."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "The real test is the takeout financing. Management expects project bonds in early 2027, probably outside a six-week window, with no date set."
+   }
+  ],
+  "catalysts": [
+   "a close under the gate",
+   "an equity raise",
+   "the project bond deal slipping"
+  ],
+  "kill": [
+   "project bonds price",
+   "test waived",
+   "price holds above $10.71"
+  ],
+  "summary": "CORZ: no trade today, keep it on watch. Verdict: watch. Direction: short (conditional). Tier: none. Confidence: low. Stock is not at the $9.31 tripwire; the kill rule (above $10.71) has been hit. Probability, expected move, and horizon are not stated in the note; horizon shown as 30 days, the note's figure once a trigger fires.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Q3 10-Q (Nov 5), bridge 8-K (filed Nov 30), and a small officer sale reported Dec 20 ($106,235). A 13G for 7.6% predates the results. No 13D or activist found.",
+   "earnings_quality": "Q3 net income of $1.2B came mainly from a non-cash gain in the fair value of warrants. Adjusted EBITDA of $133.6M (57% margin) reflects real colocation ramp-up.",
+   "product_scope": "Long-term colocation leases, all 15-year terms. CoreWeave has about 590 MW. AMD signed leases for 377 MW at Pecos, Muskogee and Hunt County, plus 152 MW with a neocloud.",
+   "buyer_channel": "Customers are concentrated: 84% of revenue comes from one tenant, CoreWeave. CoreWeave's bonds yield 15-19%, so tenant credit is the bigger force acting on CORZ, not this loan clause.",
+   "materiality": "About $300M of draws at stake against a ~$3.85B market value.",
+   "competition": "For capital and tenants: CIFR, CLSK, IREN, WULF, GLXY.",
+   "consensus_and_guidance": "Of 23 brokers, 18 rate it buy, 3 overweight, 2 hold; consensus target $26.27. FY26 results due late February 2027. Guidance was set before the loan.",
+   "unverified": [
+    "borrow cost"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**CORZ: no trade today, keep it on watch.** The lead says the stock is sitting at its $9.31 \"tripwire\" price. It isn't. And a breach would cost less than the lead suggests. The short case is a dilution and refinancing worry that's already widely known, so there's no fresh driver that reprices the stock within six weeks.\n\n**1. The mechanism checks out, but it's out of date and small**\n- **The loan terms are real.** It's a $1.125B delayed-draw bridge loan. \n$925 million was borrowed at closing and $200 million is available subject to conditions\n. The filing requires \na market capitalization of at least $3.0 billion the day before\n every draw. \nThe full proceeds from any asset sale, new debt, equity raise, or development fee must prepay the loan.\n The interest margin rises to SOFR+4.75% by day 270.\n- **The trigger price is right.** \nThe company had 322,236,200 shares outstanding as of November 2, 2026.\n $3.0B divided by 322.2M shares is $9.31.\n- **The stock isn't near it.** CORZ \nrallied 10.84% this week to close at $11.96\n, which is a market value of about $3.85B, or 28% above the trigger. The closest it came was about 10% above the trigger, at \nMonday's close of $10.26\n. The evaluator's own kill rule (price more than 15% above the trigger, i.e. above $10.71) has already been hit.\n- **A breach would block only about $300M.** That's the $200M left on the bridge plus the revolver. The revolver has the same test: \neach borrowing requires a minimum market capitalization of $3,000.0 million at the prior day's close\n. For scale, \nthird-quarter liquidity was about $1.7 billion, including about $800 million in cash\n, before the $925M bridge draw. The blocked $300M is about 8% of market value. That's meaningful pressure but not a funding cliff.\n\n**2. Checks**\n- **Real and big enough:** Real, but small. See the numbers above.\n- **Already noticed:** Yes. The loan is spread across many sources (TradingView, FourWeekMBA, a 63%-below-the-high blog post, and a dev.to write-up of the 8-K). Analyst targets came down a week before the rally: \nWells Fargo cut to $17 from $28\n, and KeyBanc started coverage at $17.\n- **Transmission:** It only bites if the stock closes below $9.31 on the day before a draw. The 100% equity sweep is a known overhang, not a fresh driver.\n- **Reversal and override:** The news is now positive. The 431 MW Hunt site \nwon ERCOT base load approval; the stock climbed more than 8% intraday, and some call options jumped 900%\n. Short interest is about 59M shares, \n22.99% of float with 2.63 days to cover\n. That's a crowded short going into a squeeze.\n- **How the market reads it:** The real test is the takeout financing. Management says it expects to \nissue project bonds in early 2027\n. That's probably outside a six-week window, and no date is set.\n\n**3. Diligence**\n- **Filings since the last results:** The Q3 10-Q (Nov 5), the bridge 8-K (filed Nov 30), and a small officer sale reported \nDec 20: $106,235\n. A 13G for 7.6% predates the results. I found no 13D or activist.\n- **Earnings quality:** Q3 \nnet income of $1.2 billion came mainly from a non-cash gain in the fair value of warrants\n. Adjusted EBITDA of $133.6M (a 57% margin) reflects real colocation ramp-up.\n- **Product scope:** Long-term colocation leases. CoreWeave has about 590 MW. AMD signed \nleases for 377 MW at Pecos, Muskogee and Hunt County, plus 152 MW with a neocloud\n, all 15-year terms.\n- **Buyer channel:** Customers are concentrated: \n84% of revenue comes from one tenant, CoreWeave\n. CoreWeave's own bonds yield 15\u201319%, so tenant credit is the bigger force acting on CORZ, not this loan clause.\n- **Materiality:** About $300M of draws at stake, against a ~$3.85B market value.\n- **Competition (for capital and tenants):** CIFR, CLSK, IREN, WULF, GLXY.\n- **Consensus and guidance:** \nOf 23 brokers, 18 rate it buy, 3 overweight, 2 hold; the consensus target is $26.27\n. FY26 results are due late February 2027. Guidance was set before the loan.\n\n**4. Catalyst and kill criteria**\n- **What would make this a short:** the stock heading toward $9.31, an equity raise, or the project bond deal slipping.\n- **What would kill it:** project bonds pricing, a waiver of the market-value test, or an investment-grade tenant lease with financing at the project level.\n\n**5. What to monitor**\n- **Searches:** \"Core Scientific project bond\", \"Core Scientific offering\", \"Core Scientific bridge amendment\", \"CoreWeave bonds yield\".\n- **URLs:** CORZ SEC filings at https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001839341&type=8-K, and the CORZ investor relations site.\n\n**6. Triggers (armed)**\n- **Price:** a close below $9.90, i.e. below the 52-week low and a market value under about $3.19B, which is close to the gate. Direction: short.\n- **Event:** \"Core Scientific\", \"offering\". Direction: short.\n- **Event:** \"Core Scientific\", \"project bonds\", \"delay\". Direction: short.\n\n---\n- verdict: watch\n- direction: short (conditional)\n- tier: none\n- horizon_days: n/a (would be about 30 once a trigger fires)\n- confidence: low\n- driver: the $3B market-value test on bridge and revolver draws, plus the 100% equity sweep\n- catalyst: a close under the gate, an equity raise, or the project bond deal slipping\n- kill: project bonds price; test waived; price holds above $10.71\n- diligence: done above; borrow cost unverified"
+ },
+ {
+  "id": 90,
+  "opened": "2026-12-21 00:17:11.275098",
+  "ticker": "INSW",
+  "type": "tanker-shipping",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.25,
+  "move": 6.5,
+  "horizon": 30,
+  "status": "killed",
+  "driver": "A verified Hormuz reopening, or a US\u2013Iran deal, removes the transit premium and caps Q1-27 tanker rates.",
+  "mechanism": "A verified Hormuz reopening or US\u2013Iran deal removes the transit premium and caps Q1-27 tanker rates.",
+  "checks": [],
+  "catalysts": [
+   "The US formally accepts, or signs, an Islamabad MoU implementation, and UKMTO weekly transits recover sharply (above about 400 a week) with incidents near zero."
+  ],
+  "kill": [
+   "Attacks continue at more than 5 vessels a week (being met now).",
+   "The US rejects the Iranian proposal.",
+   "Iran's Supreme Leader rules out reopening.",
+   "INSW makes new highs on a record Q4 or the dividend."
+  ],
+  "summary": "Verdict: watch, no trade. The Dec trigger was a false positive. Iran's reopening offer is conditional on the Islamabad MoU, is not signed, and the US has not accepted it. UKMTO counted 174 transits in the seven days to Dec 16, about 80 percent below pre-war levels, and attacks are increasing. INSW is up 6.7% over five days on 1.5x volume, which fits escalation. Thesis #88 stays on watch, the short case is weaker, and confidence is lowered to 0.25. Direction is short (conditional), tier none, horizon 30 days. INSW is the least clean of the three shorts, so any trigger should go to FRO first. The event trigger is re-armed to fire only on US acceptance or confirmed transits. The expected move of 6.5 is the midpoint of the note's 5\u20138% range, and probability 0.25 is the note's confidence figure.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Not done, because the verdict is watch.",
+   "earnings_quality": "Not done, because the verdict is watch.",
+   "product_scope": "Not done, because the verdict is watch.",
+   "buyer_channel": "Not done, because the verdict is watch.",
+   "materiality": "Not done, because the verdict is watch.",
+   "competition": "Not done, because the verdict is watch.",
+   "consensus_and_guidance": "Not done, because the verdict is watch. Any trade caps at small until filings, Q4 bookings and the dividend policy are checked from primary sources.",
+   "unverified": [
+    "Filings, Q4 bookings and dividend policy from primary sources",
+    "All diligence items, because the verdict is watch"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**Fast check on the INSW Hormuz trigger: false positive. Do not trade. Thesis #88 stays on watch, and the short case is weaker than it was.**\n\n**1. Is the deal unconditional? No.** The fired headline is Araghchi's Dec 15\u201316 conditional offer again. The earlier note already covered it. \nIran is prepared to restore normal operations in the Strait of Hormuz within two days if the United States fulfils its obligations under the Islamabad Memorandum of Understanding\n.\n- Iran's conditions are the original framework terms. \nIran was expected to reopen the Strait of Hormuz without imposing tolls within 30 days, while the United States was to ease oil sanctions, release frozen Iranian assets and support efforts to mobilise at least $300 billion for reconstruction.\n\n- So far Iran has only sent a written proposal. \nTehran had formally documented its latest proposal and submitted it to the United States\n.\n- No source shows the US accepting it. Washington has turned down this kind of offer before: in September \nDonald Trump has already rejected the deal.\n\n- The deal isn't even signed, let alone unconditional.\n\n**2. Have transits resumed? No, and attacks are increasing.**\n- UKMTO's latest weekly count is \n174 transits through the Strait of Hormuz in the seven days to December 16, 93 outbound and 81 inbound, leaving traffic about 80 percent below pre-war levels.\n\n- Dec 20\u201321: \nUKMTO said it received a report of the incident on December 20, 2026\n, a bulk carrier hit by a projectile and set on fire.\n- Iranian state media said four tankers were on fire after explosions (Reuters via Tribune, Dec 20).\n- \nA source at the Basra Oil Company says that, following an attack on an oil tanker in Iraqi territorial waters on Sunday, crude oil pumping operations had been temporarily halted.\n\n- Over the week, \nthe Washington Institute counted 14 vessels struck by Iran in a week and Rubio said the United States is no closer to resolving the war\n.\n- One conflicting data point: that same summary says flows are \"about 80 percent restored\". That doesn't match UKMTO's verified count, so I'm going with UKMTO.\n- A daily brief of Dec 20 says \nThe Strait of Hormuz remains effectively closed to commercial shipping\n.\n\n**3. What it means for INSW**\n- INSW is up 6.7% over five days, with volume running at 1.5x normal. That fits the escalation, not a reopening.\n- The thesis's kill criterion is \"attacks continue\". It is being hit right now, with the heaviest attack pace of the war.\n- The earlier reasons not to short still hold. Q4 is locked at record rates, the dividend payouts in February work against a short, and when the June deal came, the realistic downside was only about 5\u20138%.\n- INSW is still the least clean short of the three anyway: it is diversified across segments and has the lowest Q4 bookings. A trigger should go to FRO first.\n\n**4. Fix the trigger**\nThe current event trigger matches any \"reopen\" headline. Araghchi has been offering conditional reopenings since September, so it will keep firing falsely. It should only fire on a US acceptance or confirmed transits.\n\n---\n\n## Verdict fields\n- **verdict:** watch (trigger was a false positive; no trade)\n- **direction:** short (conditional)\n- **tier:** none\n- **horizon_days:** 30\n- **confidence:** 0.25 (lowered, because escalation is working against the thesis)\n- **driver:** A verified Hormuz reopening, or a US\u2013Iran deal, removes the transit premium and caps Q1-27 tanker rates.\n- **catalyst:** The US formally accepts, or signs, an Islamabad MoU implementation, and UKMTO weekly transits recover sharply (above about 400 a week) with incidents near zero.\n- **kill_criteria:**\n  - Attacks continue at more than 5 vessels a week (being met now).\n  - The US rejects the Iranian proposal.\n  - Iran's Supreme Leader rules out reopening.\n  - INSW makes new highs on a record Q4 or the dividend.\n- **diligence:** not done, because the verdict is watch. Any trade caps at small until filings, Q4 bookings and the dividend policy are checked from primary sources.\n- **monitor:**\n  - Searches: \"Hormuz US accepts Iran proposal\", \"Islamabad memorandum implementation\", \"UKMTO weekly Hormuz transits\", \"Hormuz tanker struck\".\n  - URLs: UKMTO advisories (ukmto.org); https://www.globalsecurity.org/military/ops/iran-war-oprep.htm; https://straits.live/briefs/; Baltic TD3C and TD2 prints.\n- **triggers (re-armed, replacing the loose one):**\n  1. Event, short: headline contains \"Hormuz\", \"United States\", \"accepts\" (or \"agreement signed\").\n  2. Event, short: headline contains \"UKMTO\", \"Hormuz\", \"transits\", \"resume\".\n  3. Price, short at small size: INSW closes below $95. That would undo the escalation bounce, a sign the market is pricing de-escalation ahead of the headlines."
+ },
+ {
+  "id": 91,
+  "opened": "2026-12-21 00:17:46.052056",
+  "ticker": "CORZ",
+  "type": "not stated",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 0,
+  "status": "killed",
+  "driver": "Core Scientific equity or common stock offering risk; the $3B market-value test breach and the 100% equity sweep",
+  "mechanism": "A breach of the $3B market-value test would block only about $300M of draws; the 100% equity sweep is a known overhang",
+  "checks": [],
+  "catalysts": [
+   "a real equity or common stock offering",
+   "the project bond deal slipping past early 2027",
+   "a close below $9.90"
+  ],
+  "kill": [
+   "project bonds price",
+   "the market-value test is waived",
+   "the stock holds above $10.71"
+  ],
+  "summary": "Verdict: watch. The offering trigger was a false positive: a three-year-old December 2023 bankruptcy press release re-served by the news feed, where 'offering' matched 'Equity Rights Offering'. No new offering exists. Thesis unchanged from the last note; no trade. Direction short (conditional). Tier none. Horizon and probability/expected move were not stated in the note (horizon listed as n/a). Kill: project bonds price, market-value test waived, or stock holds above $10.71. Diligence unchanged from the prior note; no new filings found.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "No new filings since the previous note; the searches found none. The 2023 bankruptcy press release and 8-K were a false positive.",
+   "earnings_quality": "Not addressed in this note; last done in the previous note",
+   "product_scope": "Not addressed in this note",
+   "buyer_channel": "Not addressed in this note",
+   "materiality": "The $3B market-value test sits at about $9.31 a share; last price $11.96, about 28% above it; a breach would block about $300M of draws",
+   "competition": "Not addressed in this note",
+   "consensus_and_guidance": "CEO said project bonds are still expected to complete in early 2027. No delay, equity raise, or amendment announced.",
+   "unverified": []
+  },
+  "cap_reasons": null,
+  "note": "**CORZ: the trigger was a false positive. No new offering exists, and the idea stays on watch with no trade.**\n\n**What fired:** The headline that tripped the \"Core Scientific\" + \"offering\" trigger is a three-year-old press release from the Chapter 11 bankruptcy. It announced a global plan settlement and said \nthe deadline for participating in the Equity Rights Offering has been extended to Thursday, December 28, 2023\n. The SEC 8-K filed at the time confirms the same date (\nextended to Thursday, December 28, 2023\n). The news feed re-served an old item. The word \"offering\" matched \"Equity Rights Offering\", a rights offering from the 2023\u201324 bankruptcy. It is not a new equity raise and it doesn't trigger the bridge loan's equity sweep.\n\n**Is there a real offering now?** I found none. The latest \"offering\" results are old:\n- The $3.3B senior secured notes were priced about eight months ago, \ndue 2031 with a 7.750% interest rate at 99.250% of par value\n.\n- The convertible notes are older still.\n\nThe current financing story hasn't changed: the CEO said \nproject bonds are still expected to complete in early 2027\n. No delay, equity raise, or amendment has been announced.\n\n**Thesis status:** Unchanged from the last note. The $3B market-value test sits at about $9.31 a share. The last price was $11.96, about 28% above it. A breach would block only about $300M of draws. The 100% equity sweep is a known overhang. And the stock is a crowded short (about 23% of float) with good news coming in (the ERCOT approval for the Hunt site). There's no fresh driver within six weeks. The mandatory diligence checks were last done in the previous note. Nothing new has been filed since then, as far as the searches show.\n\n**Fixes to the triggers:**\n- **Re-arm the offering trigger with tighter keywords:** \"Core Scientific\", \"prices\", \"common stock\" (or \"public offering\"). Direction: short. This stops it matching \"rights offering\" in old bankruptcy news.\n- **Add a date check:** ignore any headline that contains \"Chapter 11\" or \"Rights Offering\". Those come from the 2023\u201324 bankruptcy.\n- **Keep:** the price trigger (close below $9.90 \u2192 short, at small size) and the \"Core Scientific\", \"project bonds\", \"delay\" event trigger (\u2192 short).\n\n**Monitor:**\n- **Searches:** \"Core Scientific project bond pricing\", \"Core Scientific common stock offering\", \"Core Scientific bridge amendment\", \"CoreWeave bond yield\".\n- **URLs:** CORZ 8-K filings on SEC EDGAR (CIK 0001839341), and the CORZ investor relations press releases.\n\n---\n- verdict: watch (trigger was a false positive: a December 2023 bankruptcy press release re-served by the feed)\n- direction: short (conditional)\n- tier: none\n- horizon_days: n/a\n- catalyst: a real equity or common stock offering, the project bond deal slipping past early 2027, or a close below $9.90\n- kill: project bonds price, the market-value test is waived, or the stock holds above $10.71\n- diligence: unchanged from the prior note; no new filings found"
  }
 ]

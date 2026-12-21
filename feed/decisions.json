@@ -25268,5 +25268,1495 @@
     }
    ]
   }
+ },
+ {
+  "ts": "2026-12-20 21:56:17.108268",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "CORZ",
+     "lean": "short",
+     "reason": "The deal vote is already public and the premium has presumably been removed in one gap. The desk rule forbids a sympathy chase within 3 sessions of a headline. No first-hand data was provided on the post-vote price, cash needs or an alternative tenant. The dossier gives no measurable driver for the next six weeks.",
+     "idea": "Short Core Scientific after shareholders voted down the roughly $9B CoreWeave merger, which removes the deal premium."
+    },
+    {
+     "ticker": "CRWV",
+     "lean": "unclear",
+     "reason": "CRWV was rejected by the desk in the last 7 days, and no new information was given on its financing or capacity. Failing to acquire CORZ is not shown to be material to CRWV. Its direction is unclear and nothing measurable is available.",
+     "idea": "Trade CoreWeave on the failed Core Scientific acquisition, either as a read-through on its capacity and financing or as a relief long."
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-21 00:03:15.817054",
+  "kind": "thesis_opened",
+  "ref": "88",
+  "payload": {
+   "tier": "watch",
+   "ticker": "INSW",
+   "summary": "WATCH, leaning short, but don't short now. The idea that tanker stocks have run ahead of falling freight rates does not hold up. The escalation is verified, de-escalation is not live, and the stocks already price a fade. Stand aside and arm a trigger for a real reopening.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-21 00:05:07.508530",
+  "kind": "thesis_opened",
+  "ref": "89",
+  "payload": {
+   "tier": "watch",
+   "ticker": "CORZ",
+   "summary": "CORZ: no trade today, keep it on watch. Verdict: watch. Direction: short (conditional). Tier: none. Confidence: low. Stock is not at the $9.31 tripwire; the kill rule (above $10.71) has been hit. Probability, expected move, and horizon are not stated in the note; horizon shown as 30 days, the note's figure once a trigger fires.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-21 00:17:11.275951",
+  "kind": "thesis_opened",
+  "ref": "90",
+  "payload": {
+   "tier": "watch",
+   "ticker": "INSW",
+   "summary": "Verdict: watch, no trade. The Dec trigger was a false positive. Iran's reopening offer is conditional on the Islamabad MoU, is not signed, and the US has not accepted it. UKMTO counted 174 transits in the seven days to Dec 16, about 80 percent below pre-war levels, and attacks are increasing. INSW is up 6.7% over five days on 1.5x volume, which fits escalation. Thesis #88 stays on watch, the short case is weaker, and confidence is lowered to 0.25. Direction is short (conditional), tier none, horizon 30 days. INSW is the least clean of the three shorts, so any trigger should go to FRO first. The event trigger is re-armed to fire only on US acceptance or confirmed transits. The expected move of 6.5 is the midpoint of the note's 5\u20138% range, and probability 0.25 is the note's confidence figure.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-21 00:17:46.053025",
+  "kind": "thesis_opened",
+  "ref": "91",
+  "payload": {
+   "tier": "watch",
+   "ticker": "CORZ",
+   "summary": "Verdict: watch. The offering trigger was a false positive: a three-year-old December 2023 bankruptcy press release re-served by the news feed, where 'offering' matched 'Equity Rights Offering'. No new offering exists. Thesis unchanged from the last note; no trade. Direction short (conditional). Tier none. Horizon and probability/expected move were not stated in the note (horizon listed as n/a). Kill: project bonds price, market-value test waived, or stock holds above $10.71. Diligence unchanged from the prior note; no new filings found.",
+   "cap_reasons": null
+  }
+ },
+ {
+  "ts": "2026-12-21 00:26:39.387463",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "CNEY",
+     "lean": "short",
+     "reason": "Share price is about $0.135, below the $1 tradability floor. The 6-K was filed Dec 14, so the news is already out and the placement is priced.",
+     "idea": "CNEY short on dilutive placement after a Dec 10 contract release"
+    },
+    {
+     "ticker": "PACK",
+     "lean": "long",
+     "reason": "JS Capital's $3.75 block purchase and 13D/A were filed days ago and the price likely already reflects it. A strategic holder buying is a slow leg with no six-week repricing catalyst. Liquidity is thin.",
+     "idea": "Ranpak long following the JS Capital premium block purchase and board observer right"
+    },
+    {
+     "ticker": "BRAG",
+     "lean": "short",
+     "reason": "The Nasdaq exit has a known last trading day of Dec 23, so forced selling is already priced. The company is too small and illiquid to meet the tradability filter, and the OTC and TSX split makes execution unreliable.",
+     "idea": "Bragg Gaming short or avoid on Nasdaq delisting"
+    },
+    {
+     "ticker": "COPR",
+     "lean": "long",
+     "reason": "Trades below $1 and is illiquid. Insider buying and a buyback are weak signals, and the stock fell on the announcement.",
+     "idea": "Idaho Copper long on insider open-market buys and a buyback"
+    },
+    {
+     "ticker": "",
+     "lean": "short",
+     "reason": "ASX benchmark exit selling into year-end is well known and the dates are mostly passed. No clear first-hand data was supplied and Dec 22 trading was unavailable.",
+     "idea": "ASX index-exit names (Weebit, Elsight, IperionX, Vulcan) forced selling"
+    },
+    {
+     "ticker": "",
+     "lean": "unclear",
+     "reason": "The Dec Russell reconstitution volume was concentrated in early December and is already done. Nasdaq bid-price delisting names are mostly sub-$1 and untradable under the filter.",
+     "idea": "Russell reconstitution and Nasdaq delisting-risk names"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-21 00:56:29.684034",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "DHT",
+      "FRO"
+     ],
+     "direction_lean": "short",
+     "driver": "VLCC spot rates (TD3C) are down about 48% from the 16 Oct peak and about 31% in the last week to 18 Dec. The Hormuz risk premium and shuttle inefficiency are unwinding as direct loadings replace the shuttle fleet. Equities are only 16-20% off highs, so they price a fraction of the spot decline. The flagged 'record $420K' is stale.",
+     "why_now": "Weekly rate declines are visible now. Q4 dividend declarations (DHT pays out 100%) and Q4 TCE updates are due within about six weeks. The TD3C benchmark was also ruled against in court.",
+     "angle": "First verify the latest TD3C and Baltic VLCC TCE prints against each owner's Q4 booked rates. Spot-heavy DHT and FRO with ship sales near the top are the cleanest shorts. Check Q4 coverage: Q4 earnings are largely locked in at high rates, so the short is on forward guidance and the Q1 booking reset, not on Q4. Kill it if a Hormuz escalation re-spikes rates or if the equities have already de-rated to roughly Q1 spot.",
+     "measurable_by": "Baltic TD3C daily assessments, Signal Ocean/Kpler VLCC fixtures, and company Q4 TCE updates and dividend announcements",
+     "sources": [
+      "https://news.google.com/rss/articles/CBMiowFBVV95cUxOSERYRTdzZnQzM05UNE5rMVdjaGRvaF9PaHZSSTZWY0U5cW5FMXJSdTNnYkFBVjhZME9VdlRxNXpqUGRjY3JnZjhPVlphS2dSN1JTWExScWg1OVA5QWpETGhONFYtVjZ6NWg0TWhoSDdzbndVNGFHcjZ1VkRZMFZjLWJiS2cwcVloQnpycnU4ZjRrYjlhckxTdDdhT3kxRExlU0pz?oc=5",
+      "Xinde Marine News 18-19 Dec Baltic figures",
+      "hellenicshippingnews 17 Dec Kpler"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [
+      2136
+     ],
+     "from_missions": [
+      2280,
+      2279
+     ]
+    },
+    {
+     "tickers": [
+      "CRWV"
+     ],
+     "direction_lean": "short",
+     "driver": "CoreWeave unsecured bonds yield about 15.5-18% and CDS-implied default probability is at a record of about 68%. Recourse debt is rising, and a Section 11 suit relates to the June bond offering. A roughly 36% five-session rally coincided with the Nasdaq-100 exit effective 21 Dec.",
+     "why_now": "The stock rallied sharply while the credit market is still stressed. Credit and equity are diverging, and the index-exit selling pressure is ending.",
+     "angle": "The desk rejected CRWV recently, so this needs new information: the equity/credit divergence after the 36% rally. Check the bond yield and CDS trend against the equity move. Contract-backed DDTL debt prices near investment grade (DDTL 4.5 of $4.347B closed 11 Dec), which supports the equity, so size the unsecured maturity wall and the Nvidia backstop. Kill it if the unsecured yields fall back or new contracted financing closes.",
+     "measurable_by": "TRACE bond prices and yields, CDS quotes, 8-K financing filings, and the 10-Q recourse debt balance",
+     "sources": [
+      "https://news.google.com/rss/articles/CBMirAFBVV95cUxNaml5ZXlONEtkRXRXa1hDV3I3c0tMd3UyQmV2R2xScUZ5S09aSTA2dnVoQnozY0p5MWdCZzB5bklGbnVCYjZfZVdXNDlXeXgwWU9OV0Y0WlhOZFRMb05JRnFFUnoxWHFLN3NuRnIyX0lYZVB2ZUdFM1ZWMmh4a191VE9hRjJGS0Ftd0QzYi0teVRwMUNMNWxjZWNwYWNfYTU2YzJKOHpjaE9maUM1?oc=5",
+      "https://finance.yahoo.com/markets/stocks/articles/coreweave-default-odds-hit-record-153526048.html",
+      "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Reports-Strong-Third-Quarter-2026-Results/default.aspx"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [
+      2141
+     ],
+     "from_missions": [
+      2282,
+      2278,
+      2288
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "SMCI",
+     "lean": "long",
+     "reason": "Already researched and closed this week and rejected. The trigger text is about DELL and a Nvidia Malaysia shipment resumption, with no new first-hand data.",
+     "idea": "Nvidia resumes shipments to Malaysia"
+    },
+    {
+     "ticker": "GRAL",
+     "lean": "long",
+     "reason": "Already researched and closed this week. The payer coverage news is unquantified, so there is no buyer channel confirmation.",
+     "idea": "Payer coverage news for Galleri"
+    },
+    {
+     "ticker": "RIOT",
+     "lean": "short",
+     "reason": "The $573M bridge matures Dec 31, but it was rejected recently and no refinancing filing has been confirmed. A short into a binary date is a headline gamble.",
+     "idea": "Riot bridge maturity"
+    },
+    {
+     "ticker": "CORZ",
+     "lean": "short",
+     "reason": "Already held and rejected. The $150M covenant test on Dec 31 is a real risk, but there is no new data beyond what the desk has already seen.",
+     "idea": "CORZ bridge covenant"
+    },
+    {
+     "ticker": "STNG",
+     "lean": "unclear",
+     "reason": "The Hormuz reopening premise is false, the direction is mixed, and no forward curve data was found.",
+     "idea": "Product tanker read-through"
+    },
+    {
+     "ticker": "NVDA",
+     "lean": "short",
+     "reason": "The $118B guarantees are mostly contingent and the filings do not name Nscale or Anthropic. Rejected recently and no near-term catalyst.",
+     "idea": "Nvidia guarantee exposure"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-21 01:56:29.803545",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "PBF"
+     ],
+     "direction_lean": "short",
+     "driver": "Asian gasoline cracks are negative while Brent rises on Hormuz attacks. The crack curve is split (2027 diesel and jet forecasts stay high), and refiners with secondary-unit gasoline exposure may cut runs from January. Dubai and jet cracks are falling while Brent rises, a margin squeeze.",
+     "why_now": "Hormuz transits are about 1% of normal per one dossier, and attacks continued through Dec 20. Crude is rising but product cracks are weakening, so refiner margin guidance is at risk in the next few weeks.",
+     "angle": "First verify the weekly gasoline and diesel crack and the CRAK ETF against Asian run-cut announcements. Then check that the US refiner's gasoline yield is large enough to matter and what hedges it holds. A short only works if US gasoline cracks are rolling over too. The idea dies if diesel cracks hold up and offset gasoline. PBF is a placeholder: the analyst should pick the US refiner with the most gasoline-heavy slate after the crack check, since the dossier's Asian refiners are not directly tradable here.",
+     "measurable_by": "Weekly EIA gasoline and distillate cracks, Singapore gasoline and Dubai crack data, Asian refiner run-cut announcements, and the CRAK ETF.",
+     "sources": [
+      "https://www.ibtimes.com.au/tanker-attacks-surge-strait-hormuz-shipping-disrupted-1880880",
+      "https://www.brookings.edu/articles/opening-the-strait-of-hormuz-is-not-enough/"
+     ],
+     "urgency": "soon",
+     "priority": 2,
+     "from_leads": [],
+     "from_missions": [
+      2300
+     ]
+    },
+    {
+     "tickers": [
+      "FRO",
+      "DHT"
+     ],
+     "direction_lean": "long",
+     "driver": "Hormuz transits are far below normal (UKMTO puts vessel traffic about 80% below pre-war; Clarksons counts about 45 a day against 125). Gulf-to-Asia voyages have stretched from 50-55 days to about 90, and war-risk premiums are rising. Both effects absorb VLCC capacity and lift tanker earnings.",
+     "why_now": "At least eight tankers were hit in 24 hours, and Windward expects intermittent attacks into next year. The Iranian mine video and the UKMTO strike reports are fresh. But oil flows are holding at about 58% of normal via shuttles and transfers, and an Oman deal could reverse the move.",
+     "angle": "Check current VLCC TCE rates (Baltic TD3C) against the share-price move since the war began. If the stocks already ran, the idea needs new data to qualify. The dossier says DHT reportedly stays outside the strait, so rates may be driven by voyage length rather than risk. Read the FRO and DHT CEO commentary on charterer behavior. Kill it if a signed reopening or Gulf of Oman queue clearance appears.",
+     "measurable_by": "Baltic Exchange TD3C and VLCC time-charter rates, UKMTO and JMIC incident notices, Kpler flows, and Clarksons daily transit counts.",
+     "sources": [
+      "https://www.ibtimes.com.au/tanker-attacks-surge-strait-hormuz-shipping-disrupted-1880880",
+      "https://news.google.com/rss/articles/CBMijgFBVV95cUxOSzBBMm4zVGEwaHg2dFJrekpsSEVfZklMQllvOFF2eE81c0hGMmtTbzAxZHF6SnU5ZHUyTVViTWFCV1RYd2xrY0czcXU3d2lMNWoySHBaaUZaRUJwdHpYQTJuVUhjaWJYNkg3QjQxYURVV2d1WmxLblo1TEQ5Mmt5MWtSX2ZheHpiTUxwRHdR?oc=5"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [
+      2144,
+      2145,
+      2148
+     ],
+     "from_missions": [
+      2295
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "WULF",
+     "lean": "short",
+     "reason": "Already researched and closed on the watch list within 7 days. The $5.25B 10.25% note is a high-yield financing, but it is secured by the Anthropic contract and does not by itself justify a short, and nothing material has changed.",
+     "idea": "TeraWulf $5.25B 10.25% senior secured notes for Anthropic buildout"
+    },
+    {
+     "ticker": "CRWV",
+     "lean": "short",
+     "reason": "On the rejected list within 7 days. The stock rallied about 40% in 4 days, and the 68% default figure is stale. Index-removal selling is small relative to volume. There is no new information.",
+     "idea": "CoreWeave credit stress and index removal"
+    },
+    {
+     "ticker": "CVI",
+     "lean": "short",
+     "reason": "The premise that IEP is selling CVI shares is not supported by filings. The Trafigura resale overhang is real but was already rejected and researched. CVI and IEP are on the held or rejected lists.",
+     "idea": "CVI/IEP refinancing and share-sale overhang"
+    },
+    {
+     "ticker": "CORZ",
+     "lean": "unclear",
+     "reason": "On the rejected and watch lists. No equity raise was found, and the bridge-loan sweep clauses make the Dec 31 liquidity test speculative. There is no measured driver inside six weeks.",
+     "idea": "Core Scientific offering and dilution"
+    },
+    {
+     "ticker": "GLNG",
+     "lean": "unclear",
+     "reason": "The LNG freight premium has largely collapsed, and the Hilli refinancing is a slow story with no dated driver.",
+     "idea": "LNG shipping and Golar second-order Hormuz play"
+    },
+    {
+     "ticker": "USO",
+     "lean": "long",
+     "reason": "Brent is already reacting to the attacks and the weekend news is two-sided: a possible reopening within two days. The headline name is the most obvious and crowded trade.",
+     "idea": "Oil long on Hormuz mines"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-21 02:56:26.333307",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "DHT",
+      "FRO"
+     ],
+     "direction_lean": "long",
+     "driver": "Outside-Hormuz VLCC owners earn on a rate gap: Gulf-to-Asia voyage times have roughly doubled to 90-100 days, Oman anchorage queue (126 VLCCs w/e 11 Dec) moved outside the strait, and owners refuse Hormuz entry. Effective VLCC supply is not returning.",
+     "why_now": "Attacks continue (UKMTO advisory 256-26 on 20 Dec), the Islamabad framework has collapsed, and Polymarket prices normalisation by 31 Dec at 0.4%. But FRO is +6.5% and DHT +3.7% over 5 days, so check how much is priced.",
+     "angle": "Verify first: current VLCC TCE and FFA curves vs the Q4 spot levels in the stocks, plus Q4 fixed-cover share (FRO/DHT are spot-heavy). The IRGC mine claims are uncorroborated (CENTCOM, AFP review), so do not rest on the mine story. Kill if a reopening deal or ceasefire headline lands, or if spot rates roll over while the stocks rally. Prefer a pullback entry per the no-sympathy rule. INSW is already held or researched, so skip it.",
+     "measurable_by": "Clarksons/Baltic VLCC TCE and FFA, weekly Kpler loadings and anchorage counts, UKMTO/JMIC advisories, company Q4 fixed-cover disclosures",
+     "sources": [
+      "https://www.hellenicshippingnews.com/middle-east-conflict-weekly-update-100-vlccs-shuttling-middle-eastern-crude/",
+      "https://www.lloydslist.com/LL1159549/How-market-dynamics-deter-tanker-owners-from-returning-to-Hormuz",
+      "https://gulfnews.com/world/mena/irans-claims-of-naval-mines-in-hormuz-lack-evidence-1.500789519",
+      "https://gulfnews.com/world/mena/ukmto-reports-projectile-strike-on-bulk-carrier-in-strait-of-hormuz-fire-breaks-out-1.500790865"
+     ],
+     "urgency": "now",
+     "priority": 4,
+     "from_leads": [
+      2151
+     ],
+     "from_missions": [
+      2312,
+      2305
+     ]
+    },
+    {
+     "tickers": [
+      "VRT",
+      "CAT"
+     ],
+     "direction_lean": "short",
+     "driver": "AI-infrastructure financing stress is reaching suppliers: Nscale Monarch ramp-down exposes CAT's 2 GW of gensets to neocloud financing, and VRT's backlog is exposed to cancellation or rescheduling. Both repriced on headlines but not yet on estimates.",
+     "why_now": "CoreWeave unsecured bonds were near 18% yield while secured loans priced at 7.4%, so unsecured-financed buildouts are the weak link. Nvidia's contingent guarantees rose to $118B. A dated check is possible via backlog and order disclosures.",
+     "angle": "Verify first: how much of CAT's power-gen backlog and VRT's backlog is neocloud-linked and financing-contingent, and any cancellation or rescheduling language in filings. Check whether the multiple already discounts this. Kill if the Nscale ramp-down proves isolated or hyperscaler-backed orders dominate backlog. DELL, NVDA, CRWV and CORZ were rejected recently, so they are excluded.",
+     "measurable_by": "Nscale/Monarch financing filings, CAT and VRT backlog disclosures, CoreWeave bond and CDS levels, Dell financing receivables",
+     "sources": [
+      "https://finance.yahoo.com/technology/ai/articles/coreweave-bonds-plunge-2031-yield-160749981.html",
+      "https://finance.yahoo.com/markets/stocks/articles/dell-sinks-11-week-nvidia-141036508.html"
+     ],
+     "urgency": "soon",
+     "priority": 2,
+     "from_leads": [],
+     "from_missions": [
+      2313
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "CRWV",
+     "lean": "short",
+     "reason": "Recently rejected. The rally is equity-specific, with 28.75% short interest and squeeze risk, and CDS is flat, so shorting into the squeeze is dangerous without new information.",
+     "idea": "CoreWeave 68% CDS default probability vs equity rally"
+    },
+    {
+     "ticker": "CORZ",
+     "lean": "short",
+     "reason": "Researched and rejected recently. No offering was found, and any raise would prepay the bridge.",
+     "idea": "Core Scientific equity offering"
+    },
+    {
+     "ticker": "GRAL",
+     "lean": "short",
+     "reason": "Already researched. No payer news. The offering priced on 17 Dec. The Illumina royalty suspension ends 24 Dec, but this is a watch item rather than a measured driver.",
+     "idea": "GRAIL Galleri payer coverage"
+    },
+    {
+     "ticker": "VLO",
+     "lean": "short",
+     "reason": "Gasoline cracks are negative, but diesel and jet are tight, no run cuts are verified, and refiners already fell 22-43% from their highs. Much of the unwind looks priced.",
+     "idea": "Asian gasoline cracks negative: refiner run cuts"
+    },
+    {
+     "ticker": "APLD",
+     "lean": "short",
+     "reason": "Already repriced, and the thesis overlaps with the neocloud credit names recently researched. It lacks a dated trigger.",
+     "idea": "Landlords of CoreWeave campuses"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-21 03:26:38.580738",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "INSW",
+     "lean": "long",
+     "reason": "Already researched and killed or held in the last 7 days, with no new data. The single unverified Hormuz headline is p=0.14, and the desk watch list shows the oil market is two-sided (mine claims vs reopening proposal). It is not measurable in first-hand data such as freight rates or war-risk premia, and any pop would be a sympathy chase.",
+     "idea": "Hormuz vessel strikes lifting crude tanker rates (FRO, DHT, INSW)"
+    },
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "No first-hand evidence of rate repricing (VLCC TD3C, war-risk quotes) was provided. The headline is thin and the geopolitical backdrop is already known. Peer INSW was killed this week. Revisit if TD3C spot rates and insurance quotes jump.",
+     "idea": "Frontline as a Hormuz disruption long"
+    },
+    {
+     "ticker": "DHT",
+     "lean": "long",
+     "reason": "Same thesis as FRO and INSW, with no confirming freight data. The risk is a reversal if the strait reopens within days, as Iran has proposed.",
+     "idea": "DHT VLCC long on Hormuz strikes"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-21 03:56:23.327280",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "DELL",
+     "lean": "short",
+     "reason": "On the desk's rejected list in the last 7 days with no new information. The Jefferies 12% FY2028 revenue-at-risk figure and the receivables growth are secondary-source and the Nscale link is unconfirmed. Management says no neocloud payment is overdue, so there is no act-now data.",
+     "idea": "Short DELL on neocloud financing and receivables exposure after the Nscale Monarch pause"
+    },
+    {
+     "ticker": "CAT",
+     "lean": "short",
+     "reason": "The Monarch order is about $3.4B, roughly 4% of a $78B backlog, so it is not material. The stock already fell about 6% on the headline. No rescheduling language was found in the filings.",
+     "idea": "Short CAT on the Nscale Monarch pause"
+    },
+    {
+     "ticker": "VRT",
+     "lean": "short",
+     "reason": "No neocloud-specific language was found in the filings, only working-capital movements. This is a hypothesis without data.",
+     "idea": "Short VRT on neocloud financing risk"
+    },
+    {
+     "ticker": "GEV",
+     "lean": "short",
+     "reason": "No direct Nscale order was found. The stock only sold off in sympathy with CAT, and the desk's rule bars sympathy chasing.",
+     "idea": "Short GEV on neocloud capex pause"
+    },
+    {
+     "ticker": "SMCI",
+     "lean": "short",
+     "reason": "SMCI is on the rejected list and the desk has researched and closed it. The legal tail risk is old news and nothing verifiable has changed. No Malaysia shipment resumption or licence data exists.",
+     "idea": "Short SMCI on Malaysia export-licence rules and diversion case"
+    },
+    {
+     "ticker": "YTLPOWR.KL",
+     "lean": "unclear",
+     "reason": "The 9% drop on 17 Nov already priced the NYT report and the company denies it. There is no new data and no confirmed shipment halt.",
+     "idea": "Short YTL Power on Johor co-location link to Nvidia chip diversion"
+    },
+    {
+     "ticker": "",
+     "lean": "long",
+     "reason": "The Nakilat ticker and price are unverified, and the Hormuz flow data conflict widely. The key sources were paywalled or returned 404. This is a watch, not a candidate.",
+     "idea": "Long Nakilat or short Qatari LNG shipping on Hormuz attacks"
+    },
+    {
+     "ticker": "",
+     "lean": "short",
+     "reason": "Not tradable or liquid enough. The 2027 contract cut is a slow driver and not measurable inside the six-week window.",
+     "idea": "Short Petronet LNG on reduced Qatari volumes"
+    },
+    {
+     "ticker": "",
+     "lean": "long",
+     "reason": "Chain not verified. AD Ports profit is already reported and the Jebel Ali volume drop is old. Premium erosion has no first-hand series. Only a watch.",
+     "idea": "Long AD Ports as non-Jebel Ali Gulf port winner"
+    },
+    {
+     "ticker": "PBF",
+     "lean": "short",
+     "reason": "Gasoline cracks are negative, but the refiners are only weighing run cuts and diesel offsets it. The live crack data could not be verified. The movers bank supports a refiner short only once a supply response is visible, which it is not yet. Diesel tightness into 2027 also cuts against it.",
+     "idea": "Short US or Asian refiners on negative gasoline cracks"
+    },
+    {
+     "ticker": "096770.KS",
+     "lean": "unclear",
+     "reason": "The Vitol sale of half of SK Incheon Petrochem is an asset-sale story with no clear direction or measurable repricing. The gasoline adjustment is only under consideration.",
+     "idea": "SK Innovation gasoline unit adjustment and Vitol asset sale"
+    },
+    {
+     "ticker": "6505.TW",
+     "lean": "short",
+     "reason": "The Formosa cut is maintenance-driven, so reading it as a margin signal would be a mistake.",
+     "idea": "Short Formosa Petrochemical on run cuts"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-21 04:56:32.125921",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "CAT"
+     ],
+     "direction_lean": "short",
+     "driver": "Nscale paused Monarch construction on 9 Dec and financing is only expected to close in Q1 2027. CAT has the largest quantified order exposure: 2 GW of G3500 gensets ordered via AIP Corp, estimated by Wells Fargo at $1.5-2.5B. Anthropic's Monarch agreements reportedly allow termination if financing or delivery fails.",
+     "why_now": "The pause is a dated event and the financing deadline is reportedly February. Any cancellation, deferral or financing-failure headline lands within the six-week window. Whether CAT has moved on this is not shown in the dossier.",
+     "angle": "Check first that CAT's Monarch order is a firm, non-cancellable backlog item and not already reallocated; the dossier says lead times run into 2030 if reallocated, which could make the order easy to resell. Then size $1.5-2.5B against CAT's power-gen backlog to see if it is material. Check CAT price action since 9-10 Dec. The February deadline and the termination clause are unverified, so confirm them in the S-1 text. Kill it if CAT confirms reallocation to the Anthropic $3.4B deal or other buyers, or if financing closes early.",
+     "measurable_by": "Nscale S-1 and any amendments, CAT 8-K and backlog disclosures, Nscale financing announcements, Wells Fargo order estimate",
+     "sources": [
+      "https://finance.yahoo.com/markets/stocks/articles/nscale-halts-anthropic-campus-caterpillar-142647774.html",
+      "https://www.techtimes.com/articles/332498/20261211/nscale-pauses-anthropic-data-center-build-reported-exit-clause-hinges-financing-close.htm"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      2331
+     ]
+    },
+    {
+     "tickers": [
+      "PBF",
+      "VLO",
+      "PSX"
+     ],
+     "direction_lean": "short",
+     "driver": "Refiners sold off after record Q3 as fuel futures fell faster than crude. Asian gasoline cracks turned negative in November from a record of about $51 in October. The latest EIA week showed a larger-than-expected gasoline build. US utilization is near 95%, so the supply response is already visible.",
+     "why_now": "The movers bank says refiners selling off on record beats, with cracks off their peak and a supply response visible, is confirmation for a short. Run-cut decisions in Asia and Europe, plus weekly EIA data, arrive within weeks. The caveat is that the stocks are already 21-37% below the 14 Oct peak, though the price data in the dossier is only to 25 Nov.",
+     "angle": "First refresh the current price and the distance from the 14 Oct peak, because much of the move has already happened. Pull weekly EIA gasoline and distillate stocks and the NYH and Gulf Coast cracks directly, since the dossier's crack figures are second-hand. Prefer PBF as the highest crack leverage, but it has fallen the most. Diesel strength into 2027 is the main kill: Goldman and CERA see tightness, and Mizuho upgraded PBF. Also check short interest, which rose after Q3. Exit if diesel cracks re-widen.",
+     "measurable_by": "EIA weekly gasoline and distillate stocks and refinery utilization, NYH and Gulf Coast 3-2-1 cracks, CRAK ETF, Singapore cracks",
+     "sources": [
+      "https://www.zawya.com/en/business/asia-europe-gasoline-refining-margins-narrow-bringing-run-cuts-into-focus-2996338",
+      "https://boereport.com/2026/12/16/us-crude-stocks-fall-gasoline-and-distillate-inventories-rise-eia-says-5/",
+      "https://cyprusshippingnews.com/2026/12/10/goldman-sachs-sees-diesel-jet-cracks-staying-elevated-into-2027-as-china-limits-exports/"
+     ],
+     "urgency": "soon",
+     "priority": 2,
+     "from_leads": [],
+     "from_missions": [
+      2335
+     ]
+    },
+    {
+     "tickers": [
+      "PETRONET.NS",
+      "GLNG"
+     ],
+     "direction_lean": "unclear",
+     "driver": "The market appears to price a Hormuz reopening that transit data does not show: about 42% of pre-conflict barrels by EIA against Rubio's 80% by vessel count, and no signed deal. Qatar's one-third cut to Petronet's 2027 cargoes comes with make-up rights, and Golar's business is largely outside Hormuz.",
+     "why_now": "The gap between the priced-in reopening and the transit data can close in either direction within weeks. UKMTO advisory 256-26 on 20 Dec fell after the JMIC no-attack window. Iran's two-day proposal is unsigned.",
+     "angle": "Establish direction first. Check whether LNG shipping and Gulf credit names have actually priced the reopening. If they have, the weak transit data makes it a short on the over-pricing. If not, GLNG is a long as the diversification beneficiary. Reconcile transit counts from PortWatch, EIA and JMIC. Confirm the effective war-risk premium regular operators pay, since the 7% headline is above it. Kill it if a signed unconditional deal appears.",
+     "measurable_by": "PortWatch Hormuz transit counts, EIA barrel flows, UKMTO and JMIC advisories, war-risk premium quotes, Petronet and Qatar contract notices",
+     "sources": [
+      "https://3news.com/news/world/araghchi-hormuz-reopen-two-days-islamabad-deal",
+      "https://www.ibtimes.com.au/iran-escalates-attacks-strait-hormuz-shipping-1881009",
+      "gulfnews.com, JMIC Update 124"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      2337,
+      2328
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "KOD",
+     "lean": "short",
+     "reason": "Rejected by the filter in the last 7 days, and the stock is already trading below the $126 offer price with no new information.",
+     "idea": "Kodiak $504M raise at $126, trading below the offer"
+    },
+    {
+     "ticker": "ELDN",
+     "lean": "short",
+     "reason": "Already dropped 15% on the offering, trades above the $1.25 offer, and the warrant overhang is well known. This is a small-cap dilution trade with little room left.",
+     "idea": "Eledon $110M offering and warrant overhang"
+    },
+    {
+     "ticker": "CRWV",
+     "lean": "short",
+     "reason": "Rejected in the last 7 days, and no new information. The index-removal reversal is a thin technical trade.",
+     "idea": "CoreWeave Nasdaq-100 removal after 36% rally"
+    },
+    {
+     "ticker": "DELL",
+     "lean": "short",
+     "reason": "Rejected in the last 7 days, and the Jefferies 12% of FY28 revenue figure is an estimate with conflicting Nvidia guarantee sizes. CAT is the cleaner exposure.",
+     "idea": "Dell Nscale supplier, lender and holder exposure"
+    },
+    {
+     "ticker": "VRT",
+     "lean": "short",
+     "reason": "No quantified Monarch exposure found, and the 7.9% drop on the Nscale day has already happened.",
+     "idea": "Vertiv Monarch exposure"
+    },
+    {
+     "ticker": "GEV",
+     "lean": "short",
+     "reason": "No Monarch-specific exposure disclosed. The 10 Dec move looks like sector sentiment.",
+     "idea": "GE Vernova Monarch exposure"
+    },
+    {
+     "ticker": "INSW",
+     "lean": "short",
+     "reason": "Already researched and killed or open on the desk list in the last 7 days. Deployment on Hormuz is unverified and no new information has arrived.",
+     "idea": "Tanker premium compression on Hormuz reopening"
+    },
+    {
+     "ticker": "096770.KS",
+     "lean": "short",
+     "reason": "Already about 40% below its 2 Oct high, and the Vitol sale and secondary-unit cut are known. Cracks are the same driver as the US refiner short.",
+     "idea": "SK Innovation refinery run cut"
+    },
+    {
+     "ticker": "MOS",
+     "lean": "short",
+     "reason": "Index-deletion selling is a one-day technical effect effective 21 Dec. Volume is already 3.0x and the effect is mostly priced.",
+     "idea": "S&P 500 deletion flow"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-21 05:56:31.526631",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "PETRONET.NS"
+     ],
+     "direction_lean": "short",
+     "driver": "QatarEnergy's 2027 Annual Contract Quantity to Petronet is cut by a third (14 Dec exchange filing), force majeure still active. Lower regas throughput, while the latest profit rise was flattered by trading gains and utilisation fell sharply.",
+     "why_now": "Shares rallied since November despite the confirmed cut, so the cut does not look priced. The filing is from 14 Dec, and Q3 utilisation and trading-gain quality are checkable now.",
+     "angle": "First verify the replacement-cargo plan (spot or US/other term volumes) and the regas tariff structure, including take-or-pay and ship-or-pay, to see whether lower volumes actually hit earnings. Then split the Q2 profit into trading gains and core regas, and check the Dahej/Kochi utilisation trend. Kill it if Petronet shows replacement cargoes, the force majeure pass-through fully protects earnings, or a Hormuz deal leads to restored Qatari volumes. Check liquidity and the price drift since Nov.",
+     "measurable_by": "Petronet BSE/NSE filings, quarterly utilisation data, Kpler/Vortexa LNG flows to Dahej, PPAC data on India's LNG imports, and the price action on PETRONET.NS",
+     "sources": [
+      "https://www.thehindu.com",
+      "kalkinemedia.com",
+      "oilprice.com",
+      "Economic Times"
+     ],
+     "urgency": "soon",
+     "priority": 4,
+     "from_leads": [],
+     "from_missions": []
+    },
+    {
+     "tickers": [
+      "STNG",
+      "TRMD"
+     ],
+     "direction_lean": "long",
+     "driver": "Product-tanker freight and demurrage rose into mid-December while crude VLCC spot rolls over. Scorpio reports strong LR2 and MR bookings (about $181k/day LR2 cited) and Q4 TCE updates.",
+     "why_now": "Q4 TCE updates are out and product-tanker strength diverges from the crude rollover that is driving the sector narrative. Q4 earnings are weeks away, and the market may be pricing the crude weakness across all tankers.",
+     "angle": "Compare STNG and TRMD prices against FRO and DHT to test whether clean tankers are being sold in sympathy with crude. Check the MR/LR2 FFA curve and Q1 bookings, and the 2027 orderbook risk. Kill it if product rates roll over at the next weekly Baltic print, or if the stock has already run on the TCE release (do not chase within 3 sessions). Note that INSW is held and killed, so do not resubmit it.",
+     "measurable_by": "Baltic Exchange TC2/TC5/TC1 clean tanker assessments, STNG TCE press releases, FFA curves and the product-tanker demurrage trend",
+     "sources": [
+      "https://gcaptain.com/scorpio-tankers-reports-181000-a-day-lr2-rates-as-middle-east-war-upends-oil-trade/",
+      "https://markets.businessinsider.com/news/stocks/scorpio-tankers-inc-announces-updates-on-fourth-quarter-2026-tce-rates-1036816592",
+      "https://www.hellenicshippingnews.com/tanker-shipping-market-overview-outlook-disruptions-still-dominate-tanker-market-outlook/"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": []
+    },
+    {
+     "tickers": [
+      "PBF",
+      "VLO"
+     ],
+     "direction_lean": "short",
+     "driver": "Gasoline cracks have collapsed (European margins down about 86% from the September high) while distillate stays firm. PBF has a 47% gasoline yield and VLO is gasoline-tilted. The desk's movers-bank pattern calls for shorting refiners after record beats once cracks are off their peak.",
+     "why_now": "The record Q3 is behind them, gasoline cracks are down hard, and run cuts are being flagged in Asia and Europe, which indicates the supply response. Q4 turnarounds moved to 2027 may support Q1, so timing matters.",
+     "angle": "Check the weekly Gulf Coast and NY Harbor 3-2-1 and gasoline cracks via EIA data and the CRAK ETF. Check how much of the sell-off is already in the price (PBF versus PSX relative moves), plus the short interest in PBF. Prefer a PBF short versus PSX as a pair, since PSX is diesel-tilted. Kill it if gasoline cracks rebound or PBF has already fallen sharply. CVI and IEP are excluded as already rejected.",
+     "measurable_by": "EIA weekly gasoline and distillate stocks and crack spreads, CRAK ETF, PBF/VLO/PSX price action, and Q4 guidance of throughput and capture rate",
+     "sources": [
+      "https://www.zawya.com/en/business/asia-europe-gasoline-refining-margins-narrow-bringing-run-cuts-into-focus-2996338"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": []
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "GRAL",
+     "lean": "short",
+     "reason": "Already researched and closed this week. The offering priced at $91 and closed, the greenshoe is open, and no December insider selling has appeared. No new information.",
+     "idea": "Short Galleri on greenshoe exercise, insider selling and royalty suspension"
+    },
+    {
+     "ticker": "CB",
+     "lean": "long",
+     "reason": "A $400m Hormuz facility is immaterial for Chubb, and the Gulf war-risk rates are easing, so the driver is not measurable or large.",
+     "idea": "Insurers as war-risk winners"
+    },
+    {
+     "ticker": "INSW",
+     "lean": "unclear",
+     "reason": "Already held and killed or open within the week. The Hormuz 'reopen' is conditional, with conflicting flow measures, so there is no clean trade.",
+     "idea": "Hormuz reopening trade via crude tankers"
+    },
+    {
+     "ticker": "GLNG",
+     "lean": "unclear",
+     "reason": "No direct Hormuz exposure, and the headline $2.45bn deal appears to repeat the August conversion cost, so there is no new information.",
+     "idea": "Golar LNG second-order Gulf play"
+    },
+    {
+     "ticker": "FRO",
+     "lean": "unclear",
+     "reason": "Price moves only, with no company-specific incident. It is mainly a Hormuz headline proxy with a two-sided driver.",
+     "idea": "Tanker long/short on Hormuz headlines"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-21 06:26:37.109352",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "RIOT",
+     "lean": "long",
+     "reason": "Rejected by the desk in the last 7 days and no new information. The lead is a Q3 print and lease headline that has already been reported. The market is also in an AI/data-center risk-off tape (Nasdaq -5% on Nov 5), and miner-to-AI-host peers (CORZ, WULF, IREN) are already researched, held or rejected. Without fresh data on lease economics, tenant credit, or financing, it fails the 'not already priced' and no-sympathy-chase rules.",
+     "idea": "Riot Platforms $28B AI data center lease at Rockdale converts bitcoin-mining power into AI compute revenue."
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-21 06:56:26.328573",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "PBF"
+     ],
+     "direction_lean": "short",
+     "driver": "Gasoline cracks are compressing across Asia and Europe, China is setting export quotas, and PBF has the largest deferred-turnaround exposure into Q1 2027. Refiners selling off while cracks come off their peak and a supply response shows is the desk's confirmation pattern for a short.",
+     "why_now": "Refiner shares have fallen since 30 Oct on crack compression. The deferred turnarounds could land in March-April and raise outage risk. The stock is about 34% off its high, so some of the move is already priced. A weekly EIA print and the crack series give a check inside six weeks.",
+     "angle": "First verify PBF's gasoline yield versus distillate yield and its Q1 2027 turnaround calendar; the explorer could not. Then compute the 3-2-1 and RBOB cracks on a consistent Brent basis, since futures and EIA spot Brent diverged by about $12. Kill the idea if ULSD cracks keep running about 3.5x RBOB and PBF's mix is diesel-heavy, or if a Beaumont FCC outage tightens gasoline. Prefer a pair (short PBF, long VLO) over an outright short, because a blanket refiner short is not supported.",
+     "measurable_by": "Weekly EIA WPSR gasoline and distillate stocks and refinery utilisation, RBOB and ULSD futures cracks, CRAK ETF, PBF 10-K/8-K turnaround disclosures, China export quota announcements",
+     "sources": [
+      "https://www.eia.gov/petroleum/supply/weekly/",
+      "Energy News Beat calculation from EIA spot data",
+      "mission#2354"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      2354
+     ]
+    },
+    {
+     "tickers": [
+      "VEA.AX",
+      "ALD.AX"
+     ],
+     "direction_lean": "short",
+     "driver": "Australian fuel retailers and refiners are exposed to the gasoline-led margin squeeze, since gasoline is the weak leg. Ampol and Viva Energy are the non-obvious regional names for the crack collapse.",
+     "why_now": "Crack compression is visible in Asian margin data today, and Singapore gasoline cracks drive Australian import-parity margins. The refiner share declines to date are in US names, so the Australian names may not have fully repriced.",
+     "angle": "Check the Singapore gasoline crack against the Ampol (Lytton) and Viva (Geelong) refining margin series, and each company's AU refiner margin disclosures and hedging. Find out whether the retail fuel margin offsets the refining squeeze, since both are integrated. Kill the idea if Australian retail margins widen enough to offset it, or if Ampol's mix is mostly distillate.",
+     "measurable_by": "Ampol and Viva Energy monthly or quarterly refiner margin (AMPOL Lytton RM, Viva Geelong RM) disclosures, Singapore 92 RON gasoline crack, Australian terminal gate prices, ASX announcements",
+     "sources": [
+      "mission#2353",
+      "mission#2354"
+     ],
+     "urgency": "soon",
+     "priority": 2,
+     "from_leads": [],
+     "from_missions": [
+      2353,
+      2354
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "PETRONET.NS",
+     "lean": "short",
+     "reason": "The one-third cut to the 2027 Qatar contract is already public. Make-up rights are unclear, regas revenue held up, and the mix shift toward tolling is not a volume collapse. The event is also not an act-now catalyst within six weeks.",
+     "idea": "Petronet LNG volume cut from the Qatar force majeure"
+    },
+    {
+     "ticker": "GAIL.NS",
+     "lean": "short",
+     "reason": "The Qatar force majeure is known and already behind the JPMorgan downgrade. No first-hand data series tied to a near-term repricing.",
+     "idea": "GAIL as a Qatar buyer under force majeure"
+    },
+    {
+     "ticker": "STNG",
+     "lean": "long",
+     "reason": "Rates are strong but the evidence is stale or second-hand: the $181k/day LR2 figure was a stale booking and TRMD's coverage data is eight weeks old. The unexplained $60k/day gap between STNG's and TRMD's figures undermines the thesis, and diesel-ban risk adds a reversal.",
+     "idea": "Product tanker strength while gasoline cracks collapse"
+    },
+    {
+     "ticker": "TRMD",
+     "lean": "long",
+     "reason": "Stale coverage, a Hafnia distribution overhang, and the rate data is unreconciled. Needs fresh TCE data before it qualifies.",
+     "idea": "TRMD higher FY TCE guidance"
+    },
+    {
+     "ticker": "YTRA",
+     "lean": "short",
+     "reason": "Wind-down and a stake sale mean the repricing has likely already happened, and the stock is a micro-cap with probable liquidity below the desk's threshold. The Haiku flag was p=0.19.",
+     "idea": "Yatra Online stake sale and wind-down plan overhang"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-21 07:26:38.546640",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "HNSA.ST",
+     "lean": "short",
+     "reason": "The CRL citing a third-party manufacturing facility is a fix-and-resubmit issue, not a safety or efficacy failure. The stock has probably already gapped on the news. No dossier gives the price reaction, the resubmission timeline, or the cash runway. The 'no sympathy chase' rule applies, and the shares may be too illiquid for the desk's rules. This is a watch until the price action and the company's guidance are verified.",
+     "idea": "Hansa Biopharma imlifidase CRL for third-party manufacturing deficiencies delays US approval"
+    },
+    {
+     "ticker": "CORZ",
+     "lean": "unclear",
+     "reason": "CORZ was rejected in the last 7 days and is already on the researched list, with both open and killed entries. The merger termination after the shareholder vote is the same story and brings no new information. The termination is already public, so the repricing has happened. Resubmit only if new data arrives.",
+     "idea": "Core Scientific terminates its merger agreement after a shareholder vote and continues standalone"
+    },
+    {
+     "ticker": "MO",
+     "lean": "short",
+     "reason": "IMB.L is on the rejected list and the researched list, and the further improved Altria possible offer is a continuation of a known story. Takeover-bid dynamics are a slow leg, and the bid is not a measurable act-now driver. An acquirer's stock rarely reprices cleanly on an improved possible offer. This needs new information, such as a firm offer or financing terms, before reconsideration.",
+     "idea": "Altria further improved possible offer for Imperial Brands, adding M&A pressure on Altria's balance sheet"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-21 07:56:34.107066",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "ALD.AX",
+      "VEA.AX"
+     ],
+     "direction_lean": "unclear",
+     "driver": "Viva's 16 Dec refining margin update (Geelong GRM drop, expected 4Q26 reported EBITDA loss) sent VEA down 15.1% and ALD down 8.2% with no Ampol news. The cause is mostly crude premia and freight timing, while the gasoline-crack link is only inferred.",
+     "why_now": "The repricing happened on 16 Dec and the market treats both as one refining trade. Ampol fell on read-across alone, so a gap may exist between its own Lytton margin data and its price. The Vitol FSA renewal needs shareholder approval.",
+     "angle": "Check first whether ALD's drop was only read-across: compare Lytton's margin with Geelong's and look at Ampol's retail and Z Energy mix. Then confirm Viva's EBITDA is positive excluding timing effects. Use weekly Singapore gasoline cracks and the Singapore-to-Australia export flow. Candidate is ALD long vs VEA short if Ampol is the better-insulated name. Kill it if cracks are genuinely falling and run cuts do not happen, or if Viva clarifies that the timing effects reverse.",
+     "measurable_by": "Weekly Singapore 92 RON gasoline crack, ASX margin updates (Viva monthly GRM, Ampol Lytton margin), Vitol FSA terms in the ASX filing, AIP terminal gate prices.",
+     "sources": [
+      "https://www.sharecafe.com.au/2026/12/16/viva-energy-updates-market-on-refining-margins-and-fuel-supply-agreement/",
+      "https://www.ibtimes.com.au/ampol-shares-fall-viva-energy-refining-warning-1880718",
+      "https://www.ibtimes.com.au/viva-energy-shares-geelong-refining-margins-fall-1880720"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      2366
+     ]
+    },
+    {
+     "tickers": [
+      "STNG",
+      "TRMD"
+     ],
+     "direction_lean": "unclear",
+     "driver": "Product tanker earnings rest on Hormuz dislocation, which pulls LR2s into crude trades (about three-quarters of large product tankers carried crude by late November), and on US Gulf export pull. Scorpio's LR2 headline fell about 3% while coverage rose. Scorpio guided to higher rates for smaller tankers, which implies rotation toward MR and Handymax.",
+     "why_now": "Q4 coverage and spot prints are visible now. TORM has 68% of LR2 Q4 booked at $112k, so its upside is capped relative to spot. STNG's spot-heavy mix gives it the opposite exposure.",
+     "angle": "Compare blended fleet economics, not headline pool rates: STNG spot vs TC-out mix against TRMD fixed coverage. Test a pair idea (long the more spot-exposed name if rates rise, short if crude-trade LR2 rates are fading) and the MR/Handymax rotation. Kill it if the Hormuz situation normalises and LR2s return to products, which would flood the product market. The diesel export ban threat was withdrawn, so it is not a driver.",
+     "measurable_by": "Scorpio and TORM quarterly fleet and coverage disclosures, Baltic TC2/TC5/TC1 and LR2 route rates, the share of LR2s carrying crude, US Gulf diesel export volumes (EIA weekly).",
+     "sources": [
+      "https://gcaptain.com/scorpio-tankers-reports-181000-a-day-lr2-rates-as-middle-east-war-upends-oil-trade/",
+      "https://gcaptain.com/most-large-fuel-tankers-now-ship-dirty-crude-upending-trading/",
+      "https://markets.ft.com/data/announce/detail?dockey=600-202611040309PR_NEWS_USPRX____HS88769-1"
+     ],
+     "urgency": "soon",
+     "priority": 2,
+     "from_leads": [],
+     "from_missions": [
+      2367
+     ]
+    },
+    {
+     "tickers": [
+      "DHT",
+      "FRO",
+      "TNK"
+     ],
+     "direction_lean": "short",
+     "driver": "Outside-Hormuz VLCC earnings of about $250-350k/day are falling fast. Spot TD3C is down about 48% from its mid-October peak and TD34 is down 66% over eight weeks. Equities are only 16-20% below their highs. BIMCO and the forward market point to lower rates in 2027 and 2028, and VLCC deliveries rise to 7.2% of fleet in 2027 and 11.4% in 2028.",
+     "why_now": "Spot rates are visibly collapsing. Q4 earnings will be spot-heavy, with FRO about 70% of days on spot, so the print could show the fall. Equities are partly pricing only partial reversion.",
+     "angle": "Check each name's spot exposure and the weekly TD3C/TD20 rate path. FRO (about 70% spot) is the cleanest short. Avoid the 608-ship Oman queue figure, which is unreliable. Note that INSW is already held or killed and CMBT is near highs with currency unverified. Kill it if Hormuz risk re-escalates and rates spike.",
+     "measurable_by": "Baltic TD3C/TD20 daily rates, Clarksons weekly VLCC earnings, FFA curve, company Q4 fixing disclosures.",
+     "sources": [
+      "Clarksons weekly update via cyprusshippingnews.com",
+      "Xinde Marine News citing Capital Link roundtable",
+      "Hellenic Shipping News"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      2364
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "NMG",
+     "lean": "short",
+     "reason": "Kenyan small cap with no live price retrieved and thin liquidity. The H1 loss was already public, and the warning is mostly noise for this desk.",
+     "idea": "Nation Media Group profit warning (-25% earnings)"
+    },
+    {
+     "ticker": "IMB.L",
+     "lean": "unclear",
+     "reason": "Already on the desk watch list as open and on the rejected list. A takeover-premium floor is a slow leg with no new information.",
+     "idea": "Altria and Japan Tobacco fourth proposal for Imperial Brands"
+    },
+    {
+     "ticker": "MO",
+     "lean": "unclear",
+     "reason": "Acquirer reaction is tied to the IMB deal, which is already watched, and there is no independent measurable driver.",
+     "idea": "Altria as bidder for Imperial"
+    },
+    {
+     "ticker": "LNG",
+     "lean": "long",
+     "reason": "The force majeure extension to May 2027 is a slow, months-away driver, and the tickers were not researched here.",
+     "idea": "QatarEnergy force majeure extension benefiting non-Qatari LNG exporters"
+    },
+    {
+     "ticker": "YTRA",
+     "lean": "long",
+     "reason": "The gross value gap depends on undisclosed tax, escrow and debt deductions, and Magna flagged withholding that could cut proceeds to about $0.63. The stock is up about 27% in five sessions on 19x volume, so it is not an act-now measurable driver.",
+     "idea": "Yatra price below implied India stake sale value"
+    },
+    {
+     "ticker": "HNSA.ST",
+     "lean": "unclear",
+     "reason": "The CRL is largely anticipated after a 33% fall, and timing depends on an unconfirmed reinspection.",
+     "idea": "Hansa Biopharma CRL"
+    },
+    {
+     "ticker": "CRWV",
+     "lean": "short",
+     "reason": "On the rejected list with no new information, and the rally is technical.",
+     "idea": "CoreWeave credit stress versus equity rally"
+    },
+    {
+     "ticker": "APLD",
+     "lean": "unclear",
+     "reason": "Landlord link to CoreWeave is interesting but not verified as a driver, and sibling names were rejected or are on the watch list.",
+     "idea": "Applied Digital as CoreWeave landlord"
+    },
+    {
+     "ticker": "CORZ",
+     "lean": "short",
+     "reason": "Already researched and rejected in the last week, with no new bond quotes found.",
+     "idea": "Core Scientific weak balance sheet and bridge refinancing"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-21 08:26:35.373300",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "ZIM",
+     "lean": "unclear",
+     "reason": "ZIM was researched in the last 7 days (one watch still open, one killed) and the flag has no new information. A signed merger agreement is a headline pop with the takeover spread already set by the deal price. The remaining upside is a spread, and any further move depends on slow legs such as shareholder, regulatory and Israeli golden-share approvals. The 'no sympathy chase' and 'slow legs' rules exclude it, and the flag carries no data on deal price or premium.",
+     "idea": "Hapag-Lloyd to acquire ZIM: trade the merger-arb spread on ZIM"
+    },
+    {
+     "ticker": "HLAG.DE",
+     "lean": "short",
+     "reason": "Acquirer-falls precedent is only a generic lean. The flag gives no deal price, financing detail or price reaction to size the effect, and nothing is measurable in first-hand data. The approval timeline runs well beyond six weeks, so no act-now driver. Watch only.",
+     "idea": "Short Hapag-Lloyd as the acquirer of ZIM"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-21 08:56:27.394806",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "EE"
+     ],
+     "direction_lean": "short",
+     "driver": "Bangladesh Petrobangla is reviewing force majeure claims on Excelerate's LNG supply, so regas revenue is at risk. The Qatar restart is further along than headlines suggest (11 of 12 trains running) and the Asia JKM premium has closed, which weakens South Asian spot demand. Excelerate also had a floater fire and a Q3 miss.",
+     "why_now": "Spot buyers in South Asia are priced out at JKM of about $24. The Petrobangla review is live, and the Asia premium has closed while Hormuz risk persists.",
+     "angle": "First verify Excelerate's Bangladesh revenue share (Moheshkhali FSRU, Summit contracts) and any take-or-pay or capacity payment protections in the 10-Q. Then check whether the force majeure review applies to Excelerate or only to Qatari cargoes. Kill the idea if regas fees are fixed and paid regardless of volume, or if the stock already fell on the Q3 miss. Check short interest and borrow, and whether the floater is back in service.",
+     "measurable_by": "Excelerate 10-Q and 8-K filings and its contract disclosures; Petrobangla statements and LNG cargo tenders; Kpler/Bloomberg South Asia LNG import volumes; JKM price.",
+     "sources": [
+      "Reuters via Intellinews",
+      "The Hindu",
+      "TBS",
+      "mission#2381"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      2381
+     ]
+    },
+    {
+     "tickers": [
+      "HNSA.ST"
+     ],
+     "direction_lean": "unclear",
+     "driver": "Hansa received an FDA CRL on 18 Dec for imlifidase, citing CGMP deficiencies at a third-party plant. The stock is down 37% over 20 days, to 29.48. The Camurus CRL on CAM2029 for manufacturing issues is a read-across: third-party manufacturing sites are drawing FDA scrutiny.",
+     "why_now": "Both CRLs landed within days of each other, and the CRL letter is public. The question is whether the sell-off overshoots, or whether the fix timeline and Simtra link create further downside.",
+     "angle": "Read the CRL PDF for whether the deficiencies are facility-only, with no new clinical data requested, and for the resubmission path and timing. Verify the Simtra link, which is currently analyst inference only. Check the cash runway and whether an equity raise is likely. A facility-only CRL with a Class 2 resubmission is a rebound setup, but only after the 3-session no-chase rule. Also check what drove the 7 Dec volume spike. Pass if the runway forces dilution.",
+     "measurable_by": "The FDA CRL letter and Hansa press release; the Q3 report cash balance; the Stockholm price and volume tape; the resubmission timeline guidance.",
+     "sources": [
+      "https://www.hansabiopharma.com/files/Main/1219/4439127/2026-12-18-crl-letter-eng-final.pdf",
+      "https://www.hansabiopharma.com/media/press-releases/2026/hansa-biopharma-receives-complete-response-letter-from-fda-regarding-imlifidase-for-the-desensitization-of-highly-sensitized-kidney-transplant-patients/"
+     ],
+     "urgency": "soon",
+     "priority": 2,
+     "from_leads": [
+      2176
+     ],
+     "from_missions": [
+      2385
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "CAMX.ST",
+     "lean": "short",
+     "reason": "The stock has already fallen on the CRL, and a manufacturing-only CRL is usually fixable. Only the Hansa read-across is new, and that is covered under Hansa.",
+     "idea": "Camurus CAM2029 CRL"
+    },
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "The Hormuz mine claim is unverified, and Iran is separately signalling a possible reopening within two days. The desk already holds INSW (open and killed). Tanker moves are headline-driven and two-sided.",
+     "idea": "Tanker owners on the Hormuz tanker fires"
+    },
+    {
+     "ticker": "YATRA.NS",
+     "lean": "long",
+     "reason": "The open offer at INR 110 is about 8% above the last print, but the long-stop is 15 Apr 2027, months away. The break fee is unverified, so it is a slow event arbitrage, not an act-now driver.",
+     "idea": "Yatra/ixigo open offer"
+    },
+    {
+     "ticker": "GLNG",
+     "lean": "unclear",
+     "reason": "Golar has no live Qatar exposure and its Hilli refinancing is unrelated, so there is no transmission.",
+     "idea": "Golar LNG on the Qatar force majeure"
+    },
+    {
+     "ticker": "PETRONET.NS",
+     "lean": "short",
+     "reason": "The shares already fell about 4% on the 2027 cut, and Petronet has a verified one-year make-up right, so it is largely priced.",
+     "idea": "Petronet on the Qatar cut"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-21 09:56:31.222205",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "EE"
+     ],
+     "direction_lean": "short",
+     "driver": "Excelerate has a disclosed force majeure tied to Bangladesh-linked LNG supply. The July floater fire has cut Bangladesh gas supply, and Qatar's 2027 nominations to Bangladesh remain cut. The restart does not lift the force majeure.",
+     "why_now": "Bangladesh gas supply is falling below 2,200 mmcfd and the Moheshkhali terminal has run out of LNG. The explorer's read is that the stock does not price a Bangladesh shock. The Q3 revenue miss looked like LNG pass-through, so the market may be misreading it.",
+     "angle": "Verify first: Bangladesh revenue share and the charter fee mechanics (are fees paid during FSRU downtime or force majeure?), the fire cause and insurance cover, and the consensus numbers. Kill it if terminal fees are contractually take-or-pay, or if the stock has already sold off on the Bangladesh headlines. Check the price action over the last 5 sessions before entry.",
+     "measurable_by": "Excelerate 10-Q and 8-Ks (force majeure note, MD&A), Petrobangla daily gas supply data, QatarEnergy and OQ cargo nominations to Bangladesh, EE price versus peers.",
+     "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1888447/000119312526447504/ee-ex99_1.htm",
+      "https://www.thedailystar.net/news/power-and-energy/news/moheshkhali-terminal-runs-out-lng-bangladeshs-gas-supply-falls-below-2200-mmcfd-4251721",
+      "https://www.upstreamonline.com/lng/bangladesh-approves-fast-track-fsru-amid-gas-shortage-worsened-by-fire-on-excelerate-floater/2-1-2021848"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": [
+      2392
+     ]
+    },
+    {
+     "tickers": [
+      "STNG",
+      "TRMD"
+     ],
+     "direction_lean": "short",
+     "driver": "Product tanker strength rests on the Hormuz dislocation and LR2s shifting into dirty crude. Scorpio's LR2 rate was corrected down to $176k/day on 71% of days, from $181k. Clarksons reports LR2 and VLCC rates correcting while only MRs are strong.",
+     "why_now": "Rates are already correcting, and Hafnia plans to distribute its roughly 19.8% TORM stake, an overhang on TRMD. TRMD trades near 0.94x its 30 Sep NAV, so the discount is thin. Iran's escalation could also reverse the picture quickly in either direction.",
+     "angle": "Verify first: current LR2 TCE spot rates (Baltic or Clarksons), the Scorpio Q4 TCE update, and the Hormuz status. The Hormuz risk premium is the kill switch, so a short fails if attacks on shipping widen. Compare STNG on a pair trade versus an MR-weighted name. Check TRMD's Hafnia distribution timing.",
+     "measurable_by": "Baltic Exchange and Clarksons LR2 and MR TCE series, Scorpio Q4 TCE updates, Hafnia/TORM filings on the stake distribution, and TRMD price versus its NAV.",
+     "sources": [
+      "https://markets.businessinsider.com/news/stocks/scorpio-tankers-inc-announces-updates-on-fourth-quarter-2026-tce-rates-1036816592",
+      "https://www.hellenicshippingnews.com/lr2s-turn-dirty-a-larger-fleet-but-fewer-lr2s-trading-clean/",
+      "https://gcaptain.com/most-large-fuel-tankers-now-ship-dirty-crude-upending-trading/"
+     ],
+     "urgency": "soon",
+     "priority": 2,
+     "from_leads": [],
+     "from_missions": [
+      2393
+     ]
+    },
+    {
+     "tickers": [
+      "PBF"
+     ],
+     "direction_lean": "short",
+     "driver": "Gasoline cracks have collapsed in the US, Europe and Asia. PBF is the most gasoline-weighted refiner, with a 47% gasoline yield, and Kpler sees 300-500 kb/d of runs at risk.",
+     "why_now": "Refiners are down 17-34% from their highs, so part of the move is priced. Diesel is still tight, US refiners run near 97% and Iran escalation adds a risk-premium bid. The case needs the gasoline crack and run-cut data to confirm.",
+     "angle": "Verify first: the weekly gasoline and diesel crack series and EIA refinery utilisation. A visible run-cut response is the confirmation signal. Kill it if the diesel crack keeps PBF's blended margin intact or if Hormuz escalation lifts crude and products together. Size it small because the drop is partly priced.",
+     "measurable_by": "EIA weekly refinery utilisation and gasoline and distillate stocks, the 3-2-1 and gasoline crack series, the CRAK ETF, and Kpler run data.",
+     "sources": [
+      "https://energynewsbeat.co/downstream/refiners-put-off-maintenance-to-chase-diesel-as-venezuelas-heavy-crude-slips/",
+      "https://seekingalpha.com/news/4683631-us-refineries-likely-to-slow-down-next-year-which-could-lift-pump-prices"
+     ],
+     "urgency": "soon",
+     "priority": 2,
+     "from_leads": [],
+     "from_missions": [
+      2386
+     ]
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "HNSA.ST",
+     "lean": "short",
+     "reason": "The CRL was already issued and the stock is down about 36.6% over 20 sessions, so it is priced. Whether Simtra's Halle site is in Hansa's BLA is an analyst inference, and the next catalyst needs a resubmission months away.",
+     "idea": "Hansa imlifidase CRL"
+    },
+    {
+     "ticker": "CAMX.ST",
+     "lean": "short",
+     "reason": "The CRL is Camurus's third and was tied to a European contract manufacturer. The share reaction was mild, but the CRL is old news, and a US manufacturer swap already arrived too late for this cycle.",
+     "idea": "Camurus CAM2029 CRL"
+    },
+    {
+     "ticker": "UNCY",
+     "lean": "short",
+     "reason": "PDUFA is 25 March 2027, which is months away and fails the six-week act-now test.",
+     "idea": "Unicycive next CRL"
+    },
+    {
+     "ticker": "BZAI",
+     "lean": "short",
+     "reason": "A revenue restatement is a real flag, but the dossiers have no first-hand data on the size or the price reaction. Treat it as a watch until the 8-K details are verified.",
+     "idea": "Blaize restatement"
+    },
+    {
+     "ticker": "IMB.L",
+     "lean": "unclear",
+     "reason": "Already on the desk's rejected list and held open. The 24 Dec Rule 2.6 deadline is a binary event with no new information.",
+     "idea": "Altria/JT bid for Imperial"
+    },
+    {
+     "ticker": "ZIM",
+     "lean": "long",
+     "reason": "Already researched and held on watch. The regulatory spread closes slowly, with closing slipping to 2027.",
+     "idea": "Hapag-Lloyd/ZIM spread"
+    },
+    {
+     "ticker": "RIOT",
+     "lean": "short",
+     "reason": "Rejected by the desk in the last 7 days and no new information. The bridge-loan maturity on 31 Dec is a known risk, but there is no verified takeout status.",
+     "idea": "Riot Rockdale bridge refinancing"
+    },
+    {
+     "ticker": "CAT",
+     "lean": "short",
+     "reason": "No verified link between the Monarch pause and Caterpillar. The stock already fell 7.77% on 10 Dec, and the exposure is mostly inside Nscale's perimeter.",
+     "idea": "Nscale Monarch pause read-across"
+    },
+    {
+     "ticker": "WBT.AX",
+     "lean": "long",
+     "reason": "The index-exit selling was likely already done before the window, so there is no live forced-selling driver.",
+     "idea": "Weebit Nano post-index exit"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-21 10:56:34.698697",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "PBF"
+     ],
+     "direction_lean": "short",
+     "driver": "Gasoline cracks in Asia and Europe have fallen sharply from their highs and US gasoline stocks are building. PBF has the highest verified gasoline yield (47%) and the most crack-sensitive earnings.",
+     "why_now": "Crack weakness is likely front-loaded into Jan-Feb, before the Goldman-expected March-April 2027 turnaround bunching trims supply. PBF's Q4 turnarounds were pushed into 2027. US runs are still about 97%, so the supply response has not yet arrived.",
+     "angle": "First verify the weekly RBOB and Gulf Coast gasoline cracks against diesel, and check EIA gasoline stocks and runs. Rebuild the data pipeline for the EIA WPSR format change of 9 Dec. Consider a PBF short paired with a long on diesel-leaning DK, or a gasoline-diesel spread. Kill if gasoline cracks rebound, if diesel cracks fall faster, or if short interest of about 12% produces a squeeze. Note Mizuho upgraded PBF while BofA has a Sell. PBF is net cash, and PBF's price action is undated, so check how much is already priced. Do not resubmit CVI, which the desk rejected.",
+     "measurable_by": "EIA weekly WPSR (gasoline stocks, refinery utilisation, gasoline demand), RBOB crack and 3-2-1 crack, and the CRAK ETF",
+     "sources": [
+      "https://www.zawya.com/en/business/asia-europe-gasoline-refining-margins-narrow-bringing-run-cuts-into-focus-2996338",
+      "https://www.hellenicshippingnews.com/goldman-sachs-sees-diesel-jet-cracks-staying-elevated-into-2027-as-china-limits-exports/"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": []
+    },
+    {
+     "tickers": [
+      "VEA.AX",
+      "ALD.AX"
+     ],
+     "direction_lean": "unclear",
+     "driver": "Viva Energy fell about 15% on 16 Dec on a Geelong margin warning, which was a company-specific crude premia and freight lag plus a December crack hit. Ampol fell about 8% in sympathy and retraced about two-thirds. The Vitol five-year renewal is a structural positive the price has ignored.",
+     "why_now": "Ampol's price move overstates the read-through, and no Q4 Lytton margin has been disclosed. Ampol's Q4 update or Lytton margin disclosure could land soon.",
+     "angle": "Test two legs. (1) Is Viva oversold, given the Vitol FSA renewal pending shareholder approval? (2) Does Ampol's Lytton face the same crude-timing lag? Check Lytton's Oct/Nov crude purchase premia and freight, product yield (gasoline cracks collapsed while diesel and jet stay elevated) and Q4 FCCU maintenance throughput. Treat Ampol as a short only if the crude-timing lag is confirmed. Otherwise look at a long on Viva after the shock. Kill if Viva's Q4 loss guidance widens or the FSSP gives no floor.",
+     "measurable_by": "ASX announcements from VEA and ALD, Singapore and Australian refining margins, the Lytton quarterly margin, and the Vitol FSA shareholder notice",
+     "sources": [
+      "https://www.sharecafe.com.au/2026/12/16/viva-energy-updates-market-on-refining-margins-and-fuel-supply-agreement/",
+      "https://www.ibtimes.com.au/ampol-shares-fall-viva-energy-refining-warning-1880718",
+      "https://www.aol.com/articles/australias-ampol-third-quarter-lytton-233229000.html"
+     ],
+     "urgency": "soon",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": []
+    },
+    {
+     "tickers": [
+      "TRMD-A.CO",
+      "HAFN.OL"
+     ],
+     "direction_lean": "short",
+     "driver": "Hafnia is distributing its full TORM stake to its own shareholders, with delivery around 5 Jan 2027. That is a large share-register change and a possible overhang on TRMD. TRMD trades near NAV while LR2 and VLCC rates weakened in December.",
+     "why_now": "The distribution is dated and about two weeks away. Flowback selling by Hafnia holders who do not want TORM could hit in early January.",
+     "angle": "Verify the distribution ratio, the record and payment dates, the size of the stake as a share of TRMD free float, and TRMD's daily traded volume. Check the TORM Nasdaq Copenhagen ticker, since TRMD-A.CO is unverified. Compare with earlier distributions (flowback pattern). Counter-risk: MR strength in US Gulf (index reportedly up 4x since 1 Dec) supports earnings, and TORM's MR book is less covered. Kill if the stake goes to long-term holders, or if the overhang is already priced into the discount.",
+     "measurable_by": "Hafnia and TORM exchange announcements on the distribution, the TORM shareholder register, MR and LR2 TCE rates, and TORM daily volume",
+     "sources": [
+      "https://www.imarinenews.com/42088.html",
+      "https://www.hellenicshippingnews.com/lr2s-turn-dirty-a-larger-fleet-but-fewer-lr2s-trading-clean/"
+     ],
+     "urgency": "soon",
+     "priority": 2,
+     "from_leads": [],
+     "from_missions": []
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "RIOT",
+     "lean": "short",
+     "reason": "On the desk's rejected list within the last 7 days, and no new data. The Rockdale bridge matures 31 Dec 2026 but a takeout is plausible. Refinancing risk is already known.",
+     "idea": "Riot Rockdale bridge maturity with no takeout filed"
+    },
+    {
+     "ticker": "WULF",
+     "lean": "short",
+     "reason": "Already researched and closed within the last 7 days. The $5.25B notes have priced, so the financing risk is already crystallised, and the Google backstop limits the downside.",
+     "idea": "TeraWulf cash interest burden and Google backstop dependency"
+    },
+    {
+     "ticker": "CORZ",
+     "lean": "short",
+     "reason": "Held or rejected within the last 7 days with no material new information. The $3.0B market-cap condition is near the price (about $9.31 floor vs about $11.96), but that is slow and probabilistic.",
+     "idea": "Core Scientific bridge market-cap condition"
+    },
+    {
+     "ticker": "CAT",
+     "lean": "short",
+     "reason": "The Nscale pause looks like deferral and reallocation, and Wells Fargo expects slots to go to other customers. Exposure is unsized, and CAT is too large for this to be material.",
+     "idea": "Caterpillar genset exposure to the Nscale Monarch pause"
+    },
+    {
+     "ticker": "BZAI",
+     "lean": "short",
+     "reason": "Extreme volatility (about 580% annualised), a restatement and going-concern doubt, but no dated catalyst. The tradability and borrow risk of shorting a stock that just rose 150% is too high.",
+     "idea": "Blaize fade after the 150% pop on provisional approval"
+    },
+    {
+     "ticker": "SDF.AX",
+     "lean": "unclear",
+     "reason": "Steadfast's 23 Dec ASX 200 exit is pre-announced and holders await scheme cash. It is a mechanical flow already priced in, with a limited window.",
+     "idea": "Steadfast index-deletion flow"
+    },
+    {
+     "ticker": "LNG",
+     "lean": "long",
+     "reason": "Cheniere's contracted volumes are unaffected by the restart, there are no new data, and the Qatar force majeure extended to May 2027 is not a six-week driver. Qatari supply status is unverified.",
+     "idea": "US LNG exporters on Qatar restart and JKM premium"
+    },
+    {
+     "ticker": "EE",
+     "lean": "unclear",
+     "reason": "Mission#2403 has no research notes, so there is no data to support it.",
+     "idea": "Excelerate and Bangladesh force majeure"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-21 11:26:36.586659",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "Hormuz incident is a headline with ambiguous two-sided news (mine claims vs reopening proposal). Oil already fell ~8.7% after the midterms and is whipsawing. INSW and tanker names were researched and killed in the last 7 days; no new first-hand freight or insurance data provided.",
+     "idea": "Tanker owners (FRO, STNG) long on Hormuz ship strikes raising war-risk premiums"
+    },
+    {
+     "ticker": "XOM",
+     "lean": "long",
+     "reason": "Direction of oil is two-sided, and the strike headline is unconfirmed and gives no measurable data. The desk already called the oil move after the midterms. XOM is too large for the headline to be material.",
+     "idea": "Crude-price beneficiary long on Hormuz disruption"
+    },
+    {
+     "ticker": "ELDN",
+     "lean": "short",
+     "reason": "A 424B5 is a routine, already-announced offering with no new information. The dilution is usually priced at the offering, and there is no dated catalyst or measurable driver in the next six weeks.",
+     "idea": "Short Eledon on new 424B5 prospectus supplement dilution"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-21 11:56:17.918548",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "ALNA",
+     "lean": "unclear",
+     "reason": "The 8-K summary gives no debt terms, size, or pricing, so there is no measurable driver and no confirmed buyer or transmission. It is a micro-cap, and it likely fails the desk's liquidity test of roughly $2M+ traded a day. No price action or coverage notes were provided to check whether it is priced. At best it is a watch until the filing text shows the facility size, rate, covenants, and use of proceeds.",
+     "idea": "AleAnna 8-K Items 1.01/2.03 new direct financial obligation, terms undisclosed"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-21 12:26:40.985319",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "TTRX",
+     "lean": "short",
+     "reason": "Micro-cap. Likely fails the $1 price and $2M/day liquidity filter. The 8-K is a flag with no first-hand terms (amount, lender, discount) and nothing here to size the dilution. Not tradable or measurable.",
+     "idea": "Transcode 8-K: acceleration of a financial obligation (Item 2.04) plus unregistered equity sales, implying dilution."
+    },
+    {
+     "ticker": "CORZ",
+     "lean": "unclear",
+     "reason": "CORZ was researched and rejected within the last 7 days and is still on the open watch list. The new Item 2.03 obligation has no terms in the flag, and nothing material has changed.",
+     "idea": "Core Scientific 8-K Item 2.03: new direct financial obligation to fund AI/bitcoin capacity."
+    },
+    {
+     "ticker": "MLYS",
+     "lean": "long",
+     "reason": "The approval is the headline event, and the flag gives no price action or coverage data. Approval was widely expected, so it is likely priced and the stock probably popped. NO SYMPATHY CHASE applies (no entry within 3 sessions of the pop). The launch uptake data (scripts, payer coverage) is months out, so it is not an act-now driver. Watch for a pullback.",
+     "idea": "FDA approval of Mineralys' lorundrostat (Lohypto) for uncontrolled hypertension."
+    },
+    {
+     "ticker": "CAMX.ST",
+     "lean": "short",
+     "reason": "The third CRL is already out and the drop is likely done. A short now would chase it. Camurus has a diversified Buvidal revenue base. The remaining driver is a resubmission timeline, which is slow and unmeasured. No new information.",
+     "idea": "Camurus' acromegaly drug rejected by the FDA a third time."
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-21 12:56:17.572141",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "HNSA.ST",
+     "lean": "short",
+     "reason": "The CRL is already public, so the stock has likely repriced on the headline. There is no dossier on the price reaction, the cash runway, or whether the manufacturing fix is a resubmission within weeks. No first-hand data was provided to size the downside. This is a watch until the drop, financing need and resubmission timeline are checked.",
+     "idea": "Short Hansa Biopharma after the FDA complete response letter for imlifidase over manufacturing deficiencies."
+    },
+    {
+     "ticker": "CRWV",
+     "lean": "short",
+     "reason": "CRWV was rejected by the desk in the last 7 days and the flag adds no new information. The CDS and yield data come from a secondary aggregator (scanx.trade) and are unverified. The stress is already widely covered and priced after the Nov 5 AI/chip wipeout.",
+     "idea": "Short CoreWeave on its widening credit stress (CDS 1,194 bps, bond yields above 15%)."
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-21 13:26:38.792798",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "MLYS",
+     "lean": "long",
+     "reason": "FDA approval is a known, official headline; likely already priced after the pop. No-sympathy-chase rule applies, and no first-hand launch data (scripts, pricing, payer coverage) is in hand. Competitors such as AZ/baxdrostat are an unverified link. Revisit with early prescription data.",
+     "idea": "Mineralys long on lorundrostat (Lohypto) FDA approval"
+    },
+    {
+     "ticker": "CAMX.ST",
+     "lean": "short",
+     "reason": "Third CRL is a headline that has already hit the stock. Delay is a known, one-off event, and the further downside is not measurable in first-hand data. Shorting after the drop risks chasing; the base business (Buvidal) is unaffected.",
+     "idea": "Camurus short after third CRL for Oclaiz"
+    },
+    {
+     "ticker": "MSTR",
+     "lean": "unclear",
+     "reason": "The 8-K carries no content, so the driver is unknown. Only the BTC beta is clear, and that is a sector-rotation call, not a measured driver.",
+     "idea": "Strategy Inc 8-K Items 7.01/8.01"
+    },
+    {
+     "ticker": "OPRT",
+     "lean": "unclear",
+     "reason": "Debt facility terms are unknown. Routine financing for a lender is not an act-now driver without the terms. Check the exhibit before treating it as anything more than a watch.",
+     "idea": "Oportun material financing agreement"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-21 13:56:17.540455",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "JAGX",
+     "lean": "short",
+     "reason": "The 8-K gives no terms, so the financing or dilution is unmeasured and the story is a watch. A micro-cap this size likely fails the $1 price and ~$2M daily-value tradability filter. Revisit only if the filing exhibits show terms (size, discount, warrants) and the stock clears liquidity.",
+     "idea": "Jaguar Health 8-K disclosing a material definitive agreement and unregistered equity sales, possible dilution"
+    }
+   ]
+  }
  }
 ]

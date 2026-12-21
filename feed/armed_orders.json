@@ -2479,7 +2479,7 @@
    "d\u00e9tail"
   ],
   "description": "2CRSi order details published. Long AL2SI.PA. Sends idea back for a fast check.",
-  "status": "armed",
+  "status": "cancelled",
   "created": "2026-12-16 00:03:12.497083",
   "fired": null,
   "note": ""
@@ -2499,10 +2499,10 @@
    "malaysia"
   ],
   "description": "Nvidia resumes shipments to Malaysia. Long DELL. Sends idea back for a fast check.",
-  "status": "armed",
+  "status": "fired",
   "created": "2026-12-16 00:03:12.497088",
-  "fired": null,
-  "note": ""
+  "fired": "2026-12-21 00:40:21.832727",
+  "note": "news: Re-check watch: SMCI "
  },
  {
   "id": 140,
@@ -2518,7 +2518,7 @@
    "export"
   ],
   "description": "Super Micro charged in export case. Short SMCI. Sends idea back for a fast check.",
-  "status": "armed",
+  "status": "cancelled",
   "created": "2026-12-16 00:03:12.497090",
   "fired": null,
   "note": ""
@@ -2533,7 +2533,7 @@
   "level": 78.0,
   "keywords": [],
   "description": "Close below 78.00 USD: the post-approval flush keeps going, short.",
-  "status": "armed",
+  "status": "cancelled",
   "created": "2026-12-16 00:33:36.278926",
   "fired": null,
   "note": ""
@@ -2552,7 +2552,7 @@
    "fourth quarter"
   ],
   "description": "Preliminary Q4 update: fast check, direction depends on volume against 65,000 tests.",
-  "status": "armed",
+  "status": "cancelled",
   "created": "2026-12-16 00:33:36.278933",
   "fired": null,
   "note": ""
@@ -2571,10 +2571,10 @@
    "insurer"
   ],
   "description": "Payer coverage news for Galleri: long check.",
-  "status": "armed",
+  "status": "fired",
   "created": "2026-12-16 00:33:36.278936",
-  "fired": null,
-  "note": ""
+  "fired": "2026-12-21 00:40:24.511283",
+  "note": "news: Re-check watch: GRAL "
  },
  {
   "id": 144,
@@ -3108,6 +3108,164 @@
   "description": "BE close below 175 USD: short, small size (below the Dec 15 base of about $178)",
   "status": "armed",
   "created": "2026-12-20 00:33:03.523446",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 174,
+  "thesis": 88,
+  "ticker": "INSW",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "hormuz",
+   "reopen",
+   "agreement"
+  ],
+  "description": "Hormuz reopen agreement. Send back for a fast check that the deal is unconditional and that transits have resumed.",
+  "status": "fired",
+  "created": "2026-12-21 00:03:15.848475",
+  "fired": "2026-12-21 00:16:19.989763",
+  "note": "news: Iran offers to reopen Strait of Hormuz within 48 hours if US honours Islamabad agreement \u2013 Foreign Minister Araghchi - Modern Ghana https://news.google.com/rss/articles/CBMimgFBVV95cUxPVUN1b2U4dW9wU21iN1A3Umd2TW5mVm9paXVyM2YzMFJWUDkxVzg1TnZOcDFkczVyNlZ0VXh3T3JzMlU2S2ZIWHEyMGFXS1JCRmlaTjFBWDVJRGNNUXhIQ2RaYXdXVERldlNkakhROXJ3THRNYjNpWi04RldBSHppSXJoT2xhMXE3MFRjcFVXWmNDV0g4VW1peUFn0gGYAUFVX3lxTFBLOFAxSFRaV1Z6c0ZheXZRcnQ1RlR3TUdVWXA0bzY4elMtWUg3Wi1lY29qVU9GVFpEeFBpWHJMSG9pRk90bHdpS2l2NDFPTFRtU"
+ },
+ {
+  "id": 175,
+  "thesis": 88,
+  "ticker": "INSW",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "iran",
+   "blockade",
+   "lifted"
+  ],
+  "description": "US lifting the Iran blockade means the deal is real.",
+  "status": "cancelled",
+  "created": "2026-12-21 00:03:15.848483",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 176,
+  "thesis": 88,
+  "ticker": "INSW",
+  "direction": "short",
+  "kind": "price",
+  "op": "close_below",
+  "level": 44.5,
+  "keywords": [],
+  "description": "FRO close below 44.50 USD, the level before the bounce. A close below it means the escalation bid failed despite record attacks.",
+  "status": "cancelled",
+  "created": "2026-12-21 00:03:15.848486",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 177,
+  "thesis": 89,
+  "ticker": "CORZ",
+  "direction": "short",
+  "kind": "price",
+  "op": "close_below",
+  "level": 9.9,
+  "keywords": [],
+  "description": "Close below $9.90, below the 52-week low and a market value under about $3.19B, close to the gate.",
+  "status": "cancelled",
+  "created": "2026-12-21 00:05:07.557446",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 178,
+  "thesis": 89,
+  "ticker": "CORZ",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "core scientific",
+   "offering"
+  ],
+  "description": "Event: Core Scientific offering.",
+  "status": "fired",
+  "created": "2026-12-21 00:05:07.557459",
+  "fired": "2026-12-21 00:17:11.540818",
+  "note": "news: Core Scientific, Inc. Announces Agreement in Principle on Terms of Chapter 11 Global Plan Settlement with All Key Stakeholders and Extension of Equity Rights Offering Subscription Deadline - Core Scientific https://news.google.com/rss/articles/CBMi9wJBVV95cUxNaFZzd0dmWmxGNHhyNmdhUWRoVi1FVDVhU0h5ZVB4SWxHTnZQcWdEVVAwWF9yNkpMMzlXSURqZmNaX3gwNlVwV2JwdDlTRzJRQUZtSS1pNmxYZTBlMHNjN3FjLW8waGhCaHFqU0hjTDFOT1VzcmZfVXplRV9hTGxjdmdLZXJLNktxWVp1Ni1lbEpfUEFyNDlPNjZjbEZWUTBobFpqaDV6TUpDNjhKQjltSTFLTi1MUz"
+ },
+ {
+  "id": 179,
+  "thesis": 89,
+  "ticker": "CORZ",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "core scientific",
+   "project bonds",
+   "delay"
+  ],
+  "description": "Event: Core Scientific project bonds delay.",
+  "status": "cancelled",
+  "created": "2026-12-21 00:05:07.557462",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 180,
+  "thesis": 91,
+  "ticker": "CORZ",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "core scientific",
+   "prices",
+   "common stock"
+  ],
+  "description": "Re-armed offering trigger: a new Core Scientific common stock or public offering pricing; excludes Chapter 11 and Rights Offering headlines",
+  "status": "armed",
+  "created": "2026-12-21 00:17:46.072943",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 181,
+  "thesis": 91,
+  "ticker": "CORZ",
+  "direction": "short",
+  "kind": "price",
+  "op": "close_below",
+  "level": 9.9,
+  "keywords": [],
+  "description": "Close below $9.90, at small size",
+  "status": "armed",
+  "created": "2026-12-21 00:17:46.072950",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 182,
+  "thesis": 91,
+  "ticker": "CORZ",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "core scientific",
+   "project bonds",
+   "delay"
+  ],
+  "description": "Project bond delay news",
+  "status": "armed",
+  "created": "2026-12-21 00:17:46.072953",
   "fired": null,
   "note": ""
  }

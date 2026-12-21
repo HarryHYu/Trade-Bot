@@ -342,5 +342,59 @@
    "mode": "any"
   },
   "thesis_id": 84
+ },
+ {
+  "id": "P13",
+  "subject": "INSW",
+  "question": "Falls 8% within 30 trading days (thesis #88, watch)",
+  "kind": "probability",
+  "made": "2026-12-21",
+  "resolve_by": "2027-02-01",
+  "low": null,
+  "high": null,
+  "point": null,
+  "consensus": null,
+  "direction": null,
+  "probability": 0.3,
+  "notes": "",
+  "status": "open",
+  "actual": null,
+  "outcome": null,
+  "score": null,
+  "auto": {
+   "symbol": "INSW",
+   "op": "move_pct_le",
+   "level": 8.0,
+   "ref": 103.05000305175781,
+   "mode": "any"
+  },
+  "thesis_id": 88
+ },
+ {
+  "id": "P14",
+  "subject": "INSW",
+  "question": "Falls 6% within 30 trading days (thesis #90, watch)",
+  "kind": "probability",
+  "made": "2026-12-21",
+  "resolve_by": "2027-02-01",
+  "low": null,
+  "high": null,
+  "point": null,
+  "consensus": null,
+  "direction": null,
+  "probability": 0.25,
+  "notes": "",
+  "status": "open",
+  "actual": null,
+  "outcome": null,
+  "score": null,
+  "auto": {
+   "symbol": "INSW",
+   "op": "move_pct_le",
+   "level": 6.5,
+   "ref": 103.05000305175781,
+   "mode": "any"
+  },
+  "thesis_id": 90
  }
 ]
