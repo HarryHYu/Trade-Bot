@@ -5719,7 +5719,7 @@
   "p": 0.0,
   "move": 0.0,
   "horizon": 30,
-  "status": "open",
+  "status": "closed",
   "driver": "Holding-company liquidity squeeze: $1.38B of notes due May 2027, bonds at about 55c, NAV about halved by the CVI fall, and NAV-tested pledge loans",
   "mechanism": "IEP's holding company owes about $1.38B on 5.25% notes due 15 May 2027 with $921M cash and a $1.37B fund stake at 30 Sep. Fund hedge losses, a CVI stake decline, and a ban on new debt shrink NAV, while Icahn's pledged-unit loans are tested against NAV, creating margin-call risk. The $300M cash tender for 2029/2030 notes uses holding-company cash ahead of the May 2027 maturity.",
   "checks": [
@@ -5875,7 +5875,7 @@
   "p": 0.6,
   "move": 6.8,
   "horizon": 45,
-  "status": "open",
+  "status": "closed",
   "driver": "Israeli golden-share decision on the $35 cash takeover by Hapag-Lloyd",
   "mechanism": "Hapag-Lloyd pays $35 cash per ZIM share. Shareholders approved on 30 Apr 2026 and Chile approved unconditionally. The remaining closing condition is the Israeli state's golden-share approval, exercised by the Finance and Transport ministers with the GCA coordinating. A fresh application under new ministers has no published timetable. A veto is not covered by ZIM's termination fee, while a $160M reverse fee applies to Hapag. Spread is $2.23 (6.8%) at $32.77.",
   "checks": [
@@ -5947,7 +5947,7 @@
   "p": 0.5,
   "move": 0.0,
   "horizon": 40,
-  "status": "open",
+  "status": "closed",
   "driver": "Debt and financing market access for neocloud capex (Nebius 2027 funding gap)",
   "mechanism": "Neoclouds must buy GPUs and data centres before customers pay. If debt markets close, capex cannot be funded, capacity slips, revenue guidance is cut and they have to sell shares cheaply.",
   "checks": [
@@ -6824,5 +6824,291 @@
   },
   "cap_reasons": null,
   "note": "**CORZ: the trigger was a false positive. No new offering exists, and the idea stays on watch with no trade.**\n\n**What fired:** The headline that tripped the \"Core Scientific\" + \"offering\" trigger is a three-year-old press release from the Chapter 11 bankruptcy. It announced a global plan settlement and said \nthe deadline for participating in the Equity Rights Offering has been extended to Thursday, December 28, 2023\n. The SEC 8-K filed at the time confirms the same date (\nextended to Thursday, December 28, 2023\n). The news feed re-served an old item. The word \"offering\" matched \"Equity Rights Offering\", a rights offering from the 2023\u201324 bankruptcy. It is not a new equity raise and it doesn't trigger the bridge loan's equity sweep.\n\n**Is there a real offering now?** I found none. The latest \"offering\" results are old:\n- The $3.3B senior secured notes were priced about eight months ago, \ndue 2031 with a 7.750% interest rate at 99.250% of par value\n.\n- The convertible notes are older still.\n\nThe current financing story hasn't changed: the CEO said \nproject bonds are still expected to complete in early 2027\n. No delay, equity raise, or amendment has been announced.\n\n**Thesis status:** Unchanged from the last note. The $3B market-value test sits at about $9.31 a share. The last price was $11.96, about 28% above it. A breach would block only about $300M of draws. The 100% equity sweep is a known overhang. And the stock is a crowded short (about 23% of float) with good news coming in (the ERCOT approval for the Hunt site). There's no fresh driver within six weeks. The mandatory diligence checks were last done in the previous note. Nothing new has been filed since then, as far as the searches show.\n\n**Fixes to the triggers:**\n- **Re-arm the offering trigger with tighter keywords:** \"Core Scientific\", \"prices\", \"common stock\" (or \"public offering\"). Direction: short. This stops it matching \"rights offering\" in old bankruptcy news.\n- **Add a date check:** ignore any headline that contains \"Chapter 11\" or \"Rights Offering\". Those come from the 2023\u201324 bankruptcy.\n- **Keep:** the price trigger (close below $9.90 \u2192 short, at small size) and the \"Core Scientific\", \"project bonds\", \"delay\" event trigger (\u2192 short).\n\n**Monitor:**\n- **Searches:** \"Core Scientific project bond pricing\", \"Core Scientific common stock offering\", \"Core Scientific bridge amendment\", \"CoreWeave bond yield\".\n- **URLs:** CORZ 8-K filings on SEC EDGAR (CIK 0001839341), and the CORZ investor relations press releases.\n\n---\n- verdict: watch (trigger was a false positive: a December 2023 bankruptcy press release re-served by the feed)\n- direction: short (conditional)\n- tier: none\n- horizon_days: n/a\n- catalyst: a real equity or common stock offering, the project bond deal slipping past early 2027, or a close below $9.90\n- kill: project bonds price, the market-value test is waived, or the stock holds above $10.71\n- diligence: unchanged from the prior note; no new filings found"
+ },
+ {
+  "id": 92,
+  "opened": "2026-12-22 00:03:17.180432",
+  "ticker": "TRMD",
+  "type": "product-tanker-shipping",
+  "tier": "watch",
+  "direction": "long",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 30,
+  "status": "open",
+  "driver": "Gulf tanker attacks spreading to UAE anchorages, Basra transfer area and Saudi waters",
+  "mechanism": "Fewer usable ships and longer voyages push up product-tanker spot rates, which feed into quarterly earnings, dividends and asset values. The attacks add to a war premium in place since early 2026 and are not a new shock.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "concern",
+    "reasoning": "Attacks are real (UKMTO, Windward, Orbital, CNN counts), but the extra impact is small because rates and the fleet were already priced for war. Mine claims rest on Iranian state media and CENTCOM disputes them."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "Already noticed: TRMD +11.4% over 5 days (about 1.9 standard deviations) and ASC +15.6% ($16.59 on 15 Dec to $19.18), the reaction to the 16-17 Dec attacks. Both remain 10-14% below 52-week highs."
+   },
+   {
+    "name": "transmission",
+    "verdict": "fail",
+    "reasoning": "Slow. Q4 was largely booked by early November (TORM 53% of days at $78.4k/day; Ardmore 45% of medium tanker days at $57.6k). The extra rate mostly lands in Q1 2027, reported around March, outside the six-week horizon."
+   },
+   {
+    "name": "reversal",
+    "verdict": "fail",
+    "reasoning": "Reversal risk high and lopsided. Iran's conditional 48-hour reopening offer through Qatar has been on the table since October; a confirmed deal would collapse the war premium overnight."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "Share overhang: Hafnia is distributing all 20.36M TORM shares (19.85% of TORM, about $748M) to its shareholders, who may sell their new TRMD shares. Oil and war-headline swings also drive these stocks (ASC fell 6.7% on 11 Dec with no company news)."
+   },
+   {
+    "name": "reaction",
+    "verdict": "fail",
+    "reasoning": "More attacks are a sentiment pop already sold before. TORM fell 4.2% on record Q3 guidance. Confirmation of an already-priced public-data driver is treated as sell-the-news."
+   }
+  ],
+  "catalysts": [
+   "Confirmed Hormuz reopening or Iran-US ceasefire (the real catalyst, in the opposite direction)",
+   "Q4 results and Q1 bookings around Feb-Mar"
+  ],
+  "kill": [
+   "For the short watch: attacks on product tankers loading in the Gulf escalate to a full halt of clean exports while the TC1 rate climbs further",
+   "For the long side: attacks turn into a full stop on clean product exports and the large-tanker rate jumps clearly above $350k/day while the stocks lag"
+  ],
+  "summary": "Pass on the long. Attacks are real but already priced: TRMD +11.4% and ASC +15.6% over 5 days, with Q4 largely booked and Q1 reported outside the horizon. Watch for a short on TRMD/ASC if a Hormuz reopening agreement is confirmed. Prices and news after about 19 Dec are unchecked.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "TORM 16 Dec: 14,178 shares issued for staff incentives (immaterial); Hafnia 6-K of 9 Dec on the share hand-out; Hafnia September share offering and BW Group share-lending close-out (October); Ardmore $0.27 dividend paid 15 Dec; no 13D activism seen",
+   "earnings_quality": "Real but windfall. TORM Q3 net $199M, beat EPS by $0.40, raised low end of 2026 guidance. Ardmore adjusted Q3 $16.3M ($0.40/share), cash breakeven $10.8k/day. Both come from spot rates, not one-off gains.",
+   "product_scope": "Product tanker spot and time charters; ships are allowed to trade the Gulf. Insurance: war-risk for Hormuz transit 6-10% of hull value vs 5-10% in Oct-Nov (Argus via ti-insight).",
+   "buyer_channel": "Oil majors and traders pay spot and time charters. War-risk costs mostly passed to charterers (unverified).",
+   "materiality": "TORM 2025 revenue $1.34B; market value about $3.8B (about 102.5M shares at $37.11, inferred from stake size). Extra rate matters mainly for unbooked Q1 days, not quantified. TC1 about $313-316k/day in week 50.",
+   "competition": "Whole product fleet benefits equally (Scorpio, Hafnia, International Seaways). Nothing special to TRMD or ASC.",
+   "consensus_and_guidance": "Guidance raised in November after the war began, so high Q4 is expected. Analyst numbers unverified.",
+   "unverified": [
+    "Prices and news after about 19 Dec",
+    "UKMTO's own site",
+    "War-risk listings",
+    "Date TORM shares from Hafnia actually arrive (payment date)",
+    "War-risk costs passed to charterers",
+    "Analyst numbers",
+    "Ardmore filings other than the dividend"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "I recommend passing on the long. The tanker attacks are real and spreading, but the stocks have already moved on them and the freight rates were already at extreme levels. There is also a share overhang sitting on TORM right now. I've added a watch for the other direction: a short if an agreement to reopen Hormuz is confirmed.\n\nMy search budget ran out partway through. Prices and news after about 19 Dec are not checked, and so are UKMTO's own site, the war-risk listings and the date TORM shares from Hafnia actually arrive. Sources are given as links rather than formal citations.\n\n## Research note: Gulf attacks spreading, product tankers (TRMD, ASC, HAFNI)\n\n**1. The driver as a mechanism**\nMore attacks, now also at UAE anchorages, the Basra transfer area and Saudi waters, mean fewer usable ships and longer voyages. That pushes up product-tanker spot rates, which feed into quarterly earnings, dividends and asset values. It's real, but it adds to a war premium that has been in place since early 2026, not a new shock:\n- **Rates are already extreme.** The main Gulf-to-Japan large product tanker rate (TC1) was about $313\u2013316k/day in week 50, and it only \"edged higher\u2026 against already high levels\" on the attacks (Baltic data via ETI and Hellenic Shipping News).\n- **Smaller-ship and crude rates are not responding.** Medium product tanker rates out of the Gulf are softer. The futures curve slopes down, at 90 points below spot, so the market expects rates to fall. Supertanker rates \"barely lifted\" on the Fujairah attacks.\n- **Insurance moved, but owners don't keep it.** War-risk insurance for a Hormuz transit is 6\u201310% of hull value, against 5\u201310% in Oct\u2013Nov (Argus via ti-insight). From general knowledge, this extra premium is normally passed on to charterers (unverified), so it isn't owner profit.\n- **Less cargo is moving.** Hormuz crude flows under US protection fell from about 85% to about 60% of pre-war (Vortexa via CNN). Fewer cargoes partly offsets the higher rate per voyage.\n- **The owners' own ships are now targets.** Product tankers being hit means damage, off-hire time and crew risk for these companies.\n\n**2. Checks**\n- **Real and big enough:** Real (UKMTO, Windward, Orbital, CNN counts). But the extra impact is small, because rates and the fleet were already priced for war. The mine claims rest on Iranian state media and CENTCOM disputes them.\n- **Already noticed: yes.** The evaluator's figures were stale. TRMD is +11.4% over 5 days (about 1.9 standard deviations) and ASC +15.6% (from $16.59 on 15 Dec to $19.18). That is the reaction to the 16\u201317 Dec attacks. Both stocks are still 10\u201314% below their 52-week highs even though rates are higher than in September. The market is pricing how long the war lasts, not today's rate. A Seeking Alpha piece already argues TRMD reflects peak rates.\n- **Transmission: slow.** Q4 was largely booked by early November:\n  - TORM: 53% of days at $78.4k/day, with the large tankers at 68% and $112k.\n  - Ardmore: 45% of its medium tanker days at $57.6k.\n\n  The extra rate mostly lands in Q1 2027, which gets reported around March. That is outside our six weeks.\n- **Reversal risk: high and lopsided.** Iran's conditional 48-hour reopening offer through Qatar has been \"on the table\" since October. A confirmed deal would collapse the war premium overnight.\n- **Override:**\n  - TRMD: the lead had the overhang backwards. It sits on TORM, not Hafnia. Hafnia is handing out all 20.36M TORM shares (19.85% of TORM, about $748M) to its own shareholders as a special dividend. They traded without the entitlement from 17 Dec in Oslo and 18 Dec on the NYSE, with a record date of 18 Dec (Hafnia 6-K and information statement). Those holders, including Oslo funds, may sell their new TRMD shares into the market. Payment date unverified.\n  - Oil prices: ASC fell 6.7% on 11 Dec with no company news, just oil at four-month lows. These stocks trade with oil and war headlines.\n- **Reaction when the market sees it:** More attacks are a sentiment pop that has already been sold before. TORM fell 4.2% on record Q3 guidance. The desk's movers bank says to treat confirmation of an already-priced public-data driver as sell-the-news.\n\n**3. Diligence (partial; caps the idea at small anyway)**\n- **Filings:**\n  - TORM: 16 Dec, 14,178 shares issued for staff incentives (immaterial); Hafnia 6-K of 9 Dec on the share hand-out.\n  - Hafnia: its September share offering and BW Group share-lending close-out (October).\n  - Ardmore: $0.27 dividend paid 15 Dec; other filings unverified.\n  - No 13D activism seen.\n- **Earnings quality:** Real but windfall. TORM Q3 net was $199M, beat EPS by $0.40 and raised the low end of 2026 guidance. Ardmore's adjusted Q3 was $16.3M ($0.40/share), with cash breakeven at $10.8k/day. Both come from spot rates, not one-off gains.\n- **Product scope / buyer channel:** Product tanker spot and time charters paid by oil majors and traders. Ships are allowed to trade the Gulf. War-risk costs mostly passed to charterers (unverified).\n- **Materiality:** TORM 2025 revenue was $1.34B. Its market value is about $3.8B (about 102.5M shares at $37.11, inferred from the stake size). The extra rate matters mainly for unbooked Q1 days, which aren't quantified.\n- **Competition:** The whole product fleet benefits equally (Scorpio, Hafnia, International Seaways). There is nothing special to TRMD or ASC.\n- **Consensus:** Guidance was raised in November, after the war began, so high Q4 is expected. Analyst numbers unverified.\n\n**4. Catalyst and kill criteria**\n- There is no forced repricing within six weeks on the long side; Q4 results and Q1 bookings come around Feb\u2013Mar.\n- The real catalyst is the opposite way: a confirmed Hormuz reopening or ceasefire.\n- If the attacks ever turn into a full stop on clean product exports and the large-tanker rate jumps clearly above $350k/day while the stocks lag, I'd look again.\n\n**5. What to monitor**\n- **News queries:** \"Hormuz reopening agreement\", \"Iran US cea"
+ },
+ {
+  "id": 93,
+  "opened": "2026-12-22 00:17:06.201670",
+  "ticker": "TRMD",
+  "type": "energy-shipping",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 30,
+  "status": "killed",
+  "driver": "Iranian offer to restore normal operations in the Strait of Hormuz if the US fulfils Islamabad MoU obligations",
+  "mechanism": "A real reopening of the Strait of Hormuz would be the biggest positive event for TRMD; the 15-16 Dec Araghchi restatement is a conditional offer, not an agreement, and the market has already noticed it and ignored it.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "fail",
+    "reasoning": "A real reopening would be the biggest thing that could happen to TRMD, but this headline is not a reopening."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "The offer is weeks old, dates from Nov 1 and was restated 15-16 Dec, and has been sold before. TRMD rose 11.4% over 5 days after the headline."
+   },
+   {
+    "name": "transmission",
+    "verdict": "fail",
+    "reasoning": "No transmission until ships actually move."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "The attacks are escalating, not the offer. Two tankers and a bulk carrier were struck since Sunday, a tanker hit a mine, and a fourth tanker was hit by drones off Iraq."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "The Hafnia hand-out of TORM shares (20.36M shares, 19.85% of TORM) is a real supply overhang pulling the stock down for reasons unrelated to the war."
+   },
+   {
+    "name": "reaction",
+    "verdict": "fail",
+    "reasoning": "The market has learned to fade Iranian conditional offers. Only a US acceptance or ships visibly transiting would re-rate the war premium."
+   }
+  ],
+  "catalysts": [
+   "White House or State Department publicly accepts the Islamabad framework",
+   "A dated reopening of Hormuz is announced",
+   "Transits are seen resuming and war-risk premiums fall"
+  ],
+  "kill": [
+   "Attacks keep spreading, with mines confirmed by CENTCOM",
+   "TC1 product-tanker rates hold above $300k/day into January with no US engagement"
+  ],
+  "summary": "Verdict: don't short. The trigger fired on an old, conditional offer, not an agreement. Keep thesis #92 on watch and tighten the trigger. Tier: none. Verdict: pass (false trigger); thesis #92 stays WATCH, re-armed. Diligence unchanged and partial, so capped at small.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "",
+   "earnings_quality": "",
+   "product_scope": "",
+   "buyer_channel": "",
+   "materiality": "",
+   "competition": "",
+   "consensus_and_guidance": "",
+   "unverified": []
+  },
+  "cap_reasons": null,
+  "note": "**Verdict: don't short. The trigger fired on an old, conditional offer, not an agreement. Keep thesis #92 on watch and tighten the trigger.**\n\n## What fired, and why it's not the driver\nThe headline is a Modern Ghana repost of Araghchi's statement in Accra on 15\u201316 Dec. Iran has made this offer many times, so it isn't new and it isn't a deal:\n- \nIran is prepared to restore normal operations in the Strait of Hormuz within two days if the United States fulfils its obligations under the Islamabad Memorandum of Understanding\n. It's a statement of conditions only.\n- \nAraghchi's two-day offer is the plan he described on November 1\n. A seven-day version was made at the UN in September and \nUS President Donald Trump rejected this proposal\n. \nTrump said on December 1 that he is not looking for an agreement\n.\n- Washington still hasn't taken it up: \nWashington has not accepted it\n. A later report even carries the headline that Araghchi says there are \nNo Serious Talks With the US, and Hormuz Will Not Reopen Until Iran's Demands Are Met\n.\n- **The market has already seen it.** TRMD's 5-day gain of +11.4% (to $37.11) came after this headline, not before. The stock rose on the attacks and ignored the offer.\n\n## The war is getting worse, not ending\n- \nTwo tankers and a bulk carrier have been struck by unidentified projectiles in the Strait of Hormuz and Gulf of Oman since Sunday\n, according to UKMTO.\n- Iran's navy says \nan oil tanker caught fire Monday evening after hitting a naval mine in the eastern part of the Strait of Hormuz\n.\n- There's also a \nfourth tanker hit by drone attacks off Iraq\n.\n- \nBrent crude futures for February delivery edged up 0.1% to $90.12 per barrel\n. Oil shows no sign of pricing in peace.\n\n## The checks\n- **Real and big enough:** a real reopening would be the biggest thing that could happen to TRMD. This headline isn't one.\n- **Noticed:** yes. The offer is weeks old and has been sold before.\n- **Transmission:** none until ships actually move.\n- **Reversal:** it's the attacks that are escalating.\n- **Override:** the Hafnia hand-out of TORM shares (20.36M shares, 19.85% of TORM) is still a real supply overhang. It's the one thing pulling the stock down for reasons that have nothing to do with the war.\n- **Reaction:** the market has learned to fade Iranian conditional offers. Only a US acceptance or ships visibly transiting would re-rate the war premium.\n\n## Diligence\nUnchanged from the earlier note and still partial, so the idea is capped at small anyway. No tier above watch.\n\n## Catalyst and kill criteria\n**Catalyst for the short:**\n- The White House or State Department publicly accepts the Islamabad framework, or\n- A dated reopening is announced, or\n- Transits are seen resuming and war-risk premiums fall.\n\n**Kill criteria for the short:**\n- Attacks keep spreading (mines confirmed by CENTCOM), or\n- TC1 product-tanker rates hold above $300k/day into January with no US engagement.\n\n## Monitor\n- **News searches:** \"White House Islamabad memorandum Iran\", \"Hormuz transits resume\", \"war risk premium Hormuz falls\", \"Hafnia TORM shares distribution payment date\"\n- **URLs:**\n  - https://iranwarlive.com/recaps (daily recap)\n  - UKMTO advisories (ukmto.org)\n  - Lloyd's List Week in Charts\n\n## Re-armed triggers (replace the old keyword set)\nThe old set (\"Hormuz, reopen, agreement\") will keep firing on Iranian restatements, so I've replaced it:\n1. **Event, short TRMD/ASC:** \"Trump\", \"accepts\", \"Iran\", \"Hormuz\"\n2. **Event, short TRMD/ASC:** \"Hormuz\", \"reopened\", \"transits\"\n3. **Price, short TRMD:** a close below $33.00. That gives back the whole attack rally (about $33.3 before it), likely helped by Hafnia holders selling.\n\n```\nverdict: pass (false trigger); thesis #92 stays WATCH, re-armed\ntier: none\ndirection: short (conditional)\nhorizon_days: 30\ndriver_observable_today: no (conditional offer, US has not engaged; attacks escalating 20\u201321 Dec)\nnoticed: yes \u2013 offer dates from Nov 1 / restated 15\u201316 Dec; TRMD +11.4% 5d after it\ncatalyst: US acceptance of Islamabad MoU or observed resumption of Hormuz transits\nkill: confirmed mining/escalation; TC1 >$300k/d into Jan with no US engagement\ntriggers: [event short: Trump+accepts+Iran+Hormuz], [event short: Hormuz+reopened+transits], [price short: TRMD close < 33.00 USD]\ndiligence: partial (see thesis #92); caps at small\n```"
+ },
+ {
+  "id": 94,
+  "opened": "2026-12-22 00:18:03.744477",
+  "ticker": "TRMD",
+  "type": "product-tanker-equities",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 10,
+  "status": "killed",
+  "driver": "A US-Iran ceasefire or Hormuz reopening collapses the war premium in product-tanker rates and equities. It is not present today: Iran's foreign minister said on 18 Dec that there are no negotiations.",
+  "mechanism": "A confirmed ceasefire or Hormuz reopening removes the war premium in tanker stocks, and the drop would come within days. The 23 Sep 2026 proposal that fired the trigger was three months old and did not lead to an agreement.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "fail",
+    "reasoning": "Not as it fired. The trigger rests on a 23 Sep 2026 proposal, and a three-month-old proposal is not a reopening. The underlying risk is real: a confirmed deal would collapse the war premium, as shipping shares did in Oslo on 8 Apr 2026."
+   },
+   {
+    "name": "noticed",
+    "verdict": "concern",
+    "reasoning": "The September proposal was priced and then faded. The most recent move was up: TRMD +11.4% over 5 days to $37.11, and ASC to $19.03 on 18 Dec, after the 16-17 Dec attacks."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "Hafnia's hand-out of 20.36M TORM shares (about 19.85% of TORM) is a real supply overhang that leans short regardless of the war. It is not driven by headlines, and the share arrival date is unconfirmed."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "If a ceasefire were agreed, the drop would come within days, which is why the watch stays open. For now escalation continues: Iran is targeting ship-to-ship transfers and claiming more mine strikes."
+   }
+  ],
+  "catalysts": [
+   "An announced US-Iran agreement",
+   "A confirmed start of direct US-Iran talks on the 7 Dec Pakistani/Qatari ceasefire draft"
+  ],
+  "kill": [
+   "Further escalation: attacks on ship-to-ship transfers, mine strikes, more strikes on Iranian territory",
+   "TRMD/ASC making new highs as rates stay above $300k/day"
+  ],
+  "summary": "Verdict: watch, no position. The fired trigger was a false positive on a 23 Sep 2026 article. Direction is short, but only if a de-escalation is confirmed. The note states no probability or expected move. Triggers: TRMD closes below $33.00, ASC closes below $16.50, and an event headline containing Iran, ceasefire and agreed (or Hormuz and reopens) published within 48 hours, sent back for a fast check.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Not redone; search budget ran out after confirming the article date and recent news. Unverified for this pass.",
+   "earnings_quality": "Unverified for this pass; as in the prior note.",
+   "product_scope": "As in the prior note.",
+   "buyer_channel": "As in the prior note.",
+   "materiality": "As in the prior note.",
+   "competition": "As in the prior note.",
+   "consensus_and_guidance": "As in the prior note.",
+   "unverified": [
+    "Filings and earnings quality for this pass",
+    "Prices and news after 18-19 Dec",
+    "Hafnia TORM share hand-out distribution date (record date 18 Dec)"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "I recommend no trade on this trigger. It fired on a news story that is three months old, and the latest reporting I found points the other way. The short idea should stay on watch, with a stricter event trigger.\n\n## Research note: TRMD/ASC short trigger (\"Iran, ceasefire, Hormuz\")\n\n**What fired.** The headline was The National's \"Iran presents US with road map for regionwide ceasefire and Hormuz reopening\". Its URL is dated **23 Sep 2026** (thenationalnews.com/news/mena/2026/09/23/iran-us-meeting-new-york/). The plan was a ceasefire of up to 60 days, Hormuz reopening in stages, and an end to the US blockade. The news feed resurfaced the story; it is not news from 21\u201322 Dec. The market reacted to it three months ago, and it did not lead to an agreement.\n\n**What the latest reporting says (from 18 Dec back to early Nov)**\n- **18 Dec**, American Conservative day-295 update: Iran's foreign minister said the US and Iran are **not currently negotiating**. Iran also announced a Hormuz closure, citing weather, and claimed two more tankers hit mines.\n- **About 3 Dec**, CBS: Trump said the administration is **no longer interested in a deal** to end the war.\n- **4 Nov and 11 Nov**, Al Jazeera: Iran called the US reply to its seven conditions \"unconvincing\", denied any talks, and said Hormuz stays shut until its demands are met. The \"open within two days if the demands are met\" offer is the same conditional offer the earlier note flagged.\n- **19 Dec**, Al Jazeera: Iran is now targeting ship-to-ship cargo transfers. US officials asked shipping companies to increase Hormuz transits but offered no extra protection.\n- **7 Dec**, JINSA: Iran sent a new ceasefire draft through Pakistani and Qatari mediators, with no US response. This is the one piece of genuine de-escalation news, but it is a draft and nobody has agreed to it.\n\n**Checks**\n- **Is the driver real and big enough?** Not as it fired. A three-month-old proposal is not a reopening. The underlying risk is still real and lopsided: if a deal is confirmed, the war premium in tanker stocks collapses. Precedent: shipping shares fell sharply in Oslo on the 8 Apr 2026 ceasefire (TradeWinds).\n- **Already noticed?** The September proposal was priced and then faded. The most recent move was up: TRMD +11.4% over 5 days to $37.11, and ASC to $19.03 on 18 Dec, after the 16\u201317 Dec attacks.\n- **Override:** For TRMD, the Hafnia hand-out of 20.36M TORM shares (about 19.85% of TORM) is a real supply overhang. That leans short regardless of the war, but it is not driven by headlines and the date the shares arrive is still unconfirmed.\n- **Reaction:** If a ceasefire were actually agreed, the drop would come within days, which is why the watch stays open. For now, escalation continues: Iran is targeting ship-to-ship transfers and claiming more mine strikes.\n\n**Diligence:** Not redone. My search budget ran out after confirming the article date and recent news, so this cannot go above watch. Prices and news after 18\u201319 Dec are **unverified**.\n\n**Fix the trigger.** Three loose keywords match any recycled article. Next version:\n- Require the article to be published within the last 48 hours.\n- Use keywords that describe an agreement actually reached: (\"Iran\", \"ceasefire\", \"agreed\") or (\"Hormuz\", \"reopens\"), or (\"Iran\", \"US\", \"deal\", \"signed\").\n\n## Verdict fields\n- **verdict:** watch (pass on the fired trigger; it was a false positive on a 23 Sep 2026 article)\n- **direction:** short (only if a de-escalation is confirmed)\n- **tier:** watch, no position\n- **horizon_days:** 10\n- **driver:** A US\u2013Iran ceasefire or Hormuz reopening collapses the war premium in product-tanker rates and equities. It is not present today: Iran's foreign minister said on 18 Dec that there are no negotiations.\n- **catalyst:** An announced agreement, or a confirmed start of direct US\u2013Iran talks on the 7 Dec Pakistani/Qatari draft.\n- **kill criteria:** Further escalation (attacks on ship-to-ship transfers, mine strikes, more strikes on Iranian territory); TRMD/ASC making new highs as rates stay above $300k/day.\n- **diligence:** filings, earnings quality, product scope, buyer channel, materiality, competition and consensus: all as in the prior note, otherwise **unverified** for this pass. Hafnia's TORM share hand-out (record date 18 Dec) is still an open overhang, with the date the shares arrive unverified.\n- **monitor:**\n  - Queries: \"Iran US talks Hormuz\", \"Iran ceasefire draft response\", \"Hormuz reopen\", \"Hafnia TORM shares distribution payment\"\n  - URLs: en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis, ukmto.org, aljazeera.com Iran live pages, jinsa.org Iran war updates\n- **triggers (max 3):**\n  1. Price: TRMD **closes below $33.00** (fully gives back the 16\u201317 Dec attack rally; it was about $33.3 before) \u2192 short, small.\n  2. Price: ASC **closes below $16.50** (below its 15 Dec $16.59 base) \u2192 short, small.\n  3. Event: headline contains \"Iran\" + \"ceasefire\" + \"agreed\" (or \"Hormuz\" + \"reopens\"), **published within the last 48h** \u2192 short TRMD/ASC, send back for a fast check."
+ },
+ {
+  "id": 95,
+  "opened": "2026-12-22 00:42:48.036475",
+  "ticker": "DHT",
+  "type": "VLCC tanker equity (freight)",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 42,
+  "status": "open",
+  "driver": "VLCC spot rate decline (Baltic TD3C) from the Hormuz-driven rate spike",
+  "mechanism": "Spot VLCC rates fell sharply (TD3C down about 15% on the week to under WS686, roundtrip TCE about $717K/day, from about $1.05M/day on 4 Dec) as a shuttle tanker overhang and declining Hormuz and Gulf of Oman crude flows added tonnage. The note argues the rate unwind would pressure DHT and FRO, but Q4 is already booked at high rates, so the short is not taken now.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "concern",
+    "reasoning": "Real, but the size is overstated. The spot index is down 48%, yet the level is still several times what is needed for record earnings. Q1 bookings will reset lower than Q4 but well above Q3."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "Yes, it is priced and positioned. Bloomberg, Kpler and Lloyd's cover the slide, and the stocks bounced 12-16% in five days while TD3C fell. The market is trading Hormuz headlines and dividends, not the Baltic print."
+   },
+   {
+    "name": "transmission",
+    "verdict": "fail",
+    "reasoning": "In the next six weeks it runs the wrong way for a short. Q4 is already locked in at about 68% booked at high day rates, and the estimated Q4 dividend (about $2.9-3.2/share) would be paid to a short."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "Two-sided, and currently leaning against the short. Tankers were struck in the Strait of Hormuz on 20-21 Dec, and the lead's own kill condition (escalation re-spiking rates) is in play now."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "Yes. Hormuz geopolitics swamp the weekly fixture data. The real downside catalyst is a signed reopening deal, and no such deal was found as of 21 Dec."
+   },
+   {
+    "name": "reaction",
+    "verdict": "fail",
+    "reasoning": "When the market sees record Q4 TCE and a double-digit dividend, it is buy-the-news or neutral, not a de-rating. Brokers' average target of $27.00 sits above the $22.45 price."
+   }
+  ],
+  "catalysts": [
+   "Signed US-Iran Hormuz reopening agreement with transits clearly recovering",
+   "DHT mid-January Q4 TCE update (last year issued January 14)",
+   "DHT Q4 results and Q1 bookings around early February"
+  ],
+  "kill": [
+   "Hormuz attacks escalate",
+   "TD3C rebounds above WS850",
+   "DHT mid-January TCE update at or above $250K/day for the fleet",
+   "Q1 spot booked above $300K/day"
+  ],
+  "summary": "Verdict PASS on the short; status watch with event triggers only. Do not short DHT or FRO into the Q4 prints. Lead is short DHT (alt FRO), not taken. Probability and expected move are not stated in the note, so zero is entered as a placeholder.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "DHT 6-K of 8 Dec: buying 10 VLCC newbuild companies from an EPS affiliate for 16.9m shares plus about $991m capex. Schedule 13G of 15 Dec: 10.07% stake held by Quantum Crude. FRO 6-K of 9 Dec: AGM results only. Form 4s unverified.",
+   "earnings_quality": "FRO Q3 profit was $641.4M ($2.88/share), adjusted $530.9M ($2.38/share), difference largely a roughly $110M vessel-sale gain. DHT dividend is set on ordinary income.",
+   "product_scope": "Not applicable; these are VLCC freight services.",
+   "buyer_channel": "Spot charterers. Q4 is already about 68% fixed at about $560-580K/day.",
+   "materiality": "Rates are the entire earnings base. DHT market value is about $4.0bn on about 178m shares after the deal; implied Q4 dividend about $3/share.",
+   "competition": "Roughly 100 shuttle VLCCs returning to direct loadings, plus about 24 de-sanctioned ships that could return to mainstream trade.",
+   "consensus_and_guidance": "Q4 bookings were disclosed in November and are in consensus. Broker average target $27.00 vs $22.45 price.",
+   "unverified": [
+    "Form 4 insider filings",
+    "Hormuz reopening deal status beyond 21 Dec",
+    "Q1 booking levels"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**Verdict: PASS on the short. Status: watch, with event triggers only. Don't short DHT or FRO into the Q4 prints.**\n\n## Research note: VLCC rate unwind \u2192 short DHT / FRO\n\n**1. Driver as a mechanism.** The rate decline is real. The Baltic Exchange's final 2026 report has \nVLCC rates on the Gulf to China route (TD3C) down about 15% over the week to just under Worldscale 686, a roundtrip TCE of $717,388 a day\n. That is down from about $1.05M/day on 4 Dec, when \nTD3C fell another 47 points to WS987.81, a daily round-trip TCE of $1,048,523 for the standard Baltic VLCC\n. Kpler cites \na shuttle tanker overhang\n and \ndeclining Hormuz and Gulf of Oman crude flows compounding the regional tonnage overhang\n. Bloomberg's reason: \nan earlier surge in earnings drew more vessels into the market, boosting tonnage despite escalating attacks around Hormuz\n.\n\nThe short case argues that spot fell about 48% while the stocks are only 16-20% off their highs. That comparison is wrong. The stocks never priced $1.37M/day, so the gap is not mispricing. What matters is the level rates have fallen to compared with what the owners actually earn.\n\n- **Owners still earn far less than the index.** DHT's VLCCs realised \n$167,100 per day in the spot market\n in Q3, while Baltic TD3C was several times higher.\n- **The \"collapsed\" level is still enormous.** $717K/day on TD3C, or about $22/bbl on Kpler, is still roughly 3-4x what DHT realised in Q3, when the stock traded near today's price (60-day return +3%). Outside the war zone, \nAtlantic VLCC rates are around $200,000 per day, up 123% year on year\n.\n\n**2. Interrogating the driver**\n\n- **real_and_size: Real, but the size is overstated.** The spot index is down 48%, yet the level is still several times what is needed for record earnings. Q1 bookings will reset lower than Q4 but well above Q3.\n- **noticed: Yes, it's priced and positioned.** Bloomberg, Kpler and Lloyd's are all covering the slide. The stocks fell through November and early December, then bounced 12-16% in five days. DHT \nrose 6.4% to $22.34 on 18 Dec\n, the same week TD3C fell 15-31%. The market is trading the Hormuz headlines and the dividends, not the Baltic print.\n- **transmission: In the next six weeks it runs the wrong way for a short.** Q4 is already locked in:\n  - DHT has \n68% of available spot days booked for Q4 at $579,900 per day\n, plus 1,174 time-charter days at $100,200.\n  - Frontline has \n68% of VLCC days booked at $562,600 per day\n.\n  - My estimate for DHT: Q4 net income of about $500M+, so a dividend of roughly $2.9-3.2 a share (about 13-14% of the price, at a 100% payout). It would be declared around early February, and a short pays it.\n  - Last year DHT issued its Q4 TCE estimate on \nJanuary 14\n, so expect a record-TCE headline in mid-January.\n  - The Q1 booking reset only shows up with the Q4 results, and Q1 will still be booked at multiples of Q3.\n- **reversal: Two-sided, and currently leaning against the short.** \nA tanker and a bulk carrier caught fire after being struck with projectiles in the Strait of Hormuz\n on 21 Dec. UKMTO logged another tanker \nstruck on the bow in the Strait of Hormuz, 20 December 2026\n. The lead's own kill condition (escalation re-spiking rates) is in play now.\n- **override: Yes. Hormuz geopolitics swamp the weekly fixture data.** The real downside catalyst is a signed reopening deal. Precedent: the June framework deal \nwiped the Hormuz risk premium from oil and tanker stocks\n, and that week tankers fell about 8%. Our dossier finds no such deal as of 21 Dec.\n- **reaction: When the market sees the next data, it sees record Q4 TCE and a double-digit dividend.** That is buy-the-news or neutral, not a de-rating. Brokers sit around the price: TipRanks has \nan average target of $27.00\n for DHT against $22.45.\n\n**3. Catalysts and kill criteria**\n- For a short to work, Hormuz needs to reopen (a signed agreement plus transits clearly recovering) so the 100+ shuttle VLCCs are released. A weak Q1 booking disclosure would help only if it comes in below about $150K/day, which is very unlikely.\n- Kill any short if the attacks escalate, if TD3C rebounds above WS850, or if DHT's mid-January TCE update is at or above $250K/day for the fleet.\n\n**4. Diligence** (not needed for a watch verdict; recorded for completeness)\n- **filings:**\n  - DHT 6-K of 8 Dec: buying 10 VLCC newbuild companies from an EPS affiliate for 16.9m shares plus about $991m of capex.\n  - Schedule 13G of 15 Dec: \na 10.07% stake held by Quantum Crude\n.\n  - FRO 6-K of 9 Dec: AGM results only.\n  - Form 4s: unverified.\n- **earnings quality:**\n  - FRO's Q3 included gains. Profit was \n$641.4 million, or $2.88 per share, while adjusted profit reached $530.9 million, or $2.38 per share\n, the difference largely the roughly $110M vessel-sale gain.\n  - DHT's dividend is set on ordinary income.\n- **product scope:** Not applicable; these are VLCC freight services.\n- **buyer channel:** Spot charterers. Q4 is already fixed.\n- **materiality:** The driver is the entire earnings base. DHT's market value is about $4.0bn on about 178m shares after the deal.\n- **competition:** The roughly 100 shuttle VLCCs moving back to direct loadings, plus about 24 de-sanctioned ships that could return to mainstream trade.\n- **consensus and guidance:** Q4 bookings were disclosed in November, so they are in consensus.\n\n**5. Monitor**\n- **Searches:** \"Hormuz agreement Iran\", \"UKMTO tanker Hormuz\", \"Baltic TD3C\", \"DHT business update fourth quarter\", \"Frontline VLCC days booked first quarter\".\n- **URLs:**\n  - balticexchange.com/en/data-services/WeeklyRoundup.html\n  - kpler.com/blog\n  - sec.gov EDGAR filings for DHT (CIK 1331284) and FRO (CIK 913290)\n\n**Armed triggers (event only).** I'm not setting a price-only short, because it would run straight into a dividend of about 13%.\n1. Keywords \"Iran\", \"Hormuz\", \"agreement\", \"signed\" \u2192 short DHT/FRO, sent back for a fast check.\n2. Keywords \"Hormuz\", \"transits\", \"resume\" \u2192 short, sent back for a fast check.\n"
  }
 ]

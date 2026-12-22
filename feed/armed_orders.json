@@ -2858,10 +2858,10 @@
    "approve"
   ],
   "description": "Catches the decision; spread to $35 is mostly gone by the time the headline is public, so a quick look rather than an automatic trade.",
-  "status": "armed",
+  "status": "fired",
   "created": "2026-12-17 00:47:17.447206",
-  "fired": null,
-  "note": ""
+  "fired": "2026-12-22 00:43:16.192417",
+  "note": "news: Re-check watch: ZIM "
  },
  {
   "id": 160,
@@ -2876,10 +2876,10 @@
    "special dividend"
   ],
   "description": "Covers the outcome after a break, where ZIM pays out its cash.",
-  "status": "armed",
+  "status": "fired",
   "created": "2026-12-17 00:47:17.447216",
-  "fired": null,
-  "note": ""
+  "fired": "2026-12-22 00:43:17.516477",
+  "note": "news: Armed trigger fired: ZIM "
  },
  {
   "id": 161,
@@ -2891,7 +2891,7 @@
   "level": 28.0,
   "keywords": [],
   "description": "Close below $28.00: buying near estimated standalone value and getting the chance of approval for free.",
-  "status": "armed",
+  "status": "cancelled",
   "created": "2026-12-17 00:47:17.447218",
   "fired": null,
   "note": ""
@@ -3266,6 +3266,156 @@
   "description": "Project bond delay news",
   "status": "armed",
   "created": "2026-12-21 00:17:46.072953",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 183,
+  "thesis": 92,
+  "ticker": "TRMD",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "hormuz",
+   "reopen",
+   "agreement"
+  ],
+  "description": "Short TRMD/ASC on headline keywords Hormuz, reopen, agreement",
+  "status": "fired",
+  "created": "2026-12-22 00:03:17.205525",
+  "fired": "2026-12-22 00:16:18.193663",
+  "note": "news: Iran offers to reopen Strait of Hormuz within 48 hours if US honours Islamabad agreement \u2013 Foreign Minister Araghchi - Modern Ghana https://news.google.com/rss/articles/CBMimgFBVV95cUxPVUN1b2U4dW9wU21iN1A3Umd2TW5mVm9paXVyM2YzMFJWUDkxVzg1TnZOcDFkczVyNlZ0VXh3T3JzMlU2S2ZIWHEyMGFXS1JCRmlaTjFBWDVJRGNNUXhIQ2RaYXdXVERldlNkakhROXJ3THRNYjNpWi04RldBSHppSXJoT2xhMXE3MFRjcFVXWmNDV0g4VW1peUFn0gGYAUFVX3lxTFBLOFAxSFRaV1Z6c0ZheXZRcnQ1RlR3TUdVWXA0bzY4elMtWUg3Wi1lY29qVU9GVFpEeFBpWHJMSG9pRk90bHdpS2l2NDFPTFRtU"
+ },
+ {
+  "id": 184,
+  "thesis": 92,
+  "ticker": "TRMD",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "iran",
+   "ceasefire",
+   "hormuz"
+  ],
+  "description": "Short TRMD/ASC on headline keywords Iran, ceasefire, Hormuz",
+  "status": "fired",
+  "created": "2026-12-22 00:03:17.205530",
+  "fired": "2026-12-22 00:17:07.544994",
+  "note": "news: Iran 'presents US with road map for regionwide ceasefire and Hormuz reopening' - The National https://news.google.com/rss/articles/CBMihAFBVV95cUxPVmtiMG9jQlY5V2RDT2lJYzF0VmJfdi1QSEdSeDV5ZDI4OVZDRnpLRm1kQWZvNm5QS0ltWnEycFJMTm1aMnpOcl9iQkpBVTZhb252UlFZUWtKNHAyZWFoa2ZTdkV1aWVoQVpiVVFVOHJ2WkN2bFRXbnlrZGMyQkZlTVdRemk?oc=5"
+ },
+ {
+  "id": 185,
+  "thesis": 93,
+  "ticker": "TRMD",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "trump",
+   "accepts",
+   "iran",
+   "hormuz"
+  ],
+  "description": "Event, short TRMD/ASC: Trump, accepts, Iran, Hormuz",
+  "status": "armed",
+  "created": "2026-12-22 00:17:06.222019",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 186,
+  "thesis": 93,
+  "ticker": "TRMD",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "hormuz",
+   "reopened",
+   "transits"
+  ],
+  "description": "Event, short TRMD/ASC: Hormuz, reopened, transits",
+  "status": "armed",
+  "created": "2026-12-22 00:17:06.222023",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 187,
+  "thesis": 93,
+  "ticker": "TRMD",
+  "direction": "short",
+  "kind": "price",
+  "op": "close_below",
+  "level": 33.0,
+  "keywords": [],
+  "description": "Price, short TRMD: a close below $33.00",
+  "status": "armed",
+  "created": "2026-12-22 00:17:06.222025",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 188,
+  "thesis": 95,
+  "ticker": "DHT",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "iran",
+   "hormuz",
+   "agreement",
+   "signed"
+  ],
+  "description": "Short DHT/FRO, sent back for a fast check",
+  "status": "cancelled",
+  "created": "2026-12-22 00:42:48.059827",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 189,
+  "thesis": 95,
+  "ticker": "DHT",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "hormuz",
+   "transits",
+   "resume"
+  ],
+  "description": "Short, sent back for a fast check",
+  "status": "fired",
+  "created": "2026-12-22 00:42:48.059834",
+  "fired": "2026-12-22 21:25:21.057746",
+  "note": "news: LNG Carrier Transits at Hormuz Resume: 20 in September, According to Kpler - energynews.pro https://news.google.com/rss/articles/CBMimwFBVV95cUxNdk5zUFpKYnduRXFTRWc3REpYUUlFZWRsQzNfR3ZtY0lRc1E0NmFWX09wSTR4Q2w2dEx5cGh5TUlrV2hrTGJpYlVWU05fMGlOY05RNG5TazZwYTdhdTdmOW5PTW1nUGJmR2dCZTNscWF4QnhJdWk1YzJMZ3R4QkFwQkxnMUR4NTBKVjZtTGtCaG5EMFNIMG5kX0duWQ?oc=5"
+ },
+ {
+  "id": 190,
+  "thesis": 95,
+  "ticker": "DHT",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "dht",
+   "first quarter",
+   "booked"
+  ],
+  "description": "Re-check after Q4 release; short only if Q1 spot is booked below about $150K/day",
+  "status": "cancelled",
+  "created": "2026-12-22 00:42:48.059836",
   "fired": null,
   "note": ""
  }
