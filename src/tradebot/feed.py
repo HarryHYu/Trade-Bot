@@ -55,7 +55,7 @@ def bundle(days: int = 30) -> dict[str, str | bytes]:
                                             notional=p.notional, created=p.created_at, filled=p.filled_at, closed=p.closed_at,
                                             note=p.note) for p in props])
         evals = db.scalars(select(Decision).where(Decision.kind.in_(["evaluated", "lead_dismissed", "proposal_blocked",
-                                                                      "thesis_opened", "earnings_predicted", "earnings_scored"]),
+                                                                      "thesis_opened", "earnings_predicted", "earnings_scored", "read_twice"]),
                                                   Decision.ts >= since).order_by(Decision.id)).all()
         files["decisions.json"] = _j([dict(ts=d.ts, kind=d.kind, ref=d.ref, payload=d.payload) for d in evals])
         files["armed_orders.json"] = _j([dict(id=o.id, thesis=o.thesis_id, ticker=o.ticker, direction=o.direction, kind=o.kind,

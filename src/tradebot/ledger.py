@@ -374,7 +374,7 @@ VERDICT_WEIGHT = {"reasoning_error": 1.0, "signal_missed": 0.8, "right_reason": 
 DRIVER_TYPES = ["earnings_beat_or_miss", "guidance_change", "input_cost_shift", "demand_data", "product_launch",
                 "m_and_a", "activist_or_stake", "short_squeeze_or_positioning", "analyst_action", "index_or_flow",
                 "regulatory_or_legal", "macro_rates_or_fx", "commodity_price", "sector_rotation", "management_change",
-                "financing_or_dilution", "fraud_or_short_report", "geopolitics", "other"]
+                "financing_or_dilution", "fraud_or_short_report", "geopolitics", "trial_data", "other"]
 
 
 @_locked
