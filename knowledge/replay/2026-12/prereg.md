@@ -171,3 +171,20 @@ The clue did not survive a second look: without results filings, trades on filin
 
 **All unseen agreed live trades together** (28 Oct to 26 Nov news, results filings, third test): 634 trades, 53% right, **+0.51% each after costs against the average idea of the
 day, 90% range -0.10 to +1.09**. This is the number to quote for the readers, not the +2.0% of one set.
+
+## Fourth test: a different kind of second reader (24 Dec, written before any of these reads exist)
+
+**Why.** On the used ideas of 28 Oct to 26 Nov, four more readers were tried. The two Opus readers rank ideas almost identically (rank correlation 0.94), so "both must agree" is
+nearly one opinion counted twice. Sonnet and Haiku, with the same instructions, ranked the ideas as well (rank correlation with the outcome +0.22 and +0.20 against +0.17 and
++0.16) and more independently (0.50 to 0.66 with the others). Trades of Opus and Sonnet agreeing: 122, +3.8% against +2.9% for the Opus pair. That stretch was kind to every
+reader, and these were picked from about thirty combinations, so it proves nothing yet.
+
+**Test.** Sonnet, Haiku and a day-ranking Opus (sees all ideas of a day together) read the 1,117 ideas of the third test, blind, same instructions as before. Opus's own reads of these ideas are
+known and failed (+0.10%). Scoring as in the third test.
+
+1. **Main question: Opus (reader A) and Sonnet must agree.** It replaces the Opus pair on the live bot if its trades average more than the Opus pair's on these ideas **and** its rank
+   correlation (mean of both signed chances) is at least 2 standard errors above zero. It counts as a proven edge only if the mean after costs has a 90% range above zero.
+2. Second question: does the average of Opus, Sonnet and Haiku rank ideas better than the Opus pair (+0.068)?
+3. Third question: long the best fifth, short the worst fifth of each day-ranking file: above zero after costs?
+
+If 1 fails, the live readers stay as they are. If no arm is above zero, the readers' live trades are cut back further instead.
