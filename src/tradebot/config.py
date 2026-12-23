@@ -25,6 +25,7 @@ class Settings(BaseSettings):
     triage_model: str = "claude-haiku-5-5"
     research_model: str = "claude-opus-5-5"
     prediction_model: str = "claude-opus-5-5"
+    reader_model: str = "claude-opus-5-6"    # the model the December 2026 replay was run with, so live reads match the test
     research_effort: str = "high"
     max_research_per_day: int = 8
     # Multi-agent diligence on any thesis that clears the first pass

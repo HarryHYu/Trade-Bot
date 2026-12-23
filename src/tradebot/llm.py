@@ -16,12 +16,14 @@ T = TypeVar("T", bound=BaseModel)
 # USD per million tokens: (input, output, cache read). Cache writes are 1.25x input.
 PRICES = {
     "claude-haiku-5-5": (0.10, 0.50, 0.01),
-    "claude-sonnet-5-5": (2.0, 10.0, 0.20),
+    "claude-sonnet-5-5": (2.0, 10.0, 0.10),
+    "claude-sonnet-5-6": (2.0, 10.0, 0.10),
     "claude-opus-5-5": (4.0, 20.0, 0.20),
+    "claude-opus-5-6": (4.0, 20.0, 0.20),
     "claude-fable-5-1": (10.0, 50.0, 0.25),
 }
 WEB_SEARCH_USD = 0.01
-FALLBACK_MODELS = {"claude-fable-5-1", "claude-opus-5-5", "claude-sonnet-5-5"}
+FALLBACK_MODELS = {"claude-fable-5-1", "claude-opus-5-5", "claude-opus-5-6", "claude-sonnet-5-5", "claude-sonnet-5-6"}
 
 
 class BudgetExceeded(RuntimeError):

@@ -54,3 +54,4 @@ Every change made by a review shift: date | change | evidence | expected effect 
   share right and mean 5-session result of `read_twice` decisions against the replay numbers; stop it if 60 trades average below zero.
 - 2026-12-24 | Reader trades that are not up 1R are sold after 5 sessions, not 10 | in both replays 5 sessions beat 10 (capped mean +1.8 vs +0.3 and +1.6 vs +1.1) | shorter holds | mean result by days held.
 - 2026-12-24 | Budget: readers 20%, explorers 30% to 25%, research 48% to 38%, reviews 8% to 5% (reviews run on the Ultra plan) | reads cost about $2 a day | - | -
+- 2026-12-24 | The two readers run on the newer Opus (same price), with one retry; Sonnet cache reads priced at $0.10, not $0.20 | the replay was run with that model, so live reads now match the test; spend had been slightly overstated | reads the same quality as the replay | share of ideas with both reads present, agreement rate (replay: 83% same direction).

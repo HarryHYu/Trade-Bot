@@ -87,3 +87,20 @@ def test_results_filings_are_read_first_even_without_a_flag(desk, monkeypatch):
     readers._pool(10)
     with db.session() as s:
         assert len(s.scalars(db.select(db.Lead).where(db.Lead.signal_kind == "results")).all()) == 1   # one lead per filing
+
+
+def test_a_failed_read_is_retried_and_then_uses_the_ordinary_model(desk, monkeypatch):
+    models = []
+    good = readers.claude()
+
+    class Flaky:
+        def parse(self, purpose, model, *a, **k):
+            models.append(model)
+            if model == "claude-opus-5-6":
+                raise ValueError("cut-off JSON")
+            return good.parse(purpose, model, *a, **k)
+    monkeypatch.setattr(readers, "claude", lambda: Flaky())
+    readers.run()
+    assert models.count("claude-opus-5-6") == 4 and models.count(readers.get_settings().research_model) == 2
+    with db.session() as s:
+        assert all(d.payload["a"] and d.payload["b"] for d in s.scalars(db.select(db.Decision).where(db.Decision.kind == "read_twice")))

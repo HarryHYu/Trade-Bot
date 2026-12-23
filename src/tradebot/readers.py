@@ -226,12 +226,16 @@ def run() -> list[int]:
         which, b = job
         # The second reader gets the cases in the opposite order, so the two reads share no position effects.
         text = ("\n" + "#" * 60 + "\n").join(cases[i][1] + "\n" + back for i in (b if which == "a" else b[::-1]))
-        try:
-            return which, claude().parse(f"reader_{which}", s.research_model, SYSTEM, text, Reads, effort=s.research_effort,
-                                         max_tokens=24000).cases
-        except Exception:
-            log.exception("reader %s failed", which)
-            return which, []
+        want, have = set(b), {}
+        for model in (s.reader_model, s.reader_model, s.research_model):   # one retry, then the ordinary research model
+            try:
+                have |= {r.id: r for r in claude().parse(f"reader_{which}", model, SYSTEM, text, Reads, effort=s.research_effort,
+                                                         max_tokens=24000).cases if r.id in want and r.id not in have}
+            except Exception:
+                log.exception("reader %s failed on %s", which, model)
+            if want <= set(have):
+                break
+        return which, list(have.values())
     got: dict[str, dict[str, Read]] = {"a": {}, "b": {}}
     with ThreadPoolExecutor(4) as ex:
         for which, reads in ex.map(read, jobs):
