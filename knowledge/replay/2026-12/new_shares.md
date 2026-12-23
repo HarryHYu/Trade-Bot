@@ -42,3 +42,10 @@ The stop and the five sessions were looked at on both periods, so treat those tw
 
 **Built** (`src/tradebot/newshares.py`): shorts at the smallest size, at most 8 at a time; nobody buys such a stock for 7 days; the readers are told; the simulator now charges borrowing.
 Funds are left out: they issue shares every day. **How it is judged:** after 40 live trades the average must be above zero after costs, or it goes.
+
+## Second check, fixed before the data arrived (24 Dec): 8-K item 3.02 on the old years
+
+The live rule also acts on 8-Ks with item 3.02 (unregistered sales), which the first test could not cover. The SEC's per-company lists do carry the items and exact times, and are being
+downloaded now. Same rule, January 2022 to September 2025: swing 6%+, $20M+ a day, $5+, one case per stock per ten sessions, entry at the first open after the filing was accepted,
+exit at the fifth close, against the 15 nearest stocks without any new-shares filing in ten sessions. **Item 3.02 stays only if the mean is below zero with t under -2.**
+Known gap: companies with more than about 1,000 filings since then are cut off at the older end.
