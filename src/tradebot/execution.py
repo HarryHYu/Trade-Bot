@@ -6,7 +6,8 @@ import datetime as dt
 import logging
 import uuid
 
-from .broker import Alpaca, get_broker
+from . import hedge
+from .broker import get_broker
 from .config import get_settings, load_yaml
 from .db import Proposal, Thesis, is_halted, log_decision, select, session, utcnow
 from .risk import check_portfolio, exit_decision, size
@@ -46,7 +47,8 @@ def propose_for_thesis(thesis_id: int) -> list[int]:
         sz.qty = round(sz.qty * mult, 4) if sz.qty % 1 else max(int(sz.qty * mult), 1)
         sz.notional, sz.risk_usd = sz.notional * mult, sz.risk_usd * mult
         sz.reasons.append(why)
-    violations = check_portfolio(th.ticker, sz.notional, equity, br.positions(), day_pnl_pct, th.tier, th.direction)
+    own = [p for p in br.positions() if p["symbol"] != hedge.symbol()]   # the hedge takes no slot and lowers risk
+    violations = check_portfolio(th.ticker, sz.notional, equity, own, day_pnl_pct, th.tier, th.direction)
     with session() as db:
         from .risk import same_theme
         cap = load_yaml("risk.yaml").get("max_theme_positions", 3)
@@ -54,6 +56,8 @@ def propose_for_thesis(thesis_id: int) -> list[int]:
                           .where(Proposal.state.in_(LIVE), Proposal.role != "hedge", Thesis.id != th.id)).scalars().unique().all()
         if db.scalar(select(Proposal.id).where(Proposal.symbol == th.ticker, Proposal.state.in_(LIVE), Proposal.role != "hedge").limit(1)):
             violations.append(f"already in {th.ticker}")   # one position per name: a second would double it or net against it
+        if th.ticker == hedge.symbol():
+            violations.append(f"{th.ticker} is the hedge")
         # Only the readers label the theme; elsewhere security_type is a kind of stock ("biotech"), which is not one bet.
         by_reader = lambda x: (x.meta or {}).get("source") == "readers"
         if by_reader(th) and sum(by_reader(x) and x.direction == th.direction and same_theme(x.security_type, th.security_type) for x in live) >= cap:
@@ -75,20 +79,6 @@ def propose_for_thesis(thesis_id: int) -> list[int]:
         db.add(main)
         db.flush()
         ids = [main.id]
-        r = load_yaml("risk.yaml")
-        hedge_sym = r.get("hedge_beta_with")
-        small = equity < r.get("small_account_below_usd", 2000)
-        if not small and th.tier in r.get("hedge_on_tiers", []) and hedge_sym and hedge_sym != th.ticker:
-            hp = br.last_price(hedge_sym)
-            hq = int(sz.notional * r.get("hedge_ratio", 0.5) / hp)
-            if hq >= 1:
-                h = Proposal(thesis_id=thesis_id, parent_id=main.id, role="hedge", symbol=hedge_sym,
-                             side="sell" if main.side == "buy" else "buy", qty=hq, entry_ref_price=hp,
-                             notional=hq * hp, rationale=f"beta hedge for #{main.id}",
-                             client_order_id=f"tb-{uuid.uuid4().hex[:20]}", expires_at=expires)
-                db.add(h)
-                db.flush()
-                ids.append(h.id)
         log_decision(db, "proposed", thesis_id, proposals=ids, sizing=sz.__dict__)
     auto_approve(ids)
     return ids

@@ -3,15 +3,19 @@ its calls are scoring. Built from the broker, the database and the ledger; no mo
 from __future__ import annotations
 
 import datetime as dt
+import logging
 import statistics as st
 from pathlib import Path
 
 from sqlalchemy import func
 
-from . import budget, ledger
+from . import budget, hedge, ledger, scoreboard
 from .broker import get_broker
 from .db import Item, Lead, Mission, Proposal, Thesis, select, session, utcnow
 from .llm import spend_by_key
+
+
+log = logging.getLogger(__name__)
 
 
 def _pct(x: float | None) -> str:
@@ -45,7 +49,8 @@ def build(hours: int = 24) -> str:
             for p in pos:
                 q, avg, cur = float(p["qty"]), float(p["avg_entry_price"]), float(p["current_price"])
                 lines.append(f"  {p['symbol']} {'long' if q > 0 else 'short'} {abs(q):g} @ {avg:.2f} -> {cur:.2f} "
-                             f"({_pct((cur / avg - 1) * (1 if q > 0 else -1))}, ${float(p['unrealized_pl']):+,.0f})")
+                             f"({_pct((cur / avg - 1) * (1 if q > 0 else -1))}, ${float(p['unrealized_pl']):+,.0f})"
+                             + (" market hedge" if p["symbol"] == hedge.symbol() else ""))
         else:
             lines.append("No open positions.")
     except Exception as e:
@@ -105,6 +110,7 @@ def build(hours: int = 24) -> str:
         lines.append(f"Ideas: {sum(e > 0 for e in edges)}/{len(edges)} directional calls right vs benchmark, average edge {_pct(st.mean(edges))}")
         lines.append("By who picked them:\n" + ledger.source_summary(today))
     lines.append("Rejected ideas:\n" + ledger.rejection_summary(today))
+    lines.append(scoreboard.summary())
 
     # spend
     lines.append(f"\nAPI: month ${sum(spend_by_key().values()):.2f}; {budget.status().splitlines()[0]}")
@@ -115,6 +121,10 @@ def send_daily() -> None:
     from . import telegram
     ledger.merge_judgements()
     ledger.auto_resolve()
+    try:
+        scoreboard.update()
+    except Exception:   # a price look-up must not cost the owner the daily review
+        log.exception("scoreboard not updated")
     ledger.check()
     ledger.report()
     telegram.send(build(), topic="Brief")

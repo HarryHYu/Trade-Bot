@@ -119,3 +119,18 @@ same day, minus costs, single trades capped at 20% either way.
 1.65). Both: reader trades on news may use standard size. Only the first: smallest size. Mean below zero: readers are switched off for new trades.
 
 **Also reported, fixed now:** trades where the average stated chance is 55% or more against the others; the uncapped mean; longs and shorts; the two halves of the period.
+
+## Market hedge (24 Dec, worked out on the two used news sets, so not a test result)
+
+The agreed trades that can really be placed are mostly long (net 79% of the money in Oct to Nov, 68% in December). Sum of trade returns in percent, equal size, after costs:
+
+| Set | No hedge | Short the home index against each trade |
+|---|---|---|
+| 28 Oct to 26 Nov | +96, daily swing 56, worst fall 192 | +218, daily swing 26, worst fall 79 |
+| December | +196, daily swing 40, worst fall 134 | +196, daily swing 36, worst fall 90 |
+
+The better return in Oct to Nov is luck (the market fell); the smaller swings are the point: the skill is in choosing between stocks, so the account should not also bet
+on the market. Live since 24 Dec as one VOO position against all reader trades together (`hedge.py`).
+
+`scoreboard.py` now scores every live read the same way as these tests. It gave the same number as the test script on 58 of 60 cases; the other two came from
+a different home index, now the same map.

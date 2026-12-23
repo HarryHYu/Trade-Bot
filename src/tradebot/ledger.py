@@ -117,16 +117,13 @@ def last_close(symbol: str) -> tuple[str, float]:
     return r[0], r[4]
 
 
+BENCHMARKS = {"AX": "^AXJO", "L": "^FTSE", "KS": "^KS11", "KQ": "^KS11", "TW": "^TWII", "T": "^N225", "HK": "^HSI", "DE": "^GDAXI",
+              "PA": "^FCHI", "MI": "^STOXX50E", "AS": "^STOXX50E", "TO": "^GSPTSE", "V": "^GSPTSE"}
+
+
 def benchmark_for(symbol: str) -> str:
-    if symbol.endswith(".AX"):
-        return "^AXJO"
-    if symbol.endswith(".L"):
-        return "^FTSE"
-    if symbol.endswith(".KS"):
-        return "^KS11"
-    if symbol.endswith(".TW"):
-        return "^TWII"
-    return "SPY"
+    """The home index, the same map as in the December 2026 tests; SPY for the rest."""
+    return BENCHMARKS.get(symbol.rsplit(".", 1)[1], "SPY") if "." in symbol else "SPY"
 
 
 # ---------- trades ----------

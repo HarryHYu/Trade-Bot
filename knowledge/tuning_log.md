@@ -88,3 +88,5 @@ Every change made by a review shift: date | change | evidence | expected effect 
 - 2026-12-24 | Trading hours for 25 more exchanges (Milan, India, Zurich, Oslo, Shanghai and others; Tokyo now closes 15:30); orders that cannot fill are dropped after 5
   days | anything not listed was treated as New York, so Milan could only fill for two hours and India at a stale price | non-US ideas fill at their own open | -
 
+- 2026-12-24: one index hedge (VOO) against the net exposure of reader trades; the old per-trade hedge (off, and it would have closed everybody's hedge) removed. Evidence in replay/2026-12/prereg.md.
+- 2026-12-24: `scoreboard.py`: every idea read twice is scored after 5 sessions against the average idea of its day; shown in the daily review and the desk feed. Home index per exchange now as in the tests.

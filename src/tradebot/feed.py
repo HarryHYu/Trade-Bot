@@ -14,7 +14,7 @@ from typing import Any
 import httpx
 from sqlalchemy import func
 
-from . import ledger
+from . import ledger, scoreboard
 from .config import get_settings
 from .db import ApiUsage, ArmedOrder, Decision, Lead, Mission, Proposal, Thesis, select, session, utcnow
 
@@ -33,7 +33,8 @@ def bundle(days: int = 30) -> dict[str, str | bytes]:
     ledger.merge_judgements()
     ledger.auto_resolve()
     files["REPORT.md"] = ledger.report()
-    for name in ("trades", "predictions", "leads"):
+    files["scoreboard.md"] = scoreboard.summary() + "\n"
+    for name in ("trades", "predictions", "leads", "reads"):
         files[f"ledger/{name}.json"] = _j(ledger.load(name))
     png = Path(ledger._dir()) / "equity.png"
     if png.exists():

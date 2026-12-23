@@ -7,7 +7,7 @@ and learns from every outcome.
 ```
 collectors (every 10 min) -> Haiku triage (every 5 min) -> leads
 leads -> Opus research with web search (every 30 min) -> thesis with 6 checks -> conviction tier
-thesis -> risk engine sizing + hard limits + SPY hedge -> proposal -> Telegram Approve/Reject
+thesis -> risk engine sizing + hard limits -> proposal -> Telegram Approve/Reject
 approved -> Alpaca bracket order (stop + target) -> fills tracked -> post-mortem -> lessons in knowledge/
 ```
 
@@ -53,7 +53,7 @@ trend hold, cut dead money fast. No bets that need an event months away (`config
 - Exits are bot-managed every minute: initial stop at 1.5 ATR, stop to breakeven at +0.75R, trailing stop from +1R,
   hard target at 3R or the expected move, a dead-money time stop after 10 trading days for trades not yet up 1R, and
   an immediate exit if the thesis is killed. Winners are never time-stopped.
-- Risk: 0.5% of equity per trade, up to 20 positions, 8% max per name, unhedged by default.
+- Risk: 0.5% of equity per trade, up to 20 positions, 8% max per name. One index position hedges the net exposure of the reader trades (`hedge.py`).
 
 ## Research quality: multi-agent diligence
 

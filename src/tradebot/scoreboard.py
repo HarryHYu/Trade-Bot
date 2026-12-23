@@ -1,0 +1,121 @@
+"""Do the readers have skill? Every idea read twice is scored after five sessions, traded or not, exactly as in the December
+2026 tests (knowledge/replay/2026-12/prereg.md): next open to fifth close, minus the benchmark, minus the average of all ideas read
+for the same day. The last step matters: on 720 results filings the readers looked good against the index and were no better
+than buying everything. No model calls."""
+from __future__ import annotations
+
+import datetime as dt
+import logging
+import random
+import statistics as st
+from collections import defaultdict
+from typing import Any
+
+from . import ledger
+from .db import Decision, Item, Lead, select, session, utcnow
+
+log = logging.getLogger(__name__)
+SESSIONS, MIN_PEERS, CAP = 5, 6, 20.0
+
+
+def _outcome(ticker: str, read_at: dt.datetime) -> dict[str, Any] | None:
+    """Benchmark-relative percent move of a long from the first open after the read to the fifth close; None until it is over."""
+    from . import market
+    from .simbroker import fx_to_usd
+    from .readers import _done
+    b = _done(market.bars(ticker, "6mo"), ticker)
+    f = [x for x in b if x["t"] > read_at][:SESSIONS]
+    if len(f) < SESSIONS:
+        return None
+    before = [x for x in b if x["t"] <= read_at][-20:]
+    ix = market.bars(ledger.benchmark_for(ticker), "6mo")
+    a = next((x for x in ix if x["t"].date() >= f[0]["t"].date()), None)
+    z = [x for x in ix if x["t"].date() <= f[-1]["t"].date()]
+    if not a or not z:
+        return None
+    move = (f[-1]["c"] / (f[0]["o"] or f[0]["c"]) - z[-1]["c"] / (a["o"] or a["c"])) * 100
+    dv = st.mean(x["c"] * x["v"] for x in before) * fx_to_usd(ticker) if before else 0
+    return dict(day=f[0]["t"].date().isoformat(), move=round(move, 3), cost=0.2 if dv >= 5e7 else 0.6)
+
+
+def update(max_new: int = 150) -> int:
+    """Score the reads whose five sessions are over; results are kept in the ledger, so each is looked up once."""
+    rows = ledger.load("reads")
+    have = {r["id"] for r in rows}
+    now, new = utcnow(), []
+    with session() as db:
+        ds = [(d.id, d.ts, d.ref, d.payload) for d in db.scalars(select(Decision).where(
+            Decision.kind == "read_twice", Decision.ts <= now - dt.timedelta(days=6), Decision.ts >= now - dt.timedelta(days=40)).order_by(Decision.id))]
+        src = {}
+        for _, _, ref, _ in ds:
+            ld = db.get(Lead, int(ref)) if str(ref).isdigit() else None
+            it = db.get(Item, ld.item_id) if ld else None
+            src[ref] = "results" if it and "2.02" in ((it.meta or {}).get("items") or []) else (it.source if it else "")
+    for did, ts, ref, p in ds:
+        if did in have or not (p.get("a") and p.get("b")) or len(new) >= max_new:
+            continue
+        try:
+            o = _outcome(p["ticker"], ts)
+        except Exception as e:
+            log.info("no outcome for %s: %s", p["ticker"], type(e).__name__)
+            continue
+        if o:
+            sign = lambda r: 1 if r["direction"] == "long" else -1
+            new.append(dict(id=did, ticker=p["ticker"], source=src.get(ref, ""), side=sign(p["a"]) if p.get("agreed") else 0,
+                            p=round((p["a"]["p_beat_5d"] + p["b"]["p_beat_5d"]) / 2, 4),
+                            score=round(sum((r["p_beat_5d"] - .5) * sign(r) for r in (p["a"], p["b"])) / 2, 4),
+                            driver=p["a"]["driver"][:140]) | o)
+    if new:
+        ledger.save("reads", rows + new)
+    return len(new)
+
+
+def relative(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Adds `rel`: the move minus the average of the other ideas entered the same day. Days with fewer than six ideas are left out."""
+    by = defaultdict(list)
+    for r in rows:
+        by[r["day"]].append(r["move"])
+    return [r | {"rel": r["move"] - (sum(by[r["day"]]) - r["move"]) / (len(by[r["day"]]) - 1)} for r in rows if len(by[r["day"]]) >= MIN_PEERS]
+
+
+def _ranks(v: list[float]) -> list[float]:
+    """Ranks with ties shared, so that many equal probabilities do not make up an order."""
+    o = sorted(v)
+    first, last = {}, {}
+    for i, x in enumerate(o):
+        first.setdefault(x, i)
+        last[x] = i
+    return [(first[x] + last[x]) / 2 for x in v]
+
+
+def trades(rows: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """Agreed trades against the average idea of their day, after costs, single trades capped; 90% range by resampling days."""
+    a = [(r["day"], max(-CAP, min(CAP, r["side"] * r["rel"])) - r["cost"]) for r in rows if r["side"]]
+    if len(a) < 10:
+        return None
+    by = defaultdict(list)
+    for d, x in a:
+        by[d].append(x)
+    rnd, days, m = random.Random(1), list(by), []
+    for _ in range(1000):
+        s = [x for d in rnd.choices(days, k=len(days)) for x in by[d]]
+        m.append(sum(s) / len(s))
+    m.sort()
+    v = [x for _, x in a]
+    return dict(n=len(v), days=len(days), right=sum(x > 0 for x in v) / len(v), mean=st.mean(v), low=m[50], high=m[949])
+
+
+def summary() -> str:
+    rows = relative(ledger.load("reads"))
+    if len(rows) < 30:
+        return f"Reader skill: {len(rows)} ideas scored so far, 30 needed for a first look."
+    s, r = _ranks([x["score"] for x in rows]), _ranks([x["rel"] for x in rows])
+    ic = st.correlation(s, r) if len(set(s)) > 1 and len(set(r)) > 1 else 0.0
+    out = [f"Reader skill over {len(rows)} ideas read (5 sessions, against the average idea of the same day, after costs):",
+           f"  ranking {ic:+.2f} (chance alone reaches {1.65 / len(rows) ** .5:.2f}; the tests had +0.12 to +0.17 on news)"]
+    for name, sub in (("both agree", rows), ("  news", [x for x in rows if x["source"] != "results"]), ("  results", [x for x in rows if x["source"] == "results"]),
+                      ("  chance said 55%+", [x for x in rows if x["p"] >= .55]), ("  chance said under 55%", [x for x in rows if x["p"] < .55])):
+        t = trades(sub)
+        if t:
+            out.append(f"  {name}: {t['n']} on {t['days']} days, {t['right']:.0%} right, {t['mean']:+.1f}% each (90% range {t['low']:+.1f} to {t['high']:+.1f})")
+    return "\n".join(out)

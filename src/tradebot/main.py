@@ -7,7 +7,7 @@ import logging
 import httpx
 from apscheduler.schedulers.blocking import BlockingScheduler
 
-from . import brain, collectors, digest, earnings, evaluate, execution, explore, inbox, ledger, reflection, review, telegram
+from . import brain, collectors, digest, earnings, evaluate, execution, explore, hedge, inbox, ledger, reflection, review, telegram
 from .config import get_settings
 from .db import init_db, kv_get, session
 
@@ -86,6 +86,7 @@ def trade_cycle() -> None:
     execution.execute_approved()
     execution.sync_fills()
     execution.manage_exits()
+    hedge.rebalance()
 
 
 def heartbeat() -> None:
