@@ -267,3 +267,19 @@ def test_small_account_can_take_a_small_position_in_an_expensive_stock(world):
     bars = [dict(h=850, l=800, c=825)] * 30
     sz = risk.size("small", "long", 830, 10_000, bars, 8.7)
     assert sz and 0 < sz.qty < 1 and sz.risk_usd <= 25.01
+
+
+def test_no_more_than_three_positions_on_one_theme(world):
+    fake, prices = world
+    ids = []
+    with db.session() as s:
+        for i in range(5):
+            tk = f"TH{i}"
+            prices[tk] = 100.0
+            t = db.Thesis(ticker=tk, security_type="AI credit stress" if i < 4 else "single company", driver="d", mechanism="m", direction="long",
+                          probability=.6, expected_move_pct=10, horizon_days=9, tier="small", checks=[], summary="s")
+            s.add(t)
+            s.flush()
+            ids.append(t.id)
+    made = [bool(execution.propose_for_thesis(i)) for i in ids]
+    assert made == [True, True, True, False, True]

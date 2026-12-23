@@ -47,6 +47,13 @@ def propose_for_thesis(thesis_id: int) -> list[int]:
         sz.reasons.append(why)
     violations = check_portfolio(th.ticker, sz.notional, equity, br.positions(), day_pnl_pct, th.tier, th.direction)
     with session() as db:
+        from .risk import same_theme
+        cap = load_yaml("risk.yaml").get("max_theme_positions", 3)
+        live = db.execute(select(Thesis).join(Proposal, Proposal.thesis_id == Thesis.id)
+                          .where(Proposal.state.in_(["proposed", "approved", "submitted", "filled"]), Proposal.role != "hedge",
+                                 Thesis.direction == th.direction, Thesis.id != th.id)).scalars().unique().all()
+        if sum(same_theme(x.security_type, th.security_type) for x in live) >= cap:
+            violations.append(f"already {cap} open {th.direction} positions on the theme '{th.security_type}'")
         if violations:
             log_decision(db, "proposal_blocked", thesis_id, violations=violations)
             blocked = True

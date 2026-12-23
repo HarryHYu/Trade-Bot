@@ -132,3 +132,8 @@ def test_no_buying_right_after_a_huge_jump():
     assert risk.chasing("long", b[:3], 10.2, 25) is None
     assert "not chasing" in risk.chasing("long", b[:3], 13.5, 25)        # today's move counts too
     assert risk.chasing("long", b + [dict(h=14, l=14, c=14)] * 6, 14, 25) is None    # old jumps do not
+
+
+def test_same_theme_is_about_the_bet_not_the_label():
+    assert risk.same_theme("AI credit stress", "ai credit stress shorts") and risk.same_theme("biotech-binary", "biotech-binary")
+    assert not risk.same_theme("single company", "single company") and not risk.same_theme("AI credit stress", "freight upcycle margins")

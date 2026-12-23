@@ -82,6 +82,13 @@ def check_portfolio(symbol: str, notional: float, equity: float, positions: list
     return v
 
 
+def same_theme(a: str, b: str) -> bool:
+    """Do two free-text theme labels describe the same bet? Half their words in common; 'single company' never matches."""
+    skip = {"single", "company", "the", "and", "stock"}
+    x, y = (set(re.findall(r"[a-z]{3,}", (s or "").lower())) - skip for s in (a, b))
+    return bool(x and y) and len(x & y) / len(x | y) >= 0.5
+
+
 def chasing(direction: str, bars: list[dict[str, Any]], price: float, limit_pct: float, sessions: int = 5) -> str | None:
     """Buying right after a huge one-day jump loses money: in 5,785 US stocks and in both 2026 replays such jumps mostly faded."""
     if direction != "long" or not limit_pct or len(bars) < 2:
