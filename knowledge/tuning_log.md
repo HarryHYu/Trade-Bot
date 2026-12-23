@@ -30,3 +30,14 @@ Every change made by a review shift: date | change | evidence | expected effect 
   automatically, event triggers (keywords in new items) send the idea back to Opus fast; checked every 3 min | 16/16 Opus
   theses were watch with explicit "would short if X" conditions (e.g. CoreWeave loan pulled or priced >8.5%), 0 trades |
   watch ideas convert to trades when their conditions hit | fired triggers per week and the outcome of armed trades.
+- 2026-12-24 | Trigger loop fixed: event triggers ignore the bot's own items (evaluator, watch_recheck, armed_trigger), Haiku
+  confirms the condition really happened, one re-check per ticker per 24h, a new thesis supersedes old triggers | 29 of 60
+  event fires matched the bot's own notes; IREN produced 13 theses | far fewer junk re-checks | event fires per week and how
+  many cite a real, satisfied news item.
+- 2026-12-24 | 8-specialist follow-up diligence only for theses that are trades (small and above) | it ran on 45 watch ideas
+  and was the largest cost ($252 of ~$470 in 30 days) with nothing to protect | diligence spend falls sharply | diligence $
+  per trade opened.
+- 2026-12-24 | Fractional shares in the simulator | MU long was called and blocked: 1 share exceeded the $25 risk budget |
+  small positions possible in expensive stocks | "could not size" rejections should be zero.
+- 2026-12-24 | Raw export of every item with its triage verdict (desk-raw branch) | only 30 Haiku discards a day were visible |
+  reviews can find what was thrown away.

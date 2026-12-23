@@ -124,6 +124,9 @@ def run() -> None:
         if get_settings().github_feed_token:
             feed.export()
     sch.add_job(_safe(daily_export), "cron", hour=8, minute=28)
+    from . import feed as _feed
+    # Catches up after a start (12 days per run), then sends one finished day a day
+    sch.add_job(_safe(_feed.export_raw), "interval", minutes=10, max_instances=1, next_run_time=now + dt.timedelta(minutes=3))
     sch.add_job(_safe(ledger.auto_resolve), "cron", hour="*/6", minute=5)
     sch.add_job(_safe(_job("reviews", reflection.weekly_review)), "cron", day_of_week="sat", hour=9)
     telegram.start_listener()

@@ -88,7 +88,7 @@ def bundle(days: int = 30) -> dict[str, str | bytes]:
     return files
 
 
-def push(files: dict[str, str | bytes], message: str) -> str:
+def push(files: dict[str, str | bytes], message: str, branch: str = BRANCH, root: str = "feed") -> str:
     s = get_settings()
     if not s.github_feed_token:
         raise RuntimeError("GITHUB_FEED_TOKEN is not set: /setkey GITHUB_FEED_TOKEN <token>")
@@ -96,7 +96,7 @@ def push(files: dict[str, str | bytes], message: str) -> str:
     token = s.github_feed_token.strip().split()[0]
     h = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
     with httpx.Client(headers=h, timeout=60) as c:
-        ref = c.get(f"{api}/git/ref/heads/{BRANCH}")
+        ref = c.get(f"{api}/git/ref/heads/{branch}")
         parent = ref.json()["object"]["sha"] if ref.status_code == 200 else None
         base_tree = c.get(f"{api}/git/commits/{parent}").json()["tree"]["sha"] if parent else None
         tree = []
@@ -104,9 +104,9 @@ def push(files: dict[str, str | bytes], message: str) -> str:
             if isinstance(data, bytes):
                 blob = c.post(f"{api}/git/blobs", json={"content": base64.b64encode(data).decode(), "encoding": "base64"})
                 blob.raise_for_status()
-                tree.append({"path": f"feed/{path}", "mode": "100644", "type": "blob", "sha": blob.json()["sha"]})
+                tree.append({"path": f"{root}/{path}", "mode": "100644", "type": "blob", "sha": blob.json()["sha"]})
             else:
-                tree.append({"path": f"feed/{path}", "mode": "100644", "type": "blob", "content": data})
+                tree.append({"path": f"{root}/{path}", "mode": "100644", "type": "blob", "content": data})
         t = c.post(f"{api}/git/trees", json={"tree": tree} | ({"base_tree": base_tree} if base_tree else {}))
         t.raise_for_status()
         commit = c.post(f"{api}/git/commits", json={"message": message, "tree": t.json()["sha"],
@@ -114,9 +114,9 @@ def push(files: dict[str, str | bytes], message: str) -> str:
         commit.raise_for_status()
         sha = commit.json()["sha"]
         if parent:
-            c.patch(f"{api}/git/refs/heads/{BRANCH}", json={"sha": sha}).raise_for_status()
+            c.patch(f"{api}/git/refs/heads/{branch}", json={"sha": sha}).raise_for_status()
         else:
-            c.post(f"{api}/git/refs", json={"ref": f"refs/heads/{BRANCH}", "sha": sha}).raise_for_status()
+            c.post(f"{api}/git/refs", json={"ref": f"refs/heads/{branch}", "sha": sha}).raise_for_status()
     return sha
 
 
@@ -128,3 +128,50 @@ def export() -> str:
         raise RuntimeError(redact(f"{type(e).__name__}: {e}")) from None
     log.info("desk feed exported %s", sha)
     return sha
+
+
+RAW_BRANCH = "desk-raw"
+
+
+def export_raw(max_days: int = 12) -> int:
+    """Everything the cheap models saw, one gzipped JSONL per day on the desk-raw branch: each item with its triage verdict
+    (title, url and a short excerpt, not the article), and every lead with what happened to it. Review shifts use it to
+    find what was thrown away. Resumes where it stopped; past days are sent once, today is left for tomorrow."""
+    import gzip
+    from sqlalchemy import func as f
+    from .db import Item, kv_get, kv_set
+    if not get_settings().github_feed_token:
+        return 0
+    today = utcnow().replace(hour=0, minute=0, second=0, microsecond=0)
+    with session() as db:
+        last = kv_get(db, "raw_export_through")
+        first = db.scalar(select(f.min(Item.observed_at)))
+    if first is None:
+        return 0
+    day = dt.datetime.fromisoformat(last) if last else first.replace(hour=0, minute=0, second=0, microsecond=0)
+    files: dict[str, str | bytes] = {}
+    while day < today and len(files) < max_days * 2:
+        end = day + dt.timedelta(days=1)
+        with session() as db:
+            items = [json.dumps(dict(id=i.id, src=i.source, tier=i.source_tier, title=i.title, url=i.url, pub=i.published_at,
+                                     seen=i.observed_at, x=(i.text or "")[:300], triage=i.triage), default=str)
+                     for i in db.scalars(select(Item).where(Item.observed_at >= day, Item.observed_at < end))]
+            leads = [json.dumps(dict(id=l.id, item=l.item_id, tickers=l.tickers, theme=l.theme, kind=l.signal_kind,
+                                     prio=l.priority, urg=l.urgency, status=l.status, why=l.summary, created=l.created_at,
+                                     resolved=l.resolved_at, notes=(l.notes or "")[:3000]), default=str)
+                     for l in db.scalars(select(Lead).where(Lead.created_at >= day, Lead.created_at < end))]
+        if items:
+            files[f"items/{day:%Y-%m-%d}.jsonl.gz"] = gzip.compress("\n".join(items).encode(), 9)
+        if leads:
+            files[f"leads/{day:%Y-%m-%d}.jsonl.gz"] = gzip.compress("\n".join(leads).encode(), 9)
+        day = end
+    if files:
+        try:
+            push(files, f"Raw export through {day:%Y-%m-%d}", RAW_BRANCH, "raw")
+        except Exception as e:
+            from .telegram import redact
+            raise RuntimeError(redact(f"{type(e).__name__}: {e}")) from None
+    with session() as db:
+        kv_set(db, "raw_export_through", day.isoformat())
+    log.info("raw export: %s files, through %s", len(files), day.date())
+    return len(files)

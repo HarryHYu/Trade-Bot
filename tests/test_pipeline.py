@@ -212,3 +212,55 @@ def test_armed_price_trigger_turns_watch_into_trade(world, monkeypatch):
         p = s.scalars(db.select(db.Proposal)).one()
         assert p.side == "sell" and p.state == "approved"
     assert any(l["source"] == "opus_armed" for l in ledger.load("leads"))
+
+
+def _watch(ticker="XYZ"):
+    with db.session() as s:
+        th = db.Thesis(ticker=ticker, driver="d", mechanism="m", direction="short", probability=0.4, expected_move_pct=15,
+                       horizon_days=10, tier="watch", checks=[], summary="s", meta={"fast": True})
+        s.add(th)
+        s.flush()
+        return th.id
+
+
+def test_event_trigger_ignores_own_items_and_denials(world, monkeypatch):
+    from tradebot import armed
+    checked = []
+
+    def happened(desc, direction, item):
+        checked.append(item[1])
+        return armed.TriggerMatch(satisfied="pulled" in item[1] and "not" not in item[1], reason="r")
+    monkeypatch.setattr(armed, "_really_happened", happened)
+    monkeypatch.setattr(brain, "research_lead", lambda lid, fast=False: None)
+    tid = _watch()
+    armed.arm(tid, [brain.Trigger(kind="event", direction="short", keywords=["xyz", "loan"], description="XYZ loan pulled")])
+
+    def item(src, title, n):
+        with db.session() as s:
+            s.add(db.Item(source=src, source_tier=2, external_id=f"{src}{n}", title=title, text="", published_at=db.utcnow()))
+    for n, src in enumerate(sorted(armed.INTERNAL_SOURCES)):
+        item(src, "Armed trigger fired: XYZ loan pulled", n)
+    assert armed.check() == [] and checked == []                 # the bot's own notes never count
+    item("news", "XYZ says loan not pulled", 1)
+    assert armed.check() == [] and len(checked) == 1
+    assert armed.check() == [] and len(checked) == 1             # a refused item is not paid for twice
+    item("news", "XYZ loan pulled by lenders", 2)
+    assert len(armed.check()) == 1
+    tid2 = _watch()
+    armed.arm(tid2, [brain.Trigger(kind="event", direction="short", keywords=["xyz", "loan"], description="again")])
+    assert armed.check() == []                                   # one re-check per ticker per day
+
+
+def test_watch_ideas_do_not_get_the_full_diligence(world, monkeypatch):
+    called = []
+    monkeypatch.setattr("tradebot.diligence.run", lambda brief, fast=False: called.append(brief))
+    monkeypatch.setattr(brain, "diligence_budget_left", lambda: True)
+    _watch()
+    assert brain.followup_diligence() == 0 and called == []
+
+
+def test_small_account_can_take_a_small_position_in_an_expensive_stock(world):
+    from tradebot import risk
+    bars = [dict(h=850, l=800, c=825)] * 30
+    sz = risk.size("small", "long", 830, 10_000, bars, 8.7)
+    assert sz and 0 < sz.qty < 1 and sz.risk_usd <= 25.01

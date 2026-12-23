@@ -7,15 +7,42 @@ import datetime as dt
 import logging
 from typing import Any
 
-from .db import ArmedOrder, Item, Lead, Thesis, log_decision, select, session, utcnow
+from pydantic import BaseModel
+
+from .db import ArmedOrder, Decision, Item, Lead, Thesis, log_decision, select, session, utcnow
 
 log = logging.getLogger(__name__)
+
+# Items the bot writes for itself. They quote trigger texts, so matching them would make a trigger fire itself.
+INTERNAL_SOURCES = {"evaluator", "watch_recheck", "armed_trigger"}
+COOLDOWN_HOURS = 24   # at most one event re-check per ticker per day
+
+
+class TriggerMatch(BaseModel):
+    satisfied: bool
+    reason: str
+
+
+def _really_happened(desc: str, direction: str, item: tuple) -> TriggerMatch:
+    """Keywords only say the words appear. Haiku reads the item and says whether the condition itself is now true."""
+    from .config import get_settings
+    from .llm import claude
+    _, title, url, text, published = item
+    return claude().parse(
+        "evaluate_trigger", get_settings().triage_model,
+        "You check whether a news item satisfies a trading trigger. satisfied=true only if the item reports that the "
+        "condition HAS happened, for the company the trigger is about, as new information. False if it is denied, only "
+        "expected, called for, proposed or possible, if it concerns another company, or if it is old news.",
+        f"TRIGGER ({direction}): {desc}\n\nITEM published {published}\n{title}\n{url or ''}\n{(text or '')[:3000]}",
+        TriggerMatch, max_tokens=1000)
 
 
 def arm(thesis_id: int, triggers: list[Any], max_n: int = 3) -> int:
     n = 0
     with session() as db:
         th = db.get(Thesis, thesis_id)
+        for old in db.scalars(select(ArmedOrder).where(ArmedOrder.ticker == th.ticker, ArmedOrder.status == "armed")):
+            old.status, old.note = "superseded", f"replaced by thesis #{thesis_id}"
         for tr in triggers[:max_n]:
             if tr.kind == "price" and (tr.op == "none" or tr.level is None):
                 continue
@@ -64,11 +91,30 @@ def check() -> list[str]:
                 fired, note = True, f"price {px:.4g} {'above' if op == 'close_above' else 'below'} {level:.4g}"
         else:
             with session() as db:
-                items = db.scalars(select(Item).where(Item.observed_at >= created).order_by(Item.id.desc()).limit(3000)).all()
-                hit = next((i for i in items if all(k in f"{i.title or ''} {i.text[:2000]}".lower() for k in kws)), None)
-                hit_info = (hit.id, hit.title, hit.url) if hit else None
-            if hit_info:
-                fired, note = True, f"news: {hit_info[1]} {hit_info[2] or ''}"
+                if db.scalars(select(Decision.id).where(Decision.kind == "armed_fired", Decision.ref == str(tid),
+                                                        Decision.ts >= now - dt.timedelta(hours=COOLDOWN_HOURS))).first() or \
+                   db.scalars(select(ArmedOrder.id).where(ArmedOrder.ticker == tk, ArmedOrder.kind == "event",
+                                                          ArmedOrder.status == "fired",
+                                                          ArmedOrder.fired_at >= now - dt.timedelta(hours=COOLDOWN_HOURS))).first():
+                    continue
+                seen = set((db.get(ArmedOrder, oid).note or "").split(",")) - {""}   # items already checked and refused
+                items = db.scalars(select(Item).where(Item.observed_at >= created, Item.source.not_in(INTERNAL_SOURCES))
+                                   .order_by(Item.id.desc()).limit(3000)).all()
+                hits = [(i.id, i.title, i.url, i.text, i.published_at) for i in items
+                        if str(i.id) not in seen and (i.published_at is None or i.published_at >= created - dt.timedelta(days=1))
+                        and all(k in f"{i.title or ''} {i.text[:2000]}".lower() for k in kws)][:3]
+            for h in hits:
+                try:
+                    m = _really_happened(desc, direction, h)
+                except Exception:
+                    log.exception("trigger check failed for armed order %s", oid)
+                    break
+                if m.satisfied:
+                    fired, note = True, f"news: {h[1]} {h[2] or ''} ({m.reason[:150]})"
+                    break
+                with session() as db:
+                    o = db.get(ArmedOrder, oid)
+                    o.note = ",".join([x for x in (o.note or "").split(",") if x][-60:] + [str(h[0])])
         if not fired:
             continue
         with session() as db:

@@ -27,3 +27,22 @@ def test_secrets_are_never_echoed(monkeypatch):
     monkeypatch.setattr(telegram, "get_settings", lambda: Settings(github_feed_token="github_pat_ABCDEFGH12345678"))
     msg = telegram.redact("Illegal header value b'Bearer github_pat_ABCDEFGH12345678\\n/export' and ghp_zzzzzzzz9")
     assert "ABCDEFGH" not in msg and "zzzz" not in msg and "***" in msg
+
+
+def test_raw_export_sends_each_finished_day_once(tmp_path, monkeypatch):
+    import datetime as dt
+    import gzip
+    import json
+    from tradebot import db
+    db.init_db(f"sqlite:///{tmp_path}/raw.db")
+    monkeypatch.setattr(feed, "get_settings", lambda: Settings(github_feed_token="t"))
+    sent = []
+    monkeypatch.setattr(feed, "push", lambda files, msg, branch, root: sent.append((files, branch, root)))
+    with db.session() as s:
+        for d in (3, 2, 0):
+            s.add(db.Item(source="n", external_id=str(d), title=f"day-{d}", text="x" * 900, triage={"driver": "y"},
+                          observed_at=db.utcnow() - dt.timedelta(days=d)))
+    assert feed.export_raw() == 2 and sent[0][1:] == ("desk-raw", "raw")
+    row = json.loads(gzip.decompress(list(sent[0][0].values())[0]))
+    assert row["title"] == "day-3" and len(row["x"]) == 300 and row["triage"] == {"driver": "y"}
+    assert feed.export_raw() == 0 and len(sent) == 1     # nothing new, and today waits until it is finished

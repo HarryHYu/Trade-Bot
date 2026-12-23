@@ -500,7 +500,8 @@ def followup_diligence() -> int:
     n = 0
     with session() as db:
         rows = [t for t in db.scalars(select(Thesis).where(Thesis.status == "open")).all()
-                if (t.meta or {}).get("fast") and not (t.meta or {}).get("full_diligence_done")]
+                if (t.meta or {}).get("fast") and not (t.meta or {}).get("full_diligence_done")
+                and t.tier in ("small", "standard", "big")]   # a watch idea has no trade to review
     for th in rows:
         if not diligence_budget_left():
             break

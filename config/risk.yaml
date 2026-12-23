@@ -1,6 +1,7 @@
 # Hard limits enforced in code after every model decision. The model cannot override these.
 max_risk_per_trade_pct: 0.5        # max loss at stop, % of equity (many small trades)
 tier_risk_multiplier: {small: 0.5, standard: 1.0, big: 1.5}
+fractional_shares: true            # the simulator can hold fractions; turn off for a broker that cannot short them
 max_position_pct: 8                # max notional in one name, % of equity
 max_gross_exposure_pct: 120
 max_open_positions: 20

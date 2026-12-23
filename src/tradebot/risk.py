@@ -40,14 +40,17 @@ def size(tier: str, direction: str, price: float, equity: float, bars: list[dict
     risk_usd = equity * risk_pct / 100 * r["tier_risk_multiplier"].get(tier, 0)
     if risk_usd <= 0:
         return None
-    rnd = (lambda q: math.floor(q * 1000) / 1000) if small else math.floor  # fractional shares when small
+    # Fractional shares for the small account and wherever risk.yaml allows them (the simulator): otherwise a $10k account
+    # cannot take a small position in any stock whose stop distance is more than $25 (MU was blocked this way).
+    fractional = small or r.get("fractional_shares", False)
+    rnd = (lambda q: math.floor(q * 1000) / 1000) if fractional else math.floor
     qty = rnd(risk_usd / stop_dist)
     reasons = ["small-account mode: fractional, long only, no hedge"] if small else []
     cap = equity * r.get("small_account_max_position_pct" if small else "max_position_pct", r["max_position_pct"]) / 100
     if qty * price > cap:
         qty = rnd(cap / price)
         reasons.append("capped by max position size")
-    if qty * price < (1 if small else price):
+    if qty <= 0 or qty * price < (1 if small else 20 if fractional else price):
         return None
     sign = 1 if direction == "long" else -1
     stop = price - sign * stop_dist
