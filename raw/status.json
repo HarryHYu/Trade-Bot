@@ -1,39 +1,38 @@
 {
- "at": "2026-12-23T22:43:10",
+ "at": "2026-12-23T23:13:10",
  "started": "2026-12-23T22:41:10",
  "code": "938e7c751f",
  "items_24h": {
   "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 1104,
-  "sec/4": 1055,
+  "sec/4": 1024,
   "sec/8-K": 198,
   "sec/6-K": 130,
-  "news/consumer-heat": 109,
+  "news/consumer-heat": 112,
   "news/DayOne licence": 89,
-  "gnews-roblox": 83,
+  "gnews-roblox": 87,
+  "news/supply-shocks": 78,
   "news/Hormuz LNG tanker": 71,
-  "news/supply-shocks": 71,
+  "news/cyber": 62,
   "news/JKM spot LNG weekly": 61,
   "news/Japan Tobacco Imperial": 61,
-  "news/S&P Nvidia downgrade": 60,
-  "news/animal-disease": 60,
-  "news/cyber": 60,
+  "news/animal-disease": 61,
   "news/Petronet inventory loss": 59,
   "news/Petronet board meeting results": 58,
-  "news/oil-supply": 54,
-  "news/datacenters": 51,
+  "news/S&P Nvidia downgrade": 58,
+  "news/oil-supply": 56,
+  "news/datacenters": 53,
   "news/ByteDance data centre loans Johor": 47,
-  "news/trade-rules": 42,
-  "news/collapses": 41,
-  "news/recalls": 40,
-  "news/IREN financing": 37,
+  "news/trade-rules": 44,
+  "news/IREN financing": 42,
+  "news/recalls": 41,
+  "news/collapses": 40,
   "news/plant-outages": 37,
-  "gnews-oil": 34
+  "news/BIS licence ByteDance Malaysia": 34
  },
  "leads_24h": {
   "emergency/watch": 1,
-  "evaluated/new": 23,
-  "official/new": 33,
-  "official/reviewed": 49,
+  "evaluated/new": 26,
+  "official/reviewed": 80,
   "witness/reviewed": 1
  },
  "decisions_24h": {
@@ -102,7 +101,7 @@
   ],
   "evaluate": [
    33,
-   0.82
+   0.887
   ],
   "evaluate_emergency": [
    3,
@@ -129,58 +128,64 @@
    0.014
   ],
   "triage": [
-   4805,
-   1.128
+   4815,
+   1.133
   ]
  },
  "items_1h": {
-  "sec/6-K": 130,
-  "sec/4": 77,
-  "sec/8-K": 51,
-  "news/collapses": 8,
-  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 8,
-  "sec/SCHEDULE 13D": 6,
-  "gnews-oil": 3,
-  "sec/424B5": 3,
-  "gnews-roblox": 2,
-  "news/Trump Media bitcoin sold": 2,
+  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 24,
+  "news/IREN financing": 7,
+  "news/consumer-heat": 7,
+  "news/supply-shocks": 7,
+  "gnews-roblox": 5,
+  "news/trade-rules": 4,
+  "sec/8-K": 4,
+  "evaluator": 3,
+  "news/biotech": 3,
+  "news/datacenters": 3,
+  "gnews-oil": 2,
+  "news/CoreWeave grace period": 2,
+  "news/IREN convertible": 2,
+  "news/Vivakor reverse split Nasdaq deficiency": 2,
   "news/animal-disease": 2,
-  "news/consumer-heat": 2,
   "news/cyber": 2,
-  "news/strikes": 2,
-  "news/IREN Microsoft financing": 1,
-  "news/Nebius prepayment financing": 1,
-  "news/Nscale Monarch financing": 1,
-  "news/Nvidia restatement 4.02": 1,
-  "news/Raylan Finance notes": 1,
-  "news/TeraWulf equity offering": 1,
-  "news/TeraWulf pricing senior secured notes": 1,
-  "news/neocloud financing": 1,
-  "news/recalls": 1,
-  "news/supply-shocks": 1,
-  "news/takeovers": 1
+  "news/fda": 2,
+  "news/oil-supply": 2,
+  "news/recalls": 2,
+  "roblox/top-earning": 2,
+  "roblox/top-playing-now": 2,
+  "steam/players": 2,
+  "news/Core Scientific 8-K": 1,
+  "news/CoreWeave loan closes / funded": 1,
+  "news/Gigabyte Nvidia export review": 1
  },
  "leads_1h": {
-  "official/new": 30
+  "evaluated/new": 3,
+  "official/reviewed": 10
  },
  "decisions_1h": {
-  "emergency_check": 3
+  "emergency_check": 1,
+  "evaluated": 1
  },
  "spend_1h": {
+  "evaluate": [
+   1,
+   0.084
+  ],
   "evaluate_emergency": [
-   3,
-   0.021
+   1,
+   0.01
   ],
   "selftest": [
-   40,
-   0.307
+   24,
+   0.185
   ],
   "triage": [
-   308,
-   0.077
+   126,
+   0.035
   ]
  },
- "untriaged": 3,
+ "untriaged": 1,
  "missions_waiting": 0,
  "theses_24h": [
   {
@@ -232,12 +237,14 @@
  ],
  "allowance_usd": {
   "day": 18.15,
-  "left": 3.67,
-  "readers": 3.63,
+  "left": 3.56,
+  "readers": 3.56,
   "explore": -0.93,
-  "evaluate": 0.46,
+  "evaluate": 0.38,
   "research": 0.19,
   "review": 0.91
  },
- "errors_since_start": {}
+ "errors_since_start": {
+  "tradebot.collectors._safe_page:222 WARNING": 3
+ }
 }
