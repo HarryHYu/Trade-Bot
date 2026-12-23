@@ -24,3 +24,11 @@ Sonnet gave. Ranges come from resampling whole days and themes, because many ide
 at once per final candidate.
 
 **Success** is judged first on whether the stated reason was right (hindsight review), and only second on price.
+
+## Added before any earnings decision was made: earnings test
+
+Every US stock trading $5M+ a day that filed an 8-K with Item 2.02 between 27 Nov and 22 Dec (130). *Before* arm: decide at the
+last close before the report; scored on the next session's close against SPY. *After* arm: decide at the close of the first
+session after it, enter at the next open; scored after 5 sessions against SPY (minimum 3). Compared with the opposite side,
+always long, always short, and (after arm) simply following or fading the first day's move. Costs 0.2% round trip. Past reactions,
+headlines and prices only; no analyst consensus table and no options prices, so this is a floor on what the bot would know.
