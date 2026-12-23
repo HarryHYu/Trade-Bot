@@ -523,12 +523,12 @@ def _judgements_file() -> Path:
         return Path("knowledge/judgements.json")
 
 
-@_locked
 def _jkey(lead: dict[str, Any]) -> str:
     """Lead ids restart in every ledger (repo and server both have an L19), so the id alone would overwrite another idea."""
     return f"{lead['id']}|{lead['ticker']}|{lead['flagged']}"
 
 
+@_locked
 def merge_judgements() -> int:
     """Server side: copy judgements committed by review shifts (knowledge/judgements.json) into the live ledger."""
     jf = _judgements_file()
