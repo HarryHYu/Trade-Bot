@@ -41,3 +41,7 @@ Every change made by a review shift: date | change | evidence | expected effect 
   small positions possible in expensive stocks | "could not size" rejections should be zero.
 - 2026-12-24 | Raw export of every item with its triage verdict (desk-raw branch) | only 30 Haiku discards a day were visible |
   reviews can find what was thrown away.
+- 2026-12-24 | SEC filings are now opened and read (filings.py): press release, guidance, deal and restatement text, insider
+  open-market buys; exact form types; only companies trading $5M+ a day; every 4 minutes | the feed stored only the cover
+  line, so 60% of all items were blank to triage (it said so on 3,603), and "4" also matched 5,494 bank notes | fewer, readable
+  items | share of filings with a driver; leads that start from a filing.

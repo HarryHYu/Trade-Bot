@@ -79,22 +79,6 @@ def reddit(subs: list[dict[str, Any]]) -> int:
     return store(out)
 
 
-def sec_filings(forms: list[str]) -> int:
-    """Latest filings feed from EDGAR. Form 4 = insider trades, 8-K = material events."""
-    s = get_settings()
-    out = []
-    for form in forms:
-        url = f"https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type={form}&count=100&output=atom"
-        r = httpx.get(url, headers={"User-Agent": s.sec_user_agent}, timeout=30)
-        for e in feedparser.parse(r.text).entries:
-            out.append(dict(
-                source=f"sec/{form}", source_tier=1, external_id=e.get("id", e.get("link")),
-                url=e.get("link"), title=e.get("title"), text=(e.get("summary") or "")[:3000],
-                published_at=_ts(e.get("updated_parsed")), meta={"form": form},
-            ))
-    return store(out)
-
-
 def youtube(channels: list[dict[str, Any]]) -> int:
     """New uploads per channel with transcript. Velocity is tracked via meta.views on re-poll."""
     s = get_settings()
@@ -214,7 +198,6 @@ def run_all() -> dict[str, int]:
                                    for s in by.get("news_query", [])]),
         "reddit": lambda: reddit([{"name": s.key, "tier": s.tier} for s in by.get("subreddit", [])]),
         "youtube": lambda: youtube([{"id": s.key, "name": s.name, "tier": s.tier} for s in by.get("youtube_channel", [])]),
-        "sec": lambda: sec_filings(load_yaml("sources.yaml").get("sec_forms", ["8-K", "4"])),
         "alpaca_news": alpaca_news,
         "roblox": lambda: roblox_games([int(s.key) for s in by.get("roblox_game", [])]),
         "roblox_charts": roblox_charts,

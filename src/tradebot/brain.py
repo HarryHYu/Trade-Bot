@@ -58,7 +58,7 @@ def triage_pending(limit: int = 200) -> int:
     made = 0
     discards: list[tuple] = []
     for it in items:
-        body = f"SOURCE: {it.source} (tier {it.source_tier})\nTITLE: {it.title}\nMETA: {json.dumps(it.meta)[:500]}\n\n{it.text[:3000]}"
+        body = f"SOURCE: {it.source} (tier {it.source_tier})\nTITLE: {it.title}\nMETA: {json.dumps(it.meta)[:500]}\n\n{it.text[:6000 if it.source.startswith('sec/') else 3000]}"
         try:
             t = claude().parse("triage", s.triage_model, TRIAGE_SYSTEM, body, TriageOut, max_tokens=2000)
         except Exception as e:

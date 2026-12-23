@@ -94,6 +94,8 @@ def run() -> None:
     from zoneinfo import ZoneInfo
     now = dt.datetime.now(ZoneInfo(s.timezone))
     sch.add_job(_safe(collectors.run_all), "interval", minutes=10, max_instances=1, next_run_time=now)
+    from . import filings
+    sch.add_job(_safe(filings.collect), "interval", minutes=4, max_instances=1, next_run_time=now + dt.timedelta(seconds=40))
     sch.add_job(_safe(_job("triage", brain.triage_pending)), "interval", minutes=5, max_instances=1,
                 next_run_time=now + dt.timedelta(minutes=2))
     sch.add_job(_safe(_job("fast", fast_cycle)), "interval", minutes=3, max_instances=1)
