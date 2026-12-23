@@ -123,3 +123,12 @@ def test_a_thesis_without_numbers_is_asked_for_them(monkeypatch):
     assert len(asked) == 1                      # complete notes and dead ideas cost nothing extra
     for field in ("probability", "expected_move_pct", "horizon_days", "direction"):
         assert field in brain.RESEARCH_SYSTEM   # the researcher is told exactly what to end with
+
+
+def test_no_buying_right_after_a_huge_jump():
+    b = [dict(h=c, l=c, c=c) for c in (10, 10, 10.1, 14, 13.8, 13.9)]
+    assert "not chasing" in risk.chasing("long", b, 13.9, 25)
+    assert risk.chasing("short", b, 13.9, 25) is None                    # shorts may fade it
+    assert risk.chasing("long", b[:3], 10.2, 25) is None
+    assert "not chasing" in risk.chasing("long", b[:3], 13.5, 25)        # today's move counts too
+    assert risk.chasing("long", b + [dict(h=14, l=14, c=14)] * 6, 14, 25) is None    # old jumps do not

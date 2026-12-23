@@ -25,7 +25,13 @@ def propose_for_thesis(thesis_id: int) -> list[int]:
     equity = float(acct["equity"])
     day_pnl_pct = (equity / float(acct["last_equity"]) - 1) * 100
     price = br.last_price(th.ticker)
-    sz = size(th.tier, th.direction, price, equity, br.daily_bars(th.ticker), th.expected_move_pct)
+    bars = br.daily_bars(th.ticker)
+    from .risk import chasing
+    chase = chasing(th.direction, bars, price, load_yaml("strategy.yaml").get("no_long_after_jump_pct", 25))
+    if chase:
+        _risk_reject(th, chase)
+        return []
+    sz = size(th.tier, th.direction, price, equity, bars, th.expected_move_pct)
     if not sz:
         _risk_reject(th, "could not size the position (no stop distance or below minimum size)")
         return []
