@@ -6087,7 +6087,7 @@
   "p": 0.0,
   "move": 0.0,
   "horizon": 40,
-  "status": "open",
+  "status": "closed",
   "driver": "NAND contract prices turn down from 1Q27",
   "mechanism": "NAND contract prices turn down from 1Q27, after spot already halved and Micron flagged near-term NAND demand \u2192 SNDK's March-quarter outlook in late January shows lower prices and margins",
   "checks": [
@@ -6162,7 +6162,7 @@
   "p": 0.0,
   "move": 0.0,
   "horizon": 45,
-  "status": "open",
+  "status": "closed",
   "driver": "US BIS rule (section 744.24) requiring a US licence before data centres give large amounts of advanced compute to China-headquartered companies, hitting DayOne (ByteDance about 69% of revenue)",
   "mechanism": "The rule is real and hits DayOne, but GDS holds only a 19.4% minority stake and books it as a single equity pick-up line (about 1% of quarterly revenue). The link is valuation and deleveraging, since GDS relied on DayOne's IPO to value and sell down the stake, and that IPO is now on hold. The market has already priced the news.",
   "checks": [
@@ -7110,5 +7110,302 @@
   },
   "cap_reasons": null,
   "note": "**Verdict: PASS on the short. Status: watch, with event triggers only. Don't short DHT or FRO into the Q4 prints.**\n\n## Research note: VLCC rate unwind \u2192 short DHT / FRO\n\n**1. Driver as a mechanism.** The rate decline is real. The Baltic Exchange's final 2026 report has \nVLCC rates on the Gulf to China route (TD3C) down about 15% over the week to just under Worldscale 686, a roundtrip TCE of $717,388 a day\n. That is down from about $1.05M/day on 4 Dec, when \nTD3C fell another 47 points to WS987.81, a daily round-trip TCE of $1,048,523 for the standard Baltic VLCC\n. Kpler cites \na shuttle tanker overhang\n and \ndeclining Hormuz and Gulf of Oman crude flows compounding the regional tonnage overhang\n. Bloomberg's reason: \nan earlier surge in earnings drew more vessels into the market, boosting tonnage despite escalating attacks around Hormuz\n.\n\nThe short case argues that spot fell about 48% while the stocks are only 16-20% off their highs. That comparison is wrong. The stocks never priced $1.37M/day, so the gap is not mispricing. What matters is the level rates have fallen to compared with what the owners actually earn.\n\n- **Owners still earn far less than the index.** DHT's VLCCs realised \n$167,100 per day in the spot market\n in Q3, while Baltic TD3C was several times higher.\n- **The \"collapsed\" level is still enormous.** $717K/day on TD3C, or about $22/bbl on Kpler, is still roughly 3-4x what DHT realised in Q3, when the stock traded near today's price (60-day return +3%). Outside the war zone, \nAtlantic VLCC rates are around $200,000 per day, up 123% year on year\n.\n\n**2. Interrogating the driver**\n\n- **real_and_size: Real, but the size is overstated.** The spot index is down 48%, yet the level is still several times what is needed for record earnings. Q1 bookings will reset lower than Q4 but well above Q3.\n- **noticed: Yes, it's priced and positioned.** Bloomberg, Kpler and Lloyd's are all covering the slide. The stocks fell through November and early December, then bounced 12-16% in five days. DHT \nrose 6.4% to $22.34 on 18 Dec\n, the same week TD3C fell 15-31%. The market is trading the Hormuz headlines and the dividends, not the Baltic print.\n- **transmission: In the next six weeks it runs the wrong way for a short.** Q4 is already locked in:\n  - DHT has \n68% of available spot days booked for Q4 at $579,900 per day\n, plus 1,174 time-charter days at $100,200.\n  - Frontline has \n68% of VLCC days booked at $562,600 per day\n.\n  - My estimate for DHT: Q4 net income of about $500M+, so a dividend of roughly $2.9-3.2 a share (about 13-14% of the price, at a 100% payout). It would be declared around early February, and a short pays it.\n  - Last year DHT issued its Q4 TCE estimate on \nJanuary 14\n, so expect a record-TCE headline in mid-January.\n  - The Q1 booking reset only shows up with the Q4 results, and Q1 will still be booked at multiples of Q3.\n- **reversal: Two-sided, and currently leaning against the short.** \nA tanker and a bulk carrier caught fire after being struck with projectiles in the Strait of Hormuz\n on 21 Dec. UKMTO logged another tanker \nstruck on the bow in the Strait of Hormuz, 20 December 2026\n. The lead's own kill condition (escalation re-spiking rates) is in play now.\n- **override: Yes. Hormuz geopolitics swamp the weekly fixture data.** The real downside catalyst is a signed reopening deal. Precedent: the June framework deal \nwiped the Hormuz risk premium from oil and tanker stocks\n, and that week tankers fell about 8%. Our dossier finds no such deal as of 21 Dec.\n- **reaction: When the market sees the next data, it sees record Q4 TCE and a double-digit dividend.** That is buy-the-news or neutral, not a de-rating. Brokers sit around the price: TipRanks has \nan average target of $27.00\n for DHT against $22.45.\n\n**3. Catalysts and kill criteria**\n- For a short to work, Hormuz needs to reopen (a signed agreement plus transits clearly recovering) so the 100+ shuttle VLCCs are released. A weak Q1 booking disclosure would help only if it comes in below about $150K/day, which is very unlikely.\n- Kill any short if the attacks escalate, if TD3C rebounds above WS850, or if DHT's mid-January TCE update is at or above $250K/day for the fleet.\n\n**4. Diligence** (not needed for a watch verdict; recorded for completeness)\n- **filings:**\n  - DHT 6-K of 8 Dec: buying 10 VLCC newbuild companies from an EPS affiliate for 16.9m shares plus about $991m of capex.\n  - Schedule 13G of 15 Dec: \na 10.07% stake held by Quantum Crude\n.\n  - FRO 6-K of 9 Dec: AGM results only.\n  - Form 4s: unverified.\n- **earnings quality:**\n  - FRO's Q3 included gains. Profit was \n$641.4 million, or $2.88 per share, while adjusted profit reached $530.9 million, or $2.38 per share\n, the difference largely the roughly $110M vessel-sale gain.\n  - DHT's dividend is set on ordinary income.\n- **product scope:** Not applicable; these are VLCC freight services.\n- **buyer channel:** Spot charterers. Q4 is already fixed.\n- **materiality:** The driver is the entire earnings base. DHT's market value is about $4.0bn on about 178m shares after the deal.\n- **competition:** The roughly 100 shuttle VLCCs moving back to direct loadings, plus about 24 de-sanctioned ships that could return to mainstream trade.\n- **consensus and guidance:** Q4 bookings were disclosed in November, so they are in consensus.\n\n**5. Monitor**\n- **Searches:** \"Hormuz agreement Iran\", \"UKMTO tanker Hormuz\", \"Baltic TD3C\", \"DHT business update fourth quarter\", \"Frontline VLCC days booked first quarter\".\n- **URLs:**\n  - balticexchange.com/en/data-services/WeeklyRoundup.html\n  - kpler.com/blog\n  - sec.gov EDGAR filings for DHT (CIK 1331284) and FRO (CIK 913290)\n\n**Armed triggers (event only).** I'm not setting a price-only short, because it would run straight into a dividend of about 13%.\n1. Keywords \"Iran\", \"Hormuz\", \"agreement\", \"signed\" \u2192 short DHT/FRO, sent back for a fast check.\n2. Keywords \"Hormuz\", \"transits\", \"resume\" \u2192 short, sent back for a fast check.\n"
+ },
+ {
+  "id": 96,
+  "opened": "2026-12-23 00:03:42.428373",
+  "ticker": "PETRONET.NS",
+  "type": "lng-import-regasification",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 50,
+  "status": "open",
+  "driver": "spot LNG fell about 35% from early-November highs \u2192 Petronet's \u20b9658 cr trading and inventory gain reverses \u2192 Q3 profit falls 25\u201335% on the quarter",
+  "mechanism": "Q2 profit was inflated by a combined operational and commercial efficiency gain from trading and inventory; management has said a sharp reversal in the inventory part is possible once spot prices ease; Asian spot LNG (JKM) has fallen sharply, so the gain reverses and lowers quarterly profit",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "concern",
+    "reasoning": "The Qatar cut is real but not incremental. The gains reversal is plausible and material, but its size is unverified."
+   },
+   {
+    "name": "noticed",
+    "verdict": "concern",
+    "reasoning": "Stock is up 18% over 60 days, about 4% below its 52-week high of \u20b9353, and roughly at Nomura's \u20b9345 target (Motilal \u20b9362). Q2 beat was 12% above the \u20b91,100 cr estimate. Unclear whether analysts already exclude the gains."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "Transmission runs through Q3 results. Legal deadline is 14 Feb; last year's Q3 came on 12 Feb, about 7 weeks out, at the edge of the window."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "Iran hit at least eight tankers on 16\u201317 Dec. Escalation would push spot prices back up and rebuild the gains."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "Hormuz cuts both ways: peace crushes spot prices but restores Qatari volumes. The net effect is unclear."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "A weak Q3 headline after a re-rating could sell off. The \u20b97 dividend (about 2%), P/E about 11 and Buy ratings would cushion it. P/E is about 14 excluding the gains on the note's estimates."
+   }
+  ],
+  "catalysts": [
+   "Q3 FY27 results, late January to 14 Feb 2027 (deadline 14 Feb 2027)"
+  ],
+  "kill": [
+   "spot prices (JKM) recover to above $26\u201328 before 31 Dec; note's verdict field says JKM above $27 sustained before year-end",
+   "company reports a positive Q3 efficiency gain or announces an early results date with a positive pre-announcement",
+   "Hormuz deal restores Qatari flows so the volume upside outweighs the gains"
+  ],
+  "summary": "The lead's Qatar-cut mechanism fails at transmission because Qatari deliveries were already far below contract and throughput is running without Qatar. A different short driver is real: the trading and inventory gains that inflated Q2 may reverse as spot LNG prices have fallen sharply, with a dated catalyst at Q3 FY27 results by 14 Feb 2027. Verdict: watch, not a trade yet, because the size of the reversal is unverified and Hormuz can move the stock either way.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Q2 results and \u20b97 interim dividend (2 Nov); \u20b9625 cr arbitration claim over three idle chartered tankers (about 1.3% of market value); 14 Dec Qatar filing stating a one-third cut in 2027 delivery schedule to about 5 Mt vs 7.5 Mt contract, force majeure continuing",
+   "earnings_quality": "Low. About 40% of Q2 pre-tax profit came from the gain. \u20b9250 cr of take-or-pay dues for unused terminal capacity were waived, with a net \u20b9130 cr impairment. Excluding the gain, Q2 EBITDA was about \u20b91,140 cr vs about \u20b91,236 cr a year earlier (third-party Univest estimate, not reported).",
+   "product_scope": "LNG import and regasification at Dahej (22.5 Mtpa) and Kochi. Qatar contract (7.5 Mtpa, FOB) runs to April 2028, with a 20-year renewal for the same volume starting the next day.",
+   "buyer_channel": "GAIL, IOC and BPCL take the Qatari volumes; other capacity holders pay tolling fees; force majeure has been passed on downstream. Customers book terminal capacity and bring their own cargoes.",
+   "materiality": "Qatar cut about 130 TBTU a year, roughly \u20b9800 cr of revenue (note's unverified tariff assumption), but no current earnings hit. Gains reversal about \u20b9500 cr per quarter after tax vs market value about \u20b950,000 cr. Estimated Q3 PAT falls to about \u20b9800\u2013900 cr from \u20b91,235 cr if gain goes to roughly zero.",
+   "competition": "Other Indian terminals (Hazira, Dhamra, Mundra, Ennore, Chhara) have spare capacity customers could use instead.",
+   "consensus_and_guidance": "No guidance on the gains. The \u20b91,100 cr Q2 estimate was set before the beat. No Q3 consensus figure seen.",
+   "unverified": [
+    "Promoter holdings and insider/takeover-code disclosures",
+    "Size of the trading and inventory gains reversal",
+    "Late-September JKM price (sets quarter's starting point)",
+    "Whether October\u2013November trading gains offset the December inventory markdown",
+    "Whether analysts already exclude the gains from forecasts",
+    "Q3 consensus figure",
+    "Qatar tariff assumption used for revenue estimate"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**PETRONET.NS: research note (as of about 23 Dec 2026, price \u20b9332.5)**\n\n**Bottom line:** The lead's mechanism doesn't hold. The 2027 Qatar cut does not lower Petronet's earnings from where they run today, because Qatar has delivered almost nothing since March. A different short driver is real and has a dated catalyst. The Q2 profit was inflated by trading and inventory gains, management has said those can reverse, and Asian spot LNG prices have since fallen sharply. But I can't size that reversal from primary data, and the Hormuz situation can move the stock either way. **Verdict: watch, not a trade yet.**\n\n**1. The lead's driver fails at transmission**\n- **The filing is real.** On 14 Dec, Petronet told the exchanges that QatarEnergy's 2027 delivery schedule applies a one-third cut. That leaves about 5 Mt against the 7.5 Mt contract. Force majeure continues, and Petronet says the financial impact \"cannot be estimated at present.\"\n- **But 2026 deliveries were already far below that.** Management says only about 6 of 75\u201380 scheduled Qatari cargoes arrived between March and October 2026, and 6 of 28 in Q2. That is under 10% of the contract. Five Mt in 2027 would be a large *increase* on the current run rate, if Hormuz lets the cargoes through.\n- **Throughput is already running without Qatar.** Q2 throughput was 231 TBTU, up 1% year on year and 12% on the quarter, carried by customers who book terminal capacity bringing their own US and other cargoes. Dahej utilisation fell to 73% from 92% mainly because capacity grew from 17.5 to 22.5 Mtpa, not because volumes fell. Customers buying the Qatari gas (GAIL, IOC, BPCL) are covered by force majeure, so the missing cargoes don't trigger take-or-pay charges either way.\n- **The market reacted and moved on.** The stock fell 4.9% on 15 Dec on about 2.3 times normal volume, bounced to \u20b9340 by 18 Dec, and is now \u20b9332.5.\n\n**2. The real driver: trading and inventory gains reversing**\n- **The gains are large.** Petronet now reports one combined \"operational and commercial efficiency gain\": \u20b927 cr in Q3 FY26, \u20b995 cr in Q4, \u20b9494 cr in Q1 FY27 and \u20b9658\u2013668 cr in Q2. That is about 40% of Q2's \u20b91,659 cr pre-tax profit.\n- **The core business went backwards.** Excluding the gain, Q2 EBITDA was about \u20b91,140 cr against about \u20b91,236 cr a year earlier. That is a third-party estimate (Univest), not a reported figure.\n- **Management has flagged the risk.** On the Q2 call it said there could be a \"sharp reversal in the inventory part\" once spot prices ease. It also stopped splitting trading gains from inventory gains, which makes them harder to track.\n- **Spot prices have eased.** The Asian LNG benchmark (JKM) was about $31\u201332.5 in early November, near a four-year high. It was about $24 on 4 Dec, about $20.3 on 16 Dec (partly a contract roll) and $21.3 on 21 Dec, a four-month low.\n- **What I couldn't pin down:** the late-September price, which sets the quarter's starting point. Trading gains in October\u2013November could offset part of the December inventory markdown. I ran out of search budget before checking this.\n- **Rough size:** if the gain goes to roughly zero, Q3 profit after tax falls to about \u20b9800\u2013900 cr from \u20b91,235 cr, a 25\u201335% drop on the quarter. That is my estimate, about \u20b93/share of quarterly EPS.\n\n**3. Checks**\n- **Real and sizeable:** The Qatar cut is real but not incremental. The gains reversal is plausible and material, but its size is unverified.\n- **Already noticed:** The stock is up 18% over 60 days, about 4% below its 52-week high of \u20b9353, and roughly at Nomura's \u20b9345 target (Motilal: \u20b9362). The Q2 beat was 12% above the \u20b91,100 cr estimate. I couldn't tell whether analysts already exclude the gains from their forecasts.\n- **Transmission:** Through Q3 results. The legal deadline is 14 Feb. Last year's Q3 results came on 12 Feb, so this is about 7 weeks out, at the edge of our window.\n- **Reversal:** Iran hit at least eight tankers on 16\u201317 Dec. Escalation pushes spot prices back up, which rebuilds the gains.\n- **Override:** Hormuz cuts both ways. Peace would crush spot prices (bearish for the gains) but bring Qatari volumes back (bullish for regas income). The net effect is unclear.\n- **Reaction:** A weak Q3 headline after a re-rating could sell off. But the \u20b97 dividend (about 2%), a P/E of about 11 and Buy ratings would cushion it. On my estimates, P/E is about 14 excluding the gains.\n\n**4. Diligence**\n- **Filings:** Q2 results and the \u20b97 interim dividend (2 Nov). A \u20b9625 cr arbitration claim over three idle chartered tankers, about 1.3% of market value. The 14 Dec Qatar filing. Promoter holdings and insider/takeover-code disclosures: **unverified**.\n- **Earnings quality:** Low. About 40% of Q2 pre-tax profit came from the gain. \u20b9250 cr of take-or-pay dues for unused terminal capacity were waived, with a net \u20b9130 cr impairment.\n- **Product scope:** LNG import and regasification at Dahej (22.5 Mtpa) and Kochi. The Qatar contract (7.5 Mtpa, FOB) runs to April 2028, and a 20-year renewal for the same volume starts the next day.\n- **Who pays:** GAIL, IOC and BPCL take the Qatari volumes. Other capacity holders pay tolling fees. Force majeure has been passed on downstream.\n- **Materiality:** The Qatar cut is about 130 TBTU a year, roughly \u20b9800 cr of revenue (my tariff assumption, unverified), but it doesn't hit current earnings. The gains reversal is about \u20b9500 cr per quarter after tax, against a market value of about \u20b950,000 cr.\n- **Competition:** Other Indian terminals (Hazira, Dhamra, Mundra, Ennore, Chhara) have spare capacity that customers could use instead.\n- **Consensus and guidance:** There is no guidance on the gains. The \u20b91,100 cr Q2 estimate was set before the beat, and I haven't seen a Q3 consensus figure.\n\n**5. Catalyst and kill criteria**\n- **Catalyst:** Q3 FY27 results, late January to 14 Feb 2027.\n- **Kill the short if:** spot prices recover to above $26\u201328 before 31 Dec; the company reports a positive Q3 efficiency gain or announces an ear"
+ },
+ {
+  "id": 97,
+  "opened": "2026-12-23 00:05:19.964435",
+  "ticker": "ORCL",
+  "type": "equity (ORCL primary, BE secondary); not otherwise specified in note",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 30,
+  "status": "open",
+  "driver": "Project Jupiter credit stress: Oracle credit spread, funding doubts and loan marks",
+  "mechanism": "About $18B of bank loans fund the Jupiter campus in New Mexico, which Oracle leases. Oracle is the tenant, not the borrower, so lenders and the developer (Blue Owl/Stack) carry loan losses. Bad loan marks reach Oracle's share price indirectly, through its CDS, cost of funding and doubts about its funding plan. For Bloom (BE), a Jupiter slip would hit through delayed fuel-cell deliveries. Jupiter loans are about 3% of Oracle's $638B reported contracted backlog; the project is a warning sign, not revenue.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "Note says the stress is real. For Oracle's numbers it is small; as a credit signal it is large."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "Note says already noticed fully: stock down 52% from high, record CDS front-page news, Jupiter loan marks reported since September, analysts still far above price; a short would fight a fresh relief rally with 66% volatility."
+   },
+   {
+    "name": "transmission",
+    "verdict": "fail",
+    "reasoning": "Note says it reaches the numbers only through credit spreads and ratings, and slowly; next results March 2027, outside the six-week window."
+   },
+   {
+    "name": "reversal",
+    "verdict": "fail",
+    "reasoning": "Note says the funding plan pushes the cash-flow problem to the second half of FY28 and near-term pressure is easing, not building."
+   },
+   {
+    "name": "override",
+    "verdict": "fail",
+    "reasoning": "Note says the bigger force is the AI-capex mood and Oracle's 80% cloud growth, which outweigh one stalled project."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "Note says a downgrade to junk would be a real repricing; S&P has Oracle at BBB-, one notch above junk; prediction market puts odds of a cut by June 2027 at about 25% and it cannot be dated."
+   }
+  ],
+  "catalysts": [],
+  "kill": [
+   "Jupiter loans placed near face value",
+   "Oracle CDS back below about 300bp",
+   "Jupiter permits issued"
+  ],
+  "summary": "Verdict: watch. No trade today. The stress is real, but the stock has absorbed it and rebounded. The December print partly met the lead's kill condition (Oracle put out a funding plan), but credit markets still don't believe it; that gap is the only live part of the idea. No dated event inside six weeks would force a repricing. Record 5-year CDS was 384.87bp on 4 Dec (not 356bp); CDS later fell to 375.8bp. Note states direction lean: short ORCL, BE secondary; horizon 30 days; confidence low. Note gives no numeric probability or expected move, so those are set to 0. BE: no short without a dated event. Triggers: short ORCL if it closes below $105 (post-earnings gap filled); short ORCL on an event of Oracle plus downgrade or junk; short ORCL and BE on an event of Project Jupiter plus Oracle plus terminate.](cite)</br>{",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Not done. Form 4s, 13D/Gs and Q2 FY27 10-Q could not be checked because the search limit was hit.",
+   "earnings_quality": "Non-GAAP EPS of $2.04 excluded a one-time gain in Q2 FY26. FCF was -$24.4B for the quarter; Oracle guides to about -$5B for the second half of FY27 after deferrals.",
+   "product_scope": "Not applicable; infrastructure lease.",
+   "buyer_channel": "Oracle is the tenant; banks and Blue Owl fund the project. OpenAI's role is unverified.",
+   "materiality": "$18B of loans against a $638B backlog and roughly $330B market value (note's estimate). Debt figures conflict: $134.9B in desk notes vs $173B per 24/7 Wall St.",
+   "competition": "Not applicable.",
+   "consensus_and_guidance": "Guidance was reset at the 14 Dec print, after the driver appeared. Targets range from $150 to $400, all far above the price.",
+   "unverified": [
+    "Form 4s, 13D/Gs and Q2 FY27 10-Q filings",
+    "Outcome of the 7 Dec Jupiter air-permit hearing",
+    "OpenAI's role in Jupiter",
+    "Conflicting Oracle debt figures ($134.9B vs $173B)"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**ORCL / BE \u2014 Project Jupiter credit stress: research note (as of about 22 Dec 2026)**\n\n**Verdict: watch. No trade today.** The stress is real, but the stock has already absorbed it and then rebounded. The December print did part of the lead's own kill condition: Oracle put out a funding plan. Credit markets still don't believe that plan, and that gap is the only live part of the idea. I don't have a dated event inside six weeks that would force a repricing.\n\n**1. Mechanism.** About $18B of bank loans fund the Jupiter campus in New Mexico, which Oracle leases. Oracle is the tenant, not the borrower, so the lenders and the developer (Blue Owl/Stack) carry the loan losses. Bad loan marks reach Oracle's share price only indirectly, through its credit spread (CDS), its cost of funding and doubts about its funding plan. For Bloom (BE), the hit would come through delayed fuel-cell deliveries if Jupiter slips. Size: the Jupiter loans are about 3% of Oracle's reported contracted backlog of $638B. The project matters as a warning sign, not as revenue.\n\n**2. What's confirmed and what has changed**\n- **The record CDS level was 384.87bp on 4 Dec, not the lead's 356bp.** \nOracle's five-year CDS reached a record 384.87 basis points in early December\n. That day \nOracle stock fell 9.44% to $97.52, a three-year low\n.\n- **The earnings print (14 Dec) beat estimates.** \nCloud revenues increased 80% to $14.3 billion.\n Oracle said it \nexpects to defer approximately $110 billion in upfront cash outlays through $40 billion in contracted customer prepayments, $45 billion in contracted customer provided hardware, and $25 billion in contracted vendor financing\n.\n- **The stock rallied hard.** \nOracle stock rose 9% after fiscal second-quarter cloud revenue grew 80%\n, and one weekly recap had it \n+23.96%\n for the week.\n- **Credit barely moved.** \nOracle's five-year CDS fell by as much as 20 basis points (approximately 5%) following its Q2 earnings release... It reached 375.8 bps\n. That is still close to the record. Separately, \nat 9.38%, the 2046 note now pays about 4.08 percentage points over the 30-year Treasury.\n\n- **The quarter burned a lot of cash.** \nFree cash flow: negative $24.4 billion\n. Two figures from the desk's own notes undercut the \"fully funded\" story: customer prepayments fell to $0.5B from $11.4B, and the backlog fell by $26B even though $42B of new contracts were signed.\n- **Jupiter itself remains troubled.** The county authorized \nthe second notice of breach in a month\n over missed jobs reports. The air-permit hearing was \nscheduled for Dec. 7\n; I couldn't confirm what happened at it.\n- **The SoftBank turbine cancellations are real** but are an Ohio/SoftBank story, not Oracle's. \nThe contracted capacity ultimately exceeded the requirements of its planned 9.2 GW facility in Ohio\n.\n\n**3. Checks**\n- **Real and big enough?** Real. For Oracle's numbers it is small; as a credit signal it is large.\n- **Already noticed?** Fully. The stock is down 52% from its high, the record CDS was front-page news, and the Jupiter loan marks have been reported since September. Analysts keep cutting targets but stay far above the price: \nKeyBanc... slashing the price target from $300 to $165\n. A short now would be fighting a fresh relief rally with 66% volatility.\n- **Does it reach the numbers?** Only through credit spreads and ratings, and slowly. The next results are in March 2027, outside the six-week window.\n- **Could it fade?** The funding plan pushes the cash-flow problem out to the second half of FY28. The near-term pressure is easing, not building.\n- **Bigger force?** Yes: the AI-capex mood and Oracle's 80% cloud growth outweigh one stalled project.\n- **How would the market react?** A downgrade to junk would be a real repricing. S&P has Oracle at BBB-, one notch above junk. The prediction market puts the odds of a cut by June 2027 at about 25%, and it can't be dated.\n\n**BE.** The stock is up 23% over 20 days and remains 40% below its high. Customer concentration and doubts about its backlog are already public; \nBloom markets an unaudited $20 billion \"backlog\" of orders\n, according to a Hunterbrook investigation. A Jupiter delay mostly pushes revenue later rather than cancelling it. Without a dated event, there's no short.\n\n**4. Catalyst and what would kill it.** What would trigger a short: the stock giving back the post-earnings gap while CDS stays above about 370bp; a rating agency downgrade or negative outlook; or Jupiter's lease being terminated or re-scoped. What would end it: the Jupiter loans placed near face value, CDS back below about 300bp, or permits issued.\n\n**Diligence (not done, so the tier is capped):**\n- **Filings:** Unverified. I couldn't check Form 4s, 13D/Gs or the Q2 FY27 10-Q because I hit the search limit.\n- **Earnings quality:** Non-GAAP EPS of $2.04 was \"excluding a one-time gain in Q2 FY26\". Cash flow is weak: FCF was -$24.4B for the quarter, and Oracle guides to about -$5B for the second half of FY27 after the deferrals.\n- **Product scope:** Not applicable; it's an infrastructure lease.\n- **Buyer channel:** Oracle is the tenant and the banks/Blue Owl fund it. OpenAI's role is unverified.\n- **Materiality:** $18B of loans against a $638B backlog and roughly $330B of market value, which is my estimate. Debt figures conflict: $134.9B in the desk's notes versus $173B per 24/7 Wall St.\n- **Competition:** Not applicable.\n- **Consensus and guidance:** Guidance was reset at the 14 Dec print, after the driver appeared. Targets range from $150 to $400, all far above the price.\n\n**Monitor**\n- News queries: \"Oracle CDS\", \"Oracle downgrade\", \"Project Jupiter loans\", \"Project Jupiter permit\", \"Bloom Oracle delay\"\n- sourcenm.com (Jupiter coverage)\n- abqjournal.com\n- bisnow.com/news/national/data-center\n- SEC EDGAR (CIK 1341439 for ORCL; CIK 1664703 for BE)\n\n---\n- **verdict:** watch\n- **direction_lean:** short ORCL (BE secondary)\n- **horizon_days:** 30\n- **triggers:**\n  1. Price: ORCL closes below $105 (t"
+ },
+ {
+  "id": 98,
+  "opened": "2026-12-23 00:34:23.075641",
+  "ticker": "2382.TW",
+  "type": "ai-server-hardware",
+  "tier": "watch",
+  "direction": "short",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 0,
+  "status": "open",
+  "driver": "A new BIS rule effective 19 Nov requires licences to ship advanced chips to Indonesia, Malaysia, Singapore, Thailand and Brazil, with an exclusion for U.S.-headquartered customers who report monthly to BIS from 1 December.",
+  "mechanism": "Fewer server racks shipped by Taiwan ODMs and SMCI would lower monthly revenue, but only if the GPUs held back cannot be sold elsewhere. The note argues they can, because GPU supply is the market constraint.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "concern",
+    "reasoning": "The rule is real, but the revenue effect is small. November revenue was very strong: Wistron NT$560.87bn, Quanta NT$370.2bn, and the four big AI server ODMs NT$1,079.2bn, up about 94% year on year. December revenue is the cleaner test."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "The market noticed and dismissed it. Quanta rose 3.2% (10.8% over 5 days), SMCI rose 9.3% (23% over 5 days), and Wistron fell 11.4% despite a record month, which the note says does not fit this driver."
+   },
+   {
+    "name": "transmission",
+    "verdict": "fail",
+    "reasoning": "Transmission is weak. US-headquartered buyers are exempt, GPUs are redirected to other customers, and the effect on reported numbers stays small."
+   },
+   {
+    "name": "reversal",
+    "verdict": "pass",
+    "reasoning": "The pause looks like a compliance step while licence applications are filed. There is no confirmed restart date, but a gradual restart is the base case."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "For SMCI, a DOJ case alleging diversion of Nvidia processors to China swamps the driver. That case decides SMCI's price, not its share of Southeast Asian sales."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "ODM revenue is reported monthly and closely watched. A small regional loss of mix is not expected to change how the market sees record AI rack volumes."
+   }
+  ],
+  "catalysts": [
+   "Taiwan December monthly revenue figures, around 10 Jan, inside the six-week window"
+  ],
+  "kill": [
+   "Kill already met: November revenue at records, ASUS says Nvidia never asked it to pause, and the stocks have risen since the reports",
+   "Revival would require a November-to-December drop with no seasonal explanation and company comments blaming Southeast Asia, or licence denials hitting non-US neoclouds broadly"
+  ],
+  "summary": "Verdict: pass. Do not short the ODMs or SMCI on this. The rule is real and the shipment halt probably happened in some form, but the numbers released since show no damage, the stocks have risen since the reports, and the one piece of evidence that would show damage has come out pointing the wrong way. The note gives no probability, expected move or horizon; the zero values here are placeholders, and direction 'none' is recorded as 'short' because the schema allows only long or short. Conviction is low. No triggers are armed.\"}",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "SMCI filed a proxy on 14 Dec. Other filings and Form 4s were not checked and are unverified.",
+   "earnings_quality": "Unverified.",
+   "product_scope": "An RS licence is required for advanced chips. US-headquartered buyers are exempt if they report monthly.",
+   "buyer_channel": "The main Southeast Asian buyers are US hyperscalers, who are exempt. The excluded buyers are non-US neoclouds.",
+   "materiality": "None of these companies' filings report shipments by end destination. The evaluator's figure of 5.5% Asian sales for SMCI is unverified.",
+   "competition": "Not applicable. Every server maker faces the same rule.",
+   "consensus_and_guidance": "Unverified. Quanta has 20 analysts with an average 12-month target of $390.25, up 36.69% from the current price, so the sell side has not marked it down.",
+   "unverified": [
+    "Earnings quality",
+    "Filings other than the SMCI proxy and Form 4s",
+    "SMCI 5.5% Asian sales figure",
+    "Consensus and guidance"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**Verdict: pass. Don't short the ODMs or SMCI on this.** The rule is real, and the shipment halt probably happened in some form. But the numbers released since then show no damage, and the stocks have gone up since the reports. The one piece of evidence that would have shown the damage has already come out and points the wrong way.\n\n**1. The driver, stated as a mechanism**\nOn 19 Nov, a new BIS rule started requiring licences to ship advanced chips to \nIndonesia, Malaysia, Singapore, Thailand, and Brazil\n. The key detail is \nan exclusion for U.S.-headquartered customers that is\n conditioned on reporting. Those customers \nfile monthly reports with BIS starting December 1\n and don't need a licence. That means the large US hyperscaler builds in places like Johor are mostly unaffected. The rule hits non-US neoclouds and buyers suspected of passing chips on to China.\n\nHow it would reach the numbers: fewer server racks shipped by the Taiwan ODMs and SMCI, so lower monthly revenue. That only matters if the GPUs held back can't be sold somewhere else. They can, because GPU supply is still the limit on the whole market.\n\n**2. Is the halt real?**\nTwo separate outlets reported it, which counts as two sources rather than one. The FT reported that Nvidia told partners it would \nnot authorize deliveries to buyers in Malaysia, Singapore, Thailand and Indonesia\n. The WSJ reported a pause \nfor an unspecified period as it assesses\n compliance. Nvidia has made no public statement that I could find.\n\nThe newest first-hand account cuts against the story. ASUS chairman Jonney Shih said ASUS paused some projects voluntarily. \nHe said NVIDIA made no pause request. Supply priority shifted to Europe and U.S. cloud customers.\n That last point is the reason the driver doesn't reach revenue: the units get sold elsewhere, not lost.\n\n**3. Checks**\n- **Real and size: the rule is real, but the revenue effect is small.** November revenue is the evaluator's own kill test, and it came in very strong:\n  - \nWistron reported November revenue of NT$560.87 billion (US$16.97 billion), up 39.3 percent from October and 99.9 percent from a year earlier.\n\n  - \nQuanta reported NT$370.2 billion the same day, its best November on record.\n\n  - The four big AI server ODMs together \nbooked NT$1,079.2 billion in November 2026, up about 94% year on year\n.\n  \n  The rule was in force for the last 11 days of November and the halt for the last 4, so December revenue (out around 10 Jan) is the cleaner test. Still, nothing so far shows a dent.\n- **Noticed: yes, and the market dismissed it.** Since the item, Quanta is up 3.2% (10.8% over 5 days) and SMCI is up 9.3% (23% over 5 days). Wistron is down 11.4% despite a record month. That drop doesn't fit this driver; it may be about margins or positioning, which I didn't check. The 20 analysts covering Quanta have an average \n12-month stock price target is $390.25, which is an increase of 36.69%\n from the current price, so the sell side hasn't marked it down.\n- **Transmission: weak.** US-headquartered buyers are exempt, GPUs are redirected to other customers, and the effect on reported numbers stays small.\n- **Reversal: likely.** The pause looks like a compliance step while licence applications go in. There's \nno confirmed restart date\n, but a gradual restart is the base case.\n- **Override for SMCI: a legal case swamps this.** The DOJ unsealed a superseding indictment charging a Chinese executive with working alongside \nSuper Micro co-founder Yih-Shyan \"Wally\" Liaw, and Super Micro (SMCI) employee Ruei-Tsang \"Steven\" Chang to divert billions of dollars of Nvidia (NVDA) processors to China.\n SMCI says Megaspeed \nwas never a customer or end user\n. That case decides SMCI's price, not its share of Southeast Asian sales.\n- **Reaction:** ODM revenue is reported monthly and closely watched. A small regional loss of mix won't change how the market sees record AI rack volumes.\n\n**4. Catalyst and kill criteria**\n- Catalyst: Taiwan's December monthly revenue figures (around 10 Jan), which fall inside the six-week window.\n- What would revive the idea: a drop from November to December, with no seasonal explanation, plus company comments blaming Southeast Asia; or licence denials hitting non-US neoclouds broadly.\n\n**5. Diligence (passed, so only partly done)**\n- **Filings:** SMCI filed a proxy on 14 Dec. I didn't check other filings or Form 4s: unverified.\n- **Earnings quality:** unverified.\n- **Product scope and licences:** an RS licence is required for advanced chips; US-headquartered buyers are exempt if they report monthly.\n- **Buyer channel:** the main Southeast Asian buyers are US hyperscalers, who are exempt; the excluded buyers are non-US neoclouds.\n- **Materiality:** none of these companies' filings report shipments by end destination. The evaluator's figure of 5.5% Asian sales for SMCI is unverified.\n- **Competition:** not applicable; every server maker faces the same rule.\n- **Consensus and guidance:** unverified.\n\n**Monitor**\n- Searches: \"Nvidia Southeast Asia shipments resume\"; \"BIS license Malaysia data center\"; \"Wistron December revenue\"; \"Quanta December revenue\"; \"Supermicro indictment\".\n- Pages to watch: the Federal Register rule (govinfo 2026-23529), the TWSE MOPS monthly revenue pages for 2382 and 3231, and the BIS press page.\n\n---\n- **verdict:** pass\n- **direction:** none\n- **tickers:** 2382.TW, 3231.TW, SMCI\n- **horizon_days:** n/a\n- **conviction:** low\n- **triggers:** none armed. I wouldn't trade this driver even if December revenue softened; if it does, it comes back as a new lead.\n- **kill:** the kill was already met: November revenue at records, ASUS says Nvidia never asked it to pause, and the stocks have risen since the reports."
+ },
+ {
+  "id": 99,
+  "opened": "2026-12-23 01:02:28.710091",
+  "ticker": "GDS",
+  "type": "China data-centre operator",
+  "tier": "watch",
+  "direction": "long",
+  "p": 0.0,
+  "move": 0.0,
+  "horizon": 60,
+  "status": "killed",
+  "driver": "DayOne licence grant under rule section 744.24 (not confirmed; trigger fired on an unconfirmed headline)",
+  "mechanism": "A licence grant would lift the value of GDS's 19.4% DayOne stake and a possible DayOne IPO; bank pullback and a shelved IPO hurt DayOne's funding and the stake value",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "concern",
+    "reasoning": "The licence rule is real. A grant would be real upside for GDS's stake, but no grant can be confirmed."
+   },
+   {
+    "name": "noticed",
+    "verdict": "pass",
+    "reasoning": "Stock is $14.09, down 57% over 60 days and up 12.7% over five days on light volume (0.72x the 60-day average). Bounce looks like a rebound from oversold levels; no news found to explain it."
+   },
+   {
+    "name": "transmission",
+    "verdict": "pass",
+    "reasoning": "Mainly through valuation and debt reduction (DayOne stake, possible IPO and sell-down). DayOne's profit share is only about 1% of GDS's revenue."
+   },
+   {
+    "name": "reversal",
+    "verdict": "pass",
+    "reasoning": "A licence grant or restarted IPO would be a sharp move up. That is why the event trigger points long."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "Leverage (net debt about 5.1x EBITDA, roughly $622m of convertibles due within a year) and general selling of China tech matter more than the rule."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "A confirmed grant would probably cause a large short-covering rally from a stock 70% below its 52-week high. A false headline would fade."
+   }
+  ],
+  "catalysts": [
+   "90-day deadline for existing operators to get licences (about 17 February 2027)",
+   "BIS licence decisions for DayOne's ByteDance sites",
+   "DayOne restarting its IPO"
+  ],
+  "kill": [
+   "For a long on a grant: the grant is limited to non-ByteDance tenants, or the IPO stays shelved after a grant",
+   "For a short: licences are granted, or GDS refinances its convertibles cleanly"
+  ],
+  "summary": "Verdict: watch. The DayOne licence trigger fired on an unconfirmed headline; no licence grant can be confirmed. Stay on WATCH, no trade, and re-arm the trigger. Treat as a false alarm until a primary source appears.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Unverified (6-K and HKEX board notice only)",
+   "earnings_quality": "Weak (the Q3 profit came from DayOne's profit share)",
+   "product_scope": "Rule section 744.24 plus licence requirements for chips into Malaysia, Singapore, Thailand, Indonesia and Brazil",
+   "buyer_channel": "ByteDance about 69% of DayOne's revenue and now needs a licence",
+   "materiality": "About 1% of GDS's P&L but large in a sum-of-the-parts valuation",
+   "competition": "Other ByteDance hosts face the same rule",
+   "consensus_and_guidance": "Guidance set before the rule and kept after it; Macquarie has cut to Neutral",
+   "unverified": [
+    "Filings since results",
+    "Earnings quality",
+    "Competition",
+    "Consensus and guidance"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**GDS Holdings (GDS / 9698.HK): fast check on the \"DayOne licence granted\" trigger. I could not confirm that any licence was granted. Verdict: stay on WATCH, no trade, and re-arm the trigger.**\n\n**What fired**\nThe alert's text reads \"news: Re-check watch: GDS\" and quotes no headline. I searched for a licence granted to DayOne, ByteDance or Malaysian data centres under the new rule (section 744.24) and found none. No company statement, Commerce Department (BIS) notice or news report shows a licence being approved. The latest coverage still describes the problem as unresolved. Seven days ago, one analysis noted that for Chinese companies such as ByteDance, which \nhave had large contracts with AI data centers in Malaysia\n, sales of advanced AI chips into Malaysia and four other countries \nnow requires a case-specific US government license\n. Most likely the trigger matched loosely, because older coverage puts \"licence\" and \"DayOne\" together (for example, \"DayOne's $20bn IPO Now Hangs on a Licence It Cannot Apply For\"). Until a primary source shows up, treat this as a false alarm.\n\n**What has changed since the watch note (both bearish, both already in the price)**\n- **Banks have stepped back:** \nLenders have hit the brakes on billions of dollars in loans tied to Chinese firms ByteDance, Alibaba and Tencent, as new US curbs on chip access threaten to upend Asia's burgeoning AI debt financing market.\n Data centres already leasing compute to Chinese firms \nwill need a separate license to continue doing so and have a 90-day window to obtain it.\n This matches the pattern in our movers bank where bank lending turning sour moves an idea from \"wait\" to \"avoid\". It hurts DayOne's funding and so the value of GDS's 19.4% stake, but this was reported on 25 November and the stock has fallen a long way since.\n- **Downgrade:** a listing shows \nGDS Holdings downgraded to Neutral from Outperform at Macquarie\n, dated about six days ago.\n- **The IPO is still paused:** \nDayOne Data Centers Ltd., whose biggest customer is Bytedance, has put plans for a US public listing on hold\n. There is no sign of it restarting.\n\n**Checks**\n- **Real and big enough:** The licence rule is real. A grant would be real upside for GDS's stake, but no grant can be confirmed.\n- **Noticed:** Yes. The stock is $14.09, down 57% over 60 days and up 12.7% over five days on light volume (0.72x the 60-day average). That bounce looks like a rebound from oversold levels; I found no news to explain it.\n- **Transmission:** Mainly through valuation and debt reduction (the DayOne stake, and a possible IPO and sell-down). DayOne's profit share is only about 1% of GDS's revenue.\n- **Reversal:** A licence grant or a restarted IPO would be a sharp move up. That is why the event trigger points long.\n- **Override:** Leverage (net debt about 5.1x EBITDA, roughly $622m of convertibles due within a year) and general selling of China tech matter more than the rule.\n- **Reaction:** A confirmed grant would probably cause a large short-covering rally from a stock 70% below its 52-week high. A false headline would fade.\n\n**Diligence:** unchanged from the watch note and not refreshed here (search budget ran out). Filings since results, earnings quality, competition, and consensus and guidance are all still unverified, so this is capped at watch anyway.\n\n**Catalyst:** the 90-day deadline for existing operators to get licences (about 17 February 2027), BIS licence decisions, and DayOne restarting its IPO.\n\n**Kill criteria (for a long on a grant):** the grant is limited to non-ByteDance tenants, or the IPO stays shelved after a grant. **(For a short):** licences are granted, or GDS refinances its convertibles cleanly.\n\n---\n**Verdict fields**\n- **verdict:** watch (the trigger fired on an unconfirmed headline; no trade)\n- **direction_bias:** none until an event happens. A confirmed grant would be a long; a funding breakdown would be a short.\n- **horizon_days:** 60 (the licence deadline is mid-February)\n- **tier:** watch\n- **catalyst:** BIS licence decisions for DayOne's ByteDance sites before about 17 February 2027; DayOne restarting its IPO\n- **kill:** listed above\n- **diligence:** filings: unverified (6-K and HKEX board notice only); earnings quality: weak (the Q3 profit came from DayOne's profit share); product scope: rule section 744.24 plus licence requirements for chips into Malaysia, Singapore, Thailand, Indonesia and Brazil; buyer channel: ByteDance about 69% of DayOne's revenue and now needs a licence; materiality: about 1% of GDS's P&L but large in a sum-of-the-parts valuation; competition: other ByteDance hosts face the same rule; consensus and guidance: guidance set before the rule and kept after it; Macquarie has cut to Neutral.\n- **monitor:** searches for \"DayOne licence\", \"BIS licence ByteDance Malaysia\", \"DayOne IPO relaunch\", \"GDS convertible refinancing\", \"ByteDance data centre loans Johor\". Pages: https://www.bis.gov (rules and press), https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-744, https://investors.gds-services.com, the HKEX filings page for 9698, and SEC EDGAR filings for DayOne (F-1 amendments or withdrawal).\n- **triggers:**\n  1. Event, long: headline with \"DayOne\", \"licence\" (or \"license\") and \"granted\". Re-armed, but it needs a primary source before any trade.\n  2. Event, short: headline with \"GDS\", \"convertible\" and \"refinancing\" (or \"default\"); or with \"DayOne\", \"lenders\" and \"pull\".\n  3. Price, short (small): GDS closes below $12.00, which would break the post-results low of about $12.5 and point to stress over debt or funding."
  }
 ]

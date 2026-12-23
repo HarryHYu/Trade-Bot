@@ -2906,7 +2906,7 @@
   "level": 12.4,
   "keywords": [],
   "description": "GDS ADR closes below $12.40, a new low after a failed bounce",
-  "status": "armed",
+  "status": "cancelled",
   "created": "2026-12-18 00:33:18.196666",
   "fired": null,
   "note": ""
@@ -2925,7 +2925,7 @@
    "waiver"
   ],
   "description": "Headline containing DayOne, lenders, waiver",
-  "status": "armed",
+  "status": "cancelled",
   "created": "2026-12-18 00:33:18.196671",
   "fired": null,
   "note": ""
@@ -2944,10 +2944,10 @@
    "granted"
   ],
   "description": "Headline containing DayOne, licence, granted; send back for a fast check",
-  "status": "armed",
+  "status": "fired",
   "created": "2026-12-18 00:33:18.196673",
-  "fired": null,
-  "note": ""
+  "fired": "2026-12-23 01:01:18.153937",
+  "note": "news: Re-check watch: GDS "
  },
  {
   "id": 165,
@@ -3416,6 +3416,112 @@
   "description": "Re-check after Q4 release; short only if Q1 spot is booked below about $150K/day",
   "status": "cancelled",
   "created": "2026-12-22 00:42:48.059836",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 191,
+  "thesis": 96,
+  "ticker": "PETRONET.NS",
+  "direction": "short",
+  "kind": "price",
+  "op": "close_below",
+  "level": 318.0,
+  "keywords": [],
+  "description": "Close below \u20b9318 (under the post-cut low of \u20b9326 and the November base of about \u20b9322) \u2192 short",
+  "status": "armed",
+  "created": "2026-12-23 00:03:42.453343",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 192,
+  "thesis": 96,
+  "ticker": "PETRONET.NS",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "petronet",
+   "profit",
+   "falls"
+  ],
+  "description": "Headline containing Petronet + profit + falls \u2192 short; send back for a fast check of the efficiency-gain line",
+  "status": "armed",
+  "created": "2026-12-23 00:03:42.453349",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 193,
+  "thesis": 96,
+  "ticker": "PETRONET.NS",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "petronet",
+   "board meeting",
+   "results"
+  ],
+  "description": "Headline containing Petronet + board meeting + results \u2192 re-check spot-price levels and set the entry before the print",
+  "status": "armed",
+  "created": "2026-12-23 00:03:42.453351",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 194,
+  "thesis": 99,
+  "ticker": "GDS",
+  "direction": "long",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "dayone",
+   "licence",
+   "granted"
+  ],
+  "description": "Headline with DayOne, licence (or license) and granted. Re-armed, but needs a primary source before any trade.",
+  "status": "armed",
+  "created": "2026-12-23 01:02:28.735189",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 195,
+  "thesis": 99,
+  "ticker": "GDS",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "gds",
+   "convertible",
+   "refinancing"
+  ],
+  "description": "Headline with GDS, convertible and refinancing (or default); or with DayOne, lenders and pull.",
+  "status": "armed",
+  "created": "2026-12-23 01:02:28.735197",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 196,
+  "thesis": 99,
+  "ticker": "GDS",
+  "direction": "short",
+  "kind": "price",
+  "op": "close_below",
+  "level": 12.0,
+  "keywords": [],
+  "description": "GDS closes below $12.00, breaking the post-results low of about $12.5 and pointing to stress over debt or funding.",
+  "status": "armed",
+  "created": "2026-12-23 01:02:28.735200",
   "fired": null,
   "note": ""
  }
