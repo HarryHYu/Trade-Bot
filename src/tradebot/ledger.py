@@ -404,7 +404,7 @@ def judge(lead_id: str, verdict: str, signal: str, cause: str, notes: str, confi
     # Also keep it in the knowledge base (git-tracked, mounted on the server) so the server's live ledger picks it up.
     jf = _judgements_file()
     allj = json.loads(jf.read_text()) if jf.exists() else {}
-    allj[lead_id] = lead["judgement"] | {"ticker": lead["ticker"], "flagged": lead["flagged"]}
+    allj[_jkey(lead)] = lead["judgement"] | {"ticker": lead["ticker"], "flagged": lead["flagged"]}
     jf.parent.mkdir(parents=True, exist_ok=True)
     jf.write_text(json.dumps(allj, indent=1) + "\n")
     return lead
@@ -524,6 +524,11 @@ def _judgements_file() -> Path:
 
 
 @_locked
+def _jkey(lead: dict[str, Any]) -> str:
+    """Lead ids restart in every ledger (repo and server both have an L19), so the id alone would overwrite another idea."""
+    return f"{lead['id']}|{lead['ticker']}|{lead['flagged']}"
+
+
 def merge_judgements() -> int:
     """Server side: copy judgements committed by review shifts (knowledge/judgements.json) into the live ledger."""
     jf = _judgements_file()
@@ -532,8 +537,8 @@ def merge_judgements() -> int:
     allj = json.loads(jf.read_text())
     rows, n = load("leads"), 0
     for r in rows:
-        j = allj.get(r["id"])
-        if j and j.get("ticker") == r["ticker"] and r.get("judgement") != {k: v for k, v in j.items() if k not in ("ticker", "flagged")}:
+        j = allj.get(_jkey(r))
+        if j and r.get("judgement") != {k: v for k, v in j.items() if k not in ("ticker", "flagged")}:
             r["judgement"] = {k: v for k, v in j.items() if k not in ("ticker", "flagged")}
             n += 1
     if n:
