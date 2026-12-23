@@ -87,6 +87,8 @@ Every change made by a review shift: date | change | evidence | expected effect 
   2010 | correct fact sheets | -
 - 2026-12-24 | Trading hours for 25 more exchanges (Milan, India, Zurich, Oslo, Shanghai and others; Tokyo now closes 15:30); orders that cannot fill are dropped after 5
   days | anything not listed was treated as New York, so Milan could only fill for two hours and India at a stale price | non-US ideas fill at their own open | -
-
-- 2026-12-24: one index hedge (VOO) against the net exposure of reader trades; the old per-trade hedge (off, and it would have closed everybody's hedge) removed. Evidence in replay/2026-12/prereg.md.
-- 2026-12-24: `scoreboard.py`: every idea read twice is scored after 5 sessions against the average idea of its day; shown in the daily review and the desk feed. Home index per exchange now as in the tests.
+- 2026-12-24 | One VOO position against the net exposure of all reader trades (hedge.py); the old per-trade hedge removed (it was off, and closing one would have
+  closed all) | replays: 68-79% net long; hedging cut daily swings 56 to 26 (Oct-Nov) and 40 to 36 (Dec) | smoother account, result shows stock picking | daily
+  swing of the account with and without the VOO line
+- 2026-12-24 | Every idea read twice is scored after five sessions against the average idea of its day (scoreboard.py); home index per exchange as in the tests |
+  the results filings beat SPY without any skill | we know within weeks if the live edge is real | `scoreboard.md` in the desk feed, from about 1 Jan

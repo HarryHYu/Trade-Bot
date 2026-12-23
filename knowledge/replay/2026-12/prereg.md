@@ -134,3 +134,13 @@ on the market. Live since 24 Dec as one VOO position against all reader trades t
 
 `scoreboard.py` now scores every live read the same way as these tests. It gave the same number as the test script on 58 of 60 cases; the other two came from
 a different home index, now the same map.
+
+## Addendum to the third test (24 Dec, still before any of its reads were opened): size and cut-off
+
+A $10,000 account pays at least $1 per order, so a 1.5% position loses about 1.3% to fees both ways and 20 positions of 5% lose 0.4%. On the two used news sets,
+20 slots of 5%, best stated chance first, made +1.9% and +1.4% per trade after fees; with only trades of an average chance of 55% or more, +2.4% and +2.9% (against the
+average idea of the day). Decisions tied to the third test:
+
+1. **Cut-off 55%** goes live if, in the third test, agreed trades at 55% or more have a mean above the agreed trades under 55%, and a 90% range above zero.
+2. **Size:** if the test passes on both counts, reader positions become 5% of the account each, 20 slots, strongest first. If only the first count passes,
+   the present size (0.5% of the account at the wide stop, about 3% positions) stays. If the mean is below zero, readers stop opening trades.
