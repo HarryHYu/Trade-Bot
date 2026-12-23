@@ -49,3 +49,8 @@ The live rule also acts on 8-Ks with item 3.02 (unregistered sales), which the f
 downloaded now. Same rule, January 2022 to September 2025: swing 6%+, $20M+ a day, $5+, one case per stock per ten sessions, entry at the first open after the filing was accepted,
 exit at the fifth close, against the 15 nearest stocks without any new-shares filing in ten sessions. **Item 3.02 stays only if the mean is below zero with t under -2.**
 Known gap: companies with more than about 1,000 filings since then are cut off at the older end.
+
+## Third look, fixed before the data was opened: 5 or 10 sessions?
+
+On the 2015 to 2021 cases, the same trade (stop 2 average daily ranges away, 0.6% fees, borrowing at 50% a year, index hedged) held for 5 and for 10 sessions. The live rule changes to 10 only if the
+10-session mean is at least 1 point higher **and** its t is at least as high.
