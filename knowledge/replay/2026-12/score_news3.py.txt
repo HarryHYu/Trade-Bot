@@ -1,0 +1,25 @@
+# third test scoring, exactly as pre-registered. Run only after both arms are locked and pushed.
+import sys,math
+src=open("factor.py").read(); exec(src.split("for nm,L,ixf in")[0])
+R=load("../conf3/index.json","dec_newsA.json","dec_newsB.json","../conf3/cases.json","news 3"); IXX={c["id"]:c for c in json.load(open("../conf3/index.json"))}
+A=json.load(open("dec_newsA.json")); B=json.load(open("dec_newsB.json"))
+print("scoreable",len(R),"of",len(IXX),"| days",len({r["day"] for r in R}))
+def val(r,cap=20): 
+    c=IXX[r["id"]]; x=r["agree"]*r["rel"]; return (max(-cap,min(cap,x)) if cap else x)-cost(c)
+live=lambda r: r["agree"]>0 or (r["agree"]<0 and IXX[r["id"]]["dv"]>=20 and IXX[r["id"]]["last"]>=5)
+def show(nm,L,cap=20):
+    if len(L)<8: return print(f"{nm:46s} n={len(L)}")
+    v=[val(r,cap) for r in L]; lo,hi,k=boot(v,[r["day"] for r in L]); print(f"{nm:46s} n={len(v):3d} right {100*sum(x>0 for x in v)/len(v):3.0f}%  mean {st.mean(v):+5.2f}%  90% range {lo:+.2f}..{hi:+.2f}  ({k} days)"); return st.mean(v),lo
+T=[r for r in R if live(r)]; pa=lambda r:(A[r["id"]]["p_beat_5d"]+B[r["id"]]["p_beat_5d"])/2
+print("== PRE-REGISTERED 1: agreed live trades against the average case of the day, after costs, capped 20"); m=show("agreed live trades",T)
+for r in R: feats(r,IXX)
+y=z(rk([r["rel"] for r in R])); s=z(rk([r["sc"] for r in R])); F={k:z(rk([r["f"][k] for r in R])) for k in R[0]["f"]}
+v,t=ols([[1.0,s[i]]+[F[k][i] for k in F] for i in range(len(R))],y); v1,t1=ols([[1.0,s[i]] for i in range(len(R))],y)
+print(f"== PRE-REGISTERED 2: rank corr {st.correlation(s,y):+.3f} (t {t1[1]:.1f}); with the eight price facts held fixed: weight {v[1]:+.3f} t={t[1]:.2f}"); print("   facts:"," ".join(f"{k} t={t[2+i]:+.1f}" for i,k in enumerate(F)))
+print("PASS both" if m[1]>0 and t[1]>1.65 else "first only" if m[1]>0 else "below zero" if m[0]<0 else "not passed: range includes zero")
+print("== decision rules"); show("chance 55% or more",[r for r in T if pa(r)>=.55]); show("chance under 55%",[r for r in T if pa(r)<.55])
+spy=rows("SPY"); down=lambda day:(lambda b:b[-1]<sum(b[-50:])/50)([r[4] for r in spy if r[0]<day])
+show("longs, SPY under its 50-day average",[r for r in T if r["agree"]>0 and down(r["day"])]); show("longs, SPY above it",[r for r in T if r["agree"]>0 and not down(r["day"])])
+print("== also reported"); show("uncapped",T,None); show("longs",[r for r in T if r["agree"]>0]); show("shorts",[r for r in T if r["agree"]<0]); show("all shorts, also not borrowable",[r for r in R if r["agree"]<0])
+show("28 Oct to 26 Nov",[r for r in T if r["day"]<"2026-11-27"]); show("27 Nov to 16 Dec",[r for r in T if r["day"]>="2026-11-27"]); show("against the index instead",T) if 0 else None
+v=[r["agree"]*r["raw"]-cost(IXX[r["id"]]) for r in T]; print(f"against the index: mean {st.mean(v):+.2f}% right {100*sum(x>0 for x in v)/len(v):.0f}%"); print("every case long, against the index: %+.2f%%"%st.mean(r["raw"] for r in R))

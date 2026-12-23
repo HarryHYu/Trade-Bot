@@ -144,3 +144,6 @@ average idea of the day). Decisions tied to the third test:
 1. **Cut-off 55%** goes live if, in the third test, agreed trades at 55% or more have a mean above the agreed trades under 55%, and a 90% range above zero.
 2. **Size:** if the test passes on both counts, reader positions become 5% of the account each, 20 slots, strongest first. If only the first count passes,
    the present size (0.5% of the account at the wide stop, about 3% positions) stays. If the mean is below zero, readers stop opening trades.
+3. **Trend rule:** the bot halves longs while SPY is under its 50-day average. On the used sets the readers' longs did at least as well then (+2.7% and +1.6% against
+   the average idea of the day; +0.3% when SPY was above it). With the market hedged the rule has no purpose, so it is dropped for reader trades unless in the third
+   test their longs under the average are below zero.
