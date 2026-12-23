@@ -32,3 +32,15 @@ last close before the report; scored on the next session's close against SPY. *A
 session after it, enter at the next open; scored after 5 sessions against SPY (minimum 3). Compared with the opposite side,
 always long, always short, and (after arm) simply following or fading the first day's move. Costs 0.2% round trip. Past reactions,
 headlines and prices only; no analyst consensus table and no options prices, so this is a floor on what the bot would know.
+
+## Confirmation test, written before any of its cases were built or run
+
+The first replay suggested one rule: two independent *trader* runs see the same packet, and the desk trades only when **both say
+trade in the same direction**. That rule was chosen after seeing its results, so it is tested on ideas nobody has replayed:
+everything the bot collected from 28 Oct to 26 Nov 2026. Cases: triaged items with a tradable ticker, best 30 a day by the bot's own
+triage priority, one case per ticker per 5 days, decision time = when the bot saw the item. SEC filings are opened (the live
+bot now does this) using only text filed by then. Same prompt, same model, same packet format, same 5-session score, same
+costs. Batches never mix entry days.
+
+**Passes if** the agreed trades have a mean above zero and the 90% range from resampling days stays above zero. If the mean is
+positive but the range includes zero, the rule goes live at the smallest size only. If the mean is negative, it does not go live.
