@@ -503,7 +503,7 @@ def thesis_summary(today: str | None = None) -> str:
     return "\n".join(lines)
 
 
-def movers_digest(max_chars: int = 5000) -> str:
+def movers_digest(max_chars: int = 7000) -> str:
     """The movers bank condensed for prompts: driver types with their 'look for next time' lines."""
     d = _movers_dir()
     if not d.exists():

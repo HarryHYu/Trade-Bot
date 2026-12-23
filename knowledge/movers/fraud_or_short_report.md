@@ -7,3 +7,10 @@ Real causes of big moves the desk judged, and what preceded them.
 - Look for next time: Fade a one-event 20%+ surge in a mega-cap chip stock into rising yields; flag China/HK revenue share plus fresh export-rule headlines as short-report tail risk.
 - Our call: avoid (manual): Rotation winner already priced after +21% week. Verdict lucky, signal played_out, moved by other_news.
 - Sources: https://www.tikr.com/blog/amd-sinks-9-marvell-down-5-as-chip-rally-reverses-and-treasury-yields-hit-5 https://www.ibtimes.com/amd-shares-fall-hunterbrook-china-export-risks-3809979 https://fool.com/investing/2026/11/19/why-amd-stock-was-plunging-on-thursday
+
+## PSIG from 2026-11-30: -90% against the market (missed; December 2026 look-back)
+- What actually moved it: No company news. Price held near $3.90, then broke at 16:36 UTC, halted 70 minutes and reopened near $1. Pattern fits a pump-and-dump collapse, its second after 26 June. Inferred, not officially confirmed.
+- Early signs (observable beforehand): Fraud-victims' association VICTIFIN (about 21 Jul 2026, date estimated from search metadata; page read only through search extracts) described WhatsApp groups impersonating a Bestinver manager and telling a victim to buy PSIG at $11.75. The stock had fallen from $11.80 to $1.45 on 26 Jun, was rebuilt from $1.08 in mid-August to $5.44, then fell 32% on 17 Nov without news.
+- Look for next time: Price-history screen: small foreign Nasdaq issuer with an earlier 80%+ one-day crash, then a multi-fold re-ramp without filings. Use it as a never-buy flag; timing was unknowable and shorting likely impractical.
+- Our call: none (never saw). Date known beforehand: no; clue moderate.
+- Sources: https://www.nasdaqtrader.com/rss.aspx?feed=tradehalts&haltdate=11302026 https://query1.finance.yahoo.com/v8/finance/chart/PSIG?range=1y&interval=1d https://victifin.org/suplantacion-tomas-pinto-estafa-whatsapp-psig/
