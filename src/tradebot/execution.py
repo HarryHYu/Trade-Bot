@@ -152,7 +152,8 @@ def sync_fills() -> None:
             if p.state == "submitted" and o["status"] == "filled":
                 p.state, p.fill_price = "filled", float(o["filled_avg_price"])
                 p.filled_at, p.peak_price = utcnow(), p.fill_price
-                days = load_yaml("strategy.yaml").get("default_time_stop_days", 5)
+                th = db.get(Thesis, p.thesis_id) if p.thesis_id else None
+                days = ((th.meta or {}).get("time_stop_days") if th else None) or load_yaml("strategy.yaml").get("default_time_stop_days", 5)
                 p.hold_until = p.filled_at + dt.timedelta(days=round(days * 7 / 5))  # trading days -> calendar
                 filled.append(p.id)
             elif p.state == "submitted" and o["status"] in ("canceled", "expired", "rejected"):

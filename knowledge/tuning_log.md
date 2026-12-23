@@ -52,4 +52,5 @@ Every change made by a review shift: date | change | evidence | expected effect 
   smallest size; no shorts under $5 or $20M a day | the live path reached Opus with 95 of 1,446 ideas and traded 1; on 578 unseen ideas this rule was
   right 61% and made +2.0% per trade after costs (90% range -1.0..+4.1) | 3 to 8 small paper trades a day in earnings season, 1 to 3 outside it |
   share right and mean 5-session result of `read_twice` decisions against the replay numbers; stop it if 60 trades average below zero.
+- 2026-12-24 | Reader trades that are not up 1R are sold after 5 sessions, not 10 | in both replays 5 sessions beat 10 (capped mean +1.8 vs +0.3 and +1.6 vs +1.1) | shorter holds | mean result by days held.
 - 2026-12-24 | Budget: readers 20%, explorers 30% to 25%, research 48% to 38%, reviews 8% to 5% (reviews run on the Ultra plan) | reads cost about $2 a day | - | -

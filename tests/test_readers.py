@@ -58,7 +58,7 @@ def test_each_idea_is_read_twice_and_only_agreement_becomes_a_thesis(desk):
     made = readers.run()
     with db.session() as s:
         t = s.scalars(db.select(db.Thesis)).all()
-        assert [x.ticker for x in t] == ["AAA"] and t[0].tier == "small" and made == [t[0].id] and t[0].kill_criteria == ["f", "f"]
+        assert [x.ticker for x in t] == ["AAA"] and t[0].tier == "small" and made == [t[0].id] and t[0].kill_criteria == ["f", "f"] and t[0].meta["time_stop_days"] == 5
     assert desk["rejects"] == [("BBB", "readers")]                                  # the other one is still paper-tracked
     a, b = (next(u for p, u in desk["calls"] if p == f"reader_{x}") for x in "ab")
     assert a.index("AAA") < a.index("BBB") and b.index("BBB") < b.index("AAA")      # independent order

@@ -242,7 +242,8 @@ def run() -> list[int]:
                         direction=a.direction, probability=p, expected_move_pct=mv,
                         horizon_days=max(7, round(max(a.horizon_sessions, b.horizon_sessions) * 7 / 5)), tier="small", checks=[],
                         catalysts=[], kill_criteria=[a.falsifier, b.falsifier], summary=a.why,
-                        evidence=[{"reads": [a.model_dump(), b.model_dump()]}], meta={"source": "readers", "full_diligence_done": True})
+                        evidence=[{"reads": [a.model_dump(), b.model_dump()]}], meta={"source": "readers", "full_diligence_done": True,
+                              "time_stop_days": c.get("time_stop_days", 5)})
             db.add(th)
             db.flush()
             log_decision(db, "thesis_opened", th.id, tier="small", ticker=th.ticker, summary=a.why, source="readers")

@@ -31,5 +31,6 @@ readers:
   enabled: true
   max_per_run: 10
   max_per_day: 40
+  time_stop_days: 5              # both replays: holding 5 sessions beat 10; the readers are asked about 5
   short_min_price: 5             # cheaper or smaller stocks usually cannot be borrowed, so they are not shorted
   short_min_dollar_volume_usd: 20000000
