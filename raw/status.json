@@ -1,32 +1,32 @@
 {
- "at": "2026-12-23T23:43:10",
- "started": "2026-12-23T23:41:10",
- "code": "8a6dbcd9b3",
+ "at": "2026-12-23T23:53:11",
+ "started": "2026-12-23T23:51:11",
+ "code": "23d932080e",
  "items_24h": {
   "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 1104,
-  "sec/4": 1005,
+  "sec/4": 1004,
   "sec/8-K": 198,
   "sec/6-K": 130,
-  "news/consumer-heat": 111,
-  "gnews-roblox": 91,
-  "news/DayOne licence": 89,
-  "news/supply-shocks": 81,
+  "news/consumer-heat": 115,
+  "gnews-roblox": 90,
+  "news/DayOne licence": 90,
+  "news/supply-shocks": 82,
   "news/Hormuz LNG tanker": 71,
   "news/datacenters": 63,
   "news/animal-disease": 62,
-  "news/cyber": 62,
   "news/JKM spot LNG weekly": 61,
   "news/Japan Tobacco Imperial": 61,
+  "news/cyber": 61,
   "news/Petronet inventory loss": 59,
   "news/Petronet board meeting results": 58,
   "news/oil-supply": 55,
-  "news/S&P Nvidia downgrade": 54,
+  "news/S&P Nvidia downgrade": 53,
   "news/ByteDance data centre loans Johor": 47,
-  "news/trade-rules": 43,
-  "news/IREN financing": 42,
+  "news/trade-rules": 44,
+  "news/IREN financing": 41,
   "news/recalls": 41,
   "news/collapses": 39,
-  "news/plant-outages": 36,
+  "news/plant-outages": 35,
   "news/BIS licence ByteDance Malaysia": 34
  },
  "leads_24h": {
@@ -120,44 +120,44 @@
    0.259
   ],
   "selftest": [
-   72,
-   0.547
+   80,
+   0.604
   ],
   "thesis_extract": [
    7,
    0.014
   ],
   "triage": [
-   4763,
-   1.124
+   4760,
+   1.125
   ]
  },
  "items_1h": {
   "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 48,
-  "news/datacenters": 13,
-  "news/supply-shocks": 11,
-  "gnews-roblox": 10,
-  "news/consumer-heat": 9,
-  "news/IREN financing": 7,
-  "news/biotech": 4,
-  "news/trade-rules": 4,
+  "sec/EFFECT": 21,
+  "news/datacenters": 10,
+  "news/consumer-heat": 8,
+  "news/supply-shocks": 8,
+  "gnews-roblox": 6,
+  "news/IREN financing": 5,
+  "sec/S-3": 5,
   "evaluator": 3,
-  "news/animal-disease": 3,
-  "news/cyber": 3,
-  "news/oil-supply": 3,
   "reuters-business": 3,
-  "news/CoreWeave grace period": 2,
   "news/IREN convertible": 2,
-  "news/Vivakor reverse split Nasdaq deficiency": 2,
+  "news/Raylan Finance notes": 2,
+  "news/UKMTO tanker Hormuz": 2,
   "news/fda": 2,
-  "news/recalls": 2,
-  "news/takeovers": 2,
-  "roblox/top-earning": 2,
-  "roblox/top-playing-now": 2,
-  "steam/players": 2,
+  "news/trade-rules": 2,
+  "sec/POS AM": 2,
   "gnews-oil": 1,
   "news/Blaize reverse split effective": 1,
-  "news/Core Scientific 8-K": 1
+  "news/CVR Energy Icahn shares sale": 1,
+  "news/Core Scientific 8-K": 1,
+  "news/CoreWeave loan closes / funded": 1,
+  "news/CoreWeave missed coupon": 1,
+  "news/DayOne licence": 1,
+  "news/Hafnia TORM distribution payment": 1,
+  "news/IREN Microsoft prepayment": 1
  },
  "leads_1h": {
   "evaluated/new": 3
@@ -171,15 +171,15 @@
    0.084
   ],
   "selftest": [
-   16,
-   0.12
+   24,
+   0.177
   ],
   "triage": [
-   157,
-   0.039
+   128,
+   0.032
   ]
  },
- "untriaged": 2,
+ "untriaged": 0,
  "missions_waiting": 0,
  "theses_24h": [
   {
@@ -231,8 +231,8 @@
  ],
  "allowance_usd": {
   "day": 18.15,
-  "left": 3.43,
-  "readers": 3.43,
+  "left": 3.36,
+  "readers": 3.36,
   "explore": -0.93,
   "evaluate": 0.38,
   "research": 0.19,
