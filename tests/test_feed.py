@@ -46,3 +46,25 @@ def test_raw_export_sends_each_finished_day_once(tmp_path, monkeypatch):
     row = json.loads(gzip.decompress(list(sent[0][0].values())[0]))
     assert row["title"] == "day-3" and len(row["x"]) == 300 and row["triage"] == {"driver": "y"}
     assert feed.export_raw() == 0 and len(sent) == 1     # nothing new, and today waits until it is finished
+
+
+def test_status_counts_every_stage_and_never_repeats_an_error_text(tmp_path, monkeypatch):
+    import json
+    import logging
+    from tradebot import db
+    db.init_db(f"sqlite:///{tmp_path}/st.db")
+    with db.session() as s:
+        s.add(db.Item(source="sec/8-K", external_id="1", title="t"))
+        s.add(db.ApiUsage(key_index=0, model="m", purpose="reader_a", cost_usd=0.1))
+        db.log_decision(s, "read_twice", 1, agreed=True)
+    log = logging.getLogger("tradebot.x")
+    log.addHandler(feed.TALLY)
+    try:
+        raise ValueError("https://api.example.com/?key=SECRET123")
+    except ValueError:
+        log.exception("failed with SECRET123")
+    out = json.dumps(feed.status(), default=str)
+    st = json.loads(out)
+    assert st["items_1h"] == {"sec/8-K": 1} and st["decisions_24h"] == {"read_twice": 1} and st["spend_1h"]["reader_a"] == [1, 0.1]
+    assert any("ValueError" in k for k in st["errors_since_start"]) and "SECRET123" not in out and len(st["code"]) == 10
+    log.removeHandler(feed.TALLY)

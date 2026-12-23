@@ -175,3 +175,65 @@ def export_raw(max_days: int = 12) -> int:
         kv_set(db, "raw_export_through", day.isoformat())
     log.info("raw export: %s files, through %s", len(files), day.date())
     return len(files)
+
+
+class ErrorTally(logging.Handler):
+    """Counts errors by place and exception type. Messages are left out on purpose: the status file is public and an error
+    text can contain a URL with a key in it."""
+
+    def __init__(self) -> None:
+        super().__init__(logging.WARNING)
+        self.counts: dict[str, int] = {}
+
+    def emit(self, record: logging.LogRecord) -> None:
+        kind = record.exc_info[0].__name__ if record.exc_info and record.exc_info[0] else record.levelname
+        key = f"{record.name}.{record.funcName}:{record.lineno} {kind}"
+        if key in self.counts or len(self.counts) < 200:
+            self.counts[key] = self.counts.get(key, 0) + 1
+
+
+TALLY = ErrorTally()
+STARTED = utcnow()
+
+
+def code_version() -> str:
+    """Hash of the running source files, so a review session can tell which version the server is on."""
+    import hashlib
+    from pathlib import Path
+    h = hashlib.sha1()
+    for f in sorted(Path(__file__).parent.glob("*.py")):
+        h.update(f.read_bytes())
+    return h.hexdigest()[:10]
+
+
+def status() -> dict[str, Any]:
+    """Is every stage working? Counts for the last 24 hours and the last hour, spend by stage, errors by place."""
+    from sqlalchemy import func as f
+    from . import budget
+    from .db import ApiUsage, Decision, Item, Mission
+    now = utcnow()
+    out: dict[str, Any] = {"at": now.isoformat(timespec="seconds"), "started": STARTED.isoformat(timespec="seconds"), "code": code_version()}
+    with session() as db:
+        for name, since in (("24h", now - dt.timedelta(hours=24)), ("1h", now - dt.timedelta(hours=1))):
+            out[f"items_{name}"] = dict(db.execute(select(Item.source, f.count()).where(Item.observed_at >= since).group_by(Item.source)
+                                                   .order_by(f.count().desc()).limit(25)).all())
+            out[f"leads_{name}"] = {f"{k}/{s}": n for k, s, n in db.execute(select(Lead.signal_kind, Lead.status, f.count())
+                                    .where(Lead.created_at >= since).group_by(Lead.signal_kind, Lead.status)).all()}
+            out[f"decisions_{name}"] = dict(db.execute(select(Decision.kind, f.count()).where(Decision.ts >= since).group_by(Decision.kind)).all())
+            out[f"spend_{name}"] = {p: [n, round(float(c or 0), 3)] for p, n, c in db.execute(
+                select(ApiUsage.purpose, f.count(), f.sum(ApiUsage.cost_usd)).where(ApiUsage.ts >= since).group_by(ApiUsage.purpose)).all()}
+        out["untriaged"] = db.scalar(select(f.count()).select_from(Item).where(Item.triaged.is_(False)))
+        out["missions_waiting"] = db.scalar(select(f.count()).select_from(Mission).where(Mission.status == "queued"))
+        out["theses_24h"] = [dict(id=t.id, ticker=t.ticker, dir=t.direction, tier=t.tier, p=t.probability, move=t.expected_move_pct,
+                                  source=(t.meta or {}).get("source", "opus")) for t in
+                             db.scalars(select(Thesis).where(Thesis.opened_at >= now - dt.timedelta(hours=24)))]
+        out["proposals_open"] = [dict(id=p.id, symbol=p.symbol, side=p.side, state=p.state, notional=p.notional, fill=p.fill_price) for p in
+                                 db.scalars(select(Proposal).where(Proposal.state.in_(["proposed", "approved", "submitted", "filled"])))]
+    out["allowance_usd"] = {"day": round(budget.daily_allowance(), 2), "left": round(budget.left(), 2)} | {g: round(budget.left(g), 2) for g in budget.GROUPS}
+    out["errors_since_start"] = dict(sorted(TALLY.counts.items(), key=lambda x: -x[1])[:40])
+    return out
+
+
+def export_status() -> None:
+    if get_settings().github_feed_token:
+        push({"status.json": json.dumps(status(), indent=1, default=str)}, f"Status {utcnow():%Y-%m-%d %H:%M} UTC", RAW_BRANCH, "raw")

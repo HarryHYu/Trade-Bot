@@ -74,3 +74,16 @@ def test_packet_hides_todays_unfinished_session(monkeypatch):
     assert len(readers._done(b, "X")) == 1
     monkeypatch.setattr(simbroker, "market_open", lambda s: False)
     assert len(readers._done(b, "X")) == 2
+
+
+def test_results_filings_are_read_first_even_without_a_flag(desk, monkeypatch):
+    with db.session() as s:
+        s.add(db.Item(source="sec/8-K", source_tier=1, external_id="r", title="8-K - Res (RES)", text="RELEASE: sales up", triaged=True, triage={},
+                      observed_at=readers.utcnow(), meta={"ticker": "RES", "items": ["2.02", "9.01"]}))
+        s.add(db.Item(source="sec/8-K", source_tier=1, external_id="o", title="8-K - Oth (OTH)", text="x", triaged=True, triage={},
+                      observed_at=readers.utcnow(), meta={"ticker": "OTH", "items": ["5.02"]}))
+    pool = [tk for _, tk in readers._pool(10)]
+    assert pool[0] == "RES" and "OTH" not in pool and "AAA" in pool
+    readers._pool(10)
+    with db.session() as s:
+        assert len(s.scalars(db.select(db.Lead).where(db.Lead.signal_kind == "results")).all()) == 1   # one lead per filing

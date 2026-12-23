@@ -143,12 +143,30 @@ def _pool(room: int) -> list[tuple[int, str]]:
         held = {t for t in db.scalars(select(Thesis.ticker).where(Thesis.status == "open", Thesis.tier.in_(["small", "standard", "big"])))}
         rows = db.scalars(select(Lead).where(Lead.created_at >= since, Lead.signal_kind.not_in(["evaluated", "emergency"]))
                           .order_by(Lead.priority.desc()).limit(200)).all()
+        rows = _results(db, since) + rows
         out = []
         for r in rows:
             tk = (r.tickers or [""])[0].upper().strip()
             if tk and tk not in seen and tk not in held and tk not in {x[1] for x in out}:
                 out.append((r.id, tk))
     return out[:room * 3]
+
+
+def _results(db: Any, since: dt.datetime) -> list[Lead]:
+    """Company results filed since then, whatever triage thought of them: this is where the replay's gains came from."""
+    rows = []
+    for it in db.scalars(select(Item).where(Item.source == "sec/8-K", Item.observed_at >= since, Item.triaged.is_(True))):
+        if "2.02" not in ((it.meta or {}).get("items") or []):
+            continue
+        ld = db.scalars(select(Lead).where(Lead.item_id == it.id)).first()
+        if ld is None:
+            tr = it.triage or {}
+            ld = Lead(item_id=it.id, tickers=[it.meta["ticker"]], theme=tr.get("driver") or "Quarterly results", signal_kind="results",
+                      priority=0.0, urgency="now", status="reviewed", summary=tr.get("reason") or "")
+            db.add(ld)
+            db.flush()
+        rows.append(ld)
+    return sorted(rows, key=lambda r: -r.priority)
 
 
 def kv_get_json(db: Any, key: str) -> Any:
