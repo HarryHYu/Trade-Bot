@@ -92,3 +92,11 @@ Every change made by a review shift: date | change | evidence | expected effect 
   swing of the account with and without the VOO line
 - 2026-12-24 | Every idea read twice is scored after five sessions against the average idea of its day (scoreboard.py); home index per exchange as in the tests |
   the results filings beat SPY without any skill | we know within weeks if the live edge is real | `scoreboard.md` in the desk feed, from about 1 Jan
+- 2026-12-24 | Shorts wild stocks (6%+ a day) that file to issue new shares, without a model (newshares.py); no buying them for 7 days | found on 365 cases (-5.8%
+  against lookalikes), then a fixed test on 490 unseen cases 2022-2025: -3.4%, t -3.6 | about 5 to 8 trades a week, +2 to +4% each, some large losers |
+  drop it if the first 40 live trades average below zero after costs
+- 2026-12-24 | Third reader test not passed: 202 trades, +0.1% against the same-day average; at most 12 reader positions at a time | all unseen sets together: 634
+  trades, 53% right, +0.5% (-0.1 to +1.1) | readers stay at the smallest size | scoreboard.md after about 100 live trades
+- 2026-12-24 | SEC pages with an error are no longer stored as news; watched companies are read whatever their size; one busy moment at the SEC no longer stops
+  the whole filings pass | about 1,100 junk items a day; adding a company did nothing; a real 504 in a dry run | fewer pointless Haiku calls | item counts in desk-raw
+- 2026-12-24 | The simulator charges for borrowed shares: 3% a year, 50% for wild stocks | shorts were free | honest results for shorts | cash in the ledger

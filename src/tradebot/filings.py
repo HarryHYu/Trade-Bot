@@ -127,6 +127,11 @@ def _one(form: str, e: Any, name: str, cik: str, cfg: dict[str, Any]) -> tuple[s
     items = re.findall(r"Item (\d\.\d\d)", e.get("summary", ""))
     if form == "8-K" and items and not MATERIAL_ITEMS & set(items):
         return "routine", None
+    from .newshares import FORMS
+    if form in FORMS and form != "424B5":      # the form type is the news: a prospectus is hundreds of pages, and newshares.py needs none of them
+        return "read", dict(source=f"sec/{form}", source_tier=1, external_id=e["id"], url=e["link"], title=f"{form} - {name} ({tk})",
+                            text=f"{FORMS[form]}. Not opened.", published_at=_ts(e.get("updated_parsed")), triaged=True,
+                            triage={"reason": "handled by the new-shares rule, not by a model"}, meta={"ticker": tk, "form": form, "items": []})
     docs = documents(e["link"])
     if form == "4":
         x = next((u for _, u in docs if u.endswith(".xml") and "/xsl" not in u), None)
@@ -146,6 +151,7 @@ _done: dict[str, None] = {}      # filings already looked at and skipped, so the
 def collect(seconds: float = 170) -> int:
     """One pass over the latest filings. Whatever does not fit in the time is still in the feed for the next pass."""
     from .collectors import store
+    from .newshares import FORMS
     from .sources import list_active
     cfg = load_yaml("sources.yaml").get("filings", {}) | {"watch": {x.key.upper() for x in list_active("sec_ticker")}}   # watched names have no size floor
     end, why = time.monotonic() + seconds, Counter()
@@ -153,17 +159,21 @@ def collect(seconds: float = 170) -> int:
     for form in cfg.get("forms", ["8-K"]):
         for page in range(cfg.get("pages", 3)):
             owner = "only" if form == "4" else "exclude"
-            feed = feedparser.parse(_get(f"https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type={form.replace(' ', '+')}"
-                                         f"&owner={owner}&count=100&start={page * 100}&output=atom"))
+            try:
+                feed = feedparser.parse(_get(f"https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type={form.replace(' ', '+')}"
+                                             f"&owner={owner}&count=100&start={page * 100}&output=atom"))
+            except httpx.HTTPError as ex:      # one busy moment at the SEC must not cost the other forms their pass
+                why[f"list of {form} unavailable ({type(ex).__name__})"] += 1
+                break
             ids = [e["id"] for e in feed.entries]
             with session() as db:
-                have = set(db.scalars(select(Item.external_id).where(Item.source == f"sec/{form}", Item.external_id.in_(ids))))
+                have = set(db.scalars(select(Item.external_id).where(Item.source.startswith("sec/"), Item.external_id.in_(ids))))
             fresh = [e for e in feed.entries if e["id"] not in have and e["id"] not in _done]
             for e in fresh:
                 m = re.match(r"(.+?) - (.+) \((\d{10})\) \((\w[\w ]*)\)$", e.get("title", ""))
-                if m and m[1] == form and m[4] in ("Filer", "Issuer", "Subject"):
-                    todo[e["id"]] = (form, e, m[2], m[3])
-            if len(fresh) < 0.9 * max(len(ids), 1):      # the page overlaps what we already have
+                if m and (m[1] == form or form in FORMS and m[1] in FORMS) and m[4] in ("Filer", "Issuer", "Subject"):   # S-1 also lists S-1/A
+                    todo[e["id"]] = (m[1], e, m[2], m[3])
+            if len(ids) < 100 or len(fresh) < 0.9 * len(ids):      # the last page, or one that overlaps what we already have
                 break
 
     def work(a: tuple) -> tuple[str, str, dict[str, Any] | None]:

@@ -1,0 +1,154 @@
+import datetime as dt
+
+import httpx
+import pytest
+
+from tradebot import db, execution, filings, market, newshares, recorder, simbroker
+
+NOW = dt.datetime(2026, 12, 24, 1, 0)                     # evening of 23 December in New York
+CFG = dict(enabled=True, min_daily_swing_pct=6, min_dollar_volume_usd=2e7, min_price=5, dedupe_days=14, flag_days=7, max_open=8, time_stop_days=5,
+           exits={"stop_atr_mult": 2.0})
+
+
+def series(swing, price=20.0, vol=5e6, n=100):
+    days = [d for i in range(200) if (d := dt.datetime(2026, 12, 23, 14, 30) - dt.timedelta(days=i)).weekday() < 5][:n][::-1]
+    out, c = [], price
+    for i, d in enumerate(days):
+        o, c = c, c * (1 + swing / 100) if i % 2 else c / (1 + swing / 100)
+        out.append(dict(t=d, o=o, h=max(o, c), l=min(o, c), c=c, v=vol))
+    return out
+
+
+@pytest.fixture
+def world(tmp_path, monkeypatch):
+    db.init_db(f"sqlite:///{tmp_path}/n.db")
+    data = {"WILD": series(9), "CALM": series(2), "TINY": series(9, vol=1e4), "FUND": series(9), "YOUNG": series(9)[-40:]}
+    monkeypatch.setattr(newshares, "utcnow", lambda: NOW)
+    monkeypatch.setattr(newshares, "_cfg", lambda: dict(CFG))
+    monkeypatch.setattr(market, "bars", lambda s, r="6mo", i="1d": data[s])
+    monkeypatch.setattr(market, "is_fund", lambda s: s == "FUND")
+    monkeypatch.setattr(simbroker, "fx_to_usd", lambda s: 1.0)
+    monkeypatch.setattr(simbroker, "market_open", lambda s=None, now=None: False)
+    monkeypatch.setattr(recorder, "on_thesis", lambda i: None)
+    return data
+
+
+def item(tk, form, items=(), at=dt.datetime(2026, 12, 23, 22, 0), n=[0]):
+    n[0] += 1
+    with db.session() as s:
+        s.add(db.Item(source=f"sec/{form}", source_tier=1, external_id=f"x{n[0]}", title=form, text="t", published_at=at, observed_at=NOW,
+                      meta={"ticker": tk, "form": form, "items": list(items)}))
+
+
+def theses():
+    with db.session() as s:
+        return [(t.ticker, t.direction, t.meta["source"], t.meta["enter"]) for t in s.scalars(db.select(db.Thesis))]
+
+
+def test_only_wild_liquid_companies_are_shorted(world):
+    for tk in world:
+        item(tk, "S-1")
+    assert len(newshares.run()) == 1 and theses() == [("WILD", "short", "new_shares", "next_open")]
+    assert "moves 9% on a normal day" in newshares.flag("WILD") and newshares.flag("CALM") is None and newshares.flag("OTHER") is None
+
+
+def test_one_trade_per_company_and_only_forms_that_bring_shares(world):
+    item("WILD", "8-K", ["2.02"])
+    item("WILD", "10-Q")
+    assert newshares.run() == []
+    item("WILD", "8-K", ["1.01", "3.02"])
+    item("WILD", "EFFECT")
+    assert len(newshares.run()) == 1
+    item("WILD", "424B5")
+    assert newshares.run() == [] and len(theses()) == 1
+
+
+def test_a_filing_from_before_the_last_opening_bell_is_too_late(world):
+    item("WILD", "S-1", at=dt.datetime(2026, 12, 23, 13, 0))          # before 9:30 in New York on the last session
+    assert newshares.run() == [] and newshares.flag("WILD") is None
+    item("WILD", "S-1/A", at=dt.datetime(2026, 12, 23, 15, 0))        # during it: the next open is still ahead
+    assert len(newshares.run()) == 1
+
+
+def test_the_flag_ends_and_a_failed_lookup_is_tried_again(world, monkeypatch):
+    item("WILD", "S-1")
+    good = market.bars
+    monkeypatch.setattr(market, "bars", lambda *a, **k: 1 / 0)
+    assert newshares.run() == []
+    monkeypatch.setattr(market, "bars", good)
+    assert len(newshares.run()) == 1
+    monkeypatch.setattr(newshares, "utcnow", lambda: NOW + dt.timedelta(days=8))
+    assert newshares.flag("WILD") is None
+
+
+def test_nobody_buys_a_flagged_stock_and_each_source_has_its_own_room(world, monkeypatch):
+    item("WILD", "S-1")
+    newshares.run()
+    b = simbroker.SimBroker()
+    b.reset(10000)
+    monkeypatch.setattr(simbroker, "quote", lambda s: 20.0)
+    monkeypatch.setattr(b, "daily_bars", lambda s, *a, **k: world.get(s, series(1)), raising=False)
+    monkeypatch.setattr(execution, "get_broker", lambda: b)
+    monkeypatch.setattr(execution, "_risk_reject", lambda th, why: None)
+
+    def thesis(tk, direction, source):
+        with db.session() as s:
+            t = db.Thesis(ticker=tk, driver="d", mechanism="m", direction=direction, probability=.6, expected_move_pct=5, horizon_days=7, tier="small",
+                          checks=[], summary="s", meta={"source": source, "enter": "next_open", "exits": CFG["exits"]})
+            s.add(t)
+            s.flush()
+            return t.id
+
+    def why(tid):
+        execution.propose_for_thesis(tid)
+        with db.session() as s:
+            return " ".join(str(d.payload) for d in s.scalars(db.select(db.Decision).where(db.Decision.ref == str(tid), db.Decision.kind == "proposal_blocked")))
+    assert "not buying" in why(thesis("WILD", "long", "readers"))
+    assert "not buying" not in why(thesis("CALM", "long", "readers"))
+    with db.session() as s:
+        for i in range(8):
+            t = db.Thesis(ticker=f"S{i}", driver="d", mechanism="m", direction="short", probability=.6, expected_move_pct=5, horizon_days=7, tier="small",
+                          checks=[], summary="s", meta={"source": "new_shares"})
+            s.add(t)
+            s.flush()
+            s.add(db.Proposal(thesis_id=t.id, symbol=t.ticker, side="sell", qty=1, entry_ref_price=20, notional=20, state="filled", client_order_id=f"c{i}"))
+    assert "already 8 open positions from new_shares" in why(thesis("WILD", "short", "new_shares"))
+
+
+def test_borrowing_costs_once_a_day_and_more_for_wild_stocks(world, monkeypatch):
+    b = simbroker.SimBroker()
+    b.reset(10000)
+    monkeypatch.setattr(simbroker, "quote", lambda s: 20.0)
+    monkeypatch.setattr(simbroker, "market_open", lambda s=None, now=None: True)
+    b.submit_bracket("WILD", "sell", 50, None, None, "a")
+    b.submit_bracket("CALM", "sell", 50, None, None, "b")
+    assert b.charge_borrowing() == 0                                  # the first day only starts the clock
+    with db.session() as s:
+        db.kv_set(s, "sim_borrow_date", (dt.datetime.now(simbroker.NY).date() - dt.timedelta(days=1)).isoformat())
+        before = b._cash(s)
+    fee = b.charge_borrowing()
+    assert fee == pytest.approx(1000 * .5 / 365 + 1000 * .03 / 365)
+    with db.session() as s:
+        assert b._cash(s) == pytest.approx(before - fee)
+    assert b.charge_borrowing() == 0
+
+
+def test_a_registration_is_stored_unopened_and_costs_no_model_call(tmp_path, monkeypatch):
+    db.init_db(f"sqlite:///{tmp_path}/r.db")
+    e = ('<entry><title>S-1/A - Wild Inc. (0000000009) (Filer)</title><link rel="alternate" href="https://www.sec.gov/Archives/9-index.htm"/>'
+         '<summary type="html">Filed: 2026-12-23</summary><updated>2026-12-23T17:24:00-05:00</updated><id>acc9</id></entry>')
+    calls = []
+
+    def get(url):
+        calls.append(url)
+        if "type=8-K" in url:
+            raise httpx.HTTPStatusError("504", request=None, response=None)      # the SEC is busy: the other forms still get their turn
+        return '<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom">' + (e if "type=S-1&" in url else "") + "</feed>"
+    monkeypatch.setattr(filings, "_get", get)
+    monkeypatch.setattr(filings, "ticker_for", lambda c: "WILD")
+    monkeypatch.setattr(filings, "traded_value", lambda t: 1e8)
+    filings._done.clear()
+    assert filings.collect() == 1 and not [u for u in calls if "index" in u] and not [u for u in calls if "start=100" in u]
+    with db.session() as s:
+        it = s.scalars(db.select(db.Item)).one()
+        assert it.triaged and it.source == "sec/S-1/A" and it.published_at == dt.datetime(2026, 12, 23, 22, 24)

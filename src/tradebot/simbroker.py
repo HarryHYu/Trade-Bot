@@ -248,6 +248,29 @@ class SimBroker:
             self._fill(db, o)
             return {"id": o.client_order_id, "status": o.status}
 
+    def charge_borrowing(self) -> float:
+        """Once a day, the fee for borrowed shares: 3% a year, 50% for stocks that swing 6% or more a day (those are scarce)."""
+        from . import market
+        from .newshares import swing
+        today = dt.datetime.now(NY).date()
+        with session() as db:
+            last = kv_get(db, "sim_borrow_date")
+            if last == today.isoformat():
+                return 0.0
+            shorts = [(p.symbol, -p.qty) for p in db.scalars(select(SimPosition)).all() if p.qty < 0]
+        fee = 0.0
+        for s, q in shorts if last else []:
+            try:
+                rate = .5 if swing([x["c"] for x in market.bars(s, "6mo")]) >= 6 else .03
+            except Exception:
+                rate = .5
+            fee += q * quote(s) * rate / 365 * min(7, (today - dt.date.fromisoformat(last)).days)
+        with session() as db:
+            kv_set(db, "sim_borrow_date", today.isoformat())
+            if fee:
+                kv_set(db, "sim_cash", str(self._cash(db) - fee))
+        return fee
+
     def close_all(self) -> Any:
         with session() as db:
             syms = [p.symbol for p in db.scalars(select(SimPosition)).all()]

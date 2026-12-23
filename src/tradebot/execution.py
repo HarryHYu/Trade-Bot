@@ -6,7 +6,7 @@ import datetime as dt
 import logging
 import uuid
 
-from . import hedge
+from . import hedge, newshares
 from .broker import get_broker
 from .config import get_settings, load_yaml
 from .db import Proposal, Thesis, is_halted, log_decision, select, session, utcnow
@@ -38,9 +38,11 @@ def propose_for_thesis(thesis_id: int) -> list[int]:
         _risk_reject(th, "could not size the position (no stop distance or below minimum size)")
         return []
     from .risk import regime_multiplier
+    src = (th.meta or {}).get("source")
     try:
         rcfg = load_yaml("risk.yaml")
-        mult, why = regime_multiplier(th.direction, br.daily_bars(rcfg.get("regime", {}).get("index", "SPY")), rcfg)
+        mult, why = (1.0, "") if src == "new_shares" else regime_multiplier(   # tested in rising and falling markets alike
+            th.direction, br.daily_bars(rcfg.get("regime", {}).get("index", "SPY")), rcfg)
     except Exception:
         mult, why = 1.0, ""
     if mult != 1.0:
@@ -58,6 +60,13 @@ def propose_for_thesis(thesis_id: int) -> list[int]:
             violations.append(f"already in {th.ticker}")   # one position per name: a second would double it or net against it
         if th.ticker == hedge.symbol():
             violations.append(f"{th.ticker} is the hedge")
+        n = sum((x.meta or {}).get("source") == src for x in live)
+        room = {"readers": load_yaml("risk.yaml").get("max_reader_positions", 12), "new_shares": (load_yaml("strategy.yaml").get("new_shares") or {}).get("max_open", 8)}
+        if src in room and n >= room[src]:
+            violations.append(f"already {n} open positions from {src}")
+        flagged = newshares.flag(th.ticker) if th.direction == "long" else None
+        if flagged:
+            violations.append(f"not buying: {flagged}")
         # Only the readers label the theme; elsewhere security_type is a kind of stock ("biotech"), which is not one bet.
         by_reader = lambda x: (x.meta or {}).get("source") == "readers"
         if by_reader(th) and sum(by_reader(x) and x.direction == th.direction and same_theme(x.security_type, th.security_type) for x in live) >= cap:

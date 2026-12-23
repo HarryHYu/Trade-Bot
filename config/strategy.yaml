@@ -26,10 +26,24 @@ research_filter:
   min_dollar_volume_usd: 2000000 # 20-day average daily traded value
   dedupe_days: 5                 # skip a ticker that already has a thesis or dismissal this recent
 
+# Short wild stocks that file to issue new shares (newshares.py), without any model. Against their 15 nearest lookalikes they fell 3.4% more in
+# five sessions on 490 unseen cases (2022 to September 2025) and 5.8% more on the 365 cases since. After fees and borrowing at 50% a year, with this
+# stop: +1.9% and +4.7% a trade, 60% right, worst single trade about -100% (a squeeze overnight), hence the small size.
+new_shares:
+  enabled: true
+  min_daily_swing_pct: 6         # below this the effect is zero
+  min_dollar_volume_usd: 20000000
+  min_price: 5
+  dedupe_days: 14
+  flag_days: 7                   # nobody buys the stock for this long after the filing, and the readers are told
+  max_open: 8
+  time_stop_days: 5
+  exits: {stop_atr_mult: 2.0, breakeven_at_r: 99, trail_activate_r: 99, target_r_min: 10, risk_multiplier: 1.0}   # tested without a target
+
 # Two independent Opus reads of every tradable new idea (readers.py). Both must say trade, same direction. See knowledge/replay/2026-12.
-# Live since 2026-12-24 at the smallest size: on 578 unseen ideas the agreed trades were right 61% of the time, +2.0% over 5 sessions
-# after costs, but the 90% range (-1.0 to +4.1) still includes zero. Do not raise the size until the trades
-# clear zero against the average idea of the same day, not only against an index: the 720 results filings beat SPY only because all of them did.
+# Live since 2026-12-24 at the smallest size. Edge NOT proven: over all three unseen sets 634 agreed trades were right 53% of the time and made
+# +0.5% each against the average idea of the same day, after costs (90% range -0.1 to +1.1); the last set alone +0.1%, a failed test. Do not raise
+# the size until the live scoreboard clears zero.
 readers:
   enabled: true
   max_per_run: 10

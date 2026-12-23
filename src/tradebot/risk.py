@@ -55,6 +55,7 @@ def size(tier: str, direction: str, price: float, equity: float, bars: list[dict
     sign = 1 if direction == "long" else -1
     stop = price - sign * stop_dist
     tp = price + sign * price * max(expected_move_pct / 100, st.get("target_r_min", 2.0) * stop_dist / price)
+    tp = max(tp, price * .02)      # a short cannot make more than 100%
     return Sizing(qty, stop, tp, qty * stop_dist, qty * price, reasons)
 
 

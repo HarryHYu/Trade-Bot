@@ -5,6 +5,7 @@ fractional_shares: true            # the simulator can hold fractions; turn off 
 max_position_pct: 8                # max notional in one name, % of equity
 max_gross_exposure_pct: 120
 max_open_positions: 20
+max_reader_positions: 12           # of those; the readers' edge is not proven, so they may not fill every slot
 max_theme_positions: 3             # correlated cluster cap
 daily_loss_halt_pct: 3.0           # halt new trades for the day past this drawdown
 dry_powder_pct: 15                 # cash kept back for big-tier opportunities

@@ -1,0 +1,39 @@
+# pre-registered test of the new-shares rule on January 2022 to September 2025 (knowledge/replay/2026-12/new_shares.md, commit 98b5e24)
+import warnings,re,bisect,os; warnings.filterwarnings("ignore"); from ev5 import *
+if not os.path.exists("mat5.npz"): build()
+M=load(); days=M["days"]; Tk={int(v["cik_str"]):v["ticker"] for v in reversed(list(json.load(open("tickers.json")).values()))}
+F=("S-1","S-1/A","F-1","F-1/A","S-1MEF","S-3","F-3","424B5","424B4","POS AM","EFFECT"); L=[]
+for f in sorted(glob.glob("old/*.txt")):
+    for l in open(f,encoding="latin1"):
+        m=re.match(r"(.{17})(.{62})(\d+)\s+(\d{4}-\d\d-\d\d)\s+(\S+)",l)
+        if not m or m.group(1).strip() not in F: continue
+        i=M["T"].get(Tk.get(int(m.group(3))))
+        if i is None: continue
+        k=bisect.bisect_right(days,m.group(4))
+        if k<len(days): L.append((k,i,m.group(1).strip()))
+Cl,O=M["C"],M["O"]; nn=np.nan; LD=np.log(np.where(M["dv"]>0,M["dv"],nn)); r20=np.full_like(Cl,nn); r20[:,21:]=Cl[:,20:-1]/Cl[:,:-21]-1; r5=np.full_like(Cl,nn); r5[:,6:]=Cl[:,5:-1]/Cl[:,:-6]-1; gp=np.full_like(Cl,nn); gp[:,1:]=O[:,1:]/Cl[:,:-1]-1
+recent=np.zeros(Cl.shape,bool)
+for k,i,_ in L: recent[i,k:k+10]=True
+def cases(L,lo=.06,hi=9,big=20,gap=10):
+    seen={}; out=[]
+    for k,i in sorted({(k,i) for k,i,_ in L}):
+        if k-seen.get(i,-99)<gap: continue
+        seen[i]=k
+        if not (k>=62 and "2022-01-01"<=days[k]<="2025-10-08" and M["dv"][i,k]>=big and M["P"][i,k]>=5 and lo<=M["vol"][i,k]<hi): continue
+        ok=(M["dv"][:,k]>=big)&(M["P"][:,k]>=5)&np.isfinite(M["fw"][:,k])&np.isfinite(r20[:,k])&np.isfinite(r5[:,k])&np.isfinite(gp[:,k])&~recent[:,k]; ok[i]=False
+        lv=np.log(M["vol"][:,k]); d=((LD[:,k]-LD[i,k])/1.5)**2+((lv-lv[i])/.2)**2+((r20[:,k]-r20[i,k])/.2)**2+((r5[:,k]-r5[i,k])/.1)**2+((gp[:,k]-gp[i,k])/.03)**2; d[~ok]=1e9; j=np.argsort(d)[:15]
+        x=M["fw"][i,k]-np.mean(M["fw"][j,k])
+        if np.isfinite(x): out.append((x,days[k],i,k,M["fw"][i,k]))
+    return out
+def ln(nm,X):
+    if len(X)<8: return print(f"{nm:44s} n={len(X)}")
+    x=np.array([a[0] for a in X]); s=summ(x,[a[1] for a in X]); t=f"{s[3]:+4.1f}" if s else "  - "; print(f"{nm:44s} n={len(x):4d} mean {x.mean():+6.2f} median {np.median(x):+6.2f} t {t} fell more {100*(x<0).mean():3.0f}% | capped at 15 {np.clip(x,-15,15).mean():+5.2f} | plain {np.mean([a[4] for a in X]):+5.2f}")
+if __name__=="__main__":
+    print("stocks",len(M["T"]),"filings",len(L)); X=cases(L); print("== PRE-REGISTERED RULE"); ln("wild, borrowable, new shares",X); neg=0; qs=0
+    for y in range(2022,2026):
+        for q in range(4):
+            a=[c for c in X if c[1][:4]==str(y) and (int(c[1][5:7])-1)//3==q]
+            if a and not (y==2025 and q==3): qs+=1; m=np.mean([c[0] for c in a]); neg+=m<0; print(f"   {y} Q{q+1}: n={len(a):3d} {m:+6.2f}",end="  |" if q<3 else "\n")
+    print(f"\nquarters negative: {neg} of {qs}"); s=summ([a[0] for a in X],[a[1] for a in X]); print("PASS" if s[1]<0 and s[3]<-2 and neg>=10 else "FAIL")
+    print("== context"); ln("swing 4 to 6%",cases(L,.04,.06)); ln("swing under 4%",cases(L,0,.04)); ln("wild, smaller ($5-20M a day)",[c for c in cases(L,big=5) if M["dv"][c[2],c[3]]<20])
+    for f in(("S-1","S-1/A","F-1","F-1/A","S-1MEF"),("S-3","F-3"),("424B5",),("424B4",),("POS AM",),("EFFECT",)): ln("  "+"/".join(f),cases([x for x in L if x[2] in f]))

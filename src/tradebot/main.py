@@ -8,6 +8,7 @@ import httpx
 from apscheduler.schedulers.blocking import BlockingScheduler
 
 from . import brain, collectors, digest, earnings, evaluate, execution, explore, hedge, inbox, ledger, reflection, review, telegram
+from .broker import get_broker
 from .config import get_settings
 from .db import init_db, kv_get, session
 
@@ -66,6 +67,14 @@ def readers_cycle() -> None:
     telegram.announce_new_proposals()
 
 
+def newshares_cycle() -> None:
+    from . import newshares
+    for tid in newshares.run():
+        _propose(tid)
+    telegram.announce_new_theses()
+    telegram.announce_new_proposals()
+
+
 def fast_cycle() -> None:
     s = get_settings()
     for tid in brain.fast_lane():
@@ -87,6 +96,9 @@ def trade_cycle() -> None:
     execution.sync_fills()
     execution.manage_exits()
     hedge.rebalance()
+    br = get_broker()
+    if hasattr(br, "charge_borrowing"):
+        br.charge_borrowing()
 
 
 def heartbeat() -> None:
@@ -112,6 +124,7 @@ def run() -> None:
     sch.add_job(_safe(_job("inbox", inbox_cycle)), "interval", minutes=5, max_instances=1, next_run_time=now + dt.timedelta(minutes=1))
     sch.add_job(_safe(_job("research", research_cycle)), "interval", minutes=30, max_instances=1)
     sch.add_job(_safe(trade_cycle), "interval", minutes=1, max_instances=1)
+    sch.add_job(_safe(newshares_cycle), "interval", minutes=10, max_instances=1, next_run_time=now + dt.timedelta(minutes=6))
     from . import armed
     sch.add_job(_safe(armed.check), "interval", minutes=3, max_instances=1)
     sch.add_job(_safe(heartbeat), "interval", minutes=5)

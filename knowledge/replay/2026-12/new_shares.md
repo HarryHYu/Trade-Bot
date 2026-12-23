@@ -22,3 +22,23 @@ The 6% line was picked after seeing the data above, so the rule is now fixed and
 readers are told the number. If not, nothing is built.
 
 Known limits: today's list of stocks leaves out companies that were delisted since, which makes the fall look smaller, not larger; borrowing costs are not in the numbers.
+
+## Result (24 Dec 2026): PASSED
+
+490 cases on the unseen years fell **3.4% more than their lookalikes** (t -3.6, 62% fell more), 11 of 15 quarters negative. The effect is smaller than the 5.8%
+that prompted the test, as expected. It is not steady: from the second to the fourth quarter of 2024 it was reversed (+1.9, +0.8, +3.2).
+
+| | Cases | Against lookalikes |
+|---|---|---|
+| Swing over 6% a day (the rule) | 490 | -3.4% |
+| Swing 4 to 6% | 188 | -0.8% (could be chance) |
+| Swing under 4% | 1,981 | 0.0% |
+
+**As a trade** (short at the next open, stop 2 average daily ranges away, out after five sessions, 0.6% fees, borrowing at 50% a year, index hedged): +1.9% each in
+2022 to 2025 (t 1.9) and +4.7% since (t 4.1). About 60% win. One in twenty loses 24 to 32% or more and the worst about 100%, because the price can jump past the stop overnight.
+
+**Not tested on the old years:** 8-K item 3.02 (unregistered sales), which the SEC's index does not list. In the newer data it gave -5.7% on 120 cases, and the live rule includes it.
+The stop and the five sessions were looked at on both periods, so treat those two choices as mildly fitted. Holding 8 to 10 sessions looked better still, and is left for later.
+
+**Built** (`src/tradebot/newshares.py`): shorts at the smallest size, at most 8 at a time; nobody buys such a stock for 7 days; the readers are told; the simulator now charges borrowing.
+Funds are left out: they issue shares every day. **How it is judged:** after 40 live trades the average must be above zero after costs, or it goes.

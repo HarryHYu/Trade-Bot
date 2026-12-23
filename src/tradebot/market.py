@@ -115,6 +115,12 @@ def name(symbol: str) -> str:
         return symbol
 
 
+def is_fund(symbol: str) -> bool:
+    """ETFs and other funds issue shares every day as a matter of routine."""
+    r = httpx.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}", params={"range": "1d"}, headers=UA, timeout=20)
+    return r.json()["chart"]["result"][0]["meta"].get("instrumentType") != "EQUITY"
+
+
 @lru_cache(maxsize=512)
 def exists(symbol: str) -> bool:
     try:

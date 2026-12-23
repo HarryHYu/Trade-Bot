@@ -31,8 +31,13 @@ Two readers looked at every idea separately, seeing only what was public at the 
 
 All figures are averages per trade over 5 sessions; the last column is before costs of 0.2 to 0.6%.
 
-**What this says.** On news ideas the readers seem able to tell better from worse. On ordinary company results they cannot: buying all 720 would have done just
-as well, because companies that reported beat a falling index. So trades stay at the smallest size until live results show the same edge.
+**Then a third test, with the pass mark written down first: 1,093 more unseen news ideas, 202 trades, 50% right, +0.1% after costs. It did not pass.** All three unseen
+sets together: 634 trades, 53% right, **+0.5% each** against the average idea of the same day, after costs (90% range -0.1 to +1.1).
+
+**What this says.** The +2% from the first unseen set was too good. If the readers have an edge it is small, and it is not proven. Trades stay at the smallest size,
+at most 12 at a time, and the bot now scores every read by itself.
+
+**What did hold up:** wild stocks that file to issue new shares fall. That rule needs no AI and passed a test on 2022 to 2025. See `new_shares.md`.
 
 ## What we never saw
 
