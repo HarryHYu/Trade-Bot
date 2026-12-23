@@ -45,3 +45,6 @@ Every change made by a review shift: date | change | evidence | expected effect 
   open-market buys; exact form types; only companies trading $5M+ a day; every 4 minutes | the feed stored only the cover
   line, so 60% of all items were blank to triage (it said so on 3,603), and "4" also matched 5,494 bank notes | fewer, readable
   items | share of filings with a driver; leads that start from a filing.
+- 2026-12-24 | Research notes must end with a VERDICT block (probability, move, horizon, 5-session call); a note without numbers is asked
+  again | the prompt said "the verdict fields requested" but never named them, so 81 of 95 theses were stored with probability 0 and
+  could never trade | theses get real numbers; more of them reach small tier | share of theses with probability > 0 (was 15%).

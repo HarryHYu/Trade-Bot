@@ -104,3 +104,22 @@ def test_clean_ticker():
     assert brain.clean_ticker("CRWV (PRIMARY), NBIS (SECONDARY)") == "CRWV"
     assert brain.clean_ticker("VIVAKOR (TICKER NOT STATED IN NOTE)", ["VIVK"]) == "VIVK"
     assert brain.clean_ticker("pen.ax") == "PEN.AX"
+
+
+def test_a_thesis_without_numbers_is_asked_for_them(monkeypatch):
+    """81 of the first 95 theses were stored with probability 0 because the note never stated one."""
+    asked = []
+
+    class C:
+        def parse(self, purpose, model, system, user, schema, **kw):
+            asked.append(purpose)
+            return schema(direction="short", probability=0.6, expected_move_pct=9, horizon_days=10)
+    monkeypatch.setattr(brain, "claude", lambda: C())
+    out = _t(["pass"] * 6).model_copy(update={"probability": 0.0, "expected_move_pct": 0.0})
+    got = brain.fill_numbers(out, "note")
+    assert (got.probability, got.expected_move_pct, got.direction) == (0.6, 9, "short") and asked == ["thesis_numbers"]
+    brain.fill_numbers(_t(["pass"] * 6), "note")
+    brain.fill_numbers(out.model_copy(update={"has_thesis": False}), "note")
+    assert len(asked) == 1                      # complete notes and dead ideas cost nothing extra
+    for field in ("probability", "expected_move_pct", "horizon_days", "direction"):
+        assert field in brain.RESEARCH_SYSTEM   # the researcher is told exactly what to end with

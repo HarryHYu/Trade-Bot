@@ -15,7 +15,7 @@ from .db import ApiUsage, select, session, utcnow
 GROUPS: dict[str, tuple[float, tuple[str, ...]]] = {
     "explore": (0.30, ("explore", "dossier", "direct")),
     "evaluate": (0.07, ("evaluate",)),
-    "research": (0.48, ("research", "thesis_extract", "diligence", "earnings")),
+    "research": (0.48, ("research", "thesis_", "diligence", "earnings")),
     "review": (0.08, ("post_mortem", "weekly_review", "collate")),
 }
 

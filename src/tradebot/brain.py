@@ -142,7 +142,17 @@ fill every diligence field. If you cannot verify one, say "unverified" and the t
 - consensus and guidance: what is already expected, and whether guidance was set before the driver.
 
 Use the security profile and situation provided; they hold what the desk has learned. Write a concise
-research note, then end with the verdict fields requested."""
+research note, then end with this block. Fill in every line with your honest estimate even when the verdict is watch or
+no thesis: a missing or zero number is scored as a zero and the idea is lost.
+VERDICT
+- has_thesis: yes or no
+- ticker, security type, direction (long or short; your best lean if there is no thesis)
+- probability: chance the driver goes through to the price, 0 to 1
+- expected_move_pct: size of the move if it does, in percent
+- horizon_days: calendar days until most of that move should be done
+- next 5 sessions: long or short against the market, calibrated probability (0.5 = no view), move in percent if right
+- checks: real_and_size, noticed, transmission, reversal, override, reaction, each pass, concern or fail with the reason
+- catalysts, kill criteria, triggers, monitor, and the diligence items you could not verify"""
 
 
 class Check(BaseModel):
@@ -182,6 +192,9 @@ class ThesisOut(BaseModel):
     probability: float = Field(ge=0, le=1, description="probability the driver goes through to price")
     expected_move_pct: float = Field(description="expected move if it goes through, positive number")
     horizon_days: int
+    direction_5d: Literal["long", "short", "not stated"] = "not stated"
+    p_beat_5d: float = Field(default=0.5, ge=0, le=1, description="probability of beating the market over the next 5 sessions in direction_5d")
+    exp_move_5d_pct: float = 0
     checks: list[Check]
     catalysts: list[str]
     kill_criteria: list[str]
@@ -191,6 +204,28 @@ class ThesisOut(BaseModel):
     diligence: Diligence
     situation_updates: list[str] = Field(description="new forces acting on the company to add to its situation doc")
     summary: str
+
+
+class Numbers(BaseModel):
+    direction: Literal["long", "short"]
+    probability: float = Field(gt=0, lt=1, description="chance the driver goes through to the price")
+    expected_move_pct: float = Field(gt=0, description="size of the move in percent if it does")
+    horizon_days: int = Field(ge=1)
+
+
+def fill_numbers(out: ThesisOut, note: str) -> ThesisOut:
+    """A note without a probability or a move used to be stored as zero, which can never become a trade (81 of the first
+    95 theses). The researcher is asked again, for the numbers only."""
+    if not out.has_thesis or (out.probability > 0 and out.expected_move_pct > 0 and out.horizon_days > 0):
+        return out
+    try:
+        n = claude().parse("thesis_numbers", get_settings().research_model,
+                           "You wrote this research note but left out the numbers. Give your honest estimate of each from the "
+                           "note's own evidence. A weak idea gets a low probability, not a zero.", note[-16000:], Numbers, max_tokens=1500)
+    except Exception:
+        log.exception("no numbers for %s", out.ticker)
+        return out
+    return out.model_copy(update=n.model_dump())
 
 
 def tier_for(t: ThesisOut) -> str:
@@ -266,6 +301,7 @@ def research_lead(lead_id: int, fast: bool = False) -> int | None:
         "thesis_extract", s.triage_model,
         "Extract the research note's conclusion into the schema exactly as the note states it. Do not add judgement.",
         note, ThesisOut, max_tokens=6000)
+    out = fill_numbers(out, note)
     tier = tier_for(out)
     dil = None
     if fast and tier in ("small", "standard", "big"):
@@ -315,7 +351,7 @@ def research_lead(lead_id: int, fast: bool = False) -> int | None:
                     horizon_days=out.horizon_days, tier=tier, checks=[c.model_dump() for c in out.checks],
                     catalysts=out.catalysts, kill_criteria=out.kill_criteria, summary=out.summary,
                     situation_snapshot=profile_context(out.ticker), evidence=[{"item": item.id, "note": note[:20000]}],
-                    meta={"hedge_idea": out.hedge_idea, "diligence": out.diligence.model_dump(),
+                    meta={"hedge_idea": out.hedge_idea, "call_5d": [out.direction_5d, out.p_beat_5d, out.exp_move_5d_pct], "diligence": out.diligence.model_dump(),
                           "diligence_run": dil, "fast": fast, "full_diligence_done": bool(dil) and not fast})
         db.add(th)
         lead.status = "thesis" if tier != "watch" else "watch"
