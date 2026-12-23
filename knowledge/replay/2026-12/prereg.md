@@ -100,3 +100,22 @@ Each trade against the average of all cases entered the same day, after costs, s
 | Both, and average stated chance 55% or more | n=92, +2.6% (+1.2 to +4.1) | n=22, +3.2% (+0.1 to +6.3) | n=239, +0.2% |
 
 Two readers beat one. The 55% line was found by looking, so it is only a candidate: it is to be tested on live reads from 24 Dec on, not switched on now.
+
+## Third confirmation test: news ideas only (written 24 Dec, before any reader saw a case)
+
+Question: is the readers' edge on news ideas real, and is it more than a simple price pattern? Before this test the two earlier news sets were checked against
+eight plain price facts (volatility, traded value, 1/5/20/60-day moves, distance from the high, share price). About a third of the edge was the readers
+avoiding cheap, wild stocks; the rest held up on the 28 Oct to 26 Nov set (t = 2.9) and not clearly on December (t = 1.0).
+
+**Cases.** Every triaged item in the bot's raw data from 28 Oct to 16 Dec with a tradable ticker, without results filings and without any name used in an earlier
+test within five days: the best 40 a day by triage score, one per name per 5 days. 1,117 cases in 195 batches, sealed in `news_test_cases.json`.
+
+**Readers.** Same model, prompt and packet as the live bot, run twice (A and B), no other tools than reading their one file.
+
+**Score.** Each trade both readers want, in the same direction, with the live limits on shorts: return over 5 sessions minus the average return of all cases entered the
+same day, minus costs, single trades capped at 20% either way.
+
+**Passes if** the 90% range from resampling days is above zero, **and** the readers' ranking still predicts returns with the eight price facts held fixed (t above
+1.65). Both: reader trades on news may use standard size. Only the first: smallest size. Mean below zero: readers are switched off for new trades.
+
+**Also reported, fixed now:** trades where the average stated chance is 55% or more against the others; the uncapped mean; longs and shorts; the two halves of the period.
