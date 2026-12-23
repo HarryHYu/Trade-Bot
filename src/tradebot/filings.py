@@ -122,7 +122,7 @@ def _one(form: str, e: Any, name: str, cik: str, cfg: dict[str, Any]) -> tuple[s
     """Open one filing. Returns ("stored" candidate | reason it was skipped, item)."""
     from .collectors import _ts
     tk = ticker_for(cik)
-    if not tk or traded_value(tk) < cfg.get("min_dollar_volume_usd", 5_000_000):
+    if not tk or (tk not in cfg.get("watch", ()) and traded_value(tk) < cfg.get("min_dollar_volume_usd", 5_000_000)):
         return "untradable", None
     items = re.findall(r"Item (\d\.\d\d)", e.get("summary", ""))
     if form == "8-K" and items and not MATERIAL_ITEMS & set(items):
@@ -146,7 +146,8 @@ _done: dict[str, None] = {}      # filings already looked at and skipped, so the
 def collect(seconds: float = 170) -> int:
     """One pass over the latest filings. Whatever does not fit in the time is still in the feed for the next pass."""
     from .collectors import store
-    cfg = load_yaml("sources.yaml").get("filings", {})
+    from .sources import list_active
+    cfg = load_yaml("sources.yaml").get("filings", {}) | {"watch": {x.key.upper() for x in list_active("sec_ticker")}}   # watched names have no size floor
     end, why = time.monotonic() + seconds, Counter()
     todo: dict[str, tuple] = {}
     for form in cfg.get("forms", ["8-K"]):

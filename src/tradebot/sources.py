@@ -96,7 +96,11 @@ def news_query_url(q: str) -> str:
 def fetch_web_page(src: Source) -> dict[str, Any] | None:
     """Return an item only when the page's main text changed since the last check."""
     import trafilatura
-    r = httpx.get(src.key, headers={"User-Agent": "Mozilla/5.0"}, timeout=30, follow_redirects=True)
+    from .config import get_settings
+    # The SEC refuses tools that do not say who they are, and its refusal page carries a new number each time: 1,100 "changes" a day.
+    sec = (urllib.parse.urlparse(src.key).hostname or "").endswith("sec.gov")
+    r = httpx.get(src.key, headers={"User-Agent": get_settings().sec_user_agent if sec else "Mozilla/5.0"}, timeout=30, follow_redirects=True)
+    r.raise_for_status()    # an error page is not news
     text = trafilatura.extract(r.text) or ""
     if not text:
         return None

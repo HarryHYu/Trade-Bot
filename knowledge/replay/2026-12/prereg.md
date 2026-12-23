@@ -147,3 +147,27 @@ average idea of the day). Decisions tied to the third test:
 3. **Trend rule:** the bot halves longs while SPY is under its 50-day average. On the used sets the readers' longs did at least as well then (+2.7% and +1.6% against
    the average idea of the day; +0.3% when SPY was above it). With the market hedged the rule has no purpose, so it is dropped for reader trades unless in the third
    test their longs under the average are below zero.
+
+## Third test: result (24 Dec)
+
+Decisions were locked and pushed (commit 90e38b3) before scoring; no reader opened anything but its own file. 1,093 of 1,117 cases could be scored, 29 trading days.
+
+| | trades | right | mean after costs, against the average case of the day | 90% range |
+|---|---|---|---|---|
+| **Agreed live trades (the rule)** | 202 | 50% | **+0.10%** | -0.94 to +1.08 |
+| stated chance 55% or more | 112 | 49% | -0.03% | -1.4 to +1.1 |
+| stated chance under 55% | 90 | 51% | +0.27% | -1.1 to +1.6 |
+| longs / shorts | 168 / 34 | 50% / 50% | -0.02% / +0.73% | |
+
+Rank correlation +0.068 (t 2.2; with the eight price facts held fixed t 2.2).
+
+**Not passed.** The ranking is a little better than chance, but too weak to pay for trading. So: no larger size, no 55% cut-off (the stronger ideas did no better), and the
++2.0% of the first unseen set was partly luck. The trend rule would be dropped by the letter of rule 3 (longs under the average made +0.18%); it is kept, because dropping
+it would double the size of trades that just failed a test.
+
+**A clue, found afterwards and therefore not evidence:** ideas with a company filing to read did better than headline ideas in both sets (trades +1.9% and +0.9% against
++2.1% on 17 trades and -0.2% on 143). This gets its own test below.
+The clue did not survive a second look: without results filings, trades on filings made +0.0% (36) and +0.6% (57). No separate test was run for it.
+
+**All unseen agreed live trades together** (28 Oct to 26 Nov news, results filings, third test): 634 trades, 53% right, **+0.51% each after costs against the average idea of the
+day, 90% range -0.10 to +1.09**. This is the number to quote for the readers, not the +2.0% of one set.

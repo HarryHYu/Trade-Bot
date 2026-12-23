@@ -51,3 +51,9 @@ def test_only_real_insider_buying_counts():
     assert "$500,000 in total" in filings.insider_buys(x + tx.format(c="P", n=50000, p=10), 1e5)
     assert filings.insider_buys(x + tx.format(c="A", n=50000, p=10), 1e5) is None    # a grant
     assert filings.insider_buys(x + tx.format(c="P", n=100, p=10), 1e5) is None      # too small
+
+
+def test_a_watched_company_has_no_size_floor(sec):
+    from tradebot import sources
+    sources.add("sec_ticker", "tiny")
+    assert filings.collect() == 2            # Chewy, and Tiny although it hardly trades
