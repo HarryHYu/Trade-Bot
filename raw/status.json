@@ -1,0 +1,245 @@
+{
+ "at": "2026-12-23T22:30:11",
+ "started": "2026-12-23T22:21:11",
+ "code": "493028bea7",
+ "items_24h": {
+  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 1112,
+  "sec/4": 1078,
+  "sec/8-K": 201,
+  "sec/6-K": 130,
+  "news/consumer-heat": 109,
+  "news/DayOne licence": 89,
+  "gnews-roblox": 86,
+  "news/supply-shocks": 73,
+  "news/Hormuz LNG tanker": 71,
+  "news/S&P Nvidia downgrade": 63,
+  "news/JKM spot LNG weekly": 61,
+  "news/Japan Tobacco Imperial": 61,
+  "news/animal-disease": 60,
+  "news/cyber": 60,
+  "news/Petronet inventory loss": 59,
+  "news/Petronet board meeting results": 58,
+  "news/oil-supply": 54,
+  "news/datacenters": 51,
+  "news/ByteDance data centre loans Johor": 47,
+  "news/trade-rules": 44,
+  "news/recalls": 42,
+  "news/collapses": 41,
+  "news/plant-outages": 38,
+  "news/IREN financing": 37,
+  "news/BIS licence ByteDance Malaysia": 34
+ },
+ "leads_24h": {
+  "emergency/watch": 1,
+  "evaluated/new": 23,
+  "official/new": 32,
+  "official/reviewed": 50,
+  "witness/reviewed": 1
+ },
+ "decisions_24h": {
+  "armed": 2,
+  "armed_fired": 1,
+  "diligence_run": 1,
+  "emergency_check": 3,
+  "evaluated": 33,
+  "lead_dismissed": 3,
+  "source_added": 10,
+  "thesis_killed": 1,
+  "thesis_opened": 4
+ },
+ "spend_24h": {
+  "diligence_buyer_channel": [
+   2,
+   0.074
+  ],
+  "diligence_competition": [
+   2,
+   0.193
+  ],
+  "diligence_extract": [
+   3,
+   0.006
+  ],
+  "diligence_filings": [
+   8,
+   0.611
+  ],
+  "diligence_financial_quality": [
+   10,
+   0.693
+  ],
+  "diligence_judge": [
+   1,
+   0.08
+  ],
+  "diligence_materiality": [
+   2,
+   0.073
+  ],
+  "diligence_priced_in": [
+   3,
+   0.42
+  ],
+  "diligence_product_scope": [
+   2,
+   0.272
+  ],
+  "diligence_red_team": [
+   3,
+   0.293
+  ],
+  "diligence_verify": [
+   4,
+   0.524
+  ],
+  "direct": [
+   13,
+   0.785
+  ],
+  "dossier": [
+   55,
+   0.169
+  ],
+  "evaluate": [
+   33,
+   0.82
+  ],
+  "evaluate_emergency": [
+   3,
+   0.021
+  ],
+  "explore": [
+   1151,
+   4.512
+  ],
+  "research": [
+   6,
+   3.189
+  ],
+  "research_fast": [
+   1,
+   0.259
+  ],
+  "selftest": [
+   40,
+   0.302
+  ],
+  "thesis_extract": [
+   7,
+   0.014
+  ],
+  "triage": [
+   4884,
+   1.143
+  ]
+ },
+ "items_1h": {
+  "sec/6-K": 130,
+  "sec/4": 76,
+  "sec/8-K": 51,
+  "news/collapses": 8,
+  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 8,
+  "sec/SCHEDULE 13D": 6,
+  "sec/424B5": 3,
+  "gnews-roblox": 2,
+  "news/Trump Media bitcoin sold": 2,
+  "news/animal-disease": 2,
+  "news/consumer-heat": 2,
+  "news/cyber": 2,
+  "news/strikes": 2,
+  "gnews-oil": 1,
+  "news/IREN Microsoft financing": 1,
+  "news/Nebius prepayment financing": 1,
+  "news/Nscale Monarch financing": 1,
+  "news/Nvidia restatement 4.02": 1,
+  "news/Raylan Finance notes": 1,
+  "news/TeraWulf equity offering": 1,
+  "news/TeraWulf pricing senior secured notes": 1,
+  "news/neocloud financing": 1,
+  "news/recalls": 1,
+  "news/supply-shocks": 1,
+  "news/takeovers": 1
+ },
+ "leads_1h": {
+  "official/new": 29
+ },
+ "decisions_1h": {
+  "emergency_check": 3
+ },
+ "spend_1h": {
+  "evaluate_emergency": [
+   3,
+   0.021
+  ],
+  "selftest": [
+   40,
+   0.302
+  ],
+  "triage": [
+   334,
+   0.081
+  ]
+ },
+ "untriaged": 1,
+ "missions_waiting": 0,
+ "theses_24h": [
+  {
+   "id": 96,
+   "ticker": "PETRONET.NS",
+   "dir": "short",
+   "tier": "watch",
+   "p": 0.0,
+   "move": 0.0,
+   "source": "opus"
+  },
+  {
+   "id": 97,
+   "ticker": "ORCL",
+   "dir": "short",
+   "tier": "watch",
+   "p": 0.0,
+   "move": 0.0,
+   "source": "opus"
+  },
+  {
+   "id": 98,
+   "ticker": "2382.TW",
+   "dir": "short",
+   "tier": "watch",
+   "p": 0.0,
+   "move": 0.0,
+   "source": "opus"
+  },
+  {
+   "id": 99,
+   "ticker": "GDS",
+   "dir": "long",
+   "tier": "watch",
+   "p": 0.0,
+   "move": 0.0,
+   "source": "opus"
+  }
+ ],
+ "proposals_open": [
+  {
+   "id": 1,
+   "symbol": "APLD",
+   "side": "sell",
+   "state": "filled",
+   "notional": 128.33999633789062,
+   "fill": 10.729533024311067
+  }
+ ],
+ "allowance_usd": {
+  "day": 18.15,
+  "left": 3.8,
+  "readers": 3.63,
+  "explore": -0.93,
+  "evaluate": 0.46,
+  "research": 0.19,
+  "review": 0.91
+ },
+ "errors_since_start": {
+  "apscheduler.executors.default.run_job:126 WARNING": 1
+ }
+}
