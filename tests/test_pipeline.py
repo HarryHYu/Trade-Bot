@@ -335,3 +335,13 @@ def test_reader_trades_wait_for_the_next_open(world, monkeypatch):
     assert execution.execute_approved() == 0 and _state("XYZ")[0][0] == "approved"
     start = db.utcnow() + dt.timedelta(minutes=1)                    # the next session has begun after the idea was written
     assert execution.execute_approved() == 1
+
+
+def test_an_order_that_cannot_fill_gives_its_slot_back(world, monkeypatch):
+    import datetime as dt
+    monkeypatch.setattr(simbroker, "market_open", lambda sym=None, now=None: False)
+    execution.propose_for_thesis(_thesis("XYZ"))
+    with db.session() as s:
+        s.scalars(db.select(db.Proposal)).one().created_at = db.utcnow() - dt.timedelta(days=6)
+    execution.execute_approved()
+    assert _state("XYZ")[0][0] == "canceled" and execution.propose_for_thesis(_thesis("XYZ"))

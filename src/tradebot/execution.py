@@ -163,6 +163,8 @@ def execute_approved() -> int:
             return 0
         for p in db.scalars(select(Proposal).where(Proposal.state == "proposed", Proposal.expires_at < utcnow())):
             p.state = "expired"
+        for p in db.scalars(select(Proposal).where(Proposal.state == "approved", Proposal.created_at < utcnow() - dt.timedelta(days=5))):
+            p.state, p.note = "canceled", "never filled: its market did not trade within five days"
         approved = db.scalars(select(Proposal).where(Proposal.state == "approved")).all()
     for p in approved:
         if not br.clock(p.symbol)["is_open"]:

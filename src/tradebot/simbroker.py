@@ -47,17 +47,26 @@ STALE_AFTER = 45 * 60                  # Yahoo runs up to 20 minutes late on som
 _fx_cache: dict[str, tuple[float, float]] = {}
 
 # Exchange hours by Yahoo suffix: (timezone, open, close). Everything else trades on New York hours.
+def _hours(tz: str, o: tuple[int, int], c: tuple[int, int], *suffixes: str) -> dict[str, tuple[str, dt.time, dt.time]]:
+    return {s: (tz, dt.time(*o), dt.time(*c)) for s in suffixes}
+
+
 EXCHANGES = {
-    ".AX": ("Australia/Sydney", dt.time(10, 0), dt.time(16, 0)),
-    ".L": ("Europe/London", dt.time(8, 0), dt.time(16, 30)),
-    ".KS": ("Asia/Seoul", dt.time(9, 0), dt.time(15, 30)),
-    ".KQ": ("Asia/Seoul", dt.time(9, 0), dt.time(15, 30)),
-    ".TW": ("Asia/Taipei", dt.time(9, 0), dt.time(13, 30)),
-    ".T": ("Asia/Tokyo", dt.time(9, 0), dt.time(15, 0)),
-    ".HK": ("Asia/Hong_Kong", dt.time(9, 30), dt.time(16, 0)),
-    ".TO": ("America/Toronto", dt.time(9, 30), dt.time(16, 0)),
-    ".PA": ("Europe/Paris", dt.time(9, 0), dt.time(17, 30)),
-    ".DE": ("Europe/Berlin", dt.time(9, 0), dt.time(17, 30)),
+    **_hours("Australia/Sydney", (10, 0), (16, 0), ".AX"), **_hours("Pacific/Auckland", (10, 0), (16, 45), ".NZ"),
+    **_hours("Asia/Tokyo", (9, 0), (15, 30), ".T"), **_hours("Asia/Seoul", (9, 0), (15, 30), ".KS", ".KQ"),
+    **_hours("Asia/Taipei", (9, 0), (13, 30), ".TW", ".TWO"), **_hours("Asia/Hong_Kong", (9, 30), (16, 0), ".HK"),
+    **_hours("Asia/Shanghai", (9, 30), (15, 0), ".SS", ".SZ"), **_hours("Asia/Kolkata", (9, 15), (15, 30), ".NS", ".BO"),
+    **_hours("Asia/Singapore", (9, 0), (17, 0), ".SI"), **_hours("Asia/Kuala_Lumpur", (9, 0), (17, 0), ".KL"),
+    **_hours("Asia/Jakarta", (9, 0), (16, 0), ".JK"), **_hours("Asia/Bangkok", (10, 0), (16, 30), ".BK"),
+    **_hours("Europe/London", (8, 0), (16, 30), ".L", ".IL"), **_hours("Europe/Dublin", (8, 0), (16, 30), ".IR"),
+    **_hours("Europe/Lisbon", (8, 0), (16, 30), ".LS"), **_hours("Europe/Paris", (9, 0), (17, 30), ".PA", ".AS", ".BR", ".MC", ".MI", ".VI", ".SW"),
+    **_hours("Europe/Berlin", (9, 0), (17, 30), ".DE"), **_hours("Europe/Stockholm", (9, 0), (17, 30), ".ST"),
+    **_hours("Europe/Oslo", (9, 0), (16, 20), ".OL"), **_hours("Europe/Copenhagen", (9, 0), (17, 0), ".CO"),
+    **_hours("Europe/Helsinki", (10, 0), (18, 30), ".HE"), **_hours("Europe/Warsaw", (9, 0), (17, 0), ".WA"),
+    **_hours("Europe/Istanbul", (10, 0), (18, 0), ".IS"), **_hours("Africa/Johannesburg", (9, 0), (17, 0), ".JO"),
+    **_hours("America/Toronto", (9, 30), (16, 0), ".TO", ".V", ".NE", ".CN"), **_hours("America/Sao_Paulo", (10, 0), (17, 0), ".SA"),
+    **_hours("America/Mexico_City", (8, 30), (15, 0), ".MX"), **_hours("Europe/Athens", (10, 15), (17, 20), ".AT"),
+    **_hours("Asia/Riyadh", (10, 0), (15, 0), ".SR"),   # trades Sunday to Thursday; Fridays are caught by tradable_now
 }
 
 
@@ -67,7 +76,7 @@ def _exchange(symbol: str) -> tuple[str, dt.time, dt.time] | None:
     for suffix, ex in EXCHANGES.items():
         if symbol.upper().endswith(suffix):
             return ex
-    return ("America/New_York", dt.time(9, 30), dt.time(16, 0))
+    return ("America/New_York", dt.time(9, 30), dt.time(16, 0))   # US tickers, and any exchange not listed (tradable_now stops stale fills)
 
 
 def market_open(symbol: str, now: dt.datetime | None = None) -> bool:

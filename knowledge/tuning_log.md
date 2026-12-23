@@ -85,4 +85,6 @@ Every change made by a review shift: date | change | evidence | expected effect 
   traded on Christmas Day | no fills on 25 Dec | -
 - 2026-12-24 | Australian prices no longer count the last day twice; share counts older than 400 days are ignored | BHP showed "1d 0.0%", Visa's share count was from
   2010 | correct fact sheets | -
+- 2026-12-24 | Trading hours for 25 more exchanges (Milan, India, Zurich, Oslo, Shanghai and others; Tokyo now closes 15:30); orders that cannot fill are dropped after 5
+  days | anything not listed was treated as New York, so Milan could only fill for two hours and India at a stale price | non-US ideas fill at their own open | -
 

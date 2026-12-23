@@ -106,3 +106,13 @@ def test_session_start_and_small_trade_commission(sim):
     prices["PEN"] = 5.0
     b.submit_bracket("PEN", "buy", 10, None, None, "p1")                             # $50: 1% is less than the $1 minimum
     assert float(b.account()["cash"]) == pytest.approx(10000 - 50.025 - 0.50025)
+
+
+def test_every_exchange_keeps_its_own_hours():
+    import datetime as dt
+    at = lambda h, m=0: dt.datetime(2026, 12, 22, h, m, tzinfo=dt.UTC)           # a Tuesday
+    assert simbroker.market_open("PETRONET.NS", at(5)) and not simbroker.market_open("PETRONET.NS", at(15))
+    assert simbroker.market_open("AVIO.MI", at(9)) and not simbroker.market_open("AVIO.MI", at(17))
+    assert simbroker.market_open("7203.T", at(6, 15)) and simbroker.market_open("600745.SS", at(2)) and not simbroker.market_open("600745.SS", at(8))
+    assert simbroker._exchange("ABC.V")[0] == "America/Toronto" and simbroker._exchange("DTE.DE")[0] == "Europe/Berlin"
+    assert not simbroker.market_open("NVDA", at(9)) and simbroker.market_open("NVDA", at(15))
