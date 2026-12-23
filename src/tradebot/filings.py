@@ -12,6 +12,7 @@ import logging
 import re
 import threading
 import time
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
@@ -146,8 +147,8 @@ def collect(seconds: float = 170) -> int:
     """One pass over the latest filings. Whatever does not fit in the time is still in the feed for the next pass."""
     from .collectors import store
     cfg = load_yaml("sources.yaml").get("filings", {})
-    end, made, why = time.monotonic() + seconds, 0, {}
-    todo = []
+    end, why = time.monotonic() + seconds, Counter()
+    todo: dict[str, tuple] = {}
     for form in cfg.get("forms", ["8-K"]):
         for page in range(cfg.get("pages", 3)):
             owner = "only" if form == "4" else "exclude"
@@ -160,29 +161,28 @@ def collect(seconds: float = 170) -> int:
             for e in fresh:
                 m = re.match(r"(.+?) - (.+) \((\d{10})\) \((\w[\w ]*)\)$", e.get("title", ""))
                 if m and m[1] == form and m[4] in ("Filer", "Issuer", "Subject"):
-                    todo.append((form, e, m[2], m[3]))
+                    todo[e["id"]] = (form, e, m[2], m[3])
             if len(fresh) < 0.9 * max(len(ids), 1):      # the page overlaps what we already have
                 break
 
-    def work(a: tuple) -> None:
-        nonlocal made
+    def work(a: tuple) -> tuple[str, str, dict[str, Any] | None]:
         if time.monotonic() > end:
-            why["left for the next pass"] = why.get("left for the next pass", 0) + 1
-            return
+            return a[1]["id"], "left for the next pass", None
         try:
-            reason, item = _one(*a, cfg)
+            return a[1]["id"], *_one(*a, cfg)
         except Exception as ex:
             log.warning("filing %s failed: %s", a[1].get("link"), type(ex).__name__)
-            return
-        why[reason] = why.get(reason, 0) + 1
-        if item:
-            made += store([item])
-        else:
-            _done[a[1]["id"]] = None
+            return a[1]["id"], "failed, will retry", None
 
+    made = 0
     with ThreadPoolExecutor(6) as ex:
-        list(ex.map(work, todo))
+        for eid, reason, item in ex.map(work, todo.values()):   # stored from this thread only
+            why[reason] += 1
+            if item:
+                made += store([item])
+            elif reason in ("untradable", "routine", "nothing to read"):
+                _done[eid] = None
     while len(_done) > 20000:
         _done.pop(next(iter(_done)))
-    log.info("filings: %s stored; %s", made, why)
+    log.info("filings: %s stored; %s", made, dict(why))
     return made
