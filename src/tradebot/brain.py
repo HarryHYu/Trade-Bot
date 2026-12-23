@@ -282,7 +282,7 @@ def diligence_budget_left() -> bool:
 
 def _movers_context() -> str:
     from .ledger import movers_digest
-    md = movers_digest(3000)
+    md = movers_digest()
     out = f"\n\nWHAT HAS REALLY MOVED STOCKS BEFORE (desk's movers bank; check for these early signs):\n{md}" if md else ""
     from pathlib import Path
     ext = Path(get_settings().knowledge_dir) / "external_factors.md"

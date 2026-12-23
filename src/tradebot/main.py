@@ -98,7 +98,8 @@ def run() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
     s = get_settings()
     init_db()
-    sch = BlockingScheduler(timezone=s.timezone)
+    # Default grace is one second: with every worker busy, a readers run or the daily export would silently not happen.
+    sch = BlockingScheduler(timezone=s.timezone, job_defaults={"misfire_grace_time": 1800, "coalesce": True})
     from zoneinfo import ZoneInfo
     now = dt.datetime.now(ZoneInfo(s.timezone))
     sch.add_job(_safe(collectors.run_all), "interval", minutes=10, max_instances=1, next_run_time=now)

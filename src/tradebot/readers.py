@@ -12,11 +12,11 @@ from concurrent.futures import ThreadPoolExecutor
 from typing import Any, Literal
 
 import httpx
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ValidationInfo, field_validator
 
 from . import budget
 from .config import get_settings, load_yaml
-from .db import Item, Lead, Thesis, kv_get, kv_set, log_decision, select, session, utcnow
+from .db import Item, Lead, Proposal, Thesis, kv_get, kv_set, log_decision, select, session, utcnow
 from .llm import claude
 
 log = logging.getLogger(__name__)
@@ -41,15 +41,23 @@ class Read(BaseModel):
     theme: str = Field(description="the shared bet this belongs to, 2-4 words, or 'single company'")
     driver: str = Field(description="the one driver, under 25 words")
     direction: Literal["long", "short"] = Field(description="your best direction, even if you would not trade")
-    p_beat_5d: float = Field(ge=0.5, le=0.97, description="calibrated probability that over the next 5 sessions from the next open the "
+    # Bounds are stated, then clamped: one number outside its range must not throw away a whole batch of paid reads.
+    p_beat_5d: float = Field(description="0.5 to 0.97: calibrated probability that over the next 5 sessions from the next open the "
                                                           "stock moves your way relative to its benchmark. 0.5 = no view")
-    exp_move_5d_pct: float = Field(ge=0, description="benchmark-relative move in percent over 5 sessions if you are right")
+    exp_move_5d_pct: float = Field(description="zero or more: benchmark-relative move in percent over 5 sessions if you are right")
     falsifier: str = Field(description="the observable event that would show the reason was right or wrong, under 25 words")
     trade: bool = Field(description="would you put money on it at the next open?")
-    conviction: int = Field(ge=0, le=5)
-    horizon_sessions: int = Field(ge=1, le=30)
+    conviction: int = Field(description="0 to 5")
+    horizon_sessions: int = Field(description="1 to 30")
     already_priced: Literal["no", "partly", "mostly", "overshot"]
     why: str = Field(description="under 45 words")
+
+
+    @field_validator("p_beat_5d", "exp_move_5d_pct", "conviction", "horizon_sessions")
+    @classmethod
+    def clamp(cls, v: float, info: ValidationInfo) -> float:
+        lo, hi = {"p_beat_5d": (0.5, 0.97), "exp_move_5d_pct": (0, 100), "conviction": (0, 5), "horizon_sessions": (1, 30)}[info.field_name]
+        return min(max(v, lo), hi)
 
 
 class Reads(BaseModel):
@@ -140,20 +148,27 @@ def _pool(room: int) -> list[tuple[int, str]]:
     old = utcnow() - dt.timedelta(days=c["dedupe_days"])
     with session() as db:
         seen = {k: v for k, v in (kv_get_json(db, "readers_seen") or {}).items() if v >= old.isoformat()}
-        held = {t for t in db.scalars(select(Thesis.ticker).where(Thesis.status == "open", Thesis.tier.in_(["small", "standard", "big"])))}
+        from .execution import LIVE
+        held = set(db.scalars(select(Proposal.symbol).where(Proposal.state.in_(LIVE))))   # not open theses: those outlive their trades
         rows = db.scalars(select(Lead).where(Lead.created_at >= since, Lead.signal_kind.not_in(["evaluated", "emergency"]))
                           .order_by(Lead.priority.desc()).limit(200)).all()
-        rows = _results(db, since) + rows
+        rows = sorted({r.id: r for r in rows + _results(db, since)}.values(), key=lambda r: -r.priority)
         out = []
         for r in rows:
             tk = (r.tickers or [""])[0].upper().strip()
-            if tk and tk not in seen and tk not in held and tk not in {x[1] for x in out}:
-                out.append((r.id, tk))
+            if not tk or tk in held or tk in {x[1] for x in out}:
+                continue
+            if tk in seen:   # read lately: only a company filing that arrived after that read reopens it
+                it = db.get(Item, r.item_id)
+                if not (it and it.source.startswith("sec/") and it.observed_at.isoformat() > seen[tk]):
+                    continue
+            out.append((r.id, tk))
     return out[:room * 3]
 
 
 def _results(db: Any, since: dt.datetime) -> list[Lead]:
-    """Company results filed since then, whatever triage thought of them: this is where the replay's gains came from."""
+    """Company results filed since then, including those triage made no lead of, at the priority triage gave them. They get no head
+    start: on 720 unseen results the readers picked no better than chance (knowledge/replay/2026-12/prereg.md)."""
     rows = []
     for it in db.scalars(select(Item).where(Item.source == "sec/8-K", Item.observed_at >= since, Item.triaged.is_(True))):
         if "2.02" not in ((it.meta or {}).get("items") or []):
@@ -162,7 +177,8 @@ def _results(db: Any, since: dt.datetime) -> list[Lead]:
         if ld is None:
             tr = it.triage or {}
             ld = Lead(item_id=it.id, tickers=[it.meta["ticker"]], theme=tr.get("driver") or "Quarterly results", signal_kind="results",
-                      priority=0.0, urgency="now", status="reviewed", summary=tr.get("reason") or "")
+                      priority=(tr.get("novelty") or 0) * (tr.get("materiality") or 0), urgency="now", status="reviewed",
+                      summary=tr.get("reason") or "")
             db.add(ld)
             db.flush()
         rows.append(ld)
@@ -173,6 +189,14 @@ def kv_get_json(db: Any, key: str) -> Any:
     import json
     v = kv_get(db, key)
     return json.loads(v) if v else None
+
+
+def _mark_seen(tickers: list[str]) -> None:
+    import json
+    with session() as db:
+        old = (utcnow() - dt.timedelta(days=30)).isoformat()
+        seen = {k: v for k, v in (kv_get_json(db, "readers_seen") or {}).items() if v >= old}
+        kv_set(db, "readers_seen", json.dumps(seen | {t: utcnow().isoformat() for t in tickers}))
 
 
 def agreed(a: Read | None, b: Read | None, info: dict[str, Any]) -> tuple[bool, str]:
@@ -191,7 +215,6 @@ def agreed(a: Read | None, b: Read | None, info: dict[str, Any]) -> tuple[bool, 
 
 def run() -> list[int]:
     """Read the best new ideas twice. Returns ids of new theses."""
-    import json
     c, s = _cfg(), get_settings()
     if not c["enabled"] or budget.left("readers") <= 0:
         return []
@@ -204,7 +227,6 @@ def run() -> list[int]:
     for lid, tk in _pool(room) if room > 0 else []:
         if len(cases) >= room:
             break
-        looked.append(tk)
         with session() as db:
             lead = db.get(Lead, lid)
             item = db.get(Item, lead.item_id)
@@ -212,10 +234,13 @@ def run() -> list[int]:
             p = packet(f"R{lid}", tk, lead, item)
         except Exception as e:
             log.info("no packet for %s: %s", tk, type(e).__name__)
-            continue
+            continue   # a failed look-up is not a read: the idea stays in the pool
         if p:
             cases[f"R{lid}"] = (lid, p[0], p[1])
+        else:
+            looked.append(tk)   # cannot be traded sensibly
     if not cases:
+        _mark_seen(looked)
         return []
     ids = list(cases)
     back = _backdrop()
@@ -244,9 +269,7 @@ def run() -> list[int]:
     from . import ledger, recorder
     with session() as db:
         kv_set(db, day, str(used + len(cases)))
-        seen = kv_get_json(db, "readers_seen") or {}
-        old = (utcnow() - dt.timedelta(days=30)).isoformat()
-        kv_set(db, "readers_seen", json.dumps({k: v for k, v in seen.items() if v >= old} | {t: utcnow().isoformat() for t in looked}))
+    _mark_seen(looked + [info["ticker"] for cid, (_, _, info) in cases.items() if cid in got["a"] and cid in got["b"]])
     for cid, (lid, _, info) in cases.items():
         a, b = got["a"].get(cid), got["b"].get(cid)
         ok, why = agreed(a, b, info)
@@ -265,7 +288,7 @@ def run() -> list[int]:
                         horizon_days=max(7, round(max(a.horizon_sessions, b.horizon_sessions) * 7 / 5)), tier="small", checks=[],
                         catalysts=[], kill_criteria=[a.falsifier, b.falsifier], summary=a.why,
                         evidence=[{"reads": [a.model_dump(), b.model_dump()]}], meta={"source": "readers", "full_diligence_done": True,
-                              "time_stop_days": c.get("time_stop_days", 5)})
+                              "enter": "next_open", "time_stop_days": c.get("time_stop_days", 5), "exits": c.get("exits") or {}})
             db.add(th)
             db.flush()
             log_decision(db, "thesis_opened", th.id, tier="small", ticker=th.ticker, summary=a.why, source="readers")

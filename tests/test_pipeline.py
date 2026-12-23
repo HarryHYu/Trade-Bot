@@ -65,7 +65,7 @@ def world(tmp_path, monkeypatch):
     monkeypatch.setattr("tradebot.market.snapshot", lambda t: {"symbol": t, "last": prices[t]})
     monkeypatch.setattr("tradebot.market.move_since", lambda t, since: 0.0)
     monkeypatch.setattr("tradebot.facts.sheet", lambda t, since: f"FACT SHEET {t}")
-    monkeypatch.setattr("tradebot.facts.brief", lambda rows: {t: "price 100, 5d +0.0%" for t, _ in rows})
+    monkeypatch.setattr("tradebot.facts.brief", lambda rows: {r: "price 100, 5d +0.0%" for r in rows})
     bars = tuple((f"2026-11-{d:02d}", 100, 101, 99, 100) for d in range(1, 28))
     monkeypatch.setattr(ledger, "history", lambda sym: bars)
     monkeypatch.setattr("tradebot.telegram.send", lambda *a, **k: None)
@@ -269,17 +269,69 @@ def test_small_account_can_take_a_small_position_in_an_expensive_stock(world):
     assert sz and 0 < sz.qty < 1 and sz.risk_usd <= 25.01
 
 
-def test_no_more_than_three_positions_on_one_theme(world):
-    fake, prices = world
-    ids = []
+def _thesis(tk, theme="single company", direction="long", **meta):
     with db.session() as s:
-        for i in range(5):
-            tk = f"TH{i}"
-            prices[tk] = 100.0
-            t = db.Thesis(ticker=tk, security_type="AI credit stress" if i < 4 else "single company", driver="d", mechanism="m", direction="long",
-                          probability=.6, expected_move_pct=10, horizon_days=9, tier="small", checks=[], summary="s")
-            s.add(t)
-            s.flush()
-            ids.append(t.id)
-    made = [bool(execution.propose_for_thesis(i)) for i in ids]
-    assert made == [True, True, True, False, True]
+        t = db.Thesis(ticker=tk, security_type=theme, driver="d", mechanism="m", direction=direction, probability=.6, expected_move_pct=10,
+                      horizon_days=9, tier="small", checks=[], summary="s", meta=meta)
+        s.add(t)
+        s.flush()
+        return t.id
+
+
+def _state(symbol):
+    with db.session() as s:
+        return [(p.state, p.note) for p in s.scalars(db.select(db.Proposal).where(db.Proposal.symbol == symbol))]
+
+
+def test_no_more_than_three_reader_positions_on_one_theme(world):
+    fake, prices = world
+    prices |= {f"TH{i}": 100.0 for i in range(9)}
+    themes = ["AI credit stress", "ai memory rebound", "AI capex unwind", "ai power demand", "single company", "single company"]
+    ids = [_thesis(f"TH{i}", th, source="readers") for i, th in enumerate(themes)]
+    assert [bool(execution.propose_for_thesis(i)) for i in ids] == [True, True, True, False, True, True]
+    # the research desk writes a kind of stock there, not a bet: four biotechs are four ideas
+    assert all(execution.propose_for_thesis(_thesis(f"TH{i}", "biotech-binary")) for i in (6, 7, 8))
+
+
+def test_one_position_per_name(world):
+    assert execution.propose_for_thesis(_thesis("XYZ"))
+    assert not execution.propose_for_thesis(_thesis("XYZ"))
+    assert not execution.propose_for_thesis(_thesis("XYZ", direction="short"))
+
+
+def test_a_gap_at_the_open_cancels_a_waiting_buy(world, monkeypatch):
+    fake, prices = world
+    monkeypatch.setattr(simbroker, "market_open", lambda sym=None, now=None: False)
+    execution.propose_for_thesis(_thesis("XYZ"))
+    assert execution.execute_approved() == 0 and _state("XYZ")[0][0] == "approved"
+    monkeypatch.setattr(simbroker, "market_open", lambda sym=None, now=None: True)
+    prices["XYZ"] = 140.0
+    assert execution.execute_approved() == 0
+    assert _state("XYZ")[0][0] == "canceled" and "not chasing" in _state("XYZ")[0][1]
+
+
+def test_stop_and_target_keep_their_distance_from_the_real_fill(world):
+    fake, prices = world
+    execution.propose_for_thesis(_thesis("XYZ"))
+    with db.session() as s:
+        p = s.scalars(db.select(db.Proposal)).one()
+        plan = p.stop_price / p.entry_ref_price, p.take_profit / p.entry_ref_price
+    prices["XYZ"] = 110.0
+    execution.execute_approved()
+    execution.sync_fills()
+    with db.session() as s:
+        p = s.scalars(db.select(db.Proposal)).one()
+        assert p.state == "filled" and p.fill_price > 110
+        assert (p.stop_price / p.fill_price, p.take_profit / p.fill_price) == pytest.approx(plan)
+        assert p.risk_usd == pytest.approx(p.qty * (p.fill_price - p.stop_price), rel=1e-3)
+    assert execution.manage_exits() == 0      # used to sell at once at a target planned from the old price
+
+
+def test_reader_trades_wait_for_the_next_open(world, monkeypatch):
+    import datetime as dt
+    execution.propose_for_thesis(_thesis("XYZ", enter="next_open"))
+    start = db.utcnow() - dt.timedelta(hours=2)
+    monkeypatch.setattr(simbroker, "session_start", lambda s, now=None: start)
+    assert execution.execute_approved() == 0 and _state("XYZ")[0][0] == "approved"
+    start = db.utcnow() + dt.timedelta(minutes=1)                    # the next session has begun after the idea was written
+    assert execution.execute_approved() == 1

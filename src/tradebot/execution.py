@@ -12,6 +12,7 @@ from .db import Proposal, Thesis, is_halted, log_decision, select, session, utcn
 from .risk import check_portfolio, exit_decision, size
 
 log = logging.getLogger(__name__)
+LIVE = ["proposed", "approved", "submitted", "filled"]   # proposal states that hold, or are about to hold, a position
 
 
 def propose_for_thesis(thesis_id: int) -> list[int]:
@@ -31,7 +32,7 @@ def propose_for_thesis(thesis_id: int) -> list[int]:
     if chase:
         _risk_reject(th, chase)
         return []
-    sz = size(th.tier, th.direction, price, equity, bars, th.expected_move_pct)
+    sz = size(th.tier, th.direction, price, equity, bars, th.expected_move_pct, (th.meta or {}).get("exits"))
     if not sz:
         _risk_reject(th, "could not size the position (no stop distance or below minimum size)")
         return []
@@ -50,9 +51,12 @@ def propose_for_thesis(thesis_id: int) -> list[int]:
         from .risk import same_theme
         cap = load_yaml("risk.yaml").get("max_theme_positions", 3)
         live = db.execute(select(Thesis).join(Proposal, Proposal.thesis_id == Thesis.id)
-                          .where(Proposal.state.in_(["proposed", "approved", "submitted", "filled"]), Proposal.role != "hedge",
-                                 Thesis.direction == th.direction, Thesis.id != th.id)).scalars().unique().all()
-        if sum(same_theme(x.security_type, th.security_type) for x in live) >= cap:
+                          .where(Proposal.state.in_(LIVE), Proposal.role != "hedge", Thesis.id != th.id)).scalars().unique().all()
+        if db.scalar(select(Proposal.id).where(Proposal.symbol == th.ticker, Proposal.state.in_(LIVE), Proposal.role != "hedge").limit(1)):
+            violations.append(f"already in {th.ticker}")   # one position per name: a second would double it or net against it
+        # Only the readers label the theme; elsewhere security_type is a kind of stock ("biotech"), which is not one bet.
+        by_reader = lambda x: (x.meta or {}).get("source") == "readers"
+        if by_reader(th) and sum(by_reader(x) and x.direction == th.direction and same_theme(x.security_type, th.security_type) for x in live) >= cap:
             violations.append(f"already {cap} open {th.direction} positions on the theme '{th.security_type}'")
         if violations:
             log_decision(db, "proposal_blocked", thesis_id, violations=violations)
@@ -125,6 +129,32 @@ def decide(proposal_id: int, approve: bool, by: str) -> str:
     return f"#{proposal_id} {'approved' if approve else 'rejected'}"
 
 
+def _created_this_session(p: Proposal) -> bool:
+    from .simbroker import session_start
+    start = session_start(p.symbol)
+    return bool(start and p.created_at and p.created_at >= start)
+
+
+def _chasing_now(br, p: Proposal) -> str | None:
+    if p.side != "buy":
+        return None
+    from .risk import chasing
+    try:
+        return chasing("long", br.daily_bars(p.symbol), br.last_price(p.symbol), load_yaml("strategy.yaml").get("no_long_after_jump_pct", 25))
+    except Exception:
+        log.exception("could not re-check %s before buying", p.symbol)
+        return None
+
+
+def _parent_gone(p: Proposal) -> bool:
+    """A hedge leg waits for its main leg, and is dropped with it."""
+    with session() as db:
+        main = db.get(Proposal, p.parent_id) if p.parent_id else None
+        if main and main.state == "canceled":
+            db.get(Proposal, p.id).state = "canceled"
+        return bool(main and main.state not in ("submitted", "filled"))
+
+
 def execute_approved() -> int:
     br = get_broker()
     n = 0
@@ -137,6 +167,22 @@ def execute_approved() -> int:
     for p in approved:
         if not br.clock(p.symbol)["is_open"]:
             continue   # each exchange on its own hours; the order waits for the open
+        if p.role == "main":
+            with session() as db:
+                th = db.get(Thesis, p.thesis_id) if p.thesis_id else None
+            if th and (th.meta or {}).get("enter") == "next_open" and _created_this_session(p):
+                continue
+            why = _chasing_now(br, p)
+            if why:   # it was fine when proposed, but the stock has jumped since (a gap at the open)
+                with session() as db:
+                    for row in db.scalars(select(Proposal).where((Proposal.id == p.id) | (Proposal.parent_id == p.id))):
+                        row.state, row.note = "canceled", why
+                    log_decision(db, "proposal_blocked", p.id, violations=[why])
+                if th:
+                    _risk_reject(th, why)
+                continue
+        elif _parent_gone(p):
+            continue
         try:
             # Plain market entry. Stops, trailing, targets and time stops are managed by manage_exits.
             o = br.submit_bracket(p.symbol, p.side, p.qty, None, None, p.client_order_id)
@@ -165,6 +211,9 @@ def sync_fills() -> None:
             if p.state == "submitted" and o["status"] == "filled":
                 p.state, p.fill_price = "filled", float(o["filled_avg_price"])
                 p.filled_at, p.peak_price = utcnow(), p.fill_price
+                if p.role == "main" and p.entry_ref_price:   # keep the planned distances: an order can fill far from the price it was planned at
+                    k = p.fill_price / p.entry_ref_price
+                    p.stop_price, p.take_profit, p.risk_usd = (x * k if x else x for x in (p.stop_price, p.take_profit, p.risk_usd))
                 th = db.get(Thesis, p.thesis_id) if p.thesis_id else None
                 days = ((th.meta or {}).get("time_stop_days") if th else None) or load_yaml("strategy.yaml").get("default_time_stop_days", 5)
                 p.hold_until = p.filled_at + dt.timedelta(days=round(days * 7 / 5))  # trading days -> calendar
@@ -225,7 +274,7 @@ def manage_exits() -> int:
             alive = th is None or th.status == "open"
         reason, new_stop, peak = exit_decision(p.side, p.fill_price, p.stop_price or p.fill_price * 0.97,
                                                p.take_profit, p.peak_price or p.fill_price, px, utcnow(),
-                                               p.hold_until, alive, st,
+                                               p.hold_until, alive, st | ((th.meta or {}).get("exits") or {} if th else {}),
                                                r=(p.risk_usd / p.qty) if p.risk_usd and p.qty else None)
         with session() as db:
             row = db.get(Proposal, p.id)

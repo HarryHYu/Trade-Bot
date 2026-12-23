@@ -68,3 +68,32 @@ def test_a_day_yahoo_left_empty_is_rebuilt_from_hourly_bars(monkeypatch):
     market.fill_gaps("X", daily)
     q = daily["indicators"]["quote"][0]
     assert (q["open"][1], q["high"][1], q["low"][1], q["close"][1], q["volume"][1]) == (2, 2.7, 1.9, 2.2, 10)
+
+
+def test_a_day_sent_twice_is_one_day():
+    d = 86400
+    q = dict(open=[1, 2, 2.4], high=[1, 3, 2.6], low=[1, 1.5, 2.4], close=[1, 2.5, 2.5], volume=[5, 900, 0])
+    res = dict(meta=dict(gmtoffset=39600), timestamp=[10 * d - 3600, 11 * d - 3600, 11 * d + 18000], indicators=dict(quote=[q]))
+    market.one_row_a_day(res)                       # 23:00 UTC is 10:00 the next morning in Sydney; the live row comes 6 hours later
+    assert res["timestamp"] == [10 * d - 3600, 11 * d - 3600]
+    assert q["close"] == [1, 2.5] and q["open"] == [1, 2] and q["high"] == [1, 3] and q["volume"] == [5, 900]
+
+
+def test_old_share_counts_are_not_used(monkeypatch):
+    import json
+    from tradebot import datatools, filings
+    row = dict(val=469e6, end="2010-01-27", form="10-Q", filed="2010-02-01")
+    monkeypatch.setattr(datatools, "cik_for", lambda t: 1)
+    monkeypatch.setattr(filings, "_get", lambda u: json.dumps(dict(units=dict(shares=[row]))))
+    assert facts.shares_outstanding("V") is None
+    row["end"] = dt.date.today().isoformat()
+    assert facts.shares_outstanding("V").startswith("469.0M")
+
+
+def test_two_flags_on_one_name_keep_their_own_news_time(monkeypatch):
+    monkeypatch.setattr(facts.market, "bars", lambda *a, **k: [1])
+    monkeypatch.setattr(facts, "reaction", lambda tk, since, b=None: {"now": since.day, "d5": 0})
+    monkeypatch.setattr(facts, "desk_notes", lambda *a, **k: [])
+    a, b = dt.datetime(2026, 12, 17), dt.datetime(2026, 12, 23)
+    r = facts.brief([("X", a), ("X", b)])
+    assert "17" in r["X", a] and "23" in r["X", b]

@@ -87,3 +87,22 @@ def test_full_flow_propose_approve_fill_exit(sim, monkeypatch):
     trades = ledger.load("trades")
     assert len(trades) == 1 and trades[0]["managed_by"] == "bot" and trades[0]["status"] == "closed"
     assert trades[0]["exit_reason"] == "stop" and trades[0]["proposal_id"] == ids[0]
+
+
+def test_no_fills_when_the_last_trade_is_old(sim, monkeypatch):
+    import time
+    b, _ = sim
+    monkeypatch.setitem(simbroker._traded_at, "XYZ", time.time() - 20 * 3600)      # a holiday: open by the clock, last traded yesterday
+    assert not b.clock("XYZ")["is_open"] and b.submit_bracket("XYZ", "buy", 1, None, None, "h1")["status"] == "new"
+    monkeypatch.setitem(simbroker._traded_at, "XYZ", time.time() - 600)
+    assert b.order_by_client_id("h1")["status"] == "filled"
+
+
+def test_session_start_and_small_trade_commission(sim):
+    import datetime as dt
+    now = dt.datetime(2026, 12, 24, 1, 0, tzinfo=dt.UTC)
+    assert simbroker.session_start("BHP.AX", now) == dt.datetime(2026, 12, 23, 23, 0) and simbroker.session_start("BTC-USD") is None
+    b, prices = sim
+    prices["PEN"] = 5.0
+    b.submit_bracket("PEN", "buy", 10, None, None, "p1")                             # $50: 1% is less than the $1 minimum
+    assert float(b.account()["cash"]) == pytest.approx(10000 - 50.025 - 0.50025)

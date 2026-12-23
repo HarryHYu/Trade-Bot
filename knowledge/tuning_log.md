@@ -64,3 +64,25 @@ Every change made by a review shift: date | change | evidence | expected effect 
   "already researched".
 - 2026-12-24 | Yahoo leaves the latest finished day empty for hours; such days are now rebuilt from hourly bars | 22 Dec was missing for US stocks (NVDA fell
   4.6% that day and the bot never saw it) | stops, 1-day and 5-day returns correct | -
+- 2026-12-24 | Results filings no longer go first in the readers' queue; size stays smallest | test of 720 unseen results: agreed trades +1.95% against SPY but
+  buying all 720 made +2.11%, so no picking skill | reads spent on ideas where the readers did show skill | live agreed trades against the average read idea of
+  the same day (read_twice in the export).
+- 2026-12-24 | Reader trades: held five sessions, stop at 3.5 ATR, no breakeven move, no trail (was 1.5 ATR with both) | 493 agreed trades of the three tests: +1.4% each
+  against +0.6% with the old exits, same or better in every set | fewer exits on noise; positions about 15% smaller than before, up to 0.5% of the account at the stop | share of reader trades stopped
+  before day 5.
+- 2026-12-24 | No buying within 5 sessions of a one-day jump over 25%; at most 3 open positions on one theme (the limit was in risk.yaml but nothing enforced it) | such jumps
+  were followed by a rise only 23 to 35% of the time in three data sets | a few blocked buys a month | ledger rejections with "not chasing".
+- 2026-12-24 | Reader trades buy at the next open, as in the tests; every waiting buy is checked again for a jump before it is sent; stop and target move with
+  the real fill price | a second pair of eyes ran the code: a stock proposed at 100 that opened at 140 was bought and sold at once | live entries match the
+  tested ones | decisions "proposal_blocked" with "not chasing".
+- 2026-12-24 | One position per name; the 3-per-theme cap applies to reader trades only | a new filing could open a second position in a name already held, or a
+  short against our own long | no doubled names | ledger rejections "already in".
+- 2026-12-24 | Reads: only live positions block a name (an open thesis blocked it for good), a failed look-up or API error no longer uses the idea up, new filings
+  reopen a name | names were silently lost for days | more ideas read per day | "read_twice" count per day against the cap of 40.
+- 2026-12-24 | Every paid model answer is recorded before it is checked | cut-off or invalid answers cost money but never showed in the budget | API spend here matches
+  the Console | -
+- 2026-12-24 | No fills when a stock last traded over 45 minutes ago (holidays, early closes, halts); $1 commission minimum capped at 1% | the simulator would have
+  traded on Christmas Day | no fills on 25 Dec | -
+- 2026-12-24 | Australian prices no longer count the last day twice; share counts older than 400 days are ignored | BHP showed "1d 0.0%", Visa's share count was from
+  2010 | correct fact sheets | -
+

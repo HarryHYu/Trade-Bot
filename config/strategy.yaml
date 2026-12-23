@@ -28,11 +28,16 @@ research_filter:
 
 # Two independent Opus reads of every tradable new idea (readers.py). Both must say trade, same direction. See knowledge/replay/2026-12.
 # Live since 2026-12-24 at the smallest size: on 578 unseen ideas the agreed trades were right 61% of the time, +2.0% over 5 sessions
-# after costs, but the 90% range (-1.0 to +4.1) still includes zero. Do not raise the size without a test that clears zero.
+# after costs, but the 90% range (-1.0 to +4.1) still includes zero. Do not raise the size until the trades
+# clear zero against the average idea of the same day, not only against an index: the 720 results filings beat SPY only because all of them did.
 readers:
   enabled: true
   max_per_run: 10
   max_per_day: 40
   time_stop_days: 5              # both replays: holding 5 sessions beat 10; the readers are asked about 5
+  # Reader trades are held as tested: five sessions, a stop only for disasters, no moving to breakeven and no trailing. On 493 trades the
+  # usual 1.5-ATR stop and trail made +0.6% each, this +1.4% (before allowing for the index). They buy at the next open, also as tested.
+  # risk_multiplier 1 puts 0.5% of the account at the wide stop, which is a slightly SMALLER position than before (0.25% at a tight stop).
+  exits: {stop_atr_mult: 3.5, breakeven_at_r: 99, trail_activate_r: 99, risk_multiplier: 1.0}
   short_min_price: 5             # cheaper or smaller stocks usually cannot be borrowed, so they are not shorted
   short_min_dollar_volume_usd: 20000000

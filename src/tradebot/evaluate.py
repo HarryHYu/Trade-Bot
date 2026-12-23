@@ -99,8 +99,9 @@ def _context(since: dt.datetime) -> tuple[str, list[int]]:
             body = " ".join(re.sub(r"<[^>]*>?|&\w+;", " ", i.text[:3000]).split())[:1200 if i.source.startswith("sec/") else 400]
             if body and body[:60] != (i.title or "")[:60]:      # a news feed's text is often just the headline again
                 parts.append(f"  text: {body}")
-        if l.tickers and px.get(l.tickers[0].upper()):
-            parts.append(f"  {l.tickers[0].upper()}: {px[l.tickers[0].upper()]}")
+        fact = px.get((l.tickers[0].upper(), i.published_at)) if l.tickers else None
+        if fact:
+            parts.append(f"  {l.tickers[0].upper()}: {fact}")
     parts.append("\nEXPLORER DOSSIERS:")
     for m in missions:
         d = m.dossier or {}

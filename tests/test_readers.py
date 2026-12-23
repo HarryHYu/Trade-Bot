@@ -76,14 +76,14 @@ def test_packet_hides_todays_unfinished_session(monkeypatch):
     assert len(readers._done(b, "X")) == 2
 
 
-def test_results_filings_are_read_first_even_without_a_flag(desk, monkeypatch):
+def test_results_filings_are_read_without_a_flag_but_get_no_head_start(desk, monkeypatch):
     with db.session() as s:
         s.add(db.Item(source="sec/8-K", source_tier=1, external_id="r", title="8-K - Res (RES)", text="RELEASE: sales up", triaged=True, triage={},
                       observed_at=readers.utcnow(), meta={"ticker": "RES", "items": ["2.02", "9.01"]}))
         s.add(db.Item(source="sec/8-K", source_tier=1, external_id="o", title="8-K - Oth (OTH)", text="x", triaged=True, triage={},
                       observed_at=readers.utcnow(), meta={"ticker": "OTH", "items": ["5.02"]}))
     pool = [tk for _, tk in readers._pool(10)]
-    assert pool[0] == "RES" and "OTH" not in pool and "AAA" in pool
+    assert pool.index("AAA") < pool.index("RES") and "OTH" not in pool
     readers._pool(10)
     with db.session() as s:
         assert len(s.scalars(db.select(db.Lead).where(db.Lead.signal_kind == "results")).all()) == 1   # one lead per filing
@@ -104,3 +104,67 @@ def test_a_failed_read_is_retried_and_then_uses_the_ordinary_model(desk, monkeyp
     assert models.count("claude-opus-5-6") == 4 and models.count(readers.get_settings().research_model) == 2
     with db.session() as s:
         assert all(d.payload["a"] and d.payload["b"] for d in s.scalars(db.select(db.Decision).where(db.Decision.kind == "read_twice")))
+
+
+def test_reader_trades_are_held_for_five_sessions_not_stopped_by_noise():
+    import datetime as dt
+    from tradebot import risk
+    from tradebot.config import load_yaml
+    st = load_yaml("strategy.yaml")
+    ex = st["readers"]["exits"]
+    bars = [dict(h=102, l=98, c=100)] * 30                                   # a stock that moves 4% a day
+    a, b = risk.size("small", "long", 100, 10_000, bars, 5), risk.size("small", "long", 100, 10_000, bars, 5, ex)
+    assert round(a.stop) == 94 and round(b.stop) == 86 and b.qty < a.qty and b.risk_usd <= 50   # smaller position, within the 0.5% limit
+    now = dt.datetime(2026, 12, 24)
+    r = 100 - b.stop
+    k = dict(now=now, thesis_alive=True, st=st | ex, r=r)
+    assert risk.exit_decision("buy", 100, b.stop, b.take_profit, 130, 101, hold_until=now + dt.timedelta(days=1), **k)[0] is None
+    assert risk.exit_decision("buy", 100, b.stop, b.take_profit, 130, 128, hold_until=now, **k)[0] == "time_stop"    # winners too
+    assert risk.exit_decision("buy", 100, b.stop, b.take_profit, 100, 85, hold_until=now, **k)[0] == "stop"
+
+
+def test_a_number_out_of_range_does_not_lose_the_batch():
+    r = rd(p_beat_5d=.45, conviction=9, horizon_sessions=0, exp_move_5d_pct=-3)
+    assert (r.p_beat_5d, r.conviction, r.horizon_sessions, r.exp_move_5d_pct) == (.5, 5, 1, 0)
+
+
+def test_failures_do_not_use_up_an_idea(desk, monkeypatch):
+    ok = readers.packet
+
+    def broken(cid, tk, lead, item):
+        raise TimeoutError
+    monkeypatch.setattr(readers, "packet", broken)
+    readers.run()
+    assert {tk for _, tk in readers._pool(10)} == {"AAA", "BBB", "CCC"}          # price look-ups failed: nothing was read
+    monkeypatch.setattr(readers, "packet", ok)
+
+    class Down:
+        def parse(self, *a, **k):
+            raise RuntimeError("API down")
+    monkeypatch.setattr(readers, "claude", lambda: Down())
+    readers.run()
+    assert {tk for _, tk in readers._pool(10)} == {"AAA", "BBB"}                 # CCC really cannot be traded
+
+
+def test_only_live_positions_and_recent_reads_keep_a_name_out(desk):
+    with db.session() as s:
+        t = db.Thesis(ticker="AAA", driver="d", mechanism="m", direction="long", probability=.6, expected_move_pct=5, horizon_days=7, tier="small",
+                      checks=[], summary="s")
+        s.add(t)
+        s.flush()
+        p = db.Proposal(thesis_id=t.id, symbol="AAA", side="buy", qty=1, entry_ref_price=1, notional=1, rationale="", state="filled",
+                        client_order_id="x", expires_at=readers.utcnow())
+        s.add(p)
+        s.flush()
+        pid = p.id
+    names = lambda: {tk for _, tk in readers._pool(10)}
+    assert "AAA" not in names()
+    with db.session() as s:
+        s.get(db.Proposal, pid).state = "closed"
+    assert "AAA" in names()                                                       # the thesis is still open, the trade is not
+    readers._mark_seen(["BBB"])
+    assert "BBB" not in names()
+    with db.session() as s:
+        s.add(db.Item(source="sec/8-K", source_tier=1, external_id="n", title="8-K", text="RELEASE", triaged=True, triage={},
+                      observed_at=readers.utcnow() + dt.timedelta(seconds=5), meta={"ticker": "BBB", "items": ["2.02"]}))
+    assert "BBB" in names()                                                       # new results reopen it

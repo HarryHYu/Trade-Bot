@@ -42,6 +42,8 @@ class SimPosition(Base):
 
 
 _px_cache: dict[str, tuple[float, float]] = {}
+_traded_at: dict[str, float] = {}      # when each quoted security last traded, as Yahoo reports it
+STALE_AFTER = 45 * 60                  # Yahoo runs up to 20 minutes late on some exchanges
 _fx_cache: dict[str, tuple[float, float]] = {}
 
 # Exchange hours by Yahoo suffix: (timezone, open, close). Everything else trades on New York hours.
@@ -104,7 +106,31 @@ def quote(symbol: str) -> float:
     closes = [c for c in (res.get("indicators", {}).get("quote", [{}])[0].get("close") or []) if c]
     px = float(closes[-1] if closes else res["meta"]["regularMarketPrice"]) * fx_to_usd(symbol)
     _px_cache[symbol] = (time.time(), px)
+    _traded_at[symbol] = float(res["meta"].get("regularMarketTime") or 0)
     return px
+
+
+def tradable_now(symbol: str) -> bool:
+    """Inside exchange hours AND the security has traded in the last while. The second half catches public holidays, early closes,
+    halts and the first moments after an open, when the latest price is still yesterday's."""
+    if not market_open(symbol):
+        return False
+    if _exchange(symbol) is None:
+        return True
+    try:
+        quote(symbol)
+    except Exception:
+        return False
+    return symbol not in _traded_at or time.time() - _traded_at[symbol] < STALE_AFTER
+
+
+def session_start(symbol: str, now: dt.datetime | None = None) -> dt.datetime | None:
+    """Today's opening time on the security's exchange, as naive UTC."""
+    ex = _exchange(symbol)
+    if ex is None:
+        return None
+    n = (now or dt.datetime.now(dt.UTC)).astimezone(ZoneInfo(ex[0]))
+    return dt.datetime.combine(n.date(), ex[1], ZoneInfo(ex[0])).astimezone(dt.UTC).replace(tzinfo=None)
 
 
 def us_market_open(now: dt.datetime | None = None) -> bool:
@@ -147,7 +173,7 @@ class SimBroker:
         return out
 
     def clock(self, symbol: str | None = None) -> dict[str, Any]:
-        return {"is_open": market_open(symbol or "SPY")}
+        return {"is_open": tradable_now(symbol or "SPY")}
 
     def last_price(self, symbol: str) -> float:
         return quote(symbol)
@@ -161,7 +187,7 @@ class SimBroker:
     def _fill(self, db, o: SimOrder) -> None:
         px = quote(o.symbol)
         px = px * (1 + SLIPPAGE) if o.side == "buy" else px * (1 - SLIPPAGE)
-        fee = max(COMMISSION_MIN, min(COMMISSION_PER_SHARE * abs(o.qty), 0.01 * abs(o.qty) * px))  # IBKR-style, capped at 1%
+        fee = min(max(COMMISSION_MIN, COMMISSION_PER_SHARE * abs(o.qty)), 0.01 * abs(o.qty) * px)  # IBKR-style: $1 minimum, 1% maximum
         signed = o.qty if o.side == "buy" else -o.qty
         pos = db.get(SimPosition, o.symbol)
         if pos is None:
@@ -183,7 +209,7 @@ class SimBroker:
             o = db.get(SimOrder, cid)
             if o is None:
                 return None
-            if o.status == "new" and market_open(o.symbol):
+            if o.status == "new" and tradable_now(o.symbol):
                 self._fill(db, o)
             return {"id": o.client_order_id, "status": o.status, "filled_avg_price": o.filled_avg_price,
                     "symbol": o.symbol, "legs": []}
@@ -197,7 +223,7 @@ class SimBroker:
                 o = SimOrder(client_order_id=client_order_id, symbol=symbol.upper(), side=side, qty=float(qty))
                 db.add(o)
                 db.flush()
-                if market_open(o.symbol):
+                if tradable_now(o.symbol):
                     self._fill(db, o)
             return {"id": o.client_order_id, "status": o.status, "filled_avg_price": o.filled_avg_price}
 

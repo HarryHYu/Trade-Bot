@@ -30,14 +30,14 @@ def atr_pct(bars: list[dict[str, Any]], n: int = 20) -> float:
 
 
 def size(tier: str, direction: str, price: float, equity: float, bars: list[dict[str, Any]],
-         expected_move_pct: float) -> Sizing | None:
+         expected_move_pct: float, exits: dict[str, Any] | None = None) -> Sizing | None:
     r = load_yaml("risk.yaml")
-    st = load_yaml("strategy.yaml")
+    st = load_yaml("strategy.yaml") | (exits or {})
     a = atr_pct(bars)
     stop_dist = max(st.get("stop_atr_mult", 1.5) * a, 0.02) * price
     small = equity < r.get("small_account_below_usd", 2000)
     risk_pct = r.get("small_account_risk_per_trade_pct", 5.0) if small else r["max_risk_per_trade_pct"]
-    risk_usd = equity * risk_pct / 100 * r["tier_risk_multiplier"].get(tier, 0)
+    risk_usd = equity * risk_pct / 100 * min(st.get("risk_multiplier") or r["tier_risk_multiplier"].get(tier, 0), max(r["tier_risk_multiplier"].values()))
     if risk_usd <= 0:
         return None
     # Fractional shares for the small account and wherever risk.yaml allows them (the simulator): otherwise a $10k account
@@ -83,10 +83,13 @@ def check_portfolio(symbol: str, notional: float, equity: float, positions: list
 
 
 def same_theme(a: str, b: str) -> bool:
-    """Do two free-text theme labels describe the same bet? Half their words in common; 'single company' never matches."""
-    skip = {"single", "company", "the", "and", "stock"}
-    x, y = (set(re.findall(r"[a-z]{3,}", (s or "").lower())) - skip for s in (a, b))
-    return bool(x and y) and len(x & y) / len(x | y) >= 0.5
+    """Do two of the readers' free-text theme labels describe the same bet? Half their words in common, or one of the few clusters that
+    move together whatever the angle. Words about the kind of event ('earnings beat') say nothing about the bet."""
+    skip = {"single", "company", "the", "and", "stock", "stocks", "general", "default", "in", "of", "on", "to", "beat", "beats", "raise", "raises",
+            "miss", "cut", "earnings", "results", "guidance", "drift", "rebound", "recovery", "relief", "post", "quarter"}
+    cluster = {"ai", "crypto", "bitcoin", "btc", "hormuz", "tanker", "tankers", "gold", "uranium", "quantum"}
+    x, y = (set(re.findall(r"[a-z]{2,}", (s or "").lower())) - skip for s in (a, b))
+    return bool(x & y & cluster) or (bool(x and y) and len(x & y) / len(x | y) >= 0.5)
 
 
 def chasing(direction: str, bars: list[dict[str, Any]], price: float, limit_pct: float, sessions: int = 5) -> str | None:

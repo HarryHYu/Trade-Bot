@@ -23,10 +23,10 @@ ITEMS = {"1.01": "material agreement", "1.02": "agreement ended", "1.03": "bankr
          "8.01": "other event"}
 
 
-def reaction(ticker: str, since: dt.datetime | None) -> dict[str, Any]:
+def reaction(ticker: str, since: dt.datetime | None, b: list[dict[str, Any]] | None = None) -> dict[str, Any]:
     """Last close before the news, price now, and how many full sessions have closed since on the stock's own exchange."""
     from .simbroker import _exchange, market_open
-    b = market.bars(ticker, "3mo")
+    b = b if b is not None else market.bars(ticker, "3mo")
     if len(b) < 7:
         return {}
     out: dict[str, Any] = {"now": b[-1]["c"], "d5": (b[-1]["c"] / b[-6]["c"] - 1) * 100}
@@ -117,6 +117,8 @@ def shares_outstanding(ticker: str) -> str | None:
     try:
         d = json.loads(_get(f"https://data.sec.gov/api/xbrl/companyconcept/CIK{cik_for(ticker):010d}/dei/EntityCommonStockSharesOutstanding.json"))
         x = max(d["units"]["shares"], key=lambda v: (v["end"], v.get("filed", "")))
+        if x["end"] < (dt.date.today() - dt.timedelta(days=400)).isoformat():
+            return None   # companies with several share classes stopped filing this number years ago (Visa's is from 2010)
         return f"{x['val'] / 1e6:,.1f}M shares outstanding on {x['end']} (cover of the {x['form']})"
     except Exception:
         return None
@@ -142,23 +144,33 @@ def sheet(ticker: str, since: dt.datetime | None) -> str:
     return "\n".join(L)
 
 
-def brief(rows: list[tuple[str, dt.datetime | None]], seconds: float = 60) -> dict[str, str]:
-    """One line per ticker for the shortlist: reaction since the news and the desk's last word."""
+def brief(rows: list[tuple[str, dt.datetime | None]], seconds: float = 60) -> dict[tuple[str, dt.datetime | None], str]:
+    """One line per flag for the shortlist, keyed by (ticker, time of its news): reaction since then and the desk's last word."""
     import time
     end = time.monotonic() + seconds
 
-    def one(a: tuple[str, dt.datetime | None]) -> tuple[str, str]:
-        tk, since = a
+    times: dict[str, set[dt.datetime | None]] = {}
+    for tk, since in rows:
+        times.setdefault(tk, set()).add(since)
+
+    def one(tk: str) -> dict[tuple[str, dt.datetime | None], str]:
         if time.monotonic() > end:
-            return tk, ""
+            return {}
         try:
-            line = reaction_line(reaction(tk, since))
+            b = market.bars(tk, "3mo")
         except Exception:
-            line = "price: no data"
+            b = []
         d = desk_notes(tk, 14, 1)
-        return tk, line + (f" | desk before: {d[0]}" if d else "")
+        out = {}
+        for since in times[tk]:
+            try:
+                line = reaction_line(reaction(tk, since, b))
+            except Exception:
+                line = "price: no data"
+            out[tk, since] = line + (f" | desk before: {d[0]}" if d else "")
+        return out
     with ThreadPoolExecutor(6) as ex:
-        return dict(ex.map(one, dict(rows).items()))
+        return {k: v for part in ex.map(one, times) for k, v in part.items()}
 
 
 def new_since(ticker: str, when: dt.datetime) -> str | None:

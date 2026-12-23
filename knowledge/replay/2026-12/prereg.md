@@ -62,3 +62,41 @@ money over 5 sessions. Cases: every 8-K with Item 2.02 in the bot's raw data fro
 and was not in either earlier test or the earlier after-earnings test. If more than 720 qualify, a random 720 (seed 11). Same prompt, packet, model and
 score. **Passes if** the agreed trades' 90% range (worse of resampling by day and by theme) is above zero; then results trades may
 use standard size. Otherwise they stay at the smallest size.
+
+### Result of the second confirmation test (scored 23 Dec 22:24 UTC, after both decision files were pushed)
+
+294 of 720 were agreed trades: right 58%, mean +1.95% against SPY after costs, median +1.86%, 90% range +0.2 to +3.2. **By the letter of
+the rule above this passes. It is not being used to raise the size**, because a comparison I should have put in the rule fails:
+
+| 5 sessions | Mean |
+|---|---|
+| Agreed trades against SPY | +1.95% |
+| **Buying all 720 against SPY** | **+2.11%** |
+| Agreed trades against the average of the cases entered the same day (before costs) | +0.4%, range -0.9 to +1.6 |
+| Ranking all 720 by how bullish the readers were | no relation to what happened (rank correlation 0.02, noise 0.06) |
+
+Large companies that reported in those two weeks beat a falling S&P 500 as a group. The readers were 88% long, so they rode that. No picking skill was shown.
+
+The same comparison on the two earlier tests does show skill: 28 Oct to 26 Nov, agreed trades beat the same-day average by +2.5% (range +0.1 to +4.5),
+rank correlation 0.17 (noise 0.07); December, +6.4% (+2.3 to +11.7), rank correlation 0.12 (noise 0.09), though the rule was chosen on December.
+
+So: the earlier remark that "nearly all of the gain came from company results filings" did not repeat (all results at $20M+ a day pooled over both tests:
+rank correlation 0.04, noise 0.06). Results filings lose their place at the front of the readers' queue and everything stays at the smallest size.
+
+**For every later test:** the pass mark is the agreed trades against the average of all cases entered the same day, after costs, not only against an index.
+
+Seen afterwards: with the bot's own stop and trail the same 294 trades made about nothing (-0.1% each, not counting the market), against +1.35% for simply
+holding five sessions. A 1.5-ATR stop is inside the noise of a results week.
+
+
+### The rule against the new pass mark, on the tests already done
+
+Each trade against the average of all cases entered the same day, after costs, single results capped at 20% either way, live limits on shorts applied:
+
+| | 28 Oct to 26 Nov news | December news | 720 results |
+|---|---|---|---|
+| Both readers trade the same way (live rule) | n=142, +2.0% (+0.8 to +3.1) | n=57, +1.6% (-0.4 to +3.7) | n=290, +0.1% (-1.0 to +1.1) |
+| Only one of them needs to | n=189, +1.0% (0.0 to +2.1) | n=101, 0.0% | n=378, +0.2% |
+| Both, and average stated chance 55% or more | n=92, +2.6% (+1.2 to +4.1) | n=22, +3.2% (+0.1 to +6.3) | n=239, +0.2% |
+
+Two readers beat one. The 55% line was found by looking, so it is only a candidate: it is to be tested on live reads from 24 Dec on, not switched on now.

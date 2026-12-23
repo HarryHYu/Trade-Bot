@@ -35,12 +35,37 @@ def fill_gaps(symbol: str, res: dict[str, Any], look: int = 15) -> None:
         return
 
 
+def one_row_a_day(res: dict[str, Any]) -> None:
+    """Yahoo can send a finished day twice, once as the day's bar and once as a live row (every Australian stock after its close).
+    Merge rows of the same exchange day, in place, keeping the first row's time; otherwise the 1-day return reads 0%."""
+    ts, q = res.get("timestamp") or [], res["indicators"]["quote"][0]
+    off = (res.get("meta") or {}).get("gmtoffset") or 0
+    rows: list[dict[str, Any]] = []
+    for i, t in enumerate(ts):
+        r = {"t": t} | {k: (q.get(k) or [None] * len(ts))[i] for k in ("open", "high", "low", "close", "volume")}
+        if rows and (rows[-1]["t"] + off) // 86400 == (t + off) // 86400:
+            p = rows[-1]
+            if r["close"] is None:
+                continue
+            if p["close"] is not None:
+                hi, lo = [x for x in (p["high"], r["high"]) if x is not None], [x for x in (p["low"], r["low"]) if x is not None]
+                r |= {"open": p["open"] if p["open"] is not None else r["open"], "high": max(hi, default=None), "low": min(lo, default=None),
+                      "volume": max(p["volume"] or 0, r["volume"] or 0)}
+            rows[-1] = r | {"t": p["t"]}
+        else:
+            rows.append(r)
+    res["timestamp"] = [r["t"] for r in rows]
+    for k in ("open", "high", "low", "close", "volume"):
+        q[k] = [r[k] for r in rows]
+
+
 def bars(symbol: str, range_: str = "6mo", interval: str = "1d") -> list[dict[str, Any]]:
     r = httpx.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}",
                   params={"range": range_, "interval": interval}, headers=UA, timeout=20)
     res = r.json()["chart"]["result"][0]
     if interval == "1d":
         fill_gaps(symbol, res)
+        one_row_a_day(res)
     q = res["indicators"]["quote"][0]
     out = []
     for i, ts in enumerate(res.get("timestamp") or []):

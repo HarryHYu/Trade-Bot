@@ -138,16 +138,19 @@ class Claude:
               effort: str | None = None, max_tokens: int = 16000) -> T:
         """Single structured call. System prompt is cached so repeated triage is cheap."""
         kw: dict[str, Any] = dict(
-            model=model, max_tokens=max_tokens, output_format=schema,
+            model=model, max_tokens=max_tokens,
             system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
             messages=[{"role": "user", "content": user}],
         )
+        kw["output_config"] = {"format": {"type": "json_schema", "schema": anthropic.transform_schema(schema.model_json_schema())}}
         if effort:
-            kw["output_config"] = {"effort": effort}
-        resp = self._call(purpose, model, lambda c: c.messages.parse(**kw))
-        if resp.parsed_output is None:
+            kw["output_config"]["effort"] = effort
+        # create() and not the SDK's parse(): parse() raises on a cut-off or invalid answer before its cost can be recorded.
+        resp = self._call(purpose, model, lambda c: c.messages.create(**kw))
+        text = "".join(b.text for b in resp.content if b.type == "text")
+        if resp.stop_reason not in ("end_turn", "stop_sequence") or not text:
             raise RuntimeError(f"{purpose}: no parsed output (stop_reason={resp.stop_reason})")
-        return resp.parsed_output
+        return schema.model_validate_json(text)
 
     def research(self, purpose: str, model: str, system: str, user: str,
                  effort: str = "high", max_searches: int = 15, max_continuations: int = 5) -> str:

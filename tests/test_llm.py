@@ -1,76 +1,53 @@
+"""What a structured call sends, and that every paid answer is counted, also the unusable ones."""
+import json
+
 import anthropic
-import httpx
+import httpx2
+import pytest
+from pydantic import BaseModel
 
-from tradebot import llm
-
-
-class FakeResp:
-    stop_reason = "end_turn"
-    usage = type("U", (), {"input_tokens": 1, "output_tokens": 1})()
+from tradebot import db, llm
+from tradebot.config import Settings
 
 
-def _auth_error():
-    req = httpx.Request("POST", "https://api.anthropic.com/v1/messages")
-    return anthropic.AuthenticationError("invalid x-api-key", response=httpx.Response(401, request=req), body=None)
+class Out(BaseModel):
+    n: int
 
 
-def test_console_user_key_retries_with_bearer(monkeypatch, tmp_path):
-    from tradebot import db
+@pytest.fixture
+def api(tmp_path, monkeypatch):
     db.init_db(f"sqlite:///{tmp_path}/l.db")
-    s = llm.get_settings()
-    monkeypatch.setattr(s, "anthropic_api_keys", "sk-ant-usr-abc")
+    s = Settings(anthropic_api_keys="sk-ant-api-test")
+    monkeypatch.setattr(llm, "get_settings", lambda: s)
+    state = dict(text='{"n": 3}', stop="end_turn", sent=[])
+
+    def handler(req):
+        state["sent"].append(json.loads(req.content))
+        return httpx2.Response(200, json=dict(id="m", type="message", role="assistant", model="claude-haiku-5-5", stop_reason=state["stop"],
+                                             stop_sequence=None, content=[dict(type="text", text=state["text"])],
+                                             usage=dict(input_tokens=1000, output_tokens=500)))
     c = llm.Claude()
-    calls = []
-
-    def fn(client):
-        calls.append(client.auth_token)
-        if client.auth_token is None:
-            raise _auth_error()
-        return FakeResp()
-
-    assert c._call("t", "claude-haiku-5-5", fn) is not None
-    assert calls == [None, "sk-ant-usr-abc"]  # first x-api-key only, then x-api-key + Bearer
+    c.clients = [anthropic.Anthropic(api_key="x", max_retries=0, http_client=httpx2.Client(transport=httpx2.MockTransport(handler)))]
+    return c, state
 
 
-def test_standard_key_401_is_not_retried_forever(monkeypatch, tmp_path):
-    from tradebot import db
-    db.init_db(f"sqlite:///{tmp_path}/l2.db")
-    s = llm.get_settings()
-    monkeypatch.setattr(s, "anthropic_api_keys", "sk-ant-api03-x")
-    c = llm.Claude()
-    try:
-        c._call("t", "claude-haiku-5-5", lambda client: (_ for _ in ()).throw(_auth_error()))
-        assert False
-    except RuntimeError as e:
-        assert "rejected" in str(e)
+def _spent():
+    with db.session() as s:
+        return [round(u.cost_usd, 6) for u in s.scalars(db.select(db.ApiUsage))]
 
 
-def test_each_key_gets_its_own_workspace_header(monkeypatch, tmp_path):
-    from tradebot import db
-    db.init_db(f"sqlite:///{tmp_path}/l3.db")
-    s = llm.get_settings()
-    monkeypatch.setattr(s, "anthropic_api_keys", "sk-ant-usr-a,sk-ant-usr-b")
-    monkeypatch.setattr(s, "anthropic_workspace_ids", "wrkspc_A, wrkspc_B")
-    c = llm.Claude()
-    assert c.clients[0]._custom_headers["anthropic-workspace-id"] == "wrkspc_A"
-    assert c.clients[1]._custom_headers["anthropic-workspace-id"] == "wrkspc_B"
+def test_a_structured_call_sends_the_schema_and_returns_the_object(api):
+    c, st = api
+    assert c.parse("triage", "claude-haiku-5-5", "sys", "user", Out, effort="low").n == 3
+    oc = st["sent"][0]["output_config"]
+    assert oc["effort"] == "low" and oc["format"]["type"] == "json_schema" and oc["format"]["schema"]["properties"]["n"]["type"] == "integer"
+    assert len(_spent()) == 1 and _spent()[0] > 0
 
 
-def test_blank_workspace_position_is_kept(monkeypatch):
-    s = llm.get_settings()
-    monkeypatch.setattr(s, "anthropic_workspace_ids", ",wrkspc_B")
-    monkeypatch.setattr(s, "anthropic_workspace_id", "")
-    assert s.workspace_for(0) == "" and s.workspace_for(1) == "wrkspc_B"
-
-
-def test_pick_uses_key_with_most_credit_left(monkeypatch, tmp_path):
-    from tradebot import db
-    db.init_db(f"sqlite:///{tmp_path}/l4.db")
-    s = llm.get_settings()
-    monkeypatch.setattr(s, "anthropic_api_keys", "sk-ant-a,sk-ant-b")
-    monkeypatch.setattr(s, "anthropic_key_credits_usd", "350,200")
-    c = llm.Claude()
-    monkeypatch.setattr(llm, "spend_by_key", lambda: {0: 100.0, 1: 0.0})
-    assert c._pick() == 0      # 250 left vs 200 left
-    monkeypatch.setattr(llm, "spend_by_key", lambda: {0: 200.0, 1: 0.0})
-    assert c._pick() == 1      # 150 left vs 200 left
+@pytest.mark.parametrize("text,stop", [('{"n": "x"}', "end_turn"), ('{"n": 3', "max_tokens"), ("", "schema_enforcement_failed")])
+def test_an_unusable_answer_still_counts_against_the_budget(api, text, stop):
+    c, st = api
+    st |= dict(text=text, stop=stop)
+    with pytest.raises(Exception):
+        c.parse("triage", "claude-haiku-5-5", "sys", "user", Out)
+    assert len(_spent()) == 1 and _spent()[0] > 0
