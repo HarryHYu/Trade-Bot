@@ -23,3 +23,13 @@ research_filter:
   min_price: 1.0                 # in the security's own currency (pence for .L: 1.0 = 1p)
   min_dollar_volume_usd: 2000000 # 20-day average daily traded value
   dedupe_days: 5                 # skip a ticker that already has a thesis or dismissal this recent
+
+# Two independent Opus reads of every tradable new idea (readers.py). Both must say trade, same direction. See knowledge/replay/2026-12.
+# Live since 2026-12-24 at the smallest size: on 578 unseen ideas the agreed trades were right 61% of the time, +2.0% over 5 sessions
+# after costs, but the 90% range (-1.0 to +4.1) still includes zero. Do not raise the size without a test that clears zero.
+readers:
+  enabled: true
+  max_per_run: 10
+  max_per_day: 40
+  short_min_price: 5             # cheaper or smaller stocks usually cannot be borrowed, so they are not shorted
+  short_min_dollar_volume_usd: 20000000

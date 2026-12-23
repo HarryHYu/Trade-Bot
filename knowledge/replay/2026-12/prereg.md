@@ -44,3 +44,21 @@ costs. Batches never mix entry days.
 
 **Passes if** the agreed trades have a mean above zero and the 90% range from resampling days stays above zero. If the mean is
 positive but the range includes zero, the rule goes live at the smallest size only. If the mean is negative, it does not go live.
+
+### Result of the confirmation test (scored 23 Dec 22:08 UTC, after both decision files were pushed)
+
+175 of 578 ideas were agreed trades: right 61%, mean +1.99% over 5 sessions against the benchmark after costs, median +2.95%, 90%
+range -1.0 to +4.1. Positive but the range includes zero, so by the rule above it goes live at the smallest size only. With the
+live limit (no shorts of stocks under $5 or under $20M a day): n=142, 58%, +1.48%, range -0.4 to +2.9. Ideas neither reader would
+trade: 48%, -0.1%. On a $10k account at 0.25% risk: +$377, doing the opposite -$649, S&P 500 -5.6%.
+
+Seen afterwards, so not yet evidence: nearly all of the gain came from **company results filings** (n=89, 63%, +2.5%, range +0.5 to
++4.0); other ideas made nothing (n=53, 49%, -0.3%); small caps bought long lost (n=35, 43%, -2.4%).
+
+## Second confirmation test: results filings only (written before its cases were built or run)
+
+Hypothesis: two readers who read the actual results release, within hours of it, and both say trade the same way at the next open, make
+money over 5 sessions. Cases: every 8-K with Item 2.02 in the bot's raw data from 28 Oct to 10 Dec whose company trades $20M+ a day at $5+
+and was not in either earlier test or the earlier after-earnings test. If more than 720 qualify, a random 720 (seed 11). Same prompt, packet, model and
+score. **Passes if** the agreed trades' 90% range (worse of resampling by day and by theme) is above zero; then results trades may
+use standard size. Otherwise they stay at the smallest size.

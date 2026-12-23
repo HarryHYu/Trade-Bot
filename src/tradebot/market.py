@@ -54,6 +54,17 @@ def move_since(symbol: str, since: dt.datetime) -> float | None:
     return round((b[-1]["c"] / b[0]["c"] - 1) * 100, 1)
 
 
+@lru_cache(maxsize=2048)
+def name(symbol: str) -> str:
+    """Company name as Yahoo has it, or the symbol itself."""
+    try:
+        r = httpx.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}", params={"range": "1d"}, headers=UA, timeout=20)
+        m = r.json()["chart"]["result"][0]["meta"]
+        return m.get("longName") or m.get("shortName") or symbol
+    except Exception:
+        return symbol
+
+
 @lru_cache(maxsize=512)
 def exists(symbol: str) -> bool:
     try:

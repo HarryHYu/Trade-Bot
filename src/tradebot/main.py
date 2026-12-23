@@ -58,6 +58,14 @@ def research_cycle() -> None:
     telegram.announce_new_proposals()
 
 
+def readers_cycle() -> None:
+    from . import readers
+    for tid in readers.run():
+        _propose(tid)
+    telegram.announce_new_theses()
+    telegram.announce_new_proposals()
+
+
 def fast_cycle() -> None:
     s = get_settings()
     for tid in brain.fast_lane():
@@ -118,6 +126,9 @@ def run() -> None:
     # Sonnet shortlists for Opus every hour, after the explorers have had time to file
     sch.add_job(_safe(_job("evaluate", evaluate.run)), "interval", minutes=30, max_instances=1,
                 next_run_time=now + dt.timedelta(minutes=25))
+    # Two independent reads of the day's best new ideas: before Europe opens, before the US open, midday and after the close
+    for hh, mm in ((2, 25), (8, 40), (12, 10), (16, 50)):
+        sch.add_job(_safe(_job("evaluate", readers_cycle)), "cron", hour=hh, minute=mm, timezone="America/New_York", max_instances=1)
     # Daily performance review after the US close (08:20 Sydney covers both daylight-saving settings)
     ledger.seed()
     sch.add_job(_safe(review.send_daily), "cron", hour=8, minute=20)

@@ -13,10 +13,11 @@ from .db import ApiUsage, select, session, utcnow
 
 # Each group's share of the daily allowance, and the ApiUsage.purpose prefixes that count against it.
 GROUPS: dict[str, tuple[float, tuple[str, ...]]] = {
-    "explore": (0.30, ("explore", "dossier", "direct")),
+    "readers": (0.20, ("reader_",)),
+    "explore": (0.25, ("explore", "dossier", "direct")),
     "evaluate": (0.07, ("evaluate",)),
-    "research": (0.48, ("research", "thesis_", "diligence", "earnings")),
-    "review": (0.08, ("post_mortem", "weekly_review", "collate")),
+    "research": (0.38, ("research", "thesis_", "diligence", "earnings")),
+    "review": (0.05, ("post_mortem", "weekly_review", "collate")),
 }
 
 

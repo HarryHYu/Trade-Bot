@@ -43,13 +43,13 @@ def on_thesis(thesis_id: int) -> None:
     with session() as db:
         th = db.get(Thesis, thesis_id)
         t = dict(ticker=th.ticker, tier=th.tier, direction=th.direction, driver=th.driver, p=th.probability,
-                 move=th.expected_move_pct, horizon=th.horizon_days)
+                 move=th.expected_move_pct, horizon=th.horizon_days, source=(th.meta or {}).get("source", "opus"))
     today = ledger._today()
     ref = ledger.last_close(t["ticker"])[1]
     long = t["direction"] == "long"
     stance = ("long" if long else "short") if t["tier"] in ("small", "standard", "big") else ("watch_long" if long else "watch_short")
     ledger.add_lead(t["ticker"], stance, today, t["driver"][:240], acted=False, ref=ref, thesis_id=thesis_id, tier=t["tier"],
-                    source="opus", confidence=t["p"])
+                    source=t["source"], confidence=t["p"])
     if t["p"] and t["move"]:
         days = max(int(round((t["horizon"] or 10) * 7 / 5)), 1)
         ledger.predict(t["ticker"], f"{'Rises' if long else 'Falls'} {abs(t['move']):.0f}% within {t['horizon']} trading days "

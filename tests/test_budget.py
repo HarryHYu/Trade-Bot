@@ -8,7 +8,7 @@ def test_groups_get_their_share_and_cannot_starve_others(tmp_path, monkeypatch):
     monkeypatch.setattr(budget, "get_settings", lambda: s)
     day = budget.daily_allowance()
     assert 300 / 31 <= day <= 300
-    assert abs(budget.left("research") - day * 0.48) < 1e-6
+    assert abs(budget.left("research") - day * budget.GROUPS["research"][0]) < 1e-6
     with db.session() as x:
         x.add(db.ApiUsage(key_index=0, model="m", purpose="explore", cost_usd=day * 0.30))
     assert budget.left("explore") <= 1e-9          # explore used its share
