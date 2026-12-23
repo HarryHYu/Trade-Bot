@@ -1,0 +1,179 @@
+"""Fact sheet for one idea, filled in by code before any model judges it. The December 2026 look-back found the same few
+mistakes behind most wrong rejections: "already priced in" with no price check, "no terms disclosed" when nobody opened the
+filing, the desk's own earlier notes forgotten, and share issues never compared with the shares outstanding. These are
+look-ups, not judgement, so they are done here and handed over as facts."""
+from __future__ import annotations
+
+import datetime as dt
+import logging
+from concurrent.futures import ThreadPoolExecutor
+from typing import Any
+from zoneinfo import ZoneInfo
+
+import httpx
+
+from . import market
+from .db import Item, Lead, Thesis, select, session, utcnow
+
+log = logging.getLogger(__name__)
+ITEMS = {"1.01": "material agreement", "1.02": "agreement ended", "1.03": "bankruptcy", "2.01": "acquisition or sale closed",
+         "2.02": "results", "2.03": "new debt", "2.04": "debt triggered", "2.05": "restructuring", "2.06": "impairment",
+         "3.01": "listing notice", "3.02": "unregistered share sale", "4.01": "auditor change", "4.02": "restatement",
+         "5.01": "control change", "5.02": "officer or director change", "5.07": "shareholder vote", "7.01": "investor update",
+         "8.01": "other event"}
+
+
+def reaction(ticker: str, since: dt.datetime | None) -> dict[str, Any]:
+    """Last close before the news, price now, and how many full sessions have closed since on the stock's own exchange."""
+    from .simbroker import _exchange, market_open
+    b = market.bars(ticker, "3mo")
+    if len(b) < 7:
+        return {}
+    out: dict[str, Any] = {"now": b[-1]["c"], "d5": (b[-1]["c"] / b[-6]["c"] - 1) * 100}
+    if since is None:
+        return out
+    ex = _exchange(ticker)
+
+    def closed_at(x: dict[str, Any]) -> dt.datetime:
+        if ex is None:
+            return x["t"] + dt.timedelta(days=1)
+        tz = ZoneInfo(ex[0])
+        day = x["t"].replace(tzinfo=dt.UTC).astimezone(tz).date()
+        return dt.datetime.combine(day, ex[2], tz).astimezone(dt.UTC).replace(tzinfo=None)
+    done = [x for x in b if closed_at(x) <= utcnow() and not (x is b[-1] and market_open(ticker) and closed_at(x) > utcnow())]
+    before = [x for x in done if closed_at(x) <= since]
+    if not before:
+        return out
+    # A session the news landed in the middle of does not count as a full one.
+    full = [x for x in done if x["t"] >= since]
+    return out | {"before": before[-1]["c"], "before_day": before[-1]["t"].date().isoformat(), "full_sessions": len(full),
+                  "move": (b[-1]["c"] / before[-1]["c"] - 1) * 100}
+
+
+def after_hours(ticker: str) -> str | None:
+    """Latest trade outside regular hours, when there is one: a move can be over before the next session opens."""
+    if "." in ticker or "=" in ticker or "-" in ticker or ticker.startswith("^"):
+        return None
+    try:
+        r = httpx.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}", headers=market.UA, timeout=20,
+                      params={"range": "1d", "interval": "5m", "includePrePost": "true"}).json()["chart"]["result"][0]
+        c = [(t, x) for t, x in zip(r["timestamp"], r["indicators"]["quote"][0]["close"]) if x]
+        reg, last = r["meta"]["regularMarketPrice"], c[-1]
+        start, end = (r["meta"]["currentTradingPeriod"]["regular"][k] for k in ("start", "end"))
+        if start <= last[0] < end:
+            return None
+        return f"latest trade outside regular hours {last[1]:.4g} ({(last[1] / reg - 1) * 100:+.1f}% on the regular price)"
+    except Exception:
+        return None
+
+
+def reaction_line(r: dict[str, Any]) -> str:
+    if not r:
+        return "price: no data"
+    if "before" not in r:
+        return f"price {r['now']:.4g}, 5d {r['d5']:+.1f}%"
+    n = r["full_sessions"]
+    return (f"last close before the news {r['before']:.4g} ({r['before_day']}), now {r['now']:.4g} ({r['move']:+.1f}%), "
+            + (f"{n} full session{'s' if n != 1 else ''} since" if n else "no full session has traded since, so it cannot be called priced in yet"))
+
+
+def desk_notes(ticker: str, days: int = 30, n: int = 6) -> list[str]:
+    """What the desk itself already said about this name, newest first."""
+    from . import ledger
+    cut = (dt.date.today() - dt.timedelta(days=days)).isoformat()
+    rows = [r for r in ledger.load("leads") if r["ticker"] == ticker and r["flagged"] >= cut]
+    out = []
+    for r in sorted(rows, key=lambda r: r["flagged"], reverse=True)[:n]:
+        what = f"rejected by {r.get('stage')}: {r.get('reason', '')[:150]}" if r["stance"] == "rejected" else r["stance"].replace("_", " ")
+        out.append(f"{r['flagged']} {what} | idea: {r['idea'][:140]}")
+    return out
+
+
+def filings(ticker: str, days: int = 45, n: int = 12) -> list[str]:
+    """The company's own SEC filings, newest first, with what each item number means. Empty for non-US names."""
+    from .datatools import cik_for
+    from .filings import _get
+    import json
+    try:
+        rec = json.loads(_get(f"https://data.sec.gov/submissions/CIK{cik_for(ticker):010d}.json"))["filings"]["recent"]
+    except Exception:
+        return []
+    cut, out = (dt.date.today() - dt.timedelta(days=days)).isoformat(), []
+    items = rec.get("items") or [""] * len(rec["form"])
+    for i, form in enumerate(rec["form"]):
+        if rec["filingDate"][i] < cut or len(out) >= n:
+            break
+        if form in ("4", "3", "5", "144", "13F-HR", "424B2", "FWP"):
+            continue
+        what = ", ".join(ITEMS[x] for x in items[i].split(",") if x in ITEMS)
+        out.append(f"{rec['filingDate'][i]} {form}{f' ({what})' if what else ''}")
+    return out
+
+
+def shares_outstanding(ticker: str) -> str | None:
+    from .datatools import cik_for
+    from .filings import _get
+    import json
+    try:
+        d = json.loads(_get(f"https://data.sec.gov/api/xbrl/companyconcept/CIK{cik_for(ticker):010d}/dei/EntityCommonStockSharesOutstanding.json"))
+        x = max(d["units"]["shares"], key=lambda v: (v["end"], v.get("filed", "")))
+        return f"{x['val'] / 1e6:,.1f}M shares outstanding on {x['end']} (cover of the {x['form']})"
+    except Exception:
+        return None
+
+
+def sheet(ticker: str, since: dt.datetime | None) -> str:
+    """The full sheet for the research model."""
+    L = [f"FACT SHEET {ticker} (looked up by code, not by a model)"]
+    try:
+        L.append("- " + reaction_line(reaction(ticker, since)))
+    except Exception:
+        L.append("- price: no data")
+    ah = after_hours(ticker)
+    if ah:
+        L.append(f"- {ah}")
+    so = shares_outstanding(ticker)
+    if so:
+        L.append(f"- {so}")
+    f = filings(ticker)
+    L.append("- company filings in the last 45 days: " + ("; ".join(f) if f else "none found on EDGAR (or not a US filer)"))
+    d = desk_notes(ticker)
+    L.append("- what this desk said before:" + ("".join(f"\n    {x}" for x in d) if d else " nothing in 30 days"))
+    return "\n".join(L)
+
+
+def brief(rows: list[tuple[str, dt.datetime | None]], seconds: float = 60) -> dict[str, str]:
+    """One line per ticker for the shortlist: reaction since the news and the desk's last word."""
+    import time
+    end = time.monotonic() + seconds
+
+    def one(a: tuple[str, dt.datetime | None]) -> tuple[str, str]:
+        tk, since = a
+        if time.monotonic() > end:
+            return tk, ""
+        try:
+            line = reaction_line(reaction(tk, since))
+        except Exception:
+            line = "price: no data"
+        d = desk_notes(tk, 14, 1)
+        return tk, line + (f" | desk before: {d[0]}" if d else "")
+    with ThreadPoolExecutor(6) as ex:
+        return dict(ex.map(one, dict(rows).items()))
+
+
+def new_since(ticker: str, when: dt.datetime) -> str | None:
+    """A company or regulator document on this ticker that arrived after `when`: reason enough to look at it again."""
+    with session() as db:
+        for it in db.scalars(select(Item).where(Item.source.like("sec/%"), Item.observed_at > when).order_by(Item.id.desc())):
+            if (it.meta or {}).get("ticker") == ticker and it.text:
+                return it.title or it.source
+    return None
+
+
+def last_look(ticker: str, since: dt.datetime) -> dt.datetime | None:
+    """When a senior model last ruled on this ticker."""
+    with session() as db:
+        t = db.scalar(select(Thesis.opened_at).where(Thesis.ticker == ticker, Thesis.opened_at >= since).order_by(Thesis.opened_at.desc()))
+        d = [x.resolved_at for x in db.scalars(select(Lead).where(Lead.status == "dismissed", Lead.resolved_at >= since))
+             if ticker in [y.upper() for y in (x.tickers or [])]]
+    return max([x for x in [t, *d] if x], default=None)

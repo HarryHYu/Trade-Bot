@@ -95,6 +95,8 @@ def history(symbol: str) -> tuple[tuple[str, float, float, float, float], ...]:
 def _fetch_history(symbol: str) -> tuple[tuple[str, float, float, float, float], ...]:
     j = httpx.get(f"https://query2.finance.yahoo.com/v8/finance/chart/{symbol}?range=2y&interval=1d",
                   headers=UA, timeout=30).json()["chart"]["result"][0]
+    from .market import fill_gaps
+    fill_gaps(symbol, j)
     q = j["indicators"]["quote"][0]
     out = []
     for t, o, h, lo, c in zip(j["timestamp"], q["open"], q["high"], q["low"], q["close"]):

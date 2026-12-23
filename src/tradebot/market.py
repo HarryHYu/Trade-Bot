@@ -12,10 +12,35 @@ import httpx
 UA = {"User-Agent": "Mozilla/5.0"}
 
 
+def fill_gaps(symbol: str, res: dict[str, Any], look: int = 15) -> None:
+    """Yahoo sometimes leaves the latest finished day empty for a while. Rebuild such days from hourly bars, in place;
+    a skipped day would hide a move and shift every 1-day and 5-day return."""
+    ts, q = res.get("timestamp") or [], res["indicators"]["quote"][0]
+    holes = [i for i in range(max(0, len(ts) - look), len(ts)) if q["close"][i] is None]
+    if not holes:
+        return
+    try:
+        h = httpx.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}", params={"range": "1mo", "interval": "1h"},
+                      headers=UA, timeout=20).json()["chart"]["result"][0]
+        hq = h["indicators"]["quote"][0]
+        for i in holes:
+            end = ts[i] + 23 * 3600 if i + 1 >= len(ts) else min(ts[i + 1], ts[i] + 23 * 3600)
+            k = [j for j, t in enumerate(h["timestamp"]) if ts[i] <= t < end and hq["close"][j] is not None]
+            if k:
+                q["open"][i], q["close"][i] = hq["open"][k[0]], hq["close"][k[-1]]
+                q["high"][i], q["low"][i] = max(hq["high"][j] for j in k), min(hq["low"][j] for j in k)
+                if q.get("volume"):
+                    q["volume"][i] = sum(hq["volume"][j] or 0 for j in k)
+    except Exception:
+        return
+
+
 def bars(symbol: str, range_: str = "6mo", interval: str = "1d") -> list[dict[str, Any]]:
     r = httpx.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}",
                   params={"range": range_, "interval": interval}, headers=UA, timeout=20)
     res = r.json()["chart"]["result"][0]
+    if interval == "1d":
+        fill_gaps(symbol, res)
     q = res["indicators"]["quote"][0]
     out = []
     for i, ts in enumerate(res.get("timestamp") or []):

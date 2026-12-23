@@ -128,6 +128,25 @@ Method:
    (e.g. "CoreWeave", "loan", "pulled"), with the direction. A price trigger trades automatically at small size; an
    event trigger sends the idea straight back to you for a fast check. Do not arm ideas you would never trade.
 
+Rules from the desk's look-back at 409 past ideas (each one was checked against the cases where it would have hurt):
+- Open the filing and its press-release exhibit before judging it. Never reject as "no terms", "unknown" or "unverified" without
+  naming the document you opened and quoting its key number.
+- "Priced in" is a claim about numbers: the last close before the news and the price now (fact sheet), after-hours included,
+  against what the driver is worth. It is never a reason when no full session has closed since the news.
+- List every dated event in the next six weeks for the company, its partner and its biggest holder. A date is not a direction,
+  and no date is not a rejection.
+- If a drug company or its partner has a trial result or a regulator's decision due while we would hold, do not trade older news
+  on it. Trade only the event itself, sized for a 50% gap.
+- Share issues, conversions, share-paid deals: divide new and issuable shares by shares outstanding (fact sheet). Over 50% and not
+  yet all delivered, never reject the short as priced in; only borrow cost, volume or squeeze risk can stop it.
+- Before a short on funding stress, list cash, undrawn credit and money just raised against debt due, spending and deal payments.
+  Covered: drop the short. Not covered: expect a share sale and avoid longs.
+- A short based on another company's trouble needs the affected share of THIS company's sales or profit from a filing. Under 10%
+  or unknown: drop it and look at the most exposed company.
+- Takeovers: confirm the bid is live, then today's offer value, the gain to it, the fall to the pre-bid price and the next decision
+  date. Skip if the gain does not justify the fall.
+- If this desk already ruled on the name (fact sheet), say what is new since then.
+
 MANDATORY DILIGENCE before any tier above watch. Do these from primary sources, not headlines, and
 fill every diligence field. If you cannot verify one, say "unverified" and the thesis caps at small.
 - filings: every filing since the last results (8-K, 10-Q, 13D/13G, Form 4, proxy). Who is buying, who is
@@ -273,6 +292,16 @@ def _movers_context() -> str:
     return out
 
 
+def _fact_sheet(ticker: str, item: Item) -> str:
+    from . import facts
+    try:
+        return facts.sheet(ticker, item.published_at if item.source != "evaluator" else (item.meta or {}).get("news_at") and
+                           dt.datetime.fromisoformat(item.meta["news_at"]))
+    except Exception:
+        log.exception("fact sheet failed for %s", ticker)
+        return ""
+
+
 def research_lead(lead_id: int, fast: bool = False) -> int | None:
     s = get_settings()
     with session() as db:
@@ -294,7 +323,7 @@ def research_lead(lead_id: int, fast: bool = False) -> int | None:
             f"ORIGINAL ITEM [{item.source}, tier {item.source_tier}] {item.title}\n{item.url}\n{item.text[:8000]}\n\n"
             f"CANDIDATE TICKERS: {', '.join(lead.tickers)}\n"
             f"PRICE ACTION (use for the 'noticed' check; a big move since the item means the market may have it):\n"
-            f"{json.dumps(px, default=str)}\n\n{profile_context(ticker)}{_movers_context()}")
+            f"{json.dumps(px, default=str)}\n\n{_fact_sheet(ticker, item)}\n\n{profile_context(ticker)}{_movers_context()}")
     note = claude().research("research_fast" if fast else "research", s.research_model, RESEARCH_SYSTEM, user,
                              effort="medium" if fast else s.research_effort, max_searches=8 if fast else 15)
     out = claude().parse(
@@ -418,13 +447,11 @@ def untradable(ticker: str) -> str | None:
     from .config import load_yaml as _ly
     from . import market
     cfg = _ly("strategy.yaml").get("research_filter", {})
-    since = utcnow() - dt.timedelta(days=cfg.get("dedupe_days", 5))
-    with session() as db:
-        recent = db.scalars(select(Thesis.id).where(Thesis.ticker == ticker, Thesis.opened_at >= since)).first()
-        dismissed = [l for l in db.scalars(select(Lead).where(Lead.status == "dismissed", Lead.resolved_at >= since)).all()
-                     if ticker in [x.upper() for x in (l.tickers or [])]]
-    if recent or dismissed:
-        return f"already researched within {cfg.get('dedupe_days', 5)} days"
+    from . import facts
+    seen = facts.last_look(ticker, utcnow() - dt.timedelta(days=cfg.get("dedupe_days", 5)))
+    # A filing that arrived after our last look reopens the name; the same story on the same facts does not.
+    if seen and not facts.new_since(ticker, seen):
+        return f"already researched within {cfg.get('dedupe_days', 5)} days and nothing filed since"
     try:
         b = market.bars(ticker, "3mo")
     except Exception:

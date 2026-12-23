@@ -55,3 +55,12 @@ Every change made by a review shift: date | change | evidence | expected effect 
 - 2026-12-24 | Reader trades that are not up 1R are sold after 5 sessions, not 10 | in both replays 5 sessions beat 10 (capped mean +1.8 vs +0.3 and +1.6 vs +1.1) | shorter holds | mean result by days held.
 - 2026-12-24 | Budget: readers 20%, explorers 30% to 25%, research 48% to 38%, reviews 8% to 5% (reviews run on the Ultra plan) | reads cost about $2 a day | - | -
 - 2026-12-24 | The two readers run on the newer Opus (same price), with one retry; Sonnet cache reads priced at $0.10, not $0.20 | the replay was run with that model, so live reads now match the test; spend had been slightly overstated | reads the same quality as the replay | share of ideas with both reads present, agreement rate (replay: 83% same direction).
+- 2026-12-24 | Fact sheet filled in by code (`facts.py`) goes to the shortlist and to research: price against the last close before the news, full sessions
+  since, after-hours price, the company's filings, shares outstanding, what the desk said before. Eleven look-back rules put in the prompts, after a
+  sceptic dropped ten others | of 32 bad stops, 12 said "priced in" and 8 had not opened the filing; NVDA was refused ten times as "already seen" while it
+  fell from 152 to 119 | fewer rejections for a false reason; about $0.30 a day more | share of bad stops tagged priced_in or stale facts in the next
+  look-back (now 12 and 8 of 32).
+- 2026-12-24 | A name ruled on in the last 5 days is reopened when a newer SEC filing arrives | same NVDA case | more second looks | leads filtered as
+  "already researched".
+- 2026-12-24 | Yahoo leaves the latest finished day empty for hours; such days are now rebuilt from hourly bars | 22 Dec was missing for US stocks (NVDA fell
+  4.6% that day and the bot never saw it) | stops, 1-day and 5-day returns correct | -

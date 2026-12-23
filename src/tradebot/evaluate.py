@@ -7,6 +7,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import logging
+import re
 from pathlib import Path
 from typing import Literal
 
@@ -28,11 +29,22 @@ What earns a slot (the desk's rules, learned from losses):
 - Measurable in first-hand data (player counts, prices, orders, filings, contract awards, official statistics), not a
   "might". A story without data is a watch, not a candidate.
 - A clear buyer/transmission: who pays whom, and is it material relative to the company's size?
-- Not already priced: check the price action and coverage notes you are given; a stock that already ran on the news
-  needs new information to qualify.
+- Not already priced: each flag carries the last close before the news, the price now and the full sessions since, looked up by
+  code. Reject as "priced in" only by quoting those numbers, and never when no full session has traded since the news.
+- New and about this company: pass if the story was first published more than a week ago and nothing has been filed since, or if
+  it is really about a different company.
+- Read the item text. "No terms", "size unknown" or "unverified" is not a reason to pass while there is a filing to open: give
+  the analyst that question as the angle.
+- Dated events: ask what is due in the next six weeks for the company, its partner and its biggest holder. A date is not a
+  direction, and having no date is not a reason to pass.
+- Drug companies: if a trial result or a regulator's decision is due while we would hold, older news on it is not a trade.
+- A story about another company's trouble needs the affected share of the target's own sales or profit; if that is likely under a
+  tenth, name the most exposed listed company instead.
+- Takeovers: the gain left to today's offer value against the fall to the price before the bid. Skip if it does not pay.
 - Non-obvious links (suppliers, competitors, substitutes, landlords, lenders) beat the headline name.
 - Shorts are allowed and often better in a falling market.
-Skip anything the desk already holds or researched in the last week (listed below) unless something material changed.
+Skip anything the desk already holds or researched in the last week (listed below) unless something material changed: a new
+filing, an official decision or a dated event since the last verdict is a material change; the same story again is not.
 Be selective: zero candidates is fine. Never invent tickers, numbers or URLs."""
 
 
@@ -71,10 +83,24 @@ def _context(since: dt.datetime) -> tuple[str, list[int]]:
                               .order_by(Mission.id.desc()).limit(40)).all()
         recent = db.scalars(select(Thesis).where(Thesis.opened_at >= utcnow() - dt.timedelta(days=7))).all()
         dismissed = db.scalars(select(Lead).where(Lead.status.in_(["dismissed", "filtered"]),
-                                                  Lead.resolved_at >= utcnow() - dt.timedelta(days=7))).all()
+                                                  Lead.resolved_at >= utcnow() - dt.timedelta(days=7))
+                               .order_by(Lead.resolved_at)).all()
+    from . import facts
+    try:
+        px = facts.brief([(l.tickers[0].upper(), i.published_at) for l, i in leads if l.tickers])
+    except Exception:
+        log.exception("facts for the shortlist failed")
+        px = {}
     parts = ["RAW FLAGS (Haiku triage):"]
-    parts += [f"- lead#{l.id} [{l.urgency} p={l.priority:.2f} {l.signal_kind}] {l.theme} | tickers {','.join(l.tickers) or '-'} | "
-              f"{(i.title or '')[:160]} | {i.url or ''}" for l, i in leads]
+    for l, i in leads:
+        parts.append(f"- lead#{l.id} [{l.urgency} p={l.priority:.2f} {l.signal_kind}] {l.theme} | tickers {','.join(l.tickers) or '-'} | "
+                     f"{(i.title or '')[:160]} | {i.url or ''}")
+        if i.text:
+            body = " ".join(re.sub(r"<[^>]*>?|&\w+;", " ", i.text[:3000]).split())[:1200 if i.source.startswith("sec/") else 400]
+            if body and body[:60] != (i.title or "")[:60]:      # a news feed's text is often just the headline again
+                parts.append(f"  text: {body}")
+        if l.tickers and px.get(l.tickers[0].upper()):
+            parts.append(f"  {l.tickers[0].upper()}: {px[l.tickers[0].upper()]}")
     parts.append("\nEXPLORER DOSSIERS:")
     for m in missions:
         d = m.dossier or {}
@@ -83,7 +109,7 @@ def _context(since: dt.datetime) -> tuple[str, list[int]]:
                      f"  sources: {' '.join(f.get('source', '') for f in d.get('findings', [])[:6])}")
     parts.append("\nALREADY RESEARCHED OR HELD (last 7 days): " + (", ".join(f"{t.ticker} ({t.tier}, {t.status})" for t in recent) or "none"))
     parts.append("REJECTED BY OPUS OR THE TRADABILITY FILTER (last 7 days, do not resubmit without new information): "
-                 + (", ".join(sorted({tk for l in dismissed for tk in (l.tickers or [])[:1]})) or "none")
+                 + (", ".join(f"{tk} ({day})" for tk, day in sorted({(l.tickers or ["?"])[0]: f"{l.resolved_at:%d %b}" for l in dismissed}.items())) or "none")
                  + ". Only shortlist securities that are tradable: share price above $1 and roughly $2M+ traded a day.")
     watch = Path(get_settings().knowledge_dir) / "watch.md"
     if watch.exists():
@@ -114,6 +140,12 @@ def _track_record() -> str:
     return "\n".join(x for x in out if x) or "no record yet"
 
 
+def _news_at(db, lead_ids: list[int]) -> str | None:
+    """When the news behind a pick first came out, from the flags it was built on."""
+    at = [i.published_at for lid in lead_ids for l in [db.get(Lead, lid)] if l for i in [db.get(Item, l.item_id)] if i and i.published_at]
+    return min(at).isoformat() if at else None
+
+
 def run(max_candidates: int = 4) -> int:
     s = get_settings()
     if budget.left("evaluate") <= 0:
@@ -141,7 +173,7 @@ def run(max_candidates: int = 4) -> int:
                     text += f"\nDOSSIER mission#{mid} {m.angle}:\n{json.dumps(m.dossier)[:5000]}\n"
             item = Item(source="evaluator", source_tier=2, external_id=f"eval-{now.isoformat()}-{made}",
                         url=(c.sources or [None])[0], title=c.driver[:300], text=text, published_at=now,
-                        triaged=True, meta={"candidate": c.model_dump()})
+                        triaged=True, meta={"candidate": c.model_dump(), "news_at": _news_at(db, c.from_leads)})
             db.add(item)
             db.flush()
             db.add(Lead(item_id=item.id, tickers=[t.upper() for t in c.tickers], theme=c.driver, signal_kind="evaluated",

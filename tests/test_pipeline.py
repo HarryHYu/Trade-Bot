@@ -38,6 +38,7 @@ class FakeClaude:
     def research(self, purpose, model, system, user, **kw):
         self.calls.append((purpose, model))
         assert "EVALUATOR SHORTLIST" in user   # Opus sees Sonnet's angle
+        assert "FACT SHEET XYZ" in user        # and the look-ups done by code
         return "note: thesis holds"
 
 
@@ -63,6 +64,8 @@ def world(tmp_path, monkeypatch):
     monkeypatch.setattr(simbroker.SimBroker, "daily_bars", lambda self, sym, limit=120: [dict(h=101, l=99, c=100)] * 30)
     monkeypatch.setattr("tradebot.market.snapshot", lambda t: {"symbol": t, "last": prices[t]})
     monkeypatch.setattr("tradebot.market.move_since", lambda t, since: 0.0)
+    monkeypatch.setattr("tradebot.facts.sheet", lambda t, since: f"FACT SHEET {t}")
+    monkeypatch.setattr("tradebot.facts.brief", lambda rows: {t: "price 100, 5d +0.0%" for t, _ in rows})
     bars = tuple((f"2026-11-{d:02d}", 100, 101, 99, 100) for d in range(1, 28))
     monkeypatch.setattr(ledger, "history", lambda sym: bars)
     monkeypatch.setattr("tradebot.telegram.send", lambda *a, **k: None)
