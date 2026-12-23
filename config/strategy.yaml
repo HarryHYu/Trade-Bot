@@ -9,8 +9,8 @@ stop_atr_mult: 1.5               # initial stop distance in daily ATRs
 breakeven_at_r: 0.75             # once up 0.75R, the stop moves to the entry price
 trail_activate_r: 1.0            # once up 1R, a trailing stop follows the best price
 trail_atr_mult: 1.0              # trailing distance in ATRs below the best price (above, for shorts)
-no_long_after_jump_pct: 25       # no buying within 5 sessions of a one-day jump bigger than this: right only 23-35% of the time in
-                                 # three separate data sets (all US stocks, and the two 2026 replays). Shorts are not affected.
+no_long_after_jump_pct: 25       # no buying within 5 sessions of a one-day jump bigger than this, or after a rise of twice this in 5 sessions: such stocks
+                                 # then lag similar ones by 3 to 13% in a week (2021 to 2026, both halves; doubled.md). Shorts are not affected.
 target_r_min: 3.0                # hard take-profit at max(expected move, 3R); the trail usually exits first
 fast_lane:
   enabled: true                  # emergency lane: urgent Haiku flags -> tradability filter -> Sonnet "is this an emergency?" ->

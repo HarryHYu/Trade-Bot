@@ -94,12 +94,16 @@ def same_theme(a: str, b: str) -> bool:
 
 
 def chasing(direction: str, bars: list[dict[str, Any]], price: float, limit_pct: float, sessions: int = 5) -> str | None:
-    """Buying right after a huge one-day jump loses money: in 5,785 US stocks and in both 2026 replays such jumps mostly faded."""
+    """Buying right after a huge jump loses money. Over the next week, against similar stocks, June 2021 to December 2026: after +25 to 50% in a day
+    -3%, after more -10%, after +50 to 100% in five days -4%, after more -13% (knowledge/replay/2026-12/doubled.md)."""
     if direction != "long" or not limit_pct or len(bars) < 2:
         return None
     c = [b["c"] for b in bars[-sessions - 1:]] + [price]
     best = max(z / a - 1 for a, z in zip(c, c[1:])) * 100
-    return f"jumped {best:.0f}% in a day within the last {sessions} sessions: not chasing" if best > limit_pct else None
+    if best > limit_pct:
+        return f"jumped {best:.0f}% in a day within the last {sessions} sessions: not chasing"
+    run = (price / c[0] - 1) * 100
+    return f"up {run:.0f}% in {len(c) - 1} sessions: not chasing" if run > 2 * limit_pct else None
 
 
 def exit_decision(side: str, entry: float, stop: float, target: float | None, peak: float, px: float,

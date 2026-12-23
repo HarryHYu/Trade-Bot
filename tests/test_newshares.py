@@ -3,7 +3,7 @@ import datetime as dt
 import httpx
 import pytest
 
-from tradebot import db, execution, filings, market, newshares, recorder, simbroker
+from tradebot import borrow, db, execution, filings, market, newshares, recorder, simbroker
 
 NOW = dt.datetime(2026, 12, 24, 1, 0)                     # evening of 23 December in New York
 CFG = dict(enabled=True, min_daily_swing_pct=6, min_dollar_volume_usd=2e7, min_price=5, dedupe_days=14, flag_days=7, max_open=8, time_stop_days=5,
@@ -131,6 +131,10 @@ def test_borrowing_costs_once_a_day_and_more_for_wild_stocks(world, monkeypatch)
     with db.session() as s:
         assert b._cash(s) == pytest.approx(before - fee)
     assert b.charge_borrowing() == 0
+    with db.session() as s:
+        db.kv_set(s, "sim_borrow_date", (dt.datetime.now(simbroker.NY).date() - dt.timedelta(days=1)).isoformat())
+    monkeypatch.setattr(borrow, "table", lambda: {"WILD": (184.5, 2500), "CALM": (.25, 10**7)})
+    assert b.charge_borrowing() == pytest.approx(1000 * 1.845 / 365 + 1000 * .0025 / 365)      # the listed fees when there are any
 
 
 def test_a_registration_is_stored_unopened_and_costs_no_model_call(tmp_path, monkeypatch):

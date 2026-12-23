@@ -249,8 +249,9 @@ class SimBroker:
             return {"id": o.client_order_id, "status": o.status}
 
     def charge_borrowing(self) -> float:
-        """Once a day, the fee for borrowed shares: 3% a year, 50% for stocks that swing 6% or more a day (those are scarce)."""
-        from . import market
+        """Once a day, the fee for borrowed shares as Interactive Brokers lists it. Without a list: 3% a year, 50% for stocks that swing
+        6% or more a day (those are scarce)."""
+        from . import borrow, market
         from .newshares import swing
         today = dt.datetime.now(NY).date()
         with session() as db:
@@ -260,8 +261,9 @@ class SimBroker:
             shorts = [(p.symbol, -p.qty) for p in db.scalars(select(SimPosition)).all() if p.qty < 0]
         fee = 0.0
         for s, q in shorts if last else []:
+            known = borrow.look(s)
             try:
-                rate = .5 if swing([x["c"] for x in market.bars(s, "6mo")]) >= 6 else .03
+                rate = known[0] / 100 if known and known[1] else .5 if swing([x["c"] for x in market.bars(s, "6mo")]) >= 6 else .03
             except Exception:
                 rate = .5
             fee += q * quote(s) * rate / 365 * min(7, (today - dt.date.fromisoformat(last)).days)

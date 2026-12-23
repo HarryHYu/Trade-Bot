@@ -310,6 +310,14 @@ def test_a_gap_at_the_open_cancels_a_waiting_buy(world, monkeypatch):
     assert _state("XYZ")[0][0] == "canceled" and "not chasing" in _state("XYZ")[0][1]
 
 
+def test_a_short_nobody_lends_is_cancelled_with_the_reason(world, monkeypatch):
+    from tradebot import borrow
+    monkeypatch.setattr(borrow, "table", lambda: {"XYZ": (320.0, 0)})
+    execution.propose_for_thesis(_thesis("XYZ", direction="short"))
+    assert execution.execute_approved() == 0
+    assert _state("XYZ")[0][0] == "canceled" and "cannot be borrowed" in _state("XYZ")[0][1]
+
+
 def test_stop_and_target_keep_their_distance_from_the_real_fill(world):
     fake, prices = world
     execution.propose_for_thesis(_thesis("XYZ"))

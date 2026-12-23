@@ -231,6 +231,8 @@ def status() -> dict[str, Any]:
         out["proposals_open"] = [dict(id=p.id, symbol=p.symbol, side=p.side, state=p.state, notional=p.notional, fill=p.fill_price) for p in
                                  db.scalars(select(Proposal).where(Proposal.state.in_(["proposed", "approved", "submitted", "filled"])))]
     out["allowance_usd"] = {"day": round(budget.daily_allowance(), 2), "left": round(budget.left(), 2)} | {g: round(budget.left(g), 2) for g in budget.GROUPS}
+    from . import borrow
+    out["borrow_list"] = len(borrow.table())
     out["errors_since_start"] = dict(sorted(TALLY.counts.items(), key=lambda x: -x[1])[:40])
     return out
 

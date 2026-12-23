@@ -132,6 +132,8 @@ def test_no_buying_right_after_a_huge_jump():
     assert risk.chasing("long", b[:3], 10.2, 25) is None
     assert "not chasing" in risk.chasing("long", b[:3], 13.5, 25)        # today's move counts too
     assert risk.chasing("long", b + [dict(h=14, l=14, c=14)] * 6, 14, 25) is None    # old jumps do not
+    run = [dict(h=c, l=c, c=c) for c in (10, 11.5, 13, 14.5, 15)]                   # +56% in five sessions without one huge day
+    assert "sessions: not chasing" in risk.chasing("long", run, 15.6, 25) and risk.chasing("long", run, 14.5, 25) is None
 
 
 def test_same_theme_is_about_the_bet_not_the_label():

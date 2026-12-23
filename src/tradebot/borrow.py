@@ -1,0 +1,67 @@
+"""Can a share be borrowed, and at what fee? Interactive Brokers publishes its list of US shares available to short for anyone to read.
+Without this a simulated short is a guess: the stocks that fall hardest are often the ones nobody can borrow."""
+from __future__ import annotations
+
+import ftplib
+import io
+import logging
+import time
+from typing import Any
+
+log = logging.getLogger(__name__)
+HOST, FILE = "ftp2.interactivebrokers.com", "usa.txt"
+_cache: dict[str, Any] = {"at": 0.0, "tried": 0.0, "rows": {}}
+
+
+def _download() -> str:
+    buf = io.BytesIO()
+    with ftplib.FTP(HOST, timeout=30) as f:
+        f.login("shortstock", "")            # the public login IBKR documents for this file
+        f.retrbinary(f"RETR {FILE}", buf.write)
+    return buf.getvalue().decode("latin1")
+
+
+def parse(text: str) -> dict[str, tuple[float, int]]:
+    """{symbol: (yearly fee in percent, shares available)}. Columns are found by name: the file has gained columns before."""
+    head, out = [], {}
+    for line in text.splitlines():
+        c = line.rstrip("|").split("|")
+        if line.startswith("#SYM"):
+            head = [x.strip("# ").upper() for x in c]
+        elif head and not line.startswith("#") and len(c) >= len(head):
+            r = dict(zip(head, c))
+            try:
+                out[r["SYM"].strip().replace(" ", "-")] = (float(r["FEERATE"]), int(r["AVAILABLE"].lstrip(">").replace(",", "")))
+            except (KeyError, ValueError):
+                continue
+    return out
+
+
+def table(max_age: float = 3600) -> dict[str, tuple[float, int]]:
+    """The list, at most an hour old; empty when it cannot be read (tried again after ten minutes)."""
+    now = time.time()
+    if now - _cache["at"] > max_age and now - _cache["tried"] > 600:
+        _cache["tried"] = now
+        try:
+            rows = parse(_download())
+            if len(rows) > 1000:             # a cut-off file would make every stock look unborrowable
+                _cache.update(at=now, rows=rows)
+            else:
+                log.warning("borrow list has only %s rows", len(rows))
+        except Exception as e:
+            log.warning("borrow list unavailable: %s", type(e).__name__)
+    return _cache["rows"] if now - _cache["at"] < 86400 else {}
+
+
+def look(symbol: str) -> tuple[float, int] | None:
+    """(yearly fee in percent, shares available); (0, 0) when the list does not have the stock; None when nothing is known."""
+    t = table() if "." not in symbol else {}
+    return t.get(symbol.upper().replace(".", "-"), (0.0, 0)) if t else None
+
+
+def refusal(symbol: str, qty: float) -> str | None:
+    """Why this short cannot be done, or None. Without a list the short goes ahead, with an assumed fee."""
+    b = look(symbol)
+    if b is None or b[1] >= max(qty, 100):
+        return None
+    return f"cannot be borrowed: {b[1]:,} shares available at Interactive Brokers"

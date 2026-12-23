@@ -100,3 +100,7 @@ Every change made by a review shift: date | change | evidence | expected effect 
 - 2026-12-24 | SEC pages with an error are no longer stored as news; watched companies are read whatever their size; one busy moment at the SEC no longer stops
   the whole filings pass | about 1,100 junk items a day; adding a company did nothing; a real 504 in a dry run | fewer pointless Haiku calls | item counts in desk-raw
 - 2026-12-24 | The simulator charges for borrowed shares: 3% a year, 50% for wild stocks | shorts were free | honest results for shorts | cash in the ledger
+- 2026-12-24 | Shorts are checked against Interactive Brokers' public list of shares to borrow: none available = no trade, and the listed fee is charged (borrow.py) |
+  the stocks that fall hardest are often impossible to borrow; until now the simulator let us short anything | honest short results | `borrow_list` in status.json
+- 2026-12-24 | "Not chasing" also covers a rise of 50%+ over five sessions, not only 25%+ in a day | 2021 to 2026, both halves: such stocks then lag similar ones by
+  3 to 13% in a week (doubled.md) | fewer bad longs | rejected longs in the ledger

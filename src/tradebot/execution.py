@@ -6,7 +6,7 @@ import datetime as dt
 import logging
 import uuid
 
-from . import hedge, newshares
+from . import borrow, hedge, newshares
 from .broker import get_broker
 from .config import get_settings, load_yaml
 from .db import Proposal, Thesis, is_halted, log_decision, select, session, utcnow
@@ -173,7 +173,7 @@ def execute_approved() -> int:
                 th = db.get(Thesis, p.thesis_id) if p.thesis_id else None
             if th and (th.meta or {}).get("enter") == "next_open" and _created_this_session(p):
                 continue
-            why = _chasing_now(br, p)
+            why = _chasing_now(br, p) or (borrow.refusal(p.symbol, p.qty) if p.side == "sell" else None)
             if why:   # it was fine when proposed, but the stock has jumped since (a gap at the open)
                 with session() as db:
                     for row in db.scalars(select(Proposal).where((Proposal.id == p.id) | (Proposal.parent_id == p.id))):
@@ -190,7 +190,7 @@ def execute_approved() -> int:
             with session() as db:
                 row = db.get(Proposal, p.id)
                 row.state, row.broker_order_id = "submitted", o["id"]
-                log_decision(db, "submitted", p.id, order=o["id"])
+                log_decision(db, "submitted", p.id, order=o["id"], borrow=borrow.look(p.symbol) if p.side == "sell" and p.role == "main" else None)
             n += 1
         except Exception as e:
             log.exception("submit failed for %s", p.id)
