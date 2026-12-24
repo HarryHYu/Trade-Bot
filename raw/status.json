@@ -1,33 +1,33 @@
 {
- "at": "2026-12-24T19:52:30",
+ "at": "2026-12-24T20:22:30",
  "started": "2026-12-24T12:20:30",
  "code": "8dc4cc17fa",
  "items_24h": {
-  "sec/4": 276,
-  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 144,
+  "sec/4": 247,
   "sec/6-K": 130,
-  "sec/8-K": 128,
-  "news/diesel crack spread": 116,
-  "news/consumer-heat": 98,
-  "news/supply-shocks": 77,
-  "gnews-roblox": 73,
-  "news/Japan Tobacco Imperial": 56,
-  "news/animal-disease": 55,
-  "gnews-oil": 51,
-  "news/oil-supply": 49,
+  "sec/8-K": 124,
+  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 120,
+  "news/diesel crack spread": 113,
+  "news/consumer-heat": 96,
+  "news/supply-shocks": 74,
+  "gnews-roblox": 69,
+  "news/animal-disease": 56,
+  "news/Japan Tobacco Imperial": 55,
+  "news/oil-supply": 53,
+  "gnews-oil": 52,
   "news/datacenters": 46,
   "news/cyber": 45,
   "news/IREN financing": 39,
   "sec/EFFECT": 39,
   "news/takeovers": 38,
-  "news/trade-rules": 38,
-  "news/Imperial Brands Altria extension": 36,
+  "news/trade-rules": 37,
+  "news/Imperial Brands Altria extension": 35,
   "news/chips": 31,
   "reuters-business": 29,
-  "news/recalls": 25,
+  "news/recalls": 26,
+  "news/collapses": 24,
   "roblox/top-earning": 24,
-  "roblox/top-playing-now": 24,
-  "steam/players": 24
+  "roblox/top-playing-now": 24
  },
  "leads_24h": {
   "emergency/dismissed": 1,
@@ -64,7 +64,7 @@
   ],
   "evaluate": [
    24,
-   0.821
+   0.832
   ],
   "evaluate_emergency": [
    4,
@@ -99,46 +99,54 @@
    0.017
   ],
   "triage": [
-   2180,
-   0.559
+   2110,
+   0.546
   ]
  },
  "items_1h": {
-  "news/datacenters": 12,
   "news/GRAIL Galleri coverage insurer": 6,
-  "news/UKMTO tanker Hormuz": 4,
+  "news/animal-disease": 4,
+  "news/oil-supply": 4,
+  "gnews-oil": 3,
   "news/Imperial Brands due diligence": 3,
+  "news/box-office": 3,
   "news/collapses": 3,
   "news/supply-shocks": 3,
-  "news/DayOne licence": 2,
-  "news/Frontline fourth quarter results date": 2,
-  "news/IREN financing": 2,
-  "news/Search: Nebius convertible": 2,
-  "news/animal-disease": 2,
-  "news/oil-supply": 2,
-  "news/outbreaks": 2,
+  "news/BIS advanced computing licence Southeast": 2,
+  "news/IREN Microsoft financing": 2,
+  "news/Icahn Enterprises exchange offer": 2,
+  "news/UKMTO tanker Hormuz": 2,
+  "news/consumer-heat": 2,
   "news/recalls": 2,
+  "gnews-roblox": 1,
   "news/Applied Digital CoreWeave lease": 1,
-  "news/Avisar Ben-Horin ZIM": 1,
   "news/Core Scientific lease amendment CoreWeav": 1,
   "news/CoreWeave missed payment": 1,
-  "news/Hormuz reopen agreement Iran US": 1,
-  "news/IREN Microsoft financing": 1,
-  "news/IREN financing data center loan": 1,
+  "news/IREN at-the-market": 1,
   "news/IREN offering": 1,
   "news/IREN prospectus supplement": 1,
-  "news/Japan Tobacco Imperial": 1,
+  "news/IREN registered direct offering": 1,
+  "news/IREN sales agreement increase": 1,
+  "news/Imperial Brands Altria extension": 1,
   "news/Melrose national security": 1
  },
- "leads_1h": {},
- "decisions_1h": {},
+ "leads_1h": {
+  "official/reviewed": 2
+ },
+ "decisions_1h": {
+  "evaluated": 1
+ },
  "spend_1h": {
+  "evaluate": [
+   1,
+   0.025
+  ],
   "triage": [
-   47,
-   0.015
+   45,
+   0.014
   ]
  },
- "untriaged": 0,
+ "untriaged": 1,
  "missions_24h": {
   "done": 47,
   "failed: messages.N.content.N: Invalid `encrypted_content` in `search_result` block": 7
@@ -146,7 +154,7 @@
  "missions_waiting": 5,
  "opus_queue": {
   "waiting": 17,
-  "oldest_hours": 42.9,
+  "oldest_hours": 43.4,
   "in_work": 0
  },
  "health": {},
@@ -252,17 +260,17 @@
  ],
  "allowance_usd": {
   "day": 18.57,
-  "left": 5.13,
+  "left": 5.09,
   "readers": 2.44,
   "explore": -0.59,
-  "evaluate": 0.61,
+  "evaluate": 0.59,
   "research": 1.82,
   "review": 0.93
  },
  "borrow_list": 18786,
  "disk_free_gb": 93.0,
  "errors_since_start": {
-  "tradebot.collectors._safe_page:240 WARNING": 135,
-  "tradebot.telegram.listen_forever:484 ConnectError": 8
+  "tradebot.collectors._safe_page:240 WARNING": 144,
+  "tradebot.telegram.listen_forever:484 ConnectError": 9
  }
 }
