@@ -1,46 +1,47 @@
 {
- "at": "2026-12-24T12:52:30",
+ "at": "2026-12-24T13:22:30",
  "started": "2026-12-24T12:20:30",
  "code": "8dc4cc17fa",
  "items_24h": {
-  "sec/4": 873,
-  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 480,
-  "sec/8-K": 179,
+  "sec/4": 870,
+  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 456,
+  "sec/8-K": 171,
   "sec/6-K": 130,
-  "news/consumer-heat": 113,
-  "news/Japan Tobacco Imperial": 97,
+  "news/consumer-heat": 112,
+  "news/Japan Tobacco Imperial": 100,
   "news/diesel crack spread": 95,
-  "gnews-roblox": 80,
-  "news/supply-shocks": 76,
-  "news/animal-disease": 72,
+  "gnews-roblox": 79,
+  "news/supply-shocks": 77,
+  "news/animal-disease": 71,
   "news/cyber": 58,
-  "news/Imperial Brands Altria extension": 52,
-  "news/oil-supply": 50,
-  "gnews-oil": 47,
-  "news/trade-rules": 47,
+  "news/Imperial Brands Altria extension": 54,
+  "news/oil-supply": 51,
+  "gnews-oil": 48,
+  "news/trade-rules": 48,
   "news/Imperial Brands due diligence": 39,
   "sec/EFFECT": 39,
   "news/IREN financing": 37,
-  "news/takeovers": 36,
+  "news/takeovers": 37,
   "news/DayOne licence": 34,
-  "news/datacenters": 33,
   "reuters-business": 33,
-  "news/recalls": 32,
+  "news/datacenters": 32,
   "news/S&P Nvidia downgrade": 31,
-  "news/chips": 26
+  "news/recalls": 29,
+  "news/chips": 27
  },
  "leads_24h": {
   "emergency/dismissed": 1,
   "evaluated/dismissed": 4,
-  "evaluated/filtered": 8,
-  "evaluated/new": 5,
+  "evaluated/filtered": 7,
+  "evaluated/new": 3,
   "filing/reviewed": 1,
-  "official/reviewed": 101,
+  "official/new": 2,
+  "official/reviewed": 99,
   "results/reviewed": 2
  },
  "decisions_24h": {
   "emergency_check": 4,
-  "evaluated": 27,
+  "evaluated": 26,
   "fast_lane": 1,
   "inbox_imported": 7,
   "lead_dismissed": 9,
@@ -61,8 +62,8 @@
    0.149
   ],
   "evaluate": [
-   27,
-   0.854
+   26,
+   0.806
   ],
   "evaluate_emergency": [
    4,
@@ -97,52 +98,47 @@
    0.017
   ],
   "triage": [
-   3500,
-   0.825
+   3450,
+   0.814
   ]
  },
  "items_1h": {
-  "news/Japan Tobacco Imperial": 7,
+  "news/Japan Tobacco Imperial": 6,
   "news/diesel crack spread": 6,
-  "gnews-roblox": 5,
-  "news/consumer-heat": 3,
+  "gnews-roblox": 3,
+  "news/supply-shocks": 3,
   "gnews-oil": 2,
-  "news/Avisar Ben-Horin ZIM": 2,
-  "news/IREN at-the-market increase": 2,
+  "news/Imperial Brands Altria extension": 2,
   "news/Nebius asset-backed financing": 2,
+  "news/Oracle third-party capacity": 2,
   "news/UKMTO tanker struck": 2,
   "news/chips": 2,
-  "news/collapses": 2,
-  "news/critical-minerals": 2,
-  "news/cyber": 2,
-  "news/plant-outages": 2,
-  "news/warnings": 2,
+  "news/consumer-heat": 2,
+  "news/fda": 2,
+  "news/oil-supply": 2,
+  "news/trade-rules": 2,
+  "news/Avisar Ben-Horin ZIM": 1,
   "news/Baltic Exchange weekly report": 1,
-  "news/Blaize private placement": 1,
+  "news/FOMC December 9 hike": 1,
   "news/IREN financing": 1,
-  "news/IREN proposed offering": 1,
-  "news/Icahn CVR Energy block": 1,
-  "news/Imperial Brands Altria extension": 1,
-  "news/Imperial Brands due diligence": 1,
-  "news/Melrose Advent Bain firm offer": 1,
-  "news/Oracle Jupiter force majeure": 1,
-  "news/Strategy USD Reserve reallocate": 1
+  "news/IREN offering": 1,
+  "news/Icahn Enterprises exchange offer": 1,
+  "news/Nebius Microsoft terminate": 1,
+  "news/Nscale Monarch financing": 1,
+  "news/Oracle 10-Q financing": 1,
+  "news/Oracle Fitch BBB-": 1,
+  "news/UKMTO tanker Hormuz": 1
  },
  "leads_1h": {
-  "official/reviewed": 1
+  "official/new": 2
  },
  "decisions_1h": {
-  "evaluated": 1,
   "inbox_imported": 1
  },
  "spend_1h": {
-  "evaluate": [
-   1,
-   0.031
-  ],
   "triage": [
    48,
-   0.014
+   0.013
   ]
  },
  "untriaged": 1,
@@ -153,7 +149,7 @@
  "missions_waiting": 5,
  "opus_queue": {
   "waiting": 17,
-  "oldest_hours": 35.9,
+  "oldest_hours": 36.4,
   "in_work": 0
  },
  "health": {},
@@ -209,6 +205,6 @@
  "borrow_list": 17699,
  "disk_free_gb": 93.0,
  "errors_since_start": {
-  "tradebot.collectors._safe_page:240 WARNING": 9
+  "tradebot.collectors._safe_page:240 WARNING": 18
  }
 }
