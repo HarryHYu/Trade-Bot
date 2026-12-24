@@ -123,17 +123,8 @@ def build(hours: int = 24) -> str:
     newly = [p for p in preds if p.get("resolved", "") >= (dt.date.today() - dt.timedelta(days=1)).isoformat()]
     for p in newly:
         lines.append(f"  resolved {p['id']} {p['subject']}: {p['question'][:80]} -> {p['outcome'] or p['actual']}")
-    edges = []
-    for lead in ledger.load("leads"):
-        if lead["stance"] != "rejected" and ledger.sign_of(lead):
-            try:
-                edges.append(ledger._lead_score(lead, today)["edge"])
-            except Exception:
-                pass
-    if edges:
-        lines.append(f"Ideas: {sum(e > 0 for e in edges)}/{len(edges)} directional calls right vs benchmark, average edge {_pct(st.mean(edges))}")
-        lines.append("By who picked them:\n" + ledger.source_summary(today))
-    lines.append("Rejected ideas:\n" + ledger.rejection_summary(today))
+    lines.append("Ideas over their ten sessions, by who picked them:\n" + ledger.source_summary(today))
+    lines.append("Rejected ideas over their ten sessions (a minus means we threw away winners):\n" + ledger.rejection_summary(today))
     lines.append(scoreboard.summary())
     if rec := rule_record():
         lines.append(rec)
@@ -214,7 +205,7 @@ def note_equity() -> None:
 
 def send_daily() -> None:
     from . import telegram
-    for step in (note_equity, ledger.merge_judgements, ledger.auto_resolve, scoreboard.update, ledger.check, ledger.report,
+    for step in (note_equity, ledger.merge_judgements, ledger.auto_resolve, ledger.settle_ideas, scoreboard.update, ledger.check, ledger.report,
                  lambda: (Path(ledger._dir()) / "DAILY.md").write_text(build())):       # the long version goes into the export for the review sessions
         try:
             step()

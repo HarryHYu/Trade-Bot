@@ -235,7 +235,7 @@ def test_rejections_are_paper_tracked_at_every_stage(world, monkeypatch):
     evaluate.run()                          # Sonnet passes on ABC and quietly drops XYZ
     stages = sorted((l["stage"], l["ticker"], l.get("implied")) for l in ledger.load("leads") if l["stance"] == "rejected")
     assert ("haiku", "XYZ", "long") in stages and ("sonnet", "ABC", "short") in stages and ("sonnet", "XYZ", "long") in stages
-    assert "rejections right" in ledger.rejection_summary() or "without a direction" in ledger.rejection_summary()
+    assert "still running" in ledger.rejection_summary() or "without a direction" in ledger.rejection_summary()
 
 
 def test_untradable_filters_illiquid_and_repeats(world, monkeypatch):

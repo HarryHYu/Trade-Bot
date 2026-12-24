@@ -440,11 +440,20 @@ def _daily_vol(symbol: str, before: str, n: int = 60) -> float | None:
     return st.pstdev(rets) or None
 
 
+IDEA_SESSIONS = 10        # the desk looks for what works in days to weeks. Until 24 December 2026 an idea was measured up to today for ever: after four weeks 60 of 190 verdicts had turned round
+
+
 def _lead_score(lead: dict[str, Any], today: str) -> dict[str, Any]:
-    """move/edge in %, plus sigma: the market-adjusted move in units of the stock's own normal volatility over the period,
-    so a 6% move in a utility and a 40% move in a crypto miner compare fairly. |sigma| > 2 is a real surprise."""
-    now, base = close_on(lead["ticker"], today), lead.get("base")
+    """What the price did in the ten sessions after the idea (`done`), or so far. move/edge in %, plus sigma: the market-adjusted move in units of the
+    stock's own normal volatility over the period, so a 6% move in a utility and a 40% move in a crypto miner compare fairly. |sigma| > 2 is a real surprise."""
+    if lead.get("final"):
+        return lead["final"]
+    base = lead.get("base")
     since = base["day"] if base else lead["flagged"]
+    own, index = ([r[0] for r in finished(s) if since < r[0] <= today] for s in (lead["ticker"], lead["benchmark"]))
+    done = len(own) >= IDEA_SESSIONS or len(index) >= IDEA_SESSIONS + 5         # or the stock no longer trades: its last price counts
+    today = min(own[IDEA_SESSIONS - 1] if len(own) >= IDEA_SESSIONS else index[IDEA_SESSIONS - 1], today) if done else today
+    now = close_on(lead["ticker"], today)
     if base:
         ref, bref = lead["ref"] * _split_since(lead["ticker"], base), base["bench"]
     else:                                   # flagged for a past day, or written before 24 December 2026
@@ -460,7 +469,37 @@ def _lead_score(lead: dict[str, Any], today: str) -> dict[str, Any]:
     vol = _daily_vol(lead["ticker"], since)
     sigma = ((move - bmove) * sign / (vol * days ** 0.5)) if (sign and vol) else None
     return dict(now=now, move=move, bench=bmove, edge=(move - bmove) * sign if sign else None,
-                raw=move * sign if sign else None, sigma=sigma, days=days)
+                raw=move * sign if sign else None, sigma=sigma, days=days, done=done)
+
+
+def settle_ideas() -> int:
+    """An idea whose ten sessions are over gets its score written down: it never changes again, and nobody has to ask for the prices of a thousand old ideas."""
+    today, new = _today(), {}
+    for lead in load("leads"):
+        if not lead.get("final"):
+            try:
+                s = _lead_score(lead, today)
+            except Exception:
+                continue
+            if s["done"] and not stale(lead["ticker"]) and not stale(lead["benchmark"]):
+                new[_jkey(lead)] = {k: round(v, 5) if isinstance(v, float) else v for k, v in s.items()}
+    with LOCK:
+        rows = load("leads")
+        for r in rows:
+            if _jkey(r) in new:
+                r["final"] = new[_jkey(r)]
+        if new:
+            save("leads", rows)
+    return len(new)
+
+
+def _tally(rows: list[tuple[dict[str, Any], dict[str, Any]]], what: str = "right vs benchmark, average edge") -> str:
+    """Only ideas whose ten sessions are over count. With the stocks and weeks behind them: forty ideas on the same few stocks in two weeks are not forty cases."""
+    done = [(lead, s["edge"]) for lead, s in rows if s["done"]]
+    n = len(rows) - len(done)
+    stocks, weeks = {lead["ticker"] for lead, _ in done}, {dt.date.fromisoformat(lead["flagged"]).isocalendar()[:2] for lead, _ in done}
+    return (f"{sum(e > 0 for _, e in done)}/{len(done)} {what} {st.mean(e for _, e in done) * 100:+.1f}%, {len(stocks)} stocks in {len(weeks)} week{'s' * (len(weeks) != 1)}"
+            if done else "none finished yet") + (f" ({n} still running)" if n else "")
 
 
 # How much a judged call says about our judgement (for the scorecard ranking). Every big surprise is still investigated for
@@ -660,19 +699,40 @@ def significance(lead: dict[str, Any], s: dict[str, Any]) -> float:
 
 
 def source_summary(today: str | None = None) -> str:
-    """Directional hit rate and average edge of ideas, split by who produced them (sonnet shortlist, opus thesis, manual)."""
+    """Directional hit rate and average edge of ideas over their ten sessions, split by who produced them (sonnet shortlist, opus thesis, manual)."""
     today = today or _today()
-    groups: dict[str, list[float]] = {}
+    groups: dict[str, list[tuple[dict[str, Any], dict[str, Any]]]] = {}
     for lead in load("leads"):
         if not sign_of(lead) or lead["stance"] == "rejected":
             continue
         try:
-            e = _lead_score(lead, today)["edge"]
+            s = _lead_score(lead, today)
         except Exception:
             continue
-        groups.setdefault(lead.get("source", "manual"), []).append(e)
-    return "\n".join(f"- {src}: {sum(x > 0 for x in v)}/{len(v)} right vs benchmark, average edge {st.mean(v) * 100:+.1f}%"
-                     for src, v in sorted(groups.items())) or "no scored ideas yet"
+        groups.setdefault(lead.get("source", "manual"), []).append((lead, s))
+    return "\n".join([f"- {src}: " + _tally(v) for src, v in sorted(groups.items())] + picked_or_not(today)) or "no scored ideas yet"
+
+
+def picked_or_not(today: str, enough: int = 20) -> list[str]:
+    """Did choosing add anything? The stocks we picked against those we threw away with the same direction, one case per stock and group. In December 2026 our shorts
+    looked 75% right, and so did the ones we had thrown away: small wild stocks were falling."""
+    by: dict[tuple[int, bool], dict[str, float]] = {}
+    for lead in sorted(load("leads"), key=lambda x: x["flagged"]):
+        kept = lead["stance"] != "rejected"
+        side = sign_of(lead) * (1 if kept else -1)
+        try:
+            s = _lead_score(lead, today) if side else None
+        except Exception:
+            continue
+        if s and s["done"]:
+            by.setdefault((side, kept), {}).setdefault(lead["ticker"], (s["move"] - s["bench"]) * side)
+    out = []
+    for side, name in ((-1, "shorts"), (1, "longs")):
+        a, b = (list(by.get((side, kept), {}).values()) for kept in (True, False))
+        if min(len(a), len(b)) >= enough:
+            say = lambda v: f"{len(v)} stocks, {sum(x > 0 for x in v) / len(v):.0%} right, typical {st.median(v) * 100:+.1f}%, average {st.mean(v) * 100:+.1f}%"
+            out.append(f"- does picking help? {name} we picked: {say(a)}; {name} we threw away: {say(b)}")
+    return out
 
 
 def biggest_calls(today: str | None = None, n: int = 5, rejected_only: bool = False) -> list[str]:
@@ -707,7 +767,7 @@ def biggest_calls(today: str | None = None, n: int = 5, rejected_only: bool = Fa
 def rejection_summary(today: str | None = None, misses: int = 3) -> str:
     """How good our rejections are, by stage: right = the idea's implied direction lost vs the benchmark."""
     today = today or _today()
-    by: dict[str, list[tuple[float, dict[str, Any]]]] = {}
+    by: dict[str, list[tuple[dict[str, Any], dict[str, Any]]]] = {}
     unscored = 0
     for lead in load("leads"):
         if lead["stance"] != "rejected":
@@ -716,15 +776,13 @@ def rejection_summary(today: str | None = None, misses: int = 3) -> str:
             unscored += 1
             continue
         try:
-            edge = _lead_score(lead, today)["edge"]
-            by.setdefault(lead.get("stage", "?"), []).append((edge, lead))
+            s = _lead_score(lead, today)
         except Exception:
             continue
+        by.setdefault(lead.get("stage", "?"), []).append((lead, s))
     lines = []
-    for stage, rows in sorted(by.items()):
-        right = sum(e > 0 for e, _ in rows)
-        lines.append(f"- {stage}: {right}/{len(rows)} rejections right, average {st.mean(e for e, _ in rows) * 100:+.1f}% "
-                     f"(negative = we threw away winners)")
+    for stage, v in sorted(by.items()):
+        lines.append(f"- {stage}: " + _tally(v, "rejections right, average"))
     lines += biggest_calls(today, misses, rejected_only=True)
     if unscored:
         lines.append(f"- {unscored} rejected ideas tracked without a direction (moves recorded, not scored)")
@@ -851,9 +909,9 @@ def _report(today: str, chart: bool) -> str:
     out.append("")
 
     # leads
-    out += ["## Leads (every idea, traded or not, scored by what the price did since)", "",
+    out += ["## Leads (every idea, traded or not, scored by what the price did in the ten sessions after it)", "",
             "Edge = move relative to the benchmark in the direction of our stance (avoid counts as a bet against).", "",
-            "| id | flagged | ticker | stance | acted | ref | now | move | benchmark | edge | idea |",
+            "| id | flagged | ticker | stance | acted | ref | then | move | benchmark | edge | idea |",
             "|---|---|---|---|---|---|---|---|---|---|---|"]
     scored = []
     kept = [l for l in leads if l["stance"] != "rejected"]
@@ -869,21 +927,19 @@ def _report(today: str, chart: bool) -> str:
         out.append(f"| {lead['id']} | {lead['flagged']} | {lead['ticker']} | {lead['stance']} | {'yes' if lead['acted'] else 'no'} | "
                    f"{lead['ref']:.4g} | {s['now']:.4g} | {_fmt(s['move'])} | {_fmt(s['bench'])} | {_fmt(s['edge'])} | {lead['idea']} |")
     if scored:
-        right = sum(1 for _, s in scored if s["edge"] > 0)
-        out += ["", f"**Directional leads:** {right}/{len(scored)} right vs benchmark | average edge "
-                f"{_fmt(st.mean(s['edge'] for _, s in scored))}"]
+        out += ["", "**Directional leads:** " + _tally(scored)]
         out.append("By source:\n" + source_summary(today))
         out.append("Calls that teach the most (judged by a review shift on signal and reasoning, ranked by surprise x verdict x confidence):\n"
                    + ("\n".join(biggest_calls(today, 8)) or "  none yet"))
         for name, keep in (("acted on", True), ("not acted on", False)):
-            grp = [s for lead, s in scored if lead["acted"] == keep]
+            grp = [(lead, s) for lead, s in scored if lead["acted"] == keep]
             if grp:
-                out.append(f"- {name}: {sum(1 for s in grp if s['edge'] > 0)}/{len(grp)} right, average edge {_fmt(st.mean(s['edge'] for s in grp))}")
+                out.append(f"- {name}: {_tally(grp)}")
     if rejected:
         out += ["", "## Rejected ideas (paper-tracked so we learn whether rejecting them was right)", "",
                 "Edge here is a bet AGAINST the idea's implied direction: positive = good rejection, negative = we threw away a winner.", "",
                 rejection_summary(today), "",
-                "| id | flagged | ticker | implied | stage | ref | now | move | edge | why rejected | idea |",
+                "| id | flagged | ticker | implied | stage | ref | then | move | edge | why rejected | idea |",
                 "|---|---|---|---|---|---|---|---|---|---|---|"]
         for lead in rejected[-150:]:
             try:

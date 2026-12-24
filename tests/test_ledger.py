@@ -253,3 +253,49 @@ def test_a_bot_trade_is_compared_with_the_index_from_that_days_open(tmp_path, mo
     _setup(tmp_path, monkeypatch)
     ledger.open_trade("XYZ", "long", entry=10.2, opened="2026-11-03", managed_by="bot")
     assert "| 9.2 | -9.8% | - | +0.0% |" in ledger.report("2026-11-04", chart=False)      # the index went from 10.2 at the open to 9.2 as well
+
+
+def _sessions(n, start="2026-11-02"):
+    d, out = dt.date.fromisoformat(start), []
+    while len(out) < n:
+        if d.weekday() < 5:
+            out.append(d.isoformat())
+        d += dt.timedelta(days=1)
+    return out
+
+
+def test_an_idea_is_judged_by_its_ten_sessions_and_then_for_good(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    days = _sessions(70, "2026-08-03")
+    old, late = days[40], days[-4]
+    px = lambda i: 100 + (i - 40) if 40 < i <= 50 else 100 if i <= 40 else 20              # up 10% in ten sessions, then a crash
+    book = {"UP": tuple((d, px(i), px(i), px(i), px(i)) for i, d in enumerate(days)), "SPY": tuple((d, 500, 500, 500, 500) for d in days)}
+    book["GONE"] = tuple(r for r in book["UP"] if r[0] <= days[45])                          # taken over after five sessions, at 105
+    monkeypatch.setattr(ledger, "history", lambda s: book[s])
+    monkeypatch.setattr(ledger, "_today", lambda: days[-1])
+    rows = [dict(id=f"L{i}", ticker=t, stance="long", flagged=f, idea="x", acted=False, ref=100, benchmark="SPY", source="opus")
+            for i, (t, f) in enumerate((("UP", old), ("GONE", old), ("UP", late), ("NONE", old)))]
+    ledger.save("leads", rows)
+    assert [round(ledger._lead_score(r, days[-1])["edge"], 3) for r in rows[:2]] == [.1, .05]
+    assert "2/2 right vs benchmark, average edge +7.5%, 2 stocks in 1 week (1 still running)" in ledger.source_summary()
+    monkeypatch.setattr(ledger, "_hist_failed", {"GONE": 1.0})
+    assert ledger.settle_ideas() == 1                       # not from an old copy of the prices
+    monkeypatch.setattr(ledger, "_hist_failed", {})
+    assert ledger.settle_ideas() == 1 and ledger.settle_ideas() == 0
+    monkeypatch.setattr(ledger, "history", lambda s: book[s] if s in ("SPY",) else 1 / 0)
+    assert "2/2 right vs benchmark, average edge +7.5%" in ledger.source_summary() and "**Directional leads:** 2/2" in ledger.report(chart=False)
+
+
+def test_picks_are_compared_with_what_was_thrown_away(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    days = _sessions(30)
+    end = {"P": 90, "R": 80, "SPY": 100}                    # picked shorts fall 10%, the ones thrown away 20%
+    monkeypatch.setattr(ledger, "history", lambda s: tuple((d, *[100.0 if i < 5 else float(end[s[0] if s != "SPY" else s])] * 4) for i, d in enumerate(days)))
+    monkeypatch.setattr(ledger, "_today", lambda: days[-1])
+    lead = lambda t, stance, **k: dict(id=t, ticker=t, stance=stance, flagged=days[2], idea="x", acted=False, ref=100, benchmark="SPY", source="sonnet", **k)
+    rows = [lead(f"P{i}", "watch_short") for i in range(20)] + [lead(f"R{i}", "rejected", implied="short", stage="sonnet") for i in range(20)]
+    ledger.save("leads", rows[:-1] + [rows[0]])
+    assert "does picking help" not in ledger.source_summary()          # nineteen are too few, and the same stock twice is one
+    ledger.save("leads", rows)
+    line = ledger.source_summary().splitlines()[-1]
+    assert "shorts we picked: 20 stocks, 100% right, typical +10.0%" in line and "threw away: 20 stocks, 100% right, typical +20.0%" in line

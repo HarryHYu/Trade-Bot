@@ -331,3 +331,7 @@ have finished** (about the middle of February). **Pass:** the average is above z
 **Corrected twice before the first case.** The first version (03:20 UTC) compared dates only: a call made in the American night entered a day late, and a Korean stock's turnover was read as dollars. The second (03:50) looked at a thesis's present tier: a short whose
 "close below" trigger had fired was no longer "watch", so exactly those that had already fallen would have been left out; it also put a call made on a Friday evening into the week before its entry. An independent reviewer found both. The export now goes back
 90 days, or the first cases would have been gone by February.
+
+**Shown next to it, decides nothing (added 24 Dec, 04:39 UTC, before the first case exists).** The same measure for the shorts that Sonnet or Opus threw away in the same weeks. In the four weeks to 23 December, one case per stock over ten sessions against the
+S&P 500, the shorts we picked were 68% right with a typical +3.6% (62 stocks), and the ones we had thrown away were 64% right with a typical +5.0% (153 stocks). So most of what looks like skill in our shorts may be that small wild stocks fell. If this test is passed
+and the thrown-away shorts did as well, the trade may still be made, but the credit goes to the kind of stock and not to Opus, and choosing is not worth paying for.
