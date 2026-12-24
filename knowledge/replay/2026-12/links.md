@@ -23,3 +23,6 @@ customer or landlord nobody groups with the headline name, with the affected sha
 Twenty patterns in stocks that trade $20M+ a day and cost $5+, October 2025 to December 2026, entry at the next open, compared with stocks of the same day, volatility and size: big one-day falls and rises, gaps that held or faded, new
 52-week highs with and without volume, heavy volume without a move, runs of 20 and 120 days. Over 5 and 20 sessions the strongest of the 40 results has a t of -2.6 (two strong days running, then -2.3% in 20 sessions), which is what
 luck gives with 40 tries. A buy needs a reason; none of these is one. Not taken to the older years.
+
+**Daily short-selling volume (24 Dec).** FINRA publishes each stock's short-selling volume every evening, free. Tested on October 2025 to December 2026: share of all volume on one day, over five days, and against the stock's own habit, for the next 5 and 10
+sessions, all stocks, large ones and volatile ones. Rank correlation 0.00 everywhere; the most and the least shorted tenth do the same. Not worth collecting.
