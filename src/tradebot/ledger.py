@@ -485,7 +485,7 @@ def settle_ideas() -> int:
                 s = _lead_score(lead, today)
                 fresh = not stale(lead["ticker"]) and not stale(lead["benchmark"])
             except Exception:
-                if lead.get("so_far") and (dt.date.fromisoformat(today) - dt.date.fromisoformat(lead["flagged"])).days >= LOST_AFTER:
+                if lead.get("so_far") and _gone(lead, today) and _vanished(lead):
                     new[_jkey(lead)] = lead["so_far"] | {"done": True, "lost": True}
                 continue
             if fresh:
@@ -505,7 +505,26 @@ def settle_ideas() -> int:
 
 def _gone(lead: dict[str, Any], today: str) -> bool:
     """No price for an idea that should be finished by now."""
-    return (dt.date.fromisoformat(today) - dt.date.fromisoformat(lead["flagged"])).days >= LOST_AFTER
+    try:
+        return (dt.date.fromisoformat(today) - dt.date.fromisoformat(lead["flagged"])).days >= LOST_AFTER
+    except (TypeError, ValueError):             # a date somebody mistyped
+        return False
+
+
+def _vanished(lead: dict[str, Any]) -> bool:
+    """Yahoo says that it does not know the stock, or no longer goes back to the day of the idea. No answer at all says nothing: then the score so far must not become the last word."""
+    from . import market
+    try:
+        return history(lead["ticker"])[0][0] > lead["flagged"] and not stale(lead["ticker"])
+    except Exception:
+        pass
+    try:
+        market.chart(lead["ticker"], range="1d", interval="1d")
+    except market.Unknown:
+        return True
+    except Exception:
+        pass
+    return False
 
 
 def _tally(rows: list[tuple[dict[str, Any], dict[str, Any]]], what: str = "right vs benchmark, average edge") -> str:
@@ -741,19 +760,19 @@ def source_summary(today: str | None = None) -> str:
 
 
 def picked_or_not(today: str, enough: int = 20, settled: bool = False) -> list[str]:
-    """Did choosing add anything? The stocks we picked against those we threw away with the same direction. One case per stock and direction: the first idea, and what
-    had become of it three days later (Opus throws out what Sonnet picked). In December 2026 our shorts looked 75% right, and so did the ones we had thrown away: small wild stocks were falling."""
+    """Did choosing add anything? The stocks we picked against those we threw away with the same direction. One case per stock and direction: the first idea, and whether
+    Opus or the limits threw it out within three days. (Sonnet turning down the same idea again, because we have it already, does not count.) In December 2026 our shorts looked 75% right, and so did the ones we had thrown away: small wild stocks were falling."""
     cases: dict[tuple[str, int], list[Any]] = {}                # (first day, edge, kept)
     for lead in sorted(load("leads"), key=lambda x: x["flagged"]):
-        if settled and not lead.get("final"):       # asks nobody for prices
-            continue
         kept = lead["stance"] != "rejected"
         side = sign_of(lead) * (1 if kept else -1)
         if not side:
             continue
         if case := cases.get((lead["ticker"], side)):
-            if (dt.date.fromisoformat(lead["flagged"]) - dt.date.fromisoformat(case[0])).days <= 3:
+            if (dt.date.fromisoformat(lead["flagged"]) - dt.date.fromisoformat(case[0])).days <= 3 and (kept or lead.get("stage") in ("opus", "risk")):
                 case[2] = kept
+            continue
+        if settled and not lead.get("final"):       # asks nobody for prices
             continue
         try:
             s = _lead_score(lead, today)

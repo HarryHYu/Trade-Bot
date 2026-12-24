@@ -304,6 +304,9 @@ def test_picks_are_compared_with_what_was_thrown_away(tmp_path, monkeypatch):
     ledger.save("leads", rows + more + again)
     line = ledger.source_summary().splitlines()[-1]
     assert "picked: 20 stocks" in line and "threw away: 25 stocks" in line            # each stock is in one group only
+    ledger.save("leads", rows + more + [r | {"stage": "sonnet"} for r in again])       # Sonnet: we have these already
+    line = ledger.source_summary().splitlines()[-1]
+    assert "picked: 25 stocks" in line and "threw away: 20 stocks" in line
 
 
 def test_an_idea_whose_stock_disappears_keeps_its_last_score(tmp_path, monkeypatch):
@@ -315,9 +318,13 @@ def test_an_idea_whose_stock_disappears_keeps_its_last_score(tmp_path, monkeypat
     monkeypatch.setattr(ledger, "history", lambda s: book[s]())
     monkeypatch.setattr(ledger, "_today", lambda: days[now[0] - 1])
     ledger.save("leads", [dict(id=t, ticker=t, stance="long", flagged=days[2], idea="x", acted=False, ref=100, benchmark="SPY", source="opus") for t in ("GONE", "NEVER")])
-    for n, want in ((8, 0), (12, 0), (30, 1), (31, 0)):
+    says = [LookupError("no answer")]
+    monkeypatch.setattr(market, "chart", lambda *a, **k: (_ for _ in ()).throw(says[0]))
+    for n, want in ((8, 0), (12, 0), (30, 0)):
         now[0] = n
-        assert ledger.settle_ideas() == want
+        assert ledger.settle_ideas() == want                 # Yahoo is down: that says nothing about the stock
+    says[0] = market.Unknown("no such symbol")
+    assert ledger.settle_ideas() == 1 and ledger.settle_ideas() == 0
     gone, never = ledger.load("leads")
     assert gone["final"]["lost"] and round(gone["final"]["edge"], 2) == .3 and "so_far" not in gone and "final" not in never
     text = ledger.source_summary()

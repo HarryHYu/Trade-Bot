@@ -43,6 +43,7 @@ def test_no_key_and_no_link_gets_through_the_escaping(world, monkeypatch):  # no
         plain = page._t(f"the key {k} leaked").replace("\\", "")
         assert k not in plain and k.split("_")[-1] not in plain and "leaked" in plain
     assert page._t("see www.evil.example/login HTTPS://evil.example/x ftp://evil.example/x jane.doe@example.com now") == "see now"
+    assert "evil" not in page._t("_https://evil.example/x 1https://evil.example/x _www.evil.example/x")
 
 
 def test_an_idea_that_is_over_is_not_called_watching(world):  # noqa: F811

@@ -24,6 +24,6 @@ def test_an_idea_is_ranked_among_stocks_that_swing_as_much():
 
 
 def test_a_stock_is_in_one_group_only():
-    row = lambda t, day, kept: dict(ticker=t, day=f"2026-12-{day:02d}", kept=kept)
-    got = kind_rank.once([row("A", 1, True), row("B", 1, True), row("A", 3, False), row("B", 9, False), row("C", 9, False)])
-    assert {r["ticker"]: r["kept"] for r in got} == {"A": False, "B": True, "C": False}
+    row = lambda t, day, kept, source="opus": dict(ticker=t, day=f"2026-12-{day:02d}", kept=kept, source=source)
+    got = kind_rank.once([row("A", 1, True), row("B", 1, True), row("D", 1, True), row("A", 3, False), row("D", 3, False, "sonnet"), row("B", 9, False), row("C", 9, False), row("C", 10, True)])
+    assert {r["ticker"]: r["kept"] for r in got} == {"A": False, "B": True, "C": True, "D": True}          # D: Sonnet only turned down what we had already

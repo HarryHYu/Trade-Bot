@@ -74,11 +74,12 @@ def rank(leads: list[dict], names: list[str], days: list[str], C: np.ndarray) ->
 
 
 def once(rows: list[dict]) -> list[dict]:
-    """Each stock in one group only: its first idea, and what had become of it three days later. Otherwise a stock picked today and thrown out next week counts for both sides."""
+    """Each stock in one group only: its first idea, and whether Opus or the limits threw it out within three days. Otherwise a stock picked today and thrown out next week counts for
+    both sides. Sonnet turning down the same idea again, because the desk has it already, does not count."""
     first: dict[str, dict] = {}
     for r in rows:                                                              # in the order of their days
         f = first.setdefault(r["ticker"], dict(r))
-        if (dt.date.fromisoformat(r["day"]) - dt.date.fromisoformat(f["day"])).days <= 3:
+        if (dt.date.fromisoformat(r["day"]) - dt.date.fromisoformat(f["day"])).days <= 3 and (r["kept"] or r["source"] in ("opus", "risk")):
             f["kept"] = r["kept"]
     return list(first.values())
 

@@ -24,7 +24,7 @@ def _t(x: Any, n: int = 160) -> str:
     """Text from the news or a model, safe inside a list: no keys, no links, no markup, no line breaks. The keys go first: once a "_" is escaped, no filter knows them any more."""
     from .feed import public
     from .telegram import redact
-    s = " ".join(re.sub(r"(?i)\b(?:https?|ftp)://\S+|\bwww\.\S+|\S+@\S+\.\w+", "", redact(public(str(x or "")))).split())
+    s = " ".join(re.sub(r"(?i)(?:https?|ftp)://\S+|www\.\S+|[^\s@]+@[^\s@]+\.\w+", "", redact(public(str(x or "")))).split())
     s = s if len(s) <= n else s[:n].rsplit(" ", 1)[0] + " ..."
     return re.sub(r"([\\`*_\[\]<>|~#@])", r"\\\1", s).replace("\\@", "@\u200b")
 
@@ -82,7 +82,7 @@ def _ideas(days: int = 7) -> list[str]:
                            "traded, over" if orders.get(t.id) == "closed" else "dropped" if t.status == "killed" else "over" if t.status != "open" else "watching" if t.tier == "watch" else "not traded")
         rank = ["in it", "order waiting", "watching", "not traded", "traded, over", "over", "dropped"]
         rows = [_entry(f"**{_t(t.ticker)} {_bet(t.direction == 'short')}**: {doing(t)}, {_t(review._who(t))}, {_day(t.opened_at)}" + (f", chance {t.probability:.0%}" if t.probability else ""),
-                       _t(t.driver, 220)) for t in sorted(last.values(), key=lambda t: rank.index(doing(t)))[:12]]
+                       f"What is happening: {_t(t.driver, 220)}") for t in sorted(last.values(), key=lambda t: rank.index(doing(t)))[:12]]
     return [*(rows or ["None this week."]), ""]
 
 
@@ -103,7 +103,7 @@ def _reasons() -> list[str]:
         return ["Nothing judged yet.", ""]
     kept, thrown = ([ok for x, ok in said if (x["stance"] == "rejected") == out] for out in (False, True))
     share = lambda v: f"{sum(v)} of {len(v)} ({sum(v) / len(v):.0%})" if v else "none yet"
-    out = [f"**{share(kept)}** of the ideas we kept and could check. Of the ideas we threw away, {share(thrown)} came true all the same, so choosing has not helped so far. "
+    out = [f"**{share(kept)}** of the ideas we kept and could check. Of the ideas we threw away, {share(thrown)} came true all the same: no sign so far that our choosing helps. "
            if thrown and kept and sum(thrown) / len(thrown) >= sum(kept) / len(kept) else f"**{share(kept)}** of the ideas we kept and could check. Of the ideas we threw away, {share(thrown)} came true. ",
            f"Another {len(known) - len(said)} cannot be told yet. Right does not mean money made: often the price had moved before us.", ""]
     last: dict[str, tuple[dict[str, Any], bool]] = {}

@@ -48,12 +48,14 @@ their kind by 1.2%, which is not the readers' doing). t-values count each of the
 
 ## Each stock in one group only (24 Dec, after an independent reviewer's remark)
 
-Many stocks stood in both groups: picked one day, thrown out by Opus the next, thrown away by Sonnet a week later. Now each stock counts once, by its first idea and what had become of it three days later. Shorts, ten sessions, ideas from 27 November on:
+Many stocks stood in both groups: picked one day, thrown out by Opus the next, thrown away by Sonnet a week later. Now each stock counts once, by its first idea; Opus or the risk limits can still throw it out within three days. (Sonnet turning down the same
+idea again because the desk has it already does not count as throwing it away: a first version of this table made that mistake.) Shorts, ten sessions, ideas from 27 November on:
 
 | | Kept | Thrown away |
 |---|---|---|
-| Right against the S&P 500, typical result | 58%, +1.9% (26 stocks) | 65%, +5.4% (141) |
-| Rank among stocks of the same kind (chance 50%) | 52% (18) | 57% (90) |
-| Our reason came true (hindsight review, longs and shorts, every idea) | 53% (41 of 78) | 59% (113 of 193) |
+| Right against the S&P 500 | 72% (54 stocks) | 59% (113) |
+| Average and typical result | +3.1%, +4.1% | +6.4%, +6.3% |
+| Rank among stocks of the same kind (chance 50%) | 57% (39) | 55% (69) |
+| Our reason came true (hindsight review, longs too) | 53% (29 of 55 stocks) | 59% (94 of 159) |
 
-Three measures, one direction: what we keep is no better than what we throw away. The differences are small enough to be chance, so it does not say that we choose badly, only that choosing has not helped. Three weeks, one market.
+Right a little more often, earning less, same rank, reasons no better: no sign that choosing helps, and none that it harms. Three weeks, one market.
