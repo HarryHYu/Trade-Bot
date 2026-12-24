@@ -1,29 +1,29 @@
 {
- "at": "2026-12-24T18:52:30",
+ "at": "2026-12-24T19:22:30",
  "started": "2026-12-24T12:20:30",
  "code": "8dc4cc17fa",
  "items_24h": {
-  "sec/4": 424,
-  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 192,
-  "sec/8-K": 135,
+  "sec/4": 353,
+  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 168,
+  "sec/8-K": 133,
   "sec/6-K": 130,
   "news/diesel crack spread": 117,
-  "news/consumer-heat": 106,
-  "gnews-roblox": 76,
-  "news/supply-shocks": 76,
-  "news/Japan Tobacco Imperial": 58,
-  "news/animal-disease": 57,
+  "news/consumer-heat": 102,
+  "gnews-roblox": 75,
+  "news/supply-shocks": 75,
+  "news/Japan Tobacco Imperial": 56,
+  "news/animal-disease": 54,
   "gnews-oil": 52,
   "news/oil-supply": 49,
+  "news/datacenters": 48,
   "news/cyber": 46,
-  "news/Imperial Brands Altria extension": 40,
   "news/trade-rules": 40,
+  "news/IREN financing": 39,
   "sec/EFFECT": 39,
+  "news/Imperial Brands Altria extension": 38,
   "news/takeovers": 38,
-  "news/IREN financing": 37,
-  "news/datacenters": 37,
-  "reuters-business": 32,
   "news/chips": 31,
+  "reuters-business": 30,
   "news/recalls": 24,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
@@ -35,13 +35,13 @@
   "evaluated/filtered": 7,
   "evaluated/new": 3,
   "filing/reviewed": 1,
-  "official/reviewed": 99,
+  "official/reviewed": 97,
   "results/reviewed": 2
  },
  "decisions_24h": {
   "closed": 1,
   "emergency_check": 4,
-  "evaluated": 26,
+  "evaluated": 25,
   "fast_lane": 1,
   "inbox_imported": 8,
   "lead_dismissed": 9,
@@ -63,8 +63,8 @@
    0.149
   ],
   "evaluate": [
-   26,
-   0.861
+   25,
+   0.842
   ],
   "evaluate_emergency": [
    4,
@@ -99,54 +99,46 @@
    0.017
   ],
   "triage": [
-   2430,
-   0.601
+   2325,
+   0.582
   ]
  },
  "items_1h": {
+  "news/datacenters": 15,
   "news/consumer-heat": 6,
-  "news/supply-shocks": 6,
-  "news/IREN at-the-market increase": 4,
-  "reuters-business": 4,
-  "news/Hormuz reopening agreement": 3,
+  "news/oil-supply": 5,
+  "news/DayOne licence": 3,
   "news/IREN financing": 3,
-  "news/Japan Tobacco Imperial": 3,
-  "news/datacenters": 3,
+  "news/UKMTO tanker Hormuz": 3,
   "news/diesel crack spread": 3,
-  "news/oil-supply": 3,
-  "news/trade-rules": 3,
+  "reuters-business": 3,
   "news/CoreWeave missed payment": 2,
-  "news/IREN registered direct offering": 2,
+  "news/Frontline fourth quarter results date": 2,
+  "news/IREN at-the-market increase": 2,
+  "news/Japan Tobacco Imperial": 2,
+  "news/Search: Nebius convertible": 2,
   "news/collapses": 2,
+  "news/outbreaks": 2,
+  "news/supply-shocks": 2,
   "gnews-roblox": 1,
-  "news/CleanSpark collateral": 1,
+  "news/Avisar Ben-Horin ZIM": 1,
   "news/CoreWeave loan closes / funded": 1,
-  "news/DayOne licence": 1,
   "news/Hormuz LNG tanker": 1,
   "news/Hormuz reopen": 1,
-  "news/IREN at-the-market": 1,
-  "news/Icahn Enterprises bondholders": 1,
-  "news/Megaspeed indictment": 1,
-  "news/Nebius proposed offering": 1,
-  "news/Riot Platforms offering": 1
+  "news/Hormuz reopen agreement Iran US": 1,
+  "news/IREN Microsoft financing": 1,
+  "news/IREN financing data center loan": 1,
+  "news/IREN registered direct offering": 1
  },
- "leads_1h": {
-  "official/reviewed": 1
- },
- "decisions_1h": {
-  "evaluated": 1
- },
+ "leads_1h": {},
+ "decisions_1h": {},
  "spend_1h": {
-  "evaluate": [
-   1,
-   0.027
-  ],
   "triage": [
-   54,
-   0.014
+   67,
+   0.019
   ]
  },
- "untriaged": 2,
+ "untriaged": 0,
  "missions_24h": {
   "done": 47,
   "failed: messages.N.content.N: Invalid `encrypted_content` in `search_result` block": 7
@@ -154,7 +146,7 @@
  "missions_waiting": 5,
  "opus_queue": {
   "waiting": 17,
-  "oldest_hours": 41.9,
+  "oldest_hours": 42.4,
   "in_work": 0
  },
  "health": {},
@@ -260,7 +252,7 @@
  ],
  "allowance_usd": {
   "day": 18.57,
-  "left": 5.14,
+  "left": 5.13,
   "readers": 2.44,
   "explore": -0.59,
   "evaluate": 0.61,
@@ -270,7 +262,7 @@
  "borrow_list": 18808,
  "disk_free_gb": 93.0,
  "errors_since_start": {
-  "tradebot.collectors._safe_page:240 WARNING": 117,
+  "tradebot.collectors._safe_page:240 WARNING": 126,
   "tradebot.telegram.listen_forever:484 ConnectError": 8
  }
 }
