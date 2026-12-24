@@ -687,16 +687,21 @@ def thesis_summary(today: str | None = None) -> str:
 
 
 def movers_digest(max_chars: int = 7000) -> str:
-    """The movers bank condensed for prompts: driver types with their 'look for next time' lines."""
+    """The movers bank condensed for prompts: driver types with what to look for. A review shift adds a line "- For the models:" to an entry once
+    it has been sorted: the lesson in words that fit any company, with its number if it was tested, or "-" if nothing is left of it (expired, about
+    one company only, refuted). An entry without that line shows its "Look for next time" as it is."""
     d = _movers_dir()
     if not d.exists():
         return ""
     out = []
     for f in sorted(d.glob("*.md")):
-        looks = [l.split(":", 1)[1].strip() for l in f.read_text().splitlines() if l.startswith("- Look for next time:")]
+        looks = []
+        for entry in f.read_text().split("\n## ")[1:]:
+            said = {k: v.strip() for k, _, v in (ln[2:].partition(":") for ln in entry.splitlines() if ln.startswith("- "))}
+            looks.append(said.get("For the models", said.get("Look for next time", "")))
         looks = [x for x in looks if x and x != "-"]
         if looks:
-            out.append(f"{f.stem.replace('_', ' ')}: " + " | ".join(looks[-4:]))
+            out.append(f"{f.stem.replace('_', ' ')}: " + " | ".join(looks[-6:]))
     return "\n".join(out)[:max_chars]
 
 

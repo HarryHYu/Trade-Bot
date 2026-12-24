@@ -1,0 +1,85 @@
+# Test 8 of knowledge/replay/2026-12/bank_tests.md: first 8-K in twelve months with "received a complete response letter"; enter at the open after the first
+# session that could react, hold 20 (beside it 5); $1+ and $2M+ a day; result less the average of stocks alike in size and volatility.
+import sys,json,glob,datetime as dt,collections as C,importlib,warnings,numpy as np
+from zoneinfo import ZoneInfo
+warnings.filterwarnings("ignore")
+S="/tmp/claude-0/-home-user-trade-bot/be52eb79-90d2-5f90-97b7-511b4804d4a5/scratchpad"; sys.path.insert(0,S+"/edgar"); NY=ZoneInfo("America/New_York")
+ST=(("2022-25","ev5","sub5","2022-01-01","2025-09-26"),("since Oct 2025","ev","sub","2025-10-01","2026-12-31"))
+LEV=[2,5,10,20,50,200,1e9]
+
+def hits(other=False):                                                       # one entry per filing (the words may stand in the form and in its exhibits), then only the first in twelve months
+    F={}
+    for x in json.load(open(S+"/bank/8_crl.json")).values(): F.setdefault(x["adsh"],x)
+    amended=[x for x in F.values() if x["form"]!="8-K"]; by=C.defaultdict(list)
+    for x in F.values():
+        if x["form"]=="8-K":
+            for c in x["ciks"]: by[int(c)].append((x["date"],x["adsh"],x))
+    out=[]
+    for c,v in by.items():
+        v.sort(key=lambda q:q[:2]); last=None
+        for d,a,x in v:
+            y,m,g=map(int,d.split("-")); back=dt.date(y-1,m,min(g,28) if m==2 else g).isoformat()
+            if last is None or last<back: out.append((d,c,a,x))
+            elif other: continue                                  # other reading: twelve months counted from the last FIRST only
+            last=d                                                # any earlier 8-K with the words counts, also one that was itself not a first
+    return sorted(out,key=lambda q:q[:3]),amended,len(F)
+
+def close_utc(d): return dt.datetime.combine(dt.date.fromisoformat(d),dt.time(16),NY).astimezone(dt.UTC).replace(tzinfo=None).isoformat()
+
+def control(M,k,n,i):                                             # the comparison group's mean for a stock whose own result is missing (same cells as ev.py/ev5.py)
+    ok=np.isfinite(M["ab"][:,k]); dv,vol=M["dv"][:,k],M["vol"][:,k]; q=np.searchsorted(LEV,dv,side="right"); w=ok&(q==q[i]); e=np.quantile(vol[w],[1/3,2/3]); t=np.searchsorted(e,vol)
+    return np.mean(np.clip(M["fw"][w&(t==t[i]),k],-60,60))
+
+def stat(x,days):                                                 # ev.summ's formula without its floor of 30 cases
+    x=np.array(x); wk=C.defaultdict(list); [wk[dt.date.fromisoformat(d).isocalendar()[:2]].append(v) for v,d in zip(x,days)]
+    m=x.mean(); se=np.sqrt(sum((sum(v)-len(v)*m)**2 for v in wk.values()))/len(x); return len(x),m,np.median(x),m/se,100*(x>0).mean()
+
+def main():
+    H,am,nf=hits(); o2=hits(True)[0]; print(f"filings with the words {nf}; firsts if twelve months ran from the last first only: {len(o2)} (added: {[(q[0],q[3]['names'][0][:28]) for q in o2 if q[2] not in {h[2] for h in H}]})\n (amendments left out: {[(x['date'],x['names'][0][:30]) for x in am]}), firsts in twelve months {len(H)}, of them dated 2022 or later {sum(h[0]>='2022' for h in H)}")
+    for name,mod,sub,lo,hi in ST:
+        E=importlib.import_module(mod); M={n:E.load(n) for n in(20,5)}; A=M[20]; days=A["days"]; D=len(days); cl=[close_utc(d) for d in days]; rows={}; tk={}
+        want={h[1] for h in H}
+        for f in glob.glob(f"{S}/edgar/{sub}/*.json"):
+            d=json.load(open(f))
+            if d["cik"] in want: tk.setdefault(d["cik"],[]).append(d["tk"]); rows.setdefault(d["cik"],{}).update({r[3]:r for r in d["rows"]})
+        print(f"\n===== {name}: prices {days[0]} to {days[-1]}"); why=C.Counter(); cases=[]; gone=[]; seen={}
+        for date,c,a,x in H:
+            r=rows.get(c,{}).get(a)
+            if r: t=r[0]
+            else:
+                k0=next((k for k in range(D) if days[k]>date),None)
+                if k0 is None: continue
+                t=A["opens"][k0]
+            k=next((k for k in range(D) if cl[k]>t),None)          # first session that could react: the first one still to close after the filing
+            if k is None or k+1>=D: why["too late"]+=lo<=date<=hi; continue
+            e=k+1
+            if not lo<=days[e]<=hi: continue
+            why["firsts in the stretch"]+=1; sym=[s for s in tk.get(c,[]) if s in A["T"]]
+            if not sym: why["no filings file or no prices"]+=1; gone.append((date,x["names"][0].split("  (CIK")[0], [s for s in x["names"][0].replace(")","").replace("(",",").replace(" ","").split(",") if s in A["T"]])); continue
+            i=max((A["T"][s] for s in sym),key=lambda j:np.nan_to_num(A["dv"][j,e])); s=[q for q in sym if A["T"][q]==i][0]
+            p,dv,vol=A["P"][i,e],A["dv"][i,e],A["vol"][i,e]; lab=f"{date} {s:5s} filed {t}{'' if r else '*'} react {days[k]} enter {days[e]} P {p:.2f} dv {dv:.1f}"
+            if not(p>=1 and dv>=2): why["under $1 or $2M"]+=1; print("  left out, small:",lab); continue
+            if not np.isfinite(vol): why["under 60 sessions of prices"]+=1; print("  left out, young:",lab); continue
+            if e-seen.get(i,-99)<20: why["again within 20"]+=1; continue
+            seen[i]=e; res={}
+            for n in(20,5):
+                v=M[n]["ab"][i,e]; note=""
+                if not np.isfinite(v):
+                    if e+n>D: note="unfinished"
+                    else:
+                        o=A["O"][i,e]; z=[q for q in A["C"][i,e:e+n] if np.isfinite(q)]
+                        if np.isfinite(o) and z: v=np.clip((z[-1]/o-1)*100,-60,60)-control(M[n],e,n,i); note="stopped: last price used"
+                        else: note="no open"
+                res[n]=(v,note,M[n]["fw"][i,e],(A["C"][i,e+n-1]/A["O"][i,e]-1)*100 if e+n<=D else np.nan)
+            alt=next(q for q in range(D+1) if q==D or A["opens"][q]>t)+1      # other reading: reaction = first session that OPENS after the filing
+            cases.append(dict(lab=lab,d=days[e],res=res,i=i,e=e,k=k,alt=alt,react=(A["C"][i,k]/A["C"][i,k-1]-1)*100,items=x["items"],exact=bool(r),vol=vol))
+        print(dict(why)); print("no price or filings file:",gone)
+        for c in cases: print(f"  {c['lab']} | react day {c['react']:+6.1f}% | raw20 {c['res'][20][2]:+6.1f} less peers {c['res'][20][0]:+6.1f} {c['res'][20][1]} | raw5 {c['res'][5][2]:+6.1f} less peers {c['res'][5][0]:+6.1f} {c['res'][5][1]} | {','.join(c['items'])}")
+        for n in(20,5):
+            w=[(c["res"][n][0],c["d"]) for c in cases if np.isfinite(c["res"][n][0])]; v,d=zip(*w); s=stat(v,d); u=E.summ(v,d); o=sorted(v)
+            print(f"{name} hold {n:2d}: n={s[0]} mean {s[1]:+.2f} median {s[2]:+.2f} t {s[3]:+.2f} (E.summ: {'under 30, none' if u is None else round(u[3],2)}) up {s[4]:.0f}% | without the most extreme on each side {np.mean(o[1:-1]):+.2f} | lowest {o[0]:+.1f} highest {o[-1]:+.1f} | raw mean {np.nanmean([c['res'][n][2] for c in cases]):+.2f} | first session still held: weeks {len({dt.date.fromisoformat(q).isocalendar()[:2] for q in d})}")
+            y=C.defaultdict(list); [y[q[:4]].append(z) for z,q in w]; print("    by year "+" ".join(f"{q}: {np.mean(z):+.1f} ({len(z)})" for q,z in sorted(y.items())))
+            z=[(M[n]["ab"][c["i"],c["alt"]],days[c["alt"]]) for c in cases if c["alt"]<D and np.isfinite(M[n]["ab"][c["i"],c["alt"]])]; print(f"    if a filing during the session counts from the next one: moved {sum(c['alt']!=c['e'] for c in cases)}, mean {np.mean([q[0] for q in z]):+.2f} (n {len(z)})")
+            print(f"    results were cut at +-60% by ev.load; with this stock's own uncut return the mean is {np.nanmean([c['res'][n][0]-c['res'][n][2]+c['res'][n][3] for c in cases]):+.2f}; cut cases {sum(abs(c['res'][n][2])>=60 for c in cases)}")
+        print(f"cases whose 8-K also carries item 2.02 (results): {sum('2.02' in c['items'] for c in cases)} of {len(cases)}; reaction day of -10% or worse: {sum(c['react']<=-10 for c in cases)}; acceptance time from the filing row: {sum(c['exact'] for c in cases)}")
+main()

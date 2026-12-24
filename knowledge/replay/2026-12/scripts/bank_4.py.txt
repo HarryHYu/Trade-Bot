@@ -1,0 +1,107 @@
+"""Test 4 of knowledge/replay/2026-12/bank_tests.md: an earlier one-day crash, then a multiple of the low.
+Rule: one day of -60% or worse (close on close) in the last 500 sessions, and the close is for the first time three times the lowest close
+since (crash day's close included). $1+ and $2M+ a day at entry. Enter at the next open, hold 20. One case per stock in 20 sessions.
+Fixed before any result was looked at (after viewing only prices up to and around the signal):
+ A each crash has its own low and its own first time; several crashes hitting on the same day are one case
+ B closes from mat5 (from Jan 2021) are joined to mat (from 24 Dec 2024; the year both cover is identical) so that late cases have their 500 sessions
+ C false jumps of the data are not price moves: (1) a day of x2+ or x0.4- with a recorded split of like size (within x1.5) within 5 sessions and
+   turnover under 20 times the 20 sessions before; (2) a day of x2.5+ with turnover under 3 times the usual: a reverse split the data missed or put
+   on another day; (3) a -60% day that is a distribution: recorded within a session, and adding it back leaves less than -60%
+ D $1+ is judged on the price of that day; mat5 counts only splits up to Dec 2025 although its prices are already divided by the 2026 splits, so its
+   P is too high for stocks that split later. Here every split of both files is counted (not the ones the closes ignore, see C2)
+ E result = ab of ev5/ev (hold 20). If a false jump falls inside the 20 sessions the stock's own return is taken without it
+"""
+import sys,os,json,numpy as np,datetime as dt,collections as Co,warnings; warnings.filterwarnings("ignore")
+S="/tmp/claude-0/-home-user-trade-bot/be52eb79-90d2-5f90-97b7-511b4804d4a5/scratchpad"; sys.path[:0]=[S+"/edgar",S+"/bank/out_4_a"]
+import ev5,ev; from t4_jumps import events
+H=20
+a,b=({k:z[k] for k in z.files} for z in(np.load(S+"/edgar/mat5.npz",allow_pickle=True),np.load(S+"/edgar/mat.npz",allow_pickle=True)))
+da=[str(x) for x in a["days"]]; db=[str(x) for x in b["days"]]; n0=da.index(db[0]); days=da[:n0]+db; ix={d:i for i,d in enumerate(days)}; D=len(days); Ta={str(t):i for i,t in enumerate(a["T"])}
+def series(t,i):
+    o=[]
+    for k in("C","V","O"):
+        x=np.full(D,np.nan); x[n0:]=b[k][i]; 
+        if t in Ta: x[:n0]=a[k][Ta[t]][:n0]
+        o.append(x)
+    return o
+def false_jumps(C,V,sp):                     # {day: factor to take out of the move into that day}
+    k=np.where(np.isfinite(C))[0]; x=C[k]; m=x*np.nan_to_num(V[k]); g=x[1:]/x[:-1]; F={}
+    for q in np.where((g>=2)|(g<=.4))[0]+1:
+        r=g[q-1]; use=m[max(0,q-20):q].mean(); near=[s for d,s in sp.items() if abs(int(np.searchsorted(days,d))-int(k[q]))<=5]
+        like=[z for s in near for z in(s,1/s) if 1/1.5<=r/z<=1.5]
+        if like and m[q]<20*use or like and use==0: F[int(k[q])]=min(like,key=lambda z:abs(np.log(r/z)))
+        elif r>=2.5 and m[q]<3*use: F[int(k[q])]=r
+    return F
+def true_price(C,sp,F):                      # what a share cost that day
+    f=np.ones(D)
+    for d,s in sp.items():
+        j=int(np.searchsorted(days,d)); w=np.zeros(D,bool); w[:j]=True
+        if s<1:
+            hit=[q for q,m in F.items() if q<=j+5 and 1/1.5<=m*s<=1.5]          # closes before q were never divided by this split
+            if hit: w[:max(hit)]=False
+        f[w]*=s
+    return C*f
+def signals(C,F,sp,dv,clean=True,look=500):
+    k=np.where(np.isfinite(C))[0]; x=C[k].copy(); pos={int(q):n for n,q in enumerate(k)}; out=[]
+    if clean:
+        for q,m in sorted(F.items()): x[:pos[q]]*=m
+    r=x[1:]/x[:-1]-1
+    for q in np.where(r<=-.6)[0]+1:
+        if clean:
+            cash=[v for d,v in dv.items() if abs(int(np.searchsorted(days,d))-int(k[q]))<=1]; later=np.prod([s for d,s in sp.items() if d>=days[k[q]]] or [1.])
+            if any(-.6<(x[q]+v*z)/x[q-1]-1<1 for v in cash for z in(1,1/later)): continue
+        lo=np.inf
+        for j in range(q,len(x)):
+            if k[j]-k[q]>look: break
+            lo=min(lo,x[j])
+            if x[j]>=3*lo: out.append((int(k[q]),int(k[j]),float(r[q-1]),float(x[j]/lo))); break
+    return out
+M={"2022-25":ev5.load(H),"since Oct 2025":ev.load(H)}; RNG={"2022-25":("2022-01-01","2025-09-26"),"since Oct 2025":("2025-10-01","2026-12-31")}
+def run(clean=True,look=500,join=True,tool_price=False,last_only=False):
+    out={}; info=Co.Counter()
+    for i,t in enumerate(b["T"]):
+        t=str(t); C,V,O=series(t,i)
+        if not join: pass
+        k=np.isfinite(C); x=C[k]
+        if not (x[1:]/x[:-1]<=.4).any(): continue
+        sp,dv=EV.setdefault(t,events(t)) if t not in EV else EV[t]; F=false_jumps(C,V,sp); P=true_price(C,sp,F); sg={}
+        for c,j,r,mult in signals(C,F if clean else {},sp,dv,clean,look): sg.setdefault(j,[]).append((c,r,mult))
+        allc=[k2 for k2 in np.where(k)[0]]
+        last=-99
+        for j in sorted(sg):
+            e=j+1
+            if e>=D: continue
+            for nm,(lo,hi) in RNG.items():
+                if not lo<=days[e]<=hi: continue
+                m=M[nm]; row=m["T"].get(t); kk=m["days"].index(days[e])
+                if row is None: info[nm,"not in table"]+=1; continue
+                if nm=="since Oct 2025" and not join and all(c<=n0 for c,_,_ in sg[j]): continue
+                p=m["P"][row,kk] if tool_price else P[j]
+                if not (p>=1 and m["dv"][row,kk]>=2): info[nm,"price or turnover too low"]+=1; continue
+                if e-last<20: info[nm,"same stock within 20 sessions"]+=1; continue
+                ab=m["ab"][row,kk]; fw=m["fw"][row,kk]; x=e+H-1
+                if e+H-1>=D: info[nm,"20 sessions not over"]+=1; continue
+                if not np.isfinite(ab): info[nm,"no result in table"]+=1; miss.append((t,days[e],p,m["P"][row,kk],fw)); continue
+                raw=(C[x]/O[e]-1)*100; ctl=fw-ab; fj=[q for q in F if e<q<=x]
+                if clean and fj: raw=(C[x]/O[e]/np.prod([F[q] for q in fj])-1)*100; info[nm,"false jump inside the hold"]+=1
+                last=e; out.setdefault(nm,[]).append(dict(t=t,day=days[e],crash=[(days[c],round(r,3)) for c,r,_ in sg[j]],mult=sg[j][0][2],gap=j-sg[j][-1][0],P=float(p),toolP=float(m["P"][row,kk]),dv=float(m["dv"][row,kk]),raw=float(raw),ctl=float(ctl),ab=float(np.clip(raw,-60,60)-ctl),tab=float(ab),fj=[(days[q],round(F[q],3)) for q in fj],entry=float(O[e]),exit=float(C[x]),xday=days[x]))
+    return out,info
+EV={}; miss=[]
+def line(lab,X,key="ab"):
+    if len(X)<30: print(f"{lab:62s} n={len(X)} "+(f"mean {np.mean([x[key] for x in X]):+.2f}" if X else "")+" (under 30)"); return
+    n,m,md,t,u=ev.summ([x[key] for x in X],[x["day"] for x in X]); print(f"{lab:62s} n={n:4d} mean {m:+6.2f} median {md:+6.2f} t {t:+5.2f} up {u:.1f}%"); return n,m,md,t,u
+if __name__=="__main__":
+    R,info=run(); miss1=list(miss); print("dropped:",dict(info)); print("no result:",miss1)
+    for nm,X in R.items():
+        print("\n=====",nm); line("THE RULE",X); s=sorted(X,key=lambda x:x["ab"]); line("  without the most extreme case on each side",s[1:-1]); line("  without the five most extreme on each side",s[5:-5])
+        line("  own return not cut at +-60%",[dict(x,u=x["raw"]-x["ctl"]) for x in X],"u"); line("  own return, nothing subtracted",X,"raw"); line("  result straight from the table (false jumps in the hold left in)",X,"tab")
+        y=Co.defaultdict(list); [y[x["day"][:4]].append(x["ab"]) for x in X]; print("  by year",{k:(len(v),round(float(np.mean(v)),2)) for k,v in sorted(y.items())}); print("  stocks",len({x["t"] for x in X}),"weeks",len({dt.date.fromisoformat(x["day"]).isocalendar()[:2] for x in X}),"cut at 60:",sum(abs(x["raw"])>60 for x in X))
+        print("  worst",[(x["t"],x["day"],round(x["raw"]),round(x["ab"],1)) for x in s[:4]]," best",[(x["t"],x["day"],round(x["raw"]),round(x["ab"],1)) for x in s[-6:]])
+    json.dump(R,open(S+"/bank/out_4_a/cases.json","w"))
+    print("\n===== other readings (for the comparison only)")
+    for lab,kw in(("table's own P for the $1 line",dict(tool_price=True)),("no cleaning of jumps, table's P",dict(clean=False,tool_price=True)),("no cleaning of jumps, corrected P",dict(clean=False)),("late cases: only crashes inside mat.npz",dict(join=False)),("250 sessions back instead of 500",dict(look=250))):
+        r,_=run(**kw)
+        for nm in RNG: line(f"{lab} | {nm}",r.get(nm,[]),"tab" if kw.get("clean") is False else "ab")
+    print("\n===== cases")
+    for nm,X in R.items():
+        for x in sorted(X,key=lambda x:x["day"]): print(nm[:7],f"{x['t']:6s} in {x['day']} at {x['entry']:.4g} out {x['xday']} {x['exit']:.4g} own {x['raw']:+7.1f} alike {x['ctl']:+5.1f} result {x['ab']:+7.1f} | crash {x['crash']} x{x['mult']:.1f} P {x['P']:.2f}"+(f" (table {x['toolP']:.2f})" if abs(x['toolP']/x['P']-1)>.02 else "")+f" ${x['dv']:.1f}M {x['fj'] or ''}")

@@ -1,0 +1,84 @@
+# Test 6 (bank_tests.md): first 8-K in twelve months with the words "explore strategic alternatives".
+# Usage: test6.py old|new 20|60   -> prints the group, writes cases_<stretch>_<hold>.json beside this file
+import sys,json,glob,re,bisect,importlib,os,warnings,datetime as dt,collections as C,numpy as np
+warnings.filterwarnings("ignore")
+S="/tmp/claude-0/-home-user-trade-bot/be52eb79-90d2-5f90-97b7-511b4804d4a5/scratchpad"; HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,S+"/edgar")
+per,N=sys.argv[1],int(sys.argv[2]); new=per=="new"
+E=importlib.import_module("ev" if new else "ev5"); lo,hi=("2025-10-01","2026-12-31") if new else ("2022-01-01","2025-09-26"); sub="sub" if new else "sub5"; px="ux2" if new else "ux5"
+M=E.load(N); days=[str(d) for d in M["days"]]; D=len(days); O,Cl,P,dv,vol,ab,fw=(M[k] for k in("O","C","P","dv","vol","ab","fw"))
+
+# 1. companies: CIK -> ticker and filing times
+tk={}; acc={}
+for f in glob.glob(f"{S}/edgar/{sub}/*.json"):
+    d=json.load(open(f)); c=int(d["cik"]); assert c not in tk; tk[c]=d["tk"]; acc[c]=d["rows"]
+# 2. the search results: one entry per company and filing (a filing can hit in several documents)
+H=json.load(open(S+"/bank/6_alternatives.json")); fil=C.defaultdict(dict); name={}
+for v in H.values():
+    for c,n in zip(v["ciks"],v["names"]):
+        c=int(c); name[c]=n; e=fil[c].setdefault(v["adsh"],dict(date=v["date"],form=v["form"],types=set(),items=v["items"])); assert e["date"]==v["date"]; e["types"].add(v["type"])
+# 3. first in twelve months: no other hit of the company in the 365 days before (whether or not that one was tradable)
+first=[]
+for c,F in fil.items():
+    t={r[3]:r[0] for r in acc.get(c,[])}
+    L=sorted((e["date"],t.get(a,"9"),a) for a,e in F.items()); prev=None
+    for d,at,a in L:
+        if prev is None or (dt.date.fromisoformat(d)-dt.date.fromisoformat(prev)).days>365: first.append((c,a,d,None if at=="9" else at,F[a]))
+        prev=d
+# 4. entry
+def ctl(k,i,x):      # mean of the stock's size-and-volatility group at session k, own code; x = returns of all stocks from k
+    L=[2,5,10,20,50,200,1e9]; m=(dv[:,k]>=2)&(P[:,k]>=1)&np.isfinite(x)&np.isfinite(vol[:,k]); q=np.searchsorted(L,dv[:,k],side="right"); w=m&(q==q[i]); e=np.quantile(vol[w,k],[1/3,2/3]); g=np.searchsorted(e,vol[:,k]); return x[w&(g==g[i])]
+cases=[]; out=C.Counter(); lost=[]; notrade=[]
+for c,a,d,at,e in first:
+    k=bisect.bisect_right(M["opens"],at) if at else bisect.bisect_right(days,d)
+    if at is None and not(lo<=d<=hi): continue
+    if k>=D:
+        if lo<=d<=hi: out["filed, no session open yet"]+=1
+        continue
+    if not lo<=days[k]<=hi: continue
+    out["first mentions in the stretch"]+=1
+    if c not in tk: out["  company not in the filings folder"]+=1; out["     of these, no ticker in the search result (no longer listed)"]+=not re.search(r"\([A-Z][A-Z0-9,\- .]*\)\s+\(CIK",name[c]); lost.append((d,name[c])); continue
+    i=M["T"].get(tk[c])
+    if i is None: out["  no prices"]+=1; continue
+    if not np.isfinite(O[i,k]) or not np.isfinite(P[i,k]) or k<60: out["  not trading at entry"]+=1; continue
+    if not(P[i,k]>=1 and dv[i,k]>=2): out["  under $1 or under $2M a day"]+=1; continue
+    out["  $1+ and $2M+"]+=1; b=k+N-1
+    if b>=D: out["    hold not finished when the prices end"]+=1; notrade.append((days[k],tk[c],round(float((Cl[i,D-1]/O[i,k]-1)*100),1))); continue
+    stopped=not np.isfinite(ab[i,k])
+    if stopped:                                       # stopped trading inside the hold: sold at the last close
+        j=max(x for x in range(k,b+1) if np.isfinite(Cl[i,x])) if np.isfinite(Cl[i,k:b+1]).any() else None
+        if j is None: out["    no close at all in the hold"]+=1; continue
+        r=np.clip((Cl[i,j]/O[i,k]-1)*100,-60,60); x=fw[:,k].copy(); x[i]=r; res=r-ctl(k,i,x).mean(); raw=(Cl[i,j]/O[i,k]-1)*100; out["    stopped trading inside the hold, sold at the last close"]+=1
+    else:
+        res=ab[i,k]; raw=(Cl[i,b]/O[i,k]-1)*100; g=ctl(k,i,fw[:,k]); assert abs(np.clip(raw,-60,60)-g.mean()-res)<1e-6      # E.load's number, checked by own code
+    un=(Cl[:,b]/O[:,k]-1)*100
+    if stopped: un[i]=raw
+    ev=json.load(open(f"{S}/replay/{px}/{tk[c]}.json")).get("events") or {}; w0,w1=days[k-1],days[b]; ds=lambda x:dt.datetime.fromtimestamp(x["date"],dt.UTC).date().isoformat()
+    cases.append(dict(tk=tk[c],name=name[c],cik=c,adsh=a,filed=d,accepted=at,k=k,entry=days[k],exit=days[b],res=float(res),raw=float(raw),noclip=float(raw-ctl(k,i,un).mean()),open=float(O[i,k]),close=float(Cl[i,b]),prev=float(P[i,k]),dv=float(dv[i,k]),vol=float(vol[i,k]),gap=float((O[i,k]/Cl[i,k-1]-1)*100),
+        form=e["form"],types=sorted(e["types"]),items=e["items"],split=[(ds(x),x["numerator"],x["denominator"]) for x in (ev.get("splits") or {}).values() if w0<=ds(x)<=w1],div=float(sum(x["amount"] for x in (ev.get("dividends") or {}).values() if days[k]<ds(x)<=w1)/O[i,k]*100),jump=float(np.nanmax(np.abs(Cl[i,k-60:b+1]/Cl[i,k-61:b]-1))*100)))
+cases.sort(key=lambda x:(x["entry"],x["tk"]))
+assert len({(x["tk"],x["adsh"]) for x in cases})==len(cases)
+by=C.defaultdict(list); [by[x["tk"]].append(x["k"]) for x in cases]; assert all(b-a>=20 for v in by.values() for a,b in zip(v,v[1:]))     # one case per stock in 20 sessions
+json.dump(cases,open(f"{HERE}/cases_{per}_{N}.json","w"),indent=0)
+
+# 5. the numbers
+def show(lab,X,key="res"):
+    v=np.array([x[key] for x in X]); s=E.summ(v,[x["entry"] for x in X]) if len(v) else None
+    if s: print(f"{lab:66s} n={s[0]:4d} mean {s[1]:+6.2f} median {s[2]:+6.2f} t {s[3]:+5.2f} up {s[4]:3.0f}%")
+    elif len(v): print(f"{lab:66s} n={len(v):4d} mean {v.mean():+6.2f} median {np.median(v):+6.2f} t  none up {100*(v>0).mean():3.0f}%")
+print(f"===== {per} stretch, entries {lo} to {hi}, hold {N} sessions; prices {days[0]} to {days[-1]}")
+for k,v in out.items(): print(f"{k:66s} {v}")
+if notrade: print("unfinished (entry, ticker, raw % so far):",notrade)
+show("THE GROUP",cases); o=sorted(cases,key=lambda x:x["res"]); show("  without the most extreme case on each side",o[1:-1])
+print("  years:"," ".join(f"{y}: n={len(v)} {np.mean(v):+.2f}" for y,v in sorted({y:[x["res"] for x in cases if x["entry"][:4]==y] for y in {x["entry"][:4] for x in cases}}.items())))
+print("--- checks, not part of the rule")
+show("  the same without the cut at +-60%",cases,"noclip"); show("  raw return, nothing subtracted",cases,"raw")
+for x in cases: x["withdiv"]=x["res"]+x["div"]
+show("  dividends paid in the hold added",cases,"withdiv")
+ag=lambda x:all(re.match(r"EX-(10|1|2|3|4)(\.|$)",t) for t in x["types"])
+show("  words only in an attached contract (EX-1/2/3/4/10)",[x for x in cases if ag(x)]); show("  words in the 8-K itself or a press release",[x for x in cases if not ag(x)])
+show("  $5+ and $20M+ a day",[x for x in cases if x["prev"]>=5 and x["dv"]>=20])
+print("  8-K/A among the cases:",sum(x["form"]!="8-K" for x in cases),"| no exact time:",sum(x["accepted"] is None for x in cases),"| split inside the hold:",[(x["tk"],x["split"]) for x in cases if x["split"]],"| cut at 60:",[(x["tk"],round(x["raw"])) for x in cases if abs(x["raw"])>60])
+print("  dividends over 3% in the hold:",[(x["tk"],x["entry"],round(x["div"],1)) for x in cases if x["div"]>3])
+f=lambda x:print(f"   {x['tk']:6s} filed {x['filed']} accepted {x['accepted']} entry {x['entry']} exit {x['exit']} open {x['open']:.2f} close {x['close']:.2f} raw {x['raw']:+.1f} result {x['res']:+.1f} gap at entry {x['gap']:+.1f} ${x['dv']:.0f}M {'/'.join(x['types'])}")
+print("  five worst"); [f(x) for x in o[:5]]; print("  five best"); [f(x) for x in o[-5:]]; print("  five in the middle of time"); [f(x) for x in cases[len(cases)//2:len(cases)//2+5]]
+print("  not in the folder, sample:",[n.split("(CIK")[0].strip() for _,n in sorted(lost)][:200])

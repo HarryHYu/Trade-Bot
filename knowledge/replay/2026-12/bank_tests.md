@@ -24,3 +24,31 @@ Each test is written twice, by two agents who do not see each other's work. If t
 | 8 | After a rejection by the FDA, watch for a second leg down | First 8-K in twelve months with the words "received a complete response letter". $1+ and $2M+ a day. Enter at the open after the first session that could react, hold 20. Beside it: 5 sessions | Falls |
 
 Not tested: lessons about one named company, product or date; lessons that say where to look (a register, a calendar, a press page) without saying which way the price goes.
+
+## Result (24 December 2026)
+
+Sixteen agents, two for each test, none saw another's work. Verdicts agreed in all eight. One pair differed by 0.37 points (test 3), and the reason was a mistake in the shared price table: for 2022 to 2025 it did not know the share mergers of 2026, so 549 stocks looked too expensive. The numbers below are with the corrected table.
+
+| | 2022 to September 2025 | Since October 2025 | Verdict |
+|---|---|---|---|
+| 1 Peers did badly / well | +0.1% / +0.2% (2,800 each, t 0.3 and 1.1) | +0.1% / +0.6% (1,229 each, t 0.4 and 1.7) | says nothing |
+| 2 Same quarter a year ago bad / good | +0.1% / +0.3% (2,900 each, t 0.4 and 1.6) | +0.8% / -0.3% (1,550 each, t 3.0 and -0.7) | says nothing |
+| 3 Merger closed with new shares, 10 sessions | **-5.5%** (218, t -4.3) | **-5.7%** (149, t -4.2) | **holds** |
+| 3 beside it: closed without new shares | -0.2% (788, t -0.5) | -0.6% (439, t -1.2) | |
+| 4 Crash of 60% once, then three times the low, 20 sessions | **-19.6%** (93, t -4.8) | **-22 to -24%** (72 to 74, t -5.8) | **holds** |
+| 5 +15% in a day, very large stock | +1.4% (247, t 1.5) | -2.0% (200, t -1.8) | says nothing |
+| 6 "Explore strategic alternatives", 20 sessions | +1.9% (181, t 1.7) | +4.4% (118, t 2.8) | says nothing |
+| 7 Crushed stock, new chief executive | -2.5% (20) | -9.7% (5) | too few |
+| 8 After an FDA rejection, 20 sessions | +10.2% (17) | +3.4% (8) | too few, and no second fall |
+
+To be careful with:
+
+- **Test 3** is mostly the new shares, not the merger: new unregistered shares without a merger fall too (-2.9% and -4.6%), which the bot has traded as a rule since December. Blank-cheque mergers fall most (-12 to -16%); without them -3.6% (171) and -4.5% (133). In stocks at $5+ and $20M+ a day -3.1% (72, t -1.9) and -4.1% (73, t -2.5). A lesson with a number, not a new trade.
+- **Test 4** is mostly the jump, not the old crash. Those that had doubled within five days: -28% and -35%; the others -11% (45) and -2% (27). Stocks that doubled without an earlier crash fall almost as much (-20% and -25%), which is the rule the bot trades already. Without the cap on single results the first stretch has t -2.6, just short.
+- **Test 6** did not ask what it meant to: in 144 of 181 cases the words stood only in a contract attached to the filing. Where they stood in the text itself: 37 cases, +1.5%, t 0.4.
+- **Test 2** since October 2025 points the other way (t 3.0). One stretch only, so nothing.
+- Stocks that have left the market are missing from the prices. For 3 and 4 the truth is probably worse than the table.
+
+Scripts: `scripts/bank_1.py.txt` to `bank_8.py.txt`.
+
+The bank was sorted at the same time: 41 lessons (not 43). 30 of the 40 in `knowledge/movers/` are now shown to the models, reworded so that they fit any company, with the number where there is one. Ten are left out: they repeat another, stand in the instructions already, or were refuted. The last one stands in `external_factors.md`.

@@ -1,0 +1,98 @@
+#!/usr/bin/env python
+"""Test 3 of bank_tests.md: 8-K with items 2.01 and 3.02 in ONE filing (merger closed, new shares issued). $1+, $2M+ a day, enter at the first open after the filing, hold 10. Beside it: 2.01 without 3.02.
+Order of the filters: form is exactly "8-K" -> entry session inside the stretch -> price/turnover known at the open -> one case per stock in 20 sessions (first kept) -> result."""
+import sys, os, json, glob, bisect, importlib, warnings, collections as C, numpy as np
+warnings.filterwarnings("ignore")
+S = "/tmp/claude-0/-home-user-trade-bot/be52eb79-90d2-5f90-97b7-511b4804d4a5/scratchpad"; sys.path.insert(0, S + "/edgar"); sys.dont_write_bytecode = True
+OUT = S + "/bank/out_3_b"; HOLD = 10; GAP = 20; MINP, MINDV = 1.0, 2.0
+STR = {"2022-25": ("ev5", "sub5", "2022-01-01", "2025-09-26"), "since Oct 2025": ("ev", "sub", "2025-10-01", "2026-12-31")}
+GROUPS = ("2.01 + 3.02", "2.01 without 3.02")
+
+def filings(sub, forms=("8-K",)):
+    """(ticker, sic, accepted, both?, id, form, all items) of every 8-K that carries 2.01; each filing id once"""
+    seen = set()
+    for f in sorted(glob.glob(f"{S}/edgar/{sub}/*.json")):
+        d = json.load(open(f))
+        for t, form, items, fid, doc in d["rows"]:
+            it = {x.strip() for x in (items or "").split(",")}
+            if form in forms and "2.01" in it and fid not in seen: seen.add(fid); yield d["tk"], d["sic"], t, "3.02" in it, fid, form, items
+
+def collect(M, sub, lo, hi, forms=("8-K",), minp=MINP, mindv=MINDV, verbose=None):
+    days, opens, R = M["days"], M["opens"], C.defaultdict(list); cnt = C.Counter()
+    for tk, sic, t, both, fid, form, items in filings(sub, forms):
+        g = GROUPS[0] if both else GROUPS[1]; cnt[g, "0 filings in file"] += 1; k = bisect.bisect_right(opens, t)
+        if k >= len(days) or not lo <= days[k] <= hi: cnt[g, "1 outside stretch"] += 1; continue
+        i = M["T"].get(tk)
+        if i is None: cnt[g, "2 no prices for ticker"] += 1; continue
+        p, dv = M["P"][i, k], M["dv"][i, k]
+        if not np.isfinite(p): cnt[g, "3 no close the day before (not trading then)"] += 1; continue
+        if not (p >= minp and dv >= mindv): cnt[g, "4 under $%g or $%gM" % (minp, mindv)] += 1; continue
+        R[g].append(dict(i=i, k=k, tk=tk, sic=sic, t=t, id=fid, form=form, items=items, day=days[k], p=p, dv=dv, vol=M["vol"][i, k]))
+    out = {}
+    for g in GROUPS:
+        last = {}; keep = []
+        for c in sorted(R[g], key=lambda c: (c["k"], c["tk"], c["t"])):
+            if c["k"] - last.get(c["i"], -10**6) < GAP: cnt[g, "5 same stock inside 20 sessions"] += 1; continue
+            last[c["i"]] = c["k"]; i, k = c["i"], c["k"]; c["ab"], c["fw"] = M["ab"][i, k], M["fw"][i, k]
+            c["end"] = k + HOLD - 1 < len(days); c["exit"] = days[k + HOLD - 1] if c["end"] else None
+            c["raw"] = (M["C"][i, k + HOLD - 1] / M["O"][i, k] - 1) * 100 if c["end"] else np.nan; keep.append(c)
+            if not np.isfinite(c["ab"]): cnt[g, "6 ten sessions not over yet" if not c["end"] else "7 NO RESULT though time enough (stopped trading / no price)"] += 1
+        out[g] = keep
+    return out, cnt
+
+def line(name, x, d):
+    import ev5
+    s = ev5.summ(x, d)
+    if s is None: print(f"  {name:58s} n={len(x):5d} mean {np.mean(x) if len(x) else float('nan'):+6.2f}  (under 30: no t)"); return None
+    print(f"  {name:58s} n={s[0]:5d} mean {s[1]:+6.2f} median {s[2]:+6.2f} t {s[3]:+5.2f} up {s[4]:.1f}%"); return s
+
+def main():
+    res = []; cases = {}
+    for per, (mod, sub, lo, hi) in STR.items():
+        E = importlib.import_module(mod); M = E.load(HOLD); print(f"\n===== {per}: entries {lo} to {hi}, matrix {M['days'][0]} to {M['days'][-1]}")
+        A, cnt = collect(M, sub, lo, hi); Cl, O, T = M["C"], M["O"], M["days"]
+        for g in GROUPS:
+            print(f"--- {g}"); [print(f"      {n:62s}{v:6d}") for (gg, n), v in sorted(cnt.items()) if gg == g]
+            K = [c for c in A[g] if np.isfinite(c["ab"])]; x = [c["ab"] for c in K]; d = [c["day"] for c in K]; s = line("RESULT (hold 10, against like stocks)", x, d); cases[per + "|" + g] = K
+            res.append(dict(name=g, stretch=per, hold=HOLD, n=len(x), mean=round(float(np.mean(x)), 3), median=round(float(np.median(x)), 3), t=round(float(s[3]), 2) if s else None, up_pct=round(float(100 * np.mean(np.array(x) > 0)), 1)))
+            # ---- checks: nothing here changes the result above
+            o = np.argsort(x); print("   checks"); tr = lambda m: ([x[j] for j in o[m:-m]], [d[j] for j in o[m:-m]])
+            line("without the most extreme case on each side", *tr(1)); line("without the 5 most extreme on each side", *tr(5))
+            line("own move, nothing subtracted (cut at +-60)", [c["fw"] for c in K], d); line("own move, nothing cut", [c["raw"] for c in K], d)
+            line("against like stocks, own move not cut at +-60", [c["raw"] - (c["fw"] - c["ab"]) for c in K], d); print("      moves cut at +-60:", sum(abs(c["raw"]) > 60 for c in K))
+            # a stock that stopped trading: take the last close there was
+            miss = [c for c in A[g] if c["end"] and not np.isfinite(c["ab"])]; xx, dd = list(x), list(d)
+            for c in miss:
+                i, k = c["i"], c["k"]; w = Cl[i, k:k + HOLD]; w = w[np.isfinite(w)]; r = (w[-1] / O[i, k] - 1) * 100 if len(w) and np.isfinite(O[i, k]) else np.nan
+                print(f"      no result: {c['tk']} entry {c['day']} price ${c['p']:.2f} dv {c['dv']:.1f} vol {c['vol']} last close gives {r:+.1f}")
+                if np.isfinite(r): xx.append(np.clip(r, -60, 60)); dd.append(c["day"])
+            if len(xx) > len(x): line("with stopped stocks at their last close (no subtraction)", xx, dd)
+            sp = [c for c in K if c["vol"] < .01]; print("      shell-like before (usual daily swing under 1%):", len(sp)); 
+            if sp: line("  only those", [c["ab"] for c in sp], [c["day"] for c in sp]); ns = [c for c in K if c["vol"] >= .01]; line("  all others", [c["ab"] for c in ns], [c["day"] for c in ns])
+            hv = [c for c in K if c["p"] >= 5 and c["dv"] >= 20]; line("$5+ and $20M+ a day", [c["ab"] for c in hv], [c["day"] for c in hv])
+            y = C.defaultdict(list); [y[c["day"][:4]].append(c["ab"]) for c in K]; print("      by year: " + "  ".join(f"{a}: {np.mean(v):+.2f} (n={len(v)})" for a, v in sorted(y.items())))
+            w = C.Counter(c["day"] for c in K); print("      busiest entry days:", w.most_common(3), " stocks counted more than once:", sum(v > 1 for v in C.Counter(c["tk"] for c in K).values()))
+            jump = []                                                          # a split read as a crash: one-day moves over the entry day and the hold beyond x2.5 or under x0.4
+            for c in K:
+                i, k = c["i"], c["k"]; r = Cl[i, k - 1:k + HOLD]; q = r[1:] / r[:-1]; q = q[np.isfinite(q)]
+                if (q > 2.5).any() or (q < .4).any() or not .4 < O[i, k] / Cl[i, k - 1] < 2.5: jump.append((c["tk"], c["day"], round(float(q.min()), 2), round(float(q.max()), 2), round(c["ab"], 1)))
+            print("      one-day moves beyond x2.5 / x0.4 in the hold:", jump)
+            print("      lowest: " + ", ".join(f"{K[j]['tk']} {K[j]['day']} {x[j]:+.1f}" for j in o[:6])); print("      highest: " + ", ".join(f"{K[j]['tk']} {K[j]['day']} {x[j]:+.1f}" for j in o[::-1][:6]))
+        # other readings of the open points, for the size of the choice only
+        print("--- other readings (not the result)")
+        for nm, kw in (("8-K/A and 8-K12B/12G3 counted too", dict(forms=("8-K", "8-K/A", "8-K12B", "8-K12G3", "8-K12B/A", "8-K12G3/A"))), ("8-K12B/12G3 counted too, no 8-K/A", dict(forms=("8-K", "8-K12B", "8-K12G3")))):
+            B, _ = collect(M, sub, lo, hi, **kw)
+            for g in GROUPS: line(f"{nm}: {g}", [c["ab"] for c in B[g] if np.isfinite(c["ab"])], [c["day"] for c in B[g] if np.isfinite(c["ab"])])
+        allc = sorted([(c["k"], c["i"], g == GROUPS[0], c) for g in GROUPS for c in A[g]], key=lambda z: z[:2]); last = {}; J = C.defaultdict(list)
+        for k, i, b, c in allc:
+            if k - last.get(i, -10**6) >= GAP: last[i] = k; J[b].append(c)
+        for b, g in ((True, GROUPS[0]), (False, GROUPS[1])): line(f"20 sessions counted over both groups together: {g}", [c["ab"] for c in J[b] if np.isfinite(c["ab"])], [c["day"] for c in J[b] if np.isfinite(c["ab"])])
+        del M
+    json.dump(dict(result=res, cases={k: [{a: (float(b) if isinstance(b, np.floating) else b) for a, b in c.items()} for c in v] for k, v in cases.items()}), open(OUT + "/cases.json", "w"))
+    print("\n===== RESULT"); [print(json.dumps(r)) for r in res]
+    a = {(r["name"], r["stretch"]): r for r in res}
+    for g in GROUPS:
+        f, s = a[g, "2022-25"], a[g, "since Oct 2025"]
+        big = abs(f["mean"]) >= 1 and f["t"] is not None and abs(f["t"]) >= 2.7 and f["mean"] * s["mean"] > 0
+        print(f"rule, {g}:", "undecided, few cases" if f["n"] < 40 else ("HOLDS" if f["mean"] < 0 else "TURNED ROUND") if big else "says nothing by itself")
+if __name__ == "__main__": main()

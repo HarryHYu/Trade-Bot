@@ -20,4 +20,4 @@ Written on 24 December 2026 before any price was looked at. The lessons bank tel
 | 2022 to September 2025 (13) | typical +1.8%, average +0.9%, 7 of 13 ahead | typical +2.1% |
 | Since October 2025 (1) | -23% (FRHC) | -6% |
 
-By the rule nothing is decided. The lesson stays a place to look and says so: untested, few cases, no fall to be seen in them. Stocks that have since left the market are missing here, so the truth may be worse than the table.
+By the rule nothing is decided. The lesson stays a place to look and says so: untested, few cases, no fall to be seen in them. Stocks that have since left the market are missing here, so the truth may be worse than the table. The two rows must not be added up to "typical +1.8%": that belongs to the 13.

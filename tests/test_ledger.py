@@ -111,6 +111,18 @@ def test_judgement_files_the_real_cause_in_the_movers_bank(tmp_path, monkeypatch
     assert text.count("## XYZ from 2026-11-02") == 1 and "Updated cause" in text
 
 
+def test_the_models_get_the_sorted_lesson_and_not_the_note_on_the_single_case(tmp_path, monkeypatch):
+    _setup(tmp_path, monkeypatch)
+    d = tmp_path / "knowledge" / "movers"
+    d.mkdir(parents=True)
+    (d / "trial_data.md").write_text(
+        "# Movers: trial data\nReal causes.\n"
+        "\n## AAA from 2026-11-01: +50%\n- Look for next time: AAA's call on 8 Dec\n- For the models: the date of the results call, in the 8-K: it fixes the day, not the direction\n- Our call: none\n"
+        "\n## BBB from 2026-11-02: +50%\n- Look for next time: BBB before 18 Dec\n- For the models: -\n"
+        "\n## CCC from 2026-11-03: +50%\n- Look for next time: not sorted yet\n")
+    assert ledger.movers_digest() == "trial data: the date of the results call, in the 8-K: it fixes the day, not the direction | not sorted yet"
+
+
 def test_thesis_accuracy_counts_reasons_not_prices(tmp_path, monkeypatch):
     _setup(tmp_path, monkeypatch)
     a = ledger.add_lead("XYZ", "long", "2026-11-02", "game hit", ref=10.2)

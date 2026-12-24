@@ -1,0 +1,62 @@
+# Test 2 of knowledge/replay/2026-12/bank_tests.md: does a stock react to a quarter's results as it did a year before?
+# Every 8-K item 2.02 with another one 350-380 calendar days earlier. Signal = the reaction then: (close/close before - 1 - median stock) / usual swing.
+# Lowest and highest fifth inside the calendar quarter. Buy at the open of the last session before this year's reaction session, hold 5, less stocks alike.
+import sys,os,glob,json,bisect,datetime as dt,collections as C,warnings,numpy as np; warnings.filterwarnings("ignore")
+S="/tmp/claude-0/-home-user-trade-bot/be52eb79-90d2-5f90-97b7-511b4804d4a5/scratchpad/edgar"; sys.path.insert(0,S); import ev,ev5
+HOLD=5; NM=("lowest fifth","second","middle","fourth","highest fifth"); LO,HI=dict(first="2022-01-01",second="2025-10-01"),dict(first="2025-09-26",second="2026-12-31")
+A,B=ev5.load(HOLD),ev.load(HOLD); od=lambda s:dt.date.fromisoformat(s[:10]).toordinal()
+for M in(A,B): M["pos"]={d:k for k,d in enumerate(M["days"])}; M["r"]=np.full(M["C"].shape,np.nan); M["r"][:,1:]=M["C"][:,1:]/M["C"][:,:-1]-1; M["med"]=np.nanmedian(M["r"],0)
+# one calendar for both price files, so a filing gets the same session whichever file its prices come from
+days=sorted(set(A["days"])|set(B["days"])); opens=[(A if d in A["pos"] else B)["opens"][(A if d in A["pos"] else B)["pos"][d]] for d in days]
+def react(t,d):    # reaction on session d, in usual swings; first-stretch prices when they reach d (they have the longer history), else the second file
+    for M in(A,B):
+        i,k=M["T"].get(t),M["pos"].get(d)
+        if i is None or not k: continue
+        x=(M["r"][i,k]-M["med"][k])/max(M["vol"][i,k],.005)
+        if np.isfinite(x): return x,M["r"][i,k],M["med"][k],M["vol"][i,k],int(np.isfinite(M["r"][i,max(0,k-60):k]).sum())
+R={}
+for f in sorted(glob.glob(S+"/sub5/*.json")):      # sub5 holds September 2021 to December 2026, all rows of sub/ included (checked in check.py)
+    d=json.load(open(f)); s={}
+    for a,form,items,_,_ in d["rows"]:
+        if form=="8-K" and "2.02" in (items or "").split(","):
+            k=bisect.bisect_right(opens,a)
+            if 0<k<len(days): s[k]=min(a,s.get(k,"9"))
+    R[d["tk"]]=sorted(s.items())       # reaction session -> first filing that points at it
+def cases(per,gap=20,floor5=True):
+    M=A if per=="first" else B; out=[]; cnt=C.Counter()
+    for t,L in R.items():
+        i=M["T"].get(t); last=-99
+        if i is None: continue
+        for k,a in L:
+            e=days[k-1]                                                            # entry session: the last one before the news
+            if not LO[per]<=e<=HI[per]: continue
+            cnt["results days"]+=1; j=M["pos"].get(e)
+            if j is None: continue
+            pr=[(abs(od(days[k])-od(days[q])-365),q,b) for q,b in L if 350<=od(days[k])-od(days[q])<=380]
+            if not pr: continue
+            cnt["with one a year earlier"]+=1; _,q,b=min(pr); x=react(t,days[q])
+            if x is None: cnt["  no price or swing a year earlier"]+=1; continue
+            if not(M["P"][i,j]>=5 and M["dv"][i,j]>=20): continue                 # price the day before and money a day before: known at the open
+            cnt["and $5+, $20M+"]+=1
+            if not np.isfinite(M["O"][i,j]): cnt["  no open on entry day"]+=1; continue
+            if k-last<gap: cnt["  second one inside 20 sessions"]+=1; continue
+            last=k; out.append(dict(t=t,i=i,j=j,k=k,e=e,news=days[k],filed=a,prev=days[q],pfiled=b,sig=x[0],r0=x[1]*100,med0=x[2]*100,vol0=x[3]*100,hist=x[4],npr=len(pr),
+                ab=M["ab"][i,j],fw=M["fw"][i,j],dv=M["dv"][i,j],vol=M["vol"][i,j],P=M["P"][i,j],now=react(t,days[k])))
+    Q=C.defaultdict(list); qt=lambda e:e[:4]+"Q"+str((int(e[5:7])+2)//3); [Q[qt(c["e"])].append(c["sig"]) for c in out]; cut={a:np.quantile(v,[.2,.4,.6,.8]) for a,v in Q.items()}
+    for c in out: c["qt"]=qt(c["e"]); c["g"]=int(np.searchsorted(cut[c["qt"]],c["sig"]))
+    return out,cnt,{a:len(v) for a,v in sorted(Q.items())}
+def line(M,nm,w):
+    s=M.summ([c["ab"] for c in w],[c["e"] for c in w])
+    if s is None: return f"{nm:16s} n={len(w)} too few"
+    v=np.sort([c["ab"] for c in w]); y=C.defaultdict(list); [y[c["e"][:4]].append(c["ab"]) for c in w]
+    return f"{nm:16s} n={s[0]:5d} mean {s[1]:+.3f} median {s[2]:+.3f} t {s[3]:+.2f} up {s[4]:.1f}% | without the extreme on each side {v[1:-1].mean():+.3f} | raw {np.mean([c['fw'] for c in w]):+.2f} | "+" ".join(f"{a[2:]}:{np.mean(b):+.2f}({len(b)})" for a,b in sorted(y.items()))
+if __name__=="__main__":
+    for per in("first","second"):
+        X,cnt,Q=cases(per); print("=====",per,"stretch",LO[per],HI[per]); print(" | ".join(f"{a}: {b}" for a,b in cnt.items())); print("cases ranked",len(X),Q)
+        lost=[c for c in X if not np.isfinite(c["ab"])]; print("ranked but without a result:",len(lost),[(c["t"],c["e"],c["g"]) for c in lost][:20])
+        Y=[c for c in X if np.isfinite(c["ab"])]
+        for g in range(5): print(line(ev,NM[g],[c for c in Y if c["g"]==g]))
+        print(line(ev,"all",Y))
+        for g in(0,4):
+            w=sorted((c for c in Y if c["g"]==g),key=lambda c:c["ab"]); print(NM[g],"most extreme:",[(c["t"],c["e"],round(c["ab"],1)) for c in w[:3]+w[-3:]])
+            for c in w[7::max(1,len(w)//4)][:4]: print("   ",c["t"],"then",c["prev"],"filed",c["pfiled"],f"move {c['r0']:+.2f}% median {c['med0']:+.2f}% swing {c['vol0']:.2f}% -> {c['sig']:+.2f} | now filed",c["filed"],"news",c["news"],"entry",c["e"],f"result {c['fw']:+.2f}% less alike {c['ab']:+.2f}%")

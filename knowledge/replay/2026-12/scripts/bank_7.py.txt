@@ -1,0 +1,96 @@
+# Test 7 of knowledge/replay/2026-12/bank_tests.md: a crushed stock with a new chief executive, bought just before its next results.
+# Case: 8-K (not 8-K/A) with item 5.02 and the words "new chief executive officer" in any document of the filing.
+#   k = first session that opens after the acceptance time; crushed = close of session k-1 (the last one before that open) <= 60% of the highest close of sessions k-250..k-1
+#   r = first session > k that is the first to open after an 8-K with item 2.02, r-k <= 120; entry e = r-1 (>= k), hold e..e+4
+#   $5+ and $20M+ a day at the entry; one case per stock in 20 sessions, counted from entry to entry.
+import sys,json,glob,bisect,numpy as np,collections as C,datetime as dt,warnings; warnings.filterwarnings("ignore")
+S="/tmp/claude-0/-home-user-trade-bot/be52eb79-90d2-5f90-97b7-511b4804d4a5/scratchpad"; sys.path.insert(0,S+"/edgar")
+import ev,ev5
+HOLD,HIGH,DROP,WAIT,GAP=5,250,.40,120,20
+hits=json.load(open(S+"/bank/7_ceo.json")); FIL={}
+for v in hits.values():
+    f=FIL.setdefault(v["adsh"],dict(ciks=set(),date=v["date"],form=v["form"],items=set(v["items"] or []),types=set(),name=v["names"][0])); f["ciks"]|={int(c) for c in v["ciks"]}; f["types"].add(v["type"])
+print("documents",len(hits),"filings",len(FIL),"| 8-K with 5.02:",sum(f["form"]=="8-K" and "5.02" in f["items"] for f in FIL.values()),"| 8-K/A with 5.02:",sum(f["form"]!="8-K" and "5.02" in f["items"] for f in FIL.values()))
+COM={}                                        # cik -> ticker, rows. Both folders joined: a filing of summer 2025 whose results came in October is only in sub5
+for d_ in("sub5","sub"):
+    for p in glob.glob(f"{S}/edgar/{d_}/*.json"):
+        d=json.load(open(p)); c=COM.setdefault(int(d["cik"]),dict(tk=d["tk"],rows={})); assert c["tk"]==d["tk"]
+        for r in d["rows"]: c["rows"][r[3]]=r
+for c in COM.values(): c["res"]=sorted(r[0] for r in c["rows"].values() if r[1]=="8-K" and "2.02" in (r[2] or "").split(",")); c["old"]=min((r[0] for r in c["rows"].values()),default="")
+M5=ev5.load(HOLD); M2=ev.load(HOLD); PX=M5["P"].copy(); nfix=0
+# mat5.npz knows no split after 24 Dec 2025 (its price files end there) though its prices are already divided by them, so its "price at the time" is wrong for those stocks: put right with the splits in the newer files
+for tk,i in M5["T"].items():
+    try: sp=((json.load(open(f"{S}/replay/ux2/{tk}.json")).get("events") or {}).get("splits") or {}).values()
+    except FileNotFoundError: continue
+    for x in sp:
+        if dt.datetime.fromtimestamp(x["date"],dt.UTC).astimezone(ev.NYZ).date().isoformat()>M5["days"][-1]: PX[i]*=x["numerator"]/x["denominator"]; nfix+=1
+print("later splits put into the first stretch's prices at the time:",nfix)
+PRICE={id(M5):PX,id(M2):M2["P"]}; L=[2,5,10,20,50,200,1e9]
+def control(M,j):                             # the group averages of E.load for one day, so that a stock with no last close can be given its result too
+    fw=M["fw"][:,j]; ok=(M["dv"][:,j]>=2)&(M["P"][:,j]>=1)&np.isfinite(fw)&np.isfinite(M["vol"][:,j]); q=np.searchsorted(L,M["dv"][:,j],side="right"); return ok,q
+def group_mean(M,i,j):
+    ok,q=control(M,j); w=ok&(q==q[i]); e=np.quantile(M["vol"][w,j],[1/3,2/3]); t=np.searchsorted(e,M["vol"][:,j]); return M["fw"][w&(t==t[i]),j].mean()
+def closes(M,i,tk,k):                         # the closes of sessions k-250..k-1; before the first day of mat.npz they come from mat5.npz (same split adjustment, checked)
+    a=M["C"][i,max(0,k-HIGH):k]
+    if M is M2 and k<HIGH and tk in M5["T"]:
+        n5=bisect.bisect_left(M5["days"],M["days"][0]); a=np.concatenate([M5["C"][M5["T"][tk],max(0,n5-(HIGH-k)):n5],a])
+    return a
+def run(M,lo,hi,forms=("8-K",),at_entry=False,drop=DROP,floor=(5,20),say=False,need502=True,oldprice=False,distinct=0):
+    days,opens=M["days"],M["opens"]; P=M["P"] if oldprice else PRICE[id(M)]; why=C.Counter(); X=[]; lost=[]
+    for ad,f in FIL.items():
+        if f["form"] not in forms or (need502 and "5.02" not in f["items"]): continue
+        for cik in sorted(f["ciks"]):
+            if cik not in COM: why["company not in our files"]+=1; continue
+            c=COM[cik]; i=M["T"].get(c["tk"])
+            if i is None: why["no prices"]+=1; continue
+            row=c["rows"].get(ad); t=row[0] if row else f["date"]+"T23:59:59"; k=bisect.bisect_right(opens,t)
+            if t<opens[0] or k>=len(days): why["outside the price days"]+=1; continue
+            rs=[bisect.bisect_right(opens,a) for a in c["res"]]
+            if distinct: q=[]; [q.append(x) for x in rs if not q or x-q[-1]>distinct]; rs=q
+            r=next((x for x in rs if x>k),None)
+            if r is None or r>=len(days) or r-k>WAIT:
+                if lo<=days[k]<=hi:
+                    a=closes(M,i,c["tk"],k); a=a[np.isfinite(a)]
+                    if len(a) and a[-1]<=.6*a.max() and P[i,k]>=floor[0] and M["dv"][i,k]>=floor[1]: why["crushed and liquid but no results day within 120 sessions"]+=1; lost.append((c["tk"],days[k],c["old"][:10]))
+                why["no results day within 120"]+=1; continue
+            e=r-1
+            if not lo<=days[e]<=hi: why["entry outside this stretch"]+=1; continue
+            why["entry in this stretch"]+=1
+            a=closes(M,i,c["tk"],e if at_entry else k); a=a[np.isfinite(a)]
+            if not len(a): why[" no closes before"]+=1; continue
+            dd=a[-1]/a.max()-1
+            if dd>-drop+1e-9: why[" not down 40%"]+=1; continue
+            if not(P[i,e]>=floor[0] and M["dv"][i,e]>=floor[1]): why[" crushed but under $5 or $20M"]+=1; continue
+            if e+HOLD>len(days): why[" not over yet"]+=1; continue
+            x=M["ab"][i,e]; raw=M["fw"][i,e]; note=""
+            if np.isfinite(x): assert abs(raw-group_mean(M,i,e)-x)<1e-6
+            else:                             # stopped trading inside the hold: its last close counts
+                w=M["C"][i,e:e+HOLD]; w=w[np.isfinite(w)]; o=M["O"][i,e]
+                if not len(w) or not np.isfinite(o): why[" no price at the entry"]+=1; continue
+                raw=(w[-1]/o-1)*100; note="stopped trading"; why[" stopped trading, last close used"]+=1; x=raw-group_mean(M,i,e)
+            X.append(dict(i=i,tk=c["tk"],ad=ad,t=t,exact=bool(row),k=days[k],e=e,day=days[e],r=days[r],wait=r-k,dd=dd*100,nclose=len(a),P=P[i,e],dv=M["dv"][i,e],ab=x,raw=raw,types=sorted(f["types"]),items=sorted(f["items"]),note=note,col=e))
+    X.sort(key=lambda x:(x["e"],x["t"])); last={}; out=[]
+    for x in X:
+        if x["e"]-last.get(x["i"],-99)<GAP: why[" second filing for the same case"]+=1; continue
+        last[x["i"]]=x["e"]; out.append(x)
+    if say: print("  "+"; ".join(f"{a}: {b}" for a,b in why.items())); print("  lost for want of a results day:",lost)
+    return out
+def stat(X):
+    v=np.array([x["ab"] for x in X]); s=ev.summ(v,[x["day"] for x in X]) if len(X)>=30 else None
+    return (len(v),v.mean() if len(v) else np.nan,np.median(v) if len(v) else np.nan,s[3] if s else None,100*(v>0).mean() if len(v) else np.nan)
+def show(nm,X):
+    n,m,md,t,up=stat(X); v=np.sort([x["ab"] for x in X]); print(f"  {nm:44s} n={n:4d} mean {m:+6.2f} median {md:+6.2f} t {'none' if t is None else f'{t:+.2f}'} up {up:3.0f}%"+(f" | without the highest and lowest {v[1:-1].mean():+.2f}" if n>4 else "")+f" | companies {len({x['tk'] for x in X})}, weeks {len({dt.date.fromisoformat(x['day']).isocalendar()[:2] for x in X})}")
+ST=(("2022-25",M5,"2022-01-01","2025-09-26"),("since Oct 2025",M2,"2025-10-01","2026-12-31"))
+if __name__=="__main__":
+    y=C.defaultdict(lambda:[0,0]); gone=[]
+    for ad,f in FIL.items():
+        if f["form"]=="8-K" and "5.02" in f["items"]: h=any(c in COM and COM[c]["tk"] in M2["T"] for c in f["ciks"]); y[f["date"][:4]][0]+=1; y[f["date"][:4]][1]+=h; gone+=[] if h else [f["name"].split("(CIK")[0].strip()]
+    print("filings a year, and of a company we have prices for:",dict(y)); print("examples of the others:",sorted(set(gone))[::6])
+    for nm,M,lo,hi in ST:
+        print("\n==",nm,"entry",lo,"to",hi); X=run(M,lo,hi,say=True); show("THE RULE",X); y=C.defaultdict(list); [y[x["day"][:4]].append(x["ab"]) for x in X]; print("  by year "+", ".join(f"{a}: {len(v)} {np.mean(v):+.2f}" for a,v in sorted(y.items())),"| raw mean",f"{np.mean([x['raw'] for x in X]):+.2f}","| at the +-60 clip",sum(abs(x["raw"])>=60 for x in X),"| time not exact",sum(not x["exact"] for x in X),"| under 250 closes",sum(x["nclose"]<HIGH for x in X))
+        v=np.array([x["ab"] for x in X]); wk=C.defaultdict(float)
+        for x in X: wk[dt.date.fromisoformat(x["day"]).isocalendar()[:2]]+=x["ab"]-v.mean()
+        print(f"  t by the same formula although E.summ gives none under 30 cases: {v.mean()/(sum(a*a for a in wk.values())**.5/len(v)):+.2f}")
+        print("  -- other readings, for the comparison only"); show("price at the time as mat5.npz has it (wrong)",run(M,lo,hi,oldprice=True)); show("a results day only if 30+ sessions after the last",run(M,lo,hi,distinct=30)); show("down 40% measured at the entry instead",run(M,lo,hi,at_entry=True)); show("8-K/A counted too",run(M,lo,hi,forms=("8-K","8-K/A"))); show("$1+ and $2M+ a day",run(M,lo,hi,floor=(1,2))); show("without the 40% condition",run(M,lo,hi,drop=-9))
+        print("  -- all cases")
+        for x in X: print(f"  {x['tk']:6s}{x['ad']} filed {x['t']} first session {x['k']} down {x['dd']:.0f}% | entry {x['day']} results session {x['r']} ({x['wait']}) ${x['P']:.2f} ${x['dv']:.0f}M | raw {x['raw']:+.2f} result {x['ab']:+.2f} {','.join(x['items'])} {','.join(x['types'])} {x['note']}")

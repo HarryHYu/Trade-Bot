@@ -1,0 +1,64 @@
+# Test 5 of bank_tests.md: fade a one-day surge in a very large stock.
+# Surge = close of day k at least +15% (beside it +20%) over the close of day k-1, split-adjusted; the 20 sessions BEFORE day k averaged $500M+ a day.
+# Entry = open of day k+1, exit = close of day k+5; less the mean of stocks alike in size and volatility (E.load's ab at column k+1).
+import sys,json,datetime as dt,collections as C,warnings,numpy as np; warnings.filterwarnings("ignore")
+S="/tmp/claude-0/-home-user-trade-bot/be52eb79-90d2-5f90-97b7-511b4804d4a5/scratchpad"; sys.path.insert(0,S+"/edgar")
+import ev,ev5
+H=5; OUT=[]
+def raw(per,t): return json.load(open(f"{S}/replay/{'ux2' if per=='new' else 'ux5'}/{t.replace('/','_')}.json"))
+def splits(d): return {dt.datetime.fromtimestamp(e["date"],dt.UTC).astimezone(ev.NYZ).date().isoformat():e["numerator"]/e["denominator"] for e in ((d.get("events") or {}).get("splits") or {}).values()}
+def divs(d): return {dt.datetime.fromtimestamp(e["date"],dt.UTC).astimezone(ev.NYZ).date().isoformat():e["amount"] for e in ((d.get("events") or {}).get("dividends") or {}).values()}
+def week(d): return dt.date.fromisoformat(d).isocalendar()[:2]
+for per,E,lo,hi,nm in(("old",ev5,"2022-01-01","2025-09-26","2022-25"),("new",ev,"2025-10-01","2026-12-31","since Oct 2025")):
+    M=E.load(H); days=M["days"]; D=len(days); Cl,O,P,dv,ab,fw=(M[k] for k in("C","O","P","dv","ab","fw")); Tk={i:t for t,i in M["T"].items()}
+    ret=np.full(Cl.shape,np.nan); ret[:,1:]=Cl[:,1:]/Cl[:,:-1]-1
+    print("\n"+"="*30,nm,days[0],"to",days[-1],"| stock-days at $500M+ (20 sessions before):",int((dv[:,[lo<=d<=hi for d in days]]>=500).sum()))
+    dropped=C.Counter(); 
+    # a stock whose close the day before is missing gives no one-day return: count them, so that nothing goes silently
+    for i,k in zip(*np.where((dv>=500)&np.isfinite(Cl)&~np.isfinite(ret))):
+        if lo<=days[k]<=hi: dropped["no close the day before"]+=1
+    def pick(th,gap=20,strict=True):
+        cs=[]
+        for i in range(Cl.shape[0]):
+            last=-999
+            for k in np.where((ret[i]>=th)&(dv[i]>=500))[0]:
+                e=k+1
+                if e>=D or not lo<=days[e]<=hi: continue
+                if not P[i,e]>=5: dropped[f"{th:.0%} under $5"]+=1; continue
+                if raw(per,Tk[i]).get("type")!="EQUITY": dropped[f"{th:.0%} not a stock (fund or note)"]+=1; continue
+                if e+H-1>=D: dropped[f"{th:.0%} five sessions not over yet ({Tk[i]} {days[k]})"]+=1; continue
+                if k-last<gap: dropped[f"{th:.0%} repeat within 20 sessions"]+=1; continue
+                if not np.isfinite(ab[i,e]): dropped[f"{th:.0%} NO RESULT {Tk[i]} {days[k]}"]+=1; continue
+                last=k; cs.append((i,k))
+        return cs
+    base=pick(.15); allbig=pick(.20); G={"+15%":base,"+20%":allbig}
+    def show(lab,cs,keep=False):
+        x=np.array([ab[i,k+1] for i,k in cs]); d=[days[k+1] for i,k in cs]
+        if len(x)<3: print(f"{lab:44s} n={len(x)}",np.round(x,2)); return
+        s=E.summ(x,d); wk=C.defaultdict(list); [wk[week(a)].append(v) for a,v in zip(d,x)]
+        up=100*(x>0).mean(); t=f"{s[3]:+.2f}" if s else "none (under 30)"
+        print(f"{lab:44s} n={len(x):4d} mean {x.mean():+6.2f} median {np.median(x):+6.2f} t {t} up {up:.0f}% weeks {len(wk)}")
+        if keep: OUT.append(dict(name=lab,stretch=nm,hold=H,n=len(x),mean=round(float(x.mean()),2),median=round(float(np.median(x)),2),t=round(float(s[3]),2) if s else None,up_pct=round(float(up),1)))
+    for g,cs in G.items(): show(g,cs,True)
+    for k,v in sorted(dropped.items()): print("   left out:",k,v)
+    print("-- looks at the same cases (nothing here changes the rule)")
+    for g,cs in G.items():
+        x=np.array([ab[i,k+1] for i,k in cs]); o=np.argsort(x); 
+        show(g+" without the most extreme each side",[cs[j] for j in o[1:-1]])
+        print("     lowest",[(Tk[cs[j][0]],days[cs[j][1]],round(x[j],1)) for j in o[:3]],"highest",[(Tk[cs[j][0]],days[cs[j][1]],round(x[j],1)) for j in o[-3:]])
+        f=np.array([(Cl[i,k+H]/O[i,k+1]-1)*100 for i,k in cs]); c=np.array([fw[i,k+1]-ab[i,k+1] for i,k in cs]); print(f"     plain return, nothing taken off: mean {f.mean():+.2f} median {np.median(f):+.2f}; the comparison group's own: {c.mean():+.2f}; cut at +-60%: {(abs(f)>60).sum()} cases; excess without the cut {(f-c).mean():+.2f}")
+        wk=C.defaultdict(list); [wk[week(days[k+1])].append(v) for (i,k),v in zip(cs,x)]; print("     fullest weeks",[(f"{a[0]}-W{a[1]}",len(v),round(float(np.mean(v)),2)) for a,v in sorted(wk.items(),key=lambda q:-len(q[1]))[:4]],f"| every week counted once: {np.mean([np.mean(v) for v in wk.values()]):+.2f}")
+        big=max(wk,key=lambda a:len(wk[a])); show(g+" without its fullest week",[c for c in cs if week(days[c[1]+1])!=big])
+        y=C.defaultdict(list); [y[days[k+1][:4]].append(v) for (i,k),v in zip(cs,x)]; print("     by year",{a:(len(v),round(float(np.mean(v)),2)) for a,v in sorted(y.items())})
+        hf=sorted(cs,key=lambda c:c[1]); top=C.Counter(Tk[i] for i,k in cs).most_common(6); print("     most often",top)
+        # splits or big dividends near the event: a surge or a fall that is only an adjustment
+        for i,k in cs:
+            d=raw(per,Tk[i]); w=days[k-1:k+H+1]; sp={a:v for a,v in splits(d).items() if a in w}; dd={a:v for a,v in divs(d).items() if a in w[1:] and v>.03*Cl[i,k]}
+            if sp or dd: print("     split or large dividend near:",Tk[i],days[k],sp,dd,f"day {ret[i,k]:+.1%} result {ab[i,k+1]:+.1f}")
+    show("+20% as those of the +15% cases",[c for c in base if ret[c]>=.20]); show("+15% but under +20%",[c for c in base if ret[c]<.20])
+    show("+15%, repeats kept",pick(.15,1)); 
+    # the case itself sits in its comparison group: how large is that group
+    e=[(i,k+1) for i,k in base]; L=[2,5,10,20,50,200,1e9]; print("     stocks trading $200M+ on the entry days (three groups by swing): lowest",min(int((np.isfinite(ab[:,k])&(dv[:,k]>=200)).sum()) for i,k in e))
+    print("-- all cases of +15%: ticker, surge day, day's move, $M a day before, entry day, open, exit day, close, result, group's, excess")
+    for i,k in sorted(base,key=lambda c:c[1]): print(f"  {Tk[i]:6s} {days[k]} {ret[i,k]:+7.1%} {dv[i,k]:8.0f} {days[k+1]} {O[i,k+1]:9.2f} {days[k+H]} {Cl[i,k+H]:9.2f} {(Cl[i,k+H]/O[i,k+1]-1)*100:+7.2f} {fw[i,k+1]-ab[i,k+1]:+6.2f} {ab[i,k+1]:+7.2f}")
+json.dump(OUT,open(S+"/bank/out_5_b/groups.json","w"),indent=1); print(json.dumps(OUT))

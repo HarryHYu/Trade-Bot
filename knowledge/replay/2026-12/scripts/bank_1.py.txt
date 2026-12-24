@@ -1,0 +1,111 @@
+# Test 1 (rule: knowledge/replay/2026-12/bank_tests.md): peers did badly on their results -> does the company that reports later fall?
+# k = first session that opens after the 8-K item 2.02 (reaction day). e = k-1 = the last session before the news: entry at its open, exit at the close of e+4.
+# Everything the choice uses ends at the close of k-2 (the night before entry).
+import sys, json, glob, bisect, csv, time, warnings, importlib, collections as C, numpy as np
+warnings.filterwarnings("ignore"); np.set_printoptions(suppress=True)
+BASE="/tmp/claude-0/-home-user-trade-bot/be52eb79-90d2-5f90-97b7-511b4804d4a5/scratchpad"; ED=BASE+"/edgar"; OUT=BASE+"/bank/out_1_b"; sys.path.insert(0,ED)
+HOLD,NREL,WIN,LOOK,MINREP,GAP=5,10,120,30,2,20
+STR={"2022-25":("ev5","2022-01-01","2025-09-26",("sub5",)),"since Oct 2025":("ev","2025-10-01","2026-12-31",("sub5","sub"))}   # sub/ starts in Oct 2025, sub5/ also holds Aug-Sep 2025: needed for the relatives of the first October cases
+
+def filings(folders):
+    res=C.defaultdict(dict); sic={}
+    for fo in folders:
+        for f in glob.glob(f"{ED}/{fo}/*.json"):
+            d=json.load(open(f)); sic[d["tk"]]=str(d.get("sic") or "")
+            for a,form,items,acc,_ in d["rows"]:
+                if form=="8-K" and "2.02" in (items or "").split(","): res[d["tk"]][acc]=a
+    return res,sic
+
+def quarter(day): return day[:4]+"Q"+str((int(day[5:7])-1)//3+1)
+
+def cases(name,folders=None,relmin=(20,5),verbose=True):
+    mod,lo,hi,fo=STR[name]; E=importlib.import_module(mod); M=E.load(HOLD); days,opens,T,O,Cl,P,dv,vol=(M[x] for x in("days","opens","T","O","C","P","dv","vol")); N,D=Cl.shape
+    name_of={i:str(t) for t,i in T.items()}; fil,sic=filings(folders or fo)
+    r=np.full((N,D),np.nan); r[:,1:]=Cl[:,1:]/Cl[:,:-1]-1
+    x=r-np.nanmedian(r,axis=0)[None,:]                                             # daily return less the median stock's
+    react=x/np.maximum(vol,.005)                                                    # in usual daily swings (swing known before that day)
+    hasfile=np.zeros(N,bool)
+    for t in sic:
+        if t in T: hasfile[T[t]]=True                                               # one ticker per company: second share classes (GOOG, FOX, UA, Z..) and notes (VXX) have no file and are left out
+    rd={}; when={}                                                                 # results days per stock: column -> earliest filing time
+    for t,z in fil.items():
+        i=T.get(t)
+        if i is None: continue
+        w={}
+        for a in sorted(z.values()):
+            k=bisect.bisect_right(opens,a)
+            if k<D: w.setdefault(k,a)
+        rd[i]=sorted(w); when[i]=w
+    byday=C.defaultdict(list); lost=C.Counter()
+    for i,ks in rd.items():
+        for k in ks:
+            e=k-1
+            if e<1 or not lo<=days[e]<=hi: continue
+            lost["results days"]+=1
+            if not(dv[i,e]>=20 and P[i,e]>=5): lost["under $5 or $20M"]+=1; continue
+            byday[e].append(i)
+    raw=[]
+    for e in sorted(byday):
+        k=e+1; a,b=e-WIN,e                                                          # sessions e-120 .. e-1: the last is the close before entry
+        if a<1: lost["no 120 sessions"]+=len(byday[e]); continue
+        w=x[:,a:b]; full=np.isfinite(w).all(1); cand=np.where(full&hasfile&(dv[:,e]>=relmin[0])&(P[:,e]>=relmin[1]))[0]
+        z=w[cand]-w[cand].mean(1,keepdims=True); z/=np.sqrt((z**2).sum(1,keepdims=True))
+        for i in byday[e]:
+            if not full[i]: lost["no 120 sessions"]+=1; continue
+            y=w[i]-w[i].mean(); y/=np.sqrt((y**2).sum()); c=z@y; c[cand==i]=-9
+            top=np.argsort(-c,kind="stable")[:NREL]; rel=[int(cand[j]) for j in top]; got=[]
+            for q in rel:
+                ks=rd.get(q,[]); j=bisect.bisect_right(ks,k-2)-1                    # newest results day not later than k-2
+                if j>=0 and ks[j]>=k-2-LOOK+1 and np.isfinite(react[q,ks[j]]): got.append((name_of[q],days[ks[j]],float(react[q,ks[j]]),float(c[top[rel.index(q)]])))
+            if len(got)<MINREP: lost["fewer than two relatives reported"]+=1; continue
+            raw.append(dict(i=i,e=e,tk=name_of[i],entry=days[e],news=days[k],filed=when[i][k],sig=float(np.mean([g[2] for g in got])),nrep=len(got),got=got,rel=[name_of[q] for q in rel],corr=float(np.mean(c[top])),
+                same=float(np.mean([sic.get(name_of[q],"")[:2]==sic.get(name_of[i],"-")[:2] for q in rel])),ab=float(M["ab"][i,e]),fw=float(M["fw"][i,e]),dv=float(dv[i,e]),px=float(P[i,e]),vol=float(vol[i,e])))
+    raw.sort(key=lambda c:(c["e"],c["tk"])); last={}; X=[]
+    for c in raw:                                                                   # one case per stock in 20 sessions, the first counts
+        if c["e"]-last.get(c["i"],-999)<GAP: lost["second within 20 sessions"]+=1; continue
+        last[c["i"]]=c["e"]; c["q"]=quarter(c["entry"]); X.append(c)
+    by=C.defaultdict(list); [by[c["q"]].append(c["sig"]) for c in X]; cut={q:np.quantile(v,[.2,.4,.6,.8]) for q,v in by.items()}; qs=sorted(cut)
+    for c in X:
+        c["f"]=int(np.searchsorted(cut[c["q"]],c["sig"])); p=qs.index(c["q"])-1; c["fprev"]=int(np.searchsorted(cut[qs[p]],c["sig"])) if p>=0 else None
+    lost["no result (hold not over or price missing)"]=sum(not np.isfinite(c["ab"]) for c in X)
+    if verbose: print(f"\n===== {name}: {len(X)} cases |",dict(lost)); print("per quarter:",{q:len(v) for q,v in sorted(by.items())})
+    return E,M,X
+
+def stats(E,v):
+    v=[c for c in v if np.isfinite(c["ab"])]; a=[c["ab"] for c in v]
+    s=E.summ(a,[c["entry"] for c in v]) if v else None
+    return s,v,a
+def line(E,lab,v):
+    s,v,a=stats(E,v)
+    if not s: print(f"{lab:46s} n={len(v)} under 30"); return
+    t=np.sort(a)[1:-1]; y=C.defaultdict(list); [y[c["entry"][:4]].append(c["ab"]) for c in v]
+    print(f"{lab:46s} n={s[0]:5d} mean {s[1]:+.2f} med {s[2]:+.2f} t {s[3]:+.1f} up {s[4]:.0f}% | w/o most extreme each side {t.mean():+.2f} | plain {np.mean([c['fw'] for c in v]):+.2f} | "+" ".join(f"{q}:{np.mean(w):+.2f}" for q,w in sorted(y.items())))
+    return s
+LAB=("lowest fifth (peers did badly)","second","middle","fourth","highest fifth (peers did well)")
+
+if __name__=="__main__":
+    t0=time.time(); keep={}
+    for name in STR:
+        E,M,X=cases(name); keep[name]=X
+        print(f"relatives: mean likeness {np.mean([c['corr'] for c in X]):.2f}, same 2-digit industry {np.mean([c['same'] for c in X]):.0%}, reported before {np.mean([c['nrep'] for c in X]):.1f} of 10; stocks {len({c['tk'] for c in X})}")
+        for f in range(5): line(E,LAB[f],[c for c in X if c["f"]==f])
+        line(E,"all cases",X)
+        s,v,a=stats(E,X); print("returns at the +-60% cap:",sum(abs(c["fw"])>=60 for c in v))
+        for f in(0,4):
+            w=sorted((c for c in X if c["f"]==f and np.isfinite(c["ab"])),key=lambda c:c["ab"]); print(" most extreme",LAB[f],[(c["tk"],c["entry"],round(c["ab"],1)) for c in w[:3]+w[-3:]])
+        print("-- the open choices the other way (for information, the verdict uses the lines above)")
+        ses=lambda c:"13:30"<=c["filed"][11:16]<"21:00" and c["filed"][:10]==c["entry"] and c["filed"]>M["opens"][c["e"]] and c["filed"][11:16]<("20:00" if M["opens"][c["e"]][11:13]=="13" else "21:00")
+        print("filed while the entry session was open:",sum(map(ses,X)))
+        for f in(0,4):
+            line(E,LAB[f][:13]+", not filed during a session",[c for c in X if c["f"]==f and not ses(c)])
+            line(E,LAB[f][:13]+", limits of the quarter before",[c for c in X if c["fprev"]==f])
+            line(E,LAB[f][:13]+", 4+ relatives reported",[c for c in X if c["f"]==f and c["nrep"]>=4])
+        for lab,kw in((("relatives from $1+/$2M+",dict(relmin=(2,1))),) + ((("filings from sub/ alone",dict(folders=("sub",))),) if name!="2022-25" else ())):
+            _,_,Y=cases(name,verbose=False,**kw)
+            for f in(0,4): line(E,LAB[f][:13]+", "+lab,[c for c in Y if c["f"]==f])
+    with open(OUT+"/cases.csv","w") as h:
+        w=csv.writer(h); w.writerow("stretch ticker entry news filed_utc signal fifth reported ab fw dv px vol relatives_reported relatives".split())
+        for name,X in keep.items():
+            for c in X: w.writerow([name,c["tk"],c["entry"],c["news"],c["filed"],round(c["sig"],4),c["f"],c["nrep"],round(c["ab"],3),round(c["fw"],3),round(c["dv"],1),round(c["px"],2),round(c["vol"],4)," ".join(f"{g[0]}:{g[1]}:{g[2]:+.2f}" for g in c["got"])," ".join(c["rel"])])
+    json.dump({n:[{k:c[k] for k in("tk","entry","news","filed","sig","f","got","rel","ab","fw","dv","px","vol")} for c in X] for n,X in keep.items()},open(OUT+"/cases.json","w"))
+    print("\nseconds",round(time.time()-t0))
