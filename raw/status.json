@@ -1,31 +1,31 @@
 {
- "at": "2026-12-24T20:22:30",
- "started": "2026-12-24T12:20:30",
- "code": "8dc4cc17fa",
+ "at": "2026-12-24T20:52:28",
+ "started": "2026-12-24T20:50:29",
+ "code": "7a6e705083",
  "items_24h": {
-  "sec/4": 247,
+  "sec/4": 218,
   "sec/6-K": 130,
-  "sec/8-K": 124,
-  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 120,
-  "news/diesel crack spread": 113,
-  "news/consumer-heat": 96,
-  "news/supply-shocks": 74,
-  "gnews-roblox": 69,
-  "news/animal-disease": 56,
-  "news/Japan Tobacco Imperial": 55,
-  "news/oil-supply": 53,
-  "gnews-oil": 52,
-  "news/datacenters": 46,
-  "news/cyber": 45,
-  "news/IREN financing": 39,
+  "sec/8-K": 122,
+  "news/diesel crack spread": 112,
+  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 96,
+  "news/consumer-heat": 95,
+  "news/supply-shocks": 73,
+  "gnews-roblox": 68,
+  "news/Japan Tobacco Imperial": 56,
+  "news/animal-disease": 54,
+  "news/oil-supply": 52,
+  "gnews-oil": 51,
+  "news/datacenters": 49,
+  "news/cyber": 44,
   "sec/EFFECT": 39,
-  "news/takeovers": 38,
+  "news/IREN financing": 38,
+  "news/takeovers": 37,
   "news/trade-rules": 37,
-  "news/Imperial Brands Altria extension": 35,
-  "news/chips": 31,
+  "news/Imperial Brands Altria extension": 34,
+  "news/chips": 30,
   "reuters-business": 29,
-  "news/recalls": 26,
-  "news/collapses": 24,
+  "news/recalls": 27,
+  "news/collapses": 26,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24
  },
@@ -41,9 +41,9 @@
  "decisions_24h": {
   "closed": 1,
   "emergency_check": 4,
-  "evaluated": 24,
+  "evaluated": 23,
   "fast_lane": 1,
-  "inbox_imported": 8,
+  "inbox_imported": 9,
   "lead_dismissed": 9,
   "proposed": 5,
   "read_twice": 30,
@@ -63,8 +63,8 @@
    0.149
   ],
   "evaluate": [
-   24,
-   0.832
+   23,
+   0.816
   ],
   "evaluate_emergency": [
    4,
@@ -99,42 +99,43 @@
    0.017
   ],
   "triage": [
-   2110,
-   0.546
+   2040,
+   0.534
   ]
  },
  "items_1h": {
-  "news/GRAIL Galleri coverage insurer": 6,
-  "news/animal-disease": 4,
+  "news/consumer-heat": 5,
+  "news/datacenters": 4,
   "news/oil-supply": 4,
   "gnews-oil": 3,
-  "news/Imperial Brands due diligence": 3,
+  "news/animal-disease": 3,
   "news/box-office": 3,
   "news/collapses": 3,
-  "news/supply-shocks": 3,
+  "news/recalls": 3,
+  "gnews-roblox": 2,
   "news/BIS advanced computing licence Southeast": 2,
   "news/IREN Microsoft financing": 2,
+  "news/IREN at-the-market": 2,
+  "news/IREN registered direct offering": 2,
   "news/Icahn Enterprises exchange offer": 2,
-  "news/UKMTO tanker Hormuz": 2,
-  "news/consumer-heat": 2,
-  "news/recalls": 2,
-  "gnews-roblox": 1,
-  "news/Applied Digital CoreWeave lease": 1,
-  "news/Core Scientific lease amendment CoreWeav": 1,
-  "news/CoreWeave missed payment": 1,
-  "news/IREN at-the-market": 1,
-  "news/IREN offering": 1,
+  "news/Imperial Brands Altria extension": 2,
+  "news/Oracle OpenAI contract": 2,
+  "news/cyber": 2,
+  "news/Altria does not intend Imperial": 1,
+  "news/David Jones shortlist": 1,
+  "news/IREN Mackenzie": 1,
+  "news/IREN Mackenzie extension": 1,
+  "news/IREN Mackenzie financing": 1,
+  "news/IREN convertible": 1,
   "news/IREN prospectus supplement": 1,
-  "news/IREN registered direct offering": 1,
-  "news/IREN sales agreement increase": 1,
-  "news/Imperial Brands Altria extension": 1,
-  "news/Melrose national security": 1
+  "news/IREN sales agreement increase": 1
  },
  "leads_1h": {
   "official/reviewed": 2
  },
  "decisions_1h": {
-  "evaluated": 1
+  "evaluated": 1,
+  "inbox_imported": 1
  },
  "spend_1h": {
   "evaluate": [
@@ -142,11 +143,11 @@
    0.025
   ],
   "triage": [
-   45,
-   0.014
+   55,
+   0.016
   ]
  },
- "untriaged": 1,
+ "untriaged": 2,
  "missions_24h": {
   "done": 47,
   "failed: messages.N.content.N: Invalid `encrypted_content` in `search_result` block": 7
@@ -154,7 +155,7 @@
  "missions_waiting": 5,
  "opus_queue": {
   "waiting": 17,
-  "oldest_hours": 43.4,
+  "oldest_hours": 43.9,
   "in_work": 0
  },
  "health": {},
@@ -267,10 +268,7 @@
   "research": 1.82,
   "review": 0.93
  },
- "borrow_list": 18786,
+ "borrow_list": 18773,
  "disk_free_gb": 93.0,
- "errors_since_start": {
-  "tradebot.collectors._safe_page:240 WARNING": 144,
-  "tradebot.telegram.listen_forever:484 ConnectError": 9
- }
+ "errors_since_start": {}
 }
