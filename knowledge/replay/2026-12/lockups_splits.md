@@ -1,0 +1,25 @@
+# IPO lock-ups and reverse splits
+
+Two more events with a date known in advance, no AI needed. Entry at the open, exit at the fifth close, moves against stocks of the same size and wildness capped at 60%.
+
+**Found** (24 Dec 2026) on April 2021 to September 2025 / October 2025 to December 2026:
+
+| | Cases | Against similar stocks | As a trade after costs |
+|---|---|---|---|
+| Buy at the open of the first session 180 days or more after a stock's first trade ($20M+ a day, $5+) | 118 / 72 | +2.6% (t 3.2) / +3.4% (t 2.4) | +1.5% (t 1.7) / +2.3% (t 1.5) |
+| the same on day 120, 150 or 165 instead (the run-up to the lock-up) | about 110 / 75 | -1.1, +0.1, -0.7 / -1.8, -1.7, -1.6 | -2.8, -0.8, -1.7 / -3.2, -2.7, -2.3 |
+| Reverse split: short at the open of the session after the first split-adjusted day ($2M+ a day, $1+) | 259 / 266 | -8.5% (t -7) / -9.6% (t -6) | +1.9% (t 1.2) / +3.4% (t 1.7) |
+| Forward split, buying | 87 / 27 | nothing | |
+
+Idea behind the first: insiders may sell for the first time after about 180 days, everyone knows it, so the stock is sold before and recovers once the day has passed. Nine entry days were looked at (from 15 sessions
+before to 10 after); -1, 0 and +1 were all positive in both stretches, the others were mixed.
+
+## Test, fixed before the older years were looked at for this (24 Dec 2026, 00:20 UTC)
+
+**January 2015 to March 2021**, same definitions. "First trade" = first day of the price history.
+
+1. **Lock-up, buy.** Costs 0.6%, SPY hedge, no stop. Passes if (a) the mean against similar stocks is above zero with t above 2, and (b) the trade after costs has a mean above zero and is positive in at least 4 of the 6 years 2015 to 2020.
+2. **Reverse split as a warning** (nobody buys for 10 sessions). Passes if the mean against similar stocks is below zero with t under -2 and in at least 4 of the 6 years.
+3. **Reverse split as a short.** 1% fees, borrowing at 150% a year, stop at +50%. Passes if the mean after costs is above zero with t above 2 and in at least 4 of the 6 years. Then live only where Interactive Brokers lists shares.
+
+Known limits: companies delisted since are missing. That makes shorts look worse than they were and purchases slightly better.
