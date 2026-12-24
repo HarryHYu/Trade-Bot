@@ -37,6 +37,11 @@ def _safe(fn):
     return run
 
 
+def _written() -> set[int | None]:
+    """The theses that have their line; an order the desk refused has one of its own with the same number."""
+    return {r.get("thesis_id") for r in ledger.load("leads") if r["stance"] != "rejected"}
+
+
 @_safe
 def on_thesis(thesis_id: int) -> None:
     from .db import Thesis, session
@@ -45,6 +50,8 @@ def on_thesis(thesis_id: int) -> None:
         t = dict(ticker=th.ticker, tier=th.tier, direction=th.direction, driver=th.driver, p=th.probability,
                  move=th.expected_move_pct, horizon=th.horizon_days, source=(th.meta or {}).get("source", "opus"),
                  quiet=(th.meta or {}).get("no_prediction"))      # a rule has a hit rate, not a forecast for each stock; the readers' chances are of beating the index (scoreboard.py)
+    if thesis_id in _written():                          # by the opener or by catch_up, whichever came first
+        return
     today = ledger._today()
     ref = ledger.last_close(t["ticker"])[1]
     long = t["direction"] == "long"
@@ -59,6 +66,33 @@ def on_thesis(thesis_id: int) -> None:
                        auto={"symbol": t["ticker"], "op": "move_pct_ge" if long else "move_pct_le",
                              "level": abs(t["move"]), "ref": ref, "mode": "any"},
                        thesis_id=thesis_id)
+
+
+_tries: dict[int, int] = {}
+
+
+@_safe
+def catch_up() -> None:
+    """An idea whose price was missing at the moment it was opened is written down a little later instead of never."""
+    from sqlalchemy import select
+
+    from .db import Proposal, Thesis, session, utcnow
+    now = utcnow()                                       # the first minutes belong to whoever opened it: it must not be written down twice
+    with session() as db:
+        new = dict(db.execute(select(Thesis.id, Thesis.ticker).where(Thesis.opened_at.between(now - dt.timedelta(days=1), now - dt.timedelta(minutes=10)))).all())
+        filled = set(db.scalars(select(Proposal.thesis_id).where(Proposal.thesis_id.in_(new), Proposal.role == "main", Proposal.fill_price.is_not(None))))
+    have = _written() if new else set()
+    for i, ticker in new.items():
+        if i in have or _tries.get(i, 0) >= 6:           # a second case of the same stock is not written down at all: not asked for ever
+            continue
+        try:
+            ledger.last_close(ticker)
+        except Exception:                                # still no price, or a name that is no ticker
+            continue
+        _tries[i] = _tries.get(i, 0) + 1
+        on_thesis(i)
+        if i in filled:
+            ledger.update("leads", {"thesis_id": i}, acted=True)
 
 
 @_safe

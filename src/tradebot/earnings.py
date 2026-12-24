@@ -58,7 +58,8 @@ def implied_move(symbol: str, event: dt.date) -> dict[str, Any] | None:
     try:
         d = httpx.get(f"https://cdn.cboe.com/api/global/delayed_quotes/options/{symbol}.json",
                       headers=UA, timeout=20, follow_redirects=True).json()["data"]
-    except Exception:
+    except Exception as e:          # in December 2026 Cboe began to turn scripts away; without this line nobody would notice
+        log.warning("no option quotes for %s: %s", symbol, type(e).__name__)
         return None
     spot = d["current_price"]
     by_exp: dict[str, list[dict[str, Any]]] = {}
@@ -72,6 +73,8 @@ def implied_move(symbol: str, event: dt.date) -> dict[str, Any] | None:
     opts = by_exp[exp]
     strike = min({int(o["option"][-8:]) / 1000 for o in opts}, key=lambda k: abs(k - spot))
     legs = [o for o in opts if int(o["option"][-8:]) / 1000 == strike]
+    if len(legs) != 2 or not all(o["ask"] > 0 for o in legs):      # one leg alone would halve the move and double the bet
+        return None
     mid = sum((o["bid"] + o["ask"]) / 2 for o in legs)
     return {"spot": spot, "expiry": exp, "strike": strike, "straddle": round(mid, 2),
             "implied_move_pct": round(mid / spot * 100, 1)}

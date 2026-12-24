@@ -120,10 +120,14 @@ def fx_to_usd(symbol: str) -> float:
 
 
 def _fx(symbol: str) -> float:
-    cur = (_chart(symbol)["meta"].get("currency") or "USD")
+    cur = _chart(symbol)["meta"].get("currency")
+    if not cur:                             # never "then dollars": a Korean price taken for dollars once made $10,000 into $700,000 in a test
+        raise LookupError(f"no currency for {symbol}")
     minor = {"GBp": ("GBP", 0.01), "GBX": ("GBP", 0.01), "ZAc": ("ZAR", 0.01), "ILA": ("ILS", 0.01)}
     base, mult = minor.get(cur, (cur.upper(), 1.0))
     rate = 1.0 if base == "USD" else float(_chart(f"{base}USD=X")["meta"]["regularMarketPrice"])
+    if not rate > 0:
+        raise LookupError(f"no exchange rate for {symbol}")
     return rate * mult
 
 
@@ -135,6 +139,8 @@ def quote(symbol: str) -> float:
     res = _chart(symbol)
     closes = [c for c in (res.get("indicators", {}).get("quote", [{}])[0].get("close") or []) if c]
     px = float(closes[-1] if closes else res["meta"]["regularMarketPrice"]) * fx_to_usd(symbol)
+    if not px > 0:
+        raise LookupError(f"no price for {symbol}")
     _px_cache[symbol] = (time.time(), px)
     _traded_at[symbol] = float(res["meta"].get("regularMarketTime") or 0)
     return px
@@ -382,14 +388,18 @@ class SimBroker:
         done, new, unsure = [], {}, set()
         for s in held:
             old = state.get(s)
-            if not tradable_now(s):                             # until it trades today, the quote is still from before the split
+            try:
+                px = quote(s) if tradable_now(s) else None      # until it trades today, the quote is still from before the split
+            except Exception:                                   # one holding without a price must not keep the stops of all the others from being looked at
+                px = None
+            if px is None:
                 unsure.add(s)
                 if old:
                     new[s] = old
                 continue
             ex, now = _exchange(s), time.time()
             tz = ZoneInfo(ex[0]) if ex else dt.UTC
-            today, px = dt.datetime.now(tz).date().isoformat(), quote(s)
+            today = dt.datetime.now(tz).date().isoformat()
             if old is None:                                     # splits up to the day it was last filled are already in its price
                 at = (filled[s] or utcnow()).replace(tzinfo=dt.UTC).astimezone(tz).date().isoformat()
                 old = {"day": "", "px": held[s], "split": at}

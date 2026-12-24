@@ -13,6 +13,7 @@ Y|QQQ|Some ETF|Q| |Y|100|N||QQQ|QQQ|N
 Y|AAAW|Aaa Inc. Warrants|N| |N|100|N||AAAW|AAAW|N
 Y|ZTST|Test Stock|N| |N|100|Y||ZTST|ZTST|N
 Y|BRK.B|Berkshire|N| |N|100|N||BRK.B|BRK.B|N
+File Creation Time: 1224202603:03|||||
 """
 
 
@@ -45,7 +46,7 @@ def world(tmp_path, monkeypatch):
     monkeypatch.setattr(borrow, "table", lambda: {"UP": (80.0, 9000), "DEAR": (450.0, 9000), "THIN": (1.0, 9000)})
     monkeypatch.setattr(recorder, "on_thesis", lambda i: None)
     rejects = []
-    monkeypatch.setattr(ledger, "reject", lambda *a, **k: rejects.append(a))
+    monkeypatch.setattr(ledger, "reject", lambda *a, **k: rejects.append(a) or {})
     monkeypatch.setattr(scan, "_now", lambda: dt.datetime(2026, 12, 23, 19, 0, tzinfo=scan.NY))
     return px, rejects
 
@@ -171,6 +172,39 @@ def test_the_readers_may_look_at_a_stock_that_is_only_watched(world, monkeypatch
     assert scan.flag("UP", shorted=True)
     monkeypatch.setattr(scan, "_cfg", lambda kind="doubled": old(kind) | {"trade": kind != "doubled"})
     assert scan.flag("UP") and scan.flag("UP", shorted=True) is None
+
+
+@pytest.mark.parametrize("before, n", [(dt.timedelta(days=14, minutes=-10), 1), (dt.timedelta(days=13, minutes=10), 0)])
+def test_a_stock_counts_again_ten_sessions_later_whichever_pass_comes_first(world, monkeypatch, before, n):
+    monkeypatch.setattr(borrow, "table", lambda: {"SLOW": (8.0, 9000)})
+    monkeypatch.setattr(scan, "halts", lambda d: {"SLOW"})
+    with db.session() as s:
+        s.add(db.Thesis(ticker="SLOW", security_type="halted", direction="short", tier="small", driver="d", mechanism="m", probability=.65, expected_move_pct=10,
+                        horizon_days=7, opened_at=scan.utcnow() - before))
+    assert len(scan.run()) == n
+
+
+def test_a_halted_stock_the_price_feed_left_out_is_looked_for_again(world, monkeypatch):
+    px, _ = world
+    left_out = {k: v for k, v in px.items() if k != "SLOW"}
+    monkeypatch.setattr(borrow, "table", lambda: {"SLOW": (8.0, 9000)})
+    monkeypatch.setattr(scan, "halts", lambda d: {"SLOW", "NOTLISTED"})
+    monkeypatch.setattr(scan, "closes", lambda s, d: left_out)
+    assert scan.run() == []
+    monkeypatch.setattr(scan, "closes", lambda s, d: px)
+    assert len(scan.run()) == 1
+    assert scan.run() == []
+
+
+def test_a_chart_that_ends_the_day_before_is_asked_for_again(world, monkeypatch):
+    px, _ = world
+    monkeypatch.setattr(borrow, "table", lambda: {"SLOW": (8.0, 9000)})
+    monkeypatch.setattr(scan, "halts", lambda d: {"SLOW"})
+    whole = market.bars
+    monkeypatch.setattr(market, "bars", lambda s, r="6mo", i="1d": whole(s, r, i)[:-1])
+    assert scan.run() == []
+    monkeypatch.setattr(market, "bars", whole)
+    assert len(scan.run()) == 1
 
 
 def test_only_the_rules_that_passed_their_test_trade():
@@ -357,6 +391,10 @@ def test_the_listing_keeps_common_stocks(monkeypatch):
     assert scan.universe() == ["AAA"]
     monkeypatch.setattr(scan.httpx, "get", lambda *a, **k: 1 / 0)
     assert scan.universe() == ["AAA"]                                 # the site is down: yesterday's list does
+    R.text = LISTING[:-120].replace("AAA", "BBB")
+    monkeypatch.setattr(scan.httpx, "get", lambda *a, **k: R())
+    assert scan.universe() == ["AAA"]                                 # and so it does when the new one breaks off
+    monkeypatch.setattr(scan.httpx, "get", lambda *a, **k: 1 / 0)
     monkeypatch.setattr(scan, "_list", [])
     with pytest.raises(ZeroDivisionError):
         scan.universe()

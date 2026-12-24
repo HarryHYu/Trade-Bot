@@ -61,9 +61,10 @@ def halts(day: dt.date) -> set[str]:
     r = httpx.get(HALTS + f"{day:%m%d%Y}", headers={"User-Agent": "tradebot research"}, timeout=30)
     r.raise_for_status()
     items, out = re.findall(r"<item>(.*?)</item>", r.text, re.S), set()
-    if not items:
+    said = re.search(r"<ndaq:numItems>(\d+)<", r.text)
+    if len(items) < (int(said[1]) if said else 1) or not items or f"<ndaq:HaltDate>{day:%m/%d/%Y}<" not in r.text:      # empty, cut off, or another day's
         _empty[day] = utcnow()
-        raise LookupError("the list is empty")
+        raise LookupError("the list is empty or incomplete")
     for x in items:
         f = {k: v.strip() for k, v in re.findall(r"<ndaq:(\w+)>(.*?)</ndaq:", x, re.S)}
         if f.get("ReasonCode") == "LUDP" and f.get("HaltDate") == f"{day:%m/%d/%Y}":
@@ -149,8 +150,8 @@ def universe() -> list[str]:
         r.raise_for_status()
         got = [x["Symbol"] for x in csv.DictReader(io.StringIO(r.text), delimiter="|") if x.get("ETF") == "N" and x.get("Test Issue") == "N"
                and (x["Symbol"] or "").isalpha() and not NOT_COMMON.search(x["Security Name"] or "")]
-        if not got:
-            raise LookupError("the list of stocks came empty")
+        if not got or "File Creation Time" not in r.text[-200:]:
+            raise LookupError("the list of stocks came empty or cut off")
         _list[:] = got
     except Exception as e:
         if not _list:
@@ -254,6 +255,7 @@ def run() -> list[int]:
     except Exception as e:
         open_ends += 1
         log.warning("no list of trading halts for %s: %s", day, type(e).__name__)
+    open_ends += bool(paused & set(stocks) - px.keys())   # it was halted, so it traded: Yahoo left it out
     for s, v in sorted(px.items()):
         # The price feed sometimes leaves a session out, so the first look is generous; _fade counts the sessions properly.
         for kind, cfg, hit in (("doubled", c, len(v) >= 6 and v[-1] >= c["min_run"] * min(v[-7:-1])), ("halted", h, s in paused)):
@@ -316,11 +318,13 @@ def _movers(px: dict[str, list[float]], day: dt.date, n: int = 60, floor: float 
 def _fade(s: str, day: dt.date, kind: str, last: bool = True) -> list[int]:
     """Short it if it really happened and the shares can be borrowed. Raises when something could not be looked up, so that it is asked again."""
     from . import borrow, cash, ledger, market, recorder
-    c, since = _cfg(kind), utcnow() - dt.timedelta(days=_cfg(kind)["dedupe_days"])
+    c, since = _cfg(kind), utcnow() - dt.timedelta(days=_cfg(kind)["dedupe_days"] - .5)      # counted in evenings: to the minute, the 14th day hung on which pass came first
     with session() as db:                                     # one trade per stock; a rule that is only watched writes its case down whatever the other one did
         if db.scalar(select(Thesis.id).where(Thesis.ticker == s, Thesis.opened_at >= since, Thesis.security_type.in_(list(KINDS) if c["trade"] else [kind])).limit(1)):
             return []
     b = market.bars(s, "3mo")
+    if _day_of(b[-1]) != day and not last:
+        raise LookupError("the chart does not have the day yet")
     if len(b) < 21 or _day_of(b[-1]) != day:
         return []
     dv, run_, move = sum(x["c"] * x["v"] for x in b[-20:]) / 20, b[-1]["c"] / b[-6]["c"], b[-1]["c"] / b[-2]["c"]
@@ -333,7 +337,8 @@ def _fade(s: str, day: dt.date, kind: str, last: bool = True) -> list[int]:
     lend, why = borrow.look(s), borrow.problem(s, c["max_borrow_fee_pct"])
     driver, mechanism, summary = (x.format(s=s, day=day, run=(run_ - 1) * 100, move=(move - 1) * 100) for x in KINDS[kind])
     if why or not c["trade"]:                                 # still tracked: what the unborrowable ones do, and what a rule that is only watched would have done
-        ledger.reject(s, "short", kind, why or "this rule is only watched: it did not pass its test", driver)
+        if ledger.reject(s, "short", kind, why or "this rule is only watched: it did not pass its test", driver) is None and not last:
+            raise LookupError("no price to write it down with")
         return []
     bare = cash.no_numbers(s)                                 # mostly small foreign listings: the best shorts of all, 196 cases in 2022 to 2025 and 129 since
     exits = c["exits"] | ({"risk_multiplier": c["no_numbers_risk_multiplier"]} if bare and c.get("no_numbers_risk_multiplier") else {})

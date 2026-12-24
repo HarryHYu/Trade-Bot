@@ -104,8 +104,10 @@ def filings(ticker: str, days: int = 45, n: int = 12) -> list[str]:
     import json
     try:
         rec = json.loads(_get(f"https://data.sec.gov/submissions/CIK{cik_for(ticker):010d}.json"))["filings"]["recent"]
-    except Exception:
-        return []
+        if not rec["form"]:
+            raise LookupError("an empty list")
+    except Exception as e:
+        return [] if str(e).startswith("No SEC CIK") else ["could not be looked up just now, so nothing is known about them"]
     cut, out = (dt.date.today() - dt.timedelta(days=days)).isoformat(), []
     items = rec.get("items") or [""] * len(rec["form"])
     for i, form in enumerate(rec["form"]):

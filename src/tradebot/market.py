@@ -96,8 +96,17 @@ def one_row_a_day(res: dict[str, Any]) -> None:
         q[k] = [r[k] for r in rows]
 
 
+def _answered(symbol: str, res: dict[str, Any]) -> dict[str, Any]:
+    """Yahoo sometimes answers for a stock it knows with a chart that has no day in it. That is no answer: taken as one it reads "no split", "no dividend",
+    "nothing traded", and a filing or an idea is put aside for good."""
+    if not res.get("timestamp"):
+        raise LookupError(f"no prices for {symbol}: an empty chart")
+    return res
+
+
 def bars(symbol: str, range_: str = "6mo", interval: str = "1d") -> list[dict[str, Any]]:
-    res = chart(symbol, range=range_, interval=interval)
+    """Never empty: raises LookupError when there is nothing."""
+    res = _answered(symbol, chart(symbol, range=range_, interval=interval))
     if interval == "1d":
         fill_gaps(symbol, res)
         one_row_a_day(res)
@@ -108,6 +117,8 @@ def bars(symbol: str, range_: str = "6mo", interval: str = "1d") -> list[dict[st
             continue
         out.append(dict(t=dt.datetime.fromtimestamp(ts, dt.UTC).replace(tzinfo=None),
                         o=q["open"][i], h=q["high"][i], l=q["low"][i], c=q["close"][i], v=q["volume"][i] or 0))
+    if not out:
+        raise LookupError(f"no prices for {symbol}: an empty chart")
     return out
 
 
@@ -150,12 +161,12 @@ def name(symbol: str) -> str:
 @lru_cache(maxsize=2048)
 def _name(symbol: str) -> str:
     m = chart(symbol, range="1d")["meta"]
-    return m.get("longName") or m.get("shortName") or symbol
+    return m.get("longName") or m["shortName"]
 
 
 def splits(symbol: str) -> list[tuple[dt.date, float]]:
     """(day, new shares per old share) for the splits of the last month. A 1-for-10 reverse split is 0.1."""
-    res = chart(symbol, range="1mo", interval="1d", events="split")
+    res = _answered(symbol, chart(symbol, range="1mo", interval="1d", events="split"))
     off = (res.get("meta") or {}).get("gmtoffset") or 0
     return sorted((dt.datetime.fromtimestamp(e["date"] + off, dt.UTC).date(), e["numerator"] / e["denominator"])
                   for e in ((res.get("events") or {}).get("splits") or {}).values() if e.get("numerator") and e.get("denominator"))
@@ -163,7 +174,7 @@ def splits(symbol: str) -> list[tuple[dt.date, float]]:
 
 def dividends(symbol: str) -> list[tuple[dt.date, float]]:
     """(day from which the buyer no longer gets it, amount per share in the stock's own currency) for the last month."""
-    res = chart(symbol, range="1mo", interval="1d", events="div")
+    res = _answered(symbol, chart(symbol, range="1mo", interval="1d", events="div"))
     off = (res.get("meta") or {}).get("gmtoffset") or 0
     return sorted((dt.datetime.fromtimestamp(e["date"] + off, dt.UTC).date(), e["amount"])
                   for e in ((res.get("events") or {}).get("dividends") or {}).values() if e.get("amount"))
@@ -171,7 +182,7 @@ def dividends(symbol: str) -> list[tuple[dt.date, float]]:
 
 def is_fund(symbol: str) -> bool:
     """ETFs and other funds issue shares every day as a matter of routine."""
-    return chart(symbol, range="1d")["meta"].get("instrumentType") != "EQUITY"
+    return chart(symbol, range="1d")["meta"]["instrumentType"] != "EQUITY"
 
 
 def _holidays(year: int) -> set[dt.date]:

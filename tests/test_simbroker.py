@@ -274,3 +274,16 @@ def test_a_second_try_approves_the_order_that_is_already_there(split, monkeypatc
     monkeypatch.setattr(execution, "auto_approve", got.extend)
     monkeypatch.setattr(execution, "get_broker", lambda: b)
     assert execution.propose_for_thesis(5) == got and len(got) == 1
+
+
+def test_a_holding_without_a_price_does_not_stop_the_look_at_the_others(sim, monkeypatch):
+    from tradebot import market
+    b, prices = sim
+    monkeypatch.setattr(market, "splits", lambda s: [])
+    monkeypatch.setattr(simbroker, "tradable_now", lambda s: True)
+    prices["BTC-USD"] = 50.0
+    b.submit_bracket("BTC-USD", "buy", 1, None, None, "c1"), b.submit_bracket("XYZ", "buy", 1, None, None, "c2")
+    del prices["BTC-USD"]
+    assert b.adjust_splits() == [] and simbroker._unsure == {"BTC-USD"}
+    prices["BTC-USD"] = 51.0
+    assert b.adjust_splits() == [] and simbroker._unsure == set()

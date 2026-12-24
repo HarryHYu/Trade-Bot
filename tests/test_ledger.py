@@ -121,7 +121,7 @@ def test_a_fixed_rule_counts_a_stock_once_in_ten_sessions(tmp_path, monkeypatch)
     _setup(tmp_path, monkeypatch)
     add = lambda day, src: ledger.add_lead("XYZ", "rejected", day, "doubled", ref=22.0, implied="short", source=src, stage=src)["id"]
     first = add("2026-11-02", "doubled")
-    assert add("2026-11-06", "doubled") == add("2026-11-16", "doubled") == first != add("2026-11-17", "doubled")
+    assert add("2026-11-06", "doubled") == add("2026-11-13", "doubled") == first != add("2026-11-16", "doubled")      # the tenth session after it
     assert add("2026-11-02", "haiku") != add("2026-11-06", "haiku")
 
 
@@ -273,6 +273,33 @@ def test_a_thesis_becomes_a_prediction_in_calendar_days_but_not_a_readers_one(tm
     recorder.on_thesis(1), recorder.on_thesis(2)
     p, = ledger.load("predictions")
     assert "within 14 days" in p["question"] and p["resolve_by"] == (dt.date.today() + dt.timedelta(days=14)).isoformat() and len(ledger.load("leads")) == 2
+
+
+def test_an_idea_without_a_price_at_first_is_written_down_later_and_only_once(tmp_path, monkeypatch):
+    from tradebot import db, recorder
+    _setup(tmp_path, monkeypatch)
+    db.init_db(f"sqlite:///{tmp_path}/t.db")
+    monkeypatch.setattr(recorder, "_tries", {})
+    now = db.utcnow()
+    with db.session() as s:
+        for tk, minutes in (("XYZ", 15), ("XYZ", 5), ("XYZ", 2000), ("NOT A TICKER", 15)):
+            s.add(db.Thesis(ticker=tk, driver="d", mechanism="m", direction="long", probability=.6, expected_move_pct=6, horizon_days=14, tier="small",
+                            opened_at=now - dt.timedelta(minutes=minutes)))
+        s.flush()
+        s.add(db.Proposal(thesis_id=1, symbol="XYZ", side="buy", qty=1, entry_ref_price=10, notional=10, state="filled", client_order_id="a", fill_price=10.0))
+    whole = ledger.history
+    monkeypatch.setattr(ledger, "history", lambda s: ())
+    recorder.on_thesis(1)
+    for _ in range(20):                                                   # Yahoo is away for hours
+        recorder.catch_up()
+    assert ledger.load("leads") == []
+    monkeypatch.setattr(ledger, "history", lambda s: () if " " in s else whole(s))
+    ledger.add_lead("XYZ", "rejected", ledger._today(), "i", ref=1.0, implied="long", source="risk", thesis_id=1)      # the refused order is not the idea
+    for _ in range(9):
+        recorder.catch_up()
+    recorder.on_thesis(1)                                                 # the opener was only slow
+    _, lead = ledger.load("leads")
+    assert lead["thesis_id"] == 1 and lead["acted"] and len(ledger.load("predictions")) == 1
 
 
 def test_a_bot_trade_is_compared_with_the_index_from_that_days_open(tmp_path, monkeypatch):

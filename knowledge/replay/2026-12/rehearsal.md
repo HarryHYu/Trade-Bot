@@ -87,3 +87,13 @@ The same five periods with the code that only watches "doubled" (`doubled.md`):
 About -0.7% for the first twelve months, where the version with "doubled" made about +5.2%. That profit is not a reason to keep it: 2026 is one of the years the rule was found on, and it failed on the years it was not.
 By rule, all five periods together (October is in d and e, so counted twice): new shares 26 trades, +3.2% each; insiders 27, -2.1%; **halted 85, -2.9% each, uncertain by 4 points either way**. The halt rule passed its test on June 2021 to September 2025 (+6.1%), but since
 then the study has it at only +0.8% (183 cases), and here it lost. It is the year and not the machine: the study's arithmetic on the same trades (82, October counted once) gives -1.9%, and so does the bot, with the same 18 stops (where a stop is hit the bot loses 58%, the study 53%). That is not enough to drop the rule and too much to forget: it stays at the small size, and its 30 closed live trades decide. **Expect the rules to earn little or nothing in a year like this one.**
+
+## When a source says "OK" and sends nothing (24 December, 08:55 UTC)
+
+After the empty halt lists a reviewer asked every source the same question: what does the bot make of an answer that is empty or breaks off? Eight of them were taken as facts: a chart without days ("no split", "no dividend", "nothing traded"),
+a price without its currency (won read as dollars turned $10,000 into $709,159 in a trial), a price of zero (a position sold for nothing), half a list of companies or of shares to borrow, a filing's empty index page, company numbers with nothing in them, and one leg of an option pair.
+Now each of them counts as "no answer yet" and is asked again (`tests/test_empty_answers.py`).
+
+The five periods with good answers: the same trades, except one more in August (WYHG: exactly 14 days after its first halt, where the bot had counted to the minute). With one answer in ten hollow, August to October: every trade it makes is one the rules would make, some of them a pass later. The old code
+had made shorts that the cash rule forbids, because "no numbers" was read as "little cash".
+An idea whose price is missing at the moment it is opened used to be left out of the ledger; it is now written down on a later pass.

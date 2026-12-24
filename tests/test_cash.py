@@ -117,6 +117,7 @@ def test_the_ticker_table_is_read_again_each_day(monkeypatch):
     tables = [{"0": {"ticker": "OLD", "cik_str": 1}}, {"0": {"ticker": "OLD", "cik_str": 1}, "1": {"ticker": "NEWCO", "cik_str": 2}}]
     monkeypatch.setattr(datatools.httpx, "get", lambda *a, **k: httpx.Response(200, json=tables.pop(0)))
     datatools._ticker_map.cache_clear()
+    monkeypatch.setattr(filings, "FEWEST_COMPANIES", 1)
     assert datatools._ticker_map(dt.date(2026, 12, 24)) == {"OLD": 1}
     assert datatools._ticker_map(dt.date(2026, 12, 24)) == {"OLD": 1}
     assert datatools._ticker_map(dt.date(2026, 12, 25))["NEWCO"] == 2

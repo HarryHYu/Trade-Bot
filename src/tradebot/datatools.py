@@ -23,7 +23,11 @@ def _sec_headers() -> dict[str, str]:
 def _ticker_map(day: dt.date | None = None) -> dict[str, int]:
     """SEC's table, read again each day: a stock listed or renamed since the bot started must not count as unknown."""
     r = httpx.get("https://www.sec.gov/files/company_tickers.json", headers=_sec_headers(), timeout=30)
-    return {v["ticker"].upper(): int(v["cik_str"]) for v in r.json().values()}
+    out = {v["ticker"].upper(): int(v["cik_str"]) for v in r.json().values()}
+    from .filings import FEWEST_COMPANIES
+    if len(out) < FEWEST_COMPANIES:         # else every company would count as one that files nothing with the SEC
+        raise LookupError(f"the SEC's list of companies has only {len(out)} rows")
+    return out
 
 
 def cik_for(ticker: str) -> int:
@@ -122,7 +126,7 @@ def price_action(symbol: str) -> str:
 
 def options_implied_move(symbol: str, event_date: str) -> str:
     from .earnings import implied_move
-    return json.dumps(implied_move(symbol, dt.date.fromisoformat(event_date)), default=str)
+    return json.dumps(implied_move(symbol, dt.date.fromisoformat(event_date)) or {"error": "no usable option quotes could be fetched. That says nothing about the stock"}, default=str)
 
 
 TOOL_DEFS: list[dict[str, Any]] = [

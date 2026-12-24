@@ -74,6 +74,13 @@ def read(facts: dict[str, Any], today: dt.date) -> dict[str, Any] | None:
     return {"left": cash / -quarter if quarter < 0 else PROFIT, "cash": cash, "loss": max(0, -quarter), "end": end, "filed": (have or total)["filed"]}
 
 
+_hollow: dict[str, int] = {}
+
+
+class Hollow(LookupError):
+    """The SEC answered with nothing in it."""
+
+
 def look(ticker: str) -> dict[str, Any] | None:
     """As read(), looked up at the SEC at most twice a day. Raises when the SEC cannot be reached: that is not the same as having no numbers."""
     tk = ticker.upper()
@@ -84,6 +91,12 @@ def look(ticker: str) -> dict[str, Any] | None:
         raise ConnectionError("the SEC did not answer a moment ago")
     try:
         out = _ask(tk)
+    except Hollow:                                         # the SEC is there; only this one answer was empty
+        _hollow[tk] = _hollow.get(tk, 0) + 1
+        if _hollow[tk] < 6:
+            raise
+        _hollow.pop(tk)
+        out = {}                                           # an hour of it: that is all the SEC has
     except Exception:
         _down[0] = time.time() + 120                       # a list of 80 stocks must not wait 30 seconds for each
         raise
@@ -109,6 +122,8 @@ def _ask(tk: str) -> dict[str, Any] | None:
             raise
         return None
     try:
+        if not d["facts"]:                             # neither "files no quarterly numbers" nor "has little cash": asked again, not remembered
+            raise Hollow(f"no numbers at all for {tk}")
         return read(d["facts"], utcnow().date())
     except (KeyError, TypeError, ValueError) as e:     # one odd answer is no reason to stop asking about the others
         log.warning("cannot read the numbers of %s: %s", tk, type(e).__name__)

@@ -61,7 +61,8 @@ def readers_cycle() -> None:
 
 def rules_cycle() -> None:
     """The trades that need no model: new-share filings, stocks halted for moving too fast, and insiders who pay up; doubled stocks are only watched."""
-    from . import insiders, newshares, scan
+    from . import insiders, newshares, recorder, scan
+    recorder.catch_up()
     for rule in (newshares.run, scan.run, insiders.run):
         try:
             rule()

@@ -45,6 +45,9 @@ def _get(url: str) -> str:
     return r.text
 
 
+FEWEST_COMPANIES = 5000      # the SEC's list has about 8,000 companies and 10,000 tickers; far fewer means a cut-off file
+
+
 def ticker_for(cik: str) -> str | None:
     """CIK -> main ticker, from SEC's own table (refreshed daily)."""
     with _table_lock:
@@ -52,6 +55,8 @@ def ticker_for(cik: str) -> str | None:
             table: dict[str, str] = {}
             for r in json.loads(_get("https://www.sec.gov/files/company_tickers.json")).values():
                 table.setdefault(str(int(r["cik_str"])), r["ticker"])
+            if len(table) < FEWEST_COMPANIES:            # else every filing of the day would count as one of a company without a stock
+                raise LookupError(f"the SEC's list of companies has only {len(table)} rows")
             _tickers.update(day=dt.date.today(), map=table)
     return _tickers["map"].get(str(int(cik)))
 
@@ -97,6 +102,8 @@ def documents(index_url: str) -> list[tuple[str, str]]:
     """(type, url) for each document listed on a filing's index page."""
     page = _get(index_url)
     rows = re.findall(r'<td scope="row">[^<]*</td>\s*<td scope="row"><a href="([^"]+)">[^<]*</a>.*?</td>\s*<td scope="row">([^<]*)</td>', page, re.S)
+    if not rows:
+        raise LookupError("an index page without a document")
     return [(t.strip(), "https://www.sec.gov" + u.replace("/ix?doc=", "")) for u, t in rows if u.lower().endswith((".htm", ".html", ".txt", ".xml"))]
 
 
@@ -159,6 +166,8 @@ def _one(form: str, e: Any, name: str, cik: str, cfg: dict[str, Any]) -> tuple[s
     if form == "4":
         x = next((u for _, u in docs if u.endswith(".xml") and "/xsl" not in u), None)
         xml = _get(x) if x else ""
+        if x and "</ownershipDocument>" not in xml:
+            raise LookupError("a Form 4 that breaks off")
         from .insiders import parse
         text, trade = insider_buys(xml, cfg.get("min_insider_buy_usd", 100_000)), parse(xml)
         if trade and (small or not text) and trade["inside"] and trade["usd"] >= 5000:     # several small ones on one day count together, but no model reads them

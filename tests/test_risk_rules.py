@@ -18,6 +18,6 @@ def test_splits_are_read_from_the_price_feed(monkeypatch):
         @staticmethod
         def json():
             day = int(dt.datetime(2026, 12, 23, 14, 30, tzinfo=dt.UTC).timestamp())
-            return {"chart": {"result": [{"meta": {"gmtoffset": -18000}, "events": {"splits": {"1": {"date": day, "numerator": 1, "denominator": 10}}}}]}}
+            return {"chart": {"result": [{"meta": {"gmtoffset": -18000}, "timestamp": [day], "events": {"splits": {"1": {"date": day, "numerator": 1, "denominator": 10}}}}]}}
     monkeypatch.setattr(market.httpx, "get", lambda *a, **k: R)
     assert REAL_SPLITS("XXII") == [(dt.date(2026, 12, 23), .1)]

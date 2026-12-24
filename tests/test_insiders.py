@@ -4,7 +4,7 @@ import itertools
 import pytest
 from test_newshares import NOW, item, theses, world, world_rejects  # noqa: F401
 
-from tradebot import cash, db, facts, filings, insiders, market, newshares, scan
+from tradebot import db, facts, filings, insiders, market, newshares, scan
 
 XML = """<ownershipDocument><reportingOwner><isDirector>{d}</isDirector><isOfficer>{o}</isOfficer><isTenPercentOwner>1</isTenPercentOwner></reportingOwner>
 <nonDerivativeTransaction><transactionDate><value>{day}</value></transactionDate><transactionCode>{c}</transactionCode><transactionShares><value>{n}</value></transactionShares>

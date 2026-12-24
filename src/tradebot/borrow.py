@@ -43,11 +43,12 @@ def table(max_age: float = 3600) -> dict[str, tuple[float, int]]:
     if now - _cache["at"] > max_age and now - _cache["tried"] > 600:
         _cache["tried"] = now
         try:
-            rows = parse(_download())
-            if len(rows) > 1000:             # a cut-off file would make every stock look unborrowable
+            text = _download()
+            rows = parse(text)
+            if len(rows) > 1000 and ("#EOF" in text or "#BOF" not in text):      # a cut-off file would make every stock that is missing look unborrowable
                 _cache.update(at=now, rows=rows)
             else:
-                log.warning("borrow list has only %s rows", len(rows))
+                log.warning("borrow list breaks off after %s rows", len(rows))
         except Exception as e:
             log.warning("borrow list unavailable: %s", type(e).__name__)
     return _cache["rows"] if now - _cache["at"] < 86400 else {}
