@@ -68,9 +68,9 @@ def readers_cycle() -> None:
 
 
 def rules_cycle() -> None:
-    """The trades that need no model: new-share filings, and stocks that doubled within five sessions."""
-    from . import newshares, scan
-    for rule in (newshares.run, scan.run):
+    """The trades that need no model: new-share filings, stocks that doubled or were halted, and insiders who pay up."""
+    from . import insiders, newshares, scan
+    for rule in (newshares.run, scan.run, insiders.run):
         try:
             rule()
         except Exception:

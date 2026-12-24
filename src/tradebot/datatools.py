@@ -20,13 +20,14 @@ def _sec_headers() -> dict[str, str]:
 
 
 @lru_cache(maxsize=1)
-def _ticker_map() -> dict[str, int]:
+def _ticker_map(day: dt.date | None = None) -> dict[str, int]:
+    """SEC's table, read again each day: a stock listed or renamed since the bot started must not count as unknown."""
     r = httpx.get("https://www.sec.gov/files/company_tickers.json", headers=_sec_headers(), timeout=30)
     return {v["ticker"].upper(): int(v["cik_str"]) for v in r.json().values()}
 
 
 def cik_for(ticker: str) -> int:
-    cik = _ticker_map().get(ticker.upper())
+    cik = _ticker_map(dt.date.today()).get(ticker.upper())
     if not cik:
         raise ValueError(f"No SEC CIK for {ticker} (not an SEC filer?)")
     return cik

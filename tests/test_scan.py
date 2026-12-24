@@ -198,3 +198,17 @@ def test_a_percent_stop_sets_the_distance():
     b = bars([20.0] * 30, 1e6)
     s = risk.size("small", "short", 20.0, 10000, b, 10, {"stop_pct": 50, "risk_multiplier": 1.5, "target_r_min": 10})
     assert s.stop == pytest.approx(30) and s.notional == pytest.approx(150, rel=.02) and s.take_profit > 0
+
+
+@pytest.mark.parametrize("numbers, mult", [(True, 1.0), (False, 1.5)])
+def test_a_halted_company_without_us_quarterly_numbers_is_shorted_one_step_larger(world, monkeypatch, numbers, mult):
+    from tradebot import cash
+    monkeypatch.setattr(scan, "halts", lambda d: {"SLOW"})
+    monkeypatch.setattr(borrow, "table", lambda: {"SLOW": (8.0, 9000)})
+    monkeypatch.setattr(cash, "look", lambda t: {"left": 1.0} if numbers else None)
+    old = scan._cfg
+    monkeypatch.setattr(scan, "_cfg", lambda kind="doubled": old(kind) | {"exits": {"stop_pct": 50, "risk_multiplier": 1.0}, "no_numbers_risk_multiplier": 1.5})
+    assert len(scan.run()) == 1
+    with db.session() as s:
+        t = s.scalars(db.select(db.Thesis)).one()
+        assert t.meta["exits"] == {"stop_pct": 50, "risk_multiplier": mult} and ("no US quarterly numbers" in t.evidence[0]["note"]) != numbers

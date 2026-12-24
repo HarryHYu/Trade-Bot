@@ -121,8 +121,9 @@ def insider_buys(xml: str, min_usd: float) -> str | None:
 def _one(form: str, e: Any, name: str, cik: str, cfg: dict[str, Any]) -> tuple[str, dict[str, Any] | None]:
     """Open one filing. Returns ("stored" candidate | reason it was skipped, item)."""
     from .collectors import _ts
-    tk = ticker_for(cik)
-    if not tk or (tk not in cfg.get("watch", ()) and traded_value(tk) < cfg.get("min_dollar_volume_usd", 5_000_000)):
+    tk, floor = ticker_for(cik), cfg.get("min_dollar_volume_usd", 5_000_000)
+    small = bool(tk) and tk not in cfg.get("watch", ()) and traded_value(tk) < floor
+    if not tk or small and (form != "4" or traded_value(tk) < min(floor, 2_000_000)):      # insiders.py was tested from $2M a day
         return "untradable", None
     items = re.findall(r"Item (\d\.\d\d)", e.get("summary", ""))
     if form == "8-K" and items and not MATERIAL_ITEMS & set(items):
@@ -135,7 +136,18 @@ def _one(form: str, e: Any, name: str, cik: str, cfg: dict[str, Any]) -> tuple[s
     docs = documents(e["link"])
     if form == "4":
         x = next((u for _, u in docs if u.endswith(".xml") and "/xsl" not in u), None)
-        text = insider_buys(_get(x), cfg.get("min_insider_buy_usd", 100_000)) if x else None
+        xml = _get(x) if x else ""
+        from .insiders import parse
+        text, trade = insider_buys(xml, cfg.get("min_insider_buy_usd", 100_000)), parse(xml)
+        if trade and (small or not text) and trade["inside"] and trade["usd"] >= 5000:     # several small ones on one day count together, but no model reads them
+            return "read", dict(source="sec/4", source_tier=1, external_id=e["id"], url=e["link"], title=f"4 - {name} ({tk})", text=f"Insider bought ${trade['usd']:,}. For insiders.py.",
+                                published_at=_ts(e.get("updated_parsed")), triaged=True, triage={"reason": "handled by the insiders rule, not by a model"},
+                                meta={"ticker": tk, "form": "4", "items": [], "trade": trade, "rule_only": True})
+        if small:
+            return "untradable", None
+        if text:
+            return "read", dict(source="sec/4", source_tier=1, external_id=e["id"], url=e["link"], title=f"4 - {name} ({tk})", text=text, published_at=_ts(e.get("updated_parsed")),
+                                meta={"ticker": tk, "form": "4", "items": items, "trade": trade})
     else:
         text = body(form, docs)
     if not text:

@@ -1,8 +1,9 @@
 import pytest
 
-from tradebot import borrow, market, simbroker
+from tradebot import borrow, cash, market, simbroker
 
 REAL_SPLITS = market.splits
+REAL_CASH = cash.look
 
 
 @pytest.fixture(autouse=True)
@@ -11,4 +12,5 @@ def no_borrow_download(monkeypatch):
     monkeypatch.setattr(borrow, "_cache", {"at": 0.0, "tried": 0.0, "rows": {}})
     monkeypatch.setattr(borrow, "_download", lambda: (_ for _ in ()).throw(OSError("no network in tests")))
     monkeypatch.setattr(market, "splits", lambda symbol: [])       # tests that need one put it there
+    monkeypatch.setattr(cash, "look", lambda ticker: {})             # nothing known about any company
     monkeypatch.setattr(simbroker, "_unsure", set())

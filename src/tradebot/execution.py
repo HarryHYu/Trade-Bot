@@ -7,7 +7,7 @@ import logging
 import uuid
 from zoneinfo import ZoneInfo
 
-from . import borrow, hedge, newshares, scan
+from . import borrow, facts, hedge
 from .broker import get_broker
 from .config import get_settings, load_yaml
 from .db import Proposal, Thesis, is_halted, log_decision, select, session, utcnow
@@ -17,7 +17,7 @@ log = logging.getLogger(__name__)
 LIVE = ["proposed", "approved", "submitted", "filled"]   # proposal states that hold, or are about to hold, a position
 
 
-RULES = ("new_shares", "doubled", "halted")       # trades from a tested rule, without a model
+RULES = ("new_shares", "doubled", "halted", "insiders")       # trades from a tested rule, without a model
 
 
 def propose_for_thesis(thesis_id: int) -> list[int]:
@@ -60,6 +60,7 @@ def propose_for_thesis(thesis_id: int) -> list[int]:
         sz.reasons.append(why)
     own = [p for p in br.positions() if p["symbol"] != hedge.symbol()]   # the hedge takes no slot and lowers risk
     violations = check_portfolio(th.ticker, sz.notional, equity, own, day_pnl_pct, th.tier, th.direction)
+    flagged = facts.no_buy(th.ticker) if th.direction == "long" else []
     with session() as db:
         from .risk import same_theme
         cap = load_yaml("risk.yaml").get("max_theme_positions", 3)
@@ -73,9 +74,8 @@ def propose_for_thesis(thesis_id: int) -> list[int]:
         room = {"readers": load_yaml("risk.yaml").get("max_reader_positions", 12)} | {k: (load_yaml("strategy.yaml").get(k) or {}).get("max_open", 5) for k in RULES}
         if src in room and n >= room[src]:
             violations.append(f"already {n} open positions from {src}")
-        flagged = newshares.flag(th.ticker) or scan.flag(th.ticker) if th.direction == "long" else None
         if flagged:
-            violations.append(f"not buying: {flagged}")
+            violations.append(f"not buying: {flagged[0]}")
         # Only the readers label the theme; elsewhere security_type is a kind of stock ("biotech"), which is not one bet.
         by_reader = lambda x: (x.meta or {}).get("source") == "readers"
         if by_reader(th) and sum(by_reader(x) and x.direction == th.direction and same_theme(x.security_type, th.security_type) for x in live) >= cap:
@@ -212,8 +212,8 @@ def execute_approved() -> int:
                 th = db.get(Thesis, p.thesis_id) if p.thesis_id else None
             if th and (th.meta or {}).get("enter") == "next_open" and _created_this_session(p):
                 continue
-            why = _chasing_now(br, p) or _out_of_reach(br, p) or (borrow.refusal(p.symbol, p.qty) if p.side == "sell" else None)
-            if why:   # it was fine when proposed, but the stock has jumped since (a gap at the open)
+            why = _chasing_now(br, p) or _out_of_reach(br, p) or (borrow.refusal(p.symbol, p.qty) if p.side == "sell" else next((f"not buying: {x}" for x in facts.no_buy(p.symbol)), None))
+            if why:   # it was fine when proposed, but the stock has jumped since (a gap at the open), or the company filed for new shares overnight
                 with session() as db:
                     for row in db.scalars(select(Proposal).where((Proposal.id == p.id) | (Proposal.parent_id == p.id))):
                         row.state, row.note = "canceled", why

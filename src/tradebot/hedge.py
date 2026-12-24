@@ -26,7 +26,7 @@ def exposure(positions: list[dict]) -> float:
     """Net market value, in dollars, of the positions opened by the readers and by the rules that need no model."""
     with session() as db:
         mine = {p.symbol for p, t in db.execute(select(Proposal, Thesis).join(Thesis, Proposal.thesis_id == Thesis.id).where(
-            Proposal.state == "filled", Proposal.role == "main")) if (t.meta or {}).get("source") in ("readers", "new_shares", "doubled", "halted")}
+            Proposal.state == "filled", Proposal.role == "main")) if (t.meta or {}).get("source") in ("readers", "new_shares", "doubled", "halted", "insiders")}
     return sum(float(p["market_value"]) for p in positions if p["symbol"] in mine)
 
 

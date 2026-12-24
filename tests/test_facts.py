@@ -97,3 +97,17 @@ def test_two_flags_on_one_name_keep_their_own_news_time(monkeypatch):
     a, b = dt.datetime(2026, 12, 17), dt.datetime(2026, 12, 23)
     r = facts.brief([("X", a), ("X", b)])
     assert "17" in r["X", a] and "23" in r["X", b]
+
+
+def test_a_stock_nobody_buys_says_so_everywhere_and_one_broken_check_hides_nothing(monkeypatch):
+    from tradebot import cash, newshares, scan
+    monkeypatch.setattr(newshares, "flag", lambda t: 1 / 0)
+    monkeypatch.setattr(scan, "flag", lambda t: None)
+    monkeypatch.setattr(cash, "flag", lambda t: "cash for 0.8 quarters" if t == "POOR" else None)
+    monkeypatch.setattr(facts.market, "bars", lambda *a, **k: 1 / 0)
+    monkeypatch.setattr(facts, "desk_notes", lambda *a, **k: [])
+    for f in ("filings", "shares_outstanding", "after_hours"):
+        monkeypatch.setattr(facts, f, lambda t: None)
+    assert "does not buy it now: cash for 0.8 quarters" in facts.sheet("POOR", None) and "WARNING" not in facts.sheet("RICH", None)
+    r = facts.brief([("POOR", None), ("RICH", None)])
+    assert "0.8 quarters" in r["POOR", None] and "WARNING" not in r["RICH", None]

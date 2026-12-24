@@ -125,10 +125,8 @@ def packet(cid: str, ticker: str, lead: Lead, item: Item) -> tuple[str, dict[str
         L.append(f"Benchmark {ix}: 5d {pct(ib[-6], ib[-1])}, 20d {pct(ib[-21], ib[-1])}")
     except Exception:
         pass
-    from . import newshares, scan
-    for f in (newshares.flag(ticker), scan.flag(ticker)):
-        if f:
-            L.append(f"WARNING (looked up by code): {f}")
+    from . import facts
+    L += [f"WARNING (looked up by code): {f}" for f in facts.no_buy(ticker)]
     L.append("Last 25 closes: " + " ".join(f"{x['t']:%m-%d}:{x['c']:.4g}" for x in b[-25:]))
     return "\n".join(L), dict(ticker=ticker, price_usd=cl[-1] * fx, dv=dv)
 

@@ -124,6 +124,19 @@ def shares_outstanding(ticker: str) -> str | None:
         return None
 
 
+def no_buy(ticker: str) -> list[str]:
+    """Every tested reason why nobody here buys this stock now. One look-up that fails does not hide the others."""
+    from . import cash, newshares, scan
+    out = []
+    for f in (newshares.flag, scan.flag, cash.flag):
+        try:
+            if why := f(ticker):
+                out.append(why)
+        except Exception as e:
+            log.warning("%s check failed for %s: %s", f.__module__, ticker, type(e).__name__)
+    return out
+
+
 def sheet(ticker: str, since: dt.datetime | None) -> str:
     """The full sheet for the research model."""
     L = [f"FACT SHEET {ticker} (looked up by code, not by a model)"]
@@ -131,6 +144,7 @@ def sheet(ticker: str, since: dt.datetime | None) -> str:
         L.append("- " + reaction_line(reaction(ticker, since)))
     except Exception:
         L.append("- price: no data")
+    L += [f"- WARNING, this desk does not buy it now: {x}" for x in no_buy(ticker)]
     ah = after_hours(ticker)
     if ah:
         L.append(f"- {ah}")
@@ -160,14 +174,14 @@ def brief(rows: list[tuple[str, dt.datetime | None]], seconds: float = 60) -> di
             b = market.bars(tk, "3mo")
         except Exception:
             b = []
-        d = desk_notes(tk, 14, 1)
+        d, no = desk_notes(tk, 14, 1), no_buy(tk)
         out = {}
         for since in times[tk]:
             try:
                 line = reaction_line(reaction(tk, since, b))
             except Exception:
                 line = "price: no data"
-            out[tk, since] = line + (f" | desk before: {d[0]}" if d else "")
+            out[tk, since] = line + (f" | desk before: {d[0]}" if d else "") + (f" | WARNING, this desk does not buy it now: {no[0]}" if no else "")
         return out
     with ThreadPoolExecutor(6) as ex:
         return {k: v for part in ex.map(one, times) for k, v in part.items()}
@@ -177,7 +191,7 @@ def new_since(ticker: str, when: dt.datetime) -> str | None:
     """A company or regulator document on this ticker that arrived after `when`: reason enough to look at it again."""
     with session() as db:
         for it in db.scalars(select(Item).where(Item.source.like("sec/%"), Item.observed_at > when).order_by(Item.id.desc())):
-            if (it.meta or {}).get("ticker") == ticker and it.text:
+            if (it.meta or {}).get("ticker") == ticker and it.text and not it.meta.get("rule_only"):
                 return it.title or it.source
     return None
 

@@ -13,7 +13,7 @@ import logging
 import math
 from typing import Any
 
-from . import borrow, ledger
+from . import borrow, cash, ledger
 from .config import load_yaml
 from .db import Item, Thesis, kv_get, kv_set, log_decision, rules_todo, select, session, utcnow
 
@@ -31,7 +31,7 @@ _late: set[int] = set()      # filings from before the last bell: they stay too 
 
 def _cfg() -> dict[str, Any]:
     return {"enabled": False, "min_daily_swing_pct": 6.0, "min_dollar_volume_usd": 2e7, "min_price": 5.0, "dedupe_days": 14, "flag_days": 7, "ban_days": 28,
-            "max_borrow_fee_pct": 100, "max_open": 8, "time_stop_days": 5, "exits": {}} | (load_yaml("strategy.yaml").get("new_shares") or {})
+            "max_borrow_fee_pct": 100, "max_quarters_of_cash": 4, "max_open": 8, "time_stop_days": 5, "exits": {}} | (load_yaml("strategy.yaml").get("new_shares") or {})
 
 
 def what(form: str, items: list[str]) -> str | None:
@@ -130,14 +130,19 @@ def run() -> list[int]:
         if old and (flag(tk) and not k["wild"] or not short and _banned(tk, old)):      # a filing that means nothing does not lift a warning that stands
             seen[tk] = old | {"id": iid}
             continue
-        no_list = short and k["wild"] and borrow.look(tk) is None      # Interactive Brokers did not answer: warn now, decide on a later pass
+        no_list, rich = short and k["wild"] and borrow.look(tk) is None, None      # Interactive Brokers did not answer: warn now, decide on a later pass
+        if short and k["wild"] and not no_list:
+            try:
+                rich = cash.plenty(tk, c["max_quarters_of_cash"])
+            except Exception:                                          # nor did the SEC
+                no_list = True
         seen[tk] = k | {"short": short and not no_list, "at": now.isoformat(), "filed": filed.isoformat(), "what": f"{form} ({words})",
                                                                       "id": iid - bool(no_list)}
         with session() as db:
             kv_set(db, KEY, json.dumps(seen))
         if not k["wild"] or not short or no_list:
             continue
-        why = borrow.problem(tk, c["max_borrow_fee_pct"])
+        why = borrow.problem(tk, c["max_borrow_fee_pct"]) or rich
         if why:
             ledger.reject(tk, "short", "new_shares", why, f"{form}, {words}")      # still tracked, to see what the unborrowable ones do
             continue

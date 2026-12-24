@@ -345,6 +345,14 @@ def test_reader_trades_wait_for_the_next_open(world, monkeypatch):
     assert execution.execute_approved() == 1
 
 
+def test_a_stock_banned_overnight_is_not_bought_at_the_open(world, monkeypatch):
+    from tradebot import facts
+    pid = execution.propose_for_thesis(_thesis("XYZ"))
+    monkeypatch.setattr(facts, "no_buy", lambda t: ["the company filed for new shares"])
+    assert pid and execution.execute_approved() == 0
+    assert _state("XYZ")[0][0] == "canceled"
+
+
 def test_an_order_that_cannot_fill_gives_its_slot_back(world, monkeypatch):
     import datetime as dt
     monkeypatch.setattr(simbroker, "market_open", lambda sym=None, now=None: False)

@@ -247,7 +247,7 @@ def _movers(px: dict[str, list[float]], day: dt.date, n: int = 60, floor: float 
 
 def _fade(s: str, day: dt.date, kind: str, last: bool = True) -> list[int]:
     """Short it if it really happened and the shares can be borrowed. Raises when something could not be looked up, so that it is asked again."""
-    from . import borrow, ledger, market, recorder
+    from . import borrow, cash, ledger, market, recorder
     c, since = _cfg(kind), utcnow() - dt.timedelta(days=_cfg(kind)["dedupe_days"])
     with session() as db:
         if db.scalar(select(Thesis.id).where(Thesis.ticker == s, Thesis.opened_at >= since, Thesis.security_type.in_(list(KINDS))).limit(1)):
@@ -267,11 +267,13 @@ def _fade(s: str, day: dt.date, kind: str, last: bool = True) -> list[int]:
     if why:
         ledger.reject(s, "short", kind, why, driver)              # still tracked, to see what the unborrowable ones do
         return []
+    bare = cash.no_numbers(s)                                 # mostly small foreign listings: the best shorts of all, 222 cases in 2022 to 2025 and 129 since
+    exits = c["exits"] | ({"risk_multiplier": c["no_numbers_risk_multiplier"]} if bare and c.get("no_numbers_risk_multiplier") else {})
     with session() as db:
         th = Thesis(ticker=s, security_type=kind, direction="short", tier="small", probability=.65, expected_move_pct=10, horizon_days=7, checks=[], catalysts=[],
                     driver=driver, mechanism=mechanism, kill_criteria=["A takeover offer above the price"], summary=summary,
-                    evidence=[{"note": f"run {run_:.2f}, day {move:.2f}, ${dv / 1e6:.0f}M a day, borrow {lend[0]:.0f}% a year, {lend[1]:,} shares"}],
-                    meta={"source": kind, "full_diligence_done": True, "enter": "next_open", "no_prediction": True, "time_stop_days": c["time_stop_days"], "exits": c["exits"]})
+                    evidence=[{"note": f"run {run_:.2f}, day {move:.2f}, ${dv / 1e6:.0f}M a day, borrow {lend[0]:.0f}% a year, {lend[1]:,} shares" + (", no US quarterly numbers" if bare else "")}],
+                    meta={"source": kind, "full_diligence_done": True, "enter": "next_open", "no_prediction": True, "time_stop_days": c["time_stop_days"], "exits": exits})
         db.add(th)
         db.flush()
         log_decision(db, "thesis_opened", th.id, tier="small", ticker=s, summary=th.summary, source=kind)

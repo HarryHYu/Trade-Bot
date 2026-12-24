@@ -6,7 +6,7 @@ import pytest
 from tradebot import borrow, db, execution, filings, ledger, market, newshares, recorder, simbroker
 
 NOW = dt.datetime(2026, 12, 24, 1, 0)                     # evening of 23 December in New York
-CFG = dict(enabled=True, min_daily_swing_pct=6, min_dollar_volume_usd=2e7, min_price=5, dedupe_days=14, flag_days=7, ban_days=28, max_borrow_fee_pct=100, max_open=8, time_stop_days=5,
+CFG = dict(enabled=True, min_daily_swing_pct=6, min_dollar_volume_usd=2e7, min_price=5, dedupe_days=14, flag_days=7, ban_days=28, max_borrow_fee_pct=100, max_quarters_of_cash=4, max_open=8, time_stop_days=5,
            exits={"stop_atr_mult": 2.0})
 
 
