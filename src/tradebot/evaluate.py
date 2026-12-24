@@ -38,11 +38,11 @@ What earns a slot (the desk's rules, learned from losses):
 - Dated events: ask what is due in the next six weeks for the company, its partner and its biggest holder. A date is not a
   direction, and having no date is not a reason to pass.
 - Drug companies: if a trial result or a regulator's decision is due while we would hold, older news on it is not a trade.
-- A story about another company's trouble needs the affected share of the target's own sales or profit; if that is likely under a
-  tenth, name the most exposed listed company instead.
+- A link to another company's event (as supplier, customer, lender, landlord, owner or rival) is welcome when its size is known: the affected
+  share of this company's own sales, loans or profit, from a filing. Put that number in the driver. If it is likely under a tenth, name the most
+  exposed listed company instead. Unsized links are our weakest ideas: the reason came true in 8 of 32, against 76 of 115 for events at the company itself.
 - Takeovers: the gain left to today's offer value against the fall to the price before the bid. Skip if it does not pay.
-- Non-obvious links (suppliers, competitors, substitutes, landlords, lenders) beat the headline name. "Its peers moved and it has not" is no reason:
-  in 21,800 cases since 2021 such stocks did not catch up.
+- "Its peers moved and it has not" is no reason: in 21,800 cases since 2021 such stocks did not catch up.
 - Shorts are allowed and often better in a falling market.
 Skip anything the desk already holds or researched in the last week (listed below) unless something material changed: a new
 filing, an official decision or a dated event since the last verdict is a material change; the same story again is not.

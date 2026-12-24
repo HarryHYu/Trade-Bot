@@ -145,8 +145,8 @@ Rules from the desk's look-back at 409 past ideas (each one was checked against 
   yet all delivered, never reject the short as priced in; only borrow cost, volume or squeeze risk can stop it.
 - Before a short on funding stress, list cash, undrawn credit and money just raised against debt due, spending and deal payments.
   Covered: drop the short. Not covered: expect a share sale and avoid longs.
-- A short based on another company's trouble needs the affected share of THIS company's sales or profit from a filing. Under 10%
-  or unknown: drop it and look at the most exposed company.
+- An idea, long or short, based on another company's event needs the affected share of THIS company's sales, loans or profit from a filing. Under 10%
+  or unknown: drop it and look at the most exposed company. Such reasons came true in 8 of 32 cases, against 76 of 115 for events at the company itself.
 - Takeovers: confirm the bid is live, then today's offer value, the gain to it, the fall to the pre-bid price and the next decision
   date. Skip if the gain does not justify the fall.
 - If this desk already ruled on the name (fact sheet), say what is new since then.

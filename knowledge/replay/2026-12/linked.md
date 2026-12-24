@@ -16,3 +16,26 @@ Only ideas both sorted alike count, one per stock and direction (the first).
 - "other" at least 15 points better, p under 5% (Fisher): the sentence stays.
 - "other" at least 15 points worse, p under 5%: the sentence goes, and a linked idea needs the size of the link from a filing before it may be picked.
 - anything else: the word "beat" goes. Both kinds are welcome, neither gets a preference.
+
+## Result (24 December 2026)
+
+1,018 ideas, sorted alike 97% of the time. One per stock and direction:
+
+| The event is at | Our reason came true | Shorts, ten sessions against the market | Longs |
+|---|---|---|---|
+| the company itself | 76 of 115 (66%) | typical +8.1% (112) | +0.7% (42) |
+| another company | **8 of 32 (25%)** | -0.4% (23) | +0.1% (4) |
+| a theme | 25 of 39 (64%) | +1.6% (20) | -1.5% (18) |
+
+"Other" is 41 points worse than "own", p below 0.1%. It holds for kept ideas (3 of 11 against 16 of 24) and thrown-away ones (5 of 21 against 60 of 91), and for shares above $20 (4 of 14 against 26 of 37). Several ideas belong to one story (the South African ports, the battery maker's
+cyberattack): each story counted once, about 8 of 22 (p 2%). **By the rule the sentence goes, and a linked idea needs the size of the link from a filing.**
+
+To be careful with:
+
+- An event at the company itself has usually happened already when we read about it, so that reason comes true more easily. The prices point the same way, but the companies' own shorts are mostly small wild shares; above $20 the difference in price is small (+2.3% against -0.4%, 29 and 11 stocks).
+- Seen only afterwards, so not a rule: of the eight links that came true, five were direct rivals (Regeneron, Novo Nordisk, SK Hynix, Madrigal, IndiGo); the others were the partner that owns the same drug (Akeso), a landlord with one main tenant (Core Scientific) and a supplier (Bloom Energy). Among lenders, lessors, owners, suppliers and customers about 20 of 23 were wrong. Six of the eight were already in the price.
+- Stopped production was over soon (the battery plants after four days, the ports within two weeks), and no damage was found at the companies downstream that we had named.
+
+Two reasons for a link to fail: nobody had looked up how big it is, or the company's own papers ruled it out (Liberty Latin America's debt is without recourse, Exxaro ships through another port, Coinbase was not the lender that called).
+
+Looking for unusual links stays part of the work. Only the free pass is gone. Script: `scripts/score_linked.py`.
