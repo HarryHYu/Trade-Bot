@@ -185,7 +185,7 @@ def last_close(symbol: str) -> tuple[str, float]:
     return r[0], r[4]
 
 
-BENCHMARKS = {"AX": "^AXJO", "L": "^FTSE", "KS": "^KS11", "KQ": "^KS11", "TW": "^TWII", "T": "^N225", "HK": "^HSI", "DE": "^GDAXI",
+BENCHMARKS = {"AX": "^AXJO", "L": "^FTSE", "KS": "^KS11", "KQ": "^KS11", "TW": "^TWII", "TWO": "^TWII", "T": "^N225", "HK": "^HSI", "DE": "^GDAXI",
               "PA": "^FCHI", "MI": "^STOXX50E", "AS": "^STOXX50E", "TO": "^GSPTSE", "V": "^GSPTSE"}
 
 

@@ -10,6 +10,8 @@ from typing import Any
 
 log = logging.getLogger(__name__)
 HOST, FILE = "ftp2.interactivebrokers.com", "usa.txt"
+NO_SHORTS = ("TW", "TWO", "KS", "KQ", "NS", "BO")     # Taiwan, Korea, India: Interactive Brokers' page on shares to borrow offers none there (December 2026),
+#                                 and Taiwan allows no short sale below the last close since 23 November 2026, with the daily quota of borrowed shares used up
 _cache: dict[str, Any] = {"at": 0.0, "tried": 0.0, "rows": {}}
 
 
@@ -55,8 +57,9 @@ def table(max_age: float = 3600) -> dict[str, tuple[float, int]]:
 
 
 def look(symbol: str) -> tuple[float, int] | None:
-    """(yearly fee in percent, shares available); (0, 0) when the list does not have the stock; None when nothing is known."""
-    t = table() if "." not in symbol else {}
+    """(yearly fee in percent, shares available); (0, 0) when the list does not have the stock; None when nothing is known. Crypto, futures and
+    currencies are not shares: nothing is borrowed for them."""
+    t = table() if "." not in symbol and "-USD" not in symbol and "=" not in symbol else {}
     return t.get(symbol.upper().replace(".", "-"), (0.0, 0)) if t else None
 
 
@@ -70,6 +73,8 @@ def problem(symbol: str, max_fee_pct: float) -> str:
 
 def refusal(symbol: str, qty: float) -> str | None:
     """Why this short cannot be done, or None. Without a list the short goes ahead, with an assumed fee."""
+    if symbol.upper().rpartition(".")[2] in NO_SHORTS and "." in symbol:
+        return "cannot be sold short: we know of no way to borrow shares in that country"
     b = look(symbol)
     if b is None or b[1] >= max(qty, 100):
         return None

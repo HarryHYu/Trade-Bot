@@ -33,6 +33,12 @@ def test_a_short_needs_shares_to_borrow(listed):
     assert borrow.refusal("CBA.AX", 1) is None                         # the list covers US shares only
 
 
+def test_no_shorts_where_nobody_lends_and_no_list_for_what_is_not_a_share(listed):
+    assert all("cannot be sold short" in borrow.refusal(s, 1) for s in ("2451.TW", "3260.TWO", "005930.KS", "TCS.NS"))
+    assert all(borrow.refusal(s, 1) is None and borrow.look(s) is None for s in ("BTC-USD", "CL=F", "AUDUSD=X", "BP.L"))
+    assert "cannot be borrowed" in borrow.refusal("KS", 1)                 # a ticker, not a country
+
+
 def test_without_a_list_nothing_is_claimed(monkeypatch):
     monkeypatch.setattr(borrow, "_cache", {"at": 0.0, "tried": 0.0, "rows": {}})
     calls = []
