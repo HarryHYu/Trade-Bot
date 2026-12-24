@@ -1,10 +1,10 @@
 {
- "at": "2026-12-24T05:52:30",
- "started": "2026-12-24T05:50:30",
- "code": "ba631aa9e4",
+ "at": "2026-12-24T06:02:35",
+ "started": "2026-12-24T06:00:35",
+ "code": "8f4eff40b5",
  "items_24h": {
   "sec/4": 943,
-  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 816,
+  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 808,
   "sec/8-K": 198,
   "sec/6-K": 130,
   "news/consumer-heat": 122,
@@ -12,7 +12,7 @@
   "gnews-roblox": 71,
   "news/animal-disease": 69,
   "news/Japan Tobacco Imperial": 64,
-  "news/cyber": 62,
+  "news/cyber": 63,
   "news/datacenters": 57,
   "news/S&P Nvidia downgrade": 47,
   "news/oil-supply": 45,
@@ -21,9 +21,9 @@
   "sec/EFFECT": 39,
   "news/recalls": 38,
   "news/DayOne licence": 36,
+  "gnews-oil": 35,
   "news/Imperial Brands Altria extension": 35,
-  "gnews-oil": 34,
-  "news/diesel crack spread": 33,
+  "news/diesel crack spread": 34,
   "reuters-business": 33,
   "news/collapses": 32,
   "news/biotech": 30,
@@ -32,13 +32,13 @@
  "leads_24h": {
   "evaluated/dismissed": 5,
   "evaluated/filtered": 9,
-  "evaluated/new": 13,
+  "evaluated/new": 11,
   "official/reviewed": 76,
   "witness/reviewed": 1
  },
  "decisions_24h": {
   "emergency_check": 3,
-  "evaluated": 28,
+  "evaluated": 27,
   "lead_dismissed": 5,
   "research_interrupted": 1
  },
@@ -52,8 +52,8 @@
    0.236
   ],
   "evaluate": [
-   28,
-   0.875
+   27,
+   0.842
   ],
   "evaluate_emergency": [
    3,
@@ -68,32 +68,33 @@
    3.075
   ],
   "selftest": [
-   152,
-   1.153
+   159,
+   1.217
   ],
   "thesis_extract": [
    5,
    0.009
   ],
   "triage": [
-   3985,
-   0.918
+   3979,
+   0.917
   ]
  },
  "items_1h": {
-  "news/diesel crack spread": 9,
+  "news/diesel crack spread": 10,
   "news/supply-shocks": 4,
+  "gnews-oil": 3,
   "news/closures": 3,
-  "gnews-oil": 2,
   "news/S&P Nvidia downgrade": 2,
-  "news/biotech": 2,
-  "news/box-office": 2,
-  "news/consumer-heat": 2,
+  "news/cyber": 2,
   "news/oil-supply": 2,
-  "news/trade-rules": 2,
-  "reuters-business": 2,
+  "news/strikes": 2,
+  "news/warnings": 2,
   "gnews-roblox": 1,
   "news/Araghchi negotiations Washington": 1,
+  "news/CoreWeave loan launch": 1,
+  "news/Dell Southeast Asia orders cancelled": 1,
+  "news/Gigabyte Nvidia export review": 1,
   "news/Hormuz reopen agreement Iran US": 1,
   "news/Hormuz transits resume": 1,
   "news/IREN financing": 1,
@@ -103,15 +104,18 @@
   "news/Melrose rival bid": 1,
   "news/Micron guidance fiscal second quarter": 1,
   "news/Nvidia receives Nasdaq notice": 1,
-  "news/Oracle bond offering": 1,
-  "news/UKMTO tanker struck Hormuz": 1,
-  "news/Zim Hapag Government Companies Authority": 1
+  "news/TeraWulf equity offering": 1,
+  "news/UKMTO tanker struck Hormuz": 1
  },
  "leads_1h": {},
  "decisions_1h": {},
  "spend_1h": {
+  "selftest": [
+   7,
+   0.064
+  ],
   "triage": [
-   47,
+   49,
    0.013
   ]
  },
@@ -125,8 +129,8 @@
  },
  "missions_waiting": 5,
  "opus_queue": {
-  "waiting": 32,
-  "oldest_hours": 47.9,
+  "waiting": 31,
+  "oldest_hours": 47.1,
   "in_work": 0
  },
  "health": {},
@@ -154,7 +158,7 @@
  ],
  "allowance_usd": {
   "day": 18.57,
-  "left": 9.36,
+  "left": 9.3,
   "readers": 3.71,
   "explore": -0.59,
   "evaluate": 1.06,
