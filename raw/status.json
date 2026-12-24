@@ -1,41 +1,41 @@
 {
- "at": "2026-12-24T08:32:31",
+ "at": "2026-12-24T09:02:31",
  "started": "2026-12-24T06:30:31",
  "code": "51c04ec64a",
  "items_24h": {
   "sec/4": 943,
-  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 688,
+  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 664,
   "sec/8-K": 198,
   "sec/6-K": 130,
-  "news/consumer-heat": 123,
-  "news/supply-shocks": 87,
-  "news/Japan Tobacco Imperial": 76,
+  "news/consumer-heat": 122,
+  "news/supply-shocks": 85,
+  "news/Japan Tobacco Imperial": 80,
   "gnews-roblox": 74,
   "news/animal-disease": 73,
-  "news/cyber": 66,
+  "news/cyber": 64,
   "news/oil-supply": 50,
-  "gnews-oil": 46,
-  "news/trade-rules": 44,
-  "news/Imperial Brands Altria extension": 43,
+  "gnews-oil": 47,
+  "news/trade-rules": 45,
+  "news/Imperial Brands Altria extension": 44,
   "news/S&P Nvidia downgrade": 42,
   "news/diesel crack spread": 41,
   "news/datacenters": 40,
   "sec/EFFECT": 39,
   "news/recalls": 38,
   "news/IREN financing": 37,
-  "news/DayOne licence": 36,
   "news/Imperial Brands due diligence": 36,
+  "news/DayOne licence": 35,
   "reuters-business": 34,
-  "news/collapses": 31,
-  "news/biotech": 29
+  "news/collapses": 30,
+  "news/biotech": 27
  },
  "leads_24h": {
   "evaluated/dismissed": 5,
-  "evaluated/filtered": 9,
+  "evaluated/filtered": 8,
   "evaluated/new": 8,
   "filing/reviewed": 1,
-  "official/new": 1,
-  "official/reviewed": 85,
+  "official/new": 2,
+  "official/reviewed": 84,
   "results/reviewed": 2
  },
  "decisions_24h": {
@@ -49,24 +49,24 @@
  },
  "spend_24h": {
   "direct": [
-   10,
-   0.714
+   9,
+   0.656
   ],
   "dossier": [
-   68,
-   0.21
+   64,
+   0.201
   ],
   "evaluate": [
    28,
-   0.863
+   0.853
   ],
   "evaluate_emergency": [
    3,
    0.021
   ],
   "explore": [
-   1367,
-   6.469
+   1270,
+   6.104
   ],
   "reader_a": [
    2,
@@ -89,39 +89,39 @@
    0.009
   ],
   "triage": [
-   3847,
-   0.894
+   3806,
+   0.885
   ]
  },
  "items_1h": {
-  "news/Imperial Brands Altria extension": 8,
-  "news/Imperial Brands due diligence": 7,
-  "news/takeovers": 7,
-  "news/Japan Tobacco Imperial": 6,
+  "news/takeovers": 9,
+  "news/Japan Tobacco Imperial": 8,
+  "news/Imperial Brands Altria extension": 7,
+  "news/Imperial Brands due diligence": 5,
   "gnews-oil": 4,
-  "news/Vicinity guidance David Jones": 4,
-  "news/chips": 4,
   "news/diesel crack spread": 4,
-  "reuters-business": 4,
-  "news/consumer-heat": 3,
-  "news/oil-supply": 3,
-  "gnews-roblox": 2,
+  "news/oil-supply": 4,
+  "reuters-business": 3,
+  "news/Avisar Ben-Horin ZIM": 2,
+  "news/Myer capital raising": 2,
   "news/Nvidia receives Nasdaq notice": 2,
-  "news/Oracle Moody's downgrade": 2,
+  "news/Zim Avisar Ben-Horin": 2,
   "news/animal-disease": 2,
-  "news/cyber": 2,
+  "news/chips": 2,
+  "news/consumer-heat": 2,
+  "news/fda": 2,
   "news/outbreaks": 2,
-  "news/supply-shocks": 2,
+  "news/strikes": 2,
+  "gnews-roblox": 1,
   "news/Altria bridge loan Imperial": 1,
   "news/Altria does not intend Imperial": 1,
-  "news/CoreWeave bond yield": 1,
-  "news/CoreWeave bonds yield": 1,
-  "news/Gigabyte Entity List": 1,
   "news/Hormuz LNG tanker": 1,
-  "news/Hormuz transits resume": 1
+  "news/IEP bondholders Gibson Dunn": 1,
+  "news/IREN at-the-market increase": 1,
+  "news/IREN financing": 1
  },
  "leads_1h": {
-  "official/new": 1,
+  "official/new": 2,
   "official/reviewed": 6
  },
  "decisions_1h": {
@@ -130,24 +130,24 @@
  "spend_1h": {
   "evaluate": [
    2,
-   0.061
+   0.06
   ],
   "triage": [
-   83,
-   0.027
+   75,
+   0.025
   ]
  },
- "untriaged": 2,
+ "untriaged": 0,
  "missions_24h": {
-  "done": 67,
-  "failed: messages.N.content.N: Invalid `encrypted_content` in `search_result` block": 44,
+  "done": 63,
+  "failed: messages.N.content.N: Invalid `encrypted_content` in `search_result` block": 36,
   "failed: N validation error for Dossier\n  Invalid JSON: EOF while parsing a string at line N column N [type=json_invalid, input_value='{\"summary\":\"Th": 2,
   "failed: N validation error for Dossier\n  Invalid JSON: EOF while parsing a string at line N column N [type=json_invalid, input_value='{\"summary\":\"Ba": 1
  },
  "missions_waiting": 5,
  "opus_queue": {
   "waiting": 26,
-  "oldest_hours": 46.6,
+  "oldest_hours": 47.1,
   "in_work": 0
  },
  "health": {},
@@ -193,17 +193,17 @@
  ],
  "allowance_usd": {
   "day": 18.57,
-  "left": 8.69,
+  "left": 8.65,
   "readers": 3.25,
   "explore": -0.59,
-  "evaluate": 0.95,
+  "evaluate": 0.93,
   "research": 3.97,
   "review": 0.93
  },
- "borrow_list": 18885,
+ "borrow_list": 18917,
  "disk_free_gb": 93.5,
  "errors_since_start": {
-  "tradebot.collectors._safe_page:240 WARNING": 36,
+  "tradebot.collectors._safe_page:240 WARNING": 45,
   "tradebot.telegram.listen_forever:484 ConnectError": 2
  }
 }
