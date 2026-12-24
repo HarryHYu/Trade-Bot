@@ -1,0 +1,24 @@
+import json,glob,collections as C,numpy as np,datetime as dt
+S=".."; per=dict(y1520="2015-21",old20="2022-25",new20="2025-26")
+R=C.defaultdict(list)
+for f in sorted(glob.glob("../form345/*.json")):
+    for r in json.load(open(f)):
+        if r[4]=="P" and r[5]>0 and r[6]>0 and r[10] and r[9]: R[r[1].replace(".","-")].append(r)
+print("rows",sum(map(len,R.values()))); ex=json.load(open("payupfix_new20.json"))[0]; print(ex)
+def t(v,d):
+    w=C.defaultdict(float); m=np.mean(v)
+    for x,q in zip(v,d): w[q[:7]]+=x-m
+    return m/(sum(x*x for x in w.values())**.5/len(v)) if len(v)>5 else 0
+for p,n in per.items():
+    G=C.defaultdict(list)
+    for e in json.load(open(f"payupfix_{p}.json")):
+        d=dt.date.fromisoformat(e["d"]); near=[r for r in R[e["t"]] if 0<=(d-dt.date.fromisoformat(r[0])).days<=6]
+        if not near: G["?"].append(e); continue
+        big=max(near,key=lambda r:r[6]); px=big[6]/big[5]
+        exact=abs(px*100-round(px*100))<.002; nick=exact and round(px*100)%25==0; five=exact and round(px*100)%5==0
+        owners={r[10][0][0] for r in near if abs(r[6]/r[5]-px)<.0005}
+        G["price in whole quarters"if nick else "in five cents" if five else "exact cents" if exact else "an average of fills"].append(e|{"px":px,"owners":len(owners),"usd":big[6]})
+        if nick or len(owners)>=2: G["* quarter price or several people at one price"].append(e)
+        else: G["* the rest"].append(e)
+    print(n)
+    for k,v in sorted(G.items()): x=[e["sb"] for e in v]; print(f"   {k:48s} {len(v):4d}  against similar {np.mean(x):+6.2f}%  median {np.median(x):+6.2f}  t {t(x,[e['d'] for e in v]):+.1f}")

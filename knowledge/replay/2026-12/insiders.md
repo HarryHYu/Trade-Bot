@@ -51,3 +51,12 @@ no tested reason to own any of them. Judged after 30 closed trades like the othe
 **In the account (24 Dec, `port_c.py`).** Next to the three short rules, 2022 to 22 December 2026: +11.4% a year without it, +11.4% with it, worst fall -7.4% and -7.6%. The weekly results run slightly against each other (-0.12). At 2% or 3% a position the return stays the same and the worst fall grows to -8.5% and -11.7%.
 So "counterweight" is a generous word: it has cost nothing and brought nothing. It runs small because the test passed and the consequence was fixed beforehand, not because it is expected to earn much. Do not enlarge it.
 
+
+**Bought in a share offering? (24 Dec, a look at used cases.)** "$9,999,990 at $30.00" is an insider taking part when the company sells new shares, not somebody buying in the market, and new shares are bad news elsewhere (`new_shares.md`). Taking a price in whole quarters, or several insiders at exactly one price, as the sign of it:
+
+| Against similar stocks, 20 sessions | 2015 to 2021 | 2022 to Sep 2025 | since |
+|---|---|---|---|
+| looks like an offering | +4.4% (39) | -1.9% (39) | +8.8% (21) |
+| the rest | +8.0% (107) | +3.8% (134) | +2.4% (66) |
+
+Worse in two periods, better in the third. The bar set before looking was all three, so the rule stays. Worth another look when 30 live trades are judged (`score_insiders_offerings.py.txt`).
