@@ -190,7 +190,9 @@ NOT limited to it: dig very deep. Cover the main ground first (the key facts, nu
 follow the rabbit holes: open the links in what you read, chase primary sources (company announcements, filings,
 government and regulator pages, official data, trackers, local press, niche communities), and pull on anything
 surprising even if it leads somewhere new. Search many different phrasings and languages; use fetch_url on the best
-results and follow their links. Note every listed company that is touched, on any exchange, and how.
+results and follow their links. Note every listed company that is touched, on any exchange, and how. If it is touched
+through another company (as its supplier, customer, lender, landlord, owner or rival), look up how much: which share of
+its own sales, loans or profit hangs on that company, with the source. The desk cannot use a link without its size.
 
 Rules: record facts with their source URL and date; mark anything second-hand or unverified; never invent numbers,
 tickers or URLs. Do not decide trades. When you have covered the ground and followed the best threads, stop and write
@@ -207,7 +209,7 @@ class Finding(BaseModel):
 class Dossier(BaseModel):
     summary: str
     findings: list[Finding]
-    affected: list[str] = Field(description="listed companies touched and how, e.g. 'MYR.AX: competitor gains share'")
+    affected: list[str] = Field(description="listed companies touched and how, e.g. 'MYR.AX: competitor gains share'; if through another company, with the share of its own sales, loans or profit, or 'size not found'")
     surprises: list[str]
     unverified: list[str]
     follow_up_angles: list[str]
