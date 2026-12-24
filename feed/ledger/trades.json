@@ -17,12 +17,64 @@
    "bot"
   ],
   "benchmark": "SPY",
+  "status": "closed",
+  "closed": "2026-12-24",
+  "exit": 11.56701556193949,
+  "exit_reason": "thesis_killed",
+  "managed_by": "bot",
+  "proposal_id": 1,
+  "thesis_id": 47
+ },
+ {
+  "id": "T2",
+  "ticker": "FLO",
+  "side": "long",
+  "opened": "2026-12-24",
+  "entry": 5.08088584337541,
+  "stop": 3.8013191447395296,
+  "target": 8.919585939283055,
+  "time_stop_days": 0,
+  "exit_by": null,
+  "conviction": 2,
+  "notional": 99.16,
+  "thesis": "The stock gave back 6% after a 17% jump, so entry is better. Activist filings tend to drift modestly higher, and year-end tax selling should fade. Weak fundamentals, leverage and possibly costly credit amendments keep the edge small.",
+  "tags": [
+   "small",
+   "bot"
+  ],
+  "benchmark": "SPY",
   "status": "open",
   "closed": null,
   "exit": null,
   "exit_reason": null,
   "managed_by": "bot",
-  "proposal_id": 1,
-  "thesis_id": 47
+  "proposal_id": 2,
+  "thesis_id": 100
+ },
+ {
+  "id": "T3",
+  "ticker": "CSV",
+  "side": "long",
+  "opened": "2026-12-24",
+  "entry": 33.06240965962793,
+  "stop": 28.77651134080652,
+  "target": 45.920104616092175,
+  "time_stop_days": 0,
+  "exit_by": null,
+  "conviction": 2,
+  "notional": 192.63,
+  "thesis": "The stock rose only about 2% on the disclosure and sits far below its 51.65 high. Engine often pushes for sales or board change, and the small float helps. Thin holiday trading and an already strong week limit confidence.",
+  "tags": [
+   "small",
+   "bot"
+  ],
+  "benchmark": "SPY",
+  "status": "open",
+  "closed": null,
+  "exit": null,
+  "exit_reason": null,
+  "managed_by": "bot",
+  "proposal_id": 3,
+  "thesis_id": 101
  }
 ]

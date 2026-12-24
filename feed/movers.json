@@ -1,0 +1,439 @@
+{
+ "day": "2026-12-24",
+ "stocks": 5301,
+ "missing": 253,
+ "movers": [
+  {
+   "symbol": "JUNS",
+   "name": "Jupiter Neurosciences, Inc.",
+   "day_pct": 33.0,
+   "five_day_pct": 290.6,
+   "usd_m_a_day": 29,
+   "had_lead": false,
+   "had_filing": false
+  },
+  {
+   "symbol": "AGLT",
+   "name": "Agility Robotics, Inc.",
+   "day_pct": 22.8,
+   "five_day_pct": 40.3,
+   "usd_m_a_day": 63,
+   "had_lead": false,
+   "had_filing": false
+  },
+  {
+   "symbol": "QXL",
+   "name": "Quantum X Labs Inc.",
+   "day_pct": 15.5,
+   "five_day_pct": 57.5,
+   "usd_m_a_day": 33,
+   "had_lead": false,
+   "had_filing": false
+  },
+  {
+   "symbol": "RPD",
+   "name": "Rapid7, Inc.",
+   "day_pct": 13.8,
+   "five_day_pct": 15.3,
+   "usd_m_a_day": 42,
+   "had_lead": false,
+   "had_filing": false
+  },
+  {
+   "symbol": "CYPH",
+   "name": "Cypherpunk Technologies Inc.",
+   "day_pct": 12.5,
+   "five_day_pct": 31.3,
+   "usd_m_a_day": 21,
+   "had_lead": false,
+   "had_filing": false
+  },
+  {
+   "symbol": "XNDU",
+   "name": "Xanadu Quantum Technologies Limited",
+   "day_pct": 12.4,
+   "five_day_pct": 5.1,
+   "usd_m_a_day": 29,
+   "had_lead": false,
+   "had_filing": false
+  },
+  {
+   "symbol": "BTDR",
+   "name": "Bitdeer Technologies Group",
+   "day_pct": 11.7,
+   "five_day_pct": 12.7,
+   "usd_m_a_day": 50,
+   "had_lead": false,
+   "had_filing": true
+  },
+  {
+   "symbol": "LYCA",
+   "name": "Lycia Therapeutics, Inc.",
+   "day_pct": 10.2,
+   "five_day_pct": 1.7,
+   "usd_m_a_day": 28,
+   "had_lead": false,
+   "had_filing": false
+  },
+  {
+   "symbol": "ONDS",
+   "name": "Ondas Inc.",
+   "day_pct": 10.0,
+   "five_day_pct": 22.5,
+   "usd_m_a_day": 161,
+   "had_lead": false,
+   "had_filing": false
+  },
+  {
+   "symbol": "EZGO",
+   "name": "EZGO Technologies Ltd.",
+   "day_pct": 9.7,
+   "five_day_pct": -2.9,
+   "usd_m_a_day": 34,
+   "had_lead": true,
+   "had_filing": true
+  },
+  {
+   "symbol": "ARQQ",
+   "name": "Arqit Quantum Inc.",
+   "day_pct": 9.2,
+   "five_day_pct": 14.2,
+   "usd_m_a_day": 38,
+   "had_lead": false,
+   "had_filing": false
+  },
+  {
+   "symbol": "GLXY",
+   "name": "Galaxy Digital",
+   "day_pct": 8.9,
+   "five_day_pct": 2.1,
+   "usd_m_a_day": 100,
+   "had_lead": true,
+   "had_filing": false
+  },
+  {
+   "symbol": "IREN",
+   "name": "IREN Limited",
+   "day_pct": 8.6,
+   "five_day_pct": 4.2,
+   "usd_m_a_day": 1031,
+   "had_lead": true,
+   "had_filing": false
+  },
+  {
+   "symbol": "XE",
+   "name": "X-Energy, Inc.",
+   "day_pct": 7.4,
+   "five_day_pct": 22.4,
+   "usd_m_a_day": 84,
+   "had_lead": false,
+   "had_filing": false
+  },
+  {
+   "symbol": "ASST",
+   "name": "Strive, Inc.",
+   "day_pct": 7.3,
+   "five_day_pct": 32.4,
+   "usd_m_a_day": 134,
+   "had_lead": false,
+   "had_filing": false
+  },
+  {
+   "symbol": "MSTR",
+   "name": "Strategy Inc",
+   "day_pct": 7.3,
+   "five_day_pct": 12.1,
+   "usd_m_a_day": 2542,
+   "had_lead": true,
+   "had_filing": false
+  },
+  {
+   "symbol": "GT",
+   "name": "The Goodyear Tire & Rubber Company",
+   "day_pct": 7.2,
+   "five_day_pct": 4.7,
+   "usd_m_a_day": 40,
+   "had_lead": false,
+   "had_filing": false
+  },
+  {
+   "symbol": "EROC",
+   "name": "ERock, Inc.",
+   "day_pct": 6.7,
+   "five_day_pct": 6.7,
+   "usd_m_a_day": 27,
+   "had_lead": false,
+   "had_filing": false
+  },
+  {
+   "symbol": "QMCO",
+   "name": "Quantum Corporation",
+   "day_pct": 6.6,
+   "five_day_pct": 11.5,
+   "usd_m_a_day": 30,
+   "had_lead": false,
+   "had_filing": false
+  },
+  {
+   "symbol": "FUN",
+   "name": "Six Flags Entertainment Corporation",
+   "day_pct": 6.6,
+   "five_day_pct": 4.8,
+   "usd_m_a_day": 25,
+   "had_lead": false,
+   "had_filing": false
+  },
+  {
+   "symbol": "CLSK",
+   "name": "CleanSpark, Inc.",
+   "day_pct": 6.4,
+   "five_day_pct": 4.2,
+   "usd_m_a_day": 105,
+   "had_lead": false,
+   "had_filing": false
+  },
+  {
+   "symbol": "GNRC",
+   "name": "Generac Holdings Inc.",
+   "day_pct": 6.4,
+   "five_day_pct": 5.3,
+   "usd_m_a_day": 192,
+   "had_lead": false,
+   "had_filing": false
+  },
+  {
+   "symbol": "SMR",
+   "name": "NuScale Power Corporation",
+   "day_pct": 5.9,
+   "five_day_pct": 13.1,
+   "usd_m_a_day": 104,
+   "had_lead": false,
+   "had_filing": false
+  },
+  {
+   "symbol": "TPR",
+   "name": "Tapestry, Inc.",
+   "day_pct": 5.8,
+   "five_day_pct": 9.3,
+   "usd_m_a_day": 326,
+   "had_lead": false,
+   "had_filing": false
+  },
+  {
+   "symbol": "HSAI",
+   "name": "Hesai Group",
+   "day_pct": 5.7,
+   "five_day_pct": 13.2,
+   "usd_m_a_day": 23,
+   "had_lead": false,
+   "had_filing": true
+  },
+  {
+   "symbol": "MGNI",
+   "name": "Magnite, Inc.",
+   "day_pct": 5.6,
+   "five_day_pct": 0.9,
+   "usd_m_a_day": 128,
+   "had_lead": false,
+   "had_filing": false
+  },
+  {
+   "symbol": "ATEX",
+   "name": "Anterix Inc.",
+   "day_pct": -5.5,
+   "five_day_pct": -3.3,
+   "usd_m_a_day": 36,
+   "had_lead": false,
+   "had_filing": false
+  },
+  {
+   "symbol": "UMAC",
+   "name": "Unusual Machines, Inc.",
+   "day_pct": 5.0,
+   "five_day_pct": 13.9,
+   "usd_m_a_day": 29,
+   "had_lead": false,
+   "had_filing": false
+  },
+  {
+   "symbol": "REAL",
+   "name": "The RealReal, Inc.",
+   "day_pct": -4.9,
+   "five_day_pct": 4.8,
+   "usd_m_a_day": 37,
+   "had_lead": false,
+   "had_filing": false
+  },
+  {
+   "symbol": "WIX",
+   "name": "Wix.com Ltd.",
+   "day_pct": 4.8,
+   "five_day_pct": 3.4,
+   "usd_m_a_day": 46,
+   "had_lead": false,
+   "had_filing": false
+  },
+  {
+   "symbol": "IOND",
+   "name": "Ionic Digital Inc.",
+   "day_pct": 4.8,
+   "five_day_pct": 4.7,
+   "usd_m_a_day": 22,
+   "had_lead": false,
+   "had_filing": false
+  },
+  {
+   "symbol": "USAR",
+   "name": "USA Rare Earth, Inc.",
+   "day_pct": 4.7,
+   "five_day_pct": 23.1,
+   "usd_m_a_day": 189,
+   "had_lead": false,
+   "had_filing": false
+  },
+  {
+   "symbol": "VSAT",
+   "name": "Viasat, Inc.",
+   "day_pct": -4.6,
+   "five_day_pct": -2.5,
+   "usd_m_a_day": 205,
+   "had_lead": false,
+   "had_filing": false
+  },
+  {
+   "symbol": "GLNG",
+   "name": "Golar LNG Limited",
+   "day_pct": 4.6,
+   "five_day_pct": 6.8,
+   "usd_m_a_day": 65,
+   "had_lead": true,
+   "had_filing": false
+  },
+  {
+   "symbol": "AGL",
+   "name": "agilon health, inc.",
+   "day_pct": 4.5,
+   "five_day_pct": -12.5,
+   "usd_m_a_day": 23,
+   "had_lead": false,
+   "had_filing": false
+  },
+  {
+   "symbol": "SMPL",
+   "name": "The Simply Good Foods Company",
+   "day_pct": 4.4,
+   "five_day_pct": 10.0,
+   "usd_m_a_day": 23,
+   "had_lead": false,
+   "had_filing": false
+  },
+  {
+   "symbol": "KODK",
+   "name": "Eastman Kodak Company",
+   "day_pct": 4.4,
+   "five_day_pct": 13.3,
+   "usd_m_a_day": 21,
+   "had_lead": false,
+   "had_filing": false
+  },
+  {
+   "symbol": "MXL",
+   "name": "MaxLinear, Inc.",
+   "day_pct": -4.4,
+   "five_day_pct": -13.8,
+   "usd_m_a_day": 79,
+   "had_lead": false,
+   "had_filing": false
+  },
+  {
+   "symbol": "CXW",
+   "name": "CoreCivic, Inc.",
+   "day_pct": -4.2,
+   "five_day_pct": -2.3,
+   "usd_m_a_day": 47,
+   "had_lead": false,
+   "had_filing": false
+  },
+  {
+   "symbol": "MFP",
+   "name": "Midera Food Processing, Inc.",
+   "day_pct": 4.2,
+   "five_day_pct": 10.2,
+   "usd_m_a_day": 37,
+   "had_lead": false,
+   "had_filing": false
+  },
+  {
+   "symbol": "FLO",
+   "name": "Flowers Foods, Inc.",
+   "day_pct": 4.2,
+   "five_day_pct": 22.1,
+   "usd_m_a_day": 52,
+   "had_lead": true,
+   "had_filing": true
+  },
+  {
+   "symbol": "GEO",
+   "name": "The GEO Group, Inc.",
+   "day_pct": -4.1,
+   "five_day_pct": -4.7,
+   "usd_m_a_day": 87,
+   "had_lead": false,
+   "had_filing": false
+  },
+  {
+   "symbol": "U",
+   "name": "Unity Software Inc.",
+   "day_pct": 4.1,
+   "five_day_pct": 12.9,
+   "usd_m_a_day": 503,
+   "had_lead": false,
+   "had_filing": false
+  },
+  {
+   "symbol": "LVS",
+   "name": "Las Vegas Sands Corp.",
+   "day_pct": 4.0,
+   "five_day_pct": 3.2,
+   "usd_m_a_day": 269,
+   "had_lead": false,
+   "had_filing": false
+  },
+  {
+   "symbol": "LYFT",
+   "name": "Lyft, Inc.",
+   "day_pct": 4.0,
+   "five_day_pct": 11.4,
+   "usd_m_a_day": 179,
+   "had_lead": false,
+   "had_filing": false
+  },
+  {
+   "symbol": "STUB",
+   "name": "StubHub Holdings, Inc.",
+   "day_pct": 4.0,
+   "five_day_pct": 5.4,
+   "usd_m_a_day": 26,
+   "had_lead": false,
+   "had_filing": false
+  },
+  {
+   "symbol": "INIO",
+   "name": "Innio N.V.",
+   "day_pct": 2.5,
+   "five_day_pct": 2.1,
+   "usd_m_a_day": 73,
+   "had_lead": false,
+   "had_filing": false
+  },
+  {
+   "symbol": "SBET",
+   "name": "Sharplink, Inc.",
+   "day_pct": 2.0,
+   "five_day_pct": 8.7,
+   "usd_m_a_day": 34,
+   "had_lead": false,
+   "had_filing": false
+  }
+ ]
+}

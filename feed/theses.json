@@ -5,7 +5,12 @@
   "ticker": "BZAI",
   "type": "AI inference chip equity under revenue restatement",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.3,
   "move": 0.0,
   "horizon": 42,
@@ -86,7 +91,12 @@
   "ticker": "BZAI",
   "type": "ai-semiconductor-microcap",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 0,
@@ -165,7 +175,12 @@
   "ticker": "BZAI",
   "type": "small-cap AI hardware, distressed, China-customer revenue restatement",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.35,
   "move": 0.0,
   "horizon": 30,
@@ -247,7 +262,12 @@
   "ticker": "BZAI",
   "type": "distressed micro-cap edge AI",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 30,
@@ -326,7 +346,12 @@
   "ticker": "VIVAKOR (TICKER NOT STATED IN NOTE)",
   "type": "share-supply thesis (dilution)",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.5,
   "move": 0.0,
   "horizon": 20,
@@ -398,7 +423,7 @@
    ]
   },
   "cap_reasons": null,
-  "note": "I recommend passing on this as a trade and keeping it on watch. The short case is probably right on direction: there is huge dilution and three reverse splits in five months. But it can't be traded safely. The company is worth about $1.2M. Fewer than 750,000 shares will exist after the split. The stock is down 99% over 60 days with 410% volatility. Shorting is the only way to express the view, and I couldn't check borrow availability or the Series B terms. My search tools hit their usage limit partway through, so several required checks are marked \"unverified\" below. That alone keeps it below small size.\n\n**1. The driver as a mechanism.** The company is doing another reverse split, and dilution keeps landing on a very small share count. \nThe split will reduce outstanding shares from approximately 10,780,240 to approximately 718,683, while authorized shares will remain unchanged.\n \nVivakor previously implemented a 1-for-20 reverse split effective July 17, 2026, and a 1-for-15 reverse split effective October 5, 2026.\n At $0.11 the market value is about $1.19M, and the stock should trade near $1.65 after the split. Leaving 500M shares authorized against about 0.72M outstanding gives the company almost unlimited room to issue more. The original Series B was planned at $25M of convertible preferred (\n\"Under the proposed terms, Vivakor would issue $25 million in Series B Convertible Preferred Stock\"\n). If it converts near the market price, that is roughly 20x the current market value, so the lead's figure of about 250M shares is plausible on its face. I could not check the certificate of designation, so I don't know about a conversion floor or an ownership blocker.\n\n**2. Corrections to the lead:**\n- **J.J. Astor supply is mostly used up.** The company says it has \nsatisfied all obligations under the convertible promissory notes issued to J.J. Astor & Co., and that no amounts remain outstanding\n. Shares from the November 4\u20136 conversions may still be sold into the market, but no new conversions are coming from that lender.\n- **The split ratio is 4,500:1, not 900,000:1.** 20 \u00d7 15 \u00d7 15 = 4,500:1 across the last three splits. That is still far above Nasdaq's 250:1 threshold.\n- **A delisting determination is not automatic on Dec 1.** Under Nasdaq Rule 5810(c)(3)(A)(iv), a company that \nhas effected one or more reverse stock splits over the prior two-year period with a cumulative ratio of 250 shares or more to one, then the company is not eligible for any\n compliance period. The trigger is the stock falling back below $1. A first fall of about 40% from $1.65 would still leave it above $1, so this is a near-term risk, not something that happens on the split date. The bigger issue may be the shareholder-count requirements. With about 0.72M shares in total, the public float could fall below Nasdaq's 500,000 publicly-held-share minimum. I haven't verified this.\n- **The listing history is unclear.** \nOn December 19, 2025, Nasdaq notified the company that its common stock is subject to delisting\n, and \ntrading was suspended on December 26, 2025\n. The 2026 releases still refer to the Nasdaq Capital Market. I couldn't confirm how the company was reinstated or whether a hearings panel decision is still in effect.\n\n**3. Checks:**\n- **real_and_size:** Yes, and the dilution is enormous relative to a $1.2M company.\n- **noticed:** Yes. The stock is down 53% in 5 days, 93% in 20 days and 99% in 60 days, on 2.55x normal volume. The pattern of drops after earlier splits is public. Most of the move has probably already happened.\n- **transmission:** It reaches the price directly through share supply, but the timing depends on when new paper hits the market. That is not visible until the next Form 8-K or prospectus filing.\n- **reversal:** The risk is upward. With about 720k shares after the split, a short squeeze is the typical failure mode for this kind of short.\n- **override:** A Nasdaq trading halt or suspension could trap a short position, and a lender recall could force covering at the worst time.\n- **reaction:** The market will read new issuance as negative, but it has seen this twice already.\n\n**4. Diligence:**\n- **filings:** Partly checked. The Nov 25 split 8-K and the Nov 10 8-K (Astor notes paid off) are confirmed. The Series B certificate, Form 4s, 13D/Gs and Forms 144 are **unverified**.\n- **earnings quality:** **unverified** (I couldn't review the 10-Q).\n- **product scope:** Not relevant. The company provides energy transportation, storage and remediation services.\n- **buyer channel:** Not relevant. This is a share-supply thesis.\n- **materiality:** Based on the term sheet, the Series B is about $25M against a market value of about $1.2M. It is **unverified** whether it has been issued or how it converts.\n- **competition:** Not relevant.\n- **consensus and guidance:** There is no analyst coverage, and no guidance relevant to the split.\n\n**5. Catalyst and kill criteria.** The catalyst is trading after the Dec 1 split, plus the next 8-K, prospectus or Form 144 showing new shares. A close below $1 would trigger the no-grace-period delisting determination. The idea dies if any of the following holds:\n- borrow is unavailable or costs more than about 100% a year;\n- the Series B has a hard conversion floor or a 4.99% ownership blocker that limits supply;\n- the company announces a financing that holds the price up;\n- the stock spikes after the split on the small float.\n\n**6. What to monitor:**\n- EDGAR filings: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001450704\n- Nasdaq listing center notices and the trading-halt list: https://www.nasdaqtrader.com/Trader.aspx?id=TradeHalts\n- Broker shortable-share and borrow-cost data\n- News searches: \"Vivakor Series B conversion\", \"Vivakor Nasdaq delisting determination\", \"Vivakor registered direct offering\", \"Vivakor 424B\"\n\n**Verdict fields**\n- direction: short (lean only)\n- tier: watch (no trade). It is capped below small because the Series B terms, borrow an"
+  "note": "I recommend passing on this as a trade and keeping it on watch. The short case is probably right on direction: there is huge dilution and three reverse splits in five months. But it can't be traded safely. The company is worth about $1.2M. Fewer than 750,000 shares will exist after the split. The stock is down 99% over 60 days with 410% volatility. Shorting is the only way to express the view, and I couldn't check borrow availability or the Series B terms. My search tools hit their usage limit partway through, so several required checks are marked \"unverified\" below. That alone keeps it below small size.\n\n**1. The driver as a mechanism.** The company is doing another reverse split, and dilution keeps landing on a very small share count. \nThe split will reduce outstanding shares from approximately 10,780,240 to approximately 718,683, while authorized shares will remain unchanged.\n \nVivakor previously implemented a 1-for-20 reverse split effective July 17, 2026, and a 1-for-15 reverse split effective October 5, 2026.\n At $0.11 the market value is about $1.19M, and the stock should trade near $1.65 after the split. Leaving 500M shares authorized against about 0.72M outstanding gives the company almost unlimited room to issue more. The original Series B was planned at $25M of convertible preferred (\n\"Under the proposed terms, Vivakor would issue $25 million in Series B Convertible Preferred Stock\"\n). If it converts near the market price, that is roughly 20x the current market value, so the lead's figure of about 250M shares is plausible on its face. I could not check the certificate of designation, so I don't know about a conversion floor or an ownership blocker.\n\n**2. Corrections to the lead:**\n- **J.J. Astor supply is mostly used up.** The company says it has \nsatisfied all obligations under the convertible promissory notes issued to J.J. Astor & Co., and that no amounts remain outstanding\n. Shares from the November 4\u20136 conversions may still be sold into the market, but no new conversions are coming from that lender.\n- **The split ratio is 4,500:1, not 900,000:1.** 20 \u00d7 15 \u00d7 15 = 4,500:1 across the last three splits. That is still far above Nasdaq's 250:1 threshold.\n- **A delisting determination is not automatic on Dec 1.** Under Nasdaq Rule 5810(c)(3)(A)(iv), a company that \nhas effected one or more reverse stock splits over the prior two-year period with a cumulative ratio of 250 shares or more to one, then the company is not eligible for any\n compliance period. The trigger is the stock falling back below $1. A first fall of about 40% from $1.65 would still leave it above $1, so this is a near-term risk, not something that happens on the split date. The bigger issue may be the shareholder-count requirements. With about 0.72M shares in total, the public float could fall below Nasdaq's 500,000 publicly-held-share minimum. I haven't verified this.\n- **The listing history is unclear.** \nOn December 19, 2025, Nasdaq notified the company that its common stock is subject to delisting\n, and \ntrading was suspended on December 26, 2025\n. The 2026 releases still refer to the Nasdaq Capital Market. I couldn't confirm how the company was reinstated or whether a hearings panel decision is still in effect.\n\n**3. Checks:**\n- **real_and_size:** Yes, and the dilution is enormous relative to a $1.2M company.\n- **noticed:** Yes. The stock is down 53% in 5 days, 93% in 20 days and 99% in 60 days, on 2.55x normal volume. The pattern of drops after earlier splits is public. Most of the move has probably already happened.\n- **transmission:** It reaches the price directly through share supply, but the timing depends on when new paper hits the market. That is not visible until the next Form 8-K or prospectus filing.\n- **reversal:** The risk is upward. With about 720k shares after the split, a short squeeze is the typical failure mode for this kind of short.\n- **override:** A Nasdaq trading halt or suspension could trap a short position, and a lender recall could force covering at the worst time.\n- **reaction:** The market will read new issuance as negative, but it has seen this twice already.\n\n**4. Diligence:**\n- **filings:** Partly checked. The Nov 25 split 8-K and the Nov 10 8-K (Astor notes paid off) are confirmed. The Series B certificate, Form 4s, 13D/Gs and Forms 144 are **unverified**.\n- **earnings quality:** **unverified** (I couldn't review the 10-Q).\n- **product scope:** Not relevant. The company provides energy transportation, storage and remediation services.\n- **buyer channel:** Not relevant. This is a share-supply thesis.\n- **materiality:** Based on the term sheet, the Series B is about $25M against a market value of about $1.2M. It is **unverified** whether it has been issued or how it converts.\n- **competition:** Not relevant.\n- **consensus and guidance:** There is no analyst coverage, and no guidance relevant to the split.\n\n**5. Catalyst and kill criteria.** The catalyst is trading after the Dec 1 split, plus the next 8-K, prospectus or Form 144 showing new shares. A close below $1 would trigger the no-grace-period delisting determination. The idea dies if any of the following holds:\n- borrow is unavailable or costs more than about 100% a year;\n- the Series B has a hard conversion floor or a 4.99% ownership blocker that limits supply;\n- the company announces a financing that holds the price up;\n- the stock spikes after the split on the small float.\n\n**6. What to monitor:**\n- EDGAR filings: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001450704\n- Nasdaq listing center notices and the trading-halt list: https://www.nasdaqtrader.com/Trader.aspx\n- Broker shortable-share and borrow-cost data\n- News searches: \"Vivakor Series B conversion\", \"Vivakor Nasdaq delisting determination\", \"Vivakor registered direct offering\", \"Vivakor 424B\"\n\n**Verdict fields**\n- direction: short (lean only)\n- tier: watch (no trade). It is capped below small because the Series B terms, borrow an"
  },
  {
   "id": 6,
@@ -406,7 +431,12 @@
   "ticker": "BZAI",
   "type": "AI inference chips and software; distressed small-cap equity",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 35,
@@ -483,7 +513,12 @@
   "ticker": "PEN.AX",
   "type": "uranium-producer",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.5,
   "move": 0.0,
   "horizon": 10,
@@ -558,7 +593,12 @@
   "ticker": "VIVK",
   "type": "microcap-equity-reverse-split",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.3,
   "move": 0.0,
   "horizon": 45,
@@ -636,7 +676,12 @@
   "ticker": "PEN.AX",
   "type": "uranium-producer-equity",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.5,
   "move": 0.0,
   "horizon": 30,
@@ -716,7 +761,12 @@
   "ticker": "BZAI",
   "type": "distressed-microcap-edge-ai-hardware",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.45,
   "move": 0.0,
   "horizon": 30,
@@ -796,7 +846,12 @@
   "ticker": "VIVK",
   "type": "dilutive microcap equity",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 30,
@@ -876,7 +931,12 @@
   "ticker": "VIVK",
   "type": "micro-cap energy, saltwater disposal, going-concern",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 42,
@@ -955,7 +1015,12 @@
   "ticker": "GLXY",
   "type": "datacenter-lease-landlord",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 0,
@@ -1031,7 +1096,12 @@
   "ticker": "CRWV (PRIMARY), NBIS (SECONDARY)",
   "type": "neocloud equity",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.35,
   "move": 0.0,
   "horizon": 30,
@@ -1108,7 +1178,12 @@
   "ticker": "CRWV",
   "type": "neocloud-AI-infrastructure-credit",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 10,
@@ -1179,7 +1254,7 @@
    ]
   },
   "cap_reasons": null,
-  "note": "I recommend **no trade now and keep CRWV on watch.** Credit stress at CoreWeave is real, but the market has already priced it, and the catalyst this week, the Meta-backed loan, will most likely go against a short. My research tools hit their usage limit before I could open a few sources, so some items below are marked as not checked.\n\n## 1. The driver as a mechanism\n\nCoreWeave borrows heavily to buy GPUs before it earns revenue from them. Investors in its unsecured bonds now demand about 18%, and 5-year credit default swaps (CDS, the cost of insuring the debt) are above 1,000bp. The idea is that this stress spreads to the shares through three channels:\n- **Cost of new money:** unsecured, convertible or equity funding becomes much more expensive.\n- **Dilution:** if debt is too dear, the company may sell more stock.\n- **Slower growth:** less funding means a slower build-out.\n\n**Size:** 2026 capex guidance is $37\u201339B. Debt at 30 Sep was $47.5B. The market value is roughly $23\u201324B, and Steve Eisman puts it near $24B ([TradingView](https://www.tradingview.com/news/tradingview:9e89290e16ef8:0-key-facts-eisman-puts-coreweave-at-24b-shares-fall-12/)). The $4.5B loan covers about 12% of one year's capex.\n\n**Timeline:** the only dated event in the window is the loan launch, expected the week of 30 Nov.\n\n## 2. What I could confirm\n\n- **Loan:** Morgan Stanley and MUFG are arranging a $4.5B delayed-draw term loan secured on the GPUs for Meta's Dalton, Georgia site. Early price talk is 7\u20137.5%, and investment-grade ratings are expected. As of 28 Nov it had not launched ([Yahoo/24-7](https://finance.yahoo.com/markets/stocks/articles/coreweave-now-borrow-7-meta-154820333.html), [stockanalysis](https://stockanalysis.com/news/coreweave-meta-backed-loan-7-percent/)). One outlet says $5B.\n- **Similar loans are already in place:** about $24B of committed delayed-draw loans, $15B of it drawn, still trade near par ([BigGo](https://finance.biggo.com/news/6a44bcbc-252f-4cfb-8e83-4cbb4482b110), [Longbridge](https://longbridge.com/en/news/306837158)). The $8.5B loan from March was arranged by the same banks and carried an effective rate of about 7% at the end of September.\n- **Bond yields have climbed steadily:** about 11.3% in August, 15.5% in mid-October, 16.3% on 6 Nov, and about 18% by 24\u201326 Nov. The 9% notes due 2031 hit 76.6 cents. Each step was reported publicly as it happened ([Benzinga](https://www.benzinga.com/markets/tech/26/10/62470728/coreweave-bond-yields-15-5-percent-shares-17-month-lows), [FourWeekMBA](https://fourweekmba.com/ai-metas-2031-bonds-yield-5-85-coreweaves-trade-at-16-3/)).\n- **CDS:** 1,233bp on about 20 Nov ([aiweekly](https://aiweekly.co/alerts/coreweave-five-year-cds-blows-out-to-1233bp-as-ai-credit-trade-cracks-oracle)). The 1,314bp figure for 25 Nov is second-hand.\n\n## 3. Checking the driver against the company today\n\n| Check | Verdict |\n|---|---|\n| **real_and_size** | **Real**, but it matters for funding *future* capex, not for meeting obligations now. At 30 Sep the 10-Q shows $4.1B cash, $5.65B undrawn secured facilities ($9.8B total liquidity), full covenant compliance, and management saying funds suffice for 12 months. Debt principal due is $2.43B for the rest of 2026 and $10.97B in 2027, mostly loan amortization paid from contracted customer cash ([10-Q](https://www.sec.gov/Archives/edgar/data/0001769628/000176962826000465/crwv-20260930.htm)). Nothing forces an event within 6 weeks. |\n| **noticed** | **Fully noticed.** The shares are down 27% in 20 days and 45% in 60 days, and 68% below the 52-week high. Coverage is constant: Eisman on air, \"Lehman\" headlines, and Polymarket bankruptcy-by-2027 odds up from 12% to 21% ([Yahoo](https://finance.yahoo.com/markets/stocks/articles/coreweave-eyes-4-5b-loan-183008020.html)). This is not a mispricing the market has missed. |\n| **transmission** | **Indirect and slow.** Funding costs show up in reported numbers only through new raises (convertibles, equity, unsecured bonds) or capex cuts. None are dated inside 6 weeks. |\n| **reversal** | **Likely against the short within days.** A Meta-backed, investment-grade loan with reported demand matching the deal size, from repeat lenders, should launch cleanly. The lead names a clean launch as its kill condition. |\n| **override** | **Yes, AI and Nvidia sentiment swamp it.** The stock jumped about 25% to $60.77 on 23 Nov on the Nvidia CEO news, then fell 12% the next day. It was up 6.5% premarket on 27 Nov. Volatility is about 160% annualised. |\n| **reaction** | **A clean launch reads as \"funding still open.\"** It caused an equity relief rally on 26\u201327 Nov. A weak book would hurt, but the evidence points the other way. |\n\n**What the loan does and doesn't tell us:** a non-recourse, Meta-backed loan says almost nothing about the unsecured bonds. The bonds can stay at 76 cents while the loan prices at 7%. That gap is the long-term bear case, but it gives no short-term catalyst.\n\n## 4. Catalyst and kill criteria\n\n**Catalyst:** loan launch and pricing, week of 30 Nov.\n\nA short becomes interesting only if one of these happens:\n- the loan is pulled, delayed past mid-December, cut in size, or priced above about 8.5%;\n- an unsecured, convertible or equity raise lands at a discount;\n- a hyperscaler cuts capex or cancels contracts.\n\n**Kill (stay out):**\n- the loan prices at 7.5% or below and is oversubscribed;\n- the 2031 notes recover above 85;\n- CDS falls back below 1,000bp.\n\n## Diligence\n\n- **filings:** Since the last results:\n  - 10 Nov earnings 8-K and Q3 10-Q (read the liquidity and debt sections).\n  - Form 4s, all small and consistent with tax-withholding sales:\n    - CEO Intrator: 13,753 shares (~$0.58M), filed 24 Nov.\n    - EVP Goldberg: 9,053 shares at $42.28 on 20 Nov.\n    - CFO Agrawal: 10,550 shares at $42.28 on 20 Nov.\n    - Venturo also sold.\n  - No loan 8-K yet.\n  - 13D/13G: unverified.\n  - The co-founder's $30M bond purchase is second-hand only: unverified.\n- **earnings_quality:**\n  - Q3 revenu"
+  "note": "I recommend **no trade now and keep CRWV on watch.** Credit stress at CoreWeave is real, but the market has already priced it, and the catalyst this week, the Meta-backed loan, will most likely go against a short. My research tools hit their usage limit before I could open a few sources, so some items below are marked as not checked.\n\n## 1. The driver as a mechanism\n\nCoreWeave borrows heavily to buy GPUs before it earns revenue from them. Investors in its unsecured bonds now demand about 18%, and 5-year credit default swaps (CDS, the cost of insuring the debt) are above 1,000bp. The idea is that this stress spreads to the shares through three channels:\n- **Cost of new money:** unsecured, convertible or equity funding becomes much more expensive.\n- **Dilution:** if debt is too dear, the company may sell more stock.\n- **Slower growth:** less funding means a slower build-out.\n\n**Size:** 2026 capex guidance is $37\u201339B. Debt at 30 Sep was $47.5B. The market value is roughly $23\u201324B, and Steve Eisman puts it near $24B ([TradingView](https://www.tradingview.com/news/tradingview:9e89290e16ef8:0-key-facts-eisman-puts-coreweave-at-24b-shares-fall-12/)). The $4.5B loan covers about 12% of one year's capex.\n\n**Timeline:** the only dated event in the window is the loan launch, expected the week of 30 Nov.\n\n## 2. What I could confirm\n\n- **Loan:** Morgan Stanley and MUFG are arranging a $4.5B delayed-draw term loan secured on the GPUs for Meta's Dalton, Georgia site. Early price talk is 7\u20137.5%, and investment-grade ratings are expected. As of 28 Nov it had not launched ([Yahoo/24-7](https://finance.yahoo.com/markets/stocks/articles/coreweave-now-borrow-7-meta-154820333.html), [stockanalysis](https://stockanalysis.com/news/coreweave-meta-backed-loan-7-percent/)). One outlet says $5B.\n- **Similar loans are already in place:** about $24B of committed delayed-draw loans, $15B of it drawn, still trade near par ([BigGo](https://finance.biggo.com/news/..), [Longbridge](https://longbridge.com/en/news/306837158)). The $8.5B loan from March was arranged by the same banks and carried an effective rate of about 7% at the end of September.\n- **Bond yields have climbed steadily:** about 11.3% in August, 15.5% in mid-October, 16.3% on 6 Nov, and about 18% by 24\u201326 Nov. The 9% notes due 2031 hit 76.6 cents. Each step was reported publicly as it happened ([Benzinga](https://www.benzinga.com/markets/tech/26/10/62470728/coreweave-bond-yields-15-5-percent-shares-17-month-lows), [FourWeekMBA](https://fourweekmba.com/ai-metas-2031-bonds-yield-5-85-coreweaves-trade-at-16-3/)).\n- **CDS:** 1,233bp on about 20 Nov ([aiweekly](https://aiweekly.co/alerts/coreweave-five-year-cds-blows-out-to-1233bp-as-ai-credit-trade-cracks-oracle)). The 1,314bp figure for 25 Nov is second-hand.\n\n## 3. Checking the driver against the company today\n\n| Check | Verdict |\n|---|---|\n| **real_and_size** | **Real**, but it matters for funding *future* capex, not for meeting obligations now. At 30 Sep the 10-Q shows $4.1B cash, $5.65B undrawn secured facilities ($9.8B total liquidity), full covenant compliance, and management saying funds suffice for 12 months. Debt principal due is $2.43B for the rest of 2026 and $10.97B in 2027, mostly loan amortization paid from contracted customer cash ([10-Q](https://www.sec.gov/Archives/edgar/data/0001769628/000176962826000465/crwv-20260930.htm)). Nothing forces an event within 6 weeks. |\n| **noticed** | **Fully noticed.** The shares are down 27% in 20 days and 45% in 60 days, and 68% below the 52-week high. Coverage is constant: Eisman on air, \"Lehman\" headlines, and Polymarket bankruptcy-by-2027 odds up from 12% to 21% ([Yahoo](https://finance.yahoo.com/markets/stocks/articles/coreweave-eyes-4-5b-loan-183008020.html)). This is not a mispricing the market has missed. |\n| **transmission** | **Indirect and slow.** Funding costs show up in reported numbers only through new raises (convertibles, equity, unsecured bonds) or capex cuts. None are dated inside 6 weeks. |\n| **reversal** | **Likely against the short within days.** A Meta-backed, investment-grade loan with reported demand matching the deal size, from repeat lenders, should launch cleanly. The lead names a clean launch as its kill condition. |\n| **override** | **Yes, AI and Nvidia sentiment swamp it.** The stock jumped about 25% to $60.77 on 23 Nov on the Nvidia CEO news, then fell 12% the next day. It was up 6.5% premarket on 27 Nov. Volatility is about 160% annualised. |\n| **reaction** | **A clean launch reads as \"funding still open.\"** It caused an equity relief rally on 26\u201327 Nov. A weak book would hurt, but the evidence points the other way. |\n\n**What the loan does and doesn't tell us:** a non-recourse, Meta-backed loan says almost nothing about the unsecured bonds. The bonds can stay at 76 cents while the loan prices at 7%. That gap is the long-term bear case, but it gives no short-term catalyst.\n\n## 4. Catalyst and kill criteria\n\n**Catalyst:** loan launch and pricing, week of 30 Nov.\n\nA short becomes interesting only if one of these happens:\n- the loan is pulled, delayed past mid-December, cut in size, or priced above about 8.5%;\n- an unsecured, convertible or equity raise lands at a discount;\n- a hyperscaler cuts capex or cancels contracts.\n\n**Kill (stay out):**\n- the loan prices at 7.5% or below and is oversubscribed;\n- the 2031 notes recover above 85;\n- CDS falls back below 1,000bp.\n\n## Diligence\n\n- **filings:** Since the last results:\n  - 10 Nov earnings 8-K and Q3 10-Q (read the liquidity and debt sections).\n  - Form 4s, all small and consistent with tax-withholding sales:\n    - CEO Intrator: 13,753 shares (~$0.58M), filed 24 Nov.\n    - EVP Goldberg: 9,053 shares at $42.28 on 20 Nov.\n    - CFO Agrawal: 10,550 shares at $42.28 on 20 Nov.\n    - Venturo also sold.\n  - No loan 8-K yet.\n  - 13D/13G: unverified.\n  - The co-founder's $30M bond purchase is second-hand only: unverified.\n- **earnings_quality:**\n  - Q3 revenu"
  },
  {
   "id": 16,
@@ -1187,7 +1262,12 @@
   "ticker": "CRWV",
   "type": "GPU-cloud equity (neocloud, with NBIS secondary)",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 14,
@@ -1261,7 +1341,12 @@
   "ticker": "6669.TW",
   "type": "AI-server ODM (Wiwynn); context also DELL, SMCI, 2382.TW",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.3,
   "move": 10.0,
   "horizon": 40,
@@ -1338,7 +1423,12 @@
   "ticker": "CORZ",
   "type": "data-centre landlord equity",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.25,
   "move": 0.0,
   "horizon": 30,
@@ -1416,7 +1506,12 @@
   "ticker": "IREN",
   "type": "neocloud-ai-infrastructure",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 30,
@@ -1497,7 +1592,12 @@
   "ticker": "MYR.AX",
   "type": "retail-department-store",
   "tier": "watch",
+  "source": "opus",
   "direction": "long",
+  "opened_as": [
+   "watch",
+   "long"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 35,
@@ -1576,7 +1676,12 @@
   "ticker": "FRO",
   "type": "tanker-shipping",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 30,
@@ -1650,7 +1755,12 @@
   "ticker": "FRO",
   "type": "tanker-shipping",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 30,
@@ -1723,7 +1833,12 @@
   "ticker": "FRO",
   "type": "tanker-shipping",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 30,
@@ -1795,7 +1910,12 @@
   "ticker": "CACC",
   "type": "subprime-auto-lending",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.25,
   "move": 0.0,
   "horizon": 0,
@@ -1867,7 +1987,12 @@
   "ticker": "AVIO.MI",
   "type": "takeover-arbitrage",
   "tier": "watch",
+  "source": "opus",
   "direction": "long",
+  "opened_as": [
+   "watch",
+   "long"
+  ],
   "p": 0.45,
   "move": 3.5,
   "horizon": 40,
@@ -1943,7 +2068,12 @@
   "ticker": "VIVK",
   "type": "toxic-convertible-microcap",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 0,
@@ -2018,7 +2148,12 @@
   "ticker": "CORZ",
   "type": "not stated in note",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 42,
@@ -2090,7 +2225,12 @@
   "ticker": "DJT",
   "type": "bitcoin-treasury",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 21,
@@ -2168,7 +2308,12 @@
   "ticker": "DJT",
   "type": "equity",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 10,
@@ -2246,7 +2391,12 @@
   "ticker": "DJT",
   "type": "equity",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 30,
@@ -2322,7 +2472,12 @@
   "ticker": "DJT",
   "type": "bitcoin-treasury equity",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 30,
@@ -2399,7 +2554,12 @@
   "ticker": "MSTR",
   "type": "bitcoin-treasury-equity",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 20.0,
   "horizon": 30,
@@ -2474,7 +2634,12 @@
   "ticker": "MSTR",
   "type": "bitcoin-treasury-equity",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 30,
@@ -2549,7 +2714,12 @@
   "ticker": "RIOT",
   "type": "bitcoin-miner-ai-hosting",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.3,
   "move": 0.0,
   "horizon": 35,
@@ -2623,7 +2793,12 @@
   "ticker": "MARA",
   "type": "bitcoin-miner",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 30,
@@ -2699,7 +2874,12 @@
   "ticker": "MYR.AX",
   "type": "retail",
   "tier": "watch",
+  "source": "opus",
   "direction": "long",
+  "opened_as": [
+   "watch",
+   "long"
+  ],
   "p": 0.3,
   "move": 0.0,
   "horizon": 30,
@@ -2742,7 +2922,12 @@
   "ticker": "ORCL",
   "type": "cloud-ai-infrastructure",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.35,
   "move": 13.0,
   "horizon": 30,
@@ -2818,7 +3003,12 @@
   "ticker": "ORCL",
   "type": "large-cap tech, credit-driven",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 30,
@@ -2895,7 +3085,12 @@
   "ticker": "NVDA",
   "type": "large-cap-semiconductor",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.5,
   "move": 11.5,
   "horizon": 21,
@@ -2969,7 +3164,12 @@
   "ticker": "NVDA",
   "type": "large-cap-semiconductor",
   "tier": "watch",
+  "source": "opus",
   "direction": "long",
+  "opened_as": [
+   "watch",
+   "long"
+  ],
   "p": 0.5,
   "move": 6.0,
   "horizon": 7,
@@ -3043,7 +3243,12 @@
   "ticker": "NVDA",
   "type": "not stated in note",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 10,
@@ -3115,7 +3320,12 @@
   "ticker": "NVDA",
   "type": "semiconductor",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 10,
@@ -3190,7 +3400,12 @@
   "ticker": "NVDA",
   "type": "semiconductor-ai-hardware",
   "tier": "watch",
+  "source": "opus",
   "direction": "long",
+  "opened_as": [
+   "watch",
+   "long"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 10,
@@ -3263,7 +3478,12 @@
   "ticker": "NVDA",
   "type": "semiconductor equity",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 10,
@@ -3333,7 +3553,12 @@
   "ticker": "MRO.L",
   "type": "uk-takeover-target merger-arbitrage",
   "tier": "watch",
+  "source": "opus",
   "direction": "long",
+  "opened_as": [
+   "watch",
+   "long"
+  ],
   "p": 0.775,
   "move": 3.5,
   "horizon": 28,
@@ -3411,7 +3636,12 @@
   "ticker": "950160.KQ",
   "type": "biotech-binary",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.5,
   "move": 0.0,
   "horizon": 30,
@@ -3486,11 +3716,16 @@
   "ticker": "APLD",
   "type": "neocloud / AI data-center infrastructure",
   "tier": "small",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "small",
+   "short"
+  ],
   "p": 0.25,
   "move": 0.0,
   "horizon": 30,
-  "status": "open",
+  "status": "killed",
   "driver": "Neocloud build-outs are slipping and debt is getting harder to raise, which could delay CoreWeave revenue, raise its cost of capital and strain its landlords",
   "mechanism": "Slower neocloud build-outs and harder debt markets would delay CoreWeave's revenue, push up its cost of capital and could strain its landlords. If CoreWeave defaulted or renegotiated, the landlords' project debt and valuations would come under pressure. No path into the three tickers within six weeks: the landlords' CoreWeave leases are take-or-pay, so a slowdown elsewhere does not cut rent.",
   "checks": [
@@ -3569,7 +3804,12 @@
   "ticker": "CRWV",
   "type": "ai-cloud-infrastructure",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 30,
@@ -3644,7 +3884,12 @@
   "ticker": "NBIS",
   "type": "neocloud",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.5,
   "move": 10.0,
   "horizon": 30,
@@ -3722,7 +3967,12 @@
   "ticker": "NBIS",
   "type": "GPU cloud (neocloud AI infrastructure)",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 10.0,
   "horizon": 42,
@@ -3800,7 +4050,12 @@
   "ticker": "NBIS",
   "type": "AI cloud infrastructure (neocloud)",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.5,
   "move": 10.0,
   "horizon": 30,
@@ -3876,7 +4131,12 @@
   "ticker": "NBIS",
   "type": "GPU cloud",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 42,
@@ -3956,11 +4216,16 @@
   "ticker": "MU",
   "type": "memory-semiconductor",
   "tier": "small",
+  "source": "opus",
   "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
   "p": 0.35,
   "move": 8.7,
   "horizon": 15,
-  "status": "open",
+  "status": "killed",
   "driver": "Contract DRAM and NAND price increases versus falling spot memory prices ahead of the FQ1 FY27 print on Dec 17",
   "mechanism": "Contract price increases set FQ1 and most of FQ2 reported numbers, overlapping 4Q26 and 1Q27 contracts. Falling spot prices reach the P&L only after contracts reset in a quarter or two, but hit the multiple by signalling a cycle peak.",
   "checks": [
@@ -4031,7 +4296,12 @@
   "ticker": "2376",
   "type": "AI-server-hardware",
   "tier": "watch",
+  "source": "opus",
   "direction": "long",
+  "opened_as": [
+   "watch",
+   "long"
+  ],
   "p": 0.0,
   "move": 20.0,
   "horizon": 30,
@@ -4110,7 +4380,12 @@
   "ticker": "IREN",
   "type": "AI cloud infrastructure (neocloud)",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 25,
@@ -4188,7 +4463,12 @@
   "ticker": "IREN",
   "type": "neocloud-ai-infrastructure",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 30,
@@ -4261,7 +4541,12 @@
   "ticker": "IREN",
   "type": "data center operator (neocloud)",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 30,
@@ -4341,7 +4626,12 @@
   "ticker": "IREN",
   "type": "neocloud",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 30,
@@ -4414,7 +4704,12 @@
   "ticker": "IREN",
   "type": "neocloud",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 30,
@@ -4493,7 +4788,12 @@
   "ticker": "IREN",
   "type": "neocloud",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 30,
@@ -4569,7 +4869,12 @@
   "ticker": "IREN",
   "type": "not stated",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 30,
@@ -4649,7 +4954,12 @@
   "ticker": "IREN",
   "type": "neocloud",
   "tier": "watch",
+  "source": "opus",
   "direction": "long",
+  "opened_as": [
+   "watch",
+   "long"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 30,
@@ -4726,7 +5036,12 @@
   "ticker": "IREN",
   "type": "neocloud",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 30,
@@ -4801,7 +5116,12 @@
   "ticker": "IREN",
   "type": "neocloud AI cloud infrastructure",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 30,
@@ -4873,7 +5193,12 @@
   "ticker": "IREN",
   "type": "neocloud GPU cloud capacity",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 30,
@@ -4944,7 +5269,12 @@
   "ticker": "BE",
   "type": "fuel-cell energy equipment",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 45,
@@ -5021,7 +5351,12 @@
   "ticker": "WULF",
   "type": "neocloud-datacentre-financing",
   "tier": "watch",
+  "source": "opus",
   "direction": "long",
+  "opened_as": [
+   "watch",
+   "long"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 15,
@@ -5095,7 +5430,12 @@
   "ticker": "WULF",
   "type": "ai-datacenter-credit",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.35,
   "move": 0.0,
   "horizon": 21,
@@ -5169,7 +5509,12 @@
   "ticker": "AVIO.MI",
   "type": "merger-arbitrage tender offer",
   "tier": "watch",
+  "source": "opus",
   "direction": "long",
+  "opened_as": [
+   "watch",
+   "long"
+  ],
   "p": 0.0,
   "move": 16.0,
   "horizon": 40,
@@ -5249,7 +5594,12 @@
   "ticker": "AVIO.MI",
   "type": "cash-takeover-arb",
   "tier": "watch",
+  "source": "opus",
   "direction": "long",
+  "opened_as": [
+   "watch",
+   "long"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 42,
@@ -5325,7 +5675,12 @@
   "ticker": "NBIS",
   "type": "not stated in note",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 42,
@@ -5405,7 +5760,12 @@
   "ticker": "ORCL",
   "type": "equity",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.046,
   "move": 6.7,
   "horizon": 30,
@@ -5483,7 +5843,12 @@
   "ticker": "SMCI",
   "type": "AI-server hardware and data-centre operators",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.35,
   "move": 0.0,
   "horizon": 45,
@@ -5564,7 +5929,12 @@
   "ticker": "GRAL",
   "type": "diagnostics",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.4,
   "move": 0.0,
   "horizon": 40,
@@ -5640,7 +6010,12 @@
   "ticker": "CVI",
   "type": "refining-equity",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 30,
@@ -5715,7 +6090,12 @@
   "ticker": "IEP",
   "type": "holding-company-depositary-units",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 30,
@@ -5790,7 +6170,12 @@
   "ticker": "2376",
   "type": "",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 30,
@@ -5871,7 +6256,12 @@
   "ticker": "ZIM",
   "type": "merger-arbitrage-shipping-equity",
   "tier": "watch",
+  "source": "opus",
   "direction": "long",
+  "opened_as": [
+   "watch",
+   "long"
+  ],
   "p": 0.6,
   "move": 6.8,
   "horizon": 45,
@@ -5943,7 +6333,12 @@
   "ticker": "NBIS",
   "type": "gpu-cloud-neocloud",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.5,
   "move": 0.0,
   "horizon": 40,
@@ -6015,7 +6410,12 @@
   "ticker": "ZIM",
   "type": "merger-arbitrage",
   "tier": "watch",
+  "source": "opus",
   "direction": "long",
+  "opened_as": [
+   "watch",
+   "long"
+  ],
   "p": 0.0,
   "move": 6.8,
   "horizon": 42,
@@ -6083,7 +6483,12 @@
   "ticker": "SNDK",
   "type": "NAND flash storage",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 40,
@@ -6158,7 +6563,12 @@
   "ticker": "GDS",
   "type": "data-centre-operator",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 45,
@@ -6232,7 +6642,12 @@
   "ticker": "BE",
   "type": "fuel-cell-power",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 30,
@@ -6307,11 +6722,16 @@
   "ticker": "IMB.L",
   "type": "tobacco-takeover-target",
   "tier": "watch",
+  "source": "opus",
   "direction": "long",
+  "opened_as": [
+   "watch",
+   "long"
+  ],
   "p": 0.55,
   "move": 8.0,
   "horizon": 10,
-  "status": "open",
+  "status": "closed",
   "driver": "Altria and JT have made a non-binding \u00a338 cash approach for Imperial Brands; the firm-offer-or-walk deadline is 24 Dec 5pm London",
   "mechanism": "Altria-owned bidder vehicle, funded by Altria and JT, would buy Imperial; JT would then buy Imperial's US business. Altria's leverage limit and its shareholders' pressure decide whether the bid rises.",
   "checks": [
@@ -6381,7 +6801,12 @@
   "ticker": "IREN",
   "type": "AI cloud and colocation equity",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 40,
@@ -6459,7 +6884,12 @@
   "ticker": "BE",
   "type": "fuel-cell power hardware",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 30,
@@ -6533,7 +6963,12 @@
   "ticker": "BE",
   "type": "energy-equipment",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 30,
@@ -6607,7 +7042,12 @@
   "ticker": "INSW",
   "type": "tanker-equities",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.3,
   "move": 8.0,
   "horizon": 30,
@@ -6676,11 +7116,16 @@
   "ticker": "CORZ",
   "type": "not stated",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 30,
-  "status": "open",
+  "status": "killed",
   "driver": "The $3B market-value test on bridge and revolver draws, plus the 100% equity sweep",
   "mechanism": "A close below $9.31 on the day before a draw breaches the $3.0B market-capitalization test, blocking up to about $300M of draws ($200M left on the bridge plus the revolver). Any asset sale, new debt, equity raise, or development fee must prepay the bridge.",
   "checks": [
@@ -6749,7 +7194,12 @@
   "ticker": "INSW",
   "type": "tanker-shipping",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.25,
   "move": 6.5,
   "horizon": 30,
@@ -6791,7 +7241,12 @@
   "ticker": "CORZ",
   "type": "not stated",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 0,
@@ -6831,7 +7286,12 @@
   "ticker": "TRMD",
   "type": "product-tanker-shipping",
   "tier": "watch",
+  "source": "opus",
   "direction": "long",
+  "opened_as": [
+   "watch",
+   "long"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 30,
@@ -6908,7 +7368,12 @@
   "ticker": "TRMD",
   "type": "energy-shipping",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 30,
@@ -6978,7 +7443,12 @@
   "ticker": "TRMD",
   "type": "product-tanker-equities",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 10,
@@ -7041,7 +7511,12 @@
   "ticker": "DHT",
   "type": "VLCC tanker equity (freight)",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 42,
@@ -7117,7 +7592,12 @@
   "ticker": "PETRONET.NS",
   "type": "lng-import-regasification",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 50,
@@ -7194,7 +7674,12 @@
   "ticker": "ORCL",
   "type": "equity (ORCL primary, BE secondary); not otherwise specified in note",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 30,
@@ -7266,7 +7751,12 @@
   "ticker": "2382.TW",
   "type": "ai-server-hardware",
   "tier": "watch",
+  "source": "opus",
   "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 0,
@@ -7339,7 +7829,12 @@
   "ticker": "GDS",
   "type": "China data-centre operator",
   "tier": "watch",
+  "source": "opus",
   "direction": "long",
+  "opened_as": [
+   "watch",
+   "long"
+  ],
   "p": 0.0,
   "move": 0.0,
   "horizon": 60,
@@ -7407,5 +7902,191 @@
   },
   "cap_reasons": null,
   "note": "**GDS Holdings (GDS / 9698.HK): fast check on the \"DayOne licence granted\" trigger. I could not confirm that any licence was granted. Verdict: stay on WATCH, no trade, and re-arm the trigger.**\n\n**What fired**\nThe alert's text reads \"news: Re-check watch: GDS\" and quotes no headline. I searched for a licence granted to DayOne, ByteDance or Malaysian data centres under the new rule (section 744.24) and found none. No company statement, Commerce Department (BIS) notice or news report shows a licence being approved. The latest coverage still describes the problem as unresolved. Seven days ago, one analysis noted that for Chinese companies such as ByteDance, which \nhave had large contracts with AI data centers in Malaysia\n, sales of advanced AI chips into Malaysia and four other countries \nnow requires a case-specific US government license\n. Most likely the trigger matched loosely, because older coverage puts \"licence\" and \"DayOne\" together (for example, \"DayOne's $20bn IPO Now Hangs on a Licence It Cannot Apply For\"). Until a primary source shows up, treat this as a false alarm.\n\n**What has changed since the watch note (both bearish, both already in the price)**\n- **Banks have stepped back:** \nLenders have hit the brakes on billions of dollars in loans tied to Chinese firms ByteDance, Alibaba and Tencent, as new US curbs on chip access threaten to upend Asia's burgeoning AI debt financing market.\n Data centres already leasing compute to Chinese firms \nwill need a separate license to continue doing so and have a 90-day window to obtain it.\n This matches the pattern in our movers bank where bank lending turning sour moves an idea from \"wait\" to \"avoid\". It hurts DayOne's funding and so the value of GDS's 19.4% stake, but this was reported on 25 November and the stock has fallen a long way since.\n- **Downgrade:** a listing shows \nGDS Holdings downgraded to Neutral from Outperform at Macquarie\n, dated about six days ago.\n- **The IPO is still paused:** \nDayOne Data Centers Ltd., whose biggest customer is Bytedance, has put plans for a US public listing on hold\n. There is no sign of it restarting.\n\n**Checks**\n- **Real and big enough:** The licence rule is real. A grant would be real upside for GDS's stake, but no grant can be confirmed.\n- **Noticed:** Yes. The stock is $14.09, down 57% over 60 days and up 12.7% over five days on light volume (0.72x the 60-day average). That bounce looks like a rebound from oversold levels; I found no news to explain it.\n- **Transmission:** Mainly through valuation and debt reduction (the DayOne stake, and a possible IPO and sell-down). DayOne's profit share is only about 1% of GDS's revenue.\n- **Reversal:** A licence grant or a restarted IPO would be a sharp move up. That is why the event trigger points long.\n- **Override:** Leverage (net debt about 5.1x EBITDA, roughly $622m of convertibles due within a year) and general selling of China tech matter more than the rule.\n- **Reaction:** A confirmed grant would probably cause a large short-covering rally from a stock 70% below its 52-week high. A false headline would fade.\n\n**Diligence:** unchanged from the watch note and not refreshed here (search budget ran out). Filings since results, earnings quality, competition, and consensus and guidance are all still unverified, so this is capped at watch anyway.\n\n**Catalyst:** the 90-day deadline for existing operators to get licences (about 17 February 2027), BIS licence decisions, and DayOne restarting its IPO.\n\n**Kill criteria (for a long on a grant):** the grant is limited to non-ByteDance tenants, or the IPO stays shelved after a grant. **(For a short):** licences are granted, or GDS refinances its convertibles cleanly.\n\n---\n**Verdict fields**\n- **verdict:** watch (the trigger fired on an unconfirmed headline; no trade)\n- **direction_bias:** none until an event happens. A confirmed grant would be a long; a funding breakdown would be a short.\n- **horizon_days:** 60 (the licence deadline is mid-February)\n- **tier:** watch\n- **catalyst:** BIS licence decisions for DayOne's ByteDance sites before about 17 February 2027; DayOne restarting its IPO\n- **kill:** listed above\n- **diligence:** filings: unverified (6-K and HKEX board notice only); earnings quality: weak (the Q3 profit came from DayOne's profit share); product scope: rule section 744.24 plus licence requirements for chips into Malaysia, Singapore, Thailand, Indonesia and Brazil; buyer channel: ByteDance about 69% of DayOne's revenue and now needs a licence; materiality: about 1% of GDS's P&L but large in a sum-of-the-parts valuation; competition: other ByteDance hosts face the same rule; consensus and guidance: guidance set before the rule and kept after it; Macquarie has cut to Neutral.\n- **monitor:** searches for \"DayOne licence\", \"BIS licence ByteDance Malaysia\", \"DayOne IPO relaunch\", \"GDS convertible refinancing\", \"ByteDance data centre loans Johor\". Pages: https://www.bis.gov (rules and press), https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-744, https://investors.gds-services.com, the HKEX filings page for 9698, and SEC EDGAR filings for DayOne (F-1 amendments or withdrawal).\n- **triggers:**\n  1. Event, long: headline with \"DayOne\", \"licence\" (or \"license\") and \"granted\". Re-armed, but it needs a primary source before any trade.\n  2. Event, short: headline with \"GDS\", \"convertible\" and \"refinancing\" (or \"default\"); or with \"DayOne\", \"lenders\" and \"pull\".\n  3. Price, short (small): GDS closes below $12.00, which would break the post-results low of about $12.5 and point to stress over debt or funding."
+ },
+ {
+  "id": 100,
+  "opened": "2026-12-24 07:25:52.399990",
+  "ticker": "FLO",
+  "type": "activist turnaround",
+  "tier": "small",
+  "source": "readers",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.545,
+  "move": 5.5,
+  "horizon": 21,
+  "status": "open",
+  "driver": "Hestia's 7.2% stake and board-refresh push, alongside amended credit agreements, may ease distress fears in a stock near 20-year lows.",
+  "mechanism": "The stock gave back 6% after a 17% jump, so entry is better. Activist filings tend to drift modestly higher, and year-end tax selling should fade. Weak fundamentals, leverage and possibly costly credit amendments keep the edge small. / The stock gave back 6% after a 17% jump. Activist filings tend to hold their gains, and a depressed stock can benefit as tax-loss selling ends. Covenant stress, the stake mismatch and unclear amendment terms keep the edge modest.",
+  "checks": [],
+  "catalysts": [],
+  "kill": [
+   "Wrong if it closes below $4.56, erasing the activist gain; right if the board engages or it reclaims $5.33.",
+   "A close below 4.56, erasing the activist jump, or onerous credit amendment terms would show the reason was wrong."
+  ],
+  "summary": "The stock gave back 6% after a 17% jump, so entry is better. Activist filings tend to drift modestly higher, and year-end tax selling should fade. Weak fundamentals, leverage and possibly costly credit amendments keep the edge small.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 101,
+  "opened": "2026-12-24 13:40:53.196981",
+  "ticker": "CSV",
+  "type": "activist stake",
+  "tier": "small",
+  "source": "readers",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.56,
+  "move": 3.9,
+  "horizon": 21,
+  "status": "open",
+  "driver": "Engine Capital's new 13D, reported at 7.3% in total, raises the odds of a sale or capital-allocation push at a small-cap deathcare company.",
+  "mechanism": "The stock rose only about 2% on the disclosure and sits far below its 51.65 high. Engine often pushes for sales or board change, and the small float helps. Thin holiday trading and an already strong week limit confidence. / Stake is about 7.3% in aggregate, not the 6.2% in the desk note. The stock rose only about 2% on normal volume and sits far below its 51.65 high. Activist filings tend to drift up; thin holiday trading and unknown demands limit confidence.",
+  "checks": [],
+  "catalysts": [],
+  "kill": [
+   "A public letter, board talks or sale review would confirm it; a close below 31.5 would show the market dismissing the stake.",
+   "Engine publishes a letter or nominees and the stock holds above 33; wrong if it closes back below 31.5 without news."
+  ],
+  "summary": "The stock rose only about 2% on the disclosure and sits far below its 51.65 high. Engine often pushes for sales or board change, and the small float helps. Thin holiday trading and an already strong week limit confidence.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 102,
+  "opened": "2026-12-24 17:10:41.698024",
+  "ticker": "CVI",
+  "type": "year-end loser rebound",
+  "tier": "small",
+  "source": "readers",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.545,
+  "move": 6.25,
+  "horizon": 14,
+  "status": "open",
+  "driver": "Tax-loss and leverage-fear selling fades after the refinery deal closes, with Trafigura holding a 9.5% stake bought near twice the market price.",
+  "mechanism": "The 13D itself is old news and the $53.27 price was set before the collapse. The stock halved in 60 days, based at 23.58 and has held its gains. Tax selling ends within days, but debt and Icahn stress remain real risks. / The 13D is old news, but the stock has held above its December 16 low since the refinery deal closed. Year-end tax selling should fade. Heavy debt, Icahn stress and weak momentum keep the odds modest.",
+  "checks": [],
+  "catalysts": [],
+  "kill": [
+   "Close below 23.5, or a new debt, credit or crack-spread warning, before early January.",
+   "Close below $23.50, further crack-spread weakness, or new Icahn-related selling or credit downgrades."
+  ],
+  "summary": "The 13D itself is old news and the $53.27 price was set before the collapse. The stock halved in 60 days, based at 23.58 and has held its gains. Tax selling ends within days, but debt and Icahn stress remain real risks.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 103,
+  "opened": "2026-12-24 17:10:41.773984",
+  "ticker": "IONS",
+  "type": "year-end loser rebound",
+  "tier": "small",
+  "source": "readers",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.5700000000000001,
+  "move": 5.0,
+  "horizon": 17,
+  "status": "open",
+  "driver": "AstraZeneca's $374M payment is meaningful cash for a stock at its 52-week low under tax-loss selling pressure.",
+  "mechanism": "The opt-out was known, but the payment terms are newly specified and large against a depressed valuation. Tax selling ends soon and January biotech conference positioning may help. Lower royalties and persistent downward momentum limit confidence. / Cash is probably high-single-digit percent of market value, newly quantified, and the stock sits at a 52-week low after a 42% slide. Tax-loss pressure fades within days. Risks are the persistent downtrend and lower royalties.",
+  "checks": [],
+  "catalysts": [],
+  "kill": [
+   "The stock fails to reclaim 27.5 by early January, or closes below 25.5 on heavy volume.",
+   "Stock closes below $25.50 on normal volume despite the cash news, or 2027 guidance or TRYNGOLZA prescriptions disappoint."
+  ],
+  "summary": "The opt-out was known, but the payment terms are newly specified and large against a depressed valuation. Tax selling ends soon and January biotech conference positioning may help. Lower royalties and persistent downward momentum limit confidence.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 104,
+  "opened": "2026-12-24 17:10:41.835053",
+  "ticker": "WULF",
+  "type": "AI data center financing",
+  "tier": "small",
+  "source": "readers",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.545,
+  "move": 8.5,
+  "horizon": 14,
+  "status": "open",
+  "driver": "Completed $5.25B bond pricing with reported Anthropic interest support removes the funding overhang on a stock near its yearly low.",
+  "mechanism": "The financing is known, target cuts are absorbed, and the stock is about 64% below its high. Tax-loss selling should end soon, and bitcoin and risk appetite are improving. Leverage and weak semiconductors limit confidence. / The stock is down over 60% from its high and has held above the 8.71 low despite target cuts. Funding is secured, volatility is falling and tax selling is ending. High leverage and weak semiconductors argue for small size.",
+  "checks": [],
+  "catalysts": [],
+  "kill": [
+   "Close below 9.90, or the new bonds trade weak, would show leverage fears still dominate; a close above 11.25 supports the rebound.",
+   "A close below 9.2, or a new equity or convertible raise, would show financing worries still dominate."
+  ],
+  "summary": "The financing is known, target cuts are absorbed, and the stock is about 64% below its high. Tax-loss selling should end soon, and bitcoin and risk appetite are improving. Leverage and weak semiconductors limit confidence.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 105,
+  "opened": "2026-12-24 21:50:40.905396",
+  "ticker": "ALM",
+  "type": "non-China critical minerals",
+  "tier": "small",
+  "source": "readers",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.535,
+  "move": 8.5,
+  "horizon": 11,
+  "status": "open",
+  "driver": "Sangdong reaching continuous operation coincides with renewed China export-curb fears, drawing momentum buyers into a scarce non-China tungsten producer.",
+  "mechanism": "The stock gapped down to about $8.69 on Dec 24 but closed at $9.35, showing dip demand. It remains 29% lower over 60 days, and year-end selling should fade. An 18% weekly run, dilution risk and truce headlines argue for small size. / The stock recovered from about 8.69 to close at 9.35, showing dip demand. It remains far below its high, so easing tax-loss selling may help. After an 18% week, a truce headline could reverse it quickly; size small.",
+  "checks": [],
+  "catalysts": [],
+  "kill": [
+   "Holds above $8.70 and clears $9.50 (right); a China truce extension or an equity raise sends it below $8.35 (wrong).",
+   "China extends the export truce or eases controls, or the stock closes below 8.60."
+  ],
+  "summary": "The stock gapped down to about $8.69 on Dec 24 but closed at $9.35, showing dip demand. It remains 29% lower over 60 days, and year-end selling should fade. An 18% weekly run, dilution risk and truce headlines argue for small size.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
  }
 ]
