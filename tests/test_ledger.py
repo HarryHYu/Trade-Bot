@@ -119,7 +119,7 @@ def test_thesis_accuracy_counts_reasons_not_prices(tmp_path, monkeypatch):
                  external_factor="positioning: already priced")
     ledger.judge(b["id"], "lucky", "failed", "other_news", "fell on a short report, costs fell")
     s = ledger.thesis_summary(today="2026-11-04")
-    assert "1/2 testable" in s and "external factor): 1" in s
+    assert "1/2 of the ideas we kept" in s and "external factor): 1" in s
     assert "positioning: already priced" in (tmp_path / "knowledge" / "external_factors.md").read_text()
 
 
@@ -299,3 +299,39 @@ def test_picks_are_compared_with_what_was_thrown_away(tmp_path, monkeypatch):
     ledger.save("leads", rows)
     line = ledger.source_summary().splitlines()[-1]
     assert "shorts we picked: 20 stocks, 100% right, typical +10.0%" in line and "threw away: 20 stocks, 100% right, typical +20.0%" in line
+    again = [lead(f"P{i}", "rejected", implied="short", stage="opus") | {"flagged": days[4 if i < 5 else 9]} for i in range(20)]       # Opus threw five of them out two days later
+    more = [lead(f"P{i}", "watch_short") for i in range(20, 25)]
+    ledger.save("leads", rows + more + again)
+    line = ledger.source_summary().splitlines()[-1]
+    assert "picked: 20 stocks" in line and "threw away: 25 stocks" in line            # each stock is in one group only
+
+
+def test_an_idea_whose_stock_disappears_keeps_its_last_score(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    days, now = _sessions(40), [5]
+    row = lambda i, p: (days[i], p, p, p, p)
+    book = {"SPY": lambda: tuple(row(i, 100.0) for i in range(now[0])), "GONE": lambda: tuple(row(i, 100.0 if i < 3 else 130.0) for i in range(now[0])) if now[0] < 9 else 1 / 0,
+            "NEVER": lambda: 1 / 0}
+    monkeypatch.setattr(ledger, "history", lambda s: book[s]())
+    monkeypatch.setattr(ledger, "_today", lambda: days[now[0] - 1])
+    ledger.save("leads", [dict(id=t, ticker=t, stance="long", flagged=days[2], idea="x", acted=False, ref=100, benchmark="SPY", source="opus") for t in ("GONE", "NEVER")])
+    for n, want in ((8, 0), (12, 0), (30, 1), (31, 0)):
+        now[0] = n
+        assert ledger.settle_ideas() == want
+    gone, never = ledger.load("leads")
+    assert gone["final"]["lost"] and round(gone["final"]["edge"], 2) == .3 and "so_far" not in gone and "final" not in never
+    text = ledger.source_summary()
+    assert "1/1 right" in text and "1 older ideas not counted" in text
+
+
+def test_the_index_must_have_closed_too_before_an_idea_is_settled(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    days = _sessions(20)
+    bars = lambda n: tuple((d, 100, 100, 100, 100) for d in days[:n])
+    book = {"XYZ": bars(13), "SPY": bars(12)}                # the index's history is from before the close
+    monkeypatch.setattr(ledger, "history", lambda s: book[s])
+    monkeypatch.setattr(ledger, "_today", lambda: days[12])
+    ledger.save("leads", [dict(id="L1", ticker="XYZ", stance="long", flagged=days[2], idea="x", acted=False, ref=100, benchmark="SPY", source="opus")])
+    assert ledger.settle_ideas() == 0
+    book["SPY"] = bars(13)
+    assert ledger.settle_ideas() == 1

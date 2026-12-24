@@ -441,6 +441,7 @@ def _daily_vol(symbol: str, before: str, n: int = 60) -> float | None:
 
 
 IDEA_SESSIONS = 10        # the desk looks for what works in days to weeks. Until 24 December 2026 an idea was measured up to today for ever: after four weeks 60 of 190 verdicts had turned round
+LOST_AFTER = 21         # days: a price that is still missing by then will not come back
 
 
 def _lead_score(lead: dict[str, Any], today: str) -> dict[str, Any]:
@@ -451,8 +452,10 @@ def _lead_score(lead: dict[str, Any], today: str) -> dict[str, Any]:
     base = lead.get("base")
     since = base["day"] if base else lead["flagged"]
     own, index = ([r[0] for r in finished(s) if since < r[0] <= today] for s in (lead["ticker"], lead["benchmark"]))
-    done = len(own) >= IDEA_SESSIONS or len(index) >= IDEA_SESSIONS + 5         # or the stock no longer trades: its last price counts
-    today = min(own[IDEA_SESSIONS - 1] if len(own) >= IDEA_SESSIONS else index[IDEA_SESSIONS - 1], today) if done else today
+    done = (len(own) >= IDEA_SESSIONS and bool(index) and index[-1] >= own[IDEA_SESSIONS - 1]       # the index's close of that day must be there too
+            or len(index) >= IDEA_SESSIONS + 5)                                                     # or the stock no longer trades: its last price counts
+    if len(own) >= IDEA_SESSIONS or done:
+        today = min(own[IDEA_SESSIONS - 1] if len(own) >= IDEA_SESSIONS else index[IDEA_SESSIONS - 1], today)
     now = close_on(lead["ticker"], today)
     if base:
         ref, bref = lead["ref"] * _split_since(lead["ticker"], base), base["bench"]
@@ -473,24 +476,36 @@ def _lead_score(lead: dict[str, Any], today: str) -> dict[str, Any]:
 
 
 def settle_ideas() -> int:
-    """An idea whose ten sessions are over gets its score written down: it never changes again, and nobody has to ask for the prices of a thousand old ideas."""
-    today, new = _today(), {}
+    """An idea whose ten sessions are over gets its score written down: it never changes again, and nobody has to ask for the prices of a thousand old ideas.
+    Until then the score so far is kept: Yahoo drops a company that was bought or went bankrupt, and those are the ideas that must not go missing."""
+    today, new, so_far = _today(), {}, {}
     for lead in load("leads"):
         if not lead.get("final"):
             try:
                 s = _lead_score(lead, today)
+                fresh = not stale(lead["ticker"]) and not stale(lead["benchmark"])
             except Exception:
+                if lead.get("so_far") and (dt.date.fromisoformat(today) - dt.date.fromisoformat(lead["flagged"])).days >= LOST_AFTER:
+                    new[_jkey(lead)] = lead["so_far"] | {"done": True, "lost": True}
                 continue
-            if s["done"] and not stale(lead["ticker"]) and not stale(lead["benchmark"]):
-                new[_jkey(lead)] = {k: round(v, 5) if isinstance(v, float) else v for k, v in s.items()}
+            if fresh:
+                (new if s["done"] else so_far)[_jkey(lead)] = {k: round(v, 5) if isinstance(v, float) else v for k, v in s.items()}
     with LOCK:
         rows = load("leads")
         for r in rows:
             if _jkey(r) in new:
                 r["final"] = new[_jkey(r)]
-        if new:
+                r.pop("so_far", None)
+            elif _jkey(r) in so_far:
+                r["so_far"] = so_far[_jkey(r)]
+        if new or so_far:
             save("leads", rows)
     return len(new)
+
+
+def _gone(lead: dict[str, Any], today: str) -> bool:
+    """No price for an idea that should be finished by now."""
+    return (dt.date.fromisoformat(today) - dt.date.fromisoformat(lead["flagged"])).days >= LOST_AFTER
 
 
 def _tally(rows: list[tuple[dict[str, Any], dict[str, Any]]], what: str = "right vs benchmark, average edge") -> str:
@@ -639,8 +654,9 @@ def thesis_summary(today: str | None = None) -> str:
     by_src: dict[str, list[bool]] = {}
     for l, j, _ in testable:
         by_src.setdefault(l.get("stage") or l.get("source", "manual"), []).append(bool(came_true(j)))
-    lines = [f"Thesis right (our stated reason happened and our reasoning held): {len(right)}/{len(testable)} testable "
-             f"({len(rows) - len(testable)} still unclear)",
+    kept, thrown = ([bool(came_true(j)) for l, j, _ in testable if (l["stance"] == "rejected") == out] for out in (False, True))
+    lines = [f"Thesis right (our stated reason happened and our reasoning held): {sum(kept)}/{len(kept)} of the ideas we kept"
+             + (f"; {sum(thrown)}/{len(thrown)} of those we threw away came true all the same" if thrown else "") + f" ({len(rows) - len(testable)} still unclear)",
              f"- right thesis, price went against us (external factor): {len(swamped)}",
              f"- price went our way for the wrong reason (lucky, not counted as right): {len(lucky)}"]
     lines += [f"- {src}: {sum(v)}/{len(v)} theses right" for src, v in sorted(by_src.items())]
@@ -703,39 +719,51 @@ def significance(lead: dict[str, Any], s: dict[str, Any]) -> float:
     return abs(s.get("sigma") or 0) * w * (0.5 + conf)
 
 
+def _no_price(n: int) -> list[str]:
+    return [f"- {n} older ideas not counted: Yahoo has no price for them (often bought up or bankrupt, so look at them by hand)"] if n else []
+
+
 def source_summary(today: str | None = None) -> str:
     """Directional hit rate and average edge of ideas over their ten sessions, split by who produced them (sonnet shortlist, opus thesis, manual)."""
     today = today or _today()
     groups: dict[str, list[tuple[dict[str, Any], dict[str, Any]]]] = {}
+    lost = 0
     for lead in load("leads"):
         if not sign_of(lead) or lead["stance"] == "rejected":
             continue
         try:
             s = _lead_score(lead, today)
         except Exception:
+            lost += _gone(lead, today)
             continue
         groups.setdefault(lead.get("source", "manual") + (f" from {lead['via']}" if lead.get("via") else ""), []).append((lead, s))
-    return "\n".join([f"- {src}: " + _tally(v) for src, v in sorted(groups.items())] + picked_or_not(today)) or "no scored ideas yet"
+    return "\n".join([f"- {src}: " + _tally(v) for src, v in sorted(groups.items())] + picked_or_not(today) + _no_price(lost)) or "no scored ideas yet"
 
 
 def picked_or_not(today: str, enough: int = 20, settled: bool = False) -> list[str]:
-    """Did choosing add anything? The stocks we picked against those we threw away with the same direction, one case per stock and group. In December 2026 our shorts
-    looked 75% right, and so did the ones we had thrown away: small wild stocks were falling."""
-    by: dict[tuple[int, bool], dict[str, float]] = {}
+    """Did choosing add anything? The stocks we picked against those we threw away with the same direction. One case per stock and direction: the first idea, and what
+    had become of it three days later (Opus throws out what Sonnet picked). In December 2026 our shorts looked 75% right, and so did the ones we had thrown away: small wild stocks were falling."""
+    cases: dict[tuple[str, int], list[Any]] = {}                # (first day, edge, kept)
     for lead in sorted(load("leads"), key=lambda x: x["flagged"]):
         if settled and not lead.get("final"):       # asks nobody for prices
             continue
         kept = lead["stance"] != "rejected"
         side = sign_of(lead) * (1 if kept else -1)
+        if not side:
+            continue
+        if case := cases.get((lead["ticker"], side)):
+            if (dt.date.fromisoformat(lead["flagged"]) - dt.date.fromisoformat(case[0])).days <= 3:
+                case[2] = kept
+            continue
         try:
-            s = _lead_score(lead, today) if side else None
+            s = _lead_score(lead, today)
         except Exception:
             continue
-        if s and s["done"]:
-            by.setdefault((side, kept), {}).setdefault(lead["ticker"], (s["move"] - s["bench"]) * side)
+        if s["done"]:
+            cases[lead["ticker"], side] = [lead["flagged"], (s["move"] - s["bench"]) * side, kept]
     out = []
     for side, name in ((-1, "shorts"), (1, "longs")):
-        a, b = (list(by.get((side, kept), {}).values()) for kept in (True, False))
+        a, b = ([e for (_, d), (_, e, k) in cases.items() if d == side and k == kept] for kept in (True, False))
         if min(len(a), len(b)) >= enough:
             say = lambda v: f"{len(v)} stocks, {sum(x > 0 for x in v) / len(v):.0%} right, typical {st.median(v) * 100:+.1f}%, average {st.mean(v) * 100:+.1f}%"
             out.append(f"- does picking help? {name} we picked: {say(a)}; {name} we threw away: {say(b)}")
@@ -775,7 +803,7 @@ def rejection_summary(today: str | None = None, misses: int = 3) -> str:
     """How good our rejections are, by stage: right = the idea's implied direction lost vs the benchmark."""
     today = today or _today()
     by: dict[str, list[tuple[dict[str, Any], dict[str, Any]]]] = {}
-    unscored = 0
+    unscored = lost = 0
     for lead in load("leads"):
         if lead["stance"] != "rejected":
             continue
@@ -785,6 +813,7 @@ def rejection_summary(today: str | None = None, misses: int = 3) -> str:
         try:
             s = _lead_score(lead, today)
         except Exception:
+            lost += _gone(lead, today)
             continue
         by.setdefault(lead.get("stage", "?"), []).append((lead, s))
     lines = []
@@ -793,6 +822,7 @@ def rejection_summary(today: str | None = None, misses: int = 3) -> str:
     lines += biggest_calls(today, misses, rejected_only=True)
     if unscored:
         lines.append(f"- {unscored} rejected ideas tracked without a direction (moves recorded, not scored)")
+    lines += _no_price(lost)
     return "\n".join(lines) or "no rejected ideas yet"
 
 

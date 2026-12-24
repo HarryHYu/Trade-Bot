@@ -34,6 +34,28 @@ def test_the_page_shows_what_is_held_and_why(world, monkeypatch):  # noqa: F811
     assert "| ABC |" in text and "too thin \\| really" in text and "Not available" not in text
 
 
+def test_no_key_and_no_link_gets_through_the_escaping(world, monkeypatch):  # noqa: F811
+    from tradebot.telegram import get_settings
+    mine = "zz_custom_key_with_underscores_1"
+    monkeypatch.setattr(get_settings(), "github_feed_token", mine)
+    keys = ["github_pat_11ABCDEFG0_MNOPQRSTUVWX", "ghp_abcdefghij_klmnop", "sk-ant-api03-AAAA_BBBBBBBBBB_CCC", mine]
+    for k in keys:
+        plain = page._t(f"the key {k} leaked").replace("\\", "")
+        assert k not in plain and k.split("_")[-1] not in plain and "leaked" in plain
+    assert page._t("see www.evil.example/login HTTPS://evil.example/x ftp://evil.example/x jane.doe@example.com now") == "see now"
+
+
+def test_an_idea_that_is_over_is_not_called_watching(world):  # noqa: F811
+    with db.session() as s:
+        for i, (tier, status, order) in enumerate((("watch", "open", None), ("watch", "killed", None), ("watch", "closed", None), ("small", "open", None), ("small", "open", "approved"),
+                                                   ("small", "open", "filled"), ("small", "closed", "closed"), ("small", "killed", "rejected"))):
+            s.add(db.Thesis(id=50 + i, ticker=f"T{i}", driver="d", mechanism="", direction="short", probability=.5, expected_move_pct=5, horizon_days=10, tier=tier, status=status))
+            if order:
+                s.add(db.Proposal(thesis_id=50 + i, symbol=f"T{i}", side="sell", qty=1, entry_ref_price=1, notional=1, state=order, client_order_id=f"c{i}"))
+    got = {r.split(" | ")[1]: r.split(" | ")[4] for r in page._ideas() if r.startswith("| ") and "| T" in r}
+    assert got == {"T0": "watching", "T1": "dropped", "T2": "over", "T3": "not traded", "T4": "order waiting", "T5": "in it", "T6": "traded, over", "T7": "dropped"}
+
+
 def test_what_was_judged_here_shows_without_asking_for_prices(world, monkeypatch):  # noqa: F811
     asked = []
     monkeypatch.setattr(ledger, "history", lambda *a, **k: asked.append(a) or 1 / 0)
@@ -43,7 +65,7 @@ def test_what_was_judged_here_shows_without_asking_for_prices(world, monkeypatch
                           row("L4", "DDD", "watch_short", J("unclear", "unrelated")), row("L5", "EEE", "short", J("played_out", "signal_missed"))])
     ledger._judgements_file().write_text(json.dumps({"L1|AAA|2026-12-20": J("played_out", "right_reason") | {"ticker": "AAA", "flagged": "2026-12-20"}}))
     text = page.build()["README.md"]
-    assert "**2 of 4 (50%)**" in text and "Ideas we kept: 1 of 3 (33%)" in text and "threw away: 1 of 1 (100%)" in text and "Another 1 cannot" in text
+    assert "**1 of 3 (33%)** of the ideas we kept" in text and "threw away, 1 of 1 (100%) came true all the same" in text and "Another 1 cannot" in text
     assert "| 12-20 | AAA | ships wait | yes | - | the port reopened \\| for real |" in text and "| CCC |" not in text.split("Were our reasons right?")[1] and not asked
 
 

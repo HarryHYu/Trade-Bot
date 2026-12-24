@@ -73,6 +73,16 @@ def rank(leads: list[dict], names: list[str], days: list[str], C: np.ndarray) ->
     return out
 
 
+def once(rows: list[dict]) -> list[dict]:
+    """Each stock in one group only: its first idea, and what had become of it three days later. Otherwise a stock picked today and thrown out next week counts for both sides."""
+    first: dict[str, dict] = {}
+    for r in rows:                                                              # in the order of their days
+        f = first.setdefault(r["ticker"], dict(r))
+        if (dt.date.fromisoformat(r["day"]) - dt.date.fromisoformat(f["day"])).days <= 3:
+            f["kept"] = r["kept"]
+    return list(first.values())
+
+
 def show(name: str, rows: list[dict], least: int = 8) -> None:
     first = list({r["ticker"]: r for r in reversed(rows)}.values())             # one case per stock: the first time
     if len(first) < least:
@@ -94,6 +104,8 @@ def main() -> None:
     for side, word in ((-1, "shorts"), (1, "longs")):
         mine = [r for r in rows if r["side"] == side]
         show(f"all {word}", mine)
+        for kept, did in ((True, "kept"), (False, "thrown away")):
+            show(f"{word} {did}, each stock once", [r for r in once(mine) if r["kept"] == kept])
         for kept, did in ((True, "kept by"), (False, "thrown away by")):
             for src in sorted({r["source"] for r in mine if r["kept"] == kept}):
                 show(f"{word} {did} {src}", [r for r in mine if r["kept"] == kept and r["source"] == src])

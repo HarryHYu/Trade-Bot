@@ -21,3 +21,9 @@ def test_an_idea_is_ranked_among_stocks_that_swing_as_much():
     rows = kind_rank.rank([lead("W0", "watch_short"), lead("W0", "rejected", implied="long", stage="sonnet"), lead("W1", "watch"), lead("NONE", "short"),
                            lead("W5", "short") | {"flagged": days[-3]}], names, days, np.vstack([C, calm]))
     assert [(r["ticker"], r["side"], r["kept"], r["source"], r["rank"]) for r in rows] == [("W0", -1, True, "opus", 100), ("W0", 1, False, "sonnet", 0)]
+
+
+def test_a_stock_is_in_one_group_only():
+    row = lambda t, day, kept: dict(ticker=t, day=f"2026-12-{day:02d}", kept=kept)
+    got = kind_rank.once([row("A", 1, True), row("B", 1, True), row("A", 3, False), row("B", 9, False), row("C", 9, False)])
+    assert {r["ticker"]: r["kept"] for r in got} == {"A": False, "B": True, "C": False}

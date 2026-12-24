@@ -21,8 +21,10 @@ SPEND = {"readers": "Two readers", "explore": "Explorers", "evaluate": "Sonnet's
 
 
 def _t(x: Any, n: int = 160) -> str:
-    """Text from the news or a model, safe inside a table: no markup, no line breaks."""
-    s = " ".join(re.sub(r"https?://\S+", "", str(x or "")).split())
+    """Text from the news or a model, safe inside a table: no keys, no links, no markup, no line breaks. The keys go first: once a "_" is escaped, no filter knows them any more."""
+    from .feed import public
+    from .telegram import redact
+    s = " ".join(re.sub(r"(?i)\b(?:https?|ftp)://\S+|\bwww\.\S+|\S+@\S+\.\w+", "", redact(public(str(x or "")))).split())
     s = s if len(s) <= n else s[:n].rsplit(" ", 1)[0] + " ..."
     return re.sub(r"([\\`*_\[\]<>|~#@])", r"\\\1", s).replace("\\@", "@\u200b")
 
@@ -72,8 +74,12 @@ def _ideas(days: int = 7) -> list[str]:
         last: dict[str, Thesis] = {}
         for t in db.scalars(select(Thesis).where(Thesis.opened_at >= utcnow() - dt.timedelta(days=days)).order_by(Thesis.opened_at.desc())):
             last.setdefault(t.ticker, t)                # what we think of a stock now, not every time we looked
-        rows = [[_day(t.opened_at), _t(t.ticker), _bet(t.direction == "short"), f"{t.probability:.0%}" if t.probability else "not given", "watching" if t.tier == "watch" else "trading",
-                 _t(review._who(t)), _t(t.driver, 220)] for t in sorted(last.values(), key=lambda t: t.tier == "watch")[:20]]
+        orders = {p.thesis_id: p.state for p in db.scalars(select(Proposal).where(Proposal.role == "main", Proposal.thesis_id.in_([t.id for t in last.values()])).order_by(Proposal.id))}
+        doing = lambda t: ("in it" if orders.get(t.id) == "filled" else "order waiting" if orders.get(t.id) in ("proposed", "approved", "submitted") and t.status == "open" else
+                           "traded, over" if orders.get(t.id) == "closed" else "dropped" if t.status == "killed" else "over" if t.status != "open" else "watching" if t.tier == "watch" else "not traded")
+        rank = ["in it", "order waiting", "watching", "not traded", "traded, over", "over", "dropped"]
+        rows = [[_day(t.opened_at), _t(t.ticker), _bet(t.direction == "short"), f"{t.probability:.0%}" if t.probability else "not given", doing(t),
+                 _t(review._who(t)), _t(t.driver, 220)] for t in sorted(last.values(), key=lambda t: rank.index(doing(t)))[:20]]
     return _table("Found|Stock|We think it|Chance|Doing|By|What is happening", rows) if rows else ["None this week.", ""]
 
 
@@ -94,7 +100,8 @@ def _reasons() -> list[str]:
         return ["Nothing judged yet.", ""]
     kept, thrown = ([ok for x, ok in said if (x["stance"] == "rejected") == out] for out in (False, True))
     share = lambda v: f"{sum(v)} of {len(v)} ({sum(v) / len(v):.0%})" if v else "none yet"
-    out = [f"**{share([ok for _, ok in said])}** of the ideas that could be checked. Ideas we kept: {share(kept)}. Ideas we threw away: {share(thrown)}. "
+    out = [f"**{share(kept)}** of the ideas we kept and could check. Of the ideas we threw away, {share(thrown)} came true all the same, so choosing has not helped so far. "
+           if thrown and kept and sum(thrown) / len(thrown) >= sum(kept) / len(kept) else f"**{share(kept)}** of the ideas we kept and could check. Of the ideas we threw away, {share(thrown)} came true. ",
            f"Another {len(known) - len(said)} cannot be told yet. Right does not mean money made: often the price had moved before us.", ""]
     last: dict[str, tuple[dict[str, Any], bool]] = {}
     for x, ok in sorted(said, key=lambda y: y[0]["flagged"], reverse=True):
