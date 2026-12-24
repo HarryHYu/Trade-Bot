@@ -221,3 +221,25 @@ Two blind Opus readers, same instructions as before, up to 9 cases per file. The
 
 **What follows.** Pass: the live readers' shorts in such stocks go up one size step and their longs stay at the smallest. Range below zero: the readers stop shorting. Anything else: nothing changes. Also reported, without consequences: longs, all shorts
 of stocks above $20M a day and $5 (what the live bot may short), rank correlation.
+
+### Result of the fifth test (24 Dec): not passed, three trades short
+
+497 filings, both readers, no peeking, decisions locked before scoring (commit 741c120). 487 could be scored, 33 days.
+
+| | Trades | Right | After costs | 90% range |
+|---|---|---|---|---|
+| **Shorts both want** | 37 | 70% | **+4.32%** | +1.44 to +7.08 |
+| of those, stocks the live bot may short ($20M+ a day, $5+) | 20 | 80% | +5.51% | +2.29 to +8.65 |
+| Longs both want | 96 | 59% | +0.79% | -1.01 to +2.36 |
+| All both want | 133 | 62% | +1.78% | +0.22 to +3.11 |
+
+Rank correlation +0.119 (2.6 standard errors). The rule asked for 40 trades and there were 37, so by the letter nothing changes. It is the best result any reader test has had, and it repeats what the used trades showed (+2.6%, +5.5% in volatile stocks).
+
+## Sixth test: the same shorts again, on headlines (24 Dec, written before any case was built or read)
+
+**Cases.** Stocks the live bot may short: swing 4%+ a day, $20M+ a day, $5+, listed in the US. From each, days between 28 October and 16 December 2026 are drawn at random (fixed seed), at least ten days apart, not within five days of any case of an earlier
+test (the fifth included) and not under a fixed rule. Decision time is 12:00 UTC before the open. A case needs at least one headline from the 48 hours before it. It shows headlines and prices only, no filing. About 800 cases, up to 9 per file, two blind Opus
+readers, same instructions.
+
+**Main question and pass mark as in the fifth test:** shorts both want, five sessions from the next open, after costs, capped at 20%, against the average case of the same day; at least 40 trades and a 90% range above zero. **What follows** is also the same: pass, the live
+readers' shorts in such stocks go up one size step; range below zero, the readers stop shorting; anything else, nothing changes. The fifth and sixth together are reported, without consequences.
