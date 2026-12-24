@@ -1,31 +1,31 @@
 {
- "at": "2026-12-24T15:52:30",
+ "at": "2026-12-24T16:22:30",
  "started": "2026-12-24T12:20:30",
  "code": "8dc4cc17fa",
  "items_24h": {
-  "sec/4": 735,
-  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 336,
-  "sec/8-K": 146,
+  "sec/4": 688,
+  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 312,
+  "sec/8-K": 144,
   "sec/6-K": 130,
-  "news/consumer-heat": 115,
+  "news/consumer-heat": 112,
   "news/diesel crack spread": 102,
-  "gnews-roblox": 78,
-  "news/supply-shocks": 73,
-  "news/animal-disease": 71,
-  "news/Japan Tobacco Imperial": 64,
+  "gnews-roblox": 77,
+  "news/supply-shocks": 74,
+  "news/animal-disease": 66,
+  "news/Japan Tobacco Imperial": 61,
   "news/cyber": 55,
-  "gnews-oil": 54,
   "news/oil-supply": 53,
-  "news/Imperial Brands Altria extension": 48,
-  "news/trade-rules": 46,
+  "gnews-oil": 52,
+  "news/Imperial Brands Altria extension": 45,
+  "news/trade-rules": 42,
   "sec/EFFECT": 39,
   "news/takeovers": 37,
   "news/datacenters": 34,
   "news/IREN financing": 33,
+  "news/chips": 31,
   "reuters-business": 31,
-  "news/chips": 29,
   "news/recalls": 27,
-  "news/Imperial Brands due diligence": 26,
+  "news/Imperial Brands due diligence": 24,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24
  },
@@ -41,7 +41,7 @@
  "decisions_24h": {
   "closed": 1,
   "emergency_check": 4,
-  "evaluated": 28,
+  "evaluated": 27,
   "fast_lane": 1,
   "inbox_imported": 8,
   "lead_dismissed": 9,
@@ -63,8 +63,8 @@
    0.149
   ],
   "evaluate": [
-   28,
-   0.878
+   27,
+   0.861
   ],
   "evaluate_emergency": [
    4,
@@ -99,54 +99,54 @@
    0.017
   ],
   "triage": [
-   2982,
-   0.703
+   2878,
+   0.683
   ]
  },
  "items_1h": {
   "news/Raylan Finance notes": 11,
-  "news/chips": 5,
-  "news/consumer-heat": 5,
-  "news/oil-supply": 4,
-  "news/recalls": 4,
-  "gnews-roblox": 3,
-  "news/Imperial Brands Altria extension": 3,
-  "news/datacenters": 3,
-  "news/IREN financing": 2,
-  "news/Kolon TissueGene FDA": 2,
-  "news/UKMTO tanker struck": 2,
-  "news/activists": 2,
-  "news/animal-disease": 2,
-  "news/takeovers": 2,
-  "news/trade-rules": 2,
-  "gnews-oil": 1,
-  "news/BIS advanced computing licence Southeast": 1,
-  "news/BIS licence ByteDance Malaysia": 1,
+  "news/consumer-heat": 6,
+  "news/supply-shocks": 5,
+  "gnews-roblox": 4,
+  "news/IREN financing": 4,
+  "news/chips": 3,
+  "news/recalls": 3,
+  "news/IREN at-the-market increase": 2,
+  "news/Imperial Brands Altria extension": 2,
+  "news/Micron guidance fiscal second quarter": 2,
+  "news/Oracle OpenAI contract": 2,
+  "news/collapses": 2,
+  "news/critical-minerals": 2,
+  "news/cyber": 2,
+  "news/oil-supply": 2,
+  "news/Avio golden power": 1,
   "news/Gigabyte December revenue": 1,
+  "news/Hormuz LNG tanker": 1,
+  "news/Hormuz transits resume": 1,
+  "news/IREN 6-K": 1,
   "news/IREN at-the-market": 1,
-  "news/IREN at-the-market increase": 1,
+  "news/Icahn Enterprises bondholders": 1,
   "news/Japan Tobacco Imperial": 1,
-  "news/Megaspeed indictment": 1,
-  "news/Micron guidance fiscal second quarter": 1,
-  "news/Oracle OpenAI contract": 1
+  "news/Nvidia Taiwan export shipments review": 1,
+  "news/Nvidia receives Nasdaq notice": 1
  },
  "leads_1h": {
-  "official/reviewed": 3
+  "official/reviewed": 1
  },
  "decisions_1h": {
-  "evaluated": 2
+  "evaluated": 1
  },
  "spend_1h": {
   "evaluate": [
-   2,
-   0.05
+   1,
+   0.022
   ],
   "triage": [
-   52,
+   54,
    0.014
   ]
  },
- "untriaged": 2,
+ "untriaged": 0,
  "missions_24h": {
   "done": 47,
   "failed: messages.N.content.N: Invalid `encrypted_content` in `search_result` block": 7
@@ -154,7 +154,7 @@
  "missions_waiting": 5,
  "opus_queue": {
   "waiting": 17,
-  "oldest_hours": 38.9,
+  "oldest_hours": 39.4,
   "in_work": 0
  },
  "health": {},
@@ -209,17 +209,17 @@
  ],
  "allowance_usd": {
   "day": 18.57,
-  "left": 5.66,
+  "left": 5.65,
   "readers": 2.88,
   "explore": -0.59,
   "evaluate": 0.64,
   "research": 1.82,
   "review": 0.93
  },
- "borrow_list": 18645,
+ "borrow_list": 18807,
  "disk_free_gb": 93.0,
  "errors_since_start": {
-  "tradebot.collectors._safe_page:240 WARNING": 63,
+  "tradebot.collectors._safe_page:240 WARNING": 72,
   "tradebot.telegram.listen_forever:484 ConnectError": 4
  }
 }
