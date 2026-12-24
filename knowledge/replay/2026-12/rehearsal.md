@@ -44,8 +44,8 @@ These reads were used before, so this says nothing about whether the readers are
 
 ## Also looked at
 
-- **Stocks that split in the last month** are skipped by the doubled and halted rules, 141 of the 165 trades that first looked unexplained. In the study they did about as well as the rest (doubled: +0.5% on 26 and +12.9% on 36, others
-  +5.2% and +4.5%; halted: +8.1% on 30 and -0.5% on 37, others +6.9% and +1.1%). No reason to change it: a fresh split is also where price data is most often wrong.
+- **Stocks that split in the last month** are skipped by the doubled and halted rules, 141 of the 165 trades that first looked unexplained. In the study they did no better than the rest (doubled since June 2021: -3.1% on 29 and +7.8% on 39, others
+  +4.6% and +4.9%; halted: +6.5% on 29 and -0.5% on 37, others +6.5% and +1.1%; price table corrected on 24 December 2026). No reason to change it: a fresh split is also where price data is most often wrong.
 
 ## With honest trading costs (24 December, 02:43 UTC)
 

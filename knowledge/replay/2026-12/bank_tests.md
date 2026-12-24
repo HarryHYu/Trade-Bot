@@ -33,13 +33,15 @@ Sixteen agents, two for each test, none saw another's work. Verdicts agreed in a
 |---|---|---|---|
 | 1 Peers did badly / well | +0.1% / +0.2% (2,800 each, t 0.3 and 1.1) | +0.1% / +0.6% (1,229 each, t 0.4 and 1.7) | says nothing |
 | 2 Same quarter a year ago bad / good | +0.1% / +0.3% (2,900 each, t 0.4 and 1.6) | +0.8% / -0.3% (1,550 each, t 3.0 and -0.7) | says nothing |
-| 3 Merger closed with new shares, 10 sessions | **-5.5%** (218, t -4.3) | **-5.7%** (149, t -4.2) | **holds** |
+| 3 Merger closed with new shares, 10 sessions | **-5.8%** (220, t -4.4) | **-5.7%** (151, t -4.3) | **holds** |
 | 3 beside it: closed without new shares | -0.2% (788, t -0.5) | -0.6% (439, t -1.2) | |
-| 4 Crash of 60% once, then three times the low, 20 sessions | **-19.6%** (93, t -4.8) | **-22 to -24%** (72 to 74, t -5.8) | **holds** |
+| 4 Crash of 60% once, then three times the low, 20 sessions | **-19.7%** (96, t -4.9) | **-23%** (75 to 76, t -6.2) | **holds** |
 | 5 +15% in a day, very large stock | +1.4% (247, t 1.5) | -2.0% (200, t -1.8) | says nothing |
 | 6 "Explore strategic alternatives", 20 sessions | +1.9% (181, t 1.7) | +4.4% (118, t 2.8) | says nothing |
 | 7 Crushed stock, new chief executive | -2.5% (20) | -9.7% (5) | too few |
 | 8 After an FDA rejection, 20 sessions | +10.2% (17) | +3.4% (8) | too few, and no second fall |
+
+All sixteen scripts ran again on the final price table (`price_table.md`, second part): both agents again get the same numbers, no verdict changes, and nothing in the table moves by more than 0.4 points except the last period of test 4. The details below are from the run before.
 
 To be careful with:
 

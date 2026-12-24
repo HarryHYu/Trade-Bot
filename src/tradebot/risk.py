@@ -95,7 +95,7 @@ def same_theme(a: str, b: str) -> bool:
 
 def chasing(direction: str, bars: list[dict[str, Any]], price: float, limit_pct: float, sessions: int = 5) -> str | None:
     """Buying right after a huge jump loses money. Over the next week, against similar stocks, June 2021 to December 2026: after +25 to 50% in a day
-    -3%, after more -10%, after +50 to 100% in five days -4%, after more -13% (knowledge/replay/2026-12/doubled.md)."""
+    -3%, after more -10%, after +50 to 100% in five days -3%, after more -12% (knowledge/replay/2026-12/doubled.md)."""
     if direction != "long" or not limit_pct or len(bars) < 2:
         return None
     c = [b["c"] for b in bars[-sessions - 1:]] + [price]

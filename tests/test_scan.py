@@ -3,7 +3,7 @@ import json
 
 import pytest
 
-from tradebot import borrow, db, ledger, market, recorder, risk, scan, simbroker
+from tradebot import borrow, db, ledger, market, recorder, risk, scan
 
 DAY = dt.date(2026, 12, 23)
 REAL_CLOSES = scan.closes
@@ -33,7 +33,7 @@ def world(tmp_path, monkeypatch):
     monkeypatch.setattr(scan, "halts", lambda d: set())
     monkeypatch.setattr(scan, "PAUSES", (0,) * scan.TRIES)
     monkeypatch.setattr(scan.time, "sleep", lambda s: None)
-    monkeypatch.setattr(scan, "_cfg", lambda kind="doubled": dict(enabled=True, min_run=2.0, min_price=5, min_dollar_volume_usd=2e7, max_borrow_fee_pct=200, dedupe_days=14, max_open=5,
+    monkeypatch.setattr(scan, "_cfg", lambda kind="doubled": dict(enabled=True, trade=True, min_run=2.0, min_price=5, min_dollar_volume_usd=2e7, max_borrow_fee_pct=200, dedupe_days=14, max_open=5,
                                                    time_stop_days=5, exits={"stop_pct": 50}))
     monkeypatch.setattr(market, "bars", lambda s, r="6mo", i="1d": bars(px[s], 1e4 if s == "THIN" else 5e6))
     monkeypatch.setattr(market, "is_fund", lambda s: False)
@@ -129,6 +129,35 @@ def test_a_halted_stock_that_rose_is_shorted_and_nobody_buys_one(world, monkeypa
     assert scan.flag("S1") is None and scan.flag("UP") is None
 
 
+def test_a_rule_that_is_only_watched_opens_nothing_but_keeps_its_record(world, monkeypatch):
+    _, rejects = world
+    old = scan._cfg
+    monkeypatch.setattr(scan, "_cfg", lambda kind="doubled": old(kind) | {"trade": kind != "doubled"})
+    monkeypatch.setattr(borrow, "table", lambda: {"UP": (80.0, 9000), "DEAR": (450.0, 9000), "SLOW": (8.0, 9000)})
+    monkeypatch.setattr(scan, "halts", lambda d: {"SLOW"})
+    assert len(scan.run()) == 1
+    with db.session() as s:
+        assert [(t.ticker, t.security_type) for t in s.scalars(db.select(db.Thesis))] == [("SLOW", "halted")]
+    assert [(r[0], r[1], r[2], r[3]) for r in rejects] == [("DEAR", "short", "doubled", "borrowing costs 450% a year"),
+                                                           ("UP", "short", "doubled", "this rule is only watched: it did not pass its test")]
+    monkeypatch.setattr(scan, "utcnow", lambda: dt.datetime(2026, 12, 28))
+    assert "doubled" in scan.flag("UP")                                  # nobody buys it either way
+
+
+def test_a_doubled_stock_that_was_also_halted_is_shorted_under_the_halt_rule(world, monkeypatch):
+    old = scan._cfg
+    monkeypatch.setattr(scan, "_cfg", lambda kind="doubled": old(kind) | {"trade": kind != "doubled"})
+    monkeypatch.setattr(scan, "halts", lambda d: {"UP"})
+    assert len(scan.run()) == 1
+    with db.session() as s:
+        assert [(t.ticker, t.security_type) for t in s.scalars(db.select(db.Thesis))] == [("UP", "halted")]
+
+
+def test_only_the_rules_that_passed_their_test_trade():
+    """Doubled failed on 2015 to 2021 once the price table was corrected (doubled.md)."""
+    assert [k for k in scan.KINDS if scan._cfg(k)["enabled"]] == ["doubled", "halted"] and [k for k in scan.KINDS if scan._cfg(k)["trade"]] == ["halted"]
+
+
 def test_the_last_month_is_read_once_and_the_latest_date_counts(world, monkeypatch):
     asked = []
 
@@ -222,7 +251,7 @@ def test_when_yahoo_stops_half_way_the_next_look_asks_only_for_the_rest(world, m
 
 def test_a_few_refused_stocks_do_not_hold_up_the_others_and_come_later(world, monkeypatch):
     px, _ = world
-    names, ok = list(px), [False]
+    ok = [False]
     asked = _spark(monkeypatch, px, REAL_CLOSES, lambda n: ok[0] or "UP" not in n)      # the doubled one is among them
     assert scan.run() == []
     with db.session() as s:

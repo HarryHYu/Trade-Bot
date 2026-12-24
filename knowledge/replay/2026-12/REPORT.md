@@ -43,13 +43,13 @@ A fourth test put a different model (Sonnet) next to Opus: 110 trades, +0.5% (90
 
 | What happens to a stock | Then, in five sessions | As a short after costs |
 |---|---|---|
-| Trading halted because the price moved too fast | 9 to 10% worse than similar stocks | +6.6% (2021 to Sep 2025), but +0.8% since |
-| Doubles within five sessions | 11 to 13% worse | +4.9% |
+| Trading halted because the price moved too fast | 9 to 10% worse than similar stocks | +6.7% (2021 to Sep 2025), but +0.8% since |
+| Doubles within five sessions | 10 to 12% worse | +4.5% since June 2021, where it was found; +3.3% (t 1.4) on the test years 2015 to 2021: not passed once the price table was corrected, so only watched |
 | Very volatile and files to issue new shares (S-1, F-1, effective, 8-K 3.02) | 3 to 6% worse | +1.3 to +4.5% |
 | Reverse split | 5 to 10% worse | nothing reliable |
 
-More than half of the short profit comes from stocks with many undelivered shares, where borrowing was probably hard; without them the three rules made about +3.5% a year (`portfolio.md`). All of these say "do not buy" as well. The shorts only count where the shares can be borrowed, which old prices cannot tell us, so they are small and judged on live trades. Since then two more passed: wild stocks of companies with cash for under
-two quarters lag similar ones by 4% over 20 sessions (`cash.md`), and, the first reason to **buy**, insiders who pay $100,000+ after their stock has already risen 20%+ (+2.5% against similar stocks, nothing against the index, `insiders.md`). Did not hold up: other insider buying, drift after
+More than half of the short profit comes from stocks with many undelivered shares, where borrowing was probably hard; without them the three rules made about +4.0% a year (`portfolio.md`). All of these say "do not buy" as well. The shorts only count where the shares can be borrowed, which old prices cannot tell us, so they are small and judged on live trades. Since then two more passed: wild stocks of companies with cash for under
+two quarters lag similar ones by 4% over 20 sessions (`cash.md`), and, the first reason to **buy**, insiders who pay $100,000+ after their stock has already risen 20%+ (+2.4% against similar stocks, nothing against the index, `insiders.md`). Did not hold up: other insider buying, drift after
 results, IPO lock-ups, and stocks catching up with peers that already moved. See `halts.md`, `doubled.md`, `new_shares.md`, `lockups_splits.md`, `links.md`, `filings2.md`.
 
 ## What we never saw

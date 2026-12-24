@@ -10,7 +10,7 @@ breakeven_at_r: 0.75             # once up 0.75R, the stop moves to the entry pr
 trail_activate_r: 1.0            # once up 1R, a trailing stop follows the best price
 trail_atr_mult: 1.0              # trailing distance in ATRs below the best price (above, for shorts)
 no_long_after_jump_pct: 25       # no buying within 5 sessions of a one-day jump bigger than this, or after a rise of twice this in 5 sessions: such stocks
-                                 # then lag similar ones by 3 to 13% in a week (2021 to 2026, both halves; doubled.md). Shorts are not affected.
+                                 # then lag similar ones by 2 to 12% in a week (2021 to 2026, both halves; doubled.md). Shorts are not affected.
 no_long_after_reverse_split_days: 14   # such stocks then lag similar ones by 5 to 10% in a week (2015 to 2026; lockups_splits.md)
 target_r_min: 3.0                # hard take-profit at max(expected move, 3R); the trail usually exits first
 fast_lane:
@@ -46,9 +46,11 @@ new_shares:
   exits: {stop_atr_mult: 2.0, breakeven_at_r: 99, trail_activate_r: 99, target_r_min: 10, risk_multiplier: 1.0, max_position_pct: 1.5}   # tested without a target;
                                  # the cap: a stock that was calm for two weeks got 2 to 4% of the account, and one of those doubled overnight (new_shares.md)
 
-# Short stocks that at least doubled within five sessions (scan.py), without any model; found on 2021 to 2026, passed a fixed test on 2015 to 2021.
+# Stocks that at least doubled within five sessions (scan.py). Only watched since 24 December 2026: the short was found on 2021 to 2026 (+4.5% a trade, 644 cases, t 3.0) and had passed a fixed test on
+# 2015 to 2021, but with the corrected price table it does not: +3.3% on 254 cases, t 1.4 where 2 was the mark (doubled.md). Nobody buys them for 28 days either way.
 doubled:
   enabled: true
+  trade: false                   # false: written down and scored like a rejected idea, no order
   min_run: 2.0
   min_price: 5
   min_dollar_volume_usd: 20000000
@@ -58,7 +60,7 @@ doubled:
   time_stop_days: 5
   exits: {stop_pct: 50, breakeven_at_r: 99, trail_activate_r: 99, target_r_min: 10, risk_multiplier: 1.5}   # a position of about 1.5% of the account
 
-# Short stocks halted for moving too fast that still closed up (scan.py). Fixed test on June 2021 to September 2025: +6.6% a trade (317, t 3.7, all five years up; price table corrected on 24 December 2026),
+# Short stocks halted for moving too fast that still closed up (scan.py). Fixed test on June 2021 to September 2025: +6.7% a trade (324, t 3.8, all five years up; price table corrected on 24 December 2026),
 # but only +0.8% on the 179 cases since, when more of them were squeezed. Hence a third smaller than the doubled ones.
 halted:
   enabled: true
@@ -72,7 +74,7 @@ halted:
   exits: {stop_pct: 50, breakeven_at_r: 99, trail_activate_r: 99, target_r_min: 10, risk_multiplier: 1.0}   # about 1% of the account
 
 # Buy after directors and officers paid $100,000+ on one day for a stock that had already risen 20%+ in 60 sessions (insiders.py), without any model. Fixed test on 2022 to
-# September 2025: +2.5% against similar stocks (173, t 2.0), +3.9% since (87), but nothing against the index. The first long rule: a counterweight to the shorts above, hence small.
+# September 2025: +2.4% against similar stocks (180, t 2.2; price table corrected on 24 December 2026), +3.9% since (87), but nothing against the index. The first long rule: a counterweight to the shorts above, hence small.
 insiders:
   enabled: true
   min_usd: 100000

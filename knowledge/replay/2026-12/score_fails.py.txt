@@ -11,8 +11,9 @@ def st(x):
     v=np.array([a for a,_ in x])*100; m=v.mean(); g=C.defaultdict(float)
     for a,(q,w) in zip(v,x): g[w]+=a-m
     se=np.sqrt(sum(y*y for y in g.values()))/len(v); return f"n={len(v):4d} {m:+6.2f} med {np.median(v):+6.2f} t {m/se:+.1f} up {100*(v>0).mean():.0f}%"
+SPL=json.load(open("fixed/splits.json")); then=lambda s,d: float(np.prod([k for e,k in SPL.get(s,{}).items() if e>d]))        # Yahoo's volume is in today's shares, the SEC's count in the shares of the day
 def before(s,d,src):
-    R=rows(s,src); j=ix[d]; w=[R[D[q]] for q in range(max(0,j-20),j) if D[q] in R]; av=np.mean([x[5] or 0 for x in w]) if w else 0
+    R=rows(s,src); j=ix[d]; w=[R[D[q]] for q in range(max(0,j-20),j) if D[q] in R]; av=np.mean([(x[5] or 0)/then(s,x[0]) for x in w]) if w else 0
     f=[F[s].get(D[q],0) for q in range(max(0,j-6),j)]; g=[F[s].get(D[q],0) for q in range(j,min(j+7,len(D)))]     # fails in the six sessions before entry, and in the week after
     return (max(f)/av if av else None),(max(g)/av if av else None),sum(x>0 for x in f)
 for per,lo_,hi_ in(("2022 to Sep 2025","2021-06-01","2025-10-01"),("since Oct 2025","2025-10-01","2026-11-26")):

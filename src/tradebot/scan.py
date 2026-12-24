@@ -2,11 +2,11 @@
 The movers go into the daily export, so that whatever the desk had no idea about can be studied. Two kinds of stock are shorted (`_fade`):
 
 Doubled (knowledge/replay/2026-12/doubled.md): stocks that close at least twice as high as five sessions before, at $5+ and $20M+ a day, then lag similar
-stocks by 11 to 13% in a week, in 2015 to 2021 (a test fixed before the data was fetched) as in 2021 to 2026. Shorted at the next open with a stop at +50%,
-1% fees and dear borrowing: +4.9% a trade in both periods, two in three win, some lose half or more.
-Halted (halts.md): stocks whose trading the exchange paused because the price moved too fast (code LUDP), and which ended the day up. Same trade: +6.6% in a fixed test
+stocks by 10 to 12% in a week, in 2015 to 2021 as in 2021 to 2026. Shorted at the next open with a stop at +50%, 1% fees and dear borrowing: +4.5% a trade since
+2021 (644, t 3.0), but only +3.3% (254, t 1.4) in 2015 to 2021: once the price table was corrected it failed its fixed test. So it is only watched (`trade: false`).
+Halted (halts.md): stocks whose trading the exchange paused because the price moved too fast (code LUDP), and which ended the day up. Same trade: +6.7% in a fixed test
 on June 2021 to September 2025, but only +0.8% since. After any such halt, up or down, similar stocks did 9 to 10% better in a week.
-Both kinds go on lagging for a month (sessions 6 to 20: -7 to -19%, in every period), so nobody buys one for 28 days.
+Both kinds go on lagging for a month (sessions 6 to 20: -8 to -19%, in every period), so nobody buys one for 28 days.
 Both only count where the shares can really be borrowed."""
 from __future__ import annotations
 
@@ -37,16 +37,16 @@ NOT_COMMON = re.compile(r"warrant|\bright|\bunits?\b|preferred|\bnotes?\b|debent
 
 
 KINDS = {   # what happened, why it should fade
-    "doubled": ("Up {run:.0f}% in five sessions", "Such runs mostly fade within a week: 1,049 cases since 2015, no model opinion.",
-                "{s} at least doubled by {day}. Such stocks then lagged similar ones by 11 to 13% in a week."),
-    "halted": ("Trading halted for moving too fast on {day}, up {move:.0f}% that day", "Such spikes mostly fade within a week: 496 cases since 2021, no model opinion.",
+    "doubled": ("Up {run:.0f}% in five sessions", "Such runs mostly fade within a week: 898 cases since 2015, no model opinion.",
+                "{s} at least doubled by {day}. Such stocks then lagged similar ones by 10 to 12% in a week."),
+    "halted": ("Trading halted for moving too fast on {day}, up {move:.0f}% that day", "Such spikes mostly fade within a week: 503 cases since 2021, no model opinion.",
                "{s} was halted and closed up on {day}. Such stocks then lagged similar ones by 10 to 13% in a week."),
 }
 HALTS = "https://www.nasdaqtrader.com/rss.aspx?feed=tradehalts&haltdate="      # all US exchanges
 
 
 def _cfg(kind: str = "doubled") -> dict[str, Any]:
-    return {"enabled": False, "min_run": 2.0, "min_price": 5.0, "min_dollar_volume_usd": 2e7, "max_borrow_fee_pct": 200, "dedupe_days": 14,
+    return {"enabled": False, "trade": True, "min_run": 2.0, "min_price": 5.0, "min_dollar_volume_usd": 2e7, "max_borrow_fee_pct": 200, "dedupe_days": 14,
             "max_open": 5, "time_stop_days": 5, "exits": {}} | (load_yaml("strategy.yaml").get(kind) or {})
 
 
@@ -66,7 +66,7 @@ def flag(symbol: str) -> str | None:
     """Why nobody should buy this stock now."""
     with session() as db:
         for key, text in (("scan_halts", "trading was halted for moving too fast on {}; such stocks then lagged similar ones by 9 to 10% in a week"),
-                          ("scan_doubled", "it at least doubled within five sessions up to {}; such stocks then lagged similar ones by 11 to 13% in a week")):
+                          ("scan_doubled", "it at least doubled within five sessions up to {}; such stocks then lagged similar ones by 10 to 12% in a week")):
             day = json.loads(kv_get(db, key, "{}")).get(symbol.upper())
             if day and (utcnow().date() - dt.date.fromisoformat(day)).days <= BAN_DAYS:
                 return text.format(day) + " and by about as much again in the three weeks after"
@@ -317,8 +317,8 @@ def _fade(s: str, day: dt.date, kind: str, last: bool = True) -> list[int]:
         raise LookupError("no list of shares to borrow yet")
     lend, why = borrow.look(s), borrow.problem(s, c["max_borrow_fee_pct"])
     driver, mechanism, summary = (x.format(s=s, day=day, run=(run_ - 1) * 100, move=(move - 1) * 100) for x in KINDS[kind])
-    if why:
-        ledger.reject(s, "short", kind, why, driver)              # still tracked, to see what the unborrowable ones do
+    if why or not c["trade"]:                                 # still tracked: what the unborrowable ones do, and what a rule that is only watched would have done
+        ledger.reject(s, "short", kind, why or "this rule is only watched: it did not pass its test", driver)
         return []
     bare = cash.no_numbers(s)                                 # mostly small foreign listings: the best shorts of all, 196 cases in 2022 to 2025 and 129 since
     exits = c["exits"] | ({"risk_multiplier": c["no_numbers_risk_multiplier"]} if bare and c.get("no_numbers_risk_multiplier") else {})

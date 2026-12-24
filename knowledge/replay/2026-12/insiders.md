@@ -6,11 +6,11 @@ reason to do so unless the business is going well.
 **Data.** The SEC's own table of all such reports (Form 4), open-market purchases only, price paid close to the market price. Entry at the open of the first session after the filing date. Yardstick: stocks of the same day with the same volatility, the same last five days and
 the same last 60 days, so a plain "rising stocks go on rising" does not count.
 
-## Seen: 2015 to May 2021 (28,257 purchases). Some 70 versions were looked at, holding 5, 10, 20, 40 and 60 sessions
+## Seen: 2015 to May 2021 (31,543 purchases; computed again on 24 December 2026 with the corrected price table). Some 70 versions were looked at, holding 5, 10, 20, 40 and 60 sessions
 
-- The well-known versions are worth nothing: any purchase +0.2% in 20 sessions, three or more insiders together +0.1%, buying after a fall of 20%+ **-0.7%**.
-- **$100,000+ after a rise of 20%+ in 60 sessions: +2.4% in 20 sessions (428 cases, t 3.9), all seven years up.** The same purchase without the rise: +0.1% (3,997). The neighbours agree: $25,000 or $300,000 instead, a rise of 20-30%, 30-50% or more, 5 or 60 sessions.
-- It sits in smaller, livelier stocks: swing of 3%+ a day and $2M to $50M traded a day: **+5.9% (162, t 5.3, all seven years up)**. In the others +0.3% (269).
+- The well-known versions are worth nothing: any purchase +0.3% in 20 sessions, three or more insiders together +0.1%, buying after a fall of 20%+ **-0.9%**.
+- **$100,000+ after a rise of 20%+ in 60 sessions: +2.2% in 20 sessions (479 cases, t 3.6), all seven years up.** The same purchase without the rise: +0.1% (4,247). The neighbours agree: $25,000 or $300,000 instead, a rise of 20-30%, 30-50% or more, 5 or 60 sessions.
+- It sits in smaller, livelier stocks: swing of 3%+ a day and $2M to $50M traded a day: **+5.1% (201, t 3.9, all seven years up)**. In the others +0.2% (281).
 
 ## The test, fixed before the years 2022 to 2026 were opened with this question
 
@@ -30,25 +30,30 @@ from the yardstick as well as from the cases.
 
 | 20 sessions, against similar stocks, before costs | As run | **Corrected** |
 |---|---|---|
-| 1. The version to trade, 2022 to September 2025 | +3.39% (188, t 2.7) | **+2.49% (173, t 2.05)**; 2022 +1.5, 2023 +6.7, 2024 -0.3, 2025 +2.3 |
-| 2. All sizes and swings, same years | +2.49% (355, t 3.3) | +1.99% (331, t 2.6) |
-| 3. The version to trade, October 2025 to December 2026 | +5.04% (95, t 1.8) | +3.93% (87, t 1.2) |
-| For comparison, seen before: 2015 to May 2021 | +5.93% (162, t 5.3) | +7.07% (146, t 6.0) |
+| 1. The version to trade, 2022 to September 2025 | +2.93% (198, t 2.6) | **+2.38% (180, t 2.2)**; 2022 +1.3, 2023 +6.9, 2024 -0.05, 2025 +1.4 |
+| 2. All sizes and swings, same years | +2.22% (366, t 3.2) | +1.90% (339, t 2.7) |
+| 3. The version to trade, October 2025 to December 2026 | +5.01% (95, t 1.8) | +3.92% (87, t 1.2) |
+| For comparison, seen before: 2015 to May 2021 | +5.11% (201, t 3.9) | +6.33% (181, t 4.8) |
 
-Needed: +2.0%, t of 2, three of four years, and the last year above zero. All met, with nothing to spare.
+Needed: +2.0%, t of 2, three of four years, and the last year above zero. All met, with little to spare.
+
+**Price table corrected on 24 December 2026** (`price_table.md`); all figures of this note are the new ones. The old table showed stocks that merged their shares later at many times their real price. The price the insider paid then did not fit, and the purchase was left out. Those purchases did worse than the rest, so here the mistake flattered a long rule:
+7 cases came back in 2022 to 2025 (-1.5% on average), 35 in 2015 to May 2021 (+3.0%). Before, the corrected column read +2.49% (173, t 2.05), +1.99% (331, t 2.6), +3.93% (87, t 1.2) and +7.07% (146, t 6.0). The verdict is the same.
 
 **Trying to break it (corrected version).**
-- Against the 15 stocks most like it on that day (same rise, same swing) without an insider purchase: +6.8%, +2.0%, +3.1% in the three periods. Bought one session later: +6.1%, +2.1%, +4.3%. So it is not just "rising stocks go on rising", and not a matter of hours.
+- Against the 15 stocks most like it on that day (same rise, same swing) without an insider purchase: +5.7%, +1.7%, +3.2% in the three periods. Bought one session later: +5.1%, +1.7%, +4.2%. So it is not just "rising stocks go on rising", and not a matter of hours.
 - **A few large winners make the profit.** Only 52% beat their lookalikes. Without the best 5% nothing is left in 2022 to 2025.
-- **Against the index it made nothing in 2022 to 2025:** with 0.6% costs and an S&P 500 hedge -0.25% a trade (+7.1% in 2015 to 2021, +1.3% since). Small lively stocks as a group did badly in those years, and the insiders' picks only did less badly.
-- Close stops cost money in the later years (2 ATR: -1.3%, 3.5 ATR: -0.7%, none: -0.25%).
+- **Against the index it made nothing in 2022 to 2025:** with 0.6% costs and an S&P 500 hedge -0.4% a trade (+6.0% in 2015 to 2021, +1.3% since). Small lively stocks as a group did badly in those years, and the insiders' picks only did less badly.
+- Close stops cost money in the later years (2 ATR: -1.3%, 3.5 ATR: -0.8%, none: -0.4%).
 
 **What follows, as fixed beforehand:** a small paper long, about 1% of the account, held 20 sessions, stop far away at 40%, at most 6 at a time. It is not a money machine by itself. Its use is as a counterweight: the three short rules bet against the same kind of stock, and until now the desk had
 no tested reason to own any of them. Judged after 30 closed trades like the others.
 
 **Not live as planned:** the extra line for the readers. A purchase of $100,000+ already reaches them as a filing, and the evidence is too thin to push them.
 
-**In the account (24 Dec, `port_c.py`).** Next to the three short rules, 2022 to 22 December 2026: +11.4% a year without it, +11.4% with it, worst fall -7.4% and -7.6%. The weekly results run slightly against each other (-0.12). At 2% or 3% a position the return stays the same and the worst fall grows to -8.5% and -11.7%.
+**In the account (24 Dec, `port_c.py`).** Next to the three short rules, 2022 to 22 December 2026: +9.3% a year without it, +9.2% with it, worst fall -6.8% and -6.9%. The weekly results run slightly against each other (-0.08). At 2% or 3% a position the return stays the same and the worst fall grows to -8.9% and -12.6%.
+Next to the two short rules that still trade (without "doubled"): +5.5% a year either way, worst fall -5.6% and -5.3%; at 2% or 3% a position -7.5% and -11.5%.
+(Price table corrected on 24 December 2026, average of 200 orders of the day's stocks; before, +11.4% and +11.4%, -7.4% and -7.6%.)
 So "counterweight" is a generous word: it has cost nothing and brought nothing. It runs small because the test passed and the consequence was fixed beforehand, not because it is expected to earn much. Do not enlarge it.
 
 
@@ -56,7 +61,7 @@ So "counterweight" is a generous word: it has cost nothing and brought nothing. 
 
 | Against similar stocks, 20 sessions | 2015 to 2021 | 2022 to Sep 2025 | since |
 |---|---|---|---|
-| looks like an offering | +4.4% (39) | -1.9% (39) | +8.8% (21) |
-| the rest | +8.0% (107) | +3.8% (134) | +2.4% (66) |
+| looks like an offering | +4.3% (50) | -2.2% (42) | +8.7% (21) |
+| the rest | +7.1% (131) | +3.8% (138) | +2.4% (66) |
 
 Worse in two periods, better in the third. The bar set before looking was all three, so the rule stays. Worth another look when 30 live trades are judged (`score_insiders_offerings.py.txt`).

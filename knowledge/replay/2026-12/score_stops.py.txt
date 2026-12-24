@@ -13,10 +13,10 @@ W=C.defaultdict(list); last={}
 for r,s,d,stop,src,per in sorted(A,key=lambda x:x[2]):
     if r not in("doubled","halted"): continue
     j=IX[src].get(d)
-    if j is None or j-last.get((s,r),-99)<10: continue
+    if j is None or j-last.get((s,r,src=="ux15"),-99)<10: continue
     X=rows(s,src); w=[X.get(q) for q in D[src][j:j+5]]
     if len(w)<5 or any(x is None for x in w): continue
-    last[s,r]=j; W[r,per].append((s,d,w))
+    last[s,r,src=="ux15"]=j; W[r,per].append((s,d,w))
 def res(w,stop):
     e=w[0][1] or w[0][4]; sl=e*(1+stop) if stop else 1e18
     for q,r in enumerate(w):

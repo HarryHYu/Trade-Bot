@@ -6,13 +6,13 @@ Two more events with a date known in advance, no AI needed. Entry at the open, e
 
 | | Cases | Against similar stocks | As a trade after costs |
 |---|---|---|---|
-| Buy at the open of the first session 180 days or more after a stock's first trade ($20M+ a day, $5+) | 118 / 72 | +2.6% (t 3.2) / +3.4% (t 2.4) | +1.5% (t 1.7) / +2.3% (t 1.5) |
-| the same on day 120, 150 or 165 instead (the run-up to the lock-up) | about 110 / 75 | -1.1, +0.1, -0.7 / -1.8, -1.7, -1.6 | -2.8, -0.8, -1.7 / -3.2, -2.7, -2.3 |
-| Reverse split: short at the open of the session after the first split-adjusted day ($2M+ a day, $1+) | 259 / 266 | -8.5% (t -7) / -9.6% (t -6) | +1.9% (t 1.2) / +3.4% (t 1.7) |
+| Buy at the open of the first session 180 days or more after a stock's first trade ($20M+ a day, $5+) | 117 / 72 | +2.7% (t 3.4) / +3.4% (t 2.4) | +1.6% (t 1.9) / +2.3% (t 1.5) |
+| the same on day 120, 150 or 165 instead (the run-up to the lock-up) | about 110 / 75 | -0.6, +0.6, -0.6 / -1.8, -1.7, -1.6 | -2.2, -0.3, -1.6 / -3.2, -2.7, -2.3 |
+| Reverse split: short at the open of the session after the first split-adjusted day ($2M+ a day, $1+) | 256 / 267 | -8.2% (t -7) / -9.7% (t -6) | +1.5% (t 1.0) / +3.5% (t 1.7) |
 | Forward split, buying | 87 / 27 | nothing | |
 
 Idea behind the first: insiders may sell for the first time after about 180 days, everyone knows it, so the stock is sold before and recovers once the day has passed. Nine entry days were looked at (from 15 sessions
-before to 10 after); -1, 0 and +1 were all positive in both stretches, the others were mixed.
+before to 10 after); -1, 0, +1 and +10 were positive in both stretches, the others were mixed.
 
 ## Test, fixed before the older years were looked at for this (24 Dec 2026, 00:20 UTC)
 
@@ -28,8 +28,12 @@ Known limits: companies delisted since are missing. That makes shorts look worse
 
 | | Cases | Against similar stocks | As a trade | Verdict |
 |---|---|---|---|---|
-| 1. Lock-up, buy | 156 | +0.7% (t 0.8) | -0.4% (t -0.4) | **failed, not built** |
+| 1. Lock-up, buy | 157 | +0.7% (t 0.8) | -0.4% (t -0.4) | **failed, not built** |
 | 2. Reverse split, warning | 94 | -4.6% (t -2.4), 69% did worse, 4 of 6 years negative (2015 +4.5, 2019 +0.2) | | **passed: nobody buys for 10 sessions** |
 | 3. Reverse split, short | 94 | | +0.6% (t 0.3), 50% won | **failed, not built** |
 
-The lock-up trade had t 3.2 and 2.4 on the two recent stretches and is nothing on the older one. Out of nine entry days and several filters the best one always looks good.
+The lock-up trade had t 3.4 and 2.4 on the two recent stretches and is nothing on the older one. Out of nine entry days and several filters the best one always looks good.
+
+**The price table was corrected on 24 December 2026.** It had left out splits made after the price files end, so some stocks showed a price many times too high. All numbers above are computed again; no verdict changed. The first correction went too far: it also undid 31 splits
+that Yahoo never worked into its closes. That dropped 4 of the 94 cases of test 2 (TOPS three times, MBRX once, really at $1.72 to $4.70) and made it look failed (-3.3%, t -1.8). With those splits left alone it is -4.6% (94, t -2.4) as before. The pass is thin: it
+hangs on those four cases. The later years say the same more clearly (-8.2% and -9.7%).

@@ -1,5 +1,5 @@
 """Buy after directors and officers paid up: $100,000+ of their own company's shares in the market, reported on one day, after the stock had already risen 20%+ in 60 sessions.
-No model. Rule fixed on 2015 to 2021 before 2022 to 2026 were opened: +2.5% against similar stocks in 20 sessions (173, t 2.0), +3.9% since October 2025 (87). Against the index it
+No model. Rule fixed on 2015 to 2021 before 2022 to 2026 were opened: +2.4% against similar stocks in 20 sessions (180, t 2.2), +3.9% since October 2025 (87). Against the index it
 made nothing in 2022 to 2025, so it is small, and a counterweight to the shorts in the same kind of stock: knowledge/replay/2026-12/insiders.md."""
 from __future__ import annotations
 
@@ -103,9 +103,9 @@ def run() -> list[int]:
             continue
         with session() as db:
             th = Thesis(ticker=tk, security_type="insiders", direction="long", tier="small", probability=.52, expected_move_pct=5, horizon_days=28, checks=[], catalysts=[], driver=driver,
-                        mechanism="People who know the business pay more after the price has gone up. Rule tested on 406 cases since 2015; no model opinion.",
+                        mechanism="People who know the business pay more after the price has gone up. Rule tested on 448 cases since 2015; no model opinion.",
                         kill_criteria=["The company sells new shares", "The buyers sell again"],
-                        summary=f"{tk}: {driver}. Such stocks then did 2.5 to 7% better than similar ones over 20 sessions, a few large winners making most of it.",
+                        summary=f"{tk}: {driver}. Such stocks then did 2.4 to 6% better than similar ones over 20 sessions, a few large winners making most of it.",
                         evidence=[{"url": r["url"], "note": f"${r['usd']:,} on {r['traded']}"} for r in rows[:5]] + [{"note": f"swing {k['swing']:.1f}% a day, ${k['dv'] / 1e6:.0f}M traded a day"}],
                         meta={"source": "insiders", "full_diligence_done": True, "enter": "next_open", "no_prediction": True, "time_stop_days": c["time_stop_days"], "exits": c["exits"]})
             db.add(th)

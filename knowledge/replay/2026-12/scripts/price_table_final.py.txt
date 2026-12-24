@@ -1,0 +1,91 @@
+"""The price table, built again. Yahoo's closes are adjusted for splits, but not always for all of them: some later splits were applied only from a certain day on
+(20 stocks from 2 January 2026), some twice, some not on the split day itself. So every split is checked against the closes and the volume, the series is joined where
+Yahoo left a step, and the price on the day is the joined close times all splits after that day. Newest table first: the older ones are tied to it where they overlap."""
+import json,numpy as np,datetime as dt,sys,collections as C
+S="WORK/edgar/"; SP=json.load(open(S+"fixed/splits.json")); log=[]; OUT={}
+HAND={("COSM","2022-12-16"):1/25,("BCTX","2025-01-29"):1/15}   # known splits that Yahoo does not list; volume alone does not show them
+SP["JTAI"].pop("2026-07-15")                                    # listed as 10.548 for 1, but no split: the earlier closes are too low by that much
+REAL={("SMX","2026-11-12"),("CMCT","2019-09-03")}                  # real falls that look like a split applied twice (checked by hand)
+NEVER={("WHLR","2024-06-20"),("QTI","2025-10-27"),("AMTX","2016-06-15"),("PBM","2026-01-20"),("MGN","2026-09-08")}   # listed and worked into the closes, but no such split: what insiders
+                                                                # reported to the SEC (first three), the same split listed twice (PBM), a quarter of a cent on Nasdaq otherwise (MGN)
+med=lambda x: float(np.nanmedian(x)) if np.isfinite(x).any() else np.nan
+def steps(t,O,Cl,V,D,m):
+    """join one stock's series; returns the days from which Yahoo's listed splits are missing (unlisted splits: the price afterwards is unknown or raw)"""
+    sp=sorted((SP.get(t) or {}).items()); lost=None
+    for turn in range(12):
+        j=np.where(np.isfinite(Cl)&(Cl>0))[0]
+        if len(j)<30: break
+        c=Cl[j]; v=np.nan_to_num(V[j]); r=c[1:]/c[:-1]; best=None
+        for a in np.where((r>1.45)|(r<.69))[0]:
+            lr=np.log(r[a]); day=D[j[a+1]]; prev=D[j[a]]
+            if (t,day) in REAL: continue
+            wide=np.log(med(c[a+1:a+6])/med(c[max(0,a-4):a+1]))                      # does it last?
+            vr=np.log((med(v[a+1:a+11])+1)/(med(v[max(0,a-9):a+1])+1)); k0=med(v[max(0,a-9):a+1])>50   # a split moves the volume the other way
+            later=[(d,k) for d,k in sp if (dt.date.fromisoformat(d)-dt.date.fromisoformat(prev)).days>=-4]
+            for n in range(1,len(later)+1):
+                for s in range(len(later)-n+1):
+                    K=float(np.prod([x[1] for x in later[s:s+n]])); lk=np.log(K); near=min(abs((dt.date.fromisoformat(x[0])-dt.date.fromisoformat(day)).days) for x in later[s:s+n])<=5
+                    if abs(lk)<.35: continue
+                    for sign in(-1,1):                                               # -1: not applied before this day, 1: applied twice before it
+                        tol=min(.8 if near and sign==-1 else .45,.35*abs(lk))
+                        if abs(lr-sign*lk)>tol or abs(wide-sign*lk)>1.6*tol and day!="2026-01-02": continue
+                        if not (near or day=="2026-01-02"): continue                 # Yahoo's steps stand on the split day or on that one day
+                        if sign==-1 and day!="2026-01-02" and abs(lk)>.9 and vr*np.sign(-lk)>.25*abs(lk): continue     # volume rose with the price: a real jump
+                        if sign==1 and k0 and vr*np.sign(-lk)<.3*abs(lk): continue   # applied twice: earlier volume is too small by K as well
+                        q=abs(lr-sign*lk)
+                        if best is None or q<best[0]: best=(q,j[a+1],sign,K,day,[x[0] for x in later[s:s+n]],round(float(r[a]),3),round(float(np.exp(vr)),4))
+        if best is None: break
+        _,b,sign,K,day,ds,ra,vr=best; f=K**sign                                     # -1: earlier closes are too low by K -> divide; 1: too high -> times K
+        for x in(O,Cl): x[:b]*=f
+        V[:b]/=f; log.append((m,t,day,"not applied before" if sign==-1 else "applied twice",round(K,4),ds,"step x%s"%ra,"volume x%s"%vr))
+    return
+def oneday(t,O,Cl,V,D,m):
+    for d,k in (SP.get(t) or {}).items():
+        if abs(np.log(k))<.5: continue
+        for b in range(max(1,int(np.searchsorted(D,d))-3),min(len(D)-1,int(np.searchsorted(D,d))+4)):
+            if not np.isfinite(Cl[b-1:b+2]).all() or Cl[b-1:b+2].min()<=0: continue
+            x,y=np.log(Cl[b]/Cl[b-1]),np.log(Cl[b+1]/Cl[b])
+            for s in(-1,1):
+                if abs(x-s*np.log(k))<.3*abs(np.log(k)) and abs(y+s*np.log(k))<.3*abs(np.log(k)):
+                    f=k**-s; Cl[b]*=f; V[b]/=f; O[b]*=f if abs(np.log(O[b]/Cl[b-1])-s*np.log(k))<.5*abs(np.log(k)) else 1; log.append((m,t,D[b],"one wrong day",round(k,4),[d],round(float(np.exp(x)),3),round(float(np.exp(y)),3)))
+def unlisted(t,O,Cl,V,D,m):
+    """a lasting step of 2.7 times or more in the closes, volume falling by about as much, and no such split in Yahoo's list"""
+    res=[]; j=np.where(np.isfinite(Cl)&(Cl>0))[0]
+    if len(j)<30: return res
+    c=Cl[j]; v=np.nan_to_num(V[j]); r=c[1:]/c[:-1]
+    for a in np.where(r>2.7)[0]:                                                     # only upwards: a crash on high volume looks like a split the other way
+        lr=np.log(r[a]); wide=np.log(med(c[a+1:a+6])/med(c[max(0,a-4):a+1])); vr=np.log((med(v[a+1:a+11])+1)/(med(v[max(0,a-9):a+1])+1)); one=np.log((v[a+1]+1)/(med(v[max(0,a-9):a+1])+1))
+        if abs(wide-lr)<max(.45,.25*lr) and vr*np.sign(lr)<-.5*abs(lr) and one*np.sign(lr)<0 and med(v[max(0,a-9):a+1])>50: res.append((j[a+1],float(r[a]),round(float(np.exp(vr)),3)))
+    return res
+prevT=None
+for m in("mat","mat5","mat15"):
+    z=np.load(f"{S}{m}.npz",allow_pickle=True); T=[str(x) for x in z["T"]]; D=[str(x) for x in z["days"]]; O,Cl,V=(z[k].astype(np.float64) for k in("O","C","V")); P=Cl*np.nan; unk=[]
+    if prevT:
+        pT,pD,pC=prevT; com=[d for d in D if d in pD]; a=[D.index(d) for d in com]; b=[pD[d] for d in com]
+    for i,t in enumerate(T):
+        raw=Cl[i].copy()
+        if prevT and t in pT:                                                       # same scale as the newer, already joined table
+            x=pC[pT[t],b]/Cl[i,a]; x=x[np.isfinite(x)&(x>0)]
+            if len(x)>5:
+                f=float(np.median(x[-20:]))                                         # at the end of the older table
+                if abs(np.log(f))>.02: Cl[i]*=f; O[i]*=f; V[i]/=f; log.append((m,t,com[-1],"scale of the newer table",round(f,4),[],"",""))
+        steps(t,O[i],Cl[i],V[i],D,m); oneday(t,O[i],Cl[i],V[i],D,m)
+        hide=len(D)
+        for (h,d),k in HAND.items():
+            if h==t and D[0]<d<=D[-1] and not any(x[0]==m and x[1]==t and x[2]==d for x in log): b0=D.index(d); Cl[i,:b0]/=k; O[i,:b0]/=k; V[i,:b0]*=k; SP[t][d]=k; log.append((m,t,d,"known split, not listed",k,[],"",""))
+        if t=="JTAI" and m=="mat": b0=D.index("2026-07-15"); Cl[i,:b0]*=10.548; O[i,:b0]*=10.548; V[i,:b0]/=10.548; log.append((m,t,"2026-07-15","listed, but no split",10.548,[],"",""))
+        for b0,rr,vv in unlisted(t,O[i],Cl[i],V[i],D,m):
+            n=round(rr); log.append((m,t,D[b0],"split not in Yahoo's list",round(1/n,4),[],"step x%.3g"%rr,"volume x%s"%vv)); Cl[i,:b0]*=n; O[i,:b0]*=n; V[i,:b0]/=n
+            if not any(abs((dt.date.fromisoformat(d)-dt.date.fromisoformat(D[b0])).days)<=5 and abs(np.log(k*n))<1 for d,k in SP.get(t,{}).items()): SP.setdefault(t,{})[D[b0]]=SP.get(t,{}).get(D[b0],1)/n      # known from a newer table: only the closes had to be joined
+            if D[b0]=="2026-01-02": hide=b0                                         # applied by Yahoo, but nobody says when it took place
+        real=np.ones(len(D))
+        for d,k in (SP.get(t) or {}).items(): real[:np.searchsorted(D,d)]*=1 if (t,d) in NEVER else k
+        real[hide:]=np.nan
+        P[i]=Cl[i]*real
+    OUT[m]=(T,D,O,Cl,V,P); prevT=({t:i for i,t in enumerate(T)},{d:i for i,d in enumerate(D)},Cl)
+    np.savez_compressed(f"{S}final/{m}.npz",T=z["T"],days=z["days"],O=O.astype(np.float32) if m=="x" else O,C=Cl,V=V,P=P); print(m,"done",len([x for x in log if x[0]==m]),flush=True)
+for t,d in NEVER: SP[t].pop(d)
+log=[(*x[:3],"listed, but no split",*x[4:]) if (x[1],x[2]) in NEVER else x for x in log]
+json.dump(log,open(S+"final/log.json","w")); json.dump(SP,open(S+"final/splits.json","w"))
+for k,n in C.Counter((x[0],x[3]) for x in log).items(): print(k,n)
+for x in log: print(*x)

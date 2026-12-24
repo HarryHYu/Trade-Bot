@@ -56,7 +56,7 @@ trend hold, cut dead money fast. No bets that need an event months away (`config
   hard target at 3R or the expected move, a dead-money time stop after 10 trading days for trades not yet up 1R, and
   an immediate exit if the thesis is killed. Winners are never time-stopped.
 - Risk: 0.5% of equity per trade, up to 20 positions, 8% max per name. One index position hedges the net exposure of the reader trades (`hedge.py`).
-- Three rules trade without a model: shorts in very volatile stocks that file to issue new shares (`newshares.py`), in stocks that doubled within five sessions, and in stocks that were halted for rising too fast (`scan.py`). Only where the shares can be borrowed. Evidence: `new_shares.md`, `doubled.md` and `halts.md` in `knowledge/replay/2026-12/`.
+- Two short rules trade without a model: very volatile stocks that file to issue new shares (`newshares.py`), and stocks that were halted for rising too fast (`scan.py`). A third, stocks that doubled within five sessions, is only watched since 24 December 2026: with corrected prices it did not pass its test. Only where the shares can be borrowed. Evidence: `new_shares.md`, `doubled.md` and `halts.md` in `knowledge/replay/2026-12/`.
 
 ## Research quality: multi-agent diligence
 

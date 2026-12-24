@@ -157,7 +157,7 @@ What years of US prices say about the next five sessions, against similar stocks
 - A stock that stood still while its closest relatives rose 5%+ in a week does not catch up (21,500 cases since 2021: +0.1%, t 0.7), and one that held up while they
   fell does not follow them down. "It has not moved yet" is no edge in an obvious link. Name what the market has not seen or has misread.
 - After a results day, up or down, small or big: no further drift that held up. The first reaction is not a reason by itself.
-- Buying after a big run loses: -3% after +25% in a day, -4% after +50% in five days, -12% after a double. So does buying after a trading halt for
+- Buying after a big run loses: -3% after +25% in a day, -3% after +50% in five days, -12% after a double. So does buying after a trading halt for
   moving too fast, up or down (-9 to -10%), after a reverse split (-5 to -10%) or, in stocks that swing 6%+ a day, after a filing to issue new shares (-3 to -6%) or a resale
   prospectus (-2 to -3%). A notice that it breaks a listing rule: -2 to -4%.
 - Insiders buying on the open market and forward splits: nothing that held up on their own.
