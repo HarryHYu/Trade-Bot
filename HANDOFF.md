@@ -8,15 +8,19 @@ A research-driven paper-trading desk for the owner (Harry). Style: "act now": tr
 weeks, cut dead money fast. Find real-world THINGS first (outbreaks, shortages, viral games, collapses, rulings, data spikes), then
 link them to listed companies. Primary sources over press and broker claims. Paper trading only.
 
-## Current mode (2026-11-28): the API trades, Claude Code judges
-Trading decisions and all tracking run on the server (API). Evaluation, reflection and tuning happen in Claude Code review
-shifts on the Ultra plan: read REVIEW.md. Data arrives daily on the `desk-feed` branch (needs GITHUB_FEED_TOKEN on the server).
+## Current mode (24 December 2026): Claude Code is the main brain
+The owner's words: "rn i want u to be the main brain man". The Claude Code sessions (Ultra plan) look for ideas, dig into them, decide, and hand the
+trades to the bot through `inbox/` (format and the closing of positions: inbox/README.md). The bot gathers news, places and tracks the paper orders, and
+keeps running its own lanes (two readers, fixed rules, Opus's queue), which are scored separately: ideas from here carry `source: claude_code`.
+Reviews and tuning stay here too: REVIEW.md. Data arrives on the branches `desk-feed` (daily) and `desk-raw` (every half hour).
+How a round goes: scouts side by side, each on its own ground -> the lead picks -> one deep check and one sceptic for each pick -> the lead decides ->
+files in `inbox/` plus a scan note -> look whether the bot took them. Success is whether the stated reason was right, not whether the price went our way.
 
 ## Server pipeline
 The server bot now does everything itself: Haiku scans, Sonnet shortlists, Opus researches and makes the calls, the
 built-in simulator paper-trades them automatically, and every idea, prediction and trade is recorded in the ledger
 (`data/ledger/` on the server, seeded from `ledger/` here) and scored. Daily review at 08:20 Sydney on Telegram.
-See README "Autonomous paper desk". Claude Code sessions are optional now (inbox/ still works for hand-made theses).
+See README "Autonomous paper desk".
 
 ## How the work was split before
 - **Server (24/7, API credit):** a DigitalOcean droplet runs the bot in Docker (`deploy/`). Collectors (free), Haiku triage, an

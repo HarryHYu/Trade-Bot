@@ -247,6 +247,16 @@ def _chasing_now(br, p: Proposal) -> str | None:
         return None
 
 
+def _too_dear(br, p: Proposal, th: Thesis | None) -> bool:
+    """Beyond the worst price the idea may be entered at. It is in the stock's own currency, like the prices in the idea; the broker's are in dollars."""
+    limit = (th.meta or {}).get("entry_limit") if th and th.status == "open" else None
+    if not limit:
+        return False
+    from .simbroker import fx_to_usd
+    px = br.last_price(p.symbol) / (fx_to_usd(p.symbol) if get_settings().broker == "sim" else 1)
+    return px > limit if p.side == "buy" else px < limit
+
+
 def _out_of_reach(br, p: Proposal) -> str | None:
     """A price far from the one the order was sized at: a split, bad data, or a different trade from the one that was judged."""
     from . import market
@@ -325,6 +335,12 @@ def execute_approved() -> int:
             continue
         if p.role == "main":
             if th and (th.meta or {}).get("enter") == "next_open" and _made_this_session(th):
+                continue
+            try:
+                if _too_dear(br, p, th):    # like a limit order: it waits for its price, five days at most
+                    continue
+            except Exception:
+                log.exception("no price to compare with the limit of %s, again on the next pass", p.symbol)
                 continue
             try:
                 why = ("its idea was dropped meanwhile" if th and th.status != "open" else None) or _chasing_now(br, p) or _out_of_reach(br, p) or (borrow.refusal(p.symbol, p.qty) if p.side == "sell" else next((f"not buying: {x}" for x in facts.no_buy(p.symbol)), None))

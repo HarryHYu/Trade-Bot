@@ -1,5 +1,7 @@
 import json
 
+import pytest
+
 from tradebot import db, inbox
 
 
@@ -41,3 +43,45 @@ def test_one_broken_file_does_not_stop_the_next(tmp_path, monkeypatch):
         (tmp_path / "inbox" / f"{name}.json").write_text(json.dumps(body))
     assert len(inbox.import_inbox()) == 2 and len(said) == 3
     assert inbox.import_inbox() == [] and len(said) == 3
+
+
+@pytest.fixture
+def box(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    db.init_db(f"sqlite:///{tmp_path}/i3.db")
+    said = []
+    monkeypatch.setattr("tradebot.telegram.send", lambda text, **k: said.append(text))
+    monkeypatch.setattr("tradebot.telegram.send_later", lambda text, topic=None: said.append(text))
+    (tmp_path / "inbox").mkdir()
+
+    def put(name, body):
+        (tmp_path / "inbox" / f"{name}.json").write_text(json.dumps(body))
+        return inbox.import_inbox()
+    return put, said
+
+
+def test_an_idea_brings_its_worst_price_its_exits_and_its_triggers(box):
+    put, _ = box
+    trig = {"kind": "price", "direction": "short", "op": "close_below", "level": 9.5, "description": "breaks the floor"}
+    [tid] = put("a", _good(entry_limit=12.5, time_stop_days=6, exits={"stop_pct": 9, "target_r_min": 2}, triggers=[trig]))
+    with db.session() as s:
+        m = s.get(db.Thesis, tid).meta
+        o = s.scalars(db.select(db.ArmedOrder)).one()
+    assert (m["source"], m["entry_limit"], m["time_stop_days"], m["exits"]) == ("claude_code", 12.5, 6, {"stop_pct": 9.0, "target_r_min": 2.0})
+    assert (o.thesis_id, o.ticker, o.direction, o.level) == (tid, "OSUR", "short", 9.5)
+
+
+@pytest.mark.parametrize("wrong", [{"entry_limit": -1}, {"entry_limit": "cheap"}, {"time_stop_days": 90}, {"exits": {"stop_pct": 0}}, {"exits": {"risk_multiplier": 3}},
+                                   {"triggers": [{"kind": "price"}]}, {"close": "NVDA", "reason": "never held"}, {"close": "OSUR"}])
+def test_a_mistake_in_the_plan_opens_nothing_and_is_said(box, wrong):
+    put, said = box
+    assert put("a", wrong if "close" in wrong else _good(**wrong)) == [] and len(said) == 1 and "invalid" in said[0]
+
+
+def test_a_close_file_drops_every_open_idea_on_that_stock(box):
+    put, said = box
+    ids = put("a", _good()) + put("b", _good(ticker="AAPL"))
+    assert put("c", {"close": "osur", "reason": "the order went to a rival"}) == []
+    with db.session() as s:
+        assert [s.get(db.Thesis, i).status for i in ids] == ["killed", "open"]
+    assert said == ["DROPPED OSUR: the order went to a rival"] and put("c", {}) == []

@@ -1,0 +1,42 @@
+"""Reads the files in inbox/ the way the bot will, in a throw-away database, and prints the tier and plan of each. Nothing is sent or traded."""
+from __future__ import annotations
+
+import sys
+import tempfile
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+
+def main() -> int:
+    from tradebot import armed, db, inbox, recorder, sources, telegram
+    bad: list[str] = []
+    with tempfile.TemporaryDirectory() as d:
+        db.init_db(f"sqlite:///{d}/check.db")
+        telegram.send = lambda text, **k: bad.append(text) or True
+        telegram.send_later = lambda text, topic=None: None
+        recorder.on_thesis = lambda tid: None                       # no lines in the real ledger
+        sources.add = lambda *a, **k: None
+        inbox.append_lesson = lambda *a, **k: None
+        assert armed                                                # its messages go through send_later above
+        closes = [f for f in inbox.INBOX.glob("*.json") if '"close"' in f.read_text()[:200]]
+        real = inbox._end
+        inbox._end = lambda name, raw: print(f"{name}: ends every open idea on {raw['close'].upper()}: {raw['reason']}")
+        try:
+            ids = inbox.import_inbox()
+        finally:
+            inbox._end = real
+        with db.session() as s:
+            for i in ids:
+                t = s.get(db.Thesis, i)
+                plan = {k: t.meta[k] for k in ("entry_limit", "time_stop_days", "exits") if k in t.meta}
+                n = len(s.scalars(db.select(db.ArmedOrder).where(db.ArmedOrder.thesis_id == i)).all())
+                print(f"{t.evidence[0]['inbox_file']}: {t.ticker} {t.direction} {t.tier}, chance {t.probability:.0%}, move {t.expected_move_pct:g}%, {t.horizon_days} days, {plan}, {n} triggers")
+    print(f"{len(ids)} ideas, {len(closes)} endings, {len(bad)} faulty")
+    for b in bad:
+        print("FAULTY:", b)
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,23 +1,61 @@
-"""Imports research written by scheduled Claude Code sessions (on the Ultra plan) into the desk.
-Heavy thinking happens there; here we only validate, apply hard caps, and hand the thesis to the normal flow."""
+"""Imports what the Claude Code sessions (on the Ultra plan) decide: since 24 December 2026 they are the desk's main brain.
+The thinking happens there; here we only validate, apply hard caps, and hand the idea to the normal flow. A file opens an idea,
+or, with "close", ends one. The format is in inbox/README.md."""
 from __future__ import annotations
 
 import json
 import logging
 from pathlib import Path
 
-from .brain import ThesisOut, tier_for
-from .db import Decision, Thesis, log_decision, select, session
+from .brain import ThesisOut, Trigger, tier_for
+from .db import Decision, Thesis, log_decision, select, session, utcnow
 from .knowledge import append_lesson, profile_context
 
 log = logging.getLogger(__name__)
 INBOX = Path("inbox")
 ORDER = ["watch", "small", "standard", "big"]
+SOURCE = "claude_code"          # scored apart from what the API models decide
+EXITS = {"stop_pct": (1, 60), "stop_atr_mult": (.5, 10), "breakeven_at_r": (.3, 99), "trail_activate_r": (.3, 99), "trail_atr_mult": (.3, 10), "target_r_min": (.5, 20),
+         "max_position_pct": (.2, 8)}      # the size at risk is not among them: that is the tier's
 
 
 def _imported() -> set[str]:
     with session() as db:
         return {d.ref for d in db.scalars(select(Decision).where(Decision.kind == "inbox_imported"))}
+
+
+def _plan(raw: dict) -> dict:
+    """How the trade is to be made, where it differs from the desk's own rules: worst price, days, exits. A number out of range is a mistake in the file."""
+    out: dict = {}
+    if raw.get("entry_limit") is not None:
+        out["entry_limit"] = float(raw["entry_limit"])
+        if not out["entry_limit"] > 0:
+            raise ValueError("entry_limit must be above zero")
+    if raw.get("time_stop_days") is not None:
+        out["time_stop_days"] = int(raw["time_stop_days"])
+        if not 1 <= out["time_stop_days"] <= 30:
+            raise ValueError("time_stop_days must be between 1 and 30")
+    for k, v in (raw.get("exits") or {}).items():
+        lo, hi = EXITS[k]
+        if not lo <= float(v) <= hi:
+            raise ValueError(f"exits.{k} must be between {lo} and {hi}")
+        out.setdefault("exits", {})[k] = float(v)
+    return out
+
+
+def _end(name: str, raw: dict) -> None:
+    """Every open idea on this stock is dropped: a position is closed by the next pass while its market is open, a waiting order and its triggers lapse."""
+    ticker, why = str(raw["close"]).upper(), str(raw["reason"])
+    with session() as db:
+        rows = list(db.scalars(select(Thesis).where(Thesis.ticker == ticker, Thesis.status == "open")))
+        if not rows:
+            raise ValueError(f"no open idea on {ticker}")
+        for th in rows:
+            th.status, th.closed_at = "killed", utcnow()
+            log_decision(db, "thesis_killed", th.id, reason=why[:500], by=SOURCE)
+        log_decision(db, "inbox_imported", name, closed=[th.id for th in rows])
+    from .telegram import send_later
+    send_later(f"DROPPED {ticker}: {why[:600]}", topic="Research")
 
 
 def import_inbox() -> list[int]:
@@ -30,6 +68,10 @@ def import_inbox() -> list[int]:
             continue
         try:
             raw = json.loads(f.read_text())
+            if "close" in raw:
+                _end(f.name, raw)
+                continue
+            plan, triggers = _plan(raw), [Trigger(**x) for x in raw.get("triggers", [])]
             out = ThesisOut(has_thesis=True, ticker=raw["ticker"], security_type=raw.get("security_type", "_default"),
                             driver=raw["driver"], mechanism=raw["mechanism"], direction=raw["direction"],
                             probability=raw["probability"], expected_move_pct=raw["expected_move_pct"],
@@ -56,7 +98,7 @@ def import_inbox() -> list[int]:
                         situation_snapshot=profile_context(out.ticker),
                         evidence=[{"inbox_file": f.name, "sources": raw.get("sources", [])}],
                         meta={"origin": "claude_code_session", "diligence": out.diligence.model_dump(),
-                              "full_diligence_done": True, "fast": False})
+                              "full_diligence_done": True, "fast": False, "source": SOURCE} | plan)
             db.add(th)
             db.flush()
             log_decision(db, "inbox_imported", f.name, thesis=th.id, tier=tier)
@@ -66,6 +108,9 @@ def import_inbox() -> list[int]:
         try:                                    # bookkeeping: whatever goes wrong here must not cost the trade
             from . import recorder, sources as reg
             recorder.on_thesis(tid)
+            if triggers:
+                from . import armed
+                armed.arm(tid, triggers, max_n=6)
             for m in out.monitor[:8]:
                 reg.add("web_page" if m.startswith("http") else "news_query", m, ticker=out.ticker,
                         reason=f"inbox thesis {tid}", added_by="research_session")

@@ -1,10 +1,13 @@
-# Research inbox
+# Inbox: how the Claude Code sessions trade
 
-Scheduled Claude Code research sessions (run on the Ultra plan, not API credits) write findings here.
-The bot imports every new `*.json` file, opens a thesis, posts it to Telegram Research, adds the listed
-monitoring sources, and runs it through normal risk rules. Imported files are recorded, never re-imported.
+Since 24 December 2026 the Claude Code sessions (Ultra plan) are the desk's main brain: they look for things that are happening, dig, decide, and put
+the result here. The bot on the server reads every new `*.json` within about a quarter of an hour, opens the idea, posts it to Telegram Research, places
+the paper order under the normal risk limits, and keeps the score of these ideas apart from its own (`source: claude_code`). A file name is read once.
 
-Sessions write ONLY in this folder. One file per opportunity, named `YYYYMMDD-HHMM-TICKER.json`.
+Sessions write ONLY in this folder. One file per decision, `YYYYMMDD-HHMM-TICKER.json`, and always a scan note `YYYYMMDD-HHMM-scan.md`: what was
+looked at, what was chosen, what was thrown away and why. No idea is a good result too.
+
+## Open an idea
 
 ```json
 {
@@ -17,7 +20,11 @@ Sessions write ONLY in this folder. One file per opportunity, named `YYYYMMDD-HH
   "expected_move_pct": 20,
   "horizon_days": 14,
   "tier": "small",
-  "checks": [{"name": "noticed", "verdict": "pass", "reasoning": "..."}],
+  "entry_limit": 4.10,
+  "time_stop_days": 7,
+  "exits": {"stop_pct": 9, "target_r_min": 2},
+  "triggers": [{"kind": "price", "direction": "long", "op": "close_above", "level": 4.4, "description": "...", "expires_days": 10}],
+  "checks": [{"name": "real_and_size", "verdict": "pass", "reasoning": "..."}],
   "catalysts": ["Q3 report 2026-11-04"],
   "kill_criteria": ["..."],
   "monitor": ["news search query", "https://status-page"],
@@ -25,7 +32,27 @@ Sessions write ONLY in this folder. One file per opportunity, named `YYYYMMDD-HH
                 "buyer_channel": "...", "materiality": "...", "competition": "...",
                 "consensus_and_guidance": "...", "unverified": []},
   "sources": ["https://..."],
-  "summary": "Short note for the owner"
+  "summary": "Short note for the owner, in plain words"
 }
 ```
-Tier is capped at small unless every diligence field is filled and `unverified` is empty.
+
+- `tier`: watch (no order), small, standard, big. It can only be lowered here: small unless `unverified` is empty; watch when a check says "fail" or when
+  `probability x move - (1 - probability) x move / 2` is under 3.
+- The six check names: real_and_size, noticed, transmission, reversal, override, reaction. Verdicts: pass, concern, fail.
+- `entry_limit` (optional): the worst price to get in at, in the stock's own currency. The order waits for it, five days at most.
+- `time_stop_days` (optional, sessions, 1 to 30; 10 if left out): when an idea that has not moved is closed.
+- `exits` (optional): any of stop_pct, stop_atr_mult, breakeven_at_r, trail_activate_r, trail_atr_mult, target_r_min, max_position_pct; otherwise config/strategy.yaml.
+- `triggers` (optional, up to six): for a watch idea. A price trigger opens the trade (small) by itself; an event trigger (`"kind": "event", "keywords": ["...", "..."]`)
+  sends the idea to Opus for a quick check. New triggers replace all older ones on the same stock.
+
+## End an idea
+
+```json
+{"close": "APLD", "reason": "why, in one or two sentences"}
+```
+
+Drops every open idea on that stock, whoever had it: a position is closed as soon as its market is open, a waiting order and its triggers lapse.
+
+## Try a file before pushing it
+
+`PYTHONPATH=src python scripts/check_inbox.py` reads all files into an empty throw-away database and says what the bot would make of each.

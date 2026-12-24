@@ -505,3 +505,25 @@ def test_an_order_made_late_is_bought_at_once_and_not_a_day_later(world, monkeyp
     prices["ABC"] = 50.0
     execution.propose_for_thesis(_thesis("ABC", enter="next_open"))            # this one is from the session itself
     assert execution.execute_approved() == 0
+
+
+def test_an_order_waits_for_its_worst_price(world, monkeypatch):
+    _, prices = world
+    prices["ABC"] = 100.0
+    execution.propose_for_thesis(_thesis("XYZ", entry_limit=102))
+    execution.propose_for_thesis(_thesis("ABC", direction="short", entry_limit=98))
+    prices["XYZ"], prices["ABC"] = 103.0, 97.0
+    assert execution.execute_approved() == 0 and _one("XYZ").state == _one("ABC").state == "approved"
+    prices["XYZ"], prices["ABC"] = 101.5, 98.5
+    assert execution.execute_approved() == 2
+
+
+def test_the_worst_price_is_in_the_stocks_own_currency(world, monkeypatch):
+    _, prices = world
+    monkeypatch.setattr(simbroker, "fx_to_usd", lambda s: .0125 if s == "TBLD.L" else 1.0)     # pence
+    prices["TBLD.L"] = 12.0 * .0125
+    execution.propose_for_thesis(_thesis("TBLD.L", entry_limit=13))
+    prices["TBLD.L"] = 13.5 * .0125
+    assert execution.execute_approved() == 0
+    prices["TBLD.L"] = 12.5 * .0125
+    assert execution.execute_approved() == 1
