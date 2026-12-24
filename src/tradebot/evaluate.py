@@ -34,13 +34,13 @@ What earns a slot (the desk's rules, learned from losses):
 - New and about this company: pass if the story was first published more than a week ago and nothing has been filed since, or if
   it is really about a different company.
 - Read the item text. "No terms", "size unknown" or "unverified" is not a reason to pass while there is a filing to open: give
-  the analyst that question as the angle.
+  the analyst that question as the angle. (Except for links to another company, below: those need the number first.)
 - Dated events: ask what is due in the next six weeks for the company, its partner and its biggest holder. A date is not a
   direction, and having no date is not a reason to pass.
 - Drug companies: if a trial result or a regulator's decision is due while we would hold, older news on it is not a trade.
-- A link to another company's event (as supplier, customer, lender, landlord, owner or rival) is welcome when its size is known: the affected
-  share of this company's own sales, loans or profit, from a filing. Put that number in the driver. If it is likely under a tenth, name the most
-  exposed listed company instead. Unsized links are our weakest ideas: the reason came true in 8 of 32, against 76 of 115 for events at the company itself.
+- A link to another company's event (as supplier, customer, lender, landlord, owner or rival) is welcome when the flag or the dossier gives its size:
+  the affected share of this company's own sales, loans or profit. Put that number in the driver. If it is not given, pass and say which number is
+  missing. If it is likely under a tenth, name the most exposed listed company instead. Unsized links are our weakest ideas: the reason came true in 8 of 32, against 76 of 115 for events at the company itself.
 - Takeovers: the gain left to today's offer value against the fall to the price before the bid. Skip if it does not pay.
 - "Its peers moved and it has not" is no reason: in 21,800 cases since 2021 such stocks did not catch up.
 - Shorts are allowed and often better in a falling market.
