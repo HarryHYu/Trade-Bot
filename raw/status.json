@@ -1,27 +1,27 @@
 {
- "at": "2026-12-24T12:12:30",
- "started": "2026-12-24T11:40:30",
- "code": "6cd81afd57",
+ "at": "2026-12-24T12:22:30",
+ "started": "2026-12-24T12:20:30",
+ "code": "8dc4cc17fa",
  "items_24h": {
-  "sec/4": 900,
-  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 512,
+  "sec/4": 881,
+  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 504,
   "sec/8-K": 181,
   "sec/6-K": 130,
-  "news/consumer-heat": 112,
+  "news/consumer-heat": 113,
   "news/Japan Tobacco Imperial": 94,
   "news/diesel crack spread": 89,
-  "gnews-roblox": 82,
+  "gnews-roblox": 83,
   "news/supply-shocks": 78,
   "news/animal-disease": 72,
   "news/cyber": 58,
-  "news/oil-supply": 54,
   "news/Imperial Brands Altria extension": 52,
+  "news/oil-supply": 52,
   "gnews-oil": 49,
   "news/trade-rules": 49,
-  "news/datacenters": 40,
   "news/Imperial Brands due diligence": 39,
   "sec/EFFECT": 39,
   "news/IREN financing": 37,
+  "news/datacenters": 36,
   "news/takeovers": 36,
   "reuters-business": 35,
   "news/DayOne licence": 34,
@@ -97,45 +97,44 @@
    0.017
   ],
   "triage": [
-   3592,
-   0.847
+   3558,
+   0.84
   ]
  },
  "items_1h": {
-  "news/David Jones preferred bidder": 20,
-  "news/diesel crack spread": 16,
+  "news/diesel crack spread": 14,
   "news/Japan Tobacco Imperial": 6,
+  "news/cyber": 4,
   "news/oil-supply": 4,
-  "news/takeovers": 4,
-  "news/Imperial Brands Altria extension": 3,
-  "news/cyber": 3,
+  "gnews-roblox": 3,
+  "news/takeovers": 3,
   "news/thetakeoverpanel.org.uk/disclosure": 3,
-  "gnews-roblox": 2,
+  "news/warnings": 3,
   "news/Avisar Ben-Horin ZIM": 2,
   "news/IREN at-the-market increase": 2,
+  "news/Imperial Brands Altria extension": 2,
   "news/Imperial Brands due diligence": 2,
-  "news/UKMTO tanker struck": 2,
+  "news/collapses": 2,
+  "news/consumer-heat": 2,
+  "news/plant-outages": 2,
   "gnews-oil": 1,
   "news/Altria does not intend Imperial": 1,
+  "news/Blaize private placement": 1,
   "news/Bloom Energy 8-K order": 1,
   "news/Core Scientific project bond": 1,
   "news/CoreWeave loan launch": 1,
-  "news/IREN Mackenzie financing": 1,
   "news/IREN Microsoft financing": 1,
   "news/IREN financing": 1,
   "news/IREN proposed offering": 1,
-  "news/Icahn CVR Energy block": 1,
-  "news/Icahn margin loan": 1,
-  "news/Megaspeed indictment": 1
+  "news/Icahn CVR Energy block": 1
  },
  "leads_1h": {
-  "official/reviewed": 9
+  "official/reviewed": 8
  },
  "decisions_1h": {
   "evaluated": 2,
   "inbox_imported": 1,
-  "lead_dismissed": 3,
-  "watch_rechecked": 3
+  "lead_dismissed": 1
  },
  "spend_1h": {
   "evaluate": [
@@ -143,16 +142,16 @@
    0.058
   ],
   "research": [
-   3,
-   1.786
+   1,
+   0.623
   ],
   "thesis_extract": [
-   3,
-   0.006
+   1,
+   0.002
   ],
   "triage": [
-   63,
-   0.019
+   61,
+   0.018
   ]
  },
  "untriaged": 1,
@@ -164,7 +163,7 @@
  "missions_waiting": 5,
  "opus_queue": {
   "waiting": 17,
-  "oldest_hours": 35.3,
+  "oldest_hours": 35.4,
   "in_work": 0
  },
  "health": {},
@@ -217,9 +216,7 @@
   "research": 1.82,
   "review": 0.93
  },
- "borrow_list": 18972,
+ "borrow_list": 17699,
  "disk_free_gb": 93.0,
- "errors_since_start": {
-  "tradebot.collectors._safe_page:240 WARNING": 9
- }
+ "errors_since_start": {}
 }
