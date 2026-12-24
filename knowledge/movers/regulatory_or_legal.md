@@ -18,7 +18,7 @@ Real causes of big moves the desk judged, and what preceded them.
 ## FRHC from 2026-12-04: -24% against the market (missed; December 2026 look-back)
 - What actually moved it: The SEC sued Freedom Holding and CEO Timur Turlov for fraud in New York federal court, alleging customer orders for US shares were never executed and almost $4 billion of shares owed to customers went unrecorded.
 - Early signs (observable beforehand): 10-Q filed 16 Nov 2026: "The Wells Notice provides that the SEC staff has made a 'preliminary determination' to recommend that the SEC file a civil enforcement action" against the company and Turlov. First disclosed in the 10-K of 1 June 2026, after which the stock rose for three sessions. It gave no date.
-- Look for next time: Search 10-K and 10-Q text for "Wells Notice" and keep a standing no-longs or put watchlist; poll SEC litigation releases before the open. Direction was visible, timing was not.
+- Look for next time: Search 10-K and 10-Q text for "Wells Notice" (untested: 14 cases since 2022, typical +1.8% after a month, so no reason by itself to stay away or go short); poll SEC litigation releases before the open. Direction was visible, timing was not.
 - Our call: none (saw only after). Date known beforehand: no; clue moderate.
 - Sources: https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26699 https://www.sec.gov/newsroom/press-releases/2026-121-sec-charges-freedom-holding-corp-ceo-timur-turlov-fraud https://www.sec.gov/Archives/edgar/data/924805/000092480526000063/frhc-20260930.htm
 

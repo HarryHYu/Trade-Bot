@@ -1,0 +1,25 @@
+# rule: knowledge/replay/2026-12/wells.md
+import json,re,bisect,importlib,datetime as dt,collections as C,numpy as np,warnings; warnings.filterwarnings("ignore")
+H=json.load(open("../wells/hits.json")); by=C.defaultdict(list)
+for v in H.values():
+    for c,n in zip(v["ciks"],v["names"]): by[c].append((v["date"],v["form"],n))
+F=[]
+for c,v in by.items():
+    last=None
+    for d,f,n in sorted(v):
+        if last is None or (dt.date.fromisoformat(d)-dt.date.fromisoformat(last)).days>365: F.append((d,f,n))
+        last=d
+print("first mentions since 2022:",sum(x[0]>="2022" for x in F))
+for per,mod,lo,hi in(("2022-25","ev5","2022-01-01","2025-09-26"),("since Oct 2025","ev","2025-10-01","2026-12-31")):
+    E=importlib.import_module(mod)
+    for n in(20,5):
+        M=E.load(n); days=[str(d) for d in M["days"]]; X=[]
+        for d,f,nm in F:
+            if not lo<=d<=hi: continue
+            tks=[t.strip() for g in re.findall(r"\(([A-Z][A-Z0-9., -]*)\)",nm) for t in g.split(",") if not t.strip().startswith("CIK")]; i=next((M["T"][t] for t in tks if t in M["T"]),None)
+            k=bisect.bisect_right(days,d)
+            if i is None or k>=len(days) or not np.isfinite(M["ab"][i,k]): continue
+            X.append((M["ab"][i,k],days[k],tks[0],f))
+        x=np.array([a[0] for a in X]); s=E.summ([a[0] for a in X],[a[1] for a in X]) if len(X)>=30 else None
+        print(per,n,"sessions: cases",len(x),f"mean {x.mean():+.1f}% typical {np.median(x):+.1f}% ahead {(x>0).mean():.0%}" if len(x) else "",f"t {s[3]:+.1f}" if s else "")
+        if n==20: print("  "," ".join(f"{a[2]}{a[1][2:7]}:{a[0]:+.0f}" for a in sorted(X,key=lambda a:a[1])))
