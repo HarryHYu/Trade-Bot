@@ -1,0 +1,36 @@
+# every idea of the four weeks against stocks of the same kind on the same day: same swing, same turnover, whatever the news
+import json,os,pickle,statistics as st,datetime as dt,numpy as np
+from tradebot import ledger
+S=os.environ["S"]; H=pickle.load(open(S+"/window/hist.pkl","rb")); ledger.history=lambda t:H[t]
+z=np.load(S+"/edgar/mat.npz"); T=list(z["T"]); D=list(z["days"]); C,V,P=(z[k].astype(float) for k in "CVP"); ix={t:i for i,t in enumerate(T)}
+C[C<=0]=np.nan; R=C[:,1:]/C[:,:-1]-1
+def group(day):                          # swing and turnover known before the day
+    j=max(i for i,d in enumerate(D) if d<=day)
+    with np.errstate(all="ignore"):
+        vol=np.nanstd(R[:,j-60:j],axis=1); usd=np.nanmedian((P*V)[:,j-20:j],axis=1); fw=(C[:,j+10]/C[:,j]-1) if j+10<len(D) else np.full(len(T),np.nan)
+    return j,vol,usd,fw,P[:,j]
+G={}
+L=json.load(open(S+"/leads_live.json")); rows=[]
+for l in sorted(L,key=lambda l:l["flagged"]):
+    kept=l["stance"]!="rejected"; d=ledger.STANCE_SIGN.get(l["stance"],0) if kept else {"long":1,"short":-1}.get(l.get("implied") or "",0)
+    if not d or l["ticker"] not in ix: continue
+    day=l["flagged"]
+    if day not in G: G[day]=group(day)
+    j,vol,usd,fw,px=G[day]; i=ix[l["ticker"]]
+    if not (np.isfinite(fw[i]) and np.isfinite(vol[i]) and usd[i]>0): continue
+    near=np.isfinite(fw)&(vol>vol[i]/1.25)&(vol<vol[i]*1.25)&(usd>usd[i]/3)&(usd<usd[i]*3)&(px>px[i]/3)&(px<px[i]*3); near[i]=False
+    if near.sum()<10: continue
+    rows.append(dict(t=l["ticker"],d=d,kept=kept,src=l.get("stage") or l["source"],day=day,own=d*fw[i],ctl=d*np.median(fw[near]),ctlm=d*fw[near].mean(),beat=(d*fw[i]>d*fw[near]).mean(),vol=vol[i],px=px[i],usd=usd[i]))
+def show(n,r):
+    seen=set(); q=[]
+    for x in r:
+        if x["t"] not in seen: seen.add(x["t"]); q.append(x)
+    if len(q)<8: return
+    own,ctl,rk=[np.array([x[k] for x in q]) for k in ("own","ctl","beat")]; wk={}
+    for x in q: wk.setdefault(dt.date.fromisoformat(x["day"]).isocalendar()[1],[]).append(x["beat"])
+    print(f"{n:34s} {len(q):4d} stocks | ours typical {np.median(own)*100:+5.1f}% | same kind, any news {np.median(ctl)*100:+5.1f}% | rank among its kind {rk.mean():.0%} (50% = chance, t {(rk.mean()-.5)/(rk.std()/len(rk)**.5):+.1f}) | by week "+" ".join(f"{k}:{np.mean(v):.0%}({len(v)})" for k,v in sorted(wk.items())))
+for d,n in ((-1,"shorts"),(1,"longs")):
+    f=lambda **k:[x for x in rows if x["d"]==d and all(x[a]==b for a,b in k.items())]
+    show(f"{n} opus kept",f(kept=True,src="opus")); show(f"{n} sonnet kept",f(kept=True,src="sonnet"))
+    for s in ("opus","sonnet","haiku"): show(f"{n} thrown away by {s}",f(kept=False,src=s))
+    show(f"{n} all flagged",f()); show(f"{n} all, $5+ and $20m a day",[x for x in f() if x["px"]>=5 and x["usd"]>=2e7]); show(f"{n} all, under $5",[x for x in f() if x["px"]<5])
