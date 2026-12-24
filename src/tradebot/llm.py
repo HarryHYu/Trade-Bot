@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import logging
 from typing import Any, TypeVar
 
 import anthropic
@@ -11,6 +12,7 @@ from sqlalchemy import func
 from .config import get_settings
 from .db import ApiUsage, select, session
 
+log = logging.getLogger(__name__)
 T = TypeVar("T", bound=BaseModel)
 
 # USD per million tokens: (input, output, cache read). Cache writes are 1.25x input.
@@ -48,6 +50,8 @@ def _cost(model: str, usage: Any, searches: int) -> float:
     pin, pout, pcr = PRICES.get(model, PRICES["claude-opus-5-5"])
     cr = getattr(usage, "cache_read_input_tokens", 0) or 0
     cw = getattr(usage, "cache_creation_input_tokens", 0) or 0
+    if model == "claude-haiku-5-5" and usage.input_tokens + cr + cw > 100_000:      # its second rate card, for long prompts
+        pin, pout, pcr = pin * 5, pout * 5, pcr * 5
     return (usage.input_tokens * pin + cr * pcr + cw * pin * 1.25
             + usage.output_tokens * pout) / 1e6 + searches * WEB_SEARCH_USD
 
@@ -97,9 +101,14 @@ class Claude:
                 web_searches=searches, cost_usd=_cost(model, resp.usage, searches),
             ))
 
-    def _call(self, purpose: str, model: str, fn: Any) -> Any:
+    def _call(self, purpose: str, model: str, fn: Any, talk: dict[str, int] | None = None) -> Any:
+        """talk: pass the same empty dict to every call of one conversation. It then stays on the account that began it: the prompt
+        cache, the model's thinking and stored search results do not work in another account."""
         for _ in range(2 * len(self.clients) + 1):
             idx = self._pick()
+            started = bool(talk)
+            if started:
+                idx = talk["key"]
             try:
                 resp = fn(self.clients[idx])
             except anthropic.AuthenticationError as e:
@@ -110,12 +119,16 @@ class Claude:
                     continue  # retry the same key with both auth headers
                 self._skip.add(idx)
                 last = e
+                if started:
+                    raise
                 if len(self._skip) >= len(self.clients):
                     raise RuntimeError(f"Every Anthropic key was rejected (401). Check them in the Console. Last: {e}")
                 continue
             except (anthropic.RateLimitError, anthropic.PermissionDeniedError) as e:
                 self._skip.add(idx)
                 last = e
+                if started:
+                    raise
                 continue
             except anthropic.BadRequestError as e:
                 if "not scoped to a workspace" in str(e):
@@ -126,13 +139,28 @@ class Claude:
                 if "credit" in str(e).lower() and len(self._skip) < len(self.clients):
                     self._skip.add(idx)
                     last = e
+                    if started:
+                        raise
                     continue
                 raise
+            if talk is not None:
+                talk["key"] = idx
             self._record(idx, model, purpose, resp)
             if resp.stop_reason == "refusal":
                 raise RuntimeError(f"{purpose}: model refused")
             return resp
         raise last  # noqa: F821
+
+    def _begin_again(self, run: Any) -> Any:
+        """Run a whole conversation. If its account stops working half way (limit, credit), begin it again on another one, once."""
+        talk: dict[str, int] = {}
+        try:
+            return run(talk)
+        except anthropic.APIStatusError as e:
+            if talk.get("key") not in self._skip or len(self._skip) >= len(self.clients):
+                raise
+            log.warning("conversation begun again on another key: %s", type(e).__name__)
+        return run({})
 
     def parse(self, purpose: str, model: str, system: str, user: str, schema: type[T],
               effort: str | None = None, max_tokens: int = 16000) -> T:
@@ -159,25 +187,29 @@ class Claude:
         tools = [{"type": "web_search_20250305" if basic else "web_search_20260209", "name": "web_search", "max_uses": max_searches}]
         if not basic:
             tools.append({"type": "web_fetch_20260209", "name": "web_fetch", "max_uses": max_searches})
-        messages: list[dict[str, Any]] = [{"role": "user", "content": user}]
         extra: dict[str, Any] = {}
         if model in FALLBACK_MODELS:
             extra = {"betas": ["server-side-fallback-2026-07-01"], "fallbacks": "default"}
 
-        def run(c: anthropic.Anthropic) -> Any:
-            with c.beta.messages.stream(
-                model=model, max_tokens=64000, tools=tools, messages=messages,
-                system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
-                output_config={"effort": effort}, cache_control={"type": "ephemeral"}, **extra,
-            ) as st:
-                return st.get_final_message()
+        def converse(talk: dict[str, int]) -> str:
+            messages: list[dict[str, Any]] = [{"role": "user", "content": user}]
 
-        for _ in range(max_continuations):
-            resp = self._call(purpose, model, run)
-            if resp.stop_reason != "pause_turn":
-                break
-            messages = [messages[0], {"role": "assistant", "content": resp.content}]
-        return "\n".join(b.text for b in resp.content if b.type == "text").strip()
+            def run(c: anthropic.Anthropic) -> Any:
+                with c.beta.messages.stream(
+                    model=model, max_tokens=64000, tools=tools, messages=messages,
+                    system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
+                    output_config={"effort": effort}, cache_control={"type": "ephemeral"}, **extra,
+                ) as st:
+                    return st.get_final_message()
+
+            for _ in range(max_continuations):
+                resp = self._call(purpose, model, run, talk)
+                if resp.stop_reason != "pause_turn":
+                    break
+                messages = [messages[0], {"role": "assistant", "content": resp.content}]
+            return "\n".join(b.text for b in resp.content if b.type == "text").strip()
+
+        return self._begin_again(converse)
 
 
     def agent(self, purpose: str, model: str, system: str, user: str, tools: list[dict[str, Any]],
@@ -196,34 +228,40 @@ class Claude:
             server.append({"type": "web_fetch_20250910" if basic else "web_fetch_20260209", "name": "web_fetch",
                            "max_uses": fetches})
         all_tools = [*server, *tools]
-        messages: list[dict[str, Any]] = [{"role": "user", "content": user}]
         extra: dict[str, Any] = {}
         if model in FALLBACK_MODELS:
             extra = {"betas": ["server-side-fallback-2026-07-01"], "fallbacks": "default"}
         sys_blocks = [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}]
-        resp = None
-        for _ in range(max_turns):
+
+        def converse(talk: dict[str, int]) -> str:
+            messages: list[dict[str, Any]] = [{"role": "user", "content": user}]
+
             def call(c: anthropic.Anthropic) -> Any:
                 with c.beta.messages.stream(model=model, max_tokens=32000, system=sys_blocks, tools=all_tools,
                                             messages=messages, output_config={"effort": effort},
                                             cache_control={"type": "ephemeral"}, **extra) as st:
                     return st.get_final_message()
-            resp = self._call(purpose, model, call)
-            messages.append({"role": "assistant", "content": resp.content})
-            if resp.stop_reason == "pause_turn":
-                continue
-            if resp.stop_reason != "tool_use":
-                break
-            results = []
-            for b in resp.content:
-                if b.type == "tool_use":
-                    try:
-                        out, err = run_tool(b.name, b.input), False
-                    except Exception as e:  # tool failures go back to the model, never crash the run
-                        out, err = f"Error: {e}", True
-                    results.append({"type": "tool_result", "tool_use_id": b.id, "content": out, "is_error": err})
-            messages.append({"role": "user", "content": results})
-        return "\n".join(b.text for b in (resp.content if resp else []) if b.type == "text").strip()
+
+            resp = None
+            for _ in range(max_turns):
+                resp = self._call(purpose, model, call, talk)
+                messages.append({"role": "assistant", "content": resp.content})
+                if resp.stop_reason == "pause_turn":
+                    continue
+                if resp.stop_reason != "tool_use":
+                    break
+                results = []
+                for b in resp.content:
+                    if b.type == "tool_use":
+                        try:
+                            out, err = run_tool(b.name, b.input), False
+                        except Exception as e:  # tool failures go back to the model, never crash the run
+                            out, err = f"Error: {e}", True
+                        results.append({"type": "tool_result", "tool_use_id": b.id, "content": out, "is_error": err})
+                messages.append({"role": "user", "content": results})
+            return "\n".join(b.text for b in (resp.content if resp else []) if b.type == "text").strip()
+
+        return self._begin_again(converse)
 
 
 _claude: Claude | None = None

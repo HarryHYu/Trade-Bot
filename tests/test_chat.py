@@ -52,7 +52,7 @@ def test_message_round_trip_with_fake_claude(monkeypatch):
     class FakeClaude:
         calls = 0
 
-        def _call(self, purpose, model, fn):
+        def _call(self, purpose, model, fn, talk=None):
             FakeClaude.calls += 1
             if FakeClaude.calls == 1:
                 return NS(stop_reason="tool_use", content=[NS(type="tool_use", id="t1", name="list_knowledge", input={})])

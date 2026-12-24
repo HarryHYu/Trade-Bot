@@ -121,3 +121,7 @@ Every change made by a review shift: date | change | evidence | expected effect 
 - 2026-12-24 | Research and evaluator prompts carry measured base rates; "its peers moved and it has not" is no reason | 21,800 cases since 2021: such stocks do not catch up (links.md) | fewer
   late obvious links | share of ideas whose stated reason is a price gap to peers
 - 2026-12-24 | The daily export moved from 08:28 to 09:17 Sydney | it ran before the scan of the US close in summer | movers.json is from the same session | -
+- 2026-12-24 | One AI conversation stays on one account (llm.py); status.json now carries why missions fail | since 10 December 54% of the explorers' missions failed (3% before) with no change in our code, the same angles again and
+  again, and multi-step calls cost 45% more while single calls did not. The key with the most credit left was picked for every call, so conversations moved between accounts once both had about the same left. Cause not proven until
+  the reasons show up in status.json | twice as many dossiers for the same money | share of failed missions over the next two days, back under 10%
+- 2026-12-24 | Haiku prompts over 100,000 tokens are booked at five times the price, as they are billed | price list | the explorers' share of the budget may run out a little earlier | -

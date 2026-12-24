@@ -8,6 +8,8 @@ import base64
 import datetime as dt
 import json
 import logging
+import re
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -69,6 +71,7 @@ def bundle(days: int = 30) -> dict[str, str | bytes]:
                               .order_by(Mission.id)).all()
         files["missions_3d.json"] = _j([dict(id=m.id, kind=m.kind, angle=m.angle, status=m.status,
                                              interest=(m.dossier or {}).get("interest"), summary=(m.dossier or {}).get("summary"),
+                                             why=why(m.notes) if m.status == "failed" else None,
                                              affected=(m.dossier or {}).get("affected"), surprises=(m.dossier or {}).get("surprises"))
                                         for m in missions])
         funnel = {k: db.scalar(select(func.count()).select_from(Lead).where(Lead.created_at >= since, *w)) or 0
@@ -209,6 +212,15 @@ def code_version() -> str:
     return h.hexdigest()[:10]
 
 
+def why(notes: str | None) -> str:
+    """An error text made fit for a public file: the API's own message, without links, keys, ids or numbers."""
+    text = notes or "no reason kept"
+    m = re.search(r"""'message': (?:'(.*?)'|"(.*?)")[,}]""", text)
+    text = (m.group(1) or m.group(2)) if m else text
+    text = re.sub(r"https?://\S+|\S*(?:sk-ant|wrkspc_|req_|org_|key=|token=)\S*|\S+@\S+|\b[0-9a-f]{8}-[0-9a-f-]{8,}\S*", "..", text)
+    return re.sub(r"\d+", "N", text)[:140]
+
+
 def status() -> dict[str, Any]:
     """Is every stage working? Counts for the last 24 hours and the last hour, spend by stage, errors by place."""
     from sqlalchemy import func as f
@@ -226,6 +238,8 @@ def status() -> dict[str, Any]:
             out[f"spend_{name}"] = {p: [n, round(float(c or 0), 3)] for p, n, c in db.execute(
                 select(ApiUsage.purpose, f.count(), f.sum(ApiUsage.cost_usd)).where(ApiUsage.ts >= since).group_by(ApiUsage.purpose)).all()}
         out["untriaged"] = db.scalar(select(f.count()).select_from(Item).where(Item.triaged.is_(False)))
+        done = db.execute(select(Mission.status, Mission.notes).where(Mission.finished_at >= now - dt.timedelta(hours=24))).all()
+        out["missions_24h"] = dict(Counter("done" if st == "done" else f"failed: {why(notes)}" for st, notes in done).most_common(12))
         out["missions_waiting"] = db.scalar(select(f.count()).select_from(Mission).where(Mission.status == "queued"))
         out["theses_24h"] = [dict(id=t.id, ticker=t.ticker, dir=t.direction, tier=t.tier, p=t.probability, move=t.expected_move_pct,
                                   source=(t.meta or {}).get("source", "opus")) for t in

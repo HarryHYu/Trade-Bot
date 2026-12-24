@@ -10,6 +10,7 @@ import uuid
 from pathlib import Path
 from typing import Any
 
+import anthropic
 from sqlalchemy import text as sqltext
 
 from .config import get_settings, load_yaml
@@ -311,13 +312,20 @@ def reply(thread: str, user_text: str, media: list[dict[str, Any]]) -> tuple[str
         db.add(ChatTurn(thread=thread, role="user", text=note or "(attachment)"))
     system = [{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}}]
     resp = None
+    talk: dict[str, int] = {}                       # one conversation, one account
     for _ in range(15):
         def call(c: Any) -> Any:
             return c.beta.messages.create(
                 model=s.chat_model, max_tokens=16000, system=system, tools=TOOLS, messages=messages,
                 output_config={"effort": s.chat_effort}, cache_control={"type": "ephemeral"},
                 betas=["server-side-fallback-2026-07-01"], fallbacks="default")
-        resp = claude()._call("chat", s.chat_model, call)
+        try:
+            resp = claude()._call("chat", s.chat_model, call, talk)
+        except anthropic.APIStatusError:
+            if not talk:
+                raise
+            talk.clear()                            # that account stopped working: carry on with another, tools have already run
+            resp = claude()._call("chat", s.chat_model, call, talk)
         messages.append({"role": "assistant", "content": resp.content})
         if resp.stop_reason == "pause_turn":
             continue
