@@ -1,44 +1,44 @@
 {
- "at": "2026-12-24T04:52:29",
- "started": "2026-12-24T04:50:29",
- "code": "976e3fbbe4",
+ "at": "2026-12-24T05:03:17",
+ "started": "2026-12-24T05:01:17",
+ "code": "6956e2f9d9",
  "items_24h": {
   "sec/4": 943,
-  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 864,
+  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 856,
   "sec/8-K": 198,
   "sec/6-K": 130,
-  "news/consumer-heat": 121,
+  "news/consumer-heat": 122,
   "news/supply-shocks": 86,
   "gnews-roblox": 71,
-  "news/animal-disease": 70,
+  "news/animal-disease": 69,
   "news/Japan Tobacco Imperial": 64,
   "news/cyber": 62,
   "news/datacenters": 57,
   "news/S&P Nvidia downgrade": 46,
-  "news/oil-supply": 46,
+  "news/oil-supply": 45,
   "news/IREN financing": 42,
-  "news/trade-rules": 41,
+  "news/trade-rules": 42,
   "sec/EFFECT": 39,
   "news/recalls": 38,
   "news/DayOne licence": 36,
   "news/Imperial Brands Altria extension": 34,
   "gnews-oil": 32,
   "news/collapses": 32,
-  "reuters-business": 31,
+  "reuters-business": 32,
   "news/chips": 30,
   "news/ByteDance data centre loans Johor": 29,
-  "evaluator": 28
+  "news/biotech": 29
  },
  "leads_24h": {
   "evaluated/dismissed": 5,
   "evaluated/filtered": 9,
-  "evaluated/new": 15,
+  "evaluated/new": 13,
   "official/reviewed": 77,
   "witness/reviewed": 1
  },
  "decisions_24h": {
   "emergency_check": 3,
-  "evaluated": 30,
+  "evaluated": 29,
   "lead_dismissed": 5,
   "research_interrupted": 1
  },
@@ -52,8 +52,8 @@
    0.247
   ],
   "evaluate": [
-   30,
-   0.928
+   29,
+   0.891
   ],
   "evaluate_emergency": [
    3,
@@ -76,36 +76,36 @@
    0.009
   ],
   "triage": [
-   4092,
-   0.949
+   4069,
+   0.943
   ]
  },
  "items_1h": {
-  "news/consumer-heat": 5,
-  "news/IREN financing": 3,
+  "news/consumer-heat": 4,
   "news/Micron guidance fiscal second quarter": 3,
   "news/animal-disease": 3,
   "news/recalls": 3,
   "news/supply-shocks": 3,
+  "reuters-business": 3,
   "news/FOMC December 9 hike": 2,
   "news/Galleri CMS national coverage": 2,
-  "news/Nvidia receives Nasdaq notice": 2,
+  "news/IREN financing": 2,
   "news/Oracle 10-Q financing": 2,
-  "news/S&P Nvidia downgrade": 2,
-  "reuters-business": 2,
+  "news/bitcoin miner curtail": 2,
   "gnews-roblox": 1,
   "news/Araghchi negotiations Washington": 1,
   "news/Blaize private placement": 1,
-  "news/CVR Energy Icahn shares sale": 1,
-  "news/Hormuz LNG tanker": 1,
   "news/IREN at-the-market": 1,
   "news/Icahn Enterprises bondholders": 1,
   "news/Imperial Brands due diligence": 1,
-  "news/Japan Tobacco Imperial": 1,
   "news/Nebius Vineland": 1,
   "news/Nscale financing": 1,
+  "news/Nvidia receives Nasdaq notice": 1,
+  "news/Oracle bond offering": 1,
   "news/Project Jupiter cancel": 1,
-  "news/Raylan Finance notes": 1
+  "news/Raylan Finance notes": 1,
+  "news/S&P Nvidia downgrade": 1,
+  "news/biotech": 1
  },
  "leads_1h": {},
  "decisions_1h": {},
@@ -115,8 +115,8 @@
    0.057
   ],
   "triage": [
-   53,
-   0.014
+   55,
+   0.015
   ]
  },
  "untriaged": 1,
@@ -129,8 +129,8 @@
  },
  "missions_waiting": 5,
  "opus_queue": {
-  "waiting": 34,
-  "oldest_hours": 47.9,
+  "waiting": 32,
+  "oldest_hours": 47.1,
   "in_work": 0
  },
  "health": {},
@@ -166,6 +166,6 @@
   "review": 0.93
  },
  "borrow_list": 18963,
- "disk_free_gb": 94.0,
+ "disk_free_gb": 93.5,
  "errors_since_start": {}
 }
