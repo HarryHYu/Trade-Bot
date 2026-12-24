@@ -1,31 +1,31 @@
 {
- "at": "2026-12-24T21:22:28",
+ "at": "2026-12-24T21:52:28",
  "started": "2026-12-24T20:50:29",
  "code": "7a6e705083",
  "items_24h": {
   "sec/6-K": 130,
-  "sec/4": 114,
-  "news/diesel crack spread": 112,
-  "news/consumer-heat": 96,
-  "sec/8-K": 73,
-  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 72,
-  "news/supply-shocks": 71,
-  "gnews-roblox": 68,
+  "news/diesel crack spread": 116,
+  "news/consumer-heat": 97,
+  "sec/4": 80,
+  "news/supply-shocks": 73,
+  "gnews-roblox": 67,
+  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 64,
   "news/Japan Tobacco Imperial": 56,
-  "news/oil-supply": 54,
-  "gnews-oil": 49,
-  "news/datacenters": 49,
+  "news/oil-supply": 55,
+  "sec/8-K": 52,
+  "gnews-oil": 51,
+  "news/datacenters": 48,
   "news/animal-disease": 47,
-  "news/cyber": 46,
   "news/IREN financing": 39,
   "sec/EFFECT": 39,
+  "news/cyber": 38,
+  "news/trade-rules": 38,
   "news/takeovers": 37,
-  "news/trade-rules": 37,
   "news/Imperial Brands Altria extension": 34,
+  "news/recalls": 31,
   "news/chips": 30,
-  "reuters-business": 29,
-  "news/collapses": 28,
-  "news/recalls": 28,
+  "news/collapses": 30,
+  "reuters-business": 28,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24
  },
@@ -35,22 +35,22 @@
   "evaluated/filtered": 7,
   "evaluated/new": 3,
   "filing/reviewed": 1,
-  "official/reviewed": 84,
+  "official/reviewed": 81,
   "results/reviewed": 2
  },
  "decisions_24h": {
   "closed": 1,
   "emergency_check": 4,
-  "evaluated": 23,
+  "evaluated": 22,
   "fast_lane": 1,
   "inbox_imported": 9,
   "lead_dismissed": 9,
-  "proposed": 5,
-  "read_twice": 30,
+  "proposed": 6,
+  "read_twice": 38,
   "research_interrupted": 1,
   "submitted": 2,
   "thesis_killed": 3,
-  "thesis_opened": 5,
+  "thesis_opened": 6,
   "watch_rechecked": 3
  },
  "spend_24h": {
@@ -63,8 +63,8 @@
    0.149
   ],
   "evaluate": [
-   23,
-   0.816
+   22,
+   0.79
   ],
   "evaluate_emergency": [
    4,
@@ -75,12 +75,12 @@
    4.683
   ],
   "reader_a": [
-   6,
-   0.642
+   8,
+   0.815
   ],
   "reader_b": [
-   6,
-   0.63
+   8,
+   0.806
   ],
   "research": [
    8,
@@ -91,56 +91,66 @@
    0.354
   ],
   "selftest": [
-   166,
-   1.278
+   150,
+   1.158
   ],
   "thesis_extract": [
    9,
    0.017
   ],
   "triage": [
-   1850,
-   0.502
+   1793,
+   0.495
   ]
  },
  "items_1h": {
-  "news/consumer-heat": 7,
+  "news/consumer-heat": 6,
+  "news/recalls": 6,
+  "news/supply-shocks": 5,
   "news/collapses": 4,
-  "news/datacenters": 4,
-  "news/recalls": 4,
-  "gnews-roblox": 3,
+  "news/diesel crack spread": 4,
+  "gnews-oil": 3,
   "news/IREN financing": 3,
-  "news/cyber": 3,
-  "news/supply-shocks": 3,
+  "news/oil-supply": 3,
+  "gnews-roblox": 2,
   "news/IREN 6-K": 2,
-  "news/IREN Mackenzie": 2,
-  "news/Oracle OpenAI contract": 2,
+  "news/Petronet board meeting results": 2,
   "news/Search: Nebius financing": 2,
-  "news/oil-supply": 2,
-  "news/Altria does not intend Imperial": 1,
+  "news/Search: Nscale financing Nvidia guarante": 2,
+  "news/cyber": 2,
   "news/Avio golden power": 1,
   "news/Blaize reverse split": 1,
+  "news/Bloom Energy Oracle": 1,
   "news/CoreWeave loan closes / funded": 1,
-  "news/David Jones shortlist": 1,
+  "news/David Jones preferred bidder": 1,
   "news/Frontline FRO fixtures": 1,
   "news/Hapag-Lloyd ZIM revised proposal Governm": 1,
   "news/Hormuz reopen": 1,
-  "news/IREN Mackenzie extension": 1,
-  "news/IREN Mackenzie financing": 1,
-  "news/IREN at-the-market": 1,
-  "news/IREN convertible": 1
+  "news/IREN Mackenzie": 1,
+  "news/Icahn Enterprises tender results": 1,
+  "news/Oracle bond offering": 1
  },
  "leads_1h": {},
  "decisions_1h": {
-  "inbox_imported": 1
+  "proposed": 1,
+  "read_twice": 8,
+  "thesis_opened": 1
  },
  "spend_1h": {
+  "reader_a": [
+   2,
+   0.172
+  ],
+  "reader_b": [
+   2,
+   0.177
+  ],
   "triage": [
-   49,
-   0.014
+   50,
+   0.013
   ]
  },
- "untriaged": 1,
+ "untriaged": 0,
  "missions_24h": {
   "done": 47,
   "failed: messages.N.content.N: Invalid `encrypted_content` in `search_result` block": 7
@@ -148,18 +158,20 @@
  "missions_waiting": 5,
  "opus_queue": {
   "waiting": 17,
-  "oldest_hours": 44.4,
+  "oldest_hours": 44.9,
   "in_work": 0
  },
  "health": {},
  "scan": {
-  "day": "2026-12-23",
+  "day": "2026-12-24",
   "tries": {
-   "2026-12-23": 1
+   "2026-12-24": 1,
+   "next": "2026-12-24T16:55:29.487436-05:00",
+   "missing": 253
   },
-  "stocks": 5381,
-  "halted_last_month": 266,
-  "doubled_last_month": 0,
+  "stocks": 5301,
+  "halted_last_month": 279,
+  "doubled_last_month": 3,
   "filings_on_file": 44,
   "orders_to_make": {}
  },
@@ -208,6 +220,15 @@
    "p": 0.545,
    "move": 8.5,
    "source": "readers"
+  },
+  {
+   "id": 105,
+   "ticker": "ALM",
+   "dir": "long",
+   "tier": "small",
+   "p": 0.535,
+   "move": 8.5,
+   "source": "readers"
   }
  ],
  "proposals_open": [
@@ -236,6 +257,14 @@
    "fill": null
   },
   {
+   "id": 7,
+   "symbol": "ALM",
+   "side": "buy",
+   "state": "approved",
+   "notional": 179.70700733184813,
+   "fill": null
+  },
+  {
    "id": 2,
    "symbol": "FLO",
    "side": "buy",
@@ -254,16 +283,16 @@
  ],
  "allowance_usd": {
   "day": 18.57,
-  "left": 5.08,
-  "readers": 2.44,
+  "left": 4.72,
+  "readers": 2.09,
   "explore": -0.59,
   "evaluate": 0.59,
   "research": 1.82,
   "review": 0.93
  },
- "borrow_list": 18773,
+ "borrow_list": 18771,
  "disk_free_gb": 93.0,
  "errors_since_start": {
-  "tradebot.collectors._safe_page:240 WARNING": 9
+  "tradebot.collectors._safe_page:240 WARNING": 18
  }
 }
