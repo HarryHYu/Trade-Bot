@@ -1,0 +1,15 @@
+# sixth reader test: the same shorts, headline cases, as written in prereg.md. Usage: c6score.py readsA.json readsB.json
+import io,contextlib,json,sys,os,random,statistics as st
+import tradable; old=tradable.px
+tradable.px=lambda s: old(s) if old(s)["rows"] else json.load(open(f"ux2/{s}.json")) if os.path.exists(f"ux2/{s}.json") else dict(rows=[])
+with contextlib.redirect_stdout(io.StringIO()): exec(open("skill2.py").read().split('for nm,L in(("NEWS OCT-NOV"')[0])
+R=load("../conf6/index.json",sys.argv[1],sys.argv[2],None,"head"); IX5={c["id"]:c for c in json.load(open("../conf6/index.json"))}
+print("scoreable",len(R),"of",len(IX5),"| days",len({r["day"] for r in R}))
+val=lambda r:max(-20,min(20,r["agree"]*r["rel"]))-cost(IX5[r["id"]])
+def show(nm,L):
+    if len(L)<8: return print(f"{nm:44s} n={len(L)}") or (0,0,0,len(L))
+    v=[val(r) for r in L]; lo,hi,k=boot(v,[r["day"] for r in L]); print(f"{nm:44s} n={len(v):3d} right {100*sum(x>0 for x in v)/len(v):3.0f}%  mean {st.mean(v):+5.2f}%  median {st.median(v):+5.2f}%  90% range {lo:+.2f}..{hi:+.2f}  ({k} days)"); return st.mean(v),lo,hi,len(v)
+SH=[r for r in R if r["agree"]<0]; print("== MAIN"); m=show("shorts both want",SH)
+print("PASS" if m[3]>=40 and m[1]>0 else "BELOW ZERO: stop shorting" if m[3]>=40 and m[2]<0 else "not passed: too few" if m[3]<40 else "not passed: range includes zero")
+print("== also reported"); show("shorts, $20M+ a day and $5+",[r for r in SH if IX5[r["id"]]["dv"]>=20 and IX5[r["id"]]["last"]>=5]); show("longs both want",[r for r in R if r["agree"]>0]); show("all both want",[r for r in R if r["agree"]])
+rc=st.correlation(rk([r["sc"] for r in R]),rk([r["rel"] for r in R])); print(f"rank correlation {rc:+.3f} (one standard error {1/len(R)**.5:.3f})")
