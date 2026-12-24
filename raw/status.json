@@ -1,39 +1,39 @@
 {
- "at": "2026-12-24T22:52:28",
+ "at": "2026-12-24T23:22:28",
  "started": "2026-12-24T20:50:29",
  "code": "7a6e705083",
  "items_24h": {
   "news/diesel crack spread": 116,
-  "news/consumer-heat": 93,
-  "news/supply-shocks": 71,
-  "gnews-roblox": 63,
-  "news/Japan Tobacco Imperial": 57,
-  "news/oil-supply": 56,
-  "gnews-oil": 49,
-  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 48,
+  "news/consumer-heat": 91,
+  "news/supply-shocks": 70,
+  "gnews-roblox": 61,
+  "news/Japan Tobacco Imperial": 59,
+  "news/oil-supply": 55,
+  "gnews-oil": 48,
+  "news/animal-disease": 45,
   "news/datacenters": 45,
-  "news/animal-disease": 43,
   "sec/EFFECT": 39,
-  "news/IREN financing": 38,
-  "news/cyber": 36,
   "news/trade-rules": 36,
-  "news/takeovers": 35,
+  "news/cyber": 35,
+  "news/recalls": 35,
   "news/Imperial Brands Altria extension": 34,
-  "news/recalls": 33,
+  "news/takeovers": 34,
+  "news/IREN financing": 33,
   "news/chips": 30,
-  "reuters-business": 28,
+  "reuters-business": 27,
   "news/collapses": 26,
   "news/David Jones preferred bidder": 24,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
+  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 24,
   "news/Imperial Brands due diligence": 20
  },
  "leads_24h": {
   "emergency/dismissed": 1,
   "evaluated/dismissed": 3,
-  "evaluated/filtered": 7,
-  "evaluated/new": 3,
+  "evaluated/filtered": 5,
+  "evaluated/new": 2,
   "filing/reviewed": 1,
   "official/reviewed": 55,
   "results/reviewed": 2
@@ -41,7 +41,7 @@
  "decisions_24h": {
   "closed": 1,
   "emergency_check": 1,
-  "evaluated": 24,
+  "evaluated": 23,
   "fast_lane": 1,
   "inbox_imported": 9,
   "lead_dismissed": 9,
@@ -63,8 +63,8 @@
    0.149
   ],
   "evaluate": [
-   24,
-   0.841
+   23,
+   0.757
   ],
   "evaluate_emergency": [
    1,
@@ -99,54 +99,52 @@
    0.017
   ],
   "triage": [
-   1472,
-   0.415
+   1443,
+   0.412
   ]
  },
  "items_1h": {
-  "news/collapses": 5,
   "news/recalls": 5,
-  "news/consumer-heat": 3,
-  "news/oil-supply": 3,
-  "news/strikes": 3,
-  "news/supply-shocks": 3,
+  "news/supply-shocks": 5,
+  "news/consumer-heat": 4,
+  "gnews-roblox": 3,
+  "news/Japan Tobacco Imperial": 3,
+  "news/box-office": 3,
   "news/David Jones preferred bidder": 2,
-  "news/IREN registered direct offering": 2,
-  "news/box-office": 2,
+  "news/MARA convertible": 2,
+  "news/animal-disease": 2,
+  "news/critical-minerals": 2,
   "news/cyber": 2,
+  "news/fda": 2,
   "news/plant-outages": 2,
-  "news/short-reports": 2,
-  "gnews-roblox": 1,
-  "news/Baltic Exchange tanker report TD3C": 1,
+  "news/Blaize private placement": 1,
+  "news/Blaize reverse split": 1,
   "news/CVR Energy Icahn shares sale": 1,
   "news/CoreWeave convertible": 1,
   "news/CoreWeave missed payment": 1,
-  "news/GRAIL Galleri coverage insurer": 1,
-  "news/IREN at-the-market": 1,
   "news/IREN financing": 1,
-  "news/IREN proposed offering": 1,
-  "news/IREN sales agreement increase": 1,
-  "news/Japan Tobacco Imperial": 1,
-  "news/Melrose rival bid": 1,
-  "news/Nebius prepayment": 1
+  "news/IREN registered direct offering": 1,
+  "news/Icahn CVR Energy block": 1,
+  "news/Icahn Enterprises exchange offer": 1,
+  "news/Megaspeed BIS": 1,
+  "news/Myer AGM trading update": 1,
+  "news/Nebius prepayment financing": 1
  },
- "leads_1h": {
-  "official/reviewed": 4
- },
+ "leads_1h": {},
  "decisions_1h": {
-  "evaluated": 2
+  "evaluated": 1
  },
  "spend_1h": {
   "evaluate": [
-   2,
-   0.051
+   1,
+   0.027
   ],
   "triage": [
-   43,
-   0.013
+   47,
+   0.014
   ]
  },
- "untriaged": 1,
+ "untriaged": 0,
  "missions_24h": {
   "done": 47,
   "failed: messages.N.content.N: Invalid `encrypted_content` in `search_result` block": 7
@@ -154,7 +152,7 @@
  "missions_waiting": 5,
  "opus_queue": {
   "waiting": 17,
-  "oldest_hours": 45.9,
+  "oldest_hours": 46.4,
   "in_work": 0
  },
  "health": {},
@@ -279,16 +277,16 @@
  ],
  "allowance_usd": {
   "day": 18.57,
-  "left": 4.66,
+  "left": 4.65,
   "readers": 2.09,
   "explore": -0.59,
   "evaluate": 0.53,
   "research": 1.82,
   "review": 0.93
  },
- "borrow_list": 18771,
+ "borrow_list": 18782,
  "disk_free_gb": 93.0,
  "errors_since_start": {
-  "tradebot.collectors._safe_page:240 WARNING": 36
+  "tradebot.collectors._safe_page:240 WARNING": 45
  }
 }
