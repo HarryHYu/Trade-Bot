@@ -60,6 +60,16 @@ def box(tmp_path, monkeypatch):
     return put, said
 
 
+def test_an_idea_thrown_away_twice_in_a_night_counts_once(box, monkeypatch):
+    from tradebot import ledger
+    monkeypatch.setattr(ledger, "last_close", lambda t: ("2026-12-24", 26.5))
+    put, _ = box
+    one = {"ticker": "IONS", "direction": "long", "idea": "a payment", "reason": "a swap"}
+    put("a", {"rejected": [one]})
+    put("b", {"rejected": [one | {"reason": "checked again"}, one | {"direction": "short"}]})
+    assert [(r["ticker"], r["implied"]) for r in ledger.load("leads")] == [("IONS", "long"), ("IONS", "short")]
+
+
 def test_an_idea_brings_its_worst_price_its_exits_and_its_triggers(box):
     put, _ = box
     trig = {"kind": "price", "direction": "short", "op": "close_below", "level": 9.5, "description": "breaks the floor"}
