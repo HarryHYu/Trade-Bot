@@ -1,0 +1,28 @@
+# exploratory: does triage's priority (novelty x materiality x source x kind) say anything about the next five sessions? entry at the first close after the bot saw the item
+import sys,os,pickle,datetime as dt,numpy as np,collections as C
+sys.path[:0]=["src","scripts"]; import kind_rank as K; from tradebot import scan,brain
+S=os.environ["S"]; I,L=pickle.load(open(S+"/lat/raw.pkl","rb")); f=S+"/lat/panel.pkl"
+if os.path.exists(f): names,days,P=pickle.load(open(f,"rb"))
+else:
+    names,days,P=K.table(K.closes(sorted(set(scan.universe())))); pickle.dump((names,days,P),open(f,"wb"))
+at={s:i for i,s in enumerate(names)}; close=[dt.datetime.fromisoformat(d)+dt.timedelta(hours=21) for d in days]; R=P[:,1:]/P[:,:-1]-1; last={}; X=[]
+for x in sorted(I.values(),key=lambda x:x["seen"]):
+    t=x.get("triage") or {}; tk=((t.get("tickers") or [""])[0] or "").upper(); d={"up":1,"down":-1}.get(t.get("direction"),0); i=at.get(tk)
+    if i is None or not d or not t.get("novelty") or not t.get("materiality"): continue
+    seen=dt.datetime.fromisoformat(x["seen"]); j=next((k for k,c in enumerate(close) if c>seen),None)
+    if j is None or j<30 or j+5>=len(days) or j-last.get(tk,-99)<5: continue
+    last[tk]=j; sw=np.nanstd(R[:,max(j-60,0):j],axis=1); af=P[:,j+5]/P[:,j]-1; pe=np.isfinite(af)&(sw>sw[i]/1.25)&(sw<sw[i]*1.25)&(P[:,j]>P[i,j]/3)&(P[:,j]<P[i,j]*3); pe[i]=False
+    if not np.isfinite(af[i]) or pe.sum()<10: continue
+    pr=t["novelty"]*t["materiality"]*brain.TIER_WEIGHT.get(x["tier"],.4)*brain.KIND_WEIGHT.get(t.get("kind"),.5)
+    X.append((pr,d*(af[i]-np.median(af[pe]))*100,(d*af[i]>d*af[pe]).mean()*100,(abs(af[i]-np.median(af[pe]))>abs(af[pe]-np.median(af[pe]))).mean()*100,d,sw[i]*100,P[i,j],days[j],x["src"].split("/")[0]))
+print("cases",len(X)); A=np.array([x[:7] for x in X]); wk=np.array([dt.date.fromisoformat(x[7]).isocalendar()[1] for x in X])
+def line(nm,m):
+    v=A[m]
+    if len(v)<15: return
+    g=C.defaultdict(float); [g.__setitem__(w,g[w]+r-v[:,2].mean()) for w,r in zip(wk[m],v[:,2])]; se=np.sqrt(sum(a*a for a in g.values()))/len(v)
+    print(f"{nm:34s} n {len(v):4d}  own way vs kind: median {np.median(v[:,1]):+.1f}%  mean {v[:,1].mean():+.1f}%  rank {v[:,2].mean():.0f} (t {(v[:,2].mean()-50)/se:+.1f}) | size of move, rank {v[:,3].mean():.0f}")
+ok=A[:,6]>=2
+for nm,m in(("all",ok),("up",ok&(A[:,4]>0)),("down",ok&(A[:,4]<0))):
+    q=np.quantile(A[m,0],[0,.2,.4,.6,.8,1]); line(nm,m)
+    for a in range(5): line(f"  {nm} priority {q[a]:.2f}-{q[a+1]:.2f}",m&(A[:,0]>=q[a])&(A[:,0]<(q[a+1] if a<4 else 9)))
+line("down, swing 4%+",ok&(A[:,4]<0)&(A[:,5]>=4)); line("  top half by priority",ok&(A[:,4]<0)&(A[:,5]>=4)&(A[:,0]>=np.median(A[ok&(A[:,4]<0)&(A[:,5]>=4),0]))); line("  lower half",ok&(A[:,4]<0)&(A[:,5]>=4)&(A[:,0]<np.median(A[ok&(A[:,4]<0)&(A[:,5]>=4),0])))

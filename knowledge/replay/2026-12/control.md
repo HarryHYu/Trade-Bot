@@ -59,3 +59,17 @@ idea again because the desk has it already does not count as throwing it away: a
 | Our reason came true (hindsight review, longs too) | 53% (29 of 55 stocks) | 59% (94 of 159) |
 
 Right a little more often, earning less, same rank, reasons no better: no sign that choosing helps, and none that it harms. Three weeks, one market.
+
+## Does triage's priority mean anything? (24 Dec, exploratory)
+
+Every item Haiku gave a US stock, a direction, novelty and materiality since the end of October, one per stock in five sessions, $2 and up: 556 cases. Bought or shorted its way at the first close after the bot saw the item, five sessions, against stocks of the same kind.
+
+| | Rank (chance 50) | Size of the move, whatever the direction (chance 50) |
+|---|---|---|
+| All | 49 | 52 |
+| Highest fifth by priority (131) | 51 | 53 |
+| Falling, stock swings 4%+ a day, upper half by priority (58) | 57 | 55 |
+| The same, lower half (55) | 46 | 54 |
+
+Haiku says what an item is about. It does not know which way the stock goes, nor whether it moves at all. Good for sorting out noise, no reason to read one idea before another, except perhaps among falling ideas in wild stocks, where the readers' own lane
+already sorts by it. Nothing changed. Script: `score_triage_priority.py.txt`.
