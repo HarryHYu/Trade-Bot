@@ -261,3 +261,8 @@ On filings the shorts made +4.3%, on headlines +1.7%: a filing gives the reader 
 
 Every live short of the readers from 24 December on, in a stock that swings 4%+ a day, scored as above from the ledger. The first look is when 40 have run their five sessions, not earlier. 90% range above zero: one size step up. Below zero: the readers stop shorting.
 Anything else: one second look at 80 trades, and that one is final. **The longs get the same rule at 80 and 160 trades.** The five sets of unseen cases gave 732 long trades and +0.36% each, with a range that includes zero, so a range that still includes zero at 160 live trades ends the readers' longs.
+
+**Changed on 24 Dec at 01:50 UTC, before the first live reader trade (first run 07:25 UTC): what the readers get to read, not how they are judged.** Going through the raw items of 8 to 22 December, triage's priority let about one filing a day by a stock swinging 4%+ (and trading $20M+, at $5+) into the 40 ideas the readers
+take. The fifth test had 14 a day. The live test would have needed most of a year for its 40 shorts. Such filings (8-K, 6-K, since the last opening bell, not under a fixed rule) now go first, at most 6 of the 10 ideas of a run; 9 qualified on 23 December. The number of ideas a day, the instructions, the sizes and the pass marks stay.
+The daily review shows both live tests on lines of their own.
+

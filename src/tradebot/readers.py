@@ -65,7 +65,7 @@ class Reads(BaseModel):
 
 
 def _cfg() -> dict[str, Any]:
-    return {"enabled": False, "max_per_run": 10, "max_per_day": 40, "batch": 6, "dedupe_days": 5, "min_dollar_volume_usd": 2e6,
+    return {"enabled": False, "max_per_run": 10, "max_per_day": 40, "wild_per_run": 6, "batch": 6, "dedupe_days": 5, "min_dollar_volume_usd": 2e6,
             "short_min_price": 5.0, "short_min_dollar_volume_usd": 2e7} | (load_yaml("strategy.yaml").get("readers") or {})
 
 
@@ -128,7 +128,7 @@ def packet(cid: str, ticker: str, lead: Lead, item: Item) -> tuple[str, dict[str
     from . import facts
     L += [f"WARNING (looked up by code): {f}" for f in facts.no_buy(ticker)]
     L.append("Last 25 closes: " + " ".join(f"{x['t']:%m-%d}:{x['c']:.4g}" for x in b[-25:]))
-    return "\n".join(L), dict(ticker=ticker, price_usd=cl[-1] * fx, dv=dv)
+    return "\n".join(L), dict(ticker=ticker, price_usd=cl[-1] * fx, dv=dv, swing=round(st.stdev(rets[-60:]) * 100, 1))
 
 
 def _backdrop() -> str:
@@ -152,10 +152,12 @@ def _pool(room: int) -> list[tuple[int, str]]:
         seen = {k: v for k, v in (kv_get_json(db, "readers_seen") or {}).items() if v >= old.isoformat()}
         from .execution import LIVE
         held = set(db.scalars(select(Proposal.symbol).where(Proposal.state.in_(LIVE))))   # not open theses: those outlive their trades
+    first = _wild(since, held | set(seen), min(c.get("wild_per_run", 0), room))
+    with session() as db:
         rows = db.scalars(select(Lead).where(Lead.created_at >= since, Lead.signal_kind.not_in(["evaluated", "emergency"]))
                           .order_by(Lead.priority.desc()).limit(200)).all()
         rows = sorted({r.id: r for r in rows + _results(db, since)}.values(), key=lambda r: -r.priority)
-        out = []
+        out = first
         for r in rows:
             tk = (r.tickers or [""])[0].upper().strip()
             if not tk or tk in held or tk in {x[1] for x in out}:
@@ -168,22 +170,58 @@ def _pool(room: int) -> list[tuple[int, str]]:
     return out[:room * 3]
 
 
+def _wild(since: dt.datetime, skip: set[str], room: int) -> list[tuple[int, str]]:
+    """Filings since the last opening bell by stocks that swing 4%+ a day, trade $20M+ and cost $5+: the best ideas the readers were ever tested on (all agreed trades +1.8%,
+    shorts +4.3%, 487 cases), but by triage's priority only one a day got through. They go first, a few a run. Not those a fixed rule already shorts."""
+    from . import newshares, scan
+    day, best = f"{utcnow():%Y-%m-%d}", {}
+    with session() as db:
+        for it in db.scalars(select(Item).where(Item.source.in_(["sec/8-K", "sec/6-K"]), Item.observed_at >= since, Item.triaged.is_(True)).order_by(Item.id.desc())):
+            tk = ((it.meta or {}).get("ticker") or "").upper()
+            if tk and it.text and tk not in skip and (tk, day) not in _calm and (tk not in best or _worth(it) > best[tk][0]):
+                best[tk] = (_worth(it), it.id, it.published_at or it.observed_at)
+
+    def look(tk: str) -> bool:                       # prices are looked up outside the database session
+        try:
+            k = newshares.check(tk, best[tk][2], (4.0, 2e7, 5.0))
+        except Exception as e:
+            log.info("no swing for %s: %s", tk, type(e).__name__)
+            return False
+        if k and not k["wild"]:
+            _calm.add((tk, day))
+        return bool(k and k["wild"]) and not scan.flag(tk) and not newshares.flag(tk)
+    if len(_calm) > 5000:
+        _calm.clear()
+    tks = sorted(best, key=lambda tk: -best[tk][0])
+    with ThreadPoolExecutor(4) as ex:
+        good = [tk for tk, ok in zip(tks, ex.map(look, tks)) if ok][:max(room, 0)]
+    with session() as db:
+        return [(_lead_for(db, db.get(Item, best[tk][1])).id, tk) for tk in good]
+
+
+_calm: set[tuple[str, str]] = set()      # looked up today and not wild, liquid or dear enough
+_worth = lambda it: ((it.triage or {}).get("novelty") or 0) * ((it.triage or {}).get("materiality") or 0)
+
+
+def _lead_for(db: Any, it: Item, kind: str = "filing", theme: str = "Company filing") -> Lead:
+    """The lead triage made of this item, or one made now."""
+    ld = db.scalars(select(Lead).where(Lead.item_id == it.id)).first()
+    if ld is None:
+        tr = it.triage or {}
+        ld = Lead(item_id=it.id, tickers=[it.meta["ticker"]], theme=tr.get("driver") or theme, signal_kind=kind, priority=_worth(it), urgency="now", status="reviewed",
+                  summary=tr.get("reason") or "")
+        db.add(ld)
+        db.flush()
+    return ld
+
+
 def _results(db: Any, since: dt.datetime) -> list[Lead]:
     """Company results filed since then, including those triage made no lead of, at the priority triage gave them. They get no head
     start: on 720 unseen results the readers picked no better than chance (knowledge/replay/2026-12/prereg.md)."""
     rows = []
     for it in db.scalars(select(Item).where(Item.source == "sec/8-K", Item.observed_at >= since, Item.triaged.is_(True))):
-        if "2.02" not in ((it.meta or {}).get("items") or []):
-            continue
-        ld = db.scalars(select(Lead).where(Lead.item_id == it.id)).first()
-        if ld is None:
-            tr = it.triage or {}
-            ld = Lead(item_id=it.id, tickers=[it.meta["ticker"]], theme=tr.get("driver") or "Quarterly results", signal_kind="results",
-                      priority=(tr.get("novelty") or 0) * (tr.get("materiality") or 0), urgency="now", status="reviewed",
-                      summary=tr.get("reason") or "")
-            db.add(ld)
-            db.flush()
-        rows.append(ld)
+        if "2.02" in ((it.meta or {}).get("items") or []):
+            rows.append(_lead_for(db, it, "results", "Quarterly results"))
     return sorted(rows, key=lambda r: -r.priority)
 
 
@@ -276,7 +314,7 @@ def run() -> list[int]:
         a, b = got["a"].get(cid), got["b"].get(cid)
         ok, why = agreed(a, b, info)
         with session() as db:
-            log_decision(db, "read_twice", lid, ticker=info["ticker"], agreed=ok, reason=why,
+            log_decision(db, "read_twice", lid, ticker=info["ticker"], agreed=ok, reason=why, swing=info.get("swing"),
                          a=a.model_dump() if a else None, b=b.model_dump() if b else None)
         if not ok:
             r = a or b

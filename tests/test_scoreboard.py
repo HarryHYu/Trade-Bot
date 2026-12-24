@@ -66,3 +66,25 @@ def test_a_read_is_looked_at_again_after_ten_and_twenty_sessions(desk):
     old = [r for r in ledger.load("reads") if "move20" in r]
     assert len(old) == 10 and old[1]["move10"] == pytest.approx((1.01 ** 10 - 1) * 100, abs=.01) and old[1]["move20"] == pytest.approx((1.01 ** 20 - 1) * 100, abs=.01)
     assert len(scoreboard.relative(ledger.load("reads"), "move20")) == 10
+
+
+def test_the_live_test_is_shown_by_itself(desk):
+    for d in (8, 9, 10):
+        for i in range(10):
+            add(desk, f"T{i}", d, read("short" if i < 4 else "long"), read("short" if i < 4 else "long"), i < 7)
+    with db.session() as s:
+        for x in s.scalars(db.select(db.Decision)):
+            x.payload = x.payload | {"swing": 5.0 if x.payload["ticker"] != "T0" else 2.0}
+    scoreboard.update()
+    out = scoreboard.summary()
+    assert "shorts in stocks swinging 4%+ (judge at 40, then 80: prereg.md): 9 on" not in out      # nine trades are too few to show
+    for i in range(1, 4):
+        add(desk, f"T{i}", 11, read("short"), read("short"), True)
+    for i in range(4, 10):
+        add(desk, f"T{i}", 11, read(), read(), False)
+    with db.session() as s:
+        for x in s.scalars(db.select(db.Decision)):
+            x.payload = x.payload | {"swing": 5.0 if x.payload["ticker"] != "T0" else 2.0}
+    scoreboard.update()
+    out = scoreboard.summary()
+    assert "(judge at 40, then 80: prereg.md): 12 on 4 days" in out and "longs (judge at 80, then 160): 9 on" not in out

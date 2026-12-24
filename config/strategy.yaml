@@ -96,6 +96,7 @@ readers:
   enabled: true
   max_per_run: 10
   max_per_day: 40
+  wild_per_run: 6                # of these, first: filings by stocks swinging 4%+ a day, $20M+ a day, $5+ (their best test; triage let one a day through)
   time_stop_days: 5              # both replays: holding 5 sessions beat 10; the readers are asked about 5
   # Reader trades are held as tested: five sessions, a stop only for disasters, no moving to breakeven and no trailing. On 493 trades the
   # usual 1.5-ATR stop and trail made +0.6% each, this +1.4% (before allowing for the index). They buy at the next open, also as tested.

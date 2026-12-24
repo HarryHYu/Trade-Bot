@@ -62,7 +62,7 @@ def update(max_new: int = 150) -> int:
             continue
         if o:
             sign = lambda r: 1 if r["direction"] == "long" else -1
-            new.append(dict(id=did, ticker=p["ticker"], source=src.get(ref, ""), side=sign(p["a"]) if p.get("agreed") else 0,
+            new.append(dict(id=did, ticker=p["ticker"], source=src.get(ref, ""), side=sign(p["a"]) if p.get("agreed") else 0, swing=p.get("swing"),
                             p=round((p["a"]["p_beat_5d"] + p["b"]["p_beat_5d"]) / 2, 4),
                             score=round(sum((r["p_beat_5d"] - .5) * sign(r) for r in (p["a"], p["b"])) / 2, 4),
                             driver=p["a"]["driver"][:140]) | o)
@@ -127,7 +127,8 @@ def summary() -> str:
     out = [f"Reader skill over {len(rows)} ideas read (5 sessions, against the average idea of the same day, after costs):",
            f"  ranking {ic:+.2f} (chance alone reaches {1.65 / len(rows) ** .5:.2f}; the tests had +0.12 to +0.17 on news)"]
     for name, sub in (("both agree", rows), ("  news", [x for x in rows if x["source"] != "results"]), ("  results", [x for x in rows if x["source"] == "results"]),
-                      ("  chance said 55%+", [x for x in rows if x["p"] >= .55]), ("  chance said under 55%", [x for x in rows if x["p"] < .55])):
+                      ("  THE LIVE TEST: shorts in stocks swinging 4%+ (judge at 40, then 80: prereg.md)", [x for x in rows if x["side"] <= 0 and (x.get("swing") or 0) >= 4]),
+                      ("  THE LIVE TEST: longs (judge at 80, then 160)", [x for x in rows if x["side"] >= 0]), ("  chance said 55%+", [x for x in rows if x["p"] >= .55]), ("  chance said under 55%", [x for x in rows if x["p"] < .55])):
         t = trades(sub)
         if t:
             out.append(f"  {name}: {t['n']} on {t['days']} days, {t['right']:.0%} right, {t['mean']:+.1f}% each (90% range {t['low']:+.1f} to {t['high']:+.1f})")

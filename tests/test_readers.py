@@ -168,3 +168,27 @@ def test_only_live_positions_and_recent_reads_keep_a_name_out(desk):
         s.add(db.Item(source="sec/8-K", source_tier=1, external_id="n", title="8-K", text="RELEASE", triaged=True, triage={},
                       observed_at=readers.utcnow() + dt.timedelta(seconds=5), meta={"ticker": "BBB", "items": ["2.02"]}))
     assert "BBB" in names()                                                       # new results reopen it
+
+
+def test_filings_of_volatile_stocks_go_first_a_few_a_run(desk, monkeypatch):
+    from tradebot import newshares, scan
+    readers._calm.clear()
+    with db.session() as s:
+        for i, (tk, src, nov) in enumerate((("WILD", "sec/8-K", .2), ("WILD", "sec/8-K", .3), ("RULE", "sec/8-K", .9), ("CALM", "sec/6-K", .8), ("LATE", "sec/6-K", .8), ("WIL2", "sec/6-K", .1),
+                                            ("WIL3", "sec/6-K", .05), ("BODY", "sec/8-K", .9), ("FORM", "sec/4", .9))):
+            s.add(db.Item(source=src, source_tier=1, external_id=f"w{i}", title=f"w{i}", text="" if tk == "BODY" else "body", triaged=True, meta={"ticker": tk, "items": ["1.01"]},
+                          triage={"novelty": nov, "materiality": 1, "driver": "a contract", "reason": "r"}))
+    asked = []
+    monkeypatch.setattr(newshares, "check", lambda tk, at, floors: asked.append(tk) or (None if tk == "LATE" else {"wild": tk != "CALM"}))
+    monkeypatch.setattr(scan, "flag", lambda tk: "halted" if tk == "RULE" else None)
+    monkeypatch.setattr(newshares, "flag", lambda tk: None)
+    cfg = readers._cfg() | {"max_per_day": 10, "wild_per_run": 2}
+    monkeypatch.setattr(readers, "_cfg", lambda: cfg)
+    pool = readers._pool(5)
+    assert [t for _, t in pool][:3] == ["WILD", "WIL2", "AAA"] and sorted(asked) == ["CALM", "LATE", "RULE", "WIL2", "WIL3", "WILD"]
+    with db.session() as s:
+        ld = s.get(db.Lead, pool[0][0])
+        assert s.get(db.Item, ld.item_id).title == "w1" and ld.theme == "a contract"      # the more interesting of its two filings
+    readers._pool(5)
+    assert asked.count("CALM") == 1                                                       # a calm stock is looked up once a day
+    assert [t for _, t in readers._pool(1)][0] == "WILD" and [t for _, t in readers._pool(5)].count("WILD") == 1
