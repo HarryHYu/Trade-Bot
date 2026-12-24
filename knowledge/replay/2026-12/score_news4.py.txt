@@ -1,0 +1,42 @@
+# fourth test scoring, as pre-registered in prereg.md. Run only after the three new arms are locked and pushed.
+import io,contextlib,json,sys
+import numpy as np
+src=open("factor.py").read(); exec(src.split("for nm,L,ixf in")[0])
+R=load("../conf3/index.json","dec_newsA.json","dec_newsB.json","../conf3/cases.json","news 3"); IXX={c["id"]:c for c in json.load(open("../conf3/index.json"))}
+arm={k:json.load(open(f"dec_news{k}.json")) for k in("A","B","sonnet","haiku","rank")}
+rel={r["id"]:r["rel"] for r in R}; day={r["id"]:r["day"] for r in R}; ids=list(rel); agreeAB={r["id"]:r["agree"] for r in R}
+sg=lambda x:(x["p_beat_5d"]-.5)*(1 if x["direction"]=="long" else -1)
+sc={k:{i:(arm[k][i]["exp_excess_pct"] if k=="rank" else sg(arm[k][i])) for i in ids if i in arm[k]} for k in arm}
+def side(k,i):
+    x=arm[k].get(i)
+    if not x: return 0
+    if k=="rank": return {"long":1,"short":-1}.get(x["pick"],0)
+    return (1 if x["direction"]=="long" else -1) if x["trade"] else 0
+ok=lambda i,s:s>0 or (s<0 and IXX[i]["dv"]>=20 and IXX[i]["last"]>=5)          # shorts only where they can be borrowed, as in the third test
+def trades(nm,f):
+    v=[(max(-20,min(20,s*rel[i]))-cost(IXX[i]),day[i],s) for i in ids if (s:=f(i)) and ok(i,s)]
+    if len(v)<10: print(f"{nm:44s} n={len(v)}"); return None
+    x=[a for a,_,_ in v]; lo,hi,k=boot(x,[d for _,d,_ in v]); print(f"{nm:44s} n={len(v):3d} right {100*sum(a>0 for a in x)/len(x):3.0f}% mean {st.mean(x):+5.2f} (90% {lo:+.2f}..{hi:+.2f}) long {sum(s>0 for _,_,s in v)/len(v):.0%}"); return st.mean(x),lo
+both=lambda a,b:(lambda i:side(a,i) if side(a,i)==side(b,i) else 0)
+def ic(s):
+    k=list(s); a=np.array(rk([s[i] for i in k]),float); b=np.array(rk([rel[i] for i in k]),float); c=np.corrcoef(a,b)[0,1]; ds=sorted({day[i] for i in k}); by=C.defaultdict(list); [by[day[i]].append(j) for j,i in enumerate(k)]; rng=np.random.default_rng(3); v=[]
+    for _ in range(1000):
+        ix=np.concatenate([by[ds[q]] for q in rng.integers(0,len(ds),len(ds))]); v.append(np.corrcoef(a[ix],b[ix])[0,1])
+    return c,c/np.std(v)
+print("scoreable",len(ids),"| days",len(set(day.values())))
+ab=trades("Opus A + Opus B (known)",both("A","B")); m=trades("1. Opus A + Sonnet agree",both("A","sonnet"))
+mean=lambda *k:{i:st.mean(sc[q][i] for q in k) for i in ids if all(i in sc[q] for q in k)}
+c,t=ic(mean("A","sonnet")); print(f"   rank correlation of the mean chance {c:+.3f} ({t:+.1f} standard errors)")
+print("   -> replaces the pair:",bool(m and ab and m[0]>ab[0] and t>=2),"| proven edge:",bool(m and m[1]>0))
+for g in(("A","B"),("A","sonnet","haiku")): c,t=ic(mean(*g)); print(f"2. {'+'.join(g):22s} rank correlation {c:+.3f} ({t:+.1f})")
+bd=C.defaultdict(list); [bd[day[i]].append(i) for i in sc["rank"]]; pick={}
+for d,k in bd.items():
+    k=sorted(k,key=lambda i:sc["rank"][i]); n=max(1,round(len(k)/5)) if len(k)>=5 else 0
+    for i in k[:n]: pick[i]=-1
+    for i in k[len(k)-n:] if n else []: pick[i]=1
+trades("3. best fifth long, worst fifth short",lambda i:pick.get(i,0))
+print("-- also, not decisive")
+for k in arm: c,t=ic(sc[k]); print(f"{k:8s} rank correlation {c:+.3f} ({t:+.1f})"); trades("   its own trades",lambda i,k=k:side(k,i))
+for a,b in(("A","haiku"),("sonnet","haiku"),("A","rank"),("sonnet","rank")): trades(f"{a} + {b} agree",both(a,b))
+trades("A + B + Sonnet agree",lambda i:side("A",i) if side("A",i)==side("B",i)==side("sonnet",i) else 0)
+trades("Haiku says nothing or the opposite of A+B",lambda i:side("A",i) if side("A",i)==side("B",i)!=side("haiku",i) else 0)
