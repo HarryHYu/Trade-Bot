@@ -43,3 +43,5 @@ their kind by 1.2%, which is not the readers' doing). t-values count each of the
 - It confirms the live rule: first places for shorts in wild stocks. After costs of about 0.6% that is some 2.4% a trade; a long in a calm stock keeps about 0.7%. Eight weeks of one autumn; the live test decides.
 - Consequence for the money, to be looked at in January: the step with proof (readers) gets 20% of the budget, the step without (explorers, and Sonnet's choosing from their reports) 25 and 7%. The readers' lane already covers all filings of wild, liquid stocks (about 8 to 15 a day), so more money for them only
   helps if `max_per_run` is reached; look at that first.
+- **Should the readers also read Sonnet's picks?** (They never see them.) On the 47 December picks that can be ranked, the readers had read them in the first replay: their order agreed with the rank among the kind no better than chance (-0.02), and both wanted only 10 of them. Nothing speaks for it; not built. On all 200 desk stories the
+  nine wild shorts both wanted made +11% over their kind.
