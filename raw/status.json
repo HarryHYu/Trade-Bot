@@ -1,32 +1,32 @@
 {
- "at": "2026-12-24T22:22:28",
+ "at": "2026-12-24T22:52:28",
  "started": "2026-12-24T20:50:29",
  "code": "7a6e705083",
  "items_24h": {
   "news/diesel crack spread": 116,
-  "news/consumer-heat": 95,
-  "news/supply-shocks": 73,
-  "gnews-roblox": 66,
-  "news/oil-supply": 58,
-  "news/Japan Tobacco Imperial": 56,
-  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 56,
-  "gnews-oil": 51,
-  "news/datacenters": 48,
-  "news/animal-disease": 45,
-  "news/IREN financing": 39,
-  "news/trade-rules": 39,
+  "news/consumer-heat": 93,
+  "news/supply-shocks": 71,
+  "gnews-roblox": 63,
+  "news/Japan Tobacco Imperial": 57,
+  "news/oil-supply": 56,
+  "gnews-oil": 49,
+  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 48,
+  "news/datacenters": 45,
+  "news/animal-disease": 43,
   "sec/EFFECT": 39,
+  "news/IREN financing": 38,
   "news/cyber": 36,
-  "news/takeovers": 36,
+  "news/trade-rules": 36,
+  "news/takeovers": 35,
   "news/Imperial Brands Altria extension": 34,
-  "news/recalls": 32,
+  "news/recalls": 33,
   "news/chips": 30,
   "reuters-business": 28,
-  "news/collapses": 27,
-  "roblox/top-earning": 25,
-  "roblox/top-playing-now": 25,
-  "steam/players": 25,
-  "news/David Jones preferred bidder": 22,
+  "news/collapses": 26,
+  "news/David Jones preferred bidder": 24,
+  "roblox/top-earning": 24,
+  "roblox/top-playing-now": 24,
+  "steam/players": 24,
   "news/Imperial Brands due diligence": 20
  },
  "leads_24h": {
@@ -35,14 +35,13 @@
   "evaluated/filtered": 7,
   "evaluated/new": 3,
   "filing/reviewed": 1,
-  "official/new": 3,
-  "official/reviewed": 53,
+  "official/reviewed": 55,
   "results/reviewed": 2
  },
  "decisions_24h": {
   "closed": 1,
   "emergency_check": 1,
-  "evaluated": 23,
+  "evaluated": 24,
   "fast_lane": 1,
   "inbox_imported": 9,
   "lead_dismissed": 9,
@@ -64,8 +63,8 @@
    0.149
   ],
   "evaluate": [
-   23,
-   0.814
+   24,
+   0.841
   ],
   "evaluate_emergency": [
    1,
@@ -92,74 +91,62 @@
    0.354
   ],
   "selftest": [
-   126,
-   0.977
+   110,
+   0.851
   ],
   "thesis_extract": [
    9,
    0.017
   ],
   "triage": [
-   1512,
-   0.427
+   1472,
+   0.415
   ]
  },
  "items_1h": {
-  "news/collapses": 7,
-  "news/recalls": 6,
-  "news/diesel crack spread": 4,
-  "news/oil-supply": 4,
-  "news/supply-shocks": 4,
-  "gnews-oil": 3,
+  "news/collapses": 5,
+  "news/recalls": 5,
+  "news/consumer-heat": 3,
+  "news/oil-supply": 3,
   "news/strikes": 3,
+  "news/supply-shocks": 3,
+  "news/David Jones preferred bidder": 2,
   "news/IREN registered direct offering": 2,
-  "news/Petronet board meeting results": 2,
-  "news/Search: Nscale financing Nvidia guarante": 2,
-  "news/consumer-heat": 2,
-  "news/fda": 2,
+  "news/box-office": 2,
+  "news/cyber": 2,
+  "news/plant-outages": 2,
   "news/short-reports": 2,
-  "news/trade-rules": 2,
+  "gnews-roblox": 1,
   "news/Baltic Exchange tanker report TD3C": 1,
-  "news/Bloom Energy Oracle": 1,
+  "news/CVR Energy Icahn shares sale": 1,
+  "news/CoreWeave convertible": 1,
   "news/CoreWeave missed payment": 1,
-  "news/David Jones preferred bidder": 1,
   "news/GRAIL Galleri coverage insurer": 1,
   "news/IREN at-the-market": 1,
+  "news/IREN financing": 1,
   "news/IREN proposed offering": 1,
   "news/IREN sales agreement increase": 1,
-  "news/Icahn Enterprises tender results": 1,
+  "news/Japan Tobacco Imperial": 1,
   "news/Melrose rival bid": 1,
   "news/Nebius prepayment": 1
  },
  "leads_1h": {
-  "official/new": 3,
-  "official/reviewed": 1
+  "official/reviewed": 4
  },
  "decisions_1h": {
-  "evaluated": 1,
-  "proposed": 1,
-  "read_twice": 8,
-  "thesis_opened": 1
+  "evaluated": 2
  },
  "spend_1h": {
   "evaluate": [
-   1,
-   0.024
-  ],
-  "reader_a": [
    2,
-   0.172
-  ],
-  "reader_b": [
-   2,
-   0.177
+   0.051
   ],
   "triage": [
-   49,
-   0.016
+   43,
+   0.013
   ]
  },
- "untriaged": 0,
+ "untriaged": 1,
  "missions_24h": {
   "done": 47,
   "failed: messages.N.content.N: Invalid `encrypted_content` in `search_result` block": 7
@@ -167,7 +154,7 @@
  "missions_waiting": 5,
  "opus_queue": {
   "waiting": 17,
-  "oldest_hours": 45.4,
+  "oldest_hours": 45.9,
   "in_work": 0
  },
  "health": {},
@@ -292,16 +279,16 @@
  ],
  "allowance_usd": {
   "day": 18.57,
-  "left": 4.69,
+  "left": 4.66,
   "readers": 2.09,
   "explore": -0.59,
-  "evaluate": 0.56,
+  "evaluate": 0.53,
   "research": 1.82,
   "review": 0.93
  },
  "borrow_list": 18771,
  "disk_free_gb": 93.0,
  "errors_since_start": {
-  "tradebot.collectors._safe_page:240 WARNING": 27
+  "tradebot.collectors._safe_page:240 WARNING": 36
  }
 }
