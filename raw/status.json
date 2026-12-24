@@ -1,32 +1,32 @@
 {
- "at": "2026-12-24T08:02:31",
+ "at": "2026-12-24T08:32:31",
  "started": "2026-12-24T06:30:31",
  "code": "51c04ec64a",
  "items_24h": {
   "sec/4": 943,
-  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 712,
+  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 688,
   "sec/8-K": 198,
   "sec/6-K": 130,
   "news/consumer-heat": 123,
-  "news/supply-shocks": 88,
+  "news/supply-shocks": 87,
+  "news/Japan Tobacco Imperial": 76,
   "gnews-roblox": 74,
-  "news/Japan Tobacco Imperial": 72,
-  "news/animal-disease": 71,
+  "news/animal-disease": 73,
   "news/cyber": 66,
-  "news/oil-supply": 51,
-  "gnews-oil": 45,
-  "news/trade-rules": 45,
-  "news/S&P Nvidia downgrade": 43,
+  "news/oil-supply": 50,
+  "gnews-oil": 46,
+  "news/trade-rules": 44,
+  "news/Imperial Brands Altria extension": 43,
+  "news/S&P Nvidia downgrade": 42,
+  "news/diesel crack spread": 41,
   "news/datacenters": 40,
   "sec/EFFECT": 39,
+  "news/recalls": 38,
   "news/IREN financing": 37,
-  "news/Imperial Brands Altria extension": 37,
-  "news/diesel crack spread": 37,
-  "news/recalls": 37,
   "news/DayOne licence": 36,
-  "news/collapses": 32,
-  "news/Imperial Brands due diligence": 31,
-  "reuters-business": 31,
+  "news/Imperial Brands due diligence": 36,
+  "reuters-business": 34,
+  "news/collapses": 31,
   "news/biotech": 29
  },
  "leads_24h": {
@@ -35,7 +35,7 @@
   "evaluated/new": 8,
   "filing/reviewed": 1,
   "official/new": 1,
-  "official/reviewed": 79,
+  "official/reviewed": 85,
   "results/reviewed": 2
  },
  "decisions_24h": {
@@ -58,7 +58,7 @@
   ],
   "evaluate": [
    28,
-   0.846
+   0.863
   ],
   "evaluate_emergency": [
    3,
@@ -89,68 +89,55 @@
    0.009
   ],
   "triage": [
-   3846,
-   0.888
+   3847,
+   0.894
   ]
  },
  "items_1h": {
-  "gnews-oil": 9,
-  "news/Japan Tobacco Imperial": 8,
-  "news/oil-supply": 7,
-  "news/Vicinity guidance David Jones": 5,
-  "gnews-roblox": 4,
-  "news/IREN financing": 2,
-  "news/Imperial Brands Altria extension": 2,
-  "news/Imperial Brands due diligence": 2,
+  "news/Imperial Brands Altria extension": 8,
+  "news/Imperial Brands due diligence": 7,
+  "news/takeovers": 7,
+  "news/Japan Tobacco Imperial": 6,
+  "gnews-oil": 4,
+  "news/Vicinity guidance David Jones": 4,
+  "news/chips": 4,
+  "news/diesel crack spread": 4,
+  "reuters-business": 4,
+  "news/consumer-heat": 3,
+  "news/oil-supply": 3,
+  "gnews-roblox": 2,
+  "news/Nvidia receives Nasdaq notice": 2,
   "news/Oracle Moody's downgrade": 2,
-  "news/ZIM special dividend": 2,
   "news/animal-disease": 2,
-  "news/chips": 2,
-  "news/consumer-heat": 2,
   "news/cyber": 2,
-  "news/takeovers": 2,
-  "news/ByteDance data centre loans Johor": 1,
-  "news/Core Scientific 8-K": 1,
-  "news/Core Scientific lease amendment CoreWeav": 1,
+  "news/outbreaks": 2,
+  "news/supply-shocks": 2,
+  "news/Altria bridge loan Imperial": 1,
+  "news/Altria does not intend Imperial": 1,
   "news/CoreWeave bond yield": 1,
   "news/CoreWeave bonds yield": 1,
   "news/Gigabyte Entity List": 1,
-  "news/Hormuz transits resume": 1,
-  "news/IREN Mackenzie": 1,
-  "news/IREN registered direct offering": 1,
-  "news/MARA convertible": 1
+  "news/Hormuz LNG tanker": 1,
+  "news/Hormuz transits resume": 1
  },
  "leads_1h": {
-  "filing/reviewed": 1,
   "official/new": 1,
-  "official/reviewed": 2,
-  "results/reviewed": 2
+  "official/reviewed": 6
  },
  "decisions_1h": {
-  "evaluated": 2,
-  "proposed": 1,
-  "read_twice": 10,
-  "thesis_opened": 1
+  "evaluated": 2
  },
  "spend_1h": {
   "evaluate": [
    2,
-   0.051
-  ],
-  "reader_a": [
-   2,
-   0.232
-  ],
-  "reader_b": [
-   2,
-   0.228
+   0.061
   ],
   "triage": [
-   59,
-   0.018
+   83,
+   0.027
   ]
  },
- "untriaged": 0,
+ "untriaged": 2,
  "missions_24h": {
   "done": 67,
   "failed: messages.N.content.N: Invalid `encrypted_content` in `search_result` block": 44,
@@ -160,7 +147,7 @@
  "missions_waiting": 5,
  "opus_queue": {
   "waiting": 26,
-  "oldest_hours": 46.1,
+  "oldest_hours": 46.6,
   "in_work": 0
  },
  "health": {},
@@ -206,17 +193,17 @@
  ],
  "allowance_usd": {
   "day": 18.57,
-  "left": 8.74,
+  "left": 8.69,
   "readers": 3.25,
   "explore": -0.59,
-  "evaluate": 0.99,
+  "evaluate": 0.95,
   "research": 3.97,
   "review": 0.93
  },
  "borrow_list": 18885,
  "disk_free_gb": 93.5,
  "errors_since_start": {
-  "tradebot.collectors._safe_page:240 WARNING": 27,
-  "tradebot.telegram.listen_forever:484 ConnectError": 1
+  "tradebot.collectors._safe_page:240 WARNING": 36,
+  "tradebot.telegram.listen_forever:484 ConnectError": 2
  }
 }
