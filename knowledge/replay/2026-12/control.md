@@ -26,3 +26,20 @@ quarter of its own, turnover and price within a factor of three (at least ten su
 
 **For the next reviews.** Use this measure (script: `control.py.txt`; it needs the exported `leads.json`, their price histories and a table of daily prices and volumes of all US stocks) and not "right against the S&P 500". Look again at the end of January, when about three times as many
 ideas have finished: if Sonnet's picks still rank no better than its rejects, the shortlist should be made by something cheaper, and the explorers' money should go elsewhere.
+
+## The same measure on the readers' tests (3,930 cases, 28 October to 16 December; all of them used before, so a check and not a test)
+
+From the next open to the fifth close, before costs, single moves capped at 20%. "Over its kind" is against stocks with the same swing, turnover and price; "over the week's cases" also takes off what the cases that were not traded did against theirs (results filings as a whole beat
+their kind by 1.2%, which is not the readers' doing). t-values count each of the eight weeks as one group.
+
+| Both readers want | trades | rank among its kind | over its kind | over the week's cases as well | by test |
+|---|---|---|---|---|---|
+| **Shorts, swing 4%+ a day** | 113 | 60% | +3.6% (t 4.6) | **+3.0% (t 4.6)** | +4.7, +0.8, +3.2, +3.8 |
+| **Longs, swing under 4%** | 561 | 56% | +1.3% (t 8.3) | **+0.9% (t 4.7)** | +1.0, +1.8, +0.8, +0.3 |
+| Shorts, swing under 4% | 105 | 56% | +1.2% (t 1.5) | +1.6% (t 2.1) | +2.1, +5.1, +0.2, +0.4 |
+| Longs, swing 4%+ | 291 | 52% | +0.5% (t 0.7) | +0.8% (t 1.0) | +1.5, +0.2, +4.8, -1.0, -0.6 |
+
+- Unlike Sonnet's shortlist, the readers do choose: the order of their probabilities agrees with the rank among the kind (correlation +0.089, five and a half standard errors). It stays with stocks that also had the same move over the last 20 sessions (+3.9% and +1.3%), so it is not momentum.
+- It confirms the live rule: first places for shorts in wild stocks. After costs of about 0.6% that is some 2.4% a trade; a long in a calm stock keeps about 0.7%. Eight weeks of one autumn; the live test decides.
+- Consequence for the money, to be looked at in January: the step with proof (readers) gets 20% of the budget, the step without (explorers, and Sonnet's choosing from their reports) 25 and 7%. The readers' lane already covers all filings of wild, liquid stocks (about 8 to 15 a day), so more money for them only
+  helps if `max_per_run` is reached; look at that first.

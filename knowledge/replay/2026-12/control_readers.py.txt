@@ -1,0 +1,77 @@
+# the readers' agreed trades of every test, ranked among all US stocks of the same kind (swing, price, turnover) from the next open to the fifth close
+import json,os,numpy as np,collections as C,datetime as dt,statistics as st
+S=os.environ["S"]; K=S+"/wt/knowledge/replay/2026-12/"
+z=np.load(S+"/edgar/mat.npz"); T=list(z["T"]); D=[str(d) for d in z["days"]]; O,Cl,V,P=(z[k].astype(float) for k in "OCVP"); at={t:i for i,t in enumerate(T)}; ix={d:i for i,d in enumerate(D)}
+Cl[Cl<=0]=np.nan; O[O<=0]=np.nan; R=Cl[:,1:]/Cl[:,:-1]-1; G={}
+np.seterr(all="ignore")
+def day(j):
+    if j not in G: G[j]=np.nanstd(R[:,j-61:j-1],axis=1),np.nanmedian((P*V)[:,j-20:j],axis=1),Cl[:,j+4]/O[:,j]-1,P[:,j-1]
+    return G[j]
+I=lambda p:{c["id"]:c for c in json.load(open(p))}
+sets=dict(shorts5=(I(K+"shorts5_test_cases.json"),"shorts5"),shorts6=(I(K+"shorts6_test_cases.json"),"shorts6"),calm8=(I(K+"calm8_test_cases.json"),"calm8"),
+ confirm=(I(S+"/conf/index.json"),"confirm"),results=(I(S+"/conf2/index.json"),"results"),news3=(I(S+"/conf3/index.json"),"news3"))
+rows=[]
+for nm,(X,f) in sets.items():
+    A,B=(json.load(open(K+f"decisions_{f}_{q}.json")) for q in "ab"); n=0
+    for i,c in X.items():
+        a,b=A.get(i),B.get(i); s=at.get(c["tk"]); j=ix.get(c.get("entry_day") or "")
+        if not a or not b or s is None or j is None or j+4>=len(D) or j<62: continue
+        vol,usd,fw,px=day(j)
+        if not (np.isfinite(fw[s]) and vol[s]>0 and usd[s]>0): continue
+        near=np.isfinite(fw)&(vol>vol[s]/1.25)&(vol<vol[s]*1.25)&(usd>usd[s]/3)&(usd<usd[s]*3)&(px>px[s]/3)&(px<px[s]*3); near[s]=False
+        if near.sum()<10: continue
+        n+=1; sg=lambda x:1 if x["direction"]=="long" else -1
+        ag=sg(a) if a["trade"] and b["trade"] and a["direction"]==b["direction"] else 0
+        rows.append(dict(set=nm,tk=c["tk"],day=D[j],vol=vol[s],px=px[s],usd=usd[s],own=fw[s]*100,kind=np.median(fw[near])*100,kmean=np.clip(fw[near],-.2,.2).mean()*100,rank=(fw[s]>fw[near]).mean()*100,agree=ag,score=st.mean((q["p_beat_5d"]-.5)*sg(q) for q in (a,b))))
+    print(nm,"cases",len(X),"ranked",n)
+
+# ---- part 2 ----
+import json,os,numpy as np,collections as C,datetime as dt,statistics as st
+S=os.environ["S"]; wk=lambda d:"%d-%02d"%dt.date.fromisoformat(d).isocalendar()[:2]
+def t(v,g):
+    m=np.mean(v); w=C.defaultdict(float)
+    for x,q in zip(v,g): w[q]+=x-m
+    k=len(w); return m/(sum(x*x for x in w.values())*k/(k-1))**.5*len(v)
+# second kind: also the same move over the last 20 sessions (within 8 points, or a quarter of its size) 
+mom={}
+def moms(j):
+    if j not in mom: mom[j]=Cl[:,j-1]/Cl[:,j-21]-1
+    return mom[j]
+spy=json.load(open(S+"/edgar/spy2.json"))
+for r in rows:
+    s=at[r["tk"]]; j=ix[r["day"]]; vol,usd,fw,px=day(j); m=moms(j)
+    near=np.isfinite(fw)&(vol>vol[s]/1.35)&(vol<vol[s]*1.35)&(usd>usd[s]/5)&(usd<usd[s]*5)&(np.abs(m-m[s])<max(.05,abs(m[s])/3)); near[s]=False
+    r["n2"]=int(near.sum()); r["k2"]=np.clip(fw[near],-.2,.2).mean()*100 if near.sum()>=10 else None; r["r2"]=(fw[s]>fw[near]).mean()*100 if near.sum()>=10 else None; r["mom"]=m[s]*100
+def show(n,L):
+    if len(L)<10: return print(f"  {n:34s} {len(L):4d}")
+    g=[wk(r["day"]) for r in L]; e=[np.clip(r["agree"]*(r["own"]-r["kmean"]),-20,20) for r in L]; L2=[r for r in L if r["k2"] is not None]; e2=[np.clip(r["agree"]*(r["own"]-r["k2"]),-20,20) for r in L2]
+    byw=C.defaultdict(list); [byw[q].append(x) for q,x in zip(g,e)]
+    print(f"  {n:34s} {len(L):4d} | over its kind {np.mean(e):+5.2f}% (t by week {t(e,g):+.1f}, median {np.median(e):+.2f}) | also same momentum {np.mean(e2):+5.2f}% (t {t(e2,[wk(r['day']) for r in L2]):+.1f}, {len(L2)}) | mean 20-day move {np.mean([r['mom'] for r in L]):+.0f}% | "+" ".join(f"{q[-2:]}:{np.mean(v):+.1f}({len(v)})" for q,v in sorted(byw.items())))
+for nm in list(sets):
+    print(nm); L=[r for r in rows if r["set"]==nm]
+    show("longs calm",[r for r in L if r["agree"]>0 and r["vol"]<.04]); show("longs wild",[r for r in L if r["agree"]>0 and r["vol"]>=.04]); show("shorts calm",[r for r in L if r["agree"]<0 and r["vol"]<.04]); show("shorts wild",[r for r in L if r["agree"]<0 and r["vol"]>=.04])
+print("ALL"); L=rows
+show("longs calm",[r for r in L if r["agree"]>0 and r["vol"]<.04]); show("longs wild",[r for r in L if r["agree"]>0 and r["vol"]>=.04]); show("shorts calm",[r for r in L if r["agree"]<0 and r["vol"]<.04]); show("shorts wild",[r for r in L if r["agree"]<0 and r["vol"]>=.04])
+json.dump(rows,open(S+"/expl/readers_kind2.json","w"),default=float)
+
+# ---- part 3 ----
+import json,os,numpy as np,collections as C,datetime as dt
+S=os.environ["S"]; rows=json.load(open(S+"/expl/readers_kind2.json")); wk=lambda d:"%d-%02d"%dt.date.fromisoformat(d).isocalendar()[:2]
+cl=lambda x:float(np.clip(x,-20,20))
+for r in rows: r["x"]=cl(r["own"]-r["kmean"]); r["w"]=r["vol"]>=.04
+def t(v,g):
+    m=np.mean(v); w=C.defaultdict(float); [w.__setitem__(q,w[q]+x-m) for x,q in zip(v,g)]; k=len(w); return m/(sum(x*x for x in w.values())*k/(k-1))**.5*len(v)
+print("what ALL cases of a set did against their kind (as if long)")
+for s in dict.fromkeys(r["set"] for r in rows):
+    for w in (0,1):
+        L=[r for r in rows if r["set"]==s and r["w"]==w]
+        if len(L)>20: print(f"  {s:8s} {'wild' if w else 'calm'} {len(L):4d}: {np.mean([r['x'] for r in L]):+5.2f}% (t by week {t([r['x'] for r in L],[wk(r['day']) for r in L]):+.1f})")
+# net: trade against kind, minus the other cases of the same set, swing group and week against theirs
+by=C.defaultdict(list); [by[r["set"],r["w"],wk(r["day"])].append(r) for r in rows]
+for r in rows:
+    o=[q["x"] for q in by[r["set"],r["w"],wk(r["day"])] if q is not r]; r["net"]=r["x"]-np.mean(o) if len(o)>=5 else None
+print("the readers' trades against the other cases of the same week and set, both measured against their kind; before costs")
+for side,w,n in ((1,0,"longs calm"),(1,1,"longs wild"),(-1,0,"shorts calm"),(-1,1,"shorts wild")):
+    L=[r for r in rows if r["agree"]==side and r["w"]==w and r["net"] is not None]; v=[side*r["net"] for r in L]
+    u=[r for r in L if r["set"] not in ("confirm",)]
+    print(f"  {n:12s} {len(L):4d} {np.mean(v):+5.2f}% (t by week {t(v,[wk(r['day']) for r in L]):+.1f}) | per set "+" ".join(f"{s}:{np.mean([side*r['net'] for r in L if r['set']==s]):+.1f}({sum(r['set']==s for r in L)})" for s in dict.fromkeys(r["set"] for r in L)))
