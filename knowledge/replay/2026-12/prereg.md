@@ -243,3 +243,21 @@ readers, same instructions.
 
 **Main question and pass mark as in the fifth test:** shorts both want, five sessions from the next open, after costs, capped at 20%, against the average case of the same day; at least 40 trades and a 90% range above zero. **What follows** is also the same: pass, the live
 readers' shorts in such stocks go up one size step; range below zero, the readers stop shorting; anything else, nothing changes. The fifth and sixth together are reported, without consequences.
+
+### Result of the sixth test (24 Dec): not passed, by a hair
+
+749 of 754 cases could be scored. Neither reader looked at anything outside its file.
+
+| | Trades | Right | Mean after costs | 90% range |
+|---|---|---|---|---|
+| **Shorts both want (main question)** | 40 | 55% | **+1.70%** | -0.03 to +3.51 |
+| Longs both want | 150 | 49% | -0.65% | -1.88 to +0.62 |
+| All both want | 190 | 51% | -0.16% | -1.22 to +1.00 |
+
+The range had to be above zero and is not, so **nothing changes: the readers' shorts keep their size.** Fifth and sixth together, as announced: shorts +2.96% (77 trades, 62% right, range +1.38 to +4.59), longs -0.09% (246, range -1.28 to +1.08).
+On filings the shorts made +4.3%, on headlines +1.7%: a filing gives the reader something the price does not yet show, a headline mostly does not.
+
+## The seventh test is the live one (fixed 24 Dec, before the first live reader trade)
+
+Every live short of the readers from 24 December on, in a stock that swings 4%+ a day, scored as above from the ledger. The first look is when 40 have run their five sessions, not earlier. 90% range above zero: one size step up. Below zero: the readers stop shorting.
+Anything else: one second look at 80 trades, and that one is final. **The longs get the same rule at 80 and 160 trades.** The five sets of unseen cases gave 732 long trades and +0.36% each, with a range that includes zero, so a range that still includes zero at 160 live trades ends the readers' longs.

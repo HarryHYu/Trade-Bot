@@ -40,3 +40,26 @@ of them get squeezed.
 **Test on the older period, same script (`realcash.py`), five sessions.**
 A. The new-share rule stops shorting companies with 4+ quarters of cash or a profit if that group averages under +1% there too, and less than the others.
 B. Doubled and halted stocks without US quarterly numbers get one size step more if they average +5% or more with t of 2 or above, and more than the rest.
+
+## Result of A and B (24 Dec): both go live
+
+Five sessions, January 2022 to September 2025, the live trade with all its costs.
+
+| | Cases | Mean | t | Years |
+|---|---|---|---|---|
+| New shares, 4+ quarters of cash or a profit | 134 | -0.6% | -0.4 | |
+| New shares, all others | 238 | +1.2% | 0.7 | |
+| **Doubled and halted, no US quarterly numbers** | 222 | **+10.6%** | 3.5 | +14, +10, +12, +6 |
+| Doubled and halted, the rest | 502 | about +4.2% | | |
+
+**A. passed** (under +1% and less than the others): the new-share rule no longer shorts a company that does not need the money. Honest note: the new-share shorts as a whole made only +0.6% in these years. They keep the smallest claim of the three rules.
+**B. passed** (+5% with t of 2 or more, and more than the rest): halted stocks of such companies get one size step more. The doubled ones already have the largest size allowed, so nothing changes there. Whether these shares can be borrowed is checked live; the study cannot know it.
+
+## The warning on the readers' own cases (used data, only to see what the ban would do)
+
+3,266 cases, all five sets of unseen cases the readers were tested on: in the 76 under the warning the stock lagged the day's average by 4.1% (range -6.5 to -1.7). The readers wanted to buy ten of them and lost 5.4% each; their other 722 buys made +0.4%. They shorted 20 and made +6.2%.
+
+## How the live check was tested
+
+`cash.py` reads each company's own reports at the SEC on demand. On 193 real companies it gave the same answer as the study in 189. In three of the other four the live answer was the better one (reports filed in the last weeks, which the study's tables did not have yet); the fourth was
+a rounding fault, now fixed.
