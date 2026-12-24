@@ -23,6 +23,7 @@ SLIP_OF_SWING = 0.05       # wild stocks have wide spreads: 5% of a normal day's
 SLIPPAGE_MAX = 0.01
 COMMISSION_PER_SHARE = 0.005
 COMMISSION_MIN = 1.0
+TAXES = {".L": (.005, 0), ".IR": (.01, 0), ".TW": (0, .003), ".TWO": (0, .003), ".HK": (.001, .001), ".NS": (.001, .001), ".BO": (.001, .001)}   # the state's share of a purchase and of a sale
 log = logging.getLogger(__name__)
 NY = ZoneInfo("America/New_York")
 ACTING = threading.RLock()  # one thing at a time touches cash and holdings: the trading pass and /flatten run in different threads
@@ -293,6 +294,7 @@ class SimBroker:
     def _fill(self, db, o: SimOrder, px: float, slip: float) -> None:
         px = px * (1 + slip) if o.side == "buy" else px * (1 - slip)
         fee = min(max(COMMISSION_MIN, COMMISSION_PER_SHARE * abs(o.qty)), 0.01 * abs(o.qty) * px)  # IBKR-style: $1 minimum, 1% maximum
+        fee += abs(o.qty) * px * TAXES.get("." + o.symbol.upper().rpartition(".")[2], (0, 0))[o.side != "buy"]
         signed = o.qty if o.side == "buy" else -o.qty
         pos = db.get(SimPosition, o.symbol)
         if pos is None:

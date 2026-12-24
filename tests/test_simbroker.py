@@ -36,6 +36,18 @@ def test_buy_sell_cash_commission_and_pnl(sim):
     assert float(b.account()["equity"]) == pytest.approx(10000 - 1000.5 - 1 + 1099.45 - 1)
 
 
+def test_the_state_takes_its_share_where_it_does(sim, monkeypatch):
+    b, prices = sim
+    fees = {}
+    for i, (sym, side) in enumerate((("XYZ", "sell"), ("2451.TW", "sell"), ("2451.TW", "buy"), ("ABC.L", "buy"), ("ABC.L", "sell"))):
+        prices[sym] = 100.0
+        monkeypatch.setattr(simbroker, "tradable_now", lambda s: True)
+        b.submit_bracket(sym, side, 10, None, None, f"t{i}")
+        fees[sym, side] = b.order_by_client_id(f"t{i}")["commission"]
+    assert fees["XYZ", "sell"] == fees["2451.TW", "buy"] == fees["ABC.L", "sell"] == pytest.approx(1.0)
+    assert fees["2451.TW", "sell"] == pytest.approx(1 + 3, abs=.01) and fees["ABC.L", "buy"] == pytest.approx(1 + 5, abs=.01)
+
+
 def test_short_and_idempotent_orders(sim):
     b, prices = sim
     b.submit_bracket("XYZ", "sell", 5, None, None, "s1")

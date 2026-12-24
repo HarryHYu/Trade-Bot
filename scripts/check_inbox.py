@@ -1,6 +1,7 @@
 """Reads the files in inbox/ the way the bot will, in a throw-away database, and prints the tier and plan of each. Nothing is sent or traded."""
 from __future__ import annotations
 
+import json
 import sys
 import tempfile
 from pathlib import Path
@@ -19,6 +20,14 @@ def main() -> int:
         sources.add = lambda *a, **k: None
         inbox.append_lesson = lambda *a, **k: None
         assert armed                                                # its messages go through send_later above
+        waits = {}
+        for f in inbox.INBOX.glob("*.json"):
+            try:
+                raw = json.loads(f.read_text())
+                waits |= {f.name: {k: str(inbox._moment(raw[k])) + " UTC" for k in ("not_before", "enter_by") if raw.get(k)}}
+            except Exception:                                       # it is reported as faulty below
+                pass
+        early, inbox._too_early = inbox._too_early, lambda raw: early(raw) and False       # read now what waits for its moment
         closes = [f for f in inbox.INBOX.glob("*.json") if '"close"' in f.read_text()[:200]]
         real = inbox._end, ledger.reject
         inbox._end = lambda name, raw: print(f"{name}: ends every open idea on {raw['close'].upper()}: {raw['reason']}")
@@ -27,6 +36,10 @@ def main() -> int:
             ids = inbox.import_inbox()
         finally:
             inbox._end, ledger.reject = real
+            inbox._too_early = early
+        for name, w in sorted(waits.items()):
+            if w:
+                print(f"{name}: waits, {w}")
         with db.session() as s:
             for i in ids:
                 t = s.get(db.Thesis, i)

@@ -3,6 +3,7 @@ The thinking happens there; here we only validate, apply hard caps, and hand the
 or, with "close", ends one, or, with "rejected", lists what was looked at and thrown away. The format is in inbox/README.md."""
 from __future__ import annotations
 
+import datetime as dt
 import json
 import logging
 from pathlib import Path
@@ -22,6 +23,20 @@ EXITS = {"stop_pct": (1, 60), "stop_atr_mult": (.5, 10), "breakeven_at_r": (.3, 
 def _imported() -> set[str]:
     with session() as db:
         return {d.ref for d in db.scalars(select(Decision).where(Decision.kind == "inbox_imported"))}
+
+
+def _moment(text: str) -> dt.datetime:
+    t = dt.datetime.fromisoformat(text)
+    if t.tzinfo is None:
+        raise ValueError(f"{text} needs its time zone, like 2026-12-29T05:05Z")
+    return t.astimezone(dt.UTC).replace(tzinfo=None)
+
+
+def _too_early(raw: dict) -> bool:
+    """A file may wait for its moment: "not_before" (an idea that starts on a known day, or an ending set for one). With "enter_by" it is void afterwards."""
+    if raw.get("enter_by") and utcnow() > _moment(raw["enter_by"]):
+        raise ValueError(f"too late: this was only good until {raw['enter_by']}")
+    return bool(raw.get("not_before")) and utcnow() < _moment(raw["not_before"])
 
 
 def _plan(raw: dict) -> dict:
@@ -77,6 +92,8 @@ def import_inbox() -> list[int]:
             continue
         try:
             raw = json.loads(f.read_text())
+            if _too_early(raw):
+                continue
             if "close" in raw:
                 _end(f.name, raw)
                 continue

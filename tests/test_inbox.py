@@ -96,3 +96,22 @@ def test_what_was_thrown_away_is_followed_on_paper(box, monkeypatch):
     assert put("r", {"rejected": [one, one | {"ticker": "EXEL"}]}) == [] and said == []
     assert rows == [("HUBG", "short", "claude_code", "already fell 12%", "the auditor left"), ("EXEL", "short", "claude_code", "already fell 12%", "the auditor left")]
     assert put("s", {"rejected": [one, {"ticker": "X"}]}) == [] and len(said) == 1 and len(rows) == 2       # a mistake: nothing of the file counts
+
+
+def test_a_file_waits_for_its_moment_and_is_void_after_its_last(box, monkeypatch):
+    import datetime as dt
+    put, said = box
+    clock = [dt.datetime(2026, 12, 29, 5, 0)]
+    monkeypatch.setattr(inbox, "utcnow", lambda: clock[0])
+    when = {"not_before": "2026-12-29T13:05+08:00", "enter_by": "2026-12-29T05:30Z"}         # Taipei and UTC
+    assert put("a", _good(**when)) == [] and put("b", _good(ticker="LATE", **when)) == [] and said == []
+    clock[0] = dt.datetime(2026, 12, 29, 5, 6)
+    (inbox.INBOX / "b.json").rename(inbox.INBOX / "b.off")
+    assert len(inbox.import_inbox()) == 1
+    clock[0] = dt.datetime(2026, 12, 29, 5, 31)
+    (inbox.INBOX / "b.off").rename(inbox.INBOX / "b.json")
+    assert inbox.import_inbox() == [] and len(said) == 1 and "too late" in said[0]
+    assert put("c", {"close": "OSUR", "reason": "its days are over", "not_before": "2027-01-04T05:05Z"}) == [] and len(said) == 1
+    clock[0] = dt.datetime(2027, 1, 4, 5, 6)
+    assert inbox.import_inbox() == [] and said[1] == "DROPPED OSUR: its days are over"
+    assert put("d", _good(not_before="2026-12-29T05:05")) == [] and "time zone" in said[2]

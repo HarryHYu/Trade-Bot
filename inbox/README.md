@@ -40,6 +40,8 @@ looked at, what was chosen, what was thrown away and why. No idea is a good resu
   `probability x move - (1 - probability) x move / 2` is under 3.
 - The six check names: real_and_size, noticed, transmission, reversal, override, reaction. Verdicts: pass, concern, fail.
 - `entry_limit` (optional): the worst price to get in at, in the stock's own currency. The order waits for it, five days at most.
+- `not_before`, `enter_by` (optional, in every kind of file): the moment from which the file counts and the last one at which it does, with their time zone
+  (`"2026-12-29T05:05Z"`). For ideas that start on a known day, and for an ending set in advance (`{"close": ..., "not_before": ...}`). The bot looks every five minutes.
 - `time_stop_days` (optional, sessions, 1 to 30; 10 if left out): when an idea that has not moved is closed.
 - `exits` (optional): any of stop_pct, stop_atr_mult, breakeven_at_r, trail_activate_r, trail_atr_mult, target_r_min, max_position_pct; otherwise config/strategy.yaml.
 - `triggers` (optional, up to six): for a watch idea. A price trigger opens the trade (small) by itself; an event trigger (`"kind": "event", "keywords": ["...", "..."]`)
