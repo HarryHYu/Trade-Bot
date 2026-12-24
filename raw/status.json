@@ -1,15 +1,15 @@
 {
- "at": "2026-12-24T04:43:12",
- "started": "2026-12-24T04:41:12",
- "code": "09799e237d",
+ "at": "2026-12-24T04:52:29",
+ "started": "2026-12-24T04:50:29",
+ "code": "976e3fbbe4",
  "items_24h": {
   "sec/4": 943,
-  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 872,
+  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 864,
   "sec/8-K": 198,
   "sec/6-K": 130,
   "news/consumer-heat": 121,
   "news/supply-shocks": 86,
-  "gnews-roblox": 73,
+  "gnews-roblox": 71,
   "news/animal-disease": 70,
   "news/Japan Tobacco Imperial": 64,
   "news/cyber": 62,
@@ -24,8 +24,8 @@
   "news/Imperial Brands Altria extension": 34,
   "gnews-oil": 32,
   "news/collapses": 32,
-  "news/chips": 31,
   "reuters-business": 31,
+  "news/chips": 30,
   "news/ByteDance data centre loans Johor": 29,
   "evaluator": 28
  },
@@ -76,36 +76,36 @@
    0.009
   ],
   "triage": [
-   4101,
-   0.951
+   4092,
+   0.949
   ]
  },
  "items_1h": {
-  "news/consumer-heat": 7,
+  "news/consumer-heat": 5,
   "news/IREN financing": 3,
   "news/Micron guidance fiscal second quarter": 3,
   "news/animal-disease": 3,
   "news/recalls": 3,
+  "news/supply-shocks": 3,
   "news/FOMC December 9 hike": 2,
   "news/Galleri CMS national coverage": 2,
   "news/Nvidia receives Nasdaq notice": 2,
   "news/Oracle 10-Q financing": 2,
   "news/S&P Nvidia downgrade": 2,
-  "news/diesel crack spread": 2,
-  "news/supply-shocks": 2,
+  "reuters-business": 2,
   "gnews-roblox": 1,
   "news/Araghchi negotiations Washington": 1,
   "news/Blaize private placement": 1,
   "news/CVR Energy Icahn shares sale": 1,
-  "news/DayOne IPO lenders": 1,
   "news/Hormuz LNG tanker": 1,
+  "news/IREN at-the-market": 1,
   "news/Icahn Enterprises bondholders": 1,
-  "news/Imperial Brands Altria extension": 1,
+  "news/Imperial Brands due diligence": 1,
   "news/Japan Tobacco Imperial": 1,
   "news/Nebius Vineland": 1,
   "news/Nscale financing": 1,
   "news/Project Jupiter cancel": 1,
-  "news/Trump Media bitcoin sold": 1
+  "news/Raylan Finance notes": 1
  },
  "leads_1h": {},
  "decisions_1h": {},
@@ -115,11 +115,11 @@
    0.057
   ],
   "triage": [
-   56,
-   0.015
+   53,
+   0.014
   ]
  },
- "untriaged": 0,
+ "untriaged": 1,
  "missions_24h": {
   "done": 80,
   "failed: messages.N.content.N: Invalid `encrypted_content` in `search_result` block": 66,
@@ -130,7 +130,7 @@
  "missions_waiting": 5,
  "opus_queue": {
   "waiting": 34,
-  "oldest_hours": 47.8,
+  "oldest_hours": 47.9,
   "in_work": 0
  },
  "health": {},
@@ -140,7 +140,7 @@
    "2026-12-23": 1
   },
   "stocks": 5381,
-  "halted_last_month": 11,
+  "halted_last_month": 266,
   "doubled_last_month": 0,
   "filings_on_file": 44,
   "orders_to_make": {}
@@ -165,7 +165,7 @@
   "research": 3.97,
   "review": 0.93
  },
- "borrow_list": 18970,
+ "borrow_list": 18963,
  "disk_free_gb": 94.0,
  "errors_since_start": {}
 }
