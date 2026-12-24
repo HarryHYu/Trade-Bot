@@ -1,30 +1,30 @@
 {
- "at": "2026-12-24T18:22:30",
+ "at": "2026-12-24T18:52:30",
  "started": "2026-12-24T12:20:30",
  "code": "8dc4cc17fa",
  "items_24h": {
-  "sec/4": 488,
-  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 216,
-  "sec/8-K": 138,
+  "sec/4": 424,
+  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 192,
+  "sec/8-K": 135,
   "sec/6-K": 130,
-  "news/diesel crack spread": 114,
-  "news/consumer-heat": 108,
+  "news/diesel crack spread": 117,
+  "news/consumer-heat": 106,
   "gnews-roblox": 76,
-  "news/supply-shocks": 75,
-  "news/animal-disease": 61,
-  "news/Japan Tobacco Imperial": 60,
+  "news/supply-shocks": 76,
+  "news/Japan Tobacco Imperial": 58,
+  "news/animal-disease": 57,
   "gnews-oil": 52,
   "news/oil-supply": 49,
   "news/cyber": 46,
-  "news/Imperial Brands Altria extension": 44,
-  "news/trade-rules": 39,
+  "news/Imperial Brands Altria extension": 40,
+  "news/trade-rules": 40,
   "sec/EFFECT": 39,
   "news/takeovers": 38,
-  "news/IREN financing": 36,
-  "news/datacenters": 34,
+  "news/IREN financing": 37,
+  "news/datacenters": 37,
+  "reuters-business": 32,
   "news/chips": 31,
-  "reuters-business": 31,
-  "news/recalls": 26,
+  "news/recalls": 24,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24
@@ -35,7 +35,7 @@
   "evaluated/filtered": 7,
   "evaluated/new": 3,
   "filing/reviewed": 1,
-  "official/reviewed": 101,
+  "official/reviewed": 99,
   "results/reviewed": 2
  },
  "decisions_24h": {
@@ -99,39 +99,39 @@
    0.017
   ],
   "triage": [
-   2536,
-   0.621
+   2430,
+   0.601
   ]
  },
  "items_1h": {
-  "news/Blaize private placement": 10,
-  "news/diesel crack spread": 5,
-  "news/supply-shocks": 5,
-  "news/consumer-heat": 4,
+  "news/consumer-heat": 6,
+  "news/supply-shocks": 6,
+  "news/IREN at-the-market increase": 4,
+  "reuters-business": 4,
   "news/Hormuz reopening agreement": 3,
-  "news/IREN at-the-market increase": 3,
+  "news/IREN financing": 3,
   "news/Japan Tobacco Imperial": 3,
-  "gnews-roblox": 2,
-  "news/IREN at-the-market": 2,
-  "news/IREN financing": 2,
-  "news/box-office": 2,
+  "news/datacenters": 3,
+  "news/diesel crack spread": 3,
+  "news/oil-supply": 3,
+  "news/trade-rules": 3,
+  "news/CoreWeave missed payment": 2,
+  "news/IREN registered direct offering": 2,
   "news/collapses": 2,
-  "news/fda": 2,
-  "news/trade-rules": 2,
+  "gnews-roblox": 1,
   "news/CleanSpark collateral": 1,
-  "news/CoreWeave Jane Street closing": 1,
-  "news/IREN 6-K": 1,
-  "news/IREN prices offering": 1,
-  "news/IREN proposed offering": 1,
-  "news/IREN registered direct offering": 1,
+  "news/CoreWeave loan closes / funded": 1,
+  "news/DayOne licence": 1,
+  "news/Hormuz LNG tanker": 1,
+  "news/Hormuz reopen": 1,
+  "news/IREN at-the-market": 1,
   "news/Icahn Enterprises bondholders": 1,
   "news/Megaspeed indictment": 1,
-  "news/Nvidia Taiwan export shipments review": 1,
-  "news/Riot Platforms offering": 1,
-  "news/S&P Nvidia downgrade": 1
+  "news/Nebius proposed offering": 1,
+  "news/Riot Platforms offering": 1
  },
  "leads_1h": {
-  "official/reviewed": 2
+  "official/reviewed": 1
  },
  "decisions_1h": {
   "evaluated": 1
@@ -142,11 +142,11 @@
    0.027
   ],
   "triage": [
-   44,
-   0.011
+   54,
+   0.014
   ]
  },
- "untriaged": 1,
+ "untriaged": 2,
  "missions_24h": {
   "done": 47,
   "failed: messages.N.content.N: Invalid `encrypted_content` in `search_result` block": 7
@@ -154,7 +154,7 @@
  "missions_waiting": 5,
  "opus_queue": {
   "waiting": 17,
-  "oldest_hours": 41.4,
+  "oldest_hours": 41.9,
   "in_work": 0
  },
  "health": {},
@@ -260,17 +260,17 @@
  ],
  "allowance_usd": {
   "day": 18.57,
-  "left": 5.15,
+  "left": 5.14,
   "readers": 2.44,
   "explore": -0.59,
   "evaluate": 0.61,
   "research": 1.82,
   "review": 0.93
  },
- "borrow_list": 18812,
+ "borrow_list": 18808,
  "disk_free_gb": 93.0,
  "errors_since_start": {
-  "tradebot.collectors._safe_page:240 WARNING": 108,
+  "tradebot.collectors._safe_page:240 WARNING": 117,
   "tradebot.telegram.listen_forever:484 ConnectError": 8
  }
 }
