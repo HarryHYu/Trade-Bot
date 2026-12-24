@@ -41,12 +41,12 @@ Sixteen agents, two for each test, none saw another's work. Verdicts agreed in a
 | 7 Crushed stock, new chief executive | -2.5% (20) | -9.7% (5) | too few |
 | 8 After an FDA rejection, 20 sessions | +10.2% (17) | +3.4% (8) | too few, and no second fall |
 
-All sixteen scripts ran again on the final price table (`price_table.md`, second part): both agents again get the same numbers, no verdict changes, and nothing in the table moves by more than 0.4 points except the last period of test 4. The details below are from the run before.
+All sixteen scripts ran again on the final price table (`price_table.md`, second part): no verdict changes, and nothing in the table moves by more than 0.7 points. Where the two agents' numbers were equal they still are; in test 1 they differ as before, because each chose its cases a little differently. The details below are from the run before.
 
 To be careful with:
 
 - **Test 3** is mostly the new shares, not the merger: new unregistered shares without a merger fall too (-2.9% and -4.6%), which the bot has traded as a rule since December. Blank-cheque mergers fall most (-12 to -16%); without them -3.6% (171) and -4.5% (133). In stocks at $5+ and $20M+ a day -3.1% (72, t -1.9) and -4.1% (73, t -2.5). A lesson with a number, not a new trade.
-- **Test 4** is mostly the jump, not the old crash. Those that had doubled within five days: -28% and -35%; the others -11% (45) and -2% (27). Stocks that doubled without an earlier crash fall almost as much (-20% and -25%), which is the rule the bot trades already. Without the cap on single results the first stretch has t -2.6, just short.
+- **Test 4** is mostly the jump, not the old crash. Those that had doubled within five days: -28% and -35%; the others -11% (45) and -2% (27). Stocks that doubled without an earlier crash fall almost as much (-20% and -25%), which was a rule of the bot's until 24 December 2026 and is only watched since. Without the cap on single results the first stretch has t -2.6, just short.
 - **Test 6** did not ask what it meant to: in 144 of 181 cases the words stood only in a contract attached to the filing. Where they stood in the text itself: 37 cases, +1.5%, t 0.4.
 - **Test 2** since October 2025 points the other way (t 3.0). One stretch only, so nothing.
 - Stocks that have left the market are missing from the prices. For 3 and 4 the truth is probably worse than the table.

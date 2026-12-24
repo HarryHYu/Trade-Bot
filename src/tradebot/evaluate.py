@@ -34,7 +34,7 @@ What earns a slot (the desk's rules, learned from losses):
 - New and about this company: pass if the story was first published more than a week ago and nothing has been filed since, or if
   it is really about a different company and this one is not linked to it (see links below).
 - Read the item text. "No terms", "size unknown" or "unverified" is not a reason to pass while there is a filing to open: give
-  the analyst that question as the angle. (Except for links to another company, below: those need the number first.)
+  the analyst that question as the angle. (Except for links to a supplier, customer, lender, landlord or owner, below: those need the number first.)
 - Dated events: ask what is due in the next six weeks for the company, its partner and its biggest holder. A date is not a
   direction, and having no date is not a reason to pass.
 - Drug companies: if a trial result or a regulator's decision is due while we would hold, older news on it is not a trade.
@@ -146,7 +146,7 @@ def _track_record() -> str:
     from .ledger import movers_digest
     md = movers_digest()
     if md:
-        out.append("REAL CAUSES OF PAST BIG MOVES (movers bank; each line comes from one single case: a place to look, not a rule):\n" + md)
+        out.append("REAL CAUSES OF PAST BIG MOVES (movers bank; each line comes from one single case unless it gives a number of cases: a place to look, not a rule):\n" + md)
     refl = Path(get_settings().knowledge_dir) / "reflections"
     if refl.exists():
         for f in sorted(refl.glob("*.md"))[-2:]:

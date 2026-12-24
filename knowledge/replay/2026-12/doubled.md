@@ -39,15 +39,15 @@ January 2015 to May 2021: **254 cases, +3.3% a trade after costs, t 1.4, 65% won
 With the first table this read 325 cases, +4.95%, t 2.5, six of seven years, passed. About 80 of those cases dropped out, nearly all because the stock really cost under $5, and they had made +11% each.
 By the rule above the short should not have gone live. What is left for it is the period it was found on, picked from 27 patterns.
 
-**What happens now:** no more orders from it (`trade: false` in `config/strategy.yaml`). Every case is still written down and scored like a rejected idea, and a doubled stock that was also halted can still be shorted
-under the halt rule (`halts.md`), which passed its own test. The short comes back only if the test years and the new cases from 25 December 2026 on together reach t above 2; looked at in July 2027 and January 2028, not more often.
+**What happens now:** no more orders from it (`trade: false` in `config/strategy.yaml`). Every case is still written down, once in 14 days per stock, and scored like a rejected idea, and a doubled stock that was also halted can still be shorted
+under the halt rule (`halts.md`), which passed its own test. The short comes back only if the test years and the new cases from 25 December 2026 on together reach t above 2; looked at in July 2027 and January 2028, not more often. For that count use the study's own trade (five sessions, stop at +50%), not the ten-session score of rejected ideas, and look at cases without shares to borrow separately (`reason`).
 
 **The doubt that prices cannot settle:** by how much the stock traded a day *before* its run, the trade made +5.4% under $5M (126 cases, t 1.9), -1.6% at $5M to $20M (51) and +3.0% above $20M (77, t 0.6). So most of it
 comes from the smallest stocks, which are the hardest to borrow. Whether real shares were available then is not in any free data.
 
-**Built** (`src/tradebot/scan.py`): after each close every US-listed stock is looked at once. A double is shorted at the next open only if Interactive Brokers' list shows shares to borrow at 200% a year or less,
+**Built** (`src/tradebot/scan.py`; as it traded until 24 December 2026, the looking and the writing down go on): after each close every US-listed stock is looked at once. A double was shorted at the next open only if Interactive Brokers' list shows shares to borrow at 200% a year or less,
 with a stop at +50%, for five sessions, at about 1.5% of the account, at most five at a time. The ones that cannot be borrowed are tracked on paper, to see how much of the edge is out of reach.
-**How it is judged:** after 30 live trades the average must be above zero after costs, or it goes. Expect two or three a week and some losses of 50% or more of the position.
+**How it was to be judged:** after 30 live trades the average must be above zero after costs, or it goes. Expect two or three a week and some losses of 50% or more of the position.
 
 ## How long does it last? (24 Dec 2026)
 
@@ -67,7 +67,7 @@ Against stocks of the same day, volatility and size, one case per stock in 20 se
 (The halted rows are the ones that closed up.) So nobody buys any of the three for 28 days instead of 7. The rule for the longer ban, t of -2 or lower in every older period, was written down before the 2015 to 2021 numbers were
 looked at.
 
-**Holding the shorts longer does not pay.** With the live stop, costs and borrowing, 10 sessions make +1.5, +3.9 and +6.6% on doubled stocks against +2.6, +3.7 and +6.4% for five, and 20 sessions less: the fall goes on, but so do the
+**Holding the shorts longer does not pay.** With the live stop, costs and borrowing, 10 sessions make +1.8, +4.4 and +6.6% on doubled stocks against +2.9, +4.1 and +6.4% for five, and 20 sessions less: the fall goes on, but so do the
 borrowing bill and the squeezes. It stays at five sessions, which frees the place for the next one.
 
 **Does the ban change the readers?** No. Of the 550 long trades both readers agreed on in the three unseen sets, none was in a stock under one of these bans. It guards against a rare mistake; it does not improve the average.

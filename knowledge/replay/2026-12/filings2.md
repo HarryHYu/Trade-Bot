@@ -33,8 +33,8 @@ The marks are the ones above, and all seven come out as before. Number 4 is on t
 | 1. 8-K 1.01, large | -0.32% | 5,607 | -3.5 | -0.2 | -0.3 | -0.2 | -0.6 | **passed** as a warning, but tiny |
 | 2. Schedule 13D, large | -0.54% | 325 | -1.0 | -0.9 | -0.3 | +0.2 | -1.1 | failed |
 | 3. 8-K 3.01, any | -2.45% | 343 | -3.5 | -0.5 | -2.6 | -4.5 | -1.0 | **passed** |
-| 4. 6-K, volatile | -0.96% | 2,240 | -2.58 | -0.1 | -0.9 | -1.8 | -1.4 | **passed**, by a hair, and small |
-| 5. 424B3, volatile | -2.50% | 892 | -4.6 | -2.1 | -4.0 | -1.0 | -3.4 | **passed** |
+| 4. 6-K, volatile | -0.96% | 2,243 | -2.58 | -0.1 | -0.9 | -1.8 | -1.4 | **passed**, by a hair, and small |
+| 5. 424B3, volatile | -2.51% | 893 | -4.6 | -2.1 | -4.0 | -1.0 | -3.4 | **passed** |
 | 6. PRE 14A, volatile | +0.35% | 317 | 0.4 | -1.0 | +3.7 | +0.4 | -0.7 | failed |
 | 7. Form D, large | -2.67% | 125 | -2.3 | -5.5 | -0.3 | -0.1 | -3.8 | failed |
 

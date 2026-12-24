@@ -43,7 +43,7 @@ and got past the $5 line. Every number for 2015 to September 2025 on this page i
 **Not tested on the old years:** 8-K item 3.02 (unregistered sales), which the SEC's index does not list. In the newer data it gave -5.7% on 120 cases, and the live rule includes it.
 The stop and the five sessions were looked at on both periods, so treat those two choices as mildly fitted. Holding 8 to 10 sessions looked better still, and is left for later.
 
-**Built** (`src/tradebot/newshares.py`): shorts at the smallest size, at most 8 at a time; nobody buys such a stock for 7 days; the readers are told; the simulator now charges borrowing.
+**Built** (`src/tradebot/newshares.py`): shorts at the smallest size, at most 8 at a time; nobody buys such a stock for 28 days (7 at first, `doubled.md`); the readers are told; the simulator now charges borrowing.
 Funds are left out: they issue shares every day. **How it is judged:** after 40 live trades the average must be above zero after costs, or it goes.
 
 ## Second check, fixed before the data arrived (24 Dec): 8-K item 3.02 on the old years

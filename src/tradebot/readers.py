@@ -197,7 +197,7 @@ def _wild(since: dt.datetime, skip: set[str], room: int) -> list[tuple[int, str]
             return False
         if k and not k["wild"]:
             _calm.add((tk, day))
-        return bool(k and k["wild"]) and not scan.flag(tk) and not newshares.flag(tk)
+        return bool(k and k["wild"]) and not scan.flag(tk, shorted=True) and not newshares.flag(tk)
     if len(_calm) > 5000:
         _calm.clear()
     tks = sorted(best, key=lambda tk: -best[tk][0])

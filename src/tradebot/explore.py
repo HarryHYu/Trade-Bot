@@ -162,7 +162,7 @@ def _context() -> str:
     from .ledger import movers_digest
     md = movers_digest()
     if md:
-        parts.append("\nEARLY SIGNS THAT PRECEDED REAL MOVES BEFORE (each from one single case: places to hunt, not rules):\n" + md)
+        parts.append("\nEARLY SIGNS THAT PRECEDED REAL MOVES BEFORE (each from one single case unless it gives a number of cases: places to hunt, not rules):\n" + md)
     return "\n".join(parts)
 
 
@@ -210,7 +210,7 @@ class Finding(BaseModel):
 class Dossier(BaseModel):
     summary: str
     findings: list[Finding]
-    affected: list[str] = Field(description="listed companies touched and how, e.g. 'MYR.AX: competitor gains share'; if through another company, with the share of its own sales, loans or profit, or 'size not found'")
+    affected: list[str] = Field(description="listed companies touched and how, e.g. 'MYR.AX: competitor gains share'; if as supplier, customer, lender, landlord or owner of another company, with the share of its own sales, loans or profit, or 'size not found'")
     surprises: list[str]
     unverified: list[str]
     follow_up_angles: list[str]

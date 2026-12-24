@@ -61,7 +61,7 @@ doubled:
   exits: {stop_pct: 50, breakeven_at_r: 99, trail_activate_r: 99, target_r_min: 10, risk_multiplier: 1.5}   # a position of about 1.5% of the account
 
 # Short stocks halted for moving too fast that still closed up (scan.py). Fixed test on June 2021 to September 2025: +6.7% a trade (324, t 3.8, all five years up; price table corrected on 24 December 2026),
-# but only +0.8% on the 179 cases since, when more of them were squeezed. Hence a third smaller than the doubled ones.
+# but only +0.8% on the 179 cases since, when more of them were squeezed. Hence about 1% of the account and not more.
 halted:
   enabled: true
   min_price: 5
@@ -70,7 +70,7 @@ halted:
   dedupe_days: 14
   max_open: 6
   time_stop_days: 5
-  no_numbers_risk_multiplier: 1.5  # companies without US quarterly numbers, mostly small foreign listings: +9.4% a short in 2022 to 2025 (doubled and halted together, every year up; halted alone +9.9% on 85, then +4.1% on 61 since; cash.md). The doubled ones already have the largest size
+  no_numbers_risk_multiplier: 1.5  # companies without US quarterly numbers, mostly small foreign listings: +9.4% a short in 2022 to 2025 (doubled and halted together, every year up; halted alone +9.9% on 85, then +4.1% on 61 since; cash.md)
   exits: {stop_pct: 50, breakeven_at_r: 99, trail_activate_r: 99, target_r_min: 10, risk_multiplier: 1.0}   # about 1% of the account
 
 # Buy after directors and officers paid $100,000+ on one day for a stock that had already risen 20%+ in 60 sessions (insiders.py), without any model. Fixed test on 2022 to

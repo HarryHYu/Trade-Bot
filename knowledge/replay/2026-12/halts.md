@@ -24,7 +24,7 @@ Source: Nasdaq's public halt feed (all US exchanges, history by date, free). LUD
 
 June 2021 to September 2025, 1,087 of 1,087 days downloaded.
 
-The price table was corrected on 24 December 2026. Stocks that merged their shares after the price file ended had stood in it many times too high: 45 of the first 473 cases were really under $5. All numbers from here on are the
+The price table was corrected on 24 December 2026. Stocks that merged their shares after the price file ended had stood in it many times too high: some 40 of the first 473 cases were really under $5. All numbers from here on are the
 corrected ones. Before, the warning read -10.7% (473, t -8.4) and the short +7.2% (351, t 4.2). Both still pass, a little weaker. The table at the top and the cases since October 2025 did not change.
 
 | | Cases | Mean | 2021 | 2022 | 2023 | 2024 | 2025 |
@@ -42,5 +42,5 @@ Doubts looked at afterwards:
 - One session later the entry makes half as much (+3.1%, t 1.9). Splits nearby do not explain it (298 cases without: +6.9%). Without those that had also doubled in five days: +6.0% (176, t 3.2).
 - Companies delisted since are missing.
 
-**Built** (`src/tradebot/scan.py`): after the close the day's halts are read from the feed. Nobody buys such a stock for a week. The ones that closed up are shorted at the next open if Interactive Brokers lists shares at 200% a year or
+**Built** (`src/tradebot/scan.py`): after the close the day's halts are read from the feed. Nobody buys such a stock for 28 days (a week at first, `doubled.md`). The ones that closed up are shorted at the next open if Interactive Brokers lists shares at 200% a year or
 less, with about 1% of the account, stop at +50%, five sessions, at most six at a time. **How it is judged:** after 30 live trades the average must be above zero after costs, or the short goes; the warning stays.

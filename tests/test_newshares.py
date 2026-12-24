@@ -200,8 +200,8 @@ def test_a_listing_notice_or_resale_prospectus_only_warns(world):
     item("TINY", "424B3")                                    # $0.2M a day: too small to say
     item("WILD", "424B3")
     assert newshares.run() == []
-    assert "listing rule" in newshares.flag("CALM") and "500" in newshares.flag("CALM") and newshares.flag("TINY") is None
-    assert "resale" in newshares.flag("WILD") and "1,304" in newshares.flag("WILD")
+    assert "listing rule" in newshares.flag("CALM") and "505" in newshares.flag("CALM") and newshares.flag("TINY") is None
+    assert "resale" in newshares.flag("WILD") and "1,324" in newshares.flag("WILD")
     item("WILD", "8-K", ["3.01", "3.02"])                    # the share sale counts, and the warning did not use up its turn
     assert len(newshares.run()) == 1 and "718" in newshares.flag("WILD")
 

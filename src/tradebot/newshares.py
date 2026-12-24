@@ -22,7 +22,7 @@ SHORT = {"S-1": "registration of new shares", "S-1/A": "amended registration of 
          "F-1/A": "amended registration of new shares", "S-1MEF": "larger registration of new shares", "EFFECT": "registration now effective"}
 WARN = {"424B5": "share sale prospectus", "424B4": "share sale prospectus", "424B3": "resale prospectus", "8-K 3.01": "notice that it breaks a listing rule"}
 LOOSER = {"424B3": (5.0, 2e6, 1.0), "8-K 3.01": (0.0, 2e6, 1.0)}      # daily swing, dollar volume and price from which these were tested
-KNOWN = {"424B3": "1,304 such cases since 2022 the stock then lagged its lookalikes by 2 to 3%", "8-K 3.01": "500 such cases since 2022 the stock then lagged its lookalikes by 2 to 4%",
+KNOWN = {"424B3": "1,324 such cases since 2022 the stock then lagged its lookalikes by 2 to 3%", "8-K 3.01": "505 such cases since 2022 the stock then lagged its lookalikes by 2 to 4%",
          "424B": "692 such cases since 2015 the stock then lagged its lookalikes by 1 to 5%"}
 FORMS = SHORT | WARN
 KEY = "newshares_seen"

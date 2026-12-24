@@ -16,7 +16,7 @@ The price table was corrected on 24 December 2026: stocks that merged their shar
 | **All three** | 1,321 | **+8.6%** (t 2.7 by week) | -6.8% | 69% | +1.6 | +8.1 | +5.1 | +5.2 | +11.2 | +16.4 |
 | **New shares and halted** | 999 | **+5.5%** (t 2.6 by week) | -5.6% | | +2.8 | +6.5 | +1.7 | +1.0 | +10.3 | +8.0 |
 
-All three, if only half of the stocks can be borrowed: +5.2% a year (nine draws in ten between +2.6 and +7.7, depending on which half). If only a quarter: +2.8% (+0.8 to +5.0). Worst single trade -2.0% of the account, worst day -2.4%.
+All three, if only half of the stocks can be borrowed: +5.2% a year (nine draws in ten between +3.0 and +7.8, depending on which half). If only a quarter: +2.8% (+0.6 to +4.9). Worst single trade -2.0% of the account, worst day -2.4%.
 
 **Read this with care.** Which stocks could be borrowed, and at what fee, is not in any free data, and the ones that fall hardest are the ones everybody wants to short. "Halted" passed a test on years it was not found on; "doubled" no longer does with the corrected price table (+3.3%, t 1.4, `doubled.md`). And
 the years since are part of this table and were used to find them; the list of forms for "new shares" was cut after seeing all of it. Expect less than the table. The live log now records, for every case, whether there were shares and at what fee.
@@ -41,9 +41,9 @@ put right, the easier account gained again (+3.5% before both). Before, the tabl
 | New shares and halted | A year | Worst fall | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
 |---|---|---|---|---|---|---|---|---|
 | everything borrowable | +5.5% (t 2.6) | -5.6% | +2.8 | +6.5 | +1.7 | +1.0 | +10.3 | +8.0 |
-| a quarter borrowable | +1.4% (t 1.4; nine draws in ten 0.0 to +3.0) | -4.4% | +0.8 | +1.8 | +0.5 | +0.5 | +2.0 | +2.1 |
+| a quarter borrowable | +1.4% (t 1.4; nine draws in ten 0.0 to +2.6) | -4.3% | +0.8 | +1.8 | +0.5 | +0.4 | +2.2 | +2.1 |
 | only the easier stocks | +1.7% (t 1.3) | -4.3% | +3.3 | +3.0 | -1.5 | +1.7 | +2.5 | +0.2 |
 
-So about **+1.5% a year** is the honest expectation until the live log says otherwise, and +5.5% is the ceiling. The split by undelivered shares is a stand-in, not a borrow list: fails also come from slow deliveries by sellers who owned the shares. The live bot only counts a short when the broker's list shows shares, and writes down the fee: after 30 trades a rule that
+So about **+1.5% a year** is the honest expectation until the live log says otherwise, and +5.5% is the ceiling. In the dress rehearsal, with the bot's own code, the last year without "doubled" came out at about zero (`rehearsal.md`, at the end). The split by undelivered shares is a stand-in, not a borrow list: fails also come from slow deliveries by sellers who owned the shares. The live bot only counts a short when the broker's list shows shares, and writes down the fee: after 30 trades a rule that
 says more than this table.
 

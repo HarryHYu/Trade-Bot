@@ -337,7 +337,7 @@ def _judged(direction: str, dil: dict) -> str:
 def _movers_context() -> str:
     from .ledger import movers_digest
     md = movers_digest()
-    out = f"\n\nWHAT HAS REALLY MOVED STOCKS BEFORE (desk's movers bank; each line comes from one single case: a place to look, not a rule):\n{md}" if md else ""
+    out = f"\n\nWHAT HAS REALLY MOVED STOCKS BEFORE (desk's movers bank; each line comes from one single case unless it gives a number of cases: a place to look, not a rule):\n{md}" if md else ""
     from pathlib import Path
     ext = Path(get_settings().knowledge_dir) / "external_factors.md"
     if ext.exists():

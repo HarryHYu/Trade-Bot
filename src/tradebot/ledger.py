@@ -406,7 +406,8 @@ def add_lead(ticker: str, stance: str, flagged: str, idea: str, acted: bool = Fa
         rows = load("leads")
         src = extra.get("source")
         if src in ("sonnet", "haiku", "filter", "sonnet_emergency", "doubled", "halted", "new_shares", "insiders"):
-            cutoff = (dt.date.fromisoformat(flagged) - dt.timedelta(days=3)).isoformat()
+            days = 14 if src in ("doubled", "halted", "new_shares", "insiders") else 3        # a fixed rule counts a stock once in ten sessions, as in its test
+            cutoff = (dt.date.fromisoformat(flagged) - dt.timedelta(days=days)).isoformat()
             dup = next((r for r in rows if r["ticker"] == ticker and r.get("source") == src and r["stance"] == stance
                         and r["flagged"] >= cutoff), None)
             if dup:   # the same story re-flagged: one idea, not ten
@@ -623,6 +624,8 @@ def _file_mover(lead: dict[str, Any], size: str) -> None:
     if marker in text:   # re-judged: replace the old entry
         start = text.index(marker) - 1
         nxt = text.find("\n## ", start + 2)
+        kept = [x for x in text[start:nxt if nxt != -1 else None].splitlines() if x.startswith("- For the models:")]     # written by a review, not by the judge
+        entry += "".join(x + "\n" for x in kept)
         text = text[:start] + (text[nxt:] if nxt != -1 else "")
     f.write_text(text + entry)
 

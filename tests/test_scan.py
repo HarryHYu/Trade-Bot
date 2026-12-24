@@ -153,6 +153,23 @@ def test_a_doubled_stock_that_was_also_halted_is_shorted_under_the_halt_rule(wor
         assert [(t.ticker, t.security_type) for t in s.scalars(db.select(db.Thesis))] == [("UP", "halted")]
 
 
+def test_a_double_is_written_down_even_when_the_halt_rule_has_already_shorted_it(world, monkeypatch):
+    _, rejects = world
+    old = scan._cfg
+    monkeypatch.setattr(scan, "_cfg", lambda kind="doubled": old(kind) | {"trade": kind != "doubled"})
+    with db.session() as s:
+        s.add(db.Thesis(ticker="UP", security_type="halted", direction="short", tier="small", driver="d", mechanism="m", probability=.65, expected_move_pct=10, horizon_days=7, opened_at=scan.utcnow() - dt.timedelta(days=2)))
+    assert scan.run() == [] and "UP" in [r[0] for r in rejects]
+
+
+def test_the_readers_may_look_at_a_stock_that_is_only_watched(world, monkeypatch):
+    old = scan._cfg
+    scan.run()
+    assert scan.flag("UP", shorted=True)
+    monkeypatch.setattr(scan, "_cfg", lambda kind="doubled": old(kind) | {"trade": kind != "doubled"})
+    assert scan.flag("UP") and scan.flag("UP", shorted=True) is None
+
+
 def test_only_the_rules_that_passed_their_test_trade():
     """Doubled failed on 2015 to 2021 once the price table was corrected (doubled.md)."""
     assert [k for k in scan.KINDS if scan._cfg(k)["enabled"]] == ["doubled", "halted"] and [k for k in scan.KINDS if scan._cfg(k)["trade"]] == ["halted"]

@@ -182,7 +182,7 @@ def test_filings_of_volatile_stocks_go_first_a_few_a_run(desk, monkeypatch):
                           triage={"novelty": nov, "materiality": 1, "driver": "a contract", "reason": "r"}))
     asked = []
     monkeypatch.setattr(newshares, "check", lambda tk, at, floors: asked.append(tk) or (None if tk == "LATE" else {"wild": tk != "CALM"}))
-    monkeypatch.setattr(scan, "flag", lambda tk: "halted" if tk == "RULE" else None)
+    monkeypatch.setattr(scan, "flag", lambda tk, shorted=False: "halted" if tk == "RULE" else None)
     monkeypatch.setattr(newshares, "flag", lambda tk: None)
     cfg = readers._cfg() | {"max_per_day": 10, "wild_per_run": 2}
     monkeypatch.setattr(readers, "_cfg", lambda: cfg)

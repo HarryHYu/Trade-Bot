@@ -48,7 +48,7 @@ A fourth test put a different model (Sonnet) next to Opus: 110 trades, +0.5% (90
 | Very volatile and files to issue new shares (S-1, F-1, effective, 8-K 3.02) | 3 to 6% worse | +1.3 to +4.5% |
 | Reverse split | 5 to 10% worse | nothing reliable |
 
-More than half of the short profit comes from stocks with many undelivered shares, where borrowing was probably hard; without them the three rules made about +4.0% a year (`portfolio.md`). All of these say "do not buy" as well. The shorts only count where the shares can be borrowed, which old prices cannot tell us, so they are small and judged on live trades. Since then two more passed: wild stocks of companies with cash for under
+More than half of the short profit comes from stocks with many undelivered shares, where borrowing was probably hard; without them the three rules made about +4.0% a year, and the two that still trade +1.7% (`portfolio.md`). All of these say "do not buy" as well. The shorts only count where the shares can be borrowed, which old prices cannot tell us, so they are small and judged on live trades. Since then two more passed: wild stocks of companies with cash for under
 two quarters lag similar ones by 4% over 20 sessions (`cash.md`), and, the first reason to **buy**, insiders who pay $100,000+ after their stock has already risen 20%+ (+2.4% against similar stocks, nothing against the index, `insiders.md`). Did not hold up: other insider buying, drift after
 results, IPO lock-ups, and stocks catching up with peers that already moved. See `halts.md`, `doubled.md`, `new_shares.md`, `lockups_splits.md`, `links.md`, `filings2.md`.
 

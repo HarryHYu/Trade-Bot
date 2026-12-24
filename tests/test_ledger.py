@@ -109,6 +109,20 @@ def test_judgement_files_the_real_cause_in_the_movers_bank(tmp_path, monkeypatch
                  driver_type="fraud_or_short_report", look_for="x")
     text = (tmp_path / "knowledge" / "movers" / "fraud_or_short_report.md").read_text()
     assert text.count("## XYZ from 2026-11-02") == 1 and "Updated cause" in text
+    f = tmp_path / "knowledge" / "movers" / "fraud_or_short_report.md"
+    f.write_text(text + "- For the models: receivables that grow faster than sales\n\n## ZZZ from 2026-11-05: +5%\n- For the models: another company's line\n")
+    ledger.judge(lead["id"], "lucky", "failed", "other_news", "again", actual_driver="Third cause", driver_type="fraud_or_short_report", look_for="y")
+    text = f.read_text()
+    assert "Updated cause" not in text and text.count("receivables that grow faster than sales") == 1 and text.count("another company's line") == 1
+    assert "receivables that grow faster than sales" in ledger.movers_digest()
+
+
+def test_a_fixed_rule_counts_a_stock_once_in_ten_sessions(tmp_path, monkeypatch):
+    _setup(tmp_path, monkeypatch)
+    add = lambda day, src: ledger.add_lead("XYZ", "rejected", day, "doubled", ref=22.0, implied="short", source=src, stage=src)["id"]
+    first = add("2026-11-02", "doubled")
+    assert add("2026-11-06", "doubled") == add("2026-11-16", "doubled") == first != add("2026-11-17", "doubled")
+    assert add("2026-11-02", "haiku") != add("2026-11-06", "haiku")
 
 
 def test_the_models_get_the_sorted_lesson_and_not_the_note_on_the_single_case(tmp_path, monkeypatch):

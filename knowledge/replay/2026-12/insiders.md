@@ -6,7 +6,7 @@ reason to do so unless the business is going well.
 **Data.** The SEC's own table of all such reports (Form 4), open-market purchases only, price paid close to the market price. Entry at the open of the first session after the filing date. Yardstick: stocks of the same day with the same volatility, the same last five days and
 the same last 60 days, so a plain "rising stocks go on rising" does not count.
 
-## Seen: 2015 to May 2021 (31,543 purchases; computed again on 24 December 2026 with the corrected price table). Some 70 versions were looked at, holding 5, 10, 20, 40 and 60 sessions
+## Seen: 2015 to May 2021 (31,587 purchases; computed again on 24 December 2026 with the corrected price table). Some 70 versions were looked at, holding 5, 10, 20, 40 and 60 sessions
 
 - The well-known versions are worth nothing: any purchase +0.3% in 20 sessions, three or more insiders together +0.1%, buying after a fall of 20%+ **-0.9%**.
 - **$100,000+ after a rise of 20%+ in 60 sessions: +2.2% in 20 sessions (479 cases, t 3.6), all seven years up.** The same purchase without the rise: +0.1% (4,247). The neighbours agree: $25,000 or $300,000 instead, a rise of 20-30%, 30-50% or more, 5 or 60 sessions.
@@ -44,9 +44,9 @@ Needed: +2.0%, t of 2, three of four years, and the last year above zero. All me
 - Against the 15 stocks most like it on that day (same rise, same swing) without an insider purchase: +5.7%, +1.7%, +3.2% in the three periods. Bought one session later: +5.1%, +1.7%, +4.2%. So it is not just "rising stocks go on rising", and not a matter of hours.
 - **A few large winners make the profit.** Only 52% beat their lookalikes. Without the best 5% nothing is left in 2022 to 2025.
 - **Against the index it made nothing in 2022 to 2025:** with 0.6% costs and an S&P 500 hedge -0.4% a trade (+6.0% in 2015 to 2021, +1.3% since). Small lively stocks as a group did badly in those years, and the insiders' picks only did less badly.
-- Close stops cost money in the later years (2 ATR: -1.3%, 3.5 ATR: -0.8%, none: -0.4%).
+- Close stops cost money from 2022 to September 2025 (2 ATR: -1.3%, 3.5 ATR: -0.8%, none: -0.4%); since then they helped a little (+1.8%, +1.6%, none +1.3%, 87 trades).
 
-**What follows, as fixed beforehand:** a small paper long, about 1% of the account, held 20 sessions, stop far away at 40%, at most 6 at a time. It is not a money machine by itself. Its use is as a counterweight: the three short rules bet against the same kind of stock, and until now the desk had
+**What follows, as fixed beforehand:** a small paper long, about 1% of the account, held 20 sessions, stop far away at 40%, at most 6 at a time. It is not a money machine by itself. Its use is as a counterweight: the short rules bet against the same kind of stock, and until now the desk had
 no tested reason to own any of them. Judged after 30 closed trades like the others.
 
 **Not live as planned:** the extra line for the readers. A purchase of $100,000+ already reaches them as a filing, and the evidence is too thin to push them.

@@ -1,5 +1,5 @@
 """One look at every US-listed stock after each close: who moved most, who doubled within five sessions, whose trading was halted. No model.
-The movers go into the daily export, so that whatever the desk had no idea about can be studied. Two kinds of stock are shorted (`_fade`):
+The movers go into the daily export, so that whatever the desk had no idea about can be studied. Two kinds are looked at for a short (`_fade`):
 
 Doubled (knowledge/replay/2026-12/doubled.md): stocks that close at least twice as high as five sessions before, at $5+ and $20M+ a day, then lag similar
 stocks by 10 to 12% in a week, in 2015 to 2021 as in 2021 to 2026. Shorted at the next open with a stop at +50%, 1% fees and dear borrowing: +4.5% a trade since
@@ -62,11 +62,13 @@ def halts(day: dt.date) -> set[str]:
     return out
 
 
-def flag(symbol: str) -> str | None:
-    """Why nobody should buy this stock now."""
+def flag(symbol: str, shorted: bool = False) -> str | None:
+    """Why nobody should buy this stock now. With `shorted`: only if a rule that trades has shorted such stocks."""
     with session() as db:
-        for key, text in (("scan_halts", "trading was halted for moving too fast on {}; such stocks then lagged similar ones by 9 to 10% in a week"),
-                          ("scan_doubled", "it at least doubled within five sessions up to {}; such stocks then lagged similar ones by 10 to 12% in a week")):
+        for kind, key, text in (("halted", "scan_halts", "trading was halted for moving too fast on {}; such stocks then lagged similar ones by 9 to 10% in a week"),
+                                ("doubled", "scan_doubled", "it at least doubled within five sessions up to {}; such stocks then lagged similar ones by 10 to 12% in a week")):
+            if shorted and not _cfg(kind)["trade"]:
+                continue
             day = json.loads(kv_get(db, key, "{}")).get(symbol.upper())
             if day and (utcnow().date() - dt.date.fromisoformat(day)).days <= BAN_DAYS:
                 return text.format(day) + " and by about as much again in the three weeks after"
@@ -302,8 +304,8 @@ def _fade(s: str, day: dt.date, kind: str, last: bool = True) -> list[int]:
     """Short it if it really happened and the shares can be borrowed. Raises when something could not be looked up, so that it is asked again."""
     from . import borrow, cash, ledger, market, recorder
     c, since = _cfg(kind), utcnow() - dt.timedelta(days=_cfg(kind)["dedupe_days"])
-    with session() as db:
-        if db.scalar(select(Thesis.id).where(Thesis.ticker == s, Thesis.opened_at >= since, Thesis.security_type.in_(list(KINDS))).limit(1)):
+    with session() as db:                                     # one trade per stock; a rule that is only watched writes its case down whatever the other one did
+        if db.scalar(select(Thesis.id).where(Thesis.ticker == s, Thesis.opened_at >= since, Thesis.security_type.in_(list(KINDS) if c["trade"] else [kind])).limit(1)):
             return []
     b = market.bars(s, "3mo")
     if len(b) < 21 or _day_of(b[-1]) != day:
