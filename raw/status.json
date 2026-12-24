@@ -1,22 +1,22 @@
 {
- "at": "2026-12-24T01:43:09",
- "started": "2026-12-24T01:41:09",
- "code": "cf70ba02fd",
+ "at": "2026-12-24T01:53:10",
+ "started": "2026-12-24T01:51:10",
+ "code": "542344a342",
  "items_24h": {
-  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 1016,
-  "sec/4": 960,
+  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 1008,
+  "sec/4": 959,
   "sec/8-K": 198,
   "sec/6-K": 130,
-  "news/consumer-heat": 114,
-  "gnews-roblox": 88,
+  "news/consumer-heat": 113,
+  "gnews-roblox": 87,
   "news/supply-shocks": 83,
   "news/animal-disease": 64,
-  "news/cyber": 62,
   "news/Japan Tobacco Imperial": 61,
-  "news/datacenters": 60,
+  "news/cyber": 61,
+  "news/datacenters": 59,
   "news/oil-supply": 51,
-  "news/S&P Nvidia downgrade": 49,
-  "news/trade-rules": 44,
+  "news/S&P Nvidia downgrade": 48,
+  "news/trade-rules": 43,
   "news/IREN financing": 39,
   "news/Petronet inventory loss": 39,
   "sec/EFFECT": 39,
@@ -25,9 +25,9 @@
   "news/recalls": 36,
   "news/Imperial Brands Altria extension": 34,
   "news/plant-outages": 34,
-  "reuters-business": 34,
+  "reuters-business": 33,
   "evaluator": 30,
-  "gnews-oil": 30
+  "news/ByteDance data centre loans Johor": 30
  },
  "leads_24h": {
   "evaluated/dismissed": 2,
@@ -42,12 +42,12 @@
  },
  "spend_24h": {
   "direct": [
-   15,
-   0.98
+   16,
+   1.065
   ],
   "dossier": [
-   90,
-   0.278
+   96,
+   0.293
   ],
   "evaluate": [
    32,
@@ -58,52 +58,52 @@
    0.021
   ],
   "explore": [
-   1762,
-   7.752
+   1900,
+   8.565
   ],
   "research": [
    2,
    1.143
   ],
   "selftest": [
-   120,
-   0.913
+   128,
+   0.973
   ],
   "thesis_extract": [
    2,
    0.004
   ],
   "triage": [
-   4311,
+   4302,
    1.002
   ]
  },
  "items_1h": {
   "evaluator": 4,
-  "news/S&P Nvidia downgrade": 4,
-  "news/animal-disease": 4,
-  "news/cyber": 4,
   "reuters-business": 4,
-  "news/supply-shocks": 3,
-  "news/trade-rules": 3,
+  "news/cyber": 3,
   "gnews-oil": 2,
-  "news/FOMC December 9 hike": 2,
+  "news/DHT business update fourth quarter": 2,
+  "news/GRAIL Galleri coverage insurer": 2,
+  "news/Hormuz reopening agreement": 2,
+  "news/Nebius prepayment financing": 2,
   "news/OpenAI CoreWeave contract": 2,
-  "news/Riot Platforms offering": 2,
+  "news/animal-disease": 2,
   "news/biotech": 2,
   "news/box-office": 2,
-  "news/consumer-heat": 2,
-  "news/outbreaks": 2,
-  "news/takeovers": 2,
+  "news/supply-shocks": 2,
+  "news/trade-rules": 2,
   "sec/4": 2,
-  "sec/424B3": 2,
   "gnews-roblox": 1,
-  "news/Baltic Exchange weekly report": 1,
-  "news/Blaize reverse split": 1,
   "news/Bloom Energy order cancel": 1,
   "news/CoreWeave grace period": 1,
   "news/CoreWeave loan pricing": 1,
-  "news/GRAIL Galleri coverage insurer": 1
+  "news/FOMC December 9 hike": 1,
+  "news/Gigabyte Entity List": 1,
+  "news/Gigabyte Nvidia export review": 1,
+  "news/Hormuz reopen agreement Iran US": 1,
+  "news/IREN 6-K": 1,
+  "news/IREN sales agreement increase": 1
  },
  "leads_1h": {
   "evaluated/new": 5
@@ -115,46 +115,46 @@
  "spend_1h": {
   "direct": [
    2,
-   0.159
+   0.167
   ],
   "dossier": [
-   27,
-   0.085
+   20,
+   0.057
   ],
   "evaluate": [
    1,
    0.113
   ],
   "explore": [
-   458,
-   2.934
+   362,
+   2.094
   ],
   "research": [
    2,
    1.143
   ],
   "selftest": [
-   16,
-   0.123
+   24,
+   0.184
   ],
   "thesis_extract": [
    2,
    0.004
   ],
   "triage": [
-   64,
-   0.019
+   60,
+   0.018
   ]
  },
- "untriaged": 4,
+ "untriaged": 1,
  "missions_24h": {
-  "done": 89,
+  "done": 95,
   "failed: messages.N.content.N: Invalid `encrypted_content` in `search_result` block": 87,
   "failed: N validation error for Dossier\n  Invalid JSON: EOF while parsing a string at line N column N [type=json_invalid, input_value='{\"summary\":\"Th": 2,
   "failed: N validation error for Dossier\n  Invalid JSON: EOF while parsing a string at line N column N [type=json_invalid, input_value='{\"summary\":\"Op": 1,
   "failed: N validation error for Dossier\n  Invalid JSON: EOF while parsing a string at line N column N [type=json_invalid, input_value='{\"summary\":\"Ba": 1
  },
- "missions_waiting": 0,
+ "missions_waiting": 5,
  "scan": {
   "day": "2026-12-23",
   "tries": {
@@ -179,13 +179,13 @@
  ],
  "allowance_usd": {
   "day": 18.57,
-  "left": 12.58,
+  "left": 11.6,
   "readers": 3.71,
-  "explore": 0.32,
+  "explore": -0.59,
   "evaluate": 1.13,
   "research": 5.91,
   "review": 0.93
  },
- "borrow_list": 19024,
+ "borrow_list": 18975,
  "errors_since_start": {}
 }
