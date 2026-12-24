@@ -12,7 +12,7 @@ Fixed before any result was looked at (after viewing only prices up to and aroun
  E result = ab of ev5/ev (hold 20). If a false jump falls inside the 20 sessions the stock's own return is taken without it
 """
 import sys,os,json,numpy as np,datetime as dt,collections as Co,warnings; warnings.filterwarnings("ignore")
-S="/tmp/claude-0/-home-user-trade-bot/be52eb79-90d2-5f90-97b7-511b4804d4a5/scratchpad"; sys.path[:0]=[S+"/edgar",S+"/bank/out_4_a"]
+S="WORK"; sys.path[:0]=[S+"/edgar",S+"/bank/out_4_a"]
 import ev5,ev; from t4_jumps import events
 H=20
 a,b=({k:z[k] for k in z.files} for z in(np.load(S+"/edgar/mat5.npz",allow_pickle=True),np.load(S+"/edgar/mat.npz",allow_pickle=True)))

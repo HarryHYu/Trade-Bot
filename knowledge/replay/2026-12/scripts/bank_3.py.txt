@@ -3,7 +3,7 @@
 Order of the filters: form is exactly "8-K" -> entry session inside the stretch -> price/turnover known at the open -> one case per stock in 20 sessions (first kept) -> result."""
 import sys, os, json, glob, bisect, importlib, warnings, collections as C, numpy as np
 warnings.filterwarnings("ignore")
-S = "/tmp/claude-0/-home-user-trade-bot/be52eb79-90d2-5f90-97b7-511b4804d4a5/scratchpad"; sys.path.insert(0, S + "/edgar"); sys.dont_write_bytecode = True
+S = "WORK"; sys.path.insert(0, S + "/edgar"); sys.dont_write_bytecode = True
 OUT = S + "/bank/out_3_b"; HOLD = 10; GAP = 20; MINP, MINDV = 1.0, 2.0
 STR = {"2022-25": ("ev5", "sub5", "2022-01-01", "2025-09-26"), "since Oct 2025": ("ev", "sub", "2025-10-01", "2026-12-31")}
 GROUPS = ("2.01 + 3.02", "2.01 without 3.02")

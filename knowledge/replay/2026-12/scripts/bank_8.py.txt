@@ -3,7 +3,7 @@
 import sys,json,glob,datetime as dt,collections as C,importlib,warnings,numpy as np
 from zoneinfo import ZoneInfo
 warnings.filterwarnings("ignore")
-S="/tmp/claude-0/-home-user-trade-bot/be52eb79-90d2-5f90-97b7-511b4804d4a5/scratchpad"; sys.path.insert(0,S+"/edgar"); NY=ZoneInfo("America/New_York")
+S="WORK"; sys.path.insert(0,S+"/edgar"); NY=ZoneInfo("America/New_York")
 ST=(("2022-25","ev5","sub5","2022-01-01","2025-09-26"),("since Oct 2025","ev","sub","2025-10-01","2026-12-31"))
 LEV=[2,5,10,20,50,200,1e9]
 

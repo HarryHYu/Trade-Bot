@@ -4,7 +4,7 @@
 #   r = first session > k that is the first to open after an 8-K with item 2.02, r-k <= 120; entry e = r-1 (>= k), hold e..e+4
 #   $5+ and $20M+ a day at the entry; one case per stock in 20 sessions, counted from entry to entry.
 import sys,json,glob,bisect,numpy as np,collections as C,datetime as dt,warnings; warnings.filterwarnings("ignore")
-S="/tmp/claude-0/-home-user-trade-bot/be52eb79-90d2-5f90-97b7-511b4804d4a5/scratchpad"; sys.path.insert(0,S+"/edgar")
+S="WORK"; sys.path.insert(0,S+"/edgar")
 import ev,ev5
 HOLD,HIGH,DROP,WAIT,GAP=5,250,.40,120,20
 hits=json.load(open(S+"/bank/7_ceo.json")); FIL={}

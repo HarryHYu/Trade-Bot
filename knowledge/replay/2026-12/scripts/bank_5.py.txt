@@ -2,7 +2,7 @@
 # Surge = close of day k at least +15% (beside it +20%) over the close of day k-1, split-adjusted; the 20 sessions BEFORE day k averaged $500M+ a day.
 # Entry = open of day k+1, exit = close of day k+5; less the mean of stocks alike in size and volatility (E.load's ab at column k+1).
 import sys,json,datetime as dt,collections as C,warnings,numpy as np; warnings.filterwarnings("ignore")
-S="/tmp/claude-0/-home-user-trade-bot/be52eb79-90d2-5f90-97b7-511b4804d4a5/scratchpad"; sys.path.insert(0,S+"/edgar")
+S="WORK"; sys.path.insert(0,S+"/edgar")
 import ev,ev5
 H=5; OUT=[]
 def raw(per,t): return json.load(open(f"{S}/replay/{'ux2' if per=='new' else 'ux5'}/{t.replace('/','_')}.json"))

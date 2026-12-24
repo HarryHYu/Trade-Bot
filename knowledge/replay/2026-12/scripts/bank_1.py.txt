@@ -3,7 +3,7 @@
 # Everything the choice uses ends at the close of k-2 (the night before entry).
 import sys, json, glob, bisect, csv, time, warnings, importlib, collections as C, numpy as np
 warnings.filterwarnings("ignore"); np.set_printoptions(suppress=True)
-BASE="/tmp/claude-0/-home-user-trade-bot/be52eb79-90d2-5f90-97b7-511b4804d4a5/scratchpad"; ED=BASE+"/edgar"; OUT=BASE+"/bank/out_1_b"; sys.path.insert(0,ED)
+BASE="WORK"; ED=BASE+"/edgar"; OUT=BASE+"/bank/out_1_b"; sys.path.insert(0,ED)
 HOLD,NREL,WIN,LOOK,MINREP,GAP=5,10,120,30,2,20
 STR={"2022-25":("ev5","2022-01-01","2025-09-26",("sub5",)),"since Oct 2025":("ev","2025-10-01","2026-12-31",("sub5","sub"))}   # sub/ starts in Oct 2025, sub5/ also holds Aug-Sep 2025: needed for the relatives of the first October cases
 

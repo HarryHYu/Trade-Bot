@@ -1,5 +1,5 @@
 import json,sys,io,contextlib,numpy as np,collections as C,warnings,datetime as dt; warnings.filterwarnings("ignore")
-S="/tmp/claude-0/-home-user-trade-bot/be52eb79-90d2-5f90-97b7-511b4804d4a5/scratchpad"; cache={}
+S="WORK"; cache={}
 def rows(s,src):
     if (s,src) not in cache:
         try: cache[s,src]={r[0]:r for r in json.load(open(f"{S}/replay/{src}/{s}.json"))["rows"]}

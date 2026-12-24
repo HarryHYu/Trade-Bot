@@ -2,7 +2,7 @@
 # Usage: test6.py old|new 20|60   -> prints the group, writes cases_<stretch>_<hold>.json beside this file
 import sys,json,glob,re,bisect,importlib,os,warnings,datetime as dt,collections as C,numpy as np
 warnings.filterwarnings("ignore")
-S="/tmp/claude-0/-home-user-trade-bot/be52eb79-90d2-5f90-97b7-511b4804d4a5/scratchpad"; HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,S+"/edgar")
+S="WORK"; HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,S+"/edgar")
 per,N=sys.argv[1],int(sys.argv[2]); new=per=="new"
 E=importlib.import_module("ev" if new else "ev5"); lo,hi=("2025-10-01","2026-12-31") if new else ("2022-01-01","2025-09-26"); sub="sub" if new else "sub5"; px="ux2" if new else "ux5"
 M=E.load(N); days=[str(d) for d in M["days"]]; D=len(days); O,Cl,P,dv,vol,ab,fw=(M[k] for k in("O","C","P","dv","vol","ab","fw"))

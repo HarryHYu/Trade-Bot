@@ -2,7 +2,7 @@
 # Every 8-K item 2.02 with another one 350-380 calendar days earlier. Signal = the reaction then: (close/close before - 1 - median stock) / usual swing.
 # Lowest and highest fifth inside the calendar quarter. Buy at the open of the last session before this year's reaction session, hold 5, less stocks alike.
 import sys,os,glob,json,bisect,datetime as dt,collections as C,warnings,numpy as np; warnings.filterwarnings("ignore")
-S="/tmp/claude-0/-home-user-trade-bot/be52eb79-90d2-5f90-97b7-511b4804d4a5/scratchpad/edgar"; sys.path.insert(0,S); import ev,ev5
+S="WORK/edgar"; sys.path.insert(0,S); import ev,ev5
 HOLD=5; NM=("lowest fifth","second","middle","fourth","highest fifth"); LO,HI=dict(first="2022-01-01",second="2025-10-01"),dict(first="2025-09-26",second="2026-12-31")
 A,B=ev5.load(HOLD),ev.load(HOLD); od=lambda s:dt.date.fromisoformat(s[:10]).toordinal()
 for M in(A,B): M["pos"]={d:k for k,d in enumerate(M["days"])}; M["r"]=np.full(M["C"].shape,np.nan); M["r"][:,1:]=M["C"][:,1:]/M["C"][:,:-1]-1; M["med"]=np.nanmedian(M["r"],0)
