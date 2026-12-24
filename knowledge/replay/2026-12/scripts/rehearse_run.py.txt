@@ -1,0 +1,71 @@
+import os,sys,json,datetime as dt,tempfile,logging,collections as C,shutil,time as _t
+sys.path.insert(0,os.path.dirname(__file__)); start,end,tag=sys.argv[1:4]; d=f"{os.path.dirname(__file__)}/out_{tag}"; shutil.rmtree(d,ignore_errors=True); os.makedirs(d)
+os.environ|=dict(DATABASE_URL=f"sqlite:///{d}/x.db",LEDGER_DIR=d+"/ledger",ANTHROPIC_API_KEYS="",TELEGRAM_BOT_TOKEN="",GITHUB_FEED_TOKEN="",BROKER="sim",SIM_STARTING_CASH="100000"); os.chdir("/home/user/trade-bot"); sys.path.insert(0,"/home/user/trade-bot/src")
+wall=_t.perf_counter
+import yaml; yaml.safe_load=lambda s: yaml.load(s,Loader=yaml.CSafeLoader)
+import world as W, time_machine
+from tradebot import db,main,scan,newshares,insiders,borrow,execution,hedge,telegram,ledger,review,simbroker,scoreboard,recorder
+from zoneinfo import ZoneInfo
+NY=ZoneInfo("America/New_York"); UTC=dt.UTC; LOG=[]; SENT=[]
+class Hd(logging.Handler):
+    def emit(s,r):
+        if r.levelno>=logging.WARNING: LOG.append((dt.datetime.now(NY).isoformat()[:16],r.name,r.getMessage()[:200],(logging.Formatter().formatException(r.exc_info)[-600:] if r.exc_info else "")))
+logging.getLogger("tradebot").addHandler(Hd()); logging.getLogger("tradebot").setLevel(logging.INFO)
+telegram.send=lambda text,**k: SENT.append((dt.datetime.now(NY).isoformat()[:16],text)); telegram.send_file=lambda *a,**k: None; telegram.announce_new_theses=lambda: None; telegram.announce_new_proposals=lambda: None
+bf=W.borrow_file(float(os.environ.get("SCARCE",".25"))); 
+def _dl():
+    if W.CHAOS and W.rnd.random()<.4: raise TimeoutError("chaos")
+    return bf
+borrow._download=_dl
+# --- filings that the rules look at, with the moment they arrived
+ev=[]
+for f in os.listdir(W.S+"/edgar/sub"):
+    x=json.load(open(W.S+"/edgar/sub/"+f))
+    for a,form,items,acc,_ in x["rows"]:
+        it=[i for i in (items or "").split(",") if i]
+        if start<=a[:10]<=end and newshares.what(form,it): ev.append((dt.datetime.fromisoformat(a)+dt.timedelta(minutes=3),x["tk"],form,it,acc,None))
+seen=set()
+for r in json.load(open(W.S+"/edgar/oi.json")):
+    tk=r[3].rsplit(">",1)[-1]; t=dt.datetime.fromisoformat(r[1]).replace(tzinfo=NY).astimezone(UTC).replace(tzinfo=None); num=lambda s: float(s.replace("$","").replace(",","").replace("+",""))
+    if not(start<=r[1][:10]<=end) or not r[7].startswith("P") or (tk,r[1],r[5],r[8]) in seen: continue
+    seen.add((tk,r[1],r[5],r[8])); usd=num(r[12]) if len(r)>12 else num(r[8])*num(r[9]); ins=r[6].strip().upper() not in("10%","")
+    if usd>=5000: ev.append((t+dt.timedelta(minutes=3),tk,"4",[],f"{tk}{r[1]}{len(seen)}",{"usd":round(usd),"shares":num(r[9]),"price":num(r[8]),"inside":ins,"traded":r[2]}))
+ev.sort(key=lambda e:e[0]); print("events",len(ev),C.Counter(e[2] for e in ev).most_common(6)); ei=0
+db.init_db(os.environ["DATABASE_URL"])
+def feed(now):
+    global ei
+    with db.session() as s:
+        while ei<len(ev) and ev[ei][0]<=now:
+            at,tk,form,it,acc,tr=ev[ei]; ei+=1
+            if at<now-dt.timedelta(days=4): continue
+            s.add(db.Item(source=f"sec/{form}",source_tier=1,external_id=f"{acc}{form}{tk}{ei}",title=f"{form} - {tk}",url="u",text="",published_at=at-dt.timedelta(minutes=3),observed_at=at,triaged=True,meta={"ticker":tk,"form":form,"items":it}|({"trade":tr} if tr else {})))
+def ticks(day):
+    b=dt.datetime.combine(day,dt.time(0),NY); L=[]
+    if day.weekday()<5:
+        L+=[(9*60+m,"t") for m in (15,31,33,36,40,42,45,50,55,60)]+[(m,"t") for m in range(10*60+15,16*60,15)]+[(15*60+59,"t"),(16*60+5,"t")]+[(m,"r") for m in (9*60+5,10*60+31,13*60+1,15*60+31,16*60+45,16*60+55,18*60+30,20*60+30)]
+    L+=[(17*60+20,"d"),(22*60+20,"r"),(5*60+30,"r")]
+    return [(b+dt.timedelta(minutes=m),k) for m,k in sorted(L)]
+eq=[]; day=dt.date.fromisoformat(start); t0=wall(); extra=globals().get("EXTRA")
+if os.environ.get("EXTRA"): exec(open(os.environ["EXTRA"]).read())
+with time_machine.travel(dt.datetime.combine(day,dt.time(0),NY),tick=False) as clock:
+    db.utcnow(); 
+    while day<=dt.date.fromisoformat(end):
+        for t,k in ticks(day):
+            t=dt.datetime.combine(t.date(),t.time(),NY); clock.move_to(t); now=t.astimezone(UTC).replace(tzinfo=None); feed(now)
+            try:
+                if k=="t": main.trade_cycle()
+                elif k=="r": main.rules_cycle()
+                elif k=="d":
+                    if day.weekday()<5:
+                        review.send_daily(); a=simbroker.SimBroker().account(); eq.append((day.isoformat(),float(a["equity"]),len(simbroker.SimBroker().positions())))
+                for f in globals().get("HOOKS",[]): f(t,k)
+            except Exception as e:
+                logging.getLogger("tradebot.rehearse").exception("CYCLE %s",k)
+        day+=dt.timedelta(days=1)
+        if day.day%7==0: print(day,round(wall()-t0),"s",eq[-1] if eq else "",flush=True)
+    with db.session() as s:
+        P=[dict(id=p.id,sym=p.symbol,side=p.side,state=p.state,role=p.role,qty=p.qty,ref=p.entry_ref_price,fill=p.fill_price,exit=p.exit_price,why=p.exit_reason,pnl=p.pnl_usd,note=p.note,notional=p.notional,made=str(p.created_at)[:16],filled=str(getattr(p,"filled_at",None))[:16],closed=str(p.closed_at)[:16],stop=p.stop_price,src=((s.get(db.Thesis,p.thesis_id).meta or {}).get("source") if p.thesis_id else None)) for p in s.scalars(db.select(db.Proposal))]
+        O=[dict(sym=o.symbol,side=o.side,qty=o.qty,px=o.filled_avg_price,fee=o.commission,at=str(o.filled_at)[:16],status=o.status) for o in s.scalars(db.select(simbroker.SimOrder))]
+        De=[(str(x.created_at)[:16] if hasattr(x,"created_at") else "",x.kind if hasattr(x,"kind") else "",str(x.payload)[:300]) for x in s.scalars(db.select(db.Decision))]
+json.dump(dict(eq=eq,props=P,orders=O,log=LOG,sent=SENT,dec=De,unknown=W.unknown,calls=W.calls,rejects=ledger.load("leads")),open(d+"/res.json","w"),default=str)
+print("done",round(wall()-t0),"s; proposals",len(P),C.Counter((p["src"],p["state"]) for p in P)); print("log",len(LOG),C.Counter((l[1],l[2][:60]) for l in LOG).most_common(12)); print("unknown",W.unknown,"sec",W.stats,"broken",W.broken); print(eq[-1])

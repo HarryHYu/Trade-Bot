@@ -5,13 +5,14 @@ from __future__ import annotations
 import datetime as dt
 import logging
 import statistics as st
+import textwrap
 from pathlib import Path
 
 from sqlalchemy import func
 
 from . import budget, hedge, ledger, scoreboard
 from .broker import get_broker
-from .db import Item, Lead, Mission, Proposal, Thesis, select, session, utcnow
+from .db import Decision, Item, Lead, Mission, Proposal, Thesis, select, session, utcnow
 from .llm import spend_by_key
 
 
@@ -34,7 +35,7 @@ def rule_record() -> str:
         out = []
         for k in RULES:
             mine = [p for p, t in rows if (t.meta or {}).get("source") == k]
-            done = [100 * p.pnl_usd / p.notional for p in mine if p.state == "closed" and p.pnl_usd is not None and p.notional]
+            done = [100 * p.pnl_usd / ((p.fill_price or 0) * p.qty or p.notional) for p in mine if p.state == "closed" and p.pnl_usd is not None and p.notional]
             if mine:
                 out.append(f"  {WHO[k]}: {len(done)} closed of {len(mine)}" + (f", {st.mean(done):+.1f}% each" if done else "") + (" - 30 REACHED, JUDGE IT" if len(done) >= 30 else ""))
     return "Trades by fixed rules (judged after 30 each):\n" + "\n".join(out) if out else ""
@@ -141,17 +142,74 @@ def build(hours: int = 24) -> str:
     return "\n".join(lines)
 
 
+WHY = {"time_stop": "time was up", "stop": "hit its stop", "trailing_stop": "profit locked in", "breakeven_stop": "back at the price we paid", "target": "reached its target", "thesis_killed": "the reason fell away"}
+
+
+def _usd(x: float) -> str:
+    return f"{'-' if x < 0 else '+'}${abs(x):,.0f}"
+
+
+def _some(rows: list[str], n: int) -> str:
+    return ", ".join(rows[:n]) + (f" and {len(rows) - n} more" if len(rows) > n else "")
+
+
+def brief(hours: int = 24) -> str:
+    """The daily message to the owner's phone: what the account did, what was bought and sold, whether our reasons were right. The long version is build()."""
+    since, today, L = utcnow() - dt.timedelta(hours=hours), ledger._today(), []
+    try:
+        from .config import get_settings
+        br = get_broker()
+        a = br.account()
+        eq, start = float(a["equity"]), get_settings().sim_starting_cash
+        L += [f"DAILY REVIEW {today}", f"Paper account ${eq:,.0f}: {_pct(eq / float(a['last_equity']) - 1)} today, {_pct(eq / start - 1)} since the start. "
+              f"US market {_pct(_spy_change((dt.date.today() - dt.timedelta(days=1)).isoformat()))} today."]
+        pos = [(p["symbol"], float(p["qty"]), (float(p["current_price"]) / float(p["avg_entry_price"]) - 1) * (1 if float(p["qty"]) > 0 else -1), float(p["unrealized_pl"]))
+               for p in br.positions() if p["symbol"] != hedge.symbol()]
+        if pos:
+            pos.sort(key=lambda x: -x[2])
+            name = lambda x: f"{x[0]} {'long' if x[1] > 0 else 'short'} {_pct(x[2])}"
+            longs = sum(x[1] > 0 for x in pos)
+            L.append(f"\nHolding {len(pos)} ({longs} long, {len(pos) - longs} short), together {_usd(sum(x[3] for x in pos))}. "
+                     + (f"Best {name(pos[0])}, worst {name(pos[-1])}." if len(pos) > 1 else name(pos[0]) + "."))
+        else:
+            L.append("\nHolding nothing.")
+    except Exception as e:
+        L = [f"DAILY REVIEW {today}", f"(account unavailable: {type(e).__name__})"]
+    with session() as db:
+        by = {t.id: t for t in db.scalars(select(Thesis).where(Thesis.opened_at >= utcnow() - dt.timedelta(days=90)))}
+        opened = db.scalars(select(Proposal).where(Proposal.filled_at >= since, Proposal.role == "main").order_by(Proposal.id)).all()
+        closed = db.scalars(select(Proposal).where(Proposal.closed_at >= since, Proposal.role == "main").order_by(Proposal.id)).all()
+        waiting = db.scalars(select(Proposal).where(Proposal.state == "approved", Proposal.role == "main").order_by(Proposal.id)).all()
+        items = db.scalar(select(func.count()).select_from(Item).where(Item.observed_at >= since)) or 0
+        read = db.scalar(select(func.count()).select_from(Decision).where(Decision.kind == "read_twice", Decision.ts >= since)) or 0
+        side = lambda p: "long" if p.side == "buy" else "short"
+        done = [f"  {p.symbol} {side(p)} {_usd(p.pnl_usd or 0)} ({WHY.get(p.exit_reason or '', p.exit_reason)})" for p in closed]
+        new = [f"  {p.symbol} {side(p)} ({_who(by.get(p.thesis_id))}): {textwrap.shorten(by[p.thesis_id].driver if p.thesis_id in by else p.rationale or '', 90, placeholder=' ...')}" for p in opened]
+        wait = [f"{p.symbol} {side(p)}" for p in waiting]
+    for head, rows in (("Closed", done), ("Opened", new)):
+        if rows:
+            L.append(f"\n{head} {len(rows)}:\n" + "\n".join(rows[:6]) + (f"\n  and {len(rows) - 6} more" if len(rows) > 6 else ""))
+    if wait:
+        L.append(f"\nWaiting for the next open: {_some(wait, 8)}")
+    first = ledger.thesis_summary(today).splitlines()
+    L.append("\nWere our reasons right? " + (first[0].split(": ", 1)[1] if first[0].startswith("Thesis right") else "Nothing judged yet."))
+    test = [x.strip().replace("THE LIVE TEST: ", "").split(" (judge")[0] + ": " + x.split("): ", 1)[1].split(" (90%")[0] for x in scoreboard.summary().splitlines() if "THE LIVE TEST" in x]
+    rules = [x.strip().removeprefix("rule: ") for x in rule_record().splitlines()[1:]]
+    if test or rules:
+        L.append("Tests on live data so far:\n" + "\n".join(f"  {x}" for x in [f"readers' {t}" for t in test] + rules))
+    L.append(f"\nLooked at {items:,} items, read {read} ideas twice. API ${sum(spend_by_key().values()):.2f} this month.\nAsk in Chat for the full report.")
+    return "\n".join(L)
+
+
 def send_daily() -> None:
     from . import telegram
-    ledger.merge_judgements()
-    ledger.auto_resolve()
-    try:
-        scoreboard.update()
-    except Exception:   # a price look-up must not cost the owner the daily review
-        log.exception("scoreboard not updated")
-    ledger.check()
-    ledger.report()
-    telegram.send(build(), topic="Brief")
+    for step in (ledger.merge_judgements, ledger.auto_resolve, scoreboard.update, ledger.check, ledger.report,
+                 lambda: (Path(ledger._dir()) / "DAILY.md").write_text(build())):       # the long version goes into the export for the review sessions
+        try:
+            step()
+        except Exception:   # a price look-up must not cost the owner the daily review
+            log.exception("daily review: %s failed", step.__name__)
+    telegram.send(brief(), topic="Brief")
     png = Path(ledger._dir()) / "equity.png"
     if png.exists():
         telegram.send_file(png, caption="Paper equity vs SPY", topic="Brief")

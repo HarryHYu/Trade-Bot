@@ -6,5 +6,9 @@
 close ten sessions later (477 cases): +3.2% against all stocks, +1.7% against stocks of the same size and volatility (t 1.5; five of seven years up). The same rule at other month-ends: +0.1%. The price data only has
 companies that still exist today, which flatters losers.
 
-**Test on the year-ends 2021 to 2025** (02:10 UTC, before they were looked at). Same rule. **Pass:** at least +1.5% on average over the five years against stocks of the same size and volatility, and at least four of the
+**Test on the year-ends 2021 to 2025** (02:06 UTC, before they were looked at). Same rule. **Pass:** at least +1.5% on average over the five years against stocks of the same size and volatility, and at least four of the
 five years up. **What follows.** Pass: a basket of ten such stocks at 0.5% of the account each on 28 December, as a paper trial. Not passed: dropped.
+
+**Result: not passed, dropped.** 2021 -2.1%, 2022 +3.0%, 2023 -0.5%, 2024 +3.5%, 2025 +1.3%: +1.1% on average, three of five up (1,020 cases). It comes in years when the whole market of beaten-down stocks bounces, and there
+is nothing left after costs in the others.
+

@@ -11,7 +11,6 @@ import time
 from typing import Any
 from zoneinfo import ZoneInfo
 
-import httpx
 from sqlalchemy import DateTime, Float, String, func
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -48,6 +47,7 @@ class SimPosition(Base):
 _px_cache: dict[str, tuple[float, float]] = {}
 _traded_at: dict[str, float] = {}      # when each quoted security last traded, as Yahoo reports it
 _unsure: set[str] = set()              # holdings whose price may still hide a split (adjust_splits)
+_no_price: set[str] = set()            # holdings valued at their last known price because Yahoo did not answer; not traded meanwhile
 SPLIT_WAIT = 20 * 60                   # how long an unexplained jump waits for the split to be listed
 STALE_AFTER = 45 * 60                  # Yahoo runs up to 20 minutes late on some exchanges
 _fx_cache: dict[str, tuple[float, float]] = {}
@@ -94,9 +94,8 @@ def market_open(symbol: str, now: dt.datetime | None = None) -> bool:
 
 
 def _chart(symbol: str) -> dict[str, Any]:
-    r = httpx.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}",
-                  params={"range": "1d", "interval": "1m"}, headers={"User-Agent": "Mozilla/5.0"}, timeout=15).json()
-    return r["chart"]["result"][0]
+    from . import market
+    return market.chart(symbol, range="1d", interval="1m")
 
 
 def fx_to_usd(symbol: str) -> float:
@@ -104,11 +103,21 @@ def fx_to_usd(symbol: str) -> float:
     hit = _fx_cache.get(symbol)
     if hit and time.time() - hit[0] < 3600:
         return hit[1]
+    try:
+        rate = _fx(symbol)
+    except Exception:
+        if not hit:
+            raise
+        return hit[1]                       # an hour-old rate is better than none
+    _fx_cache[symbol] = (time.time(), rate)
+    return rate
+
+
+def _fx(symbol: str) -> float:
     cur = (_chart(symbol)["meta"].get("currency") or "USD")
     minor = {"GBp": ("GBP", 0.01), "GBX": ("GBP", 0.01), "ZAc": ("ZAR", 0.01), "ILA": ("ILS", 0.01)}
     base, mult = minor.get(cur, (cur.upper(), 1.0))
     rate = 1.0 if base == "USD" else float(_chart(f"{base}USD=X")["meta"]["regularMarketPrice"])
-    _fx_cache[symbol] = (time.time(), rate * mult)
     return rate * mult
 
 
@@ -168,11 +177,19 @@ class SimBroker:
         return self._cash(db) + sum(p.qty * marks(p.symbol) for p in pos)
 
     def _marks(self, db):
-        """Prices to value holdings at. One that is not cleared of a split yet keeps the last price that was."""
+        """Prices to value holdings at. One that is not cleared of a split yet keeps the last price that was, and so does one without an answer
+        from Yahoo: the account and the other holdings must not wait for it."""
         state = json.loads(kv_get(db, "sim_splits", "{}"))
+        paid = {p.symbol: p.avg_price for p in db.scalars(select(SimPosition))}
+        _no_price.clear()
 
         def mark(s: str) -> float:
-            px, last = quote(s), (state.get(s) or {}).get("px")
+            last = (state.get(s) or {}).get("px")
+            try:
+                px = quote(s)
+            except Exception:
+                _no_price.add(s)
+                return last or paid[s]
             return last if last and s in _unsure and not .7 < px / last < 1.43 else px
         return mark
 
@@ -199,7 +216,7 @@ class SimBroker:
         return out
 
     def clock(self, symbol: str | None = None) -> dict[str, Any]:
-        return {"is_open": symbol not in _unsure and tradable_now(symbol or "SPY")}
+        return {"is_open": symbol not in _unsure and symbol not in _no_price and tradable_now(symbol or "SPY")}
 
     def last_price(self, symbol: str) -> float:
         return quote(symbol)

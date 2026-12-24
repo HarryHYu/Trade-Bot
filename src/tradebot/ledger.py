@@ -87,15 +87,19 @@ def history(symbol: str) -> tuple[tuple[str, float, float, float, float], ...]:
     hit = _hist_cache.get(symbol)
     if hit and time.time() - hit[0] < 1800:
         return hit[1]
-    rows = _fetch_history(symbol)
+    try:
+        rows = _fetch_history(symbol)
+    except Exception:
+        if not hit or time.time() - hit[0] > 86400:
+            raise
+        return hit[1]                       # a few hours old is better than no report
     _hist_cache[symbol] = (time.time(), rows)
     return rows
 
 
 def _fetch_history(symbol: str) -> tuple[tuple[str, float, float, float, float], ...]:
-    j = httpx.get(f"https://query2.finance.yahoo.com/v8/finance/chart/{symbol}?range=2y&interval=1d",
-                  headers=UA, timeout=30).json()["chart"]["result"][0]
-    from .market import fill_gaps, one_row_a_day
+    from .market import chart, fill_gaps, one_row_a_day
+    j = chart(symbol, timeout=30, range="2y", interval="1d")
     fill_gaps(symbol, j)
     one_row_a_day(j)
     q = j["indicators"]["quote"][0]
@@ -612,7 +616,8 @@ def rejection_summary(today: str | None = None, misses: int = 3) -> str:
             unscored += 1
             continue
         try:
-            by.setdefault(lead.get("stage", "?"), []).append((_lead_score(lead, today)["edge"], lead))
+            edge = _lead_score(lead, today)["edge"]
+            by.setdefault(lead.get("stage", "?"), []).append((edge, lead))
         except Exception:
             continue
     lines = []

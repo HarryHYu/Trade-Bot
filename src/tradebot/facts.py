@@ -55,8 +55,7 @@ def after_hours(ticker: str) -> str | None:
     if "." in ticker or "=" in ticker or "-" in ticker or ticker.startswith("^"):
         return None
     try:
-        r = httpx.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}", headers=market.UA, timeout=20,
-                      params={"range": "1d", "interval": "5m", "includePrePost": "true"}).json()["chart"]["result"][0]
+        r = market.chart(ticker, range="1d", interval="5m", includePrePost="true")
         c = [(t, x) for t, x in zip(r["timestamp"], r["indicators"]["quote"][0]["close"]) if x]
         reg, last = r["meta"]["regularMarketPrice"], c[-1]
         start, end = (r["meta"]["currentTradingPeriod"]["regular"][k] for k in ("start", "end"))

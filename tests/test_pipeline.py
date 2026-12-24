@@ -107,6 +107,9 @@ def test_full_autonomous_chain(world):
     text = review.build()
     assert "sonnet" in ledger.source_summary() and "opus" in ledger.source_summary()
     assert "DAILY REVIEW" in text and "1 new theses" in text and "(Opus)" in text and "Scorecard: 1 closed" in text
+    short = review.brief()
+    assert "Paper account $" in short and "Closed 1:\n  XYZ long -$" in short and "(hit its stop)" in short and "Opened 1:\n  XYZ long (Opus)" in short and "Nothing judged yet" in short
+    assert len(short) < 900 and "resolved" not in short
 
 
 def test_watch_theses_go_back_to_opus(tmp_path):
@@ -301,6 +304,15 @@ def test_no_more_than_three_reader_positions_on_one_theme(world):
     assert [bool(execution.propose_for_thesis(i)) for i in ids] == [True, True, True, False, True, True]
     # the research desk writes a kind of stock there, not a bet: four biotechs are four ideas
     assert all(execution.propose_for_thesis(_thesis(f"TH{i}", "biotech-binary")) for i in (6, 7, 8))
+
+
+def test_readers_keep_places_for_shorts_in_volatile_stocks(world):
+    fake, prices = world
+    prices |= {f"TH{i}": 100.0 for i in range(13)}
+    go = lambda i, d, swing: bool(execution.propose_for_thesis(_thesis(f"TH{i}", "single company", direction=d, source="readers", swing=swing)))
+    assert [go(i, "long", 6.0) for i in range(5)] == [True] * 5 and [go(i, "short", 2.0) for i in range(5, 9)] == [True] * 3 + [False]
+    assert not go(9, "long", 6.0) and go(10, "short", 4.4)
+    assert execution.propose_for_thesis(_thesis("TH11", "biotech"))            # the research desk's own longs are not counted
 
 
 def test_one_position_per_name(world):

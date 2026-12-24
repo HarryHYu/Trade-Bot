@@ -72,8 +72,12 @@ def propose_for_thesis(thesis_id: int) -> list[int]:
             violations.append(f"{th.ticker} is the hedge")
         n = sum((x.meta or {}).get("source") == src for x in live)
         room = {"readers": load_yaml("risk.yaml").get("max_reader_positions", 12)} | {k: (load_yaml("strategy.yaml").get(k) or {}).get("max_open", 5) for k in RULES}
+        rest = load_yaml("risk.yaml").get("max_reader_untested", 99)
+        untested = lambda x: (x.meta or {}).get("source") == "readers" and not (x.direction == "short" and ((x.meta or {}).get("swing") or 0) >= 4)
         if src in room and n >= room[src]:
             violations.append(f"already {n} open positions from {src}")
+        elif untested(th) and sum(map(untested, live)) >= rest:
+            violations.append(f"already {rest} open longs and calm shorts from readers, the rest of their places are for shorts in volatile stocks")
         if flagged:
             violations.append(f"not buying: {flagged[0]}")
         # Only the readers label the theme; elsewhere security_type is a kind of stock ("biotech"), which is not one bet.
@@ -212,7 +216,11 @@ def execute_approved() -> int:
                 th = db.get(Thesis, p.thesis_id) if p.thesis_id else None
             if th and (th.meta or {}).get("enter") == "next_open" and _created_this_session(p):
                 continue
-            why = _chasing_now(br, p) or _out_of_reach(br, p) or (borrow.refusal(p.symbol, p.qty) if p.side == "sell" else next((f"not buying: {x}" for x in facts.no_buy(p.symbol)), None))
+            try:
+                why = _chasing_now(br, p) or _out_of_reach(br, p) or (borrow.refusal(p.symbol, p.qty) if p.side == "sell" else next((f"not buying: {x}" for x in facts.no_buy(p.symbol)), None))
+            except Exception:
+                log.exception("last check of %s failed, again on the next pass", p.symbol)
+                continue
             if why:   # it was fine when proposed, but the stock has jumped since (a gap at the open), or the company filed for new shares overnight
                 with session() as db:
                     for row in db.scalars(select(Proposal).where((Proposal.id == p.id) | (Proposal.parent_id == p.id))):

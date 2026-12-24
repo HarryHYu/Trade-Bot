@@ -1,0 +1,15 @@
+import json,sys,collections as C,statistics as st
+S="/tmp/claude-0/-home-user-trade-bot/be52eb79-90d2-5f90-97b7-511b4804d4a5/scratchpad"
+for tag in sys.argv[1:]:
+    d=json.load(open(f"{S}/rehearse/out_{tag}/res.json")); P=d["props"]; eq=d["eq"]; v=[100000]+[e[1] for e in eq]; pk=0; dd=0
+    for x in v: pk=max(pk,x); dd=min(dd,x/pk-1)
+    print(f"=== {tag}: {eq[0][0]} to {eq[-1][0]}  end {v[-1]:,.0f}  worst fall {dd:.1%}  most positions {max(e[2] for e in eq)}"); by=C.defaultdict(list)
+    for p in P:
+        if p["state"]=="closed": by[p["src"] or p["role"]].append(p)
+    for k,L in sorted(by.items(),key=lambda x:str(x[0])):
+        r=[(p["exit"]/p["fill"]-1)*(1 if p["side"]=="buy" else -1)*100 for p in L]; print(f"  {str(k):11s} closed {len(L):3d}  mean {st.mean(r):+6.1f}%  right {100*sum(x>0 for x in r)/len(r):3.0f}%  pnl {sum(p['pnl'] for p in L):+8,.0f}  reasons {dict(C.Counter(p['why'] for p in L))}")
+    print("  states",dict(C.Counter((p["src"],p["state"]) for p in P if p["state"]!="closed"))); 
+    for n,c in C.Counter((p["note"] or "")[:70] for p in P if p["state"] in("canceled","expired")).most_common(12): print("   ",c,n)
+    print("  rejects",C.Counter((r.get("stage") or r.get("source") or "",(r.get("reason") or "")[:50]) for r in d["rejects"] if not r.get("acted")).most_common(14))
+    print("  log",C.Counter((l[1],l[2][:90]) for l in d["log"]).most_common(10)); print("  unknown",d["unknown"])
+    f=sum(o["fee"] or 0 for o in d["orders"]); h=[o for o in d["orders"] if o["sym"]=="VOO"]; print(f"  orders {len(d['orders'])} fees {f:,.0f}; hedge orders {len(h)} turnover {sum(o['qty']*(o['px'] or 0) for o in h):,.0f}; not filled {[o for o in d['orders'] if o['status']!='filled'][:3]}")

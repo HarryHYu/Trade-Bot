@@ -46,7 +46,7 @@ def size(tier: str, direction: str, price: float, equity: float, bars: list[dict
     rnd = (lambda q: math.floor(q * 1000) / 1000) if fractional else math.floor
     qty = rnd(risk_usd / stop_dist)
     reasons = ["small-account mode: fractional, long only, no hedge"] if small else []
-    cap = equity * r.get("small_account_max_position_pct" if small else "max_position_pct", r["max_position_pct"]) / 100
+    cap = equity * min(r.get("small_account_max_position_pct" if small else "max_position_pct", r["max_position_pct"]), (exits or {}).get("max_position_pct", 100)) / 100
     if qty * price > cap:
         qty = rnd(cap / price)
         reasons.append("capped by max position size")

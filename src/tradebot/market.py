@@ -4,12 +4,40 @@ from __future__ import annotations
 
 import datetime as dt
 import statistics
+import time
 from functools import lru_cache
 from typing import Any
 
 import httpx
 
 UA = {"User-Agent": "Mozilla/5.0"}
+
+
+HOSTS = ("query1", "query2")
+_down = [0, 0.0]         # calls in a row without an answer, and when the last one was
+
+
+def chart(symbol: str, timeout: float = 15, **params: str) -> dict[str, Any]:
+    """Yahoo's chart answer for one symbol. Three tries on two servers: a single hiccup must not cost a trade or a whole trading pass.
+    Only one try while Yahoo is not answering at all."""
+    why = ""
+    for n in range(1 if _down[0] >= 5 and time.time() - _down[1] < 120 else 3):
+        if n:
+            time.sleep(.3 * n)
+        try:
+            r = httpx.get(f"https://{HOSTS[n % 2]}.finance.yahoo.com/v8/finance/chart/{symbol}", params=params, headers=UA, timeout=timeout)
+            code = getattr(r, "status_code", 200)
+            if code != 404:
+                out = r.json()["chart"]["result"][0]
+                _down[0] = 0
+                return out
+            why = "unknown symbol"
+            break
+        except Exception as e:
+            why = type(e).__name__
+    if why != "unknown symbol":
+        _down[:] = [_down[0] + 1, time.time()]
+    raise LookupError(f"no prices for {symbol}: {why}")
 
 
 def fill_gaps(symbol: str, res: dict[str, Any], look: int = 15) -> None:
@@ -20,8 +48,7 @@ def fill_gaps(symbol: str, res: dict[str, Any], look: int = 15) -> None:
     if not holes:
         return
     try:
-        h = httpx.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}", params={"range": "1mo", "interval": "1h"},
-                      headers=UA, timeout=20).json()["chart"]["result"][0]
+        h = chart(symbol, range="1mo", interval="1h")
         hq = h["indicators"]["quote"][0]
         for i in holes:
             end = ts[i] + 23 * 3600 if i + 1 >= len(ts) else min(ts[i + 1], ts[i] + 23 * 3600)
@@ -60,9 +87,7 @@ def one_row_a_day(res: dict[str, Any]) -> None:
 
 
 def bars(symbol: str, range_: str = "6mo", interval: str = "1d") -> list[dict[str, Any]]:
-    r = httpx.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}",
-                  params={"range": range_, "interval": interval}, headers=UA, timeout=20)
-    res = r.json()["chart"]["result"][0]
+    res = chart(symbol, range=range_, interval=interval)
     if interval == "1d":
         fill_gaps(symbol, res)
         one_row_a_day(res)
@@ -108,8 +133,7 @@ def move_since(symbol: str, since: dt.datetime) -> float | None:
 def name(symbol: str) -> str:
     """Company name as Yahoo has it, or the symbol itself."""
     try:
-        r = httpx.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}", params={"range": "1d"}, headers=UA, timeout=20)
-        m = r.json()["chart"]["result"][0]["meta"]
+        m = chart(symbol, range="1d")["meta"]
         return m.get("longName") or m.get("shortName") or symbol
     except Exception:
         return symbol
@@ -117,9 +141,7 @@ def name(symbol: str) -> str:
 
 def splits(symbol: str) -> list[tuple[dt.date, float]]:
     """(day, new shares per old share) for the splits of the last month. A 1-for-10 reverse split is 0.1."""
-    r = httpx.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}", params={"range": "1mo", "interval": "1d", "events": "split"},
-                  headers=UA, timeout=20)
-    res = r.json()["chart"]["result"][0]
+    res = chart(symbol, range="1mo", interval="1d", events="split")
     off = (res.get("meta") or {}).get("gmtoffset") or 0
     return sorted((dt.datetime.fromtimestamp(e["date"] + off, dt.UTC).date(), e["numerator"] / e["denominator"])
                   for e in ((res.get("events") or {}).get("splits") or {}).values() if e.get("numerator") and e.get("denominator"))
@@ -127,8 +149,7 @@ def splits(symbol: str) -> list[tuple[dt.date, float]]:
 
 def is_fund(symbol: str) -> bool:
     """ETFs and other funds issue shares every day as a matter of routine."""
-    r = httpx.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}", params={"range": "1d"}, headers=UA, timeout=20)
-    return r.json()["chart"]["result"][0]["meta"].get("instrumentType") != "EQUITY"
+    return chart(symbol, range="1d")["meta"].get("instrumentType") != "EQUITY"
 
 
 @lru_cache(maxsize=512)

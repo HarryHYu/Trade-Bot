@@ -1,0 +1,48 @@
+# Dress rehearsal: the real trading code run through the past (24 Dec 2026)
+
+**What it is.** Not a study of ideas but a test of the machine: the bot's own code (rules, readers, orders, stops, hedge, fees, borrowing, splits, daily report) is run minute by minute with a moved clock and recorded
+prices, filings, trading halts and company numbers. The borrow list is invented (a quarter of the wild stocks cannot be borrowed, fees 40 to 120% a year), because nobody recorded the real one.
+
+## Rules only, $100k, November 2025 to December 2026
+
+| Period | Result | Worst fall |
+|---|---|---|
+| Nov 2025 to Jan 2026 | -1.3% | -2.1% |
+| Feb to Apr 2026 | +5.0% | -1.8% |
+| May to Jul 2026 | -1.5% | -5.6% |
+| Aug to Oct 2026 | +6.4% | -1.7% |
+| Oct to 22 Dec 2026 | +2.5% | -3.1% |
+
+About +8.6% for the first twelve months, against +11.5% in the study (portfolio.md): the difference is stocks that cannot be borrowed. Cash, fees and positions agree with the orders.
+Of 1,034 rule trades in the study every one the bot did not make has a reason (same stock already traded, not borrowable, company has cash, split in the last month, a closed-end fund, places full); one trade of
+the bot was not in the study.
+
+## What went wrong, and is fixed
+
+- One short cost 2.5% of the account overnight (REPL): shorts of the new-shares rule now stay under 1.5% of the account.
+- The first run's reader ideas took every place and blocked 163 later ones. Now 14 places, at most 8 for the kinds without a passed test (longs, shorts in calm stocks).
+- **With one request in ten failing**, 190 trading passes broke off half way and 43 of 55 daily reports were lost. Now: three tries on two servers, a holding without a price keeps its last one and is not traded, each step stands
+  alone. Same test afterwards: no broken pass, 55 of 55 reports. A whole day without any data: the same.
+- The after-close scan gave up after 20 minutes of refusals. Now six tries over seven hours, and yesterday's list of stocks when today's does not come.
+- A new-shares filing that arrives too late to short now still bans buying for 28 days.
+- The daily message was several thousand characters long. Now about a third of a page; the long version is in the export and in Chat.
+- Eight invented splits in stocks we held (1-for-25 to 4-for-1): profit the same to within $4.
+
+## With the readers' recorded reads, 28 October to 22 December
+
+| Places for the readers | Result | Worst fall | Daily swing | Reader shorts in volatile stocks |
+|---|---|---|---|---|
+| Old: 12, first come | +3.8% | -1.8% | 0.45% | 3 |
+| First idea: 14, at most 6 longs | +0.9% | -2.4% | 0.54% | 15 |
+| Only shorts | +2.2% | -2.3% | 0.53% | 20 |
+| **Now live: 14, at most 8 longs and calm shorts** | +3.7% | -1.8% | 0.41% | 19 |
+
+None of the differences is solid (39 days, |t| below 1.8). The first idea did worst because the room went to shorts in calm stocks, which lost to the index in every version and get positions more than twice as large; that kind
+never passed a test. The choice rests on the tests, not on this table.
+
+These reads were used before, so this says nothing about whether the readers are good; it shows how the places are used.
+
+## Also looked at
+
+- **Stocks that split in the last month** are skipped by the doubled and halted rules, 141 of the 165 trades that first looked unexplained. In the study they did about as well as the rest (doubled: +0.5% on 26 and +12.9% on 36, others
+  +5.2% and +4.5%; halted: +8.1% on 30 and -0.5% on 37, others +6.9% and +1.1%). No reason to change it: a fresh split is also where price data is most often wrong.

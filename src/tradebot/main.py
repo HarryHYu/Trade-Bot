@@ -45,8 +45,10 @@ def _safe(fn):
 def _propose(tid: int) -> None:
     try:
         execution.propose_for_thesis(tid)
-    except Exception:
+    except Exception:                               # no prices, for example: tried again with the rules, within ten minutes
         log.exception("proposal failed for thesis %s", tid)
+        with session() as db:
+            rules_todo(db, {tid: 1})
 
 
 def research_cycle() -> None:
@@ -110,12 +112,12 @@ def trade_cycle() -> None:
     br = get_broker()
     if hasattr(br, "adjust_splits"):
         br.adjust_splits()          # before anything looks at prices
-    execution.execute_approved()
-    execution.sync_fills()
-    execution.manage_exits()
-    hedge.rebalance()
-    if hasattr(br, "charge_borrowing"):
-        br.charge_borrowing()
+    for step in (execution.execute_approved, execution.sync_fills, execution.manage_exits, hedge.rebalance, getattr(br, "charge_borrowing", None)):
+        try:                            # a stop must not wait because a new order failed
+            if step:
+                step()
+        except Exception:
+            log.exception("trading step %s failed", step.__name__)
 
 
 def heartbeat() -> None:

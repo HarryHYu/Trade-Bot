@@ -1,0 +1,138 @@
+"""A recorded market behind httpx.get: prices as they looked at the moved clock's time (unadjusted for splits still to come), halts, stock list, SEC numbers."""
+import json,os,re,sys,time as _t,datetime as dt,random,glob,hashlib,urllib.parse,bisect,types,threading
+from zoneinfo import ZoneInfo
+S="/tmp/claude-0/-home-user-trade-bot/be52eb79-90d2-5f90-97b7-511b4804d4a5/scratchpad"; NY=ZoneInfo("America/New_York"); H=S+"/rehearse"
+real_sleep=_t.sleep
+import httpx; real_get=httpx.get
+EARLY={"2026-11-27":dt.time(13,0),"2026-12-24":dt.time(13,0)}
+class R:
+    def __init__(s,body,code=200): s.content=body if isinstance(body,bytes) else body.encode(); s.status_code=code
+    @property
+    def text(s): return s.content.decode("utf8","replace")
+    def json(s): return json.loads(s.content)
+    def raise_for_status(s):
+        if s.status_code>=400: raise httpx.HTTPStatusError(str(s.status_code),request=None,response=s)
+        return s
+FILES={os.path.basename(f)[:-5]:f for f in glob.glob(S+"/replay/ux2/*.json")+glob.glob(H+"/idx/*.json")}; _D={}
+def data(sym):
+    if sym not in _D:
+        if sym not in FILES: _D[sym]=None
+        else:
+            d=json.load(open(FILES[sym])); sp=[]
+            for e in ((d.get("events") or {}).get("splits") or {}).values(): sp.append((dt.datetime.fromtimestamp(e["date"],dt.UTC).astimezone(NY).date().isoformat(),e["numerator"]/e["denominator"],e))
+            rows=[r for r in d["rows"] if r[4]]
+            for fs,fd,fk in FAKE:                      # an invented split: the same company, but k new shares per old one from that day on
+                if fs==sym:
+                    fk=float(fk); rows=[[r[0]]+[(x or r[4])/fk for x in r[1:5]]+[(r[5] or 0)*fk]+r[6:] for r in rows]; a,b=(fk,1) if fk>=1 else (1,round(1/fk)); ts_=int(dt.datetime.combine(dt.date.fromisoformat(fd),dt.time(9,30),NY).timestamp()); sp.append((fd,fk,{"date":ts_,"numerator":a,"denominator":b,"splitRatio":f"{a}:{b}"}))
+            _D[sym]=dict(name=d.get("name") or sym,type=d.get("type"),cur=d.get("cur") or "USD",exch=d.get("exch"),days=[r[0] for r in rows],rows=rows,splits=sorted(sp,key=lambda x:x[0]),
+                         ts=[int(dt.datetime.combine(dt.date.fromisoformat(r[0]),dt.time(9,30),NY).timestamp()) for r in rows])
+    return _D[sym]
+OUT=[x.split('/') for x in os.environ.get('OUTAGE','').split(',') if x]; FAKE=[x.split(":") for x in os.environ.get("FAKESPLIT","").split(",") if x]; CHAOS=float(os.environ.get("CHAOS","0")); rnd=random.Random(5); broken={}
+SPLIT_LATE=600        # seconds after the open before the split is listed
+def fac(x,now):
+    k=1.0
+    for d,q,_ in x["splits"]:
+        if dt.datetime.combine(dt.date.fromisoformat(d),dt.time(9,30),NY)>now: k*=q
+    return k
+def today_bar(r,now):
+    """The day's bar as far as it has come: open, first extreme, second extreme, close in thirds."""
+    o,h,l,c=r[1] or r[4],r[2] or r[4],r[3] or r[4],r[4]; a=dt.datetime.combine(now.date(),dt.time(9,30),NY); z=dt.datetime.combine(now.date(),EARLY.get(r[0],dt.time(16,0)),NY)
+    f=min(1,(now-a)/(z-a)); p=[o,l,h,c] if c>=o else [o,h,l,c]; i=min(2,int(f*3)); w=f*3-i; px=p[i]+(p[i+1]-p[i])*w if f<1 else c; seen=p[:i+1]+[px]
+    return o,max(seen),min(seen),px,(r[5] or 0)*max(f,.01),min(now,z)
+def view(sym,now,n):
+    """(rows as [ts,o,h,l,c,v], last traded at) of the last n calendar days, as shown at that moment."""
+    x=data(sym)
+    if x is None: return None
+    t=now.date().isoformat(); j=bisect.bisect_right(x["days"],t); live=j and x["days"][j-1]==t
+    if live and now.time()<dt.time(9,30,30): j-=1; live=False
+    if not j: return None
+    i=bisect.bisect_left(x["days"],(now.date()-dt.timedelta(days=n)).isoformat()); k=fac(x,now); out=[]
+    for q in range(i,j):
+        r=x["rows"][q]; kk=k
+        if live and q==j-1: o,h,l,c,v,at=today_bar(r,now)
+        else: o,h,l,c,v=r[1] or r[4],r[2] or r[4],r[3] or r[4],r[4],r[5] or 0; at=dt.datetime.combine(dt.date.fromisoformat(r[0]),EARLY.get(r[0],dt.time(16,0)),NY)
+        out.append([x["ts"][q],o*kk,h*kk,l*kk,c*kk,v/kk])
+    if not out: return None
+    return out,at
+DAYS={"1d":1,"5d":7,"1mo":31,"3mo":92,"6mo":183,"1y":366,"2y":731}
+calls={}
+def chart(sym,p):
+    now=dt.datetime.now(NY); sym=urllib.parse.unquote(sym); rng=p.get("range","1d"); itv=p.get("interval","1m" if rng=="1d" else "1d")
+    if sym.endswith("USD=X"): return R(json.dumps({"chart":{"result":[{"meta":{"currency":"USD","regularMarketPrice":1.0}}]}}))
+    x=data(sym); v=view(sym,now,DAYS.get(rng,366)) if rng!="1d" else view(sym,now,12)
+    if x is None or v is None: return R(json.dumps({"chart":{"result":None,"error":{"code":"Not Found"}}}),404)
+    rows,at=v; meta=dict(currency=x["cur"],symbol=sym,instrumentType=x["type"],longName=x["name"],regularMarketPrice=rows[-1][4],regularMarketTime=int(at.timestamp()),gmtoffset=int(now.utcoffset().total_seconds()),exchangeName=x["exch"])
+    if itv in("1h","1m") : rows=rows[-1:]
+    q=dict(zip(("open","high","low","close","volume"),[list(c) for c in zip(*[r[1:] for r in rows])])); res=dict(meta=meta,timestamp=[r[0] for r in rows],indicators={"quote":[q]})
+    if "split" in p.get("events",""):
+        ev={str(e["date"]):e for d,_,e in x["splits"] if now>=dt.datetime.combine(dt.date.fromisoformat(d),dt.time(9,30),NY)+dt.timedelta(seconds=SPLIT_LATE) and (now.date()-dt.date.fromisoformat(d)).days<=DAYS.get(rng,366)}
+        if ev: res["events"]={"splits":ev}
+    return R(json.dumps({"chart":{"result":[res],"error":None}}))
+def spark(p):
+    now=dt.datetime.now(NY); out={}
+    for s in p["symbols"].split(","):
+        v=view(s,now,31)
+        if v: out[s]={"symbol":s,"timestamp":[r[0] for r in v[0]],"close":[r[4] for r in v[0]]}
+    return R(json.dumps(out))
+TK=json.load(open(S+"/edgar/tickers.json")); lock=threading.Lock(); last=[0.0]; stats={"sec":0}
+import http.client
+def sec(url):
+    """The real numbers, once, slowly; later reports are cut off at the moved clock's date."""
+    f=f"{H}/facts/{url.rsplit('/',1)[1]}"
+    with lock:
+        if not os.path.exists(f):
+            real_sleep(.4); r=real_get(url,headers={"User-Agent":"tradebot research","Accept-Encoding":"gzip"},timeout=30); stats["sec"]+=1
+            if r.status_code not in(200,404): return R(b"{}",r.status_code)
+            open(f,"wb").write(slim(r.content) if r.status_code==200 else b"")
+    b=open(f,"rb").read()
+    if not b: return R(b"",404)
+    d=json.loads(b); t=dt.datetime.now(NY).date().isoformat()
+    for g in d["facts"].values():
+        for x in g.values():
+            for u in x.get("units",{}): x["units"][u]=[e for e in x["units"][u] if e["filed"]<=t]
+    return R(json.dumps(d))
+def slim(b):
+    from tradebot import cash
+    d=json.loads(b); keep=set(cash.CASH+cash.SHORT_TERM+cash.INCOME+(cash.TOTAL,)); g=d.get("facts",{}).get("us-gaap",{})
+    if not any(k in keep for k in g) and g: keep=set(list(g)[:3])
+    ga={k:v for k,v in g.items() if k in keep or k in list(g)[:2]}
+    return json.dumps({"facts":{"us-gaap":ga}}).encode()
+def halts(url):
+    m=re.search(r"haltdate=(\d\d)(\d\d)(\d{4})",url); d=f"{m[3]}-{m[1]}-{m[2]}"; now=dt.datetime.now(NY)
+    try: L=json.load(open(f"{S}/edgar/halts/{d}.json"))
+    except FileNotFoundError: return R("<rss></rss>") if dt.date.fromisoformat(d).weekday()<5 and d<now.date().isoformat() else R(b"",500)
+    it="".join(f"<item><ndaq:HaltDate>{a[0]}</ndaq:HaltDate><ndaq:HaltTime>{a[1]}</ndaq:HaltTime><ndaq:IssueSymbol>{a[2]}</ndaq:IssueSymbol><ndaq:ReasonCode>{a[4]}</ndaq:ReasonCode></item>" for a in L if d<now.date().isoformat() or a[1][:5]<=f"{now:%H:%M}")
+    return R(f"<rss>{it}</rss>")
+def listing():
+    out=["Symbol|Security Name|ETF|Test Issue"]
+    for s in FILES:
+        x=data(s)
+        if x and x["type"]=="EQUITY" and x["cur"]=="USD": out.append(f"{s}|{x['name']} Common Stock|N|N")
+    return R("\n".join(out))
+unknown={}
+def get(url,params=None,headers=None,timeout=None,**k):
+    u=urllib.parse.urlparse(str(url)); p=dict(urllib.parse.parse_qsl(u.query))|{a:str(b) for a,b in (params or {}).items()}
+    key=u.netloc+u.path.rsplit("/",1)[0]; calls[key]=calls.get(key,0)+1
+    if OUT and any(lo<=dt.datetime.now(NY).strftime("%Y-%m-%dT%H:%M")<hi for lo,hi in OUT): broken["outage"]=broken.get("outage",0)+1; raise httpx.ConnectTimeout("outage")
+    if CHAOS and rnd.random()<(CHAOS if "tradehalts" not in str(url) and "nasdaqtraded" not in u.path else 3*CHAOS):
+        w=rnd.choice(("timeout","429","500","empty","html")); broken[w]=broken.get(w,0)+1
+        if w=="timeout": raise httpx.ReadTimeout("chaos")
+        return R(b"Too Many Requests",429) if w=="429" else R(b"oops",500) if w=="500" else R(json.dumps({"chart":{"result":None,"error":{"code":"x"}}})) if w=="empty" else R(b"<html>sorry</html>")
+    if "/finance/chart/" in u.path: return chart(u.path.rsplit("/",1)[1],p)
+    if "/finance/spark" in u.path: return spark(p)
+    if "nasdaqtraded" in u.path: return listing()
+    if "tradehalts" in str(url): return halts(str(url))
+    if "company_tickers" in u.path: return R(json.dumps(TK))
+    if "companyfacts" in u.path: return sec(str(url))
+    unknown[key]=unknown.get(key,0)+1; raise httpx.ConnectError("not in the recorded world: "+key)
+httpx.get=get; _t.sleep=lambda s: None
+def borrow_file(scarce=.25):
+    """The list in the shape Interactive Brokers sends. A stock is out of reach by a fixed draw, more often if it is wild."""
+    out=["#BOF|2026","#SYM|CUR|NAME|CON|ISIN|REBATERATE|FEERATE|AVAILABLE|"]
+    for s in FILES:
+        x=data(s)
+        if not x: continue
+        r=int(hashlib.md5(s.encode()).hexdigest(),16)%1000/1000; c=[y[4] for y in x["rows"][-60:]]
+        wild=sum(abs(b/a-1) for a,b in zip(c,c[1:]))/max(len(c)-1,1)>.045
+        out.append(f"{s}|USD|{x['name'][:20].replace('|',' ')}|1|XX|-1.0|{(40+80*r) if wild else 0.5:.4f}|{0 if wild and r<scarce else 250000}|")
+    return "\n".join(out)

@@ -32,14 +32,20 @@ def bundle(days: int = 30) -> dict[str, str | bytes]:
     """Everything a reviewer needs, as files: ledger, theses with their reasoning, trades, the pipeline's choices, spend."""
     since = utcnow() - dt.timedelta(days=days)
     files: dict[str, str | bytes] = {}
-    ledger.merge_judgements()
-    ledger.auto_resolve()
-    files["REPORT.md"] = ledger.report()
+    files["REPORT.md"] = "(no report today: a price was missing)"
+    for step in (ledger.merge_judgements, ledger.auto_resolve, lambda: files.update({"REPORT.md": ledger.report()})):
+        try:                            # one missing price must not cost the review sessions the whole export
+            step()
+        except Exception:
+            log.exception("export: %s failed", step.__name__)
     files["scoreboard.md"] = scoreboard.summary() + "\n"
     with session() as db:
         files["movers.json"] = kv_get(db, "scan_movers") or "{}"      # the last session's biggest moves, and whether we had a lead on them
     for name in ("trades", "predictions", "leads", "reads"):
         files[f"ledger/{name}.json"] = _j(ledger.load(name))
+    daily = Path(ledger._dir()) / "DAILY.md"
+    if daily.exists():
+        files["DAILY.md"] = daily.read_text()
     png = Path(ledger._dir()) / "equity.png"
     if png.exists():
         files["equity.png"] = png.read_bytes()

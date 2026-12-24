@@ -29,7 +29,8 @@ from .db import Item, Lead, Thesis, kv_get, kv_set, log_decision, rules_todo, se
 log = logging.getLogger(__name__)
 UA = {"User-Agent": "Mozilla/5.0"}
 BAN_DAYS = 28                                                              # calendar days, about 20 sessions
-TRIES = 3                                                                  # per session
+PAUSES = (0, 9, 19, 59, 119, 239)        # minutes to wait before each try of a session's scan: when Yahoo is refusing, it often does for hours
+TRIES = len(PAUSES)
 NY = ZoneInfo("America/New_York")
 LIST = "https://www.nasdaqtrader.com/dynamic/symdir/nasdaqtraded.txt"      # every security listed in the US, updated daily
 NOT_COMMON = re.compile(r"warrant|\bright|\bunits?\b|preferred|\bnotes?\b|debenture|%|\betn\b|\bfund\b", re.I)
@@ -121,11 +122,24 @@ def _doubled_lately(px: dict[str, list[float]], day: dt.date, c: dict[str, Any],
         kv_set(db, "scan_doubled", json.dumps({s: d for s, d in known.items() if d >= oldest.isoformat()}))
 
 
+_list: list[str] = []
+
+
 def universe() -> list[str]:
-    r = httpx.get(LIST, headers={"User-Agent": "tradebot research"}, timeout=60)
-    r.raise_for_status()
-    return [x["Symbol"] for x in csv.DictReader(io.StringIO(r.text), delimiter="|") if x.get("ETF") == "N" and x.get("Test Issue") == "N"
-            and (x["Symbol"] or "").isalpha() and not NOT_COMMON.search(x["Security Name"] or "")]
+    """Every US common stock. The last list we got does when today's does not come: it changes by a few names a day."""
+    try:
+        r = httpx.get(LIST, headers={"User-Agent": "tradebot research"}, timeout=60)
+        r.raise_for_status()
+        got = [x["Symbol"] for x in csv.DictReader(io.StringIO(r.text), delimiter="|") if x.get("ETF") == "N" and x.get("Test Issue") == "N"
+               and (x["Symbol"] or "").isalpha() and not NOT_COMMON.search(x["Security Name"] or "")]
+        if not got:
+            raise LookupError("the list of stocks came empty")
+        _list[:] = got
+    except Exception as e:
+        if not _list:
+            raise
+        log.warning("no list of stocks today, using the last one: %s", type(e).__name__)
+    return list(_list)
 
 
 def closes(symbols: list[str], day: dt.date, pause: float = 0.25) -> dict[str, list[float]]:
@@ -182,10 +196,12 @@ def run() -> list[int]:
             return []
         tried = json.loads(kv_get(db, "scan_tries", "{}"))
         n = tried.get(day.isoformat(), 0)
-        if n >= TRIES:                                   # Yahoo is refusing: leave it alone, live prices come from there too
+        if n >= TRIES or tried.get("next", "") > now.isoformat():       # Yahoo is refusing: leave it alone, live prices come from there too
             return []
-        kv_set(db, "scan_tries", json.dumps({day.isoformat(): n + 1}))
-    px = closes(universe(), day)
+    stocks = universe()                                  # before the try is counted: this is not Yahoo
+    with session() as db:
+        kv_set(db, "scan_tries", json.dumps({day.isoformat(): n + 1, "next": (now + dt.timedelta(minutes=PAUSES[n + 1] if n + 1 < TRIES else 0)).isoformat()}))
+    px = closes(stocks, day)
     if len(px) < 3000:                                   # half a market is no market: try again on the next pass
         log.warning("market scan got only %s stocks (try %s of %s)", len(px), n + 1, TRIES)
         return []

@@ -29,6 +29,7 @@ def world(tmp_path, monkeypatch):
     monkeypatch.setattr(scan, "closes", lambda s, d: px)
     monkeypatch.setattr(scan, "last_session", lambda: DAY)
     monkeypatch.setattr(scan, "halts", lambda d: set())
+    monkeypatch.setattr(scan, "PAUSES", (0,) * scan.TRIES)
     monkeypatch.setattr(scan.time, "sleep", lambda s: None)
     monkeypatch.setattr(scan, "_cfg", lambda kind="doubled": dict(enabled=True, min_run=2.0, min_price=5, min_dollar_volume_usd=2e7, max_borrow_fee_pct=200, dedupe_days=14, max_open=5,
                                                    time_stop_days=5, exits={"stop_pct": 50}))
@@ -156,11 +157,12 @@ def test_a_run_of_two_weeks_ago_still_counts(world, monkeypatch):
 def test_no_halt_list_is_asked_for_again(world, monkeypatch):
     monkeypatch.setattr(scan, "halts", lambda d: 1 / 0)
     assert len(scan.run()) == 1 and scan.run() == []                     # the doubled one goes ahead, once
+    for left in range(scan.TRIES - 2, 0, -1):
+        with db.session() as s:
+            assert db.kv_get(s, "scan_day") == ""
+        assert scan.run() == []
     with db.session() as s:
-        assert db.kv_get(s, "scan_day") == ""
-    assert scan.run() == []
-    with db.session() as s:
-        assert db.kv_get(s, "scan_day") == str(DAY)                      # the third time it goes on without
+        assert db.kv_get(s, "scan_day") == str(DAY)                      # the last time it goes on without
 
 
 def test_the_halt_feed_is_read(monkeypatch):
@@ -181,9 +183,20 @@ def test_half_a_market_is_not_scanned(world, monkeypatch):
         assert db.kv_get(s, "scan_day") == ""                            # tried again on the next pass
     calls = []
     monkeypatch.setattr(scan, "closes", lambda s, d: calls.append(d) or {})
-    for _ in range(5):
+    for _ in range(9):
         scan.run()
     assert len(calls) == scan.TRIES - 1                                  # but not all night
+
+
+def test_a_refusing_yahoo_is_asked_less_and_less_often(world, monkeypatch):
+    monkeypatch.setattr(scan, "PAUSES", (0, 9, 19, 59, 119, 239))
+    at, clock = [], [dt.datetime(2026, 12, 23, 16, 45, tzinfo=scan.NY)]
+    monkeypatch.setattr(scan, "_now", lambda: clock[0])
+    monkeypatch.setattr(scan, "closes", lambda s, d: at.append(f"{clock[0]:%H:%M}") or {})
+    for _ in range(90):
+        scan.run()
+        clock[0] += dt.timedelta(minutes=10)
+    assert at == ["16:45", "16:55", "17:15", "18:15", "20:15", "00:15"]
 
 
 def test_the_listing_keeps_common_stocks(monkeypatch):
@@ -192,12 +205,19 @@ def test_the_listing_keeps_common_stocks(monkeypatch):
         def raise_for_status(self): pass
     monkeypatch.setattr(scan.httpx, "get", lambda *a, **k: R())
     assert scan.universe() == ["AAA"]
+    monkeypatch.setattr(scan.httpx, "get", lambda *a, **k: 1 / 0)
+    assert scan.universe() == ["AAA"]                                 # the site is down: yesterday's list does
+    monkeypatch.setattr(scan, "_list", [])
+    with pytest.raises(ZeroDivisionError):
+        scan.universe()
 
 
 def test_a_percent_stop_sets_the_distance():
     b = bars([20.0] * 30, 1e6)
     s = risk.size("small", "short", 20.0, 10000, b, 10, {"stop_pct": 50, "risk_multiplier": 1.5, "target_r_min": 10})
     assert s.stop == pytest.approx(30) and s.notional == pytest.approx(150, rel=.02) and s.take_profit > 0
+    calm = risk.size("small", "short", 20.0, 10000, b, 4, {"stop_pct": 5, "risk_multiplier": 1.0, "max_position_pct": 1.5})
+    assert 149 < calm.notional <= 150 and calm.reasons == ["capped by max position size"]                 # a close stop does not make a large position
 
 
 @pytest.mark.parametrize("numbers, mult", [(True, 1.0), (False, 1.5)])

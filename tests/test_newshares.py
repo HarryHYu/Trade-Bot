@@ -26,7 +26,6 @@ def series(swing, price=20.0, vol=5e6, n=100):
 def world(tmp_path, monkeypatch):
     db.init_db(f"sqlite:///{tmp_path}/n.db")
     data = {"WILD": series(9), "CALM": series(2), "TINY": series(9, vol=1e4), "FUND": series(9), "YOUNG": series(9)[-40:]}
-    newshares._late.clear()
     monkeypatch.setattr(newshares, "utcnow", lambda: NOW)
     monkeypatch.setattr(newshares, "_cfg", lambda: dict(CFG))
     monkeypatch.setattr(market, "bars", lambda s, r="6mo", i="1d": data[s])
@@ -70,9 +69,9 @@ def test_one_trade_per_company_and_only_forms_that_bring_shares(world):
     assert newshares.run() == [] and len(theses()) == 1
 
 
-def test_a_filing_from_before_the_last_opening_bell_is_too_late(world):
+def test_a_filing_from_before_the_last_opening_bell_is_too_late_to_short_but_still_bans_buying(world):
     item("WILD", "S-1", at=dt.datetime(2026, 12, 23, 13, 0))          # before 9:30 in New York on the last session
-    assert newshares.run() == [] and newshares.flag("WILD") is None
+    assert newshares.run() == [] and "3 to 6%" in newshares.flag("WILD")
     item("WILD", "S-1/A", at=dt.datetime(2026, 12, 23, 15, 0))        # during it: the next open is still ahead
     assert len(newshares.run()) == 1
 
@@ -210,7 +209,7 @@ def test_a_listing_notice_or_resale_prospectus_only_warns(world):
 def test_a_later_warning_counts_after_a_harmless_filing_and_each_filing_is_looked_up_once(world, monkeypatch):
     asked = []
     real = newshares.check
-    monkeypatch.setattr(newshares, "check", lambda *a: asked.append(a[0]) or real(*a))
+    monkeypatch.setattr(newshares, "check", lambda *a, **k: asked.append(a[0]) or real(*a, **k))
     item("CALM", "S-1")
     item("CALM", "424B5")
     newshares.run(), newshares.run()
@@ -226,7 +225,7 @@ def test_a_filing_for_new_shares_bans_buying_for_a_month_but_a_second_short_is_p
     later = NOW + dt.timedelta(days=20)
     monkeypatch.setattr(newshares, "utcnow", lambda: later)
     assert "853" in newshares.flag("WILD") and newshares.run() == []
-    monkeypatch.setattr(newshares, "check", lambda *a: {"wild": True, "swing": 9.0, "dv": 1e8, "price": 20.0, "why": ""})
+    monkeypatch.setattr(newshares, "check", lambda *a, **k: {"wild": True, "swing": 9.0, "dv": 1e8, "price": 20.0, "why": ""})
     with db.session() as s:
         s.add(db.Item(source="sec/S-1", source_tier=1, external_id="late", title="S-1", text="t", published_at=later, observed_at=later, triaged=True,
                       meta={"ticker": "WILD", "form": "S-1", "items": []}))
@@ -237,7 +236,7 @@ def test_a_filing_for_new_shares_bans_buying_for_a_month_but_a_second_short_is_p
 
 def _counting(monkeypatch):
     asked, real = [], newshares.check
-    monkeypatch.setattr(newshares, "check", lambda *a: asked.append(a[0]) or real(*a))
+    monkeypatch.setattr(newshares, "check", lambda *a, **k: asked.append(a[0]) or real(*a, **k))
     return asked
 
 
@@ -279,7 +278,7 @@ def test_a_filing_that_came_too_late_is_looked_up_once(world, monkeypatch):
     item("WILD", "424B3", at=dt.datetime(2026, 12, 23, 12, 0))
     for _ in range(4):
         newshares.run()
-    assert asked == ["WILD"] and newshares.flag("WILD") is None
+    assert asked == ["WILD"] and newshares.flag("WILD")
 
 
 def test_a_report_with_two_events_is_judged_on_both(world):

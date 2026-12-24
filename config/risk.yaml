@@ -4,8 +4,10 @@ tier_risk_multiplier: {small: 0.5, standard: 1.0, big: 1.5}
 fractional_shares: true            # the simulator can hold fractions; turn off for a broker that cannot short them
 max_position_pct: 8                # max notional in one name, % of equity
 max_gross_exposure_pct: 120
-max_open_positions: 20
-max_reader_positions: 12           # of those; the readers' edge is not proven, so they may not fill every slot
+max_open_positions: 30             # the rule trades are 1 to 1.5% of the account each; the exposure limits above and dry powder below are the real brake
+max_reader_positions: 14           # of those; the readers' edge is not proven, so they may not fill every slot
+max_reader_untested: 8             # of these: longs, and shorts in stocks swinging under 4% a day. The rest is kept for shorts in volatile stocks, the only kind that did well
+                                   # on unseen cases (+3.0%, 77; longs -0.1%, 246). Without it the first run's longs took every place and blocked 163 later ideas
 max_theme_positions: 3             # correlated cluster cap
 daily_loss_halt_pct: 3.0           # halt new trades for the day past this drawdown
 dry_powder_pct: 15                 # cash kept back for big-tier opportunities

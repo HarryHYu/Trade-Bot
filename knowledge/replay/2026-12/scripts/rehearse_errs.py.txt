@@ -1,0 +1,11 @@
+import json,re,sys,collections as C
+for tag in sys.argv[1:]:
+    d=json.load(open(f"out_{tag}/res.json")); w=C.Counter(); print("==",tag,"end",round(d["eq"][-1][1]),"daily messages",sum("DAILY REVIEW" in str(m) for m in d["sent"]),"of",len({e[0] for e in d["eq"]}),"days with an account reading")
+    for t,n,m,tb in d["log"]:
+        fr=[f"{a.split('/')[-1]}:{b} {c}" for a,b,c in re.findall(r'File "([^"]+)", line (\d+), in (\w+)',tb) if "tradebot" in a]; last=[x for x in tb.strip().splitlines() if x.strip()][-1:] or [""]
+        w[n,re.sub(r"\d+","N",re.sub(r"\b[A-Z]{2,5}\b","TK",m))[:70]," > ".join(fr[-3:]),last[0][:70]]+=1
+    for k,v in w.most_common(22): print("  ",v,*k,sep=" | ")
+K=lambda p:(p["src"],p["sym"],p["made"][:10]); A={K(p):p for p in json.load(open("out_clean2/res.json"))["props"]}
+for tag in sys.argv[1:]:
+    B={K(p):p for p in json.load(open(f"out_{tag}/res.json"))["props"]}
+    print(tag,"missed",[(x,round(A[x]["pnl"] or 0)) for x in A if x not in B],"extra",[(x,round(B[x]["pnl"] or 0)) for x in B if x not in A]); print("   different",[(x[1],A[x]["state"],B[x]["state"],round(A[x]["pnl"] or 0),round(B[x]["pnl"] or 0)) for x in A if x in B and abs((A[x]["pnl"] or 0)-(B[x]["pnl"] or 0))>40])

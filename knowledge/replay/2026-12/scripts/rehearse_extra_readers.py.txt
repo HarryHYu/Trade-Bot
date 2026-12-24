@@ -1,0 +1,33 @@
+# the readers' own recorded decisions, through the bot's real readers.run: pool, limits, agreement, theses, orders
+from tradebot import readers
+import random as _r
+CS=[]
+for c,a in (("conf","conf"),("conf2","res"),("conf3","news"),("conf5","vol")):
+    A=json.load(open(f"{W.S}/replay/dec_{a}A.json")); B=json.load(open(f"{W.S}/replay/dec_{a}B.json"))
+    for x in json.load(open(f"{W.S}/{c}/index.json")):
+        if x["id"] in A and x["id"] in B and x["tk"] in W.FILES: CS.append(dict(id=f"{a}{x['id']}",tk=x["tk"],ts=dt.datetime.fromisoformat(x["ts"][:19]),pr=float(x["prio"] or 0),wild=a=="vol" and float(x["dv"])>=20 and float(x["last"])>=5,vol=a=="vol",a=A[x["id"]],b=B[x["id"]]))
+CS.sort(key=lambda c:c["ts"]); LEAD={}; READ=set(); print("reader cases",len(CS))
+def _pool(room):
+    now=db.utcnow()
+    from tradebot.db import Proposal; from tradebot.execution import LIVE
+    with db.session() as s: held=set(s.scalars(db.select(Proposal.symbol).where(Proposal.state.in_(LIVE))))
+    C0=[c for c in CS if now-dt.timedelta(hours=26)<=c["ts"]<=now and c["id"] not in READ and c["tk"] not in held]
+    if os.environ.get("NOWILD"): first=[]
+    else: first=[c for c in C0 if c["wild"]][-6:]
+    rest=sorted((c for c in C0 if not c["vol"]),key=lambda c:-c["pr"]); out=[]; have=set()
+    for c in first+rest:
+        if c["tk"] in have or len(out)>=room: continue
+        have.add(c["tk"]); READ.add(c["id"])
+        with db.session() as s:
+            it=db.Item(source="sec/8-K" if c["wild"] else "news/x",source_tier=2,external_id="c"+c["id"],title=c["id"],text="b",triaged=True,observed_at=now,published_at=c["ts"],meta={}); s.add(it); s.flush()
+            ld=db.Lead(item_id=it.id,tickers=[c["tk"]],theme=c["a"].get("theme") or "x",signal_kind="official",priority=c["pr"],urgency="soon",summary="s",status="reviewed"); s.add(ld); s.flush(); LEAD[f"R{ld.id}"]=c; out.append((ld.id,c["tk"]))
+    return out
+readers._pool=_pool; readers._backdrop=lambda: ""; readers.budget.left=lambda g=None: 5.0; readers._headlines=lambda *a,**k: ["- none"]
+class Cl:
+    def parse(self,purpose,model,system,user,schema,**k):
+        import re
+        ids=re.findall(r"CASE (R\d+)",user); return schema(cases=[dict(LEAD[i]["a" if purpose=="reader_a" else "b"])|{"id":i} for i in ids])
+readers.claude=lambda: Cl(); _t0=ticks
+def ticks(day):
+    b=dt.datetime.combine(day,dt.time(0),NY); return sorted(_t0(day)+[(b+dt.timedelta(minutes=m),"read") for m in (2*60+25,8*60+40,12*60+10,16*60+50)])
+HOOKS=[lambda t,k: main.readers_cycle() if k=="read" else None]

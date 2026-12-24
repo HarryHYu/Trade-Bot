@@ -43,7 +43,8 @@ new_shares:
   flag_days: 7                   # the same after filings that only warn (424B, listing notice), tested for a week
   max_open: 8
   time_stop_days: 5
-  exits: {stop_atr_mult: 2.0, breakeven_at_r: 99, trail_activate_r: 99, target_r_min: 10, risk_multiplier: 1.0}   # tested without a target
+  exits: {stop_atr_mult: 2.0, breakeven_at_r: 99, trail_activate_r: 99, target_r_min: 10, risk_multiplier: 1.0, max_position_pct: 1.5}   # tested without a target;
+                                 # the cap: a stock that was calm for two weeks got 2 to 4% of the account, and one of those doubled overnight (new_shares.md)
 
 # Short stocks that at least doubled within five sessions (scan.py), without any model; found on 2021 to 2026, passed a fixed test on 2015 to 2021.
 doubled:

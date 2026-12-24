@@ -26,7 +26,6 @@ KNOWN = {"424B3": "1,378 such cases since 2022 the stock then lagged its lookali
          "424B": "808 such cases since 2015 the stock then lagged its lookalikes by 1 to 5%"}
 FORMS = SHORT | WARN
 KEY = "newshares_seen"
-_late: set[int] = set()      # filings from before the last bell: they stay too late, no need to look again
 
 
 def _cfg() -> dict[str, Any]:
@@ -64,8 +63,9 @@ def flag(ticker: str) -> str | None:
     return f"{s['what']} filed {s['filed'][:10]}, in a stock that moves {s['swing']:.0f}% on a normal day: in {known} within five sessions (two times in three)"
 
 
-def check(ticker: str, filed: dt.datetime, floors: tuple[float, float, float] | None = None) -> dict[str, Any] | None:
-    """The numbers the rule needs, or None when the filing is older than the last opening bell (too late to enter as tested)."""
+def check(ticker: str, filed: dt.datetime, floors: tuple[float, float, float] | None = None, late_too: bool = False) -> dict[str, Any] | None:
+    """The numbers the rule needs, or None when the filing is older than the last opening bell (too late to enter as tested). With late_too the numbers
+    come anyway, marked late: too late to short, but nobody should be buying the stock either."""
     from . import market
     from .readers import _done
     from .simbroker import fx_to_usd, session_start
@@ -73,7 +73,8 @@ def check(ticker: str, filed: dt.datetime, floors: tuple[float, float, float] | 
     if len(b) < 62:
         return {"wild": False, "why": "short history"}
     bell = session_start(ticker, b[-1]["t"].replace(tzinfo=dt.UTC))
-    if bell and filed < bell:
+    late = bool(bell and filed < bell)
+    if late and not late_too:
         return None
     b, c = _done(b, ticker), _cfg()
     cl, fx = [x["c"] for x in b], fx_to_usd(ticker)
@@ -82,7 +83,7 @@ def check(ticker: str, filed: dt.datetime, floors: tuple[float, float, float] | 
     ok = s >= lo[0] and dv >= lo[1] and cl[-1] * fx >= lo[2]
     if ok and market.is_fund(ticker):
         return {"wild": False, "why": "a fund, not a company"}
-    return {"wild": ok, "swing": round(s, 1), "dv": round(dv), "price": round(cl[-1] * fx, 2), "why": "" if ok else "too calm, small or cheap"}
+    return ({"late": True} if late else {}) | {"wild": ok, "swing": round(s, 1), "dv": round(dv), "price": round(cl[-1] * fx, 2), "why": "" if ok else "too calm, small or cheap"}
 
 
 def _banned(tk: str, row: dict[str, Any]) -> bool:
@@ -108,7 +109,7 @@ def run() -> list[int]:
                 if (i.meta or {}).get("ticker") and what((i.meta or {}).get("form", ""), (i.meta or {}).get("items") or [])]
     failed: set[str] = set()
     for iid, tk, form, items, filed, url in rows:
-        if iid in _late or tk in failed:           # after a failed look the stock's later filings wait too, or this one would be passed over
+        if tk in failed:           # after a failed look the stock's later filings wait too, or this one would be passed over
             continue
         words = what(form, items)
         form = "8-K 3.01" if words == WARN["8-K 3.01"] else form
@@ -116,17 +117,15 @@ def run() -> list[int]:
         if old and (iid <= old.get("id", 0) or (old["at"] >= fresh and _done_with(old) if short else _banned(tk, old))):      # a warning does not use up the stock's turn
             continue
         try:
-            k = check(tk, filed, LOOSER.get(form))
-            if k and not k["wild"] and form == "8-K" and "3.01" in items:      # one report, two events: too calm for the first is not too calm for the second
+            k = check(tk, filed, LOOSER.get(form), late_too=True)
+            if not k["wild"] and form == "8-K" and "3.01" in items:      # one report, two events: too calm for the first is not too calm for the second
                 form, words, short = "8-K 3.01", WARN["8-K 3.01"], False
-                k = check(tk, filed, LOOSER.get(form))
+                k = check(tk, filed, LOOSER.get(form), late_too=True)
         except Exception as e:
             log.info("new-shares check failed for %s: %s", tk, type(e).__name__)
             failed.add(tk)
             continue      # looked at again on the next pass
-        if k is None:
-            _late.add(iid)
-            continue
+        short = short and not k.get("late")
         if old and (flag(tk) and not k["wild"] or not short and _banned(tk, old)):      # a filing that means nothing does not lift a warning that stands
             seen[tk] = old | {"id": iid}
             continue
