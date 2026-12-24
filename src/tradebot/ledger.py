@@ -709,7 +709,7 @@ def source_summary(today: str | None = None) -> str:
             s = _lead_score(lead, today)
         except Exception:
             continue
-        groups.setdefault(lead.get("source", "manual"), []).append((lead, s))
+        groups.setdefault(lead.get("source", "manual") + (f" from {lead['via']}" if lead.get("via") else ""), []).append((lead, s))
     return "\n".join([f"- {src}: " + _tally(v) for src, v in sorted(groups.items())] + picked_or_not(today)) or "no scored ideas yet"
 
 

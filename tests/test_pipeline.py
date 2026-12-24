@@ -94,7 +94,8 @@ def test_full_autonomous_chain(world):
     assert models["research"].startswith("claude-opus")
     # the thesis is on the record before any trade
     leads = {l["source"]: l for l in ledger.load("leads")}
-    assert leads["sonnet"]["stance"] == "watch_long"          # Sonnet's pick is scored on its own
+    assert leads["sonnet"]["stance"] == "watch_long" and leads["sonnet"]["via"] == "feed"         # Sonnet's pick is scored on its own
+    assert "- sonnet from feed: none finished yet (1 still running)" in ledger.source_summary()
     assert leads["opus"]["thesis_id"] == tids[0]
     assert ledger.load("predictions")[0]["auto"]["op"] == "move_pct_ge"
     ids = execution.propose_for_thesis(tids[0])
