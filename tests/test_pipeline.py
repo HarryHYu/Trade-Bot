@@ -1,4 +1,5 @@
 """End to end with fake models and prices: Haiku flag -> Sonnet shortlist -> Opus thesis -> paper trade -> exit -> ledger."""
+import datetime as dt
 import shutil
 from pathlib import Path
 
@@ -110,6 +111,87 @@ def test_full_autonomous_chain(world):
     short = review.brief()
     assert "Paper account $" in short and "Closed 1:\n  XYZ long -$" in short and "(hit its stop)" in short and "Opened 1:\n  XYZ long (Opus)" in short and "Nothing judged yet" in short
     assert len(short) < 900 and "resolved" not in short
+
+
+def test_profit_of_a_trade_is_what_the_account_made(world, monkeypatch):
+    fake, prices = world
+    monkeypatch.setattr(simbroker, "_slippage", lambda s: .004)
+    monkeypatch.setattr("tradebot.borrow.look", lambda s: (100.0, 9000))
+    monkeypatch.setattr("tradebot.borrow.refusal", lambda s, q: None)
+    br = simbroker.SimBroker()
+    pid = execution.propose_for_thesis(_thesis("XYZ", direction="short"))[0]
+    execution.execute_approved(), execution.sync_fills()
+    with db.session() as s:
+        db.kv_set(s, "sim_borrow_date", (dt.datetime.now(simbroker.NY).date() - dt.timedelta(days=2)).isoformat())
+    assert br.charge_borrowing() > 0
+    prices["XYZ"] = 150.0
+    assert execution.manage_exits() == 1
+    with db.session() as s:
+        p = s.get(db.Proposal, pid)
+        assert p.exit_price == pytest.approx(150.6) and p.pnl_usd == pytest.approx(float(br.account()["equity"]) - 10000)
+        assert db.kv_get(s, "sim_borrow_paid") == "{}"
+
+
+def _pick(db_, ticker, priority, hours_ago=0.0, theme="driver", notes=""):
+    item = db.Item(source="evaluator", source_tier=2, external_id=f"{ticker}{priority}{hours_ago}{theme}", title="t", text="EVALUATOR SHORTLIST", triaged=True)
+    db_.add(item)
+    db_.flush()
+    lead = db.Lead(item_id=item.id, tickers=[ticker], theme=theme, signal_kind="evaluated", priority=priority, urgency="soon", notes=notes,
+                   created_at=db.utcnow() - dt.timedelta(hours=hours_ago))
+    db_.add(lead)
+    db_.flush()
+    return lead.id
+
+
+def test_queue_takes_fresh_ideas_first_and_drops_old_ones(world, monkeypatch):
+    with db.session() as s:
+        ids = dict(old=_pick(s, "OLD", 1.0, 50), waited=_pick(s, "WAIT", 0.9, 40), fresh=_pick(s, "NEW", 0.9, 1), weak=_pick(s, "WEAK", 0.7),
+                   broken=_pick(s, "BRK", 1.0, 1, notes="interrupted"))
+    seen = []
+    monkeypatch.setattr(brain, "research_lead", lambda lid, fast=False: seen.append(lid))
+    monkeypatch.setattr("tradebot.budget.left_now", lambda g: 5.0)
+    brain.research_top(8)
+    assert seen == [ids["fresh"], ids["waited"], ids["weak"], ids["broken"]]
+    with db.session() as s:
+        assert s.get(db.Lead, ids["old"]).status == "expired"
+
+
+def test_interrupted_research_is_not_lost_and_the_note_is_paid_once(world, monkeypatch):
+    fake, _ = world
+    monkeypatch.setattr(brain, "_fact_sheet", lambda t, i: f"FACT SHEET {t}")
+    with db.session() as s:
+        lid = _pick(s, "XYZ", 0.9)
+    good, broken = fake.parse, [True] * 3
+    def parse(purpose, *a, **k):
+        if purpose == "thesis_extract" and broken:
+            broken.pop()
+            raise RuntimeError("cut off")
+        return good(purpose, *a, **k)
+    monkeypatch.setattr(fake, "parse", parse)
+    monkeypatch.setattr("tradebot.budget.left_now", lambda g: 5.0)
+    assert brain.research_top(1) == []
+    with db.session() as s:
+        assert s.get(db.Lead, lid).status == "new"
+    assert len(brain.research_top(1)) == 1
+    assert [p for p, _ in fake.calls].count("research") == 1
+    with db.session() as s:
+        s.get(db.Lead, lid).status = "researching"              # a restart in the middle
+    brain.recover()
+    with db.session() as s:
+        assert s.get(db.Lead, lid).status == "new"
+
+
+def test_a_stock_waits_in_the_queue_once(world):
+    with db.session() as s:
+        first = _pick(s, "XYZ", 0.6, 5, theme="the older reason")
+        s.add(db.Lead(item_id=1, tickers=["XYZ"], theme="flag", signal_kind="data", priority=0.5))
+    ctx, _ = evaluate._context(db.utcnow() - dt.timedelta(hours=1))
+    assert "WAITING FOR THE ANALYST" in ctx and "the older reason" in ctx
+    assert evaluate.run() == 1
+    with db.session() as s:
+        new = [l for l in s.scalars(db.select(db.Lead).where(db.Lead.signal_kind == "evaluated", db.Lead.status == "new"))]
+        assert len(new) == 1 and new[0].id != first and s.get(db.Lead, first).status == "merged"
+        assert "the older reason" in s.get(db.Item, new[0].item_id).text
 
 
 def test_watch_theses_go_back_to_opus(tmp_path):

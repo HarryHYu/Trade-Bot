@@ -1,0 +1,34 @@
+# every case both readers read, seven sets: what is the order worth, and which cut of it?
+import io,contextlib,json,os,sys,random,statistics as st,collections as C
+import tradable; old=tradable.px
+tradable.px=lambda s: old(s) if old(s)["rows"] else json.load(open(f"ux2/{s}.json")) if os.path.exists(f"ux2/{s}.json") else dict(rows=[])
+with contextlib.redirect_stdout(io.StringIO()): exec(open("skill2.py").read().split('for nm,L in(("NEWS OCT-NOV"')[0])
+SETS=[("news1","../conf/index.json","dec_confA.json","dec_confB.json"),("results","../conf2/index.json","dec_resA.json","dec_resB.json"),("news3","../conf3/index.json","dec_newsA.json","dec_newsB.json"),
+ ("vol5","../conf5/index.json","dec_volA.json","dec_volB.json"),("head6","../conf6/index.json","dec_headA.json","dec_headB.json"),("calm8","../conf8/index.json","dec_calmA.json","dec_calmB.json")]
+W=[]
+for nm,ix,a,b in SETS:
+    R=load(ix,a,b,None,nm); IX={c["id"]:c for c in json.load(open(ix))}; A=json.load(open(a)); B=json.load(open(b))
+    d=C.defaultdict(list); [d[r["day"]].append(r) for r in R]
+    for r in R:
+        c=IX[r["id"]]; r["set"]=nm; r["cost"]=.2 if c["dv"]>=50 else .6; r["sw"]=(c.get("dvol") or 0)*100
+        v=sorted(x["sc"] for x in d[r["day"]]); r["pct"]=(sum(x<r["sc"] for x in v)+.5*sum(x==r["sc"] for x in v))/len(v)
+        r["conv"]=(A[r["id"]].get("conviction",0)+B[r["id"]].get("conviction",0))/2; r["exp"]=st.mean((x["p_beat_5d"]-.5)*2*x["exp_move_5d_pct"]*(1 if x["direction"]=="long" else -1) for x in(A[r["id"]],B[r["id"]]))
+        W.append(r)
+json.dump(W,open("pool.json","w"),default=str)
+cap=lambda x:max(-20,min(20,x))
+def show(nm,L,s,key="rel"):
+    if len(L)<15: return print(f"{nm:46s} n={len(L)}")
+    v=[cap(s*r[key])-r["cost"] for r in L]; lo,hi,_=boot(v,[r["day"] for r in L]); q=C.defaultdict(list); [q[r["set"]].append(x) for r,x in zip(L,v)]
+    print(f"{nm:46s} n={len(v):4d} {st.mean(v):+5.2f} [{lo:+.2f}..{hi:+.2f}] right {100*sum(x>0 for x in v)/len(v):.0f}% | "+" ".join(f"{k} {st.mean(q[k]):+.1f}({len(q[k])})" for k,*_ in SETS if q[k]))
+if __name__=="__main__":
+    print(len(W),"cases"); print("average idea of the day against its index:",{k:round(st.mean(cap(r["raw"]) for r in W if r["set"]==k),2) for k,*_ in SETS})
+    print("-- ten steps of the readers' probability within the day (gross, against the day's average)")
+    for i in range(10):
+        L=[r for r in W if i/10<=r["pct"]<(i+1)/10+(i==9)]; print(f"  step {i+1:2d} n={len(L):4d} against day {st.mean(cap(r['rel']) for r in L):+.2f}  against index {st.mean(cap(r['raw']) for r in L):+.2f}  swing {st.mean(r['sw'] for r in L):.1f}")
+    print("-- after costs, against the average of the day"); 
+    show("longs both want",[r for r in W if r["agree"]>0],1); show("shorts both want",[r for r in W if r["agree"]<0],-1)
+    for t in(.03,.04,.05,.06,.07,.08): show(f"long score over {t:.2f}",[r for r in W if r["sc"]>t],1)
+    for t in(.02,.03,.04,.05,.06,.07,.08): show(f"short score under -{t:.2f}",[r for r in W if r["sc"]<-t],-1)
+    for t in(.8,.9,.95): show(f"long top {100*(1-t):.0f}% of the day",[r for r in W if r["pct"]>=t],1); show(f"short bottom {100*(1-t):.0f}% of the day",[r for r in W if r["pct"]<=1-t],-1)
+    print("-- against the index (what the hedged account earns)"); show("longs both want",[r for r in W if r["agree"]>0],1,"raw"); show("shorts both want",[r for r in W if r["agree"]<0],-1,"raw")
+    show("long top 10% of the day",[r for r in W if r["pct"]>=.9],1,"raw"); show("short bottom 10% of the day",[r for r in W if r["pct"]<=.1],-1,"raw")

@@ -220,13 +220,18 @@ def run() -> list[int]:
                 except Exception as e:
                     open_ends += 1
                     log.info("%s check failed for %s: %s", kind, s, type(e).__name__)
+    with session() as db:                               # these two do not depend on the lists that may be missing, and are needed tonight
+        movers = json.loads(kv_get(db, "scan_movers", "null")) or {}
+    if movers.get("day") != day.isoformat():
+        _doubled_lately(px, day, c)
+        movers = {"day": day.isoformat(), "stocks": len(px), "movers": _movers(px, day)}
+        with session() as db:
+            kv_set(db, "scan_movers", json.dumps(movers))
+    movers = movers["movers"]
     if open_ends and n + 1 < TRIES:                      # the whole look is repeated on the next pass; what was opened now is not opened twice
         return ids
-    _doubled_lately(px, day, c)
-    movers = _movers(px, day)
     with session() as db:
         kv_set(db, "scan_day", day.isoformat())
-        kv_set(db, "scan_movers", json.dumps({"day": day.isoformat(), "stocks": len(px), "movers": movers}))
     log.info("market scan %s: %s stocks, %s movers, %s halted, %s shorted", day, len(px), len(movers), len(paused), len(ids))
     return ids
 

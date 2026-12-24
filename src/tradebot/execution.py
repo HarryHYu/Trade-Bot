@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import datetime as dt
 import logging
+import time
 import uuid
 from zoneinfo import ZoneInfo
 
@@ -20,12 +21,33 @@ LIVE = ["proposed", "approved", "submitted", "filled"]   # proposal states that 
 RULES = ("new_shares", "doubled", "halted", "insiders")       # trades from a tested rule, without a model
 
 
+def propose(thesis_id: int) -> list[int]:
+    """propose_for_thesis for every job that is not the retry itself: when it fails (no prices, for example), the thesis is queued and
+    main.rules_cycle tries again within ten minutes. Never raises, so the caller's other theses still get their turn."""
+    from .db import rules_todo
+    try:
+        return propose_for_thesis(thesis_id)
+    except Exception:
+        log.exception("proposal failed for thesis %s", thesis_id)
+    for wait in (2, 20, None):
+        try:
+            with session() as db:
+                rules_todo(db, {thesis_id: 1})
+            break
+        except Exception:                               # the database was busy
+            if wait is None:
+                log.exception("thesis %s could not be queued for another try", thesis_id)
+            else:
+                time.sleep(wait)
+    return []
+
+
 def propose_for_thesis(thesis_id: int) -> list[int]:
     s = get_settings()
     br = get_broker()
     with session() as db:
         th = db.get(Thesis, thesis_id)
-        if th.tier in ("watch", "none") or is_halted(db):
+        if th.tier in ("watch", "none") or th.status != "open" or is_halted(db):      # it may have been killed while it waited for prices
             return []
         waiting = list(db.scalars(select(Proposal.id).where(Proposal.thesis_id == thesis_id, Proposal.state == "proposed")))
     if waiting:                                          # a second try, after the first got no further than this
@@ -310,11 +332,13 @@ def manage_exits() -> int:
     br = get_broker()
     st = load_yaml("strategy.yaml")
     held = {p["symbol"]: p for p in br.positions()}
+    lost = br.lost() if hasattr(br, "lost") else {}
     n = 0
     with session() as db:
         rows = db.scalars(select(Proposal).where(Proposal.state == "filled", Proposal.role == "main")).all()
     for p in rows:
-        if p.symbol not in held or not p.fill_price or not br.clock(p.symbol)["is_open"]:
+        gone = p.symbol in lost
+        if p.symbol not in held or not p.fill_price or not (gone or br.clock(p.symbol)["is_open"]):
             continue
         px = float(held[p.symbol]["current_price"])
         with session() as db:
@@ -324,6 +348,7 @@ def manage_exits() -> int:
                                                p.take_profit, p.peak_price or p.fill_price, px, utcnow(),
                                                p.hold_until, alive, st | ((th.meta or {}).get("exits") or {} if th else {}),
                                                r=(p.risk_usd / p.qty) if p.risk_usd and p.qty else None)
+        reason = "no_price" if gone else reason
         with session() as db:
             row = db.get(Proposal, p.id)
             if new_stop != row.stop_price:
@@ -331,12 +356,14 @@ def manage_exits() -> int:
             row.stop_price, row.peak_price = new_stop, peak
         if not reason:
             continue
-        br.close_position(p.symbol)
+        out = br.close_position(p.symbol, lost[p.symbol]) if gone else br.close_position(p.symbol)
+        out = out if isinstance(out, dict) else {}
+        px = out.get("filled_avg_price") or px
+        fees = (out.get("commission") or 0) + (out.get("borrowing") or 0) + ((br.order_by_client_id(p.client_order_id) or {}).get("commission") or 0)
         with session() as db:
             row = db.get(Proposal, p.id)
-            long = row.side == "buy"
             row.exit_price, row.exit_reason = px, reason
-            row.pnl_usd = (px - row.fill_price) * row.qty * (1 if long else -1)
+            row.pnl_usd = net = (px - row.fill_price) * row.qty * (1 if row.side == "buy" else -1) - fees          # what the account really made
             row.state, row.closed_at = "closed", utcnow()
             log_decision(db, "closed", p.id, reason=reason, price=px, pnl=row.pnl_usd)
             for h in db.scalars(select(Proposal).where(Proposal.parent_id == p.id, Proposal.state == "filled")):
@@ -348,7 +375,7 @@ def manage_exits() -> int:
         from . import recorder
         recorder.on_close(p.id)
         from .telegram import send
-        send(f"EXIT {p.symbol} ({reason}) @ {px:.2f}  pnl ${(px - p.fill_price) * p.qty * (1 if p.side == 'buy' else -1):,.0f}",
+        send(f"EXIT {p.symbol} ({reason}) @ {px:.2f}  pnl ${net:,.0f}",
              topic="Alerts")
         n += 1
     return n

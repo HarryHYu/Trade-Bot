@@ -11,7 +11,7 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 from .config import get_settings
-from .db import Item, Lead, Thesis, log_decision, select, session, utcnow
+from .db import Item, Lead, Thesis, kv_get, kv_set, log_decision, select, session, utcnow
 from .knowledge import profile_context, append_lesson
 from .llm import claude
 
@@ -311,12 +311,59 @@ def _fact_sheet(ticker: str, item: Item) -> str:
         return ""
 
 
+MAX_TRIES = 4
+
+
+def put_back(lead_id: int) -> None:
+    """An idea whose research broke off (API error, restart) goes back in the queue, behind the ones not tried yet."""
+    with session() as db:
+        lead = db.get(Lead, lead_id)
+        if lead is not None and lead.status == "researching":
+            lead.notes = f"{lead.notes or ''} interrupted".strip()
+            tries = lead.notes.count("interrupted")
+            lead.status = "new" if tries < MAX_TRIES else "failed"
+            log_decision(db, "research_interrupted", lead_id, tries=tries)
+
+
+def recover() -> None:
+    """After a restart: whatever was being researched when the bot stopped."""
+    with session() as db:
+        ids = list(db.scalars(select(Lead.id).where(Lead.status == "researching")))
+    for lid in ids:
+        put_back(lid)
+
+
 def research_lead(lead_id: int, fast: bool = False) -> int | None:
+    try:
+        return _research_lead(lead_id, fast)
+    except Exception:
+        put_back(lead_id)
+        raise
+
+
+def _extract(note: str) -> ThesisOut:
+    """The note cost Opus most of a dollar; a broken answer from the cheap model must not throw it away."""
+    for last in (False, False, True):
+        try:
+            return claude().parse(
+                "thesis_extract", get_settings().triage_model,
+                "Extract the research note's conclusion into the schema exactly as the note states it. Do not add judgement.",
+                note, ThesisOut, max_tokens=6000)
+        except Exception:
+            if last:
+                raise
+            log.warning("could not read the research note, trying again", exc_info=True)
+    raise AssertionError
+
+
+def _research_lead(lead_id: int, fast: bool = False) -> int | None:
     s = get_settings()
+    saved = f"research_note_{lead_id}"
     with session() as db:
         lead = db.get(Lead, lead_id)
         item = db.get(Item, lead.item_id)
         lead.status = "researching"
+        note = kv_get(db, saved, "")
     ticker = lead.tickers[0]
     from . import market
     px = []
@@ -333,13 +380,12 @@ def research_lead(lead_id: int, fast: bool = False) -> int | None:
             f"CANDIDATE TICKERS: {', '.join(lead.tickers)}\n"
             f"PRICE ACTION (use for the 'noticed' check; a big move since the item means the market may have it):\n"
             f"{json.dumps(px, default=str)}\n\n{_fact_sheet(ticker, item)}\n\n{profile_context(ticker)}{_movers_context()}")
-    note = claude().research("research_fast" if fast else "research", s.research_model, RESEARCH_SYSTEM, user,
-                             effort="medium" if fast else s.research_effort, max_searches=8 if fast else 15)
-    out = claude().parse(
-        "thesis_extract", s.triage_model,
-        "Extract the research note's conclusion into the schema exactly as the note states it. Do not add judgement.",
-        note, ThesisOut, max_tokens=6000)
-    out = fill_numbers(out, note)
+    if not note:                # written by an earlier try that broke off afterwards
+        note = claude().research("research_fast" if fast else "research", s.research_model, RESEARCH_SYSTEM, user,
+                                 effort="medium" if fast else s.research_effort, max_searches=8 if fast else 15)
+        with session() as db:
+            kv_set(db, saved, note)
+    out = fill_numbers(_extract(note), note)
     tier = tier_for(out)
     dil = None
     if fast and tier in ("small", "standard", "big"):
@@ -371,6 +417,7 @@ def research_lead(lead_id: int, fast: bool = False) -> int | None:
         lead = db.get(Lead, lead_id)
         lead.resolved_at = utcnow()
         lead.notes = note
+        kv_set(db, saved, "")
         if tier == "none":
             lead.status = "dismissed"
             log_decision(db, "lead_dismissed", lead_id, reason=out.summary)
@@ -399,15 +446,21 @@ def research_lead(lead_id: int, fast: bool = False) -> int | None:
         if dil:
             log_decision(db, "diligence_run", th.id, ticker=th.ticker, final_tier=tier)
         tid = th.id
-    for u in out.situation_updates:
-        append_lesson(out.ticker, out.security_type, "situation", u)
-    from . import sources as reg
-    for m in out.monitor[:5]:
-        kind = "web_page" if m.startswith("http") else "news_query"
-        reg.add(kind, m, ticker=out.ticker, reason=f"thesis {tid}: {out.driver[:120]}", added_by="research")
-    if tier == "watch" and out.triggers:
-        from . import armed
-        armed.arm(tid, out.triggers)
+    try:                                    # bookkeeping: whatever goes wrong here must not cost the trade
+        for u in out.situation_updates:
+            append_lesson(out.ticker, out.security_type, "situation", u)
+        from . import sources as reg
+        for m in out.monitor[:5]:
+            kind = "web_page" if m.startswith("http") else "news_query"
+            reg.add(kind, m, ticker=out.ticker, reason=f"thesis {tid}: {out.driver[:120]}", added_by="research")
+    except Exception:
+        log.exception("notes on thesis %s could not be filed", tid)
+    try:
+        if tier == "watch" and out.triggers:
+            from . import armed
+            armed.arm(tid, out.triggers)
+    except Exception:
+        log.exception("triggers of thesis %s could not be armed", tid)
     from . import recorder
     recorder.on_thesis(tid)
     return tid
@@ -480,13 +533,29 @@ def untradable(ticker: str) -> str | None:
     return None
 
 
+QUEUE_HOURS = 48          # an idea nobody got to in two days is no longer about something happening now
+DAY_COSTS = 0.1           # and until then a day of waiting costs it one step of the evaluator's priority
+
+
+def expire_queue() -> int:
+    """Shortlisted ideas that waited too long. They stay on the scoreboard: the evaluator's pick was recorded when it was made."""
+    with session() as db:
+        old = db.scalars(select(Lead).where(Lead.status == "new", Lead.signal_kind == "evaluated",
+                                            Lead.created_at < utcnow() - dt.timedelta(hours=QUEUE_HOURS))).all()
+        for r in old:
+            r.status, r.resolved_at = "expired", utcnow()
+        return len(old)
+
+
 def research_top(n: int = 2) -> list[int]:
-    """Opus deep dives on the evaluator's shortlist (best first), within the research budget and the daily cap."""
+    """Opus deep dives on the evaluator's shortlist (best and freshest first), within the research budget and the daily cap."""
     from . import budget
     s = get_settings()
     day_start = utcnow().replace(hour=0, minute=0, second=0, microsecond=0)
+    expire_queue()
     with session() as db:
-        done_today = len(db.scalars(select(Lead.id).where(Lead.resolved_at >= day_start, Lead.signal_kind == "evaluated")).all())
+        done_today = len(db.scalars(select(Lead.id).where(Lead.resolved_at >= day_start, Lead.signal_kind == "evaluated",
+                                                          Lead.status.in_(["dismissed", "thesis", "watch"]))).all())
         room = min(n, s.max_research_per_day - done_today)
         if room <= 0:
             return []
@@ -494,8 +563,10 @@ def research_top(n: int = 2) -> list[int]:
         q = select(Lead).where(Lead.status == "new")
         if kinds:
             q = q.where(Lead.signal_kind.in_(kinds))
-        rows = db.scalars(q.order_by(Lead.priority.desc()).limit(room * 5)).all()
-        candidates = [(r.id, r.tickers[0].upper(), r.theme) for r in rows if r.tickers]
+        now = utcnow()
+        rows = sorted(db.scalars(q).all(), key=lambda r: ((r.notes or "").count("interrupted"),
+                                                          DAY_COSTS * (now - r.created_at).total_seconds() / 86400 - r.priority))
+        candidates = [(r.id, r.tickers[0].upper(), r.theme) for r in rows if r.tickers][:room * 5]
     ids = []
     for lid, tk, theme in candidates:
         if len(ids) >= room:
@@ -511,7 +582,7 @@ def research_top(n: int = 2) -> list[int]:
         ids.append(lid)
     done = []
     for lid in ids:
-        if budget.left("research") <= 0:
+        if budget.left_now("research") <= 0:
             break
         try:
             tid = research_lead(lid)
@@ -519,6 +590,7 @@ def research_top(n: int = 2) -> list[int]:
                 done.append(tid)
         except Exception as e:
             log.exception("research failed on lead %s: %s", lid, e)
+            break                       # most likely the API: the others wait for the next cycle
     return done
 
 

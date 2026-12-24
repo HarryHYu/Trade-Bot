@@ -42,21 +42,12 @@ def _safe(fn):
     return run
 
 
-def _propose(tid: int) -> None:
-    try:
-        execution.propose_for_thesis(tid)
-    except Exception:                               # no prices, for example: tried again with the rules, within ten minutes
-        log.exception("proposal failed for thesis %s", tid)
-        with session() as db:
-            rules_todo(db, {tid: 1})
-
-
 def research_cycle() -> None:
     s = get_settings()
     brain.followup_diligence()
     brain.recheck_watch()
     for tid in brain.research_top(2):
-        _propose(tid)
+        execution.propose(tid)
     telegram.announce_new_theses()
     telegram.announce_new_proposals()
 
@@ -64,7 +55,7 @@ def research_cycle() -> None:
 def readers_cycle() -> None:
     from . import readers
     for tid in readers.run():
-        _propose(tid)
+        execution.propose(tid)
     telegram.announce_new_theses()
     telegram.announce_new_proposals()
 
@@ -95,7 +86,7 @@ def rules_cycle() -> None:
 def fast_cycle() -> None:
     s = get_settings()
     for tid in brain.fast_lane():
-        _propose(tid)
+        execution.propose(tid)
     telegram.announce_new_theses()
     telegram.announce_new_proposals()
 
@@ -103,7 +94,7 @@ def fast_cycle() -> None:
 def inbox_cycle() -> None:
     s = get_settings()
     for tid in inbox.import_inbox():
-        _propose(tid)
+        execution.propose(tid)
     telegram.announce_new_theses()
     telegram.announce_new_proposals()
 
@@ -141,7 +132,7 @@ def run() -> None:
                 next_run_time=now + dt.timedelta(minutes=2))
     sch.add_job(_safe(_job("fast", fast_cycle)), "interval", minutes=3, max_instances=1)
     sch.add_job(_safe(_job("inbox", inbox_cycle)), "interval", minutes=5, max_instances=1, next_run_time=now + dt.timedelta(minutes=1))
-    sch.add_job(_safe(_job("research", research_cycle)), "interval", minutes=30, max_instances=1)
+    sch.add_job(_safe(_job("research", research_cycle)), "interval", minutes=30, max_instances=1, next_run_time=now + dt.timedelta(minutes=8))
     sch.add_job(_safe(trade_cycle), "interval", minutes=1, max_instances=1)
     sch.add_job(_safe(rules_cycle), "interval", minutes=10, max_instances=1, next_run_time=now + dt.timedelta(minutes=6))
     from . import armed
@@ -154,6 +145,7 @@ def run() -> None:
     sch.add_job(_safe(_job("digest", digest.run)), "cron", hour="3,6,12,19,22", minute=30)
     # Exploration swarm: Sonnet picks angles hourly, Haiku explorers run continuously within the daily allowance
     explore.recover()
+    brain.recover()
     sch.add_job(_safe(_job("direct", explore.direct)), "interval", minutes=60, max_instances=1,
                 next_run_time=now + dt.timedelta(minutes=4))
     sch.add_job(_safe(_job("explore", explore.dispatch)), "interval", minutes=1, max_instances=1)

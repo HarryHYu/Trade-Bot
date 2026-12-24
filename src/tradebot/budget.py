@@ -53,6 +53,17 @@ def left(group: str | None = None) -> float:
     return min(total * share - _spent(day_start, purposes), total - _spent(day_start))
 
 
+# The deep dives take their share in three parts, so that the money is there when news comes: overnight, before the US open, and for
+# what comes out after the close. Until 24 December 2026 all of it was gone by 01:00 UTC. (hour UTC, share released from then on)
+RELEASE = ((0, 0.35), (11, 0.75), (20, 1.0))
+
+
+def left_now(group: str) -> float:
+    """What the group may spend at this hour."""
+    held = 1 - [share for hour, share in RELEASE if utcnow().hour >= hour][-1]
+    return left(group) - daily_allowance() * GROUPS[group][0] * held
+
+
 def status() -> str:
     lines = [f"Today's allowance ${daily_allowance():.2f}, left ${left():.2f}"]
     for g in GROUPS:

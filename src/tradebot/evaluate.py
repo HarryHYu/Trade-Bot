@@ -83,6 +83,7 @@ def _context(since: dt.datetime) -> tuple[str, list[int]]:
         missions = db.scalars(select(Mission).where(Mission.status == "done", Mission.finished_at >= since)
                               .order_by(Mission.id.desc()).limit(40)).all()
         recent = db.scalars(select(Thesis).where(Thesis.opened_at >= utcnow() - dt.timedelta(days=7))).all()
+        waiting = db.scalars(select(Lead).where(Lead.status == "new", Lead.signal_kind == "evaluated").order_by(Lead.created_at.desc()).limit(40)).all()
         dismissed = db.scalars(select(Lead).where(Lead.status.in_(["dismissed", "filtered"]),
                                                   Lead.resolved_at >= utcnow() - dt.timedelta(days=7))
                                .order_by(Lead.resolved_at)).all()
@@ -109,6 +110,9 @@ def _context(since: dt.datetime) -> tuple[str, list[int]]:
         parts.append(f"- mission#{m.id} [{m.kind}, interest {d.get('interest', '?')}/5] {m.angle}\n  {d.get('summary', '')[:700]}\n"
                      f"  affected: {'; '.join(d.get('affected', [])[:8])}\n  surprises: {'; '.join(d.get('surprises', [])[:5])}\n"
                      f"  sources: {' '.join(f.get('source', '') for f in d.get('findings', [])[:6])}")
+    if waiting:
+        parts.append("\nYOUR EARLIER PICKS, WAITING FOR THE ANALYST (do not pick these stocks again unless something new has happened since; if so, "
+                     "say what is new in the driver): " + "; ".join(f"{l.tickers[0]} ({l.created_at:%d %b %H:%M}, {l.theme[:90]})" for l in waiting if l.tickers))
     parts.append("\nALREADY RESEARCHED OR HELD (last 7 days): " + (", ".join(f"{t.ticker} ({t.tier}, {t.status})" for t in recent) or "none"))
     parts.append("REJECTED BY OPUS OR THE TRADABILITY FILTER (last 7 days, do not resubmit without new information): "
                  + (", ".join(f"{tk} ({day})" for tk, day in sorted({(l.tickers or ["?"])[0]: f"{l.resolved_at:%d %b}" for l in dismissed}.items())) or "none")
@@ -164,15 +168,20 @@ def run(max_candidates: int = 4) -> int:
     now = utcnow()
     made = 0
     with session() as db:
+        queue = {l.tickers[0].upper(): l for l in db.scalars(select(Lead).where(Lead.status == "new", Lead.signal_kind == "evaluated").order_by(Lead.id)) if l.tickers}
         for c in out.candidates[:max_candidates]:
             if not c.tickers:
                 continue
+            before = queue.get(c.tickers[0].upper())
             text = (f"EVALUATOR SHORTLIST (Sonnet). Direction lean: {c.direction_lean}\nDRIVER: {c.driver}\nWHY NOW: {c.why_now}\n"
                     f"ANGLE: {c.angle}\nMEASURABLE BY: {c.measurable_by}\nSOURCES: {' '.join(c.sources)}\n")
             for mid in c.from_missions[:3]:
                 m = db.get(Mission, mid)
                 if m and m.dossier:
                     text += f"\nDOSSIER mission#{mid} {m.angle}:\n{json.dumps(m.dossier)[:5000]}\n"
+            if before is not None:              # one idea per stock in the queue, with both reasons
+                text += f"\nPICKED BEFORE, {before.created_at:%d %b %H:%M} UTC, not researched yet: {before.theme}\nANGLE THEN: {before.summary}\n"
+                before.status, before.resolved_at = "merged", now
             item = Item(source="evaluator", source_tier=2, external_id=f"eval-{now.isoformat()}-{made}",
                         url=(c.sources or [None])[0], title=c.driver[:300], text=text, published_at=now,
                         triaged=True, meta={"candidate": c.model_dump(), "news_at": _news_at(db, c.from_leads)})
@@ -180,6 +189,8 @@ def run(max_candidates: int = 4) -> int:
             db.flush()
             db.add(Lead(item_id=item.id, tickers=[t.upper() for t in c.tickers], theme=c.driver, signal_kind="evaluated",
                         priority=0.5 + 0.1 * c.priority, urgency=c.urgency, summary=c.angle))
+            db.flush()
+            queue[c.tickers[0].upper()] = db.scalars(select(Lead).where(Lead.item_id == item.id)).first()
             made += 1
         picked = {tk.upper() for c in out.candidates for tk in c.tickers} | {x.ticker.upper() for x in out.passed_on if x.ticker}
         quiet_rejects = []

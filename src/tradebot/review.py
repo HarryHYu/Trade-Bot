@@ -47,7 +47,8 @@ def _pct(x: float | None) -> str:
 
 def _spy_change(since: str) -> float | None:
     try:
-        return ledger.last_close("SPY")[1] / ledger.close_on("SPY", since) - 1
+        move = ledger.last_close("SPY")[1] / ledger.close_on("SPY", since) - 1
+        return None if ledger.stale("SPY") else move
     except Exception:
         return None
 
@@ -142,7 +143,7 @@ def build(hours: int = 24) -> str:
     return "\n".join(lines)
 
 
-WHY = {"time_stop": "time was up", "stop": "hit its stop", "trailing_stop": "profit locked in", "breakeven_stop": "back at the price we paid", "target": "reached its target", "thesis_killed": "the reason fell away"}
+WHY = {"no_price": "no price for days (taken over or delisted?), closed at the last one", "time_stop": "time was up", "stop": "hit its stop", "trailing_stop": "profit locked in", "breakeven_stop": "back at the price we paid", "target": "reached its target", "thesis_killed": "the reason fell away"}
 
 
 def _usd(x: float) -> str:

@@ -46,3 +46,16 @@ These reads were used before, so this says nothing about whether the readers are
 
 - **Stocks that split in the last month** are skipped by the doubled and halted rules, 141 of the 165 trades that first looked unexplained. In the study they did about as well as the rest (doubled: +0.5% on 26 and +12.9% on 36, others
   +5.2% and +4.5%; halted: +8.1% on 30 and -0.5% on 37, others +6.9% and +1.1%). No reason to change it: a fresh split is also where price data is most often wrong.
+
+## With honest trading costs (24 December, 02:43 UTC)
+
+Until now the simulator took 0.05% on every fill plus commission. The studies behind the rules counted 0.6 to 1% for a round trip, because stocks that move 10% a day have wide spreads. A fill now costs 5% of a normal day's move (0.05% to 1%), and what a trade
+reports as its result includes commission and borrowing. The rules alone, five periods, end of period for 100,000:
+
+| | a (Nov-Jan) | b (Feb-Apr) | c (May-Jul) | d (Aug-Oct) | e (Oct-Dec) |
+|---|---|---|---|---|---|
+| before | 98,724 | 105,007 | 98,500 | 106,353 | 102,469 |
+| honest costs | 98,514 | 104,560 | 98,408 | 106,014 | 102,074 |
+
+With one request in ten failing, period d ends at 104,971 and nothing breaks. The repairs from the independent review change nothing in normal weeks: d and e end on the same cent with and without them.
+

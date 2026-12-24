@@ -234,10 +234,7 @@ def run_protocol() -> None:
             recorder.on_earnings_call(p.id)
             if new_thesis:
                 recorder.on_thesis(new_thesis)
-                try:
-                    execution.propose_for_thesis(new_thesis)
-                except Exception:
-                    log.exception("earnings proposal failed %s", sym)
+                execution.propose(new_thesis)
             kp = "; ".join(f"{k.name} {k.ours_mid:g} vs {k.consensus}" for k in call.kpis)
             send(f"EARNINGS CALL {sym} ({event}, {days}d): {call.stance.upper()} guidance {call.guidance}\n"
                  f"Expect {call.expected_reaction_pct:+.1f}% vs implied {(im or {}).get('implied_move_pct')}%  "

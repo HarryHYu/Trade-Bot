@@ -1,0 +1,19 @@
+import json,collections as C,datetime as dt,statistics as st
+S="/tmp/claude-0/-home-user-trade-bot/be52eb79-90d2-5f90-97b7-511b4804d4a5/scratchpad"
+d=json.load(open(S+"/dec_feed.json")); th=json.load(open(S+"/th_feed.json"))
+P=lambda s: dt.datetime.fromisoformat(s.replace("Z",""))
+ev=[(P(x["ts"]),c) for x in d if x["kind"]=="evaluated" for c in x["payload"]["candidates"]]
+by=C.defaultdict(list)
+for ts,c in ev:
+    for t in c["tickers"][:1]: by[t.upper()].append((ts,c["priority"]))
+print(th[0]["opened"],th[-1]["opened"],C.Counter(t["tier"] for t in th))
+opened={x["ref"]:P(x["ts"]) for x in d if x["kind"]=="thesis_opened"}
+lag=[]
+for t in th:
+    o=opened.get(str(t["id"])) or P(t["opened"]); c=[x for x in by.get(t["ticker"].upper(),[]) if x[0]<=o]
+    if c: lag.append(((o-c[-1][0]).total_seconds()/3600,(o-c[0][0]).total_seconds()/3600,t["ticker"],o.isoformat()[:16],c[-1][1],t["tier"]))
+v=sorted(x[0] for x in lag); print("theses matched",len(v),"hours since latest shortlist: median",round(st.median(v),1),"p75",round(v[int(.75*len(v))],1),"max",round(v[-1],1),"over 24h",sum(x>24 for x in v),"over 72h",sum(x>72 for x in v))
+for x in sorted(lag,key=lambda x:x[3])[-22:]: print([round(x[0],1),round(x[1],1)],x[2:])
+print("shortlisted per day",dict(C.Counter(str(ts)[5:10] for ts,c in ev)))
+print("theses per day",dict(C.Counter(str(o)[5:10] for o in opened.values()))); print("dismissed per day",dict(C.Counter(x["ts"][5:10] for x in d if x["kind"]=="lead_dismissed")))
+print("priority mix",C.Counter(c["priority"] for _,c in ev))

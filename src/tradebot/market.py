@@ -17,11 +17,16 @@ HOSTS = ("query1", "query2")
 _down = [0, 0.0]         # calls in a row without an answer, and when the last one was
 
 
+def is_down() -> bool:
+    """Yahoo has not answered the last five calls."""
+    return _down[0] >= 5 and time.time() - _down[1] < 120
+
+
 def chart(symbol: str, timeout: float = 15, **params: str) -> dict[str, Any]:
     """Yahoo's chart answer for one symbol. Three tries on two servers: a single hiccup must not cost a trade or a whole trading pass.
     Only one try while Yahoo is not answering at all."""
     why = ""
-    for n in range(1 if _down[0] >= 5 and time.time() - _down[1] < 120 else 3):
+    for n in range(1 if is_down() else 3):
         if n:
             time.sleep(.3 * n)
         try:

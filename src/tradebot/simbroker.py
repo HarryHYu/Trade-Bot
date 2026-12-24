@@ -17,7 +17,9 @@ from sqlalchemy.orm import Mapped, mapped_column
 from .config import get_settings
 from .db import Base, KV, kv_get, kv_set, select, session, utcnow
 
-SLIPPAGE = 0.0005          # 5 bps against you on every fill
+SLIPPAGE = 0.0005          # the least you lose on every fill: 5 bps
+SLIP_OF_SWING = 0.05       # wild stocks have wide spreads: 5% of a normal day's move, so 0.1% in a stock that moves 2% a day and 0.5% at 10%
+SLIPPAGE_MAX = 0.01
 COMMISSION_PER_SHARE = 0.005
 COMMISSION_MIN = 1.0
 log = logging.getLogger(__name__)
@@ -161,6 +163,44 @@ def us_market_open(now: dt.datetime | None = None) -> bool:
     return market_open("SPY", now)
 
 
+_slip_cache: dict[str, tuple[float, float]] = {}
+
+
+def _spread(closes: list[float]) -> float:
+    from .newshares import swing
+    return min(max(SLIPPAGE, SLIP_OF_SWING * swing(closes, max(min(60, len(closes) - 1), 1)) / 100), SLIPPAGE_MAX)
+
+
+def _slippage(symbol: str) -> float:
+    """What a market order loses to the spread, as a fraction of the price: the same costs the rules were tested with."""
+    if _exchange(symbol) is None:
+        return SLIPPAGE
+    hit = _slip_cache.get(symbol)
+    if hit and time.time() - hit[0] < 6 * 3600:
+        return hit[1]
+    from . import market
+    try:
+        s = _spread([b["c"] for b in market.bars(symbol, "6mo")])
+    except Exception:
+        return .003
+    _slip_cache[symbol] = (time.time(), s)
+    return s
+
+
+def _terms(symbol: str) -> tuple[float, float] | None:
+    """Price and spread for a fill now; None while the market is closed. Asked for before the database is written to: it stays locked for
+    everybody else until the answer is there."""
+    if not tradable_now(symbol):
+        return None
+    slip = _slippage(symbol)
+    return quote(symbol), slip
+
+
+def _last_known(db) -> dict[str, float]:
+    state = json.loads(kv_get(db, "sim_splits", "{}"))
+    return {p.symbol: (state.get(p.symbol) or {}).get("px") or p.avg_price for p in db.scalars(select(SimPosition))}
+
+
 class SimBroker:
     name = "sim"
 
@@ -180,8 +220,8 @@ class SimBroker:
         """Prices to value holdings at. One that is not cleared of a split yet keeps the last price that was, and so does one without an answer
         from Yahoo: the account and the other holdings must not wait for it."""
         state = json.loads(kv_get(db, "sim_splits", "{}"))
-        paid = {p.symbol: p.avg_price for p in db.scalars(select(SimPosition))}
-        _no_price.clear()
+        known = _last_known(db)
+        _no_price.intersection_update(known)
 
         def mark(s: str) -> float:
             last = (state.get(s) or {}).get("px")
@@ -189,13 +229,21 @@ class SimBroker:
                 px = quote(s)
             except Exception:
                 _no_price.add(s)
-                return last or paid[s]
+                return known[s]
+            _no_price.discard(s)
             return last if last and s in _unsure and not .7 < px / last < 1.43 else px
         return mark
 
     def account(self) -> dict[str, Any]:
         with session() as db:
             eq = self._equity(db)
+            since = json.loads(kv_get(db, "sim_no_price", "{}"))
+            held = {p.symbol for p in db.scalars(select(SimPosition))}
+            now = {s: since.get(s) or utcnow().isoformat() for s in _no_price & held}
+            if now != since:
+                kv_set(db, "sim_no_price", json.dumps(now))
+                for s in now.keys() - since.keys():
+                    log.warning("no price for %s, which we hold: valued at the last known one", s)
             today = dt.datetime.now(NY).date().isoformat()
             if kv_get(db, "sim_last_equity_date") != today:   # yesterday's close = first reading of a new day
                 kv_set(db, "sim_last_equity", kv_get(db, "sim_equity_now", str(eq)))
@@ -227,9 +275,8 @@ class SimBroker:
         return [{"t": b["t"].isoformat(), "o": b["o"] * k, "h": b["h"] * k, "l": b["l"] * k, "c": b["c"] * k, "v": b["v"]}
                 for b in market.bars(symbol, "1y")][-limit:]
 
-    def _fill(self, db, o: SimOrder) -> None:
-        px = quote(o.symbol)
-        px = px * (1 + SLIPPAGE) if o.side == "buy" else px * (1 - SLIPPAGE)
+    def _fill(self, db, o: SimOrder, px: float, slip: float) -> None:
+        px = px * (1 + slip) if o.side == "buy" else px * (1 - slip)
         fee = min(max(COMMISSION_MIN, COMMISSION_PER_SHARE * abs(o.qty)), 0.01 * abs(o.qty) * px)  # IBKR-style: $1 minimum, 1% maximum
         signed = o.qty if o.side == "buy" else -o.qty
         pos = db.get(SimPosition, o.symbol)
@@ -252,25 +299,45 @@ class SimBroker:
             o = db.get(SimOrder, cid)
             if o is None:
                 return None
-            if o.status == "new" and tradable_now(o.symbol):
-                self._fill(db, o)
-            return {"id": o.client_order_id, "status": o.status, "filled_avg_price": o.filled_avg_price,
+            waiting = o.symbol if o.status == "new" else None
+        terms = _terms(waiting) if waiting else None
+        with session() as db:
+            o = db.get(SimOrder, cid)
+            if terms and o.status == "new":
+                self._fill(db, o, *terms)
+            return {"id": o.client_order_id, "status": o.status, "filled_avg_price": o.filled_avg_price, "commission": o.commission,
                     "symbol": o.symbol, "legs": []}
 
     def submit_bracket(self, symbol: str, side: str, qty: float, stop: float | None, tp: float | None,
                        client_order_id: str) -> dict[str, Any]:
         """Market order. Stops and targets are managed by the bot (execution.manage_exits)."""
+        terms = _terms(symbol.upper())
         with session() as db:
             o = db.get(SimOrder, client_order_id)
             if o is None:
                 o = SimOrder(client_order_id=client_order_id, symbol=symbol.upper(), side=side, qty=float(qty))
                 db.add(o)
                 db.flush()
-                if tradable_now(o.symbol):
-                    self._fill(db, o)
+                if terms:
+                    self._fill(db, o, *terms)
             return {"id": o.client_order_id, "status": o.status, "filled_avg_price": o.filled_avg_price}
 
-    def close_position(self, symbol: str) -> Any:
+    def lost(self, days: int = 5) -> dict[str, float]:
+        """Holdings without any price for days (taken over, delisted, renamed), with the last known price. Without this they stay for good."""
+        with session() as db:
+            gone = [s for s, since in json.loads(kv_get(db, "sim_no_price", "{}")).items()
+                    if s in _no_price and utcnow() - dt.datetime.fromisoformat(since) > dt.timedelta(days=days)]
+            marks = _last_known(db)
+        if gone:
+            try:
+                quote("SPY")
+            except Exception:                   # Yahoo is away altogether: that says nothing about these stocks
+                return {}
+        return {s: marks[s] for s in gone if s in marks}
+
+    def close_position(self, symbol: str, at: float | None = None) -> Any:
+        """At the market, or at the given price when there is no market any more."""
+        terms = (at, 0.0) if at else (quote(symbol), _slippage(symbol))
         with session() as db:
             pos = db.get(SimPosition, symbol)
             if pos is None:
@@ -279,8 +346,12 @@ class SimBroker:
                          side="sell" if pos.qty > 0 else "buy", qty=abs(pos.qty))
             db.add(o)
             db.flush()
-            self._fill(db, o)
-            return {"id": o.client_order_id, "status": o.status}
+            self._fill(db, o, *terms)
+            paid = json.loads(kv_get(db, "sim_borrow_paid", "{}"))
+            fee = paid.pop(symbol, 0.0)
+            if fee:
+                kv_set(db, "sim_borrow_paid", json.dumps(paid))
+            return {"id": o.client_order_id, "status": o.status, "filled_avg_price": o.filled_avg_price, "commission": o.commission, "borrowing": fee}
 
     def adjust_splits(self) -> list[tuple[str, float]]:
         """A split changes the price without changing what a position is worth. Without this a 1-for-10 reverse split is a 900% loss on a short.
@@ -376,19 +447,26 @@ class SimBroker:
             if last == today.isoformat():
                 return 0.0
             shorts = [(p.symbol, -p.qty) for p in db.scalars(select(SimPosition)).all() if p.qty < 0]
-        fee = 0.0
+            known_px = _last_known(db)
+        fees = {}
         for s, q in shorts if last else []:
             known = borrow.look(s)
             try:
                 rate = known[0] / 100 if known and known[1] else .5 if swing([x["c"] for x in market.bars(s, "6mo")]) >= 6 else .03
             except Exception:
                 rate = .5
-            fee += q * quote(s) * rate / 365 * min(7, (today - dt.date.fromisoformat(last)).days)
+            try:
+                px = quote(s)
+            except Exception:
+                px = known_px[s]            # one without a price must not spare the others the fee
+            fees[s] = q * px * rate / 365 * min(7, (today - dt.date.fromisoformat(last)).days)
         with session() as db:
             kv_set(db, "sim_borrow_date", today.isoformat())
-            if fee:
-                kv_set(db, "sim_cash", str(self._cash(db) - fee))
-        return fee
+            if fees:
+                kv_set(db, "sim_cash", str(self._cash(db) - sum(fees.values())))
+                paid = json.loads(kv_get(db, "sim_borrow_paid", "{}"))         # per stock, so that each trade can be charged for it when it closes
+                kv_set(db, "sim_borrow_paid", json.dumps({s: v for s, v in paid.items() if s in dict(shorts)} | {s: paid.get(s, 0.0) + v for s, v in fees.items()}))
+        return sum(fees.values())
 
     def close_all(self) -> Any:
         self.adjust_splits()

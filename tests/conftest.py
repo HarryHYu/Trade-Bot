@@ -1,6 +1,6 @@
 import pytest
 
-from tradebot import borrow, cash, market, simbroker
+from tradebot import borrow, cash, ledger, market, simbroker
 
 REAL_SPLITS = market.splits
 REAL_CASH = cash.look
@@ -14,3 +14,7 @@ def no_borrow_download(monkeypatch):
     monkeypatch.setattr(market, "splits", lambda symbol: [])       # tests that need one put it there
     monkeypatch.setattr(cash, "look", lambda ticker: {})             # nothing known about any company
     monkeypatch.setattr(simbroker, "_unsure", set())
+    monkeypatch.setattr(simbroker, "_slippage", lambda symbol: simbroker.SLIPPAGE)      # no price look-ups either
+    monkeypatch.setattr(simbroker, "_no_price", set())
+    monkeypatch.setattr(ledger, "_hist_failed", {})
+    monkeypatch.setattr(market, "_down", [0, 0.0])

@@ -159,7 +159,7 @@ def test_no_halt_list_is_asked_for_again(world, monkeypatch):
     assert len(scan.run()) == 1 and scan.run() == []                     # the doubled one goes ahead, once
     for left in range(scan.TRIES - 2, 0, -1):
         with db.session() as s:
-            assert db.kv_get(s, "scan_day") == ""
+            assert db.kv_get(s, "scan_day") == "" and str(DAY) in db.kv_get(s, "scan_movers")      # the export tonight has today's movers
         assert scan.run() == []
     with db.session() as s:
         assert db.kv_get(s, "scan_day") == str(DAY)                      # the last time it goes on without

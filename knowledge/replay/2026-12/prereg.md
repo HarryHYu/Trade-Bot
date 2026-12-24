@@ -281,5 +281,33 @@ random) above zero.
 **What follows.** Pass: longs in stocks under 3% a day count as a tested kind (they no longer share the eight places for untested ones), and the readers' longs in stocks swinging 3% or more are no longer traded, only tracked: 447 such trades have made nothing.
 Range below zero: the readers stop buying calm stocks. Anything else: nothing changes. Also reported, without consequences: shorts, results against other filings, rank correlation.
 
-**Locked at 02:39 UTC, before any price was looked at.** 849 cases on 35 days (8-K only; the 6-K filings were left out because their form says nothing about their content). Both readers answered all 849 (117 files each, no reader opened anything but its file).
+**Locked at 02:38 UTC, before any price was looked at.** 849 cases on 35 days (8-K only; the 6-K filings were left out because their form says nothing about their content). Both readers answered all 849 (117 files each, no reader opened anything but its file).
 Decisions: `decisions_calm8_a.json` (sha256 63f8c57b...d525b4) and `decisions_calm8_b.json` (203bc1c3...6970ed74). Scoring script fixed before the readers started: `score_calm8.py.txt` (dc35a378...).
+
+**Result: not passed, nothing changes.** All 849 cases could be scored.
+
+| against the average case of the same day, after costs | trades | right | average | 90% range |
+|---|---|---|---|---|
+| **Longs both want (the question)** | 143 | 55% | **+0.60%** | -0.23 to +1.38 |
+| ... on results filings | 98 | 60% | +1.01% | -0.03 to +2.00 |
+| ... on other filings | 45 | 44% | -0.31% | -1.39 to +0.67 |
+| Shorts both want (no consequence agreed) | 28 | 64% | +1.99% | +0.67 to +3.35 |
+
+The +0.91% from the used trades came out at +0.60%, a third smaller, as expected of something found by looking. The longs stay in the eight places for untested kinds. **The order in which the readers put the ideas holds up again:** rank correlation +0.12 over 849 cases
+(one standard error is 0.03), so they do see something; what is left of it after costs in calm stocks is small.
+
+### All six sets of unseen or once-used cases together (4,466 cases, a look back, not a test)
+
+| after costs, against the average idea of the day | trades | average | 90% range | by set |
+|---|---|---|---|---|
+| **Shorts both want** | 255 | **+2.7%** | +1.7 to +3.6 | +5.5, -0.3 (results), +2.1, +4.3, +1.7, +2.0 |
+| ... in stocks swinging 4%+ a day | 136 | +2.7 to +8.1 by swing | | |
+| ... in stocks swinging under 3% | 101 | +0.6% | -0.9 to +2.1 | |
+| Shorts only one of them wants | 178 | +1.0% | -0.8 to +2.8 | |
+| **Longs both want** | 939 | **+0.35%** | -0.3 to +0.9 | +1.8, +0.1 (results), 0.0, +0.8, -0.7, +0.6 |
+| ... in stocks swinging under 3% | 491 | +1.0% | +0.5 to +1.4 | +3.4, +1.1, -0.2, +2.9 (1), +0.6 |
+| ... in stocks swinging 3% or more | 448 | below zero | | |
+
+What the readers can do is tell which ideas will do badly: the lowest tenth of a day's probabilities did 2.3% worse than the day's average, the highest tenth 0.65% better. Asking for both votes is right: one vote alone is not enough. This is why the live places are kept
+for shorts in volatile stocks (up to 14, against 8 for everything else).
+

@@ -147,10 +147,7 @@ def check() -> list[str]:
         except Exception:
             log.exception("could not record armed fire")
         if kind == "price":
-            try:
-                execution.propose_for_thesis(tid)
-            except Exception:
-                log.exception("armed proposal failed for thesis %s", tid)
+            execution.propose(tid)
         else:
             from . import brain, budget
             if budget.left("research") <= 0:
@@ -161,7 +158,7 @@ def check() -> list[str]:
                     lid = db.scalars(select(Lead.id).where(Lead.signal_kind == "emergency").order_by(Lead.id.desc())).first()
                 new_tid = brain.research_lead(lid, fast=True)
                 if new_tid:
-                    execution.propose_for_thesis(new_tid)
+                    execution.propose(new_tid)
             except Exception:
                 log.exception("armed event re-check failed for %s", tk)
         events.append(f"{tk}: {note}")

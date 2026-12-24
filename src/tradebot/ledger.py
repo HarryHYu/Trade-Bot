@@ -79,6 +79,12 @@ def _today() -> str:
 # ---------- prices ----------
 
 _hist_cache: dict[str, tuple[float, tuple]] = {}
+_hist_failed: dict[str, float] = {}         # when prices last failed to come, by symbol; gone once they do
+
+
+def stale(symbol: str) -> bool:
+    """The history on hand is an old copy, because the last request failed: fine for a report, not for settling anything."""
+    return symbol in _hist_failed
 
 
 def history(symbol: str) -> tuple[tuple[str, float, float, float, float], ...]:
@@ -87,12 +93,19 @@ def history(symbol: str) -> tuple[tuple[str, float, float, float, float], ...]:
     hit = _hist_cache.get(symbol)
     if hit and time.time() - hit[0] < 1800:
         return hit[1]
+    from . import market
     try:
+        if time.time() - _hist_failed.get(symbol, 0) < 600 or market.is_down():      # a report asks for hundreds of stocks, several times each
+            raise LookupError(f"no prices for {symbol}: not asked again yet")
         rows = _fetch_history(symbol)
     except Exception:
+        _hist_failed.setdefault(symbol, time.time())
+        if time.time() - _hist_failed[symbol] >= 600:
+            _hist_failed[symbol] = time.time()
         if not hit or time.time() - hit[0] > 86400:
             raise
         return hit[1]                       # a few hours old is better than no report
+    _hist_failed.pop(symbol, None)
     _hist_cache[symbol] = (time.time(), rows)
     return rows
 
@@ -274,6 +287,8 @@ def auto_resolve(today: str | None = None) -> list[str]:
             end = min(today, p["resolve_by"])
             bars = [b for b in history(spec["symbol"]) if p["made"] < b[0] <= end]
         except Exception:
+            continue
+        if stale(spec["symbol"]):           # the last session may be missing; a settled prediction is never looked at again
             continue
         hit = next((b for b in bars if _met(spec, b[4])), None) if spec.get("mode", "any") == "any" else None
         if hit:

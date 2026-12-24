@@ -17,6 +17,12 @@ def sim(tmp_path, monkeypatch):
     return b, prices
 
 
+def test_wild_stocks_cost_more_to_trade():
+    calm, wild, mad = ([100 * (1 + x) ** (i % 2) for i in range(80)] for x in (.005, .1, .6))
+    assert simbroker._spread(calm) == .0005 and simbroker._spread(wild) == pytest.approx(.0048, abs=.0003) and simbroker._spread(mad) == .01
+    assert simbroker._spread([5.0]) == .0005
+
+
 def test_buy_sell_cash_commission_and_pnl(sim):
     b, prices = sim
     o = b.submit_bracket("XYZ", "buy", 10, None, None, "c1")
