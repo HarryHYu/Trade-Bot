@@ -206,3 +206,18 @@ If 1 fails, the live readers stay as they are. If no arm is above zero, the read
 
 Haiku was the worst reader here (+0.020 alone; its agreed trades with Opus lost 1.2%), after looking fine on the used ideas. Six readers, four sets: whatever they can see in the news is worth very little
 after costs in this stretch. More reader variants on the same ideas would only be fishing. The live scoreboard decides from here.
+
+## Fifth test: the readers' shorts in volatile stocks (24 Dec, written before any case was built or read)
+
+**Why.** Splitting the used trades by direction showed something the pooled number hides: shorts both readers wanted made +2.6% each after costs against the average idea of the day (150, 60% right), +5.5% in stocks that swing 4% or more a day (61), +0.7% in
+calmer ones. Longs made nothing. It was found by looking, in trades already scored, so it proves nothing.
+
+**Cases.** Company filings (8-K, 6-K, 10-Q, S-1, S-3, 424B, 425, 13D) accepted from 28 October to 16 December 2026 by US-listed stocks that swing 4%+ a day, trade $10M+ a day and cost $3+, that never came up in an earlier test (no case on the same stock
+within five days) and that no fixed rule (halted, doubled, new shares) was banning at the time: those are shorted without a reader. One case per stock per week. About 500.
+Two blind Opus readers, same instructions as before, up to 9 cases per file. There is no note from a cheaper model, only the filing, headlines and prices.
+
+**Main question.** Shorts both want, entered at the next open and held five sessions, after costs, capped at 20%, against the average case of the same day (which is itself a volatile stock with a fresh filing). **Pass:** at least 40 trades and a 90% range
+(days drawn at random) above zero.
+
+**What follows.** Pass: the live readers' shorts in such stocks go up one size step and their longs stay at the smallest. Range below zero: the readers stop shorting. Anything else: nothing changes. Also reported, without consequences: longs, all shorts
+of stocks above $20M a day and $5 (what the live bot may short), rank correlation.
