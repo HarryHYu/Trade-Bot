@@ -73,3 +73,8 @@ Every item Haiku gave a US stock, a direction, novelty and materiality since the
 
 Haiku says what an item is about. It does not know which way the stock goes, nor whether it moves at all. Good for sorting out noise, no reason to read one idea before another, except perhaps among falling ideas in wild stocks, where the readers' own lane
 already sorts by it. Nothing changed. Script: `score_triage_priority.py.txt`.
+
+## Right and yet no money: good drug news (24 Dec, seen by chance, not a test)
+
+Ideas to buy a company on its own approval, trial result or FDA decision: the reason came true in 18 of 18, and the typical result over ten sessions was -1.1% against the market (15 stocks, a third of them ahead). The news was real and in the price before we read it. "Was our
+reason right?" and "was there anything left to earn?" are two questions; a pick needs a yes to both.
