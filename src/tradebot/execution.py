@@ -5,8 +5,9 @@ from __future__ import annotations
 import datetime as dt
 import logging
 import uuid
+from zoneinfo import ZoneInfo
 
-from . import borrow, hedge, newshares
+from . import borrow, hedge, newshares, scan
 from .broker import get_broker
 from .config import get_settings, load_yaml
 from .db import Proposal, Thesis, is_halted, log_decision, select, session, utcnow
@@ -16,6 +17,9 @@ log = logging.getLogger(__name__)
 LIVE = ["proposed", "approved", "submitted", "filled"]   # proposal states that hold, or are about to hold, a position
 
 
+RULES = ("new_shares", "doubled", "halted")       # trades from a tested rule, without a model
+
+
 def propose_for_thesis(thesis_id: int) -> list[int]:
     s = get_settings()
     br = get_broker()
@@ -23,6 +27,10 @@ def propose_for_thesis(thesis_id: int) -> list[int]:
         th = db.get(Thesis, thesis_id)
         if th.tier in ("watch", "none") or is_halted(db):
             return []
+        waiting = list(db.scalars(select(Proposal.id).where(Proposal.thesis_id == thesis_id, Proposal.state == "proposed")))
+    if waiting:                                          # a second try, after the first got no further than this
+        auto_approve(waiting)
+        return waiting
     acct = br.account()
     equity = float(acct["equity"])
     day_pnl_pct = (equity / float(acct["last_equity"]) - 1) * 100
@@ -30,6 +38,7 @@ def propose_for_thesis(thesis_id: int) -> list[int]:
     bars = br.daily_bars(th.ticker)
     from .risk import chasing
     chase = chasing(th.direction, bars, price, load_yaml("strategy.yaml").get("no_long_after_jump_pct", 25))
+    chase = chase or (_just_split(th.ticker) if th.direction == "long" else None)
     if chase:
         _risk_reject(th, chase)
         return []
@@ -41,7 +50,7 @@ def propose_for_thesis(thesis_id: int) -> list[int]:
     src = (th.meta or {}).get("source")
     try:
         rcfg = load_yaml("risk.yaml")
-        mult, why = (1.0, "") if src == "new_shares" else regime_multiplier(   # tested in rising and falling markets alike
+        mult, why = (1.0, "") if src in RULES else regime_multiplier(   # tested in rising and falling markets alike
             th.direction, br.daily_bars(rcfg.get("regime", {}).get("index", "SPY")), rcfg)
     except Exception:
         mult, why = 1.0, ""
@@ -61,10 +70,10 @@ def propose_for_thesis(thesis_id: int) -> list[int]:
         if th.ticker == hedge.symbol():
             violations.append(f"{th.ticker} is the hedge")
         n = sum((x.meta or {}).get("source") == src for x in live)
-        room = {"readers": load_yaml("risk.yaml").get("max_reader_positions", 12), "new_shares": (load_yaml("strategy.yaml").get("new_shares") or {}).get("max_open", 8)}
+        room = {"readers": load_yaml("risk.yaml").get("max_reader_positions", 12)} | {k: (load_yaml("strategy.yaml").get(k) or {}).get("max_open", 5) for k in RULES}
         if src in room and n >= room[src]:
             violations.append(f"already {n} open positions from {src}")
-        flagged = newshares.flag(th.ticker) if th.direction == "long" else None
+        flagged = newshares.flag(th.ticker) or scan.flag(th.ticker) if th.direction == "long" else None
         if flagged:
             violations.append(f"not buying: {flagged}")
         # Only the readers label the theme; elsewhere security_type is a kind of stock ("biotech"), which is not one bet.
@@ -134,6 +143,17 @@ def _created_this_session(p: Proposal) -> bool:
     return bool(start and p.created_at and p.created_at >= start)
 
 
+def _just_split(symbol: str) -> str | None:
+    """Stocks that have just done a reverse split then lag similar ones by 5 to 10% in a week, in 2015 to 2021 as since (knowledge/replay/2026-12/lockups_splits.md)."""
+    days = load_yaml("strategy.yaml").get("no_long_after_reverse_split_days", 14)
+    from . import market
+    try:
+        last = [d for d, k in market.splits(symbol) if k < 1 and (utcnow().date() - d).days <= days]
+    except Exception:
+        return None
+    return f"reverse split on {last[-1]}: not buying for {days} days" if last else None
+
+
 def _chasing_now(br, p: Proposal) -> str | None:
     if p.side != "buy":
         return None
@@ -143,6 +163,25 @@ def _chasing_now(br, p: Proposal) -> str | None:
     except Exception:
         log.exception("could not re-check %s before buying", p.symbol)
         return None
+
+
+def _out_of_reach(br, p: Proposal) -> str | None:
+    """A price far from the one the order was sized at: a split, bad data, or a different trade from the one that was judged."""
+    from . import market
+    from .simbroker import _exchange
+    try:
+        k = br.last_price(p.symbol) / p.entry_ref_price
+    except Exception:
+        return None
+    if not .5 < k < 2:
+        return f"price is {k:.2f} times what it was when this was decided"
+    try:
+        ex = _exchange(p.symbol) or ("UTC", dt.time(0), dt.time(0))
+        made = (p.created_at or utcnow()).replace(tzinfo=dt.UTC)      # a split counts from the opening bell of its day
+        since = [d for d, _ in market.splits(p.symbol) if made < dt.datetime.combine(d, ex[1], ZoneInfo(ex[0])) <= dt.datetime.now(dt.UTC)]
+    except Exception:
+        return None
+    return f"the stock was split on {since[-1]}, after this was decided" if since else None
 
 
 def _parent_gone(p: Proposal) -> bool:
@@ -173,7 +212,7 @@ def execute_approved() -> int:
                 th = db.get(Thesis, p.thesis_id) if p.thesis_id else None
             if th and (th.meta or {}).get("enter") == "next_open" and _created_this_session(p):
                 continue
-            why = _chasing_now(br, p) or (borrow.refusal(p.symbol, p.qty) if p.side == "sell" else None)
+            why = _chasing_now(br, p) or _out_of_reach(br, p) or (borrow.refusal(p.symbol, p.qty) if p.side == "sell" else None)
             if why:   # it was fine when proposed, but the stock has jumped since (a gap at the open)
                 with session() as db:
                     for row in db.scalars(select(Proposal).where((Proposal.id == p.id) | (Proposal.parent_id == p.id))):

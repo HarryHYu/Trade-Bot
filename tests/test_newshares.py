@@ -3,11 +3,14 @@ import datetime as dt
 import httpx
 import pytest
 
-from tradebot import borrow, db, execution, filings, market, newshares, recorder, simbroker
+from tradebot import borrow, db, execution, filings, ledger, market, newshares, recorder, simbroker
 
 NOW = dt.datetime(2026, 12, 24, 1, 0)                     # evening of 23 December in New York
-CFG = dict(enabled=True, min_daily_swing_pct=6, min_dollar_volume_usd=2e7, min_price=5, dedupe_days=14, flag_days=7, max_open=8, time_stop_days=5,
+CFG = dict(enabled=True, min_daily_swing_pct=6, min_dollar_volume_usd=2e7, min_price=5, dedupe_days=14, flag_days=7, max_borrow_fee_pct=100, max_open=8, time_stop_days=5,
            exits={"stop_atr_mult": 2.0})
+
+
+world_rejects = []
 
 
 def series(swing, price=20.0, vol=5e6, n=100):
@@ -30,6 +33,9 @@ def world(tmp_path, monkeypatch):
     monkeypatch.setattr(simbroker, "fx_to_usd", lambda s: 1.0)
     monkeypatch.setattr(simbroker, "market_open", lambda s=None, now=None: False)
     monkeypatch.setattr(recorder, "on_thesis", lambda i: None)
+    monkeypatch.setattr(borrow, "table", lambda: {"WILD": (30.0, 50000), "CALM": (.25, 10**7)})
+    monkeypatch.setattr(ledger, "reject", lambda *a, **k: world_rejects.append(a))
+    world_rejects.clear()
     return data
 
 
@@ -68,6 +74,24 @@ def test_a_filing_from_before_the_last_opening_bell_is_too_late(world):
     assert newshares.run() == [] and newshares.flag("WILD") is None
     item("WILD", "S-1/A", at=dt.datetime(2026, 12, 23, 15, 0))        # during it: the next open is still ahead
     assert len(newshares.run()) == 1
+
+
+def test_a_prospectus_only_warns_and_leaves_room_for_the_real_signal(world):
+    item("WILD", "424B5")
+    assert newshares.run() == [] and "1 to 5%" in newshares.flag("WILD")
+    item("WILD", "S-3")
+    assert newshares.run() == []                                      # shelf registrations did not hold up in the older data
+    item("WILD", "S-1")
+    assert len(newshares.run()) == 1 and "3 to 6%" in newshares.flag("WILD")
+
+
+def test_no_trade_when_nobody_lends_or_the_fee_eats_the_edge(world, monkeypatch):
+    for tk, lend in (("WILD", {"WILD": (180.0, 50000)}), ("FUND", {}), ("WILD2", {"WILD2": (20.0, 0), "X": (1.0, 1)})):
+        world["WILD2"] = world["WILD"]
+        monkeypatch.setattr(borrow, "table", lambda lend=lend: lend)
+        item(tk, "S-1")
+        assert newshares.run() == []
+    assert [r[3] for r in world_rejects] == ["borrowing costs 180% a year", "only 0 shares to borrow"] and "3 to 6%" in newshares.flag("WILD")
 
 
 def test_the_flag_ends_and_a_failed_lookup_is_tried_again(world, monkeypatch):
@@ -120,6 +144,7 @@ def test_borrowing_costs_once_a_day_and_more_for_wild_stocks(world, monkeypatch)
     b.reset(10000)
     monkeypatch.setattr(simbroker, "quote", lambda s: 20.0)
     monkeypatch.setattr(simbroker, "market_open", lambda s=None, now=None: True)
+    monkeypatch.setattr(borrow, "table", lambda: {})
     b.submit_bracket("WILD", "sell", 50, None, None, "a")
     b.submit_bracket("CALM", "sell", 50, None, None, "b")
     assert b.charge_borrowing() == 0                                  # the first day only starts the clock
@@ -156,3 +181,15 @@ def test_a_registration_is_stored_unopened_and_costs_no_model_call(tmp_path, mon
     with db.session() as s:
         it = s.scalars(db.select(db.Item)).one()
         assert it.triaged and it.source == "sec/S-1/A" and it.published_at == dt.datetime(2026, 12, 23, 22, 24)
+
+
+def test_without_a_borrow_list_the_filing_is_looked_at_again(world, monkeypatch):
+    monkeypatch.setattr(borrow, "table", lambda: {})
+    item("WILD", "S-1")
+    assert newshares.run() == [] and newshares.flag("WILD") and not world_rejects
+    monkeypatch.setattr(borrow, "table", lambda: {"WILD": (30.0, 50000)})
+    assert len(newshares.run()) == 1 and newshares.run() == []
+
+
+def test_rows_from_before_the_change_do_not_block_a_real_signal():
+    assert not newshares._done_with({"what": "424B5 (share sale prospectus)"}) and newshares._done_with({"what": "S-1 (registration of new shares)"})

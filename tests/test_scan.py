@@ -1,0 +1,169 @@
+import datetime as dt
+import json
+
+import pytest
+
+from tradebot import borrow, db, ledger, market, recorder, risk, scan, simbroker
+
+DAY = dt.date(2026, 12, 23)
+LISTING = """Nasdaq Traded|Symbol|Security Name|Listing Exchange|Market Category|ETF|Round Lot Size|Test Issue|Financial Status|CQS Symbol|NASDAQ Symbol|NextShares
+Y|AAA|Aaa Inc. Common Stock|N| |N|100|N||AAA|AAA|N
+Y|QQQ|Some ETF|Q| |Y|100|N||QQQ|QQQ|N
+Y|AAAW|Aaa Inc. Warrants|N| |N|100|N||AAAW|AAAW|N
+Y|ZTST|Test Stock|N| |N|100|Y||ZTST|ZTST|N
+Y|BRK.B|Berkshire|N| |N|100|N||BRK.B|BRK.B|N
+"""
+
+
+def bars(c, vol):
+    return [dict(t=dt.datetime(2026, 12, 23, 14, 30) - dt.timedelta(days=len(c) - 1 - i), o=x, h=x, l=x, c=x, v=vol) for i, x in enumerate(c)]
+
+
+@pytest.fixture
+def world(tmp_path, monkeypatch):
+    db.init_db(f"sqlite:///{tmp_path}/s.db")
+    flat = [10.0] * 20
+    px = {f"S{i}": flat for i in range(3000)} | {"UP": flat + [14.0, 15, 17, 19, 22], "DEAR": flat + [12.0, 15, 17, 19, 25], "THIN": flat + [12.0, 15, 17, 19, 22],
+                                                 "SPLT": flat + [10.0, 10, 10, 10, 100], "PENNY": [1.0] * 20 + [1, 1, 1, 1, 3], "SLOW": flat + [11.0, 12, 13, 14, 15]}
+    monkeypatch.setattr(scan, "universe", lambda: list(px))
+    monkeypatch.setattr(scan, "closes", lambda s, d: px)
+    monkeypatch.setattr(scan, "last_session", lambda: DAY)
+    monkeypatch.setattr(scan, "halts", lambda d: set())
+    monkeypatch.setattr(scan, "_cfg", lambda kind="doubled": dict(enabled=True, min_run=2.0, min_price=5, min_dollar_volume_usd=2e7, max_borrow_fee_pct=200, dedupe_days=14, max_open=5,
+                                                   time_stop_days=5, exits={"stop_pct": 50}))
+    monkeypatch.setattr(market, "bars", lambda s, r="6mo", i="1d": bars(px[s], 1e4 if s == "THIN" else 5e6))
+    monkeypatch.setattr(market, "is_fund", lambda s: False)
+    monkeypatch.setattr(market, "splits", lambda s: [(DAY, .1)] if s == "SPLT" else [])
+    monkeypatch.setattr(market, "name", lambda s: s)
+    monkeypatch.setattr(borrow, "table", lambda: {"UP": (80.0, 9000), "DEAR": (450.0, 9000), "THIN": (1.0, 9000)})
+    monkeypatch.setattr(recorder, "on_thesis", lambda i: None)
+    rejects = []
+    monkeypatch.setattr(ledger, "reject", lambda *a, **k: rejects.append(a))
+    monkeypatch.setattr(scan, "_now", lambda: dt.datetime(2026, 12, 23, 19, 0, tzinfo=scan.NY))
+    return px, rejects
+
+
+def test_only_real_liquid_borrowable_doublers_are_shorted_once(world):
+    px, rejects = world
+    assert len(scan.run()) == 1
+    with db.session() as s:
+        t = s.scalars(db.select(db.Thesis)).one()
+        assert (t.ticker, t.direction, t.meta["source"], t.meta["enter"]) == ("UP", "short", "doubled", "next_open")
+        m = json.loads(db.kv_get(s, "scan_movers"))
+    assert [(r[0], r[3]) for r in rejects] == [("DEAR", "borrowing costs 450% a year")]
+    assert m["stocks"] == len(px) and {x["symbol"] for x in m["movers"]} >= {"UP", "DEAR", "SPLT"} and not m["movers"][0]["had_lead"]
+    assert scan.run() == []                                              # one look per session
+    with db.session() as s:
+        db.kv_set(s, "scan_day", "2026-12-22")
+    assert scan.run() == []                                              # and one trade per stock
+
+
+def test_a_session_missing_from_the_feed_hides_nobody(world, monkeypatch):
+    px, _ = world
+    real = dict(px)
+    monkeypatch.setattr(market, "bars", lambda s, r="6mo", i="1d": bars(real[s], 1e4 if s == "THIN" else 5e6))
+    monkeypatch.setattr(scan, "closes", lambda s, d: real | {"UP": [10.0] * 19 + [11.5, 14, 15, 17, 22]})       # two sessions left out
+    assert len(scan.run()) == 1
+
+
+def test_a_failed_lookup_is_repeated(world, monkeypatch):
+    monkeypatch.setattr(borrow, "table", lambda: {})
+    assert scan.run() == []
+    with db.session() as s:
+        assert db.kv_get(s, "scan_day") == ""
+    monkeypatch.setattr(borrow, "table", lambda: {"UP": (80.0, 9000)})
+    assert len(scan.run()) == 1
+    with db.session() as s:
+        assert db.kv_get(s, "scan_day") == str(DAY)
+
+
+def test_a_refusing_yahoo_is_left_alone(monkeypatch):
+    asked = []
+    monkeypatch.setattr(scan.httpx, "get", lambda *a, **k: asked.append(1) or 1 / 0)
+    monkeypatch.setattr(scan.time, "sleep", lambda s: None)
+    assert scan.closes([f"S{i}" for i in range(4000)], DAY) == {} and len(asked) < 40
+
+
+def test_a_rule_trade_gets_its_order_later_when_prices_fail(world, monkeypatch):
+    from tradebot import execution, main, newshares
+    monkeypatch.setattr(newshares, "run", lambda: 1 / 0)                 # one rule failing does not stop the rest
+    with db.session() as s:
+        db.rules_todo(s, {7: 0})
+    monkeypatch.setattr(scan, "run", lambda: [])
+    monkeypatch.setattr(main.telegram, "announce_new_theses", lambda: None)
+    monkeypatch.setattr(main.telegram, "announce_new_proposals", lambda: None)
+    got = []
+    monkeypatch.setattr(execution, "propose_for_thesis", lambda t: 1 / 0)
+    main.rules_cycle()
+    monkeypatch.setattr(execution, "propose_for_thesis", lambda t: got.append(t))
+    main.rules_cycle()
+    main.rules_cycle()
+    assert got == [7]
+
+
+def test_the_order_is_noted_with_the_thesis(world, monkeypatch):
+    monkeypatch.setattr(scan, "_movers", lambda *a: 1 / 0)               # the server stops, or anything breaks, after the short was found
+    with pytest.raises(ZeroDivisionError):
+        scan.run()
+    with db.session() as s:
+        assert db.rules_todo(s) == {"1": 0}
+
+
+def test_a_halted_stock_that_rose_is_shorted_and_nobody_buys_one(world, monkeypatch):
+    monkeypatch.setattr(borrow, "table", lambda: {"SLOW": (30.0, 9000), "S1": (1.0, 9000), "X": (1.0, 1)})
+    monkeypatch.setattr(scan, "halts", lambda d: {"SLOW", "S1", "NOTLISTED"})
+    assert len(scan.run()) == 1
+    with db.session() as s:
+        t = s.scalars(db.select(db.Thesis)).one()
+        assert (t.ticker, t.direction, t.meta["source"]) == ("SLOW", "short", "halted") and "up 7%" in t.driver      # S1 did not rise
+    monkeypatch.setattr(scan, "utcnow", lambda: dt.datetime(2026, 12, 28))
+    assert "halted" in scan.flag("S1") and scan.flag("UP") is None
+    monkeypatch.setattr(scan, "utcnow", lambda: dt.datetime(2027, 1, 4))
+    assert scan.flag("S1") is None
+
+
+def test_no_halt_list_is_asked_for_again(world, monkeypatch):
+    monkeypatch.setattr(scan, "halts", lambda d: 1 / 0)
+    assert len(scan.run()) == 1 and scan.run() == []                     # the doubled one goes ahead, once
+    with db.session() as s:
+        assert db.kv_get(s, "scan_day") == ""
+    assert scan.run() == []
+    with db.session() as s:
+        assert db.kv_get(s, "scan_day") == str(DAY)                      # the third time it goes on without
+
+
+def test_the_halt_feed_is_read(monkeypatch):
+    item = "<item><ndaq:HaltDate>{}</ndaq:HaltDate><ndaq:IssueSymbol>{} </ndaq:IssueSymbol><ndaq:ReasonCode>{}</ndaq:ReasonCode></item>"
+    class R:
+        text = item.format("12/23/2026", "RETO", "LUDP") + item.format("12/22/2026", "OLD", "LUDP") + item.format("12/23/2026", "NEWS", "T1")
+        def raise_for_status(self): pass
+    asked = []
+    monkeypatch.setattr(scan.httpx, "get", lambda u, **k: asked.append(u) or R())
+    assert scan.halts(DAY) == {"RETO"} and asked[0].endswith("haltdate=12232026")
+
+
+def test_half_a_market_is_not_scanned(world, monkeypatch):
+    px, _ = world
+    monkeypatch.setattr(scan, "closes", lambda s, d: {"UP": px["UP"]})
+    assert scan.run() == []
+    with db.session() as s:
+        assert db.kv_get(s, "scan_day") == ""                            # tried again on the next pass
+    calls = []
+    monkeypatch.setattr(scan, "closes", lambda s, d: calls.append(d) or {})
+    for _ in range(5):
+        scan.run()
+    assert len(calls) == scan.TRIES - 1                                  # but not all night
+
+
+def test_the_listing_keeps_common_stocks(monkeypatch):
+    class R:
+        text = LISTING
+        def raise_for_status(self): pass
+    monkeypatch.setattr(scan.httpx, "get", lambda *a, **k: R())
+    assert scan.universe() == ["AAA"]
+
+
+def test_a_percent_stop_sets_the_distance():
+    b = bars([20.0] * 30, 1e6)
+    s = risk.size("small", "short", 20.0, 10000, b, 10, {"stop_pct": 50, "risk_multiplier": 1.5, "target_r_min": 10})
+    assert s.stop == pytest.approx(30) and s.notional == pytest.approx(150, rel=.02) and s.take_profit > 0

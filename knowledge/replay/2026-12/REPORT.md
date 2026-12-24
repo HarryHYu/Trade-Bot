@@ -37,7 +37,19 @@ sets together: 634 trades, 53% right, **+0.5% each** against the average idea of
 **What this says.** The +2% from the first unseen set was too good. If the readers have an edge it is small, and it is not proven. Trades stay at the smallest size,
 at most 12 at a time, and the bot now scores every read by itself.
 
-**What did hold up:** wild stocks that file to issue new shares fall. That rule needs no AI and passed a test on 2022 to 2025. See `new_shares.md`.
+A fourth test put a different model (Sonnet) next to Opus: 110 trades, +0.5% (90% range -0.7 to +1.7). Not passed either.
+
+**What did hold up needs no AI.** Tested on years nobody had looked at, with the pass mark written down first:
+
+| What happens to a stock | Then, in five sessions | As a short after costs |
+|---|---|---|
+| Trading halted because the price moved too fast | 9 to 11% worse than similar stocks | +7.2% (2021 to Sep 2025), but +0.8% since |
+| Doubles within five sessions | 11 to 13% worse | +4.9% |
+| Very volatile and files to issue new shares (S-1, F-1, effective, 8-K 3.02) | 3 to 6% worse | +1.6 to +4.5% |
+| Reverse split | 5 to 10% worse | nothing reliable |
+
+All of these say "do not buy" as well. The shorts only count where the shares can be borrowed, which old prices cannot tell us, so they are small and judged on live trades. Did not hold up: insider buying, drift after
+results, IPO lock-ups, and stocks catching up with peers that already moved. See `halts.md`, `doubled.md`, `new_shares.md`, `lockups_splits.md`, `links.md`.
 
 ## What we never saw
 

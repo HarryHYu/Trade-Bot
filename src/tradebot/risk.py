@@ -34,7 +34,7 @@ def size(tier: str, direction: str, price: float, equity: float, bars: list[dict
     r = load_yaml("risk.yaml")
     st = load_yaml("strategy.yaml") | (exits or {})
     a = atr_pct(bars)
-    stop_dist = max(st.get("stop_atr_mult", 1.5) * a, 0.02) * price
+    stop_dist = (st["stop_pct"] / 100 if st.get("stop_pct") else max(st.get("stop_atr_mult", 1.5) * a, 0.02)) * price
     small = equity < r.get("small_account_below_usd", 2000)
     risk_pct = r.get("small_account_risk_per_trade_pct", 5.0) if small else r["max_risk_per_trade_pct"]
     risk_usd = equity * risk_pct / 100 * min(st.get("risk_multiplier") or r["tier_risk_multiplier"].get(tier, 0), max(r["tier_risk_multiplier"].values()))

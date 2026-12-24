@@ -54,3 +54,26 @@ Known gap: companies with more than about 1,000 filings since then are cut off a
 
 On the 2015 to 2021 cases, the same trade (stop 2 average daily ranges away, 0.6% fees, borrowing at 50% a year, index hedged) held for 5 and for 10 sessions. The live rule changes to 10 only if the
 10-session mean is at least 1 point higher **and** its t is at least as high.
+
+
+## Results of the second check and the third look (24 Dec)
+
+**8-K item 3.02, January 2022 to September 2025: passed, stays.** 215 cases, -4.8% against lookalikes, t -3.3, 68% fell more. Where no other new-shares form was filed: 168 cases, -4.5% (t -2.7).
+
+**All forms, January 2015 to December 2021: weak.** 653 cases, **-0.7%** (t -0.9), 12 of 27 quarters negative. By the rule written beforehand it stays, because the mean is below zero, but that is not
+support: as a trade (stop, fees, borrowing at 50%) it **lost 2.2% each** in those years. Holding 10 sessions was no better there (-2.3%), so five stays.
+
+The forms are very different, and the ranking is similar in all three periods:
+
+| Against lookalikes | 2015 to 2021 | 2022 to Sep 2025 | since Oct 2025 |
+|---|---|---|---|
+| S-1, F-1 and amendments | -4.3% (95) | -4.2% (126) | -8.5% (55) |
+| Registration effective | -3.2% (199) | -4.7% (182) | -5.8% (79) |
+| 8-K item 3.02 | not available | -4.8% (215) | -5.4% (128) |
+| 424B5, 424B4 | -1.1% (455) | -5.1, -9.0% (271) | -4.0% (155) |
+| S-3, F-3 | +0.3% (111) | -1.3% (88) | -6.4% (42) |
+| POS AM | +3.8% (32) | +0.2% (36) | -8.7% (13) |
+
+**Change on the live bot:** it now shorts only on the first three lines (221, 410 and 222 cases: -3.1%, -3.9%, -6.3%; t -3.1, -3.3, -4.6). A 424B only stops the desk from buying. S-3 and POS AM are ignored.
+**This cut was made after seeing the table**, so the numbers flatter it. As a trade: +1.6% (t 1.2), +1.7% (t 1.4) and +4.5% (t 2.6). With borrowing at 150% a year nothing was left before October 2025, so
+it trades only when the listed fee is 100% or less. What the rule skips for lack of shares is still tracked on paper.

@@ -23,3 +23,13 @@ before to 10 after); -1, 0 and +1 were all positive in both stretches, the other
 3. **Reverse split as a short.** 1% fees, borrowing at 150% a year, stop at +50%. Passes if the mean after costs is above zero with t above 2 and in at least 4 of the 6 years. Then live only where Interactive Brokers lists shares.
 
 Known limits: companies delisted since are missing. That makes shorts look worse than they were and purchases slightly better.
+
+## Result (24 Dec 2026)
+
+| | Cases | Against similar stocks | As a trade | Verdict |
+|---|---|---|---|---|
+| 1. Lock-up, buy | 156 | +0.7% (t 0.8) | -0.4% (t -0.4) | **failed, not built** |
+| 2. Reverse split, warning | 94 | -4.6% (t -2.4), 69% did worse, 4 of 6 years negative (2015 +4.5, 2019 +0.2) | | **passed: nobody buys for 10 sessions** |
+| 3. Reverse split, short | 94 | | +0.6% (t 0.3), 50% won | **failed, not built** |
+
+The lock-up trade had t 3.2 and 2.4 on the two recent stretches and is nothing on the older one. Out of nine entry days and several filters the best one always looks good.

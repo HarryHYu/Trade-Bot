@@ -10,7 +10,7 @@ from apscheduler.schedulers.blocking import BlockingScheduler
 from . import brain, collectors, digest, earnings, evaluate, execution, explore, hedge, inbox, ledger, reflection, review, telegram
 from .broker import get_broker
 from .config import get_settings
-from .db import init_db, kv_get, session
+from .db import init_db, kv_get, rules_todo, session
 
 log = logging.getLogger("tradebot")
 
@@ -67,10 +67,25 @@ def readers_cycle() -> None:
     telegram.announce_new_proposals()
 
 
-def newshares_cycle() -> None:
-    from . import newshares
-    for tid in newshares.run():
-        _propose(tid)
+def rules_cycle() -> None:
+    """The trades that need no model: new-share filings, and stocks that doubled within five sessions."""
+    from . import newshares, scan
+    for rule in (newshares.run, scan.run):
+        try:
+            rule()
+        except Exception:
+            log.exception("rule %s failed", rule.__module__)
+    with session() as db:
+        todo = rules_todo(db)
+    for tid, tries in todo.items():
+        try:
+            execution.propose_for_thesis(int(tid))
+            left = None
+        except Exception:                           # prices did not come: twice more on the next passes, the order is for the next open anyway
+            log.exception("proposal failed for thesis %s", tid)
+            left = tries + 1 if tries < 2 else None
+        with session() as db:
+            rules_todo(db, {tid: left})
     telegram.announce_new_theses()
     telegram.announce_new_proposals()
 
@@ -92,11 +107,13 @@ def inbox_cycle() -> None:
 
 
 def trade_cycle() -> None:
+    br = get_broker()
+    if hasattr(br, "adjust_splits"):
+        br.adjust_splits()          # before anything looks at prices
     execution.execute_approved()
     execution.sync_fills()
     execution.manage_exits()
     hedge.rebalance()
-    br = get_broker()
     if hasattr(br, "charge_borrowing"):
         br.charge_borrowing()
 
@@ -124,7 +141,7 @@ def run() -> None:
     sch.add_job(_safe(_job("inbox", inbox_cycle)), "interval", minutes=5, max_instances=1, next_run_time=now + dt.timedelta(minutes=1))
     sch.add_job(_safe(_job("research", research_cycle)), "interval", minutes=30, max_instances=1)
     sch.add_job(_safe(trade_cycle), "interval", minutes=1, max_instances=1)
-    sch.add_job(_safe(newshares_cycle), "interval", minutes=10, max_instances=1, next_run_time=now + dt.timedelta(minutes=6))
+    sch.add_job(_safe(rules_cycle), "interval", minutes=10, max_instances=1, next_run_time=now + dt.timedelta(minutes=6))
     from . import armed
     sch.add_job(_safe(armed.check), "interval", minutes=3, max_instances=1)
     sch.add_job(_safe(heartbeat), "interval", minutes=5)
@@ -151,7 +168,7 @@ def run() -> None:
         from . import feed
         if get_settings().github_feed_token:
             feed.export()
-    sch.add_job(_safe(daily_export), "cron", hour=8, minute=28)
+    sch.add_job(_safe(daily_export), "cron", hour=9, minute=17)          # after the scan of the US close (16:40 New York is 08:40 here in summer)
     from . import feed as _feed
     # Catches up after a start (12 days per run), then sends one finished day a day
     sch.add_job(_safe(_feed.export_raw), "interval", minutes=10, max_instances=1, next_run_time=now + dt.timedelta(minutes=3))

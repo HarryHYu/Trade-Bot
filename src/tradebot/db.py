@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import json
 from contextlib import contextmanager
 from typing import Any, Iterator
 
@@ -291,6 +292,15 @@ def kv_set(s: Session, key: str, value: str) -> None:
         row.value = value
     else:
         s.add(KV(key=key, value=value))
+
+
+def rules_todo(s: Session, change: dict | None = None) -> dict[str, int]:
+    """Theses from the rules without a model that still need an order, and how often that failed. Written together with the thesis, so none is lost."""
+    d = json.loads(kv_get(s, "rules_todo", "{}")) | {str(k): v for k, v in (change or {}).items()}
+    d = {k: v for k, v in d.items() if v is not None}
+    if change:
+        kv_set(s, "rules_todo", json.dumps(d))
+    return d
 
 
 def is_halted(s: Session) -> bool:

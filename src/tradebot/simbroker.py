@@ -4,12 +4,15 @@ Same interface as broker.Alpaca, so the rest of the bot does not care which one 
 from __future__ import annotations
 
 import datetime as dt
+import json
+import logging
+import math
 import time
 from typing import Any
 from zoneinfo import ZoneInfo
 
 import httpx
-from sqlalchemy import Float, String, DateTime
+from sqlalchemy import DateTime, Float, String, func
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .config import get_settings
@@ -18,6 +21,7 @@ from .db import Base, KV, kv_get, kv_set, select, session, utcnow
 SLIPPAGE = 0.0005          # 5 bps against you on every fill
 COMMISSION_PER_SHARE = 0.005
 COMMISSION_MIN = 1.0
+log = logging.getLogger(__name__)
 NY = ZoneInfo("America/New_York")
 
 
@@ -43,6 +47,8 @@ class SimPosition(Base):
 
 _px_cache: dict[str, tuple[float, float]] = {}
 _traded_at: dict[str, float] = {}      # when each quoted security last traded, as Yahoo reports it
+_unsure: set[str] = set()              # holdings whose price may still hide a split (adjust_splits)
+SPLIT_WAIT = 20 * 60                   # how long an unexplained jump waits for the split to be listed
 STALE_AFTER = 45 * 60                  # Yahoo runs up to 20 minutes late on some exchanges
 _fx_cache: dict[str, tuple[float, float]] = {}
 
@@ -158,7 +164,17 @@ class SimBroker:
 
     def _equity(self, db) -> float:
         pos = db.scalars(select(SimPosition)).all()
-        return self._cash(db) + sum(p.qty * quote(p.symbol) for p in pos)
+        marks = self._marks(db)
+        return self._cash(db) + sum(p.qty * marks(p.symbol) for p in pos)
+
+    def _marks(self, db):
+        """Prices to value holdings at. One that is not cleared of a split yet keeps the last price that was."""
+        state = json.loads(kv_get(db, "sim_splits", "{}"))
+
+        def mark(s: str) -> float:
+            px, last = quote(s), (state.get(s) or {}).get("px")
+            return last if last and s in _unsure and not .7 < px / last < 1.43 else px
+        return mark
 
     def account(self) -> dict[str, Any]:
         with session() as db:
@@ -174,15 +190,16 @@ class SimBroker:
     def positions(self) -> list[dict[str, Any]]:
         out = []
         with session() as db:
+            marks = self._marks(db)
             for p in db.scalars(select(SimPosition)).all():
-                px = quote(p.symbol)
+                px = marks(p.symbol)
                 out.append({"symbol": p.symbol, "qty": str(p.qty), "avg_entry_price": str(p.avg_price),
                             "current_price": str(px), "market_value": str(p.qty * px),
                             "unrealized_pl": str((px - p.avg_price) * p.qty)})
         return out
 
     def clock(self, symbol: str | None = None) -> dict[str, Any]:
-        return {"is_open": tradable_now(symbol or "SPY")}
+        return {"is_open": symbol not in _unsure and tradable_now(symbol or "SPY")}
 
     def last_price(self, symbol: str) -> float:
         return quote(symbol)
@@ -248,6 +265,89 @@ class SimBroker:
             self._fill(db, o)
             return {"id": o.client_order_id, "status": o.status}
 
+    def adjust_splits(self) -> list[tuple[str, float]]:
+        """A split changes the price without changing what a position is worth. Without this a 1-for-10 reverse split is a 900% loss on a short.
+        Looked up for every holding at its first trade of the day, and again when the price has moved by more than 40% since the last pass. Until a
+        holding is cleared it counts as closed (clock), so no stop can fire on it: at the open, and for up to 20 minutes after an unexplained jump."""
+        global _unsure
+        from . import market
+        from .db import log_decision
+        with session() as db:
+            state = json.loads(kv_get(db, "sim_splits", "{}"))
+            held = {p.symbol: p.avg_price for p in db.scalars(select(SimPosition)).all()}
+            filled = {s: db.scalar(select(func.max(SimOrder.filled_at)).where(SimOrder.symbol == s)) for s in held if s not in state}
+        done, new, unsure = [], {}, set()
+        for s in held:
+            old = state.get(s)
+            if not tradable_now(s):                             # until it trades today, the quote is still from before the split
+                unsure.add(s)
+                if old:
+                    new[s] = old
+                continue
+            ex, now = _exchange(s), time.time()
+            tz = ZoneInfo(ex[0]) if ex else dt.UTC
+            today, px = dt.datetime.now(tz).date().isoformat(), quote(s)
+            if old is None:                                     # splits up to the day it was last filled are already in its price
+                at = (filled[s] or utcnow()).replace(tzinfo=dt.UTC).astimezone(tz).date().isoformat()
+                old = {"day": "", "px": held[s], "split": at}
+            jumped = not .7 < px / old["px"] < 1.43
+            if old["day"] == today and not jumped:
+                new[s] = {"day": today, "px": px, "split": old["split"]}
+                continue
+            try:
+                found = [(d.isoformat(), k) for d, k in market.splits(s) if old["split"] < d.isoformat() <= today]
+            except Exception:
+                found = None
+            k, was = math.prod(x for _, x in found or []), old["px"]
+            fits = .4 < px * k / was < 2.5 and (old["day"] == "" or .67 < k < 1.5 or abs(math.log(px * k / was)) < abs(math.log(px / was)))
+            if found and fits:                                   # the price really did move that way
+                with session() as db:
+                    if self._apply_split(db, s, k):
+                        log_decision(db, "split", s, day=found[-1][0], new_per_old=k)
+                    state[s] = new[s] = {"day": today, "px": px, "split": found[-1][0]}
+                    kv_set(db, "sim_splits", json.dumps(state))  # in the same write as the position, so that it can never count twice
+                done.append((s, k))
+            elif jumped or found:                                # a jump without a split, or a split the price does not show: wait a little
+                since = old.get("since") or now
+                if dt.datetime.fromtimestamp(since, tz).date().isoformat() != today:      # that was another day's jump
+                    since = now
+                if now - since < (SPLIT_WAIT if found is not None else 6 * SPLIT_WAIT):   # longer when Yahoo does not answer at all
+                    unsure.add(s)
+                    new[s] = old | {"since": since}
+                else:                                            # then the price is real
+                    new[s] = {"day": today, "px": px, "split": today if found else old["split"]}
+            else:                                                # nothing found, or no answer: ask again next time if there was no answer
+                new[s] = {"day": old["day"] if found is None else today, "px": px, "split": old["split"]}
+        _unsure = unsure
+        if new != state:
+            with session() as db:
+                kv_set(db, "sim_splits", json.dumps(new))
+        for s, k in done:
+            self._split_ledger(s, k)
+        return done
+
+    def _apply_split(self, db, symbol: str, k: float) -> bool:
+        from .db import Proposal
+        p = db.get(SimPosition, symbol)
+        if p is None:
+            return False
+        p.qty, p.avg_price = p.qty * k, p.avg_price / k
+        for r in db.scalars(select(Proposal).where(Proposal.symbol == symbol, Proposal.state.in_(["submitted", "filled"]))):
+            r.qty *= k
+            for f in ("entry_ref_price", "fill_price", "stop_price", "take_profit", "peak_price"):
+                if getattr(r, f):
+                    setattr(r, f, getattr(r, f) / k)
+        return True
+
+    def _split_ledger(self, symbol: str, k: float) -> None:
+        from . import ledger
+        try:
+            for t in ledger.load("trades"):
+                if t["ticker"] == symbol and t["status"] == "open" and t.get("managed_by") == "bot":
+                    ledger.update("trades", {"id": t["id"]}, **{f: t[f] / k for f in ("entry", "stop", "target") if t.get(f)})
+        except Exception:
+            log.exception("could not adjust the ledger for the split in %s", symbol)
+
     def charge_borrowing(self) -> float:
         """Once a day, the fee for borrowed shares as Interactive Brokers lists it. Without a list: 3% a year, 50% for stocks that swing
         6% or more a day (those are scarce)."""
@@ -274,8 +374,10 @@ class SimBroker:
         return fee
 
     def close_all(self) -> Any:
+        self.adjust_splits()
         with session() as db:
-            syms = [p.symbol for p in db.scalars(select(SimPosition)).all()]
+            marks = self._marks(db)
+            syms = [p.symbol for p in db.scalars(select(SimPosition)).all() if marks(p.symbol) == quote(p.symbol)]      # not at a price that may hide a split
         return [self.close_position(s) for s in syms]
 
     def reset(self, cash: float | None = None) -> None:

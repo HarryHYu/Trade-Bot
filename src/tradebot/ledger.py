@@ -314,7 +314,7 @@ def add_lead(ticker: str, stance: str, flagged: str, idea: str, acted: bool = Fa
     / pass or watch (no directional view; recorded but not scored)."""
     rows = load("leads")
     src = extra.get("source")
-    if src in ("sonnet", "haiku", "filter", "sonnet_emergency"):
+    if src in ("sonnet", "haiku", "filter", "sonnet_emergency", "doubled", "halted", "new_shares"):
         cutoff = (dt.date.fromisoformat(flagged) - dt.timedelta(days=3)).isoformat()
         dup = next((r for r in rows if r["ticker"] == ticker and r.get("source") == src and r["stance"] == stance
                     and r["flagged"] >= cutoff), None)

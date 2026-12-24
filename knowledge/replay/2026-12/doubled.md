@@ -26,3 +26,16 @@ run; SPY as hedge. **Passes if** the mean is above zero with t above 2 and at le
 Interactive Brokers lists as available to borrow, at the smallest size and with the listed fee.
 
 The new-shares rule gets the same extra years (January 2015 to December 2021), unchanged, as a third look; it stays unless the mean there is above zero.
+
+
+## Result (24 Dec 2026): PASSED
+
+January 2015 to May 2021: **325 cases, +4.95% a trade after costs, t 2.5, 68% won**, six of seven years positive (2015 +3, 2016 -1, 2017 +8, 2018 +5, 2019 +8, 2020 +8, 2021 just above zero). Worst trade
+-82%. Against stocks of the same size and wildness: -11.3%, the same as in the later years. Holding 10 sessions was no better (+3.6%).
+
+**The doubt that prices cannot settle:** by how much the stock traded a day *before* its run, the trade made +8.7% under $5M (167 cases), -1.0% at $5M to $20M (69) and +2.5% above $20M (89, t 0.6). So most of it
+comes from the smallest stocks, which are the hardest to borrow. Whether real shares were available then is not in any free data.
+
+**Built** (`src/tradebot/scan.py`): after each close every US-listed stock is looked at once. A double is shorted at the next open only if Interactive Brokers' list shows shares to borrow at 200% a year or less,
+with a stop at +50%, for five sessions, at about 1.5% of the account, at most five at a time. The ones that cannot be borrowed are tracked on paper, to see how much of the edge is out of reach.
+**How it is judged:** after 30 live trades the average must be above zero after costs, or it goes. Expect two or three a week and some losses of 50% or more of the position.

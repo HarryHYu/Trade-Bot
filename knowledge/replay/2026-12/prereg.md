@@ -188,3 +188,21 @@ known and failed (+0.10%). Scoring as in the third test.
 3. Third question: long the best fifth, short the worst fifth of each day-ranking file: above zero after costs?
 
 If 1 fails, the live readers stay as they are. If no arm is above zero, the readers' live trades are cut back further instead.
+
+
+### Result (24 Dec): not passed
+
+1,093 ideas could be scored. Decisions and script were locked first (`decisions_news4_*.json`, `score_news4.py.txt`).
+
+| Trades both want | Trades | Right | After costs | 90% range |
+|---|---|---|---|---|
+| Opus A + Opus B (known) | 202 | 50% | +0.10% | -0.94 to +1.08 |
+| **Opus A + Sonnet** | 110 | 51% | +0.48% | -0.70 to +1.74 |
+| Best fifth and worst fifth of each day | 340 | 49% | +0.13% | -0.58 to +0.79 |
+
+1. Better than the pair, but the rank correlation (+0.064) is 1.9 standard errors above zero, not 2. **Not passed: the live readers stay as they are.** No proven edge either way.
+2. Opus, Sonnet and Haiku together rank no better than the Opus pair (+0.060 against +0.068).
+3. The day-ranking adds nothing.
+
+Haiku was the worst reader here (+0.020 alone; its agreed trades with Opus lost 1.2%), after looking fine on the used ideas. Six readers, four sets: whatever they can see in the news is worth very little
+after costs in this stretch. More reader variants on the same ideas would only be fishing. The live scoreboard decides from here.

@@ -104,3 +104,20 @@ Every change made by a review shift: date | change | evidence | expected effect 
   the stocks that fall hardest are often impossible to borrow; until now the simulator let us short anything | honest short results | `borrow_list` in status.json
 - 2026-12-24 | "Not chasing" also covers a rise of 50%+ over five sessions, not only 25%+ in a day | 2021 to 2026, both halves: such stocks then lag similar ones by
   3 to 13% in a week (doubled.md) | fewer bad longs | rejected longs in the ledger
+- 2026-12-24 | Fourth reader test not passed: Opus + Sonnet agreeing made +0.5% (110 trades, -0.7 to +1.7); Haiku and day-ranking added nothing | 1,093 unseen-by-them ideas,
+  decisions locked first | live readers unchanged, no more reader variants on old ideas | scoreboard.md
+- 2026-12-24 | New-shares rule shorts only on S-1/F-1, effective registrations and 8-K 3.02, and only at a borrowing fee up to 100% a year; 424B only stops buying | every form in,
+  2015 to 2021 gave -0.7% (t -0.9) and lost money as a trade; those three held in all three periods (but were picked after seeing them) | fewer, better shorts | 40 live trades
+- 2026-12-24 | Shorts stocks that doubled within five sessions, if they can be borrowed (scan.py) | found on 2021 to 2026, fixed test on 2015 to 2021 passed: 325 cases, +5.0% each, t 2.5 |
+  two or three trades a week, +5% each at best, some losing half | drop it if the first 30 live trades average below zero
+- 2026-12-24 | Every US stock is looked at once after the close; the biggest moves go into the export with whether we had a lead on them (movers.json) | we only knew what our own feeds showed |
+  finds blind spots every day | share of big movers with a lead
+- 2026-12-24 | The simulator handles stock splits; an order is dropped when the price has more than doubled or halved since it was decided | a 1-for-10 reverse split would have been booked as a
+  900% loss on a short, and about three stocks a day split | honest results | `split` in the decisions log
+- 2026-12-24 | Shorts stocks that were halted for moving too fast and closed up, if they can be borrowed; nobody buys a halted stock for a week (scan.py, halts.md) | fixed test on June 2021 to
+  September 2025 passed: -10.7% against similar stocks (473, t -8.4), short +7.2% after costs (351, t 4.2, five of five years); since then only +0.8% | one or two trades a week | 30 live trades
+- 2026-12-24 | Nobody buys within 14 days of a reverse split | fixed test on 2015 to March 2021: -4.6% against similar stocks (94, t -2.4) | few cases | -
+- 2026-12-24 | Not built: buying when an IPO lock-up ends (+3% on recent years, nothing on 2015 to 2021), shorting reverse splits (+0.6%, t 0.3) | lockups_splits.md | - | -
+- 2026-12-24 | Research and evaluator prompts carry measured base rates; "its peers moved and it has not" is no reason | 21,800 cases since 2021: such stocks do not catch up (links.md) | fewer
+  late obvious links | share of ideas whose stated reason is a price gap to peers
+- 2026-12-24 | The daily export moved from 08:28 to 09:17 Sydney | it ran before the scan of the US close in summer | movers.json is from the same session | -

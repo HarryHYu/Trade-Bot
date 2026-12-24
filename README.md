@@ -54,7 +54,7 @@ trend hold, cut dead money fast. No bets that need an event months away (`config
   hard target at 3R or the expected move, a dead-money time stop after 10 trading days for trades not yet up 1R, and
   an immediate exit if the thesis is killed. Winners are never time-stopped.
 - Risk: 0.5% of equity per trade, up to 20 positions, 8% max per name. One index position hedges the net exposure of the reader trades (`hedge.py`).
-- One rule trades without a model: it shorts very volatile stocks that file to issue new shares (`newshares.py`, evidence in `knowledge/replay/2026-12/new_shares.md`).
+- Three rules trade without a model: shorts in very volatile stocks that file to issue new shares (`newshares.py`), in stocks that doubled within five sessions, and in stocks that were halted for rising too fast (`scan.py`). Only where the shares can be borrowed. Evidence: `new_shares.md`, `doubled.md` and `halts.md` in `knowledge/replay/2026-12/`.
 
 ## Research quality: multi-agent diligence
 
@@ -138,7 +138,7 @@ Everything runs on the server by itself; the API does all of it and the ledger j
 | Execution | code | every minute | paper trades in the built-in simulator, auto-approved (`PAPER_AUTOTRADE`) with stops, trailing, targets, time stops |
 | Ledger | code | on every thesis, fill and exit | `data/ledger/` on the server: trades, predictions (self-resolving from prices), ideas |
 | Daily review | code | 08:20 Sydney | Telegram Brief: account, positions, last 24h, scorecard by source, budget, equity chart |
-| Export | code | 08:28 Sydney | everything above to the `desk-feed` branch for the review shift |
+| Export | code | 09:17 Sydney | everything above to the `desk-feed` branch for the review shift |
 | Review and tuning | Claude Code (Ultra plan), see REVIEW.md | daily | lessons, config and prompt changes committed to main; the server pulls them |
 
 Spend is paced by `budget.py`: the month's credit (minus `PIPELINE_RESERVE_USD`) is spread over the days left and split

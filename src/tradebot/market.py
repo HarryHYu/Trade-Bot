@@ -115,6 +115,16 @@ def name(symbol: str) -> str:
         return symbol
 
 
+def splits(symbol: str) -> list[tuple[dt.date, float]]:
+    """(day, new shares per old share) for the splits of the last month. A 1-for-10 reverse split is 0.1."""
+    r = httpx.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}", params={"range": "1mo", "interval": "1d", "events": "split"},
+                  headers=UA, timeout=20)
+    res = r.json()["chart"]["result"][0]
+    off = (res.get("meta") or {}).get("gmtoffset") or 0
+    return sorted((dt.datetime.fromtimestamp(e["date"] + off, dt.UTC).date(), e["numerator"] / e["denominator"])
+                  for e in ((res.get("events") or {}).get("splits") or {}).values() if e.get("numerator") and e.get("denominator"))
+
+
 def is_fund(symbol: str) -> bool:
     """ETFs and other funds issue shares every day as a matter of routine."""
     r = httpx.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}", params={"range": "1d"}, headers=UA, timeout=20)

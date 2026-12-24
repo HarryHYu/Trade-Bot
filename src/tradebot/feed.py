@@ -16,7 +16,7 @@ from sqlalchemy import func
 
 from . import ledger, scoreboard
 from .config import get_settings
-from .db import ApiUsage, ArmedOrder, Decision, Lead, Mission, Proposal, Thesis, select, session, utcnow
+from .db import ApiUsage, ArmedOrder, Decision, Lead, Mission, Proposal, Thesis, kv_get, select, session, utcnow
 
 log = logging.getLogger(__name__)
 BRANCH = "desk-feed"
@@ -34,6 +34,8 @@ def bundle(days: int = 30) -> dict[str, str | bytes]:
     ledger.auto_resolve()
     files["REPORT.md"] = ledger.report()
     files["scoreboard.md"] = scoreboard.summary() + "\n"
+    with session() as db:
+        files["movers.json"] = kv_get(db, "scan_movers") or "{}"      # the last session's biggest moves, and whether we had a lead on them
     for name in ("trades", "predictions", "leads", "reads"):
         files[f"ledger/{name}.json"] = _j(ledger.load(name))
     png = Path(ledger._dir()) / "equity.png"
@@ -140,7 +142,7 @@ def export_raw(max_days: int = 12) -> int:
     find what was thrown away. Resumes where it stopped; past days are sent once, today is left for tomorrow."""
     import gzip
     from sqlalchemy import func as f
-    from .db import Item, kv_get, kv_set
+    from .db import Item, kv_set
     if not get_settings().github_feed_token:
         return 0
     today = utcnow().replace(hour=0, minute=0, second=0, microsecond=0)

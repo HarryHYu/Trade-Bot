@@ -59,6 +59,14 @@ def look(symbol: str) -> tuple[float, int] | None:
     return t.get(symbol.upper().replace(".", "-"), (0.0, 0)) if t else None
 
 
+def problem(symbol: str, max_fee_pct: float) -> str:
+    """Why a rule that needs a cheap enough borrow should not trade this stock; empty when it may."""
+    b = look(symbol)
+    if b is None:
+        return "no list of shares to borrow"
+    return f"only {b[1]:,} shares to borrow" if b[1] < 100 else f"borrowing costs {b[0]:.0f}% a year" if b[0] > max_fee_pct else ""
+
+
 def refusal(symbol: str, qty: float) -> str | None:
     """Why this short cannot be done, or None. Without a list the short goes ahead, with an assumed fee."""
     b = look(symbol)

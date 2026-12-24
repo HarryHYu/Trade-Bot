@@ -116,3 +116,153 @@ def test_every_exchange_keeps_its_own_hours():
     assert simbroker.market_open("7203.T", at(6, 15)) and simbroker.market_open("600745.SS", at(2)) and not simbroker.market_open("600745.SS", at(8))
     assert simbroker._exchange("ABC.V")[0] == "America/Toronto" and simbroker._exchange("DTE.DE")[0] == "Europe/Berlin"
     assert not simbroker.market_open("NVDA", at(9)) and simbroker.market_open("NVDA", at(15))
+
+
+@pytest.fixture
+def split(tmp_path, monkeypatch):
+    """Short 100 WILD at $2 with a stop at $2.50, filled yesterday; a dictionary to change prices, splits and the clock with."""
+    import datetime as dt
+    from tradebot import ledger, market
+    db.init_db(f"sqlite:///{tmp_path}/s.db")
+    w = {"px": {"WILD": 2.0}, "open": True, "splits": [], "today": dt.datetime.now(simbroker.NY).date(), "ledger": []}
+    monkeypatch.setattr(simbroker, "quote", lambda s: w["px"][s])
+    monkeypatch.setattr(simbroker, "tradable_now", lambda s: w["open"])
+
+    def listed(s):
+        if w["splits"] is None:
+            raise OSError("429")
+        return w["splits"]
+    monkeypatch.setattr(market, "splits", listed)
+    monkeypatch.setattr(ledger, "load", lambda n: [{"id": "T1", "ticker": "WILD", "status": "open", "managed_by": "bot", "entry": 2.0, "stop": 2.5, "target": None}])
+    monkeypatch.setattr(ledger, "update", lambda n, m, **f: w["ledger"].append(f))
+    b = simbroker.SimBroker()
+    b.reset(10000)
+    b.submit_bracket("WILD", "sell", 100, None, None, "a")
+    with db.session() as s:
+        s.get(simbroker.SimOrder, "a").filled_at -= dt.timedelta(days=1)
+        s.add(db.Proposal(symbol="WILD", side="sell", qty=100, entry_ref_price=2, notional=200, fill_price=2.0, stop_price=2.5, state="filled", client_order_id="a"))
+    w["before"] = float(b.account()["equity"])
+    return b, w
+
+
+def proposal():
+    with db.session() as s:
+        p = s.scalars(db.select(db.Proposal)).one()
+        return p.qty, p.fill_price, p.stop_price
+
+
+def test_a_reverse_split_does_not_look_like_a_loss(split):
+    b, w = split
+    w["px"]["WILD"] = 20.0
+    w["splits"] = [(w["today"], 0.1)]                                    # also on the very first look at a position that was there before
+    assert b.adjust_splits() == [("WILD", 0.1)] and b.adjust_splits() == []        # once
+    assert float(b.account()["equity"]) == pytest.approx(w["before"]) and b.clock("WILD")["is_open"]
+    assert proposal() == pytest.approx((10, 20, 25)) and w["ledger"] == [{"entry": 20.0, "stop": 25.0}]
+    w["px"]["WILD"] = 40.0                                               # a real doubling later the same day
+    assert b.adjust_splits() == [] and not b.clock("WILD")["is_open"]    # waits for a split to be listed
+
+
+def test_no_exit_while_a_jump_is_unexplained(split, monkeypatch):
+    b, w = split
+    assert b.adjust_splits() == [] and b.clock("WILD")["is_open"]
+    w["px"]["WILD"] = 20.0
+    for listed in (None, []):                                            # Yahoo does not answer, or lists the split later
+        w["splits"] = listed
+        assert b.adjust_splits() == [] and not b.clock("WILD")["is_open"]
+        assert float(b.account()["equity"]) == pytest.approx(w["before"])
+    w["splits"] = [(w["today"], 0.1)]
+    assert b.adjust_splits() == [("WILD", 0.1)] and b.clock("WILD")["is_open"] and proposal()[0] == pytest.approx(10)
+
+
+def test_an_unexplained_jump_is_believed_after_a_while(split, monkeypatch):
+    b, w = split
+    b.adjust_splits()
+    w["px"]["WILD"] = 4.0
+    b.adjust_splits()
+    now = simbroker.time.time()
+    monkeypatch.setattr(simbroker.time, "time", lambda: now + simbroker.SPLIT_WAIT + 1)
+    assert b.adjust_splits() == [] and b.clock("WILD")["is_open"] and float(b.account()["equity"]) == pytest.approx(w["before"] - 200)
+
+
+def test_a_listed_split_the_price_does_not_show_is_not_applied(split):
+    b, w = split
+    b.adjust_splits()
+    with db.session() as s:                                              # the next morning
+        import json
+        st = json.loads(db.kv_get(s, "sim_splits"))
+        st["WILD"]["day"] = "2000-01-01"
+        db.kv_set(s, "sim_splits", json.dumps(st))
+    w["splits"] = [(w["today"], 0.1)]
+    assert b.adjust_splits() == [] and proposal()[0] == 100 and not b.clock("WILD")["is_open"]
+
+
+def test_yesterdays_wait_does_not_count_today(split):
+    import json
+    b, w = split
+    b.adjust_splits()
+    with db.session() as s:
+        st = json.loads(db.kv_get(s, "sim_splits"))
+        st["WILD"] |= {"day": "2000-01-01", "since": simbroker.time.time() - 86400}
+        db.kv_set(s, "sim_splits", json.dumps(st))
+    w["px"]["WILD"], w["splits"] = 20.0, None
+    b.adjust_splits()
+    assert not b.clock("WILD")["is_open"]
+
+
+def test_a_two_for_one_needs_a_price_that_halved(split):
+    import json
+    b, w = split
+    b.adjust_splits()
+    with db.session() as s:
+        st = json.loads(db.kv_get(s, "sim_splits"))
+        st["WILD"]["day"] = "2000-01-01"
+        db.kv_set(s, "sim_splits", json.dumps(st))
+    w["splits"] = [(w["today"], 2.0)]
+    assert b.adjust_splits() == [] and proposal()[0] == 100
+    w["px"]["WILD"] = 1.02
+    assert b.adjust_splits() == [("WILD", 2.0)] and proposal()[0] == 200
+
+
+def test_exits_wait_until_the_stock_has_traded_today(split):
+    b, w = split
+    w["open"] = False
+    b.adjust_splits()
+    w["open"], w["px"]["WILD"] = True, 20.0                              # the first trade comes right after the look
+    assert not b.clock("WILD")["is_open"] and float(b.account()["equity"]) == pytest.approx(w["before"], abs=1801)
+
+
+def test_a_split_never_counts_twice(split, monkeypatch):
+    b, w = split
+    w["px"]["WILD"], w["splits"] = 20.0, [(w["today"], 0.1)]
+    real = db.kv_set
+    monkeypatch.setattr(simbroker, "kv_set", lambda *a: 1 / 0)
+    with pytest.raises(ZeroDivisionError):
+        b.adjust_splits()
+    assert proposal()[0] == 100                                          # nothing was written
+    monkeypatch.setattr(simbroker, "kv_set", real)
+    b.adjust_splits()
+    b.adjust_splits()
+    assert proposal()[0] == pytest.approx(10)
+
+
+def test_orders_from_before_a_split_are_dropped(split):
+    import datetime as dt
+    from tradebot import execution
+    b, w = split
+    made = db.utcnow() - dt.timedelta(days=2)
+    P = lambda ref: db.Proposal(symbol="WILD", entry_ref_price=ref, created_at=made)
+    assert "times what it was" in execution._out_of_reach(b, P(5.0)) and execution._out_of_reach(b, P(2.2)) is None
+    w["splits"] = [(w["today"], 2.0)]
+    assert "split" in execution._out_of_reach(b, P(3.9))
+
+
+def test_a_second_try_approves_the_order_that_is_already_there(split, monkeypatch):
+    from tradebot import execution
+    b, _ = split
+    with db.session() as s:
+        s.add(db.Thesis(id=5, ticker="ABC", direction="short", tier="small", summary="x", driver="d", mechanism="m", probability=.6, expected_move_pct=5, horizon_days=7))
+        s.add(db.Proposal(thesis_id=5, symbol="ABC", side="sell", qty=1, entry_ref_price=2, notional=2, state="proposed", client_order_id="z"))
+    got = []
+    monkeypatch.setattr(execution, "auto_approve", got.extend)
+    monkeypatch.setattr(execution, "get_broker", lambda: b)
+    assert execution.propose_for_thesis(5) == got and len(got) == 1

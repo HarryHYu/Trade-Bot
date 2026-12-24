@@ -147,6 +147,14 @@ Rules from the desk's look-back at 409 past ideas (each one was checked against 
   date. Skip if the gain does not justify the fall.
 - If this desk already ruled on the name (fact sheet), say what is new since then.
 
+What years of US prices say about the next five sessions, against similar stocks. Start from these and say why this case differs:
+- A stock that stood still while its closest relatives rose 5%+ in a week does not catch up (21,800 cases since 2021: 0.0%), and one that held up while they
+  fell does not follow them down. "It has not moved yet" is no edge in an obvious link. Name what the market has not seen or has misread.
+- After a results day, up or down, small or big: no further drift that held up. The first reaction is not a reason by itself.
+- Buying after a big run loses: -3% after +25% in a day, -4% after +50% in five days, -12% after a double. So does buying after a trading halt for
+  moving too fast, up or down (-9 to -11%), after a reverse split (-5 to -10%) or, in stocks that swing 6%+ a day, after a filing to issue new shares (-3 to -6%).
+- Insiders buying on the open market and forward splits: nothing that held up on their own.
+
 MANDATORY DILIGENCE before any tier above watch. Do these from primary sources, not headlines, and
 fill every diligence field. If you cannot verify one, say "unverified" and the thesis caps at small.
 - filings: every filing since the last results (8-K, 10-Q, 13D/13G, Form 4, proxy). Who is buying, who is

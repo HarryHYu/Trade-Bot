@@ -11,6 +11,7 @@ trail_activate_r: 1.0            # once up 1R, a trailing stop follows the best 
 trail_atr_mult: 1.0              # trailing distance in ATRs below the best price (above, for shorts)
 no_long_after_jump_pct: 25       # no buying within 5 sessions of a one-day jump bigger than this, or after a rise of twice this in 5 sessions: such stocks
                                  # then lag similar ones by 3 to 13% in a week (2021 to 2026, both halves; doubled.md). Shorts are not affected.
+no_long_after_reverse_split_days: 14   # such stocks then lag similar ones by 5 to 10% in a week (2015 to 2026; lockups_splits.md)
 target_r_min: 3.0                # hard take-profit at max(expected move, 3R); the trail usually exits first
 fast_lane:
   enabled: true                  # emergency lane: urgent Haiku flags -> tradability filter -> Sonnet "is this an emergency?" ->
@@ -26,19 +27,45 @@ research_filter:
   min_dollar_volume_usd: 2000000 # 20-day average daily traded value
   dedupe_days: 5                 # skip a ticker that already has a thesis or dismissal this recent
 
-# Short wild stocks that file to issue new shares (newshares.py), without any model. Against their 15 nearest lookalikes they fell 3.4% more in
-# five sessions on 490 unseen cases (2022 to September 2025) and 5.8% more on the 365 cases since. After fees and borrowing at 50% a year, with this
-# stop: +1.9% and +4.7% a trade, 60% right, worst single trade about -100% (a squeeze overnight), hence the small size.
+# Short wild stocks that file to issue new shares (newshares.py), without any model. Against their 15 nearest lookalikes they fell 3.1% more in five
+# sessions in 2015 to 2021, 3.9% more in 2022 to 2025 and 6.3% more since (853 cases, three periods). After fees and borrowing at 50% a year, with
+# this stop: +1.6%, +1.7% and +4.5% a trade, 60% right, worst about -100% (a squeeze overnight), hence the small size. The list of forms was cut
+# after seeing all three periods (with every form in, 2015 to 2021 lost money), so expect less than this.
 new_shares:
   enabled: true
   min_daily_swing_pct: 6         # below this the effect is zero
   min_dollar_volume_usd: 20000000
   min_price: 5
   dedupe_days: 14
+  max_borrow_fee_pct: 100        # at 150% a year nothing was left in 2015 to 2025
   flag_days: 7                   # nobody buys the stock for this long after the filing, and the readers are told
   max_open: 8
   time_stop_days: 5
   exits: {stop_atr_mult: 2.0, breakeven_at_r: 99, trail_activate_r: 99, target_r_min: 10, risk_multiplier: 1.0}   # tested without a target
+
+# Short stocks that at least doubled within five sessions (scan.py), without any model; found on 2021 to 2026, passed a fixed test on 2015 to 2021.
+doubled:
+  enabled: true
+  min_run: 2.0
+  min_price: 5
+  min_dollar_volume_usd: 20000000
+  max_borrow_fee_pct: 200        # the test paid 150% a year for stocks that are normally small
+  dedupe_days: 14
+  max_open: 5
+  time_stop_days: 5
+  exits: {stop_pct: 50, breakeven_at_r: 99, trail_activate_r: 99, target_r_min: 10, risk_multiplier: 1.5}   # a position of about 1.5% of the account
+
+# Short stocks halted for moving too fast that still closed up (scan.py). Fixed test on June 2021 to September 2025: +7.2% a trade (351, t 4.2, all five years up),
+# but only +0.8% on the 179 cases since, when more of them were squeezed. Hence a third smaller than the doubled ones.
+halted:
+  enabled: true
+  min_price: 5
+  min_dollar_volume_usd: 20000000
+  max_borrow_fee_pct: 200
+  dedupe_days: 14
+  max_open: 6
+  time_stop_days: 5
+  exits: {stop_pct: 50, breakeven_at_r: 99, trail_activate_r: 99, target_r_min: 10, risk_multiplier: 1.0}   # about 1% of the account
 
 # Two independent Opus reads of every tradable new idea (readers.py). Both must say trade, same direction. See knowledge/replay/2026-12.
 # Live since 2026-12-24 at the smallest size. Edge NOT proven: over all three unseen sets 634 agreed trades were right 53% of the time and made
