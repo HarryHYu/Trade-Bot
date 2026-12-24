@@ -69,8 +69,11 @@ def _closed(days: int = 14) -> list[str]:
 
 def _ideas(days: int = 7) -> list[str]:
     with session() as db:
-        rows = [[_day(t.opened_at), _t(t.ticker), _bet(t.direction == "short"), f"{t.probability:.0%}", "watching" if t.tier == "watch" else "trading", _t(review._who(t)), _t(t.driver, 220)]
-                for t in db.scalars(select(Thesis).where(Thesis.opened_at >= utcnow() - dt.timedelta(days=days)).order_by(Thesis.opened_at.desc()).limit(20))]
+        last: dict[str, Thesis] = {}
+        for t in db.scalars(select(Thesis).where(Thesis.opened_at >= utcnow() - dt.timedelta(days=days)).order_by(Thesis.opened_at.desc())):
+            last.setdefault(t.ticker, t)                # what we think of a stock now, not every time we looked
+        rows = [[_day(t.opened_at), _t(t.ticker), _bet(t.direction == "short"), f"{t.probability:.0%}" if t.probability else "not given", "watching" if t.tier == "watch" else "trading",
+                 _t(review._who(t)), _t(t.driver, 220)] for t in sorted(last.values(), key=lambda t: t.tier == "watch")[:20]]
     return _table("Found|Stock|We think it|Chance|Doing|By|What is happening", rows) if rows else ["None this week.", ""]
 
 

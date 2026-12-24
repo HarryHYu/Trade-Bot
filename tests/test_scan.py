@@ -229,7 +229,11 @@ def test_a_few_refused_stocks_do_not_hold_up_the_others_and_come_later(world, mo
         assert db.kv_get(s, "scan_day") == "" and str(DAY) in db.kv_get(s, "scan_movers")
     ok[0] = True
     asked.clear()
-    assert len(scan.run()) == 1 and len(asked) == 1 and scan.flag("UP")
+    assert len(scan.run()) == 1 and len(asked) == 1
+    monkeypatch.setattr(scan, "utcnow", lambda: dt.datetime(2026, 12, 24, 2))
+    assert scan.flag("UP")
+    monkeypatch.setattr(scan, "utcnow", lambda: dt.datetime(2027, 2, 24, 2))
+    assert scan.flag("UP") is None                                       # nobody is kept from it for ever
 
 
 def test_the_last_look_takes_what_there_is(world, monkeypatch, caplog):

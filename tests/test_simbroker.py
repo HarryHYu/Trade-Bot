@@ -258,7 +258,9 @@ def test_orders_from_before_a_split_are_dropped(split):
     made = db.utcnow() - dt.timedelta(days=2)
     P = lambda ref: db.Proposal(symbol="WILD", entry_ref_price=ref, created_at=made)
     assert "times what it was" in execution._out_of_reach(b, P(5.0)) and execution._out_of_reach(b, P(2.2)) is None
-    w["splits"] = [(w["today"], 2.0)]
+    w["splits"] = [(w["today"] + dt.timedelta(days=1), 2.0)]            # its opening bell has not rung
+    assert execution._out_of_reach(b, P(3.9)) is None
+    w["splits"] = [(w["today"] - dt.timedelta(days=1), 2.0)]            # not today: before 9:30 in New York that one does not count yet
     assert "split" in execution._out_of_reach(b, P(3.9))
 
 

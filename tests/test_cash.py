@@ -55,6 +55,7 @@ def test_foreign_forms_are_no_numbers_and_unreadable_ones_are_unknown():
 @pytest.fixture
 def sec(monkeypatch):
     monkeypatch.setattr(cash, "look", REAL_CASH)
+    monkeypatch.setattr(cash, "utcnow", lambda: dt.datetime(2026, 12, 24))          # the figures below are too old to count after 400 days
     cash._cache.clear()
     monkeypatch.setattr(datatools, "_ticker_map", lambda day=None: {"WILD": 1, "CALM": 2})
     monkeypatch.setattr(cash, "_down", [0.0])

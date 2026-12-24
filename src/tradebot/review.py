@@ -42,7 +42,7 @@ def rule_record() -> str:
 
 
 def _pct(x: float | None) -> str:
-    return "-" if x is None else f"{x * 100:+.1f}%"
+    return "-" if x is None else f"{round(x * 100, 1) or 0:+.1f}%"
 
 
 def _spy_change(since: str) -> float | None:
