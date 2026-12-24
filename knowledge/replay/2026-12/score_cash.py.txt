@@ -1,0 +1,43 @@
+# quarters of cash left (SEC company data, used only 50 days after a quarter ends, 95 after a year ends) and a price spike
+import sys,json,glob,importlib,bisect,os,numpy as np,collections as C,datetime as dt; per=sys.argv[1]; n=int(sys.argv[2]); E=importlib.import_module("ev" if per=="new" else "ev5"); import ctl
+lo,hi=("2025-10-01","2026-12-31") if per=="new" else ("2022-01-01","2025-09-26")
+M=E.load(n); SB=ctl.strict(M); days=[str(d) for d in M["days"]]; N=len(M["T"]); D=len(days)
+cik={}
+for f in glob.glob(("sub" if per=="new" else "sub5")+"/*.json"):
+    d=json.load(open(f)); i=M["T"].get(d["tk"])
+    if i is not None: cik.setdefault(str(d["cik"]),[]).append(i)
+F=lambda t,p:(lambda g: json.load(open(g)) if os.path.exists(g) else {})(f"frames/{t}_{p}.json")
+RW=np.full((N,D),np.nan); LQ=RW.copy(); qs=[(y,q) for y in range(2021,2027) for q in(1,2,3,4) if (y,q)<=(2026,3)]
+for y,q in qs:
+    p=f"CY{y}Q{q}"; end=dt.date(y,q*3,30); av=(end+dt.timedelta(days=95 if q==4 else 50)).isoformat(); k0=bisect.bisect_left(days,av)
+    if k0>=D: continue
+    cash,tot=F("CashAndCashEquivalentsAtCarryingValue",p+"I"),F("CashCashEquivalentsAndShortTermInvestments",p+"I"); r=F("CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",p+"I"); st=[F(t,p+"I") for t in("ShortTermInvestments","MarketableSecuritiesCurrent","AvailableForSaleSecuritiesDebtSecuritiesCurrent")]
+    inc=[F(t,p) for t in("OperatingIncomeLoss","NetIncomeLoss")]; yr=[F(t,f"CY{y}") for t in("OperatingIncomeLoss","NetIncomeLoss")] if q==4 else None; prev=[[F(t,f"CY{y}Q{k}") for k in(1,2,3)] for t in("OperatingIncomeLoss","NetIncomeLoss")] if q==4 else None
+    for c,ii in cik.items():
+        a=(cash.get(c) or r.get(c) or [0,None])[1]
+        if a is None and c not in tot: continue
+        liq=max((a or 0)+max([s[c][1] for s in st if c in s] or [0]),tot[c][1] if c in tot else 0); b=None
+        for j in(0,1):
+            if c in inc[j]: b=inc[j][c][1]; break
+            if q==4 and c in yr[j]: pv=[x[c][1] for x in prev[j] if c in x]; b=yr[j][c][1]-sum(pv) if len(pv)==3 else yr[j][c][1]/4; break
+        if b is None: continue
+        for i in ii: RW[i,k0:]=liq/-b if b<0 else 99; LQ[i,k0:]=liq/1e6
+Cl=M["C"]; r5=np.full((N,D),np.nan); r5[:,6:]=Cl[:,5:-1]/Cl[:,:-6]-1        # five sessions up to the close before entry
+K=np.array([lo<=d<=hi for d in days]); ok=np.isfinite(SB)&np.isfinite(RW)&K
+print(per,n,"sessions; stocks with numbers",int((np.isfinite(RW)&K).any(1).sum()))
+def show(lab,m):
+    a=[];last={}
+    for i,k in zip(*np.where(m)):
+        if k-last.get(i,-99)>=max(10,n): last[i]=k; a.append((SB[i,k],days[k]))
+    y=C.defaultdict(list); [y[x[1][:4]].append(x[0]) for x in a]; yy=" ".join(f"{q[2:]}:{np.mean(v):+.1f}({len(v)})" for q,v in sorted(y.items()))
+    s=E.summ([x[0] for x in a],[x[1] for x in a]); print(f"  {lab:52s}",f"n={s[0]:5d} {s[1]:+6.2f} med {s[2]:+6.2f} t {s[3]:+5.1f} up {s[4]:.0f}% | {yy}" if s else f"n={len(a)}")
+V=(M["vol"]>=.04); big=(M["dv"]>=20)&(M["P"]>=5)
+for g,base in(("$2M+ a day, 4%+",ok&V),("$20M+, $5+, 4%+",ok&V&big)):
+    for sp,sm in(("any",np.ones_like(ok)),("up 20%+ in 5 days",r5>=.2),("up 40%+ in 5 days",r5>=.4)):
+        for rn,rm in(("under 2 quarters of cash",RW<2),("2 to 4",(RW>=2)&(RW<4)),("4 to 8",(RW>=4)&(RW<8)),("8+ or profitable",RW>=8)): show(f"{g} | {sp} | {rn}",base&sm&rm)
+
+by=C.defaultdict(list); [by[t].append(d) for r,t,d,_ in json.load(open("port_new.json" if per=="new" else "port_old.json"))]; T=list(M["T"]); free=np.ones_like(ok)
+for i,t in enumerate(T):
+    for d in by.get(t,[]):
+        k=bisect.bisect_left(days,d); free[i,max(0,k-1):k+20]=False
+print("== the two rules"); show("1 WARNING",ok&V&(RW<2)); S=ok&V&big&(r5>=.4)&(RW<2); show("2 SHORT",S); show("2 SHORT without the other rules' cases",S&free); show("  same spike, 8+ quarters or profitable",ok&V&big&(r5>=.4)&(RW>=8))
