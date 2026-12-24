@@ -266,3 +266,17 @@ Anything else: one second look at 80 trades, and that one is final. **The longs 
 take. The fifth test had 14 a day. The live test would have needed most of a year for its 40 shorts. Such filings (8-K, 6-K, since the last opening bell, not under a fixed rule) now go first, at most 6 of the 10 ideas of a run; 9 qualified on 23 December. The number of ideas a day, the instructions, the sizes and the pass marks stay.
 The daily review shows both live tests on lines of their own.
 
+
+## Eighth test: the readers' longs in calm stocks (24 Dec, 02:27 UTC, written before any case was built or read)
+
+**Why.** The dress rehearsal (rehearsal.md) made us split the used trades by how much a stock moves. Against the other ideas of the same day *in equally calm stocks*, longs both readers wanted in stocks swinging under 3% a day made +0.91% each after costs (344 trades,
+58% right; the three sets +2.08, +0.88 and +0.19). Longs in stocks swinging 3% or more made +0.07% (201), and in the fifth and sixth tests -0.09% (246). Found by looking, in used trades, so it proves nothing; and it got weaker from set to set.
+
+**Cases.** All 8-K filings with something in them (items 1.01, 1.02, 2.01, 2.02, 2.05, 2.06, 3.01, 4.01, 4.02, 5.01, 5.02, 7.01, 8.01) accepted from 28 October to 16 December 2026 by US-listed companies whose stock swings under 3% a day, trades $20M+ a day and costs $5+,
+at least five days away from any case of an earlier test on the same stock, one per stock per week. About 700 to 900. Two blind Opus readers, same instructions, up to 9 cases per file, filing, headlines and prices as in the fifth test.
+
+**Main question.** Longs both want, entered at the next open and held five sessions, after costs, capped at 20%, against the average case of the same day (which is itself a calm stock with a fresh filing). **Pass:** at least 80 trades and a 90% range (days drawn at
+random) above zero.
+
+**What follows.** Pass: longs in stocks under 3% a day count as a tested kind (they no longer share the eight places for untested ones), and the readers' longs in stocks swinging 3% or more are no longer traded, only tracked: 447 such trades have made nothing.
+Range below zero: the readers stop buying calm stocks. Anything else: nothing changes. Also reported, without consequences: shorts, results against other filings, rank correlation.
