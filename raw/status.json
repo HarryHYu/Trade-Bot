@@ -1,50 +1,50 @@
 {
- "at": "2026-12-24T00:03:26",
- "started": "2026-12-24T00:01:26",
- "code": "a130380702",
+ "at": "2026-12-24T00:33:09",
+ "started": "2026-12-24T00:31:10",
+ "code": "a94ebf888b",
  "items_24h": {
-  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 1096,
-  "sec/4": 1002,
+  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 1072,
+  "sec/4": 983,
   "sec/8-K": 198,
   "sec/6-K": 130,
-  "news/consumer-heat": 116,
-  "gnews-roblox": 92,
+  "news/consumer-heat": 117,
+  "gnews-roblox": 90,
   "news/DayOne licence": 90,
-  "news/supply-shocks": 83,
-  "news/Hormuz LNG tanker": 71,
-  "news/animal-disease": 63,
-  "news/JKM spot LNG weekly": 61,
+  "news/supply-shocks": 84,
+  "news/animal-disease": 64,
   "news/Japan Tobacco Imperial": 61,
-  "news/cyber": 61,
-  "news/datacenters": 61,
-  "news/Petronet inventory loss": 59,
-  "news/Petronet board meeting results": 58,
-  "news/oil-supply": 55,
+  "news/cyber": 59,
+  "news/datacenters": 59,
+  "news/oil-supply": 54,
   "news/S&P Nvidia downgrade": 50,
   "news/ByteDance data centre loans Johor": 47,
   "news/trade-rules": 44,
   "news/IREN financing": 41,
-  "news/recalls": 40,
+  "news/Petronet inventory loss": 39,
   "sec/EFFECT": 39,
-  "news/collapses": 38,
-  "news/plant-outages": 35
+  "news/recalls": 38,
+  "news/collapses": 36,
+  "news/BIS licence ByteDance Malaysia": 34,
+  "news/plant-outages": 34,
+  "news/Imperial Brands Altria extension": 33,
+  "news/chips": 33
  },
  "leads_24h": {
   "emergency/watch": 1,
-  "evaluated/new": 26,
-  "official/reviewed": 80,
+  "evaluated/new": 28,
+  "official/reviewed": 79,
   "witness/reviewed": 1
  },
  "decisions_24h": {
-  "armed": 2,
+  "armed": 1,
   "armed_fired": 1,
   "diligence_run": 1,
   "emergency_check": 3,
   "evaluated": 32,
-  "lead_dismissed": 3,
-  "source_added": 10,
+  "lead_dismissed": 2,
+  "source_added": 5,
   "thesis_killed": 1,
-  "thesis_opened": 4
+  "thesis_opened": 2
  },
  "spend_24h": {
   "diligence_buyer_channel": [
@@ -92,72 +92,72 @@
    0.524
   ],
   "direct": [
-   13,
-   0.785
+   14,
+   0.865
   ],
   "dossier": [
-   55,
-   0.169
+   65,
+   0.199
   ],
   "evaluate": [
    32,
-   0.872
+   0.916
   ],
   "evaluate_emergency": [
    3,
    0.021
   ],
   "explore": [
-   1151,
-   4.512
+   1325,
+   5.002
   ],
   "research": [
-   6,
-   3.189
+   3,
+   1.505
   ],
   "research_fast": [
    1,
    0.259
   ],
   "selftest": [
-   88,
-   0.665
+   96,
+   0.725
   ],
   "thesis_extract": [
-   7,
-   0.014
+   4,
+   0.008
   ],
   "triage": [
-   4744,
-   1.121
+   4549,
+   1.06
   ]
  },
  "items_1h": {
-  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 40,
   "sec/EFFECT": 39,
+  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 16,
   "news/datacenters": 10,
-  "gnews-roblox": 8,
-  "news/consumer-heat": 8,
-  "news/supply-shocks": 8,
+  "news/consumer-heat": 9,
+  "news/supply-shocks": 6,
   "sec/S-3": 5,
+  "gnews-roblox": 4,
   "evaluator": 3,
-  "reuters-business": 3,
-  "news/IREN financing": 2,
+  "news/animal-disease": 3,
+  "news/chips": 3,
+  "news/diesel crack spread": 3,
   "news/Raylan Finance notes": 2,
+  "news/S&P Nvidia downgrade": 2,
+  "news/TeraWulf notes priced": 2,
   "news/UKMTO tanker Hormuz": 2,
-  "news/animal-disease": 2,
-  "news/fda": 2,
+  "news/strikes": 2,
   "sec/POS AM": 2,
-  "gnews-oil": 1,
+  "news/BIS license Malaysia data center guidanc": 1,
   "news/Baltic TC1 LR2": 1,
+  "news/Blaize 8-K": 1,
   "news/Blaize reverse split effective": 1,
+  "news/Blaize reverse split ratio effective": 1,
   "news/Bloom Energy Oracle": 1,
   "news/CVR Energy Icahn shares sale": 1,
-  "news/CoreWeave missed coupon": 1,
-  "news/DayOne licence": 1,
-  "news/Hafnia TORM distribution payment": 1,
-  "news/IREN Microsoft prepayment": 1,
-  "news/IREN convertible notes pricing": 1
+  "news/DayOne licence": 1
  },
  "leads_1h": {
   "evaluated/new": 3
@@ -166,40 +166,34 @@
   "evaluated": 1
  },
  "spend_1h": {
+  "direct": [
+   1,
+   0.079
+  ],
+  "dossier": [
+   10,
+   0.031
+  ],
   "evaluate": [
    1,
-   0.084
+   0.061
+  ],
+  "explore": [
+   174,
+   0.49
   ],
   "selftest": [
    32,
-   0.238
+   0.236
   ],
   "triage": [
-   115,
-   0.03
+   95,
+   0.028
   ]
  },
- "untriaged": 2,
+ "untriaged": 0,
  "missions_waiting": 0,
  "theses_24h": [
-  {
-   "id": 96,
-   "ticker": "PETRONET.NS",
-   "dir": "short",
-   "tier": "watch",
-   "p": 0.0,
-   "move": 0.0,
-   "source": "opus"
-  },
-  {
-   "id": 97,
-   "ticker": "ORCL",
-   "dir": "short",
-   "tier": "watch",
-   "p": 0.0,
-   "move": 0.0,
-   "source": "opus"
-  },
   {
    "id": 98,
    "ticker": "2382.TW",
@@ -231,10 +225,10 @@
  ],
  "allowance_usd": {
   "day": 18.57,
-  "left": 18.51,
+  "left": 17.78,
   "readers": 3.71,
-  "explore": 4.64,
-  "evaluate": 1.3,
+  "explore": 4.04,
+  "evaluate": 1.24,
   "research": 7.06,
   "review": 0.93
  },
