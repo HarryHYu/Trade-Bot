@@ -116,7 +116,7 @@ Method:
    - real_and_size: is it real, and is it big enough to matter for this company?
    - noticed: has the market already got it? (coverage, price move since it began, options, analyst notes). If the driver
      is public data (player counts, app ranks, prices) and the stock already re-rated on it, the confirming announcement
-     is usually sell-the-news: compare the price with broker targets and the move since the data first showed.
+     is no reason by itself, to buy or to sell: compare the price with broker targets and the move since the data first showed.
    - transmission: does it actually reach the reported numbers/price, and when?
    - reversal: will it fade or reverse before the catalyst?
    - override: is a bigger force acting on this company that swamps it?

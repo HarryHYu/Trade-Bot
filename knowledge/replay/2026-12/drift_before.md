@@ -21,4 +21,6 @@ Written on 24 December 2026 before it was looked at. Opus's instructions say: "A
 
 The sentence is replaced. In stocks that swing 4%+ a day the slid ones made +1.6% (431, t 1.8) and since then +0.8% (320, t 0.7), with 2025 at -1.8%: not asked beforehand, not firm enough to use.
 
+The same numbers speak against a second sentence, that the announcement after a run-up "is usually sell-the-news": those that ran up did not fall. It now says that such an announcement is no reason by itself, to buy or to sell.
+
 What this does not say: whether a slide together with strong first-hand data is worth more than the data alone. Only our own finished ideas can show that.
