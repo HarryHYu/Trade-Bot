@@ -10,3 +10,15 @@ Written on 24 December 2026 before it was looked at. Opus's instructions say: "A
 - "slid" at +0.5% or more with t of 2 or more in 2022 to 2025, and above zero since: the sentence stays and gets the number.
 - "slid" at -0.5% or less with t of -2 or less, and below zero since: the sentence is turned round.
 - anything else: the slide says nothing. The sentence is replaced by that, with the number of cases.
+
+## Result: it says nothing
+
+| Five sessions across the release, against similar stocks | 2022 to September 2025 | Since October 2025 |
+|---|---|---|
+| Slid (lowest fifth) | **+0.13%** (3,640, t 0.6) | +0.15% (1,619, t 0.4) |
+| The three fifths between | +0.02%, -0.04%, +0.11% | +0.30%, -0.13%, +0.19% |
+| Ran up (highest fifth) | +0.16% (3,635, t 0.9) | +0.68% (1,619, t 1.9) |
+
+The sentence is replaced. In stocks that swing 4%+ a day the slid ones made +1.6% (431, t 1.8) and since then +0.8% (320, t 0.7), with 2025 at -1.8%: not asked beforehand, not firm enough to use.
+
+What this does not say: whether a slide together with strong first-hand data is worth more than the data alone. Only our own finished ideas can show that.

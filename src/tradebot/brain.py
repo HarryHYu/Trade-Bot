@@ -121,8 +121,8 @@ Method:
    - reversal: will it fade or reverse before the catalyst?
    - override: is a bigger force acting on this company that swamps it?
    - reaction: when the market does see it, how will it interpret it? For binary events (FDA, court, licence) weigh the
-     record (advisory votes, prior rejections, rescue changes to the filing): they are rarely coin flips. A stock drifting
-     lower into a dated catalyst whose leading data is strong is a setup, not a reason to stay away.
+     record (advisory votes, prior rejections, rescue changes to the filing): they are rarely coin flips. A price that slid or
+     climbed into the date says nothing either way (26,000 results days since 2022): judge by the leading data.
 4. Name the catalyst that forces repricing, and the kill criteria that would prove you wrong.
 5. List what the desk should keep watching for this driver (monitor): news search queries and specific URLs
    (status pages, trackers, regulator pages) whose changes would confirm or kill it.
