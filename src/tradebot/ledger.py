@@ -518,6 +518,8 @@ def _vanished(lead: dict[str, Any]) -> bool:
         return history(lead["ticker"])[0][0] > lead["flagged"] and not stale(lead["ticker"])
     except Exception:
         pass
+    if market.is_down():
+        return False
     try:
         market.chart(lead["ticker"], range="1d", interval="1d")
     except market.Unknown:

@@ -17,6 +17,15 @@ class Ping(BaseModel):
     word: str
 
 
+def _models(s) -> dict[str, list[str]]:
+    """Every model in the settings, with the jobs it does."""
+    out: dict[str, list[str]] = {}
+    for f in type(s).model_fields:
+        if f.endswith("_model") and getattr(s, f):
+            out.setdefault(getattr(s, f), []).append(f.removesuffix("_model"))
+    return out
+
+
 def run() -> str:
     s = get_settings()
     try:
@@ -33,10 +42,8 @@ def run() -> str:
             log.exception("selftest %s", label)
             checks.append(f"FAIL {label}: {str(e)[:200]}")
 
-    for label, model in (("triage (structured)", s.triage_model), ("explorer (structured)", s.explorer_model),
-                         ("evaluator", s.evaluator_model), ("research model", s.research_model), ("judge", s.judge_model)):
-        attempt(f"{label} {model}", lambda m=model: c.parse("selftest", m, "Reply in the schema.", "Say ok=true, word=ping.",
-                                                             Ping, effort="low", max_tokens=1000))
+    for model, jobs in _models(s).items():
+        attempt(f"{model} ({', '.join(jobs)})", lambda m=model: c.parse("selftest", m, "Reply in the schema.", "Say ok=true, word=ping.", Ping, effort="low", max_tokens=1000))
     attempt(f"explorer tools {s.explorer_model}",
             lambda: c.agent("selftest", s.explorer_model, "Use news_search once, then answer in one line.",
                             "What is one business headline today?",
@@ -57,7 +64,7 @@ def after_start() -> str | None:
     import json
     from .db import kv_get, kv_set, session, utcnow
     s = get_settings()
-    now = hashlib.sha1("|".join([*s.api_keys, s.triage_model, s.explorer_model, s.evaluator_model, s.research_model, s.judge_model, str(utcnow().date())]).encode()).hexdigest()[:12]
+    now = hashlib.sha1("|".join([*s.api_keys, *_models(s), str(utcnow().date())]).encode()).hexdigest()[:12]
     with session() as db:
         if json.loads(kv_get(db, "selftest_ok", "null")) == now:
             return None
