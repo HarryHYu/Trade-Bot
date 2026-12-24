@@ -1,47 +1,47 @@
 {
- "at": "2026-12-24T19:22:30",
+ "at": "2026-12-24T19:52:30",
  "started": "2026-12-24T12:20:30",
  "code": "8dc4cc17fa",
  "items_24h": {
-  "sec/4": 353,
-  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 168,
-  "sec/8-K": 133,
+  "sec/4": 276,
+  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 144,
   "sec/6-K": 130,
-  "news/diesel crack spread": 117,
-  "news/consumer-heat": 102,
-  "gnews-roblox": 75,
-  "news/supply-shocks": 75,
+  "sec/8-K": 128,
+  "news/diesel crack spread": 116,
+  "news/consumer-heat": 98,
+  "news/supply-shocks": 77,
+  "gnews-roblox": 73,
   "news/Japan Tobacco Imperial": 56,
-  "news/animal-disease": 54,
-  "gnews-oil": 52,
+  "news/animal-disease": 55,
+  "gnews-oil": 51,
   "news/oil-supply": 49,
-  "news/datacenters": 48,
-  "news/cyber": 46,
-  "news/trade-rules": 40,
+  "news/datacenters": 46,
+  "news/cyber": 45,
   "news/IREN financing": 39,
   "sec/EFFECT": 39,
-  "news/Imperial Brands Altria extension": 38,
   "news/takeovers": 38,
+  "news/trade-rules": 38,
+  "news/Imperial Brands Altria extension": 36,
   "news/chips": 31,
-  "reuters-business": 30,
-  "news/recalls": 24,
+  "reuters-business": 29,
+  "news/recalls": 25,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24
  },
  "leads_24h": {
   "emergency/dismissed": 1,
-  "evaluated/dismissed": 4,
+  "evaluated/dismissed": 3,
   "evaluated/filtered": 7,
   "evaluated/new": 3,
   "filing/reviewed": 1,
-  "official/reviewed": 97,
+  "official/reviewed": 96,
   "results/reviewed": 2
  },
  "decisions_24h": {
   "closed": 1,
   "emergency_check": 4,
-  "evaluated": 25,
+  "evaluated": 24,
   "fast_lane": 1,
   "inbox_imported": 8,
   "lead_dismissed": 9,
@@ -63,8 +63,8 @@
    0.149
   ],
   "evaluate": [
-   25,
-   0.842
+   24,
+   0.821
   ],
   "evaluate_emergency": [
    4,
@@ -99,43 +99,43 @@
    0.017
   ],
   "triage": [
-   2325,
-   0.582
+   2180,
+   0.559
   ]
  },
  "items_1h": {
-  "news/datacenters": 15,
-  "news/consumer-heat": 6,
-  "news/oil-supply": 5,
-  "news/DayOne licence": 3,
-  "news/IREN financing": 3,
-  "news/UKMTO tanker Hormuz": 3,
-  "news/diesel crack spread": 3,
-  "reuters-business": 3,
-  "news/CoreWeave missed payment": 2,
+  "news/datacenters": 12,
+  "news/GRAIL Galleri coverage insurer": 6,
+  "news/UKMTO tanker Hormuz": 4,
+  "news/Imperial Brands due diligence": 3,
+  "news/collapses": 3,
+  "news/supply-shocks": 3,
+  "news/DayOne licence": 2,
   "news/Frontline fourth quarter results date": 2,
-  "news/IREN at-the-market increase": 2,
-  "news/Japan Tobacco Imperial": 2,
+  "news/IREN financing": 2,
   "news/Search: Nebius convertible": 2,
-  "news/collapses": 2,
+  "news/animal-disease": 2,
+  "news/oil-supply": 2,
   "news/outbreaks": 2,
-  "news/supply-shocks": 2,
-  "gnews-roblox": 1,
+  "news/recalls": 2,
+  "news/Applied Digital CoreWeave lease": 1,
   "news/Avisar Ben-Horin ZIM": 1,
-  "news/CoreWeave loan closes / funded": 1,
-  "news/Hormuz LNG tanker": 1,
-  "news/Hormuz reopen": 1,
+  "news/Core Scientific lease amendment CoreWeav": 1,
+  "news/CoreWeave missed payment": 1,
   "news/Hormuz reopen agreement Iran US": 1,
   "news/IREN Microsoft financing": 1,
   "news/IREN financing data center loan": 1,
-  "news/IREN registered direct offering": 1
+  "news/IREN offering": 1,
+  "news/IREN prospectus supplement": 1,
+  "news/Japan Tobacco Imperial": 1,
+  "news/Melrose national security": 1
  },
  "leads_1h": {},
  "decisions_1h": {},
  "spend_1h": {
   "triage": [
-   67,
-   0.019
+   47,
+   0.015
   ]
  },
  "untriaged": 0,
@@ -146,7 +146,7 @@
  "missions_waiting": 5,
  "opus_queue": {
   "waiting": 17,
-  "oldest_hours": 42.4,
+  "oldest_hours": 42.9,
   "in_work": 0
  },
  "health": {},
@@ -259,10 +259,10 @@
   "research": 1.82,
   "review": 0.93
  },
- "borrow_list": 18808,
+ "borrow_list": 18786,
  "disk_free_gb": 93.0,
  "errors_since_start": {
-  "tradebot.collectors._safe_page:240 WARNING": 126,
+  "tradebot.collectors._safe_page:240 WARNING": 135,
   "tradebot.telegram.listen_forever:484 ConnectError": 8
  }
 }
