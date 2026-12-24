@@ -1,23 +1,23 @@
 {
- "at": "2026-12-24T01:33:16",
- "started": "2026-12-24T01:01:16",
- "code": "44302578e2",
+ "at": "2026-12-24T01:43:09",
+ "started": "2026-12-24T01:41:09",
+ "code": "cf70ba02fd",
  "items_24h": {
-  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 1024,
+  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 1016,
   "sec/4": 960,
   "sec/8-K": 198,
   "sec/6-K": 130,
-  "news/consumer-heat": 116,
+  "news/consumer-heat": 114,
   "gnews-roblox": 88,
-  "news/supply-shocks": 84,
-  "news/animal-disease": 65,
+  "news/supply-shocks": 83,
+  "news/animal-disease": 64,
   "news/cyber": 62,
   "news/Japan Tobacco Imperial": 61,
   "news/datacenters": 60,
   "news/oil-supply": 51,
-  "news/S&P Nvidia downgrade": 48,
-  "news/trade-rules": 45,
-  "news/IREN financing": 41,
+  "news/S&P Nvidia downgrade": 49,
+  "news/trade-rules": 44,
+  "news/IREN financing": 39,
   "news/Petronet inventory loss": 39,
   "sec/EFFECT": 39,
   "news/DayOne licence": 38,
@@ -25,44 +25,29 @@
   "news/recalls": 36,
   "news/Imperial Brands Altria extension": 34,
   "news/plant-outages": 34,
-  "news/chips": 31,
-  "reuters-business": 31,
-  "evaluator": 30
+  "reuters-business": 34,
+  "evaluator": 30,
+  "gnews-oil": 30
  },
  "leads_24h": {
-  "evaluated/dismissed": 1,
+  "evaluated/dismissed": 2,
   "evaluated/new": 29,
-  "evaluated/researching": 1,
   "official/reviewed": 78,
   "witness/reviewed": 1
  },
  "decisions_24h": {
-  "diligence_run": 1,
   "emergency_check": 3,
   "evaluated": 32,
-  "lead_dismissed": 1,
-  "thesis_killed": 1
+  "lead_dismissed": 2
  },
  "spend_24h": {
-  "diligence_extract": [
-   2,
-   0.004
-  ],
-  "diligence_judge": [
-   1,
-   0.08
-  ],
-  "diligence_verify": [
-   4,
-   0.524
-  ],
   "direct": [
-   16,
-   1.045
+   15,
+   0.98
   ],
   "dossier": [
-   94,
-   0.291
+   90,
+   0.278
   ],
   "evaluate": [
    32,
@@ -73,100 +58,99 @@
    0.021
   ],
   "explore": [
-   1844,
-   8.068
+   1762,
+   7.752
   ],
   "research": [
-   1,
-   0.494
+   2,
+   1.143
   ],
   "selftest": [
-   112,
-   0.851
+   120,
+   0.913
   ],
   "thesis_extract": [
-   1,
-   0.002
+   2,
+   0.004
   ],
   "triage": [
-   4340,
-   1.008
+   4311,
+   1.002
   ]
  },
  "items_1h": {
   "evaluator": 4,
+  "news/S&P Nvidia downgrade": 4,
+  "news/animal-disease": 4,
   "news/cyber": 4,
-  "news/supply-shocks": 4,
-  "news/trade-rules": 4,
-  "news/Nvidia Nasdaq deficiency notice": 3,
-  "news/S&P Nvidia downgrade": 3,
-  "news/animal-disease": 3,
-  "news/datacenters": 3,
-  "news/takeovers": 3,
-  "news/Bloom Energy order cancel": 2,
+  "reuters-business": 4,
+  "news/supply-shocks": 3,
+  "news/trade-rules": 3,
+  "gnews-oil": 2,
   "news/FOMC December 9 hike": 2,
+  "news/OpenAI CoreWeave contract": 2,
   "news/Riot Platforms offering": 2,
   "news/biotech": 2,
   "news/box-office": 2,
   "news/consumer-heat": 2,
   "news/outbreaks": 2,
+  "news/takeovers": 2,
+  "sec/4": 2,
   "sec/424B3": 2,
-  "gnews-oil": 1,
   "gnews-roblox": 1,
-  "news/Altria does not intend Imperial": 1,
   "news/Baltic Exchange weekly report": 1,
   "news/Blaize reverse split": 1,
+  "news/Bloom Energy order cancel": 1,
+  "news/CoreWeave grace period": 1,
   "news/CoreWeave loan pricing": 1,
-  "news/GRAIL Galleri coverage insurer": 1,
-  "news/Gigabyte Nvidia export review": 1
+  "news/GRAIL Galleri coverage insurer": 1
  },
  "leads_1h": {
   "evaluated/new": 5
  },
  "decisions_1h": {
   "evaluated": 1,
-  "lead_dismissed": 1
+  "lead_dismissed": 2
  },
  "spend_1h": {
   "direct": [
-   3,
-   0.239
+   2,
+   0.159
   ],
   "dossier": [
-   32,
-   0.102
+   27,
+   0.085
   ],
   "evaluate": [
    1,
    0.113
   ],
   "explore": [
-   589,
-   3.38
+   458,
+   2.934
   ],
   "research": [
-   1,
-   0.494
+   2,
+   1.143
   ],
   "selftest": [
    16,
-   0.126
+   0.123
   ],
   "thesis_extract": [
-   1,
-   0.002
+   2,
+   0.004
   ],
   "triage": [
-   69,
-   0.02
+   64,
+   0.019
   ]
  },
- "untriaged": 0,
+ "untriaged": 4,
  "missions_24h": {
-  "failed: messages.N.content.N: Invalid `encrypted_content` in `search_result` block": 94,
-  "done": 93,
+  "done": 89,
+  "failed: messages.N.content.N: Invalid `encrypted_content` in `search_result` block": 87,
   "failed: N validation error for Dossier\n  Invalid JSON: EOF while parsing a string at line N column N [type=json_invalid, input_value='{\"summary\":\"Th": 2,
-  "failed: N validation error for Dossier\n  Invalid JSON: EOF while parsing a string at line N column N [type=json_invalid, input_value='{\"summary\":\"Ti": 1,
   "failed: N validation error for Dossier\n  Invalid JSON: EOF while parsing a string at line N column N [type=json_invalid, input_value='{\"summary\":\"Op": 1,
   "failed: N validation error for Dossier\n  Invalid JSON: EOF while parsing a string at line N column N [type=json_invalid, input_value='{\"summary\":\"Ba": 1
  },
@@ -195,17 +179,13 @@
  ],
  "allowance_usd": {
   "day": 18.57,
-  "left": 13.3,
+  "left": 12.58,
   "readers": 3.71,
   "explore": 0.32,
   "evaluate": 1.13,
-  "research": 6.56,
+  "research": 5.91,
   "review": 0.93
  },
- "borrow_list": 19021,
- "errors_since_start": {
-  "tradebot.collectors._safe_page:222 WARNING": 9,
-  "tradebot.telegram.listen_forever:384 ConnectError": 1,
-  "tradebot.telegram.listen_forever:384 ReadTimeout": 1
- }
+ "borrow_list": 19024,
+ "errors_since_start": {}
 }
