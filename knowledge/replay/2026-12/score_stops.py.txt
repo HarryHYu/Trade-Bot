@@ -1,0 +1,31 @@
+import json,sys,io,contextlib,numpy as np,collections as C,warnings,datetime as dt; warnings.filterwarnings("ignore")
+S="/tmp/claude-0/-home-user-trade-bot/be52eb79-90d2-5f90-97b7-511b4804d4a5/scratchpad"; cache={}
+def rows(s,src):
+    if (s,src) not in cache:
+        try: cache[s,src]={r[0]:r for r in json.load(open(f"{S}/replay/{src}/{s}.json"))["rows"]}
+        except FileNotFoundError: cache[s,src]={}
+    return cache[s,src]
+A=[x+["ux5","2021-25"] for x in json.load(open("port_old.json"))]+[x+["ux2","2025-26"] for x in json.load(open("port_new.json"))]
+with contextlib.redirect_stdout(io.StringIO()): g={}; exec(open("pump15.py").read().split('R=cand(r5>=1); print')[0],g); R=g["cand"](g["r5"]>=1)
+D15=g["days"]; A+=[["doubled",r[0],str(r[1]),.5,"ux15","2015-21"] for r in R]
+Dn=sorted(json.load(open("spy5.json"))|json.load(open("spy2.json"))); D={"ux15":[str(x) for x in D15],"ux5":Dn,"ux2":Dn}; IX={k:{d:i for i,d in enumerate(v)} for k,v in D.items()}
+W=C.defaultdict(list); last={}
+for r,s,d,stop,src,per in sorted(A,key=lambda x:x[2]):
+    if r not in("doubled","halted"): continue
+    j=IX[src].get(d)
+    if j is None or j-last.get((s,r),-99)<10: continue
+    X=rows(s,src); w=[X.get(q) for q in D[src][j:j+5]]
+    if len(w)<5 or any(x is None for x in w): continue
+    last[s,r]=j; W[r,per].append((s,d,w))
+def res(w,stop):
+    e=w[0][1] or w[0][4]; sl=e*(1+stop) if stop else 1e18
+    for q,r in enumerate(w):
+        if r[2]>=sl: return -(max(sl,(r[1] or sl) if q else sl)/e-1)*100-1-150/252*(q+1),True
+    return -(w[4][4]/e-1)*100-1-150/252*5,False
+def t(x,d):
+    wk=C.defaultdict(list); m=x.mean(); [wk[dt.date.fromisoformat(q).isocalendar()[:2]].append(v-m) for v,q in zip(x,d)]; return m/(np.sqrt(sum(sum(v)**2 for v in wk.values()))/len(x))
+for k,v in sorted(W.items()):
+    print(k,len(v),"cases")
+    for stop in (.3,.5,.75,1.,1.5,None):
+        z=[res(w,stop) for _,_,w in v]; x=np.array([a for a,_ in z]); q=np.sort(x)[:max(1,round(.05*len(x)))]
+        print(f"   stop {'none' if not stop else f'+{stop:.0%}':6s} mean {x.mean():+6.2f} t {t(x,[d for _,d,_ in v]):+4.1f} won {(x>0).mean():4.0%} stopped {np.mean([b for _,b in z]):4.0%} worst {x.min():+6.0f} worst 5% {q.mean():+6.0f} | mean per tail {x.mean()/-q.mean()*100:+5.1f}")

@@ -68,3 +68,16 @@ borrowing bill and the squeezes. It stays at five sessions, which frees the plac
 **Why.** In the dress rehearsal (August to December 2026) seven doubled stocks were stopped out at -52 to -89%, and six of them stood lower ten sessions later. Seven cases prove nothing, and a short without a stop has no worst case.
 **Look.** The same trades as above (doubled 2015 to May 2021, June 2021 to September 2025, since; halted in the last two), next open to fifth close, 1% fees, borrowing at 150% a year, with a stop at +30, 50, 75, 100, 150% or none.
 **The stop is changed only if** another one earns more per unit of tail loss (average result divided by the average of the worst 5% of trades) than +50% in all five groups, and earns more per trade in all five. The position would then shrink so that the worst 5% cost the account the same as now.
+
+**Result: +50% stays.** Average a trade, and in brackets the average per 100 lost in the worst 5% of trades (`score_stops.py.txt`):
+
+| | cases | +30% | **+50%** | +75% | +100% | +150% | none | worst without a stop |
+|---|---|---|---|---|---|---|---|---|
+| Doubled, 2015 to May 2021 | 325 | +4.0 (11) | **+4.3 (8)** | +3.4 (4) | +3.2 (3) | +4.3 (3) | +5.8 (6) | -231% |
+| Doubled, June 2021 to Sep 2025 | 449 | +3.8 (9) | **+4.2 (7)** | +5.0 (6) | +5.8 (5) | +5.9 (4) | +5.7 (3) | -1,453% |
+| Doubled, since | 203 | +3.0 (7) | **+5.4 (10)** | +4.2 (5) | +3.0 (3) | -0.1 (0) | +6.3 (3) | -671% |
+| Halted, June 2021 to Sep 2025 | 351 | +4.7 (12) | **+6.2 (11)** | +6.9 (9) | +7.0 (7) | +7.1 (6) | +9.7 (12) | -164% |
+| Halted, since | 179 | -0.4 (-1) | **+0.2 (0)** | -1.2 (-1) | -3.8 (-4) | -6.2 (-3) | -0.5 (0) | -671% |
+
+No other stop is better in all five. Wider ones earn a little more in quiet years and much less since 2025; without one, a single trade lost fourteen times its stake. That most stopped stocks fall in the end is true and of no use: the few that do not are the ones that ruin a short seller.
+**A trap for the reviews:** the scorecard measures ideas over ten sessions without a stop, so it will always make these rules look better (+35% an idea) than their trades (+5%). Judge the rules by their trades.
