@@ -4,7 +4,7 @@ The movers go into the daily export, so that whatever the desk had no idea about
 Doubled (knowledge/replay/2026-12/doubled.md): stocks that close at least twice as high as five sessions before, at $5+ and $20M+ a day, then lag similar
 stocks by 10 to 12% in a week, in 2015 to 2021 as in 2021 to 2026. Shorted at the next open with a stop at +50%, 1% fees and dear borrowing: +4.5% a trade since
 2021 (644, t 3.0), but only +3.3% (254, t 1.4) in 2015 to 2021: once the price table was corrected it failed its fixed test. So it is only watched (`trade: false`).
-Halted (halts.md): stocks whose trading the exchange paused because the price moved too fast (code LUDP), and which ended the day up. Same trade: +6.7% in a fixed test
+Halted (halts.md): stocks whose trading the exchange paused because the price moved too fast (code LUDP), and which ended the day up. Same trade: +6.1% in a fixed test
 on June 2021 to September 2025, but only +0.8% since. After any such halt, up or down, similar stocks did 9 to 10% better in a week.
 Both kinds go on lagging for a month (sessions 6 to 20: -8 to -19%, in every period), so nobody buys one for 28 days.
 Both only count where the shares can really be borrowed."""
@@ -50,12 +50,21 @@ def _cfg(kind: str = "doubled") -> dict[str, Any]:
             "max_open": 5, "time_stop_days": 5, "exits": {}} | (load_yaml("strategy.yaml").get(kind) or {})
 
 
+_empty: dict[dt.date, dt.datetime] = {}      # days the exchange answered with no halt of any kind, and when it was asked
+
+
 def halts(day: dt.date) -> set[str]:
-    """Symbols paused that day by the limit on fast moves."""
+    """Symbols paused that day by the limit on fast moves. Raises LookupError when the list is empty altogether: right on a holiday, but on 79 of 1,398 past sessions
+    it was a fault, and a second request got the list. So nothing is taken as "no halts"; it is asked again, at most once an hour."""
+    if day in _empty and utcnow() - _empty[day] < dt.timedelta(hours=1):
+        raise LookupError("the list was empty")
     r = httpx.get(HALTS + f"{day:%m%d%Y}", headers={"User-Agent": "tradebot research"}, timeout=30)
     r.raise_for_status()
-    out = set()
-    for x in re.findall(r"<item>(.*?)</item>", r.text, re.S):
+    items, out = re.findall(r"<item>(.*?)</item>", r.text, re.S), set()
+    if not items:
+        _empty[day] = utcnow()
+        raise LookupError("the list is empty")
+    for x in items:
         f = {k: v.strip() for k, v in re.findall(r"<ndaq:(\w+)>(.*?)</ndaq:", x, re.S)}
         if f.get("ReasonCode") == "LUDP" and f.get("HaltDate") == f"{day:%m/%d/%Y}":
             out.add(f.get("IssueSymbol", "").upper())
@@ -78,7 +87,7 @@ def flag(symbol: str, shorted: bool = False) -> str | None:
 def _halt_list(day: dt.date) -> set[str]:
     """The day's halts, asked for once. Also fills in days of the last month that were never read, so that `flag` knows them."""
     with session() as db:
-        known, read = json.loads(kv_get(db, "scan_halts", "{}")), set(json.loads(kv_get(db, "scan_halt_days", "[]")))
+        known, read = json.loads(kv_get(db, "scan_halts", "{}")), set(json.loads(kv_get(db, "scan_halts_read", "[]")))
     found = {} if day.isoformat() in read else {day: halts(day)}      # raises when there is no answer: then nothing is marked as read
     for back in range(1, BAN_DAYS + 1):
         d = day - dt.timedelta(days=back)
@@ -86,6 +95,8 @@ def _halt_list(day: dt.date) -> set[str]:
             try:
                 found[d] = halts(d)
                 time.sleep(0.3)
+            except LookupError:                    # a holiday, or a fault: the next evening asks again
+                continue
             except Exception as e:
                 log.info("no list of halts for %s: %s", d, type(e).__name__)
                 break
@@ -95,7 +106,7 @@ def _halt_list(day: dt.date) -> set[str]:
         oldest = (day - dt.timedelta(days=BAN_DAYS + 3)).isoformat()
         with session() as db:
             kv_set(db, "scan_halts", json.dumps({s: d for s, d in known.items() if d >= oldest}))
-            kv_set(db, "scan_halt_days", json.dumps(sorted(d for d in read | {x.isoformat() for x in found} if d >= oldest)))
+            kv_set(db, "scan_halts_read", json.dumps(sorted(d for d in read | {x.isoformat() for x in found} if d >= oldest)))
     return {s for s, d in known.items() if d == day.isoformat()}
 
 
@@ -206,10 +217,12 @@ def run() -> list[int]:
     while d.weekday() > 4:
         d -= dt.timedelta(days=1)
     with session() as db:
-        read = d.isoformat() in json.loads(kv_get(db, "scan_halt_days", "[]"))
-    if not read:                                         # before Yahoo is asked for anything: the ban on halted stocks must not wait for it. Empty on a holiday
+        read = d.isoformat() in json.loads(kv_get(db, "scan_halts_read", "[]"))
+    if not read:                                         # before Yahoo is asked for anything: the ban on halted stocks must not wait for it
         try:
             _halt_list(d)
+        except LookupError:                          # a holiday; on a session day the look at the whole market below asks again and says so
+            log.info("no halts at all listed for %s", d)
         except Exception as e:
             log.warning("no list of trading halts for %s: %s", d, type(e).__name__)
     day = last_session()

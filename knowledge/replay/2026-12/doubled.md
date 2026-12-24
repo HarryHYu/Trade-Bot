@@ -37,7 +37,7 @@ January 2015 to May 2021: **254 cases, +3.3% a trade after costs, t 1.4, 65% won
 -82%. Against stocks of the same size and wildness: -9.7%, a little less than in the later years. Holding 10 sessions was no better (+2.5%).
 
 With the first table this read 325 cases, +4.95%, t 2.5, six of seven years, passed. About 80 of those cases dropped out, nearly all because the stock really cost under $5, and they had made +11% each.
-By the rule above the short should not have gone live. What is left for it is the period it was found on, picked from 27 patterns.
+By the rule above the short should not have gone live. A reviewer who computed the test from the rules alone, without seeing the code, gets the same (254 cases, +3.3%, t 1.45), and a fail in all 25 mixes of $4 to $6 and $15M to $25M. What is left for it is the period it was found on, picked from 27 patterns.
 
 **What happens now:** no more orders from it (`trade: false` in `config/strategy.yaml`). Every case is still written down, once in 14 days per stock, and scored like a rejected idea, and a doubled stock that was also halted can still be shorted
 under the halt rule (`halts.md`), which passed its own test. The short comes back only if the test years and the new cases from 25 December 2026 on together reach t above 2; looked at in July 2027 and January 2028, not more often. For that count use the study's own trade (five sessions, stop at +50%), not the ten-session score of rejected ideas, and look at cases without shares to borrow separately (`reason`).
@@ -58,8 +58,8 @@ Against stocks of the same day, volatility and size, one case per stock in 20 se
 | Doubled, 2015 to May 2021 | -9.5% (249, t -4.9) | -7.7% (t -4.0) |
 | Doubled, June 2021 to Sep 2025 | -12.5% (419, t -7.8) | -14.3% (t -7.9) |
 | Doubled, since | -14.6% (218, t -6.4) | -15.8% (t -6.9) |
-| Halted, June 2021 to Sep 2025 | -13.1% (306, t -7.7) | -14.6% (t -8.7) |
-| Halted, since | -10.3% (165, t -3.6) | -19.0% (t -7.7) |
+| Halted, June 2021 to Sep 2025 | -13.0% (321, t -8.0) | -14.0% (t -8.5) |
+| Halted, since | -10.4% (169, t -3.6) | -19.2% (t -7.9) |
 | New shares, 2015 to 2021 | -3.2% (160, t -2.5) | -4.1% (t -2.5) |
 | New shares, 2022 to Sep 2025 | -3.3% (290, t -2.7) | -8.2% (t -5.2) |
 | New shares, since | -6.0% (190, t -3.9) | -5.9% (t -2.9) |

@@ -22,24 +22,29 @@ Source: Nasdaq's public halt feed (all US exchanges, history by date, free). LUD
 
 ## Result (24 Dec 2026): both parts passed
 
-June 2021 to September 2025, 1,087 of 1,087 days downloaded.
+June 2021 to September 2025, 1,087 of 1,087 days downloaded; 67 of them had to be fetched again (below).
 
 The price table was corrected on 24 December 2026. Stocks that merged their shares after the price file ended had stood in it many times too high: some 40 of the first 473 cases were really under $5. All numbers from here on are the
-corrected ones. Before, the warning read -10.7% (473, t -8.4) and the short +7.2% (351, t 4.2). Both still pass, a little weaker. The table at the top and the cases since October 2025 did not change.
+corrected ones. Before, the warning read -10.7% (473, t -8.4) and the short +7.2% (351, t 4.2). Both still pass, a little weaker. The table at the top did not change.
+
+**Empty lists (24 December, later).** A reviewer who computed the test again from the rules alone found 79 of the 1,398 saved days empty, 67 of them in the test: the exchange had answered with a list without a single halt, and gives the real one when asked
+again. They are filled in now. Before, the warning read -10.0% (439, t -7.5) and the short +6.7% (324, t 3.8). The bot had the same weak spot: it took an empty list as "no halts today" and never asked again. Now it does (`scan.halts`).
 
 | | Cases | Mean | 2021 | 2022 | 2023 | 2024 | 2025 |
 |---|---|---|---|---|---|---|---|
-| **1. Warning:** any LUDP halt, against similar stocks | 439 | **-10.0%** (t -7.5), 68% did worse | -5.0 | -8.0 | -12.1 | -13.1 | -10.4 |
-| **2. Short:** halted and up that day, after costs | 324 | **+6.7%** (t 3.8), 66% won, worst -92% | +4.2 | +7.2 | +5.9 | +9.5 | +5.8 |
+| **1. Warning:** any LUDP halt, against similar stocks | 461 | **-9.6%** (t -7.6), 67% did worse | -5.7 | -7.8 | -12.1 | -12.0 | -9.4 |
+| **2. Short:** halted and up that day, after costs | 340 | **+6.1%** (t 3.5), 65% won, worst -66% | +4.6 | +5.5 | +5.8 | +7.9 | +5.7 |
 
 Doubts looked at afterwards:
 
-- **It paid almost nothing lately.** The same short on October 2025 to December 2026, the stretch the idea came from: **+0.8% a trade (179 cases, t 0.3)**, although these stocks still did 10% worse than similar ones. More of them were
-  squeezed past the stop first. All 503 cases together: +4.6%. Those that had not also doubled in five days did worst: -2.5% (84, t -0.6), against +6.0% (176, t 3.2) in the test years.
-- One trade in seven loses more than 40%. The worst 5% lose 57% on average.
-- Borrowing: 150% a year was charged (50% for stocks that normally trade $20M+). At 300% the trade makes +3.7%, at 500% nothing. It does not hang on tiny stocks: +6.2% under $5M a day before the spike, +8.5% at $5M to $20M,
-  +6.8% above $20M (104 cases, t 3.2).
-- One session later the entry makes half as much (+3.1%, t 1.9). Splits nearby do not explain it (298 cases without: +6.9%). Without those that had also doubled in five days: +6.0% (176, t 3.2).
+- **It paid almost nothing lately.** The same short on October 2025 to December 2026, the stretch the idea came from: **+0.8% a trade (183 cases, t 0.3)**, although these stocks still did 10% worse than similar ones. More of them were
+  squeezed past the stop first. All 523 cases together: +4.2%. Those that had not also doubled in five days did worst: -2.9% (86, t -0.7), against +5.2% (187, t 2.9) in the test years.
+- One trade in seven loses more than 40%. The worst 5% lose 54% on average.
+- Borrowing: 150% a year was charged (50% for stocks that normally trade $20M+). At 300% the trade makes +3.1%, at 500% it loses 0.9%. It does not hang on tiny stocks: +6.1% under $5M a day before the spike, +7.6% at $5M to $20M,
+  +5.3% above $20M (109 cases, t 2.6).
+- One session later the entry makes less than half as much (+2.5%, t 1.5). Splits nearby do not explain it (313 cases without: +6.2%). Without those that had also doubled in five days: +5.2% (187, t 2.9).
+- Computed a second time from scratch, by a reviewer who had not seen the code: +5.8% (305, t 3.3) with a slightly different count of cases. It passes in all 25 mixes of $4 to $6 and $15M to $25M, and without its five best trades (t 2.9). Since October 2025
+  it passes in none of the 25.
 - Companies delisted since are missing.
 
 **Built** (`src/tradebot/scan.py`): after the close the day's halts are read from the feed. Nobody buys such a stock for 28 days (a week at first, `doubled.md`). The ones that closed up are shorted at the next open if Interactive Brokers lists shares at 200% a year or

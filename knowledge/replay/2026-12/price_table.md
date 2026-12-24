@@ -41,6 +41,8 @@ The same check found three of the six splits that never happened (WHLR, QTI, AMT
 | New shares, 2022 to Sep 2025 | -3.4% (490, t -3.6) | -3.1% (403, t -3.2) | -3.1% (402, t -3.1) |
 | Under two quarters of cash, 2022 to 2025 | -4.0% (t -8.6) | -3.9% (3,912, t -8.6) | -3.8% (3,962, t -8.7) |
 
+After that 79 halt lists that had been saved empty were filled in (`halts.md`): halts -9.6% (461, t -7.6), halted and up as a short +6.1% (340, t 3.5).
+
 The notes on halts, doubled stocks, the portfolio, filings, reverse splits and insiders carry the final numbers. Those on new shares, cash, time of day, year end, links and results carry the first correction, and so do the details below the table in `bank_tests.md`; the final table moves them by about half a point at most and changes no verdict.
 
 **For next time.** Any table of old prices has to pass four checks before a study uses it: known closes, the same stock in two tables, one-day jumps of more than five times looked at one by one, and what insiders reported to the SEC (`scripts/price_table_check.py.txt`).

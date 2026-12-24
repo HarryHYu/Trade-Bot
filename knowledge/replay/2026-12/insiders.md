@@ -52,7 +52,7 @@ no tested reason to own any of them. Judged after 30 closed trades like the othe
 **Not live as planned:** the extra line for the readers. A purchase of $100,000+ already reaches them as a filing, and the evidence is too thin to push them.
 
 **In the account (24 Dec, `port_c.py`).** Next to the three short rules, 2022 to 22 December 2026: +9.3% a year without it, +9.2% with it, worst fall -6.8% and -6.9%. The weekly results run slightly against each other (-0.08). At 2% or 3% a position the return stays the same and the worst fall grows to -8.9% and -12.6%.
-Next to the two short rules that still trade (without "doubled"): +5.5% a year either way, worst fall -5.6% and -5.3%; at 2% or 3% a position -7.5% and -11.5%.
+Next to the two short rules that still trade (without "doubled"): +5.5% a year either way (about 0.2 points less since the missing halt lists are filled in), worst fall -5.6% and -5.3%; at 2% or 3% a position -7.5% and -11.5%.
 (Price table corrected on 24 December 2026, average of 200 orders of the day's stocks; before, +11.4% and +11.4%, -7.4% and -7.6%.)
 So "counterweight" is a generous word: it has cost nothing and brought nothing. It runs small because the test passed and the consequence was fixed beforehand, not because it is expected to earn much. Do not enlarge it.
 

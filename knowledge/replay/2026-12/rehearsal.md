@@ -45,7 +45,7 @@ These reads were used before, so this says nothing about whether the readers are
 ## Also looked at
 
 - **Stocks that split in the last month** are skipped by the doubled and halted rules, 141 of the 165 trades that first looked unexplained. In the study they were no clear exception, on few cases (doubled since June 2021: -3.1% on 29 and +7.8% on 39, others
-  +4.6% and +4.9%; halted: +6.5% on 29 and -0.5% on 37, others +6.5% and +1.1%; price table corrected on 24 December 2026). No reason to change it: a fresh split is also where price data is most often wrong.
+  +4.6% and +4.9%; halted: +6.5% on 29 and -0.3% on 38, others +5.8% and +1.1%; price table corrected on 24 December 2026). No reason to change it: a fresh split is also where price data is most often wrong.
 
 ## With honest trading costs (24 December, 02:43 UTC)
 
@@ -75,15 +75,15 @@ be opened on the day without data: SDEV had already lost half by the next mornin
 **One request in ten failing, four more patterns of failures** (period d, code before and after the last repairs): 105,103 / 103,781 / 104,385 / 104,481 after, 104,004 / 104,080 / 104,505 / 104,534 before. The average is the same (104,440 and 104,280);
 which requests fail decides over a few hundred dollars either way, so the 106,063 above was luck.
 
-## Without "doubled" (24 December, 08:10 UTC)
+## Without "doubled" (24 December, 08:30 UTC)
 
 The same five periods with the code that only watches "doubled" (`doubled.md`):
 
 | | a (Nov-Jan) | b (Feb-Apr) | c (May-Jul) | d (Aug-Oct) | e (Oct-Dec) |
 |---|---|---|---|---|---|
 | after the reviews (above) | 98,463 | 103,835 | 98,084 | 104,928 | 101,597 |
-| "doubled" only watched | 99,246 | 101,994 | 98,238 | 99,887 | 98,819 |
+| "doubled" only watched, all halt lists there | 99,246 | 101,994 | 98,238 | 99,887 | 99,240 |
 
 About -0.7% for the first twelve months, where the version with "doubled" made about +5.2%. That profit is not a reason to keep it: 2026 is one of the years the rule was found on, and it failed on the years it was not.
-By rule, all five periods together (October is in d and e, so counted twice): new shares 26 trades, +3.2% each; insiders 27, -2.1%; **halted 84, -3.3% each, uncertain by 4 points either way**. The halt rule passed its test on June 2021 to September 2025 (+6.7%), but since
-then the study has it at only +0.8% (179 cases), and here it lost. It is the year and not the machine: the study's arithmetic on the same 81 trades gives -2.2% where the bot has -2.3%, with the same 18 stops (where a stop is hit the bot loses 58%, the study 53%). That is not enough to drop the rule and too much to forget: it stays at the small size, and its 30 closed live trades decide. **Expect the rules to earn little or nothing in a year like this one.**
+By rule, all five periods together (October is in d and e, so counted twice): new shares 26 trades, +3.2% each; insiders 27, -2.1%; **halted 85, -2.9% each, uncertain by 4 points either way**. The halt rule passed its test on June 2021 to September 2025 (+6.1%), but since
+then the study has it at only +0.8% (183 cases), and here it lost. It is the year and not the machine: the study's arithmetic on the same trades (82, October counted once) gives -1.9%, and so does the bot, with the same 18 stops (where a stop is hit the bot loses 58%, the study 53%). That is not enough to drop the rule and too much to forget: it stays at the small size, and its 30 closed live trades decide. **Expect the rules to earn little or nothing in a year like this one.**

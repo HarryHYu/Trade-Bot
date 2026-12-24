@@ -20,6 +20,9 @@ def bars(c, vol):
     return [dict(t=dt.datetime(2026, 12, 23, 14, 30) - dt.timedelta(days=len(c) - 1 - i), o=x, h=x, l=x, c=x, v=vol) for i, x in enumerate(c)]
 
 
+HALTS = scan.halts
+
+
 @pytest.fixture
 def world(tmp_path, monkeypatch):
     db.init_db(f"sqlite:///{tmp_path}/s.db")
@@ -222,6 +225,35 @@ def test_the_halt_feed_is_read(monkeypatch):
     asked = []
     monkeypatch.setattr(scan.httpx, "get", lambda u, **k: asked.append(u) or R())
     assert scan.halts(DAY) == {"RETO"} and asked[0].endswith("haltdate=12232026")
+
+
+def test_an_empty_halt_list_is_not_taken_as_no_halts(world, monkeypatch, caplog):
+    """The exchange answered 79 of 1,398 past sessions with an empty list, and with the real one when asked again. A holiday is empty for good."""
+    now, asked, full = [dt.datetime(2026, 12, 24, 1)], [], {DAY - dt.timedelta(days=1)}
+    class R:
+        def __init__(self, d): self.text = f"<item><ndaq:HaltDate>{d:%m/%d/%Y}</ndaq:HaltDate><ndaq:IssueSymbol>S{d.day}</ndaq:IssueSymbol><ndaq:ReasonCode>LUDP</ndaq:ReasonCode></item>" if d in full else ""
+        def raise_for_status(self): pass
+    monkeypatch.setattr(scan, "halts", HALTS)
+    monkeypatch.setattr(scan, "_empty", {})
+    monkeypatch.setattr(scan, "utcnow", lambda: now[0])
+    monkeypatch.setattr(scan.time, "sleep", lambda s: None)
+    monkeypatch.setattr(scan.httpx, "get", lambda u, **k: asked.append(dt.datetime.strptime(u[-8:], "%m%d%Y").date()) or R(asked[-1]))
+    for _ in range(3):
+        with pytest.raises(LookupError):
+            scan._halt_list(DAY)
+    assert asked == [DAY]                                                # once an hour, not on every pass
+    now[0] += dt.timedelta(hours=1)
+    full |= {DAY, DAY - dt.timedelta(days=8)}
+    assert scan._halt_list(DAY) == {"S23"}
+    assert scan.flag("S15") and scan.flag("S22")                         # the empty days in between do not end the look back
+    n = len(asked)
+    now[0] += dt.timedelta(hours=1)
+    scan._halt_list(DAY)
+    assert DAY not in asked[n:] and DAY - dt.timedelta(days=1) not in asked[n:] and DAY - dt.timedelta(days=2) in asked[n:]     # only the empty ones are asked again
+    monkeypatch.setattr(scan, "last_session", lambda: None)
+    full.clear()
+    monkeypatch.setattr(scan, "_now", lambda: dt.datetime(2026, 12, 25, 18, tzinfo=scan.NY))
+    assert scan.run() == [] and "no list of trading halts" not in caplog.text      # Christmas is no fault
 
 
 def test_half_a_market_is_not_scanned(world, monkeypatch):
