@@ -1,0 +1,48 @@
+# insider purchases, all US companies, SEC tables. args: period (y15|old|new) sessions. Entry: open of the first session after the filing DATE
+import sys,json,glob,importlib,bisect,numpy as np,collections as C,datetime as dt
+per,n=sys.argv[1],int(sys.argv[2]); E=importlib.import_module({"y15":"ev15","old":"ev5","new":"ev"}[per]); lo,hi={"y15":("2015-01-01","2021-05-31"),"old":("2022-01-01","2025-09-26"),"new":("2025-10-01","2026-12-31")}[per]
+M=E.load(n); days=[str(d) for d in M["days"]]; Cl,fw,vol,dv=M["C"],M["fw"],M["vol"],M["dv"]; N,D=fw.shape; ok=np.isfinite(M["ab"])
+def past(k): r=np.full((N,D),np.nan); r[:,k+1:]=Cl[:,k:-1]/Cl[:,:-k-1]-1; return r
+r5,r20,r60=past(5),past(20),past(60)
+SB=np.full((N,D),np.nan); cut=lambda x,q: np.searchsorted(np.quantile(x,np.arange(1,q)/q),x)        # yardstick: same day, fifth of volatility, third of 5-day move, third of 60-day move, itself left out
+for i in range(D):
+    m=np.where(ok[:,i]&np.isfinite(r5[:,i])&np.isfinite(r60[:,i]))[0]
+    if len(m)<400: continue
+    a=cut(vol[m,i],5); g=np.zeros(len(m),int)
+    for k in range(5):
+        w=np.where(a==k)[0]; b=cut(r60[m[w],i],3)
+        for q in range(3): v=w[b==q]; g[v]=k*9+q*3+cut(r5[m[v],i],3)
+    x=fw[m,i]; s=np.bincount(g,x,45); c=np.bincount(g,minlength=45); SB[m,i]=x-(s[g]-x)/np.maximum(c[g]-1,1)
+B=C.defaultdict(lambda:dict(v=0.0,own=set(),off=0.0,dir=0.0,ten=0.0,frac=0.0,rout=False)); hist=C.defaultdict(set)      # hist: (owner, issuer) -> (year, month) of earlier buys
+files=sorted(glob.glob("../form345/*.json")); rows=[r for f in files for r in json.load(open(f)) if r[4]=="P" and r[5]>0 and r[6]>0]; rows.sort(key=lambda r:r[0])
+for fd,t,cik,plan,_,sh,val,after,d0,d1,own in rows:
+    if not own or not d1: continue
+    y,mo=int(d1[:4]),int(d1[5:7]); k=(own[0][0],cik); rout=all((y-j,mo) in hist[k] for j in(1,2)); hist[k].add((y,mo))
+    if not(lo<=fd<=hi) or fd<d1 or (dt.date.fromisoformat(fd)-dt.date.fromisoformat(d1)).days>10: continue
+    i=M["T"].get(t.replace(".","-")); j=bisect.bisect_right(days,fd)
+    if i is None or j>=D or not np.isfinite(M["P"][i,j]) or not .5<val/sh/max(M["P"][i,j],1e-9)<2: continue      # price paid must be near the market: no placements, no wrong tickers
+    b=B[i,j]; rel=" ".join(o[1] for o in own).lower(); ti=" ".join(o[2] for o in own).lower(); b["v"]+=val; b["own"].add(own[0][0]); b["rout"]|=rout
+    if "officer" in rel or "director" in rel: b["mg"]=b.get("mg",0)+val
+    if "officer" in rel: b["off"]+=val
+    if "director" in rel: b["dir"]+=val
+    if "ten" in rel and "officer" not in rel and "director" not in rel: b["ten"]+=val
+    if any(w in ti for w in("ceo","chief exec","cfo","chief fin","president")): b["top"]=b.get("top",0)+val
+    if after: b["frac"]=max(b["frac"],sh/after)
+W=C.defaultdict(list); [W[i].append((j,b)) for (i,j),b in B.items()]; EV=[]
+for i,L in W.items():
+    L.sort(key=lambda x:x[0])
+    for j,b in L:
+        q=[x for e,x in L if j-15<e<=j]; own=set().union(*[x["own"] for x in q]); EV.append((i,j,dict(b,n15=len(own),v15=sum(x["v"] for x in q),ins15=sum(x["off"]+x["dir"] for x in q),top15=sum(x.get("top",0) for x in q))))
+EV.sort(key=lambda x:x[1]); wk=lambda d: str(dt.date.fromisoformat(d).toordinal()//(7 if n<=10 else 28 if n<=20 else 91))
+def show(lab,f):
+    last={}; a=[]
+    for i,j,b in EV:
+        if not np.isfinite(SB[i,j]) or j-last.get(i,-99)<n or not f(i,j,b): continue
+        last[i]=j; a.append((SB[i,j],days[j]))
+    if len(a)<30: return print(f"  {lab:58s} n={len(a)}")
+    x=np.array([v for v,_ in a]); g=C.defaultdict(list); [g[wk(d)].append(v) for v,d in a]; m=x.mean(); se=np.sqrt(sum((sum(v)-len(v)*m)**2 for v in g.values()))/len(x); y=C.defaultdict(list); [y[d[:4]].append(v) for v,d in a]
+    print(f"  {lab:58s} n={len(x):5d} {m:+5.2f} med {np.median(x):+5.2f} t {m/se:+4.1f} up {100*(x>0).mean():.0f}% | "+" ".join(f"{q[2:]}:{np.mean(v):+.1f}" for q,v in sorted(y.items())))
+mg=lambda b:b.get("mg",0); print(per,n,"sessions")
+R=lambda i,j,b:mg(b)>=1e5 and r60[i,j]>=.2
+show("1 INSIDERS PAY UP: $100k+ after +20% in 60 sessions",R); show("2 TRADED: the same, swing 3%+, $2M to $50M a day",lambda i,j,b:R(i,j,b) and vol[i,j]>=.03 and dv[i,j]<50); show("  the rest of 1",lambda i,j,b:R(i,j,b) and not(vol[i,j]>=.03 and dv[i,j]<50))
+show("3 an officer among the buyers ($100k+ from officers)",lambda i,j,b:R(i,j,b) and b["off"]>=1e5); show("  yardstick: $100k+ without the rise",lambda i,j,b:mg(b)>=1e5 and r60[i,j]<.2)

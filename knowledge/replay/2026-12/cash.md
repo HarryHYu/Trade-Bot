@@ -63,3 +63,9 @@ Five sessions, January 2022 to September 2025, the live trade with all its costs
 
 `cash.py` reads each company's own reports at the SEC on demand. On 193 real companies it gave the same answer as the study in 189. In three of the other four the live answer was the better one (reports filed in the last weeks, which the study's tables did not have yet); the fourth was
 a rounding fault, now fixed.
+
+## Second look before going live (24 Dec)
+
+An independent review found that companies with unusual labels in their accounts were read as "no US numbers" (15 of about 1,050 wild stocks). Four of them had cash for less than one quarter and would have escaped the ban. Fixed. B was then counted again without such companies: +10.4% a short
+in 2022 to September 2025 (208, t 3.2, all four years up), +9.9% since (127). It stands. When the SEC does not answer, a short waits for the next pass and a purchase goes ahead with a note in the log.
+

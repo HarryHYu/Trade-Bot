@@ -23,3 +23,28 @@ Script: `score_insiders.py.txt`, run once as `payup.py old 20` and once as `payu
 
 **What follows.** 1 and 3 both hold: a small paper long without any model, held 20 sessions, one more line for the readers and the research model ("insiders pay up"). Otherwise it is written down and dropped. Known weakness: companies that later disappeared are missing from the prices,
 from the yardstick as well as from the cases.
+
+## Result (24 Dec): passed, but only just
+
+**A fault in the script was found after the run.** A buyer who is officer and director at once (most chief executives) was counted twice, so for them the limit was really $50,000. Both versions are shown; the corrected one is what the rule says and what goes live.
+
+| 20 sessions, against similar stocks, before costs | As run | **Corrected** |
+|---|---|---|
+| 1. The version to trade, 2022 to September 2025 | +3.39% (188, t 2.7) | **+2.49% (173, t 2.05)**; 2022 +1.5, 2023 +6.7, 2024 -0.3, 2025 +2.3 |
+| 2. All sizes and swings, same years | +2.49% (355, t 3.3) | +1.99% (331, t 2.6) |
+| 3. The version to trade, October 2025 to December 2026 | +5.04% (95, t 1.8) | +3.93% (87, t 1.2) |
+| For comparison, seen before: 2015 to May 2021 | +5.93% (162, t 5.3) | +7.07% (146, t 6.0) |
+
+Needed: +2.0%, t of 2, three of four years, and the last year above zero. All met, with nothing to spare.
+
+**Trying to break it (corrected version).**
+- Against the 15 stocks most like it on that day (same rise, same swing) without an insider purchase: +6.8%, +2.0%, +3.1% in the three periods. Bought one session later: +6.1%, +2.1%, +4.3%. So it is not just "rising stocks go on rising", and not a matter of hours.
+- **A few large winners make the profit.** Only 52% beat their lookalikes. Without the best 5% nothing is left in 2022 to 2025.
+- **Against the index it made nothing in 2022 to 2025:** with 0.6% costs and an S&P 500 hedge -0.25% a trade (+7.1% in 2015 to 2021, +1.3% since). Small lively stocks as a group did badly in those years, and the insiders' picks only did less badly.
+- Close stops cost money in the later years (2 ATR: -1.3%, 3.5 ATR: -0.7%, none: -0.25%).
+
+**What follows, as fixed beforehand:** a small paper long, about 1% of the account, held 20 sessions, stop far away at 40%, at most 6 at a time. It is not a money machine by itself. Its use is as a counterweight: the three short rules bet against the same kind of stock, and until now the desk had
+no tested reason to own any of them. Judged after 30 closed trades like the others.
+
+**Not live as planned:** the extra line for the readers. A purchase of $100,000+ already reaches them as a filing, and the evidence is too thin to push them.
+

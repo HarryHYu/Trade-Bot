@@ -1,0 +1,74 @@
+# insider purchases, all US companies, SEC tables. args: period (y15|old|new) sessions. Entry: open of the first session after the filing DATE
+import sys,json,glob,importlib,bisect,numpy as np,collections as C,datetime as dt
+per,n=sys.argv[1],int(sys.argv[2]); E=importlib.import_module({"y15":"ev15","old":"ev5","new":"ev"}[per]); lo,hi={"y15":("2015-01-01","2021-05-31"),"old":("2022-01-01","2025-09-26"),"new":("2025-10-01","2026-12-31")}[per]
+M=E.load(n); days=[str(d) for d in M["days"]]; Cl,fw,vol,dv=M["C"],M["fw"],M["vol"],M["dv"]; N,D=fw.shape; ok=np.isfinite(M["ab"])
+def past(k): r=np.full((N,D),np.nan); r[:,k+1:]=Cl[:,k:-1]/Cl[:,:-k-1]-1; return r
+r5,r20,r60=past(5),past(20),past(60)
+SB=np.full((N,D),np.nan); cut=lambda x,q: np.searchsorted(np.quantile(x,np.arange(1,q)/q),x)        # yardstick: same day, fifth of volatility, third of 5-day move, third of 60-day move, itself left out
+for i in range(D):
+    m=np.where(ok[:,i]&np.isfinite(r5[:,i])&np.isfinite(r60[:,i]))[0]
+    if len(m)<400: continue
+    a=cut(vol[m,i],5); g=np.zeros(len(m),int)
+    for k in range(5):
+        w=np.where(a==k)[0]; b=cut(r60[m[w],i],3)
+        for q in range(3): v=w[b==q]; g[v]=k*9+q*3+cut(r5[m[v],i],3)
+    x=fw[m,i]; s=np.bincount(g,x,45); c=np.bincount(g,minlength=45); SB[m,i]=x-(s[g]-x)/np.maximum(c[g]-1,1)
+B=C.defaultdict(lambda:dict(v=0.0,own=set(),off=0.0,dir=0.0,ten=0.0,frac=0.0,rout=False)); hist=C.defaultdict(set)      # hist: (owner, issuer) -> (year, month) of earlier buys
+files=sorted(glob.glob("../form345/*.json")); rows=[r for f in files for r in json.load(open(f)) if r[4]=="P" and r[5]>0 and r[6]>0]; rows.sort(key=lambda r:r[0])
+for fd,t,cik,plan,_,sh,val,after,d0,d1,own in rows:
+    if not own or not d1: continue
+    y,mo=int(d1[:4]),int(d1[5:7]); k=(own[0][0],cik); rout=all((y-j,mo) in hist[k] for j in(1,2)); hist[k].add((y,mo))
+    if not(lo<=fd<=hi) or fd<d1 or (dt.date.fromisoformat(fd)-dt.date.fromisoformat(d1)).days>10: continue
+    i=M["T"].get(t.replace(".","-")); j=bisect.bisect_right(days,fd)
+    if i is None or j>=D or not np.isfinite(M["P"][i,j]) or not .5<val/sh/max(M["P"][i,j],1e-9)<2: continue      # price paid must be near the market: no placements, no wrong tickers
+    b=B[i,j]; rel=" ".join(o[1] for o in own).lower(); ti=" ".join(o[2] for o in own).lower(); b["v"]+=val; b["own"].add(own[0][0]); b["rout"]|=rout
+    if "officer" in rel or "director" in rel: b["mg"]=b.get("mg",0)+val
+    if "officer" in rel: b["off"]+=val
+    if "director" in rel: b["dir"]+=val
+    if "ten" in rel and "officer" not in rel and "director" not in rel: b["ten"]+=val
+    if any(w in ti for w in("ceo","chief exec","cfo","chief fin","president")): b["top"]=b.get("top",0)+val
+    if after: b["frac"]=max(b["frac"],sh/after)
+W=C.defaultdict(list); [W[i].append((j,b)) for (i,j),b in B.items()]; EV=[]
+for i,L in W.items():
+    L.sort(key=lambda x:x[0])
+    for j,b in L:
+        q=[x for e,x in L if j-15<e<=j]; own=set().union(*[x["own"] for x in q]); EV.append((i,j,dict(b,n15=len(own),v15=sum(x["v"] for x in q),ins15=sum(x["off"]+x["dir"] for x in q),top15=sum(x.get("top",0) for x in q))))
+EV.sort(key=lambda x:x[1]); wk=lambda d: str(dt.date.fromisoformat(d).toordinal()//(7 if n<=10 else 28 if n<=20 else 91))
+def show(lab,f):
+    last={}; a=[]
+    for i,j,b in EV:
+        if not np.isfinite(SB[i,j]) or j-last.get(i,-99)<n or not f(i,j,b): continue
+        last[i]=j; a.append((SB[i,j],days[j]))
+    if len(a)<30: return print(f"  {lab:58s} n={len(a)}")
+    x=np.array([v for v,_ in a]); g=C.defaultdict(list); [g[wk(d)].append(v) for v,d in a]; m=x.mean(); se=np.sqrt(sum((sum(v)-len(v)*m)**2 for v in g.values()))/len(x); y=C.defaultdict(list); [y[d[:4]].append(v) for v,d in a]
+    print(f"  {lab:58s} n={len(x):5d} {m:+5.2f} med {np.median(x):+5.2f} t {m/se:+4.1f} up {100*(x>0).mean():.0f}% | "+" ".join(f"{q[2:]}:{np.mean(v):+.1f}" for q,v in sorted(y.items())))
+mg=lambda b:b.get("mg",0); print(per,n,"sessions")
+T={i:str(t) for t,i in M["T"].items()}; src={"y15":"ux15","old":"ux5","new":"ux2"}[per]; SP=json.load(open("spy15.json"))|json.load(open("spy5.json"))|json.load(open("spy2.json")); cache={}
+def rows(t):
+    if t not in cache: cache[t]={r[0]:r for r in json.load(open(f"../replay/{src}/{t}.json"))["rows"]}
+    return cache[t]
+INS=set((i,j+q) for i,j,b in EV for q in range(-10,15)); last={}; Q=[]
+P=[] if per=="y15" else json.load(open(f"port_{per}.json")); by=C.defaultdict(list); [by[t].append(d) for _,t,d,_ in P]
+for i,j,b in EV:
+    if not(mg(b)>=1e5 and r60[i,j]>=.2 and vol[i,j]>=.03 and dv[i,j]<50) or not np.isfinite(SB[i,j]) or j-last.get(i,-99)<n: continue
+    last[i]=j; m=np.where(ok[:,j]&(r60[:,j]>=.15)&(vol[:,j]>=.025)&(dv[:,j]<70))[0]; m=np.array([x for x in m if (x,j) not in INS]); dist=np.abs(np.log1p(r60[m,j])-np.log1p(r60[i,j]))*2+np.abs(np.log(vol[m,j]/vol[i,j]))+np.abs(np.log1p(r5[m,j])-np.log1p(r5[i,j])); w=m[np.argsort(dist)[:15]]; c=float(np.nanmean(fw[w,j]))
+    R=rows(T[i]); W=[R.get(x) for x in days[j:j+n]]; b5=[R[d] for d in days[j-21:j] if d in R]; atr=np.mean([max(y[2]-y[3],abs(y[2]-x[4]),abs(y[3]-x[4]))/y[4] for x,y in zip(b5,b5[1:])]) if len(b5)>10 else .05
+    tr={}
+    if W[0] and sum(x is None for x in W)<=5:
+        e=W[0][1] or W[0][4]; h=(SP[days[j+n-1]][1]/SP[days[j]][0]-1)*100 if days[j+n-1] in SP and days[j] in SP else 0
+        for k in(2,3.5,99):
+            sl=e*(1-k*atr); out=[x for x in W if x][-1][4]
+            for q,x in enumerate(W):
+                if x and x[3]<=sl: out=min(sl,(x[1] or sl) if q else sl); break
+            tr[k]=((out/e-1)*100-.6-h)
+    Q.append(dict(t=T[i],d=days[j],sb=SB[i,j],m=fw[i,j]-c,tr=tr,off=b["off"]>=1e5,ban=any(0<=dt.date.fromisoformat(days[j]).toordinal()-dt.date.fromisoformat(x).toordinal()<=28 for x in by[T[i]]),r60=r60[i,j],v=mg(b),nx=SB[i,j+1] if j+1<D else np.nan,own=len(b["own"]),frac=b["frac"],ten=b["ten"]>0,vol=vol[i,j],raw=fw[i,j]))
+def rep(lab,v):
+    v=[(x,d) for x,d in v if x is not None and np.isfinite(x)]
+    if len(v)<20: return print(f"  {lab:52s} n={len(v)} {np.mean([x for x,_ in v]) if v else 0:+.1f}")
+    x=np.array([a for a,_ in v]); g=C.defaultdict(list); [g[wk(d)].append(a) for a,d in v]; mm=x.mean(); se=np.sqrt(sum((sum(a)-len(a)*mm)**2 for a in g.values()))/len(x); y=C.defaultdict(list); [y[d[:4]].append(a) for a,d in v]; z=np.sort(x)
+    print(f"  {lab:52s} n={len(x):4d} {mm:+5.2f} med {np.median(x):+5.2f} t {mm/se:+4.1f} up {100*(x>0).mean():.0f}% w/o best 5% {z[:int(len(z)*.95)].mean():+.2f} | "+" ".join(f"{q[2:]}:{np.mean(a):+.1f}" for q,a in sorted(y.items())))
+rep("yardstick as in the test",[(q["sb"],q["d"]) for q in Q]); rep("15 nearest twins without a purchase",[(q["m"],q["d"]) for q in Q]); rep("bought one session later",[(q["nx"],q["d"]) for q in Q])
+for k in(2,3.5,99): rep(f"real trade, 0.6% costs, index hedge, stop {k} ATR",[(q["tr"].get(k),q["d"]) for q in Q])
+rep("under one of the bans",[(q["m"],q["d"]) for q in Q if q["ban"]]); rep("not under a ban",[(q["m"],q["d"]) for q in Q if not q["ban"]]); rep("an outside 10% owner too",[(q["m"],q["d"]) for q in Q if q["ten"]])
+rep("rise 20-50%",[(q["m"],q["d"]) for q in Q if q["r60"]<.5]); rep("rise 50%+",[(q["m"],q["d"]) for q in Q if q["r60"]>=.5]); rep("one buyer",[(q["m"],q["d"]) for q in Q if q["own"]==1]); rep("two or more",[(q["m"],q["d"]) for q in Q if q["own"]>1]); rep("officer",[(q["m"],q["d"]) for q in Q if q["off"]]); rep("$300k+",[(q["m"],q["d"]) for q in Q if q["v"]>=3e5]); rep("swing 5%+",[(q["m"],q["d"]) for q in Q if q["vol"]>=.05])
+json.dump(Q,open(f"payupfix_{per}{n}.json","w"),default=float); Q.sort(key=lambda q:-q["raw"]); print("  best",[(q["t"],q["d"],round(q["raw"])) for q in Q[:7]],"worst",[(q["t"],q["d"],round(q["raw"])) for q in Q[-6:]])

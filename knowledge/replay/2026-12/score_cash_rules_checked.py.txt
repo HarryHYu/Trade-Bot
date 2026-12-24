@@ -1,0 +1,65 @@
+# quarters of cash left (SEC company data, used only 50 days after a quarter ends, 95 after a year ends) and a price spike
+import sys,json,glob,importlib,bisect,os,numpy as np,collections as C,datetime as dt; per=sys.argv[1]; n=int(sys.argv[2]); E=importlib.import_module("ev" if per=="new" else "ev5"); import ctl
+rwonly=True
+lo,hi=("2025-10-01","2026-12-31") if per=="new" else ("2022-01-01","2025-09-26")
+M=E.load(n); SB=M["ab"]; days=[str(d) for d in M["days"]]; N=len(M["T"]); D=len(days)
+cik={}; PF={}
+for f in glob.glob(("sub" if per=="new" else "sub5")+"/*.json"):
+    d=json.load(open(f)); i=M["T"].get(d["tk"])
+    if i is not None: cik.setdefault(str(d["cik"]),[]).append(i); o="sub5/"+os.path.basename(f) if per=="new" else "sub/"+os.path.basename(f); PF[str(d["cik"])]=sorted({(x[0],x[1]) for x in d["rows"]+(json.load(open(o))["rows"] if os.path.exists(o) else []) if x[1] in("10-Q","10-K","10-KT","10-QT")})
+F=lambda t,p:(lambda g: json.load(open(g)) if os.path.exists(g) else {})(f"frames/{t}_{p}.json")
+RW=np.full((N,D),np.nan); LQ=RW.copy(); qs=[(y,q) for y in range(2021,2027) for q in(1,2,3,4) if (y,q)<=(2026,3)]
+miss=0; lagd=[]
+for y,q in qs:
+    p=f"CY{y}Q{q}"; end=dt.date(y,q*3,30); av=(end+dt.timedelta(days=95 if q==4 else 50)).isoformat(); k0=bisect.bisect_left(days,av)
+    cash,tot=F("CashAndCashEquivalentsAtCarryingValue",p+"I"),F("CashCashEquivalentsAndShortTermInvestments",p+"I"); r=F("CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",p+"I"); st=[F(t,p+"I") for t in("ShortTermInvestments","MarketableSecuritiesCurrent","AvailableForSaleSecuritiesDebtSecuritiesCurrent")]
+    inc=[F(t,p) for t in("OperatingIncomeLoss","NetIncomeLoss")]; yr=[F(t,f"CY{y}") for t in("OperatingIncomeLoss","NetIncomeLoss")] if q==4 else None; prev=[[F(t,f"CY{y}Q{k}") for k in(1,2,3)] for t in("OperatingIncomeLoss","NetIncomeLoss")] if q==4 else None
+    for c,ii in cik.items():
+        a=(cash.get(c) or r.get(c) or [0,None])[1]
+        if a is None and c not in tot: continue
+        liq=max((a or 0)+max([s[c][1] for s in st if c in s] or [0]),tot[c][1] if c in tot else 0); b=None
+        for j in(0,1):
+            if c in inc[j]: b=inc[j][c][1]; break
+            if q==4 and c in yr[j]: pv=[x[c][1] for x in prev[j] if c in x]; b=yr[j][c][1]-sum(pv) if len(pv)==3 else yr[j][c][1]/4; break
+        if b is None: continue
+        e=(cash.get(c) or r.get(c) or tot.get(c))[0]; pf=PF[c]; z=bisect.bisect_right(pf,((dt.date.fromisoformat(e)+dt.timedelta(days=12)).isoformat(),"")); late=(dt.date.fromisoformat(e)+dt.timedelta(days=200)).isoformat()
+        if z>=len(pf) or pf[z][0]>late: miss+=1; continue
+        kk=bisect.bisect_right(M["opens"],pf[z][0]); lagd.append((dt.date.fromisoformat(pf[z][0][:10])-dt.date.fromisoformat(e)).days)
+        for i in ii: RW[i,kk:]=liq/-b if b<0 else 99; LQ[i,kk:]=liq/1e6
+Cl=M["C"]; r5=np.full((N,D),np.nan); r5[:,6:]=Cl[:,5:-1]/Cl[:,:-6]-1        # five sessions up to the close before entry
+print("filing days after the quarter: median",np.median(lagd),"90th",np.quantile(lagd,.9),"| no filing found",miss,"of",miss+len(lagd))
+K=np.array([lo<=d<=hi for d in days]); ok=np.isfinite(SB)&np.isfinite(RW)&K
+print(per,n,"sessions; stocks with numbers",int((np.isfinite(RW)&K).any(1).sum()))
+def show(lab,m):
+    a=[];last={}
+    for i,k in zip(*np.where(m)):
+        if k-last.get(i,-99)>=max(10,n): last[i]=k; a.append((SB[i,k],days[k]))
+    y=C.defaultdict(list); [y[x[1][:4]].append(x[0]) for x in a]; yy=" ".join(f"{q[2:]}:{np.mean(v):+.1f}({len(v)})" for q,v in sorted(y.items()))
+    s=E.summ([x[0] for x in a],[x[1] for x in a]); print(f"  {lab:52s}",f"n={s[0]:5d} {s[1]:+6.2f} med {s[2]:+6.2f} t {s[3]:+5.1f} up {s[4]:.0f}% | {yy}" if s else f"n={len(a)}")
+V=(M["vol"]>=.04); big=(M["dv"]>=20)&(M["P"]>=5)
+
+S="/tmp/claude-0/-home-user-trade-bot/be52eb79-90d2-5f90-97b7-511b4804d4a5/scratchpad"; SP=json.load(open("spy5.json"))|json.load(open("spy2.json")); src="ux5" if per=="old" else "ux2"; cache={}
+def rows(t):
+    if t not in cache: cache[t]={r[0]:r for r in json.load(open(f"{S}/replay/{src}/{t}.json"))["rows"]}
+    return cache[t]
+c2={i:c for c,ii in cik.items() for i in ii}
+A=[a for a in json.load(open(f"port_{per}.json")) if a[2]>="2022-01-01"]; ix={d:i for i,d in enumerate(days)}; L=[]; last={}; H=20
+for r,t,d,stop in sorted(A,key=lambda x:x[2]):
+    j=ix.get(d); i=M["T"].get(t)
+    if j is None or i is None or j-last.get((r,t),-99)<14 or j+H>=len(days): continue
+    R=rows(t); w=[R.get(x) for x in days[j:j+H]]
+    if w[0] is None or sum(x is None for x in w)>5: continue
+    last[r,t]=j; pre=M["dv"][i,max(j-6,0)]; q=RW[i,j]; g="under 4" if q<4 else "4 or more" if q>=4 else "no numbers"; g="10-Q filer, unreadable" if g=="no numbers" and any((dt.date.fromisoformat(d)-dt.timedelta(days=400)).isoformat()<=x[0][:10]<d for x in PF.get(c2.get(i),[])) else g; L.append((r,g,d,j,w,50 if pre>=20 else 150,stop,q))
+def trade(d,j,w,fee,stop,n):
+    e=w[0][1] or w[0][4]; sl=(1+stop)*e; out=None; m=n; c=[x for x in w[:n] if x]
+    for q,r in enumerate(w[:n]):
+        if r and r[2]>=sl: out=max(sl,(r[1] or sl) if q else sl); m=q+1; break
+    out=out or c[-1][4]; h=(SP[days[j+m-1]][1]/SP[d][0]-1)*100 if days[j+m-1] in SP and d in SP else 0; return -(out/e-1)*100-1-fee/252*m+h
+print(per,"realistic: stop, 1% costs, 50 or 150% a year to borrow, index hedge; never capped")
+for n in(5,):
+    for r in("doubled","halted","doubled+halted","new_shares","all three"):
+        for g in("no numbers","10-Q filer, unreadable"):
+            v=[(trade(*x[2:7],n),x[2]) for x in L if (r in(x[0],"all three") or r=="doubled+halted" and x[0]!="new_shares") and (g in("all",x[1]) or g=="under 4 or none" and x[1]!="4 or more")]
+            if len(v)<30: print(f"  {n:2d} {r:15s}{g:16s} n={len(v)}"+(f" {np.mean([a for a,_ in v]):+.1f}" if v else "")); continue
+            s=E.summ([a for a,_ in v],[b for _,b in v]); y=C.defaultdict(list); [y[b[:4]].append(a) for a,b in v]
+            print(f"  {n:2d} {r:15s}{g:16s} n={s[0]:3d} {s[1]:+5.1f} med {s[2]:+5.1f} t {s[3]:+4.1f} won {s[4]:.0f}% 5% worst {np.percentile([a for a,_ in v],5):+.0f} | "+" ".join(f"{q[2:]}:{np.mean(a):+.0f}({len(a)})" for q,a in sorted(y.items())))
