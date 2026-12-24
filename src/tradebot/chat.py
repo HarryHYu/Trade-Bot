@@ -90,15 +90,16 @@ class Ctx:
         self.buttons: list[list[dict[str, str]]] = []
 
 
-def _kroot() -> Path:
-    return get_settings().knowledge_dir.resolve()
+def _kroots() -> list[Path]:
+    """The desk's knowledge base, and the bot's own notes, which are laid out the same way."""
+    return [get_settings().knowledge_dir.resolve(), get_settings().notes_dir.resolve()]
 
 
-def _safe_path(rel: str) -> Path:
-    p = (_kroot() / rel).resolve()
-    if not p.is_relative_to(_kroot()):
+def _safe_paths(rel: str) -> list[Path]:
+    ps = [(root / rel).resolve() for root in _kroots()]
+    if not all(p.is_relative_to(root) for p, root in zip(ps, _kroots())):
         raise ValueError("path outside knowledge base")
-    return p
+    return [p for p in ps if p.is_file()] or ps[:1]
 
 
 def run_tool(name: str, inp: dict[str, Any], ctx: Ctx) -> str:
@@ -125,14 +126,14 @@ def run_tool(name: str, inp: dict[str, Any], ctx: Ctx) -> str:
                 rows = [dict(r) for r in c.execute(sqltext(q)).mappings().fetchmany(100)]
         return json.dumps(rows, default=str)[:30000]
     if name == "list_knowledge":
-        return "\n".join(str(p.relative_to(_kroot())) for p in sorted(_kroot().rglob("*")) if p.is_file())[:20000]
+        return "\n".join(sorted({str(p.relative_to(root)) for root in _kroots() for p in root.rglob("*") if p.is_file()}))[:20000]
     if name == "read_knowledge":
-        return _safe_path(inp["path"]).read_text()[:40000]
+        return "\n\n".join(p.read_text()[:40000] for p in _safe_paths(inp["path"]))
     if name == "scorecard":
         from . import budget, ledger, review
         return (review.build() + "\n\n" + budget.status() + "\n\n" + ledger.report(chart=False))[:60000]
     if name == "account":
-        from .broker import Alpaca, get_broker
+        from .broker import get_broker
         b = get_broker()
         a = b.account()
         return json.dumps({"equity": a["equity"], "last_equity": a["last_equity"], "cash": a["cash"],
@@ -142,7 +143,7 @@ def run_tool(name: str, inp: dict[str, Any], ctx: Ctx) -> str:
         import matplotlib
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
-        from .broker import Alpaca, get_broker
+        from .broker import get_broker
         sym = inp["symbol"].upper()
         from . import market
         bars = [{"t": b["t"].isoformat(), "c": b["c"]} for b in market.bars(sym, "1y")][-int(inp.get("days") or 120):]
@@ -162,7 +163,7 @@ def run_tool(name: str, inp: dict[str, Any], ctx: Ctx) -> str:
         return f"Chart made and will be sent. Last close {bars[-1]['c']}, first {bars[0]['c']}."
     if name == "send_file":
         if inp.get("path"):
-            p = _safe_path(inp["path"])
+            p = _safe_paths(inp["path"])[-1]
         else:
             OUT_DIR.mkdir(parents=True, exist_ok=True)
             fname = re.sub(r"[^\w.\-]", "_", inp.get("filename") or "notes.txt")
@@ -187,7 +188,7 @@ def run_tool(name: str, inp: dict[str, Any], ctx: Ctx) -> str:
                            "keys_set": {n: bool(getattr(s, n)) for n in sorted(SECRET_SETTINGS)},
                            "risk": load_yaml("risk.yaml"), "strategy": load_yaml("strategy.yaml")}, default=str)
     if name == "propose_change":
-        from .config import EDITABLE_SETTINGS
+        from .config import EDITABLE_SETTINGS, same_kind
         target = inp.get("target", "risk")
         if target == "setting":
             if inp["key"].lower() not in EDITABLE_SETTINGS:
@@ -198,19 +199,22 @@ def run_tool(name: str, inp: dict[str, Any], ctx: Ctx) -> str:
             if inp["key"] not in cfg:
                 return f"Unknown key. Valid {target} keys: {', '.join(cfg)}"
             old = cfg[inp["key"]]
+            try:
+                inp = inp | {"value": same_kind(old, inp["value"])}
+            except (ValueError, TypeError) as e:
+                return f"Not a valid value for {inp['key']}: {e}"
         cid = uuid.uuid4().hex[:8]
         with session() as db:
             kv_set(db, f"cfg:{cid}", json.dumps(inp | {"target": target}))
-        ctx.buttons = [[{"text": f"Set {inp['key']} = {inp['value']}", "callback_data": f"c:{cid}"},
-                        {"text": "Cancel", "callback_data": f"x:{cid}"}]]
+        ctx.buttons += [[{"text": f"Set {inp['key']} = {inp['value']}"[:60], "callback_data": f"c:{cid}"},
+                         {"text": "Cancel", "callback_data": f"x:{cid}"}]]
         return f"Proposal shown to the owner: {target}.{inp['key']} {old} -> {inp['value']}."
     return f"Unknown tool {name}"
 
 
 def apply_change(cid: str, by: str) -> str:
-    import yaml
+    from .config import set_override, set_rule
     from .db import kv_get
-    from .knowledge import commit
     with session() as db:
         raw = kv_get(db, f"cfg:{cid}")
         if not raw:
@@ -218,22 +222,12 @@ def apply_change(cid: str, by: str) -> str:
         ch = json.loads(raw)
         kv_set(db, f"cfg:{cid}", "")
         target = ch.get("target", "risk")
-        if target == "setting":
-            from .config import set_override
-            old = getattr(get_settings(), ch["key"].lower())
-            try:
-                new = set_override(ch["key"], ch["value"])
-            except Exception as e:
-                return f"Could not apply: {e}"
-        else:
-            path = get_settings().config_dir / f"{target}.yaml"
-            data = yaml.safe_load(path.read_text())
-            old, new = data.get(ch["key"]), ch["value"]
-            data[ch["key"]] = new
-            path.write_text(yaml.safe_dump(data, sort_keys=False))
+        try:                # both are kept on the data volume: a change inside the git checkout would block the updates
+            old, new = (getattr(get_settings(), ch["key"].lower()), set_override(ch["key"], ch["value"])) if target == "setting" else \
+                set_rule(target, ch["key"], ch["value"])
+        except Exception as e:
+            return f"Could not apply: {e}"
         log_decision(db, "config_change", ch["key"], target=target, old=old, new=new, reason=ch["reason"], by=by)
-    if target != "setting":
-        commit(f"{target}.yaml: {ch['key']} {old} -> {new} ({ch['reason']})")
     return f"Done: {ch['key']} {old} -> {new}"
 
 

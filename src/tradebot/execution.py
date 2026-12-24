@@ -6,15 +6,18 @@ import datetime as dt
 import logging
 import time
 import uuid
+from typing import Any
 from zoneinfo import ZoneInfo
 
-from . import borrow, facts, hedge
+from . import borrow, facts, hedge, simbroker
 from .broker import get_broker
 from .config import get_settings, load_yaml
 from .db import Proposal, Thesis, is_halted, log_decision, select, session, utcnow
 from .risk import check_portfolio, exit_decision, size
+from .simbroker import ACTING
 
 log = logging.getLogger(__name__)
+WAIT_FOR_ROOM = dt.timedelta(minutes=30)                 # after the open: the trades that leave then make room for those that come in
 LIVE = ["proposed", "approved", "submitted", "filled"]   # proposal states that hold, or are about to hold, a position
 
 
@@ -42,7 +45,61 @@ def propose(thesis_id: int) -> list[int]:
     return []
 
 
+def retry_orders() -> None:
+    """Theses whose order could not be made because prices did not come: every ten minutes three times, then every hour, until the market they are
+    for has opened. An order is for the next open anyway, so nothing is lost by waiting; giving up after twenty minutes lost the trade."""
+    from .db import rules_todo
+    from .simbroker import market_open
+    with session() as db:
+        todo = rules_todo(db)
+    for tid, tries in todo.items():
+        with session() as db:
+            th = db.get(Thesis, int(tid))
+        start = simbroker.session_start(th.ticker) if th else None
+        ours = th and not ((th.meta or {}).get("enter") == "next_open" and start and start <= th.opened_at)        # the session it is for, not the one it was made in
+        late = tries >= 3 and (th is None or ours and market_open(th.ticker) or utcnow() - th.opened_at > dt.timedelta(days=5))
+        left = tries + 1
+        if tries < 3 or tries % 6 == 0 or late:         # once more before it is dropped
+            try:
+                propose_for_thesis(int(tid))
+                left = None
+            except Exception:
+                log.exception("proposal failed for thesis %s", tid)
+        if left and late:
+            left = None
+            if th:
+                with session() as db:
+                    log_decision(db, "proposal_blocked", tid, violations=["no prices to make the order with"])
+                _risk_reject(th, "no prices to make the order with")
+        with session() as db:
+            rules_todo(db, {tid: left})
+
+
+def recover() -> None:
+    """After a start: a tradable thesis that got as far as the database but not to its order, because the program was stopped in between."""
+    from .db import kv_get, kv_set, rules_todo
+    with session() as db:
+        since = kv_get(db, "orders_checked_from")
+        if not since:
+            kv_set(db, "orders_checked_from", utcnow().isoformat())       # older theses do not say whether they were looked at
+            return
+        start = max(dt.datetime.fromisoformat(since), utcnow() - dt.timedelta(hours=36))
+        for th in db.scalars(select(Thesis).where(Thesis.opened_at >= start, Thesis.status == "open", Thesis.tier.in_(["small", "standard", "big"]))):
+            if not (th.meta or {}).get("order_checked") and not db.scalar(select(Proposal.id).where(Proposal.thesis_id == th.id).limit(1)):
+                log.warning("thesis %s has no order yet, making it now", th.id)
+                rules_todo(db, {th.id: 0})
+
+
 def propose_for_thesis(thesis_id: int) -> list[int]:
+    """The order for a thesis, if the limits allow one. Raises when prices are missing."""
+    out = _propose(thesis_id)
+    with session() as db:
+        th = db.get(Thesis, thesis_id)
+        th.meta = (th.meta or {}) | {"order_checked": True}
+    return out
+
+
+def _propose(thesis_id: int) -> list[int]:
     s = get_settings()
     br = get_broker()
     with session() as db:
@@ -137,10 +194,9 @@ def _risk_reject(th: Thesis, why: str) -> None:
 
 
 def auto_approve(ids: list[int]) -> None:
-    from .db import kv_get
     s = get_settings()
     with session() as db:
-        mode = kv_get(db, "approval_mode", s.approval_mode)  # /mode from Telegram overrides .env
+        mode = s.approval_mode
         if s.broker == "sim" and s.paper_autotrade:
             mode = "auto"   # paper money: the desk trades by itself and is judged by the ledger
         if mode == "manual":
@@ -163,10 +219,10 @@ def decide(proposal_id: int, approve: bool, by: str) -> str:
     return f"#{proposal_id} {'approved' if approve else 'rejected'}"
 
 
-def _created_this_session(p: Proposal) -> bool:
-    from .simbroker import session_start
-    start = session_start(p.symbol)
-    return bool(start and p.created_at and p.created_at >= start)
+def _made_this_session(th: Thesis) -> bool:
+    """The idea, not its order: an order that came late because there were no prices is for the open that has just been."""
+    start = simbroker.session_start(th.ticker)
+    return bool(start and th.opened_at and th.opened_at >= start)
 
 
 def _just_split(symbol: str) -> str | None:
@@ -210,6 +266,28 @@ def _out_of_reach(br, p: Proposal) -> str | None:
     return f"the stock was split on {since[-1]}, after this was decided" if since else None
 
 
+def _no_room(br: Any, p: Proposal, th: Thesis | None) -> str | None:
+    """The account's limits once more, at the moment of buying: a night's ideas were each checked against what was held then, not against each other."""
+    acct = br.account()
+    equity = float(acct["equity"])
+    own = [x for x in br.positions() if x["symbol"] != hedge.symbol()]
+    found = check_portfolio(p.symbol, p.notional or 0, equity, own, (equity / float(acct["last_equity"]) - 1) * 100, th.tier if th else "small", "long" if p.side == "buy" else "short")
+    return "; ".join(found) or None
+
+
+def _same_money(br: Any, p: Proposal) -> None:
+    """The same amount of money when the price has risen since the order was made. With the old number of shares a short in a stock that gaps up by
+    80% would be 80% too big, and it is the squeezed ones that gap."""
+    fits = (p.notional or p.qty * p.entry_ref_price) / br.last_price(p.symbol)      # from the planned money: a second try must not shrink it twice
+    if p.qty <= fits * 1.01:
+        return
+    with session() as db:
+        row = db.get(Proposal, p.id)
+        less = round(fits, 4) if load_yaml("risk.yaml").get("fractional_shares") or p.qty % 1 else max(int(fits), 1)
+        row.risk_usd = p.risk_usd * less / p.qty if p.risk_usd else p.risk_usd         # sync_fills widens the stop with the price again
+        row.qty = p.qty = less
+
+
 def _parent_gone(p: Proposal) -> bool:
     """A hedge leg waits for its main leg, and is dropped with it."""
     with session() as db:
@@ -233,13 +311,27 @@ def execute_approved() -> int:
     for p in approved:
         if not br.clock(p.symbol)["is_open"]:
             continue   # each exchange on its own hours; the order waits for the open
-        if p.role == "main":
+        with session() as db:
+            th = db.get(Thesis, p.thesis_id) if p.thesis_id else None
+        try:
+            sent = br.order_by_client_id(p.client_order_id)
+        except Exception:
+            log.exception("could not ask for the order of %s", p.symbol)
+            continue
+        if sent:                        # the program stopped between sending it and noting that: it must not be dropped now, the position may exist
             with session() as db:
-                th = db.get(Thesis, p.thesis_id) if p.thesis_id else None
-            if th and (th.meta or {}).get("enter") == "next_open" and _created_this_session(p):
+                db.get(Proposal, p.id).state = "submitted"
+            n += 1
+            continue
+        if p.role == "main":
+            if th and (th.meta or {}).get("enter") == "next_open" and _made_this_session(th):
                 continue
             try:
-                why = _chasing_now(br, p) or _out_of_reach(br, p) or (borrow.refusal(p.symbol, p.qty) if p.side == "sell" else next((f"not buying: {x}" for x in facts.no_buy(p.symbol)), None))
+                why = ("its idea was dropped meanwhile" if th and th.status != "open" else None) or _chasing_now(br, p) or _out_of_reach(br, p) or (borrow.refusal(p.symbol, p.qty) if p.side == "sell" else next((f"not buying: {x}" for x in facts.no_buy(p.symbol)), None))
+                full = None if why else _no_room(br, p, th)
+                if full and utcnow() - (simbroker.session_start(p.symbol) or dt.datetime.min) < WAIT_FOR_ROOM:
+                    continue            # what leaves at the open has not all traded yet
+                why = why or full
             except Exception:
                 log.exception("last check of %s failed, again on the next pass", p.symbol)
                 continue
@@ -253,31 +345,65 @@ def execute_approved() -> int:
                 continue
         elif _parent_gone(p):
             continue
-        try:
-            # Plain market entry. Stops, trailing, targets and time stops are managed by manage_exits.
-            o = br.submit_bracket(p.symbol, p.side, p.qty, None, None, p.client_order_id)
+        with ACTING:                    # /flatten waits for the order that is on its way, and sees it
             with session() as db:
-                row = db.get(Proposal, p.id)
-                row.state, row.broker_order_id = "submitted", o["id"]
-                log_decision(db, "submitted", p.id, order=o["id"], borrow=borrow.look(p.symbol) if p.side == "sell" and p.role == "main" else None)
-            n += 1
-        except Exception as e:
-            log.exception("submit failed for %s", p.id)
-            with session() as db:
-                db.get(Proposal, p.id).note = f"submit error: {e}"
+                if is_halted(db):       # /halt or /flatten came while this pass was running
+                    break
+                if db.get(Proposal, p.id).state != "approved":          # or /resetpaper did
+                    continue
+            try:
+                # Plain market entry. Stops, trailing, targets and time stops are managed by manage_exits.
+                if p.role == "main" and p.entry_ref_price:
+                    _same_money(br, p)
+                o = br.submit_bracket(p.symbol, p.side, p.qty, None, None, p.client_order_id)
+                with session() as db:
+                    row = db.get(Proposal, p.id)
+                    row.state, row.broker_order_id = "submitted", o["id"]
+                    log_decision(db, "submitted", p.id, order=o["id"], borrow=borrow.look(p.symbol) if p.side == "sell" and p.role == "main" else None)
+                n += 1
+            except Exception as e:
+                log.exception("submit failed for %s", p.id)
+                with session() as db:
+                    db.get(Proposal, p.id).note = f"submit error: {e}"
     return n
+
+
+def _hold_until(symbol: str, filled: dt.datetime, days: float) -> dt.datetime:
+    """The same time of day so many sessions later. A fill of the first half hour leaves with the opening bell, so that its place is free for the
+    orders of that open: at the very minute of its fill it left just after they had been turned away."""
+    from .market import sessions_later
+    from .simbroker import NY, _exchange
+    ex = _exchange(symbol)
+    tz = ZoneInfo(ex[0] if ex else "UTC")
+    at = filled.replace(tzinfo=dt.UTC).astimezone(tz)
+    clock = at.time()
+    if ex and dt.timedelta(0) <= at - dt.datetime.combine(at.date(), ex[1], tz) < WAIT_FOR_ROOM:
+        clock = ex[1]
+    return dt.datetime.combine(sessions_later(at.date(), round(days), us=tz == NY), clock, tz).astimezone(dt.UTC).replace(tzinfo=None)
 
 
 def sync_fills() -> None:
     from . import recorder
-    br = get_broker()
-    held = {p["symbol"] for p in br.positions()}
-    filled, closed = [], []
+    with ACTING:                        # not while another thread buys or closes: what it holds and what is on file would not match
+        filled, closed = _book_fills(get_broker())
+    _tell_fills(filled)
+    for pid in closed:
+        recorder.on_close(pid)
+
+
+def _book_fills(br: Any) -> tuple[list[int], list[int]]:
+    held = br.symbols() if hasattr(br, "symbols") else {p["symbol"] for p in br.positions()}
+    filled, closed, orders = [], [], {}
     with session() as db:
-        for p in db.scalars(select(Proposal).where(Proposal.state.in_(["submitted", "filled"]))):
-            o = br.order_by_client_id(p.client_order_id)
-            if not o:
-                continue
+        rows = db.execute(select(Proposal.id, Proposal.client_order_id).where(Proposal.state.in_(["submitted", "filled"]))).all()
+    for pid, cid in rows:               # outside any write: the simulator may fill one now, and needs the database for that itself
+        try:
+            orders[pid] = br.order_by_client_id(cid)
+        except Exception:
+            log.exception("could not ask for the order of proposal %s", pid)
+    with session() as db:
+        for p in db.scalars(select(Proposal).where(Proposal.id.in_([k for k, o in orders.items() if o]), Proposal.state.in_(["submitted", "filled"]))):
+            o = orders[p.id]
             if p.state == "submitted" and o["status"] == "filled":
                 p.state, p.fill_price = "filled", float(o["filled_avg_price"])
                 p.filled_at, p.peak_price = utcnow(), p.fill_price
@@ -286,7 +412,7 @@ def sync_fills() -> None:
                     p.stop_price, p.take_profit, p.risk_usd = (x * k if x else x for x in (p.stop_price, p.take_profit, p.risk_usd))
                 th = db.get(Thesis, p.thesis_id) if p.thesis_id else None
                 days = ((th.meta or {}).get("time_stop_days") if th else None) or load_yaml("strategy.yaml").get("default_time_stop_days", 5)
-                p.hold_until = p.filled_at + dt.timedelta(days=round(days * 7 / 5))  # trading days -> calendar
+                p.hold_until = _hold_until(p.symbol, p.filled_at, days)
                 filled.append(p.id)
             elif p.state == "submitted" and o["status"] in ("canceled", "expired", "rejected"):
                 p.state = "canceled"
@@ -299,10 +425,15 @@ def sync_fills() -> None:
                     p.pnl_usd = (p.exit_price - p.fill_price) * p.qty * sign
                 log_decision(db, "closed", p.id, pnl=p.pnl_usd)
                 closed.append(p.id)
+    return filled, closed
+
+
+def _tell_fills(filled: list[int]) -> None:
+    from . import recorder
     for pid in filled:
         recorder.on_fill(pid)
         try:
-            from .telegram import send
+            from .telegram import send_later
             with session() as db:
                 p = db.get(Proposal, pid)
                 th = db.get(Thesis, p.thesis_id) if p.thesis_id else None
@@ -310,20 +441,50 @@ def sync_fills() -> None:
                        f"(${p.notional or 0:,.0f}, stop {p.stop_price or 0:.2f}, target {p.take_profit or 0:.2f})"
                        + (f"\n[{th.tier}] {th.driver[:200]}" if th else ""))
             if p.role == "main":
-                send(msg, topic="Alerts")
+                send_later(msg, topic="Alerts")
         except Exception:
             log.exception("fill alert failed")
-    for pid in closed:
-        recorder.on_close(pid)
 
 
-def halt(flatten: bool = False) -> None:
+def halt(flatten: bool = False) -> str:
+    """No new orders. With flatten, close everything too, one by one: a holding without a price must not keep the others open."""
     from .db import kv_set
     with session() as db:
         kv_set(db, "halted", "1")
         log_decision(db, "halt", "", flatten=flatten)
-    if flatten:
-        get_broker().close_all()
+    if not flatten:
+        return ""
+    br = get_broker()
+    if not hasattr(br, "lost"):                 # a real broker closes everything itself; sync_fills books it
+        br.close_all()
+        return "Flattening all positions."
+    done, left = [], {}
+    try:
+        br.adjust_splits()
+    except Exception:
+        log.exception("splits not looked up before flattening")
+    from .simbroker import SimOrder, quote
+    with ACTING, session() as db:               # an order that is on its way is finished first, and closed with the rest
+        for o in db.scalars(select(SimOrder).where(SimOrder.status == "new")):
+            o.status = "canceled"
+    sync_fills()
+    with session() as db:
+        rows = {p.symbol: p for p in db.scalars(select(Proposal).where(Proposal.state == "filled", Proposal.role == "main"))}
+    for h in br.positions():
+        s = h["symbol"]
+        try:
+            if not .7 < quote(s) / float(h["current_price"]) < 1.43:
+                raise ValueError("its price jumped, perhaps a split")
+            if s in rows:
+                _close(br, rows[s], "flattened", float(h["current_price"]))
+            else:
+                br.close_position(s)
+            done.append(s)
+        except Exception as e:
+            log.exception("could not flatten %s", s)
+            left[s] = str(e)
+    return f"Closed {len(done)}: {', '.join(done) or 'nothing was open'}." + (
+        f"\nNOT closed: {', '.join(left)} (no sure price right now). Their stops keep running; send /flatten again later." if left else "")
 
 
 def manage_exits() -> int:
@@ -336,6 +497,7 @@ def manage_exits() -> int:
     n = 0
     with session() as db:
         rows = db.scalars(select(Proposal).where(Proposal.state == "filled", Proposal.role == "main")).all()
+    _close_legs(br)
     for p in rows:
         gone = p.symbol in lost
         if p.symbol not in held or not p.fill_price or not (gone or br.clock(p.symbol)["is_open"]):
@@ -356,29 +518,52 @@ def manage_exits() -> int:
             row.stop_price, row.peak_price = new_stop, peak
         if not reason:
             continue
-        out = br.close_position(p.symbol, lost[p.symbol]) if gone else br.close_position(p.symbol)
+        try:
+            _close(br, p, reason, px, lost.get(p.symbol))
+            n += 1
+        except Exception:                       # one that cannot be closed now must not keep the stops of the others from working
+            log.exception("could not close %s", p.symbol)
+    return n
+
+
+def _close_legs(br: Any) -> None:
+    """Hedge legs whose main trade is closed. Outside the write that closed it: this asks for prices and writes to the database itself."""
+    with session() as db:
+        legs = [(h.id, h.symbol, db.get(Proposal, h.parent_id)) for h in db.scalars(select(Proposal).where(Proposal.role == "hedge", Proposal.state == "filled"))]
+    for hid, symbol, main in legs:
+        if not main or main.state != "closed":
+            continue
+        try:
+            br.close_position(symbol)
+        except Exception:
+            log.exception("hedge close failed %s, again on the next pass", symbol)
+            continue
+        with session() as db:
+            h = db.get(Proposal, hid)
+            h.state, h.closed_at, h.exit_reason = "closed", utcnow(), f"main_{main.exit_reason}"
+
+
+def _close(br: Any, p: Proposal, reason: str, px: float, at: float | None = None) -> None:
+    """Close a trade and its hedge leg, book what the account really made, and say so. `at`: the price for one that has no market any more."""
+    with ACTING:
+        with session() as db:
+            if db.get(Proposal, p.id).state != "filled":            # a stop and /flatten at the same moment: the other one was faster
+                return
+        out = br.close_position(p.symbol, at) if at else br.close_position(p.symbol)
         out = out if isinstance(out, dict) else {}
         px = out.get("filled_avg_price") or px
         fees = (out.get("commission") or 0) + (out.get("borrowing") or 0) + ((br.order_by_client_id(p.client_order_id) or {}).get("commission") or 0)
         with session() as db:
             row = db.get(Proposal, p.id)
             row.exit_price, row.exit_reason = px, reason
-            row.pnl_usd = net = (px - row.fill_price) * row.qty * (1 if row.side == "buy" else -1) - fees          # what the account really made
+            row.pnl_usd = net = (px - row.fill_price) * row.qty * (1 if row.side == "buy" else -1) - fees
             row.state, row.closed_at = "closed", utcnow()
             log_decision(db, "closed", p.id, reason=reason, price=px, pnl=row.pnl_usd)
-            for h in db.scalars(select(Proposal).where(Proposal.parent_id == p.id, Proposal.state == "filled")):
-                try:
-                    br.close_position(h.symbol)
-                except Exception:
-                    log.exception("hedge close failed %s", h.symbol)
-                h.state, h.closed_at, h.exit_reason = "closed", utcnow(), f"main_{reason}"
-        from . import recorder
-        recorder.on_close(p.id)
-        from .telegram import send
-        send(f"EXIT {p.symbol} ({reason}) @ {px:.2f}  pnl ${net:,.0f}",
-             topic="Alerts")
-        n += 1
-    return n
+        _close_legs(br)
+    from . import recorder
+    recorder.on_close(p.id)
+    from .telegram import send_later
+    send_later(f"EXIT {p.symbol} ({reason}) @ {px:.2f}  pnl ${net:,.0f}", topic="Alerts")
 
 
 manage_stops = manage_exits  # backwards-compatible name

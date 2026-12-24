@@ -19,6 +19,7 @@ from typing import Any
 import feedparser
 import httpx
 
+from . import market
 from .config import get_settings, load_yaml
 from .db import Item, select, session
 
@@ -26,6 +27,9 @@ log = logging.getLogger(__name__)
 _lock, _next, _table_lock = threading.Lock(), [0.0], threading.Lock()
 _tickers: dict[str, Any] = {}
 _liquid: dict[tuple[str, str], float] = {}
+_refused: dict[str, tuple[int, float]] = {}      # stock -> how often in a row Yahoo gave no answer about it, and when last
+_asked = [0]                                      # prices asked for in this pass
+MOST_PRICES = 200                                 # a pass: after an outage hundreds are waiting, and a rush would only bring the next refusal
 MATERIAL_ITEMS = {"1.01", "1.02", "1.03", "1.05", "2.01", "2.02", "2.03", "2.04", "2.05", "2.06", "3.01", "3.02", "4.01", "4.02",
                   "5.01", "5.02", "7.01", "8.01"}
 
@@ -52,17 +56,29 @@ def ticker_for(cik: str) -> str | None:
     return _tickers["map"].get(str(int(cik)))
 
 
+class NoPrice(Exception):
+    """Yahoo gave no answer. That says nothing about the stock."""
+
+
 def traded_value(ticker: str) -> float:
-    """Average dollar value traded a day, cached for the day; 0 when unknown or under the price floor."""
+    """Average dollar value traded a day, cached for the day; 0 when Yahoo does not know the stock or it is under the price floor. Raises NoPrice when
+    there was no answer; the same stock is then asked for less and less often, and nobody is while Yahoo is away."""
     key = (ticker, dt.date.today().isoformat())
     if key not in _liquid:
-        from . import market
+        n, at = _refused.get(ticker, (0, 0.0))
+        if market.is_down() or _asked[0] >= MOST_PRICES or n and time.monotonic() - at < min(100 * 2 ** n, 7200):
+            raise NoPrice(ticker)
+        _asked[0] += 1
         try:
             b = market.bars(ticker, "1mo")
-            floor = load_yaml("strategy.yaml").get("research_filter", {}).get("min_price", 1.0)
-            _liquid[key] = sum(x["c"] * x["v"] for x in b) / len(b) if b and b[-1]["c"] >= floor else 0.0
-        except Exception:
-            _liquid[key] = 0.0
+        except Exception as e:
+            if "unknown symbol" not in str(e):
+                _refused[ticker] = n + 1, time.monotonic()
+                raise NoPrice(ticker) from e
+            b = []
+        _refused.pop(ticker, None)
+        floor = load_yaml("strategy.yaml").get("research_filter", {}).get("min_price", 1.0)
+        _liquid[key] = sum(x["c"] * x["v"] for x in b) / len(b) if b and b[-1]["c"] >= floor else 0.0
     return _liquid[key]
 
 
@@ -121,18 +137,24 @@ def insider_buys(xml: str, min_usd: float) -> str | None:
 def _one(form: str, e: Any, name: str, cik: str, cfg: dict[str, Any]) -> tuple[str, dict[str, Any] | None]:
     """Open one filing. Returns ("stored" candidate | reason it was skipped, item)."""
     from .collectors import _ts
+    from .newshares import FORMS, LOOSER
     tk, floor = ticker_for(cik), cfg.get("min_dollar_volume_usd", 5_000_000)
-    small = bool(tk) and tk not in cfg.get("watch", ()) and traded_value(tk) < floor
-    if not tk or small and (form != "4" or traded_value(tk) < min(floor, 2_000_000)):      # insiders.py was tested from $2M a day
+    if not tk:
         return "untradable", None
     items = re.findall(r"Item (\d\.\d\d)", e.get("summary", ""))
     if form == "8-K" and items and not MATERIAL_ITEMS & set(items):
         return "routine", None
-    from .newshares import FORMS
-    if form in FORMS and form != "424B5":      # the form type is the news: a prospectus is hundreds of pages, and newshares.py needs none of them
-        return "read", dict(source=f"sec/{form}", source_tier=1, external_id=e["id"], url=e["link"], title=f"{form} - {name} ({tk})",
-                            text=f"{FORMS[form]}. Not opened.", published_at=_ts(e.get("updated_parsed")), triaged=True,
-                            triage={"reason": "handled by the new-shares rule, not by a model"}, meta={"ticker": tk, "form": form, "items": []})
+    value = floor if tk in cfg.get("watch", ()) else traded_value(tk)
+    kind, small = "8-K 3.01" if form == "8-K" and "3.01" in items else form, value < floor
+    if small and (kind != "4" and kind not in LOOSER or value < min(floor, 2_000_000)):      # insiders.py and the two warnings were tested from $2M a day
+        return "untradable", None
+    # The form type is the news: a prospectus is hundreds of pages, and newshares.py needs none of them. A small company's listing notice is not
+    # stored as "sec/8-K", because the readers look through those.
+    if form in FORMS and form != "424B5" or small and kind in LOOSER:
+        return "read", dict(source=f"sec/{kind}", source_tier=1, external_id=e["id"], url=e["link"], title=f"{form} - {name} ({tk})",
+                            text=f"{FORMS[kind]}. Not opened.", published_at=_ts(e.get("updated_parsed")), triaged=True,
+                            triage={"reason": "handled by the new-shares rule, not by a model"},
+                            meta={"ticker": tk, "form": form, "items": items} | ({"rule_only": True} if small else {}))
     docs = documents(e["link"])
     if form == "4":
         x = next((u for _, u in docs if u.endswith(".xml") and "/xsl" not in u), None)
@@ -158,16 +180,24 @@ def _one(form: str, e: Any, name: str, cik: str, cfg: dict[str, Any]) -> tuple[s
 
 
 _done: dict[str, None] = {}      # filings already looked at and skipped, so the next pass does not reopen them
+_waiting: dict[str, tuple] = {}  # filings not finished yet (no price, no time, an error) and since when: they may leave the feed's first pages meanwhile
+NO_PRICE, NO_TIME, FAILED = "no price yet, will retry", "left for the next pass", "failed, will retry"
 
 
 def collect(seconds: float = 170) -> int:
-    """One pass over the latest filings. Whatever does not fit in the time is still in the feed for the next pass."""
+    """One pass over the latest filings and those still waiting from earlier passes."""
     from .collectors import store
     from .newshares import FORMS
     from .sources import list_active
     cfg = load_yaml("sources.yaml").get("filings", {}) | {"watch": {x.key.upper() for x in list_active("sec_ticker")}}   # watched names have no size floor
     end, why = time.monotonic() + seconds, Counter()
     todo: dict[str, tuple] = {}
+    _asked[0] = 0
+    if market._down[0] >= 5:      # one question tells whether Yahoo is back; if not, this pass asks for no other price
+        try:
+            market.chart("SPY", range="1d")
+        except LookupError:
+            pass
     for form in cfg.get("forms", ["8-K"]):
         for page in range(cfg.get("pages", 3)):
             owner = "only" if form == "4" else "exclude"
@@ -180,7 +210,7 @@ def collect(seconds: float = 170) -> int:
             ids = [e["id"] for e in feed.entries]
             with session() as db:
                 have = set(db.scalars(select(Item.external_id).where(Item.source.startswith("sec/"), Item.external_id.in_(ids))))
-            fresh = [e for e in feed.entries if e["id"] not in have and e["id"] not in _done]
+            fresh = [e for e in feed.entries if e["id"] not in have and e["id"] not in _done and e["id"] not in _waiting]
             for e in fresh:
                 m = re.match(r"(.+?) - (.+) \((\d{10})\) \((\w[\w ]*)\)$", e.get("title", ""))
                 if m and (m[1] == form or form in FORMS and m[1] in FORMS) and m[4] in ("Filer", "Issuer", "Subject"):   # S-1 also lists S-1/A
@@ -188,24 +218,33 @@ def collect(seconds: float = 170) -> int:
             if len(ids) < 100 or len(fresh) < 0.9 * len(ids):      # the last page, or one that overlaps what we already have
                 break
 
-    def work(a: tuple) -> tuple[str, str, dict[str, Any] | None]:
+    def work(eid: str) -> tuple[str, str, dict[str, Any] | None]:
+        a = _waiting[eid][:4]
         if time.monotonic() > end:
-            return a[1]["id"], "left for the next pass", None
+            return eid, NO_TIME, None
         try:
-            return a[1]["id"], *_one(*a, cfg)
+            return eid, *_one(*a, cfg)
+        except NoPrice:
+            return eid, NO_PRICE, None
         except Exception as ex:
             log.warning("filing %s failed: %s", a[1].get("link"), type(ex).__name__)
-            return a[1]["id"], "failed, will retry", None
+            return eid, FAILED, None
 
-    made = 0
+    made, old = 0, [k for k in _waiting if k not in todo]
+    _waiting.update({k: (*a, time.monotonic()) for k, a in todo.items()})
     with ThreadPoolExecutor(6) as ex:
-        for eid, reason, item in ex.map(work, todo.values()):   # stored from this thread only
+        for eid, reason, item in ex.map(work, [*todo, *old]):   # stored from this thread only
             why[reason] += 1
             if item:
                 made += store([item])
             elif reason in ("untradable", "routine", "nothing to read"):
                 _done[eid] = None
+            elif time.monotonic() - _waiting[eid][4] < (3 if reason == FAILED else 48) * 3600:
+                continue
+            _waiting.pop(eid)
+    while len(_waiting) > 5000:
+        _waiting.pop(next(iter(_waiting)))
     while len(_done) > 20000:
         _done.pop(next(iter(_done)))
-    log.info("filings: %s stored; %s", made, dict(why))
+    log.info("filings: %s stored, %s waiting; %s", made, len(_waiting), dict(why))
     return made

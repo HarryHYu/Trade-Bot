@@ -24,7 +24,30 @@ def test_groups_get_their_share_and_cannot_starve_others(tmp_path, monkeypatch):
 
 def test_deep_dives_get_their_money_in_three_parts(monkeypatch):
     monkeypatch.setattr(budget, "daily_allowance", lambda: 10.0)
-    monkeypatch.setattr(budget, "left", lambda g=None: 3.8)
-    for hour, want in ((1, 1.33), (12, 2.85), (21, 3.8)):
+    share = {"research": 3.8, "explore": 2.5}
+    monkeypatch.setattr(budget, "left", lambda g=None: share[g])
+    for hour, dives, explorers in ((1, 1.33, .375), (12, 2.85, 1.5), (21, 3.8, 2.5)):
         monkeypatch.setattr(budget, "utcnow", lambda: dt.datetime(2026, 12, 24, hour))
-        assert budget.left_now("research") == pytest.approx(want)
+        assert budget.left_now("research") == pytest.approx(dives) and budget.left_now("explore") == pytest.approx(explorers)
+
+
+def test_a_full_diligence_is_paid_from_the_day_and_not_from_the_research_share(tmp_path, monkeypatch):
+    db.init_db(f"sqlite:///{tmp_path}/b2.db")
+    monkeypatch.setattr(budget, "daily_allowance", lambda: 18.57)
+    with db.session() as x:
+        x.add(db.ApiUsage(key_index=0, model="m", purpose="full_diligence_judge", cost_usd=5.5))
+    assert budget.left("research") == pytest.approx(18.57 * .38) and budget.left() == pytest.approx(13.07)
+    with db.session() as x:
+        x.add(db.ApiUsage(key_index=0, model="m", purpose="triage", cost_usd=8.0))
+    assert budget.left("readers") == pytest.approx(18.57 * .2) and budget.left("research") == budget.left("explore") == pytest.approx(5.07 - 18.57 * .2)
+    from tradebot import diligence
+    asked = []
+
+    class Model:
+        def agent(self, purpose, *a, **k): asked.append(purpose) or 1 / 0
+        def parse(self, purpose, *a, **k): asked.append(purpose) or 1 / 0
+    monkeypatch.setattr(diligence, "claude", Model)
+    for fast in (True, False):
+        with pytest.raises(ZeroDivisionError):
+            diligence.run("brief", fast=fast)
+    assert {p.split("_")[0] for p in asked} == {"diligence", "full"} and "full_diligence_judge" in asked

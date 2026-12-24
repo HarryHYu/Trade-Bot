@@ -9,9 +9,10 @@ import logging
 from typing import Literal
 
 from pydantic import BaseModel, Field
+from sqlalchemy import update
 
 from .config import get_settings
-from .db import Item, Lead, Thesis, kv_get, kv_set, log_decision, select, session, utcnow
+from .db import ArmedOrder, Decision, Item, Lead, Thesis, kv_get, kv_set, log_decision, select, session, utcnow
 from .knowledge import profile_context, append_lesson
 from .llm import claude
 
@@ -29,7 +30,8 @@ For each item decide:
   matters even if you cannot name a ticker.
 - tickers: listed securities plausibly affected at first or second order (suppliers, buyers, competitors,
   substitutes, landlords, lenders), any exchange (e.g. MYR.AX, TBLD.L). May be empty.
-- novelty 0-1: how unlikely it is that the market already knows. Mainstream wire coverage = low.
+- novelty 0-1: how unlikely it is that the market already knows. Mainstream wire coverage = low. Published days ago, or a new
+  article about something that happened long ago: near 0.
 - materiality 0-1: size of the effect relative to the affected company's business.
 - urgency: now (breaking, confirmed, tradable today), soon, slow.
 - direction: up or down for the first ticker if the driver clearly implies one, else unclear.
@@ -58,7 +60,9 @@ def triage_pending(limit: int = 200) -> int:
     made = 0
     discards: list[tuple] = []
     for it in items:
-        body = f"SOURCE: {it.source} (tier {it.source_tier})\nTITLE: {it.title}\nMETA: {json.dumps(it.meta)[:500]}\n\n{it.text[:6000 if it.source.startswith('sec/') else 3000]}"
+        out = f"{it.published_at:%d %b %Y}" if it.published_at else "date unknown"
+        body = (f"PUBLISHED: {out}, TODAY: {utcnow():%d %b %Y}\nSOURCE: {it.source} (tier {it.source_tier})\nTITLE: {it.title}\n"
+                f"META: {json.dumps(it.meta)[:500]}\n\n{it.text[:6000 if it.source.startswith('sec/') else 3000]}")
         try:
             t = claude().parse("triage", s.triage_model, TRIAGE_SYSTEM, body, TriageOut, max_tokens=2000)
         except Exception as e:
@@ -280,13 +284,52 @@ def tier_for(t: ThesisOut) -> str:
     return "watch"
 
 
+DILIGENCE_USD = 5.0       # what a full run costs, 4 to 8 dollars. On 1 and 2 December three runs a day left nothing for any other group
+
+
+def _today() -> dt.datetime:
+    return utcnow().replace(hour=0, minute=0, second=0, microsecond=0)
+
+
 def diligence_budget_left() -> bool:
-    import datetime as _dt
-    from .db import Decision
-    start = utcnow().replace(hour=0, minute=0, second=0, microsecond=0)
+    """Full runs only; a run counts when it starts, because a broken one costs as much. Opus's own share for a day hardly ever holds the price of
+    one, and only 2 of its first 99 calls were big enough to need it, so it may take what the day has left, except the readers' share."""
+    from . import budget
     with session() as db:
-        n = len(db.scalars(select(Decision.id).where(Decision.kind == "diligence_run", Decision.ts >= start)).all())
-    return n < get_settings().max_diligence_per_day
+        n = len(db.scalars(select(Decision.id).where(Decision.kind == "diligence_started", Decision.ts >= _today())).all())
+    return n < get_settings().max_diligence_per_day and budget.left() - max(budget.left("readers"), 0) >= DILIGENCE_USD
+
+
+def _diligence(brief: str, ref: str, fast: bool = False) -> dict:
+    """Written down before it runs, and after two that broke off no third: a run that breaks off half way has cost its dollars too."""
+    from . import diligence
+    kind = "fast_diligence_started" if fast else "diligence_started"
+    with session() as db:
+        if _tries(db, ref, kind) >= 2:
+            raise RuntimeError(f"diligence of {ref} broke off twice")
+        log_decision(db, kind, ref)
+    out = diligence.run(brief, fast=True) if fast else diligence.run(brief)
+    with session() as db:
+        log_decision(db, kind.replace("started", "finished"), ref)
+    return out
+
+
+def _tries(db, ref: str, kind: str = "diligence_started") -> int:
+    """How many broke off: for a stock in the last week, for a thesis (its number) ever."""
+    since = dt.datetime.min if ref.isdigit() else utcnow() - dt.timedelta(days=7)
+    count = lambda k: len(db.scalars(select(Decision.id).where(Decision.kind == k, Decision.ref == ref, Decision.ts >= since)).all())
+    return count(kind) - count(kind.replace("started", "finished"))
+
+
+TIERS = ["watch", "small", "standard", "big"]
+
+
+def _judged(direction: str, dil: dict) -> str:
+    """The tier after diligence. A judge who sees the trade the other way round has not confirmed it."""
+    if dil["verdict"].get("direction", direction) == direction:
+        return dil["final_tier"]
+    dil["cap_reasons"] = [*(dil.get("cap_reasons") or []), "the judge sees it the other way round"]
+    return "watch"
 
 
 def _movers_context() -> str:
@@ -301,11 +344,18 @@ def _movers_context() -> str:
     return out
 
 
+def _first_out(item: Item) -> dt.datetime | None:
+    """When the news came out. A shortlisted idea carries the date of the flags it was built on, not of the moment it was picked."""
+    if item.source != "evaluator":
+        return item.published_at
+    at = (item.meta or {}).get("news_at")
+    return dt.datetime.fromisoformat(at) if at else None
+
+
 def _fact_sheet(ticker: str, item: Item) -> str:
     from . import facts
     try:
-        return facts.sheet(ticker, item.published_at if item.source != "evaluator" else (item.meta or {}).get("news_at") and
-                           dt.datetime.fromisoformat(item.meta["news_at"]))
+        return facts.sheet(ticker, _first_out(item))
     except Exception:
         log.exception("fact sheet failed for %s", ticker)
         return ""
@@ -360,22 +410,27 @@ def _research_lead(lead_id: int, fast: bool = False) -> int | None:
     s = get_settings()
     saved = f"research_note_{lead_id}"
     with session() as db:
+        # Three jobs can reach for the same emergency (the fast lane, the queue, the trigger that fired): the first one has it.
+        if not db.execute(update(Lead).where(Lead.id == lead_id, Lead.status == "new").values(status="researching")).rowcount:
+            return None
         lead = db.get(Lead, lead_id)
         item = db.get(Item, lead.item_id)
-        lead.status = "researching"
         note = kv_get(db, saved, "")
     ticker = lead.tickers[0]
     from . import market
+    from .facts import dated
+    first = _first_out(item)
+    when = dated(first) if item.source != "watch_recheck" else f"Now: {utcnow():%d %B %Y, %H:%M} UTC."
     px = []
     for tk in lead.tickers[:4]:
         try:
             snap = market.snapshot(tk)
-            if item.published_at:
-                snap["move_since_item_pct"] = market.move_since(tk, item.published_at)
+            if first:
+                snap["move_since_item_pct"] = market.move_since(tk, first)
             px.append(snap)
         except Exception:
             px.append({"symbol": tk, "error": "no price data"})
-    user = (f"LEAD (priority {lead.priority:.2f}, {lead.signal_kind}, urgency {lead.urgency}):\n{lead.theme}\n\n"
+    user = (f"{when}\nLEAD (priority {lead.priority:.2f}, {lead.signal_kind}, urgency {lead.urgency}):\n{lead.theme}\n\n"
             f"ORIGINAL ITEM [{item.source}, tier {item.source_tier}] {item.title}\n{item.url}\n{item.text[:8000]}\n\n"
             f"CANDIDATE TICKERS: {', '.join(lead.tickers)}\n"
             f"PRICE ACTION (use for the 'noticed' check; a big move since the item means the market may have it):\n"
@@ -389,30 +444,27 @@ def _research_lead(lead_id: int, fast: bool = False) -> int | None:
     tier = tier_for(out)
     dil = None
     if fast and tier in ("small", "standard", "big"):
-        brief = (f"TICKER {out.ticker}, {out.direction}. BREAKING DRIVER: {out.driver}\nMECHANISM: {out.mechanism}\n"
+        brief = (f"{when}\nTICKER {out.ticker}, {out.direction}. BREAKING DRIVER: {out.driver}\nMECHANISM: {out.mechanism}\n"
                  f"FIRST-PASS NOTE:\n{note[:8000]}")
         try:
-            from . import diligence
-            dil = diligence.run(brief, fast=True)
-            tier = min(dil["final_tier"], "small", key=["watch", "small", "standard", "big"].index)  # fast lane enters small
-            v = dil["verdict"]
-            out.probability, out.expected_move_pct, out.horizon_days = v["probability"], v["expected_move_pct"], v["horizon_days"]
+            dil = _diligence(brief, out.ticker.upper(), fast=True)
+            tier = min(_judged(out.direction, dil), "small", key=TIERS.index)  # fast lane enters small
         except Exception:
             log.exception("fast diligence failed for lead %s", lead_id)
             tier = "watch"
     elif tier in ("small", "standard", "big") and diligence_budget_left():
-        brief = (f"TICKER {out.ticker} ({out.security_type}), {out.direction}.\nDRIVER: {out.driver}\n"
+        brief = (f"{when}\nTICKER {out.ticker} ({out.security_type}), {out.direction}.\nDRIVER: {out.driver}\n"
                  f"MECHANISM: {out.mechanism}\nCATALYSTS: {'; '.join(out.catalysts)}\n"
                  f"FIRST-PASS NOTE:\n{note[:12000]}")
         try:
-            from . import diligence
-            dil = diligence.run(brief)
-            tier = dil["final_tier"]
-            v = dil["verdict"]
-            out.probability, out.expected_move_pct, out.horizon_days = v["probability"], v["expected_move_pct"], v["horizon_days"]
+            dil = _diligence(brief, out.ticker.upper())
+            tier = _judged(out.direction, dil)
         except Exception:
             log.exception("diligence failed for lead %s; capping at small", lead_id)
-            tier = "small" if tier != "watch" else tier
+    if dil is None:
+        tier = min(tier, "small", key=TIERS.index) if tier in TIERS else tier       # nobody has checked it
+    elif (v := dil["verdict"]).get("direction", out.direction) == out.direction:
+        out.probability, out.expected_move_pct, out.horizon_days = v["probability"], v["expected_move_pct"], v["horizon_days"]
     with session() as db:
         lead = db.get(Lead, lead_id)
         lead.resolved_at = utcnow()
@@ -427,6 +479,7 @@ def _research_lead(lead_id: int, fast: bool = False) -> int | None:
     if dismissed:
         from . import ledger
         ledger.reject((out.ticker or ticker).upper(), out.direction, "opus", out.summary, out.driver or lead.theme, lead_id=lead_id)
+        _recheck_done(item, None)
         return None
     with session() as db:
         lead = db.get(Lead, lead_id)
@@ -437,15 +490,16 @@ def _research_lead(lead_id: int, fast: bool = False) -> int | None:
                     catalysts=out.catalysts, kill_criteria=out.kill_criteria, summary=out.summary,
                     situation_snapshot=profile_context(out.ticker), evidence=[{"item": item.id, "note": note[:20000]}],
                     meta={"hedge_idea": out.hedge_idea, "call_5d": [out.direction_5d, out.p_beat_5d, out.exp_move_5d_pct], "diligence": out.diligence.model_dump(),
-                          "diligence_run": dil, "fast": fast, "full_diligence_done": bool(dil) and not fast})
+                          "diligence_run": dil, "fast": fast, "news_at": first and first.isoformat(), "full_diligence_done": bool(dil) and not fast})
         db.add(th)
         lead.status = "thesis" if tier != "watch" else "watch"
         db.flush()
         log_decision(db, "thesis_opened", th.id, tier=tier, ticker=th.ticker, summary=out.summary,
                      cap_reasons=(dil or {}).get("cap_reasons"))
         if dil:
-            log_decision(db, "diligence_run", th.id, ticker=th.ticker, final_tier=tier)
+            log_decision(db, "diligence_run", th.id, ticker=th.ticker, final_tier=tier, fast=fast)
         tid = th.id
+    _recheck_done(item, tid)
     try:                                    # bookkeeping: whatever goes wrong here must not cost the trade
         for u in out.situation_updates:
             append_lesson(out.ticker, out.security_type, "situation", u)
@@ -466,33 +520,69 @@ def _research_lead(lead_id: int, fast: bool = False) -> int | None:
     return tid
 
 
-def recheck_watch(days: int = 5, limit: int = 2) -> int:
-    """Watch-tier theses don't just sit there: after `days` they go back to Opus as a fresh lead with the old note, so a
-    trigger that fired (a report, a data release, a price move) turns into a trade or a closed idea."""
-    cutoff = utcnow() - dt.timedelta(days=days)
-    made = 0
+RECHECK_DAYS, STALE_DAYS = 5, 14
+
+
+def recheck_watch() -> int:
+    """Watch ideas don't just sit there: after five days they go back to Opus with the old note, so that a trigger that fired (a report, a
+    data release, a price move) turns into a trade or a closed idea. One a day, before every new pick, best first: those the price already
+    agrees with. The old thesis stays open until that is done; without a turn within two weeks it is closed as stale."""
+    from . import market
+    now = utcnow()
     with session() as db:
-        rows = db.scalars(select(Thesis).where(Thesis.tier == "watch", Thesis.status == "open", Thesis.opened_at < cutoff)
-                          .order_by(Thesis.opened_at)).all()
-        for th in rows:
-            if made >= limit:
-                break
-            if (th.meta or {}).get("rechecked"):
+        for th in db.scalars(select(Thesis).where(Thesis.tier == "watch", Thesis.status == "open", Thesis.opened_at < now - dt.timedelta(days=STALE_DAYS))):
+            th.status, th.closed_at = "closed", now
+            log_decision(db, "watch_stale", th.id, ticker=th.ticker, reason=f"no re-check within {STALE_DAYS} days")
+        checks = db.execute(select(Lead, Item.external_id).join(Item, Item.id == Lead.item_id).where(Item.source == "watch_recheck")).all()
+        for lead, ref in checks:
+            if lead.status == "new" and (th := db.get(Thesis, int(ref.split("-")[1]))) and (th.meta or {}).get("rechecked") and th.closed_at:
+                lead.status, lead.resolved_at = "expired", now
+        if any(l.status in ("new", "researching") or l.status in RULED and l.resolved_at and l.resolved_at >= _today() for l, _ in checks):
+            return 0
+        rows = [(t.id, t.ticker, t.direction, t.opened_at) for t in db.scalars(select(Thesis).where(
+            Thesis.tier == "watch", Thesis.status == "open", Thesis.opened_at < now - dt.timedelta(days=RECHECK_DAYS))) if not (t.meta or {}).get("rechecked")]
+    moved = {}
+    for tid, tk, direction, opened in rows:
+        try:
+            moved[tid] = (market.move_since(tk, opened) or 0) * (1 if direction == "long" else -1)
+        except Exception:
+            if no_prices_at_all():
+                return 0
+            moved[tid] = 0
+    for tid, tk, *_ in sorted(rows, key=lambda r: -moved[r[0]]):
+        try:
+            if untradable(tk):              # among others: a senior model ruled on this stock again in the meantime
                 continue
-            note = (th.evidence or [{}])[0].get("note", "")[:6000]
-            item = Item(source="watch_recheck", source_tier=2, external_id=f"recheck-{th.id}", title=f"Re-check watch: {th.ticker}",
-                        text=f"WATCH THESIS #{th.id} from {th.opened_at:%Y-%m-%d}, re-check whether its trigger fired.\n"
+        except Exception:
+            continue
+        with session() as db:
+            th = db.get(Thesis, tid)
+            item = Item(source="watch_recheck", source_tier=2, external_id=f"recheck-{tid}", title=f"Re-check watch: {tk}",
+                        text=f"WATCH THESIS #{tid} from {th.opened_at:%Y-%m-%d}, re-check whether its trigger fired.\n"
                              f"DRIVER: {th.driver}\nCATALYSTS: {'; '.join(th.catalysts or [])}\n"
-                             f"KILL: {'; '.join(th.kill_criteria or [])}\nEARLIER NOTE:\n{note}",
+                             f"KILL: {'; '.join(th.kill_criteria or [])}\nEARLIER NOTE:\n{(th.evidence or [{}])[0].get('note', '')[:6000]}",
                         published_at=th.opened_at, triaged=True)
             db.add(item)
             db.flush()
-            db.add(Lead(item_id=item.id, tickers=[th.ticker], theme=f"Re-check: {th.driver}", signal_kind="evaluated",
-                        priority=0.55, urgency="soon", summary="watch re-check"))
-            th.meta = (th.meta or {}) | {"rechecked": utcnow().isoformat()}
-            th.status = "closed"   # the re-check produces a new thesis if it is still alive
-            made += 1
-    return made
+            db.add(Lead(item_id=item.id, tickers=[tk], theme=f"Re-check: {th.driver}", signal_kind="evaluated",
+                        priority=1.0, urgency="soon", summary="watch re-check"))
+            th.meta = (th.meta or {}) | {"rechecked": now.isoformat()}
+        return 1
+    return 0
+
+
+def _recheck_done(item: Item, new_id: int | None) -> None:
+    """Opus has ruled on an old watch idea: a new thesis with its own triggers takes its place, or nothing does."""
+    if item.source != "watch_recheck":
+        return
+    with session() as db:
+        old = db.get(Thesis, int(item.external_id.split("-")[1]))
+        if old is None or old.tier != "watch":          # its price trigger fired meanwhile: it is a trade now
+            return
+        old.status, old.closed_at = "closed", old.closed_at or utcnow()
+        for o in db.scalars(select(ArmedOrder).where(ArmedOrder.thesis_id == old.id, ArmedOrder.status == "armed")):
+            o.status, o.note = "cancelled", f"re-check: replaced by thesis #{new_id}" if new_id else "re-check: idea dropped"
+        log_decision(db, "watch_rechecked", old.id, ticker=old.ticker, new_thesis=new_id)
 
 
 def clean_ticker(raw: str, fallback: list[str] | None = None) -> str:
@@ -504,19 +594,22 @@ def clean_ticker(raw: str, fallback: list[str] | None = None) -> str:
     return (fallback or ["UNKNOWN"])[0].upper()
 
 
-def untradable(ticker: str) -> str | None:
-    """Why a ticker should not get Opus research: researched very recently, or too small/illiquid to trade."""
+def untradable(ticker: str, since: dt.datetime | None = None) -> str | None:
+    """Why a ticker should not get Opus research: researched in the last days (or after `since`), or too small/illiquid to trade.
+    Raises when prices are missing for another reason than that the symbol does not exist: that says nothing about the idea."""
     from .config import load_yaml as _ly
     from . import market
     cfg = _ly("strategy.yaml").get("research_filter", {})
     from . import facts
-    seen = facts.last_look(ticker, utcnow() - dt.timedelta(days=cfg.get("dedupe_days", 5)))
+    seen = facts.last_look(ticker, since or utcnow() - dt.timedelta(days=cfg.get("dedupe_days", 5)))
     # A filing that arrived after our last look reopens the name; the same story on the same facts does not.
     if seen and not facts.new_since(ticker, seen):
         return f"already researched within {cfg.get('dedupe_days', 5)} days and nothing filed since"
     try:
         b = market.bars(ticker, "3mo")
-    except Exception:
+    except Exception as e:
+        if "unknown symbol" not in str(e):
+            raise
         return "no price data"
     if len(b) < 15:
         return "no price data"
@@ -533,136 +626,216 @@ def untradable(ticker: str) -> str | None:
     return None
 
 
+def no_prices_at_all() -> bool:
+    """Whether it is the price source that is down, or only this one stock that has none."""
+    from . import market
+    try:
+        market.chart("SPY", range="1d")
+        return False
+    except Exception:
+        return True
+
+
+class Outage(RuntimeError):
+    """No prices for anybody: nothing is judged, dropped or paid for until they are back."""
+
+
+def _refused(lead_id: int) -> bool:
+    """Whether this waiting idea cannot be worked on now: for good (then it leaves the queue), or because just this stock has no prices today."""
+    with session() as db:
+        lead = db.get(Lead, lead_id)
+        item, tk, theme = db.get(Item, lead.item_id), lead.tickers[0].upper(), lead.theme
+    try:                    # a trigger is there to look at a known idea again, but only once
+        why = untradable(tk, since=lead.created_at) if item.source == "armed_trigger" else untradable(tk)
+    except Exception:
+        if no_prices_at_all():
+            raise Outage from None
+        return True
+    if why:
+        from . import ledger
+        with session() as db:
+            row = db.get(Lead, lead_id)
+            if row.status != "new":
+                return True
+            row.status, row.notes, row.resolved_at = "filtered", why, utcnow()
+        ledger.reject(tk, None, "filter", why, theme, lead_id=lead_id)
+        _recheck_done(item, None)
+    return bool(why)
+
+
+RULED = ("dismissed", "thesis", "watch")
 QUEUE_HOURS = 48          # an idea nobody got to in two days is no longer about something happening now
 DAY_COSTS = 0.1           # and until then a day of waiting costs it one step of the evaluator's priority
 
 
-def expire_queue() -> int:
-    """Shortlisted ideas that waited too long. They stay on the scoreboard: the evaluator's pick was recorded when it was made."""
+def _queue(*kinds: str) -> list[int]:
+    """What waits for Opus: emergencies, then the day's re-check, then the picks, best and freshest first. A pick that broke off goes behind
+    the ones not tried yet, an emergency only after the second time, a re-check never (it keeps the next one waiting)."""
+    now = utcnow()
     with session() as db:
-        old = db.scalars(select(Lead).where(Lead.status == "new", Lead.signal_kind == "evaluated",
-                                            Lead.created_at < utcnow() - dt.timedelta(hours=QUEUE_HOURS))).all()
+        q = select(Lead, Item.source).join(Item, Item.id == Lead.item_id).where(Lead.status == "new")
+        rows = [x for x in db.execute(q.where(Lead.signal_kind.in_(kinds)) if kinds else q).all() if x[0].tickers]
+        rows.sort(key=lambda x: (x[1] != "watch_recheck" and max(0, (x[0].notes or "").count("interrupted") - (x[0].signal_kind == "emergency")),
+                                 x[0].signal_kind != "emergency", x[1] != "watch_recheck",
+                                 DAY_COSTS * (now - x[0].created_at).total_seconds() / 86400 - x[0].priority))
+        return [l.id for l, _ in rows]
+
+
+def expire_queue() -> int:
+    """Ideas that waited too long. They stay on the scoreboard: the evaluator's pick was recorded when it was made. Re-checks have their own limit."""
+    with session() as db:
+        old = db.scalars(select(Lead).join(Item, Item.id == Lead.item_id).where(
+            Lead.status == "new", Lead.signal_kind.in_(["evaluated", "emergency"]), Item.source != "watch_recheck",
+            Lead.created_at < utcnow() - dt.timedelta(hours=QUEUE_HOURS))).all()
         for r in old:
             r.status, r.resolved_at = "expired", utcnow()
         return len(old)
 
 
 def research_top(n: int = 2) -> list[int]:
-    """Opus deep dives on the evaluator's shortlist (best and freshest first), within the research budget and the daily cap."""
+    """Opus deep dives on what waits, within the research budget and the daily cap."""
     from . import budget
     s = get_settings()
-    day_start = utcnow().replace(hour=0, minute=0, second=0, microsecond=0)
     expire_queue()
     with session() as db:
-        done_today = len(db.scalars(select(Lead.id).where(Lead.resolved_at >= day_start, Lead.signal_kind == "evaluated",
-                                                          Lead.status.in_(["dismissed", "thesis", "watch"]))).all())
-        room = min(n, s.max_research_per_day - done_today)
-        if room <= 0:
-            return []
-        kinds = ["evaluated"] if s.job_on("evaluate") else None
-        q = select(Lead).where(Lead.status == "new")
-        if kinds:
-            q = q.where(Lead.signal_kind.in_(kinds))
-        now = utcnow()
-        rows = sorted(db.scalars(q).all(), key=lambda r: ((r.notes or "").count("interrupted"),
-                                                          DAY_COSTS * (now - r.created_at).total_seconds() / 86400 - r.priority))
-        candidates = [(r.id, r.tickers[0].upper(), r.theme) for r in rows if r.tickers][:room * 5]
-    ids = []
-    for lid, tk, theme in candidates:
-        if len(ids) >= room:
-            break
-        why = untradable(tk)
-        if why:
-            from . import ledger
-            with session() as db:
-                row = db.get(Lead, lid)
-                row.status, row.notes, row.resolved_at = "filtered", why, utcnow()
-            ledger.reject(tk, None, "filter", why, theme, lead_id=lid)
-            continue
-        ids.append(lid)
-    done = []
-    for lid in ids:
-        if budget.left_now("research") <= 0:
+        fast = set(db.scalars(select(Decision.ref).where(Decision.kind == "fast_lane", Decision.ts >= _today())))      # these have their own cap
+        done_today = [i for i in db.scalars(select(Lead.id).where(Lead.resolved_at >= _today(), Lead.status.in_(RULED))) if str(i) not in fast]
+        urgent = set(db.scalars(select(Lead.id).where(Lead.status == "new", Lead.signal_kind == "emergency")))
+    room = min(n, s.max_research_per_day - len(done_today))
+    done, started = [], 0
+    for lid in _queue(*(["evaluated", "emergency"] if s.job_on("evaluate") else [])):
+        if started >= room or budget.left_now("research") <= 0:
             break
         try:
-            tid = research_lead(lid)
+            if _refused(lid):
+                continue
+            started += 1
+            tid = research_lead(lid, fast=True) if lid in urgent else research_lead(lid)
             if tid:
                 done.append(tid)
+        except Outage:
+            log.warning("no prices: research waits")
+            break
         except Exception as e:
             log.exception("research failed on lead %s: %s", lid, e)
             break                       # most likely the API: the others wait for the next cycle
     return done
 
 
-def fast_lane() -> list[int]:
-    """Emergency lane. Haiku flags that look urgent get a quick Sonnet check ("is this a genuine, tradable, not-yet-priced
-    emergency?"); only confirmed emergencies go straight to Opus (fast research + 3-agent diligence, small size), without
-    waiting for the 30-minute cycle. Has its own daily cap; tradability filter first, so no Sonnet or Opus spend on junk."""
-    from .config import load_yaml as _ly
-    from .db import Decision
+CHECKED = "emergency_checked"
+
+
+def _new_emergencies(cfg: dict) -> None:
+    """Sonnet's look at urgent Haiku flags, once per story: one flag per stock, none for a stock whose emergency is already waiting or in work,
+    and none within six hours of the last look unless Haiku finds the new flag more important."""
+    import anthropic
     from . import budget, evaluate
-    cfg = _ly("strategy.yaml").get("fast_lane", {})
-    if not cfg.get("enabled", True):
-        return []
-    start = utcnow().replace(hour=0, minute=0, second=0, microsecond=0)
+    from .llm import BudgetExceeded
     with session() as db:
-        used = len(db.scalars(select(Decision.id).where(Decision.kind == "fast_lane", Decision.ts >= start)).all())
-        room = cfg.get("max_per_day", 4) - used
-        if room <= 0:
-            return []
-        rows = db.scalars(select(Lead).where(Lead.status == "new", Lead.signal_kind != "evaluated",
+        busy = {tk.upper() for l in db.scalars(select(Lead).where(Lead.signal_kind == "emergency", Lead.status.in_(["new", "researching"]))) for tk in l.tickers[:1]}
+        rows = db.scalars(select(Lead).where(Lead.status == "new", Lead.signal_kind.not_in(evaluate.QUEUED),
                                              Lead.urgency.in_(cfg.get("urgency", ["now"])),
                                              Lead.priority >= cfg.get("min_priority", 0.25),
                                              Lead.created_at >= utcnow() - dt.timedelta(hours=2))
                           .order_by(Lead.priority.desc()).limit(20)).all()
-        fresh = [(r.id, r.tickers[0].upper()) for r in rows if r.tickers and "emergency_checked" not in (r.notes or "")]
-        for r in rows:
-            r.notes = ((r.notes or "") + " emergency_checked").strip()
-    fresh = [(lid, tk) for lid, tk in fresh if not untradable(tk)]
-    if not fresh or budget.left("evaluate") <= 0:
-        return []
-    emergencies = evaluate.emergency_check([lid for lid, _ in fresh])
-    done = []
-    for lid in emergencies[:room]:
-        if budget.left("research") <= 0:
-            break
-        with session() as db:
-            log_decision(db, "fast_lane", lid)
+        looked: dict[str, float] = {}
+        for l in db.scalars(select(Lead).where(Lead.created_at >= utcnow() - dt.timedelta(hours=6), Lead.notes.contains(CHECKED))):
+            for tk in l.tickers[:1]:
+                looked[tk.upper()] = max(l.priority, looked.get(tk.upper(), 0))
+    flags: dict[str, list[Lead]] = {}
+    for r in rows:
+        if r.tickers and CHECKED not in (r.notes or ""):
+            flags.setdefault(r.tickers[0].upper(), []).append(r)
+    if not flags or budget.left("evaluate") <= 0:
+        return
+    ask, seen = [], []
+    for tk, same in flags.items():
         try:
+            if tk not in busy and same[0].priority > looked.get(tk, 0) and not untradable(tk):
+                ask.append(same[0].id)
+            seen += [r.id for r in same]
+        except Exception:                       # no prices: looked at again on the next pass
+            if no_prices_at_all():
+                raise Outage from None
+
+    def mark(on: bool) -> None:
+        with session() as db:
+            for lid in seen:
+                row = db.get(Lead, lid)
+                row.notes = f"{(row.notes or '').replace(CHECKED, '')} {CHECKED if on else ''}".strip()
+    mark(True)                                  # before asking: a question that costs money and fails is not asked again every three minutes
+    try:
+        if ask:
+            evaluate.emergency_check(ask)
+    except (anthropic.APIError, BudgetExceeded):
+        mark(False)                             # nothing was asked
+        raise
+
+
+def fast_lane() -> list[int]:
+    """Emergency lane. Haiku flags that look urgent get a quick Sonnet check ("is this a genuine, tradable, not-yet-priced
+    emergency?"); confirmed emergencies go straight to Opus (fast research + 3-agent diligence, small size), without waiting for the
+    30-minute cycle. Has its own daily cap; tradability filter first, so no Sonnet or Opus spend on junk. An emergency for which
+    there is no money or no place left stays first in the queue."""
+    from .config import load_yaml as _ly
+    from . import budget
+    cfg = _ly("strategy.yaml").get("fast_lane", {})
+    if not cfg.get("enabled", True):
+        return []
+    done = []
+    expire_queue()
+    try:
+        _new_emergencies(cfg)
+        for lid in _queue("emergency"):
+            with session() as db:
+                if "interrupted" in (db.get(Lead, lid).notes or ""):       # tried again with the queue, every half hour and not every three minutes
+                    continue
+                used = set(db.scalars(select(Decision.ref).where(Decision.kind == "fast_lane", Decision.ts >= _today())))
+            if budget.left("research") <= 0 or len(used | {str(lid)}) > cfg.get("max_per_day", 4):
+                break
+            if _refused(lid):               # looked at again before each: two flags can be about one story
+                continue
+            with session() as db:
+                log_decision(db, "fast_lane", lid)
             tid = research_lead(lid, fast=True)
             if tid:
                 done.append(tid)
-        except Exception:
-            log.exception("fast lane failed on lead %s", lid)
+    except Outage:
+        log.warning("no prices: the fast lane waits")
+    except Exception:
+        log.exception("fast lane failed")       # what it worked on is back in the queue
     return done
 
 
 def followup_diligence() -> int:
     """Open fast-lane theses get the full 8-specialist review afterwards. If it caps them at watch, the thesis is
     killed and manage_exits sells. If it confirms standard or big, the tier is raised for any add-on proposal."""
-    from . import diligence
+    from . import facts
     n = 0
     with session() as db:
         rows = [t for t in db.scalars(select(Thesis).where(Thesis.status == "open")).all()
-                if (t.meta or {}).get("fast") and not (t.meta or {}).get("full_diligence_done")
+                if (t.meta or {}).get("fast") and not (t.meta or {}).get("full_diligence_done") and _tries(db, str(t.id)) < 2
                 and t.tier in ("small", "standard", "big")]   # a watch idea has no trade to review
     for th in rows:
         if not diligence_budget_left():
             break
-        brief = f"TICKER {th.ticker} ({th.security_type}), {th.direction}.\nDRIVER: {th.driver}\nMECHANISM: {th.mechanism}"
+        first = (th.meta or {}).get("news_at")
+        brief = (f"{facts.dated(dt.datetime.fromisoformat(first) if first else None)}\nTICKER {th.ticker} ({th.security_type}), {th.direction}.\n"
+                 f"DRIVER: {th.driver}\nMECHANISM: {th.mechanism}")
         try:
-            dil = diligence.run(brief)
+            dil = _diligence(brief, str(th.id))
+            tier = _judged(th.direction, dil)
         except Exception:
             log.exception("followup diligence failed %s", th.ticker)
             continue
         with session() as db:
             t = db.get(Thesis, th.id)
             t.meta = (t.meta or {}) | {"full_diligence_done": True, "followup_diligence": dil}
-            if dil["final_tier"] == "watch":
+            if tier == "watch":
                 t.status, t.closed_at = "killed", utcnow()
                 log_decision(db, "thesis_killed", t.id, reason="full diligence capped at watch", caps=dil["cap_reasons"])
             else:
-                t.tier = dil["final_tier"]
-            log_decision(db, "diligence_run", t.id, ticker=t.ticker, final_tier=dil["final_tier"], followup=True)
+                t.tier = tier
+            log_decision(db, "diligence_run", t.id, ticker=t.ticker, final_tier=tier, followup=True)
         n += 1
     return n

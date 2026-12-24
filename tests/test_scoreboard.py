@@ -26,9 +26,18 @@ def desk(tmp_path, monkeypatch):
     return now
 
 
-def add(now, ticker, days_ago, a, b, agreed):
+def add(now, ticker, days_ago, a, b, agreed, filled=False, swing=None, **trade):
+    """`filled`: the order was; None: it was cancelled; False: there was none."""
     with db.session() as s:
-        s.add(db.Decision(kind="read_twice", ref="0", ts=now - dt.timedelta(days=days_ago, hours=2), payload=dict(ticker=ticker, agreed=agreed, a=a, b=b)))
+        tid = None
+        if filled is not False:
+            th = db.Thesis(ticker=ticker, driver="d", mechanism="m", direction=a["direction"], probability=.6, expected_move_pct=5, horizon_days=7, tier="small")
+            s.add(th)
+            s.flush()
+            tid = th.id
+            s.add(db.Proposal(thesis_id=tid, symbol=ticker, side="buy", qty=1, entry_ref_price=1, notional=1, client_order_id=f"o{tid}",
+                              **dict(state="filled" if filled else "canceled", fill_price=1.0 if filled else None, filled_at=now - dt.timedelta(days=days_ago) if filled else None) | trade))
+        s.add(db.Decision(kind="read_twice", ref="0", ts=now - dt.timedelta(days=days_ago, hours=2), payload=dict(ticker=ticker, agreed=agreed, a=a, b=b, thesis=tid, swing=swing)))
 
 
 def test_a_read_is_scored_from_the_next_open_once_five_sessions_are_over(desk):
@@ -68,23 +77,83 @@ def test_a_read_is_looked_at_again_after_ten_and_twenty_sessions(desk):
     assert len(scoreboard.relative(ledger.load("reads"), "move20")) == 10
 
 
-def test_the_live_test_is_shown_by_itself(desk):
-    for d in (8, 9, 10):
+def shorts_and_others(now, days, filled=True):
+    for d in days:
         for i in range(10):
-            add(desk, f"T{i}", d, read("short" if i < 4 else "long"), read("short" if i < 4 else "long"), i < 7)
-    with db.session() as s:
-        for x in s.scalars(db.select(db.Decision)):
-            x.payload = x.payload | {"swing": 5.0 if x.payload["ticker"] != "T0" else 2.0}
+            way = read("short" if i < 4 else "long")
+            add(now, f"T{i}", d, way, way, i < 7, filled if i < 7 else False, 5.0 if i else 2.0)
+
+
+def test_the_live_test_is_shown_by_itself(desk):
+    shorts_and_others(desk, (8, 14, 20))
     scoreboard.update()
     out = scoreboard.summary()
     assert "shorts in stocks swinging 4%+ (judge at 40, then 80: prereg.md): 9 on" not in out      # nine trades are too few to show
-    for i in range(1, 4):
-        add(desk, f"T{i}", 11, read("short"), read("short"), True)
-    for i in range(4, 10):
-        add(desk, f"T{i}", 11, read(), read(), False)
-    with db.session() as s:
-        for x in s.scalars(db.select(db.Decision)):
-            x.payload = x.payload | {"swing": 5.0 if x.payload["ticker"] != "T0" else 2.0}
+    shorts_and_others(desk, (26,))
     scoreboard.update()
     out = scoreboard.summary()
-    assert "(judge at 40, then 80: prereg.md): 12 on 4 days" in out and "longs (judge at 80, then 160): 9 on" not in out
+    assert "(judge at 40, then 80: prereg.md): 12 on 4 days" in out and "longs (judge at 80, then 160): 12 on 4 days" in out and "do not count" not in out
+
+
+def test_ideas_that_were_not_traded_do_not_count_in_the_live_test(desk):
+    shorts_and_others(desk, (8, 14, 20, 26))
+    for d in (8, 14, 20, 26):
+        add(desk, "T9", d, read("short"), read("short"), True, None, 6.0)         # agreed, but there was nothing to borrow
+        add(desk, "T8", d, read("short"), read("short"), True, False, 6.0)        # agreed, but the places were full
+    scoreboard.update()
+    line = next(x for x in scoreboard.summary().splitlines() if "LIVE TEST: shorts" in x)
+    assert "12 on 4 days" in line and "8 more agreed on do not count" in line
+
+
+def test_a_trade_that_was_bought_a_day_late_does_not_count(desk):
+    add(desk, "T1", 10, read("short"), read("short"), True, True, 5.0)
+    add(desk, "T2", 10, read("short"), read("short"), True, True, 5.0, filled_at=desk - dt.timedelta(days=9))        # the prices for its order came after the open
+    scoreboard.update()
+    assert [r["traded"] for r in ledger.load("reads")] == [True, False]
+
+
+def test_a_second_trade_in_a_stock_within_five_sessions_is_not_another_case(desk):
+    for d in (20, 18, 16, 15, 9):
+        add(desk, "T1", d, read("short"), read("short"), True, True, 5.0)
+    add(desk, "T2", 18, read("short"), read("short"), True, True, 5.0)
+    scoreboard.update()
+    rows = ledger.load("reads")
+    ago = lambda r: (desk.date() - dt.date.fromisoformat(r["day"])).days
+    assert [(r["ticker"], ago(r)) for r in rows if r["id"] in scoreboard.live(rows)] == [("T1", 20), ("T1", 15), ("T1", 9), ("T2", 18)]
+
+
+def test_the_entry_day_is_the_one_on_the_stocks_own_exchange(desk, monkeypatch):
+    days = [dt.datetime(2026, 12, d, 23) for d in (6, 7, 8, 9, 10, 13, 14, 15, 16, 17)]             # Sydney opens at 23:00 UTC of the day before
+    monkeypatch.setattr(market, "bars", lambda s, *a, **k: [dict(t=t, o=1, h=1, l=1, c=1, v=1) for t in days])
+    r = scoreboard._outcome("BHP.AX", dt.datetime(2026, 12, 11, 21, 50))
+    assert (r["day"], r["until"]) == ("2026-12-14", "2026-12-18")                                  # Monday to Friday
+
+
+def test_a_stock_that_stops_trading_is_scored_at_its_last_price(desk, monkeypatch):
+    whole = market.bars
+    monkeypatch.setattr(market, "bars", lambda s, *a, **k: whole(s)[:-9] if s == "T5" else whole(s))
+    add(desk, "T5", 12, read("short"), read("short"), True, True, 5.0)
+    monkeypatch.setattr(scoreboard, "utcnow", lambda: desk - dt.timedelta(days=5))
+    kept, whole = whole, lambda s, *a, **k: kept(s)[:-5]
+    assert scoreboard.update() == 0                                              # three sessions, but it may only be halted
+    whole = kept
+    monkeypatch.setattr(scoreboard, "utcnow", lambda: desk)
+    assert scoreboard.update() == 1
+    r = ledger.load("reads")[0]
+    assert r["stopped"] and r["move"] == pytest.approx((1.05 ** 3 - 1) * 100, abs=.01)
+
+
+def test_a_stock_without_any_price_left_is_scored_from_our_own_trade_or_named(desk, monkeypatch):
+    bars = market.bars
+    monkeypatch.setattr(market, "bars", lambda s, *a, **k: (_ for _ in ()).throw(LookupError("unknown symbol")) if s.startswith("GONE") else bars(s))
+    monkeypatch.setattr(ledger, "history", lambda s: tuple((x["t"].date().isoformat(), 1, 1, 1, 1) for x in bars(s)))
+    add(desk, "GONE1", 36, read("short"), read("short"), True, True, 5.0, state="closed", fill_price=10.0, exit_price=14.0,
+        filled_at=desk - dt.timedelta(days=29), closed_at=desk - dt.timedelta(days=25))
+    add(desk, "GONE2", 36, read(), read(), False)
+    add(desk, "GONE3", 20, read(), read(), False)                                # not given up yet
+    assert scoreboard.update() == 2
+    a, b = ledger.load("reads")
+    assert a["move"] == pytest.approx(40) and a["stopped"] and a["traded"] and b["unscored"]
+    shorts_and_others(desk, (8, 14, 20, 26))
+    scoreboard.update()
+    assert "1 without any price left, not scored: GONE2" in scoreboard.summary()

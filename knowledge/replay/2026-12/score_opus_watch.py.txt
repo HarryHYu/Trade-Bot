@@ -1,0 +1,54 @@
+"""Ninth test (prereg.md): do Opus's "watch" shorts pay? Needs theses.json from the export (it goes back 90 days):
+   git show origin/desk-feed:feed/theses.json > theses.json;  uv run python score_opus_watch.py theses.json [first day, default 2026-12-24]"""
+import collections as C, datetime as dt, json, re, statistics as st, sys, time
+from zoneinfo import ZoneInfo
+from tradebot import market
+NY, FROM, COST, CAP = ZoneInfo("America/New_York"), (sys.argv + ["2026-12-24"])[2], 0.6, 20
+P = {}
+def bars(s):
+    if s not in P:
+        try: P[s] = [(b["t"].replace(tzinfo=dt.UTC).astimezone(NY).date(), b["o"], b["c"], b["v"]) for b in market.bars(s, "1y")]
+        except LookupError: P[s] = []
+        time.sleep(.15)
+    return P[s]
+at = lambda day, h, m=0: dt.datetime.combine(day, dt.time(h, m), NY)
+def move(s, t0, n):         # from the first open after the call to the n-th close
+    b = [x for x in bars(s) if at(x[0], 9, 30) > t0]
+    b = b[:n] if len(b) >= n and at(b[n - 1][0], 16) < dt.datetime.now(NY) else []
+    return (b[-1][2] / b[0][1] - 1) * 100 if b and b[0][1] else None
+def before(s, t0): return [x for x in bars(s) if at(x[0], 16) <= t0]           # only what was known then
+def beta(s, t0):
+    a, b = ({x[0]: x[2] for x in before(k, t0)} for k in (s, "QQQ")); d = sorted(set(a) & set(b))[-61:]
+    if len(d) < 30: return 1.0
+    x, y = ([k[q] / k[p] - 1 for p, q in zip(d, d[1:])] for k in (b, a)); mx, my = st.mean(x), st.mean(y)
+    return max(0.0, min(4.0, sum((i - mx) * (j - my) for i, j in zip(x, y)) / sum((i - mx) ** 2 for i in x)))
+last, R, out = {}, [], C.Counter()
+for t in sorted(json.load(open(sys.argv[1])), key=lambda t: str(t["opened"])):
+    t0 = dt.datetime.fromisoformat(str(t["opened"])).replace(tzinfo=dt.UTC); day = t0.date()
+    if str(day) < FROM or list(t.get("opened_as") or (t["tier"], t["direction"])) != ["watch", "short"] or t.get("source", "opus") != "opus": continue
+    if not re.fullmatch("[A-Z]{1,5}", t["ticker"]): out["not listed in the US"] += 1; continue
+    if t["ticker"] in last and t0 - last[t["ticker"]] < dt.timedelta(days=7): out["same stock within a week"] += 1; continue
+    last[t["ticker"]] = t0
+    b = before(t["ticker"], t0)[-20:]
+    if not b or b[-1][2] < 5 or st.mean(x[2] * x[3] for x in b) < 2e7: out["not to be shorted live ($5, $20M a day)"] += 1; continue
+    first = next((x[0] for x in bars(t["ticker"]) if at(x[0], 9, 30) > t0), day)           # the week of the entry: a call on a Friday evening is bought on Monday
+    r = dict(tk=t["ticker"], day=str(day), wk=first.isocalendar()[:2])
+    for n in (5, 10, 20):
+        m, q = move(t["ticker"], t0, n), move("QQQ", t0, n)
+        r[n] = None if m is None or q is None else max(-CAP, min(CAP, beta(t["ticker"], t0) * q - m)) - COST
+    R.append(r)
+def line(name, L, n):
+    v = [(r["wk"], r[n]) for r in L if r[n] is not None]
+    if len(v) < 3: return print(f"{name}: {len(v)} finished")
+    x = [a for _, a in v]; m, g = st.mean(x), C.defaultdict(float)
+    for w, a in v: g[w] += a - m
+    se = (sum(a * a for a in g.values()) * len(g) / (len(g) - 1)) ** .5 / len(x) if len(g) > 1 else 0             # one week says nothing: t is shown as 0
+    print(f"{name}: {len(x)} on {len(g)} weeks, {sum(a > 0 for a in x) / len(x):.0%} right, {m:+.2f}% each, t {m / se if se else 0:+.2f}")
+print(len(R), "cases; left out:", dict(out))
+for n in (10, 5, 20): line(f"{n} sessions" + (" (THE QUESTION)" if n == 10 else ""), R, n)
+done = [r for r in R if r[10] is not None]
+if len(done) > 4:
+    for key in ("tk", "wk"):
+        s = C.defaultdict(float)
+        for r in done: s[r[key]] += r[10]
+        best = max(s, key=s.get); line(f"10 sessions without the best {'stock' if key == 'tk' else 'week'} ({best})", [r for r in done if r[key] != best], 10)

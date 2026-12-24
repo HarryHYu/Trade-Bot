@@ -44,7 +44,7 @@ def on_thesis(thesis_id: int) -> None:
         th = db.get(Thesis, thesis_id)
         t = dict(ticker=th.ticker, tier=th.tier, direction=th.direction, driver=th.driver, p=th.probability,
                  move=th.expected_move_pct, horizon=th.horizon_days, source=(th.meta or {}).get("source", "opus"),
-                 quiet=(th.meta or {}).get("no_prediction"))      # a rule has a hit rate, not a forecast for each stock
+                 quiet=(th.meta or {}).get("no_prediction"))      # a rule has a hit rate, not a forecast for each stock; the readers' chances are of beating the index (scoreboard.py)
     today = ledger._today()
     ref = ledger.last_close(t["ticker"])[1]
     long = t["direction"] == "long"
@@ -52,8 +52,8 @@ def on_thesis(thesis_id: int) -> None:
     ledger.add_lead(t["ticker"], stance, today, t["driver"][:240], acted=False, ref=ref, thesis_id=thesis_id, tier=t["tier"],
                     source=t["source"], confidence=t["p"])
     if t["p"] and t["move"] and not t["quiet"]:
-        days = max(int(round((t["horizon"] or 10) * 7 / 5)), 1)
-        ledger.predict(t["ticker"], f"{'Rises' if long else 'Falls'} {abs(t['move']):.0f}% within {t['horizon']} trading days "
+        days = max(t["horizon"] or 14, 1)                              # calendar days
+        ledger.predict(t["ticker"], f"{'Rises' if long else 'Falls'} {abs(t['move']):.0f}% within {days} days "
                        f"(thesis #{thesis_id}, {t['tier']})", "probability",
                        (dt.date.today() + dt.timedelta(days=days)).isoformat(), probability=round(t["p"], 3),
                        auto={"symbol": t["ticker"], "op": "move_pct_ge" if long else "move_pct_le",
@@ -63,7 +63,7 @@ def on_thesis(thesis_id: int) -> None:
 
 @_safe
 def on_fill(proposal_id: int) -> None:
-    from .db import Proposal, Thesis, session
+    from .db import Proposal, Thesis, session, utcnow
     with session() as db:
         p = db.get(Proposal, proposal_id)
         if p.role != "main" or not p.fill_price:
@@ -71,26 +71,27 @@ def on_fill(proposal_id: int) -> None:
         th = db.get(Thesis, p.thesis_id) if p.thesis_id else None
         row = dict(symbol=p.symbol, side="long" if p.side == "buy" else "short", fill=p.fill_price, stop=p.stop_price,
                    tp=p.take_profit, notional=p.notional or 0, rationale=p.rationale or "", tier=th.tier if th else "small",
-                   thesis_id=p.thesis_id)
+                   thesis_id=p.thesis_id, day=ledger.session_day(p.symbol, p.filled_at or utcnow()).isoformat())
     k = _fx(row["symbol"])
     ledger.open_trade(row["symbol"], row["side"], entry=row["fill"] / k, stop=(row["stop"] / k) if row["stop"] else None,
                       target=(row["tp"] / k) if row["tp"] else None, thesis=row["rationale"][:300],
                       conviction=CONVICTION.get(row["tier"], 2), notional=round(row["notional"], 2), time_stop_days=0,
-                      tags=[row["tier"], "bot"], managed_by="bot", proposal_id=proposal_id, thesis_id=row["thesis_id"])
+                      tags=[row["tier"], "bot"], opened=row["day"], managed_by="bot", proposal_id=proposal_id, thesis_id=row["thesis_id"])
     if row["thesis_id"]:
         ledger.update("leads", {"thesis_id": row["thesis_id"]}, acted=True)
 
 
 @_safe
 def on_close(proposal_id: int) -> None:
-    from .db import Proposal, session
+    from .db import Proposal, session, utcnow
     with session() as db:
         p = db.get(Proposal, proposal_id)
         exit_px, reason, symbol = p.exit_price, p.exit_reason or "closed", p.symbol
+        day = ledger.session_day(symbol, p.closed_at or utcnow()).isoformat()
     match = [t for t in ledger.load("trades") if t.get("proposal_id") == proposal_id and t["status"] == "open"]
     for t in match:
         price = (exit_px / _fx(symbol)) if exit_px else None
-        ledger.close_trade(t["id"], price, reason)
+        ledger.close_trade(t["id"], price, reason, day)
 
 
 @_safe

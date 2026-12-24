@@ -10,7 +10,6 @@ from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 from zoneinfo import ZoneInfo
 
-import httpx
 
 from . import market
 from .db import Item, Lead, Thesis, select, session, utcnow
@@ -21,6 +20,16 @@ ITEMS = {"1.01": "material agreement", "1.02": "agreement ended", "1.03": "bankr
          "3.01": "listing notice", "3.02": "unregistered share sale", "4.01": "auditor change", "4.02": "restatement",
          "5.01": "control change", "5.02": "officer or director change", "5.07": "shareholder vote", "7.01": "investor update",
          "8.01": "other event"}
+
+
+def dated(first: dt.datetime | None) -> str:
+    """For every prompt that judges news: feeds serve old articles as if they were new, and a model without dates believes them."""
+    now = utcnow()
+    said = f"Now: {now:%d %B %Y, %H:%M} UTC. "
+    if first is None:
+        return said + "When the news was first published is not known: find out before calling it new."
+    days = (now - first).days
+    return said + f"The news was first published {first:%d %B %Y, %H:%M} UTC" + (f", {days} days ago." if days > 1 else ".")
 
 
 def reaction(ticker: str, since: dt.datetime | None, b: list[dict[str, Any]] | None = None) -> dict[str, Any]:
@@ -43,7 +52,7 @@ def reaction(ticker: str, since: dt.datetime | None, b: list[dict[str, Any]] | N
     done = [x for x in b if closed_at(x) <= utcnow() and not (x is b[-1] and market_open(ticker) and closed_at(x) > utcnow())]
     before = [x for x in done if closed_at(x) <= since]
     if not before:
-        return out
+        return out | {"older": since.date().isoformat()}
     # A session the news landed in the middle of does not count as a full one.
     full = [x for x in done if x["t"] >= since]
     return out | {"before": before[-1]["c"], "before_day": before[-1]["t"].date().isoformat(), "full_sessions": len(full),
@@ -70,7 +79,7 @@ def reaction_line(r: dict[str, Any]) -> str:
     if not r:
         return "price: no data"
     if "before" not in r:
-        return f"price {r['now']:.4g}, 5d {r['d5']:+.1f}%"
+        return f"price {r['now']:.4g}, 5d {r['d5']:+.1f}%" + (f"; the news of {r['older']} is older than the prices looked at (three months at most)" if "older" in r else "")
     n = r["full_sessions"]
     return (f"last close before the news {r['before']:.4g} ({r['before_day']}), now {r['now']:.4g} ({r['move']:+.1f}%), "
             + (f"{n} full session{'s' if n != 1 else ''} since" if n else "no full session has traded since, so it cannot be called priced in yet"))

@@ -24,8 +24,38 @@ log = logging.getLogger(__name__)
 BRANCH = "desk-feed"
 
 
+WHO = {"name": "tradebot", "email": "tradebot@example.com"}        # nobody's; without it GitHub signs the public commits with the token owner's name and address
+_URL = re.compile(r"""(https?://)(?:[^\s/@"'<>]+@)?([^\s"'<>?#]+)([?#][^\s"'<>)\]]*)?""", re.I)
+_SECRET = re.compile(r"""(?:(?<![a-z0-9_-])|(?<=%[0-9a-f]{2}))(?:sk-ant|github_pat|gh[pousr]_|xox[a-z]-|AIza)[-_\w]{8,}|\bey[\w-]{15,}\.[\w-]+\.[\w-]+|\b\d{8,10}:[\w-]{30,}|\bbearer\s+[\w.~+/-]{8,}=*"""
+                     r"""|(?<![a-z])(?:[a-z]+[_-])?(?:token|api_?key|key|secret|password|passwd|pwd|auth|signature|sig)=[^\s&"'<>]+""", re.I)
+_RANDOM = re.compile(r"(?=[^/]*\d)(?=[^/]*[a-z])(?:[\w~%+=]{20,}|[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})", re.I)     # a part of a path nobody would type: private feeds carry their key there
+
+
+def _url(m: re.Match) -> str:
+    host, *path = m[2].split("/")
+    if host.lower() == "sec.gov" or host.lower().endswith(".sec.gov"):       # the query says which company, and nobody signs in there
+        return m[1] + m[2] + (m[3] or "")
+    if not host.lower().endswith("news.google.com"):          # its article links are random too, but anybody gets the same ones
+        path = [_RANDOM.sub("..", x) for x in path]
+    return m[1] + "/".join([host, *path])
+
+
+def public(x: Any) -> Any:
+    """Fit for a public branch: links without their query, sign-in and random parts, and nothing that looks like a key. Goes through lists and dicts, names included."""
+    if isinstance(x, str):
+        return _SECRET.sub("..", _URL.sub(_url, x))
+    if isinstance(x, dict):
+        return {public(k): public(v) for k, v in x.items()}
+    return [public(v) for v in x] if isinstance(x, (list, tuple)) else x
+
+
+def _line(row: Any, **k: Any) -> str:
+    from .telegram import redact        # knows the keys that are set right now
+    return redact(json.dumps(public(row), default=str, **k))
+
+
 def _j(rows: Any) -> str:
-    return json.dumps(rows, indent=1, default=str) + "\n"
+    return _line(rows, indent=1) + "\n"
 
 
 def bundle(days: int = 30) -> dict[str, str | bytes]:
@@ -40,8 +70,8 @@ def bundle(days: int = 30) -> dict[str, str | bytes]:
             log.exception("export: %s failed", step.__name__)
     files["scoreboard.md"] = scoreboard.summary() + "\n"
     with session() as db:
-        files["movers.json"] = kv_get(db, "scan_movers") or "{}"      # the last session's biggest moves, and whether we had a lead on them
-    for name in ("trades", "predictions", "leads", "reads"):
+        files["movers.json"] = _j(json.loads(kv_get(db, "scan_movers") or "{}"))      # the last session's biggest moves, and whether we had a lead on them
+    for name in ("trades", "predictions", "leads", "reads", "equity"):
         files[f"ledger/{name}.json"] = _j(ledger.load(name))
     daily = Path(ledger._dir()) / "DAILY.md"
     if daily.exists():
@@ -50,15 +80,16 @@ def bundle(days: int = 30) -> dict[str, str | bytes]:
     if png.exists():
         files["equity.png"] = png.read_bytes()
     with session() as db:
-        theses = db.scalars(select(Thesis).where(Thesis.opened_at >= since).order_by(Thesis.id)).all()
-        files["theses.json"] = _j([dict(id=t.id, opened=t.opened_at, ticker=t.ticker, type=t.security_type, tier=t.tier,
-                                        direction=t.direction, p=t.probability, move=t.expected_move_pct, horizon=t.horizon_days,
+        # Longer than the rest: the ninth test looks back over two months. Without the notes, which are most of the size.
+        theses = db.scalars(select(Thesis).where(Thesis.opened_at >= since - dt.timedelta(days=60)).order_by(Thesis.id)).all()
+        files["theses.json"] = _j([dict(id=t.id, opened=t.opened_at, ticker=t.ticker, type=t.security_type, tier=t.tier, source=(t.meta or {}).get("source", "opus"),
+                                        direction=t.direction, opened_as=(t.meta or {}).get("opened_as") or [t.tier, t.direction], p=t.probability, move=t.expected_move_pct, horizon=t.horizon_days,
                                         status=t.status, driver=t.driver, mechanism=t.mechanism, checks=t.checks,
                                         catalysts=t.catalysts, kill=t.kill_criteria, summary=t.summary, outcome=t.outcome,
                                         failed_check=t.failed_check,
                                         diligence=(t.meta or {}).get("diligence"),
                                         cap_reasons=((t.meta or {}).get("diligence_run") or {}).get("cap_reasons"),
-                                        note=((t.evidence or [{}])[0].get("note") or "")[:6000]) for t in theses])
+                                        note=((t.evidence or [{}])[0].get("note") or "")[:6000] if t.opened_at >= since else "") for t in theses])
         props = db.scalars(select(Proposal).where(Proposal.created_at >= since).order_by(Proposal.id)).all()
         files["trades_bot.json"] = _j([dict(id=p.id, thesis=p.thesis_id, role=p.role, symbol=p.symbol, side=p.side, qty=p.qty,
                                             state=p.state, ref=p.entry_ref_price, fill=p.fill_price, stop=p.stop_price,
@@ -66,7 +97,8 @@ def bundle(days: int = 30) -> dict[str, str | bytes]:
                                             notional=p.notional, created=p.created_at, filled=p.filled_at, closed=p.closed_at,
                                             note=p.note) for p in props])
         evals = db.scalars(select(Decision).where(Decision.kind.in_(["evaluated", "lead_dismissed", "proposal_blocked",
-                                                                      "thesis_opened", "earnings_predicted", "earnings_scored", "read_twice"]),
+                                                                      "thesis_opened", "earnings_predicted", "earnings_scored", "read_twice", "read_missing",
+                                                                      "diligence_started", "diligence_run", "watch_rechecked", "watch_stale", "thesis_killed", "armed_fired"]),
                                                   Decision.ts >= since).order_by(Decision.id)).all()
         files["decisions.json"] = _j([dict(ts=d.ts, kind=d.kind, ref=d.ref, payload=d.payload) for d in evals])
         files["armed_orders.json"] = _j([dict(id=o.id, thesis=o.thesis_id, ticker=o.ticker, direction=o.direction, kind=o.kind,
@@ -83,21 +115,22 @@ def bundle(days: int = 30) -> dict[str, str | bytes]:
         funnel = {k: db.scalar(select(func.count()).select_from(Lead).where(Lead.created_at >= since, *w)) or 0
                   for k, w in (("haiku_flags", [Lead.signal_kind != "evaluated"]),
                                ("sonnet_shortlist", [Lead.signal_kind == "evaluated"]))}
-        funnel["opus_theses"] = len(theses)
+        funnel["opus_theses"] = sum(t.opened_at >= since for t in theses)
         funnel["trades"] = len([p for p in props if p.role == "main" and p.fill_price])
         spend = db.execute(select(func.date(ApiUsage.ts), ApiUsage.purpose, func.sum(ApiUsage.cost_usd), func.count())
                            .where(ApiUsage.ts >= since).group_by(func.date(ApiUsage.ts), ApiUsage.purpose)).all()
         files["pipeline.json"] = _j({"funnel_30d": funnel,
                                      "spend": [dict(day=d, purpose=p, usd=round(c or 0, 4), calls=n) for d, p, c, n in spend]})
     # lessons the server wrote into the knowledge base since the last export (situation updates from research)
-    kdir = Path(get_settings().knowledge_dir)
     cutoff = (utcnow() - dt.timedelta(days=2)).timestamp()
-    changed = {str(f.relative_to(kdir)): f.read_text()[-4000:] for f in kdir.rglob("*.md") if f.stat().st_mtime > cutoff}
+    changed = {str(f.relative_to(d)): f.read_text()[-4000:] for d in (get_settings().knowledge_dir, get_settings().notes_dir) for f in Path(d).rglob("*.md")
+               if f.stat().st_mtime > cutoff}
     files["knowledge_changes.json"] = _j(changed)
     files["README.md"] = (f"# Desk feed (exported {utcnow():%Y-%m-%d %H:%M} UTC)\n\nRead REPORT.md first, then theses.json, "
                           "trades_bot.json, decisions.json, pipeline.json. Ledger raw files in ledger/. "
                           "Reviewer instructions: REVIEW.md on main.\n")
-    return files
+    from .telegram import redact
+    return {k: redact(public(v)) if k.endswith(".md") else v for k, v in files.items()}
 
 
 def push(files: dict[str, str | bytes], message: str, branch: str = BRANCH, root: str = "feed") -> str:
@@ -121,7 +154,7 @@ def push(files: dict[str, str | bytes], message: str, branch: str = BRANCH, root
                 tree.append({"path": f"{root}/{path}", "mode": "100644", "type": "blob", "content": data})
         t = c.post(f"{api}/git/trees", json={"tree": tree} | ({"base_tree": base_tree} if base_tree else {}))
         t.raise_for_status()
-        commit = c.post(f"{api}/git/commits", json={"message": message, "tree": t.json()["sha"],
+        commit = c.post(f"{api}/git/commits", json={"message": message, "tree": t.json()["sha"], "author": WHO, "committer": WHO,
                                                     "parents": [parent] if parent else []})
         commit.raise_for_status()
         sha = commit.json()["sha"]
@@ -165,12 +198,12 @@ def export_raw(max_days: int = 12) -> int:
     while day < today and len(files) < max_days * 2:
         end = day + dt.timedelta(days=1)
         with session() as db:
-            items = [json.dumps(dict(id=i.id, src=i.source, tier=i.source_tier, title=i.title, url=i.url, pub=i.published_at,
-                                     seen=i.observed_at, x=(i.text or "")[:300], triage=i.triage), default=str)
+            items = [_line(dict(id=i.id, src=i.source, tier=i.source_tier, title=i.title, url=i.url, pub=i.published_at,
+                                     seen=i.observed_at, x=(i.text or "")[:300], triage=i.triage))
                      for i in db.scalars(select(Item).where(Item.observed_at >= day, Item.observed_at < end))]
-            leads = [json.dumps(dict(id=l.id, item=l.item_id, tickers=l.tickers, theme=l.theme, kind=l.signal_kind,
+            leads = [_line(dict(id=l.id, item=l.item_id, tickers=l.tickers, theme=l.theme, kind=l.signal_kind,
                                      prio=l.priority, urg=l.urgency, status=l.status, why=l.summary, created=l.created_at,
-                                     resolved=l.resolved_at, notes=(l.notes or "")[:3000]), default=str)
+                                     resolved=l.resolved_at, notes=(l.notes or "")[:3000]))
                      for l in db.scalars(select(Lead).where(Lead.created_at >= day, Lead.created_at < end))]
         if items:
             files[f"items/{day:%Y-%m-%d}.jsonl.gz"] = gzip.compress("\n".join(items).encode(), 9)
@@ -230,14 +263,16 @@ def why(notes: str | None) -> str:
 def status() -> dict[str, Any]:
     """Is every stage working? Counts for the last 24 hours and the last hour, spend by stage, errors by place."""
     from sqlalchemy import func as f
-    from . import budget
+    from . import budget, health
     from .db import ApiUsage, Decision, Item, Mission
     now = utcnow()
     out: dict[str, Any] = {"at": now.isoformat(timespec="seconds"), "started": STARTED.isoformat(timespec="seconds"), "code": code_version()}
     with session() as db:
         for name, since in (("24h", now - dt.timedelta(hours=24)), ("1h", now - dt.timedelta(hours=1))):
-            out[f"items_{name}"] = dict(db.execute(select(Item.source, f.count()).where(Item.observed_at >= since).group_by(Item.source)
-                                                   .order_by(f.count().desc()).limit(25)).all())
+            seen: Counter[str] = Counter()          # two feeds can have the same name once their queries are gone
+            for src, n in db.execute(select(Item.source, f.count()).where(Item.observed_at >= since).group_by(Item.source).order_by(f.count().desc()).limit(25)):
+                seen[public(src)] += n
+            out[f"items_{name}"] = dict(seen)
             out[f"leads_{name}"] = {f"{k}/{s}": n for k, s, n in db.execute(select(Lead.signal_kind, Lead.status, f.count())
                                     .where(Lead.created_at >= since).group_by(Lead.signal_kind, Lead.status)).all()}
             out[f"decisions_{name}"] = dict(db.execute(select(Decision.kind, f.count()).where(Decision.ts >= since).group_by(Decision.kind)).all())
@@ -245,10 +280,11 @@ def status() -> dict[str, Any]:
                 select(ApiUsage.purpose, f.count(), f.sum(ApiUsage.cost_usd)).where(ApiUsage.ts >= since).group_by(ApiUsage.purpose)).all()}
         out["untriaged"] = db.scalar(select(f.count()).select_from(Item).where(Item.triaged.is_(False)))
         done = db.execute(select(Mission.status, Mission.notes).where(Mission.finished_at >= now - dt.timedelta(hours=24))).all()
-        out["missions_24h"] = dict(Counter("done" if st == "done" else f"failed: {why(notes)}" for st, notes in done).most_common(12))
+        out["missions_24h"] = dict(Counter(st if st in ("done", "expired") else f"failed: {why(notes)}" for st, notes in done).most_common(12))
         out["missions_waiting"] = db.scalar(select(f.count()).select_from(Mission).where(Mission.status == "queued"))
-        ages = [(now - at).total_seconds() / 3600 for at in db.scalars(select(Lead.created_at).where(Lead.status == "new", Lead.signal_kind == "evaluated"))]
+        ages = [(now - at).total_seconds() / 3600 for at in db.scalars(select(Lead.created_at).where(Lead.status == "new", Lead.signal_kind.in_(["evaluated", "emergency"])))]
         out["opus_queue"] = {"waiting": len(ages), "oldest_hours": round(max(ages, default=0), 1), "in_work": db.scalar(select(f.count()).select_from(Lead).where(Lead.status == "researching"))}
+        out["health"] = json.loads(kv_get(db, "health", "{}"))
         size = lambda key: len(json.loads(kv_get(db, key, "null")) or [])
         out["scan"] = {"day": kv_get(db, "scan_day"), "tries": json.loads(kv_get(db, "scan_tries", "{}")), "stocks": (json.loads(kv_get(db, "scan_movers", "null")) or {}).get("stocks"),
                        "halted_last_month": size("scan_halts"), "doubled_last_month": size("scan_doubled"), "filings_on_file": size("newshares_seen"), "orders_to_make": rules_todo(db)}
@@ -260,10 +296,11 @@ def status() -> dict[str, Any]:
     out["allowance_usd"] = {"day": round(budget.daily_allowance(), 2), "left": round(budget.left(), 2)} | {g: round(budget.left(g), 2) for g in budget.GROUPS}
     from . import borrow
     out["borrow_list"] = len(borrow.table())
+    out["disk_free_gb"] = health.disk_free_gb()
     out["errors_since_start"] = dict(sorted(TALLY.counts.items(), key=lambda x: -x[1])[:40])
     return out
 
 
 def export_status() -> None:
     if get_settings().github_feed_token:
-        push({"status.json": json.dumps(status(), indent=1, default=str)}, f"Status {utcnow():%Y-%m-%d %H:%M} UTC", RAW_BRANCH, "raw")
+        push({"status.json": _j(status())}, f"Status {utcnow():%Y-%m-%d %H:%M} UTC", RAW_BRANCH, "raw")

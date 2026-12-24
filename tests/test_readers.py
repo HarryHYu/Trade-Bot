@@ -59,6 +59,8 @@ def test_each_idea_is_read_twice_and_only_agreement_becomes_a_thesis(desk):
     with db.session() as s:
         t = s.scalars(db.select(db.Thesis)).all()
         assert [x.ticker for x in t] == ["AAA"] and t[0].tier == "small" and made == [t[0].id] and t[0].kill_criteria == ["f", "f"] and t[0].meta["time_stop_days"] == 5
+        assert t[0].meta["no_prediction"]                                           # the scoreboard judges these chances, not the ledger
+        assert [d.payload["thesis"] for d in s.scalars(db.select(db.Decision).where(db.Decision.kind == "read_twice").order_by(db.Decision.id))] == [t[0].id, None]
     assert desk["rejects"] == [("BBB", "readers")]                                  # the other one is still paper-tracked
     a, b = (next(u for p, u in desk["calls"] if p == f"reader_{x}") for x in "ab")
     assert a.index("AAA") < a.index("BBB") and b.index("BBB") < b.index("AAA")      # independent order
@@ -192,3 +194,81 @@ def test_filings_of_volatile_stocks_go_first_a_few_a_run(desk, monkeypatch):
     readers._pool(5)
     assert asked.count("CALM") == 1                                                       # a calm stock is looked up once a day
     assert [t for _, t in readers._pool(1)][0] == "WILD" and [t for _, t in readers._pool(5)].count("WILD") == 1
+
+
+def _on_file():
+    with db.session() as s:
+        return [d.payload["ticker"] for d in s.scalars(db.select(db.Decision).where(db.Decision.kind == "read_twice").order_by(db.Decision.id))]
+
+
+def test_a_restart_in_the_middle_loses_no_read_and_no_order(desk, monkeypatch):
+    from tradebot import recorder
+    monkeypatch.setattr(readers, "utcnow", lambda: dt.datetime(2026, 12, 24, 7, 30))
+    with db.session() as s:
+        for x in s.scalars(db.select(db.Lead)):
+            x.created_at = dt.datetime(2026, 12, 24, 6)
+
+    def killed(tid):
+        raise SystemExit
+    monkeypatch.setattr(recorder, "on_thesis", killed)
+    with pytest.raises(SystemExit):
+        readers.run()
+    assert _on_file() == ["AAA", "BBB"]                                              # everything that was paid for
+    with db.session() as s:
+        s.get(db.Thesis, 1).opened_at = dt.datetime(2026, 12, 24, 7, 29)
+    n = len(desk["calls"])
+    monkeypatch.setattr(readers, "_STARTED", dt.datetime(2026, 12, 24, 7, 28))
+    assert not readers.overdue()                                                     # still this process: the job is making the order
+    monkeypatch.setattr(readers, "_STARTED", dt.datetime(2026, 12, 24, 7, 30))
+    assert readers.overdue() and readers.run() == [1] and len(desk["calls"]) == n    # only its order is still to be made
+    with db.session() as s:
+        s.add(db.Proposal(thesis_id=1, symbol="AAA", side="buy", qty=1, entry_ref_price=1, notional=1, state="approved", client_order_id="x"))
+    assert not readers.overdue()
+
+
+def test_one_odd_case_does_not_cost_the_others(desk, monkeypatch):
+    real = readers.agreed
+    monkeypatch.setattr(readers, "agreed", lambda a, b, info: real(a, b, info) if info["ticker"] != "AAA" else 1 / 0)
+    from tradebot import ledger
+    monkeypatch.setattr(ledger, "reject", lambda *a, **k: 1 / 0)
+    readers.run()
+    assert _on_file() == ["BBB"] and [tk for _, tk in readers._pool(10)] == ["AAA"]  # the odd one may be read again
+
+
+def test_an_idea_only_one_reader_answered_is_not_read_twice(desk, monkeypatch):
+    good = readers.claude()
+
+    class Half:
+        def parse(self, purpose, *a, **k):
+            if purpose == "reader_b":
+                raise RuntimeError("API down")
+            return good.parse(purpose, *a, **k)
+    monkeypatch.setattr(readers, "claude", lambda: Half())
+    assert readers.run() == [] and _on_file() == [] and desk["rejects"] == [] and {tk for _, tk in readers._pool(10)} == {"AAA", "BBB"}
+
+
+def test_a_run_missed_by_a_restart_is_overdue_for_ninety_minutes(desk, monkeypatch):
+    clock = [None]
+    monkeypatch.setattr(readers, "utcnow", lambda: clock[0])
+
+    def at(day, hour, minute):
+        clock[0] = dt.datetime(2026, *day, hour, minute)
+        return readers.overdue()
+    assert [at((12, 24), *t) for t in ((7, 24), (7, 25), (8, 55), (8, 56), (13, 40), (22, 0), (23, 30))] == [False, True, True, False, True, True, False]
+    assert at((7, 1), 6, 30) and not at((7, 1), 7, 56)                               # New York summer time
+    at((12, 24), 7, 40)
+    readers._finished()
+    assert not at((12, 24), 8, 0) and at((12, 24), 13, 45)
+    with readers._busy:
+        assert not readers.overdue() and readers.run() == []                         # one run at a time
+
+
+def test_with_the_api_down_the_run_stays_overdue(desk, monkeypatch):
+    class Down:
+        def parse(self, *a, **k):
+            raise RuntimeError("API down")
+    monkeypatch.setattr(readers, "_missed", lambda: True)
+    monkeypatch.setattr(readers, "claude", lambda: Down())
+    readers.run()
+    with db.session() as s:
+        assert db.kv_get(s, "readers_done") == ""

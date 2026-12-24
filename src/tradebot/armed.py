@@ -9,7 +9,7 @@ from typing import Any
 
 from pydantic import BaseModel
 
-from .db import ArmedOrder, Decision, Item, Lead, Thesis, log_decision, select, session, utcnow
+from .db import ArmedOrder, Decision, Item, Lead, Thesis, kv_get, log_decision, select, session, utcnow
 
 log = logging.getLogger(__name__)
 
@@ -58,8 +58,8 @@ def arm(thesis_id: int, triggers: list[Any], max_n: int = 3) -> int:
         if n:
             log_decision(db, "armed", thesis_id, ticker=th.ticker, n=n)
     if n:
-        from .telegram import send
-        send(f"ARMED {n} trigger(s) on {th.ticker} (thesis #{thesis_id}): " + "; ".join(t.description for t in triggers[:max_n]),
+        from .telegram import send_later
+        send_later(f"ARMED {n} trigger(s) on {th.ticker} (thesis #{thesis_id}): " + "; ".join(t.description for t in triggers[:max_n]),
              topic="Research")
     return n
 
@@ -69,15 +69,28 @@ def _local_price(symbol: str) -> float:
     return quote(symbol) / fx_to_usd(symbol)
 
 
+def _after_split(tk: str, created: dt.datetime, level: float) -> float:
+    """The trigger's level in today's shares. Without this a 4-for-1 split "buys the dip" at a quarter of the price."""
+    from . import market
+    for day, k in market.splits(tk):
+        if day > created.date():
+            level /= k
+    return level
+
+
 def check() -> list[str]:
-    """Every few minutes: expire old orders, fire price triggers on the latest price, event triggers on new items."""
-    from . import execution, ledger, recorder
+    """Every few minutes: expire old orders, fire price triggers on the latest price, event triggers on new items. While the owner has paused
+    the models, only the price triggers."""
+    from . import execution, ledger
     from .simbroker import market_open
     events = []
     now = utcnow()
     with session() as db:
         for o in db.scalars(select(ArmedOrder).where(ArmedOrder.status == "armed", ArmedOrder.expires_at < now)):
             o.status = "expired"
+        for o in db.scalars(select(ArmedOrder).join(Thesis, Thesis.id == ArmedOrder.thesis_id).where(ArmedOrder.status == "armed", Thesis.status != "open")):
+            o.status, o.note = "cancelled", "its idea is closed"        # or a price could reopen and trade what was given up
+        paused = kv_get(db, "research_paused", "0") == "1"
         orders = [(o.id, o.thesis_id, o.ticker, o.direction, o.kind, o.op, o.level, o.keywords, o.tier, o.description,
                    o.created_at) for o in db.scalars(select(ArmedOrder).where(ArmedOrder.status == "armed")).all()]
     for oid, tid, tk, direction, kind, op, level, kws, tier, desc, created in orders:
@@ -87,10 +100,15 @@ def check() -> list[str]:
                 continue
             try:
                 px = _local_price(tk)
-            except Exception:
+                hit = lambda: (op == "close_above" and px > level) or (op == "close_below" and px < level)
+                if hit() or not .55 < px / level < 1.8:
+                    level = _after_split(tk, created, level)
+            except Exception:                       # no price, or no word on splits: again on the next pass
                 continue
-            if (op == "close_above" and px > level) or (op == "close_below" and px < level):
+            if hit():
                 fired, note = True, f"price {px:.4g} {'above' if op == 'close_above' else 'below'} {level:.4g}"
+        elif paused:
+            continue
         else:
             with session() as db:
                 if db.scalars(select(Decision.id).where(Decision.kind == "armed_fired", Decision.ref == str(tid),
@@ -119,6 +137,7 @@ def check() -> list[str]:
                     o.note = ",".join([x for x in (o.note or "").split(",") if x][-60:] + [str(h[0])])
         if not fired:
             continue
+        lid = None
         with session() as db:
             o = db.get(ArmedOrder, oid)
             o.status, o.fired_at, o.note = "fired", utcnow(), note[:500]
@@ -128,8 +147,8 @@ def check() -> list[str]:
             th = db.get(Thesis, tid)
             log_decision(db, "armed_fired", tid, ticker=tk, trigger_kind=kind, note=note)
             if kind == "price":
+                th.meta = {"opened_as": [th.tier, th.direction]} | (th.meta or {}) | {"armed_fired": note}      # the ninth test counts what Opus said, whatever came of it
                 th.tier, th.direction, th.status = tier, direction, "open"
-                th.meta = (th.meta or {}) | {"armed_fired": note}
             else:
                 item = Item(source="armed_trigger", source_tier=1, external_id=f"armed-{oid}", title=f"Armed trigger fired: {tk}",
                             text=f"ARMED TRIGGER on watch thesis #{tid} fired. Trigger: {desc}. What happened: {note}\n"
@@ -137,10 +156,13 @@ def check() -> list[str]:
                             published_at=utcnow(), triaged=True)
                 db.add(item)
                 db.flush()
-                db.add(Lead(item_id=item.id, tickers=[tk], theme=f"Trigger fired: {desc}", signal_kind="emergency",
-                            priority=1.0, urgency="now", summary=note))
-        from .telegram import send
-        send(f"TRIGGER FIRED {tk} {direction} ({kind}): {desc}\n{note}", topic="Alerts")
+                lead = Lead(item_id=item.id, tickers=[tk], theme=f"Trigger fired: {desc}", signal_kind="emergency",
+                            priority=1.0, urgency="now", summary=note)
+                db.add(lead)
+                db.flush()
+                lid = lead.id
+        from .telegram import send_later        # with Telegram down the trade must still be made
+        send_later(f"TRIGGER FIRED {tk} {direction} ({kind}): {desc}\n{note}", topic="Alerts")
         try:
             ledger.add_lead(tk, direction, ledger._today(), f"armed trigger fired: {desc}"[:240], source="opus_armed",
                             ref=ledger.last_close(tk)[1], thesis_id=tid)
@@ -154,8 +176,6 @@ def check() -> list[str]:
                 events.append(f"{tk}: fired but research budget used up today; Opus re-check waits for the queue")
                 continue
             try:
-                with session() as db:
-                    lid = db.scalars(select(Lead.id).where(Lead.signal_kind == "emergency").order_by(Lead.id.desc())).first()
                 new_tid = brain.research_lead(lid, fast=True)
                 if new_tid:
                     execution.propose(new_tid)

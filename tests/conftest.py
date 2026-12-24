@@ -1,9 +1,37 @@
+import os
+import tempfile
+import time
+import types
+from pathlib import Path
+
+import httpcore
 import pytest
 
-from tradebot import borrow, cash, ledger, market, simbroker
+os.environ.setdefault("NOTES_DIR", tempfile.mkdtemp())        # what the bot writes down must not land in the checkout
+
+from tradebot import borrow, cash, ledger, market, simbroker, telegram
 
 REAL_SPLITS = market.splits
 REAL_CASH = cash.look
+REAL_LEDGER_DIR = ledger._dir
+CHECKOUT = Path(__file__).parent.parent / "ledger"
+
+
+@pytest.fixture(autouse=True)
+def no_ledger_in_the_checkout(tmp_path, monkeypatch):
+    """A test that forgets to move the ledger must not write the desk's real one."""
+    monkeypatch.setattr(ledger, "_dir", lambda: tmp_path / "own_ledger" if REAL_LEDGER_DIR().resolve() == CHECKOUT.resolve() else REAL_LEDGER_DIR())
+
+
+@pytest.fixture(autouse=True)
+def no_network():
+    """A test whose stand-in is missed by a change in the code must fail, not ask the real server. Not undone by monkeypatch.undo()."""
+    def refuse(self, host, *a, **k):
+        raise httpcore.ConnectError(f"no network in tests: {host}")
+    with pytest.MonkeyPatch.context() as m:
+        m.setattr(httpcore.SyncBackend, "connect_tcp", refuse)
+        m.setattr(market, "time", types.SimpleNamespace(time=time.time, sleep=lambda s: None))           # its pauses between tries took a minute of every run
+        yield
 
 
 @pytest.fixture(autouse=True)
@@ -18,3 +46,4 @@ def no_borrow_download(monkeypatch):
     monkeypatch.setattr(simbroker, "_no_price", set())
     monkeypatch.setattr(ledger, "_hist_failed", {})
     monkeypatch.setattr(market, "_down", [0, 0.0])
+    monkeypatch.setattr(telegram, "send_later", lambda text, topic="Alerts": telegram.send(text, topic=topic))

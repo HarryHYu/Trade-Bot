@@ -1,4 +1,4 @@
-"""Do the readers have skill? Every idea read twice is scored after five sessions, traded or not, exactly as in the December
+"""Do the readers have skill? Every idea read twice is scored after five sessions, traded or not (the live test takes only those that were), exactly as in the December
 2026 tests (knowledge/replay/2026-12/prereg.md): next open to fifth close, minus the benchmark, minus the average of all ideas read
 for the same day. The last step matters: on 720 results filings the readers looked good against the index and were no better
 than buying everything. No model calls."""
@@ -12,31 +12,52 @@ from collections import defaultdict
 from typing import Any
 
 from . import ledger
-from .db import Decision, Item, Lead, select, session, utcnow
+from .db import Decision, Item, Lead, Proposal, select, session, utcnow
 
 log = logging.getLogger(__name__)
 SESSIONS, MIN_PEERS, CAP = 5, 6, 20.0
+STOPPED = 5           # the index has this many sessions more than the stock: the stock no longer trades
 LATER = (10, 20)      # also looked at, because in the tests the ideas went on paying after the fifth session (knowledge/replay/2026-12/holding.md)
 
 
 def _outcome(ticker: str, read_at: dt.datetime, sessions: int = SESSIONS) -> dict[str, Any] | None:
-    """Benchmark-relative percent move of a long from the first open after the read to the fifth (or a later) close; None until it is over."""
+    """Benchmark-relative percent move of a long from the first open after the read to the fifth (or a later) close; None until it is over.
+    A stock that stops trading before that is scored at its last price: leaving it out would hide the takeovers and the bankruptcies."""
     from . import market
     from .simbroker import fx_to_usd
     from .readers import _done
+    day = lambda x: ledger.session_day(ticker, x["t"])
     b = _done(market.bars(ticker, "6mo"), ticker)
     f = [x for x in b if x["t"] > read_at][:sessions]
-    if len(f) < sessions:
+    if not f:
+        return None
+    bench = ledger.benchmark_for(ticker)
+    ix = [x for x in _done(market.bars(bench, "6mo"), bench) if day(x) >= day(f[0])]
+    stopped = len(f) < sessions
+    if not ix or stopped and len(ix) < sessions + STOPPED:
+        return None
+    z = ix[sessions - 1] if stopped else next((x for x in reversed(ix) if day(x) <= day(f[-1])), None)
+    if not z:
         return None
     before = [x for x in b if x["t"] <= read_at][-20:]
-    ix = market.bars(ledger.benchmark_for(ticker), "6mo")
-    a = next((x for x in ix if x["t"].date() >= f[0]["t"].date()), None)
-    z = [x for x in ix if x["t"].date() <= f[-1]["t"].date()]
-    if not a or not z:
-        return None
-    move = (f[-1]["c"] / (f[0]["o"] or f[0]["c"]) - z[-1]["c"] / (a["o"] or a["c"])) * 100
+    move = (f[-1]["c"] / (f[0]["o"] or f[0]["c"]) - z["c"] / (ix[0]["o"] or ix[0]["c"])) * 100
     dv = st.mean(x["c"] * x["v"] for x in before) * fx_to_usd(ticker) if before else 0
-    return dict(day=f[0]["t"].date().isoformat(), move=round(move, 3), cost=0.2 if dv >= 5e7 else 0.6)
+    return dict(day=day(f[0]).isoformat(), until=day(z).isoformat(), move=round(move, 3), cost=0.2 if dv >= 5e7 else 0.6) | ({"stopped": True} if stopped else {})
+
+
+def _booked(thesis_id: Any, ticker: str) -> dict[str, Any] | None:
+    """The same from our own trade, for a stock that Yahoo no longer knows."""
+    with session() as db:
+        p = db.scalars(select(Proposal).where(Proposal.thesis_id == thesis_id, Proposal.role == "main", Proposal.fill_price > 0, Proposal.exit_price > 0)).first() if thesis_id else None
+    if not p or not p.filled_at or not p.closed_at:
+        return None
+    a, z = (ledger.session_day(ticker, x).isoformat() for x in (p.filled_at, p.closed_at))
+    try:
+        ix = [x for x in ledger.finished(ledger.benchmark_for(ticker)) if a <= x[0] <= z]
+        move = (p.exit_price / p.fill_price - ix[-1][4] / ix[0][1]) * 100
+    except Exception:
+        return None
+    return dict(day=a, until=z, move=round(move, 3), cost=0.6, stopped=True)
 
 
 def update(max_new: int = 150) -> int:
@@ -52,6 +73,8 @@ def update(max_new: int = 150) -> int:
             ld = db.get(Lead, int(ref)) if str(ref).isdigit() else None
             it = db.get(Item, ld.item_id) if ld else None
             src[ref] = "results" if it and "2.02" in ((it.meta or {}).get("items") or []) else (it.source if it else "")
+        filled = {t: ledger.session_day(s, at).isoformat() for t, s, at in db.execute(select(Proposal.thesis_id, Proposal.symbol, Proposal.filled_at).where(
+            Proposal.role == "main", Proposal.fill_price.is_not(None), Proposal.filled_at.is_not(None)))}
     for did, ts, ref, p in ds:
         if did in have or not (p.get("a") and p.get("b")) or len(new) >= max_new:
             continue
@@ -59,16 +82,21 @@ def update(max_new: int = 150) -> int:
             o = _outcome(p["ticker"], ts)
         except Exception as e:
             log.info("no outcome for %s: %s", p["ticker"], type(e).__name__)
-            continue
-        if o:
+            o = None
+        late = ts <= now - dt.timedelta(days=35)          # tried every day for a month
+        o = o or late and _booked(p.get("thesis"), p["ticker"])
+        if late and not o:
+            new.append(dict(id=did, ticker=p["ticker"], unscored=True, agreed=bool(p.get("agreed")), traded=p.get("thesis") in filled))
+        elif o:
             sign = lambda r: 1 if r["direction"] == "long" else -1
             new.append(dict(id=did, ticker=p["ticker"], source=src.get(ref, ""), side=sign(p["a"]) if p.get("agreed") else 0, swing=p.get("swing"),
+                            traded=filled.get(p.get("thesis")) == o["day"],         # one that was bought a day late is not the trade that is scored here
                             p=round((p["a"]["p_beat_5d"] + p["b"]["p_beat_5d"]) / 2, 4),
                             score=round(sum((r["p_beat_5d"] - .5) * sign(r) for r in (p["a"], p["b"])) / 2, 4),
                             driver=p["a"]["driver"][:140]) | o)
     later, at = 0, {d[0]: d[1] for d in ds}
     for r in rows:
-        if r["id"] in at and f"move{LATER[-1]}" not in r and at[r["id"]] <= now - dt.timedelta(days=28) and later < max_new:
+        if r["id"] in at and "move" in r and f"move{LATER[-1]}" not in r and at[r["id"]] <= now - dt.timedelta(days=28) and later < max_new:
             try:
                 o = {f"move{n}": _outcome(r["ticker"], at[r["id"]], n) for n in LATER}
             except Exception as e:
@@ -89,6 +117,16 @@ def relative(rows: list[dict[str, Any]], key: str = "move") -> list[dict[str, An
     for r in rows:
         by[r["day"]].append(r[key])
     return [r | {"rel": r[key] - (sum(by[r["day"]]) - r[key]) / (len(by[r["day"]]) - 1)} for r in rows if len(by[r["day"]]) >= MIN_PEERS]
+
+
+def live(rows: list[dict[str, Any]]) -> set[int]:
+    """Reads that count in the live test: the order was filled, and no other counted trade in that stock was still inside its five sessions."""
+    out, until = set(), {}
+    for r in sorted((r for r in rows if r.get("traded") and r.get("side") and "move" in r), key=lambda r: (r["day"], r["id"])):
+        if r["day"] > until.get(r["ticker"], ""):
+            out.add(r["id"])
+            until[r["ticker"]] = r["until"]
+    return out
 
 
 def _ranks(v: list[float]) -> list[float]:
@@ -119,19 +157,26 @@ def trades(rows: list[dict[str, Any]]) -> dict[str, Any] | None:
 
 
 def summary() -> str:
-    rows = relative(ledger.load("reads"))
+    all_rows = ledger.load("reads")
+    rows, real = relative(all_rows), live(all_rows)
     if len(rows) < 30:
         return f"Reader skill: {len(rows)} ideas scored so far, 30 needed for a first look."
     s, r = _ranks([x["score"] for x in rows]), _ranks([x["rel"] for x in rows])
     ic = st.correlation(s, r) if len(set(s)) > 1 and len(set(r)) > 1 else 0.0
     out = [f"Reader skill over {len(rows)} ideas read (5 sessions, against the average idea of the same day, after costs):",
            f"  ranking {ic:+.2f} (chance alone reaches {1.65 / len(rows) ** .5:.2f}; the tests had +0.12 to +0.17 on news)"]
+    wild = lambda x: x["side"] < 0 and (x.get("swing") or 0) >= 4
     for name, sub in (("both agree", rows), ("  news", [x for x in rows if x["source"] != "results"]), ("  results", [x for x in rows if x["source"] == "results"]),
-                      ("  THE LIVE TEST: shorts in stocks swinging 4%+ (judge at 40, then 80: prereg.md)", [x for x in rows if x["side"] <= 0 and (x.get("swing") or 0) >= 4]),
-                      ("  THE LIVE TEST: longs (judge at 80, then 160)", [x for x in rows if x["side"] >= 0]), ("  chance said 55%+", [x for x in rows if x["p"] >= .55]), ("  chance said under 55%", [x for x in rows if x["p"] < .55])):
-        t = trades(sub)
+                      ("  THE LIVE TEST: shorts in stocks swinging 4%+ (judge at 40, then 80: prereg.md)", [x for x in rows if wild(x)]),
+                      ("  THE LIVE TEST: longs (judge at 80, then 160)", [x for x in rows if x["side"] > 0]), ("  chance said 55%+", [x for x in rows if x["p"] >= .55]), ("  chance said under 55%", [x for x in rows if x["p"] < .55])):
+        test = [x for x in sub if x["id"] in real] if "LIVE TEST" in name else sub
+        t = trades(test)
         if t:
-            out.append(f"  {name}: {t['n']} on {t['days']} days, {t['right']:.0%} right, {t['mean']:+.1f}% each (90% range {t['low']:+.1f} to {t['high']:+.1f})")
+            out.append(f"  {name}: {t['n']} on {t['days']} days, {t['right']:.0%} right, {t['mean']:+.1f}% each (90% range {t['low']:+.1f} to {t['high']:+.1f})"
+                       + (f"; {len(sub) - len(test)} more agreed on do not count: not traded, or in that stock already" if len(sub) > len(test) else ""))
+    stopped, lost = sum(bool(r.get("stopped")) for r in all_rows), [r["ticker"] for r in all_rows if r.get("unscored")]
+    if stopped or lost:
+        out.append(f"  stopped trading: {stopped} scored at the last price" + (f", {len(lost)} without any price left, not scored: {', '.join(lost[-5:])}" if lost else ""))
     for n in LATER:
         for name, side in (("longs", 1), ("shorts", -1)):
             t = trades([x for x in relative(ledger.load("reads"), f"move{n}") if x["side"] == side])

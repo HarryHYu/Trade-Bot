@@ -59,3 +59,18 @@ reports as its result includes commission and borrowing. The rules alone, five p
 
 With one request in ten failing, period d ends at 104,971 and nothing breaks. The repairs from the independent review change nothing in normal weeks: d and e end on the same cent with and without them.
 
+## After the five reviews (24 December, 03:30 UTC)
+
+| | a (Nov-Jan) | b (Feb-Apr) | c (May-Jul) | d (Aug-Oct) | e (Oct-Dec) |
+|---|---|---|---|---|---|
+| honest costs (above) | 98,514 | 104,560 | 98,408 | 106,014 | 102,074 |
+| after the reviews | 98,463 | 103,835 | 98,084 | 104,928 | 101,597 |
+
+The new numbers are lower and more honest. d and e were compared trade by trade: all of the difference comes from two repairs. The planned money is bought instead of the planned number of shares, so a short in a stock that gapped up overnight is no longer
+too big (those shorts happened to win), and "five sessions" are five sessions in holiday weeks too.
+
+**When things fail.** One request in ten failing: d ends at 106,063, no broken pass. Five long outages in each period, one of them a whole day: d 102,552, e 101,468, every daily report sent (65 of 65, 59 of 59). The 2,400 missing in d are shorts that could not
+be opened on the day without data: SDEV had already lost half by the next morning and was dropped, XRPN was shorted a day late, MI not at all. That is the price of an outage, not a fault.
+
+**One request in ten failing, four more patterns of failures** (period d, code before and after the last repairs): 105,103 / 103,781 / 104,385 / 104,481 after, 104,004 / 104,080 / 104,505 / 104,534 before. The average is the same (104,440 and 104,280);
+which requests fail decides over a few hundred dollars either way, so the 106,063 above was luck.

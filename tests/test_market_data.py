@@ -1,9 +1,11 @@
 """One failed request must not cost a trade, a stop, or the daily report."""
 import datetime as dt
+import time
+
 import httpx
 import pytest
 
-from tradebot import db, execution, main, market, simbroker
+from tradebot import db, execution, ledger, main, market, simbroker
 
 
 class R:
@@ -83,7 +85,7 @@ def test_stops_are_looked_at_even_when_new_orders_fail(monkeypatch):
     monkeypatch.setattr(execution, "manage_exits", lambda: done.append("stops"))
     monkeypatch.setattr(main.hedge, "rebalance", lambda: 1 / 0)
     main.trade_cycle()
-    assert done == ["fills", "stops", "fees"]
+    assert done == ["fills", "stops", "fills", "fees"]
 
 
 def test_a_trade_without_prices_is_tried_again_with_the_rules(tmp_path, monkeypatch):
@@ -217,3 +219,12 @@ def test_a_killed_thesis_is_not_traded_on_the_second_try(tmp_path):
         s.flush()
         tid = t.id
     assert execution.propose_for_thesis(tid) == []
+
+
+def test_an_old_history_goes_unless_somebody_still_asks_for_it(monkeypatch):
+    now = time.time()
+    monkeypatch.setattr(ledger, "_hist_cache", {f"T{i}": (now - 3 * 86400, ((str(i), 1, 1, 1, 1),)) for i in range(301)})
+    monkeypatch.setattr(ledger, "_hist_used", {"T7": now - 3600})                   # held, and Yahoo no longer knows it
+    monkeypatch.setattr(ledger, "_fetch_history", lambda s: (("2026-12-23", 1, 1, 1, 1),))
+    ledger.history("NEW")
+    assert set(ledger._hist_cache) == {"NEW", "T7"}

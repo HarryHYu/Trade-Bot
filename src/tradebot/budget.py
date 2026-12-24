@@ -11,7 +11,8 @@ from sqlalchemy import func
 from .config import get_settings
 from .db import ApiUsage, select, session, utcnow
 
-# Each group's share of the daily allowance, and the ApiUsage.purpose prefixes that count against it.
+# Each group's share of the daily allowance, and the ApiUsage.purpose prefixes that count against it. A full diligence ("full_diligence_", about $5) counts
+# against the day only, never against the readers' share: out of Opus's share, one in the morning would leave no research for the whole US session. brain.diligence_budget_left decides on it.
 GROUPS: dict[str, tuple[float, tuple[str, ...]]] = {
     "readers": (0.20, ("reader_",)),
     "explore": (0.25, ("explore", "dossier", "direct")),
@@ -48,19 +49,23 @@ def left(group: str | None = None) -> float:
     if group is None:
         return total - _spent(day_start)
     share, purposes = GROUPS[group]
-    # Unused share rolls over to other groups late in the day: never block a group while the day as a whole has room
-    # and its own share is not exhausted.
-    return min(total * share - _spent(day_start, purposes), total - _spent(day_start))
+    mine, day = total * share - _spent(day_start, purposes), total - _spent(day_start)
+    if group != "readers":      # they read four times a day; what triage and a full diligence spend beyond the shares must not come out of theirs
+        day -= max(left("readers"), 0.0)
+    return min(mine, day)
 
 
-# The deep dives take their share in three parts, so that the money is there when news comes: overnight, before the US open, and for
-# what comes out after the close. Until 24 December 2026 all of it was gone by 01:00 UTC. (hour UTC, share released from then on)
-RELEASE = ((0, 0.35), (11, 0.75), (20, 1.0))
+# Two groups take their share in parts, so that the money is there when news comes. Until 24 December 2026 the deep dives had used all of
+# theirs by 01:00 UTC and the explorers by 02:30, and nobody looked at anything until the next midnight. (hour UTC, share released from then on)
+RELEASE = {
+    "research": ((0, 0.35), (11, 0.75), (20, 1.0)),                                        # overnight, before the US open, after the close
+    "explore": ((0, 0.15), (4, 0.25), (8, 0.4), (11, 0.6), (14, 0.75), (17, 0.85), (20, 1.0)),
+}
 
 
 def left_now(group: str) -> float:
     """What the group may spend at this hour."""
-    held = 1 - [share for hour, share in RELEASE if utcnow().hour >= hour][-1]
+    held = 1 - [share for hour, share in RELEASE[group] if utcnow().hour >= hour][-1]
     return left(group) - daily_allowance() * GROUPS[group][0] * held
 
 

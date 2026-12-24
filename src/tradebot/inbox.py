@@ -6,8 +6,6 @@ import json
 import logging
 from pathlib import Path
 
-from pydantic import ValidationError
-
 from .brain import ThesisOut, tier_for
 from .db import Decision, Thesis, log_decision, select, session
 from .knowledge import append_lesson, profile_context
@@ -40,15 +38,15 @@ def import_inbox() -> list[int]:
                             hedge_idea=raw.get("hedge_idea", ""), monitor=raw.get("monitor", []),
                             diligence=raw["diligence"], situation_updates=raw.get("situation_updates", []),
                             summary=raw.get("summary", ""))
-        except (KeyError, ValueError, ValidationError) as e:
+            # Hard caps still apply: the session's own tier can only be lowered, never raised.
+            tier = min(raw.get("tier", "small"), tier_for(out), key=ORDER.index) if tier_for(out) != "none" else "watch"
+        except Exception as e:                  # whatever is wrong with this file, the next ones still count
             log.warning("inbox file %s invalid: %s", f.name, e)
             with session() as db:
                 log_decision(db, "inbox_imported", f.name, error=str(e)[:500])
             from .telegram import send
             send(f"Inbox file {f.name} was invalid and skipped: {str(e)[:300]}", topic="Alerts")
             continue
-        # Hard caps still apply: the session's own tier can only be lowered, never raised.
-        tier = min(raw.get("tier", "small"), tier_for(out), key=ORDER.index) if tier_for(out) != "none" else "watch"
         with session() as db:
             th = Thesis(ticker=out.ticker.upper(), security_type=out.security_type, driver=out.driver,
                         mechanism=out.mechanism, direction=out.direction, probability=out.probability,
@@ -64,13 +62,15 @@ def import_inbox() -> list[int]:
             log_decision(db, "inbox_imported", f.name, thesis=th.id, tier=tier)
             log_decision(db, "thesis_opened", th.id, tier=tier, ticker=th.ticker, summary=out.summary, origin="inbox")
             tid = th.id
-        from . import sources as reg
-        for m in out.monitor[:8]:
-            reg.add("web_page" if m.startswith("http") else "news_query", m, ticker=out.ticker,
-                    reason=f"inbox thesis {tid}", added_by="research_session")
-        for u in out.situation_updates:
-            append_lesson(out.ticker, out.security_type, "situation", u)
         made.append(tid)
-        from . import recorder
-        recorder.on_thesis(tid)
+        try:                                    # bookkeeping: whatever goes wrong here must not cost the trade
+            from . import recorder, sources as reg
+            recorder.on_thesis(tid)
+            for m in out.monitor[:8]:
+                reg.add("web_page" if m.startswith("http") else "news_query", m, ticker=out.ticker,
+                        reason=f"inbox thesis {tid}", added_by="research_session")
+            for u in out.situation_updates:
+                append_lesson(out.ticker, out.security_type, "situation", u)
+        except Exception:
+            log.exception("notes on thesis %s could not be filed", tid)
     return made

@@ -2,8 +2,9 @@ import datetime as dt
 
 import pytest
 
-from tradebot import db, filings
+from tradebot import db, filings, market
 
+REAL_VALUE = filings.traded_value
 FEED = """<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom">{}</feed>"""
 ENTRY = """<entry><title>{form} - {name} ({cik}) (Filer)</title><link rel="alternate" href="https://www.sec.gov/Archives/{cik}-index.htm"/>
 <summary type="html">Filed: 2026-12-09 {items}</summary><updated>2026-12-09T07:05:00-05:00</updated><id>acc-{form}-{cik}</id></entry>"""
@@ -30,8 +31,29 @@ def sec(tmp_path, monkeypatch):
     monkeypatch.setattr(filings, "_get", get)
     monkeypatch.setattr(filings, "ticker_for", lambda cik: {"1": "CHWY", "2": "TINY", "3": "CHWY"}[str(int(cik))])
     monkeypatch.setattr(filings, "traded_value", lambda tk: 1e8 if tk == "CHWY" else 1e5)
-    filings._done.clear()
+    for x in (filings._done, filings._waiting, filings._liquid, filings._refused):
+        x.clear()
     return calls
+
+
+@pytest.fixture
+def yahoo(sec, monkeypatch):
+    """What Yahoo does when asked for a price, by stock, and who was asked for."""
+    from types import SimpleNamespace
+    y = SimpleNamespace(says={"CHWY": 429, "TINY": 429, "SPY": 429}, asked=[], sec=sec)
+
+    def get(url, **k):
+        s = url.rsplit("/", 1)[-1]
+        y.asked.append(s)
+        v = y.says[s]
+        res = {"timestamp": [1766500000], "indicators": {"quote": [{k: [10.0] for k in ("open", "high", "low", "close")} | {"volume": [v / 10]}]}}
+        return SimpleNamespace(status_code=404 if v == 404 else 200, json=lambda: 1 / 0 if v == 429 else {"chart": {"result": [res]}})
+    monkeypatch.setattr(market.httpx, "get", get)
+    monkeypatch.setattr(market.time, "sleep", lambda s: None)
+    monkeypatch.setattr(filings, "traded_value", REAL_VALUE)
+    y.clock = [1000.0]
+    monkeypatch.setattr(filings.time, "monotonic", lambda: y.clock[0])
+    return y
 
 
 def test_filings_are_opened_and_only_for_tradable_companies(sec):
@@ -57,3 +79,60 @@ def test_a_watched_company_has_no_size_floor(sec):
     from tradebot import sources
     sources.add("sec_ticker", "tiny")
     assert filings.collect() == 2            # Chewy, and Tiny although it hardly trades
+
+
+def test_a_refused_price_is_no_verdict_and_the_filing_waits_even_after_it_left_the_list(yahoo, monkeypatch):
+    assert filings.collect() == 0 and not filings._liquid and len(filings._waiting) == 2      # the routine one needs no price
+    get = filings._get
+    monkeypatch.setattr(filings, "_get", lambda u: FEED.format("") if "getcurrent" in u else get(u))
+    yahoo.says |= {"CHWY": 1e8, "TINY": 1e5}
+    yahoo.clock[0] += 600
+    assert filings.collect() == 1 and not filings._waiting and len(filings._done) == 2
+    yahoo.asked.clear()
+    assert filings.collect() == 0 and yahoo.asked == []
+
+
+def test_an_unknown_symbol_is_remembered(yahoo):
+    yahoo.says |= {"CHWY": 1e8, "TINY": 404}
+    assert filings.collect() == 1 and filings.traded_value("TINY") == 0 and yahoo.asked.count("TINY") == 1
+
+
+def test_while_yahoo_is_away_one_question_a_pass_is_enough(yahoo, monkeypatch):
+    many = "".join(ENTRY.format(form="8-K", name="X", cik=f"{i:010d}", items="Item 2.02") for i in range(90))
+    monkeypatch.setattr(filings, "_get", lambda u: FEED.format(many if "type=8-K" in u else ""))
+    monkeypatch.setattr(filings, "ticker_for", lambda cik: f"T{int(cik)}")
+    yahoo.says |= {f"T{i}": 429 for i in range(90)}
+    filings.collect()
+    assert len(set(yahoo.asked)) < 15 and len(filings._waiting) == 90
+    for _ in range(3):
+        yahoo.asked.clear()
+        market._down[1] -= 240                 # four minutes later
+        yahoo.clock[0] += 240
+        assert filings.collect() == 0 and set(yahoo.asked) == {"SPY"} and len(yahoo.asked) <= 3
+
+
+def test_a_price_refused_for_one_stock_is_asked_for_less_and_less_often(yahoo):
+    yahoo.says |= {"CHWY": 1e8}
+    n = []
+    for _ in range(15):                        # an hour
+        market._down[0] = 0
+        yahoo.asked.clear()
+        filings.collect()
+        n.append(bool(yahoo.asked.count("TINY")))
+        yahoo.clock[0] += 240
+    assert n[:4] == [True, True, False, True] and sum(n) == 5
+
+
+def test_small_companies_listing_notices_and_resale_prospectuses_are_kept_for_the_rule_only(sec, monkeypatch):
+    from tradebot import newshares
+    value = [3e6]
+    monkeypatch.setattr(filings, "traded_value", lambda tk: value[0])
+    one = lambda form, items="": filings._one(form, {"id": "a", "link": "a-index.htm", "summary": items}, "Tiny Co", "2", {"min_dollar_volume_usd": 5e6})[1]
+    for form, items in (("424B3", ""), ("8-K", "Item 2.02: x Item 3.01: y")):
+        it = one(form, items)
+        assert it["triaged"] and it["meta"]["rule_only"] and it["source"] != "sec/8-K" and newshares.what(it["meta"]["form"], it["meta"]["items"])
+    assert not one("S-1") and not one("8-K", "Item 2.02: x") and not one("8-K", "Item 3.02: x") and not sec      # tested from $20M a day; nothing was opened
+    value[0] = 1e6
+    assert not one("424B3") and not one("8-K", "Item 3.01: y")
+    value[0] = 6e6
+    assert "rule_only" not in one("424B3")["meta"] and one("8-K", "Item 3.01: y")["source"] == "sec/8-K"

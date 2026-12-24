@@ -34,7 +34,7 @@ def rule_record() -> str:
         rows = db.execute(select(Proposal, Thesis).join(Thesis, Thesis.id == Proposal.thesis_id).where(Proposal.role == "main")).all()
         out = []
         for k in RULES:
-            mine = [p for p, t in rows if (t.meta or {}).get("source") == k]
+            mine = [p for p, t in rows if (t.meta or {}).get("source") == k and p.state in ("filled", "closed")]      # not the orders that were cancelled
             done = [100 * p.pnl_usd / ((p.fill_price or 0) * p.qty or p.notional) for p in mine if p.state == "closed" and p.pnl_usd is not None and p.notional]
             if mine:
                 out.append(f"  {WHO[k]}: {len(done)} closed of {len(mine)}" + (f", {st.mean(done):+.1f}% each" if done else "") + (" - 30 REACHED, JUDGE IT" if len(done) >= 30 else ""))
@@ -113,7 +113,7 @@ def build(hours: int = 24) -> str:
     if closed_t:
         rets = [ledger._ret(t, t["exit"]) for t in closed_t]
         lines.append(f"\nScorecard: {len(closed_t)} closed trades, win rate {sum(r > 0 for r in rets) / len(rets):.0%}, "
-                     f"average {_pct(st.mean(rets))}, best {_pct(max(rets))}, worst {_pct(min(rets))}")
+                     f"average {_pct(st.mean(rets))}, best {_pct(max(rets))}, worst {_pct(min(rets))} (all before costs)")
     preds = [p for p in ledger.load("predictions") if p["status"] == "resolved"]
     hits = [p["score"]["hit"] for p in preds if "hit" in (p["score"] or {})]
     briers = [p["score"]["brier"] for p in preds if "brier" in (p["score"] or {})]
@@ -202,9 +202,19 @@ def brief(hours: int = 24) -> str:
     return "\n".join(L)
 
 
+def note_equity() -> None:
+    """The account after costs, borrowing and the hedge goes on file once a day, for the curve in the report."""
+    from .config import get_settings
+    from .simbroker import SimOrder
+    eq = float(get_broker().account()["equity"])
+    with session() as db:
+        first = db.scalar(select(func.min(SimOrder.filled_at)))
+    ledger.note_equity(ledger._today(), eq, ((first - dt.timedelta(days=1)).date().isoformat(), get_settings().sim_starting_cash) if first else None)
+
+
 def send_daily() -> None:
     from . import telegram
-    for step in (ledger.merge_judgements, ledger.auto_resolve, scoreboard.update, ledger.check, ledger.report,
+    for step in (note_equity, ledger.merge_judgements, ledger.auto_resolve, scoreboard.update, ledger.check, ledger.report,
                  lambda: (Path(ledger._dir()) / "DAILY.md").write_text(build())):       # the long version goes into the export for the review sessions
         try:
             step()

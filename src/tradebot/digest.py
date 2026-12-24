@@ -86,7 +86,9 @@ def push_feed(path: str, text: str) -> None:
     url = f"https://api.github.com/repos/{s.github_feed_repo}/contents/{path}"
     h = {"Authorization": f"Bearer {s.github_feed_token}", "Accept": "application/vnd.github+json"}
     sha = httpx.get(url, headers=h, params={"ref": "desk-feed"}, timeout=20).json().get("sha")
-    body = {"message": f"feed: {path}", "branch": "desk-feed", "content": base64.b64encode(text.encode()).decode()}
+    from .feed import WHO, public
+    from .telegram import redact
+    body = {"message": f"feed: {path}", "branch": "desk-feed", "content": base64.b64encode(redact(public(text)).encode()).decode(), "author": WHO, "committer": WHO}
     if sha:
         body["sha"] = sha
     httpx.put(url, headers=h, json=body, timeout=20).raise_for_status()
@@ -118,5 +120,5 @@ def run() -> str | None:
         push_feed(f"feed/{now:%Y%m%d-%H%M}.md", text)
         push_feed("feed/latest.md", text)
     except Exception as e:
-        log.warning("feed push failed: %s", e)
+        log.warning("feed push failed: %s", type(e).__name__)
     return text

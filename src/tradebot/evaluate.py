@@ -75,15 +75,23 @@ class Shortlist(BaseModel):
     passed_on: list[Passed] = Field(description="the notable ideas you rejected, each with the direction it implied and why")
 
 
+QUEUED = ("evaluated", "emergency")         # already chosen, waiting for Opus
+
+
+def _published(i: Item) -> str:
+    return f"published {i.published_at:%d %b %Y %H:%M}" if i.published_at else "publication date unknown"
+
+
 def _context(since: dt.datetime) -> tuple[str, list[int]]:
     with session() as db:
+        # Not only the flags since the last run: what did not fit under the limit then would never be seen.
         leads = db.execute(select(Lead, Item).join(Item, Item.id == Lead.item_id)
-                           .where(Lead.created_at >= since, Lead.status == "new", Lead.signal_kind != "evaluated")
+                           .where(Lead.created_at >= min(since, utcnow() - dt.timedelta(hours=48)), Lead.status == "new", Lead.signal_kind.not_in(QUEUED))
                            .order_by(Lead.priority.desc()).limit(80)).all()
         missions = db.scalars(select(Mission).where(Mission.status == "done", Mission.finished_at >= since)
                               .order_by(Mission.id.desc()).limit(40)).all()
         recent = db.scalars(select(Thesis).where(Thesis.opened_at >= utcnow() - dt.timedelta(days=7))).all()
-        waiting = db.scalars(select(Lead).where(Lead.status == "new", Lead.signal_kind == "evaluated").order_by(Lead.created_at.desc()).limit(40)).all()
+        waiting = db.scalars(select(Lead).where(Lead.status == "new", Lead.signal_kind.in_(QUEUED)).order_by(Lead.created_at.desc()).limit(40)).all()
         dismissed = db.scalars(select(Lead).where(Lead.status.in_(["dismissed", "filtered"]),
                                                   Lead.resolved_at >= utcnow() - dt.timedelta(days=7))
                                .order_by(Lead.resolved_at)).all()
@@ -93,10 +101,10 @@ def _context(since: dt.datetime) -> tuple[str, list[int]]:
     except Exception:
         log.exception("facts for the shortlist failed")
         px = {}
-    parts = ["RAW FLAGS (Haiku triage):"]
+    parts = [f"NOW: {utcnow():%d %b %Y %H:%M} UTC\n\nRAW FLAGS (Haiku triage):"]
     for l, i in leads:
         parts.append(f"- lead#{l.id} [{l.urgency} p={l.priority:.2f} {l.signal_kind}] {l.theme} | tickers {','.join(l.tickers) or '-'} | "
-                     f"{(i.title or '')[:160]} | {i.url or ''}")
+                     f"{(i.title or '')[:160]} | {i.url or ''} | {_published(i)}")
         if i.text:
             body = " ".join(re.sub(r"<[^>]*>?|&\w+;", " ", i.text[:3000]).split())[:1200 if i.source.startswith("sec/") else 400]
             if body and body[:60] != (i.title or "")[:60]:      # a news feed's text is often just the headline again
@@ -146,10 +154,12 @@ def _track_record() -> str:
     return "\n".join(x for x in out if x) or "no record yet"
 
 
-def _news_at(db, lead_ids: list[int]) -> str | None:
-    """When the news behind a pick first came out, from the flags it was built on."""
-    at = [i.published_at for lid in lead_ids for l in [db.get(Lead, lid)] if l for i in [db.get(Item, l.item_id)] if i and i.published_at]
-    return min(at).isoformat() if at else None
+def _news_at(db, lead_ids: list[int], before: Lead | None = None) -> str | None:
+    """When the news behind a pick first came out, from the flags it was built on and from the earlier pick it replaces."""
+    at = [i.published_at.isoformat() for lid in lead_ids for l in [db.get(Lead, lid)] if l for i in [db.get(Item, l.item_id)] if i and i.published_at]
+    if before is not None and (first := (db.get(Item, before.item_id).meta or {}).get("news_at")):
+        at.append(first)
+    return min(at, default=None)
 
 
 def run(max_candidates: int = 4) -> int:
@@ -159,16 +169,16 @@ def run(max_candidates: int = 4) -> int:
     with session() as db:
         last = kv_get(db, "evaluate_last")
     since = dt.datetime.fromisoformat(last) if last else utcnow() - dt.timedelta(hours=12)
+    now = utcnow()              # before reading: whatever arrives while Sonnet thinks belongs to the next run
     ctx, lead_ids = _context(since)
     if not lead_ids and "mission#" not in ctx:
         return 0
     out = claude().parse("evaluate", s.evaluator_model, EVALUATE_SYSTEM,
                          ctx + f"\n\nShortlist at most {max_candidates} candidates.", Shortlist,
                          effort="medium", max_tokens=12000)
-    now = utcnow()
     made = 0
     with session() as db:
-        queue = {l.tickers[0].upper(): l for l in db.scalars(select(Lead).where(Lead.status == "new", Lead.signal_kind == "evaluated").order_by(Lead.id)) if l.tickers}
+        queue = {l.tickers[0].upper(): l for l in db.scalars(select(Lead).where(Lead.status == "new", Lead.signal_kind.in_(QUEUED)).order_by(Lead.id)) if l.tickers}
         for c in out.candidates[:max_candidates]:
             if not c.tickers:
                 continue
@@ -179,18 +189,28 @@ def run(max_candidates: int = 4) -> int:
                 m = db.get(Mission, mid)
                 if m and m.dossier:
                     text += f"\nDOSSIER mission#{mid} {m.angle}:\n{json.dumps(m.dossier)[:5000]}\n"
+            waits = before and db.get(Item, before.item_id)
+            if waits and (before.signal_kind == "emergency" or waits.source == "watch_recheck"):       # already goes to Opus before every pick
+                if waits.source == "watch_recheck" and "EVALUATOR SHORTLIST" not in waits.text:
+                    waits.text = f"{text[:3000]}\n{waits.text}"
+                continue
             if before is not None:              # one idea per stock in the queue, with both reasons
                 text += f"\nPICKED BEFORE, {before.created_at:%d %b %H:%M} UTC, not researched yet: {before.theme}\nANGLE THEN: {before.summary}\n"
                 before.status, before.resolved_at = "merged", now
             item = Item(source="evaluator", source_tier=2, external_id=f"eval-{now.isoformat()}-{made}",
                         url=(c.sources or [None])[0], title=c.driver[:300], text=text, published_at=now,
-                        triaged=True, meta={"candidate": c.model_dump(), "news_at": _news_at(db, c.from_leads)})
+                        triaged=True, meta={"candidate": c.model_dump(), "news_at": _news_at(db, c.from_leads, before)})
             db.add(item)
             db.flush()
             db.add(Lead(item_id=item.id, tickers=[t.upper() for t in c.tickers], theme=c.driver, signal_kind="evaluated",
                         priority=0.5 + 0.1 * c.priority, urgency=c.urgency, summary=c.angle))
             db.flush()
-            queue[c.tickers[0].upper()] = db.scalars(select(Lead).where(Lead.item_id == item.id)).first()
+            new = queue[c.tickers[0].upper()] = db.scalars(select(Lead).where(Lead.item_id == item.id)).first()
+            if before is not None:          # the same idea: tries that broke off still count
+                new.notes = " ".join(["interrupted"] * (before.notes or "").count("interrupted"))
+            if before is not None and (note := kv_get(db, f"research_note_{before.id}", "")):       # Opus already wrote it, reading it failed
+                kv_set(db, f"research_note_{new.id}", note)
+                kv_set(db, f"research_note_{before.id}", "")
             made += 1
         picked = {tk.upper() for c in out.candidates for tk in c.tickers} | {x.ticker.upper() for x in out.passed_on if x.ticker}
         quiet_rejects = []
@@ -254,7 +274,7 @@ def emergency_check(lead_ids: list[int]) -> list[int]:
     with session() as db:
         rows = db.execute(select(Lead, Item).join(Item, Item.id == Lead.item_id).where(Lead.id.in_(lead_ids))).all()
         ctx = "\n".join(f"- lead#{l.id} [p={l.priority:.2f}] tickers {','.join(l.tickers)} | {l.theme} | {(i.title or '')[:200]} | "
-                        f"{i.url or ''} | published {i.published_at} | {(i.text or '')[:600]}" for l, i in rows)
+                        f"{i.url or ''} | {_published(i)} | {(i.text or '')[:600]}" for l, i in rows)
     from . import market
     moves = []
     for l, _ in rows:
@@ -264,11 +284,10 @@ def emergency_check(lead_ids: list[int]) -> list[int]:
         except Exception:
             pass
     out = claude().parse("evaluate_emergency", s.evaluator_model, EMERGENCY_SYSTEM,
-                         f"FLAGS:\n{ctx}\n\nRECENT PRICE ACTION:\n" + "\n".join(moves), EmergencyCheck,
+                         f"NOW: {utcnow():%d %b %Y %H:%M} UTC\n\nFLAGS:\n{ctx}\n\nRECENT PRICE ACTION:\n" + "\n".join(moves), EmergencyCheck,
                          effort="low", max_tokens=4000)
     made = []
     from . import ledger
-    now = utcnow()
     with session() as db:
         for v in out.verdicts:
             src = db.get(Lead, v.lead_id)

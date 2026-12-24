@@ -57,11 +57,13 @@ def world(tmp_path, monkeypatch):
     monkeypatch.setattr(brain, "claude", lambda: fake)
     monkeypatch.setattr(evaluate, "claude", lambda: fake)
     monkeypatch.setattr(brain, "diligence_budget_left", lambda: False)
-    monkeypatch.setattr(brain, "untradable", lambda t: None)
+    monkeypatch.setattr(brain, "untradable", lambda t, since=None: None)
+    monkeypatch.setattr(brain, "no_prices_at_all", lambda: False)
     prices = {"XYZ": 100.0, "SPY": 500.0}
     monkeypatch.setattr(simbroker, "quote", lambda sym: prices[sym])
     monkeypatch.setattr(simbroker, "fx_to_usd", lambda sym: 1.0)
     monkeypatch.setattr(simbroker, "market_open", lambda sym=None, now=None: True)
+    monkeypatch.setattr(simbroker, "session_start", lambda sym, now=None: db.utcnow() - dt.timedelta(hours=2))
     monkeypatch.setattr(simbroker.SimBroker, "daily_bars", lambda self, sym, limit=120: [dict(h=101, l=99, c=100)] * 30)
     monkeypatch.setattr("tradebot.market.snapshot", lambda t: {"symbol": t, "last": prices[t]})
     monkeypatch.setattr("tradebot.market.move_since", lambda t, since: 0.0)
@@ -71,6 +73,8 @@ def world(tmp_path, monkeypatch):
     monkeypatch.setattr(ledger, "history", lambda sym: bars)
     monkeypatch.setattr("tradebot.telegram.send", lambda *a, **k: None)
     simbroker.SimBroker().reset(10000)
+    with db.session() as x:
+        db.kv_set(x, "sim_reset_day", "")           # the account did not begin today
     return fake, prices
 
 
@@ -194,9 +198,11 @@ def test_a_stock_waits_in_the_queue_once(world):
         assert "the older reason" in s.get(db.Item, new[0].item_id).text
 
 
-def test_watch_theses_go_back_to_opus(tmp_path):
+def test_watch_theses_go_back_to_opus(tmp_path, monkeypatch):
     import datetime as dt
     db.init_db(f"sqlite:///{tmp_path}/w.db")
+    monkeypatch.setattr(brain, "untradable", lambda t: None)
+    monkeypatch.setattr("tradebot.market.move_since", lambda t, since: 1.0)
     with db.session() as s:
         s.add(db.Thesis(ticker="BRBR", driver="whey costs easing", mechanism="m", direction="long", probability=0.5,
                         expected_move_pct=20, horizon_days=20, tier="watch", checks=[], summary="s",

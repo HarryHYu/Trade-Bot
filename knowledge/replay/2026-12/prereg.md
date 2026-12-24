@@ -265,6 +265,8 @@ Anything else: one second look at 80 trades, and that one is final. **The longs 
 **Changed on 24 Dec at 01:50 UTC, before the first live reader trade (first run 07:25 UTC): what the readers get to read, not how they are judged.** Going through the raw items of 8 to 22 December, triage's priority let about one filing a day by a stock swinging 4%+ (and trading $20M+, at $5+) into the 40 ideas the readers
 take. The fifth test had 14 a day. The live test would have needed most of a year for its 40 shorts. Such filings (8-K, 6-K, since the last opening bell, not under a fixed rule) now go first, at most 6 of the 10 ideas of a run; 9 qualified on 23 December. The number of ideas a day, the instructions, the sizes and the pass marks stay.
 The daily review shows both live tests on lines of their own.
+**Made exact on 24 Dec, before the first live read:** "live" means that the order was filled; an idea both readers agreed on but that was not traded (no shares to borrow, places full, chasing) does not count, nor does a second trade in a stock
+within the five sessions of the first, because the test is about trades we can really make, and the code had counted every agreed idea. Nothing else changes; such ideas are still scored with all the others and shown as a number beside the test.
 
 
 ## Eighth test: the readers' longs in calm stocks (24 Dec, 02:24 UTC, written before any case was built or read)
@@ -311,3 +313,21 @@ The +0.91% from the used trades came out at +0.60%, a third smaller, as expected
 What the readers can do is tell which ideas will do badly: the lowest tenth of a day's probabilities did 2.3% worse than the day's average, the highest tenth 0.65% better. Asking for both votes is right: one vote alone is not enough. This is why the live places are kept
 for shorts in volatile stocks (up to 14, against 8 for everything else).
 
+
+## Ninth test: Opus's own "watch" shorts (24 Dec, 04:27 UTC, before any of its cases exists)
+
+**Why.** 97 of Opus's 99 calls since 28 November ended as "watch" and were not traded. Looking back at its shorts in US stocks we could really short ($5+, $20 million a day), one per stock and week, from the next open to the tenth close, against the
+Nasdaq 100 times the stock's own beta, after 0.6% costs, capped at 20%: +5.4% each, 77% right. But that is 13 cases bought in two weeks, one theme (AI cloud and crypto miners) and one trade (APLD) at the cap, and after five sessions it is +0.5% on 21. It is
+no evidence; it is worth a test because the test costs nothing.
+
+**Cases.** Every short thesis by Opus that was opened with the tier "watch" (`opened_as`: a trigger that fires later changes the tier, not the case) from 24 December 2026 on, the first per stock within seven days, in US-listed stocks of $5+ that trade
+$20 million+ a day. Readers' and rules' theses do not count.
+
+**The question.** First open after the call to the tenth close, against beta times QQQ, after 0.6% costs, capped at 20% either way. Script fixed now: `score_opus_watch.py.txt` (sha256 2c216ed21f08...). **Look once, when 30 cases bought in at least six different weeks
+have finished** (about the middle of February). **Pass:** the average is above zero with a t of 1.65 or more (cases bought in the same week count as one group), and still above zero without the best stock and without the best week.
+
+**What follows.** Pass: Opus's watch shorts in such stocks are paper-traded at the smallest size, held ten sessions, inside the eight places for untested kinds. Not passed: they stay on the scoreboard only. The results after 5 and 20 sessions are shown but decide nothing.
+
+**Corrected twice before the first case.** The first version (03:20 UTC) compared dates only: a call made in the American night entered a day late, and a Korean stock's turnover was read as dollars. The second (03:50) looked at a thesis's present tier: a short whose
+"close below" trigger had fired was no longer "watch", so exactly those that had already fallen would have been left out; it also put a call made on a Friday evening into the week before its entry. An independent reviewer found both. The export now goes back
+90 days, or the first cases would have been gone by February.

@@ -37,6 +37,20 @@ class BudgetExceeded(RuntimeError):
     pass
 
 
+SKIP_SECONDS = 6 * 3600     # then a key that was refused is tried again: credit is bought, limits are raised, months end
+
+
+def _out_of_money(e: anthropic.APIStatusError) -> bool:
+    """The account cannot pay: 402, no credit left (400), the owner's own spending limit (400) or the one of its tier (429, "usage limits")."""
+    text = str(e).lower()
+    return e.status_code == 402 or e.status_code == 400 and "credit" in text or e.status_code in (400, 429) and "usage limits" in text
+
+
+def _said(parts: list[Any]) -> str:
+    """The text of an answer that came in several parts because the server paused in between."""
+    return "\n".join(b.text for resp in parts for b in resp.content if b.type == "text").strip()
+
+
 def _month_start() -> dt.datetime:
     now = dt.datetime.now(dt.UTC).replace(tzinfo=None)
     return now.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
@@ -73,7 +87,7 @@ class Claude:
         self.clients = [self._make(k, both=False, index=i) for i, k in enumerate(keys)]
         self._both: set[int] = set()  # keys switched to x-api-key + Bearer after a 401
         self._skip: set[int] = set()
-        self._rest: dict[int, float] = {}   # a key at its rate limit is tried again later, not only after the next restart
+        self._rest: dict[int, float] = {}   # when a skipped key is tried again
 
     def _make(self, key: str, both: bool, index: int = 0) -> anthropic.Anthropic:
         """Console user/service keys (sk-ant-usr-, sk-ant-svc-) may need a Bearer header as well as x-api-key.
@@ -93,7 +107,9 @@ class Claude:
             if until < time.time():
                 self._rest.pop(i, None)
                 self._skip.discard(i)
-        live = [i for i in range(len(self.clients)) if i not in self._skip] or list(range(len(self.clients)))
+        live = [i for i in range(len(self.clients)) if i not in self._skip]
+        if not live:                    # all of them rest: the one that is due back first, not the one without credit
+            return min(range(len(self.clients)), key=lambda i: self._rest.get(i, 0.0))
         # Use the key with the most credit left; once every key's credit is used, spend paid up to the cap.
         return max(live, key=lambda i: self.s.credit_for(i) - spend.get(i, 0.0))
 
@@ -115,7 +131,9 @@ class Claude:
         """talk: pass the same empty dict to every call of one conversation. It then stays on the account that began it: the prompt
         cache, the model's thinking and stored search results do not work in another account. When that account stops working and there is
         another one, talk["stopped"] is set and the error raised: the caller decides how to go on. Without another one the call is repeated."""
-        def stop(e: Exception) -> None:
+        def stop(e: Exception, seconds: float = SKIP_SECONDS) -> None:
+            self._skip.add(idx)
+            self._rest[idx] = time.time() + seconds
             if talk and len(self._skip) < len(self.clients):
                 talk["stopped"] = 1
                 raise e
@@ -131,31 +149,25 @@ class Claude:
                     self.clients[idx] = self._make(self.keys[idx], both=True, index=idx)
                     last = e
                     continue  # retry the same key with both auth headers
-                self._skip.add(idx)
                 last = e
                 stop(e)
                 if len(self._skip) >= len(self.clients):
                     raise RuntimeError(f"Every Anthropic key was rejected (401). Check them in the Console. Last: {e}")
                 continue
-            except (anthropic.RateLimitError, anthropic.PermissionDeniedError) as e:
-                self._skip.add(idx)
-                if isinstance(e, anthropic.RateLimitError):
-                    self._rest[idx] = time.time() + 900
-                last = e
-                stop(e)
-                continue
-            except anthropic.BadRequestError as e:
+            except anthropic.APIStatusError as e:
                 if "not scoped to a workspace" in str(e):
                     raise RuntimeError(
                         "These keys are organisation-scoped, so each needs its workspace ID. In the Console open "
                         "Settings > Workspaces, copy each org's workspace ID (wrkspc_...), then send: "
                         "/set ANTHROPIC_WORKSPACE_IDS wrkspc_first,wrkspc_second (same order as your keys)") from e
-                if "credit" in str(e).lower() and len(self._skip) < len(self.clients):
-                    self._skip.add(idx)
-                    last = e
-                    stop(e)
-                    continue
-                raise
+                broke = _out_of_money(e)
+                if not broke and e.status_code not in (403, 429):
+                    raise
+                last = e
+                stop(e, 900 if e.status_code == 429 and not broke else SKIP_SECONDS)
+                if broke and len(self._skip) >= len(self.clients):
+                    raise
+                continue
             if talk is not None:
                 talk["key"] = idx
             self._record(idx, model, purpose, resp)
@@ -208,30 +220,35 @@ class Claude:
 
         def converse(talk: dict[str, int]) -> str:
             messages: list[dict[str, Any]] = [{"role": "user", "content": user}]
+            box: dict[str, str] = {}            # the search tools' working place at Anthropic; without it a resumed search starts empty
+            parts: list[Any] = []
 
             def run(c: anthropic.Anthropic) -> Any:
                 with c.beta.messages.stream(
                     model=model, max_tokens=64000, tools=tools, messages=messages,
                     system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
-                    output_config={"effort": effort}, cache_control={"type": "ephemeral"}, **extra,
+                    output_config={"effort": effort}, cache_control={"type": "ephemeral"}, **extra, **box,
                 ) as st:
                     return st.get_final_message()
 
             for _ in range(max_continuations):
                 resp = self._call(purpose, model, run, talk)
+                parts.append(resp)
                 if resp.stop_reason != "pause_turn":
                     break
-                messages = [messages[0], {"role": "assistant", "content": resp.content}]
-            return "\n".join(b.text for b in resp.content if b.type == "text").strip()
+                messages.append({"role": "assistant", "content": resp.content})     # every part stays: a later one can hold the result of a search begun in this one
+                if getattr(resp, "container", None):
+                    box["container"] = resp.container.id
+            return _said(parts)
 
         return self._begin_again(converse)
-
 
     def agent(self, purpose: str, model: str, system: str, user: str, tools: list[dict[str, Any]],
               run_tool: Any, effort: str = "high", max_turns: int = 30, max_searches: int = 12,
               max_fetches: int | None = None) -> str:
         """Agent loop: server web tools plus our own data tools. Returns the final text.
-        run_tool(name, input) -> str executes client-side tools; errors go back as is_error results."""
+        run_tool(name, input) -> str executes client-side tools; errors go back as is_error results.
+        The last of max_turns is for the answer: a model that kept searching to the end used to return nothing at all."""
         # Dynamic-filtering web tools need Opus/Sonnet; Haiku gets the basic versions.
         basic = "haiku" in model
         server = []
@@ -250,21 +267,26 @@ class Claude:
 
         def converse(talk: dict[str, int]) -> str:
             messages: list[dict[str, Any]] = [{"role": "user", "content": user}]
+            more: dict[str, Any] = {}
+            parts: list[Any] = []
 
             def call(c: anthropic.Anthropic) -> Any:
                 with c.beta.messages.stream(model=model, max_tokens=32000, system=sys_blocks, tools=all_tools,
                                             messages=messages, output_config={"effort": effort},
-                                            cache_control={"type": "ephemeral"}, **extra) as st:
+                                            cache_control={"type": "ephemeral"}, **extra, **more) as st:
                     return st.get_final_message()
 
-            resp = None
-            for _ in range(max_turns):
+            for turn in range(1, max_turns + 2):
                 resp = self._call(purpose, model, call, talk)
+                parts.append(resp)
                 messages.append({"role": "assistant", "content": resp.content})
+                if getattr(resp, "container", None):
+                    more["container"] = resp.container.id
                 if resp.stop_reason == "pause_turn":
                     continue
                 if resp.stop_reason != "tool_use":
                     break
+                parts = []
                 results = []
                 for b in resp.content:
                     if b.type == "tool_use":
@@ -273,8 +295,13 @@ class Claude:
                         except Exception as e:  # tool failures go back to the model, never crash the run
                             out, err = f"Error: {e}", True
                         results.append({"type": "tool_result", "tool_use_id": b.id, "content": out, "is_error": err})
+                done = {getattr(b, "tool_use_id", None) for b in resp.content}
+                if turn >= max_turns - 1 and all(b.id in done for b in resp.content if b.type == "server_tool_use"):   # no text while a search is waiting to run
+                    results.append({"type": "text", "text": "That was the last tool call. Write your final answer now, from what you have."})
+                    if turn >= max_turns:       # asked once and still searching. Not at first: it makes the whole conversation count as new (no cache)
+                        more["tool_choice"] = {"type": "none"}
                 messages.append({"role": "user", "content": results})
-            return "\n".join(b.text for b in (resp.content if resp else []) if b.type == "text").strip()
+            return _said(parts)
 
         return self._begin_again(converse)
 

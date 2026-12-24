@@ -18,7 +18,7 @@ filings:
   forms: ["8-K", "6-K", "SCHEDULE 13D", "SC TO-T", "NT 10-Q", "NT 10-K", "424B5", "4",
           "S-1", "F-1", "424B4", "424B3", "EFFECT"]   # second line, with amendments: new shares, for newshares.py, never opened
   pages: 3                        # 100 filings each; more pages only when everything on a page is new
-  min_dollar_volume_usd: 5000000
+  min_dollar_volume_usd: 5000000  # Form 4, 424B3 and listing notices (8-K 3.01) count from 2 million, for the rules only: no model reads the smaller ones
   min_insider_buy_usd: 100000     # Form 4: open-market purchases only
 youtube: []   # - {id: UCxxxx, name: channel, tier: 3}
 roblox_universes: []   # universe IDs of top games to track concurrents for

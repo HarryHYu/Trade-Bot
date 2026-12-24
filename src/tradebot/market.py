@@ -17,6 +17,10 @@ HOSTS = ("query1", "query2")
 _down = [0, 0.0]         # calls in a row without an answer, and when the last one was
 
 
+class Unknown(LookupError):
+    """Yahoo knows no such symbol. Every other failure means that it did not answer."""
+
+
 def is_down() -> bool:
     """Yahoo has not answered the last five calls."""
     return _down[0] >= 5 and time.time() - _down[1] < 120
@@ -40,8 +44,9 @@ def chart(symbol: str, timeout: float = 15, **params: str) -> dict[str, Any]:
             break
         except Exception as e:
             why = type(e).__name__
-    if why != "unknown symbol":
-        _down[:] = [_down[0] + 1, time.time()]
+    if why == "unknown symbol":
+        raise Unknown(f"no prices for {symbol}: {why}")
+    _down[:] = [_down[0] + 1, time.time()]
     raise LookupError(f"no prices for {symbol}: {why}")
 
 
@@ -134,14 +139,18 @@ def move_since(symbol: str, since: dt.datetime) -> float | None:
     return round((b[-1]["c"] / b[0]["c"] - 1) * 100, 1)
 
 
-@lru_cache(maxsize=2048)
 def name(symbol: str) -> str:
-    """Company name as Yahoo has it, or the symbol itself."""
+    """Company name as Yahoo has it, or the symbol itself (not remembered: next time it may answer)."""
     try:
-        m = chart(symbol, range="1d")["meta"]
-        return m.get("longName") or m.get("shortName") or symbol
+        return _name(symbol)
     except Exception:
         return symbol
+
+
+@lru_cache(maxsize=2048)
+def _name(symbol: str) -> str:
+    m = chart(symbol, range="1d")["meta"]
+    return m.get("longName") or m.get("shortName") or symbol
 
 
 def splits(symbol: str) -> list[tuple[dt.date, float]]:
@@ -152,14 +161,35 @@ def splits(symbol: str) -> list[tuple[dt.date, float]]:
                   for e in ((res.get("events") or {}).get("splits") or {}).values() if e.get("numerator") and e.get("denominator"))
 
 
+def dividends(symbol: str) -> list[tuple[dt.date, float]]:
+    """(day from which the buyer no longer gets it, amount per share in the stock's own currency) for the last month."""
+    res = chart(symbol, range="1mo", interval="1d", events="div")
+    off = (res.get("meta") or {}).get("gmtoffset") or 0
+    return sorted((dt.datetime.fromtimestamp(e["date"] + off, dt.UTC).date(), e["amount"])
+                  for e in ((res.get("events") or {}).get("dividends") or {}).values() if e.get("amount"))
+
+
 def is_fund(symbol: str) -> bool:
     """ETFs and other funds issue shares every day as a matter of routine."""
     return chart(symbol, range="1d")["meta"].get("instrumentType") != "EQUITY"
 
 
-@lru_cache(maxsize=512)
-def exists(symbol: str) -> bool:
-    try:
-        return bool(bars(symbol, "5d"))
-    except Exception:
-        return False
+def _holidays(year: int) -> set[dt.date]:
+    """Days on which the New York exchanges are closed (rules since 2022)."""
+    nth = lambda m, wd, n: (d := dt.date(year, m, 1)) + dt.timedelta(days=(wd - d.weekday()) % 7 + 7 * (n - 1))
+    a, b, c = year % 19, year // 100, year % 100                                  # Easter, for Good Friday
+    d = (19 * a + b - b // 4 - (b - (b + 8) // 25 + 1) // 3 + 15) % 30
+    e = (32 + 2 * (b % 4) + 2 * (c // 4) - d - c % 4) % 7
+    f = d + e - 7 * ((a + 11 * d + 22 * e) // 451) + 114
+    may = dt.date(year, 5, 31)
+    fixed = [dt.date(year, 1, 1), dt.date(year, 6, 19), dt.date(year, 7, 4), dt.date(year, 12, 25)]
+    moved = {x + dt.timedelta(days={5: -1, 6: 1}.get(x.weekday(), 0)) for x in fixed if not (x.month == 1 and x.weekday() == 5)}      # a New Year on a Saturday is not made up for
+    return moved | {nth(1, 0, 3), nth(2, 0, 3), dt.date(year, f // 31, f % 31 + 1) - dt.timedelta(days=2), may - dt.timedelta(days=may.weekday()), nth(9, 0, 1), nth(11, 3, 4)}
+
+
+def sessions_later(day: dt.date, n: int, us: bool = True) -> dt.date:
+    """The n-th trading day after `day`; outside the US every weekday counts as one."""
+    while n > 0:
+        day += dt.timedelta(days=1)
+        n -= day.weekday() < 5 and not (us and day in _holidays(day.year))
+    return day

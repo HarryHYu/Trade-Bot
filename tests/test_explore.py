@@ -1,6 +1,6 @@
 import datetime as dt
 
-from tradebot import db, explore
+from tradebot import budget, db, explore
 from tradebot.config import Settings
 
 
@@ -29,6 +29,7 @@ def _setup(tmp_path, monkeypatch, **kw):
 
 def test_allowance_spreads_monthly_budget(tmp_path, monkeypatch):
     _setup(tmp_path, monkeypatch, pipeline_budget_usd_month=300)
+    monkeypatch.setattr(budget, "RELEASE", {"explore": ((0, 1.0),)})
     full = explore.allowance_left()
     assert 2 < full <= 300 * 0.3   # explore's share of a day's allowance, not the whole month
     with db.session() as s:
@@ -72,3 +73,11 @@ def test_no_spend_when_allowance_used(tmp_path, monkeypatch):
 def test_tool_output_is_capped(monkeypatch):
     monkeypatch.setitem(explore._FUNCS, "news_search", lambda q: "x" * 50000)
     assert len(explore.run_tool("news_search", {"q": "a"})) == 12000
+
+
+def test_a_page_that_leads_into_our_own_network_is_an_error_for_the_explorer(monkeypatch):
+    import pytest
+    from tradebot import sources
+    monkeypatch.setattr(sources, "_addresses", lambda host, port: ["169.254.169.254"])
+    with pytest.raises(ValueError, match="not a public address"):
+        explore.run_tool("fetch_url", {"url": "http://innocent.example/latest/meta-data"})

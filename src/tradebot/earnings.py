@@ -14,8 +14,8 @@ from pydantic import BaseModel, Field
 
 from .brain import Check
 from .config import get_settings, load_yaml
-from .db import KV, Prediction, Thesis, kv_get, kv_set, log_decision, select, session, utcnow
-from .knowledge import append_lesson, commit, ensure_security, profile_context
+from .db import Prediction, Thesis, kv_get, kv_set, log_decision, select, session, utcnow
+from .knowledge import append_lesson, ensure_security, profile_context
 from .llm import claude
 from . import market
 
@@ -124,7 +124,7 @@ def _predict(sym: str, cfg: dict[str, Any], cal: dict[str, Any], event: dt.date)
     s = get_settings()
     im = implied_move(sym, event)
     ensure_security(sym, cfg.get("type", "_default"))
-    user = (f"COMPANY {sym}, reports {event} ({cal.get('time')}), quarter {cal.get('quarter')}.\n"
+    user = (f"Today is {utcnow():%d %B %Y}. COMPANY {sym}, reports {event} ({cal.get('time')}), quarter {cal.get('quarter')}.\n"
             f"Consensus EPS {cal.get('eps_forecast')} from {cal.get('n_estimates')} estimates; last year {cal.get('last_year_eps')}.\n"
             f"KPIs that move the stock: {', '.join(cfg.get('kpis', []))}\n"
             f"Options-implied move: {json.dumps(im, default=str)}\nPrice action: {json.dumps(market.snapshot(sym), default=str)}\n\n"
@@ -152,7 +152,7 @@ def _score(sym: str, p: Prediction) -> None:
     s = get_settings()
     note = claude().research("earnings_score", s.triage_model,
                              "Find the actual reported results and the next-session stock reaction. Facts only.",
-                             f"{sym} reported around {p.event_date}. Find EPS, these KPIs: "
+                             f"Today is {utcnow():%d %B %Y}. {sym} reported around {p.event_date}. Find EPS, these KPIs: "
                              f"{[k['name'] for k in p.payload.get('kpis', [])]}, guidance, and the stock's % move.",
                              effort="low", max_searches=8)
     act = claude().parse("earnings_actual", s.triage_model, "Extract into the schema.", note, Actual)
@@ -180,7 +180,6 @@ def _score(sym: str, p: Prediction) -> None:
     append_lesson(sym, cfg.get("type", "_default"), "lesson",
                   f"Earnings {p.event_date}: called {pay.get('stance')} / {exp}% vs actual {real}%. KPI errors {json.dumps(kpi_err)}",
                   why=act.notes[:500])
-    commit(f"Score earnings prediction {sym} {p.event_date}")
     from .telegram import send
     send(f"EARNINGS SCORED {sym}: we said {pay.get('stance')} {exp}%, actual {real}% "
          f"({'right' if score['direction_right'] else 'wrong'} direction)", topic="Research")

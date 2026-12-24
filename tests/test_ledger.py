@@ -1,4 +1,8 @@
-from tradebot import ledger
+import datetime as dt
+
+import pytest
+
+from tradebot import ledger, market
 
 BARS = (("2026-11-02", 10, 10.5, 9.8, 10.2), ("2026-11-03", 10.2, 10.4, 8.9, 9.0), ("2026-11-04", 9.0, 9.5, 8.8, 9.2))
 
@@ -46,7 +50,6 @@ def test_report_scores_leads_against_benchmark(tmp_path, monkeypatch):
 
 
 def test_earnings_calls_are_recorded_and_scored(tmp_path, monkeypatch):
-    import datetime as dt
     from tradebot import db, recorder
     _setup(tmp_path, monkeypatch)
     db.init_db(f"sqlite:///{tmp_path}/e.db")
@@ -118,3 +121,135 @@ def test_thesis_accuracy_counts_reasons_not_prices(tmp_path, monkeypatch):
     s = ledger.thesis_summary(today="2026-11-04")
     assert "1/2 testable" in s and "external factor): 1" in s
     assert "positioning: already priced" in (tmp_path / "knowledge" / "external_factors.md").read_text()
+
+
+def _yahoo(monkeypatch, at, days, offset=0, live=None):
+    """Yahoo's daily chart as fetched at that moment: `days` maps an opening time (UTC) to a close; the last close is `live` while the session runs."""
+    now = dt.datetime.fromisoformat(at).replace(tzinfo=dt.UTC)
+    rows = [(dt.datetime.fromisoformat(d).replace(tzinfo=dt.UTC).timestamp(), c) for d, c in days.items()]
+    rows = [r for r in rows if r[0] <= now.timestamp()]
+    if live:
+        rows[-1] = (rows[-1][0], live)
+    c = [x for _, x in rows]
+    monkeypatch.setattr(ledger, "_hist_cache", {})
+    monkeypatch.setattr(ledger.time, "time", now.timestamp)
+    monkeypatch.setattr(ledger, "_today", lambda: now.date().isoformat())
+    monkeypatch.setattr(market, "chart", lambda *a, **k: {"meta": {"gmtoffset": offset}, "timestamp": [int(t) for t, _ in rows],
+                                                          "indicators": {"quote": [{k: list(c) for k in ("open", "high", "low", "close", "volume")}]}})
+
+
+NY = {"2026-12-22T14:30": 100, "2026-12-23T14:30": 100, "2026-12-24T14:30": 101, "2026-12-28T14:30": 120}
+
+
+def _six_percent(until):
+    return ledger.predict("X", "rises 6%", "probability", until, probability=.5, auto={"symbol": "X", "op": "move_pct_ge", "level": 6, "ref": 100, "mode": "any"})
+
+
+def test_a_price_in_the_middle_of_a_session_settles_nothing(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    _yahoo(monkeypatch, "2026-12-24T07:30", NY)
+    _six_percent("2026-12-24"), _six_percent("2026-12-28")
+    _yahoo(monkeypatch, "2026-12-24T17:05", NY, live=107)
+    assert ledger.auto_resolve() == []
+    _yahoo(monkeypatch, "2026-12-24T22:05", NY)                                     # closed early at 18:00 with +1%: that session is over, the day is not
+    assert ledger.auto_resolve() == []
+    _yahoo(monkeypatch, "2026-12-25T01:05", NY)
+    assert ledger.auto_resolve() == ["P1"] and ledger.load("predictions")[0]["outcome"] == "no"
+    _yahoo(monkeypatch, "2026-12-28T01:05", NY)
+    assert ledger.auto_resolve() == []                                              # its last session has not even begun
+    _yahoo(monkeypatch, "2026-12-28T21:20", NY)
+    assert ledger.auto_resolve() == ["P2"] and ledger.load("predictions")[1]["outcome"] == "yes"
+
+
+@pytest.mark.parametrize("symbol, at, offset, opens, n", [
+    ("BHP.AX", "2026-12-23T23:30", 39600, "2026-12-23T23:00", 1), ("^AXJO", "2026-12-24T01:05", 39600, "2026-12-23T23:00", 1), ("BHP.AX", "2026-12-24T07:05", 39600, "2026-12-23T23:00", 2),
+    ("^FTSE", "2026-12-23T13:05", 0, "2026-12-23T08:00", 1), ("VOD.L", "2026-12-23T19:05", 0, "2026-12-23T08:00", 2), ("7203.T", "2026-12-23T01:05", 32400, "2026-12-23T00:00", 1)])
+def test_sessions_are_told_apart_on_every_exchange(monkeypatch, symbol, at, offset, opens, n):
+    day = dt.datetime.fromisoformat(opens)
+    _yahoo(monkeypatch, at, {(day - dt.timedelta(days=1)).isoformat(): 1, opens: 2}, offset)
+    assert len(ledger.finished(symbol)) == n and len(ledger.history(symbol)) == 2
+    assert ledger.history(symbol)[-1][0] == (day + dt.timedelta(seconds=offset)).date().isoformat()      # the date over there
+
+
+def test_a_split_does_not_settle_a_prediction_or_score_an_idea(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    _yahoo(monkeypatch, "2026-12-23T07:30", NY)
+    _six_percent("2026-12-28")
+    ledger.add_lead("X", "long", "2026-12-23", "idea", ref=100)
+    _yahoo(monkeypatch, "2026-12-24T22:05", {k: 10 * v for k, v in NY.items()})      # 1 for 10: Yahoo restates the past
+    assert ledger.auto_resolve() == [] and ledger._lead_score(ledger.load("leads")[0], "2026-12-24")["move"] == pytest.approx(.01)
+
+
+def test_an_idea_is_measured_from_the_price_it_was_flagged_at(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    days = NY | {"2026-12-24T14:30": 140}
+    _yahoo(monkeypatch, "2026-12-24T07:40", days)
+    ledger.reject("X", "long", "haiku", "below bar", "takeover talk")
+    _yahoo(monkeypatch, "2026-12-24T15:00", days, live=125)                          # and one in the middle of the session
+    ledger.reject("Y", "long", "haiku", "below bar", "takeover talk")
+    _yahoo(monkeypatch, "2026-12-24T22:05", days)
+    monkeypatch.setattr(ledger, "close_on", lambda s, day, real=ledger.close_on: 100 if s == "SPY" else real(s, day))
+    x, y = (ledger._lead_score(r | {"base": r["base"] | {"bench": 100}}, "2026-12-24") for r in ledger.load("leads"))
+    assert x["edge"] == pytest.approx(-.4) and y["edge"] == pytest.approx(-.12)
+    old = {k: v for k, v in ledger.load("leads")[0].items() if k != "base"}
+    assert ledger._lead_score(old, "2026-12-24")["move"] == 0                        # rows from before keep the old measure
+
+
+def test_a_stock_that_left_yahoo_does_not_cost_the_report(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(ledger, "history", lambda s: BARS if s != "GONE" else (_ for _ in ()).throw(LookupError("unknown symbol")))
+    ledger.open_trade("GONE", "short", entry=10, opened="2026-11-02")
+    ledger.open_trade("GONE", "short", entry=10, opened="2026-11-02", managed_by="bot")
+    ledger.close_trade("T2", 8, "no_price", "2026-11-03")
+    ledger.open_trade("XYZ", "long", entry=10, stop=9.5, opened="2026-11-01")
+    assert ledger.check("2026-11-04") == ["T1 GONE NOT checked: no price", "T3 XYZ closed 2026-11-03 at 9.5 (stop), -5.0%"]
+    text = ledger.report("2026-11-04")
+    assert "**No price from Yahoo for:** GONE" in text and "| T1 | GONE | short | 2026-11-02 | 10 | open | 10 |" in text and "8 | +20.0%" in text
+    assert (tmp_path / "ledger" / "equity.png").exists()
+
+
+def test_prices_are_never_asked_for_while_the_ledger_is_locked(tmp_path, monkeypatch):
+    asked = []
+    _setup(tmp_path, monkeypatch)
+    monkeypatch.setattr(ledger, "history", lambda s: asked.append(ledger.LOCK._is_owned()) or BARS)
+    ledger.open_trade("XYZ", "long", stop=9.5, opened="2026-11-02")
+    ledger.open_trade("XYZ", "long", opened="2026-11-02")
+    ledger.close_trade("T2")
+    lead = ledger.add_lead("XYZ", "avoid", ledger._today(), "idea")
+    ledger.predict("X", "q", "probability", "2027-01-05", probability=.5, auto={"symbol": "XYZ", "op": "close_below", "level": 1})
+    ledger.judge(lead["id"], "lucky", "failed", "other_news", "n", actual_driver="d", external_factor="e")
+    for step in (ledger.check, ledger.auto_resolve, ledger.report):
+        step()
+    assert len(asked) > 10 and not any(asked)
+
+
+def test_the_curve_is_the_account_after_costs_once_it_is_on_file(tmp_path, monkeypatch):
+    _setup(tmp_path, monkeypatch)
+    ledger.open_trade("XYZ", "long", entry=10, opened="2026-11-02")
+    drawn = []
+    monkeypatch.setattr(ledger, "_draw", lambda curve, label, missing: drawn.append((label, curve)))
+    ledger.report("2026-11-04")
+    ledger.note_equity("2026-11-03", 9980, ("2026-11-01", 10000))
+    ledger.note_equity("2026-11-04", 9950.123, ("2026-11-01", 10000))
+    ledger.note_equity("2026-11-04", 9960, ("2026-11-01", 10000))                    # a second time that day replaces the first
+    text = ledger.report("2026-11-04")
+    assert drawn[0][0] == "trades alone, before costs" and drawn[1] == ("paper account", [("2026-11-01", 10000), ("2026-11-03", 9980), ("2026-11-04", 9960)])
+    assert "after commission, borrowing and the market hedge):** $9,960 from $10,000 on 2026-11-01 (-0.4%)" in text and "trades alone (before costs" in text
+
+
+def test_a_thesis_becomes_a_prediction_in_calendar_days_but_not_a_readers_one(tmp_path, monkeypatch):
+    from tradebot import db, recorder
+    _setup(tmp_path, monkeypatch)
+    db.init_db(f"sqlite:///{tmp_path}/t.db")
+    with db.session() as s:
+        for meta in ({}, {"source": "readers", "no_prediction": True}):
+            s.add(db.Thesis(ticker="XYZ", driver="d", mechanism="m", direction="long", probability=.6, expected_move_pct=6, horizon_days=14, tier="small", meta=meta))
+    recorder.on_thesis(1), recorder.on_thesis(2)
+    p, = ledger.load("predictions")
+    assert "within 14 days" in p["question"] and p["resolve_by"] == (dt.date.today() + dt.timedelta(days=14)).isoformat() and len(ledger.load("leads")) == 2
+
+
+def test_a_bot_trade_is_compared_with_the_index_from_that_days_open(tmp_path, monkeypatch):
+    _setup(tmp_path, monkeypatch)
+    ledger.open_trade("XYZ", "long", entry=10.2, opened="2026-11-03", managed_by="bot")
+    assert "| 9.2 | -9.8% | - | +0.0% |" in ledger.report("2026-11-04", chart=False)      # the index went from 10.2 at the open to 9.2 as well

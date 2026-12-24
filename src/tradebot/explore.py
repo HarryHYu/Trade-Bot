@@ -18,7 +18,7 @@ from sqlalchemy import func
 
 from . import datatools
 from .config import get_settings
-from .db import ApiUsage, Item, Lead, Mission, kv_get, kv_set, select, session, utcnow
+from .db import Item, Lead, Mission, select, session, utcnow
 from .llm import CutShort, claude
 
 log = logging.getLogger(__name__)
@@ -29,7 +29,7 @@ UA = {"User-Agent": "Mozilla/5.0 (tradebot research)"}
 
 def allowance_left() -> float:
     from . import budget
-    return budget.left("explore")
+    return budget.left_now("explore")
 
 
 # ---------- free tools for explorers ----------
@@ -65,7 +65,8 @@ def fetch_url(url: str, start: int = 0) -> str:
     """Readable text of a page plus its outbound links, so the explorer can follow them."""
     import trafilatura
     from lxml import html as lh
-    r = httpx.get(url, headers=UA, timeout=25, follow_redirects=True)
+    from .sources import safe_get
+    r = safe_get(url, UA)
     text = trafilatura.extract(r.text) or r.text[:3000]
     links = []
     try:
@@ -147,8 +148,9 @@ def _context() -> str:
                            .order_by(Lead.priority.desc()).limit(80)).all()
         recent = db.scalars(select(Mission).where(Mission.created_at >= utcnow() - dt.timedelta(days=2))
                             .order_by(Mission.id.desc()).limit(40)).all()
-    parts = ["LEADS FLAGGED BY TRIAGE (last 6h, best first):"]
+    parts = [f"NOW: {utcnow():%d %b %Y %H:%M} UTC\n\nLEADS FLAGGED BY TRIAGE (last 6h, best first):"]
     parts += [f"- [{l.urgency} p={l.priority:.2f}] {l.theme} | tickers {','.join(l.tickers) or '-'} | {(i.title or '')[:150]} | {i.url or ''}"
+              + (f" | published {i.published_at:%d %b %Y}" if i.published_at else "")
               for l, i in leads]
     parts.append("\nRECENT MISSIONS (status, angle, and the follow-ups their explorers suggested):")
     for m in recent:
@@ -250,9 +252,11 @@ def dispatch() -> int:
     if _pool is None:
         _pool = ThreadPoolExecutor(max_workers=max(s.explorer_concurrency, 1), thread_name_prefix="explorer")
     with session() as db:
+        for m in db.scalars(select(Mission).where(Mission.status == "queued", Mission.created_at < utcnow() - dt.timedelta(hours=24))):
+            m.status, m.finished_at, m.notes = "expired", utcnow(), "waited a day"
         running = db.scalar(select(func.count()).select_from(Mission).where(Mission.status == "running")) or 0
         room = s.explorer_concurrency - running
-        ids = db.scalars(select(Mission.id).where(Mission.status == "queued").order_by(Mission.id).limit(max(room, 0))).all()
+        ids = db.scalars(select(Mission.id).where(Mission.status == "queued").order_by(Mission.id.desc()).limit(max(room, 0))).all()
         for i in ids:
             db.get(Mission, i).status = "running"
     for i in ids:

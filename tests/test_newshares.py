@@ -176,7 +176,7 @@ def test_a_registration_is_stored_unopened_and_costs_no_model_call(tmp_path, mon
     monkeypatch.setattr(filings, "_get", get)
     monkeypatch.setattr(filings, "ticker_for", lambda c: "WILD")
     monkeypatch.setattr(filings, "traded_value", lambda t: 1e8)
-    filings._done.clear()
+    filings._done.clear(), filings._waiting.clear()
     assert filings.collect() == 1 and not [u for u in calls if "index" in u] and not [u for u in calls if "start=100" in u]
     with db.session() as s:
         it = s.scalars(db.select(db.Item)).one()

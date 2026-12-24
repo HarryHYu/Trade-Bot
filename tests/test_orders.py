@@ -1,0 +1,507 @@
+"""From the approved order to the closed trade: what may go wrong in between."""
+import datetime as dt
+
+import pytest
+from test_pipeline import _state, _thesis, _watch, world  # noqa: F401  (world is the fixture)
+
+from tradebot import armed, brain, db, execution, hedge, main, market, simbroker
+
+
+def _one(symbol="XYZ"):
+    with db.session() as s:
+        return s.scalars(db.select(db.Proposal).where(db.Proposal.symbol == symbol)).one()
+
+
+def _open(symbol="XYZ", **meta):
+    execution.propose_for_thesis(_thesis(symbol, **meta))
+    execution.execute_approved()
+    execution.sync_fills()
+    assert _one(symbol).state == "filled"
+
+
+def test_one_order_that_cannot_fill_does_not_lock_out_the_others(world, monkeypatch):
+    _, prices = world
+    prices["ABC"] = 50.0
+    for tk in ("XYZ", "ABC"):
+        execution.propose_for_thesis(_thesis(tk))
+    monkeypatch.setattr(simbroker, "_terms", lambda s: (prices[s], 0.0) if s == "XYZ" else None)
+    assert execution.execute_approved() == 2
+    monkeypatch.setattr(simbroker, "_terms", lambda s: (prices[s], 0.0))         # ABC fills while the fills are being booked
+    execution.sync_fills()
+    assert _one("XYZ").state == _one("ABC").state == "filled"
+
+
+def test_the_limits_count_what_was_bought_a_moment_ago(world, monkeypatch):
+    _, prices = world
+    real = execution.load_yaml
+    from tradebot import risk
+    monkeypatch.setattr(risk, "load_yaml", lambda n: real(n) | ({"max_open_positions": 2} if n == "risk.yaml" else {}))
+    for tk in ("AAA", "BBB", "CCC"):
+        prices[tk] = 100.0
+        execution.propose_for_thesis(_thesis(tk))
+    assert execution.execute_approved() == 2
+    assert sorted(_state(tk)[0][0] for tk in ("AAA", "BBB", "CCC")) == ["canceled", "submitted", "submitted"]
+
+
+def test_no_new_trades_after_a_bad_day(world):
+    execution.propose_for_thesis(_thesis("XYZ"))
+    br = simbroker.SimBroker()
+    br.account()
+    with db.session() as s:
+        db.kv_set(s, "sim_last_equity", "10500")
+    assert execution.execute_approved() == 0 and "daily loss" in _state("XYZ")[0][1]
+
+
+def test_a_gap_up_buys_fewer_shares(world):
+    _, prices = world
+    execution.propose_for_thesis(_thesis("XYZ", direction="short"))
+    before = _one()
+    prices["XYZ"] = 180.0
+    execution.execute_approved()
+    execution.sync_fills()
+    p = _one()
+    assert p.qty == pytest.approx(before.qty / 1.8, rel=1e-3) and p.qty * (p.stop_price - p.fill_price) == pytest.approx(p.risk_usd, rel=2e-3)
+
+
+def test_an_idea_dropped_overnight_is_not_bought(world):
+    tid = _thesis("XYZ")
+    execution.propose_for_thesis(tid)
+    with db.session() as s:
+        s.get(db.Thesis, tid).status = "killed"
+    assert execution.execute_approved() == 0 and _state("XYZ") == [("canceled", "its idea was dropped meanwhile")]
+
+
+def test_an_order_that_was_sent_is_never_dropped(world):
+    tid = _thesis("XYZ")
+    execution.propose_for_thesis(tid)
+    p = _one()
+    simbroker.SimBroker().submit_bracket("XYZ", "buy", p.qty, None, None, p.client_order_id)       # and then the program was stopped
+    with db.session() as s:
+        s.get(db.Thesis, tid).status = "killed"
+    execution.execute_approved()
+    execution.sync_fills()
+    assert _one().state == "filled"
+
+
+def test_five_sessions_are_five_sessions_in_a_holiday_week(world, monkeypatch):
+    monkeypatch.setattr(execution, "utcnow", lambda: dt.datetime(2026, 12, 23, 14, 31))
+    monkeypatch.setattr(db, "utcnow", lambda: dt.datetime(2026, 12, 23, 14, 31))
+    execution.propose_for_thesis(_thesis("XYZ", time_stop_days=5))
+    with db.session() as s:
+        s.scalars(db.select(db.Proposal)).one().created_at = dt.datetime(2026, 12, 23, 14, 30)
+    execution.execute_approved()
+    execution.sync_fills()
+    assert _one().hold_until == dt.datetime(2026, 12, 31, 14, 30)                # the 25th does not count, and it leaves with the opening bell
+    assert execution._hold_until("XYZ", dt.datetime(2026, 10, 30, 13, 40), 5) == dt.datetime(2026, 11, 6, 14, 30)       # the clocks change in between
+    assert execution._hold_until("XYZ", dt.datetime(2026, 12, 7, 17, 5), 5) == dt.datetime(2026, 12, 14, 17, 5)
+    assert market.sessions_later(dt.date(2026, 11, 30), 5) == dt.date(2026, 12, 7) and market.sessions_later(dt.date(2026, 4, 2), 1) == dt.date(2026, 4, 6)
+    assert market.sessions_later(dt.date(2026, 12, 24), 1, us=False) == dt.date(2026, 12, 25)
+
+
+def test_flatten_closes_what_it_can_and_books_it(world, monkeypatch):
+    _, prices = world
+    prices["DEAD"] = 100.0
+    _open("XYZ"), _open("DEAD")
+    prices["XYZ"] = 90.0
+    del prices["DEAD"]
+    out = execution.halt(True)
+    assert "Closed 1: XYZ" in out and "NOT closed: DEAD" in out
+    p = _one()
+    assert p.state == "closed" and p.exit_reason == "flattened" and p.pnl_usd < 0 and _one("DEAD").state == "filled"
+
+
+def test_halt_stops_the_pass_that_is_running_and_the_hedge(world, monkeypatch):
+    _, prices = world
+    for tk in ("AAA", "BBB"):
+        prices[tk] = 100.0
+        execution.propose_for_thesis(_thesis(tk))
+    real = simbroker.SimBroker.submit_bracket
+
+    def submit(self, *a, **k):
+        execution.halt()
+        return real(self, *a, **k)
+    monkeypatch.setattr(simbroker.SimBroker, "submit_bracket", submit)
+    assert execution.execute_approved() == 1
+    monkeypatch.setattr(hedge, "exposure", lambda positions: 1 / 0)
+    assert hedge.rebalance() == 0.0
+
+
+def test_an_order_waits_for_prices_until_its_market_opens(world, monkeypatch):
+    tid = _thesis("XYZ")
+    ok = {"prices": False}
+    real = execution._propose
+    monkeypatch.setattr(execution, "_propose", lambda t: real(t) if ok["prices"] else 1 / 0)
+    monkeypatch.setattr(simbroker, "market_open", lambda *a, **k: False)
+    assert execution.propose(tid) == []
+    for _ in range(40):
+        execution.retry_orders()
+    ok["prices"] = True
+    for _ in range(6):
+        execution.retry_orders()
+    assert _one().state == "approved"
+    with db.session() as s:
+        assert db.rules_todo(s) == {}
+
+
+def test_a_thesis_without_an_order_gets_one_after_a_restart(world):
+    execution.recover()
+    looked, lost = _thesis("XYZ"), _thesis("XYZ")
+    with db.session() as s:
+        s.get(db.Thesis, looked).meta = {"order_checked": True}
+    execution.recover()
+    with db.session() as s:
+        assert list(db.rules_todo(s)) == [str(lost)]
+
+
+def test_a_trigger_moves_with_a_split(world, monkeypatch):
+    _, prices = world
+    armed.arm(_watch(), [brain.Trigger(kind="price", direction="long", op="close_below", level=80, description="buy the dip")])
+    prices["XYZ"] = 25.0
+    monkeypatch.setattr(market, "splits", lambda s: [(db.utcnow().date() + dt.timedelta(days=1), 4.0)])
+    assert armed.check() == []
+    prices["XYZ"] = 19.0
+    assert len(armed.check()) == 1
+
+
+def test_a_frozen_price_counts_as_no_price(world, monkeypatch):
+    import time
+    _open()
+    br = simbroker.SimBroker()
+    monkeypatch.setattr(simbroker, "_traded_at", {"XYZ": time.time() - 3 * 86400})
+    assert br.lost() == {}
+    monkeypatch.setattr(simbroker, "_traded_at", {"XYZ": time.time() - 15 * 86400})
+    assert list(br.lost()) == ["XYZ"]
+
+
+def test_a_reset_account_starts_a_new_day(world):
+    _open()
+    br = simbroker.SimBroker()
+    br.account()
+    br.reset(500000)
+    a = br.account()
+    assert a["equity"] == a["last_equity"] == "500000.0" or float(a["equity"]) == float(a["last_equity"]) == 500000
+    assert _one().state == "closed"
+
+
+def test_the_paused_desk_pays_for_no_trigger(world, monkeypatch):
+    armed.arm(_watch(), [brain.Trigger(kind="event", direction="short", keywords=["xyz", "loan", "pulled"], description="loan pulled")])
+    with db.session() as s:
+        db.kv_set(s, "research_paused", "1")
+        s.add(db.Item(source="sec/8-K", source_tier=1, external_id="n", title="XYZ loan pulled", text="xyz loan pulled", observed_at=db.utcnow() + dt.timedelta(minutes=1)))
+    asked = []
+    monkeypatch.setattr(armed, "_really_happened", lambda *a: asked.append(a) or armed.TriggerMatch(satisfied=False, reason=""))
+    armed.check()
+    assert not asked and main._paused()
+    with db.session() as s:
+        db.kv_set(s, "research_paused", "0")
+    armed.check()
+    assert asked
+
+
+def test_dividends_reach_the_account_and_the_trade(world, monkeypatch):
+    _, prices = world
+    prices["SHT"] = 100.0
+    _open("XYZ"), _open("SHT", direction="short")
+    today = dt.datetime.now(simbroker.NY).date()
+    with db.session() as s:
+        for o in s.scalars(db.select(simbroker.SimOrder)):
+            o.filled_at -= dt.timedelta(days=3)
+    monkeypatch.setattr(market, "dividends", lambda s: [(today - dt.timedelta(days=20), 9.0), (today, 2.0)])
+
+    class Noon(dt.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return dt.datetime.combine(today, dt.time(13), tz)
+    monkeypatch.setattr(simbroker.dt, "datetime", Noon)
+    br = simbroker.SimBroker()
+    with db.session() as s:
+        db.kv_set(s, "sim_borrow_date", (today - dt.timedelta(days=1)).isoformat())
+    a, b = _one("XYZ"), _one("SHT")
+    assert br.book_dividends() == pytest.approx(2 * (a.qty - b.qty)) and br.book_dividends() == 0
+    fee = br.charge_borrowing()                 # must not forget what the longs received
+    assert br.close_position("XYZ")["borrowing"] == pytest.approx(-2 * a.qty) and br.close_position("SHT")["borrowing"] == pytest.approx(2 * b.qty + fee) and fee > 0
+
+
+def test_what_leaves_at_the_open_makes_room_for_what_comes_in(world, monkeypatch):
+    """The real config/risk.yaml: seven held, four of them due today, five ideas approved overnight that each fit. Two of the five were thrown away."""
+    _, prices = world
+    at = [dt.datetime(2026, 12, 7, 14, 30, 50)]
+    for m in (execution, db, simbroker):
+        monkeypatch.setattr(m, "utcnow", lambda: at[0])
+    monkeypatch.setattr(simbroker, "session_start", lambda s, now=None: at[0].replace(hour=14, minute=30, second=0))
+    monkeypatch.setattr(execution, "_made_this_session", lambda th: False)
+    for n in ("adjust_splits", "charge_borrowing", "book_dividends"):
+        monkeypatch.setattr(simbroker.SimBroker, n, lambda self: 0)
+    monkeypatch.setattr(hedge, "rebalance", lambda: 0)
+    held, new = [f"H{c}" for c in "ABCDEFG"], [f"N{c}" for c in "ABCDE"]
+    for i, tk in enumerate(held):
+        prices[tk] = 100.0
+        execution.propose_for_thesis(_thesis(tk, time_stop_days=5 if i < 4 else 20))
+    execution.execute_approved(), execution.sync_fills()
+    at[0] = dt.datetime(2026, 12, 14, 2, 0)
+    for tk in new:
+        prices[tk] = 100.0
+        execution.propose_for_thesis(_thesis(tk, time_stop_days=5))
+    at[0] = dt.datetime(2026, 12, 14, 14, 30, 48)
+    main.trade_cycle()
+    assert [_state(t)[0][0] for t in new] == ["filled"] * 5 and [_state(t)[0][0] for t in held] == ["closed"] * 4 + ["filled"] * 3
+
+
+def test_an_order_without_room_waits_half_an_hour(world, monkeypatch):
+    monkeypatch.setattr(execution, "_no_room", lambda br, p, th: "max open positions")
+    execution.propose_for_thesis(_thesis("XYZ"))
+    opened = db.utcnow() - dt.timedelta(minutes=10)
+    monkeypatch.setattr(simbroker, "session_start", lambda s, now=None: opened)
+    assert execution.execute_approved() == 0 and _one().state == "approved"
+    opened -= dt.timedelta(minutes=25)
+    assert execution.execute_approved() == 0 and _one().state == "canceled"
+
+
+def test_a_second_try_does_not_shrink_the_order_again(world, monkeypatch):
+    _, prices = world
+    execution.propose_for_thesis(_thesis("XYZ", direction="short"))
+    money = _one().notional
+    prices["XYZ"] = 180.0
+    real = simbroker.SimBroker.submit_bracket
+    monkeypatch.setattr(simbroker.SimBroker, "submit_bracket", lambda *a, **k: 1 / 0)
+    for _ in range(3):
+        execution.execute_approved()
+    monkeypatch.setattr(simbroker.SimBroker, "submit_bracket", real)
+    execution.execute_approved()
+    assert _one().qty * 180 == pytest.approx(money, rel=.01)
+
+
+def test_a_reset_closes_the_trades_in_the_ledger_too(world):
+    from tradebot import ledger, recorder
+    tid = _thesis("XYZ")
+    recorder.on_thesis(tid)
+    execution.propose_for_thesis(tid)
+    execution.execute_approved(), execution.sync_fills()
+    assert [t["status"] for t in ledger.load("trades")] == ["open"]
+    simbroker.SimBroker().reset(10000)
+    assert [t["status"] for t in ledger.load("trades")] == ["closed"]
+
+
+def test_an_idea_made_during_the_session_keeps_waiting_for_its_own_open(world, monkeypatch):
+    tid = _thesis("XYZ", enter="next_open")
+    real, ok = execution._propose, [False]
+    monkeypatch.setattr(execution, "_propose", lambda t: real(t) if ok[0] else 1 / 0)
+    assert execution.propose(tid) == []
+    for _ in range(20):                     # prices are away for more than three hours of this session
+        execution.retry_orders()
+    start = db.utcnow() + dt.timedelta(seconds=30)                 # the next day has opened, and they are back
+    monkeypatch.setattr(simbroker, "session_start", lambda s, now=None: start)
+    ok[0] = True
+    execution.retry_orders()                # one more try before it is dropped
+    assert _one().state == "approved"
+
+
+def test_a_stop_and_flatten_at_once_book_a_trade_once(world, monkeypatch):
+    import threading
+    _open("XYZ")
+    told = []
+    monkeypatch.setattr("tradebot.telegram.send_later", lambda text, **k: told.append(text))
+    p, br = _one(), simbroker.SimBroker()
+    before = float(br.account()["equity"])
+    ts = [threading.Thread(target=execution._close, args=(br, p, why, 100.0)) for why in ("stop", "flattened", "time_stop")]
+    [t.start() for t in ts], [t.join() for t in ts]
+    assert len(told) == 1 and float(br.account()["equity"]) == pytest.approx(before, abs=2) and br.positions() == []
+
+
+def test_nothing_fills_and_nothing_waits_after_flatten(world, monkeypatch):
+    execution.propose_for_thesis(_thesis("XYZ"))
+    real = simbroker._terms
+    monkeypatch.setattr(simbroker, "_terms", lambda s: None)            # sent, but its first trade of the day has not come
+    execution.execute_approved()
+    execution.halt()
+    monkeypatch.setattr(simbroker, "_terms", real)
+    execution.sync_fills()
+    assert _one().state == "submitted" and simbroker.SimBroker().positions() == []
+    execution.halt(True)
+    execution.sync_fills()
+    assert _one().state == "canceled"
+
+
+def test_a_trigger_of_a_closed_idea_does_not_trade(world):
+    _, prices = world
+    for status in ("killed", "closed", "open"):
+        tid = _watch()
+        with db.session() as s:
+            s.query(armed.ArmedOrder).delete()
+        armed.arm(tid, [brain.Trigger(kind="price", direction="short", op="close_below", level=80, description="breaks down")])
+        with db.session() as s:
+            s.get(db.Thesis, tid).status = status
+        prices["XYZ"] = 79.0
+        assert len(armed.check()) == (status == "open")
+
+
+def test_a_fired_trigger_leaves_on_record_what_opus_said(world, monkeypatch):
+    """The ninth test counts "watch" shorts. Without this it lost those that had fallen far enough to fire."""
+    import json
+    from tradebot import feed
+    _, prices = world
+    armed.arm(_watch(), [brain.Trigger(kind="price", direction="long", op="close_below", level=80, description="buy the dip")])
+    prices["XYZ"] = 79.0
+    armed.check()
+    t = json.loads(feed.bundle()["theses.json"])[0]
+    assert t["tier"] == "small" and t["direction"] == "long" and t["opened_as"] == ["watch", "short"]
+
+
+def test_a_trigger_trades_although_telegram_is_down(world, monkeypatch):
+    from tradebot import telegram
+    _, prices = world
+    armed.arm(_watch(), [brain.Trigger(kind="price", direction="long", op="close_below", level=80, description="buy the dip")])
+    monkeypatch.setattr(telegram, "send", lambda *a, **k: 1 / 0)
+    monkeypatch.setattr(telegram, "send_later", lambda *a, **k: None)
+    prices["XYZ"] = 79.0
+    armed.check()
+    assert _one().state == "approved"
+
+
+def test_the_hedge_gets_the_dividend_of_what_it_held_that_morning(world, monkeypatch):
+    today = dt.datetime.now(simbroker.NY).date()
+    midnight = dt.datetime.combine(today, dt.time(0), simbroker.NY).astimezone(dt.UTC).replace(tzinfo=None)
+    with db.session() as s:
+        s.add(simbroker.SimPosition(symbol="VOO", qty=-7.0, avg_price=500))
+        s.add(simbroker.SimPosition(symbol="NEW", qty=5.0, avg_price=10))
+        for i, (tk, side, q, h) in enumerate((("VOO", "sell", 4, -30), ("VOO", "sell", 3, 15), ("NEW", "buy", 9, -90), ("NEW", "sell", 9, -80), ("NEW", "buy", 5, 15))):
+            s.add(simbroker.SimOrder(client_order_id=f"o{i}", symbol=tk, side=side, qty=q, status="filled", filled_at=midnight + dt.timedelta(hours=h)))
+    monkeypatch.setattr(market, "dividends", lambda s: [(today, 2.0)])
+
+    class Noon(dt.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return dt.datetime.combine(today, dt.time(15, 30), tz)
+    monkeypatch.setattr(simbroker.dt, "datetime", Noon)
+    assert simbroker.SimBroker().book_dividends() == pytest.approx(-8.0)            # four short that morning; the other was bought today
+
+
+@pytest.fixture
+def noon(world, monkeypatch):
+    """One in the afternoon in New York. `noon(day)`: midnight of that day there or elsewhere, as naive UTC."""
+    today = dt.datetime.now(simbroker.NY).date()
+
+    class Noon(dt.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return dt.datetime.combine(today, dt.time(13), simbroker.NY).astimezone(tz)
+    monkeypatch.setattr(simbroker.dt, "datetime", Noon)
+    midnight = lambda zone="America/New_York": dt.datetime.combine(today, dt.time(0), simbroker.ZoneInfo(zone)).astimezone(dt.UTC).replace(tzinfo=None)
+    monkeypatch.setattr(market, "dividends", lambda s: [(today, 3.0)])
+    return midnight
+
+
+def test_a_short_closed_at_the_bell_pays_that_mornings_dividend(world, noon):
+    _open("XYZ", direction="short")
+    p, br = _one(), simbroker.SimBroker()
+    execution._close(br, p, "time_stop", 100.0)
+    before = _one().pnl_usd
+    with db.session() as s:
+        o = sorted(s.scalars(db.select(simbroker.SimOrder)), key=lambda x: x.client_order_id.startswith("close-"))
+        o[0].filled_at, o[1].filled_at = noon() - dt.timedelta(days=5), noon() + dt.timedelta(hours=9.5)
+        row = s.get(db.Proposal, p.id)
+        row.filled_at, row.closed_at = o[0].filled_at, o[1].filled_at
+    assert br.book_dividends() == pytest.approx(-3 * p.qty) and _one().pnl_usd == pytest.approx(before - 3 * p.qty)
+    with db.session() as s:
+        assert db.kv_get(s, "sim_borrow_paid", "{}") == "{}"          # or the next trade in the stock would pay it again
+
+
+def test_an_australian_stock_bought_on_its_ex_day_gets_no_dividend(world, noon):
+    with db.session() as s:
+        s.add(simbroker.SimPosition(symbol="BHP.AX", qty=10.0, avg_price=40))
+        s.add(simbroker.SimOrder(client_order_id="o", symbol="BHP.AX", side="buy", qty=10, status="filled", filled_at=noon("Australia/Sydney") + dt.timedelta(hours=10)))
+    assert simbroker.SimBroker().book_dividends() == 0
+
+
+def test_the_account_before_a_reset_gets_no_dividends(world, noon):
+    _open("XYZ")
+    br = simbroker.SimBroker()
+    with db.session() as s:
+        s.scalars(db.select(simbroker.SimOrder)).one().filled_at = noon() + dt.timedelta(hours=10)
+    br.reset(10000)
+    assert br.book_dividends() == 0 and float(br.account()["equity"]) == 10000
+
+
+def test_flatten_books_the_order_that_was_filled_a_moment_ago(world):
+    execution.propose_for_thesis(_thesis("XYZ"))
+    execution.execute_approved()                # bought; the pass has not booked the fill yet
+    assert _one().state == "submitted"
+    assert "Closed 1: XYZ" in execution.halt(True)
+    p = _one()
+    assert p.state == "closed" and p.exit_reason == "flattened" and p.exit_price == pytest.approx(100, rel=.02) and p.pnl_usd < 0
+
+
+def test_two_passes_at_once_do_not_close_a_trade_that_is_open(world, monkeypatch):
+    """One pass has looked at the holdings, then the other buys and books: the first must not take the new trade for one that is gone."""
+    import threading
+    execution.propose_for_thesis(_thesis("XYZ"))
+    real, looked = simbroker.SimBroker.symbols, []
+
+    def symbols(self):
+        out = real(self)
+        if not looked:
+            looked.append(threading.Thread(target=lambda: (execution.execute_approved(), execution.sync_fills())))
+            looked[0].start()
+            looked[0].join(1)
+        return out
+    monkeypatch.setattr(simbroker.SimBroker, "symbols", symbols)
+    execution.sync_fills()
+    looked[0].join()
+    assert _one().state == "filled"
+
+
+def test_flatten_during_a_hedge_leaves_nothing_behind(world, monkeypatch):
+    import threading
+    _, prices = world
+    prices["VOO"] = 500.0
+    for tk in ("AAA", "BBB", "CCC"):
+        prices[tk] = 100.0
+        _open(tk, source="readers")
+    hedge.rebalance()
+    prices["AAA"] = 50.0
+    execution.manage_exits()                    # one stop: the hedge is to shrink by a third
+    real, ts = hedge.exposure, []
+
+    def exposure(positions):
+        out = real(positions)
+        ts.append(threading.Thread(target=execution.halt, args=(True,)))
+        ts[0].start()
+        ts[0].join(1)
+        return out
+    monkeypatch.setattr(hedge, "exposure", exposure)
+    hedge.rebalance()
+    ts[0].join()
+    assert simbroker.SimBroker().positions() == []
+
+
+def test_a_split_is_applied_once_when_two_threads_look(world, monkeypatch):
+    import threading
+    import time
+    _, prices = world
+    _open("XYZ")
+    qty, today = _one().qty, dt.datetime.now(simbroker.NY).date()
+    with db.session() as s:
+        db.kv_set(s, "sim_splits", '{"XYZ": {"day": "2026-01-01", "px": 100.0, "split": "2026-01-01"}}')
+    prices["XYZ"] = 25.0
+    monkeypatch.setattr(simbroker, "tradable_now", lambda s: True)
+    monkeypatch.setattr(market, "splits", lambda s: time.sleep(.2) or [(today, 4.0)])
+    ts = [threading.Thread(target=simbroker.SimBroker().adjust_splits) for _ in range(2)]
+    [t.start() for t in ts], [t.join() for t in ts]
+    assert _one().qty == pytest.approx(4 * qty)
+
+
+def test_an_order_cancelled_by_a_reset_is_not_bought(world, monkeypatch):
+    execution.propose_for_thesis(_thesis("XYZ"))
+    monkeypatch.setattr(execution, "_no_room", lambda br, p, th: br.reset(10000))          # /resetpaper while the pass is running
+    assert execution.execute_approved() == 0 and simbroker.SimBroker().positions() == [] and _one().state == "canceled"
+
+
+def test_an_order_made_late_is_bought_at_once_and_not_a_day_later(world, monkeypatch):
+    execution.propose_for_thesis(_thesis("XYZ", enter="next_open"))            # the idea is from last night, its order from six minutes after the bell
+    with db.session() as s:
+        s.scalars(db.select(db.Thesis)).one().opened_at -= dt.timedelta(hours=9)
+    assert execution.execute_approved() == 1
+    prices = world[1]
+    prices["ABC"] = 50.0
+    execution.propose_for_thesis(_thesis("ABC", enter="next_open"))            # this one is from the session itself
+    assert execution.execute_approved() == 0

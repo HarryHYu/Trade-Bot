@@ -4,15 +4,17 @@ Sources and their tiers come from config/sources.yaml. 1=primary, 2=established 
 from __future__ import annotations
 
 import datetime as dt
+import io
 import logging
 from typing import Any, Iterable
+from urllib.parse import urlparse
 
 import feedparser
 import httpx
 from sqlalchemy.exc import IntegrityError
 
-from .config import get_settings, load_yaml
-from .db import Item, session
+from .config import get_settings
+from .db import Item, session, utcnow
 
 log = logging.getLogger(__name__)
 UA = {"User-Agent": "tradebot/0.1"}
@@ -25,10 +27,15 @@ def _ts(struct: Any) -> dt.datetime | None:
         return None
 
 
+OLD_DAYS = 7      # news feeds and searches bring up articles that are months or years old, a third of everything in December 2026
+
+
 def store(items: Iterable[dict[str, Any]]) -> int:
-    """Insert items, skipping ones already seen (unique on source+external_id)."""
-    n = 0
+    """Insert items, skipping ones already seen (unique on source+external_id). Old news is kept, but no model reads it."""
+    n, old = 0, utcnow() - dt.timedelta(days=OLD_DAYS)
     for it in items:
+        if it.get("published_at") and it["published_at"] < old and not it.get("triaged") and not it["source"].startswith("sec/"):
+            it = it | {"triaged": True, "triage": {"reason": "old news"}}
         try:
             with session() as s:
                 s.add(Item(**it))
@@ -39,9 +46,20 @@ def store(items: Iterable[dict[str, Any]]) -> int:
 
 
 def rss(feeds: list[dict[str, Any]]) -> int:
-    out = []
+    from .sources import safe_get
+    out: list[dict[str, Any]] = []
+    failed: dict[str, int] = {}
     for f in feeds:
-        parsed = feedparser.parse(f["url"], agent=UA["User-Agent"])
+        host = urlparse(f["url"]).netloc
+        if failed.get(host, 0) >= 3:            # most feeds are searches at one address: when it is down, do not ask it eighty times
+            continue
+        try:
+            r = safe_get(f["url"], UA, seconds=20)      # feedparser's own download waits for ever for a server that does not answer
+        except Exception as e:
+            log.warning("feed %s failed: %s", f.get("name"), type(e).__name__)
+            failed[host] = failed.get(host, 0) + 1
+            continue
+        parsed = feedparser.parse(io.BytesIO(r.content), response_headers=dict(r.headers))      # given plain text, it would open a file of that name
         for e in parsed.entries[:50]:
             out.append(dict(
                 source=f.get("name", "rss"), source_tier=f.get("tier", 2),

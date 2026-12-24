@@ -12,9 +12,12 @@ git show origin/desk-feed:feed/REPORT.md          # scorecard: trades, predictio
 ```
 Then read as needed from `origin/desk-feed:feed/`: `theses.json` (Opus calls with their reasoning and diligence),
 `trades_bot.json` (fills, exits, reasons), `decisions.json` (Sonnet shortlists and pass-reasons, Opus dismissals, risk blocks,
-earnings calls), `pipeline.json` (funnel and spend by stage), `missions_3d.json` (explorer dossiers),
+earnings calls), `REPORT.md`'s live test (only trades that were really made count), `pipeline.json` (funnel and spend by stage), `missions_3d.json` (explorer dossiers),
 `knowledge_changes.json` (situation notes the server wrote), raw ledger in `ledger/`. Prices: Yahoo chart API (curl works).
 Also read `knowledge/tuning_log.md` (what was changed before and why) so changes are judged, not repeated.
+
+First of all look at the machine itself: `git show origin/desk-raw:raw/status.json` (every 30 minutes) has `health` (what is wrong right now),
+`errors_since_start`, `code` (which version runs), `disk_free_gb`, and `opus_queue`.
 
 ## 2. Evaluate (be quantitative, then explain the mechanism)
 **Success = was our reason right, not did the price go our way.** A thesis whose driver happened and whose reasoning held is a
@@ -55,9 +58,12 @@ REPORT's "Thesis accuracy"; price statistics are evidence for judging, never the
 ## 3. Act on it (commit to main; the server pulls within 10 minutes)
 Allowed changes, smallest effective change first, one idea per change:
 - `knowledge/`: lessons per security (`securities/<T>/lessons.md`), type briefings (`types/<type>/`), `watch.md`, a dated
-  note in `knowledge/reviews/YYYY-MM-DD.md`. The server feeds these into Opus's research context.
+  note in `knowledge/reviews/YYYY-MM-DD.md`. The server feeds these into Opus's research context, together with its own notes of the same
+  kind, which it keeps in `data/notes/` outside the checkout. For a security that has no folder in the repository yet, look first whether
+  `feed/knowledge_changes.json` ever showed one: before 24 December 2026 the server wrote into `knowledge/securities/` itself, and a file it
+  created there blocks every update when the repository adds one of the same name. Use a new file name (`securities/<T>/review.md`) then.
 - `config/strategy.yaml`, `config/risk.yaml` (stops, targets, time stops, tier risk, regime filter), `config/sources.yaml`
-  (add or drop sources and news searches).
+  (add or drop sources and news searches). What the owner changed in chat lies in `data/rule_overrides.json` on the server and wins over these files.
 - Prompts in `src/tradebot/brain.py` (TRIAGE_SYSTEM, RESEARCH_SYSTEM), `evaluate.py` (EVALUATE_SYSTEM), `explore.py`
   (DIRECTOR_SYSTEM, EXPLORER_SYSTEM), `diligence.py`; tier rules in `brain.tier_for`.
 - Budget split in `src/tradebot/budget.py` GROUPS if a stage is starved or wasteful.

@@ -8,7 +8,7 @@ import logging
 import time
 
 from .config import get_settings, load_yaml
-from .db import Proposal, Thesis, log_decision, select, session
+from .db import Proposal, Thesis, is_halted, log_decision, select, session
 
 log = logging.getLogger(__name__)
 
@@ -34,24 +34,29 @@ def rebalance() -> float:
     """Bring the hedge to minus the readers' net exposure. Small differences are left, so it trades a few times a week. Returns dollars traded."""
     from .broker import get_broker
     c = _cfg()
+    from .simbroker import ACTING
     if get_settings().broker != "sim":
         return 0.0
     br = get_broker()
     if not br.clock(c["symbol"])["is_open"]:
         return 0.0
-    positions = br.positions()
-    have = next((float(p["market_value"]) for p in positions if p["symbol"] == c["symbol"]), 0.0)
-    want = -exposure(positions) * c["ratio"] if c["enabled"] else 0.0
-    diff = want - have
-    if abs(want) < 1:
-        if not have:
-            return 0.0
-        br.close_position(c["symbol"])
-    else:
-        if abs(diff) < float(br.account()["equity"]) * c["min_change_pct"] / 100:
-            return 0.0
-        br.submit_bracket(c["symbol"], "buy" if diff > 0 else "sell", round(abs(diff) / br.last_price(c["symbol"]), 4), None, None,
-                          f"hedge-{time.time_ns()}")
+    with ACTING:
+        positions = br.positions()
+        have = next((float(p["market_value"]) for p in positions if p["symbol"] == c["symbol"]), 0.0)
+        want = -exposure(positions) * c["ratio"] if c["enabled"] else 0.0
+        with session() as db:
+            if is_halted(db):               # the stops go on closing what it stands against: it may shrink, not grow
+                want = min(max(want, min(have, 0.0)), max(have, 0.0))
+        diff = want - have
+        if abs(want) < 1:
+            if not have:
+                return 0.0
+            br.close_position(c["symbol"])
+        else:
+            if abs(diff) < float(br.account()["equity"]) * c["min_change_pct"] / 100:
+                return 0.0
+            br.submit_bracket(c["symbol"], "buy" if diff > 0 else "sell", round(abs(diff) / br.last_price(c["symbol"]), 4), None, None,
+                              f"hedge-{time.time_ns()}")
     with session() as db:
         log_decision(db, "hedge", c["symbol"], before=round(have), after=round(want))
     log.info("hedge moved from $%.0f to $%.0f", have, want)

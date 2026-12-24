@@ -20,6 +20,7 @@ from pydantic import BaseModel, Field
 
 from . import datatools
 from .config import get_settings
+from .db import utcnow
 from .llm import claude
 
 log = logging.getLogger(__name__)
@@ -123,18 +124,18 @@ class Verdict(BaseModel):
     what_would_kill: list[str]
 
 
-def _extract(text: str, schema: type[BaseModel], hint: str) -> Any:
+def _extract(text: str, schema: type[BaseModel], hint: str, purpose: str = "diligence") -> Any:
     s = get_settings()
-    return claude().parse("diligence_extract", s.triage_model,
+    return claude().parse(f"{purpose}_extract", s.triage_model,
                           f"Extract the report into the schema exactly as written. {hint} Do not add facts.",
                           text, schema, max_tokens=12000)
 
 
-def run_specialist(name: str, thesis_brief: str) -> SpecialistReport:
+def run_specialist(name: str, thesis_brief: str, purpose: str = "diligence") -> SpecialistReport:
     s = get_settings()
-    note = claude().agent(f"diligence_{name}", s.diligence_model, COMMON + "\n\n" + SPECIALISTS[name],
+    note = claude().agent(f"{purpose}_{name}", s.diligence_model, COMMON + "\n\n" + SPECIALISTS[name],
                           thesis_brief, datatools.TOOL_DEFS, datatools.run, effort=s.diligence_effort)
-    rep = _extract(note, SpecialistReport, f"dimension='{name}'.")
+    rep = _extract(note, SpecialistReport, f"dimension='{name}'.", purpose)
     rep.dimension = name
     return rep
 
@@ -146,14 +147,22 @@ source states something different, and give the correct value. Mark unverifiable
 or does not contain it. Be strict: a rounded or re-dated number that changes meaning is wrong."""
 
 
-def verify(claims: list[Claim]) -> Verification:
+def verify(claims: list[Claim], purpose: str = "diligence") -> Verification:
     s = get_settings()
     if not claims:
         return Verification(checks=[])
-    listing = "\n".join(f"[{i}] {c.statement} | value: {c.value} | source: {c.source_url}" for i, c in enumerate(claims))
-    note = claude().agent("diligence_verify", s.verifier_model, VERIFIER, listing, datatools.TOOL_DEFS,
-                          datatools.run, effort="medium", max_turns=40, max_searches=len(claims) + 5)
-    return _extract(note, Verification, "One check per claim index.")
+    listing = f"Today is {utcnow():%d %B %Y}.\n" + "\n".join(f"[{i}] {c.statement} | value: {c.value} | source: {c.source_url}" for i, c in enumerate(claims))
+    checks: dict[int, ClaimCheck] = {}
+    try:
+        note = claude().agent(f"{purpose}_verify", s.verifier_model, VERIFIER, listing, datatools.TOOL_DEFS,
+                              datatools.run, effort="medium", max_turns=40, max_searches=len(claims) + 5)
+        if note:
+            checks = {c.index: c for c in _extract(note, Verification, "One check per claim index.", purpose).checks}
+    except Exception:
+        log.exception("fact check failed")
+    # A claim nobody checked is not a confirmed one, and the reports are paid for: the judge gets them with that remark.
+    return Verification(checks=[checks.get(i) or ClaimCheck(index=i, status="unverifiable", correct_value="", note="the fact check did not get to it")
+                                for i in range(len(claims))])
 
 
 JUDGE = """You are the desk's head of research. You receive a thesis, eight specialist diligence reports, and a
@@ -162,12 +171,12 @@ A thesis whose driver has no buyer, no authorisation for the use case, or no mat
 however good the story. Be specific in reasoning and cite the reports."""
 
 
-def judge(thesis_brief: str, reports: list[SpecialistReport], ver: Verification, claims: list[Claim]) -> Verdict:
+def judge(thesis_brief: str, reports: list[SpecialistReport], ver: Verification, claims: list[Claim], purpose: str = "diligence") -> Verdict:
     s = get_settings()
     packed = {"reports": [r.model_dump() for r in reports],
               "claims": [c.model_dump() | {"check": next((x.model_dump() for x in ver.checks if x.index == i), None)}
                          for i, c in enumerate(claims)]}
-    return claude().parse("diligence_judge", s.judge_model, JUDGE,
+    return claude().parse(f"{purpose}_judge", s.judge_model, JUDGE,
                           f"THESIS:\n{thesis_brief}\n\nDILIGENCE:\n{json.dumps(packed)[:180000]}", Verdict,
                           max_tokens=16000)
 
@@ -209,8 +218,9 @@ FAST = ["news_verification", "priced_in", "red_team"]
 def run(thesis_brief: str, fast: bool = False) -> dict[str, Any]:
     """Full pipeline (8 specialists) or fast lane (3). Returns everything, so the journal keeps the audit trail."""
     names = FAST if fast else FULL
+    purpose = "diligence" if fast else "full_diligence"        # paid from the day's money, not from Opus's share (budget.py)
     with ThreadPoolExecutor(max_workers=len(names)) as pool:
-        futs = {n: pool.submit(run_specialist, n, thesis_brief) for n in names}
+        futs = {n: pool.submit(run_specialist, n, thesis_brief, purpose) for n in names}
         reports = []
         for n, f in futs.items():
             try:
@@ -220,8 +230,8 @@ def run(thesis_brief: str, fast: bool = False) -> dict[str, Any]:
                 reports.append(SpecialistReport(dimension=n, verdict="concern", summary=f"specialist failed: {e}",
                                                 findings=[], claims=[], red_flags=[], unverified=[n]))
     claims = [c for r in reports for c in r.claims]
-    ver = verify(claims)
-    v = judge(thesis_brief, reports, ver, claims)
+    ver = verify(claims, purpose)
+    v = judge(thesis_brief, reports, ver, claims, purpose)
     tier, reasons = apply_caps(v, reports, ver, claims)
     return {"verdict": v.model_dump(), "final_tier": tier, "cap_reasons": reasons,
             "reports": [r.model_dump() for r in reports], "claims": [c.model_dump() for c in claims],

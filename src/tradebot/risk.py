@@ -114,7 +114,6 @@ def exit_decision(side: str, entry: float, stop: float, target: float | None, pe
     r = r or abs(entry - stop) or entry * 0.02
     atr = r / st.get("stop_atr_mult", 1.5)
     peak = max(peak, px) if sign > 0 else min(peak, px)
-    gain_r = (px - entry) * sign / r
     best_r = (peak - entry) * sign / r
     new_stop = stop
     if best_r >= st.get("breakeven_at_r", 0.75):

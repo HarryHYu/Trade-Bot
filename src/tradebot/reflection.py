@@ -10,7 +10,7 @@ from pydantic import BaseModel
 
 from .config import get_settings
 from .db import Decision, Lead, Proposal, Thesis, log_decision, select, session, utcnow
-from .knowledge import append_lesson, append_type_briefing, commit
+from .knowledge import append_lesson, append_type_briefing
 from .llm import claude, spend_by_key
 
 
@@ -53,8 +53,6 @@ def post_mortems() -> int:
             t.outcome = pm.model_dump() | {"pnl": p.pnl_usd}
             log_decision(db, "post_mortem", p.id, **pm.model_dump())
         n += 1
-    if n:
-        commit(f"Post-mortems for {n} closed trades")
     return n
 
 
@@ -108,7 +106,6 @@ def weekly_review() -> WeeklyReview | None:
     for f in out.findings:
         if f.status == "confirmed":
             append_type_briefing(f.security_type, f.pattern, f.mechanism_why, f"n={f.sample_size}; bucket {f.bucket}")
-    commit("Weekly review findings")
     from .telegram import send
     send("WEEKLY SELF-REVIEW\n" + "\n".join(f"- [{f.status}, n={f.sample_size}] {f.pattern}\n  why: {f.mechanism_why[:200]}\n"
                                              f"  proposed: {f.proposed_change[:200]}" for f in out.findings)

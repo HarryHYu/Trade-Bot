@@ -1,11 +1,16 @@
 from __future__ import annotations
 
+import copy
+import logging
+import threading
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
 import yaml
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+log = logging.getLogger(__name__)
 
 
 class Settings(BaseSettings):
@@ -83,6 +88,7 @@ class Settings(BaseSettings):
     heartbeat_url: str = ""  # e.g. a healthchecks.io ping URL
 
     knowledge_dir: Path = Path("knowledge")
+    notes_dir: Path = Path("data/notes")        # what the bot itself writes down; never in the git checkout, where it would block the updates
     config_dir: Path = Path("config")
 
     def job_on(self, name: str) -> bool:
@@ -129,16 +135,40 @@ EDITABLE_SETTINGS = {"monthly_spend_cap_usd", "monthly_credit_usd_per_key", "max
                      "enabled_jobs", "collator_model", "evaluator_model", "paper_autotrade", "director_model", "explorer_model",
                      "pipeline_budget_usd_month", "pipeline_reserve_usd", "explorer_concurrency", "explorer_max_turns",
                      "explorer_web_searches", "missions_per_direction"}
+CHOICES = {"broker": ("sim", "alpaca"), "approval_mode": ("manual", "threshold", "auto")}
 # Never changeable from chat: telegram_* (would cut the connection), alpaca_paper/trading_live_confirm (live trading).
 OVERRIDES_FILE = Path("data/settings_overrides.json")
 
 
-def _overrides() -> dict[str, Any]:
+def _read_json(path: Path) -> dict[str, Any]:
     import json
     try:
-        return json.loads(OVERRIDES_FILE.read_text())
-    except Exception:
+        return json.loads(path.read_text())
+    except FileNotFoundError:
         return {}
+    except Exception:
+        log.exception("%s cannot be read", path)
+        return {}
+
+
+def _write_json(path: Path, data: Any) -> None:
+    """In one step: a full disk half way must not cost what was there before. These files hold the keys."""
+    import json
+    import os
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f"{path.name}.{os.getpid()}-{threading.get_ident()}.tmp")      # its own: two threads may save the same file at once
+    try:
+        with os.fdopen(os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w") as f:
+            f.write(json.dumps(data, indent=1, default=str))
+            f.flush()
+            os.fsync(f.fileno())
+        tmp.replace(path)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def _overrides() -> dict[str, Any]:
+    return _read_json(OVERRIDES_FILE)
 
 
 @lru_cache
@@ -149,17 +179,30 @@ def get_settings() -> Settings:
 
 def set_override(name: str, value: Any) -> Any:
     """Validate and persist one setting, then reload everything that depends on it. Returns the parsed value."""
-    import json
-    import os
     name = name.lower()
     if name not in SECRET_SETTINGS | EDITABLE_SETTINGS:
         raise ValueError(f"{name} cannot be changed from Telegram")
+    if name in CHOICES:
+        value = str(value).strip().lower()
+        if value not in CHOICES[name]:
+            raise ValueError(f"must be one of {', '.join(CHOICES[name])}")
+    with _setting:                  # one after the other, or the second change writes the first one away
+        return _set_override(name, value)
+
+
+_setting = threading.Lock()
+
+
+def _set_override(name: str, value: Any) -> Any:
     data = _overrides()
+    if not data and OVERRIDES_FILE.exists() and OVERRIDES_FILE.read_text().strip() not in ("", "{}"):
+        raise ValueError(f"{OVERRIDES_FILE} is there but cannot be read; writing it now would lose the keys in it")
     data[name] = value
-    parsed = getattr(Settings(**data), name)  # raises if the value is invalid
-    OVERRIDES_FILE.parent.mkdir(parents=True, exist_ok=True)
-    OVERRIDES_FILE.write_text(json.dumps(data, indent=1))
-    os.chmod(OVERRIDES_FILE, 0o600)
+    changed = Settings(**data)
+    parsed = getattr(changed, name)  # raises if the value is invalid
+    if name == "broker" and parsed == "alpaca" and not (changed.alpaca_key_id and changed.alpaca_secret_key):
+        raise ValueError("Alpaca needs ALPACA_KEY_ID and ALPACA_SECRET_KEY first")
+    _write_json(OVERRIDES_FILE, data)
     get_settings.cache_clear()
     try:
         from . import llm
@@ -170,8 +213,74 @@ def set_override(name: str, value: Any) -> Any:
 
 
 def load_yaml(name: str, settings: Settings | None = None) -> dict[str, Any]:
+    """The file in config/, with what the owner changed in Chat on top. A file that does not parse (a botched update leaves its marks in it) must
+    not switch off the stops: the last good copy is used and `broken_yaml` says so."""
     s = settings or get_settings()
     path = s.config_dir / name
     if not path.exists():
         return {}
-    return yaml.safe_load(path.read_text()) or {}
+    kept = OVERRIDES_FILE.parent / "last_good" / f"{name}.json"
+    try:
+        data = yaml.safe_load(path.read_text()) or {}
+        if not isinstance(data, dict):
+            raise ValueError("not a list of settings")
+        broken_yaml.pop(name, None)
+        if _good.get(str(path)) != data:
+            _good[str(path)] = data
+            try:
+                _write_json(kept, data)
+            except OSError:
+                log.exception("could not keep a copy of %s", name)
+    except (yaml.YAMLError, ValueError) as e:
+        broken_yaml[name] = str(e)[:200]
+        data = _good.get(str(path)) or _read_json(kept)
+        if not data:
+            raise
+    data = copy.deepcopy(data)
+    for k, v in yaml_overrides().get(name.removesuffix(".yaml"), {}).items():
+        data[k] = data[k] | v if isinstance(v, dict) and isinstance(data.get(k), dict) else v
+    return data
+
+
+_good: dict[str, dict[str, Any]] = {}
+broken_yaml: dict[str, str] = {}
+
+
+def yaml_overrides() -> dict[str, dict[str, Any]]:
+    """Rules changed in Chat: {"risk": {key: value}, "strategy": {...}}. Kept outside the git checkout."""
+    return _read_json(OVERRIDES_FILE.parent / "rule_overrides.json")
+
+
+def same_kind(old: Any, new: Any) -> Any:
+    """The new value as the kind of thing the old one was, or an error. A number that arrived as text would stop every stop."""
+    if isinstance(old, bool) or isinstance(new, bool):
+        if isinstance(old, bool) and isinstance(new, bool):
+            return new
+        if isinstance(old, bool) and str(new).strip().lower() in ("true", "false"):
+            return str(new).strip().lower() == "true"
+        raise ValueError(f"must be true or false, like {old}" if isinstance(old, bool) else f"must be like {old}")
+    if isinstance(old, dict) and isinstance(new, dict):
+        return {k: same_kind(old[k], v) if old.get(k) is not None else v for k, v in new.items()}
+    if isinstance(old, (int, float)):
+        v = float(new)
+        if v != v or abs(v) == float("inf") or (old >= 0 > v):
+            raise ValueError(f"must be a number like {old}")
+        return int(v) if isinstance(old, int) and v == int(v) else v
+    if old is not None and not isinstance(new, type(old)):
+        raise ValueError(f"must be like {old}")
+    return new
+
+
+def set_rule(target: str, key: str, value: Any) -> tuple[Any, Any]:
+    """Change one value of risk.yaml or strategy.yaml for this server. Returns (old, new)."""
+    cur = load_yaml(f"{target}.yaml")
+    if target not in ("risk", "strategy") or key not in cur:
+        raise ValueError(f"unknown: {target}.{key}")
+    new = same_kind(cur[key], value)
+    all_ = yaml_overrides()
+    if isinstance(new, dict):                    # of a whole section only what differs, so that later updates of the rest still arrive
+        before = all_.get(target, {}).get(key, {})
+        new = before | {k: v for k, v in new.items() if k not in cur[key] or cur[key][k] != v}
+    all_[target] = all_.get(target, {}) | {key: new}
+    _write_json(OVERRIDES_FILE.parent / "rule_overrides.json", all_)
+    return cur[key], new

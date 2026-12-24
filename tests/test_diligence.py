@@ -48,8 +48,8 @@ def test_any_concern_caps_at_standard():
 
 def test_pipeline_runs_specialists_in_parallel_and_caps(monkeypatch):
     seen = []
-    monkeypatch.setattr(d, "run_specialist", lambda n, b: seen.append(n) or rep(n, "fail" if n == "red_team" else "pass", [claim()]))
-    monkeypatch.setattr(d, "verify", lambda cs: d.Verification(checks=[d.ClaimCheck(index=i, status="confirmed", correct_value="", note="") for i in range(len(cs))]))
+    monkeypatch.setattr(d, "run_specialist", lambda n, b, purpose: seen.append(n) or rep(n, "fail" if n == "red_team" else "pass", [claim()]))
+    monkeypatch.setattr(d, "verify", lambda cs, purpose: d.Verification(checks=[d.ClaimCheck(index=i, status="confirmed", correct_value="", note="") for i in range(len(cs))]))
     monkeypatch.setattr(d, "judge", lambda *a: verdict("big"))
     out = d.run("TICKER X")
     assert sorted(seen) == sorted(d.FULL)
@@ -58,9 +58,25 @@ def test_pipeline_runs_specialists_in_parallel_and_caps(monkeypatch):
 
 def test_fast_lane_runs_three_specialists_and_blocks_unverified_news(monkeypatch):
     seen = []
-    monkeypatch.setattr(d, "run_specialist", lambda n, b: seen.append(n) or rep(n, "fail" if n == "news_verification" else "pass"))
-    monkeypatch.setattr(d, "verify", lambda cs: d.Verification(checks=[]))
+    monkeypatch.setattr(d, "run_specialist", lambda n, b, purpose: seen.append(n) or rep(n, "fail" if n == "news_verification" else "pass"))
+    monkeypatch.setattr(d, "verify", lambda cs, purpose: d.Verification(checks=[]))
     monkeypatch.setattr(d, "judge", lambda *a: verdict("big"))
     out = d.run("TICKER X", fast=True)
     assert sorted(seen) == sorted(d.FAST)
     assert out["final_tier"] == "watch"
+
+
+def test_claims_nobody_could_check_count_as_unverifiable(monkeypatch):
+    claims = [claim(), claim()]
+
+    class Broken:
+        def agent(self, *a, **k): raise RuntimeError("cut off")
+    monkeypatch.setattr(d, "claude", Broken)
+    assert [c.status for c in d.verify(claims).checks] == ["unverifiable"] * 2
+    assert d.apply_caps(verdict("big"), ALLPASS, d.verify(claims), claims)[0] == "small"
+
+    class Half:
+        def agent(self, *a, **k): return "notes"
+        def parse(self, *a, **k): return d.Verification(checks=[d.ClaimCheck(index=1, status="confirmed", correct_value="", note="")])
+    monkeypatch.setattr(d, "claude", Half)
+    assert [c.status for c in d.verify(claims).checks] == ["unverifiable", "confirmed"]

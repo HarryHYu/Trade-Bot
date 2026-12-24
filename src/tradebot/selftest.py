@@ -49,3 +49,20 @@ def run() -> str:
                                "Search the web once: what is today's date in Sydney?", effort="low", max_searches=1,
                                max_continuations=2))
     return "SELF-TEST\n" + "\n".join(checks)
+
+
+def after_start() -> str | None:
+    """Once a day, or when keys or models have changed, or after one that failed: every update restarts the program, and ten a day cost a dollar."""
+    import hashlib
+    import json
+    from .db import kv_get, kv_set, session, utcnow
+    s = get_settings()
+    now = hashlib.sha1("|".join([*s.api_keys, s.triage_model, s.explorer_model, s.evaluator_model, s.research_model, s.judge_model, str(utcnow().date())]).encode()).hexdigest()[:12]
+    with session() as db:
+        if json.loads(kv_get(db, "selftest_ok", "null")) == now:
+            return None
+    out = run()
+    if "FAIL" not in out:
+        with session() as db:
+            kv_set(db, "selftest_ok", json.dumps(now))
+    return out

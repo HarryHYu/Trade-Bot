@@ -28,3 +28,16 @@ def test_inbox_import_caps_and_dedupes(tmp_path, monkeypatch):
         tiers = sorted(s.get(db.Thesis, i).tier for i in ids)
     assert tiers == ["small", "standard"]   # session's 'big' was capped: unverified diligence
     assert inbox.import_inbox() == []        # never re-imported
+
+
+def test_one_broken_file_does_not_stop_the_next(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    db.init_db(f"sqlite:///{tmp_path}/i2.db")
+    said = []
+    monkeypatch.setattr("tradebot.telegram.send", lambda text, **k: said.append(text))
+    monkeypatch.setattr("tradebot.sources.add", lambda *a, **k: 1 / 0)          # and what is filed around a thesis does not cost the thesis
+    (tmp_path / "inbox").mkdir()
+    for name, body in (("a", _good(tier="huge")), ("b", ["a", "list"]), ("c", _good(checks=5)), ("d", _good(monitor=["https://x.example"])), ("e", _good())):
+        (tmp_path / "inbox" / f"{name}.json").write_text(json.dumps(body))
+    assert len(inbox.import_inbox()) == 2 and len(said) == 3
+    assert inbox.import_inbox() == [] and len(said) == 3

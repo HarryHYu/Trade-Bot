@@ -1,4 +1,7 @@
+import json
+
 import httpx
+import pytest
 import respx
 
 from tradebot import feed
@@ -19,7 +22,9 @@ def test_push_makes_one_commit_on_desk_feed(monkeypatch):
     assert feed.push({"REPORT.md": "hi", "equity.png": b"\x89PNG"}, "export") == "c1"
     body = tree.calls[0].request.content.decode()
     assert '"base_tree": "t0"' in body.replace('":"', '": "') and "feed/REPORT.md" in body
-    assert blob.called and commit.called and ref.called
+    assert blob.called and ref.called
+    c = json.loads(commit.calls[0].request.content)
+    assert c["author"] == c["committer"] == {"name": "tradebot", "email": "tradebot@example.com"}      # not the owner of the token
 
 
 def test_secrets_are_never_echoed(monkeypatch):
@@ -32,7 +37,6 @@ def test_secrets_are_never_echoed(monkeypatch):
 def test_raw_export_sends_each_finished_day_once(tmp_path, monkeypatch):
     import datetime as dt
     import gzip
-    import json
     from tradebot import db
     db.init_db(f"sqlite:///{tmp_path}/raw.db")
     monkeypatch.setattr(feed, "get_settings", lambda: Settings(github_feed_token="t"))
@@ -49,7 +53,6 @@ def test_raw_export_sends_each_finished_day_once(tmp_path, monkeypatch):
 
 
 def test_status_counts_every_stage_and_never_repeats_an_error_text(tmp_path, monkeypatch):
-    import json
     import logging
     from tradebot import db
     db.init_db(f"sqlite:///{tmp_path}/st.db")
@@ -68,3 +71,58 @@ def test_status_counts_every_stage_and_never_repeats_an_error_text(tmp_path, mon
     assert st["items_1h"] == {"sec/8-K": 1} and st["decisions_24h"] == {"read_twice": 1} and st["spend_1h"]["reader_a"] == [1, 0.1]
     assert any("ValueError" in k for k in st["errors_since_start"]) and "SECRET123" not in out and len(st["code"]) == 10
     log.removeHandler(feed.TALLY)
+
+
+@pytest.mark.parametrize("text, out", [
+    ("https://paid.example.com/feed?u=me&token=T0PSECRET", "https://paid.example.com/feed"),
+    ("read (https://me:T0PSECRET@x.com/a#T0PSECRET), then", "read (https://x.com/a), then"),
+    ("https://x.com/private/T0PSECRET1234567890abcdef.rss", "https://x.com/private/...rss"),
+    ("https://x.com/f/T0PSECRET?a=1", "https://x.com/f/T0PSECRET"),                            # nothing can tell this from a word
+    ("api_key=T0PSECRET sk-ant-T0PSECRET123 Bearer T0PSECRET99", ".. .. .."),
+    ("https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1871638", None), ("https://notsec.gov.example.com/a?b=T0PSECRET", "https://notsec.gov.example.com/a"),
+    ("https://news.google.com/rss/articles/CBMiXghpAbCdEfGhIj1234567890ghsKlMnOpQrStU", None), ("https://x.com/record-highs-2026-11-16 by Ghostwriter Inc", None),
+    ("ghp_T0PSECRET12345 and xoxb-T0PSECRET", ".. and .."), ("goto%3DAIzaT0PSECRET12345", "goto%3D.."),
+    ("https://www.sec.gov/Archives/edgar/data/1045810/000104581026000123/nvda-20261028.htm", None), ("monkey=3, a key market: https://www.cnbc.com/2026/12/24/the-biggest-moves.html", None)])
+def test_what_is_published_carries_no_key(text, out):
+    assert feed.public({text: [text]}) == {out or text: [out or text]}
+
+
+def test_a_private_feed_address_reaches_no_public_file(tmp_path, monkeypatch):
+    import datetime as dt
+    import gzip
+    from tradebot import db, digest, ledger, telegram
+    db.init_db(f"sqlite:///{tmp_path}/p.db")
+    link, now = "https://paid.example.com/feed?u=me&token=T0PSECRET", db.utcnow()
+    for m in (feed, telegram):
+        monkeypatch.setattr(m, "get_settings", lambda: Settings(github_feed_token="set-just-now-T0PSECRET", knowledge_dir=tmp_path / "k", notes_dir=tmp_path / "n"))
+    monkeypatch.setattr(ledger, "_dir", lambda: tmp_path)
+    monkeypatch.setattr(ledger, "report", lambda: f"read at {link}")
+    ledger.save("trades", [dict(id="T1", thesis=link)])
+    (tmp_path / "DAILY.md").write_text(f"set-just-now-T0PSECRET {link}")
+    (tmp_path / "k").mkdir()
+    (tmp_path / "k" / "note.md").write_text(link)
+    with db.session() as s:
+        for d in (1, 0):
+            s.add(db.Item(source=link, external_id=str(d), title=f"Page changed: {link}", url=link, text=link, triage={"driver": link}, observed_at=now - dt.timedelta(days=d)))
+        s.add(db.Item(source=link + "2", external_id="2", title="t", observed_at=now))
+        s.flush()
+        s.add(db.Lead(item_id=1, tickers=["X"], theme=link, summary=link, notes=link, created_at=now - dt.timedelta(days=1)))
+        s.add(db.Thesis(ticker="X", driver=link, mechanism=link, direction="long", probability=.6, expected_move_pct=5, horizon_days=7, tier="small", evidence=[{"note": link}]))
+        s.add(db.Mission(kind="k", angle=link, status="done", dossier={"summary": link, "surprises": [link]}, finished_at=now))
+        db.log_decision(s, "evaluated", link, why=link)
+        db.kv_set(s, "scan_movers", json.dumps({"stocks": 3, "note": link}))
+    sent = {}
+    monkeypatch.setattr(feed, "push", lambda files, *a: sent.update(files) or "sha")
+    feed.export(), feed.export_raw(), feed.export_status()
+    with respx.mock:
+        respx.get(url__startswith="https://api.github.com").mock(return_value=httpx.Response(404, json={}))
+        put = respx.put(url__startswith="https://api.github.com").mock(return_value=httpx.Response(201, json={}))
+        monkeypatch.setattr(digest, "get_settings", feed.get_settings)
+        digest.push_feed("feed/x.md", link)
+    import base64
+    body = json.loads(put.calls[0].request.content)
+    sent["digest.md"] = base64.b64decode(body["content"]).decode()
+    assert body["author"]["name"] == "tradebot"
+    texts = {k: gzip.decompress(v).decode() if k.endswith(".gz") else v for k, v in sent.items() if not k.endswith(".png")}
+    assert not [k for k, v in texts.items() if "T0PSECRET" in v] and sum("https://paid.example.com/feed" in v for v in texts.values()) >= 11
+    assert json.loads(texts["status.json"])["items_24h"]["https://paid.example.com/feed"] >= 2       # two feeds, one name now

@@ -81,8 +81,12 @@ creates the Proposals, Alerts, Brief, Research and Chat topics in your group and
 | Stop / start | `docker compose -f deploy/docker-compose.yml down` / `up -d` |
 | Halt trading from your phone | `/halt` in Telegram |
 
-Backups: the install script adds a nightly database backup (kept a week, by weekday) and a nightly commit
-of the knowledge folder. The bot restarts itself after crashes and server reboots.
+Backups: the install script adds a nightly database backup (kept a week, by weekday). The bot restarts itself after crashes and
+server reboots. It tells you on Telegram (NEEDS ATTENTION) when the disk is nearly full, a settings file does not parse, no news comes in,
+or updates have stopped arriving.
+
+The script that fetches updates (`deploy/auto_update.sh`) is written by `install.sh` and is not part of the repository. To get a newer
+one, run `git pull && bash deploy/install.sh` once. Since 24 December 2026 it also deletes old images and tries a failed build again.
 
 ## Troubleshooting
 - `check` says 0 keys: `.env` has a typo in ANTHROPIC_API_KEYS, or a space after a comma.

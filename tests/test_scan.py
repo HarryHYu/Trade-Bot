@@ -6,6 +6,7 @@ import pytest
 from tradebot import borrow, db, ledger, market, recorder, risk, scan, simbroker
 
 DAY = dt.date(2026, 12, 23)
+REAL_CLOSES = scan.closes
 LISTING = """Nasdaq Traded|Symbol|Security Name|Listing Exchange|Market Category|ETF|Round Lot Size|Test Issue|Financial Status|CQS Symbol|NASDAQ Symbol|NextShares
 Y|AAA|Aaa Inc. Common Stock|N| |N|100|N||AAA|AAA|N
 Y|QQQ|Some ETF|Q| |Y|100|N||QQQ|QQQ|N
@@ -22,6 +23,7 @@ def bars(c, vol):
 @pytest.fixture
 def world(tmp_path, monkeypatch):
     db.init_db(f"sqlite:///{tmp_path}/s.db")
+    scan._px.clear(), scan._refused.clear()
     flat = [10.0] * 20
     px = {f"S{i}": flat for i in range(3000)} | {"UP": flat + [14.0, 15, 17, 19, 22], "DEAR": flat + [12.0, 15, 17, 19, 25], "THIN": flat + [12.0, 15, 17, 19, 22],
                                                  "SPLT": flat + [10.0, 10, 10, 10, 100], "PENNY": [1.0] * 20 + [1, 1, 1, 1, 3], "SLOW": flat + [11.0, 12, 13, 14, 15]}
@@ -139,9 +141,10 @@ def test_the_last_month_is_read_once_and_the_latest_date_counts(world, monkeypat
     scan._halt_list(DAY)
     assert asked[-1] == dt.date(2026, 12, 9)                             # no answer: the rest waits for the next look
     scan._halt_list(DAY)
-    assert len(asked) == 11 + 1 + 11 and min(asked) == dt.date(2026, 11, 25)
+    assert len(asked) == 11 + 11 and min(asked) == dt.date(2026, 11, 25)
     scan._halt_list(DAY + dt.timedelta(days=1))
-    assert len(asked) == 24
+    assert len(asked) == 23
+    assert scan._halt_list(dt.date(2026, 12, 21)) == {"TWICE"} and asked.count(dt.date(2026, 12, 21)) == 1      # a day already read comes from the notes
     with db.session() as s:
         assert json.loads(db.kv_get(s, "scan_halts")) == {"TWICE": "2026-12-21", "OLD": "2026-12-02"}
 
@@ -186,6 +189,71 @@ def test_half_a_market_is_not_scanned(world, monkeypatch):
     for _ in range(9):
         scan.run()
     assert len(calls) == scan.TRIES - 1                                  # but not all night
+
+
+def _spark(monkeypatch, px, closes, up):
+    """Yahoo's own endpoint: answers while up(symbols asked for) says so."""
+    asked = []
+
+    class R:
+        def __init__(self, names): self.names, self.status_code = names, 200 if up(names) else 429
+        def raise_for_status(self): self.status_code == 200 or 1 / 0
+        def json(self): return {s: {"timestamp": [int(b["t"].replace(tzinfo=dt.UTC).timestamp()) for b in bars(px[s], 1)], "close": px[s]} for s in self.names}
+    monkeypatch.setattr(scan.httpx, "get", lambda u, params, **k: asked.append(params["symbols"].split(",")) or R(asked[-1]))
+    monkeypatch.setattr(scan, "closes", closes)
+    return asked
+
+
+def test_when_yahoo_stops_half_way_the_next_look_asks_only_for_the_rest(world, monkeypatch):
+    px, _ = world
+    names, ok = list(px), [True]
+    asked = _spark(monkeypatch, px, REAL_CLOSES, lambda n: ok[0] or names.index(n[0]) < 2000)
+    ok[0] = False
+    assert scan.run() == []
+    with db.session() as s:
+        missing = json.loads(db.kv_get(s, "scan_tries"))["missing"]
+        assert db.kv_get(s, "scan_day") == "" and len(px) - 2000 <= missing <= len(px) - 1960      # two threads: one block more may be left out
+    ok[0] = True
+    asked.clear()
+    assert len(scan.run()) == 1 and {s for c in asked for s in c} >= set(names[2000:]) and sum(map(len, asked)) == missing
+    with db.session() as s:
+        assert db.kv_get(s, "scan_day") == str(DAY) and json.loads(db.kv_get(s, "scan_movers"))["stocks"] == len(px)
+
+
+def test_a_few_refused_stocks_do_not_hold_up_the_others_and_come_later(world, monkeypatch):
+    px, _ = world
+    names, ok = list(px), [False]
+    asked = _spark(monkeypatch, px, REAL_CLOSES, lambda n: ok[0] or "UP" not in n)      # the doubled one is among them
+    assert scan.run() == []
+    with db.session() as s:
+        assert db.kv_get(s, "scan_day") == "" and str(DAY) in db.kv_get(s, "scan_movers")
+    ok[0] = True
+    asked.clear()
+    assert len(scan.run()) == 1 and len(asked) == 1 and scan.flag("UP")
+
+
+def test_the_last_look_takes_what_there_is(world, monkeypatch, caplog):
+    px, _ = world
+    monkeypatch.setattr(scan, "closes", lambda s, d: {"UP": px["UP"]})
+    assert [len(scan.run()) for _ in range(scan.TRIES)] == [0] * (scan.TRIES - 1) + [1]
+    with db.session() as s:
+        assert db.kv_get(s, "scan_day") == str(DAY) and json.loads(db.kv_get(s, "scan_tries"))["missing"] == len(px) - 1
+    assert f"{len(px) - 1} of {len(px)} stocks are missing" in caplog.text
+
+
+def test_the_ban_on_halted_stocks_does_not_wait_for_yahoo(world, monkeypatch):
+    asked = []
+    monkeypatch.setattr(scan, "halts", lambda d: asked.append(d) or ({"S1"} if d == DAY else set()))
+    monkeypatch.setattr(scan, "utcnow", lambda: dt.datetime(2026, 12, 24))
+    monkeypatch.setattr(scan, "last_session", lambda: 1 / 0)
+    for _ in range(3):
+        with pytest.raises(ZeroDivisionError):
+            scan.run()
+    assert "halted" in scan.flag("S1") and asked.count(DAY) == 1
+    monkeypatch.setattr(scan, "last_session", lambda: DAY)
+    monkeypatch.setattr(borrow, "table", lambda: {"S1": (1.0, 9000), "UP": (80.0, 9000)})
+    scan.run()
+    assert asked.count(DAY) == 1                                         # once per session
 
 
 def test_a_refusing_yahoo_is_asked_less_and_less_often(world, monkeypatch):

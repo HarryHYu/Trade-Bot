@@ -67,3 +67,22 @@ def test_nothing_happens_while_the_index_does_not_trade(desk, monkeypatch):
     hold(b, "AAA", "buy", 10, 100, "readers")
     monkeypatch.setattr(simbroker, "market_open", lambda s=None, now=None: False)
     assert hedge.rebalance() == 0.0 and voo(b) == 0
+
+
+def test_a_halted_hedge_shrinks_with_what_it_stands_against_and_never_grows(desk):
+    b, prices = desk
+    for tk in ("AAA", "BBB", "OIL"):
+        hold(b, tk, "buy", 800 / prices[tk], prices[tk], "readers")
+    hedge.rebalance()
+    assert voo(b) == pytest.approx(-2400, abs=1)
+    execution.halt()
+    prices["AAA"] = 200.0
+    hedge.rebalance()
+    assert voo(b) == pytest.approx(-2400, abs=1)
+    for tk in ("AAA", "BBB"):
+        b.close_position(tk)
+    hedge.rebalance()
+    assert voo(b) == pytest.approx(-800, abs=1)
+    b.close_position("OIL")
+    hedge.rebalance()
+    assert voo(b) == 0.0

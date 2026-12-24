@@ -111,3 +111,9 @@ def test_a_stock_nobody_buys_says_so_everywhere_and_one_broken_check_hides_nothi
     assert "does not buy it now: cash for 0.8 quarters" in facts.sheet("POOR", None) and "WARNING" not in facts.sheet("RICH", None)
     r = facts.brief([("POOR", None), ("RICH", None)])
     assert "0.8 quarters" in r["POOR", None] and "WARNING" not in r["RICH", None]
+
+
+def test_news_older_than_the_prices_is_called_old(px):
+    r = facts.reaction("ABC", dt.datetime(2026, 3, 2))
+    assert "2026-03-02 is older" in facts.reaction_line(r)
+    assert facts.dated(dt.datetime(2026, 12, 15)).endswith("first published 15 December 2026, 00:00 UTC, 7 days ago.") and "find out" in facts.dated(None)

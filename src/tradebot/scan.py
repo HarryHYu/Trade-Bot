@@ -74,11 +74,10 @@ def flag(symbol: str) -> str | None:
 
 
 def _halt_list(day: dt.date) -> set[str]:
-    """The day's halts. Also fills in days of the last month that were never read, so that `flag` knows them."""
-    paused = halts(day)                                   # raises when there is no answer: then nothing is marked as read
+    """The day's halts, asked for once. Also fills in days of the last month that were never read, so that `flag` knows them."""
     with session() as db:
         known, read = json.loads(kv_get(db, "scan_halts", "{}")), set(json.loads(kv_get(db, "scan_halt_days", "[]")))
-    found = {day: paused}
+    found = {} if day.isoformat() in read else {day: halts(day)}      # raises when there is no answer: then nothing is marked as read
     for back in range(1, BAN_DAYS + 1):
         d = day - dt.timedelta(days=back)
         if d.weekday() < 5 and d.isoformat() not in read:
@@ -90,11 +89,12 @@ def _halt_list(day: dt.date) -> set[str]:
                 break
     for d in sorted(found):
         known |= {s: d.isoformat() for s in sorted(found[d]) if known.get(s, "") < d.isoformat()}
-    oldest = (day - dt.timedelta(days=BAN_DAYS + 3)).isoformat()
-    with session() as db:
-        kv_set(db, "scan_halts", json.dumps({s: d for s, d in known.items() if d >= oldest}))
-        kv_set(db, "scan_halt_days", json.dumps(sorted(d for d in read | {x.isoformat() for x in found} if d >= oldest)))
-    return paused
+    if found:
+        oldest = (day - dt.timedelta(days=BAN_DAYS + 3)).isoformat()
+        with session() as db:
+            kv_set(db, "scan_halts", json.dumps({s: d for s, d in known.items() if d >= oldest}))
+            kv_set(db, "scan_halt_days", json.dumps(sorted(d for d in read | {x.isoformat() for x in found} if d >= oldest)))
+    return {s for s, d in known.items() if d == day.isoformat()}
 
 
 def _doubled_lately(px: dict[str, list[float]], day: dt.date, c: dict[str, Any], most: int = 80) -> None:
@@ -107,6 +107,8 @@ def _doubled_lately(px: dict[str, list[float]], day: dt.date, c: dict[str, Any],
     asked = 0
     for s, v in sorted(px.items()):
         i = up(v)
+        if market.is_down():                               # the next evening finds the rest
+            break
         if not i or (s in known and i[-1] < len(v) - 1) or asked >= most:      # an older run that is already on the list
             continue
         asked += 1
@@ -123,6 +125,8 @@ def _doubled_lately(px: dict[str, list[float]], day: dt.date, c: dict[str, Any],
 
 
 _list: list[str] = []
+_px: dict[dt.date, dict[str, list[float]]] = {}            # what Yahoo has answered so far for the session being looked at
+_refused: set[str] = set()                                  # stocks it gave no answer about in the last round
 
 
 def universe() -> list[str]:
@@ -143,16 +147,20 @@ def universe() -> list[str]:
 
 
 def closes(symbols: list[str], day: dt.date, pause: float = 0.25) -> dict[str, list[float]]:
-    """Daily closes of about a month up to `day` for each stock that traded that day; 20 stocks a request, about 6 requests a second."""
+    """Daily closes of about a month up to `day` for each stock that traded that day; 20 stocks a request, about 6 requests a second.
+    Those Yahoo gave no answer about are left in `_refused`."""
     failed = [0]                                          # chunks in a row that Yahoo refused: after five, stop asking
+    _refused.clear()
 
     def one(chunk: list[str]) -> dict[str, list[float]]:
         for attempt in range(3):
             if failed[0] >= 5:
-                return {}
+                break
             try:
                 r = httpx.get("https://query1.finance.yahoo.com/v8/finance/spark", params={"symbols": ",".join(chunk), "range": "1mo", "interval": "1d"},
                               headers=UA, timeout=20)
+                if r.status_code == 404:                  # none of the twenty is known: an answer too
+                    return {}
                 r.raise_for_status()
                 out = {}
                 for s, d in r.json().items():
@@ -165,7 +173,9 @@ def closes(symbols: list[str], day: dt.date, pause: float = 0.25) -> dict[str, l
                 time.sleep(2 * (attempt + 1))
             finally:
                 time.sleep(pause)
-        failed[0] += 1
+        else:
+            failed[0] += 1
+        _refused.update(chunk)
         return {}
     chunks = [symbols[i:i + 20] for i in range(0, len(symbols), 20)]
     with ThreadPoolExecutor(2) as ex:
@@ -190,6 +200,16 @@ def run() -> list[int]:
     now = _now()
     if now.weekday() < 5 and dt.time(9, 0) <= now.time() < dt.time(16, 40):       # leaves time for the closing prices to settle
         return []
+    d = now.date() - dt.timedelta(days=now.time() < dt.time(16, 40))
+    while d.weekday() > 4:
+        d -= dt.timedelta(days=1)
+    with session() as db:
+        read = d.isoformat() in json.loads(kv_get(db, "scan_halt_days", "[]"))
+    if not read:                                         # before Yahoo is asked for anything: the ban on halted stocks must not wait for it. Empty on a holiday
+        try:
+            _halt_list(d)
+        except Exception as e:
+            log.warning("no list of trading halts for %s: %s", d, type(e).__name__)
     day = last_session()
     with session() as db:
         if day is None or kv_get(db, "scan_day") == day.isoformat():
@@ -199,13 +219,21 @@ def run() -> list[int]:
         if n >= TRIES or tried.get("next", "") > now.isoformat():       # Yahoo is refusing: leave it alone, live prices come from there too
             return []
     stocks = universe()                                  # before the try is counted: this is not Yahoo
+    tries = {day.isoformat(): n + 1, "next": (now + dt.timedelta(minutes=PAUSES[n + 1] if n + 1 < TRIES else 0)).isoformat()}
     with session() as db:
-        kv_set(db, "scan_tries", json.dumps({day.isoformat(): n + 1, "next": (now + dt.timedelta(minutes=PAUSES[n + 1] if n + 1 < TRIES else 0)).isoformat()}))
-    px = closes(stocks, day)
-    if len(px) < 3000:                                   # half a market is no market: try again on the next pass
-        log.warning("market scan got only %s stocks (try %s of %s)", len(px), n + 1, TRIES)
-        return []
-    c, h, ids, open_ends, paused = _cfg(), _cfg("halted"), [], 0, set()
+        kv_set(db, "scan_tries", json.dumps(tries))
+    new = closes([s for s in stocks if s not in _px.get(day, {})], day)      # a repeated look only asks for what is missing
+    px = _px.get(day, {}) | new
+    _px.clear()
+    _px[day] = px
+    missing = sum(s not in px for s in stocks)           # about 3% on a normal day: stocks that did not trade
+    with session() as db:
+        kv_set(db, "scan_tries", json.dumps(tries | {"missing": missing}))
+    if missing > .1 * len(stocks):                       # half a market is no market: try again on a later pass, and take what there is on the last
+        log.warning("market scan: %s of %s stocks are missing (try %s of %s)", missing, len(stocks), n + 1, TRIES)
+        if n + 1 < TRIES or not px:
+            return []
+    c, h, ids, open_ends, paused = _cfg(), _cfg("halted"), [], int(bool(_refused)), set()
     try:
         paused = _halt_list(day)
     except Exception as e:
@@ -222,9 +250,10 @@ def run() -> list[int]:
                     log.info("%s check failed for %s: %s", kind, s, type(e).__name__)
     with session() as db:                               # these two do not depend on the lists that may be missing, and are needed tonight
         movers = json.loads(kv_get(db, "scan_movers", "null")) or {}
-    if movers.get("day") != day.isoformat():
-        _doubled_lately(px, day, c)
-        movers = {"day": day.isoformat(), "stocks": len(px), "movers": _movers(px, day)}
+    first = movers.get("day") != day.isoformat()
+    _doubled_lately(px if first else new, day, c)
+    if first:
+        movers = {"day": day.isoformat(), "stocks": len(px), "missing": missing, "movers": _movers(px, day)}
         with session() as db:
             kv_set(db, "scan_movers", json.dumps(movers))
     movers = movers["movers"]
@@ -232,7 +261,8 @@ def run() -> list[int]:
         return ids
     with session() as db:
         kv_set(db, "scan_day", day.isoformat())
-    log.info("market scan %s: %s stocks, %s movers, %s halted, %s shorted", day, len(px), len(movers), len(paused), len(ids))
+    _px.clear()
+    log.info("market scan %s: %s stocks, %s missing, %s movers, %s halted, %s shorted", day, len(px), missing, len(movers), len(paused), len(ids))
     return ids
 
 
@@ -249,6 +279,8 @@ def _movers(px: dict[str, list[float]], day: dt.date, n: int = 60, floor: float 
         named = {str(t).upper() for x in db.scalars(select(Lead.tickers).where(Lead.created_at >= since)) for t in (x or [])}
         filed = {str((m or {}).get("ticker", "")).upper() for m in db.scalars(select(Item.meta).where(Item.observed_at >= since, Item.source.startswith("sec/")))}
     for s in top:
+        if market.is_down():
+            break
         try:
             b = market.bars(s, "3mo")
             dv = sum(x["c"] * x["v"] for x in b[-21:-1]) / max(len(b[-21:-1]), 1)

@@ -7,15 +7,16 @@ import datetime as dt
 import json
 import logging
 import math
+import threading
 import time
 from typing import Any
 from zoneinfo import ZoneInfo
 
-from sqlalchemy import DateTime, Float, String, func
+from sqlalchemy import DateTime, Float, String, delete, func
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .config import get_settings
-from .db import Base, KV, kv_get, kv_set, select, session, utcnow
+from .db import Base, KV, is_halted, kv_get, kv_set, select, session, utcnow
 
 SLIPPAGE = 0.0005          # the least you lose on every fill: 5 bps
 SLIP_OF_SWING = 0.05       # wild stocks have wide spreads: 5% of a normal day's move, so 0.1% in a stock that moves 2% a day and 0.5% at 10%
@@ -24,6 +25,8 @@ COMMISSION_PER_SHARE = 0.005
 COMMISSION_MIN = 1.0
 log = logging.getLogger(__name__)
 NY = ZoneInfo("America/New_York")
+ACTING = threading.RLock()  # one thing at a time touches cash and holdings: the trading pass and /flatten run in different threads
+_splitting = threading.Lock()
 
 
 class SimOrder(Base):
@@ -51,6 +54,7 @@ _traded_at: dict[str, float] = {}      # when each quoted security last traded, 
 _unsure: set[str] = set()              # holdings whose price may still hide a split (adjust_splits)
 _no_price: set[str] = set()            # holdings valued at their last known price because Yahoo did not answer; not traded meanwhile
 SPLIT_WAIT = 20 * 60                   # how long an unexplained jump waits for the split to be listed
+FROZEN_AFTER = 14 * 86400              # a holding that has not traded for this long is closed at its last price
 STALE_AFTER = 45 * 60                  # Yahoo runs up to 20 minutes late on some exchanges
 _fx_cache: dict[str, tuple[float, float]] = {}
 
@@ -263,6 +267,11 @@ class SimBroker:
                             "unrealized_pl": str((px - p.avg_price) * p.qty)})
         return out
 
+    def symbols(self) -> set[str]:
+        """What is held, without asking for prices."""
+        with session() as db:
+            return set(db.scalars(select(SimPosition.symbol)))
+
     def clock(self, symbol: str | None = None) -> dict[str, Any]:
         return {"is_open": symbol not in _unsure and symbol not in _no_price and tradable_now(symbol or "SPY")}
 
@@ -299,9 +308,9 @@ class SimBroker:
             o = db.get(SimOrder, cid)
             if o is None:
                 return None
-            waiting = o.symbol if o.status == "new" else None
+            waiting = o.symbol if o.status == "new" and not is_halted(db) else None
         terms = _terms(waiting) if waiting else None
-        with session() as db:
+        with ACTING, session() as db:
             o = db.get(SimOrder, cid)
             if terms and o.status == "new":
                 self._fill(db, o, *terms)
@@ -312,7 +321,7 @@ class SimBroker:
                        client_order_id: str) -> dict[str, Any]:
         """Market order. Stops and targets are managed by the bot (execution.manage_exits)."""
         terms = _terms(symbol.upper())
-        with session() as db:
+        with ACTING, session() as db:
             o = db.get(SimOrder, client_order_id)
             if o is None:
                 o = SimOrder(client_order_id=client_order_id, symbol=symbol.upper(), side=side, qty=float(qty))
@@ -328,6 +337,8 @@ class SimBroker:
             gone = [s for s, since in json.loads(kv_get(db, "sim_no_price", "{}")).items()
                     if s in _no_price and utcnow() - dt.datetime.fromisoformat(since) > dt.timedelta(days=days)]
             marks = _last_known(db)
+        # Yahoo may go on answering with the last price of a stock that was taken over; a halt by the authorities rarely lasts this long
+        gone += [s for s in marks if s not in gone and 0 < _traded_at.get(s, 0) < time.time() - FROZEN_AFTER]
         if gone:
             try:
                 quote("SPY")
@@ -338,7 +349,7 @@ class SimBroker:
     def close_position(self, symbol: str, at: float | None = None) -> Any:
         """At the market, or at the given price when there is no market any more."""
         terms = (at, 0.0) if at else (quote(symbol), _slippage(symbol))
-        with session() as db:
+        with ACTING, session() as db:
             pos = db.get(SimPosition, symbol)
             if pos is None:
                 return None
@@ -357,6 +368,10 @@ class SimBroker:
         """A split changes the price without changing what a position is worth. Without this a 1-for-10 reverse split is a 900% loss on a short.
         Looked up for every holding at its first trade of the day, and again when the price has moved by more than 40% since the last pass. Until a
         holding is cleared it counts as closed (clock), so no stop can fire on it: at the open, and for up to 20 minutes after an unexplained jump."""
+        with _splitting:                # the trading pass and /flatten at once would each apply the same split
+            return self._adjust_splits()
+
+    def _adjust_splits(self) -> list[tuple[str, float]]:
         global _unsure
         from . import market
         from .db import log_decision
@@ -389,7 +404,7 @@ class SimBroker:
             k, was = math.prod(x for _, x in found or []), old["px"]
             fits = .4 < px * k / was < 2.5 and (old["day"] == "" or .67 < k < 1.5 or abs(math.log(px * k / was)) < abs(math.log(px / was)))
             if found and fits:                                   # the price really did move that way
-                with session() as db:
+                with ACTING, session() as db:
                     if self._apply_split(db, s, k):
                         log_decision(db, "split", s, day=found[-1][0], new_per_old=k)
                     state[s] = new[s] = {"day": today, "px": px, "split": found[-1][0]}
@@ -446,7 +461,8 @@ class SimBroker:
             last = kv_get(db, "sim_borrow_date")
             if last == today.isoformat():
                 return 0.0
-            shorts = [(p.symbol, -p.qty) for p in db.scalars(select(SimPosition)).all() if p.qty < 0]
+            held = db.scalars(select(SimPosition)).all()
+            shorts = [(p.symbol, -p.qty) for p in held if p.qty < 0]
             known_px = _last_known(db)
         fees = {}
         for s, q in shorts if last else []:
@@ -460,24 +476,72 @@ class SimBroker:
             except Exception:
                 px = known_px[s]            # one without a price must not spare the others the fee
             fees[s] = q * px * rate / 365 * min(7, (today - dt.date.fromisoformat(last)).days)
-        with session() as db:
+        with ACTING, session() as db:
             kv_set(db, "sim_borrow_date", today.isoformat())
             if fees:
                 kv_set(db, "sim_cash", str(self._cash(db) - sum(fees.values())))
                 paid = json.loads(kv_get(db, "sim_borrow_paid", "{}"))         # per stock, so that each trade can be charged for it when it closes
-                kv_set(db, "sim_borrow_paid", json.dumps({s: v for s, v in paid.items() if s in dict(shorts)} | {s: paid.get(s, 0.0) + v for s, v in fees.items()}))
+                kv_set(db, "sim_borrow_paid", json.dumps({s: v for s, v in paid.items() if s in {p.symbol for p in held}} | {s: paid.get(s, 0.0) + v for s, v in fees.items()}))
         return sum(fees.values())
 
-    def close_all(self) -> Any:
-        self.adjust_splits()
+    def book_dividends(self) -> float:
+        """Once a day after noon: a holder gets the dividend, a short seller pays it. Without this every dividend is a gift to the shorts."""
+        from . import market
+        from .db import Proposal
+        now = dt.datetime.now(NY)
+        today = now.date().isoformat()
         with session() as db:
-            marks = self._marks(db)
-            syms = [p.symbol for p in db.scalars(select(SimPosition)).all() if marks(p.symbol) == quote(p.symbol)]      # not at a price that may hide a split
-        return [self.close_position(s) for s in syms]
+            if now.hour < 12 or kv_get(db, "sim_dividend_date") == today:
+                return 0.0
+            done = json.loads(kv_get(db, "sim_dividends", "{}"))
+            held = {p.symbol: p.qty for p in db.scalars(select(SimPosition))}
+            fills = db.execute(select(SimOrder.symbol, SimOrder.filled_at, SimOrder.side, SimOrder.qty).where(SimOrder.filled_at >= utcnow() - dt.timedelta(days=12))).all()
+            oldest = max((now.date() - dt.timedelta(days=10)).isoformat(), kv_get(db, "sim_reset_day"))
+        new, since = {}, {}
+        for s in held.keys() | {f.symbol for f in fills}:           # also what was sold this morning: it was held when it was cut off the price
+            ex = _exchange(s)
+            try:
+                for day, amount in market.dividends(s):
+                    if max(done.get(s, ""), oldest) < day.isoformat() <= today:
+                        morning = dt.datetime.combine(day, dt.time(0), ZoneInfo(ex[0]) if ex else dt.UTC).astimezone(dt.UTC).replace(tzinfo=None)
+                        had = held.get(s, 0.0) - sum(f.qty if f.side == "buy" else -f.qty for f in fills if f.symbol == s and f.filled_at >= morning)
+                        if abs(had) > 1e-6:
+                            since[s] = morning
+                            new[s] = (day.isoformat(), new.get(s, ("", 0.0))[1] + had * amount * fx_to_usd(s))
+            except Exception as e:
+                log.info("no dividends looked up for %s: %s", s, type(e).__name__)
+        with ACTING, session() as db:
+            kv_set(db, "sim_dividend_date", today)
+            kv_set(db, "sim_dividends", json.dumps({s: d for s, d in done.items() if d > oldest} | {s: d for s, (d, _) in new.items()}))
+            if new:
+                kv_set(db, "sim_cash", str(self._cash(db) + sum(x for _, x in new.values())))
+                paid = json.loads(kv_get(db, "sim_borrow_paid", "{}"))          # counted in the trade's profit when it closes, like the borrowing fee
+                for s, (_, x) in new.items():
+                    gone = db.scalars(select(Proposal).where(Proposal.symbol == s, Proposal.role == "main", Proposal.state == "closed", Proposal.filled_at < since[s],
+                                                             Proposal.closed_at >= since[s]).order_by(Proposal.id.desc())).first()
+                    if gone:            # closed since that morning
+                        gone.pnl_usd = (gone.pnl_usd or 0.0) + x
+                    elif s in held:
+                        paid[s] = paid.get(s, 0.0) - x
+                kv_set(db, "sim_borrow_paid", json.dumps(paid))
+                log.info("dividends booked: %s", {s: round(x, 2) for s, (_, x) in new.items()})
+        return sum(x for _, x in new.values())
 
     def reset(self, cash: float | None = None) -> None:
-        with session() as db:
+        from .db import Proposal
+        with ACTING, session() as db:
+            traded = db.scalars(select(Proposal.id).where(Proposal.state == "filled", Proposal.role == "main")).all()
+            for o in db.scalars(select(SimOrder).where(SimOrder.status == "new")):
+                o.status = "canceled"
             for p in db.scalars(select(SimPosition)).all():
                 db.delete(p)
             kv_set(db, "sim_cash", str(cash if cash is not None else get_settings().sim_starting_cash))
-            kv_set(db, "sim_last_equity_date", "")
+            kv_set(db, "sim_reset_day", dt.datetime.now(NY).date().isoformat())
+            for r in db.scalars(select(Proposal).where(Proposal.state.in_(["proposed", "approved", "submitted", "filled"]))):
+                r.state, r.closed_at, r.exit_reason = "closed" if r.state == "filled" else "canceled", utcnow(), "account reset"
+            for k in ("sim_last_equity_date", "sim_equity_now", "sim_last_equity", "sim_splits", "sim_borrow_paid", "sim_no_price"):     # or the day would show the difference as a loss
+                db.execute(delete(KV).where(KV.key == k))
+        from . import ledger, recorder
+        for pid in traded:                      # or they stay open in the ledger for good
+            recorder.on_close(pid)
+        ledger.save("equity", [{"day": ledger._today(), "equity": cash if cash is not None else get_settings().sim_starting_cash}])       # the curve starts anew

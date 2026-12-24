@@ -74,3 +74,15 @@ def test_pick_uses_key_with_most_credit_left(monkeypatch, tmp_path):
     assert c._pick() == 0      # 250 left vs 200 left
     monkeypatch.setattr(llm, "spend_by_key", lambda: {0: 200.0, 1: 0.0})
     assert c._pick() == 1      # 150 left vs 200 left
+
+
+def test_when_every_account_rests_the_one_due_back_first_is_asked(monkeypatch, tmp_path):
+    import time
+    from tradebot import db
+    db.init_db(f"sqlite:///{tmp_path}/l5.db")
+    s = llm.get_settings()
+    monkeypatch.setattr(s, "anthropic_api_keys", "sk-ant-a,sk-ant-b")
+    monkeypatch.setattr(s, "anthropic_key_credits_usd", "350,200")
+    c = llm.Claude()
+    c._skip, c._rest = {0, 1}, {0: time.time() + 6 * 3600, 1: time.time() + 900}         # the first has no credit left, whatever the plan says
+    assert c._pick() == 1

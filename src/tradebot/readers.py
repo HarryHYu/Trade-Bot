@@ -6,20 +6,27 @@ tradable idea of the day gets one instead of the three or four that a full resea
 from __future__ import annotations
 
 import datetime as dt
+import json
 import logging
 import statistics as st
+import threading
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import nullcontext
 from typing import Any, Literal
+from zoneinfo import ZoneInfo
 
 import httpx
 from pydantic import BaseModel, Field, ValidationInfo, field_validator
 
 from . import budget
 from .config import get_settings, load_yaml
-from .db import Item, Lead, Proposal, Thesis, kv_get, kv_set, log_decision, select, session, utcnow
+from .db import Decision, Item, Lead, Proposal, Thesis, kv_get, kv_set, log_decision, rules_todo, select, session, utcnow
 from .llm import claude
 
 log = logging.getLogger(__name__)
+RUNS = ((2, 25), (8, 40), (12, 10), (16, 50))       # New York time: before Europe opens, before the US open, midday and after the close
+LATE = dt.timedelta(minutes=90)                     # a run missed by a restart is made up for this long
+_busy, _STARTED = threading.Lock(), utcnow()
 
 SYSTEM = """You trade a paper account that lives on short moves, holding days to about three weeks, long or short.
 You get up to 6 cases. Judge each on its own, as of its DECISION TIME. The idea text was written by cheaper models and can be
@@ -84,8 +91,9 @@ def _headlines(name: str, ticker: str, n: int = 28) -> list[str]:
 
 def _done(b: list[dict[str, Any]], symbol: str) -> list[dict[str, Any]]:
     """Completed sessions only: today's bar is dropped while its exchange is open."""
+    from . import ledger
     from .simbroker import market_open
-    return b[:-1] if b and market_open(symbol) and b[-1]["t"].date() >= utcnow().date() else b
+    return b[:-1] if b and market_open(ledger._home(symbol)) and ledger.session_day(symbol, b[-1]["t"]) >= ledger.session_day(symbol, utcnow()) else b
 
 
 def packet(cid: str, ticker: str, lead: Lead, item: Item) -> tuple[str, dict[str, Any]] | None:
@@ -226,14 +234,12 @@ def _results(db: Any, since: dt.datetime) -> list[Lead]:
 
 
 def kv_get_json(db: Any, key: str) -> Any:
-    import json
     v = kv_get(db, key)
     return json.loads(v) if v else None
 
 
-def _mark_seen(tickers: list[str]) -> None:
-    import json
-    with session() as db:
+def _mark_seen(tickers: list[str], db: Any = None) -> None:
+    with nullcontext(db) if db else session() as db:
         old = (utcnow() - dt.timedelta(days=30)).isoformat()
         seen = {k: v for k, v in (kv_get_json(db, "readers_seen") or {}).items() if v >= old}
         kv_set(db, "readers_seen", json.dumps(seen | {t: utcnow().isoformat() for t in tickers}))
@@ -253,8 +259,54 @@ def agreed(a: Read | None, b: Read | None, info: dict[str, Any]) -> tuple[bool, 
     return True, "both readers would trade it"
 
 
+def _missed() -> bool:
+    """A scheduled time in the last 90 minutes without a finished run after it."""
+    now, ny = utcnow(), ZoneInfo("America/New_York")
+    today = now.replace(tzinfo=dt.UTC).astimezone(ny).date()
+    times = [dt.datetime.combine(today - dt.timedelta(days=d), dt.time(*hm), ny).astimezone(dt.UTC).replace(tzinfo=None) for d in (0, 1) for hm in RUNS]
+    with session() as db:
+        done = kv_get(db, "readers_done")
+    return any(now - LATE <= t <= now and done < t.isoformat() for t in times)
+
+
+def _left_over() -> list[int]:
+    """Theses of a run that a restart cut off before their orders were made: nothing is on file about an order, or about why there is none.
+    Not those of this process: the job that made them is making their orders."""
+    from . import ledger
+    since = utcnow() - LATE - dt.timedelta(minutes=30)
+    with session() as db:
+        ids = [t.id for t in db.scalars(select(Thesis).where(Thesis.opened_at >= since, Thesis.opened_at < _STARTED, Thesis.status == "open").order_by(Thesis.id))
+               if (t.meta or {}).get("source") == "readers"]
+        if not ids:
+            return []
+        known = set(db.scalars(select(Proposal.thesis_id).where(Proposal.thesis_id.in_(ids)))) | {int(k) for k in rules_todo(db)}
+        known |= {int(r) for r in db.scalars(select(Decision.ref).where(Decision.kind == "proposal_blocked", Decision.ts >= since, Decision.ref.in_([str(i) for i in ids])))}
+    known |= {x.get("thesis_id") for x in ledger.load("leads") if x["stance"] == "rejected"}
+    return [i for i in ids if i not in known]
+
+
+def overdue() -> bool:
+    """After a start: did the restart cost us a run, or the orders of one?"""
+    return bool(_cfg()["enabled"]) and not _busy.locked() and (_missed() or bool(_left_over()))
+
+
 def run() -> list[int]:
-    """Read the best new ideas twice. Returns ids of new theses."""
+    """Read the best new ideas twice. Returns ids of theses that need an order."""
+    if not _busy.acquire(blocking=False):       # the run made up for after a start is still going
+        return []
+    try:
+        left = _left_over()
+        return left if left and not _missed() else left + _run()
+    finally:
+        _busy.release()
+
+
+def _finished() -> None:
+    with session() as db:
+        kv_set(db, "readers_done", utcnow().isoformat())
+
+
+def _run() -> list[int]:
     c, s = _cfg(), get_settings()
     if not c["enabled"] or budget.left("readers") <= 0:
         return []
@@ -281,6 +333,7 @@ def run() -> list[int]:
             looked.append(tk)   # cannot be traded sensibly
     if not cases:
         _mark_seen(looked)
+        _finished()
         return []
     ids = list(cases)
     back = _backdrop()
@@ -305,35 +358,51 @@ def run() -> list[int]:
     with ThreadPoolExecutor(4) as ex:
         for which, reads in ex.map(read, jobs):
             got[which] |= {r.id: r for r in reads if r.id in cases}
-    made = []
-    from . import ledger, recorder
     with session() as db:
         kv_set(db, day, str(used + len(cases)))
-    _mark_seen(looked + [info["ticker"] for cid, (_, _, info) in cases.items() if cid in got["a"] and cid in got["b"]])
+    _mark_seen(looked)
+    made, after = [], []
+    # First everything that was paid for goes on file, each case in one write with its mark as seen; what asks for prices comes after.
     for cid, (lid, _, info) in cases.items():
         a, b = got["a"].get(cid), got["b"].get(cid)
-        ok, why = agreed(a, b, info)
-        with session() as db:
-            log_decision(db, "read_twice", lid, ticker=info["ticker"], agreed=ok, reason=why, swing=info.get("swing"),
-                         a=a.model_dump() if a else None, b=b.model_dump() if b else None)
-        if not ok:
-            r = a or b
-            if r:
-                ledger.reject(info["ticker"], r.direction, "readers", f"{why}. {r.why}", r.driver, lead_id=lid)
+        try:
+            with session() as db:
+                if a is None or b is None:              # not read twice: it stays in the pool for the next run
+                    log_decision(db, "read_missing", lid, ticker=info["ticker"], have="a" if a else "b" if b else "none")
+                    continue
+                ok, why = agreed(a, b, info)
+                tid = _thesis(db, lid, a, b, info, c) if ok else None
+                log_decision(db, "read_twice", lid, ticker=info["ticker"], agreed=ok, reason=why, swing=info.get("swing"), a=a.model_dump(), b=b.model_dump(), thesis=tid)
+                _mark_seen([info["ticker"]], db)
+        except Exception:
+            log.exception("could not file the reads of %s", info["ticker"])
             continue
-        p, mv = (a.p_beat_5d + b.p_beat_5d) / 2, (a.exp_move_5d_pct + b.exp_move_5d_pct) / 2
-        with session() as db:
-            th = Thesis(lead_id=lid, ticker=info["ticker"], security_type=a.theme[:64], driver=a.driver, mechanism=f"{a.why} / {b.why}",
-                        direction=a.direction, probability=p, expected_move_pct=mv,
-                        horizon_days=max(7, round(max(a.horizon_sessions, b.horizon_sessions) * 7 / 5)), tier="small", checks=[],
-                        catalysts=[], kill_criteria=[a.falsifier, b.falsifier], summary=a.why,
-                        evidence=[{"reads": [a.model_dump(), b.model_dump()]}], meta={"source": "readers", "full_diligence_done": True,
-                              "enter": "next_open", "swing": info.get("swing"), "time_stop_days": c.get("time_stop_days", 5),
-                              "exits": c.get("exits") or {}})
-            db.add(th)
-            db.flush()
-            log_decision(db, "thesis_opened", th.id, tier="small", ticker=th.ticker, summary=a.why, source="readers")
-            tid = th.id
-        recorder.on_thesis(tid)
-        made.append(tid)
+        if ok:
+            made.append(tid)
+        after.append((lid, info["ticker"], a, tid, why))
+    if got["a"] or got["b"]:                            # with the API down, a restart may try again
+        _finished()
+    from . import ledger, recorder
+    for lid, tk, a, tid, why in after:
+        try:
+            if tid:
+                recorder.on_thesis(tid)
+            else:
+                ledger.reject(tk, a.direction, "readers", f"{why}. {a.why}", a.driver, lead_id=lid)
+        except Exception:
+            log.exception("%s was read but is not in the ledger", tk)
     return made
+
+
+def _thesis(db: Any, lid: int, a: Read, b: Read, info: dict[str, Any], c: dict[str, Any]) -> int:
+    th = Thesis(lead_id=lid, ticker=info["ticker"], security_type=a.theme[:64], driver=a.driver, mechanism=f"{a.why} / {b.why}",
+                direction=a.direction, probability=(a.p_beat_5d + b.p_beat_5d) / 2, expected_move_pct=(a.exp_move_5d_pct + b.exp_move_5d_pct) / 2,
+                horizon_days=max(7, round(max(a.horizon_sessions, b.horizon_sessions) * 7 / 5)), tier="small", checks=[],
+                catalysts=[], kill_criteria=[a.falsifier, b.falsifier], summary=a.why,
+                evidence=[{"reads": [a.model_dump(), b.model_dump()]}], meta={"source": "readers", "full_diligence_done": True, "no_prediction": True,
+                      "enter": "next_open", "swing": info.get("swing"), "time_stop_days": c.get("time_stop_days", 5),
+                      "exits": c.get("exits") or {}})
+    db.add(th)
+    db.flush()
+    log_decision(db, "thesis_opened", th.id, tier="small", ticker=th.ticker, summary=a.why, source="readers")
+    return th.id

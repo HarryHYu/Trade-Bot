@@ -41,7 +41,9 @@ def test_rule_change_needs_confirmation(tmp_path):
     assert "1.0" in (tmp_path / "config" / "risk.yaml").read_text()
     cid = ctx.buttons[0][0]["callback_data"].split(":")[1]
     assert "0.5" in chat.apply_change(cid, by="t")
-    assert "0.5" in (tmp_path / "config" / "risk.yaml").read_text()
+    from tradebot.config import load_yaml
+    assert load_yaml("risk.yaml")["max_risk_per_trade_pct"] == 0.5 and load_yaml("risk.yaml")["max_open_positions"] == 12
+    assert "1.0" in (tmp_path / "config" / "risk.yaml").read_text()      # the git checkout stays as it is, or the next update would stop
     assert "expired" in chat.apply_change(cid, by="t")
 
 
@@ -118,3 +120,20 @@ def _safe(fn):
         return fn()
     except Exception as e:
         return f"error: {e}"
+
+
+def test_a_source_the_owner_removed_stays_away(monkeypatch):
+    from tradebot import sources
+    monkeypatch.setattr(sources, "load_yaml", lambda n: {"news_queries": [{"q": "oil"}]})
+    assert sources.seed_from_config() == 1
+    sources.remove(sources.list_active()[0].id)
+    assert sources.seed_from_config() == 0 and not sources.list_active()
+    assert "re-activated" in sources.add("news_query", "oil", added_by="owner")
+
+
+def test_two_changes_in_one_answer_get_two_buttons():
+    ctx = chat.Ctx()
+    for key in ("max_risk_per_trade_pct", "max_open_positions"):
+        chat.run_tool("propose_change", {"target": "risk", "key": key, "value": "2", "reason": "t"}, ctx)
+    assert len(ctx.buttons) == 2
+    assert "Not a valid value" in chat.run_tool("propose_change", {"target": "risk", "key": "max_open_positions", "value": "many", "reason": "t"}, ctx)

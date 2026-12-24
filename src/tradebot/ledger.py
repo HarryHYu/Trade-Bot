@@ -10,18 +10,19 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import logging
+import shutil
 import statistics as st
+import threading
+import time
 from pathlib import Path
 from typing import Any
-
-import shutil
-import threading
-
-import httpx
+from zoneinfo import ZoneInfo
 
 START_EQUITY = 10_000.0
-UA = {"User-Agent": "Mozilla/5.0"}
-LOCK = threading.RLock()   # scheduler jobs run in threads; every read-modify-write holds this
+log = logging.getLogger(__name__)
+LOCK = threading.RLock()   # scheduler jobs run in threads; every read-modify-write holds this. Never ask for a price while holding it: the trading pass waits for it
+_REPORTING = threading.Lock()       # one report at a time: they write the same files, and matplotlib is not made for threads
 
 
 def _dir() -> Path:
@@ -79,6 +80,7 @@ def _today() -> str:
 # ---------- prices ----------
 
 _hist_cache: dict[str, tuple[float, tuple]] = {}
+_hist_used: dict[str, float] = {}
 _hist_failed: dict[str, float] = {}         # when prices last failed to come, by symbol; gone once they do
 
 
@@ -88,9 +90,9 @@ def stale(symbol: str) -> bool:
 
 
 def history(symbol: str) -> tuple[tuple[str, float, float, float, float], ...]:
-    """Daily (date, open, high, low, close) for the last two years. Cached for 30 minutes (the server runs for weeks)."""
-    import time
+    """Daily (date on its exchange, open, high, low, close) for the last two years. Cached for 30 minutes (the server runs for weeks)."""
     hit = _hist_cache.get(symbol)
+    _hist_used[symbol] = time.time()
     if hit and time.time() - hit[0] < 1800:
         return hit[1]
     from . import market
@@ -107,6 +109,9 @@ def history(symbol: str) -> tuple[tuple[str, float, float, float, float], ...]:
         return hit[1]                       # a few hours old is better than no report
     _hist_failed.pop(symbol, None)
     _hist_cache[symbol] = (time.time(), rows)
+    for s in list(_hist_cache) if len(_hist_cache) > 300 else []:            # 100 KB each, and new names every day; one we hold is asked for daily
+        if time.time() - _hist_used.get(s, 0) > 2 * 86400:
+            _hist_cache.pop(s, None)
     return rows
 
 
@@ -116,11 +121,57 @@ def _fetch_history(symbol: str) -> tuple[tuple[str, float, float, float, float],
     fill_gaps(symbol, j)
     one_row_a_day(j)
     q = j["indicators"]["quote"][0]
+    off = (j.get("meta") or {}).get("gmtoffset") or 0         # Sydney opens at 23:00 UTC of the day before
     out = []
     for t, o, h, lo, c in zip(j["timestamp"], q["open"], q["high"], q["low"], q["close"]):
         if c is not None:
-            out.append((dt.datetime.fromtimestamp(t, dt.UTC).date().isoformat(), o or c, h or c, lo or c, c))
+            out.append((dt.datetime.fromtimestamp(t + off, dt.UTC).date().isoformat(), o or c, h or c, lo or c, c))
     return tuple(out)
+
+
+def _home(symbol: str) -> str:
+    """A symbol whose exchange hours the simulator knows: ^AXJO trades when Sydney does."""
+    return next((f"X.{k}" for k, v in BENCHMARKS.items() if v == symbol), symbol)
+
+
+def session_day(symbol: str, at: dt.datetime) -> dt.date:
+    """The date on the security's own exchange at that moment (naive UTC)."""
+    from .simbroker import _exchange
+    ex = _exchange(_home(symbol))
+    return at.replace(tzinfo=dt.UTC).astimezone(ZoneInfo(ex[0]) if ex else dt.UTC).date()
+
+
+def finished(symbol: str) -> tuple[tuple[str, float, float, float, float], ...]:
+    """The history without a session that was still running when it was fetched: an intraday price is not a close. After an early close
+    (24 December) the last session counts as running until the usual hour, which only makes us wait."""
+    from .simbroker import market_open
+    rows = history(symbol)
+    at = dt.datetime.fromtimestamp(_hist_cache[symbol][0] if symbol in _hist_cache else time.time(), dt.UTC)
+    running = rows and market_open(_home(symbol), at) and rows[-1][0] >= session_day(symbol, at.replace(tzinfo=None)).isoformat()
+    return rows[:-1] if running else rows
+
+
+def _last_known(symbol: str, missing: set[str]) -> tuple[tuple[str, float, float, float, float], ...]:
+    """The history, else the last copy however old, else nothing. For reports: one stock that left Yahoo must not cost all the others."""
+    try:
+        return history(symbol)
+    except Exception:
+        missing.add(symbol)
+        return _hist_cache[symbol][1] if symbol in _hist_cache else ()
+
+
+def _base(symbol: str) -> dict[str, Any] | None:
+    """What a price taken now is to be measured from later: the last finished session and its close, both as they stand today."""
+    try:
+        d = finished(symbol)[-1]
+        return {"day": d[0], "close": d[4]}
+    except Exception:
+        return None
+
+
+def _split_since(symbol: str, base: dict[str, Any]) -> float:
+    """History is adjusted for splits, a price we wrote down is not: multiply it by this."""
+    return close_on(symbol, base["day"]) / base["close"]
 
 
 def close_on(symbol: str, day: str) -> float:
@@ -145,31 +196,33 @@ def benchmark_for(symbol: str) -> str:
 
 # ---------- trades ----------
 
-@_locked
 def open_trade(ticker: str, side: str, entry: float | None = None, stop: float | None = None, target: float | None = None,
                thesis: str = "", conviction: float = 3, notional: float = 1000, time_stop_days: int = 10,
                tags: list[str] | None = None, opened: str | None = None, exit_by: str | None = None,
                **extra: Any) -> dict[str, Any]:
     """extra: e.g. managed_by='bot' (the bot runs its own exits; check() leaves it alone) and proposal_id."""
-    rows = load("trades")
     opened = opened or _today()
     entry = entry if entry is not None else close_on(ticker, opened)
-    t = dict(id=_next_id(rows, "T"), ticker=ticker, side=side, opened=opened, entry=entry, stop=stop, target=target,
-             time_stop_days=time_stop_days, exit_by=exit_by, conviction=conviction, notional=notional, thesis=thesis,
-             tags=tags or [], benchmark=benchmark_for(ticker), status="open", closed=None, exit=None, exit_reason=None,
-             **extra)
-    rows.append(t)
-    save("trades", rows)
+    with LOCK:
+        rows = load("trades")
+        t = dict(id=_next_id(rows, "T"), ticker=ticker, side=side, opened=opened, entry=entry, stop=stop, target=target,
+                 time_stop_days=time_stop_days, exit_by=exit_by, conviction=conviction, notional=notional, thesis=thesis,
+                 tags=tags or [], benchmark=benchmark_for(ticker), status="open", closed=None, exit=None, exit_reason=None,
+                 **extra)
+        rows.append(t)
+        save("trades", rows)
     return t
 
 
-@_locked
 def close_trade(tid: str, price: float | None = None, reason: str = "manual", when: str | None = None) -> dict[str, Any]:
-    rows = load("trades")
-    t = next(r for r in rows if r["id"] == tid)
     when = when or _today()
-    t.update(status="closed", closed=when, exit=price if price is not None else close_on(t["ticker"], when), exit_reason=reason)
-    save("trades", rows)
+    if price is None:
+        price = close_on(next(r for r in load("trades") if r["id"] == tid)["ticker"], when)
+    with LOCK:
+        rows = load("trades")
+        t = next(r for r in rows if r["id"] == tid)
+        t.update(status="closed", closed=when, exit=price, exit_reason=reason)
+        save("trades", rows)
     return t
 
 
@@ -192,40 +245,47 @@ def _dead_money(t: dict[str, Any], price: float) -> bool:
     return rm < 1 if rm is not None else _ret(t, price) < 0.05
 
 
-@_locked
 def check(today: str | None = None) -> list[str]:
-    """Apply stops, targets, exit-by dates and time stops to open trades, using daily bars after entry.
+    """Apply stops, targets, exit-by dates and time stops to open trades, using finished daily bars after entry.
     Stop is assumed hit before target on a day that touches both (conservative); a gap through the stop fills at the open."""
-    rows, events = load("trades"), []
+    events, done = [], {}
     today = today or _today()
-    for t in rows:
+    for t in load("trades"):
         if t["status"] != "open" or t.get("managed_by") == "bot":
             continue
-        bars = [b for b in history(t["ticker"]) if t["opened"] < b[0] <= today]
+        try:
+            bars = [b for b in finished(t["ticker"]) if t["opened"] < b[0] <= today]
+        except Exception as e:                  # a stock that left Yahoo must not keep the stops of the others from working
+            log.warning("ledger check: no price for %s: %s", t["ticker"], type(e).__name__)
+            events.append(f"{t['id']} {t['ticker']} NOT checked: no price")
+            continue
         long = t["side"] == "long"
         for n, (day, o, h, lo, c) in enumerate(bars, 1):
-            stop, tgt = t.get("stop"), t.get("target")
+            stop, tgt, out = t.get("stop"), t.get("target"), None
             if stop and ((long and lo <= stop) or (not long and h >= stop)):
-                fill = min(o, stop) if long else max(o, stop)
-                t.update(status="closed", closed=day, exit=fill, exit_reason="stop")
+                out = (min(o, stop) if long else max(o, stop), "stop")
             elif tgt and ((long and h >= tgt) or (not long and lo <= tgt)):
-                fill = max(o, tgt) if long else min(o, tgt)
-                t.update(status="closed", closed=day, exit=fill, exit_reason="target")
+                out = (max(o, tgt) if long else min(o, tgt), "target")
             elif t.get("exit_by") and day >= t["exit_by"]:
-                t.update(status="closed", closed=day, exit=c, exit_reason="exit_by")
+                out = (c, "exit_by")
             elif t.get("time_stop_days") and n >= t["time_stop_days"] and _dead_money(t, c):
-                t.update(status="closed", closed=day, exit=c, exit_reason="time_stop")
-            if t["status"] == "closed":
-                events.append(f"{t['id']} {t['ticker']} closed {day} at {t['exit']:.4g} ({t['exit_reason']}), "
-                              f"{_ret(t, t['exit']) * 100:+.1f}%")
+                out = (c, "time_stop")
+            if out:
+                done[t["id"]] = dict(status="closed", closed=day, exit=out[0], exit_reason=out[1])
+                events.append(f"{t['id']} {t['ticker']} closed {day} at {out[0]:.4g} ({out[1]}), {_ret(t, out[0]) * 100:+.1f}%")
                 break
-    save("trades", rows)
+    if done:
+        with LOCK:
+            rows = load("trades")
+            for r in rows:
+                if r["status"] == "open":
+                    r.update(done.get(r["id"], {}))
+            save("trades", rows)
     return events
 
 
 # ---------- predictions ----------
 
-@_locked
 def predict(subject: str, question: str, kind: str, resolve_by: str, made: str | None = None, low: float | None = None,
             high: float | None = None, point: float | None = None, consensus: float | None = None,
             direction: str | None = None, probability: float | None = None, notes: str = "",
@@ -234,13 +294,16 @@ def predict(subject: str, question: str, kind: str, resolve_by: str, made: str |
     auto: price condition that resolves a probability prediction by itself, e.g.
     {"symbol": "^GSPC", "op": "close_below", "level": 7037, "mode": "any"} (any day before resolve_by) or mode "on"
     (on the resolve date). ops: close_below, close_above, move_pct_ge / move_pct_le (vs "ref", level in %)."""
-    rows = load("predictions")
-    p = dict(id=_next_id(rows, "P"), subject=subject, question=question, kind=kind, made=made or _today(),
-             resolve_by=resolve_by, low=low, high=high, point=point, consensus=consensus, direction=direction,
-             probability=probability, notes=notes, status="open", actual=None, outcome=None, score=None,
-             auto=auto, **extra)
-    rows.append(p)
-    save("predictions", rows)
+    if auto and not made and (base := _base(auto["symbol"])):
+        auto = auto | {"base": base}            # sessions after this one count
+    with LOCK:
+        rows = load("predictions")
+        p = dict(id=_next_id(rows, "P"), subject=subject, question=question, kind=kind, made=made or _today(),
+                 resolve_by=resolve_by, low=low, high=high, point=point, consensus=consensus, direction=direction,
+                 probability=probability, notes=notes, status="open", actual=None, outcome=None, score=None,
+                 auto=auto, **extra)
+        rows.append(p)
+        save("predictions", rows)
     return p
 
 
@@ -278,24 +341,26 @@ def _met(spec: dict[str, Any], close: float) -> bool:
 
 
 def auto_resolve(today: str | None = None) -> list[str]:
-    """Resolve probability predictions that carry a price condition."""
+    """Resolve probability predictions that carry a price condition: "yes" on a finished session only, "no" once the last day is over."""
     today = today or _today()
     done = []
     for p in [p for p in load("predictions") if p["status"] == "open" and p.get("auto")]:
         spec = p["auto"]
+        base = spec.get("base")
         try:
-            end = min(today, p["resolve_by"])
-            bars = [b for b in history(spec["symbol"]) if p["made"] < b[0] <= end]
+            end, start = min(today, p["resolve_by"]), base["day"] if base else p["made"]
+            bars = [b for b in finished(spec["symbol"]) if start < b[0] <= end]
+            k = _split_since(spec["symbol"], base) if base else 1
         except Exception:
             continue
         if stale(spec["symbol"]):           # the last session may be missing; a settled prediction is never looked at again
             continue
-        hit = next((b for b in bars if _met(spec, b[4])), None) if spec.get("mode", "any") == "any" else None
+        hit = next((b for b in bars if _met(spec, b[4] / k)), None) if spec.get("mode", "any") == "any" else None
         if hit:
             resolve(p["id"], actual=hit[4], outcome="yes", when=hit[0])
-        elif today >= p["resolve_by"] and bars:
+        elif today > p["resolve_by"] and bars:
             last = bars[-1][4]
-            happened = _met(spec, last) if spec.get("mode") == "on" else False
+            happened = _met(spec, last / k) if spec.get("mode") == "on" else False
             resolve(p["id"], actual=last, outcome="yes" if happened else "no", when=p["resolve_by"])
         else:
             continue
@@ -326,23 +391,30 @@ def reject(ticker: str, implied: str | None, stage: str, reason: str, idea: str,
                     source=stage, **extra)
 
 
-@_locked
 def add_lead(ticker: str, stance: str, flagged: str, idea: str, acted: bool = False, ref: float | None = None,
              **extra: Any) -> dict[str, Any]:
     """stance: long / short / watch_long / watch_short (direction we leaned, maybe not traded) / avoid (said do not buy now)
     / pass or watch (no directional view; recorded but not scored)."""
-    rows = load("leads")
-    src = extra.get("source")
-    if src in ("sonnet", "haiku", "filter", "sonnet_emergency", "doubled", "halted", "new_shares", "insiders"):
-        cutoff = (dt.date.fromisoformat(flagged) - dt.timedelta(days=3)).isoformat()
-        dup = next((r for r in rows if r["ticker"] == ticker and r.get("source") == src and r["stance"] == stance
-                    and r["flagged"] >= cutoff), None)
-        if dup:   # the same story re-flagged: one idea, not ten
-            return dup
-    lead = dict(id=_next_id(rows, "L"), ticker=ticker, stance=stance, flagged=flagged, idea=idea, acted=acted,
-                ref=ref if ref is not None else close_on(ticker, flagged), benchmark=benchmark_for(ticker), **extra)
-    rows.append(lead)
-    save("leads", rows)
+    bench = benchmark_for(ticker)
+    base = _base(ticker) if flagged == _today() else None       # the moves since are measured from `ref`, not from that day's close hours later
+    ref = ref if ref is not None else close_on(ticker, flagged)
+    try:
+        base = base and base | {"bench": last_close(bench)[1]}
+    except Exception:
+        base = None
+    with LOCK:
+        rows = load("leads")
+        src = extra.get("source")
+        if src in ("sonnet", "haiku", "filter", "sonnet_emergency", "doubled", "halted", "new_shares", "insiders"):
+            cutoff = (dt.date.fromisoformat(flagged) - dt.timedelta(days=3)).isoformat()
+            dup = next((r for r in rows if r["ticker"] == ticker and r.get("source") == src and r["stance"] == stance
+                        and r["flagged"] >= cutoff), None)
+            if dup:   # the same story re-flagged: one idea, not ten
+                return dup
+        lead = dict(id=_next_id(rows, "L"), ticker=ticker, stance=stance, flagged=flagged, idea=idea, acted=acted,
+                    ref=ref, benchmark=bench, **({"base": base} if base else {}), **extra)
+        rows.append(lead)
+        save("leads", rows)
     return lead
 
 
@@ -371,16 +443,21 @@ def _daily_vol(symbol: str, before: str, n: int = 60) -> float | None:
 def _lead_score(lead: dict[str, Any], today: str) -> dict[str, Any]:
     """move/edge in %, plus sigma: the market-adjusted move in units of the stock's own normal volatility over the period,
     so a 6% move in a utility and a 40% move in a crypto miner compare fairly. |sigma| > 2 is a real surprise."""
-    now = close_on(lead["ticker"], today)
-    try:   # split-adjusted history on both ends, so reverse splits don't show up as +1000% moves
-        ref = close_on(lead["ticker"], lead["flagged"])
-    except Exception:
-        ref = lead["ref"]
+    now, base = close_on(lead["ticker"], today), lead.get("base")
+    since = base["day"] if base else lead["flagged"]
+    if base:
+        ref, bref = lead["ref"] * _split_since(lead["ticker"], base), base["bench"]
+    else:                                   # flagged for a past day, or written before 24 December 2026
+        bref = close_on(lead["benchmark"], since)
+        try:   # split-adjusted history on both ends, so reverse splits don't show up as +1000% moves
+            ref = close_on(lead["ticker"], since)
+        except Exception:
+            ref = lead["ref"]
     move = now / ref - 1
-    bmove = close_on(lead["benchmark"], today) / close_on(lead["benchmark"], lead["flagged"]) - 1
+    bmove = close_on(lead["benchmark"], today) / bref - 1
     sign = sign_of(lead)
-    days = max(len([r for r in history(lead["ticker"]) if lead["flagged"] < r[0] <= today]), 1)
-    vol = _daily_vol(lead["ticker"], lead["flagged"])
+    days = max(len([r for r in history(lead["ticker"]) if since < r[0] <= today]), 1)
+    vol = _daily_vol(lead["ticker"], since)
     sigma = ((move - bmove) * sign / (vol * days ** 0.5)) if (sign and vol) else None
     return dict(now=now, move=move, bench=bmove, edge=(move - bmove) * sign if sign else None,
                 raw=move * sign if sign else None, sigma=sigma, days=days)
@@ -396,7 +473,6 @@ DRIVER_TYPES = ["earnings_beat_or_miss", "guidance_change", "input_cost_shift", 
                 "financing_or_dilution", "fraud_or_short_report", "geopolitics", "trial_data", "other"]
 
 
-@_locked
 def judge(lead_id: str, verdict: str, signal: str, cause: str, notes: str, confidence_at_call: float | None = None,
           when: str | None = None, actual_driver: str = "", driver_type: str = "", early_signs: str = "",
           look_for: str = "", sources: list[str] | None = None, external_factor: str = "") -> dict[str, Any]:
@@ -409,16 +485,22 @@ def judge(lead_id: str, verdict: str, signal: str, cause: str, notes: str, confi
     The learning part, needed whatever the verdict: actual_driver (what really moved it), driver_type (one of DRIVER_TYPES),
     early_signs (what was observable beforehand, and where), look_for (what the desk should watch for next time), sources.
     Judgements with an actual_driver are also filed in the movers bank, knowledge/movers/<driver_type>.md."""
+    size = _move_size(next(r for r in load("leads") if r["id"] == lead_id)) if actual_driver else ""
+    with LOCK:
+        return _judge(lead_id, size, dict(verdict=verdict, signal=signal, cause=cause, notes=notes[:600],
+                      confidence_at_call=confidence_at_call, judged=when or _today(), actual_driver=actual_driver[:600],
+                      driver_type=driver_type, early_signs=early_signs[:600], look_for=look_for[:400],
+                      sources=(sources or [])[:8], external_factor=external_factor[:500]))
+
+
+def _judge(lead_id: str, size: str, judgement: dict[str, Any]) -> dict[str, Any]:
     rows = load("leads")
     lead = next(r for r in rows if r["id"] == lead_id)
-    lead["judgement"] = dict(verdict=verdict, signal=signal, cause=cause, notes=notes[:600],
-                             confidence_at_call=confidence_at_call, judged=when or _today(), actual_driver=actual_driver[:600],
-                             driver_type=driver_type, early_signs=early_signs[:600], look_for=look_for[:400],
-                             sources=(sources or [])[:8], external_factor=external_factor[:500])
+    lead["judgement"] = judgement
     save("leads", rows)
-    if actual_driver:
-        _file_mover(lead)
-    if external_factor:
+    if judgement["actual_driver"]:
+        _file_mover(lead, size)
+    if judgement["external_factor"]:
         _file_external(lead)
     # Also keep it in the knowledge base (git-tracked, mounted on the server) so the server's live ledger picks it up.
     jf = _judgements_file()
@@ -437,7 +519,15 @@ def _movers_dir() -> Path:
         return Path("knowledge/movers")
 
 
-def _file_mover(lead: dict[str, Any]) -> None:
+def _move_size(lead: dict[str, Any]) -> str:
+    try:
+        s = _lead_score(lead, _today())
+        return f"{(s['move'] or 0) * 100:+.0f}%" + (f" ({s['sigma']:+.1f} sigma vs its normal moves)" if s.get("sigma") is not None else "")
+    except Exception:
+        return "?"
+
+
+def _file_mover(lead: dict[str, Any], size: str) -> None:
     """Append the real cause of a move to the movers bank: one file per driver type, newest at the bottom."""
     j = lead["judgement"]
     kind = j.get("driver_type") if j.get("driver_type") in DRIVER_TYPES else "other"
@@ -446,11 +536,6 @@ def _file_mover(lead: dict[str, Any]) -> None:
     f = d / f"{kind}.md"
     if not f.exists():
         f.write_text(f"# Movers: {kind.replace('_', ' ')}\nReal causes of big moves the desk judged, and what preceded them.\n")
-    try:
-        s = _lead_score(lead, _today())
-        size = f"{(s['move'] or 0) * 100:+.0f}% ({s['sigma']:+.1f} sigma vs its normal moves)" if s.get("sigma") is not None else f"{(s['move'] or 0) * 100:+.0f}%"
-    except Exception:
-        size = "?"
     entry = (f"\n## {lead['ticker']} from {lead['flagged']}: {size}\n"
              f"- What actually moved it: {j['actual_driver']}\n"
              f"- Early signs (observable beforehand): {j.get('early_signs') or 'none found'}\n"
@@ -654,45 +739,70 @@ def _fmt(x: float | None, pct: bool = True) -> str:
     return f"{x * 100:+.1f}%" if pct else f"{x:.2f}"
 
 
-def _equity_curve(trades: list[dict[str, Any]], today: str) -> list[tuple[str, float]]:
+def _price(t: dict[str, Any], day: str, missing: set[str]) -> float:
+    """What a trade is worth a share at the end of that day: its exit, else the last price we know, else what was paid."""
+    if t["status"] == "closed" and t["closed"] <= day and t["exit"]:
+        return t["exit"]
+    rows = [r for r in _last_known(t["ticker"], missing) if r[0] <= day]
+    return rows[-1][4] if rows else t["exit"] or t["entry"]
+
+
+def _equity_curve(trades: list[dict[str, Any]], today: str, missing: set[str]) -> list[tuple[str, float]]:
+    """The sum of the trades at fixed notional, without commission, borrowing and the hedge."""
     if not trades:
         return []
     start = min(t["opened"] for t in trades)
-    days = [r[0] for r in history("SPY") if start <= r[0] <= today]
-    curve = []
-    for d in days:
-        eq = START_EQUITY
-        for t in trades:
-            if t["opened"] > d:
-                continue
-            closed = t["status"] == "closed" and t["closed"] <= d
-            px = t["exit"] if closed else close_on(t["ticker"], d)
-            eq += t["notional"] * _ret(t, px)
-        curve.append((d, eq))
-    return curve
+    days = [r[0] for r in _last_known("SPY", missing) if start <= r[0] <= today]
+    return [(d, START_EQUITY + sum(t["notional"] * _ret(t, _price(t, d, missing)) for t in trades if t["opened"] <= d)) for d in days]
 
 
-@_locked
+def note_equity(day: str, equity: float, start: tuple[str, float] | None = None) -> None:
+    """The account as the simulator has it (after commission, borrowing and the hedge), once a day: this is the curve in the report.
+    `start`: the day before the first trade and the cash then, used when nothing is on file yet."""
+    with LOCK:
+        rows = {r["day"]: r for r in load("equity")} or ({start[0]: {"day": start[0], "equity": start[1]}} if start else {})
+        rows[day] = {"day": day, "equity": round(equity, 2)}
+        save("equity", [rows[d] for d in sorted(rows)])
+
+
 def report(today: str | None = None, chart: bool = True) -> str:
-    today = today or _today()
-    trades, preds, leads = load("trades"), load("predictions"), load("leads")
+    with _REPORTING:
+        return _report(today or _today(), chart)
+
+
+def _report(today: str, chart: bool) -> str:
+    trades, preds, leads, missing = load("trades"), load("predictions"), load("leads"), set()
     out = [f"# Desk scorecard ({today})", "",
            "Paper ledger: fixed notional per trade, prices from Yahoo closes. Regenerate with `tradebot ledger report`.", ""]
 
     # trades
     rows, closed_stats = [], []
     for t in trades:
-        px = t["exit"] if t["status"] == "closed" else last_close(t["ticker"])[1]
+        px = _price(t, today, missing)
         end = t["closed"] if t["status"] == "closed" else today
         r = _ret(t, px)
-        b = close_on(t["benchmark"], end) / close_on(t["benchmark"], t["opened"]) - 1
         rm = _r_multiple(t, px)
+        ix = _last_known(t["benchmark"], missing)
+        b0, b1 = (next((x[4] for x in reversed(ix) if x[0] <= d), None) for d in (t["opened"], end))
+        if t.get("managed_by") == "bot":            # bought during that session, not at its close
+            b0 = next((x[1] for x in ix if x[0] >= t["opened"]), None)
+        alpha = r - (b1 / b0 - 1) * (1 if t["side"] == "long" else -1) if b0 and b1 else None
         rows.append(f"| {t['id']} | {t['ticker']} | {t['side']} | {t['opened']} | {t['entry']:.4g} | "
                     f"{t['status']}{' ' + t['exit_reason'] if t['exit_reason'] else ''} | {px:.4g} | {_fmt(r)} | "
-                    f"{_fmt(rm, False)} | {_fmt(r - (b if t['side'] == 'long' else -b))} | {t['conviction']} |")
+                    f"{_fmt(rm, False)} | {_fmt(alpha)} | {t['conviction']} |")
         if t["status"] == "closed" and "informal" not in (t.get("tags") or []):
-            closed_stats.append(dict(r=r, rm=rm, alpha=r - (b if t["side"] == "long" else -b), conv=t["conviction"],
+            closed_stats.append(dict(r=r, rm=rm, alpha=alpha,
                                      days=(dt.date.fromisoformat(t["closed"]) - dt.date.fromisoformat(t["opened"])).days))
+    official = [x for x in trades if "informal" not in (x.get("tags") or [])]
+    informal = [x for x in trades if "informal" in (x.get("tags") or [])]
+    alone = START_EQUITY + sum(x["notional"] * _ret(x, _price(x, today, missing)) for x in official if x["opened"] <= today)
+    account = [(x["day"], x["equity"]) for x in load("equity") if x["day"] <= today]
+    curve = account if len(account) > 1 else _equity_curve(official, today, missing) if chart else []      # the account's own curve as soon as there is one
+    gone = missing - {t["benchmark"] for t in trades}
+    if gone:
+        out += [f"**No price from Yahoo for:** {', '.join(sorted(gone))} (shown at the last price we have, or at the exit or entry price).", ""]
+    if missing - gone:
+        out += [f"**No price from Yahoo for the index:** {', '.join(sorted(missing - gone))}.", ""]
     out += ["## Thesis accuracy (primary measure: was our reason right?)", "", thesis_summary(today), "",
             "Everything below is price outcome: evidence for judging theses, not the verdict itself.", ""]
     out += ["## Trades", "", "| id | ticker | side | opened | entry | status | last/exit | return | R | vs benchmark | conv |",
@@ -701,21 +811,21 @@ def report(today: str | None = None, chart: bool = True) -> str:
         wins = [s for s in closed_stats if s["r"] > 0]
         losses = [s for s in closed_stats if s["r"] <= 0]
         gross_win, gross_loss = sum(s["r"] for s in wins), -sum(s["r"] for s in losses)
-        rms = [s["rm"] for s in closed_stats if s["rm"] is not None]
+        rms, alphas = ([s[k] for s in closed_stats if s[k] is not None] for k in ("rm", "alpha"))
         pf = f"{gross_win / gross_loss:.2f}" if gross_loss else "n/a"
         avg_r = f"{st.mean(rms):.2f}" if rms else "-"
-        out += [f"**Closed trades:** {len(closed_stats)} | win rate {len(wins) / len(closed_stats):.0%} | "
+        out += [f"**Closed trades (before costs):** {len(closed_stats)} | win rate {len(wins) / len(closed_stats):.0%} | "
                 f"average return {_fmt(st.mean(s['r'] for s in closed_stats))} | average R {avg_r} | profit factor {pf} | "
-                f"average vs benchmark {_fmt(st.mean(s['alpha'] for s in closed_stats))} | "
+                f"average vs benchmark {_fmt(st.mean(alphas) if alphas else None)} | "
                 f"average hold {st.mean(s['days'] for s in closed_stats):.0f} days", ""]
-    official = [x for x in trades if "informal" not in (x.get("tags") or [])]
-    informal = [x for x in trades if "informal" in (x.get("tags") or [])]
-    curve = _equity_curve(official, today)
-    if curve:
-        out += [f"**Paper equity (official record, informal trades excluded):** ${curve[-1][1]:,.0f} from ${START_EQUITY:,.0f} "
-                f"({_fmt(curve[-1][1] / START_EQUITY - 1)})", ""]
+    if account:
+        out += [f"**Paper account ({account[-1][0]}, after commission, borrowing and the market hedge):** ${account[-1][1]:,.0f} from ${account[0][1]:,.0f} "
+                f"on {account[0][0]} ({_fmt(account[-1][1] / account[0][1] - 1)})", ""]
+    if official:
+        out += [f"**Paper equity from the trades alone (before costs and the hedge, informal trades excluded):** ${alone:,.0f} from ${START_EQUITY:,.0f} "
+                f"({_fmt(alone / START_EQUITY - 1)})", ""]
     if informal:
-        pnl = sum(x["notional"] * _ret(x, x["exit"] if x["status"] == "closed" else last_close(x["ticker"])[1]) for x in informal)
+        pnl = sum(x["notional"] * _ret(x, _price(x, today, missing)) for x in informal)
         out += [f"**Informal / backdated trades** ({len(informal)}, tagged 'informal', rule-based, hindsight-prone): "
                 f"P&L ${pnl:+,.0f} on ${sum(x['notional'] for x in informal):,.0f} notional. Not part of the official record.", ""]
 
@@ -786,18 +896,26 @@ def report(today: str | None = None, chart: bool = True) -> str:
     text = "\n".join(out) + "\n"
     _dir().mkdir(parents=True, exist_ok=True)
     (_dir() / "REPORT.md").write_text(text)
-    if chart and curve and official:
-        import matplotlib
-        matplotlib.use("Agg")
-        import matplotlib.pyplot as plt
-        spy0 = close_on("SPY", curve[0][0])
-        fig, ax = plt.subplots(figsize=(8, 3.5))
-        ax.plot([dt.date.fromisoformat(d) for d, _ in curve], [e for _, e in curve], label="desk (paper)")
-        ax.plot([dt.date.fromisoformat(d) for d, _ in curve],
-                [START_EQUITY * close_on("SPY", d) / spy0 for d, _ in curve], label="SPY", alpha=0.7)
-        ax.set_title("Paper equity vs SPY")
-        ax.legend()
-        fig.tight_layout()
-        fig.savefig(_dir() / "equity.png", dpi=120)
-        plt.close(fig)
+    if chart and curve:
+        try:
+            _draw(curve, "paper account" if curve is account else "trades alone, before costs", missing)
+        except Exception:
+            log.exception("equity chart failed")
     return text
+
+
+def _draw(curve: list[tuple[str, float]], label: str, missing: set[str]) -> None:
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    spy = [(d, c) for d, _, _, _, c in _last_known("SPY", missing) if d <= curve[-1][0]]
+    spy = [x for x in spy if x[0] <= curve[0][0]][-1:] + [x for x in spy if x[0] > curve[0][0]]
+    fig, ax = plt.subplots(figsize=(8, 3.5))
+    ax.plot([dt.date.fromisoformat(d) for d, _ in curve], [e for _, e in curve], label=label)
+    if spy:
+        ax.plot([dt.date.fromisoformat(max(d, curve[0][0])) for d, _ in spy], [curve[0][1] * c / spy[0][1] for _, c in spy], label="SPY", alpha=0.7)
+    ax.set_title("Paper equity vs SPY")
+    ax.legend()
+    fig.tight_layout()
+    fig.savefig(_dir() / "equity.png", dpi=120)
+    plt.close(fig)
