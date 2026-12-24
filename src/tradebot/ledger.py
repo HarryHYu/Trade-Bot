@@ -610,6 +610,13 @@ def _file_external(lead: dict[str, Any]) -> None:
                  f"- Look for next time: {j.get('look_for') or '-'}\n")
 
 
+def came_true(judgement: dict[str, Any]) -> bool | None:
+    """Our stated driver happened and our reasoning held. None: nobody can say yet."""
+    if judgement["signal"] not in ("played_out", "failed"):
+        return None
+    return judgement["signal"] == "played_out" and judgement["verdict"] not in ("reasoning_error", "signal_missed")
+
+
 def thesis_summary(today: str | None = None) -> str:
     """PRIMARY success measure: was our reason right? From review-shift judgements, not prices. Price agreement is shown
     separately; a right thesis swamped by an external factor counts as right, with the factor recorded."""
@@ -625,15 +632,13 @@ def thesis_summary(today: str | None = None) -> str:
         except Exception:
             price_ok = None
         rows.append((l, j, price_ok))
-    testable = [r for r in rows if r[1]["signal"] in ("played_out", "failed")]
-    def ok(j: dict[str, Any]) -> bool:   # our stated driver happened and our reasoning held
-        return j["signal"] == "played_out" and j["verdict"] not in ("reasoning_error", "signal_missed")
-    right = [r for r in testable if ok(r[1])]
+    testable = [r for r in rows if came_true(r[1]) is not None]
+    right = [r for r in testable if came_true(r[1])]
     swamped = [r for r in right if r[2] is False]
     lucky = [r for r in rows if r[1]["signal"] != "played_out" and r[2] is True]
     by_src: dict[str, list[bool]] = {}
     for l, j, _ in testable:
-        by_src.setdefault(l.get("stage") or l.get("source", "manual"), []).append(ok(j))
+        by_src.setdefault(l.get("stage") or l.get("source", "manual"), []).append(bool(came_true(j)))
     lines = [f"Thesis right (our stated reason happened and our reasoning held): {len(right)}/{len(testable)} testable "
              f"({len(rows) - len(testable)} still unclear)",
              f"- right thesis, price went against us (external factor): {len(swamped)}",

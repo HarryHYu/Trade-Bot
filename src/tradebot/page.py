@@ -86,9 +86,26 @@ def _thrown(days: int = 3) -> list[str]:
     return _table("Day|Stock|The idea|Thrown away by|Because", [[x["flagged"][5:], _t(x["ticker"]), _t(x["idea"], 120), who[x["stage"]], _t(x.get("reason"), 200)] for x in rows[:12]]) if rows else ["None.", ""]
 
 
+def _reasons() -> list[str]:
+    """The owner's measure of success: did what we said would happen happen, whatever the price did. Judged by hand in the review sessions. Asks nobody for prices."""
+    known = [(x, ledger.came_true(x["judgement"])) for x in ledger.load("leads") if x.get("judgement")]
+    said = [(x, ok) for x, ok in known if ok is not None]
+    if not said:
+        return ["Nothing judged yet.", ""]
+    kept, thrown = ([ok for x, ok in said if (x["stance"] == "rejected") == out] for out in (False, True))
+    share = lambda v: f"{sum(v)} of {len(v)} ({sum(v) / len(v):.0%})" if v else "none yet"
+    out = [f"**{share([ok for _, ok in said])}** of the ideas that could be checked. Ideas we kept: {share(kept)}. Ideas we threw away: {share(thrown)}. "
+           f"Another {len(known) - len(said)} cannot be told yet. Right does not mean money made: often the price had moved before us.", ""]
+    last: dict[str, tuple[dict[str, Any], bool]] = {}
+    for x, ok in sorted(said, key=lambda y: y[0]["flagged"], reverse=True):
+        if x["stance"] != "rejected":
+            last.setdefault(x["ticker"], (x, ok))
+    return out + _table("Day|Stock|We said|Reason right?|Price, our way|What really happened", [[x["flagged"][5:], _t(x["ticker"]), _t(x["idea"], 160), "yes" if ok else "no",
+                        review._pct((x.get("final") or {}).get("edge")), _t(x["judgement"].get("actual_driver") or x["judgement"].get("notes"), 260)] for x, ok in list(last.values())[:10]])
+
+
 def _working() -> list[str]:
-    judged = ledger.thesis_summary().splitlines()[0]
-    L = [judged if judged.startswith("Thesis right") else "Were our reasons right? Nothing judged yet."] + [x.strip() for x in scoreboard.summary().splitlines() if "LIVE TEST" in x or "scored so far" in x] + [x.strip() for x in review.rule_record().splitlines()]
+    L = [x.strip() for x in scoreboard.summary().splitlines() if "LIVE TEST" in x or "scored so far" in x] + [x.strip() for x in review.rule_record().splitlines()]
     L += [x.removeprefix("- ").capitalize() for x in ledger.picked_or_not(ledger._today(), settled=True)]
     return [f"- {_t(x, 400)}" for x in L if x] + [""]
 
@@ -106,11 +123,15 @@ def _money() -> list[str]:
 
 
 PARTS: tuple[tuple[str, Callable[[], list[str]]], ...] = (
-    ("", _account), ("What we hold", _holding), ("Closed in the last two weeks", _closed), ("Ideas of this week", _ideas),
+    ("", _account), ("What we hold", _holding), ("Closed in the last two weeks", _closed), ("Were our reasons right?", _reasons), ("Ideas of this week", _ideas),
     ("Thrown away lately, and why", _thrown), ("Is any of it working?", _working), ("What it costs", _money))
 
 
 def build() -> dict[str, str | bytes]:
+    try:
+        ledger.merge_judgements()       # what a review session has just judged; otherwise it waits for the morning
+    except Exception:
+        log.exception("page: judgements not merged")
     out = ["# The paper desk", ""]
     png = Path(ledger._dir()) / "equity.png"
     for title, part in PARTS:
