@@ -267,7 +267,7 @@ take. The fifth test had 14 a day. The live test would have needed most of a yea
 The daily review shows both live tests on lines of their own.
 
 
-## Eighth test: the readers' longs in calm stocks (24 Dec, 02:27 UTC, written before any case was built or read)
+## Eighth test: the readers' longs in calm stocks (24 Dec, 02:24 UTC, written before any case was built or read)
 
 **Why.** The dress rehearsal (rehearsal.md) made us split the used trades by how much a stock moves. Against the other ideas of the same day *in equally calm stocks*, longs both readers wanted in stocks swinging under 3% a day made +0.91% each after costs (344 trades,
 58% right; the three sets +2.08, +0.88 and +0.19). Longs in stocks swinging 3% or more made +0.07% (201), and in the fifth and sixth tests -0.09% (246). Found by looking, in used trades, so it proves nothing; and it got weaker from set to set.
@@ -280,3 +280,6 @@ random) above zero.
 
 **What follows.** Pass: longs in stocks under 3% a day count as a tested kind (they no longer share the eight places for untested ones), and the readers' longs in stocks swinging 3% or more are no longer traded, only tracked: 447 such trades have made nothing.
 Range below zero: the readers stop buying calm stocks. Anything else: nothing changes. Also reported, without consequences: shorts, results against other filings, rank correlation.
+
+**Locked at 02:39 UTC, before any price was looked at.** 849 cases on 35 days (8-K only; the 6-K filings were left out because their form says nothing about their content). Both readers answered all 849 (117 files each, no reader opened anything but its file).
+Decisions: `decisions_calm8_a.json` (sha256 63f8c57b...d525b4) and `decisions_calm8_b.json` (203bc1c3...6970ed74). Scoring script fixed before the readers started: `score_calm8.py.txt` (dc35a378...).

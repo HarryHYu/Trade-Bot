@@ -1,0 +1,18 @@
+# eighth reader test: longs in calm stocks, as written in prereg.md. Usage: c8score.py readsA.json readsB.json
+import io,contextlib,json,sys,os,random,statistics as st
+import tradable; old=tradable.px
+tradable.px=lambda s: old(s) if old(s)["rows"] else json.load(open(f"ux2/{s}.json")) if os.path.exists(f"ux2/{s}.json") else dict(rows=[])
+with contextlib.redirect_stdout(io.StringIO()): exec(open("skill2.py").read().split('for nm,L in(("NEWS OCT-NOV"')[0])
+R=load("../conf8/index.json",sys.argv[1],sys.argv[2],None,"vol"); IX5={c["id"]:c for c in json.load(open("../conf8/index.json"))}
+print("scoreable",len(R),"of",len(IX5),"| days",len({r["day"] for r in R}))
+val=lambda r:max(-20,min(20,r["agree"]*r["rel"]))-cost(IX5[r["id"]])
+def show(nm,L):
+    if len(L)<8: return print(f"{nm:44s} n={len(L)}") or (0,0,0,len(L))
+    v=[val(r) for r in L]; lo,hi,k=boot(v,[r["day"] for r in L]); print(f"{nm:44s} n={len(v):3d} right {100*sum(x>0 for x in v)/len(v):3.0f}%  mean {st.mean(v):+5.2f}%  median {st.median(v):+5.2f}%  90% range {lo:+.2f}..{hi:+.2f}  ({k} days)"); return st.mean(v),lo,hi,len(v)
+LG=[r for r in R if r["agree"]>0]
+ITM={c["id"]:set((c["items"] or "").split(",")) for c in json.load(open("../conf8/cases.json"))}
+print("== MAIN"); m=show("longs both want",LG)
+print("PASS" if m[3]>=80 and m[1]>0 else "BELOW ZERO: stop buying calm stocks" if m[3]>=80 and m[2]<0 else "not passed: too few" if m[3]<80 else "not passed: range includes zero")
+print("== also reported"); show("longs, results filings",[r for r in LG if "2.02" in ITM[r["id"]]]); show("longs, other filings",[r for r in LG if "2.02" not in ITM[r["id"]]]); show("shorts both want",[r for r in R if r["agree"]<0]); show("all both want",[r for r in R if r["agree"]])
+for lo,hi in((0,.015),(.015,.02),(.02,.03)): show(f"longs, swing {100*lo:.1f} to {100*hi:.1f}%",[r for r in LG if lo<=IX5[r["id"]]["dvol"]<hi])
+rc=st.correlation(rk([r["sc"] for r in R]),rk([r["rel"] for r in R])); print(f"rank correlation {rc:+.3f} (one standard error {1/len(R)**.5:.3f})")
