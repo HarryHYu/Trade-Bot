@@ -121,8 +121,8 @@ Method:
    - reversal: will it fade or reverse before the catalyst?
    - override: is a bigger force acting on this company that swamps it?
    - reaction: when the market does see it, how will it interpret it? For binary events (FDA, court, licence) weigh the
-     record (advisory votes, prior rejections, rescue changes to the filing): they are rarely coin flips. A price that slid or
-     climbed into the date says nothing either way (26,000 results days since 2022): judge by the leading data.
+     record (advisory votes, prior rejections, rescue changes to the filing): they are rarely coin flips. For results
+     days: a price that slid or climbed over the month before says nothing either way (26,000 cases since 2022), judge by the leading data.
 4. Name the catalyst that forces repricing, and the kill criteria that would prove you wrong.
 5. List what the desk should keep watching for this driver (monitor): news search queries and specific URLs
    (status pages, trackers, regulator pages) whose changes would confirm or kill it.
@@ -145,8 +145,10 @@ Rules from the desk's look-back at 409 past ideas (each one was checked against 
   yet all delivered, never reject the short as priced in; only borrow cost, volume or squeeze risk can stop it.
 - Before a short on funding stress, list cash, undrawn credit and money just raised against debt due, spending and deal payments.
   Covered: drop the short. Not covered: expect a share sale and avoid longs.
-- An idea, long or short, based on another company's event needs the affected share of THIS company's sales, loans or profit from a filing. Under 10%
-  or unknown: drop it and look at the most exposed company. Such reasons came true in 8 of 32 cases, against 76 of 115 for events at the company itself.
+- An idea, long or short, that reaches THIS company as the supplier, customer, lender, landlord or owner of the company in the news needs the affected
+  share of its own sales, loans or profit from a filing. Under 10%, or not found after opening its latest annual report: drop it and look at the most
+  exposed company. Such reasons came true in 3 of 23 cases, against 76 of 115 for events at the company itself. A rival needs no such share: say which
+  product or market the two compete in and how much of its sales that is.
 - Takeovers: confirm the bid is live, then today's offer value, the gain to it, the fall to the pre-bid price and the next decision
   date. Skip if the gain does not justify the fall.
 - If this desk already ruled on the name (fact sheet), say what is new since then.
@@ -335,7 +337,7 @@ def _judged(direction: str, dil: dict) -> str:
 def _movers_context() -> str:
     from .ledger import movers_digest
     md = movers_digest()
-    out = f"\n\nWHAT HAS REALLY MOVED STOCKS BEFORE (desk's movers bank; check for these early signs):\n{md}" if md else ""
+    out = f"\n\nWHAT HAS REALLY MOVED STOCKS BEFORE (desk's movers bank; each line comes from one single case: a place to look, not a rule):\n{md}" if md else ""
     from pathlib import Path
     ext = Path(get_settings().knowledge_dir) / "external_factors.md"
     if ext.exists():

@@ -21,7 +21,7 @@ def _models(s) -> dict[str, list[str]]:
     """Every model in the settings, with the jobs it does."""
     out: dict[str, list[str]] = {}
     for f in type(s).model_fields:
-        if f.endswith("_model") and getattr(s, f):
+        if f.endswith("_model") and str(getattr(s, f)).strip():
             out.setdefault(getattr(s, f), []).append(f.removesuffix("_model"))
     return out
 
@@ -42,6 +42,7 @@ def run() -> str:
             log.exception("selftest %s", label)
             checks.append(f"FAIL {label}: {str(e)[:200]}")
 
+    checks += [f"FAIL {f}: no model name in the settings" for f in type(s).model_fields if f.endswith("_model") and not str(getattr(s, f)).strip()]
     for model, jobs in _models(s).items():
         attempt(f"{model} ({', '.join(jobs)})", lambda m=model: c.parse("selftest", m, "Reply in the schema.", "Say ok=true, word=ping.", Ping, effort="low", max_tokens=1000))
     attempt(f"explorer tools {s.explorer_model}",
@@ -64,7 +65,7 @@ def after_start() -> str | None:
     import json
     from .db import kv_get, kv_set, session, utcnow
     s = get_settings()
-    now = hashlib.sha1("|".join([*s.api_keys, *_models(s), str(utcnow().date())]).encode()).hexdigest()[:12]
+    now = hashlib.sha1("|".join([*s.api_keys, json.dumps(_models(s)), str(utcnow().date())]).encode()).hexdigest()[:12]
     with session() as db:
         if json.loads(kv_get(db, "selftest_ok", "null")) == now:
             return None
