@@ -1,33 +1,33 @@
 {
- "at": "2026-12-24T10:22:29",
- "started": "2026-12-24T10:20:29",
- "code": "20dd20bc02",
+ "at": "2026-12-24T10:42:29",
+ "started": "2026-12-24T10:40:29",
+ "code": "5d46503192",
  "items_24h": {
   "sec/4": 943,
-  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 600,
+  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 584,
   "sec/8-K": 198,
   "sec/6-K": 130,
-  "news/consumer-heat": 118,
-  "news/Japan Tobacco Imperial": 84,
-  "news/supply-shocks": 81,
-  "gnews-roblox": 80,
-  "news/animal-disease": 74,
+  "news/consumer-heat": 119,
+  "news/Japan Tobacco Imperial": 86,
+  "gnews-roblox": 81,
+  "news/supply-shocks": 79,
+  "news/animal-disease": 75,
+  "news/diesel crack spread": 74,
   "news/cyber": 66,
-  "news/diesel crack spread": 64,
-  "news/oil-supply": 51,
+  "news/oil-supply": 52,
   "news/trade-rules": 50,
+  "gnews-oil": 49,
   "news/Imperial Brands Altria extension": 49,
-  "gnews-oil": 48,
   "news/datacenters": 40,
   "news/IREN financing": 39,
   "sec/EFFECT": 39,
   "news/Imperial Brands due diligence": 37,
+  "reuters-business": 37,
   "news/S&P Nvidia downgrade": 36,
   "news/DayOne licence": 35,
-  "news/recalls": 34,
-  "reuters-business": 34,
+  "news/recalls": 33,
   "news/takeovers": 32,
-  "news/biotech": 26
+  "news/chips": 26
  },
  "leads_24h": {
   "emergency/dismissed": 1,
@@ -43,20 +43,22 @@
   "emergency_check": 4,
   "evaluated": 28,
   "fast_lane": 1,
+  "inbox_imported": 5,
   "lead_dismissed": 6,
   "proposed": 1,
   "read_twice": 10,
   "research_interrupted": 1,
+  "thesis_killed": 3,
   "thesis_opened": 1
  },
  "spend_24h": {
   "direct": [
-   8,
-   0.594
+   7,
+   0.535
   ],
   "dossier": [
-   62,
-   0.195
+   58,
+   0.184
   ],
   "evaluate": [
    28,
@@ -67,8 +69,8 @@
    0.029
   ],
   "explore": [
-   1206,
-   5.806
+   1114,
+   5.452
   ],
   "reader_a": [
    2,
@@ -95,52 +97,54 @@
    0.011
   ],
   "triage": [
-   3759,
-   0.876
+   3753,
+   0.875
   ]
  },
  "items_1h": {
   "news/diesel crack spread": 23,
-  "news/trade-rules": 6,
-  "gnews-roblox": 5,
-  "news/Imperial Brands Altria extension": 5,
-  "news/Japan Tobacco Imperial": 5,
+  "gnews-roblox": 6,
   "news/takeovers": 5,
-  "news/UKMTO tanker struck": 4,
+  "news/Japan Tobacco Imperial": 4,
+  "news/oil-supply": 4,
+  "news/trade-rules": 4,
+  "news/IREN financing": 3,
+  "news/Imperial Brands Altria extension": 3,
+  "news/UKMTO tanker struck": 3,
   "news/consumer-heat": 3,
-  "news/oil-supply": 3,
-  "news/CoreWeave CDS": 2,
-  "news/IREN financing": 2,
+  "reuters-business": 3,
+  "gnews-oil": 2,
+  "news/Altria does not intend Imperial": 2,
   "news/Riot Platforms offering": 2,
-  "news/cyber": 2,
-  "gnews-oil": 1,
-  "news/Altria does not intend Imperial": 1,
+  "news/animal-disease": 2,
+  "news/box-office": 2,
+  "news/upgrades": 2,
   "news/Anthropic covered interest TeraWulf": 1,
   "news/Baltic Exchange weekly report": 1,
-  "news/Core Scientific project bond": 1,
+  "news/CoreWeave CDS": 1,
   "news/CoreWeave lease termination": 1,
   "news/DHT business update fourth quarter": 1,
-  "news/Hafnia TORM distribution payment": 1,
+  "news/GRAIL Galleri coverage insurer": 1,
   "news/IREN Mackenzie": 1,
-  "news/IREN Microsoft prepayment": 1,
-  "news/Imperial Brands due diligence": 1,
-  "news/Melrose rival bid": 1
+  "news/Jupiter permit denied": 1
  },
  "leads_1h": {
   "emergency/dismissed": 1,
   "official/new": 5,
-  "official/reviewed": 8
+  "official/reviewed": 4
  },
  "decisions_1h": {
   "emergency_check": 1,
-  "evaluated": 2,
+  "evaluated": 1,
   "fast_lane": 1,
-  "lead_dismissed": 1
+  "inbox_imported": 5,
+  "lead_dismissed": 1,
+  "thesis_killed": 3
  },
  "spend_1h": {
   "evaluate": [
-   2,
-   0.072
+   1,
+   0.034
   ],
   "evaluate_emergency": [
    1,
@@ -155,21 +159,20 @@
    0.002
   ],
   "triage": [
-   87,
-   0.024
+   83,
+   0.022
   ]
  },
- "untriaged": 1,
+ "untriaged": 3,
  "missions_24h": {
-  "done": 61,
-  "failed: messages.N.content.N: Invalid `encrypted_content` in `search_result` block": 27,
-  "failed: N validation error for Dossier\n  Invalid JSON: EOF while parsing a string at line N column N [type=json_invalid, input_value='{\"summary\":\"Ba": 1,
+  "done": 57,
+  "failed: messages.N.content.N: Invalid `encrypted_content` in `search_result` block": 20,
   "failed: N validation error for Dossier\n  Invalid JSON: EOF while parsing a string at line N column N [type=json_invalid, input_value='{\"summary\":\"Th": 1
  },
  "missions_waiting": 5,
  "opus_queue": {
   "waiting": 25,
-  "oldest_hours": 47.4,
+  "oldest_hours": 47.8,
   "in_work": 0
  },
  "health": {},
@@ -215,14 +218,14 @@
  ],
  "allowance_usd": {
   "day": 18.57,
-  "left": 8.13,
+  "left": 8.12,
   "readers": 3.25,
   "explore": -0.59,
   "evaluate": 0.85,
   "research": 3.62,
   "review": 0.93
  },
- "borrow_list": 18908,
+ "borrow_list": 18912,
  "disk_free_gb": 93.0,
  "errors_since_start": {}
 }
