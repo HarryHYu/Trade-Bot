@@ -18,8 +18,20 @@ Their answers are locked since the first five tests, and what these stocks did a
 direction. Measure: slope of the return from the close of session 5 to the close of session 20 (minus the day's average of the set, capped at 40%) on the score's rank within the day (from -0.5 to +0.5), so it reads as "best minus worst of the day". Errors clustered by week and by stock, the larger of the two counts.
 **Pass: above zero with t of 1.65 or more.** Also shown, without consequences: sessions 1 to 5, 6 to 10, 1 to 20, and each set.
 
-## Test 8b (only if 8a passes, or if it fails by little: t above 1.0)
+### Result of 8a (24 Dec, `score_holding.py.txt`): passed, just
 
-New blind reads of cases nobody has read, entry on 28 October to 23 November, in stocks where no earlier case became a trade. Its rule will be added here before the cases are built.
+1,507 cases, 1,209 stocks. Best minus worst of the day, sessions 6 to 20: **+2.2%, t 1.71**. Sessions 1 to 5: +1.3% (t 1.1), 1 to 20: +3.3% (t 1.7). By set: +4.5, +0.1, +0.4, +7.1, +0.5%. All five are above zero, but two carry the result, and there are only five separate weeks behind it, for which 1.71 is
+a softer bar than it sounds (with so few weeks 2.1 would be the proper one). A hint, not proof.
 
-**What follows.** Both pass: the readers' trades are held 10 sessions instead of 5 (not 20: that would tie up the slots four times as long on the evidence of one autumn). Otherwise 5 stays, and the live scoreboard also records 10 and 20 sessions so that the question answers itself by spring.
+## Test 8b was dropped before anything was built
+
+New reads of cases from the same eight weeks would give about 30 shorts and 120 longs: too few to decide anything, and they could not say whether this autumn was special. Better evidence is on its way by itself:
+
+## Test 8c (fixed 24 Dec, cannot be known before January)
+
+The 1,332 cases of the five sets whose 20th session is still to come (entry 25 November to 17 December): 206 longs and 53 shorts both readers wanted, 1,073 others. They are listed with their locked scores in `holding_test_cases.json`. Measured from the close of 23 December, or of session 5 if that is later, to the close of
+session 20, minus the average of the same set and entry day, capped at 40%. Scored on or after 20 January 2027.
+
+**Main question:** best minus worst of the day over all 1,332, as in 8a. **Pass: above zero with t of 1.65 or more, and both the longs and the shorts the readers wanted above zero on average.**
+
+**What follows.** 8c passes: the readers' trades are held 10 sessions instead of 5 (not 20: that would tie up the slots four times as long on the evidence of one autumn). Otherwise 5 stays, and the live scoreboard also records 10 and 20 sessions so that the question answers itself by spring.

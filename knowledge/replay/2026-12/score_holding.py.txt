@@ -1,0 +1,33 @@
+import io,contextlib,datetime as dt
+with contextlib.redirect_stdout(io.StringIO()): exec(open("horizon.py").read())
+sg=lambda x:(x["p_beat_5d"]-.5)*(1 if x["direction"]=="long" else -1); LAST="2026-12-22"
+rows=[]
+for i,a,b,nm in SETS:
+    IX=json.load(open(f"../conf{i}/index.json")); A,B=json.load(open(a)),json.load(open(b)); day=C.defaultdict(list)
+    for c in IX:
+        k=c["id"]
+        if k not in A or k not in B: continue
+        r=px(c["tk"]); j=bisect.bisect_left(D,c["entry_day"])
+        if j+19>=len(D) or D[j+19]>LAST or not all(D[j+q] in r for q in(0,4,9,19)) or not r[D[j]][1]: continue
+        both=A[k]["trade"] and B[k]["trade"] and A[k]["direction"]==B[k]["direction"]
+        o,c5,c10,c20=r[D[j]][1],r[D[j+4]][4],r[D[j+9]][4],r[D[j+19]][4]
+        day[D[j]].append(dict(tk=c["tk"],set=nm,d=D[j],both=both,sc=(sg(A[k])+sg(B[k]))/2,y={"6-20":c20/c5-1,"1-5":c5/o-1,"6-10":c10/c5-1,"1-20":c20/o-1}))
+    for d,L in day.items():
+        L=[x for x in L if not x["both"]] if True else L
+        if len(L)<5: continue
+        s=sorted(x["sc"] for x in L)
+        for x in L: x["rk"]=(bisect.bisect_left(s,x["sc"])+bisect.bisect_right(s,x["sc"])-1)/2/(len(L)-1)-.5
+        for h in L[0]["y"]:
+            m=np.mean([max(-.6,min(.6,x["y"][h])) for x in L])
+            for x in L: x.setdefault("e",{})[h]=100*max(-.4,min(.4,max(-.6,min(.6,x["y"][h]))-m))
+        rows+=L
+def slope(L,h):
+    x=np.array([r["rk"] for r in L]); y=np.array([r["e"][h] for r in L]); x=x-x.mean(); b=(x*y).sum()/(x*x).sum(); u=x*(y-y.mean()-b*x); out=[]
+    for key in(lambda r:dt.date.fromisoformat(r["d"]).isocalendar()[1],lambda r:r["tk"]):
+        g=C.defaultdict(float); [g.__setitem__(key(r),g[key(r)]+q) for r,q in zip(L,u)]; out.append(sum(v*v for v in g.values())**.5/(x*x).sum())
+    return b,b/max(out),b/out[0],b/out[1]
+print("cases",len(rows),"stocks",len({r["tk"] for r in rows}),"weeks",len({dt.date.fromisoformat(r["d"]).isocalendar()[1] for r in rows}))
+b,t,tw,ts=slope(rows,"6-20"); print(f"MAIN sessions 6 to 20: best minus worst {b:+.2f}% t {t:+.2f} (week {tw:+.1f} stock {ts:+.1f}) ->","PASS" if b>0 and t>=1.65 else "close" if t>1 else "not passed")
+for h in("1-5","6-10","1-20"): print(h,"%+.2f t %+.2f (week %+.1f stock %+.1f)"%slope(rows,h))
+for nm in("conf1","results","news","vol","head"):
+    L=[r for r in rows if r["set"]==nm]; print(nm,len(L)," ".join(f"{h}: {slope(L,h)[0]:+.2f} (t {slope(L,h)[1]:+.1f})" for h in("1-5","6-20")))
