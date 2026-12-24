@@ -1,0 +1,23 @@
+# one quarter of SEC insider data: open-market buys and sells only
+import sys,io,csv,json,zipfile,urllib.request,time,collections as C,datetime as dt,os
+csv.field_size_limit(10**9); D=lambda s: dt.datetime.strptime(s,"%d-%b-%Y").date().isoformat() if s else ""
+for q in sys.argv[1:]:
+    if os.path.exists(f"{q}.json"): continue
+    for base in("structureddata","datastandardsinnovation"):
+        try: raw=urllib.request.urlopen(urllib.request.Request(f"https://www.sec.gov/files/{base}/data/insider-transactions-data-sets/{q}_form345.zip",headers={"User-Agent":"tradebot research"}),timeout=90).read(); break
+        except Exception as e: raw=None; err=e
+    if raw is None: print(q,"failed",err); continue
+    z=zipfile.ZipFile(io.BytesIO(raw)); rd=lambda n: csv.DictReader(io.TextIOWrapper(z.open(n),"utf-8",errors="replace"),delimiter="\t",quoting=csv.QUOTE_NONE)
+    S={r["ACCESSION_NUMBER"]:(D(r["FILING_DATE"]),r["ISSUERTRADINGSYMBOL"].upper().strip(),r["ISSUERCIK"].lstrip("0"),r.get("AFF10B5ONE","")) for r in rd("SUBMISSION.tsv") if r["DOCUMENT_TYPE"]=="4"}
+    O=C.defaultdict(list)
+    for r in rd("REPORTINGOWNER.tsv"):
+        if r["ACCESSION_NUMBER"] in S: O[r["ACCESSION_NUMBER"]].append((r["RPTOWNERCIK"].lstrip("0"),r["RPTOWNER_RELATIONSHIP"],(r["RPTOWNER_TITLE"] or "")[:60]))
+    A=C.defaultdict(lambda:[0.0,0.0,0.0,"",""])
+    for r in rd("NONDERIV_TRANS.tsv"):
+        a=r["ACCESSION_NUMBER"]
+        if a not in S or r["TRANS_CODE"] not in("P","S"): continue
+        try: n,p=float(r["TRANS_SHARES"] or 0),float(r["TRANS_PRICEPERSHARE"] or 0)
+        except ValueError: continue
+        x=A[a,r["TRANS_CODE"]]; x[0]+=n; x[1]+=n*p; x[2]=max(x[2],float(r["SHRS_OWND_FOLWNG_TRANS"] or 0)); d=D(r["TRANS_DATE"]); x[3]=min(x[3] or d,d); x[4]=max(x[4],d)
+    out=[[*S[a],c,round(x[0]),round(x[1]),round(x[2]),x[3],x[4],O[a]] for (a,c),x in A.items()]
+    json.dump(out,open(f"{q}.json","w")); print(q,len(raw)//10**6,"MB",len(out),sum(r[4]=="P" for r in out),flush=True); time.sleep(.5)
