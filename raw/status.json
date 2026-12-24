@@ -1,24 +1,24 @@
 {
- "at": "2026-12-24T00:43:10",
- "started": "2026-12-24T00:41:10",
- "code": "8e176ce383",
+ "at": "2026-12-24T01:03:16",
+ "started": "2026-12-24T01:01:16",
+ "code": "44302578e2",
  "items_24h": {
-  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 1064,
-  "sec/4": 980,
+  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 1048,
+  "sec/4": 974,
   "sec/8-K": 198,
   "sec/6-K": 130,
-  "news/consumer-heat": 117,
+  "news/consumer-heat": 116,
   "news/DayOne licence": 90,
   "gnews-roblox": 89,
-  "news/supply-shocks": 85,
+  "news/supply-shocks": 83,
   "news/animal-disease": 64,
-  "news/datacenters": 62,
   "news/Japan Tobacco Imperial": 61,
-  "news/cyber": 59,
-  "news/oil-supply": 54,
-  "news/S&P Nvidia downgrade": 48,
+  "news/datacenters": 61,
+  "news/cyber": 60,
+  "news/oil-supply": 53,
+  "news/S&P Nvidia downgrade": 51,
   "news/ByteDance data centre loans Johor": 47,
-  "news/trade-rules": 45,
+  "news/trade-rules": 46,
   "news/IREN financing": 41,
   "news/Petronet inventory loss": 39,
   "sec/EFFECT": 39,
@@ -27,24 +27,19 @@
   "news/BIS licence ByteDance Malaysia": 34,
   "news/Imperial Brands Altria extension": 34,
   "news/plant-outages": 34,
-  "news/chips": 32
+  "news/chips": 31
  },
  "leads_24h": {
-  "emergency/watch": 1,
-  "evaluated/new": 28,
+  "evaluated/new": 26,
   "official/reviewed": 78,
   "witness/reviewed": 1
  },
  "decisions_24h": {
-  "armed": 1,
-  "armed_fired": 1,
   "diligence_run": 1,
   "emergency_check": 3,
-  "evaluated": 32,
-  "lead_dismissed": 2,
-  "source_added": 5,
-  "thesis_killed": 1,
-  "thesis_opened": 1
+  "evaluated": 31,
+  "lead_dismissed": 1,
+  "thesis_killed": 1
  },
  "spend_24h": {
   "diligence_buyer_channel": [
@@ -92,72 +87,68 @@
    0.524
   ],
   "direct": [
-   14,
-   0.886
+   15,
+   0.963
   ],
   "dossier": [
-   67,
-   0.206
+   81,
+   0.254
   ],
   "evaluate": [
-   32,
-   0.916
+   31,
+   0.883
   ],
   "evaluate_emergency": [
    3,
    0.021
   ],
   "explore": [
-   1386,
-   5.133
+   1621,
+   6.82
   ],
   "research": [
-   2,
-   1.076
-  ],
-  "research_fast": [
    1,
-   0.259
+   0.529
   ],
   "selftest": [
-   104,
-   0.789
+   112,
+   0.851
   ],
   "thesis_extract": [
-   3,
-   0.005
+   1,
+   0.002
   ],
   "triage": [
-   4493,
-   1.047
+   4463,
+   1.04
   ]
  },
  "items_1h": {
-  "sec/EFFECT": 39,
-  "news/consumer-heat": 9,
-  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 8,
-  "news/supply-shocks": 6,
-  "sec/S-3": 5,
+  "news/S&P Nvidia downgrade": 5,
+  "news/consumer-heat": 5,
+  "news/supply-shocks": 5,
+  "news/animal-disease": 4,
   "evaluator": 3,
-  "gnews-roblox": 3,
   "news/Nvidia Nasdaq deficiency notice": 3,
-  "news/animal-disease": 3,
   "news/chips": 3,
+  "news/cyber": 3,
   "news/datacenters": 3,
   "news/diesel crack spread": 3,
-  "news/Imperial Brands Altria extension": 2,
-  "news/Raylan Finance notes": 2,
-  "news/S&P Nvidia downgrade": 2,
+  "news/takeovers": 3,
+  "gnews-roblox": 2,
   "news/TeraWulf notes priced": 2,
-  "news/UKMTO tanker Hormuz": 2,
+  "news/outbreaks": 2,
   "news/strikes": 2,
   "news/trade-rules": 2,
   "sec/424B3": 2,
-  "sec/POS AM": 2,
+  "gnews-oil": 1,
   "news/Altria does not intend Imperial": 1,
   "news/BIS license Malaysia data center guidanc": 1,
-  "news/Baltic TC1 LR2": 1,
-  "news/Blaize 8-K": 1
+  "news/Baltic Exchange weekly report": 1,
+  "news/Blaize 8-K": 1,
+  "news/Blaize reverse split": 1,
+  "news/Blaize reverse split ratio effective": 1,
+  "news/Bloom Energy order cancel": 1
  },
  "leads_1h": {
   "evaluated/new": 3
@@ -167,51 +158,52 @@
  },
  "spend_1h": {
   "direct": [
-   2,
-   0.16
+   3,
+   0.237
   ],
   "dossier": [
-   15,
-   0.048
+   29,
+   0.096
   ],
   "evaluate": [
    1,
    0.061
   ],
   "explore": [
-   305,
-   0.936
+   540,
+   2.622
   ],
   "selftest": [
-   32,
-   0.243
+   24,
+   0.186
   ],
   "triage": [
-   84,
-   0.026
+   70,
+   0.021
   ]
  },
- "untriaged": 0,
+ "untriaged": 1,
  "missions_24h": {
   "failed: messages.N.content.N: Invalid `encrypted_content` in `search_result` block": 94,
-  "done": 67,
+  "done": 81,
   "failed: N validation error for Dossier\n  Invalid JSON: EOF while parsing a string at line N column N [type=json_invalid, input_value='{\"summary\":\"Th": 2,
   "failed: N validation error for Dossier\n  Invalid JSON: EOF while parsing a string at line N column N [type=json_invalid, input_value='{\"summary\":\"Ti": 1,
   "failed: N validation error for Dossier\n  Invalid JSON: EOF while parsing a string at line N column N [type=json_invalid, input_value='{\"summary\":\"Op": 1,
   "failed: N validation error for Dossier\n  Invalid JSON: EOF while parsing a string at line N column N [type=json_invalid, input_value='{\"summary\":\"Ba": 1
  },
  "missions_waiting": 0,
- "theses_24h": [
-  {
-   "id": 99,
-   "ticker": "GDS",
-   "dir": "long",
-   "tier": "watch",
-   "p": 0.0,
-   "move": 0.0,
-   "source": "opus"
-  }
- ],
+ "scan": {
+  "day": "2026-12-23",
+  "tries": {
+   "2026-12-23": 1
+  },
+  "stocks": 5381,
+  "halted_last_month": 11,
+  "doubled_last_month": 0,
+  "filings_on_file": 8,
+  "orders_to_make": {}
+ },
+ "theses_24h": [],
  "proposals_open": [
   {
    "id": 1,
@@ -224,13 +216,13 @@
  ],
  "allowance_usd": {
   "day": 18.57,
-  "left": 17.16,
+  "left": 15.28,
   "readers": 3.71,
-  "explore": 3.5,
+  "explore": 1.69,
   "evaluate": 1.24,
   "research": 7.06,
   "review": 0.93
  },
- "borrow_list": 19022,
+ "borrow_list": 19021,
  "errors_since_start": {}
 }
