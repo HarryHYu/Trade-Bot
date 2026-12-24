@@ -77,3 +77,21 @@ The forms are very different, and the ranking is similar in all three periods:
 **Change on the live bot:** it now shorts only on the first three lines (221, 410 and 222 cases: -3.1%, -3.9%, -6.3%; t -3.1, -3.3, -4.6). A 424B only stops the desk from buying. S-3 and POS AM are ignored.
 **This cut was made after seeing the table**, so the numbers flatter it. As a trade: +1.6% (t 1.2), +1.7% (t 1.4) and +4.5% (t 2.6). With borrowing at 150% a year nothing was left before October 2025, so
 it trades only when the listed fee is 100% or less. What the rule skips for lack of shares is still tracked on paper.
+
+## Only the really wild ones? (24 Dec, 02:05 UTC, written before 2015 to 2021 was split this way)
+
+**Where it came from.** A dress rehearsal ran the live trading code through past months with a moved clock. One short (REPL, July 2026) lost 2.5% of the account overnight. Its position was large because its
+last 14 sessions had been fairly calm. Splitting all 627 shorts since June 2021 by the average daily range of the 14 sessions before the entry, as a share of the price (after 0.6% fees and borrowing at 50% a year):
+
+| Average daily range | 2021 to Sep 2025 | since Oct 2025 |
+|---|---|---|
+| under 10% | -1.9% (100) | -0.3% (64) |
+| 10 to 15% | -0.9% (106) | +0.8% (82) |
+| 15 to 20% | +1.1% (72) | +6.7% (26) |
+| over 20% | +6.6% (128) | +15.6% (49) |
+
+All of the profit is in the third with the widest range, and because the size is set by the range, the other two thirds get the larger positions.
+
+**Test on 2015 to May 2021** (the 221 shorts of the narrower rule, same costs, stop at 2 average ranges, five sessions). **Pass:** the shorts with an average range of 15% or more made at least +2% each, and at least
+3 points more than the rest. **What follows.** Pass: only stocks with an average range of 15% or more are shorted after such a filing; the rest are still banned from buying and tracked. Not passed: nothing is
+shorted differently, but no position may be larger than 1.5% of the account.
