@@ -1,33 +1,33 @@
 {
- "at": "2026-12-24T14:22:30",
+ "at": "2026-12-24T14:52:30",
  "started": "2026-12-24T12:20:30",
  "code": "8dc4cc17fa",
  "items_24h": {
-  "sec/4": 841,
-  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 408,
-  "sec/8-K": 155,
+  "sec/4": 804,
+  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 384,
+  "sec/8-K": 150,
   "sec/6-K": 130,
   "news/consumer-heat": 117,
   "news/diesel crack spread": 102,
-  "gnews-roblox": 85,
-  "news/supply-shocks": 80,
-  "news/Japan Tobacco Imperial": 77,
-  "news/animal-disease": 75,
-  "news/cyber": 58,
-  "news/Imperial Brands Altria extension": 54,
+  "gnews-roblox": 83,
+  "news/supply-shocks": 78,
+  "news/animal-disease": 74,
+  "news/Japan Tobacco Imperial": 73,
+  "news/cyber": 56,
+  "gnews-oil": 54,
   "news/oil-supply": 53,
-  "gnews-oil": 52,
-  "news/trade-rules": 47,
-  "news/takeovers": 40,
+  "news/Imperial Brands Altria extension": 49,
+  "news/trade-rules": 46,
   "sec/EFFECT": 39,
-  "news/DayOne licence": 35,
+  "news/takeovers": 38,
   "news/IREN financing": 35,
-  "reuters-business": 33,
-  "news/datacenters": 32,
-  "news/Imperial Brands due diligence": 30,
+  "news/DayOne licence": 34,
+  "news/datacenters": 31,
+  "reuters-business": 31,
   "news/chips": 28,
-  "news/S&P Nvidia downgrade": 27,
-  "news/recalls": 27
+  "news/Imperial Brands due diligence": 27,
+  "news/recalls": 26,
+  "news/S&P Nvidia downgrade": 24
  },
  "leads_24h": {
   "emergency/dismissed": 1,
@@ -36,18 +36,20 @@
   "evaluated/new": 3,
   "filing/reviewed": 1,
   "official/new": 1,
-  "official/reviewed": 100,
+  "official/reviewed": 99,
   "results/reviewed": 2
  },
  "decisions_24h": {
+  "closed": 1,
   "emergency_check": 4,
-  "evaluated": 26,
+  "evaluated": 27,
   "fast_lane": 1,
-  "inbox_imported": 7,
+  "inbox_imported": 8,
   "lead_dismissed": 9,
   "proposed": 2,
   "read_twice": 20,
   "research_interrupted": 1,
+  "submitted": 2,
   "thesis_killed": 3,
   "thesis_opened": 2,
   "watch_rechecked": 3
@@ -62,8 +64,8 @@
    0.149
   ],
   "evaluate": [
-   26,
-   0.822
+   27,
+   0.845
   ],
   "evaluate_emergency": [
    4,
@@ -98,66 +100,58 @@
    0.017
   ],
   "triage": [
-   3312,
-   0.778
+   3208,
+   0.755
   ]
  },
  "items_1h": {
-  "gnews-roblox": 10,
-  "news/White House Islamabad memorandum Iran": 8,
-  "news/consumer-heat": 7,
-  "news/diesel crack spread": 7,
-  "news/animal-disease": 6,
-  "gnews-oil": 5,
-  "news/Imperial Brands Altria extension": 5,
-  "news/Japan Tobacco Imperial": 4,
-  "news/supply-shocks": 4,
+  "gnews-roblox": 7,
+  "gnews-oil": 6,
+  "news/Japan Tobacco Imperial": 5,
+  "news/animal-disease": 5,
+  "news/consumer-heat": 5,
   "news/Altria does not intend Imperial": 3,
-  "news/Nebius prepayment financing": 3,
+  "news/IREN financing": 3,
+  "news/Imperial Brands Altria extension": 3,
   "news/Trump Media offering": 3,
-  "news/oil-supply": 3,
-  "news/takeovers": 3,
+  "news/chips": 3,
+  "news/trade-rules": 3,
+  "news/JKM spot LNG weekly": 2,
+  "news/Megaspeed indictment": 2,
   "news/Petronet board meeting results": 2,
   "news/UKMTO tanker struck": 2,
-  "news/UKMTO tanker struck Hormuz": 2,
-  "news/chips": 2,
-  "news/cyber": 2,
-  "news/trade-rules": 2,
+  "news/diesel crack spread": 2,
+  "news/oil-supply": 2,
   "news/Anthropic covered interest TeraWulf": 1,
   "news/Applied Digital Delta Forge notes priced": 1,
-  "news/Araghchi negotiations Washington": 1,
   "news/Avio Iceye golden power": 1,
-  "news/Avio golden power": 1
+  "news/Avio golden power": 1,
+  "news/Baltic TD3C": 1,
+  "news/Frontline fourth quarter results date": 1,
+  "news/IREN Mackenzie": 1,
+  "news/IREN Microsoft financing": 1
  },
  "leads_1h": {
   "official/new": 1,
   "official/reviewed": 2
  },
  "decisions_1h": {
+  "closed": 1,
   "evaluated": 2,
-  "proposed": 1,
-  "read_twice": 10,
-  "thesis_opened": 1
+  "inbox_imported": 1,
+  "submitted": 2
  },
  "spend_1h": {
   "evaluate": [
    2,
-   0.051
-  ],
-  "reader_a": [
-   2,
-   0.19
-  ],
-  "reader_b": [
-   2,
-   0.181
+   0.049
   ],
   "triage": [
-   83,
-   0.022
+   70,
+   0.019
   ]
  },
- "untriaged": 3,
+ "untriaged": 1,
  "missions_24h": {
   "done": 47,
   "failed: messages.N.content.N: Invalid `encrypted_content` in `search_result` block": 7
@@ -165,7 +159,7 @@
  "missions_waiting": 5,
  "opus_queue": {
   "waiting": 17,
-  "oldest_hours": 37.4,
+  "oldest_hours": 37.9,
   "in_work": 0
  },
  "health": {},
@@ -205,40 +199,32 @@
    "id": 2,
    "symbol": "FLO",
    "side": "buy",
-   "state": "approved",
+   "state": "filled",
    "notional": 99.15628545188903,
-   "fill": null
+   "fill": 5.08088584337541
   },
   {
    "id": 3,
    "symbol": "CSV",
    "side": "buy",
-   "state": "approved",
-   "notional": 192.63430734634397,
-   "fill": null
-  },
-  {
-   "id": 1,
-   "symbol": "APLD",
-   "side": "sell",
    "state": "filled",
-   "notional": 128.33999633789062,
-   "fill": 10.729533024311067
+   "notional": 192.63430734634397,
+   "fill": 33.06240965962793
   }
  ],
  "allowance_usd": {
   "day": 18.57,
-  "left": 5.75,
+  "left": 5.72,
   "readers": 2.88,
   "explore": -0.59,
-  "evaluate": 0.71,
+  "evaluate": 0.69,
   "research": 1.82,
   "review": 0.93
  },
- "borrow_list": 18391,
+ "borrow_list": 18645,
  "disk_free_gb": 93.0,
  "errors_since_start": {
-  "tradebot.collectors._safe_page:240 WARNING": 36,
+  "tradebot.collectors._safe_page:240 WARNING": 45,
   "tradebot.telegram.listen_forever:484 ConnectError": 2
  }
 }
