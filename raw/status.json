@@ -1,44 +1,44 @@
 {
- "at": "2026-12-24T03:53:09",
+ "at": "2026-12-24T04:23:09",
  "started": "2026-12-24T02:51:09",
  "code": "1e8bc5db9c",
  "items_24h": {
   "sec/4": 943,
-  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 912,
+  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 888,
   "sec/8-K": 198,
   "sec/6-K": 130,
-  "news/consumer-heat": 120,
-  "news/supply-shocks": 87,
-  "gnews-roblox": 74,
-  "news/animal-disease": 68,
-  "news/Japan Tobacco Imperial": 63,
+  "news/consumer-heat": 121,
+  "news/supply-shocks": 86,
+  "gnews-roblox": 73,
+  "news/animal-disease": 70,
+  "news/Japan Tobacco Imperial": 64,
   "news/cyber": 61,
   "news/datacenters": 57,
-  "news/oil-supply": 48,
-  "news/S&P Nvidia downgrade": 45,
-  "news/trade-rules": 42,
-  "news/IREN financing": 39,
+  "news/S&P Nvidia downgrade": 47,
+  "news/oil-supply": 47,
+  "news/IREN financing": 42,
+  "news/trade-rules": 41,
   "sec/EFFECT": 39,
+  "news/recalls": 37,
   "news/DayOne licence": 36,
-  "news/recalls": 36,
   "news/Imperial Brands Altria extension": 34,
   "gnews-oil": 33,
   "news/collapses": 32,
   "news/chips": 31,
-  "reuters-business": 30,
-  "evaluator": 29,
-  "news/ByteDance data centre loans Johor": 29
+  "reuters-business": 31,
+  "news/ByteDance data centre loans Johor": 29,
+  "evaluator": 28
  },
  "leads_24h": {
   "evaluated/dismissed": 5,
-  "evaluated/filtered": 8,
-  "evaluated/new": 17,
-  "official/reviewed": 78,
+  "evaluated/filtered": 9,
+  "evaluated/new": 15,
+  "official/reviewed": 77,
   "witness/reviewed": 1
  },
  "decisions_24h": {
   "emergency_check": 3,
-  "evaluated": 32,
+  "evaluated": 31,
   "lead_dismissed": 5,
   "research_interrupted": 1
  },
@@ -52,8 +52,8 @@
    0.262
   ],
   "evaluate": [
-   32,
-   0.98
+   31,
+   0.942
   ],
   "evaluate_emergency": [
    3,
@@ -76,56 +76,56 @@
    0.009
   ],
   "triage": [
-   4154,
-   0.965
+   4132,
+   0.958
   ]
  },
  "items_1h": {
-  "news/diesel crack spread": 11,
-  "news/consumer-heat": 5,
-  "gnews-oil": 4,
+  "news/consumer-heat": 8,
+  "news/IREN financing": 5,
+  "news/animal-disease": 4,
   "news/Micron guidance fiscal second quarter": 3,
-  "news/supply-shocks": 3,
+  "news/diesel crack spread": 3,
+  "news/FOMC December 9 hike": 2,
+  "news/Galleri CMS national coverage": 2,
   "news/Gigabyte Entity List": 2,
-  "news/IREN financing": 2,
-  "news/STRC dividend rate January": 2,
-  "news/ZIM special dividend": 2,
-  "news/animal-disease": 2,
-  "news/Anthropic covered interest TeraWulf": 1,
-  "news/Baltic TD3C": 1,
+  "news/Japan Tobacco Imperial": 2,
+  "news/Nvidia receives Nasdaq notice": 2,
+  "news/S&P Nvidia downgrade": 2,
+  "news/UKMTO tanker Hormuz": 2,
+  "news/recalls": 2,
+  "reuters-business": 2,
+  "news/Araghchi negotiations Washington": 1,
+  "news/CVR Energy Icahn shares sale": 1,
   "news/Core Scientific common stock offering": 1,
   "news/Core Scientific lease amendment CoreWeav": 1,
-  "news/CoreWeave lease termination": 1,
-  "news/CoreWeave term loan priced": 1,
   "news/DataOne Vineland": 1,
   "news/David Jones preferred bidder": 1,
   "news/DayOne IPO lenders": 1,
-  "news/DayOne licence": 1,
   "news/Entity List Malaysia Singapore AI server": 1,
-  "news/FOMC December 9 hike": 1,
-  "news/Frontline VLCC days booked first quarter": 1,
-  "news/GRAIL Galleri coverage insurer": 1,
-  "news/Gigabyte December revenue": 1
+  "news/Hormuz LNG tanker": 1,
+  "news/Imperial Brands Altria extension": 1,
+  "news/Iran US ceasefire Qatar": 1
  },
  "leads_1h": {},
  "decisions_1h": {
-  "lead_dismissed": 3
+  "lead_dismissed": 1
  },
  "spend_1h": {
   "research": [
-   3,
-   1.932
+   1,
+   0.773
   ],
   "thesis_extract": [
-   3,
-   0.005
+   1,
+   0.002
   ],
   "triage": [
-   74,
-   0.019
+   68,
+   0.018
   ]
  },
- "untriaged": 0,
+ "untriaged": 1,
  "missions_24h": {
   "done": 85,
   "failed: messages.N.content.N: Invalid `encrypted_content` in `search_result` block": 73,
@@ -135,8 +135,8 @@
  },
  "missions_waiting": 5,
  "opus_queue": {
-  "waiting": 35,
-  "oldest_hours": 46.9,
+  "waiting": 34,
+  "oldest_hours": 47.4,
   "in_work": 0
  },
  "scan": {
@@ -163,15 +163,15 @@
  ],
  "allowance_usd": {
   "day": 18.57,
-  "left": 9.45,
+  "left": 9.44,
   "readers": 3.71,
   "explore": -0.59,
   "evaluate": 1.06,
   "research": 3.97,
   "review": 0.93
  },
- "borrow_list": 18975,
+ "borrow_list": 18971,
  "errors_since_start": {
-  "tradebot.collectors._safe_page:222 WARNING": 18
+  "tradebot.collectors._safe_page:222 WARNING": 27
  }
 }
