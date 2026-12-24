@@ -123,7 +123,7 @@ def build(hours: int = 24) -> str:
     newly = [p for p in preds if p.get("resolved", "") >= (dt.date.today() - dt.timedelta(days=1)).isoformat()]
     for p in newly:
         lines.append(f"  resolved {p['id']} {p['subject']}: {p['question'][:80]} -> {p['outcome'] or p['actual']}")
-    lines.append("Ideas over their ten sessions, by who picked them:\n" + ledger.source_summary(today))
+    lines.append("Ideas over their ten sessions, by who picked them (without stops and costs: judge the rules by their trades, below):\n" + ledger.source_summary(today))
     lines.append("Rejected ideas over their ten sessions (a minus means we threw away winners):\n" + ledger.rejection_summary(today))
     lines.append(scoreboard.summary())
     if rec := rule_record():
