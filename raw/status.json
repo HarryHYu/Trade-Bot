@@ -1,55 +1,55 @@
 {
- "at": "2026-12-24T03:23:09",
+ "at": "2026-12-24T03:53:09",
  "started": "2026-12-24T02:51:09",
  "code": "1e8bc5db9c",
  "items_24h": {
   "sec/4": 943,
-  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 936,
+  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 912,
   "sec/8-K": 198,
   "sec/6-K": 130,
-  "news/consumer-heat": 117,
+  "news/consumer-heat": 120,
   "news/supply-shocks": 87,
-  "gnews-roblox": 80,
+  "gnews-roblox": 74,
   "news/animal-disease": 68,
-  "news/Japan Tobacco Imperial": 62,
+  "news/Japan Tobacco Imperial": 63,
   "news/cyber": 61,
-  "news/datacenters": 59,
-  "news/oil-supply": 47,
-  "news/S&P Nvidia downgrade": 46,
-  "news/trade-rules": 44,
+  "news/datacenters": 57,
+  "news/oil-supply": 48,
+  "news/S&P Nvidia downgrade": 45,
+  "news/trade-rules": 42,
+  "news/IREN financing": 39,
   "sec/EFFECT": 39,
-  "news/IREN financing": 37,
-  "news/plant-outages": 37,
   "news/DayOne licence": 36,
   "news/recalls": 36,
-  "gnews-oil": 34,
   "news/Imperial Brands Altria extension": 34,
+  "gnews-oil": 33,
   "news/collapses": 32,
   "news/chips": 31,
-  "news/ByteDance data centre loans Johor": 30,
-  "reuters-business": 30
+  "reuters-business": 30,
+  "evaluator": 29,
+  "news/ByteDance data centre loans Johor": 29
  },
  "leads_24h": {
-  "evaluated/dismissed": 4,
-  "evaluated/filtered": 1,
-  "evaluated/new": 25,
+  "evaluated/dismissed": 5,
+  "evaluated/filtered": 8,
+  "evaluated/new": 17,
   "official/reviewed": 78,
   "witness/reviewed": 1
  },
  "decisions_24h": {
   "emergency_check": 3,
   "evaluated": 32,
-  "lead_dismissed": 4,
+  "lead_dismissed": 5,
   "research_interrupted": 1
  },
  "spend_24h": {
   "direct": [
-   15,
-   1.008
+   14,
+   0.952
   ],
   "dossier": [
-   92,
-   0.281
+   86,
+   0.262
   ],
   "evaluate": [
    32,
@@ -60,93 +60,83 @@
    0.021
   ],
   "explore": [
-   1840,
-   8.273
+   1735,
+   7.938
   ],
   "research": [
-   4,
-   2.302
+   5,
+   3.075
   ],
   "selftest": [
    144,
    1.096
   ],
   "thesis_extract": [
-   4,
-   0.007
+   5,
+   0.009
   ],
   "triage": [
-   4198,
-   0.977
+   4154,
+   0.965
   ]
  },
  "items_1h": {
   "news/diesel crack spread": 11,
+  "news/consumer-heat": 5,
   "gnews-oil": 4,
-  "news/consumer-heat": 4,
-  "news/supply-shocks": 4,
   "news/Micron guidance fiscal second quarter": 3,
-  "news/animal-disease": 3,
-  "news/plant-outages": 3,
-  "news/Baltic TD3C": 2,
-  "news/Raylan Finance notes": 2,
+  "news/supply-shocks": 3,
+  "news/Gigabyte Entity List": 2,
+  "news/IREN financing": 2,
+  "news/STRC dividend rate January": 2,
   "news/ZIM special dividend": 2,
-  "news/cyber": 2,
-  "news/trade-rules": 2,
+  "news/animal-disease": 2,
   "news/Anthropic covered interest TeraWulf": 1,
-  "news/Avio golden power Iceye": 1,
+  "news/Baltic TD3C": 1,
+  "news/Core Scientific common stock offering": 1,
+  "news/Core Scientific lease amendment CoreWeav": 1,
   "news/CoreWeave lease termination": 1,
   "news/CoreWeave term loan priced": 1,
-  "news/DHT business update fourth quarter": 1,
+  "news/DataOne Vineland": 1,
+  "news/David Jones preferred bidder": 1,
+  "news/DayOne IPO lenders": 1,
   "news/DayOne licence": 1,
+  "news/Entity List Malaysia Singapore AI server": 1,
   "news/FOMC December 9 hike": 1,
   "news/Frontline VLCC days booked first quarter": 1,
   "news/GRAIL Galleri coverage insurer": 1,
-  "news/Gigabyte December revenue": 1,
-  "news/Hormuz LNG tanker": 1,
-  "news/Hormuz reopening agreement": 1,
-  "news/IREN at-the-market": 1
+  "news/Gigabyte December revenue": 1
  },
  "leads_1h": {},
  "decisions_1h": {
-  "evaluated": 1,
-  "lead_dismissed": 2,
-  "research_interrupted": 1
+  "lead_dismissed": 3
  },
  "spend_1h": {
-  "evaluate": [
-   1,
-   0.02
-  ],
   "research": [
-   2,
-   1.159
-  ],
-  "selftest": [
-   8,
-   0.061
+   3,
+   1.932
   ],
   "thesis_extract": [
-   2,
-   0.004
+   3,
+   0.005
   ],
   "triage": [
-   76,
-   0.021
+   74,
+   0.019
   ]
  },
  "untriaged": 0,
  "missions_24h": {
-  "done": 91,
-  "failed: messages.N.content.N: Invalid `encrypted_content` in `search_result` block": 79,
+  "done": 85,
+  "failed: messages.N.content.N: Invalid `encrypted_content` in `search_result` block": 73,
   "failed: N validation error for Dossier\n  Invalid JSON: EOF while parsing a string at line N column N [type=json_invalid, input_value='{\"summary\":\"Th": 2,
   "failed: N validation error for Dossier\n  Invalid JSON: EOF while parsing a string at line N column N [type=json_invalid, input_value='{\"summary\":\"Op": 1,
   "failed: N validation error for Dossier\n  Invalid JSON: EOF while parsing a string at line N column N [type=json_invalid, input_value='{\"summary\":\"Ba": 1
  },
  "missions_waiting": 5,
  "opus_queue": {
-  "waiting": 43,
-  "oldest_hours": 46.4,
+  "waiting": 35,
+  "oldest_hours": 46.9,
   "in_work": 0
  },
  "scan": {
@@ -173,15 +163,15 @@
  ],
  "allowance_usd": {
   "day": 18.57,
-  "left": 10.23,
+  "left": 9.45,
   "readers": 3.71,
   "explore": -0.59,
   "evaluate": 1.06,
-  "research": 4.75,
+  "research": 3.97,
   "review": 0.93
  },
  "borrow_list": 18975,
  "errors_since_start": {
-  "tradebot.collectors._safe_page:222 WARNING": 9
+  "tradebot.collectors._safe_page:222 WARNING": 18
  }
 }
