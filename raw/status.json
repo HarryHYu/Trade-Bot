@@ -1,43 +1,42 @@
 {
- "at": "2026-12-24T07:32:31",
+ "at": "2026-12-24T08:02:31",
  "started": "2026-12-24T06:30:31",
  "code": "51c04ec64a",
  "items_24h": {
   "sec/4": 943,
-  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 736,
+  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 712,
   "sec/8-K": 198,
   "sec/6-K": 130,
   "news/consumer-heat": 123,
   "news/supply-shocks": 88,
-  "gnews-roblox": 73,
-  "news/animal-disease": 72,
-  "news/Japan Tobacco Imperial": 70,
-  "news/cyber": 64,
-  "news/datacenters": 56,
-  "news/oil-supply": 53,
+  "gnews-roblox": 74,
+  "news/Japan Tobacco Imperial": 72,
+  "news/animal-disease": 71,
+  "news/cyber": 66,
+  "news/oil-supply": 51,
   "gnews-oil": 45,
   "news/trade-rules": 45,
-  "news/S&P Nvidia downgrade": 44,
-  "news/IREN financing": 40,
+  "news/S&P Nvidia downgrade": 43,
+  "news/datacenters": 40,
   "sec/EFFECT": 39,
+  "news/IREN financing": 37,
+  "news/Imperial Brands Altria extension": 37,
   "news/diesel crack spread": 37,
   "news/recalls": 37,
   "news/DayOne licence": 36,
-  "news/Imperial Brands Altria extension": 35,
   "news/collapses": 32,
-  "reuters-business": 32,
-  "news/Imperial Brands due diligence": 29,
+  "news/Imperial Brands due diligence": 31,
+  "reuters-business": 31,
   "news/biotech": 29
  },
  "leads_24h": {
   "evaluated/dismissed": 5,
   "evaluated/filtered": 9,
-  "evaluated/new": 10,
+  "evaluated/new": 8,
   "filing/reviewed": 1,
   "official/new": 1,
-  "official/reviewed": 78,
-  "results/reviewed": 2,
-  "witness/reviewed": 1
+  "official/reviewed": 79,
+  "results/reviewed": 2
  },
  "decisions_24h": {
   "emergency_check": 3,
@@ -50,24 +49,24 @@
  },
  "spend_24h": {
   "direct": [
-   11,
-   0.771
+   10,
+   0.714
   ],
   "dossier": [
-   74,
-   0.229
+   68,
+   0.21
   ],
   "evaluate": [
    28,
-   0.864
+   0.846
   ],
   "evaluate_emergency": [
    3,
    0.021
   ],
   "explore": [
-   1480,
-   6.842
+   1367,
+   6.469
   ],
   "reader_a": [
    2,
@@ -90,36 +89,36 @@
    0.009
   ],
   "triage": [
-   3884,
-   0.897
+   3846,
+   0.888
   ]
  },
  "items_1h": {
-  "gnews-oil": 8,
-  "news/Japan Tobacco Imperial": 6,
-  "news/oil-supply": 6,
-  "news/Blaize 8-K": 5,
-  "news/animal-disease": 4,
-  "gnews-roblox": 3,
-  "news/diesel crack spread": 3,
+  "gnews-oil": 9,
+  "news/Japan Tobacco Imperial": 8,
+  "news/oil-supply": 7,
+  "news/Vicinity guidance David Jones": 5,
+  "gnews-roblox": 4,
   "news/IREN financing": 2,
+  "news/Imperial Brands Altria extension": 2,
+  "news/Imperial Brands due diligence": 2,
+  "news/Oracle Moody's downgrade": 2,
+  "news/ZIM special dividend": 2,
+  "news/animal-disease": 2,
+  "news/chips": 2,
   "news/consumer-heat": 2,
-  "news/trade-rules": 2,
+  "news/cyber": 2,
+  "news/takeovers": 2,
   "news/ByteDance data centre loans Johor": 1,
   "news/Core Scientific 8-K": 1,
   "news/Core Scientific lease amendment CoreWeav": 1,
-  "news/Core Scientific project bond pricing": 1,
-  "news/Frontline fourth quarter results date": 1,
-  "news/Hafnia TORM distribution payment": 1,
+  "news/CoreWeave bond yield": 1,
+  "news/CoreWeave bonds yield": 1,
+  "news/Gigabyte Entity List": 1,
+  "news/Hormuz transits resume": 1,
   "news/IREN Mackenzie": 1,
   "news/IREN registered direct offering": 1,
-  "news/IREN sales agreement increase": 1,
-  "news/Imperial Brands due diligence": 1,
-  "news/Micron guidance fiscal second quarter": 1,
-  "news/OpenAI CoreWeave contract": 1,
-  "news/Oracle Jupiter terminate lease": 1,
-  "news/Oracle OpenAI contract": 1,
-  "news/Riot Platforms Rockdale financing": 1
+  "news/MARA convertible": 1
  },
  "leads_1h": {
   "filing/reviewed": 1,
@@ -136,7 +135,7 @@
  "spend_1h": {
   "evaluate": [
    2,
-   0.049
+   0.051
   ],
   "reader_a": [
    2,
@@ -147,22 +146,21 @@
    0.228
   ],
   "triage": [
-   40,
-   0.012
+   59,
+   0.018
   ]
  },
- "untriaged": 8,
+ "untriaged": 0,
  "missions_24h": {
-  "done": 73,
-  "failed: messages.N.content.N: Invalid `encrypted_content` in `search_result` block": 49,
+  "done": 67,
+  "failed: messages.N.content.N: Invalid `encrypted_content` in `search_result` block": 44,
   "failed: N validation error for Dossier\n  Invalid JSON: EOF while parsing a string at line N column N [type=json_invalid, input_value='{\"summary\":\"Th": 2,
-  "failed: N validation error for Dossier\n  Invalid JSON: EOF while parsing a string at line N column N [type=json_invalid, input_value='{\"summary\":\"Op": 1,
   "failed: N validation error for Dossier\n  Invalid JSON: EOF while parsing a string at line N column N [type=json_invalid, input_value='{\"summary\":\"Ba": 1
  },
  "missions_waiting": 5,
  "opus_queue": {
-  "waiting": 28,
-  "oldest_hours": 47.6,
+  "waiting": 26,
+  "oldest_hours": 46.1,
   "in_work": 0
  },
  "health": {},
@@ -208,17 +206,17 @@
  ],
  "allowance_usd": {
   "day": 18.57,
-  "left": 8.77,
+  "left": 8.74,
   "readers": 3.25,
   "explore": -0.59,
-  "evaluate": 1.01,
+  "evaluate": 0.99,
   "research": 3.97,
   "review": 0.93
  },
- "borrow_list": 18862,
+ "borrow_list": 18885,
  "disk_free_gb": 93.5,
  "errors_since_start": {
-  "tradebot.collectors._safe_page:240 WARNING": 18,
+  "tradebot.collectors._safe_page:240 WARNING": 27,
   "tradebot.telegram.listen_forever:484 ConnectError": 1
  }
 }
