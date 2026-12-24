@@ -1,9 +1,9 @@
 """Short wild stocks that file to issue new shares. No model: the form type, the size and the daily swing decide.
 Evidence (knowledge/replay/2026-12/new_shares.md): against the 15 stocks most alike that day, a stock that swings 6%+ a day and files an S-1, has a registration
-go effective or sells unregistered shares then fell 3.1% more in five sessions in 2015 to 2021 (221 cases), 3.9% more in 2022 to 2025 (410) and 6.3% more since (222).
-In stocks that swing less there is nothing. Share sale prospectuses (424B) were weaker (-1.1, -5.1, -4.0) and only stop the desk from buying. Shelf
+go effective or sells unregistered shares then fell 2.6% more in five sessions in 2015 to 2021 (173 cases), 3.8% more in 2022 to 2025 (323) and 6.3% more since (222).
+In stocks that swing less there is nothing. Share sale prospectuses (424B) were weaker (-0.9, -4.6, -4.0) and only stop the desk from buying. Shelf
 registrations (S-3, F-3) and POS AM were flat or worse in the older years and are ignored. That cut was made after seeing all three periods, so the numbers flatter it;
-with every form in, 2015 to 2021 gave only -0.7% (t -0.9) and lost money as a trade. About four in ten trades lose, some badly, so positions are small and have a stop.
+with every form in, 2015 to 2021 gave only -0.6% (t -0.7) and lost money as a trade. About four in ten trades lose, some badly, so positions are small and have a stop.
 Two more only warn (filings2.md, rule fixed before 2022 to 2025 was opened): a resale prospectus (424B3) in a stock that swings 5%+, and a notice that the company breaks a listing rule (8-K 3.01)."""
 from __future__ import annotations
 
@@ -22,8 +22,8 @@ SHORT = {"S-1": "registration of new shares", "S-1/A": "amended registration of 
          "F-1/A": "amended registration of new shares", "S-1MEF": "larger registration of new shares", "EFFECT": "registration now effective"}
 WARN = {"424B5": "share sale prospectus", "424B4": "share sale prospectus", "424B3": "resale prospectus", "8-K 3.01": "notice that it breaks a listing rule"}
 LOOSER = {"424B3": (5.0, 2e6, 1.0), "8-K 3.01": (0.0, 2e6, 1.0)}      # daily swing, dollar volume and price from which these were tested
-KNOWN = {"424B3": "1,378 such cases since 2022 the stock then lagged its lookalikes by 2.5 to 3%", "8-K 3.01": "566 such cases since 2022 the stock then lagged its lookalikes by 2.5 to 4%",
-         "424B": "808 such cases since 2015 the stock then lagged its lookalikes by 1 to 5%"}
+KNOWN = {"424B3": "1,304 such cases since 2022 the stock then lagged its lookalikes by 2 to 3%", "8-K 3.01": "500 such cases since 2022 the stock then lagged its lookalikes by 2 to 4%",
+         "424B": "692 such cases since 2015 the stock then lagged its lookalikes by 1 to 5%"}
 FORMS = SHORT | WARN
 KEY = "newshares_seen"
 
@@ -59,7 +59,7 @@ def flag(ticker: str) -> str | None:
     known = next((v for k, v in KNOWN.items() if s["what"].startswith(k)), None)
     if s["at"] < (utcnow() - dt.timedelta(days=_cfg()["flag_days" if known else "ban_days"])).isoformat():
         return None
-    known = known or "853 such cases since 2015 the stock then lagged its lookalikes by 3 to 6%"
+    known = known or "718 such cases since 2015 the stock then lagged its lookalikes by 3 to 6%"
     return f"{s['what']} filed {s['filed'][:10]}, in a stock that moves {s['swing']:.0f}% on a normal day: in {known} within five sessions (two times in three)"
 
 
@@ -148,7 +148,7 @@ def run() -> list[int]:
         with session() as db:
             th = Thesis(ticker=tk, security_type="new shares", direction="short", tier="small", probability=.62, expected_move_pct=4,
                         horizon_days=7, checks=[], catalysts=[], driver=f"Files to issue new shares: {form}, {words}",
-                        mechanism=f"New supply in a stock that swings {k['swing']:.0f}% a day. Rule tested on 853 cases since 2015; no model opinion.",
+                        mechanism=f"New supply in a stock that swings {k['swing']:.0f}% a day. Rule tested on 718 cases since 2015; no model opinion.",
                         kill_criteria=["The offering is withdrawn"], summary=f"{tk} filed {form} on {filed:%Y-%m-%d}. Stocks this wild then fell 3 to 6% more than "
                         "their lookalikes over five sessions.", evidence=[{"url": url, "note": json.dumps(k)}],
                         meta={"source": "new_shares", "item_id": iid, "full_diligence_done": True, "enter": "next_open", "no_prediction": True,

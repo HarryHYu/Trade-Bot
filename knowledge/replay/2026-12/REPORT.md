@@ -45,7 +45,7 @@ A fourth test put a different model (Sonnet) next to Opus: 110 trades, +0.5% (90
 |---|---|---|
 | Trading halted because the price moved too fast | 9 to 10% worse than similar stocks | +6.6% (2021 to Sep 2025), but +0.8% since |
 | Doubles within five sessions | 11 to 13% worse | +4.9% |
-| Very volatile and files to issue new shares (S-1, F-1, effective, 8-K 3.02) | 3 to 6% worse | +1.6 to +4.5% |
+| Very volatile and files to issue new shares (S-1, F-1, effective, 8-K 3.02) | 3 to 6% worse | +1.3 to +4.5% |
 | Reverse split | 5 to 10% worse | nothing reliable |
 
 More than half of the short profit comes from stocks with many undelivered shares, where borrowing was probably hard; without them the three rules made about +3.5% a year (`portfolio.md`). All of these say "do not buy" as well. The shorts only count where the shares can be borrowed, which old prices cannot tell us, so they are small and judged on live trades. Since then two more passed: wild stocks of companies with cash for under

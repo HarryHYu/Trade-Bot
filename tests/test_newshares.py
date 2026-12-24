@@ -200,10 +200,10 @@ def test_a_listing_notice_or_resale_prospectus_only_warns(world):
     item("TINY", "424B3")                                    # $0.2M a day: too small to say
     item("WILD", "424B3")
     assert newshares.run() == []
-    assert "listing rule" in newshares.flag("CALM") and "566" in newshares.flag("CALM") and newshares.flag("TINY") is None
-    assert "resale" in newshares.flag("WILD") and "1,378" in newshares.flag("WILD")
+    assert "listing rule" in newshares.flag("CALM") and "500" in newshares.flag("CALM") and newshares.flag("TINY") is None
+    assert "resale" in newshares.flag("WILD") and "1,304" in newshares.flag("WILD")
     item("WILD", "8-K", ["3.01", "3.02"])                    # the share sale counts, and the warning did not use up its turn
-    assert len(newshares.run()) == 1 and "853" in newshares.flag("WILD")
+    assert len(newshares.run()) == 1 and "718" in newshares.flag("WILD")
 
 
 def test_a_later_warning_counts_after_a_harmless_filing_and_each_filing_is_looked_up_once(world, monkeypatch):
@@ -224,7 +224,7 @@ def test_a_filing_for_new_shares_bans_buying_for_a_month_but_a_second_short_is_p
     assert len(newshares.run()) == 1
     later = NOW + dt.timedelta(days=20)
     monkeypatch.setattr(newshares, "utcnow", lambda: later)
-    assert "853" in newshares.flag("WILD") and newshares.run() == []
+    assert "718" in newshares.flag("WILD") and newshares.run() == []
     monkeypatch.setattr(newshares, "check", lambda *a, **k: {"wild": True, "swing": 9.0, "dv": 1e8, "price": 20.0, "why": ""})
     with db.session() as s:
         s.add(db.Item(source="sec/S-1", source_tier=1, external_id="late", title="S-1", text="t", published_at=later, observed_at=later, triaged=True,
