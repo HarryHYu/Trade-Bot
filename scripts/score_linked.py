@@ -1,5 +1,8 @@
-"""Do ideas about a linked company beat ideas about the company in the headline? Rule: knowledge/replay/2026-12/linked.md
-usage: LEDGER_DIR=<ledger> score_linked.py <key.json> <first sorter, two files> <second sorter, two files>"""
+"""Do ideas about a linked company come true less often than ideas about the company in the news? Rule: knowledge/replay/2026-12/linked.md
+
+usage: LEDGER_DIR=<ledger> score_linked.py <labels.json> [first day]
+labels.json: {"<lead id>|<ticker>|<day>": ["<first sorter>", "<second sorter>"], ...}. December 2026 used own, other, theme, unclear;
+from January 2027 "other" is split into tied (supplier, customer, lender, landlord, owner, partner) and rival."""
 import collections
 import json
 import math
@@ -18,37 +21,46 @@ def fisher(a: int, b: int, c: int, d: int) -> float:
     return min(1, sum(p(x) for x in range(max(0, k - (n - r)), min(r, k) + 1) if p(x) <= p(a) * (1 + 1e-9)))
 
 
+def verdict(link: list[bool], own: list[bool]) -> str:
+    """The rule fixed on 24 December 2026, before the ideas it judges were flagged."""
+    gap = sum(link) / len(link) - sum(own) / len(own)
+    if gap <= -.15 and fisher(sum(link), len(link) - sum(link), sum(own), len(own) - sum(own)) < .05:
+        return "the size rule stays"
+    if gap >= -.05 and len(link) >= 20:
+        return "the size rule goes"
+    return "open: the size rule stays as a precaution, count again in a month"
+
+
 def main() -> None:
-    key = json.loads(Path(sys.argv[1]).read_text())
-    read = lambda files: dict(ln.split()[:2] for f in files for ln in Path(f).read_text().splitlines() if len(ln.split()) >= 2)
-    a, b = read(sys.argv[2:4]), read(sys.argv[4:6])
-    both = [k for k in key if k in a and k in b]
-    print(f"{len(key)} ideas, sorted by both {len(both)}, alike {sum(a[k] == b[k] for k in both) / len(both):.0%}")
-    print("pairs", collections.Counter((a[k], b[k]) for k in both).most_common(12))
-    kind = {key[k]: a[k] for k in both if a[k] == b[k]}
+    labels, start = json.loads(Path(sys.argv[1]).read_text()), sys.argv[2] if len(sys.argv) > 2 else ""
+    print(f"{len(labels)} ideas, sorted alike {sum(a == b for a, b in labels.values()) / len(labels):.0%}")
+    kind = {k: a for k, (a, b) in labels.items() if a == b}
     first: dict = {}
-    for x in sorted((x for x in ledger.load("leads") if x["id"] in kind), key=lambda x: x["flagged"]):
-        side = ledger.sign_of(x) * (-1 if x["stance"] == "rejected" else 1)      # the way the idea leaned, not the way we went
-        first.setdefault((x["ticker"], side), (kind[x["id"]], side, x))
-    right = collections.defaultdict(list)
-    edge = collections.defaultdict(list)
+    for x in sorted(ledger.load("leads"), key=lambda x: x["flagged"]):
+        k = kind.get(f"{x['id']}|{x['ticker']}|{x['flagged']}")
+        if k and x["flagged"] >= start:
+            side = ledger.sign_of(x) * (-1 if x["stance"] == "rejected" else 1)      # the way the idea leaned, not the way we went
+            first.setdefault((x["ticker"], side), (k, side, x))
+    true, ahead, edge = (collections.defaultdict(list) for _ in range(3))
     for k, side, x in first.values():
         ok = ledger.came_true(x["judgement"]) if x.get("judgement") else None
         if ok is not None:
-            right[k].append(ok)
+            true[k].append(ok)
+            ahead[k].append(ok and not (x["judgement"].get("notes") or "").startswith("[right but already priced]"))
         if side and x.get("final"):
-            f = x["final"]
-            edge[k, side].append((f["move"] - f["bench"]) * side)
-            edge[k, 0].append((f["move"] - f["bench"]) * side)
-    for k in ("own", "other", "theme"):
-        r = right[k]
-        print(f"{k:6s} reason right {sum(r)} of {len(r)} ({sum(r) / max(1, len(r)):.0%})", end="")
-        for s, name in ((0, "all"), (-1, "shorts"), (1, "longs")):
-            if v := edge[k, s]:
-                print(f" | {name} {len(v)}: typical {st.median(v):+.1%}, average {st.mean(v):+.1%}, won {sum(e > 0 for e in v) / len(v):.0%}", end="")
-        print()
-    o, w = right["other"], right["own"]
-    print(f"other against own: {sum(o) / len(o) - sum(w) / len(w):+.0%} points, p {fisher(sum(o), len(o) - sum(o), sum(w), len(w) - sum(w)):.3f}")
+            edge[k, side].append((x["final"]["move"] - x["final"]["bench"]) * side)
+    for k in ("own", "tied", "rival", "other", "theme"):
+        if r := true[k]:
+            print(f"{k:6s} reason came true {sum(r)} of {len(r)} ({sum(r) / len(r):.0%}), before the price had it {sum(ahead[k])} ({sum(ahead[k]) / len(r):.0%})", end="")
+            for s, name in ((-1, "shorts"), (1, "longs")):
+                if v := edge[k, s]:
+                    print(f" | {name} {len(v)}: typical {st.median(v):+.1%}, won {sum(e > 0 for e in v) / len(v):.0%}", end="")
+            print()
+    for k in ("tied", "rival", "other"):
+        if ahead[k] and ahead["own"]:
+            o, w = ahead[k], ahead["own"]
+            print(f"{k} against own, before the price had it: {(sum(o) / len(o) - sum(w) / len(w)) * 100:+.0f} points, p {fisher(sum(o), len(o) - sum(o), sum(w), len(w) - sum(w)):.3f}"
+                  + (f" -> {verdict(o, w)}" if k == "tied" else ""))
 
 
 if __name__ == "__main__":

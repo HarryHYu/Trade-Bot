@@ -63,5 +63,6 @@ Looking for unusual links stays part of the work. Only the free pass is gone. Sc
 - Measured: reason came true and was not already in the price. "tied" against "own", one per stock and direction.
 - "tied" at least 15 points worse with p under 5%: the size rule stays. At most 5 points worse with 20 or more cases: it goes. Anything else: it stays as a precaution and is counted again a month later.
 - Beside it: how many tied ideas gave a size, and how those did.
+- `LEDGER_DIR=<ledger> uv run python scripts/score_linked.py <labels.json> 2026-12-24` counts and applies the rule; `tests/test_score_linked.py` holds it fixed.
 
 The sorting of 24 December is kept in `linked_labels.json` (idea, ticker and day; first sorter, second sorter).
