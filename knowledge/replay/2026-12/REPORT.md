@@ -49,7 +49,7 @@ A fourth test put a different model (Sonnet) next to Opus: 110 trades, +0.5% (90
 | Reverse split | 5 to 10% worse | nothing reliable |
 
 All of these say "do not buy" as well. The shorts only count where the shares can be borrowed, which old prices cannot tell us, so they are small and judged on live trades. Did not hold up: insider buying, drift after
-results, IPO lock-ups, and stocks catching up with peers that already moved. See `halts.md`, `doubled.md`, `new_shares.md`, `lockups_splits.md`, `links.md`.
+results, IPO lock-ups, and stocks catching up with peers that already moved. See `halts.md`, `doubled.md`, `new_shares.md`, `lockups_splits.md`, `links.md`, `filings2.md`.
 
 ## What we never saw
 

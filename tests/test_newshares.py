@@ -193,3 +193,27 @@ def test_without_a_borrow_list_the_filing_is_looked_at_again(world, monkeypatch)
 
 def test_rows_from_before_the_change_do_not_block_a_real_signal():
     assert not newshares._done_with({"what": "424B5 (share sale prospectus)"}) and newshares._done_with({"what": "S-1 (registration of new shares)"})
+
+
+def test_a_listing_notice_or_resale_prospectus_only_warns(world):
+    item("CALM", "8-K", ["3.01", "8.01"])                    # any stock that trades $2M a day
+    item("TINY", "424B3")                                    # $0.2M a day: too small to say
+    item("WILD", "424B3")
+    assert newshares.run() == []
+    assert "listing rule" in newshares.flag("CALM") and "566" in newshares.flag("CALM") and newshares.flag("TINY") is None
+    assert "resale" in newshares.flag("WILD") and "1,378" in newshares.flag("WILD")
+    item("WILD", "8-K", ["3.01", "3.02"])                    # the share sale counts, and the warning did not use up its turn
+    assert len(newshares.run()) == 1 and "853" in newshares.flag("WILD")
+
+
+def test_a_later_warning_counts_after_a_harmless_filing_and_each_filing_is_looked_up_once(world, monkeypatch):
+    asked = []
+    real = newshares.check
+    monkeypatch.setattr(newshares, "check", lambda *a: asked.append(a[0]) or real(*a))
+    item("CALM", "S-1")
+    item("CALM", "424B5")
+    newshares.run(), newshares.run()
+    assert newshares.flag("CALM") is None and len(asked) == 2
+    item("CALM", "8-K", ["3.01"])
+    newshares.run(), newshares.run()
+    assert "listing rule" in newshares.flag("CALM") and len(asked) == 3

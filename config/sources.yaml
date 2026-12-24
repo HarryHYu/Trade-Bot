@@ -16,7 +16,7 @@ reddit:
 # SEC filings, opened and read (filings.py). Only companies trading above the floor; exact form types.
 filings:
   forms: ["8-K", "6-K", "SCHEDULE 13D", "SC TO-T", "NT 10-Q", "NT 10-K", "424B5", "4",
-          "S-1", "F-1", "424B4", "EFFECT"]   # second line, with amendments: new shares, for newshares.py, never opened
+          "S-1", "F-1", "424B4", "424B3", "EFFECT"]   # second line, with amendments: new shares, for newshares.py, never opened
   pages: 3                        # 100 filings each; more pages only when everything on a page is new
   min_dollar_volume_usd: 5000000
   min_insider_buy_usd: 100000     # Form 4: open-market purchases only

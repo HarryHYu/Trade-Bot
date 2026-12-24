@@ -22,3 +22,23 @@ dollar volume (the stock itself left out). Returns are capped at 60%.
 **Pass (as a short), only 1 and 2,** because those stocks can nearly always be borrowed: after 0.3% costs, 10% a year for borrowing and an equal long in the S&P 500 fund, the mean is above zero with t of 2 or more. No stop, five sessions.
 
 Delisted companies are missing, which makes shorts look worse than they were, not better.
+
+## Result (24 Dec 2026): four warnings passed, three did not, no new short
+
+January 2022 to 26 September 2025, same yardstick:
+
+| | Mean | Cases | t | 2022 | 2023 | 2024 | 2025 | |
+|---|---|---|---|---|---|---|---|---|
+| 1. 8-K 1.01, large | -0.41% | 5,677 | -4.3 | -0.2 | -0.3 | -0.2 | -0.9 | **passed** as a warning, but tiny |
+| 2. Schedule 13D, large | -0.69% | 331 | -1.2 | -0.9 | -0.3 | +0.2 | -1.6 | failed |
+| 3. 8-K 3.01, any | -2.58% | 405 | -3.5 | -0.5 | -2.2 | -4.0 | -2.7 | **passed** |
+| 4. 6-K, volatile | -0.94% | 2,400 | -2.6 | -0.1 | -1.3 | -1.7 | -1.1 | **passed**, small |
+| 5. 424B3, volatile | -2.52% | 948 | -4.7 | -2.5 | -3.3 | -1.2 | -3.3 | **passed** |
+| 6. PRE 14A, volatile | -0.03% | 357 | 0.0 | -1.6 | +2.7 | +0.4 | -0.9 | failed |
+| 7. Form D, large | -2.52% | 142 | -1.9 | -6.5 | -1.1 | -1.0 | -1.4 | failed |
+
+As shorts after costs: 1 made +0.06% (t 0.4), 2 made +0.30% (t 0.4). Both failed.
+
+**The lesson is number 2.** In the 15 months it was found in, shorting after a 13D made 3.3% a trade with a t of 4.4. In the four years before, next to nothing.
+
+**Built** (`newshares.py`): nobody buys for a week after a listing notice (8-K 3.01, any stock) or a resale prospectus (424B3, stocks that swing 5%+ a day). 1 and 4 are too small to block a trade and are not used.

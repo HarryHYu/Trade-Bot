@@ -125,3 +125,5 @@ Every change made by a review shift: date | change | evidence | expected effect 
   again, and multi-step calls cost 45% more while single calls did not. The key with the most credit left was picked for every call, so conversations moved between accounts once both had about the same left. Cause not proven until
   the reasons show up in status.json | twice as many dossiers for the same money | share of failed missions over the next two days, back under 10%
 - 2026-12-24 | Haiku prompts over 100,000 tokens are booked at five times the price, as they are billed | price list | the explorers' share of the budget may run out a little earlier | -
+- 2026-12-24 | Nobody buys for a week after a listing notice (8-K 3.01) or, in volatile stocks, a resale prospectus (424B3) | seven filing types fixed first, then tested on 2022 to 2025 (filings2.md): -2.6% (405, t -3.5) and -2.5% (948, t -4.7),
+  below zero in all four years; 13D, PRE 14A and Form D failed, and there was no new short | fewer longs in stocks about to be diluted | -

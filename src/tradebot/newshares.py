@@ -3,7 +3,8 @@ Evidence (knowledge/replay/2026-12/new_shares.md): against the 15 stocks most al
 go effective or sells unregistered shares then fell 3.1% more in five sessions in 2015 to 2021 (221 cases), 3.9% more in 2022 to 2025 (410) and 6.3% more since (222).
 In stocks that swing less there is nothing. Share sale prospectuses (424B) were weaker (-1.1, -5.1, -4.0) and only stop the desk from buying. Shelf
 registrations (S-3, F-3) and POS AM were flat or worse in the older years and are ignored. That cut was made after seeing all three periods, so the numbers flatter it;
-with every form in, 2015 to 2021 gave only -0.7% (t -0.9) and lost money as a trade. About four in ten trades lose, some badly, so positions are small and have a stop."""
+with every form in, 2015 to 2021 gave only -0.7% (t -0.9) and lost money as a trade. About four in ten trades lose, some badly, so positions are small and have a stop.
+Two more only warn (filings2.md, rule fixed before 2022 to 2025 was opened): a resale prospectus (424B3) in a stock that swings 5%+, and a notice that the company breaks a listing rule (8-K 3.01)."""
 from __future__ import annotations
 
 import datetime as dt
@@ -19,7 +20,10 @@ from .db import Item, Thesis, kv_get, kv_set, log_decision, rules_todo, select, 
 log = logging.getLogger(__name__)
 SHORT = {"S-1": "registration of new shares", "S-1/A": "amended registration of new shares", "F-1": "registration of new shares",
          "F-1/A": "amended registration of new shares", "S-1MEF": "larger registration of new shares", "EFFECT": "registration now effective"}
-WARN = {"424B5": "share sale prospectus", "424B4": "share sale prospectus"}
+WARN = {"424B5": "share sale prospectus", "424B4": "share sale prospectus", "424B3": "resale prospectus", "8-K 3.01": "notice that it breaks a listing rule"}
+LOOSER = {"424B3": (5.0, 2e6, 1.0), "8-K 3.01": (0.0, 2e6, 1.0)}      # daily swing, dollar volume and price from which these were tested
+KNOWN = {"424B3": "1,378 such cases since 2022 the stock then lagged its lookalikes by 2.5 to 3%", "8-K 3.01": "566 such cases since 2022 the stock then lagged its lookalikes by 2.5 to 4%",
+         "424B": "808 such cases since 2015 the stock then lagged its lookalikes by 1 to 5%"}
 FORMS = SHORT | WARN
 KEY = "newshares_seen"
 
@@ -30,10 +34,10 @@ def _cfg() -> dict[str, Any]:
 
 
 def what(form: str, items: list[str]) -> str | None:
-    """Plain words for a filing that brings new shares, or None."""
-    if form in FORMS:
-        return FORMS[form]
-    return "unregistered sale of new shares" if form == "8-K" and "3.02" in (items or []) else None
+    """Plain words for a filing this rule knows, or None."""
+    if form == "8-K":
+        return "unregistered sale of new shares" if "3.02" in (items or []) else WARN["8-K 3.01"] if "3.01" in (items or []) else None
+    return FORMS.get(form)
 
 
 def _seen(db: Any) -> dict[str, dict[str, Any]]:
@@ -52,11 +56,11 @@ def flag(ticker: str) -> str | None:
         s = _seen(db).get(ticker.upper())
     if not s or not s.get("wild") or s["at"] < (utcnow() - dt.timedelta(days=_cfg()["flag_days"])).isoformat():
         return None
-    known = "853 such cases since 2015 the stock then lagged its lookalikes by 3 to 6%" if s.get("short", True) else "808 such cases since 2015 the stock then lagged its lookalikes by 1 to 5%"
+    known = next((v for k, v in KNOWN.items() if s["what"].startswith(k)), "853 such cases since 2015 the stock then lagged its lookalikes by 3 to 6%")
     return f"{s['what']} filed {s['filed'][:10]}, in a stock that moves {s['swing']:.0f}% on a normal day: in {known} within five sessions (two times in three)"
 
 
-def check(ticker: str, filed: dt.datetime) -> dict[str, Any] | None:
+def check(ticker: str, filed: dt.datetime, floors: tuple[float, float, float] | None = None) -> dict[str, Any] | None:
     """The numbers the rule needs, or None when the filing is older than the last opening bell (too late to enter as tested)."""
     from . import market
     from .readers import _done
@@ -70,14 +74,15 @@ def check(ticker: str, filed: dt.datetime) -> dict[str, Any] | None:
     b, c = _done(b, ticker), _cfg()
     cl, fx = [x["c"] for x in b], fx_to_usd(ticker)
     s, dv = swing(cl), sum(x["c"] * x["v"] for x in b[-20:]) / 20 * fx
-    ok = s >= c["min_daily_swing_pct"] and dv >= c["min_dollar_volume_usd"] and cl[-1] * fx >= c["min_price"]
+    lo = floors or (c["min_daily_swing_pct"], c["min_dollar_volume_usd"], c["min_price"])
+    ok = s >= lo[0] and dv >= lo[1] and cl[-1] * fx >= lo[2]
     if ok and market.is_fund(ticker):
         return {"wild": False, "why": "a fund, not a company"}
     return {"wild": ok, "swing": round(s, 1), "dv": round(dv), "price": round(cl[-1] * fx, 2), "why": "" if ok else "too calm, small or cheap"}
 
 
 def _done_with(row: dict[str, Any]) -> bool:
-    return row.get("short", not row.get("what", "").startswith(("424B", "S-3", "F-3", "POS AM")))
+    return row.get("short", not row.get("what", "").startswith(("424B", "8-K 3.01", "S-3", "F-3", "POS AM")))
 
 
 def run() -> list[int]:
@@ -92,29 +97,32 @@ def run() -> list[int]:
                 db.scalars(select(Item).where(Item.source.startswith("sec/"), Item.observed_at >= now - dt.timedelta(days=4)).order_by(Item.id))
                 if (i.meta or {}).get("ticker") and what((i.meta or {}).get("form", ""), (i.meta or {}).get("items") or [])]
     for iid, tk, form, items, filed, url in rows:
-        short = form not in WARN
-        if tk in seen and (_done_with(seen[tk]) or not short):      # a prospectus does not use up the stock's turn
+        words = what(form, items)
+        form = "8-K 3.01" if words == WARN["8-K 3.01"] else form
+        short, old = form not in WARN, seen.get(tk)
+        if old and (iid <= old.get("id", 0) or (_done_with(old) if short else old["wild"])):      # a warning does not use up the stock's turn
             continue
         try:
-            k = check(tk, filed)
+            k = check(tk, filed, LOOSER.get(form))
         except Exception as e:
             log.info("new-shares check failed for %s: %s", tk, type(e).__name__)
             continue      # looked at again on the next pass
         if k is None:
             continue
         no_list = short and k["wild"] and borrow.look(tk) is None      # Interactive Brokers did not answer: warn now, decide on a later pass
-        seen[tk] = k | {"short": short and not no_list, "at": now.isoformat(), "filed": filed.isoformat(), "what": f"{form} ({what(form, items)})"}
+        seen[tk] = k | {"short": short and not no_list, "at": now.isoformat(), "filed": filed.isoformat(), "what": f"{form} ({words})",
+                                                                      "id": iid - bool(no_list)}
         with session() as db:
             kv_set(db, KEY, json.dumps(seen))
         if not k["wild"] or not short or no_list:
             continue
         why = borrow.problem(tk, c["max_borrow_fee_pct"])
         if why:
-            ledger.reject(tk, "short", "new_shares", why, f"{form}, {what(form, items)}")      # still tracked, to see what the unborrowable ones do
+            ledger.reject(tk, "short", "new_shares", why, f"{form}, {words}")      # still tracked, to see what the unborrowable ones do
             continue
         with session() as db:
             th = Thesis(ticker=tk, security_type="new shares", direction="short", tier="small", probability=.62, expected_move_pct=4,
-                        horizon_days=7, checks=[], catalysts=[], driver=f"Files to issue new shares: {form}, {what(form, items)}",
+                        horizon_days=7, checks=[], catalysts=[], driver=f"Files to issue new shares: {form}, {words}",
                         mechanism=f"New supply in a stock that swings {k['swing']:.0f}% a day. Rule tested on 853 cases since 2015; no model opinion.",
                         kill_criteria=["The offering is withdrawn"], summary=f"{tk} filed {form} on {filed:%Y-%m-%d}. Stocks this wild then fell 3 to 6% more than "
                         "their lookalikes over five sessions.", evidence=[{"url": url, "note": json.dumps(k)}],
