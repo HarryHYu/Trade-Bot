@@ -1,32 +1,32 @@
 {
- "at": "2026-12-24T09:02:31",
- "started": "2026-12-24T06:30:31",
- "code": "51c04ec64a",
+ "at": "2026-12-24T09:13:15",
+ "started": "2026-12-24T09:11:15",
+ "code": "d519faf1f1",
  "items_24h": {
   "sec/4": 943,
-  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 664,
+  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 656,
   "sec/8-K": 198,
   "sec/6-K": 130,
   "news/consumer-heat": 122,
   "news/supply-shocks": 85,
   "news/Japan Tobacco Imperial": 80,
   "gnews-roblox": 74,
-  "news/animal-disease": 73,
+  "news/animal-disease": 74,
   "news/cyber": 64,
-  "news/oil-supply": 50,
-  "gnews-oil": 47,
+  "news/oil-supply": 52,
+  "gnews-oil": 48,
   "news/trade-rules": 45,
   "news/Imperial Brands Altria extension": 44,
   "news/S&P Nvidia downgrade": 42,
   "news/diesel crack spread": 41,
   "news/datacenters": 40,
   "sec/EFFECT": 39,
-  "news/recalls": 38,
   "news/IREN financing": 37,
+  "news/recalls": 37,
   "news/Imperial Brands due diligence": 36,
   "news/DayOne licence": 35,
   "reuters-business": 34,
-  "news/collapses": 30,
+  "news/outbreaks": 28,
   "news/biotech": 27
  },
  "leads_24h": {
@@ -34,7 +34,7 @@
   "evaluated/filtered": 8,
   "evaluated/new": 8,
   "filing/reviewed": 1,
-  "official/new": 2,
+  "official/new": 3,
   "official/reviewed": 84,
   "results/reviewed": 2
  },
@@ -81,48 +81,48 @@
    3.075
   ],
   "selftest": [
-   159,
-   1.217
+   166,
+   1.278
   ],
   "thesis_extract": [
    5,
    0.009
   ],
   "triage": [
-   3806,
-   0.885
+   3800,
+   0.884
   ]
  },
  "items_1h": {
-  "news/takeovers": 9,
-  "news/Japan Tobacco Imperial": 8,
-  "news/Imperial Brands Altria extension": 7,
-  "news/Imperial Brands due diligence": 5,
-  "gnews-oil": 4,
-  "news/diesel crack spread": 4,
-  "news/oil-supply": 4,
-  "reuters-business": 3,
+  "news/oil-supply": 6,
+  "news/Imperial Brands Altria extension": 5,
+  "news/Japan Tobacco Imperial": 5,
+  "news/takeovers": 5,
+  "gnews-oil": 3,
+  "news/IREN at-the-market increase": 3,
+  "news/Imperial Brands due diligence": 3,
+  "news/animal-disease": 3,
+  "news/critical-minerals": 3,
+  "news/outbreaks": 3,
+  "gnews-roblox": 2,
   "news/Avisar Ben-Horin ZIM": 2,
   "news/Myer capital raising": 2,
+  "news/Nvidia Nasdaq deficiency notice": 2,
   "news/Nvidia receives Nasdaq notice": 2,
+  "news/Vicinity guidance David Jones": 2,
   "news/Zim Avisar Ben-Horin": 2,
-  "news/animal-disease": 2,
   "news/chips": 2,
-  "news/consumer-heat": 2,
   "news/fda": 2,
-  "news/outbreaks": 2,
   "news/strikes": 2,
-  "gnews-roblox": 1,
-  "news/Altria bridge loan Imperial": 1,
+  "reuters-business": 2,
   "news/Altria does not intend Imperial": 1,
-  "news/Hormuz LNG tanker": 1,
   "news/IEP bondholders Gibson Dunn": 1,
-  "news/IREN at-the-market increase": 1,
-  "news/IREN financing": 1
+  "news/IREN financing": 1,
+  "news/IREN financing data center loan": 1
  },
  "leads_1h": {
-  "official/new": 2,
-  "official/reviewed": 6
+  "official/new": 3,
+  "official/reviewed": 2
  },
  "decisions_1h": {
   "evaluated": 2
@@ -132,12 +132,16 @@
    2,
    0.06
   ],
+  "selftest": [
+   7,
+   0.061
+  ],
   "triage": [
-   75,
-   0.025
+   65,
+   0.022
   ]
  },
- "untriaged": 0,
+ "untriaged": 1,
  "missions_24h": {
   "done": 63,
   "failed: messages.N.content.N: Invalid `encrypted_content` in `search_result` block": 36,
@@ -147,7 +151,7 @@
  "missions_waiting": 5,
  "opus_queue": {
   "waiting": 26,
-  "oldest_hours": 47.1,
+  "oldest_hours": 47.3,
   "in_work": 0
  },
  "health": {},
@@ -193,17 +197,14 @@
  ],
  "allowance_usd": {
   "day": 18.57,
-  "left": 8.65,
+  "left": 8.59,
   "readers": 3.25,
   "explore": -0.59,
   "evaluate": 0.93,
   "research": 3.97,
   "review": 0.93
  },
- "borrow_list": 18917,
- "disk_free_gb": 93.5,
- "errors_since_start": {
-  "tradebot.collectors._safe_page:240 WARNING": 45,
-  "tradebot.telegram.listen_forever:484 ConnectError": 2
- }
+ "borrow_list": 18888,
+ "disk_free_gb": 93.0,
+ "errors_since_start": {}
 }
