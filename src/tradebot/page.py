@@ -21,7 +21,7 @@ SPEND = {"readers": "Two readers", "explore": "Explorers", "evaluate": "Sonnet's
 
 
 def _t(x: Any, n: int = 160) -> str:
-    """Text from the news or a model, safe inside a table: no keys, no links, no markup, no line breaks. The keys go first: once a "_" is escaped, no filter knows them any more."""
+    """Text from the news or a model, safe inside a list: no keys, no links, no markup, no line breaks. The keys go first: once a "_" is escaped, no filter knows them any more."""
     from .feed import public
     from .telegram import redact
     s = " ".join(re.sub(r"(?i)\b(?:https?|ftp)://\S+|\bwww\.\S+|\S+@\S+\.\w+", "", redact(public(str(x or "")))).split())
@@ -29,12 +29,13 @@ def _t(x: Any, n: int = 160) -> str:
     return re.sub(r"([\\`*_\[\]<>|~#@])", r"\\\1", s).replace("\\@", "@\u200b")
 
 
-def _table(head: str, rows: list[list[str]]) -> list[str]:
-    cols = head.split("|")
-    return ["| " + " | ".join(cols) + " |", "|" + "---|" * len(cols), *("| " + " | ".join(r) + " |" for r in rows), ""]
+def _entry(head: str, *lines: str) -> str:
+    """One item of a list, a line for each part. No tables: on a phone they become tall empty boxes with the reasons out of sight."""
+    return "- " + "  \n  ".join([head, *(x for x in lines if x)])
 
 
 _day = lambda d: f"{d:%-d %b}" if d else "-"
+_when = lambda s: _day(dt.date.fromisoformat(s[:10]))
 _bet = lambda down: "falls" if down else "rises"
 
 
@@ -56,17 +57,19 @@ def _holding() -> list[str]:
         since, why, who = mine.get(p["symbol"], (None, "", ""))
         if p["symbol"] == hedge.symbol():
             why, who = "bets against the whole market, so that the rest is about the stocks and not about the market's mood", "protection"
-        rows.append([_t(p["symbol"]), _bet(q < 0), _day(since), f"{paid:,.2f}", f"{now:,.2f}", f"{review._pct((now / paid - 1) * (1 if q > 0 else -1))} ({review._usd(float(p['unrealized_pl']))})", _t(who), _t(why)])
-    out = _table("Stock|We bet it|Since|Paid|Now|Result|Idea by|Why", rows) if rows else ["Nothing right now.", ""]
+        rows.append(_entry(f"**{_t(p['symbol'])} {_bet(q < 0)}**: {review._pct((now / paid - 1) * (1 if q > 0 else -1))} ({review._usd(float(p['unrealized_pl']))})"
+                           + (f" since {_day(since)}" if since else "") + f", {'bought' if q > 0 else 'sold short'} at {paid:,.2f}, now {now:,.2f}", f"{_t(who)}: {_t(why, 300)}"))
+    out = [*rows, ""] if rows else ["Nothing right now.", ""]
     return out + ([f"Waiting for the next open: {', '.join(waits[:12])}", ""] if waits else [])
 
 
 def _closed(days: int = 14) -> list[str]:
     with session() as db:
-        rows = [[_day(p.closed_at), _t(p.symbol), _bet(p.side == "sell"), review._usd(p.pnl_usd or 0), _t(review.WHY.get(p.exit_reason or "", p.exit_reason)), _t(review._who(th)), _t(th.driver if th else p.rationale)]
+        rows = [_entry(f"**{_t(p.symbol)} {_bet(p.side == 'sell')}**: {review._usd(p.pnl_usd or 0)}, closed {_day(p.closed_at)} ({_t(review.WHY.get(p.exit_reason or '', p.exit_reason))})",
+                       f"{_t(review._who(th))}: {_t(th.driver if th else p.rationale)}")
                 for p, th in db.execute(select(Proposal, Thesis).outerjoin(Thesis, Thesis.id == Proposal.thesis_id)
-                                        .where(Proposal.closed_at >= utcnow() - dt.timedelta(days=days), Proposal.role == "main").order_by(Proposal.closed_at.desc()).limit(25))]
-    return _table("Closed|Stock|We bet it|Result|How it ended|Idea by|Why we did it", rows) if rows else ["None.", ""]
+                                        .where(Proposal.closed_at >= utcnow() - dt.timedelta(days=days), Proposal.role == "main").order_by(Proposal.closed_at.desc()).limit(20))]
+    return [*(rows or ["None."]), ""]
 
 
 def _ideas(days: int = 7) -> list[str]:
@@ -78,9 +81,9 @@ def _ideas(days: int = 7) -> list[str]:
         doing = lambda t: ("in it" if orders.get(t.id) == "filled" else "order waiting" if orders.get(t.id) in ("proposed", "approved", "submitted") and t.status == "open" else
                            "traded, over" if orders.get(t.id) == "closed" else "dropped" if t.status == "killed" else "over" if t.status != "open" else "watching" if t.tier == "watch" else "not traded")
         rank = ["in it", "order waiting", "watching", "not traded", "traded, over", "over", "dropped"]
-        rows = [[_day(t.opened_at), _t(t.ticker), _bet(t.direction == "short"), f"{t.probability:.0%}" if t.probability else "not given", doing(t),
-                 _t(review._who(t)), _t(t.driver, 220)] for t in sorted(last.values(), key=lambda t: rank.index(doing(t)))[:20]]
-    return _table("Found|Stock|We think it|Chance|Doing|By|What is happening", rows) if rows else ["None this week.", ""]
+        rows = [_entry(f"**{_t(t.ticker)} {_bet(t.direction == 'short')}**: {doing(t)}, {_t(review._who(t))}, {_day(t.opened_at)}" + (f", chance {t.probability:.0%}" if t.probability else ""),
+                       _t(t.driver, 220)) for t in sorted(last.values(), key=lambda t: rank.index(doing(t)))[:12]]
+    return [*(rows or ["None this week."]), ""]
 
 
 def _thrown(days: int = 3) -> list[str]:
@@ -89,7 +92,7 @@ def _thrown(days: int = 3) -> list[str]:
     rows = [x for x in ledger.load("leads") if x["stance"] == "rejected" and x["flagged"] >= since and x.get("stage") in who and "no reason given" not in x.get("reason", "")]
     rows.sort(key=lambda x: x["flagged"], reverse=True)
     rows.sort(key=lambda x: list(who).index(x["stage"]))
-    return _table("Day|Stock|The idea|Thrown away by|Because", [[x["flagged"][5:], _t(x["ticker"]), _t(x["idea"], 120), who[x["stage"]], _t(x.get("reason"), 200)] for x in rows[:12]]) if rows else ["None.", ""]
+    return [*([_entry(f"**{_t(x['ticker'])}**, by {who[x['stage']]}, {_when(x['flagged'])}", f"The idea: {_t(x['idea'], 140)}", f"Why not: {_t(x.get('reason'), 220)}") for x in rows[:10]] or ["None."]), ""]
 
 
 def _reasons() -> list[str]:
@@ -107,8 +110,9 @@ def _reasons() -> list[str]:
     for x, ok in sorted(said, key=lambda y: y[0]["flagged"], reverse=True):
         if x["stance"] != "rejected":
             last.setdefault(x["ticker"], (x, ok))
-    return out + _table("Day|Stock|We said|Reason right?|Price, our way|What really happened", [[x["flagged"][5:], _t(x["ticker"]), _t(x["idea"], 160), "yes" if ok else "no",
-                        review._pct((x.get("final") or {}).get("edge")), _t(x["judgement"].get("actual_driver") or x["judgement"].get("notes"), 260)] for x, ok in list(last.values())[:10]])
+    price = lambda x: f", price {review._pct(x['final']['edge'])} our way in ten sessions" if (x.get("final") or {}).get("edge") is not None else ""
+    return out + [_entry(f"**{_t(x['ticker'])}: {'right' if ok else 'wrong'}**, {_when(x['flagged'])}{price(x)}", f"We said: {_t(x['idea'], 180)}",
+                         f"What happened: {_t(x['judgement'].get('actual_driver') or x['judgement'].get('notes'), 260)}") for x, ok in list(last.values())[:8]] + [""]
 
 
 def _working() -> list[str]:
@@ -126,7 +130,8 @@ def _money() -> list[str]:
         read = db.scalar(select(func.count()).select_from(Decision).where(Decision.kind == "read_twice", Decision.ts >= now - dt.timedelta(hours=24))) or 0
     first = now.replace(hour=0, minute=0, second=0, microsecond=0)
     parts = ", ".join(f"{SPEND[g]} ${budget._spent(first, budget.GROUPS[g][1]):.2f}" for g in SPEND)
-    return [f"${month:.0f} this month, ${day:.2f} in the last 24 hours. Today: {parts}.", "", f"In the last 24 hours it looked at {items:,} items and read {read} ideas twice.", ""]
+    from .config import get_settings
+    return [f"${month:.0f} this month of the ${get_settings().pipeline_budget:.0f} it may spend, ${day:.2f} in the last 24 hours. Today: {parts}.", "", f"In the last 24 hours it looked at {items:,} items and read {read} ideas twice.", ""]
 
 
 PARTS: tuple[tuple[str, Callable[[], list[str]]], ...] = (

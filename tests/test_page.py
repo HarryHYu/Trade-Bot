@@ -28,10 +28,10 @@ def test_the_page_shows_what_is_held_and_why(world, monkeypatch):  # noqa: F811
         s.add(db.Thesis(ticker="QQQQ", driver="no numbers", mechanism="", direction="short", probability=0, expected_move_pct=5, horizon_days=10, tier="watch"))
     ledger.reject("ABC", "short", "sonnet", "too thin | really", "a rumour")
     text = page.build()["README.md"]
-    row = next(x for x in text.splitlines() if x.startswith("| XYZ | rises") and "Record" in x)
-    assert row.count(" | ") == 7 and "evil" not in text and "<img" not in text.replace("\\<", "") and "@someone" not in text
-    assert "an older look" not in text and "| QQQQ | falls | not given | watching |" in text
-    assert "| ABC |" in text and "too thin \\| really" in text and "Not available" not in text
+    row = text.split("- **XYZ rises**")[1].splitlines()
+    assert "bought at" in row[0] and row[0].endswith("  ") and row[1].startswith("  Opus: Record \\| players !") and "evil" not in text and "<img" not in text.replace("\\<", "") and "@someone" not in text
+    assert "an older look" not in text and "- **QQQQ falls**: watching, Opus, " in text and "chance 0%" not in text
+    assert "- **ABC**, by Sonnet" in text and "too thin \\| really" in text and "Not available" not in text
 
 
 def test_no_key_and_no_link_gets_through_the_escaping(world, monkeypatch):  # noqa: F811
@@ -52,7 +52,7 @@ def test_an_idea_that_is_over_is_not_called_watching(world):  # noqa: F811
             s.add(db.Thesis(id=50 + i, ticker=f"T{i}", driver="d", mechanism="", direction="short", probability=.5, expected_move_pct=5, horizon_days=10, tier=tier, status=status))
             if order:
                 s.add(db.Proposal(thesis_id=50 + i, symbol=f"T{i}", side="sell", qty=1, entry_ref_price=1, notional=1, state=order, client_order_id=f"c{i}"))
-    got = {r.split(" | ")[1]: r.split(" | ")[4] for r in page._ideas() if r.startswith("| ") and "| T" in r}
+    got = {r[4:6]: r.split("**: ")[1].split(", Opus")[0] for r in page._ideas() if r.startswith("- **T")}
     assert got == {"T0": "watching", "T1": "dropped", "T2": "over", "T3": "not traded", "T4": "order waiting", "T5": "in it", "T6": "traded, over", "T7": "dropped"}
 
 
@@ -66,7 +66,7 @@ def test_what_was_judged_here_shows_without_asking_for_prices(world, monkeypatch
     ledger._judgements_file().write_text(json.dumps({"L1|AAA|2026-12-20": J("played_out", "right_reason") | {"ticker": "AAA", "flagged": "2026-12-20"}}))
     text = page.build()["README.md"]
     assert "**1 of 3 (33%)** of the ideas we kept" in text and "threw away, 1 of 1 (100%) came true all the same" in text and "Another 1 cannot" in text
-    assert "| 12-20 | AAA | ships wait | yes | - | the port reopened \\| for real |" in text and "| CCC |" not in text.split("Were our reasons right?")[1] and not asked
+    assert "- **AAA: right**, 20 Dec  \n  We said: ships wait  \n  What happened: the port reopened \\| for real\n" in text and "BBB: wrong" in text and "**CCC:" not in text and not asked
 
 
 def test_a_broken_part_leaves_the_rest(world, monkeypatch):  # noqa: F811
