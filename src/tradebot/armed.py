@@ -23,8 +23,8 @@ class TriggerMatch(BaseModel):
     reason: str
 
 
-def _really_happened(desc: str, direction: str, item: tuple) -> TriggerMatch:
-    """Keywords only say the words appear. Haiku reads the item and says whether the condition itself is now true."""
+def _really_happened(desc: str, direction: str, item: tuple, set_on: dt.datetime) -> TriggerMatch:
+    """Keywords only say the words appear. Haiku reads the item and says whether the condition itself became true after the trigger was set."""
     from .config import get_settings
     from .llm import claude
     _, title, url, text, published = item
@@ -32,8 +32,10 @@ def _really_happened(desc: str, direction: str, item: tuple) -> TriggerMatch:
         "evaluate_trigger", get_settings().triage_model,
         "You check whether a news item satisfies a trading trigger. satisfied=true only if the item reports that the "
         "condition HAS happened, for the company the trigger is about, as new information. False if it is denied, only "
-        "expected, called for, proposed or possible, if it concerns another company, or if it is old news.",
-        f"TRIGGER ({direction}): {desc}\n\nITEM published {published}\n{title}\n{url or ''}\n{(text or '')[:3000]}",
+        "expected, called for, proposed, conditional, unconfirmed or possible, if it concerns another company, or if it is old news. News sites "
+        "and the search tool often serve articles that are months or years old: the event must have happened after the trigger was set. When "
+        "the item has no publication date and its text does not show when the event happened, satisfied=false.",
+        f"TODAY {utcnow():%d %B %Y}. TRIGGER set on {set_on:%d %B %Y} ({direction}): {desc}\n\nITEM published {published or '(date unknown)'}\n{title}\n{url or ''}\n{(text or '')[:3000]}",
         TriggerMatch, max_tokens=1000)
 
 
@@ -105,7 +107,7 @@ def check() -> list[str]:
                         and all(k in f"{i.title or ''} {i.text[:2000]}".lower() for k in kws)][:3]
             for h in hits:
                 try:
-                    m = _really_happened(desc, direction, h)
+                    m = _really_happened(desc, direction, h, created)
                 except Exception:
                     log.exception("trigger check failed for armed order %s", oid)
                     break

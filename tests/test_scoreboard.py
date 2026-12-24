@@ -55,3 +55,14 @@ def test_buying_everything_in_a_rising_group_is_not_skill(desk):
     t = scoreboard.trades(scoreboard.relative(ledger.load("reads")))
     assert all(r["move"] >= 0 for r in ledger.load("reads")) and t["mean"] < 0.1    # every stock rose, yet no edge is shown
     assert "ranking" in scoreboard.summary()
+
+
+def test_a_read_is_looked_at_again_after_ten_and_twenty_sessions(desk):
+    for i in range(10):
+        add(desk, f"T{i}", 29, read(), read(), i > 4)
+    add(desk, "T1", 12, read(), read(), True)
+    assert scoreboard.update() == 11 and "move20" not in ledger.load("reads")[0]
+    scoreboard.update()
+    old = [r for r in ledger.load("reads") if "move20" in r]
+    assert len(old) == 10 and old[1]["move10"] == pytest.approx((1.01 ** 10 - 1) * 100, abs=.01) and old[1]["move20"] == pytest.approx((1.01 ** 20 - 1) * 100, abs=.01)
+    assert len(scoreboard.relative(ledger.load("reads"), "move20")) == 10

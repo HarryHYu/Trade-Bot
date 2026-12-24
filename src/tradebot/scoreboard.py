@@ -16,16 +16,17 @@ from .db import Decision, Item, Lead, select, session, utcnow
 
 log = logging.getLogger(__name__)
 SESSIONS, MIN_PEERS, CAP = 5, 6, 20.0
+LATER = (10, 20)      # also looked at, because in the tests the ideas went on paying after the fifth session (knowledge/replay/2026-12/holding.md)
 
 
-def _outcome(ticker: str, read_at: dt.datetime) -> dict[str, Any] | None:
-    """Benchmark-relative percent move of a long from the first open after the read to the fifth close; None until it is over."""
+def _outcome(ticker: str, read_at: dt.datetime, sessions: int = SESSIONS) -> dict[str, Any] | None:
+    """Benchmark-relative percent move of a long from the first open after the read to the fifth (or a later) close; None until it is over."""
     from . import market
     from .simbroker import fx_to_usd
     from .readers import _done
     b = _done(market.bars(ticker, "6mo"), ticker)
-    f = [x for x in b if x["t"] > read_at][:SESSIONS]
-    if len(f) < SESSIONS:
+    f = [x for x in b if x["t"] > read_at][:sessions]
+    if len(f) < sessions:
         return None
     before = [x for x in b if x["t"] <= read_at][-20:]
     ix = market.bars(ledger.benchmark_for(ticker), "6mo")
@@ -65,17 +66,29 @@ def update(max_new: int = 150) -> int:
                             p=round((p["a"]["p_beat_5d"] + p["b"]["p_beat_5d"]) / 2, 4),
                             score=round(sum((r["p_beat_5d"] - .5) * sign(r) for r in (p["a"], p["b"])) / 2, 4),
                             driver=p["a"]["driver"][:140]) | o)
-    if new:
+    later, at = 0, {d[0]: d[1] for d in ds}
+    for r in rows:
+        if r["id"] in at and f"move{LATER[-1]}" not in r and at[r["id"]] <= now - dt.timedelta(days=28) and later < max_new:
+            try:
+                o = {f"move{n}": _outcome(r["ticker"], at[r["id"]], n) for n in LATER}
+            except Exception as e:
+                log.info("no later outcome for %s: %s", r["ticker"], type(e).__name__)
+                continue
+            if all(o.values()):
+                r.update({k: v["move"] for k, v in o.items()})
+                later += 1
+    if new or later:
         ledger.save("reads", rows + new)
     return len(new)
 
 
-def relative(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def relative(rows: list[dict[str, Any]], key: str = "move") -> list[dict[str, Any]]:
     """Adds `rel`: the move minus the average of the other ideas entered the same day. Days with fewer than six ideas are left out."""
+    rows = [r for r in rows if key in r]
     by = defaultdict(list)
     for r in rows:
-        by[r["day"]].append(r["move"])
-    return [r | {"rel": r["move"] - (sum(by[r["day"]]) - r["move"]) / (len(by[r["day"]]) - 1)} for r in rows if len(by[r["day"]]) >= MIN_PEERS]
+        by[r["day"]].append(r[key])
+    return [r | {"rel": r[key] - (sum(by[r["day"]]) - r[key]) / (len(by[r["day"]]) - 1)} for r in rows if len(by[r["day"]]) >= MIN_PEERS]
 
 
 def _ranks(v: list[float]) -> list[float]:
@@ -118,4 +131,9 @@ def summary() -> str:
         t = trades(sub)
         if t:
             out.append(f"  {name}: {t['n']} on {t['days']} days, {t['right']:.0%} right, {t['mean']:+.1f}% each (90% range {t['low']:+.1f} to {t['high']:+.1f})")
+    for n in LATER:
+        for name, side in (("longs", 1), ("shorts", -1)):
+            t = trades([x for x in relative(ledger.load("reads"), f"move{n}") if x["side"] == side])
+            if t:
+                out.append(f"  {name} both agree, held {n} sessions: {t['n']}, {t['right']:.0%} right, {t['mean']:+.1f}% each ({t['low']:+.1f} to {t['high']:+.1f})")
     return "\n".join(out)

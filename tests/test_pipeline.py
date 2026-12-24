@@ -230,7 +230,7 @@ def test_event_trigger_ignores_own_items_and_denials(world, monkeypatch):
     from tradebot import armed
     checked = []
 
-    def happened(desc, direction, item):
+    def happened(desc, direction, item, set_on):
         checked.append(item[1])
         return armed.TriggerMatch(satisfied="pulled" in item[1] and "not" not in item[1], reason="r")
     monkeypatch.setattr(armed, "_really_happened", happened)
@@ -252,6 +252,16 @@ def test_event_trigger_ignores_own_items_and_denials(world, monkeypatch):
     tid2 = _watch()
     armed.arm(tid2, [brain.Trigger(kind="event", direction="short", keywords=["xyz", "loan"], description="again")])
     assert armed.check() == []                                   # one re-check per ticker per day
+
+
+def test_the_reader_of_a_trigger_knows_the_dates(world, monkeypatch):
+    import datetime as dt
+    from types import SimpleNamespace
+    from tradebot import armed, llm
+    said = []
+    monkeypatch.setattr(llm, "claude", lambda: SimpleNamespace(parse=lambda *a, **k: said.append(a) or armed.TriggerMatch(satisfied=False, reason="old")))
+    armed._really_happened("XYZ stock offering", "short", (1, "XYZ equity rights offering", None, "December 2023", None), dt.datetime(2026, 12, 20))
+    assert "TRIGGER set on 20 December 2026" in said[0][3] and "ITEM published (date unknown)" in said[0][3]
 
 
 def test_watch_ideas_do_not_get_the_full_diligence(world, monkeypatch):
