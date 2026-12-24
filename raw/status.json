@@ -1,32 +1,32 @@
 {
- "at": "2026-12-24T14:52:30",
+ "at": "2026-12-24T15:22:30",
  "started": "2026-12-24T12:20:30",
  "code": "8dc4cc17fa",
  "items_24h": {
-  "sec/4": 804,
-  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 384,
-  "sec/8-K": 150,
+  "sec/4": 771,
+  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 360,
+  "sec/8-K": 147,
   "sec/6-K": 130,
-  "news/consumer-heat": 117,
+  "news/consumer-heat": 116,
   "news/diesel crack spread": 102,
-  "gnews-roblox": 83,
-  "news/supply-shocks": 78,
-  "news/animal-disease": 74,
-  "news/Japan Tobacco Imperial": 73,
+  "gnews-roblox": 78,
+  "news/supply-shocks": 73,
+  "news/animal-disease": 72,
+  "news/Japan Tobacco Imperial": 68,
   "news/cyber": 56,
   "gnews-oil": 54,
-  "news/oil-supply": 53,
+  "news/oil-supply": 52,
   "news/Imperial Brands Altria extension": 49,
   "news/trade-rules": 46,
   "sec/EFFECT": 39,
   "news/takeovers": 38,
-  "news/IREN financing": 35,
   "news/DayOne licence": 34,
-  "news/datacenters": 31,
+  "news/IREN financing": 33,
+  "news/datacenters": 33,
   "reuters-business": 31,
-  "news/chips": 28,
+  "news/chips": 30,
   "news/Imperial Brands due diligence": 27,
-  "news/recalls": 26,
+  "news/recalls": 25,
   "news/S&P Nvidia downgrade": 24
  },
  "leads_24h": {
@@ -35,8 +35,7 @@
   "evaluated/filtered": 7,
   "evaluated/new": 3,
   "filing/reviewed": 1,
-  "official/new": 1,
-  "official/reviewed": 99,
+  "official/reviewed": 102,
   "results/reviewed": 2
  },
  "decisions_24h": {
@@ -65,7 +64,7 @@
   ],
   "evaluate": [
    27,
-   0.845
+   0.855
   ],
   "evaluate_emergency": [
    4,
@@ -100,40 +99,39 @@
    0.017
   ],
   "triage": [
-   3208,
-   0.755
+   3109,
+   0.734
   ]
  },
  "items_1h": {
-  "gnews-roblox": 7,
-  "gnews-oil": 6,
-  "news/Japan Tobacco Imperial": 5,
-  "news/animal-disease": 5,
-  "news/consumer-heat": 5,
-  "news/Altria does not intend Imperial": 3,
+  "news/chips": 7,
+  "news/Japan Tobacco Imperial": 4,
+  "gnews-oil": 3,
   "news/IREN financing": 3,
-  "news/Imperial Brands Altria extension": 3,
-  "news/Trump Media offering": 3,
-  "news/chips": 3,
+  "news/consumer-heat": 3,
+  "news/datacenters": 3,
+  "news/oil-supply": 3,
+  "news/takeovers": 3,
   "news/trade-rules": 3,
   "news/JKM spot LNG weekly": 2,
+  "news/Kolon TissueGene FDA": 2,
   "news/Megaspeed indictment": 2,
-  "news/Petronet board meeting results": 2,
+  "news/Micron guidance fiscal second quarter": 2,
   "news/UKMTO tanker struck": 2,
-  "news/diesel crack spread": 2,
-  "news/oil-supply": 2,
-  "news/Anthropic covered interest TeraWulf": 1,
-  "news/Applied Digital Delta Forge notes priced": 1,
-  "news/Avio Iceye golden power": 1,
+  "news/activists": 2,
+  "news/animal-disease": 2,
+  "news/recalls": 2,
+  "gnews-roblox": 1,
   "news/Avio golden power": 1,
+  "news/BIS advanced computing licence Southeast": 1,
+  "news/BIS licence ByteDance Malaysia": 1,
   "news/Baltic TD3C": 1,
-  "news/Frontline fourth quarter results date": 1,
-  "news/IREN Mackenzie": 1,
-  "news/IREN Microsoft financing": 1
+  "news/IREN at-the-market increase": 1,
+  "news/IREN sales agreement increase": 1,
+  "news/Imperial Brands Altria extension": 1
  },
  "leads_1h": {
-  "official/new": 1,
-  "official/reviewed": 2
+  "official/reviewed": 3
  },
  "decisions_1h": {
   "closed": 1,
@@ -144,14 +142,14 @@
  "spend_1h": {
   "evaluate": [
    2,
-   0.049
+   0.051
   ],
   "triage": [
-   70,
-   0.019
+   56,
+   0.016
   ]
  },
- "untriaged": 1,
+ "untriaged": 0,
  "missions_24h": {
   "done": 47,
   "failed: messages.N.content.N: Invalid `encrypted_content` in `search_result` block": 7
@@ -159,7 +157,7 @@
  "missions_waiting": 5,
  "opus_queue": {
   "waiting": 17,
-  "oldest_hours": 37.9,
+  "oldest_hours": 38.4,
   "in_work": 0
  },
  "health": {},
@@ -214,17 +212,17 @@
  ],
  "allowance_usd": {
   "day": 18.57,
-  "left": 5.72,
+  "left": 5.69,
   "readers": 2.88,
   "explore": -0.59,
-  "evaluate": 0.69,
+  "evaluate": 0.66,
   "research": 1.82,
   "review": 0.93
  },
  "borrow_list": 18645,
  "disk_free_gb": 93.0,
  "errors_since_start": {
-  "tradebot.collectors._safe_page:240 WARNING": 45,
-  "tradebot.telegram.listen_forever:484 ConnectError": 2
+  "tradebot.collectors._safe_page:240 WARNING": 54,
+  "tradebot.telegram.listen_forever:484 ConnectError": 3
  }
 }
