@@ -1,33 +1,33 @@
 {
- "at": "2026-12-24T16:22:30",
+ "at": "2026-12-24T16:52:30",
  "started": "2026-12-24T12:20:30",
  "code": "8dc4cc17fa",
  "items_24h": {
-  "sec/4": 688,
-  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 312,
-  "sec/8-K": 144,
+  "sec/4": 646,
+  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 288,
+  "sec/8-K": 143,
   "sec/6-K": 130,
-  "news/consumer-heat": 112,
-  "news/diesel crack spread": 102,
-  "gnews-roblox": 77,
-  "news/supply-shocks": 74,
-  "news/animal-disease": 66,
+  "news/consumer-heat": 111,
+  "news/diesel crack spread": 109,
+  "gnews-roblox": 76,
+  "news/supply-shocks": 73,
+  "news/animal-disease": 67,
   "news/Japan Tobacco Imperial": 61,
-  "news/cyber": 55,
-  "news/oil-supply": 53,
+  "news/cyber": 56,
   "gnews-oil": 52,
+  "news/oil-supply": 52,
   "news/Imperial Brands Altria extension": 45,
   "news/trade-rules": 42,
   "sec/EFFECT": 39,
+  "news/datacenters": 38,
   "news/takeovers": 37,
-  "news/datacenters": 34,
-  "news/IREN financing": 33,
+  "news/IREN financing": 32,
   "news/chips": 31,
   "reuters-business": 31,
-  "news/recalls": 27,
-  "news/Imperial Brands due diligence": 24,
+  "news/recalls": 26,
   "roblox/top-earning": 24,
-  "roblox/top-playing-now": 24
+  "roblox/top-playing-now": 24,
+  "steam/players": 24
  },
  "leads_24h": {
   "emergency/dismissed": 1,
@@ -99,54 +99,46 @@
    0.017
   ],
   "triage": [
-   2878,
-   0.683
+   2816,
+   0.674
   ]
  },
  "items_1h": {
-  "news/Raylan Finance notes": 11,
-  "news/consumer-heat": 6,
-  "news/supply-shocks": 5,
-  "gnews-roblox": 4,
-  "news/IREN financing": 4,
+  "news/diesel crack spread": 7,
+  "news/supply-shocks": 6,
+  "news/Micron guidance fiscal second quarter": 4,
+  "news/consumer-heat": 4,
+  "news/datacenters": 4,
   "news/chips": 3,
-  "news/recalls": 3,
+  "news/collapses": 3,
+  "news/DataOne Vineland": 2,
+  "news/Hormuz LNG tanker": 2,
   "news/IREN at-the-market increase": 2,
-  "news/Imperial Brands Altria extension": 2,
-  "news/Micron guidance fiscal second quarter": 2,
-  "news/Oracle OpenAI contract": 2,
-  "news/collapses": 2,
-  "news/critical-minerals": 2,
+  "news/IREN financing": 2,
+  "news/Nvidia Nasdaq deficiency": 2,
+  "news/Nvidia receives Nasdaq notice": 2,
   "news/cyber": 2,
-  "news/oil-supply": 2,
+  "news/fda": 2,
+  "news/strikes": 2,
+  "news/trade-rules": 2,
+  "gnews-roblox": 1,
   "news/Avio golden power": 1,
-  "news/Gigabyte December revenue": 1,
-  "news/Hormuz LNG tanker": 1,
+  "news/CoreWeave equity offering": 1,
+  "news/DayOne licence": 1,
+  "news/Frontline FRO": 1,
+  "news/Hormuz reopening agreement": 1,
   "news/Hormuz transits resume": 1,
-  "news/IREN 6-K": 1,
-  "news/IREN at-the-market": 1,
-  "news/Icahn Enterprises bondholders": 1,
-  "news/Japan Tobacco Imperial": 1,
-  "news/Nvidia Taiwan export shipments review": 1,
-  "news/Nvidia receives Nasdaq notice": 1
+  "news/IREN 6-K": 1
  },
- "leads_1h": {
-  "official/reviewed": 1
- },
- "decisions_1h": {
-  "evaluated": 1
- },
+ "leads_1h": {},
+ "decisions_1h": {},
  "spend_1h": {
-  "evaluate": [
-   1,
-   0.022
-  ],
   "triage": [
-   54,
-   0.014
+   64,
+   0.018
   ]
  },
- "untriaged": 0,
+ "untriaged": 1,
  "missions_24h": {
   "done": 47,
   "failed: messages.N.content.N: Invalid `encrypted_content` in `search_result` block": 7
@@ -154,7 +146,7 @@
  "missions_waiting": 5,
  "opus_queue": {
   "waiting": 17,
-  "oldest_hours": 39.4,
+  "oldest_hours": 39.9,
   "in_work": 0
  },
  "health": {},
@@ -209,7 +201,7 @@
  ],
  "allowance_usd": {
   "day": 18.57,
-  "left": 5.65,
+  "left": 5.64,
   "readers": 2.88,
   "explore": -0.59,
   "evaluate": 0.64,
@@ -219,7 +211,7 @@
  "borrow_list": 18807,
  "disk_free_gb": 93.0,
  "errors_since_start": {
-  "tradebot.collectors._safe_page:240 WARNING": 72,
-  "tradebot.telegram.listen_forever:484 ConnectError": 4
+  "tradebot.collectors._safe_page:240 WARNING": 81,
+  "tradebot.telegram.listen_forever:484 ConnectError": 5
  }
 }
