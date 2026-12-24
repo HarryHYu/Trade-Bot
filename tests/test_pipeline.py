@@ -106,7 +106,7 @@ def test_full_autonomous_chain(world):
     assert trade["status"] == "closed" and trade["exit_reason"] == "stop"
     text = review.build()
     assert "sonnet" in ledger.source_summary() and "opus" in ledger.source_summary()
-    assert "DAILY REVIEW" in text and "Opus theses" in text and "Scorecard: 1 closed" in text
+    assert "DAILY REVIEW" in text and "1 new theses" in text and "(Opus)" in text and "Scorecard: 1 closed" in text
 
 
 def test_watch_theses_go_back_to_opus(tmp_path):

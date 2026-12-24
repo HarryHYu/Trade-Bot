@@ -78,3 +78,61 @@ def test_the_reason_a_mission_failed_is_fit_for_a_public_file():
            "see https://x.y/a?key=1 for org 1b2c3d4e-1111-2222-3333-444455556666 sk-ant-abc'}, 'request_id': 'req_011'}")
     assert feed.why(raw) == "messages.N.content.N: bad block, see .. for org .. .."
     assert feed.why(None) == "no reason kept" and feed.why("explore: model refused") == "explore: model refused"
+
+
+def test_with_no_other_account_left_the_call_is_repeated_and_nothing_is_lost(two):
+    c, asked, fail = two
+    c._skip.add(1)
+    boom = _error(anthropic.RateLimitError, 429, "slow down")
+    real, n = c.clients[0].beta.messages.stream, []
+
+    def stream(**kw):
+        st = real(**kw)
+        if len(kw["messages"]) == 5 and not n:
+            n.append(1)
+            st.get_final_message = lambda: (_ for _ in ()).throw(boom)
+        return st
+    c.clients[0].beta.messages.stream = stream
+    assert _go(c) == "done by 0" and n and asked == [(0, 1), (0, 3), (0, 5), (0, 7)]
+
+
+def test_an_ordinary_error_does_not_start_the_conversation_again(two):
+    c, asked, fail = two
+    fail[0] = (5, _error(anthropic.BadRequestError, 400, "something else"))
+    c._skip.add(0)                                 # another thread found this key at its limit meanwhile
+    c._pick = lambda: 0
+    with pytest.raises(anthropic.BadRequestError):
+        _go(c)
+    assert asked == [(0, 1), (0, 3)]
+
+
+def test_a_key_at_its_limit_rests_and_comes_back(monkeypatch, tmp_path):
+    db.init_db(f"sqlite:///{tmp_path}/k.db")
+    monkeypatch.setenv("ANTHROPIC_API_KEYS", "sk-ant-api-one,sk-ant-api-two")
+    llm.get_settings.cache_clear()
+    c = llm.Claude()
+    first = c._pick()
+
+    def fn(client):
+        if client is c.clients[first]:
+            raise _error(anthropic.RateLimitError, 429, "slow down")
+        return NS(stop_reason="end_turn", usage=_usage(), content=[])
+    c._call("x", "claude-haiku-5-5", fn)
+    assert first in c._skip and c._pick() != first
+    now = llm.time.time()
+    monkeypatch.setattr(llm.time, "time", lambda: now + 1000)
+    assert c._pick() == first and first not in c._skip
+    llm.get_settings.cache_clear()
+
+
+def test_chat_carries_on_in_another_account_without_what_only_the_first_can_read():
+    from tradebot.chat import _portable
+    msgs = [{"role": "user", "content": "hi"},
+            {"role": "assistant", "content": [{"type": "thinking", "thinking": "", "signature": "s"}, {"type": "server_tool_use", "id": "a", "name": "web_search", "input": {}},
+                                              {"type": "web_search_tool_result", "tool_use_id": "a", "content": [{"encrypted_content": "zz"}]},
+                                              {"type": "text", "text": "found", "citations": [{"encrypted_index": "zz"}]}, {"type": "tool_use", "id": "t", "name": "x", "input": {"q": 1}, "caller": None}]},
+            {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "t", "content": "ok"}]},
+            {"role": "assistant", "content": [{"type": "server_tool_use", "id": "b", "name": "web_search", "input": {}}, {"type": "text", "text": "so far"}]}]
+    out = _portable(msgs)
+    assert "zz" not in str(out) and "thinking" not in str(out) and [m["role"] for m in out] == ["user", "assistant", "user"]
+    assert out[1]["content"] == [{"type": "text", "text": "found"}, {"type": "tool_use", "id": "t", "name": "x", "input": {"q": 1}}]

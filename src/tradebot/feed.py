@@ -18,7 +18,7 @@ from sqlalchemy import func
 
 from . import ledger, scoreboard
 from .config import get_settings
-from .db import ApiUsage, ArmedOrder, Decision, Lead, Mission, Proposal, Thesis, kv_get, select, session, utcnow
+from .db import ApiUsage, ArmedOrder, Decision, Lead, Mission, Proposal, Thesis, kv_get, rules_todo, select, session, utcnow
 
 log = logging.getLogger(__name__)
 BRANCH = "desk-feed"
@@ -241,6 +241,9 @@ def status() -> dict[str, Any]:
         done = db.execute(select(Mission.status, Mission.notes).where(Mission.finished_at >= now - dt.timedelta(hours=24))).all()
         out["missions_24h"] = dict(Counter("done" if st == "done" else f"failed: {why(notes)}" for st, notes in done).most_common(12))
         out["missions_waiting"] = db.scalar(select(f.count()).select_from(Mission).where(Mission.status == "queued"))
+        size = lambda key: len(json.loads(kv_get(db, key, "null")) or [])
+        out["scan"] = {"day": kv_get(db, "scan_day"), "tries": json.loads(kv_get(db, "scan_tries", "{}")), "stocks": (json.loads(kv_get(db, "scan_movers", "null")) or {}).get("stocks"),
+                       "halted_last_month": size("scan_halts"), "doubled_last_month": size("scan_doubled"), "filings_on_file": size("newshares_seen"), "orders_to_make": rules_todo(db)}
         out["theses_24h"] = [dict(id=t.id, ticker=t.ticker, dir=t.direction, tier=t.tier, p=t.probability, move=t.expected_move_pct,
                                   source=(t.meta or {}).get("source", "opus")) for t in
                              db.scalars(select(Thesis).where(Thesis.opened_at >= now - dt.timedelta(hours=24)))]

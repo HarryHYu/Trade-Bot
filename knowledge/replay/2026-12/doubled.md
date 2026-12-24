@@ -39,3 +39,26 @@ comes from the smallest stocks, which are the hardest to borrow. Whether real sh
 **Built** (`src/tradebot/scan.py`): after each close every US-listed stock is looked at once. A double is shorted at the next open only if Interactive Brokers' list shows shares to borrow at 200% a year or less,
 with a stop at +50%, for five sessions, at about 1.5% of the account, at most five at a time. The ones that cannot be borrowed are tracked on paper, to see how much of the edge is out of reach.
 **How it is judged:** after 30 live trades the average must be above zero after costs, or it goes. Expect two or three a week and some losses of 50% or more of the position.
+
+## How long does it last? (24 Dec 2026)
+
+Against stocks of the same day, volatility and size, one case per stock in 20 sessions:
+
+| | Sessions 1 to 5 | Sessions 6 to 20 |
+|---|---|---|
+| Doubled, 2015 to May 2021 | -11.2% (317, t -6.4) | -7.3% (t -4.7) |
+| Doubled, June 2021 to Sep 2025 | -13.2% (497, t -8.9) | -15.7% (t -9.7) |
+| Doubled, since | -14.7% (218, t -6.4) | -15.8% (t -6.9) |
+| Halted, June 2021 to Sep 2025 | -13.9% (330, t -8.4) | -14.5% (t -9.0) |
+| Halted, since | -10.4% (165, t -3.6) | -19.0% (t -7.7) |
+| New shares, 2015 to 2021 | -3.6% (205, t -3.1) | -4.2% (t -2.9) |
+| New shares, 2022 to Sep 2025 | -3.5% (354, t -2.8) | -10.8% (t -7.5) |
+| New shares, since | -6.0% (190, t -3.9) | -5.9% (t -2.9) |
+
+(The halted rows are the ones that closed up.) So nobody buys any of the three for 28 days instead of 7. The rule for the longer ban, t of -2 or lower in every older period, was written down before the 2015 to 2021 numbers were
+looked at.
+
+**Holding the shorts longer does not pay.** With the live stop, costs and borrowing, 10 sessions make +3.2, +5.4 and +6.6% on doubled stocks against +4.9, +4.7 and +6.4% for five, and 20 sessions less: the fall goes on, but so do the
+borrowing bill and the squeezes. It stays at five sessions, which frees the place for the next one.
+
+**Does the ban change the readers?** No. Of the 550 long trades both readers agreed on in the three unseen sets, none was in a stock under one of these bans. It guards against a rare mistake; it does not improve the average.

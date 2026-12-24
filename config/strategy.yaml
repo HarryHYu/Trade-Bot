@@ -38,7 +38,8 @@ new_shares:
   min_price: 5
   dedupe_days: 14
   max_borrow_fee_pct: 100        # at 150% a year nothing was left in 2015 to 2025
-  flag_days: 7                   # nobody buys the stock for this long after the filing, and the readers are told
+  ban_days: 28                   # nobody buys the stock for this long after the filing, and the readers are told (sessions 6 to 20: another -4 to -11%)
+  flag_days: 7                   # the same after filings that only warn (424B, listing notice), tested for a week
   max_open: 8
   time_stop_days: 5
   exits: {stop_atr_mult: 2.0, breakeven_at_r: 99, trail_activate_r: 99, target_r_min: 10, risk_multiplier: 1.0}   # tested without a target

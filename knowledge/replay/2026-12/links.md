@@ -17,3 +17,9 @@ Against stocks of the same size and wildness, entry at the next open:
 
 **What it means for the desk.** "Its peers have moved and it has not" is no reason to trade. The market already knows the obvious relatives. A link is only worth something if it is one that prices do not show yet: a supplier,
 customer or landlord nobody groups with the headline name, with the affected share of sales from a filing. No rule was fixed from this and the 2015 to 2021 data was not opened for it.
+
+## Also nothing: chart and volume patterns (24 Dec 2026)
+
+Twenty patterns in stocks that trade $20M+ a day and cost $5+, October 2025 to December 2026, entry at the next open, compared with stocks of the same day, volatility and size: big one-day falls and rises, gaps that held or faded, new
+52-week highs with and without volume, heavy volume without a move, runs of 20 and 120 days. Over 5 and 20 sessions the strongest of the 40 results has a t of -2.6 (two strong days running, then -2.3% in 20 sessions), which is what
+luck gives with 40 tries. A buy needs a reason; none of these is one. Not taken to the older years.

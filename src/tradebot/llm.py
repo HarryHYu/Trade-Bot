@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import datetime as dt
 import logging
+import time
 from typing import Any, TypeVar
 
 import anthropic
@@ -26,6 +27,10 @@ PRICES = {
 }
 WEB_SEARCH_USD = 0.01
 FALLBACK_MODELS = {"claude-fable-5-1", "claude-opus-5-5", "claude-opus-5-6", "claude-sonnet-5-5", "claude-sonnet-5-6"}
+
+
+class CutShort(RuntimeError):
+    """The answer did not fit in max_tokens."""
 
 
 class BudgetExceeded(RuntimeError):
@@ -68,6 +73,7 @@ class Claude:
         self.clients = [self._make(k, both=False, index=i) for i, k in enumerate(keys)]
         self._both: set[int] = set()  # keys switched to x-api-key + Bearer after a 401
         self._skip: set[int] = set()
+        self._rest: dict[int, float] = {}   # a key at its rate limit is tried again later, not only after the next restart
 
     def _make(self, key: str, both: bool, index: int = 0) -> anthropic.Anthropic:
         """Console user/service keys (sk-ant-usr-, sk-ant-svc-) may need a Bearer header as well as x-api-key.
@@ -83,6 +89,10 @@ class Claude:
         spend = spend_by_key()
         if sum(spend.values()) >= self.s.monthly_spend_cap_usd:
             raise BudgetExceeded(f"monthly cap ${self.s.monthly_spend_cap_usd} reached")
+        for i, until in list(self._rest.items()):
+            if until < time.time():
+                self._rest.pop(i, None)
+                self._skip.discard(i)
         live = [i for i in range(len(self.clients)) if i not in self._skip] or list(range(len(self.clients)))
         # Use the key with the most credit left; once every key's credit is used, spend paid up to the cap.
         return max(live, key=lambda i: self.s.credit_for(i) - spend.get(i, 0.0))
@@ -103,11 +113,15 @@ class Claude:
 
     def _call(self, purpose: str, model: str, fn: Any, talk: dict[str, int] | None = None) -> Any:
         """talk: pass the same empty dict to every call of one conversation. It then stays on the account that began it: the prompt
-        cache, the model's thinking and stored search results do not work in another account."""
+        cache, the model's thinking and stored search results do not work in another account. When that account stops working and there is
+        another one, talk["stopped"] is set and the error raised: the caller decides how to go on. Without another one the call is repeated."""
+        def stop(e: Exception) -> None:
+            if talk and len(self._skip) < len(self.clients):
+                talk["stopped"] = 1
+                raise e
         for _ in range(2 * len(self.clients) + 1):
             idx = self._pick()
-            started = bool(talk)
-            if started:
+            if talk:
                 idx = talk["key"]
             try:
                 resp = fn(self.clients[idx])
@@ -119,16 +133,16 @@ class Claude:
                     continue  # retry the same key with both auth headers
                 self._skip.add(idx)
                 last = e
-                if started:
-                    raise
+                stop(e)
                 if len(self._skip) >= len(self.clients):
                     raise RuntimeError(f"Every Anthropic key was rejected (401). Check them in the Console. Last: {e}")
                 continue
             except (anthropic.RateLimitError, anthropic.PermissionDeniedError) as e:
                 self._skip.add(idx)
+                if isinstance(e, anthropic.RateLimitError):
+                    self._rest[idx] = time.time() + 900
                 last = e
-                if started:
-                    raise
+                stop(e)
                 continue
             except anthropic.BadRequestError as e:
                 if "not scoped to a workspace" in str(e):
@@ -139,8 +153,7 @@ class Claude:
                 if "credit" in str(e).lower() and len(self._skip) < len(self.clients):
                     self._skip.add(idx)
                     last = e
-                    if started:
-                        raise
+                    stop(e)
                     continue
                 raise
             if talk is not None:
@@ -157,7 +170,7 @@ class Claude:
         try:
             return run(talk)
         except anthropic.APIStatusError as e:
-            if talk.get("key") not in self._skip or len(self._skip) >= len(self.clients):
+            if "stopped" not in talk:
                 raise
             log.warning("conversation begun again on another key: %s", type(e).__name__)
         return run({})
@@ -176,6 +189,8 @@ class Claude:
         # create() and not the SDK's parse(): parse() raises on a cut-off or invalid answer before its cost can be recorded.
         resp = self._call(purpose, model, lambda c: c.messages.create(**kw))
         text = "".join(b.text for b in resp.content if b.type == "text")
+        if resp.stop_reason == "max_tokens":
+            raise CutShort(f"{purpose}: answer cut off at {max_tokens} tokens")
         if resp.stop_reason not in ("end_turn", "stop_sequence") or not text:
             raise RuntimeError(f"{purpose}: no parsed output (stop_reason={resp.stop_reason})")
         return schema.model_validate_json(text)

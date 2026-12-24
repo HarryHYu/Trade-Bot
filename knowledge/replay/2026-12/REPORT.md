@@ -73,3 +73,7 @@ could find. Of the 37 that had a company filing on file, 33 had been described a
 - Eight weeks of one market. Big moves in AI and crypto stocks count more than once.
 - The tests assume we could buy at the next open and borrow shares to short. Small stocks are often not that easy.
 - "Why it moved" was judged by reading news after the fact, and 67 causes were not found.
+
+**A trap to remember (24 Dec).** Measured against similar stocks instead of the other ideas read that day, the readers' agreed trades look far better: +1.75% in five sessions (629 trades, t 5.0) instead of +0.5%. That is not skill. In the results set every
+company beat similar stocks by 1.4% in those two weeks, also the ones the readers turned down, and over a full year results bring nothing. The most recent news set shows +0.00% on longs by either measure. The fair measure stays the average
+idea of the same day.

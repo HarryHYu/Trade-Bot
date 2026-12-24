@@ -6,7 +6,7 @@ import pytest
 from tradebot import borrow, db, execution, filings, ledger, market, newshares, recorder, simbroker
 
 NOW = dt.datetime(2026, 12, 24, 1, 0)                     # evening of 23 December in New York
-CFG = dict(enabled=True, min_daily_swing_pct=6, min_dollar_volume_usd=2e7, min_price=5, dedupe_days=14, flag_days=7, max_borrow_fee_pct=100, max_open=8, time_stop_days=5,
+CFG = dict(enabled=True, min_daily_swing_pct=6, min_dollar_volume_usd=2e7, min_price=5, dedupe_days=14, flag_days=7, ban_days=28, max_borrow_fee_pct=100, max_open=8, time_stop_days=5,
            exits={"stop_atr_mult": 2.0})
 
 
@@ -26,6 +26,7 @@ def series(swing, price=20.0, vol=5e6, n=100):
 def world(tmp_path, monkeypatch):
     db.init_db(f"sqlite:///{tmp_path}/n.db")
     data = {"WILD": series(9), "CALM": series(2), "TINY": series(9, vol=1e4), "FUND": series(9), "YOUNG": series(9)[-40:]}
+    newshares._late.clear()
     monkeypatch.setattr(newshares, "utcnow", lambda: NOW)
     monkeypatch.setattr(newshares, "_cfg", lambda: dict(CFG))
     monkeypatch.setattr(market, "bars", lambda s, r="6mo", i="1d": data[s])
@@ -101,7 +102,7 @@ def test_the_flag_ends_and_a_failed_lookup_is_tried_again(world, monkeypatch):
     assert newshares.run() == []
     monkeypatch.setattr(market, "bars", good)
     assert len(newshares.run()) == 1
-    monkeypatch.setattr(newshares, "utcnow", lambda: NOW + dt.timedelta(days=8))
+    monkeypatch.setattr(newshares, "utcnow", lambda: NOW + dt.timedelta(days=29))
     assert newshares.flag("WILD") is None
 
 
@@ -217,3 +218,73 @@ def test_a_later_warning_counts_after_a_harmless_filing_and_each_filing_is_looke
     item("CALM", "8-K", ["3.01"])
     newshares.run(), newshares.run()
     assert "listing rule" in newshares.flag("CALM") and len(asked) == 3
+
+
+def test_a_filing_for_new_shares_bans_buying_for_a_month_but_a_second_short_is_possible_after_two_weeks(world, monkeypatch):
+    item("WILD", "S-1")
+    assert len(newshares.run()) == 1
+    later = NOW + dt.timedelta(days=20)
+    monkeypatch.setattr(newshares, "utcnow", lambda: later)
+    assert "853" in newshares.flag("WILD") and newshares.run() == []
+    monkeypatch.setattr(newshares, "check", lambda *a: {"wild": True, "swing": 9.0, "dv": 1e8, "price": 20.0, "why": ""})
+    with db.session() as s:
+        s.add(db.Item(source="sec/S-1", source_tier=1, external_id="late", title="S-1", text="t", published_at=later, observed_at=later, triaged=True,
+                      meta={"ticker": "WILD", "form": "S-1", "items": []}))
+    assert len(newshares.run()) == 1
+    monkeypatch.setattr(newshares, "utcnow", lambda: later + dt.timedelta(days=29))
+    assert newshares.flag("WILD") is None
+
+
+def _counting(monkeypatch):
+    asked, real = [], newshares.check
+    monkeypatch.setattr(newshares, "check", lambda *a: asked.append(a[0]) or real(*a))
+    return asked
+
+
+def test_a_harmless_later_filing_does_not_lift_a_warning(world):
+    world["MILD"] = series(5.5)
+    item("MILD", "424B3")
+    newshares.run()
+    before = newshares.flag("MILD")
+    item("MILD", "EFFECT")
+    assert newshares.run() == [] and before and newshares.flag("MILD") == before
+
+
+def test_a_second_warning_makes_the_ban_longer(world, monkeypatch):
+    item("WILD", "8-K", ["3.01"])
+    newshares.run()
+    monkeypatch.setattr(newshares, "utcnow", lambda: NOW + dt.timedelta(days=2))
+    item("WILD", "8-K", ["3.01"])
+    newshares.run()
+    monkeypatch.setattr(newshares, "utcnow", lambda: NOW + dt.timedelta(days=8))
+    assert newshares.flag("WILD")
+
+
+def test_a_failed_look_up_does_not_lose_the_short_to_a_later_filing(world, monkeypatch):
+    good, calls = market.bars, []
+
+    def flaky(s, r="6mo", i="1d"):
+        calls.append(s)
+        if len(calls) == 1:
+            raise TimeoutError
+        return good(s)
+    monkeypatch.setattr(market, "bars", flaky)
+    item("WILD", "S-1")
+    item("WILD", "424B3")
+    assert newshares.run() == [] and len(newshares.run()) == 1
+
+
+def test_a_filing_that_came_too_late_is_looked_up_once(world, monkeypatch):
+    asked = _counting(monkeypatch)
+    item("WILD", "424B3", at=dt.datetime(2026, 12, 23, 12, 0))
+    for _ in range(4):
+        newshares.run()
+    assert asked == ["WILD"] and newshares.flag("WILD") is None
+
+
+def test_a_report_with_two_events_is_judged_on_both(world):
+    world["MILD"] = series(5.5)
+    item("MILD", "8-K", ["3.01", "3.02"])
+    item("WILD", "8-K", ["3.01", "3.02"])
+    assert len(newshares.run()) == 1 and theses()[0][0] == "WILD"      # new shares of a wild stock: still the short
+    assert "8-K 3.01" in newshares.flag("MILD") and "3.02" not in newshares.flag("MILD")

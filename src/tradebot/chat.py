@@ -302,6 +302,27 @@ def status_line() -> str:
             + (f"; not connected: {', '.join(missing)}" if missing else "") + "]")
 
 
+def _portable(messages: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The conversation without what only the account that made it can read: thinking, stored search results, citations into them."""
+    out = []
+    for m in messages:
+        if m["role"] == "assistant" and not isinstance(m["content"], str):
+            kept: list[dict[str, Any]] = []
+            for b in m["content"]:
+                b = b if isinstance(b, dict) else b.model_dump()
+                if b["type"] == "text" and b["text"].strip():
+                    kept.append({"type": "text", "text": b["text"]})
+                elif b["type"] == "tool_use":
+                    kept.append({k: b[k] for k in ("type", "id", "name", "input")})
+            if not kept:
+                continue
+            m = {"role": "assistant", "content": kept}
+        out.append(m)
+    while out and out[-1]["role"] == "assistant":      # a turn that was still going on is done again
+        out.pop()
+    return out
+
+
 def reply(thread: str, user_text: str, media: list[dict[str, Any]]) -> tuple[str, Ctx]:
     s = get_settings()
     ctx = Ctx()
@@ -322,9 +343,10 @@ def reply(thread: str, user_text: str, media: list[dict[str, Any]]) -> tuple[str
         try:
             resp = claude()._call("chat", s.chat_model, call, talk)
         except anthropic.APIStatusError:
-            if not talk:
+            if "stopped" not in talk:
                 raise
             talk.clear()                            # that account stopped working: carry on with another, tools have already run
+            messages = _portable(messages)
             resp = claude()._call("chat", s.chat_model, call, talk)
         messages.append({"role": "assistant", "content": resp.content})
         if resp.stop_reason == "pause_turn":

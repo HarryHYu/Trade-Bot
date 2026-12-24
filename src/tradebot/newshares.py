@@ -26,10 +26,11 @@ KNOWN = {"424B3": "1,378 such cases since 2022 the stock then lagged its lookali
          "424B": "808 such cases since 2015 the stock then lagged its lookalikes by 1 to 5%"}
 FORMS = SHORT | WARN
 KEY = "newshares_seen"
+_late: set[int] = set()      # filings from before the last bell: they stay too late, no need to look again
 
 
 def _cfg() -> dict[str, Any]:
-    return {"enabled": False, "min_daily_swing_pct": 6.0, "min_dollar_volume_usd": 2e7, "min_price": 5.0, "dedupe_days": 14, "flag_days": 7,
+    return {"enabled": False, "min_daily_swing_pct": 6.0, "min_dollar_volume_usd": 2e7, "min_price": 5.0, "dedupe_days": 14, "flag_days": 7, "ban_days": 28,
             "max_borrow_fee_pct": 100, "max_open": 8, "time_stop_days": 5, "exits": {}} | (load_yaml("strategy.yaml").get("new_shares") or {})
 
 
@@ -54,9 +55,12 @@ def flag(ticker: str) -> str | None:
     """A sentence when this stock is under the rule now: nobody should be buying it, and the readers should know."""
     with session() as db:
         s = _seen(db).get(ticker.upper())
-    if not s or not s.get("wild") or s["at"] < (utcnow() - dt.timedelta(days=_cfg()["flag_days"])).isoformat():
+    if not s or not s.get("wild"):
         return None
-    known = next((v for k, v in KNOWN.items() if s["what"].startswith(k)), "853 such cases since 2015 the stock then lagged its lookalikes by 3 to 6%")
+    known = next((v for k, v in KNOWN.items() if s["what"].startswith(k)), None)
+    if s["at"] < (utcnow() - dt.timedelta(days=_cfg()["flag_days" if known else "ban_days"])).isoformat():
+        return None
+    known = known or "853 such cases since 2015 the stock then lagged its lookalikes by 3 to 6%"
     return f"{s['what']} filed {s['filed'][:10]}, in a stock that moves {s['swing']:.0f}% on a normal day: in {known} within five sessions (two times in three)"
 
 
@@ -81,6 +85,11 @@ def check(ticker: str, filed: dt.datetime, floors: tuple[float, float, float] | 
     return {"wild": ok, "swing": round(s, 1), "dv": round(dv), "price": round(cl[-1] * fx, 2), "why": "" if ok else "too calm, small or cheap"}
 
 
+def _banned(tk: str, row: dict[str, Any]) -> bool:
+    """The long ban after a filing for new shares is on."""
+    return bool(row["wild"] and flag(tk) and not row["what"].startswith(tuple(KNOWN)))
+
+
 def _done_with(row: dict[str, Any]) -> bool:
     return row.get("short", not row.get("what", "").startswith(("424B", "8-K 3.01", "S-3", "F-3", "POS AM")))
 
@@ -91,23 +100,35 @@ def run() -> list[int]:
     if not c["enabled"]:
         return []
     now, made = utcnow(), []
+    fresh = (now - dt.timedelta(days=c["dedupe_days"])).isoformat()
     with session() as db:
-        seen = {k: v for k, v in _seen(db).items() if v["at"] >= (now - dt.timedelta(days=c["dedupe_days"])).isoformat()}
+        seen = {k: v for k, v in _seen(db).items() if v["at"] >= (now - dt.timedelta(days=max(c["dedupe_days"], c["ban_days"]))).isoformat()}
         rows = [(i.id, i.meta["ticker"].upper(), i.meta["form"], i.meta.get("items") or [], i.published_at or i.observed_at, i.url) for i in
                 db.scalars(select(Item).where(Item.source.startswith("sec/"), Item.observed_at >= now - dt.timedelta(days=4)).order_by(Item.id))
                 if (i.meta or {}).get("ticker") and what((i.meta or {}).get("form", ""), (i.meta or {}).get("items") or [])]
+    failed: set[str] = set()
     for iid, tk, form, items, filed, url in rows:
+        if iid in _late or tk in failed:           # after a failed look the stock's later filings wait too, or this one would be passed over
+            continue
         words = what(form, items)
         form = "8-K 3.01" if words == WARN["8-K 3.01"] else form
         short, old = form not in WARN, seen.get(tk)
-        if old and (iid <= old.get("id", 0) or (_done_with(old) if short else old["wild"])):      # a warning does not use up the stock's turn
+        if old and (iid <= old.get("id", 0) or (old["at"] >= fresh and _done_with(old) if short else _banned(tk, old))):      # a warning does not use up the stock's turn
             continue
         try:
             k = check(tk, filed, LOOSER.get(form))
+            if k and not k["wild"] and form == "8-K" and "3.01" in items:      # one report, two events: too calm for the first is not too calm for the second
+                form, words, short = "8-K 3.01", WARN["8-K 3.01"], False
+                k = check(tk, filed, LOOSER.get(form))
         except Exception as e:
             log.info("new-shares check failed for %s: %s", tk, type(e).__name__)
+            failed.add(tk)
             continue      # looked at again on the next pass
         if k is None:
+            _late.add(iid)
+            continue
+        if old and (flag(tk) and not k["wild"] or not short and _banned(tk, old)):      # a filing that means nothing does not lift a warning that stands
+            seen[tk] = old | {"id": iid}
             continue
         no_list = short and k["wild"] and borrow.look(tk) is None      # Interactive Brokers did not answer: warn now, decide on a later pass
         seen[tk] = k | {"short": short and not no_list, "at": now.isoformat(), "filed": filed.isoformat(), "what": f"{form} ({words})",

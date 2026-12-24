@@ -5,7 +5,8 @@ Doubled (knowledge/replay/2026-12/doubled.md): stocks that close at least twice 
 stocks by 11 to 13% in a week, in 2015 to 2021 (a test fixed before the data was fetched) as in 2021 to 2026. Shorted at the next open with a stop at +50%,
 1% fees and dear borrowing: +4.9% a trade in both periods, two in three win, some lose half or more.
 Halted (halts.md): stocks whose trading the exchange paused because the price moved too fast (code LUDP), and which ended the day up. Same trade: +7.2% in a fixed test
-on June 2021 to September 2025, but only +0.8% since. After any such halt, up or down, similar stocks did 9 to 11% better, so nobody buys one for a week.
+on June 2021 to September 2025, but only +0.8% since. After any such halt, up or down, similar stocks did 9 to 11% better in a week.
+Both kinds go on lagging for a month (sessions 6 to 20: -7 to -19%, in every period), so nobody buys one for 28 days.
 Both only count where the shares can really be borrowed."""
 from __future__ import annotations
 
@@ -27,6 +28,7 @@ from .db import Item, Lead, Thesis, kv_get, kv_set, log_decision, rules_todo, se
 
 log = logging.getLogger(__name__)
 UA = {"User-Agent": "Mozilla/5.0"}
+BAN_DAYS = 28                                                              # calendar days, about 20 sessions
 TRIES = 3                                                                  # per session
 NY = ZoneInfo("America/New_York")
 LIST = "https://www.nasdaqtrader.com/dynamic/symdir/nasdaqtraded.txt"      # every security listed in the US, updated daily
@@ -62,10 +64,61 @@ def halts(day: dt.date) -> set[str]:
 def flag(symbol: str) -> str | None:
     """Why nobody should buy this stock now."""
     with session() as db:
-        day = json.loads(kv_get(db, "scan_halts", "{}")).get(symbol.upper())
-    if not day or (utcnow().date() - dt.date.fromisoformat(day)).days > 7:
-        return None
-    return f"trading was halted for moving too fast on {day}; such stocks then lagged similar ones by 9 to 11% in a week"
+        for key, text in (("scan_halts", "trading was halted for moving too fast on {}; such stocks then lagged similar ones by 9 to 11% in a week"),
+                          ("scan_doubled", "it at least doubled within five sessions up to {}; such stocks then lagged similar ones by 11 to 13% in a week")):
+            day = json.loads(kv_get(db, key, "{}")).get(symbol.upper())
+            if day and (utcnow().date() - dt.date.fromisoformat(day)).days <= BAN_DAYS:
+                return text.format(day) + " and by about as much again in the three weeks after"
+    return None
+
+
+def _halt_list(day: dt.date) -> set[str]:
+    """The day's halts. Also fills in days of the last month that were never read, so that `flag` knows them."""
+    paused = halts(day)                                   # raises when there is no answer: then nothing is marked as read
+    with session() as db:
+        known, read = json.loads(kv_get(db, "scan_halts", "{}")), set(json.loads(kv_get(db, "scan_halt_days", "[]")))
+    found = {day: paused}
+    for back in range(1, BAN_DAYS + 1):
+        d = day - dt.timedelta(days=back)
+        if d.weekday() < 5 and d.isoformat() not in read:
+            try:
+                found[d] = halts(d)
+                time.sleep(0.3)
+            except Exception as e:
+                log.info("no list of halts for %s: %s", d, type(e).__name__)
+                break
+    for d in sorted(found):
+        known |= {s: d.isoformat() for s in sorted(found[d]) if known.get(s, "") < d.isoformat()}
+    oldest = (day - dt.timedelta(days=BAN_DAYS + 3)).isoformat()
+    with session() as db:
+        kv_set(db, "scan_halts", json.dumps({s: d for s, d in known.items() if d >= oldest}))
+        kv_set(db, "scan_halt_days", json.dumps(sorted(d for d in read | {x.isoformat() for x in found} if d >= oldest)))
+    return paused
+
+
+def _doubled_lately(px: dict[str, list[float]], day: dt.date, c: dict[str, Any], most: int = 80) -> None:
+    """Remember every stock that doubled within five sessions during the last month, for `flag`."""
+    from . import market
+    with session() as db:
+        known = json.loads(kv_get(db, "scan_doubled", "{}"))
+    oldest = day - dt.timedelta(days=BAN_DAYS)
+    up = lambda v: [i for i in range(5, len(v)) if v[i] >= c["min_run"] * v[i - 5] and v[i] >= c["min_price"]]
+    asked = 0
+    for s, v in sorted(px.items()):
+        i = up(v)
+        if not i or (s in known and i[-1] < len(v) - 1) or asked >= most:      # an older run that is already on the list
+            continue
+        asked += 1
+        try:
+            b = market.bars(s, "3mo")
+            hit = [j for j in up([x["c"] for x in b]) if _day_of(b[j]) >= oldest
+                   and sum(x["c"] * x["v"] for x in b[max(0, j - 19):j + 1]) / min(j + 1, 20) >= c["min_dollar_volume_usd"]]
+            if hit and not market.splits(s) and not market.is_fund(s):
+                known[s] = _day_of(b[hit[-1]]).isoformat()
+        except Exception as e:
+            log.info("could not look back at %s: %s", s, type(e).__name__)
+    with session() as db:
+        kv_set(db, "scan_doubled", json.dumps({s: d for s, d in known.items() if d >= oldest.isoformat()}))
 
 
 def universe() -> list[str]:
@@ -138,10 +191,7 @@ def run() -> list[int]:
         return []
     c, h, ids, open_ends, paused = _cfg(), _cfg("halted"), [], 0, set()
     try:
-        paused = halts(day)
-        with session() as db:
-            old = {k: d for k, d in json.loads(kv_get(db, "scan_halts", "{}")).items() if (day - dt.date.fromisoformat(d)).days <= 10}
-            kv_set(db, "scan_halts", json.dumps(old | dict.fromkeys(sorted(paused), day.isoformat())))
+        paused = _halt_list(day)
     except Exception as e:
         open_ends += 1
         log.warning("no list of trading halts for %s: %s", day, type(e).__name__)
@@ -156,6 +206,7 @@ def run() -> list[int]:
                     log.info("%s check failed for %s: %s", kind, s, type(e).__name__)
     if open_ends and n + 1 < TRIES:                      # the whole look is repeated on the next pass; what was opened now is not opened twice
         return ids
+    _doubled_lately(px, day, c)
     movers = _movers(px, day)
     with session() as db:
         kv_set(db, "scan_day", day.isoformat())

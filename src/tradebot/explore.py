@@ -19,7 +19,7 @@ from sqlalchemy import func
 from . import datatools
 from .config import get_settings
 from .db import ApiUsage, Item, Lead, Mission, kv_get, kv_set, select, session, utcnow
-from .llm import claude
+from .llm import CutShort, claude
 
 log = logging.getLogger(__name__)
 UA = {"User-Agent": "Mozilla/5.0 (tradebot research)"}
@@ -222,9 +222,12 @@ def run_mission(mid: int) -> None:
         notes = claude().agent("explore", s.explorer_model, EXPLORER_SYSTEM, task, EXPLORER_TOOLS, run_tool,
                                effort="medium", max_turns=s.explorer_max_turns,
                                max_searches=s.explorer_web_searches, max_fetches=0)
-        dossier = claude().parse("dossier", s.explorer_model,
-                                 "Turn these research notes into a dossier. Keep every source URL exactly as written.",
-                                 notes[:60000] or "no notes", Dossier, max_tokens=8000)
+        ask = lambda room: claude().parse("dossier", s.explorer_model, "Turn these research notes into a dossier. Keep every source URL exactly as written.",
+                                     notes[:60000] or "no notes", Dossier, max_tokens=room)
+        try:
+            dossier = ask(8000)
+        except (ValueError, CutShort):             # now and then the answer breaks off half way; the notes cost ten times as much as asking again
+            dossier = ask(16000)
         with session() as db:
             m = db.get(Mission, mid)
             m.status, m.finished_at, m.dossier, m.notes = "done", utcnow(), dossier.model_dump(), notes[:20000]

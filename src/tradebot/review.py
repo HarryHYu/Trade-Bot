@@ -18,6 +18,28 @@ from .llm import spend_by_key
 log = logging.getLogger(__name__)
 
 
+WHO = {"readers": "two readers", "new_shares": "rule: new shares", "doubled": "rule: doubled", "halted": "rule: halted"}
+RULES = ("doubled", "halted", "new_shares")
+
+
+def _who(t: Thesis | None) -> str:
+    src = ((t.meta or {}) if t else {}).get("source", "opus")
+    return WHO.get(src, "Opus" if src == "opus" else src)
+
+
+def rule_record() -> str:
+    """Every rule that trades without a model, judged after 30 closed trades (knowledge/tuning_log.md)."""
+    with session() as db:
+        rows = db.execute(select(Proposal, Thesis).join(Thesis, Thesis.id == Proposal.thesis_id).where(Proposal.role == "main")).all()
+        out = []
+        for k in RULES:
+            mine = [p for p, t in rows if (t.meta or {}).get("source") == k]
+            done = [100 * p.pnl_usd / p.notional for p in mine if p.state == "closed" and p.pnl_usd is not None and p.notional]
+            if mine:
+                out.append(f"  {WHO[k]}: {len(done)} closed of {len(mine)}" + (f", {st.mean(done):+.1f}% each" if done else "") + (" - 30 REACHED, JUDGE IT" if len(done) >= 30 else ""))
+    return "Trades by fixed rules (judged after 30 each):\n" + "\n".join(out) if out else ""
+
+
 def _pct(x: float | None) -> str:
     return "-" if x is None else f"{x * 100:+.1f}%"
 
@@ -66,14 +88,14 @@ def build(hours: int = 24) -> str:
         opened = db.scalars(select(Proposal).where(Proposal.filled_at >= since, Proposal.role == "main")).all()
         closed = db.scalars(select(Proposal).where(Proposal.closed_at >= since, Proposal.role == "main")).all()
         lessons = db.scalars(select(Thesis).where(Thesis.closed_at >= since, Thesis.outcome.is_not(None))).all()
-        th_rows = [(t.ticker, t.tier, t.direction, t.probability, t.expected_move_pct, t.driver) for t in theses]
+        th_rows = [(t.ticker, t.tier, t.direction, t.probability, t.expected_move_pct, t.driver, _who(t)) for t in theses]
         op_rows = [(p.symbol, p.side, p.fill_price, p.notional) for p in opened]
         cl_rows = [(p.symbol, p.exit_reason, p.pnl_usd) for p in closed]
         ls_rows = [(t.ticker, (t.outcome or {}).get("lesson_for_security", "")) for t in lessons]
     lines.append(f"\nPipeline (24h): {items} items read, {leads} Haiku flags, {missions} explorer dossiers, "
-                 f"{shortlisted} shortlisted by Sonnet, {len(th_rows)} Opus theses")
-    for tk, tier, d, p, mv, drv in th_rows:
-        lines.append(f"  [{tier}] {tk} {d} p={p:.0%} move {mv:.0f}%: {drv[:110]}")
+                 f"{shortlisted} shortlisted by Sonnet, {len(th_rows)} new theses")
+    for tk, tier, d, p, mv, drv, who in th_rows:
+        lines.append(f"  [{tier}] {tk} {d} p={p:.0%} move {mv:.0f}% ({who}): {drv[:110]}")
     for sym, side, px, notional in op_rows:
         lines.append(f"  OPENED {sym} {'long' if side == 'buy' else 'short'} @ {px:.2f} (${notional or 0:,.0f})")
     for sym, reason, pnl in cl_rows:
@@ -111,6 +133,8 @@ def build(hours: int = 24) -> str:
         lines.append("By who picked them:\n" + ledger.source_summary(today))
     lines.append("Rejected ideas:\n" + ledger.rejection_summary(today))
     lines.append(scoreboard.summary())
+    if rec := rule_record():
+        lines.append(rec)
 
     # spend
     lines.append(f"\nAPI: month ${sum(spend_by_key().values()):.2f}; {budget.status().splitlines()[0]}")

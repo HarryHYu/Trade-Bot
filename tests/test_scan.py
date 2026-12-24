@@ -29,6 +29,7 @@ def world(tmp_path, monkeypatch):
     monkeypatch.setattr(scan, "closes", lambda s, d: px)
     monkeypatch.setattr(scan, "last_session", lambda: DAY)
     monkeypatch.setattr(scan, "halts", lambda d: set())
+    monkeypatch.setattr(scan.time, "sleep", lambda s: None)
     monkeypatch.setattr(scan, "_cfg", lambda kind="doubled": dict(enabled=True, min_run=2.0, min_price=5, min_dollar_volume_usd=2e7, max_borrow_fee_pct=200, dedupe_days=14, max_open=5,
                                                    time_stop_days=5, exits={"stop_pct": 50}))
     monkeypatch.setattr(market, "bars", lambda s, r="6mo", i="1d": bars(px[s], 1e4 if s == "THIN" else 5e6))
@@ -117,9 +118,39 @@ def test_a_halted_stock_that_rose_is_shorted_and_nobody_buys_one(world, monkeypa
         t = s.scalars(db.select(db.Thesis)).one()
         assert (t.ticker, t.direction, t.meta["source"]) == ("SLOW", "short", "halted") and "up 7%" in t.driver      # S1 did not rise
     monkeypatch.setattr(scan, "utcnow", lambda: dt.datetime(2026, 12, 28))
-    assert "halted" in scan.flag("S1") and scan.flag("UP") is None
-    monkeypatch.setattr(scan, "utcnow", lambda: dt.datetime(2027, 1, 4))
-    assert scan.flag("S1") is None
+    assert "halted" in scan.flag("S1") and "doubled" in scan.flag("UP")
+    assert [scan.flag(x) for x in ("S2", "THIN", "SPLT", "PENNY")] == [None] * 4            # quiet, too thin, a split, too cheap
+    monkeypatch.setattr(scan, "utcnow", lambda: dt.datetime(2027, 1, 20))
+    assert scan.flag("S1") and scan.flag("UP")
+    monkeypatch.setattr(scan, "utcnow", lambda: dt.datetime(2027, 1, 21))
+    assert scan.flag("S1") is None and scan.flag("UP") is None
+
+
+def test_the_last_month_is_read_once_and_the_latest_date_counts(world, monkeypatch):
+    asked = []
+
+    def halts(d):
+        asked.append(d)
+        if d == dt.date(2026, 12, 9) and len(asked) < 12:
+            raise OSError
+        return {"OLD"} if d == dt.date(2026, 12, 2) else {"TWICE"} if d in (dt.date(2026, 12, 14), dt.date(2026, 12, 21)) else set()
+    monkeypatch.setattr(scan, "halts", halts)
+    scan._halt_list(DAY)
+    assert asked[-1] == dt.date(2026, 12, 9)                             # no answer: the rest waits for the next look
+    scan._halt_list(DAY)
+    assert len(asked) == 11 + 1 + 11 and min(asked) == dt.date(2026, 11, 25)
+    scan._halt_list(DAY + dt.timedelta(days=1))
+    assert len(asked) == 24
+    with db.session() as s:
+        assert json.loads(db.kv_get(s, "scan_halts")) == {"TWICE": "2026-12-21", "OLD": "2026-12-02"}
+
+
+def test_a_run_of_two_weeks_ago_still_counts(world, monkeypatch):
+    px, _ = world
+    px["PAST"] = [10.0] * 10 + [12.0, 15, 17, 19, 22] + [16.0] * 9
+    scan.run()
+    monkeypatch.setattr(scan, "utcnow", lambda: dt.datetime(2026, 12, 24))
+    assert "2026-12-14" in scan.flag("PAST")                             # the last session at twice the price of five before
 
 
 def test_no_halt_list_is_asked_for_again(world, monkeypatch):
