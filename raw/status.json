@@ -1,41 +1,41 @@
 {
- "at": "2026-12-24T11:12:29",
- "started": "2026-12-24T10:40:29",
- "code": "5d46503192",
+ "at": "2026-12-24T11:42:30",
+ "started": "2026-12-24T11:40:30",
+ "code": "6cd81afd57",
  "items_24h": {
-  "sec/4": 921,
-  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 560,
-  "sec/8-K": 187,
+  "sec/4": 915,
+  "web/https://www.sec.gov/cgi-bin/browse-edgar?action=ge": 536,
+  "sec/8-K": 186,
   "sec/6-K": 130,
-  "news/consumer-heat": 116,
-  "news/Japan Tobacco Imperial": 88,
-  "gnews-roblox": 81,
-  "news/supply-shocks": 79,
-  "news/animal-disease": 75,
-  "news/diesel crack spread": 74,
-  "news/cyber": 62,
-  "news/oil-supply": 54,
-  "news/trade-rules": 50,
-  "gnews-oil": 49,
-  "news/Imperial Brands Altria extension": 49,
-  "news/datacenters": 41,
-  "news/IREN financing": 39,
+  "news/consumer-heat": 114,
+  "news/Japan Tobacco Imperial": 90,
+  "gnews-roblox": 82,
+  "news/supply-shocks": 78,
+  "news/diesel crack spread": 75,
+  "news/animal-disease": 74,
+  "news/cyber": 59,
+  "news/oil-supply": 56,
+  "news/Imperial Brands Altria extension": 51,
+  "news/trade-rules": 49,
+  "gnews-oil": 48,
+  "news/datacenters": 40,
   "sec/EFFECT": 39,
-  "news/Imperial Brands due diligence": 37,
+  "news/Imperial Brands due diligence": 38,
+  "news/IREN financing": 36,
+  "reuters-business": 36,
   "news/DayOne licence": 35,
-  "news/S&P Nvidia downgrade": 35,
-  "reuters-business": 35,
-  "news/takeovers": 32,
+  "news/takeovers": 35,
+  "news/S&P Nvidia downgrade": 34,
   "news/recalls": 31,
   "news/chips": 26
  },
  "leads_24h": {
   "emergency/dismissed": 1,
   "evaluated/dismissed": 4,
-  "evaluated/filtered": 8,
-  "evaluated/new": 7,
+  "evaluated/filtered": 9,
+  "evaluated/new": 6,
   "filing/reviewed": 1,
-  "official/new": 1,
+  "official/new": 3,
   "official/reviewed": 97,
   "results/reviewed": 2
  },
@@ -43,34 +43,35 @@
   "emergency_check": 4,
   "evaluated": 28,
   "fast_lane": 1,
-  "inbox_imported": 5,
-  "lead_dismissed": 6,
+  "inbox_imported": 6,
+  "lead_dismissed": 8,
   "proposed": 1,
   "read_twice": 10,
   "research_interrupted": 1,
   "thesis_killed": 3,
-  "thesis_opened": 1
+  "thesis_opened": 1,
+  "watch_rechecked": 3
  },
  "spend_24h": {
   "direct": [
-   7,
-   0.535
+   6,
+   0.472
   ],
   "dossier": [
-   58,
-   0.184
+   53,
+   0.167
   ],
   "evaluate": [
    28,
-   0.872
+   0.877
   ],
   "evaluate_emergency": [
    4,
    0.029
   ],
   "explore": [
-   1114,
-   5.452
+   1022,
+   5.161
   ],
   "reader_a": [
    2,
@@ -81,8 +82,8 @@
    0.228
   ],
   "research": [
-   5,
-   3.075
+   7,
+   4.239
   ],
   "research_fast": [
    1,
@@ -93,70 +94,79 @@
    1.278
   ],
   "thesis_extract": [
-   6,
-   0.011
+   8,
+   0.015
   ],
   "triage": [
-   3675,
-   0.861
+   3634,
+   0.853
   ]
  },
  "items_1h": {
-  "news/diesel crack spread": 10,
-  "gnews-roblox": 5,
+  "news/David Jones preferred bidder": 20,
+  "news/oil-supply": 6,
+  "gnews-roblox": 4,
   "news/Japan Tobacco Imperial": 4,
-  "news/consumer-heat": 4,
-  "news/trade-rules": 4,
-  "gnews-oil": 3,
-  "news/Altria does not intend Imperial": 3,
   "news/Hormuz LNG tanker": 3,
-  "news/oil-supply": 3,
-  "news/upgrades": 3,
-  "reuters-business": 3,
-  "news/IREN financing": 2,
+  "news/takeovers": 3,
+  "news/Altria does not intend Imperial": 2,
+  "news/Imperial Brands Altria extension": 2,
   "news/Raylan Finance notes": 2,
-  "news/box-office": 2,
-  "news/Anthropic covered interest TeraWulf": 1,
+  "news/UKMTO tanker struck": 2,
+  "news/cyber": 2,
+  "news/diesel crack spread": 2,
+  "news/thetakeoverpanel.org.uk/disclosure": 2,
+  "gnews-oil": 1,
   "news/Avio golden power": 1,
-  "news/Baltic Exchange weekly report": 1,
-  "news/CoreWeave lease termination": 1,
-  "news/DHT business update fourth quarter": 1,
-  "news/GRAIL Galleri coverage insurer": 1,
+  "news/Core Scientific project bond": 1,
+  "news/CoreWeave loan launch": 1,
   "news/Gigabyte Nvidia export review": 1,
   "news/Hafnia TORM distribution payment": 1,
-  "news/IREN Mackenzie": 1,
-  "news/Imperial Brands Altria extension": 1,
-  "news/Jupiter permit denied": 1
+  "news/IREN Mackenzie financing": 1,
+  "news/IREN financing": 1,
+  "news/Icahn margin loan": 1,
+  "news/Imperial Brands due diligence": 1,
+  "news/Megaspeed indictment": 1,
+  "news/Melrose rival bid": 1
  },
  "leads_1h": {
-  "official/new": 1,
-  "official/reviewed": 2
+  "official/new": 3,
+  "official/reviewed": 4
  },
  "decisions_1h": {
-  "evaluated": 1,
-  "inbox_imported": 5,
-  "thesis_killed": 3
+  "evaluated": 2,
+  "inbox_imported": 1,
+  "lead_dismissed": 2,
+  "watch_rechecked": 3
  },
  "spend_1h": {
   "evaluate": [
-   1,
-   0.029
+   2,
+   0.056
+  ],
+  "research": [
+   2,
+   1.164
+  ],
+  "thesis_extract": [
+   2,
+   0.004
   ],
   "triage": [
-   72,
-   0.02
+   55,
+   0.018
   ]
  },
- "untriaged": 1,
+ "untriaged": 0,
  "missions_24h": {
-  "done": 57,
-  "failed: messages.N.content.N: Invalid `encrypted_content` in `search_result` block": 20,
+  "done": 52,
+  "failed: messages.N.content.N: Invalid `encrypted_content` in `search_result` block": 13,
   "failed: N validation error for Dossier\n  Invalid JSON: EOF while parsing a string at line N column N [type=json_invalid, input_value='{\"summary\":\"Th": 1
  },
  "missions_waiting": 5,
  "opus_queue": {
-  "waiting": 23,
-  "oldest_hours": 47.3,
+  "waiting": 19,
+  "oldest_hours": 47.8,
   "in_work": 0
  },
  "health": {},
@@ -202,16 +212,14 @@
  ],
  "allowance_usd": {
   "day": 18.57,
-  "left": 8.08,
+  "left": 6.88,
   "readers": 3.25,
   "explore": -0.59,
-  "evaluate": 0.82,
-  "research": 3.62,
+  "evaluate": 0.79,
+  "research": 2.45,
   "review": 0.93
  },
- "borrow_list": 18912,
+ "borrow_list": 18972,
  "disk_free_gb": 93.0,
- "errors_since_start": {
-  "tradebot.collectors._safe_page:240 WARNING": 9
- }
+ "errors_since_start": {}
 }
