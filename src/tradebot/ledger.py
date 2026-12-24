@@ -190,7 +190,9 @@ BENCHMARKS = {"AX": "^AXJO", "L": "^FTSE", "KS": "^KS11", "KQ": "^KS11", "TW": "
 
 
 def benchmark_for(symbol: str) -> str:
-    """The home index, the same map as in the December 2026 tests; SPY for the rest."""
+    """The home index, the same map as in the December 2026 tests; bitcoin for the other coins, which mostly move with it; SPY for the rest."""
+    if symbol.endswith("-USD") and symbol != "BTC-USD":
+        return "BTC-USD"
     return BENCHMARKS.get(symbol.rsplit(".", 1)[1], "SPY") if "." in symbol else "SPY"
 
 

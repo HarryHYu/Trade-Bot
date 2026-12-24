@@ -395,3 +395,7 @@ def test_the_index_must_have_closed_too_before_an_idea_is_settled(tmp_path, monk
     assert ledger.settle_ideas() == 0
     book["SPY"] = bars(13)
     assert ledger.settle_ideas() == 1
+
+
+def test_a_coin_is_measured_against_bitcoin():
+    assert [ledger.benchmark_for(s) for s in ("LIT39125-USD", "BTC-USD", "3260.TWO", "CL=F", "NVDA", "BRK-B")] == ["BTC-USD", "SPY", "^TWII", "SPY", "SPY", "SPY"]
