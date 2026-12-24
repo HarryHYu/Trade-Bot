@@ -42,15 +42,26 @@ Looking for unusual links stays part of the work. Only the free pass is gone. Sc
 
 ## Weaker than it looks (an independent check, the same day)
 
-| | Links | The company itself |
-|---|---|---|
-| Before 8 December | 4 of 25 (16%) | 35 of 52 (67%) |
-| From 8 December | 4 of 7 (57%) | 41 of 63 (65%) |
+| | Links to a rival | Other links | The company itself |
+|---|---|---|---|
+| Reason came true | 5 of 9 | 3 of 23 (13%) | 76 of 115 (66%) |
+| Before 8 December | 2 of 6 | 2 of 19 | 35 of 52 |
+| From 8 December | 3 of 3 | 1 of 4 | 41 of 63 |
+| Without those that were already in the price | 1 of 9 | 1 of 23 (4%) | 30 of 115 (26%) |
 
-- The whole gap comes from the days before 8 December, and nine of the 24 failures from two events (the ports, the battery maker). Since then there are only seven cases: too few to say anything.
-- The two groups are not measured alike. For the company itself it is enough that the event happens; for a link it must also reach a second company. Without the ideas that came true but were already in the price it is 2 of 32 (6%) against 30 of 115 (26%), p 1.5%: the direction holds, the gap is about 20 points and not 41.
+- The groups are not measured alike. For the company itself it is enough that the event happens; for a link it must also reach a second company. The last line is the fairer one: suppliers, customers, lenders, landlords and owners stay behind (p 2.6%), by about 20 points and not 41.
+- Rivals: nine cases show neither a difference nor equality. Too few to tell, so no rule for them.
+- Nine of the 24 failures come from two events (the ports, the battery maker), and only seven links have been judged since 8 December.
 - "Holds for kept ideas" said too much: 3 of 11 against 16 of 24 has p 6.5%.
-- Rivals came true in 5 of 9 cases, no different from the company itself; all other links in 3 of 23.
+- Which links are rivals was sorted once, by a reader who had seen the outcomes.
 - Hardly any of the 32 gave the size of the link. That a known size helps, and that a tenth is the right limit, is a **precaution, not a finding**.
 
-What follows: the rule stays for suppliers, customers, lenders, landlords and owners, as a precaution. Rivals are taken out of it (from the release after the readers' first run). Counted again on 20 January, with ideas from 8 December on. The sorting is kept in `linked_labels.json` (idea, ticker and day; first sorter, second sorter).
+## The recount on 20 January, fixed now
+
+- Ideas flagged from 24 December on; those of 8 to 23 December are shown beside them and do not count.
+- Two blind sorters, five kinds: own; **rival** (sells to the same customers as the company in the news, and gains or loses because that one does better or worse); **tied** (supplier, customer, lender, landlord, owner or partner of the company in the news); theme; unclear.
+- Measured: reason came true and was not already in the price. "tied" against "own", one per stock and direction.
+- "tied" at least 15 points worse with p under 5%: the size rule stays. At most 5 points worse with 20 or more cases: it goes. Anything else: it stays as a precaution and is counted again a month later.
+- Beside it: how many tied ideas gave a size, and how those did.
+
+The sorting of 24 December is kept in `linked_labels.json` (idea, ticker and day; first sorter, second sorter).

@@ -40,7 +40,7 @@ What earns a slot (the desk's rules, learned from losses):
 - Drug companies: if a trial result or a regulator's decision is due while we would hold, older news on it is not a trade.
 - A link to another company's event as its supplier, customer, lender, landlord or owner is welcome when the flag or the dossier gives its size: the
   affected share of this company's own sales, loans or profit. Put that number in the driver. If the number is missing or under a tenth, pass and say
-  so. Such links came true in only 3 of 23 cases. A rival of the company in the news needs no such share: name the product or market where the two
+  so. Such links came true before the price had them in only 1 of 23 cases. A rival of the company in the news needs no such share: name the product or market where the two
   compete.
 - Takeovers: the gain left to today's offer value against the fall to the price before the bid. Skip if it does not pay.
 - "Its peers moved and it has not" is no reason: in 21,800 cases since 2021 such stocks did not catch up.

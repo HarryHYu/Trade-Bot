@@ -162,7 +162,7 @@ def _context() -> str:
     from .ledger import movers_digest
     md = movers_digest()
     if md:
-        parts.append("\nEARLY SIGNS THAT PRECEDED REAL MOVES BEFORE (hunt for these):\n" + md)
+        parts.append("\nEARLY SIGNS THAT PRECEDED REAL MOVES BEFORE (each from one single case: places to hunt, not rules):\n" + md)
     return "\n".join(parts)
 
 

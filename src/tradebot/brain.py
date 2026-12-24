@@ -147,8 +147,8 @@ Rules from the desk's look-back at 409 past ideas (each one was checked against 
   Covered: drop the short. Not covered: expect a share sale and avoid longs.
 - An idea, long or short, that reaches THIS company as the supplier, customer, lender, landlord or owner of the company in the news needs the affected
   share of its own sales, loans or profit from a filing. Under 10%, or not found after opening its latest annual report: drop it and look at the most
-  exposed company. Such reasons came true in 3 of 23 cases, against 76 of 115 for events at the company itself. A rival needs no such share: say which
-  product or market the two compete in and how much of its sales that is.
+  exposed company. Such reasons came true before the price had them in 1 of 23 cases, against 30 of 115 for events at the company itself. A rival needs
+  no such share: say which product or market the two compete in and, if you can find it, how much of its sales that is.
 - Takeovers: confirm the bid is live, then today's offer value, the gain to it, the fall to the pre-bid price and the next decision
   date. Skip if the gain does not justify the fall.
 - If this desk already ruled on the name (fact sheet), say what is new since then.

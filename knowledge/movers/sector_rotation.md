@@ -32,7 +32,7 @@ Real causes of big moves the desk judged, and what preceded them.
 ## BAH from 2026-12-03: +22% against the market (missed; December 2026 look-back)
 - What actually moved it: No Booz Allen news of its own of any size. Peer SAIC beat and raised FY27 guidance before the 3 Dec open; NSA had urged an immediate post-quantum encryption shift late 2 Dec. Cheap contractors re-rated; target raises followed.
 - Early signs (observable beforehand): SAIC 8-K before the open on 3 Dec: 3.0% organic growth, 10.5% EBITDA margin, FY27 adjusted EPS outlook about $11.50 against $10.65-$10.75 before. NSA, evening of 2 Dec: agencies and contractors should 'immediately accelerate' the move to post-quantum cryptography. BAH still opened up only 2%.
-- Look for next time: Peer map on the earnings calendar: when SAIC, CACI or Leidos raises guidance in a pre-market 8-K, check peers that opened nearly flat (BAH +2%, SAIC +5%) in the first 30 minutes.
+- Look for next time: Peer map on the earnings calendar: when SAIC, CACI or Leidos raises guidance in a pre-market 8-K, look for news that also changes the peers' own numbers (here the NSA's encryption order). A peer that has merely not moved yet is no edge.
 - Our call: none (never saw). Date known beforehand: yes; clue moderate.
 - Sources: https://www.sec.gov/Archives/edgar/data/1571123/000157112326000154/0001571123-26-000154-index.htm https://finviz.com/news/424626/saic-schedules-third-quarter-fiscal-year-2027-earnings-conference-call-for-december-3-at-10-am-et https://www.tikr.com/blog/booz-allen-soars-12-as-saic-raises-guidance-and-nsa-urges-post-quantum-encryption-push
 
@@ -46,6 +46,6 @@ Real causes of big moves the desk judged, and what preceded them.
 ## MLCO from 2026-12-15: -20% against the market (missed; December 2026 look-back)
 - What actually moved it: Macau casino sell-off: Morgan Stanley cut the sector to cautious (14 Dec), UBS/Citi put 1-13 Dec gaming revenue down 7% on the year (15 Dec), and Citi cut 2027 forecasts and targets (17 Dec). LVS and WYNN also fell.
 - Early signs (observable beforehand): "Morgan Stanley downgraded its Macau casino industry outlook from 'in line' to 'cautious' in a December 14 research note", forecasting 2027 gaming revenue -3%, EBITDA -7% and EPS -28% against consensus growth. MLCO still closed up that day, 4.26 to 4.33. S&P had already cut Melco's outlook to negative in late November.
-- Look for next time: Read GGRAsia, AAStocks and Asia Gaming Brief before the US open for broker sector calls and early-month Macau revenue estimates; flag US-listed names that have not yet reacted.
+- Look for next time: Read GGRAsia, AAStocks and Asia Gaming Brief before the US open for broker sector calls and early-month Macau revenue estimates, and check how much of its profit each US-listed name earns there. Not having reacted yet is no edge by itself.
 - Our call: none (never saw). Date known beforehand: no; clue moderate.
 - Sources: https://focusgn.com/asia-pacific/morgan-stanley-downgrades-macau-casino-outlook-warns-of-dividend-cuts-in-2027 https://www.newsquawk.com/headlines/morgan-stanley-cuts-macau-sector-view-to-cautious-from-in-line https://agbrief.com/news/macau/15/12/2026/morgan-stanley-turns-cautious-on-macau-sees-2027-ggr-down-3-percent-and-dividends-at-risk/
