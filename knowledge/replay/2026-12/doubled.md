@@ -62,3 +62,9 @@ looked at.
 borrowing bill and the squeezes. It stays at five sessions, which frees the place for the next one.
 
 **Does the ban change the readers?** No. Of the 550 long trades both readers agreed on in the three unseen sets, none was in a stock under one of these bans. It guards against a rare mistake; it does not improve the average.
+
+## Is the stop at +50% right? (24 Dec 2026, 04:50 UTC; the rule below was written before the numbers were looked at)
+
+**Why.** In the dress rehearsal (August to December 2026) seven doubled stocks were stopped out at -52 to -89%, and six of them stood lower ten sessions later. Seven cases prove nothing, and a short without a stop has no worst case.
+**Look.** The same trades as above (doubled 2015 to May 2021, June 2021 to September 2025, since; halted in the last two), next open to fifth close, 1% fees, borrowing at 150% a year, with a stop at +30, 50, 75, 100, 150% or none.
+**The stop is changed only if** another one earns more per unit of tail loss (average result divided by the average of the worst 5% of trades) than +50% in all five groups, and earns more per trade in all five. The position would then shrink so that the worst 5% cost the account the same as now.
