@@ -48,3 +48,6 @@ no tested reason to own any of them. Judged after 30 closed trades like the othe
 
 **Not live as planned:** the extra line for the readers. A purchase of $100,000+ already reaches them as a filing, and the evidence is too thin to push them.
 
+**In the account (24 Dec, `port_c.py`).** Next to the three short rules, 2022 to 22 December 2026: +11.4% a year without it, +11.4% with it, worst fall -7.4% and -7.6%. The weekly results run slightly against each other (-0.12). At 2% or 3% a position the return stays the same and the worst fall grows to -8.5% and -11.7%.
+So "counterweight" is a generous word: it has cost nothing and brought nothing. It runs small because the test passed and the consequence was fixed beforehand, not because it is expected to earn much. Do not enlarge it.
+

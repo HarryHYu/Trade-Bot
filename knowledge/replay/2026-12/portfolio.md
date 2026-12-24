@@ -14,3 +14,18 @@ If only half of the stocks can be borrowed: +5.9% a year (+3.7 to +9.1, dependin
 
 **Read this with care.** Which stocks could be borrowed, and at what fee, is not in any free data, and the ones that fall hardest are the ones everybody wants to short. "Doubled" and "halted" passed tests on years they were not found on, but
 the years since are part of this table and were used to find them; the list of forms for "new shares" was cut after seeing all of it. Expect less than the table. The live log now records, for every case, whether there were shares and at what fee.
+
+## Do the profits come only from stocks nobody could borrow? (24 Dec, `score_fails.py.txt`)
+
+Old borrow lists are not free, but the SEC publishes how many shares were sold and not delivered. Those pile up where shares are hard to borrow. The rule shorts, after costs, split by the largest number of undelivered shares in the six sessions before entry, against a normal day's volume:
+
+| A trade, five sessions | 2022 to September 2025 | Since October 2025 |
+|---|---|---|
+| Few (under 1%) | +2.6% (527, t 1.7) | +2.7% (230, t 1.1) |
+| Many (1% or more) | +6.3% (740, t 4.0) | +7.9% (311, t 3.1) |
+
+**More than half of the profit sits where borrowing was probably hard.** What is left in the easier stocks is still positive in both periods, but no longer certain. The account with only the easier ones: **+3.5% a year** instead of +11.7% (worst fall -6.0%; 2023 -2.1%, 2024 +0.9%).
+
+So +3 to +4% a year is the honest expectation until the live log says otherwise, and the figure at the top is the ceiling. It is a stand-in, not a borrow list: fails also come from slow deliveries by sellers who owned the shares. The live bot only counts a short when the broker's list shows shares, and writes down the fee: after 30 trades a rule that
+says more than this table.
+

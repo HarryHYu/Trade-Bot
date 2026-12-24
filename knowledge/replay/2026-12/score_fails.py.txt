@@ -1,0 +1,39 @@
+import json,glob,numpy as np,collections as C
+s=open("port_b.py").read(); exec(s[:s.index('for r in("new_shares",)')])
+F=C.defaultdict(dict)
+for f in glob.glob("ftd/*.json"):
+    for d,t,q in json.load(open(f)): F[t][f"{d[:4]}-{d[4:6]}-{d[6:]}"]=q
+have={f[4:11] for f in glob.glob("ftd/*.json")}; cov=lambda d: d[:4]+d[5:7]+("a" if int(d[8:])<=15 else "b") in have
+for r in MAX: MAX[r]=999
+wk=lambda d: dt.date.fromisoformat(d).isocalendar()[:2]
+def st(x):
+    if len(x)<8: return f"n={len(x):4d}"
+    v=np.array([a for a,_ in x])*100; m=v.mean(); g=C.defaultdict(float)
+    for a,(q,w) in zip(v,x): g[w]+=a-m
+    se=np.sqrt(sum(y*y for y in g.values()))/len(v); return f"n={len(v):4d} {m:+6.2f} med {np.median(v):+6.2f} t {m/se:+.1f} up {100*(v>0).mean():.0f}%"
+def before(s,d,src):
+    R=rows(s,src); j=ix[d]; w=[R[D[q]] for q in range(max(0,j-20),j) if D[q] in R]; av=np.mean([x[5] or 0 for x in w]) if w else 0
+    f=[F[s].get(D[q],0) for q in range(max(0,j-6),j)]; g=[F[s].get(D[q],0) for q in range(j,min(j+7,len(D)))]     # fails in the six sessions before entry, and in the week after
+    return (max(f)/av if av else None),(max(g)/av if av else None),sum(x>0 for x in f)
+for per,lo_,hi_ in(("2022 to Sep 2025","2021-06-01","2025-10-01"),("since Oct 2025","2025-10-01","2026-11-26")):
+    print("==",per)
+    for r in("new_shares","doubled","halted"):
+        tr,*_=run((r,)); T=[(t[0]/t[4],t[2],t[3]) for t in tr if lo_<=t[3]<hi_ and cov(t[3])]; sr={(x[1],x[2]):x[4] for x in A if x[0]==r}
+        X=[(p,wk(d),*before(s,d,sr[s,d])) for p,s,d in T]; X=[x for x in X if x[2] is not None]
+        print(f"{r:11s} all            ",st([(x[0],x[1]) for x in X]))
+        for nm,a,b in(("under 0.1% of a day's volume",-1,.001),("0.1 to 1%",.001,.01),("1 to 5%",.01,.05),("5%+",.05,9e9)): print(f"   fails before entry {nm:30s}",st([(x[0],x[1]) for x in X if a<=x[2]<b]))
+        for nm,a,b in(("under 0.1%",-1,.001),("0.1 to 1%",.001,.01),("1 to 5%",.01,.05),("5%+",.05,9e9)): print(f"   fails in the week after {nm:25s}",st([(x[0],x[1]) for x in X if a<=x[3]<b]))
+print("\nall three pooled")
+for per,lo_,hi_ in(("2022 to Sep 2025","2021-06-01","2025-10-01"),("since Oct 2025","2025-10-01","2026-11-26")):
+    X=[]
+    for r in MAX:
+        tr,*_=run((r,)); sr={(x[1],x[2]):x[4] for x in A if x[0]==r}; X+=[(t[0]/t[4],wk(t[3]),*before(t[2],t[3],sr[t[2],t[3]]),r) for t in tr if lo_<=t[3]<hi_ and cov(t[3])]
+    X=[x for x in X if x[2] is not None]
+    for nm,c in(("few fails before entry (under 1%)",lambda x:x[2]<.01),("many (1%+)",lambda x:x[2]>=.01),("failed on 0 or 1 of the 6 sessions",lambda x:x[4]<=1),("failed on all 6",lambda x:x[4]==6)): print(per,f"{nm:38s}",st([(x[0],x[1]) for x in X if c(x)]))
+# the account with only the stocks that had few fails
+MAX.update(new_shares=8,doubled=5,halted=6); keep=[]
+for x in A:
+    if x[2] in ix and cov(x[2]) and (b:=before(x[1],x[2],x[4]))[0] is not None and b[0]<.01: keep.append(x)
+full=[x for x in A if x[2] in ix and cov(x[2])]
+for nm,l in(("all",full),("few fails only",keep)):
+    A=l; tr,x,dd,y,mo=run(("new_shares","doubled","halted")); print(f"{nm:16s} trades {len(tr)} a year {x.sum()/len(x)*252:+.1%} worst fall {dd:.1%} "+" ".join(f"{q[2:]}:{v:+.1%}" for q,v in sorted(y.items())))
