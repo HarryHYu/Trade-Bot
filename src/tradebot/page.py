@@ -1,0 +1,138 @@
+"""One readable page of the desk for the owner's phone: the front page of the branch desk-page on GitHub, renewed every half hour.
+Nothing here that the daily export does not publish already. No model calls."""
+from __future__ import annotations
+
+import datetime as dt
+import logging
+import re
+from collections.abc import Callable
+from pathlib import Path
+from typing import Any
+
+from sqlalchemy import func
+
+from . import budget, hedge, ledger, review, scoreboard
+from .broker import get_broker
+from .db import ApiUsage, Decision, Item, Proposal, Thesis, select, session, utcnow
+
+log = logging.getLogger(__name__)
+BRANCH = "desk-page"
+SPEND = {"readers": "Two readers", "explore": "Explorers", "evaluate": "Sonnet's shortlist", "research": "Opus's research", "review": "Lessons"}
+
+
+def _t(x: Any, n: int = 160) -> str:
+    """Text from the news or a model, safe inside a table: no markup, no line breaks."""
+    s = " ".join(re.sub(r"https?://\S+", "", str(x or "")).split())
+    s = s if len(s) <= n else s[:n].rsplit(" ", 1)[0] + " ..."
+    return re.sub(r"([\\`*_\[\]<>|~#@])", r"\\\1", s).replace("\\@", "@\u200b")
+
+
+def _table(head: str, rows: list[list[str]]) -> list[str]:
+    cols = head.split("|")
+    return ["| " + " | ".join(cols) + " |", "|" + "---|" * len(cols), *("| " + " | ".join(r) + " |" for r in rows), ""]
+
+
+_day = lambda d: f"{d:%-d %b}" if d else "-"
+_bet = lambda down: "falls" if down else "rises"
+
+
+def _account() -> list[str]:
+    from .config import get_settings
+    a = get_broker().account()
+    eq, start = float(a["equity"]), get_settings().sim_starting_cash
+    return [f"**${eq:,.0f}** of ${start:,.0f} at the start ({review._pct(eq / start - 1)}). Today {review._pct(eq / float(a['last_equity']) - 1)}. Pretend money, real prices.", ""]
+
+
+def _holding() -> list[str]:
+    rows = []
+    with session() as db:
+        mine = {p.symbol: (p.filled_at, th.driver if th else p.rationale, review._who(th)) for p, th in
+                db.execute(select(Proposal, Thesis).outerjoin(Thesis, Thesis.id == Proposal.thesis_id).where(Proposal.state == "filled", Proposal.role == "main"))}
+        waits = [f"{_t(p.symbol)} {_bet(p.side == 'sell')}" for p in db.scalars(select(Proposal).where(Proposal.state == "approved", Proposal.role == "main"))]
+    for p in get_broker().positions():
+        q, paid, now = (float(p[k]) for k in ("qty", "avg_entry_price", "current_price"))
+        since, why, who = mine.get(p["symbol"], (None, "", ""))
+        if p["symbol"] == hedge.symbol():
+            why, who = "bets against the whole market, so that the rest is about the stocks and not about the market's mood", "protection"
+        rows.append([_t(p["symbol"]), _bet(q < 0), _day(since), f"{paid:,.2f}", f"{now:,.2f}", f"{review._pct((now / paid - 1) * (1 if q > 0 else -1))} ({review._usd(float(p['unrealized_pl']))})", _t(who), _t(why)])
+    out = _table("Stock|We bet it|Since|Paid|Now|Result|Idea by|Why", rows) if rows else ["Nothing right now.", ""]
+    return out + ([f"Waiting for the next open: {', '.join(waits[:12])}", ""] if waits else [])
+
+
+def _closed(days: int = 14) -> list[str]:
+    with session() as db:
+        rows = [[_day(p.closed_at), _t(p.symbol), _bet(p.side == "sell"), review._usd(p.pnl_usd or 0), _t(review.WHY.get(p.exit_reason or "", p.exit_reason)), _t(review._who(th)), _t(th.driver if th else p.rationale)]
+                for p, th in db.execute(select(Proposal, Thesis).outerjoin(Thesis, Thesis.id == Proposal.thesis_id)
+                                        .where(Proposal.closed_at >= utcnow() - dt.timedelta(days=days), Proposal.role == "main").order_by(Proposal.closed_at.desc()).limit(25))]
+    return _table("Closed|Stock|We bet it|Result|How it ended|Idea by|Why we did it", rows) if rows else ["None.", ""]
+
+
+def _ideas(days: int = 7) -> list[str]:
+    with session() as db:
+        rows = [[_day(t.opened_at), _t(t.ticker), _bet(t.direction == "short"), f"{t.probability:.0%}", "watching" if t.tier == "watch" else "trading", _t(review._who(t)), _t(t.driver, 220)]
+                for t in db.scalars(select(Thesis).where(Thesis.opened_at >= utcnow() - dt.timedelta(days=days)).order_by(Thesis.opened_at.desc()).limit(20))]
+    return _table("Found|Stock|We think it|Chance|Doing|By|What is happening", rows) if rows else ["None this week.", ""]
+
+
+def _thrown(days: int = 3) -> list[str]:
+    since = (dt.date.fromisoformat(ledger._today()) - dt.timedelta(days=days)).isoformat()
+    who = {"opus": "Opus", "readers": "two readers", "risk": "the limits", **{r: review.WHO[r] for r in review.RULES}, "sonnet": "Sonnet"}        # in this order: the last word first
+    rows = [x for x in ledger.load("leads") if x["stance"] == "rejected" and x["flagged"] >= since and x.get("stage") in who and "no reason given" not in x.get("reason", "")]
+    rows.sort(key=lambda x: x["flagged"], reverse=True)
+    rows.sort(key=lambda x: list(who).index(x["stage"]))
+    return _table("Day|Stock|The idea|Thrown away by|Because", [[x["flagged"][5:], _t(x["ticker"]), _t(x["idea"], 120), who[x["stage"]], _t(x.get("reason"), 200)] for x in rows[:12]]) if rows else ["None.", ""]
+
+
+def _working() -> list[str]:
+    judged = ledger.thesis_summary().splitlines()[0]
+    L = [judged if judged.startswith("Thesis right") else "Were our reasons right? Nothing judged yet."] + [x.strip() for x in scoreboard.summary().splitlines() if "LIVE TEST" in x or "scored so far" in x] + [x.strip() for x in review.rule_record().splitlines()]
+    L += [x.removeprefix("- ").capitalize() for x in ledger.picked_or_not(ledger._today(), settled=True)]
+    return [f"- {_t(x, 400)}" for x in L if x] + [""]
+
+
+def _money() -> list[str]:
+    now = utcnow()
+    with session() as db:
+        spent = lambda since: float(db.scalar(select(func.sum(ApiUsage.cost_usd)).where(ApiUsage.ts >= since)) or 0)
+        month, day = spent(now.replace(day=1, hour=0, minute=0, second=0, microsecond=0)), spent(now - dt.timedelta(hours=24))
+        items = db.scalar(select(func.count()).select_from(Item).where(Item.observed_at >= now - dt.timedelta(hours=24))) or 0
+        read = db.scalar(select(func.count()).select_from(Decision).where(Decision.kind == "read_twice", Decision.ts >= now - dt.timedelta(hours=24))) or 0
+    first = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    parts = ", ".join(f"{SPEND[g]} ${budget._spent(first, budget.GROUPS[g][1]):.2f}" for g in SPEND)
+    return [f"${month:.0f} this month, ${day:.2f} in the last 24 hours. Today: {parts}.", "", f"In the last 24 hours it looked at {items:,} items and read {read} ideas twice.", ""]
+
+
+PARTS: tuple[tuple[str, Callable[[], list[str]]], ...] = (
+    ("", _account), ("What we hold", _holding), ("Closed in the last two weeks", _closed), ("Ideas of this week", _ideas),
+    ("Thrown away lately, and why", _thrown), ("Is any of it working?", _working), ("What it costs", _money))
+
+
+def build() -> dict[str, str | bytes]:
+    out = ["# The paper desk", ""]
+    png = Path(ledger._dir()) / "equity.png"
+    for title, part in PARTS:
+        try:
+            body = part()
+        except Exception:               # a missing price must not take the page away
+            log.exception("page: %s failed", part.__name__)
+            body = ["Not available right now.", ""]
+        out += ([f"## {title}", ""] if title else []) + body
+        if part is _account and png.exists():
+            out += ["![The account against the US market](equity.png)", ""]
+    out += [f"Updated {utcnow():%-d %B %Y, %H:%M} UTC, every half hour. The chart is renewed once a day."]
+    from .feed import public
+    from .telegram import redact
+    return {"README.md": redact(public("\n".join(out) + "\n"))} | ({"equity.png": png.read_bytes()} if png.exists() else {})
+
+
+def link() -> str:
+    from .config import get_settings
+    s = get_settings()
+    return f"https://github.com/{s.github_feed_repo}/tree/{BRANCH}" if s.github_feed_token else ""
+
+
+def export() -> None:
+    from . import feed
+    from .config import get_settings
+    if get_settings().github_feed_token:
+        feed.push(build(), f"Page {utcnow():%Y-%m-%d %H:%M} UTC", BRANCH, "", fresh=True)

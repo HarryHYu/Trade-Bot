@@ -1,5 +1,7 @@
 # Trade-Bot
 
+**[The paper desk right now](https://github.com/HarryHYu/Trade-Bot/tree/desk-page)**: what it holds and why, new ideas, what it threw away and why, what it costs. Renewed every half hour.
+
 Research-driven trading bot. It reads niche sources constantly, finds one clear real-world driver
 before it is priced in, interrogates it, sizes and hedges it, asks your phone for approval, trades,
 and learns from every outcome.

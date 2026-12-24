@@ -713,11 +713,13 @@ def source_summary(today: str | None = None) -> str:
     return "\n".join([f"- {src}: " + _tally(v) for src, v in sorted(groups.items())] + picked_or_not(today)) or "no scored ideas yet"
 
 
-def picked_or_not(today: str, enough: int = 20) -> list[str]:
+def picked_or_not(today: str, enough: int = 20, settled: bool = False) -> list[str]:
     """Did choosing add anything? The stocks we picked against those we threw away with the same direction, one case per stock and group. In December 2026 our shorts
     looked 75% right, and so did the ones we had thrown away: small wild stocks were falling."""
     by: dict[tuple[int, bool], dict[str, float]] = {}
     for lead in sorted(load("leads"), key=lambda x: x["flagged"]):
+        if settled and not lead.get("final"):       # asks nobody for prices
+            continue
         kept = lead["stance"] != "rejected"
         side = sign_of(lead) * (1 if kept else -1)
         try:

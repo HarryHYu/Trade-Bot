@@ -133,7 +133,10 @@ def bundle(days: int = 30) -> dict[str, str | bytes]:
     return {k: redact(public(v)) if k.endswith(".md") else v for k, v in files.items()}
 
 
-def push(files: dict[str, str | bytes], message: str, branch: str = BRANCH, root: str = "feed") -> str:
+def push(files: dict[str, str | bytes], message: str, branch: str = BRANCH, root: str = "feed", fresh: bool = False) -> str:
+    """`fresh`: the branch holds these files and one commit, nothing older. Only for the page, whose past nobody needs."""
+    if fresh and branch != "desk-page":
+        raise ValueError(f"{branch} keeps its history")
     s = get_settings()
     if not s.github_feed_token:
         raise RuntimeError("GITHUB_FEED_TOKEN is not set: /setkey GITHUB_FEED_TOKEN <token>")
@@ -142,24 +145,27 @@ def push(files: dict[str, str | bytes], message: str, branch: str = BRANCH, root
     h = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
     with httpx.Client(headers=h, timeout=60) as c:
         ref = c.get(f"{api}/git/ref/heads/{branch}")
-        parent = ref.json()["object"]["sha"] if ref.status_code == 200 else None
+        exists = ref.status_code == 200
+        if not exists and ref.status_code != 404:       # GitHub is ill: not the moment to believe that the branch is gone
+            ref.raise_for_status()
+        parent = ref.json()["object"]["sha"] if exists and not fresh else None
         base_tree = c.get(f"{api}/git/commits/{parent}").json()["tree"]["sha"] if parent else None
         tree = []
         for path, data in files.items():
             if isinstance(data, bytes):
                 blob = c.post(f"{api}/git/blobs", json={"content": base64.b64encode(data).decode(), "encoding": "base64"})
                 blob.raise_for_status()
-                tree.append({"path": f"{root}/{path}", "mode": "100644", "type": "blob", "sha": blob.json()["sha"]})
+                tree.append({"path": f"{root}/{path}".lstrip("/"), "mode": "100644", "type": "blob", "sha": blob.json()["sha"]})
             else:
-                tree.append({"path": f"{root}/{path}", "mode": "100644", "type": "blob", "content": data})
+                tree.append({"path": f"{root}/{path}".lstrip("/"), "mode": "100644", "type": "blob", "content": data})
         t = c.post(f"{api}/git/trees", json={"tree": tree} | ({"base_tree": base_tree} if base_tree else {}))
         t.raise_for_status()
         commit = c.post(f"{api}/git/commits", json={"message": message, "tree": t.json()["sha"], "author": WHO, "committer": WHO,
                                                     "parents": [parent] if parent else []})
         commit.raise_for_status()
         sha = commit.json()["sha"]
-        if parent:
-            c.patch(f"{api}/git/refs/heads/{branch}", json={"sha": sha}).raise_for_status()
+        if exists:
+            c.patch(f"{api}/git/refs/heads/{branch}", json={"sha": sha, "force": fresh}).raise_for_status()
         else:
             c.post(f"{api}/git/refs", json={"ref": f"refs/heads/{branch}", "sha": sha}).raise_for_status()
     return sha

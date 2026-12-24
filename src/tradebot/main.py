@@ -170,6 +170,8 @@ def run() -> None:
     logging.getLogger("tradebot").addHandler(_feed.TALLY)
     logging.getLogger("apscheduler").addHandler(_feed.TALLY)
     sch.add_job(_safe(_feed.export_status), "interval", minutes=30, max_instances=1, next_run_time=now + dt.timedelta(minutes=2))
+    from . import page
+    sch.add_job(_safe(page.export), "interval", minutes=30, max_instances=1, next_run_time=now + dt.timedelta(minutes=5))
     sch.add_job(_safe(ledger.auto_resolve), "cron", hour="*/6", minute=5)
     sch.add_job(_safe(_job("reviews", reflection.weekly_review)), "cron", day_of_week="sat", hour=9)
     from .broker import broker_label

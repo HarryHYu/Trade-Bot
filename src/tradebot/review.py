@@ -190,6 +190,9 @@ def brief(hours: int = 24) -> str:
     if test or rules:
         L.append("Tests on live data so far:\n" + "\n".join(f"  {x}" for x in [f"readers' {t}" for t in test] + rules))
     L.append(f"\nLooked at {items:,} items, read {read} ideas twice. API ${sum(spend_by_key().values()):.2f} this month.\nAsk in Chat for the full report.")
+    from . import page
+    if page.link():
+        L.append(f"Everything on one page: {page.link()}")
     return "\n".join(L)
 
 
