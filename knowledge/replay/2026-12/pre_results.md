@@ -11,8 +11,10 @@ Also seen the same day and not worth a test: planned insider sales (Form 144). O
 
 ## Result: failed
 
-January 2022 to September 2025: **+0.43%** (2,031 cases, t 1.5; 2022 -0.45, 2023 +1.23, 2024 +1.26, 2025 +0.53). Needed: +0.50% and t 2. Not built.
+January 2022 to September 2025: **+0.34%** (1,996 cases, t 1.2; 2022 -0.60, 2023 +1.20, 2024 +1.19, 2025 +0.48). Needed: +0.50% and t 2. Not built.
 
-There is something: over all stocks trading $20M+ the five sessions before results bring +0.18% (18,138 cases, t 3.2) and since then +0.22% (t 2.1). It is smaller than the cost of a trade.
+The price table was corrected on 24 December 2026: stocks that merged their shares later had passed the $5 mark wrongly. Before that the test read +0.43% (2,031 cases, t 1.5): failed as well.
+
+There is something: over all stocks trading $20M+ the five sessions before results bring +0.16% (18,093 cases, t 2.9) and since then +0.22% (t 2.1). It is smaller than the cost of a trade.
 
 (The text above was written before the old years were opened, but the commit that should have proved it failed on a typing error and was made afterwards, together with this result.)

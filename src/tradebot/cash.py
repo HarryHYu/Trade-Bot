@@ -1,5 +1,5 @@
 """How long a company's cash lasts, from its own reports at the SEC. No model.
-Wild stocks with cash for less than two quarters lag similar stocks by about 4% over the next 20 sessions: 4,215 cases in 2022 to September 2025
+Wild stocks with cash for less than two quarters lag similar stocks by about 4% over the next 20 sessions: 3,912 cases in 2022 to September 2025
 (all four years), 2,339 since. The rule was fixed before the older years were opened: knowledge/replay/2026-12/cash.md."""
 from __future__ import annotations
 
@@ -136,7 +136,7 @@ def flag(ticker: str) -> str | None:
     if not k or k["left"] >= c["min_quarters"]:
         return None
     return (f"the company has ${k['cash'] / 1e6:,.0f}M and lost ${k['loss'] / 1e6:,.0f}M in the quarter to {k['end']}: cash for {k['left']:.1f} quarters. Stocks this wild with under "
-            f"{c['min_quarters']:g} quarters of cash lagged their lookalikes by 4% over the next 20 sessions (6,500 cases since 2022), because such companies sell new shares, above all into a spike")
+            f"{c['min_quarters']:g} quarters of cash lagged their lookalikes by 4% over the next 20 sessions (6,300 cases since 2022), because such companies sell new shares, above all into a spike")
 
 
 def plenty(ticker: str, quarters: float) -> str | None:

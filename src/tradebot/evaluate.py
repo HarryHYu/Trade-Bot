@@ -43,7 +43,7 @@ What earns a slot (the desk's rules, learned from losses):
   so. Such links came true before the price had them in only 1 of 23 cases. A rival of the company in the news needs no such share: name the product or market where the two
   compete.
 - Takeovers: the gain left to today's offer value against the fall to the price before the bid. Skip if it does not pay.
-- "Its peers moved and it has not" is no reason: in 21,800 cases since 2021 such stocks did not catch up.
+- "Its peers moved and it has not" is no reason: in 21,500 cases since 2021 such stocks did not catch up.
 - Shorts are allowed and often better in a falling market.
 Skip anything the desk already holds or researched in the last week (listed below) unless something material changed: a new
 filing, an official decision or a dated event since the last verdict is a material change; the same story again is not.

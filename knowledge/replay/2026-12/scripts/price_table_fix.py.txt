@@ -1,0 +1,32 @@
+# the price a stock really had on a day = Yahoo's close times every split after that day, also those after the end of the file
+import json,glob,os,datetime as dt,numpy as np,collections as C
+from zoneinfo import ZoneInfo
+NY=ZoneInfo("America/New_York"); S=os.environ["S"]; allsp=C.defaultdict(dict); merged=[]; kept=[]
+for d in("ux2","ux5","ux15"):            # newest file first; the same split may carry another day in an older file
+    for f in glob.glob(f"{S}/replay/{d}/*.json"):
+        tk=os.path.basename(f)[:-5]; have=dict(allsp[tk]) if tk in allsp else {}
+        for x in ((json.load(open(f)).get("events") or {}).get("splits") or {}).values():
+            day=dt.datetime.fromtimestamp(x["date"],dt.UTC).astimezone(NY).date(); k=x["numerator"]/x["denominator"]
+            same=[h for h,r in have.items() if abs((dt.date.fromisoformat(h)-day).days)<=7 and abs(r/k-1)<.02]
+            if same:
+                if same[0]!=day.isoformat(): merged.append((tk,same[0],day.isoformat(),k))
+                continue
+            allsp[tk][day.isoformat()]=k
+for tk,v in allsp.items():               # no company does the same split twice in a week: Yahoo lists some under two days
+    for a,b in zip(sorted(v),sorted(v)[1:]):
+        if a in v and b in v and (dt.date.fromisoformat(b)-dt.date.fromisoformat(a)).days<=7 and abs(v[a]/v[b]-1)<.02: del v[b]; merged.append((tk,a,b,v[a]))
+for tk,v in allsp.items():
+    for a,b in zip(sorted(v),sorted(v)[1:]):
+        if (dt.date.fromisoformat(b)-dt.date.fromisoformat(a)).days<=7: kept.append((tk,a,round(v[a],4),b,round(v[b],4)))
+print("same split under two days, merged:",len(merged),merged[:4]); print("two different splits within a week:",kept)
+json.dump(allsp,open(S+"/edgar/fixed/splits.json","w"))
+for m in("mat5","mat15","mat"):
+    z=np.load(f"{S}/edgar/{m}.npz",allow_pickle=True); days=[str(x) for x in z["days"]]; P=np.array(z["C"],dtype=np.float64); old=z["P"]; ch=[]
+    for i,t in enumerate(z["T"]):
+        f=np.ones(len(days))
+        for d,k in allsp.get(str(t),{}).items(): f[:np.searchsorted(days,d)]*=k
+        P[i]*=f; j=np.where(np.isfinite(P[i]))[0]
+        if len(j) and not np.allclose(P[i,j],old[i,j],rtol=1e-3): ch.append((str(t),round(float(old[i,j[0]]),2),round(float(P[i,j[0]]),2)))
+    ok=np.isfinite(P); inside=[(str(z["T"][i])) for i in range(len(z["T"])) if m=="mat"]; lo1=(old>=1)&(P<1)&ok; lo5=(old>=5)&(P<5)&ok; hi5=(old<5)&(P>=5)&ok
+    print(m,"stocks changed",len(ch),"of",len(z["T"]),"| stock-days wrongly at $1+: %.1f%%, wrongly at $5+: %.1f%%, wrongly under $5: %.1f%%"%tuple(100*x.sum()/ok.sum() for x in(lo1,lo5,hi5)),ch[:5],flush=True)
+    np.savez_compressed(f"{S}/edgar/fixed/{m}.npz",T=z["T"],days=z["days"],O=z["O"],C=z["C"],V=z["V"],P=P.astype(np.float32))

@@ -4,8 +4,8 @@ The movers go into the daily export, so that whatever the desk had no idea about
 Doubled (knowledge/replay/2026-12/doubled.md): stocks that close at least twice as high as five sessions before, at $5+ and $20M+ a day, then lag similar
 stocks by 11 to 13% in a week, in 2015 to 2021 (a test fixed before the data was fetched) as in 2021 to 2026. Shorted at the next open with a stop at +50%,
 1% fees and dear borrowing: +4.9% a trade in both periods, two in three win, some lose half or more.
-Halted (halts.md): stocks whose trading the exchange paused because the price moved too fast (code LUDP), and which ended the day up. Same trade: +7.2% in a fixed test
-on June 2021 to September 2025, but only +0.8% since. After any such halt, up or down, similar stocks did 9 to 11% better in a week.
+Halted (halts.md): stocks whose trading the exchange paused because the price moved too fast (code LUDP), and which ended the day up. Same trade: +6.6% in a fixed test
+on June 2021 to September 2025, but only +0.8% since. After any such halt, up or down, similar stocks did 9 to 10% better in a week.
 Both kinds go on lagging for a month (sessions 6 to 20: -7 to -19%, in every period), so nobody buys one for 28 days.
 Both only count where the shares can really be borrowed."""
 from __future__ import annotations
@@ -39,8 +39,8 @@ NOT_COMMON = re.compile(r"warrant|\bright|\bunits?\b|preferred|\bnotes?\b|debent
 KINDS = {   # what happened, why it should fade
     "doubled": ("Up {run:.0f}% in five sessions", "Such runs mostly fade within a week: 1,049 cases since 2015, no model opinion.",
                 "{s} at least doubled by {day}. Such stocks then lagged similar ones by 11 to 13% in a week."),
-    "halted": ("Trading halted for moving too fast on {day}, up {move:.0f}% that day", "Such spikes mostly fade within a week: 530 cases since 2021, no model opinion.",
-               "{s} was halted and closed up on {day}. Such stocks then lagged similar ones by 10 to 14% in a week."),
+    "halted": ("Trading halted for moving too fast on {day}, up {move:.0f}% that day", "Such spikes mostly fade within a week: 496 cases since 2021, no model opinion.",
+               "{s} was halted and closed up on {day}. Such stocks then lagged similar ones by 10 to 13% in a week."),
 }
 HALTS = "https://www.nasdaqtrader.com/rss.aspx?feed=tradehalts&haltdate="      # all US exchanges
 
@@ -65,7 +65,7 @@ def halts(day: dt.date) -> set[str]:
 def flag(symbol: str) -> str | None:
     """Why nobody should buy this stock now."""
     with session() as db:
-        for key, text in (("scan_halts", "trading was halted for moving too fast on {}; such stocks then lagged similar ones by 9 to 11% in a week"),
+        for key, text in (("scan_halts", "trading was halted for moving too fast on {}; such stocks then lagged similar ones by 9 to 10% in a week"),
                           ("scan_doubled", "it at least doubled within five sessions up to {}; such stocks then lagged similar ones by 11 to 13% in a week")):
             day = json.loads(kv_get(db, key, "{}")).get(symbol.upper())
             if day and (utcnow().date() - dt.date.fromisoformat(day)).days <= BAN_DAYS:
@@ -320,7 +320,7 @@ def _fade(s: str, day: dt.date, kind: str, last: bool = True) -> list[int]:
     if why:
         ledger.reject(s, "short", kind, why, driver)              # still tracked, to see what the unborrowable ones do
         return []
-    bare = cash.no_numbers(s)                                 # mostly small foreign listings: the best shorts of all, 222 cases in 2022 to 2025 and 129 since
+    bare = cash.no_numbers(s)                                 # mostly small foreign listings: the best shorts of all, 196 cases in 2022 to 2025 and 129 since
     exits = c["exits"] | ({"risk_multiplier": c["no_numbers_risk_multiplier"]} if bare and c.get("no_numbers_risk_multiplier") else {})
     with session() as db:
         th = Thesis(ticker=s, security_type=kind, direction="short", tier="small", probability=.65, expected_move_pct=10, horizon_days=7, checks=[], catalysts=[],

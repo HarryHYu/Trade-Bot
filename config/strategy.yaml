@@ -38,7 +38,7 @@ new_shares:
   min_price: 5
   dedupe_days: 14
   max_borrow_fee_pct: 100        # at 150% a year nothing was left in 2015 to 2025
-  max_quarters_of_cash: 4        # companies that do not need the money: -0.6% a short in 2022 to 2025 (134), 0.0% since (116); the others +1.2% and +7.4% (cash.md)
+  max_quarters_of_cash: 4        # companies that do not need the money: -0.7% a short in 2022 to 2025 (129), 0.0% since (116); the others +2.3% and +7.4% (cash.md)
   ban_days: 28                   # nobody buys the stock for this long after the filing, and the readers are told (sessions 6 to 20: another -4 to -11%)
   flag_days: 7                   # the same after filings that only warn (424B, listing notice), tested for a week
   max_open: 8
@@ -58,7 +58,7 @@ doubled:
   time_stop_days: 5
   exits: {stop_pct: 50, breakeven_at_r: 99, trail_activate_r: 99, target_r_min: 10, risk_multiplier: 1.5}   # a position of about 1.5% of the account
 
-# Short stocks halted for moving too fast that still closed up (scan.py). Fixed test on June 2021 to September 2025: +7.2% a trade (351, t 4.2, all five years up),
+# Short stocks halted for moving too fast that still closed up (scan.py). Fixed test on June 2021 to September 2025: +6.6% a trade (317, t 3.7, all five years up; price table corrected on 24 December 2026),
 # but only +0.8% on the 179 cases since, when more of them were squeezed. Hence a third smaller than the doubled ones.
 halted:
   enabled: true
@@ -68,7 +68,7 @@ halted:
   dedupe_days: 14
   max_open: 6
   time_stop_days: 5
-  no_numbers_risk_multiplier: 1.5  # companies without US quarterly numbers, mostly small foreign listings: +10.6% a short in 2022 to 2025, every year up (cash.md). The doubled ones already have the largest size
+  no_numbers_risk_multiplier: 1.5  # companies without US quarterly numbers, mostly small foreign listings: +9.4% a short in 2022 to 2025 (doubled and halted together, every year up; halted alone +9.9% on 85, then +4.1% on 61 since; cash.md). The doubled ones already have the largest size
   exits: {stop_pct: 50, breakeven_at_r: 99, trail_activate_r: 99, target_r_min: 10, risk_multiplier: 1.0}   # about 1% of the account
 
 # Buy after directors and officers paid $100,000+ on one day for a stock that had already risen 20%+ in 60 sessions (insiders.py), without any model. Fixed test on 2022 to
@@ -86,7 +86,8 @@ insiders:
   time_stop_days: 20
   exits: {stop_pct: 40, breakeven_at_r: 99, trail_activate_r: 99, target_r_min: 10, risk_multiplier: 0.8}   # about 1% of the account; closer stops lost money in the test
 
-# Nobody buys a wild stock whose company has cash for less than two quarters (cash.py): -4.0% against similar stocks over 20 sessions in 2022 to 2025, -4.1% since.
+# Nobody buys a wild stock whose company has cash for less than two quarters (cash.py): -3.8% against similar stocks over 20 sessions in 2022 to 2025, -4.8% since;
+# counted from the day each company filed: -3.6% and -4.1%.
 cash: {enabled: true, min_quarters: 2, min_daily_swing_pct: 4, min_dollar_volume_usd: 2000000, min_price: 1}
 
 # Two independent Opus reads of every tradable new idea (readers.py). Both must say trade, same direction. See knowledge/replay/2026-12.

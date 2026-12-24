@@ -24,19 +24,25 @@ Source: Nasdaq's public halt feed (all US exchanges, history by date, free). LUD
 
 June 2021 to September 2025, 1,087 of 1,087 days downloaded.
 
+The price table was corrected on 24 December 2026. Stocks that merged their shares after the price file ended had stood in it many times too high: 45 of the first 473 cases were really under $5. All numbers from here on are the
+corrected ones. Before, the warning read -10.7% (473, t -8.4) and the short +7.2% (351, t 4.2). Both still pass, a little weaker. The table at the top and the cases since October 2025 did not change.
+
+The price table was corrected on 24 December 2026. Stocks that merged their shares after the price file ended had stood in it many times too high: 45 of the first 473 cases were really under $5. All numbers from here on are the
+corrected ones. Before, the warning read -10.7% (473, t -8.4) and the short +7.2% (351, t 4.2). Both still pass, a little weaker. The table at the top and the cases since October 2025 did not change.
+
 | | Cases | Mean | 2021 | 2022 | 2023 | 2024 | 2025 |
 |---|---|---|---|---|---|---|---|
-| **1. Warning:** any LUDP halt, against similar stocks | 473 | **-10.7%** (t -8.4), 69% did worse | -5.2 | -8.5 | -12.0 | -13.6 | -12.3 |
-| **2. Short:** halted and up that day, after costs | 351 | **+7.2%** (t 4.2), 68% won, worst -113% | +4.3 | +8.2 | +5.9 | +8.6 | +7.8 |
+| **1. Warning:** any LUDP halt, against similar stocks | 432 | **-9.7%** (t -7.2), 68% did worse | -5.0 | -7.6 | -12.0 | -12.5 | -10.3 |
+| **2. Short:** halted and up that day, after costs | 317 | **+6.6%** (t 3.7), 66% won, worst -92% | +4.2 | +6.3 | +7.2 | +9.0 | +5.7 |
 
 Doubts looked at afterwards:
 
 - **It paid almost nothing lately.** The same short on October 2025 to December 2026, the stretch the idea came from: **+0.8% a trade (179 cases, t 0.3)**, although these stocks still did 10% worse than similar ones. More of them were
-  squeezed past the stop first. All 530 cases together: +5.0%.
-- One trade in seven loses more than 40%. The worst 5% lose 60% on average.
-- Borrowing: 150% a year was charged (50% for stocks that normally trade $20M+). At 300% the trade makes +4.2%, at 500% nothing. It does not hang on tiny stocks: +6.9% under $5M a day before the spike, +8.4% at $5M to $20M,
-  +7.2% above $20M (110 cases, t 3.7).
-- One session later the entry makes half as much (+3.6%). Splits nearby do not explain it (325 cases without: +7.4%). Without those that had also doubled in five days: +6.4% (190, t 3.7).
+  squeezed past the stop first. All 496 cases together: +4.5%.
+- One trade in seven loses more than 40%. The worst 5% lose 57% on average.
+- Borrowing: 150% a year was charged (50% for stocks that normally trade $20M+). At 300% the trade makes +3.6%, at 500% nothing. It does not hang on tiny stocks: +5.9% under $5M a day before the spike, +8.5% at $5M to $20M,
+  +7.0% above $20M (99 cases, t 3.2).
+- One session later the entry makes half as much (+3.1%, t 1.9). Splits nearby do not explain it (292 cases without: +6.8%). Without those that had also doubled in five days: +6.2% (172, t 3.3).
 - Companies delisted since are missing.
 
 **Built** (`src/tradebot/scan.py`): after the close the day's halts are read from the feed. Nobody buys such a stock for a week. The ones that closed up are shorted at the next open if Interactive Brokers lists shares at 200% a year or

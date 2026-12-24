@@ -20,16 +20,19 @@ is known too early. Compared with stocks of the same day, volatility, size and f
 2. **Short:** under 2 quarters, 4%+ swing, $20M+ a day, $5+, up 40%+ in the five sessions before, held 20 sessions. Passes if the mean is -5% or worse with t of -2 or below, negative in at least three of the four years, **and** still -3% or worse without the
    cases that the rules for halted, doubled and new-share stocks already short.
 
-## Result on January 2022 to September 2025: both passed, but the short is not new
+## Result on January 2022 to September 2025: the warning passed, the short did not
 
 | | Cases | Mean, 20 sessions | t | Years |
 |---|---|---|---|---|
-| 1. **Warning** | 4,215 | **-3.98%** | -8.7 | all four negative (-1.7, -4.6, -5.4, -3.7) |
-| 2. Short | 284 | -17.2% | -9.4 | all four negative; the same spike with 8+ quarters of cash: +0.3% |
-| 2. Short without stocks the other rules already short | 109 | -5.4% | -2.3 | three of four |
+| 1. **Warning** | 3,912 | **-3.85%** | -8.6 | all four negative (-1.5, -4.2, -5.4, -3.8) |
+| 2. Short | 215 | -14.4% | -6.7 | all four negative; the same spike with 8+ quarters of cash: +1.2% |
+| 2. Short without stocks the other rules already short | 92 | -2.7% | -1.1 | two of four |
 
-**Then tried to break it.** The fixed lag of 50 days knows the numbers of late filers too early. With the day each company really filed: the warning keeps its strength (-3.7%, t -7.8, all four years; since October 2025 -4.1%, t -6.1). The short keeps its size (-17%,
--12%), but what is left without the existing rules is -3.4% (t -1.2) and, since October 2025, +0.5%. So: **the warning is real and goes live; the short is the old shorts seen from another side and does not get its own rule.** These figures are capped at 60% a stock.
+The price table was corrected on 24 December 2026: stocks that merged their shares later had passed the $1 and $5 marks wrongly. Before that the warning read -3.98% (4,215, t -8.7), the short -17.2% (284, t -9.4) and the short without the other rules' stocks -5.4% (109, t -2.3). The
+warning passes as before. The short had passed; now it misses its own mark (-3% or worse without the other rules' stocks). It never went live.
+
+**Then tried to break it.** The fixed lag of 50 days knows the numbers of late filers too early. With the day each company really filed: the warning keeps its strength (-3.6%, t -7.3, all four years; since October 2025 -4.1%, t -6.1). The short keeps its size (-15%,
+-12%), but what is left without the existing rules is -1.3% (t -0.5) and, since October 2025, +0.5%. So: **the warning is real and goes live; the short is the old shorts seen from another side and does not get its own rule.** These figures are capped at 60% a stock.
 
 ## Next question: does cash tell which of the existing shorts work? (written before 2022 to September 2025 was split this way)
 
@@ -47,12 +50,16 @@ Five sessions, January 2022 to September 2025, the live trade with all its costs
 
 | | Cases | Mean | t | Years |
 |---|---|---|---|---|
-| New shares, 4+ quarters of cash or a profit | 134 | -0.6% | -0.4 | |
-| New shares, all others | 238 | +1.2% | 0.7 | |
-| **Doubled and halted, no US quarterly numbers** | 222 | **+10.6%** | 3.5 | +14, +10, +12, +6 |
-| Doubled and halted, the rest | 502 | about +4.2% | | |
+| New shares, 4+ quarters of cash or a profit | 129 | -0.7% | -0.5 | |
+| New shares, all others | 170 | +2.3% | 1.3 | |
+| **Doubled and halted, no US quarterly numbers** | 196 | **+9.4%** | 2.7 | +12, +9, +12, +3 |
+| Doubled and halted, the rest | 415 | +3.5% | 1.7 | |
 
-**A. passed** (under +1% and less than the others): the new-share rule no longer shorts a company that does not need the money. Honest note: the new-share shorts as a whole made only +0.6% in these years. They keep the smallest claim of the three rules.
+These are the numbers with the price table as corrected on 24 December 2026. Before that: -0.6% (134), +1.2% (238), +10.6% (222, t 3.5) and +4.2% (502). Both answers are the same.
+
+The larger size is used only for halted stocks, the numbers above join them with the doubled ones. Halted alone: +9.9% without US numbers (85, t 2.4) against +5.3% with (166) in 2022 to September 2025, +4.1% (61, t 0.8) against +0.6% (106) since. The same direction, on thinner ground.
+
+**A. passed** (under +1% and less than the others): the new-share rule no longer shorts a company that does not need the money. Honest note: the new-share shorts as a whole made only +1.0% in these years (299, t 0.8). They keep the smallest claim of the three rules.
 **B. passed** (+5% with t of 2 or more, and more than the rest): halted stocks of such companies get one size step more. The doubled ones already have the largest size allowed, so nothing changes there. Whether these shares can be borrowed is checked live; the study cannot know it.
 
 ## The warning on the readers' own cases (used data, only to see what the ban would do)
@@ -66,6 +73,6 @@ a rounding fault, now fixed.
 
 ## Second look before going live (24 Dec)
 
-An independent review found that companies with unusual labels in their accounts were read as "no US numbers" (15 of about 1,050 wild stocks). Four of them had cash for less than one quarter and would have escaped the ban. Fixed. B was then counted again without such companies: +10.4% a short
-in 2022 to September 2025 (208, t 3.2, all four years up), +9.9% since (127). It stands. When the SEC does not answer, a short waits for the next pass and a purchase goes ahead with a note in the log.
+An independent review found that companies with unusual labels in their accounts were read as "no US numbers" (15 of about 1,050 wild stocks). Four of them had cash for less than one quarter and would have escaped the ban. Fixed. B was then counted again without such companies: +9.4% a short
+in 2022 to September 2025 (181, t 2.6, all four years up; +10.4% before the price table was corrected), +9.9% since (127). It stands. When the SEC does not answer, a short waits for the next pass and a purchase goes ahead with a note in the log.
 

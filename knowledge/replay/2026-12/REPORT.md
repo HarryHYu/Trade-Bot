@@ -43,7 +43,7 @@ A fourth test put a different model (Sonnet) next to Opus: 110 trades, +0.5% (90
 
 | What happens to a stock | Then, in five sessions | As a short after costs |
 |---|---|---|
-| Trading halted because the price moved too fast | 9 to 11% worse than similar stocks | +7.2% (2021 to Sep 2025), but +0.8% since |
+| Trading halted because the price moved too fast | 9 to 10% worse than similar stocks | +6.6% (2021 to Sep 2025), but +0.8% since |
 | Doubles within five sessions | 11 to 13% worse | +4.9% |
 | Very volatile and files to issue new shares (S-1, F-1, effective, 8-K 3.02) | 3 to 6% worse | +1.6 to +4.5% |
 | Reverse split | 5 to 10% worse | nothing reliable |
