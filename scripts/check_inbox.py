@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 
 def main() -> int:
-    from tradebot import armed, db, inbox, recorder, sources, telegram
+    from tradebot import armed, db, inbox, ledger, recorder, sources, telegram
     bad: list[str] = []
     with tempfile.TemporaryDirectory() as d:
         db.init_db(f"sqlite:///{d}/check.db")
@@ -20,12 +20,13 @@ def main() -> int:
         inbox.append_lesson = lambda *a, **k: None
         assert armed                                                # its messages go through send_later above
         closes = [f for f in inbox.INBOX.glob("*.json") if '"close"' in f.read_text()[:200]]
-        real = inbox._end
+        real = inbox._end, ledger.reject
         inbox._end = lambda name, raw: print(f"{name}: ends every open idea on {raw['close'].upper()}: {raw['reason']}")
+        ledger.reject = lambda tk, way, stage, why, idea: print(f"  thrown away: {tk} {way}: {why[:110]}") or {"id": 0}
         try:
             ids = inbox.import_inbox()
         finally:
-            inbox._end = real
+            inbox._end, ledger.reject = real
         with db.session() as s:
             for i in ids:
                 t = s.get(db.Thesis, i)

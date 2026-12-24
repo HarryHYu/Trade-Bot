@@ -85,3 +85,14 @@ def test_a_close_file_drops_every_open_idea_on_that_stock(box):
     with db.session() as s:
         assert [s.get(db.Thesis, i).status for i in ids] == ["killed", "open"]
     assert said == ["DROPPED OSUR: the order went to a rival"] and put("c", {}) == []
+
+
+def test_what_was_thrown_away_is_followed_on_paper(box, monkeypatch):
+    put, said = box
+    from tradebot import ledger
+    rows = []
+    monkeypatch.setattr(ledger, "reject", lambda *a, **k: rows.append(a) or {"id": 1})
+    one = {"ticker": "hubg", "direction": "short", "idea": "the auditor left", "reason": "already fell 12%"}
+    assert put("r", {"rejected": [one, one | {"ticker": "EXEL"}]}) == [] and said == []
+    assert rows == [("HUBG", "short", "claude_code", "already fell 12%", "the auditor left"), ("EXEL", "short", "claude_code", "already fell 12%", "the auditor left")]
+    assert put("s", {"rejected": [one, {"ticker": "X"}]}) == [] and len(said) == 1 and len(rows) == 2       # a mistake: nothing of the file counts

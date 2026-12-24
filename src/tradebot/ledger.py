@@ -382,7 +382,7 @@ def sign_of(lead: dict[str, Any]) -> int:
 
 
 def reject(ticker: str, implied: str | None, stage: str, reason: str, idea: str, **extra: Any) -> dict[str, Any] | None:
-    """Record an idea we threw away (stage: haiku, sonnet, opus, risk) so it is paper-tracked like the ones we kept."""
+    """Record an idea we threw away (stage: claude_code, haiku, sonnet, opus, risk) so it is paper-tracked like the ones we kept."""
     try:
         ref = last_close(ticker)[1]
     except Exception:
@@ -771,7 +771,7 @@ def source_summary(today: str | None = None) -> str:
 
 def picked_or_not(today: str, enough: int = 20, settled: bool = False) -> list[str]:
     """Did choosing add anything? The stocks we picked against those we threw away with the same direction. One case per stock and direction: the first idea, and whether
-    Opus or the limits threw it out within three days. (Sonnet turning down the same idea again, because we have it already, does not count.) In December 2026 our shorts looked 75% right, and so did the ones we had thrown away: small wild stocks were falling."""
+    Claude Code, Opus or the limits threw it out within three days. (Sonnet turning down the same idea again, because we have it already, does not count.) In December 2026 our shorts looked 75% right, and so did the ones we had thrown away: small wild stocks were falling."""
     cases: dict[tuple[str, int], list[Any]] = {}                # (first day, edge, kept)
     for lead in sorted(load("leads"), key=lambda x: x["flagged"]):
         kept = lead["stance"] != "rejected"
@@ -779,7 +779,7 @@ def picked_or_not(today: str, enough: int = 20, settled: bool = False) -> list[s
         if not side:
             continue
         if case := cases.get((lead["ticker"], side)):
-            if (dt.date.fromisoformat(lead["flagged"]) - dt.date.fromisoformat(case[0])).days <= 3 and (kept or lead.get("stage") in ("opus", "risk")):
+            if (dt.date.fromisoformat(lead["flagged"]) - dt.date.fromisoformat(case[0])).days <= 3 and (kept or lead.get("stage") in ("claude_code", "opus", "risk")):
                 case[2] = kept
             continue
         if settled and not lead.get("final"):       # asks nobody for prices

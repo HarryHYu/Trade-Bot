@@ -88,7 +88,7 @@ def _ideas(days: int = 7) -> list[str]:
 
 def _thrown(days: int = 3) -> list[str]:
     since = (dt.date.fromisoformat(ledger._today()) - dt.timedelta(days=days)).isoformat()
-    who = {"opus": "Opus", "readers": "two readers", "risk": "the limits", **{r: review.WHO[r] for r in review.RULES}, "sonnet": "Sonnet"}        # in this order: the last word first
+    who = {"claude_code": "Claude Code", "opus": "Opus", "readers": "two readers", "risk": "the limits", **{r: review.WHO[r] for r in review.RULES}, "sonnet": "Sonnet"}        # in this order: the last word first
     rows = [x for x in ledger.load("leads") if x["stance"] == "rejected" and x["flagged"] >= since and x.get("stage") in who and "no reason given" not in x.get("reason", "")]
     rows.sort(key=lambda x: x["flagged"], reverse=True)
     rows.sort(key=lambda x: list(who).index(x["stage"]))

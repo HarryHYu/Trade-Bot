@@ -53,6 +53,15 @@ looked at, what was chosen, what was thrown away and why. No idea is a good resu
 
 Drops every open idea on that stock, whoever had it: a position is closed as soon as its market is open, a waiting order and its triggers lapse.
 
+## What was looked at and thrown away
+
+```json
+{"rejected": [{"ticker": "HUBG", "direction": "short", "idea": "what it was", "reason": "why not"}]}
+```
+
+One file a round, `YYYYMMDD-HHMM-rejected.json`. They are followed on paper like the ideas we kept, so that we see whether the choosing helps.
+`direction` is the way the idea would have been traded.
+
 ## Try a file before pushing it
 
 `PYTHONPATH=src python scripts/check_inbox.py` reads all files into an empty throw-away database and says what the bot would make of each.

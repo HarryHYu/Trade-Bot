@@ -79,7 +79,7 @@ def once(rows: list[dict]) -> list[dict]:
     first: dict[str, dict] = {}
     for r in rows:                                                              # in the order of their days
         f = first.setdefault(r["ticker"], dict(r))
-        if (dt.date.fromisoformat(r["day"]) - dt.date.fromisoformat(f["day"])).days <= 3 and (r["kept"] or r["source"] in ("opus", "risk")):
+        if (dt.date.fromisoformat(r["day"]) - dt.date.fromisoformat(f["day"])).days <= 3 and (r["kept"] or r["source"] in ("claude_code", "opus", "risk")):
             f["kept"] = r["kept"]
     return list(first.values())
 

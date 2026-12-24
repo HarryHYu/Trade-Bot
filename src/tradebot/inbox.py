@@ -1,6 +1,6 @@
 """Imports what the Claude Code sessions (on the Ultra plan) decide: since 24 December 2026 they are the desk's main brain.
 The thinking happens there; here we only validate, apply hard caps, and hand the idea to the normal flow. A file opens an idea,
-or, with "close", ends one. The format is in inbox/README.md."""
+or, with "close", ends one, or, with "rejected", lists what was looked at and thrown away. The format is in inbox/README.md."""
 from __future__ import annotations
 
 import json
@@ -58,6 +58,15 @@ def _end(name: str, raw: dict) -> None:
     send_later(f"DROPPED {ticker}: {why[:600]}", topic="Research")
 
 
+def _thrown_away(name: str, raw: dict) -> None:
+    """What the session looked at and did not take, with the reason: followed on paper like every other rejection, to see whether the choosing helps."""
+    from . import ledger
+    rows = [(str(x["ticker"]).upper(), {"long": "long", "short": "short"}[x["direction"]], str(x["reason"]), str(x["idea"])) for x in raw["rejected"]]      # all or none
+    n = sum(bool(ledger.reject(tk, way, SOURCE, why, idea)) for tk, way, why, idea in rows)
+    with session() as db:
+        log_decision(db, "inbox_imported", name, rejected=len(rows), written=n)
+
+
 def import_inbox() -> list[int]:
     if not INBOX.exists():
         return []
@@ -70,6 +79,9 @@ def import_inbox() -> list[int]:
             raw = json.loads(f.read_text())
             if "close" in raw:
                 _end(f.name, raw)
+                continue
+            if "rejected" in raw:
+                _thrown_away(f.name, raw)
                 continue
             plan, triggers = _plan(raw), [Trigger(**x) for x in raw.get("triggers", [])]
             out = ThesisOut(has_thesis=True, ticker=raw["ticker"], security_type=raw.get("security_type", "_default"),
