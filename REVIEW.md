@@ -29,6 +29,8 @@ REPORT's "Thesis accuracy"; price statistics are evidence for judging, never the
 - **Every stage separately** (REPORT "By source" and "Rejected ideas"): Haiku discards, Sonnet shortlist vs Sonnet passes,
   Opus theses vs Opus dismissals, risk blocks. Which stage adds value, which throws away winners? Read the rejection reasons
   of the biggest misses.
+- **Are our ideas better than any other stock of the same kind?** `git show origin/desk-feed:feed/ledger/leads.json > /tmp/leads.json && uv run python scripts/kind_rank.py /tmp/leads.json` (about two minutes).
+  50% is chance. Judge every step of the desk (explorers, Sonnet's picks against its rejects, Opus) by this rank, not by "right against the S&P 500", which mostly measures whether small wild stocks fell.
 - **Judge the calls that matter** (`uv run tradebot ledger tojudge` against the exported ledger, or REPORT's "TO JUDGE" lines).
   The list is ranked by surprise: the market-adjusted move in units of the stock's own normal volatility (sigma), so a 6%
   move in a utility can outrank a 40% move in a crypto miner. For each one, find out what actually happened and judge the
