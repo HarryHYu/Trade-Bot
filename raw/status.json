@@ -1,33 +1,33 @@
 {
- "at": "2026-12-25T16:52:29",
+ "at": "2026-12-25T17:22:29",
  "started": "2026-12-25T02:50:29",
  "code": "25013136e3",
  "items_24h": {
-  "news/consumer-heat": 85,
-  "news/supply-shocks": 60,
+  "news/consumer-heat": 81,
+  "news/supply-shocks": 58,
   "news/oil-supply": 42,
-  "gnews-oil": 40,
-  "gnews-roblox": 39,
-  "news/recalls": 38,
-  "news/datacenters": 33,
+  "gnews-oil": 41,
+  "news/recalls": 39,
+  "gnews-roblox": 37,
+  "news/IREN 6-K": 31,
+  "news/datacenters": 31,
   "news/collapses": 30,
-  "news/IREN 6-K": 29,
-  "news/cyber": 29,
+  "news/cyber": 28,
   "news/animal-disease": 24,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
-  "news/Japan Tobacco Imperial": 21,
-  "news/IREN financing": 20,
   "news/IREN registered direct offering": 20,
+  "news/Japan Tobacco Imperial": 20,
   "news/diesel crack spread": 20,
-  "news/plant-outages": 19,
+  "news/plant-outages": 20,
+  "news/IREN financing": 18,
+  "news/UKMTO tanker struck": 18,
   "news/trade-rules": 18,
   "news/IREN proposed offering": 17,
-  "news/UKMTO tanker struck": 17,
   "reuters-business": 17,
   "news/strikes": 16,
-  "news/critical-minerals": 15
+  "news/box-office": 15
  },
  "leads_24h": {
   "evaluated/dismissed": 3,
@@ -37,9 +37,9 @@
   "evaluated": 15,
   "inbox_imported": 1,
   "lead_dismissed": 8,
-  "proposed": 4,
-  "read_twice": 19,
-  "thesis_opened": 4,
+  "proposed": 1,
+  "read_twice": 9,
+  "thesis_opened": 1,
   "watch_rechecked": 1
  },
  "spend_24h": {
@@ -60,12 +60,12 @@
    3.494
   ],
   "reader_a": [
-   5,
-   0.421
+   3,
+   0.2
   ],
   "reader_b": [
-   5,
-   0.42
+   3,
+   0.2
   ],
   "research": [
    8,
@@ -80,46 +80,46 @@
    0.016
   ],
   "triage": [
-   852,
-   0.25
+   831,
+   0.246
   ]
  },
  "items_1h": {
+  "news/plant-outages": 5,
+  "news/IREN Mackenzie financing": 4,
   "news/consumer-heat": 4,
-  "news/plant-outages": 4,
-  "news/IREN Mackenzie financing": 3,
   "news/UKMTO tanker struck Hormuz": 3,
-  "gnews-roblox": 2,
+  "gnews-oil": 2,
+  "news/CoreWeave missed payment": 2,
+  "news/IREN 6-K": 2,
   "news/Micron guidance fiscal second quarter": 2,
-  "news/UKMTO tanker struck": 2,
-  "news/White House Islamabad memorandum Iran": 2,
-  "news/cyber": 2,
+  "news/Riot Platforms offering": 2,
   "news/recalls": 2,
-  "gnews-oil": 1,
-  "news/Altria does not intend Imperial": 1,
-  "news/Core Scientific common stock offering": 1,
-  "news/CoreWeave missed payment": 1,
-  "news/Hormuz agreement Iran": 1,
-  "news/Hormuz transits resume": 1,
+  "news/Bloom Energy 8-K": 1,
+  "news/Bloom Energy 8-K order": 1,
+  "news/IREN Microsoft contract": 1,
   "news/IREN Microsoft financing": 1,
-  "news/IREN financing": 1,
-  "news/IREN proposed offering": 1,
-  "news/Icahn CVR Energy block": 1,
   "news/Icahn Enterprises exchange offer": 1,
   "news/Icahn margin loan": 1,
   "news/Iran US agreement Qatar": 1,
-  "news/Oracle OpenAI contract": 1,
-  "news/Raylan Finance notes": 1
+  "news/Nvidia self-report Gigabyte": 1,
+  "news/Oracle Jupiter terminate lease": 1,
+  "news/Raylan Finance notes": 1,
+  "news/S&P Nvidia downgrade": 1,
+  "news/Search: Nscale financing Nvidia guarante": 1,
+  "news/TeraWulf notes pricing": 1,
+  "news/UKMTO tanker struck": 1,
+  "news/Zim Hapag Terner": 1
  },
  "leads_1h": {},
  "decisions_1h": {},
  "spend_1h": {
   "triage": [
    31,
-   0.009
+   0.01
   ]
  },
- "untriaged": 0,
+ "untriaged": 1,
  "missions_24h": {
   "done": 41
  },
@@ -144,33 +144,6 @@
   "orders_to_make": {}
  },
  "theses_24h": [
-  {
-   "id": 102,
-   "ticker": "CVI",
-   "dir": "long",
-   "tier": "small",
-   "p": 0.545,
-   "move": 6.25,
-   "source": "readers"
-  },
-  {
-   "id": 103,
-   "ticker": "IONS",
-   "dir": "long",
-   "tier": "small",
-   "p": 0.5700000000000001,
-   "move": 5.0,
-   "source": "readers"
-  },
-  {
-   "id": 104,
-   "ticker": "WULF",
-   "dir": "long",
-   "tier": "small",
-   "p": 0.545,
-   "move": 8.5,
-   "source": "readers"
-  },
   {
    "id": 105,
    "ticker": "ALM",
@@ -233,7 +206,7 @@
  ],
  "allowance_usd": {
   "day": 19.23,
-  "left": 10.37,
+  "left": 10.36,
   "readers": 3.79,
   "explore": 0.98,
   "evaluate": 0.96,
