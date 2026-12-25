@@ -1,38 +1,37 @@
 {
- "at": "2026-12-25T01:22:28",
+ "at": "2026-12-25T01:52:28",
  "started": "2026-12-24T20:50:29",
  "code": "7a6e705083",
  "items_24h": {
   "news/diesel crack spread": 115,
   "news/consumer-heat": 89,
-  "news/supply-shocks": 67,
+  "news/supply-shocks": 68,
   "news/Japan Tobacco Imperial": 61,
-  "gnews-oil": 58,
+  "gnews-oil": 57,
   "gnews-roblox": 56,
   "news/oil-supply": 56,
-  "news/animal-disease": 43,
+  "news/animal-disease": 42,
   "news/datacenters": 36,
   "news/recalls": 35,
   "news/trade-rules": 35,
+  "news/Imperial Brands Altria extension": 34,
   "news/IREN financing": 33,
-  "news/Imperial Brands Altria extension": 33,
   "news/cyber": 33,
-  "news/takeovers": 31,
+  "news/takeovers": 32,
   "news/chips": 27,
   "news/collapses": 26,
-  "reuters-business": 25,
   "news/David Jones preferred bidder": 24,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
-  "news/Imperial Brands due diligence": 20,
+  "reuters-business": 22,
+  "news/Imperial Brands due diligence": 21,
   "news/strikes": 18,
   "news/IREN at-the-market increase": 17
  },
  "leads_24h": {
   "emergency/dismissed": 1,
-  "evaluated/dismissed": 4,
-  "evaluated/filtered": 4,
+  "evaluated/dismissed": 3,
   "filing/reviewed": 1,
   "official/reviewed": 57,
   "results/reviewed": 2
@@ -40,10 +39,10 @@
  "decisions_24h": {
   "closed": 1,
   "emergency_check": 1,
-  "evaluated": 25,
+  "evaluated": 24,
   "fast_lane": 1,
   "inbox_imported": 9,
-  "lead_dismissed": 13,
+  "lead_dismissed": 12,
   "proposed": 6,
   "read_twice": 38,
   "research_interrupted": 1,
@@ -54,24 +53,24 @@
  },
  "spend_24h": {
   "direct": [
-   2,
-   0.15
+   1,
+   0.065
   ],
   "dossier": [
-   17,
-   0.053
+   11,
+   0.037
   ],
   "evaluate": [
-   25,
-   0.806
+   24,
+   0.693
   ],
   "evaluate_emergency": [
    1,
    0.008
   ],
   "explore": [
-   276,
-   1.574
+   138,
+   0.761
   ],
   "reader_a": [
    8,
@@ -82,60 +81,57 @@
    0.806
   ],
   "research": [
-   12,
-   7.181
+   11,
+   6.659
   ],
   "research_fast": [
    1,
    0.354
   ],
   "selftest": [
-   54,
-   0.427
+   38,
+   0.305
   ],
   "thesis_extract": [
-   13,
-   0.025
+   12,
+   0.024
   ],
   "triage": [
-   1358,
-   0.386
+   1336,
+   0.38
   ]
  },
  "items_1h": {
-  "news/consumer-heat": 8,
-  "news/supply-shocks": 7,
-  "news/IREN 6-K": 6,
-  "news/CoreWeave bond yield": 3,
-  "news/IREN prices offering": 3,
+  "news/consumer-heat": 6,
+  "news/supply-shocks": 6,
+  "news/IREN 6-K": 5,
+  "news/Nvidia NT 10-Q second": 3,
   "news/Gigabyte December revenue": 2,
+  "news/IREN Mackenzie financing": 2,
   "news/IREN sales agreement increase": 2,
-  "news/Iran US agreement Qatar": 2,
-  "news/Nvidia NT 10-Q second": 2,
   "news/TeraWulf prices senior secured notes": 2,
+  "news/cyber": 2,
   "news/datacenters": 2,
-  "news/Core Scientific 8-K": 1,
+  "gnews-roblox": 1,
+  "news/Baltic Exchange weekly report": 1,
+  "news/Bloom Energy order cancel": 1,
+  "news/Hormuz reopening agreement": 1,
   "news/Hormuz transits resume": 1,
-  "news/IREN financing data center loan": 1,
+  "news/IREN convertible notes pricing": 1,
   "news/IREN proposed offering": 1,
-  "news/IREN registered direct offering": 1,
-  "news/Icahn margin loan": 1,
   "news/Imperial Brands Altria extension": 1,
+  "news/Imperial Brands due diligence": 1,
   "news/Iran US ceasefire Qatar": 1,
-  "news/Leonardo cda Avio": 1,
-  "news/Nasdaq-100 annual reconstitution CoreWea": 1,
+  "news/Nvidia 10-Q filed": 1,
   "news/Nvidia 8-K Item 3.01": 1,
-  "news/Nvidia Nasdaq deficiency": 1,
   "news/Nvidia receives Nasdaq notice": 1,
-  "news/S&P Nvidia downgrade": 1
+  "news/OpenAI CoreWeave contract": 1,
+  "news/Petronet board meeting results": 1
  },
- "leads_1h": {
-  "evaluated/dismissed": 1
- },
+ "leads_1h": {},
  "decisions_1h": {
   "evaluated": 1,
-  "lead_dismissed": 4,
-  "watch_rechecked": 1
+  "lead_dismissed": 3
  },
  "spend_1h": {
   "direct": [
@@ -155,26 +151,26 @@
    0.373
   ],
   "research": [
-   4,
-   2.32
+   3,
+   1.846
   ],
   "thesis_extract": [
-   4,
-   0.008
+   3,
+   0.006
   ],
   "triage": [
-   33,
-   0.008
+   34,
+   0.01
   ]
  },
  "untriaged": 0,
  "missions_24h": {
-  "done": 17
+  "done": 11
  },
  "missions_waiting": 6,
  "opus_queue": {
-  "waiting": 5,
-  "oldest_hours": 47.4,
+  "waiting": 4,
+  "oldest_hours": 47.9,
   "in_work": 0
  },
  "health": {},
@@ -299,17 +295,17 @@
  ],
  "allowance_usd": {
   "day": 19.23,
-  "left": 15.94,
+  "left": 15.31,
   "readers": 3.85,
   "explore": 3.94,
   "evaluate": 1.26,
-  "research": 4.98,
+  "research": 4.36,
   "review": 0.96
  },
  "borrow_list": 18787,
  "disk_free_gb": 93.0,
  "errors_since_start": {
-  "tradebot.collectors._safe_page:240 WARNING": 83,
+  "tradebot.collectors._safe_page:240 WARNING": 92,
   "tradebot.telegram.listen_forever:484 ConnectError": 2,
   "tradebot.telegram.listen_forever:470 WARNING": 1,
   "tradebot.telegram.listen_forever:484 ReadTimeout": 1
