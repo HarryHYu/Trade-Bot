@@ -1,14 +1,14 @@
 {
- "at": "2026-12-25T20:22:29",
+ "at": "2026-12-25T20:52:29",
  "started": "2026-12-25T02:50:29",
  "code": "25013136e3",
  "items_24h": {
-  "news/consumer-heat": 77,
+  "news/consumer-heat": 75,
   "news/supply-shocks": 55,
   "gnews-oil": 40,
-  "news/recalls": 40,
-  "gnews-roblox": 35,
-  "news/oil-supply": 34,
+  "news/recalls": 39,
+  "gnews-roblox": 38,
+  "news/oil-supply": 36,
   "news/IREN 6-K": 31,
   "news/plant-outages": 31,
   "news/collapses": 27,
@@ -16,26 +16,25 @@
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
-  "news/animal-disease": 21,
-  "news/trade-rules": 20,
+  "news/animal-disease": 20,
+  "news/trade-rules": 19,
   "news/UKMTO tanker struck": 18,
   "news/IREN proposed offering": 17,
   "news/IREN registered direct offering": 17,
-  "news/datacenters": 16,
+  "news/critical-minerals": 16,
   "news/IREN financing": 15,
-  "news/Japan Tobacco Imperial": 15,
-  "news/critical-minerals": 15,
+  "news/Japan Tobacco Imperial": 14,
   "news/strikes": 14,
   "reuters-business": 14,
-  "news/IREN Mackenzie financing": 13
+  "news/IREN Mackenzie financing": 12,
+  "news/datacenters": 12
  },
  "leads_24h": {
   "evaluated/dismissed": 3,
-  "official/reviewed": 15
+  "official/reviewed": 16
  },
  "decisions_24h": {
-  "evaluated": 15,
-  "inbox_imported": 1,
+  "evaluated": 16,
   "lead_dismissed": 8,
   "proposed": 1,
   "read_twice": 9,
@@ -52,8 +51,8 @@
    0.189
   ],
   "evaluate": [
-   15,
-   0.544
+   16,
+   0.567
   ],
   "explore": [
    753,
@@ -80,40 +79,42 @@
    0.016
   ],
   "triage": [
-   757,
-   0.227
+   747,
+   0.223
   ]
  },
  "items_1h": {
-  "news/consumer-heat": 4,
-  "news/collapses": 3,
-  "news/plant-outages": 3,
+  "gnews-roblox": 5,
+  "news/Nvidia Nasdaq deficiency": 3,
+  "news/consumer-heat": 3,
   "news/supply-shocks": 3,
   "news/Icahn Enterprises bondholders": 2,
-  "news/Melrose rival bid": 2,
-  "news/Nvidia Nasdaq deficiency": 2,
-  "news/critical-minerals": 2,
-  "gnews-roblox": 1,
-  "news/David Jones preferred bidder": 1,
+  "news/collapses": 2,
+  "news/oil-supply": 2,
+  "news/recalls": 2,
+  "news/ERCOT Pecos Core Scientific": 1,
+  "news/IREN convertible notes pricing": 1,
   "news/IREN financing": 1,
-  "news/IREN sales agreement increase": 1,
+  "news/IREN registered direct offering": 1,
+  "news/Imperial Brands Altria extension": 1,
   "news/Iran Oman Hormuz talks": 1,
-  "news/Jupiter loan Oracle Blue Owl": 1,
+  "news/Jupiter permit denied": 1,
   "news/Micron guidance fiscal second quarter": 1,
+  "news/Nebius Vineland": 1,
   "news/Nebius Vineland Microsoft": 1,
-  "news/Nebius prepayment financing": 1,
-  "news/Nscale financing": 1,
   "news/Nvidia Nasdaq deficiency notice": 1,
+  "news/OpenAI CoreWeave contract": 1,
   "news/Oracle Jupiter loan": 1,
-  "news/Raylan Finance notes": 1,
-  "news/UKMTO tanker Hormuz": 1,
-  "news/UKMTO tanker struck": 1,
-  "news/UKMTO tanker struck Hormuz": 1,
-  "news/White House Islamabad memorandum Iran": 1
+  "news/Riot Platforms offering": 1,
+  "news/Search: Nebius Microsoft Vineland": 1,
+  "news/TeraWulf equity offering": 1,
+  "news/UKMTO tanker struck": 1
  },
- "leads_1h": {},
+ "leads_1h": {
+  "official/reviewed": 1
+ },
  "decisions_1h": {
-  "evaluated": 1
+  "evaluated": 2
  },
  "spend_1h": {
   "dossier": [
@@ -121,19 +122,19 @@
    0.021
   ],
   "evaluate": [
-   1,
-   0.039
+   2,
+   0.061
   ],
   "explore": [
    71,
    0.396
   ],
   "triage": [
-   27,
-   0.008
+   24,
+   0.007
   ]
  },
- "untriaged": 1,
+ "untriaged": 0,
  "missions_24h": {
   "done": 53
  },
@@ -220,10 +221,10 @@
  ],
  "allowance_usd": {
   "day": 19.23,
-  "left": 9.08,
+  "left": 9.06,
   "readers": 3.79,
   "explore": -0.19,
-  "evaluate": 0.88,
+  "evaluate": 0.86,
   "research": 2.92,
   "review": 0.96
  },
