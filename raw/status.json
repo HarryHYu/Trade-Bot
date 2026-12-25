@@ -1,25 +1,25 @@
 {
- "at": "2026-12-25T06:52:29",
+ "at": "2026-12-25T07:22:29",
  "started": "2026-12-25T02:50:29",
  "code": "25013136e3",
  "items_24h": {
   "news/diesel crack spread": 90,
-  "news/consumer-heat": 86,
-  "news/supply-shocks": 65,
-  "news/Japan Tobacco Imperial": 62,
-  "gnews-roblox": 60,
-  "gnews-oil": 56,
+  "news/consumer-heat": 85,
+  "news/supply-shocks": 66,
+  "news/Japan Tobacco Imperial": 59,
+  "gnews-roblox": 58,
+  "gnews-oil": 55,
   "news/oil-supply": 54,
   "news/datacenters": 38,
   "news/recalls": 37,
-  "news/animal-disease": 35,
   "news/takeovers": 34,
   "news/Imperial Brands Altria extension": 33,
-  "news/trade-rules": 30,
-  "news/chips": 29,
+  "news/animal-disease": 33,
+  "news/trade-rules": 32,
+  "news/chips": 30,
   "news/collapses": 29,
   "news/IREN financing": 28,
-  "news/cyber": 25,
+  "news/cyber": 27,
   "news/UKMTO tanker struck": 24,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
@@ -33,13 +33,13 @@
   "emergency/dismissed": 1,
   "evaluated/dismissed": 1,
   "filing/reviewed": 1,
-  "official/reviewed": 55,
+  "official/reviewed": 54,
   "results/reviewed": 2
  },
  "decisions_24h": {
   "closed": 1,
   "emergency_check": 1,
-  "evaluated": 23,
+  "evaluated": 22,
   "fast_lane": 1,
   "inbox_imported": 9,
   "lead_dismissed": 9,
@@ -60,8 +60,8 @@
    0.06
   ],
   "evaluate": [
-   23,
-   0.677
+   22,
+   0.653
   ],
   "evaluate_emergency": [
    1,
@@ -96,53 +96,53 @@
    0.018
   ],
   "triage": [
-   1226,
+   1225,
    0.355
   ]
  },
  "items_1h": {
-  "news/UKMTO tanker struck": 8,
-  "news/consumer-heat": 4,
+  "news/UKMTO tanker struck": 7,
+  "news/oil-supply": 4,
   "news/supply-shocks": 4,
-  "news/oil-supply": 3,
-  "news/recalls": 3,
-  "gnews-roblox": 2,
-  "news/DayOne IPO lenders": 2,
-  "news/biotech": 2,
-  "gnews-oil": 1,
-  "news/Blaize 8-K": 1,
-  "news/Blaize private placement": 1,
+  "news/consumer-heat": 3,
+  "news/trade-rules": 3,
+  "news/Trump Media bitcoin sold": 2,
+  "news/cyber": 2,
+  "gnews-roblox": 1,
+  "news/Core Scientific common stock offering": 1,
   "news/Core Scientific lease amendment CoreWeav": 1,
-  "news/Core Scientific project bond pricing": 1,
   "news/CoreWeave bond yield": 1,
-  "news/CoreWeave bonds yield": 1,
+  "news/DayOne IPO lenders": 1,
+  "news/Frontline FRO fixtures": 1,
   "news/GRAIL Galleri coverage insurer": 1,
-  "news/Gigabyte December revenue": 1,
   "news/Hafnia TORM distribution payment": 1,
   "news/IREN 6-K": 1,
-  "news/IREN at-the-market": 1,
+  "news/IREN Mackenzie financing": 1,
   "news/IREN financing prepayment": 1,
+  "news/IREN offering": 1,
   "news/IREN prices offering": 1,
-  "news/IREN registered direct offering": 1,
   "news/IREN sales agreement increase": 1,
-  "news/Japan Tobacco Imperial": 1
+  "news/Nscale financing close": 1,
+  "news/Nvidia NT 10-Q second": 1,
+  "news/Petronet inventory loss": 1,
+  "news/Project Jupiter air permit": 1
  },
  "leads_1h": {},
  "decisions_1h": {},
  "spend_1h": {
   "triage": [
-   39,
-   0.012
+   33,
+   0.01
   ]
  },
- "untriaged": 1,
+ "untriaged": 0,
  "missions_24h": {
   "done": 17
  },
  "missions_waiting": 0,
  "opus_queue": {
   "waiting": 3,
-  "oldest_hours": 46.9,
+  "oldest_hours": 47.4,
   "in_work": 0
  },
  "health": {},
@@ -277,7 +277,7 @@
  "borrow_list": 18677,
  "disk_free_gb": 92.9,
  "errors_since_start": {
-  "tradebot.collectors._safe_page:250 WARNING": 10,
+  "tradebot.collectors._safe_page:250 WARNING": 11,
   "tradebot.run:39 ConnectError": 1,
   "tradebot.earnings.implied_move:62 WARNING": 1
  }
