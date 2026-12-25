@@ -15951,15 +15951,15 @@
   "stage": "sonnet",
   "reason": "The 8-K lacks deal terms; the likely take-private means the price is pinned near the offer, with no data on the spread.",
   "source": "sonnet",
-  "so_far": {
+  "final": {
    "now": 52.98,
    "move": 0.0,
-   "bench": 0.00142,
+   "bench": -0.02711,
    "edge": null,
    "raw": null,
    "sigma": null,
    "days": 1,
-   "done": false
+   "done": true
   }
  },
  {
@@ -15975,7 +15975,7 @@
   "stage": "sonnet",
   "reason": "Chapter 11 equity wipeout is already largely priced on the filing, and illiquid at a tiny size.",
   "source": "sonnet",
-  "so_far": {
+  "final": {
    "now": 0.092,
    "move": 0.80747,
    "bench": 0.00142,
@@ -15983,7 +15983,8 @@
    "raw": 0.80747,
    "sigma": null,
    "days": 1,
-   "done": false
+   "done": true,
+   "lost": true
   }
  },
  {
@@ -16246,15 +16247,15 @@
   "reason": "not shortlisted (no reason given)",
   "source": "sonnet",
   "lead_id": 700,
-  "so_far": {
+  "final": {
    "now": 15.27,
    "move": 0.0,
-   "bench": 0.00142,
+   "bench": -0.02711,
    "edge": null,
    "raw": null,
    "sigma": null,
    "days": 5,
-   "done": false
+   "done": true
   }
  },
  {
@@ -16271,15 +16272,15 @@
   "reason": "not shortlisted (no reason given)",
   "source": "sonnet",
   "lead_id": 703,
-  "so_far": {
+  "final": {
    "now": 78.14,
    "move": 0.0,
-   "bench": 0.00142,
+   "bench": -0.02711,
    "edge": null,
    "raw": null,
    "sigma": null,
    "days": 1,
-   "done": false
+   "done": true
   }
  },
  {
@@ -16346,15 +16347,15 @@
   "reason": "not shortlisted (no reason given)",
   "source": "sonnet",
   "lead_id": 728,
-  "so_far": {
+  "final": {
    "now": 72.99,
    "move": 0.0,
-   "bench": 0.00142,
+   "bench": -0.02711,
    "edge": null,
    "raw": null,
    "sigma": null,
    "days": 1,
-   "done": false
+   "done": true
   }
  },
  {
@@ -16371,15 +16372,15 @@
   "reason": "not shortlisted (no reason given)",
   "source": "sonnet",
   "lead_id": 734,
-  "so_far": {
+  "final": {
    "now": 12.7,
    "move": 0.19811,
-   "bench": 0.00142,
-   "edge": 0.19669,
+   "bench": -0.02711,
+   "edge": 0.22522,
    "raw": 0.19811,
    "sigma": null,
    "days": 1,
-   "done": false
+   "done": true
   }
  },
  {
@@ -24847,11 +24848,11 @@
   "reason": "The Chapter 11 filing is already public and the stock presumably reflects it. It is a bankruptcy event with no tradable edge left, and liquidity is likely thin.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.092,
-   "move": -0.28682,
+   "now": 0.3795,
+   "move": 1.94186,
    "bench": 0.02191,
-   "edge": -0.30873,
-   "raw": -0.28682,
+   "edge": 1.91995,
+   "raw": 1.94186,
    "sigma": null,
    "days": 1,
    "done": false
@@ -26663,13 +26664,13 @@
   "reason": "Item 1.03 bankruptcy filing is public and the equity is likely already repriced or halted. Micro-cap that probably fails the $1 price and $2M/day tradability filter. Equity is typically wiped out, but there is no non-obvious link and no clean shortable entry.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.0085,
-   "move": -0.98083,
+   "now": 0.00775,
+   "move": -0.98252,
    "bench": 0.02191,
-   "edge": -1.00274,
-   "raw": -0.98083,
+   "edge": -1.00443,
+   "raw": -0.98252,
    "sigma": null,
-   "days": 8,
+   "days": 9,
    "done": false
   }
  },
@@ -27708,7 +27709,7 @@
   "reason": "Verdict: reject (no trade). Project Jupiter is a real problem but mainly the banks' and Oracle's problem, not Blue Owl's. It barely reaches Blue Owl's reported earnings, and the stock has already stopped trading on it. Direction none (lean short, not tradeable); tier none; horizon 0 days; no catalyst inside six weeks from this driver. No price triggers; event triggers send it back for a fast check",
   "source": "opus",
   "lead_id": 1075,
-  "so_far": {
+  "final": {
    "now": 9.6,
    "move": 0.10345,
    "bench": 0.05221,
@@ -27716,7 +27717,7 @@
    "raw": 0.10345,
    "sigma": 0.56707,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -27732,7 +27733,7 @@
   "stage": "haiku",
   "reason": "priority 0.06 below bar: Company press release distributed via newswire, so the market likely sees it quickly. Positive regulatory milestone for a small company, but Phase 3 start is early-stage value and competitive impact on Bavarian Nordic is second-order.",
   "source": "haiku",
-  "so_far": {
+  "final": {
    "now": 2.97,
    "move": -0.01656,
    "bench": 0.05221,
@@ -27740,7 +27741,7 @@
    "raw": 0.01656,
    "sigma": 0.14847,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -27756,7 +27757,7 @@
   "stage": "sonnet",
   "reason": "On the desk's held and rejected lists, and it has already fallen sharply. The control-failure story has been covered extensively and I found nothing new.",
   "source": "sonnet",
-  "so_far": {
+  "final": {
    "now": 141.83,
    "move": 0.12949,
    "bench": 0.05221,
@@ -27764,7 +27765,7 @@
    "raw": 0.12949,
    "sigma": 0.46074,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -27804,7 +27805,7 @@
   "stage": "sonnet",
   "reason": "Nasdaq listing deficiency is a slow leg with no dated forced-selling event inside six weeks, and no transmission data.",
   "source": "sonnet",
-  "so_far": {
+  "final": {
    "now": 0.63,
    "move": -0.27503,
    "bench": 0.05221,
@@ -27812,7 +27813,7 @@
    "raw": -0.27503,
    "sigma": -1.12067,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -27900,7 +27901,7 @@
    "foreseeable": "partly",
    "case": "C0345"
   },
-  "so_far": {
+  "final": {
    "now": 51.32,
    "move": 0.07274,
    "bench": 0.05221,
@@ -27908,7 +27909,7 @@
    "raw": -0.07274,
    "sigma": -0.20054,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -27924,7 +27925,7 @@
   "stage": "sonnet",
   "reason": "Held or researched recently and on the rejected list, and the financing is already announced.",
   "source": "sonnet",
-  "so_far": {
+  "final": {
    "now": 13.74,
    "move": 0.0,
    "bench": 0.05221,
@@ -27932,7 +27933,7 @@
    "raw": -0.0,
    "sigma": 0.21496,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -27948,15 +27949,15 @@
   "stage": "sonnet",
   "reason": "On the rejected list within the last week with no new information.",
   "source": "sonnet",
-  "so_far": {
-   "now": 0.2437,
-   "move": 0.99754,
+  "final": {
+   "now": 0.244,
+   "move": 1.0,
    "bench": 0.05221,
-   "edge": 0.94533,
-   "raw": 0.99754,
-   "sigma": 3.5024,
+   "edge": 0.94779,
+   "raw": 1.0,
+   "sigma": 3.51151,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -27973,15 +27974,15 @@
   "reason": "not shortlisted (no reason given)",
   "source": "sonnet",
   "lead_id": 1195,
-  "so_far": {
-   "now": 0.2715,
-   "move": -0.06379,
+  "final": {
+   "now": 0.27,
+   "move": -0.06897,
    "bench": 0.05221,
-   "edge": -0.116,
-   "raw": -0.06379,
-   "sigma": -0.24535,
+   "edge": -0.12118,
+   "raw": -0.06897,
+   "sigma": -0.25629,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -27998,15 +27999,15 @@
   "reason": "not shortlisted (no reason given)",
   "source": "sonnet",
   "lead_id": 1207,
-  "so_far": {
-   "now": 0.25,
-   "move": 0.04167,
+  "final": {
+   "now": 0.22,
+   "move": -0.08333,
    "bench": 0.05221,
    "edge": null,
    "raw": null,
    "sigma": null,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -28023,15 +28024,15 @@
   "reason": "not shortlisted (no reason given)",
   "source": "sonnet",
   "lead_id": 1174,
-  "so_far": {
-   "now": 0.3344,
-   "move": -0.23827,
+  "final": {
+   "now": 0.334,
+   "move": -0.23918,
    "bench": 0.05221,
    "edge": null,
    "raw": null,
    "sigma": null,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -28072,7 +28073,7 @@
    "foreseeable": "no",
    "case": "C0451"
   },
-  "so_far": {
+  "final": {
    "now": 3.64,
    "move": -0.14151,
    "bench": 0.05221,
@@ -28080,7 +28081,7 @@
    "raw": null,
    "sigma": null,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -28097,15 +28098,15 @@
   "reason": "not shortlisted (no reason given)",
   "source": "sonnet",
   "lead_id": 1193,
-  "so_far": {
-   "now": 0.209,
-   "move": -0.64934,
+  "final": {
+   "now": 0.21,
+   "move": -0.64767,
    "bench": 0.05221,
    "edge": null,
    "raw": null,
    "sigma": null,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -28122,7 +28123,7 @@
   "reason": "not shortlisted (no reason given)",
   "source": "sonnet",
   "lead_id": 1177,
-  "so_far": {
+  "final": {
    "now": 10.68,
    "move": 0.04706,
    "bench": 0.05221,
@@ -28130,7 +28131,7 @@
    "raw": -0.04706,
    "sigma": 0.02428,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -28171,7 +28172,7 @@
    "foreseeable": "no",
    "case": "C0453"
   },
-  "so_far": {
+  "final": {
    "now": 5.17,
    "move": 0.25791,
    "bench": 0.05221,
@@ -28179,7 +28180,7 @@
    "raw": 0.25791,
    "sigma": 1.19752,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -28220,7 +28221,7 @@
    "foreseeable": "no",
    "case": "C0454"
   },
-  "so_far": {
+  "final": {
    "now": 1.93,
    "move": 0.38849,
    "bench": 0.05221,
@@ -28228,7 +28229,7 @@
    "raw": null,
    "sigma": null,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -28245,7 +28246,7 @@
   "reason": "not shortlisted (no reason given)",
   "source": "sonnet",
   "lead_id": 1190,
-  "so_far": {
+  "final": {
    "now": 1.07,
    "move": 0.00943,
    "bench": 0.05221,
@@ -28253,7 +28254,7 @@
    "raw": null,
    "sigma": null,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -28294,7 +28295,7 @@
    "foreseeable": "partly",
    "case": "C0456"
   },
-  "so_far": {
+  "final": {
    "now": 26.97,
    "move": -0.06807,
    "bench": 0.05221,
@@ -28302,7 +28303,7 @@
    "raw": 0.06807,
    "sigma": 0.95337,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -28343,7 +28344,7 @@
    "foreseeable": "partly",
    "case": "C0457"
   },
-  "so_far": {
+  "final": {
    "now": 2.99,
    "move": -0.0627,
    "bench": 0.05221,
@@ -28351,7 +28352,7 @@
    "raw": 0.0627,
    "sigma": 0.75226,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -28368,7 +28369,7 @@
   "reason": "not shortlisted (no reason given)",
   "source": "sonnet",
   "lead_id": 1168,
-  "so_far": {
+  "final": {
    "now": 12000.0,
    "move": 0.07431,
    "bench": 0.05221,
@@ -28376,7 +28377,7 @@
    "raw": null,
    "sigma": null,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -28393,7 +28394,7 @@
   "reason": "not shortlisted (no reason given)",
   "source": "sonnet",
   "lead_id": 1173,
-  "so_far": {
+  "final": {
    "now": 1.405,
    "move": -0.2868,
    "bench": 0.05221,
@@ -28401,7 +28402,7 @@
    "raw": -0.2868,
    "sigma": -0.81158,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -28418,15 +28419,15 @@
   "reason": "not shortlisted (no reason given)",
   "source": "sonnet",
   "lead_id": 1183,
-  "so_far": {
-   "now": 0.0853,
-   "move": 0.49649,
+  "final": {
+   "now": 0.085,
+   "move": 0.49123,
    "bench": 0.05221,
    "edge": null,
    "raw": null,
    "sigma": null,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -28467,7 +28468,7 @@
    "foreseeable": "partly",
    "case": "C0461"
   },
-  "so_far": {
+  "final": {
    "now": 1529.80005,
    "move": 0.07732,
    "bench": 0.05221,
@@ -28475,7 +28476,7 @@
    "raw": 0.07732,
    "sigma": 0.27444,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -28535,7 +28536,7 @@
   "benchmark": "SPY",
   "source": "sonnet",
   "confidence": 0.6,
-  "so_far": {
+  "final": {
    "now": 0.668,
    "move": 0.17193,
    "bench": 0.05221,
@@ -28543,7 +28544,7 @@
    "raw": null,
    "sigma": null,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -28557,7 +28558,7 @@
   "benchmark": "SPY",
   "source": "sonnet",
   "confidence": 0.4,
-  "so_far": {
+  "final": {
    "now": 0.88,
    "move": -0.00677,
    "bench": 0.05221,
@@ -28565,7 +28566,7 @@
    "raw": -0.00677,
    "sigma": -0.15179,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -28605,7 +28606,7 @@
   "tier": "watch",
   "source": "opus",
   "confidence": 0.5,
-  "so_far": {
+  "final": {
    "now": 10630.0,
    "move": -0.19834,
    "bench": 0.05221,
@@ -28613,7 +28614,7 @@
    "raw": 0.19834,
    "sigma": 1.02215,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -28629,7 +28630,7 @@
   "stage": "haiku",
   "reason": "priority 0.11 below bar: Trade-press report of a company trial readout, a material failure for the lead asset, though likely already disclosed and priced in; low novelty, direction down.",
   "source": "haiku",
-  "so_far": {
+  "final": {
    "now": 8510.0,
    "move": -0.05128,
    "bench": 0.05221,
@@ -28637,7 +28638,7 @@
    "raw": -0.05128,
    "sigma": -1.52246,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -28653,15 +28654,15 @@
   "stage": "haiku",
   "reason": "priority 0.10 below bar: Regulator action on a core pipeline asset, but it comes via a BioWorld headline, so the market probably already knows; the materiality is for Nature Cell, with only second-order read-through to Kolon.",
   "source": "haiku",
-  "so_far": {
+  "final": {
    "now": 416.0,
    "move": 0.0,
    "bench": 0.05221,
    "edge": 0.05221,
    "raw": -0.0,
    "sigma": null,
-   "days": 9,
-   "done": false
+   "days": 10,
+   "done": true
   }
  },
  {
@@ -28725,7 +28726,7 @@
    "foreseeable": "no",
    "case": "C0463"
   },
-  "so_far": {
+  "final": {
    "now": 2260.0,
    "move": 0.01687,
    "bench": 0.05221,
@@ -28733,7 +28734,7 @@
    "raw": null,
    "sigma": null,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -28749,15 +28750,15 @@
   "stage": "haiku",
   "reason": "priority 0.07 below bar: Regulatory filing acceptance is a concrete, first-party-verifiable milestone, but it appears in trade press (AllSci) and is a review acceptance, not an approval, so the timeline to revenue is long and the effect on a small company's business is uncertain.",
   "source": "haiku",
-  "so_far": {
-   "now": 0.5932,
-   "move": -0.13148,
+  "final": {
+   "now": 0.593,
+   "move": -0.13177,
    "bench": 0.05221,
    "edge": null,
    "raw": null,
    "sigma": null,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -28843,7 +28844,7 @@
    "foreseeable": "no",
    "case": "C0400"
   },
-  "so_far": {
+  "final": {
    "now": 11.76,
    "move": 0.01031,
    "bench": 0.05221,
@@ -28851,7 +28852,7 @@
    "raw": -0.01031,
    "sigma": 0.1853,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -28867,7 +28868,7 @@
   "tier": "watch",
   "source": "opus",
   "confidence": 0.0,
-  "so_far": {
+  "final": {
    "now": 57.05,
    "move": 0.29866,
    "bench": 0.05221,
@@ -28875,7 +28876,7 @@
    "raw": -0.29866,
    "sigma": -1.05203,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -28915,7 +28916,7 @@
    "foreseeable": "partly",
    "case": "C0465"
   },
-  "so_far": {
+  "final": {
    "now": 25.74,
    "move": 0.3619,
    "bench": 0.05221,
@@ -28923,7 +28924,7 @@
    "raw": -0.3619,
    "sigma": -2.37736,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -28937,7 +28938,7 @@
   "benchmark": "SPY",
   "source": "opus_armed",
   "thesis_id": 48,
-  "so_far": {
+  "final": {
    "now": 57.05,
    "move": 0.29866,
    "bench": 0.05221,
@@ -28945,7 +28946,7 @@
    "raw": -0.29866,
    "sigma": -1.05203,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -28961,7 +28962,7 @@
   "stage": "haiku",
   "reason": "priority 0.10 below bar: Official company press release confirming pricing of a large secured debt raise for a specific data center project; the size is material relative to the company, but the pricing is already public through wire distribution.",
   "source": "haiku",
-  "so_far": {
+  "final": {
    "now": 11.76,
    "move": 0.01031,
    "bench": 0.05221,
@@ -28969,7 +28970,7 @@
    "raw": null,
    "sigma": null,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -28986,7 +28987,7 @@
   "reason": "already researched within 5 days",
   "source": "filter",
   "lead_id": 1092,
-  "so_far": {
+  "final": {
    "now": 10630.0,
    "move": -0.19834,
    "bench": 0.05221,
@@ -28994,7 +28995,7 @@
    "raw": null,
    "sigma": null,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -29034,7 +29035,7 @@
    "foreseeable": "partly",
    "case": "C0402"
   },
-  "so_far": {
+  "final": {
    "now": 4.5,
    "move": 0.14504,
    "bench": 0.05221,
@@ -29042,7 +29043,7 @@
    "raw": -0.14504,
    "sigma": -0.59255,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -29058,15 +29059,15 @@
   "stage": "sonnet",
   "reason": "Micro-cap with low liquidity, likely below the $2M daily value threshold and probably hard to borrow. The warrant overhang is already disclosed.",
   "source": "sonnet",
-  "so_far": {
-   "now": 0.5538,
-   "move": 0.065,
+  "final": {
+   "now": 0.554,
+   "move": 0.06538,
    "bench": 0.05221,
-   "edge": 0.01279,
-   "raw": 0.065,
-   "sigma": 0.06516,
+   "edge": 0.01317,
+   "raw": 0.06538,
+   "sigma": 0.06712,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -29080,7 +29081,7 @@
   "benchmark": "SPY",
   "source": "sonnet",
   "confidence": 0.6,
-  "so_far": {
+  "final": {
    "now": 456.09,
    "move": -0.01382,
    "bench": 0.05221,
@@ -29088,7 +29089,7 @@
    "raw": null,
    "sigma": null,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -29102,7 +29103,7 @@
   "benchmark": "SPY",
   "source": "sonnet",
   "confidence": 0.4,
-  "so_far": {
+  "final": {
    "now": 760.19,
    "move": 0.07104,
    "bench": 0.05221,
@@ -29110,7 +29111,7 @@
    "raw": null,
    "sigma": null,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -29126,7 +29127,7 @@
   "stage": "sonnet",
   "reason": "Its exposure as lender on the $250M loan is small relative to Coinbase's size, and the collar limits the downside.",
   "source": "sonnet",
-  "so_far": {
+  "final": {
    "now": 101.72,
    "move": 0.01123,
    "bench": 0.05221,
@@ -29134,7 +29135,7 @@
    "raw": null,
    "sigma": null,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -29174,7 +29175,7 @@
    "foreseeable": "partly",
    "case": "C0406"
   },
-  "so_far": {
+  "final": {
    "now": 10.7,
    "move": 0.07322,
    "bench": 0.05221,
@@ -29182,7 +29183,7 @@
    "raw": 0.07322,
    "sigma": 0.09733,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -29318,7 +29319,7 @@
    "foreseeable": "no",
    "case": "C0409"
   },
-  "so_far": {
+  "final": {
    "now": 13.46,
    "move": 0.07594,
    "bench": 0.05221,
@@ -29326,7 +29327,7 @@
    "raw": 0.07594,
    "sigma": 0.14948,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -29483,7 +29484,7 @@
   "stage": "sonnet",
   "reason": "Ordinary conversion price of $2.83 is far above the market price, so near-term dilution depends on Series C mechanics. The Series R floor applies only on a hostile change of control. Likely sub-$2M daily value.",
   "source": "sonnet",
-  "so_far": {
+  "final": {
    "now": 1.23,
    "move": -0.84251,
    "bench": 0.05221,
@@ -29491,7 +29492,7 @@
    "raw": -0.84251,
    "sigma": -3.98134,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -29555,7 +29556,7 @@
    "foreseeable": "partly",
    "case": "C0414"
   },
-  "so_far": {
+  "final": {
    "now": 95.17,
    "move": 0.05475,
    "bench": 0.05221,
@@ -29563,7 +29564,7 @@
    "raw": 0.05475,
    "sigma": 0.01025,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -29579,7 +29580,7 @@
   "stage": "sonnet",
   "reason": "Net-cash support is a slow leg, there is about $26M of debt, the Chapter 11 headline is unverified, and there is no dated catalyst.",
   "source": "sonnet",
-  "so_far": {
+  "final": {
    "now": 0.188,
    "move": -0.08738,
    "bench": 0.05221,
@@ -29587,7 +29588,7 @@
    "raw": 0.08738,
    "sigma": 0.34044,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -29625,7 +29626,7 @@
    "foreseeable": "partly",
    "case": "C0405"
   },
-  "so_far": {
+  "final": {
    "now": 101.72,
    "move": 0.01123,
    "bench": 0.05221,
@@ -29633,7 +29634,7 @@
    "raw": -0.01123,
    "sigma": 0.28157,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -29673,7 +29674,7 @@
    "foreseeable": "partly",
    "case": "C0420"
   },
-  "so_far": {
+  "final": {
    "now": 8920.0,
    "move": -0.06362,
    "bench": 0.05221,
@@ -29681,7 +29682,7 @@
    "raw": null,
    "sigma": null,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -29785,7 +29786,7 @@
   "benchmark": "SPY",
   "source": "sonnet",
   "confidence": 0.6,
-  "so_far": {
+  "final": {
    "now": 3.45,
    "move": -0.03631,
    "bench": 0.05221,
@@ -29793,7 +29794,7 @@
    "raw": 0.03631,
    "sigma": 0.84003,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -29809,15 +29810,15 @@
   "stage": "sonnet",
   "reason": "Price is $0.46, below the $1 tradability floor. Micro-cap dilution cases are not tradable under the desk filter.",
   "source": "sonnet",
-  "so_far": {
-   "now": 0.4856,
-   "move": -0.011,
+  "final": {
+   "now": 0.486,
+   "move": -0.01018,
    "bench": 0.05221,
-   "edge": -0.06321,
-   "raw": -0.011,
-   "sigma": -0.30934,
+   "edge": -0.06239,
+   "raw": -0.01018,
+   "sigma": -0.30535,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -29855,7 +29856,7 @@
    "foreseeable": "partly",
    "case": "C0397"
   },
-  "so_far": {
+  "final": {
    "now": 13.74,
    "move": 0.0,
    "bench": 0.05221,
@@ -29863,7 +29864,7 @@
    "raw": -0.0,
    "sigma": 0.21496,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -29879,7 +29880,7 @@
   "stage": "sonnet",
   "reason": "Allegations are unproven and denied, and no tenant loss is documented. The 18-22% fall already exceeds the documented exposure. Land-sale delays predate the chip scandal. The NVDA/Megaspeed theme is already on the desk's watch and reject lists.",
   "source": "sonnet",
-  "so_far": {
+  "final": {
    "now": 3.45,
    "move": -0.03631,
    "bench": 0.05221,
@@ -29887,7 +29888,7 @@
    "raw": -0.03631,
    "sigma": -0.84003,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -29928,11 +29929,11 @@
    "case": "C0426"
   },
   "so_far": {
-   "now": 0.0831,
-   "move": -0.93752,
+   "now": 0.0225,
+   "move": -0.98308,
    "bench": 0.05221,
-   "edge": -0.98973,
-   "raw": -0.93752,
+   "edge": -1.03529,
+   "raw": -0.98308,
    "sigma": null,
    "days": 1,
    "done": false
@@ -29975,7 +29976,7 @@
    "foreseeable": "partly",
    "case": "C0427"
   },
-  "so_far": {
+  "final": {
    "now": 29.24,
    "move": -0.05311,
    "bench": 0.05221,
@@ -29983,7 +29984,7 @@
    "raw": null,
    "sigma": null,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -29999,15 +30000,15 @@
   "stage": "sonnet",
   "reason": "The 8-K flags are generic: agreements entered and terminated, exit costs, unregistered equity sold. There are no terms, counterparties or price data. Biotech restructurings are usually priced at the announcement. No measurable driver, no transmission, and liquidity is doubtful. Treat as a watch until the filing text and share price action show something material.",
   "source": "sonnet",
-  "so_far": {
-   "now": 0.2091,
-   "move": -0.25054,
+  "final": {
+   "now": 0.209,
+   "move": -0.2509,
    "bench": 0.05221,
    "edge": null,
    "raw": null,
    "sigma": null,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -30023,15 +30024,15 @@
   "stage": "sonnet",
   "reason": "The 8-K shows entry and termination of material agreements but no counterparties or terms. It could be routine financing or a customer swap. Small cap, likely under the liquidity floor, and possibly under $1. No data-backed driver, so not a candidate.",
   "source": "sonnet",
-  "so_far": {
-   "now": 0.4184,
-   "move": -0.03148,
+  "final": {
+   "now": 0.418,
+   "move": -0.03241,
    "bench": 0.05221,
    "edge": null,
    "raw": null,
    "sigma": null,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -30047,15 +30048,15 @@
   "stage": "sonnet",
   "reason": "Takeover hopes are a slow leg and cannot justify entry. SilverCape says only that it is 'prepared to submit' a revised proposal, with no price or terms, so there is nothing measurable. The headline pop is likely in the price already. Small-cap liquidity may also be thin, and there is no filing or data series to verify. Watch for a formal revised bid or an SC 13D.",
   "source": "sonnet",
-  "so_far": {
-   "now": 0.9966,
-   "move": -0.05086,
+  "final": {
+   "now": 1.0,
+   "move": -0.04762,
    "bench": 0.05221,
-   "edge": 0.10307,
-   "raw": 0.05086,
-   "sigma": 0.63224,
+   "edge": 0.09983,
+   "raw": 0.04762,
+   "sigma": 0.61237,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -30071,15 +30072,15 @@
   "stage": "sonnet",
   "reason": "A 424B5 is a routine shelf takedown or ATM supplement. It gives no size, price or timing and no measurable driver. Dilution is usually priced on filing day, and the idea is a generic 'might'.",
   "source": "sonnet",
-  "so_far": {
-   "now": 0.1266,
-   "move": -0.4725,
+  "final": {
+   "now": 0.127,
+   "move": -0.47083,
    "bench": 0.05221,
-   "edge": -0.52471,
-   "raw": -0.4725,
-   "sigma": -1.6536,
+   "edge": -0.52304,
+   "raw": -0.47083,
+   "sigma": -1.64835,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -30141,7 +30142,7 @@
    "foreseeable": "partly",
    "case": "C0433"
   },
-  "so_far": {
+  "final": {
    "now": 5.17,
    "move": -0.08007,
    "bench": 0.05221,
@@ -30149,7 +30150,7 @@
    "raw": 0.08007,
    "sigma": 0.79086,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -30189,7 +30190,7 @@
    "foreseeable": "partly",
    "case": "C0434"
   },
-  "so_far": {
+  "final": {
    "now": 8.7,
    "move": 0.02837,
    "bench": 0.05221,
@@ -30197,7 +30198,7 @@
    "raw": 0.02837,
    "sigma": -0.16259,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -30213,7 +30214,7 @@
   "stage": "sonnet",
   "reason": "The 8-K text gives no amounts or terms, so the dilution can't be measured. My Size is a micro-cap and likely fails the $1 price and $2M daily value tradability filter. Without terms there is no data-backed driver, so this is a watch at best.",
   "source": "sonnet",
-  "so_far": {
+  "final": {
    "now": 1.51,
    "move": -0.19708,
    "bench": 0.05221,
@@ -30221,7 +30222,7 @@
    "raw": -0.19708,
    "sigma": -1.1806,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -30237,7 +30238,7 @@
   "stage": "sonnet",
   "reason": "The plant is an $800M, 460-MW build with a multi-year timeline, so there is no repricing within six weeks. There is no first-hand data in the flag on contracted revenue or offtake terms. The 'AI demand' link is also weak after the Nov 5 AI/data-centre wipeout, when the market priced slower data-centre build. This is a slow-leg story and belongs on watch.",
   "source": "sonnet",
-  "so_far": {
+  "final": {
    "now": 10.04,
    "move": 0.0715,
    "bench": 0.05221,
@@ -30245,7 +30246,7 @@
    "raw": null,
    "sigma": null,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -30285,7 +30286,7 @@
    "foreseeable": "no",
    "case": "C0437"
   },
-  "so_far": {
+  "final": {
    "now": 1049.51001,
    "move": 0.01343,
    "bench": 0.05221,
@@ -30293,7 +30294,7 @@
    "raw": 0.01343,
    "sigma": -0.48621,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -30333,7 +30334,7 @@
    "foreseeable": "partly",
    "case": "C0438"
   },
-  "so_far": {
+  "final": {
    "now": 3.15,
    "move": -0.00158,
    "bench": 0.05221,
@@ -30341,7 +30342,7 @@
    "raw": 0.00158,
    "sigma": 0.30635,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -30357,7 +30358,7 @@
   "stage": "sonnet",
   "reason": "Micro-cap, almost certainly under $1 and illiquid, so fails the tradability filter. A Nasdaq deficiency notice is a known, slow process and is likely already priced.",
   "source": "sonnet",
-  "so_far": {
+  "final": {
    "now": 0.6887,
    "move": 0.15748,
    "bench": 0.05221,
@@ -30365,7 +30366,7 @@
    "raw": 0.15748,
    "sigma": 0.7051,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -30381,15 +30382,15 @@
   "stage": "sonnet",
   "reason": "Sub-$1 micro-cap and illiquid. The filing gives no size or terms, so there is no measurable driver, and dilution is usually priced instantly.",
   "source": "sonnet",
-  "so_far": {
-   "now": 0.2765,
-   "move": -0.28553,
+  "final": {
+   "now": 0.277,
+   "move": -0.28424,
    "bench": 0.05221,
-   "edge": -0.33774,
-   "raw": -0.28553,
-   "sigma": -1.35304,
+   "edge": -0.33645,
+   "raw": -0.28424,
+   "sigma": -1.34786,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -30428,7 +30429,7 @@
    "foreseeable": "no",
    "case": "C0441"
   },
-  "so_far": {
+  "final": {
    "now": 17.41,
    "move": -0.01136,
    "bench": 0.05221,
@@ -30436,7 +30437,7 @@
    "raw": null,
    "sigma": null,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -30452,7 +30453,7 @@
   "stage": "sonnet",
   "reason": "Sub-$1 micro-cap, illiquid, with undisclosed terms. Fails the tradability filter.",
   "source": "sonnet",
-  "so_far": {
+  "final": {
    "now": 0.042,
    "move": -0.17647,
    "bench": 0.05221,
@@ -30460,7 +30461,7 @@
    "raw": -0.17647,
    "sigma": -1.03472,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -30476,15 +30477,15 @@
   "stage": "sonnet",
   "reason": "Routine Nasdaq deficiency notice; no data on the cause, and the notice itself carries a 180-day cure window. A micro-cap with likely thin liquidity and no measurable driver inside six weeks. Fails the act-now and liquidity tests.",
   "source": "sonnet",
-  "so_far": {
-   "now": 0.1891,
-   "move": -0.08204,
+  "final": {
+   "now": 0.189,
+   "move": -0.08252,
    "bench": 0.05221,
-   "edge": -0.13425,
-   "raw": -0.08204,
-   "sigma": -0.48043,
+   "edge": -0.13473,
+   "raw": -0.08252,
+   "sigma": -0.48216,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -30524,7 +30525,7 @@
   "stage": "sonnet",
   "reason": "Listing notice alone has a long cure period (typically 180 days) and no clear forced-seller channel. Small, thin cap; nothing measurable near term beyond the filing itself.",
   "source": "sonnet",
-  "so_far": {
+  "final": {
    "now": 0.422,
    "move": 0.08763,
    "bench": 0.05221,
@@ -30532,7 +30533,7 @@
    "raw": 0.08763,
    "sigma": 0.18878,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -30572,7 +30573,7 @@
    "foreseeable": "partly",
    "case": "C0446"
   },
-  "so_far": {
+  "final": {
    "now": 16.68,
    "move": 0.06923,
    "bench": 0.05221,
@@ -30580,7 +30581,7 @@
    "raw": 0.06923,
    "sigma": 0.20448,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -30596,15 +30597,15 @@
   "stage": "sonnet",
   "reason": "A micro-cap Nasdaq deficiency notice is a slow process (a compliance period of months). It is likely illiquid and probably fails the liquidity filter, and it is not a repricing within six weeks.",
   "source": "sonnet",
-  "so_far": {
-   "now": 0.5948,
-   "move": -0.05886,
+  "final": {
+   "now": 0.595,
+   "move": -0.05854,
    "bench": 0.05221,
-   "edge": -0.11107,
-   "raw": -0.05886,
-   "sigma": -0.20598,
+   "edge": -0.11075,
+   "raw": -0.05854,
+   "sigma": -0.20539,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -30644,7 +30645,7 @@
    "foreseeable": "partly",
    "case": "C0449"
   },
-  "so_far": {
+  "final": {
    "now": 89.62,
    "move": 0.00381,
    "bench": 0.05221,
@@ -30652,7 +30653,7 @@
    "raw": null,
    "sigma": null,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -30666,7 +30667,7 @@
   "benchmark": "SPY",
   "source": "sonnet",
   "confidence": 0.6,
-  "so_far": {
+  "final": {
    "now": 5.17,
    "move": -0.08007,
    "bench": 0.05221,
@@ -30674,7 +30675,7 @@
    "raw": null,
    "sigma": null,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -30690,15 +30691,15 @@
   "stage": "sonnet",
   "reason": "Only a raw flag with no dossier. Price, size of the financing, terms and discount are unknown. A micro-cap dilution 8-K is probably below the liquidity floor (about $2M a day, price above $1), and the filing details haven't been checked. It is not measurable or tradable yet, so it is a watch at best. Reopen if the 8-K shows a large toxic-convertible issuance and liquidity passes the filter.",
   "source": "sonnet",
-  "so_far": {
-   "now": 0.361,
-   "move": 0.38314,
+  "final": {
+   "now": 0.332,
+   "move": 0.27203,
    "bench": 0.05221,
-   "edge": 0.33093,
-   "raw": 0.38314,
-   "sigma": 0.02762,
+   "edge": 0.21982,
+   "raw": 0.27203,
+   "sigma": 0.01834,
    "days": 10,
-   "done": false
+   "done": true
   }
  },
  {
@@ -31806,12 +31807,12 @@
   "source": "sonnet",
   "lead_id": 1354,
   "so_far": {
-   "now": 0.1831,
-   "move": 0.31727,
+   "now": 0.183,
+   "move": 0.31655,
    "bench": 0.04954,
-   "edge": 0.26773,
-   "raw": 0.31727,
-   "sigma": 1.09398,
+   "edge": 0.26701,
+   "raw": 0.31655,
+   "sigma": 1.09104,
    "days": 9,
    "done": false
   }
@@ -31881,8 +31882,8 @@
   "source": "sonnet",
   "lead_id": 1331,
   "so_far": {
-   "now": 0.1804,
-   "move": -0.24519,
+   "now": 0.18,
+   "move": -0.24686,
    "bench": 0.04954,
    "edge": null,
    "raw": null,
@@ -31906,11 +31907,11 @@
   "source": "sonnet",
   "lead_id": 1353,
   "so_far": {
-   "now": 0.0017,
-   "move": -0.43333,
+   "now": 0.0015,
+   "move": -0.5,
    "bench": 0.04954,
-   "edge": -0.48287,
-   "raw": -0.43333,
+   "edge": -0.54954,
+   "raw": -0.5,
    "sigma": null,
    "days": 9,
    "done": false
@@ -31956,12 +31957,12 @@
   "source": "sonnet",
   "lead_id": 1345,
   "so_far": {
-   "now": 0.7165,
-   "move": -0.03176,
+   "now": 0.72,
+   "move": -0.02703,
    "bench": 0.04954,
-   "edge": -0.0813,
-   "raw": -0.03176,
-   "sigma": -0.45629,
+   "edge": -0.07657,
+   "raw": -0.02703,
+   "sigma": -0.42974,
    "days": 9,
    "done": false
   }
@@ -34024,13 +34025,13 @@
    "case": "C0519"
   },
   "so_far": {
-   "now": 5624.0,
-   "move": -0.00899,
+   "now": 5499.0,
+   "move": -0.03101,
    "bench": 0.06137,
-   "edge": 0.07035,
-   "raw": 0.00899,
-   "sigma": 0.35759,
-   "days": 8,
+   "edge": 0.09238,
+   "raw": 0.03101,
+   "sigma": 0.44269,
+   "days": 9,
    "done": false
   }
  },
@@ -34811,12 +34812,12 @@
   "reason": "Item 4.02 restatement is interesting but this is an illiquid micro-cap, likely failing the tradability filter, and no data on the size of the restatement.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.8526,
-   "move": -0.05056,
+   "now": 0.853,
+   "move": -0.05011,
    "bench": 0.07503,
-   "edge": -0.12558,
-   "raw": -0.05056,
-   "sigma": -0.39821,
+   "edge": -0.12514,
+   "raw": -0.05011,
+   "sigma": -0.3968,
    "days": 7,
    "done": false
   }
@@ -34955,12 +34956,12 @@
   "reason": "The Phase 3 miss and the listing transfer lead refer to different items; the stock is presumably already repriced and liquidity is thin.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.8832,
-   "move": 0.4019,
+   "now": 0.883,
+   "move": 0.40159,
    "bench": 0.07503,
-   "edge": 0.32688,
-   "raw": 0.4019,
-   "sigma": 1.90729,
+   "edge": 0.32656,
+   "raw": 0.40159,
+   "sigma": 1.90544,
    "days": 7,
    "done": false
   }
@@ -35030,12 +35031,12 @@
   "source": "sonnet",
   "lead_id": 1486,
   "so_far": {
-   "now": 0.7,
-   "move": -0.24812,
+   "now": 0.73,
+   "move": -0.2159,
    "bench": 0.07503,
-   "edge": -0.32315,
-   "raw": -0.24812,
-   "sigma": -0.6022,
+   "edge": -0.29092,
+   "raw": -0.2159,
+   "sigma": -0.54215,
    "days": 7,
    "done": false
   }
@@ -35055,11 +35056,11 @@
   "source": "sonnet",
   "lead_id": 1516,
   "so_far": {
-   "now": 0.0831,
-   "move": -0.74641,
+   "now": 0.0225,
+   "move": -0.93134,
    "bench": 0.07503,
-   "edge": -0.82144,
-   "raw": -0.74641,
+   "edge": -1.00636,
+   "raw": -0.93134,
    "sigma": null,
    "days": 1,
    "done": false
@@ -35129,8 +35130,8 @@
   "source": "sonnet",
   "lead_id": 1511,
   "so_far": {
-   "now": 0.7122,
-   "move": 0.54826,
+   "now": 0.712,
+   "move": 0.54783,
    "bench": 0.07503,
    "edge": null,
    "raw": null,
@@ -35209,8 +35210,8 @@
    "bench": 0.07503,
    "edge": 0.17498,
    "raw": 0.25,
-   "sigma": 0.08348,
-   "days": 6,
+   "sigma": 0.07728,
+   "days": 7,
    "done": false
   }
  },
@@ -35229,12 +35230,12 @@
   "source": "sonnet",
   "lead_id": 1496,
   "so_far": {
-   "now": 0.2069,
-   "move": -0.13792,
+   "now": 0.21,
+   "move": -0.125,
    "bench": 0.07503,
-   "edge": 0.21294,
-   "raw": 0.13792,
-   "sigma": 0.63587,
+   "edge": 0.20003,
+   "raw": 0.125,
+   "sigma": 0.5973,
    "days": 7,
    "done": false
   }
@@ -35377,8 +35378,8 @@
   "source": "sonnet",
   "lead_id": 1491,
   "so_far": {
-   "now": 5.55,
-   "move": 0.11222,
+   "now": 5.698,
+   "move": 0.14188,
    "bench": 0.07503,
    "edge": null,
    "raw": null,
@@ -35780,12 +35781,12 @@
   "source": "sonnet",
   "confidence": 0.4,
   "so_far": {
-   "now": 0.1288,
-   "move": -0.13557,
+   "now": 0.129,
+   "move": -0.13423,
    "bench": 0.07503,
-   "edge": 0.2106,
-   "raw": 0.13557,
-   "sigma": 0.90277,
+   "edge": 0.20925,
+   "raw": 0.13423,
+   "sigma": 0.89702,
    "days": 7,
    "done": false
   }
@@ -35854,8 +35855,8 @@
   "source": "filter",
   "lead_id": 510,
   "so_far": {
-   "now": 0.216,
-   "move": -0.1,
+   "now": 0.22,
+   "move": -0.08333,
    "bench": 0.07503,
    "edge": null,
    "raw": null,
@@ -36597,12 +36598,12 @@
   "source": "sonnet",
   "lead_id": 1580,
   "so_far": {
-   "now": 0.4788,
-   "move": 0.01226,
+   "now": 0.479,
+   "move": 0.01269,
    "bench": 0.06332,
-   "edge": -0.05106,
-   "raw": 0.01226,
-   "sigma": -0.15196,
+   "edge": -0.05063,
+   "raw": 0.01269,
+   "sigma": -0.1507,
    "days": 6,
    "done": false
   }
@@ -37639,12 +37640,12 @@
   "reason": "ATM of up to roughly 59% dilution at $0.19 is attractive on paper, but the stock trades below $1, so it fails the tradability filter.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.1288,
-   "move": -0.08,
+   "now": 0.129,
+   "move": -0.07857,
    "bench": 0.06332,
-   "edge": -0.14332,
-   "raw": -0.08,
-   "sigma": -0.66224,
+   "edge": -0.14189,
+   "raw": -0.07857,
+   "sigma": -0.65564,
    "days": 6,
    "done": false
   }
@@ -37663,8 +37664,8 @@
   "reason": "Conflicting share counts across sources and unverified prices make the driver unmeasurable. It is also a micro-cap with delinquent filings.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.209,
-   "move": -0.05,
+   "now": 0.21,
+   "move": -0.04545,
    "bench": 0.06332,
    "edge": null,
    "raw": null,
@@ -37943,13 +37944,13 @@
   "reason": "Chapter 11 was filed with equity expected to get little or nothing, so the news is already out and the stock has likely collapsed. Price is probably under $1 and the stock is probably not tradable. A short is a crowded, borrow-constrained move after the headline, and no new information was given. Any non-obvious links (distributors, rivals, fabricators) are not evidenced in the flags and need data",
   "source": "sonnet",
   "so_far": {
-   "now": 0.0245,
-   "move": -0.97525,
+   "now": 0.0181,
+   "move": -0.98172,
    "bench": 0.06332,
-   "edge": -1.03857,
-   "raw": -0.97525,
+   "edge": -1.04504,
+   "raw": -0.98172,
    "sigma": null,
-   "days": 2,
+   "days": 3,
    "done": false
   }
  },
@@ -38109,12 +38110,12 @@
   "reason": "Micro-cap with a financing 8-K and no terms. It likely fails the $1 price and $2M daily value tradability filter. The dilution is probably already priced and the filing is not first-hand data on size.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.0065,
-   "move": -0.40909,
+   "now": 0.006,
+   "move": -0.45455,
    "bench": 0.06332,
-   "edge": -0.47241,
-   "raw": -0.40909,
-   "sigma": -1.45496,
+   "edge": -0.51787,
+   "raw": -0.45455,
+   "sigma": -1.59495,
    "days": 6,
    "done": false
   }
@@ -38348,12 +38349,12 @@
   "reason": "A Nasdaq deficiency notice normally comes with a 180-day cure period, so forced selling is not imminent. Index funds are not obliged to sell on the notice. The fail threshold (bid or equity) and the price relative to $1 are unknown. Liquidity and tradability are unverified, and the leads give no measurable driver within six weeks.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.5558,
-   "move": 0.53113,
+   "now": 0.556,
+   "move": 0.53168,
    "bench": 0.06332,
-   "edge": 0.46781,
-   "raw": 0.53113,
-   "sigma": 2.35076,
+   "edge": 0.46836,
+   "raw": 0.53168,
+   "sigma": 2.35353,
    "days": 6,
    "done": false
   }
@@ -38420,12 +38421,12 @@
   "reason": "Restatement headline is already out, so the first leg is likely priced. The raw flag gives no price action, float, liquidity or size of the China revenue, so tradability (price above $1, ~$2M+ daily value) is unverified. Lead probability is 0.13. A restatement of 2025 and 2026 results needs the 8-K and Item 4.02 details before it is more than a watch. The no-sympathy-chase rule also applies, and t",
   "source": "sonnet",
   "so_far": {
-   "now": 0.2437,
-   "move": -0.17946,
+   "now": 0.244,
+   "move": -0.17845,
    "bench": 0.06332,
-   "edge": -0.24278,
-   "raw": -0.17946,
-   "sigma": -0.43622,
+   "edge": -0.24177,
+   "raw": -0.17845,
+   "sigma": -0.43441,
    "days": 6,
    "done": false
   }
@@ -38659,8 +38660,8 @@
   "reason": "Terms not given. Small cap with no measurable driver. Watch until the 8-K terms are read.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.0186,
-   "move": -0.07,
+   "now": 0.02,
+   "move": 0.0,
    "bench": 0.06332,
    "edge": null,
    "raw": null,
@@ -38730,12 +38731,12 @@
   "reason": "A micro-cap with a Nasdaq deficiency notice is a typical sub-$1, illiquid name and fails the tradability filter. The delisting risk is a slow process, with a cure period of months, and is likely already priced.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.1058,
-   "move": -0.21045,
+   "now": 0.106,
+   "move": -0.20896,
    "bench": 0.06332,
-   "edge": -0.27377,
-   "raw": -0.21045,
-   "sigma": -0.8425,
+   "edge": -0.27227,
+   "raw": -0.20896,
+   "sigma": -0.83791,
    "days": 6,
    "done": false
   }
@@ -39114,12 +39115,12 @@
   "reason": "priority 0.06 below bar: Official Nasdaq-related company notice of listing deficiency, a known delisting-risk event for a small cap; likely partly priced in. The feed query was for Vivakor but the item concerns Digital Brands Group, so the ticker is taken from the item itself.",
   "source": "haiku",
   "so_far": {
-   "now": 0.1058,
-   "move": -0.11092,
+   "now": 0.106,
+   "move": -0.10924,
    "bench": 0.02933,
-   "edge": -0.14025,
-   "raw": -0.11092,
-   "sigma": -0.48824,
+   "edge": -0.13857,
+   "raw": -0.10924,
+   "sigma": -0.48238,
    "days": 5,
    "done": false
   }
@@ -39425,12 +39426,12 @@
   "source": "sonnet",
   "confidence": 0.6,
   "so_far": {
-   "now": 0.0186,
-   "move": -0.07,
+   "now": 0.02,
+   "move": 0.0,
    "bench": 0.02933,
-   "edge": 0.09933,
-   "raw": 0.07,
-   "sigma": 0.19311,
+   "edge": 0.02933,
+   "raw": -0.0,
+   "sigma": 0.05702,
    "days": 5,
    "done": false
   }
@@ -39471,13 +39472,13 @@
   "reason": "The bankruptcy and store closures are already public. Equity is likely near zero and the stock is probably illiquid or sub-$1, so the tradability filter likely fails. A short has no edge once the news is out, and no non-obvious link such as a landlord or supplier is supplied.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.18,
-   "move": 0.125,
+   "now": 0.13,
+   "move": -0.1875,
    "bench": 0.02933,
-   "edge": 0.09567,
-   "raw": 0.125,
-   "sigma": 0.21655,
-   "days": 4,
+   "edge": -0.21683,
+   "raw": -0.1875,
+   "sigma": -0.43896,
+   "days": 5,
    "done": false
   }
  },
@@ -39543,13 +39544,13 @@
   "reason": "OTC and illiquid, so it fails the tradability filter. The DDTL draw is due the same day as the sweep.",
   "source": "sonnet",
   "so_far": {
-   "now": 5.8,
-   "move": 0.03571,
+   "now": 5.77,
+   "move": 0.03036,
    "bench": 0.02933,
-   "edge": 0.00639,
-   "raw": 0.03571,
-   "sigma": 0.09789,
-   "days": 4,
+   "edge": 0.00103,
+   "raw": 0.03036,
+   "sigma": 0.01413,
+   "days": 5,
    "done": false
   }
  },
@@ -39893,8 +39894,8 @@
   "reason": "Chapter 11 plan is already public. Equity is likely wiped out or heavily diluted, and the creditor-control outcome depends on court and plan votes months away. No fresh first-hand data, and I don't know the price action or liquidity. Fails the act-now and priced tests; a watch at most.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.5301,
-   "move": 0.21304,
+   "now": 0.53,
+   "move": 0.21281,
    "bench": 0.02933,
    "edge": null,
    "raw": null,
@@ -39941,13 +39942,13 @@
    "case": "C0641"
   },
   "so_far": {
-   "now": 437.0,
-   "move": 0.00924,
+   "now": 431.0,
+   "move": -0.00462,
    "bench": 0.02933,
-   "edge": -0.02009,
-   "raw": 0.00924,
-   "sigma": -0.21999,
-   "days": 5,
+   "edge": -0.03395,
+   "raw": -0.00462,
+   "sigma": -0.33935,
+   "days": 6,
    "done": false
   }
  },
@@ -40457,12 +40458,12 @@
   "reason": "The 8-K body is not visible, so the size, terms and dilution are unknown. It is a likely micro-cap that probably fails the liquidity and tradability filter (price above $1 and about $2M a day). A story without data is a watch, not a candidate.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.4099,
-   "move": -0.34937,
+   "now": 0.41,
+   "move": -0.34921,
    "bench": 0.02933,
-   "edge": -0.37869,
-   "raw": -0.34937,
-   "sigma": -1.68858,
+   "edge": -0.37853,
+   "raw": -0.34921,
+   "sigma": -1.68788,
    "days": 5,
    "done": false
   }
@@ -40503,12 +40504,12 @@
   "source": "sonnet",
   "confidence": 0.8,
   "so_far": {
-   "now": 0.5301,
-   "move": 0.21304,
+   "now": 0.53,
+   "move": 0.21281,
    "bench": 0.02933,
-   "edge": -0.18372,
-   "raw": -0.21304,
-   "sigma": -0.80383,
+   "edge": -0.18349,
+   "raw": -0.21281,
+   "sigma": -0.80283,
    "days": 5,
    "done": false
   }
@@ -41071,11 +41072,11 @@
   "reason": "The company is in Chapter 11 and plans to delist. The price is probably already near zero, with poor liquidity and borrow.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.092,
-   "move": 0.0,
+   "now": 0.3795,
+   "move": 0.99527,
    "bench": 0.01765,
-   "edge": -0.01765,
-   "raw": 0.0,
+   "edge": 0.97762,
+   "raw": 0.99527,
    "sigma": null,
    "days": 1,
    "done": false
@@ -41167,12 +41168,12 @@
   "reason": "A small-cap Nasdaq deficiency notice, which is slow and usually priced. Likely fails the tradability filter.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.1602,
-   "move": -0.08977,
+   "now": 0.16,
+   "move": -0.09091,
    "bench": 0.01765,
-   "edge": -0.10742,
-   "raw": -0.08977,
-   "sigma": -0.57515,
+   "edge": -0.10856,
+   "raw": -0.09091,
+   "sigma": -0.58123,
    "days": 4,
    "done": false
   }
@@ -41386,8 +41387,8 @@
    "bench": 0.01765,
    "edge": 0.01328,
    "raw": 0.03093,
-   "sigma": 0.15752,
-   "days": 4,
+   "sigma": 0.14089,
+   "days": 5,
    "done": false
   }
  },
@@ -41453,12 +41454,12 @@
   "reason": "A micro-cap financing with no terms disclosed. It probably fails liquidity and is already priced.",
   "source": "sonnet",
   "so_far": {
-   "now": 3.595,
-   "move": -0.06623,
+   "now": 3.6,
+   "move": -0.06494,
    "bench": 0.01765,
-   "edge": -0.08389,
-   "raw": -0.06623,
-   "sigma": -0.64955,
+   "edge": -0.08259,
+   "raw": -0.06494,
+   "sigma": -0.63949,
    "days": 4,
    "done": false
   }
@@ -41478,8 +41479,8 @@
   "source": "sonnet",
   "lead_id": 1940,
   "so_far": {
-   "now": 0.0045,
-   "move": 0.125,
+   "now": 0.004,
+   "move": 0.0,
    "bench": 0.01765,
    "edge": null,
    "raw": null,
@@ -41553,8 +41554,8 @@
   "source": "sonnet",
   "lead_id": 1935,
   "so_far": {
-   "now": 0.8459,
-   "move": 0.15877,
+   "now": 0.846,
+   "move": 0.1589,
    "bench": 0.01765,
    "edge": null,
    "raw": null,
@@ -41623,8 +41624,8 @@
   "reason": "priority 0.07 below bar: Company-announced, confirmed procurement-pipeline milestone for a small-cap; provisional status means no revenue yet, so the effect is speculative and modest.",
   "source": "haiku",
   "so_far": {
-   "now": 0.2437,
-   "move": -0.01734,
+   "now": 0.244,
+   "move": -0.01613,
    "bench": 0.01765,
    "edge": null,
    "raw": null,
@@ -41648,8 +41649,8 @@
   "source": "filter",
   "lead_id": 1885,
   "so_far": {
-   "now": 0.5301,
-   "move": 0.05388,
+   "now": 0.53,
+   "move": 0.05368,
    "bench": 0.01765,
    "edge": null,
    "raw": null,
@@ -41938,8 +41939,8 @@
   "reason": "priority 0.08 below bar: Company restructuring reported only via a headline aggregator with no details on timing, severance, or trial readout dates; the cut may already be public, and the clinical catalyst is still ahead.",
   "source": "haiku",
   "so_far": {
-   "now": 0.2069,
-   "move": -0.01476,
+   "now": 0.21,
+   "move": 0.0,
    "bench": 0.01765,
    "edge": null,
    "raw": null,
@@ -41962,12 +41963,12 @@
   "reason": "priority 0.08 below bar: Headline-only local TV item; the entity identity is unverified (Optimum is a common name), but a Chapter 11 filing by a large cable operator would be material and is likely already covered by wires, so novelty is low.",
   "source": "haiku",
   "so_far": {
-   "now": 0.5301,
-   "move": 0.05388,
+   "now": 0.53,
+   "move": 0.05368,
    "bench": 0.01765,
-   "edge": 0.03622,
-   "raw": 0.05388,
-   "sigma": 0.17385,
+   "edge": 0.03603,
+   "raw": 0.05368,
+   "sigma": 0.1729,
    "days": 4,
    "done": false
   }
@@ -42224,12 +42225,12 @@
    "case": "C0693"
   },
   "so_far": {
-   "now": 176.505,
-   "move": 0.00298,
+   "now": 176.50999,
+   "move": 0.00301,
    "bench": 0.01765,
-   "edge": -0.01467,
-   "raw": 0.00298,
-   "sigma": -0.22495,
+   "edge": -0.01464,
+   "raw": 0.00301,
+   "sigma": -0.22452,
    "days": 4,
    "done": false
   }
@@ -42650,12 +42651,12 @@
   "reason": "This is a Chapter 11 equity with an obvious wipe-out and a delisting. It is likely untradable, with no borrow data and an unverified price. Most of the value is already priced.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.3746,
-   "move": 0.41358,
+   "now": 0.38,
+   "move": 0.43396,
    "bench": 0.01765,
-   "edge": 0.39593,
-   "raw": 0.41358,
-   "sigma": 0.3313,
+   "edge": 0.41631,
+   "raw": 0.43396,
+   "sigma": 0.34835,
    "days": 4,
    "done": false
   }
@@ -42744,13 +42745,13 @@
    "case": "C0701"
   },
   "so_far": {
-   "now": 2.51,
-   "move": -0.33598,
+   "now": 1.0,
+   "move": -0.73545,
    "bench": 0.01765,
-   "edge": -0.35363,
-   "raw": -0.33598,
-   "sigma": -0.76397,
-   "days": 3,
+   "edge": -0.7531,
+   "raw": -0.73545,
+   "sigma": -1.40899,
+   "days": 4,
    "done": false
   }
  },
@@ -43400,12 +43401,12 @@
   "reason": "A Nasdaq deficiency notice is a routine 8-K with a 180-day cure period, so it is not an act-now driver. A micro-cap biotech is likely to fail the liquidity and price filters, and it is hard to borrow. The risk is already well known.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.2257,
-   "move": -0.09357,
+   "now": 0.226,
+   "move": -0.09237,
    "bench": 0.01765,
-   "edge": -0.11123,
-   "raw": -0.09357,
-   "sigma": -0.67498,
+   "edge": -0.11002,
+   "raw": -0.09237,
+   "sigma": -0.66767,
    "days": 4,
    "done": false
   }
@@ -43662,12 +43663,12 @@
   "reason": "The 8-K only says an agreement was terminated, with no counterparty, economics or size. Without those the effect is unmeasurable, and the news is likely already in the price. Needs the filing text before it can qualify.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.3351,
-   "move": 0.08097,
+   "now": 0.34,
+   "move": 0.09677,
    "bench": 0.01765,
-   "edge": 0.06332,
-   "raw": 0.08097,
-   "sigma": 0.37134,
+   "edge": 0.07912,
+   "raw": 0.09677,
+   "sigma": 0.46405,
    "days": 4,
    "done": false
   }
@@ -43686,12 +43687,12 @@
   "reason": "Item 2.05 restructuring is usually priced on the day it is filed. Content is unknown, and a cost-cut is often received well. There is no measurable driver or transmission chain.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.1095,
-   "move": -0.27,
+   "now": 0.11,
+   "move": -0.26667,
    "bench": 0.01765,
-   "edge": -0.28765,
-   "raw": -0.27,
-   "sigma": -2.86529,
+   "edge": -0.28432,
+   "raw": -0.26667,
+   "sigma": -2.83209,
    "days": 4,
    "done": false
   }
@@ -43710,12 +43711,12 @@
   "reason": "Dilution is already disclosed and the terms are unknown. A micro-cap financing is typically priced on the day, and there is no first-hand measurable driver beyond the filing.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.0316,
-   "move": -0.18974,
+   "now": 0.032,
+   "move": -0.17949,
    "bench": 0.01765,
-   "edge": -0.2074,
-   "raw": -0.18974,
-   "sigma": -0.90474,
+   "edge": -0.19714,
+   "raw": -0.17949,
+   "sigma": -0.86,
    "days": 4,
    "done": false
   }
@@ -43830,12 +43831,12 @@
   "reason": "The 8-K has no terms and gives only a Nasdaq deficiency notice. Companies normally get 180 days to regain compliance, so forced delisting is months away and fails the six-week test. Tradability is doubtful because the stock is probably a sub-$1 micro-cap with thin volume.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.2326,
-   "move": -0.01441,
+   "now": 0.233,
+   "move": -0.01271,
    "bench": 0.01765,
-   "edge": -0.03206,
-   "raw": -0.01441,
-   "sigma": -0.25456,
+   "edge": -0.03036,
+   "raw": -0.01271,
+   "sigma": -0.24111,
    "days": 4,
    "done": false
   }
@@ -43878,12 +43879,12 @@
   "reason": "This is a sub-$300M micro-cap with no terms disclosed. It is a probable dilutive financing, but the size and pricing are unknown, and it likely fails the liquidity and price floor.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.175,
-   "move": 0.09375,
+   "now": 0.171,
+   "move": 0.06875,
    "bench": 0.01765,
-   "edge": 0.0761,
-   "raw": 0.09375,
-   "sigma": 0.26871,
+   "edge": 0.0511,
+   "raw": 0.06875,
+   "sigma": 0.18043,
    "days": 4,
    "done": false
   }
@@ -44163,13 +44164,13 @@
   "reason": "priority 0.07 below bar: Mainstream Bloomberg headline reporting a rejected bid; the market already knows, but deal terms and JT's next move could be material to JT.",
   "source": "haiku",
   "so_far": {
-   "now": 6051.0,
-   "move": 0.01697,
+   "now": 6143.0,
+   "move": 0.03244,
    "bench": 0.01765,
-   "edge": -0.00068,
-   "raw": 0.01697,
-   "sigma": -0.00832,
-   "days": 4,
+   "edge": 0.01478,
+   "raw": 0.03244,
+   "sigma": 0.16249,
+   "days": 5,
    "done": false
   }
  },
@@ -44262,13 +44263,13 @@
   "reason": "Co-bidder reaction is only a headline, with no verified price data, and it depends on the same binary event as Imperial.",
   "source": "sonnet",
   "so_far": {
-   "now": 6051.0,
-   "move": 0.01697,
+   "now": 6143.0,
+   "move": 0.03244,
    "bench": 0.01765,
    "edge": null,
    "raw": null,
    "sigma": null,
-   "days": 4,
+   "days": 5,
    "done": false
   }
  },
@@ -44310,12 +44311,12 @@
   "reason": "The restatement is only $1.5M and the micro-cap is illiquid. The dilution and Nasdaq hearing outcome has no dated catalyst inside six weeks, and the stock is likely untradable under the liquidity filter.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.1426,
-   "move": -0.11429,
+   "now": 0.143,
+   "move": -0.1118,
    "bench": 0.01765,
-   "edge": -0.13194,
-   "raw": -0.11429,
-   "sigma": -0.31482,
+   "edge": -0.12945,
+   "raw": -0.1118,
+   "sigma": -0.30889,
    "days": 4,
    "done": false
   }
@@ -44521,12 +44522,12 @@
   "reason": "Debenture maturities are Jan-Apr 2027, beyond the six-week window; the stock is also under $1 and fails the tradability filter.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.5751,
-   "move": -0.0415,
+   "now": 0.575,
+   "move": -0.04167,
    "bench": 0.01765,
-   "edge": -0.05915,
-   "raw": -0.0415,
-   "sigma": -0.19559,
+   "edge": -0.05932,
+   "raw": -0.04167,
+   "sigma": -0.19614,
    "days": 4,
    "done": false
   }
@@ -45757,8 +45758,8 @@
   "reason": "Weak read-across, disputed backlog quality, and no dated catalyst or first-hand data.",
   "source": "sonnet",
   "so_far": {
-   "now": 6.105,
-   "move": -0.1291,
+   "now": 6.11,
+   "move": -0.12839,
    "bench": 0.01765,
    "edge": null,
    "raw": null,
@@ -45873,13 +45874,13 @@
   "reason": "Nasdaq suspension at open on 23 Dec, down about 96%, and likely illiquid. It is not tradable under the desk filter.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.0245,
-   "move": -0.825,
+   "now": 0.0181,
+   "move": -0.87071,
    "bench": 0.01765,
    "edge": null,
    "raw": null,
    "sigma": null,
-   "days": 2,
+   "days": 3,
    "done": false
   }
  },
@@ -46139,7 +46140,7 @@
    "edge": null,
    "raw": null,
    "sigma": null,
-   "days": 3,
+   "days": 4,
    "done": false
   }
  },
@@ -46157,13 +46158,13 @@
   "reason": "priority 0.08 below bar: Second-hand Facebook headline with no primary source, but a total store closure after a Chapter 11 filing is highly material to PLCE. The Chapter 11 itself is already known, so novelty is moderate.",
   "source": "haiku",
   "so_far": {
-   "now": 0.18,
-   "move": 0.05882,
+   "now": 0.13,
+   "move": -0.23529,
    "bench": 0.01765,
-   "edge": 0.04117,
-   "raw": 0.05882,
-   "sigma": 0.10749,
-   "days": 3,
+   "edge": -0.25295,
+   "raw": -0.23529,
+   "sigma": -0.57191,
+   "days": 4,
    "done": false
   }
  },
@@ -46793,12 +46794,12 @@
   "reason": "Trades below $1 and is illiquid. Insider buying and a buyback are weak signals, and the stock fell on the announcement.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.7125,
-   "move": -0.08654,
+   "now": 0.71,
+   "move": -0.08974,
    "bench": 0.01196,
-   "edge": 0.0985,
-   "raw": 0.08654,
-   "sigma": 0.81566,
+   "edge": 0.10171,
+   "raw": 0.08974,
+   "sigma": 0.84221,
    "days": 3,
    "done": false
   }
@@ -47449,12 +47450,12 @@
   "reason": "Kenyan small cap with no live price retrieved and thin liquidity. The H1 loss was already public, and the warning is mostly noise for this desk.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.7759,
-   "move": 0.08517,
+   "now": 0.776,
+   "move": 0.08531,
    "bench": 0.01196,
-   "edge": 0.07321,
-   "raw": 0.08517,
-   "sigma": 0.97397,
+   "edge": 0.07335,
+   "raw": 0.08531,
+   "sigma": 0.97583,
    "days": 3,
    "done": false
   }
@@ -47657,12 +47658,12 @@
   "reason": "A revenue restatement is a real flag, but the dossiers have no first-hand data on the size or the price reaction. Treat it as a watch until the 8-K details are verified.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.2437,
-   "move": 0.07832,
+   "now": 0.244,
+   "move": 0.07965,
    "bench": 0.01196,
-   "edge": 0.06636,
-   "raw": 0.07832,
-   "sigma": 0.16815,
+   "edge": 0.06768,
+   "raw": 0.07965,
+   "sigma": 0.17151,
    "days": 3,
    "done": false
   }
@@ -48152,12 +48153,12 @@
   "reason": "Listing deficiency is typically a low-price or market-cap notice with a long cure period; it has no repricing within six weeks and is slow.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.64,
-   "move": -0.08571,
+   "now": 0.61,
+   "move": -0.12857,
    "bench": 0.01582,
-   "edge": -0.10154,
-   "raw": -0.08571,
-   "sigma": -0.98557,
+   "edge": -0.14439,
+   "raw": -0.12857,
+   "sigma": -1.40156,
    "days": 2,
    "done": false
   }
@@ -48176,12 +48177,12 @@
   "reason": "Nasdaq bid-price notices carry a 180-day cure window; the news is already known and not an act-now driver.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.7122,
-   "move": 0.52179,
+   "now": 0.712,
+   "move": 0.52137,
    "bench": 0.01582,
-   "edge": 0.50597,
-   "raw": 0.52179,
-   "sigma": 7.8288,
+   "edge": 0.50554,
+   "raw": 0.52137,
+   "sigma": 7.82219,
    "days": 2,
    "done": false
   }
@@ -48371,8 +48372,8 @@
   "source": "sonnet",
   "lead_id": 2230,
   "so_far": {
-   "now": 0.1346,
-   "move": -0.06528,
+   "now": 0.135,
+   "move": -0.0625,
    "bench": 0.01582,
    "edge": null,
    "raw": null,
@@ -48518,12 +48519,12 @@
   "source": "sonnet",
   "confidence": 0.6,
   "so_far": {
-   "now": 0.209,
-   "move": -0.19615,
+   "now": 0.21,
+   "move": -0.19231,
    "bench": 0.01582,
-   "edge": 0.21198,
-   "raw": 0.19615,
-   "sigma": 0.97983,
+   "edge": 0.20813,
+   "raw": 0.19231,
+   "sigma": 0.96205,
    "days": 2,
    "done": false
   }
@@ -48822,8 +48823,8 @@
   "source": "sonnet",
   "confidence": 0.4,
   "so_far": {
-   "now": 0.7122,
-   "move": 0.52179,
+   "now": 0.712,
+   "move": 0.52137,
    "bench": 0.01582,
    "edge": null,
    "raw": null,
@@ -48844,12 +48845,12 @@
   "source": "sonnet",
   "confidence": 0.6,
   "so_far": {
-   "now": 0.1346,
-   "move": -0.06528,
+   "now": 0.135,
+   "move": -0.0625,
    "bench": 0.01582,
-   "edge": 0.0811,
-   "raw": 0.06528,
-   "sigma": 0.46594,
+   "edge": 0.07832,
+   "raw": 0.0625,
+   "sigma": 0.44998,
    "days": 2,
    "done": false
   }
@@ -48917,12 +48918,12 @@
   "reason": "Price data is unreliable and the stock is likely a sub-$1 micro-cap, so the tradability filter likely fails. Dilution and covenant risks are already known, and the 42% drop after the November offering suggests much of the news is priced.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.209,
-   "move": -0.19615,
+   "now": 0.21,
+   "move": -0.19231,
    "bench": 0.01582,
-   "edge": -0.21198,
-   "raw": -0.19615,
-   "sigma": -0.97983,
+   "edge": -0.20813,
+   "raw": -0.19231,
+   "sigma": -0.96205,
    "days": 2,
    "done": false
   }
@@ -49011,12 +49012,12 @@
   "source": "sonnet",
   "confidence": 0.6,
   "so_far": {
-   "now": 0.7122,
-   "move": 0.52179,
+   "now": 0.712,
+   "move": 0.52137,
    "bench": 0.01582,
-   "edge": -0.50597,
-   "raw": -0.52179,
-   "sigma": -7.8288,
+   "edge": -0.50554,
+   "raw": -0.52137,
+   "sigma": -7.82219,
    "days": 2,
    "done": false
   }
@@ -49242,13 +49243,13 @@
   "reason": "The suspension is already announced and the news is out. A low-priced, illiquid stock probably fails the tradability filter.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.59,
-   "move": -0.19178,
+   "now": 0.76,
+   "move": 0.0411,
    "bench": 0.01582,
-   "edge": -0.2076,
-   "raw": -0.19178,
-   "sigma": -1.31369,
-   "days": 1,
+   "edge": 0.02527,
+   "raw": 0.0411,
+   "sigma": 0.11308,
+   "days": 2,
    "done": false
   }
  },
@@ -49266,12 +49267,12 @@
   "reason": "The price already spiked about 26% on 95x volume after the Dec 20 tender news. That is a headline pop with no new information, and the $0.85 tender price is below $1, which fails the tradability filter.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.4902,
-   "move": 0.00041,
+   "now": 0.49,
+   "move": 0.0,
    "bench": 0.01582,
-   "edge": 0.01541,
-   "raw": -0.00041,
-   "sigma": 0.18086,
+   "edge": 0.01582,
+   "raw": -0.0,
+   "sigma": 0.18564,
    "days": 2,
    "done": false
   }
@@ -49312,13 +49313,13 @@
   "reason": "Filing flags financing stress at a micro-cap, but there are no details on the obligation, no price or liquidity data, and the stock is almost certainly under the $2M/day and $300M cap tradability bar. Not a verified, liquid candidate.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.0002,
-   "move": 0.0,
+   "now": 0.0001,
+   "move": -0.5,
    "bench": 0.01582,
-   "edge": -0.01582,
-   "raw": 0.0,
-   "sigma": -0.0673,
-   "days": 1,
+   "edge": -0.51582,
+   "raw": -0.5,
+   "sigma": -1.55135,
+   "days": 2,
    "done": false
   }
  },
@@ -49360,12 +49361,12 @@
   "reason": "The dilution floor and failed exchange offer are real, but no dated catalyst within six weeks has been verified. Liquidity and price are unverified. Keep as a watch.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.1261,
-   "move": 0.05083,
+   "now": 0.13,
+   "move": 0.08333,
    "bench": 0.01582,
-   "edge": 0.03501,
-   "raw": 0.05083,
-   "sigma": 0.25145,
+   "edge": 0.06751,
+   "raw": 0.08333,
+   "sigma": 0.48487,
    "days": 2,
    "done": false
   }
@@ -49384,12 +49385,12 @@
   "reason": "The Nasdaq delisting and default are mostly priced. The stock is likely moving to OTC and is illiquid, so it fails the tradability filter.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.0061,
-   "move": 0.01667,
+   "now": 0.006,
+   "move": 0.0,
    "bench": 0.01582,
-   "edge": 0.00084,
-   "raw": 0.01667,
-   "sigma": 0.00469,
+   "edge": -0.01582,
+   "raw": 0.0,
+   "sigma": -0.08802,
    "days": 2,
    "done": false
   }
@@ -49454,12 +49455,12 @@
   "source": "sonnet",
   "confidence": 0.6,
   "so_far": {
-   "now": 0.4902,
-   "move": 0.00041,
+   "now": 0.49,
+   "move": 0.0,
    "bench": 0.01582,
-   "edge": 0.01541,
-   "raw": -0.00041,
-   "sigma": 0.18086,
+   "edge": 0.01582,
+   "raw": -0.0,
+   "sigma": 0.18564,
    "days": 2,
    "done": false
   }
@@ -49622,12 +49623,12 @@
   "reason": "The only flag is an 8-K Item 3.01 listing-standard notice with a transfer of listing. The notice does not say which exchange or standard is involved, and a transfer (for example to NYSE American) is normally a way to stay listed rather than a delisting. A forced index or institutional sell-off is speculative, with no first-hand data on holders, borrow cost or price. There are no dossiers, no price",
   "source": "sonnet",
   "so_far": {
-   "now": 0.7359,
-   "move": 0.14984,
+   "now": 0.736,
+   "move": 0.15,
    "bench": 0.01582,
-   "edge": 0.13402,
-   "raw": 0.14984,
-   "sigma": 0.72002,
+   "edge": 0.13418,
+   "raw": 0.15,
+   "sigma": 0.72086,
    "days": 2,
    "done": false
   }
@@ -49716,8 +49717,8 @@
   "reason": "Item 1.02 termination, but the counterparty and economics are not disclosed. Without them there is no measurable driver or clear transmission.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.1234,
-   "move": 0.02833,
+   "now": 0.12,
+   "move": 0.0,
    "bench": 0.01582,
    "edge": null,
    "raw": null,
@@ -49740,8 +49741,8 @@
   "reason": "Terminated agreement with the counterparty and impact unknown. There is no data to size it, so it stays a watch until the filing text is read.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.0186,
-   "move": -0.07,
+   "now": 0.02,
+   "move": 0.0,
    "bench": 0.01582,
    "edge": null,
    "raw": null,
@@ -49769,8 +49770,8 @@
    "bench": 0.01582,
    "edge": -0.01582,
    "raw": 0.0,
-   "sigma": -0.08314,
-   "days": 1,
+   "sigma": -0.05879,
+   "days": 2,
    "done": false
   }
  },
@@ -49836,13 +49837,13 @@
   "reason": "A Nasdaq deficiency notice gives a typical 180-day cure period, so there is no catalyst within six weeks. It is probably a sub-$1 micro-cap that fails the tradability filter, and the notice is likely already priced in.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.287,
-   "move": -0.02712,
+   "now": 0.322,
+   "move": 0.09153,
    "bench": 0.01582,
-   "edge": -0.04294,
-   "raw": -0.02712,
-   "sigma": -0.42867,
-   "days": 1,
+   "edge": 0.0757,
+   "raw": 0.09153,
+   "sigma": 0.53437,
+   "days": 2,
    "done": false
   }
  },
@@ -49884,12 +49885,12 @@
   "reason": "The Item 4.01 auditor change gives no reason in the filing text. There is no measured driver, so it is a watch. It is also likely a micro-cap with thin liquidity. Check the 8-K for disagreements or reportable events before revisiting.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.91995,
-   "move": -0.06128,
+   "now": 0.92,
+   "move": -0.06122,
    "bench": 0.01582,
-   "edge": -0.0771,
-   "raw": -0.06128,
-   "sigma": -1.24769,
+   "edge": -0.07705,
+   "raw": -0.06122,
+   "sigma": -1.24686,
    "days": 2,
    "done": false
   }
@@ -50148,12 +50149,12 @@
   "reason": "priority 0.06 below bar: Court filing of a major restructuring, but it is already covered by mainstream wire and local outlets, so the market likely knows; the equity impact is large and direct, while competitors Charter and Comcast see only second-order effects.",
   "source": "haiku",
   "so_far": {
-   "now": 0.5301,
-   "move": 0.03333,
+   "now": 0.53,
+   "move": 0.03314,
    "bench": 0.00788,
-   "edge": 0.02545,
-   "raw": 0.03333,
-   "sigma": 0.23955,
+   "edge": 0.02525,
+   "raw": 0.03314,
+   "sigma": 0.23772,
    "days": 1,
    "done": false
   }
@@ -50459,13 +50460,13 @@
   "reason": "NAND exposure is the same thesis as SNDK, which was just closed. It is already de-rated and there is no new data.",
   "source": "sonnet",
   "so_far": {
-   "now": 8920.0,
-   "move": -0.02938,
+   "now": 8847.0,
+   "move": -0.03732,
    "bench": 0.00788,
-   "edge": -0.03726,
-   "raw": -0.02938,
-   "sigma": -0.56297,
-   "days": 1,
+   "edge": -0.04521,
+   "raw": -0.03732,
+   "sigma": -0.48294,
+   "days": 2,
    "done": false
   }
  },
@@ -50553,12 +50554,12 @@
   "reason": "The dilution is already announced and priced, as the registered direct was done at $0.75. The stock is under $1 and fails the tradability filter.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.662,
-   "move": 0.08525,
+   "now": 0.66,
+   "move": 0.08197,
    "bench": 0.00788,
-   "edge": 0.07736,
-   "raw": 0.08525,
-   "sigma": 1.25637,
+   "edge": 0.07408,
+   "raw": 0.08197,
+   "sigma": 1.20313,
    "days": 1,
    "done": false
   }
@@ -50649,12 +50650,12 @@
   "reason": "Existing equity is cancelled to a 4.45% stake. The name was rejected in the last week and nothing new has emerged.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.5301,
-   "move": 0.03333,
+   "now": 0.53,
+   "move": 0.03314,
    "bench": 0.00788,
-   "edge": 0.02545,
-   "raw": 0.03333,
-   "sigma": 0.23955,
+   "edge": 0.02525,
+   "raw": 0.03314,
+   "sigma": 0.23772,
    "days": 1,
    "done": false
   }
@@ -50695,12 +50696,12 @@
   "source": "sonnet",
   "confidence": 0.6,
   "so_far": {
-   "now": 2.51,
-   "move": 0.0,
+   "now": 1.0,
+   "move": -0.60159,
    "bench": 0.00788,
-   "edge": 0.00788,
-   "raw": -0.0,
-   "sigma": 0.02946,
+   "edge": 0.60948,
+   "raw": 0.60159,
+   "sigma": 2.27778,
    "days": 1,
    "done": false
   }
@@ -50787,8 +50788,8 @@
   "source": "sonnet",
   "confidence": 0.6,
   "so_far": {
-   "now": 0.4902,
-   "move": -0.0196,
+   "now": 0.49,
+   "move": -0.02,
    "bench": 0.00788,
    "edge": null,
    "raw": null,
@@ -50951,12 +50952,12 @@
   "reason": "A Nasdaq deficiency notice is a known, slow process. Companies usually get 180 days to regain compliance, so no repricing is likely within six weeks. The stock probably trades under $1 and is an illiquid micro-cap, which fails the tradability filter (price above $1, roughly $2M+ traded a day). The dossiers contain no first-hand data on the specific deficiency, the cure period, or any financing or ",
   "source": "sonnet",
   "so_far": {
-   "now": 0.2765,
-   "move": 0.04735,
+   "now": 0.277,
+   "move": 0.04924,
    "bench": 0.00788,
-   "edge": 0.03946,
-   "raw": 0.04735,
-   "sigma": 0.43558,
+   "edge": 0.04136,
+   "raw": 0.04924,
+   "sigma": 0.45648,
    "days": 1,
    "done": false
   }
@@ -51091,8 +51092,8 @@
   "reason": "The 8-K item list gives no specifics on terms or size. Matinas is a micro-cap that almost certainly trades below the liquidity floor (about $2M a day). With no measurable driver, this is a watch at best.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.8959,
-   "move": 0.04661,
+   "now": 0.896,
+   "move": 0.04673,
    "bench": 0.00788,
    "edge": null,
    "raw": null,
@@ -51139,13 +51140,13 @@
   "reason": "Same bid story with no new data. Japan Tobacco's exposure is not clearly material, and nothing is measurable inside six weeks.",
   "source": "sonnet",
   "so_far": {
-   "now": 6051.0,
-   "move": 0.01103,
+   "now": 6143.0,
+   "move": 0.0264,
    "bench": 0.00788,
    "edge": null,
    "raw": null,
    "sigma": null,
-   "days": 1,
+   "days": 2,
    "done": false
   }
  },
@@ -51163,12 +51164,12 @@
   "reason": "The 8-K summary gives no terms, so there is no measurable driver yet. It could be dilutive, but without deal size and pricing it is a watch. It is also likely illiquid and a micro-cap under the desk's size thresholds.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.1804,
-   "move": 0.06746,
+   "now": 0.18,
+   "move": 0.06509,
    "bench": 0.00788,
-   "edge": 0.05957,
-   "raw": 0.06746,
-   "sigma": 0.56625,
+   "edge": 0.05721,
+   "raw": 0.06509,
+   "sigma": 0.54375,
    "days": 1,
    "done": false
   }
@@ -51281,12 +51282,12 @@
   "reason": "A Nasdaq deficiency notice is a slow process, with a typical 180-day cure period, so it is not a repricing within six weeks. The stock is likely a micro-cap with a price near or below the $1 floor and thin liquidity, which fails the tradability filter. The notice is also probably already priced.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.7208,
-   "move": -0.05158,
+   "now": 0.72,
+   "move": -0.05263,
    "bench": 0.00788,
-   "edge": -0.05946,
-   "raw": -0.05158,
-   "sigma": -0.82171,
+   "edge": -0.06052,
+   "raw": -0.05263,
+   "sigma": -0.83625,
    "days": 1,
    "done": false
   }
@@ -51353,12 +51354,12 @@
   "reason": "Nasdaq deficiency notices come with a 180-day cure period, so no repricing within six weeks. Likely a micro-cap that fails the liquidity and price filters.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.8526,
-   "move": -0.00397,
+   "now": 0.853,
+   "move": -0.0035,
    "bench": 0.00788,
-   "edge": -0.01186,
-   "raw": -0.00397,
-   "sigma": -0.10986,
+   "edge": -0.01139,
+   "raw": -0.0035,
+   "sigma": -0.10553,
    "days": 1,
    "done": false
   }
@@ -51449,12 +51450,12 @@
   "reason": "Listing deficiency with a long cure period, a micro-cap under the liquidity threshold, and no near-term catalyst.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.7545,
-   "move": -0.00724,
+   "now": 0.75,
+   "move": -0.01316,
    "bench": 0.00788,
-   "edge": -0.01512,
-   "raw": -0.00724,
-   "sigma": -0.41664,
+   "edge": -0.02104,
+   "raw": -0.01316,
+   "sigma": -0.57979,
    "days": 1,
    "done": false
   }
@@ -51545,8 +51546,8 @@
   "reason": "Agreement details are not visible, so there is no measurable driver. The filing needs reading first.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.6566,
-   "move": -0.01263,
+   "now": 0.657,
+   "move": -0.01203,
    "bench": 0.00788,
    "edge": null,
    "raw": null,
@@ -51737,12 +51738,12 @@
   "reason": "The notice is probably a bid-price deficiency at 0.43. It is sub-$1 and likely fails the tradability filter, and there is no cure date.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.4377,
-   "move": 0.01319,
+   "now": 0.438,
+   "move": 0.01389,
    "bench": 0.00788,
-   "edge": 0.00531,
-   "raw": 0.01319,
-   "sigma": 0.0471,
+   "edge": 0.00601,
+   "raw": 0.01389,
+   "sigma": 0.05326,
    "days": 1,
    "done": false
   }
@@ -51836,12 +51837,12 @@
   "source": "sonnet",
   "lead_id": 2381,
   "so_far": {
-   "now": 0.835,
-   "move": 0.00602,
+   "now": 0.84,
+   "move": 0.01205,
    "bench": 0.00788,
-   "edge": -0.00186,
-   "raw": 0.00602,
-   "sigma": -0.02512,
+   "edge": 0.00416,
+   "raw": 0.01205,
+   "sigma": 0.05626,
    "days": 1,
    "done": false
   }
@@ -51861,12 +51862,12 @@
   "source": "sonnet",
   "lead_id": 2386,
   "so_far": {
-   "now": 0.5749,
-   "move": 0.07458,
+   "now": 0.575,
+   "move": 0.07477,
    "bench": 0.00788,
-   "edge": 0.0667,
-   "raw": 0.07458,
-   "sigma": 1.00564,
+   "edge": 0.06688,
+   "raw": 0.07477,
+   "sigma": 1.00845,
    "days": 1,
    "done": false
   }
@@ -51911,12 +51912,12 @@
   "source": "sonnet",
   "lead_id": 2384,
   "so_far": {
-   "now": 0.5037,
-   "move": 0.06943,
+   "now": 0.504,
+   "move": 0.07006,
    "bench": 0.00788,
-   "edge": 0.06154,
-   "raw": 0.06943,
-   "sigma": 0.28875,
+   "edge": 0.06218,
+   "raw": 0.07006,
+   "sigma": 0.29174,
    "days": 1,
    "done": false
   }
@@ -52111,8 +52112,8 @@
   "source": "sonnet",
   "lead_id": 2387,
   "so_far": {
-   "now": 0.4272,
-   "move": -0.02688,
+   "now": 0.427,
+   "move": -0.02733,
    "bench": 0.00788,
    "edge": null,
    "raw": null,
@@ -52632,7 +52633,7 @@
   "source": "opus",
   "lead_id": 2334,
   "so_far": {
-   "now": 2.51,
+   "now": 1.0,
    "move": 0.0,
    "bench": 0.0,
    "edge": 0.0,
@@ -52705,7 +52706,7 @@
   "reason": "Rejected on 24 Dec, and the dossier shows no new filing since; the suspension and put are already known.",
   "source": "sonnet",
   "so_far": {
-   "now": 2.51,
+   "now": 1.0,
    "move": 0.0,
    "bench": 0.0,
    "edge": 0.0,
@@ -52730,7 +52731,7 @@
   "source": "filter",
   "lead_id": 2419,
   "so_far": {
-   "now": 2.51,
+   "now": 1.0,
    "move": 0.0,
    "bench": 0.0,
    "edge": null,
@@ -53145,12 +53146,12 @@
   "source": "readers",
   "lead_id": 2388,
   "so_far": {
-   "now": 2.51,
-   "move": 0.0,
+   "now": 1.0,
+   "move": -0.60159,
    "bench": 0.00788,
-   "edge": -0.00788,
-   "raw": 0.0,
-   "sigma": -0.02946,
+   "edge": -0.60948,
+   "raw": -0.60159,
+   "sigma": -2.27778,
    "days": 1,
    "done": false
   }
@@ -53899,12 +53900,12 @@
   "reason": "The 7,500 was public within minutes and evening trading was already at 6,880. No tender price, date, lender or partner yet. In 16 similar cases buying the next open gave nothing against the index",
   "source": "claude_code",
   "so_far": {
-   "now": 5934.0,
-   "move": 0.0,
-   "bench": 0.0,
-   "edge": -0.0,
-   "raw": -0.0,
-   "sigma": -0.0,
+   "now": 6934.0,
+   "move": 0.16852,
+   "bench": -0.00611,
+   "edge": -0.17463,
+   "raw": -0.16852,
+   "sigma": -10.65309,
    "days": 1,
    "done": false
   }
@@ -54281,13 +54282,13 @@
   "reason": "The date is in every calendar since a year, and the calendars disagree (30 December or 28 January). It is a monthly trickle, not a block. Our test of 1,022 such dates: coins lose about 1.3 to 1.7 points more than usual in the week before, nothing after, and in the second half of 2026 nothing at all. A third of the market value is in bets, most of the squeezed ones shorts",
   "source": "claude_code",
   "so_far": {
-   "now": 2.425,
-   "move": -0.02375,
-   "bench": 0.0016,
-   "edge": -0.02535,
-   "raw": -0.02375,
-   "sigma": -0.42939,
-   "days": 1,
+   "now": 2.592,
+   "move": 0.04348,
+   "bench": 0.02184,
+   "edge": 0.02164,
+   "raw": 0.04348,
+   "sigma": 0.25913,
+   "days": 2,
    "done": false
   }
  },
@@ -54310,13 +54311,13 @@
   "reason": "Picked by looking back: one coin out of a hundred with a good record. The rule itself is weak (1,022 cases) and has faded in 2026, and the coin is just under our volume limit",
   "source": "claude_code",
   "so_far": {
-   "now": 0.0697,
-   "move": -0.05479,
-   "bench": 0.0016,
-   "edge": -0.05639,
-   "raw": -0.05479,
-   "sigma": -1.00026,
-   "days": 1,
+   "now": 0.06974,
+   "move": -0.05424,
+   "bench": 0.02184,
+   "edge": -0.07609,
+   "raw": -0.05424,
+   "sigma": -0.95438,
+   "days": 2,
    "done": false
   }
  },
@@ -54725,12 +54726,12 @@
   "reason": "Tested on 28 such days since 2010: seven suppliers lagged the Nikkei by 1.2 points over the next five sessions and by 1.7 over ten, and beat it in 36 to 39% of the cases. They do not catch up",
   "source": "claude_code",
   "so_far": {
-   "now": 1292.0,
-   "move": 0.0,
-   "bench": 0.0,
-   "edge": -0.0,
-   "raw": -0.0,
-   "sigma": -0.0,
+   "now": 1291.0,
+   "move": -0.00077,
+   "bench": -0.00611,
+   "edge": -0.00534,
+   "raw": 0.00077,
+   "sigma": -0.37005,
    "days": 1,
    "done": false
   }
@@ -55253,7 +55254,17 @@
   "stage": "readers",
   "reason": "readers would not both trade (one would). The headline is a stale repeat of a known approval. The offering has closed with its option fully exercised, and the stock held about $87 and is back near deal price. January conference updates could help, but sell-the-news pressure and $91 supply limit the edge.",
   "source": "readers",
-  "lead_id": 2476
+  "lead_id": 2476,
+  "so_far": {
+   "now": 90.39,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
  },
  {
   "id": "L1930",
@@ -55272,7 +55283,17 @@
   "thesis_id": 105,
   "tier": "small",
   "source": "readers",
-  "confidence": 0.535
+  "confidence": 0.535,
+  "so_far": {
+   "now": 9.35,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
  },
  {
   "id": "L1931",
@@ -55292,7 +55313,17 @@
   "stage": "readers",
   "reason": "readers would not both trade (one would). The sale and buyback were announced earlier in December, and the guidance cut is mostly mechanical. Insider buys are small. The stock has already rebounded from $3.64, so the next week is mainly an oil call without a clear edge.",
   "source": "readers",
-  "lead_id": 2400
+  "lead_id": 2400,
+  "so_far": {
+   "now": 3.92,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
  },
  {
   "id": "L1932",
@@ -55312,7 +55343,17 @@
   "stage": "readers",
   "reason": "readers would not both trade (neither would). This is a routine one-year renewal with no disclosed improvement in terms, and the shares barely reacted. The upcoming $0.40 dividend offers slight support, but the ex-date will mechanically lower the price. There is little short-term edge.",
   "source": "readers",
-  "lead_id": 2395
+  "lead_id": 2395,
+  "so_far": {
+   "now": 14.48,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
  },
  {
   "id": "L1933",
@@ -55332,7 +55373,17 @@
   "stage": "readers",
   "reason": "readers would not both trade (neither would). The offer has been public since July and the launch was procedural. Regulatory clearance trims completion risk, but any remaining spread is probably small. An unhedged position is mostly a bet on Santander Parent, and the exchange ratio is not shown.",
   "source": "readers",
-  "lead_id": 2390
+  "lead_id": 2390,
+  "so_far": {
+   "now": 4.82,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
  },
  {
   "id": "L1934",
@@ -55352,7 +55403,17 @@
   "stage": "readers",
   "reason": "readers would not both trade (neither would). The filing excerpt names no asset or price, and the stock slipped about 2% on the filing day. The trend is strong, but a 41% gain in 60 days leaves it extended. Most of the listed headlines concern unrelated HF Sinclair.",
   "source": "readers",
-  "lead_id": 2373
+  "lead_id": 2373,
+  "so_far": {
+   "now": 17.95,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
  },
  {
   "id": "L1935",
@@ -55372,7 +55433,17 @@
   "stage": "readers",
   "reason": "readers would not both trade (neither would). The stock barely moved on results, so the news holds little surprise. Downtrend and possible year-end tax-loss selling favour weakness, but a 30% fall in 60 days, a steady operating business and early-January rebound risk offset that. No real edge.",
   "source": "readers",
-  "lead_id": 2430
+  "lead_id": 2430,
+  "so_far": {
+   "now": 455.0,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
  },
  {
   "id": "L1936",
@@ -55392,6 +55463,1552 @@
   "stage": "readers",
   "reason": "short agreed, but too small or cheap to borrow. The miss and restatement landed in a thin holiday half-session, so analyst cuts and institutional selling may still follow. Year-end tax-loss selling adds pressure. Against that, filing removes delinquency risk, guidance was reaffirmed, buyback capacity remains and the stock is already down sharply.",
   "source": "readers",
-  "lead_id": 2429
+  "lead_id": 2429,
+  "so_far": {
+   "now": 38.2,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1937",
+  "ticker": "LVWR",
+  "stance": "rejected",
+  "flagged": "2026-12-24",
+  "idea": "NYSE suspended trading in LiveWire, Harley-Davidson's electric motorcycle unit, which may be heading for Chapter 11 and a court-supervised sale.",
+  "acted": false,
+  "ref": 0.08309999853372574,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-22",
+   "close": 0.08309999853372574,
+   "bench": 740.22998046875
+  },
+  "implied": null,
+  "stage": "sonnet",
+  "reason": "There is no price data, so the stock cannot be tradable or checked for pricing. The NYSE suspension gives no cause, and the desk rejected it on 15 Dec. Trading is halted, so no position can be taken.",
+  "source": "sonnet"
+ },
+ {
+  "id": "L1938",
+  "ticker": "HOG",
+  "stance": "rejected",
+  "flagged": "2026-12-24",
+  "idea": "Harley-Davidson as controlling owner of LiveWire after the NYSE suspension.",
+  "acted": false,
+  "ref": 29.239999771118164,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 29.239999771118164,
+   "bench": 740.22998046875
+  },
+  "implied": null,
+  "stage": "sonnet",
+  "reason": "No LiveWire exposure figure was given for Harley-Davidson. A parent link needs the affected share of its own profit first, and the dossier gives none, so it is under the one-tenth bar by default.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 29.24,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": null,
+   "raw": null,
+   "sigma": null,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1939",
+  "ticker": "IREN",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "$6B financing need (equity dilution risk through convertible, share sale or project debt)",
+  "acted": false,
+  "ref": 13.739999771118164,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 13.739999771118164,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "opus",
+  "reason": "IREN stays on WATCH, leaning short, with no triggers fired. No new financing or change in Microsoft's status found; the stock fell 10% on 22 December and recovered to $13.74, -3.1% over 4 sessions from $14.18. Opening a short into a thin holiday tape with ~30% short interest has no edge; kept armed for the financing announcement. Probability 0.35, expected move -12% over 45 days; next 5 sessions s",
+  "source": "opus",
+  "lead_id": 2486,
+  "so_far": {
+   "now": 13.74,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1940",
+  "ticker": "DXLG",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "Lender-backed $0.85 tender conditional on a Dec 29 merger vote, plus a Dec 23 warning that certain share transfers may be void. The warning could affect float and tender mechanics.",
+  "acted": false,
+  "ref": 0.490200012922287,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 0.490200012922287,
+   "bench": 740.22998046875
+  },
+  "implied": null,
+  "stage": "filter",
+  "reason": "price 0.49 below floor",
+  "source": "filter",
+  "lead_id": 2324,
+  "so_far": {
+   "now": 0.49,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": null,
+   "raw": null,
+   "sigma": null,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1941",
+  "ticker": "WULF",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "Raylan $5.25B 10.25% notes priced at 97.5 on Dec 16 fund the Anthropic campus in Hawesville, KY. TeraWulf carries 8.5625 points of coupon plus completion guarantees and equity funding. Google's backstop only starts at the final data hall, s",
+  "acted": false,
+  "ref": 10.680000305175781,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 10.680000305175781,
+   "bench": 740.22998046875
+  },
+  "implied": null,
+  "stage": "filter",
+  "reason": "already researched within 5 days and nothing filed since",
+  "source": "filter",
+  "lead_id": 2322,
+  "so_far": {
+   "now": 10.68,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": null,
+   "raw": null,
+   "sigma": null,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1942",
+  "ticker": "CNEY",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "Cheap share sale at $0.135 that delivered 129% dilution on Dec 16, 2026, with the stock spiking afterward and then halted, consistent with a China-linked ramp-and-dump pattern",
+  "acted": false,
+  "ref": 2.7799999713897705,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-23",
+   "close": 2.7799999713897705,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "opus",
+  "reason": "Nothing to trade now: watch, leaning short. Nasdaq has frozen the stock indefinitely, so it cannot be shorted, and the drop implied by the cheap share sale cannot happen while trading is stopped. Discount was 72% against the last pre-deal price of $0.485, not 95%. The Dec 10 spike followed an announced contract, and the stock is halted under T12 rather than for volatility pauses. Likely outcomes a",
+  "source": "opus",
+  "lead_id": 2319,
+  "so_far": {
+   "now": 2.78,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1943",
+  "ticker": "CIFR",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "Whether Barber Lake's first rent starts by 31 Dec 2026, the filed target",
+  "acted": false,
+  "ref": 6.809999942779541,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 6.809999942779541,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "opus",
+  "reason": "The lead mostly falls apart once the filings are opened. The reported delivery slip is a lease amendment disclosed in September, and the Nov 2 on-track wording measures against that amended schedule. The Google backstop and warrant top-up have been public for weeks. The open question is whether the first Barber Lake rent starts by 31 Dec, likely answered only at Q4 results in late February. Verdic",
+  "source": "opus",
+  "lead_id": 2316,
+  "so_far": {
+   "now": 6.89,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1944",
+  "ticker": "AVTR",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "The Ritter sale (22 Dec) books a $135-185M impairment. The Q3 10-Q warns that VWR Distribution goodwill (about $2.88B) could be impaired further if market cap falls or projections are cut. VWR margin fell from 11.2% to 9.7%, and the share p",
+  "acted": false,
+  "ref": 14.100000381469727,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 14.100000381469727,
+   "bench": 740.22998046875
+  },
+  "implied": null,
+  "stage": "filter",
+  "reason": "already researched within 5 days and nothing filed since",
+  "source": "filter",
+  "lead_id": 2420,
+  "so_far": {
+   "now": 14.1,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": null,
+   "raw": null,
+   "sigma": null,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1945",
+  "ticker": "AKAN",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "New common shares issued on conversion of Series A convertible preferred (overhang)",
+  "acted": false,
+  "ref": 1.0300999879837036,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 1.0300999879837036,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "opus",
+  "reason": "Watch, no trade. The short driver is real (conversion overhang of new shares from the Series A preferred), but it is not the Nasdaq delisting headline. Borrow, liquidity and squeeze risk make it untradeable at useful size, so the desk stays on watch with the triggers and monitors listed.",
+  "source": "opus",
+  "lead_id": 2414,
+  "so_far": {
+   "now": 1.05,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1946",
+  "ticker": "IMB.L",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "Imperial Brands takeover by Japan Tobacco and Altria at 40 pounds, with one holder pushing for 52",
+  "acted": false,
+  "ref": 3835.0,
+  "benchmark": "^FTSE",
+  "base": {
+   "day": "2026-12-24",
+   "close": 3835.0,
+   "bench": 10946.3203125
+  },
+  "implied": null,
+  "stage": "sonnet",
+  "reason": "Researched and closed in the last 7 days and rejected on 24 Dec. The firm-offer deadline is 15 Jan, but the dossier gives no new filing and no price figures, so the gain left to a 40-pound offer against the pre-bid price cannot be judged.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 3835.0,
+   "move": 0.0,
+   "bench": -0.00076,
+   "edge": null,
+   "raw": null,
+   "sigma": null,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1947",
+  "ticker": "LNG",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "Cheniere as the US LNG substitute for Qatar plus S&P 500 passive buying",
+  "acted": false,
+  "ref": 314.6000061035156,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 314.6000061035156,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "sonnet",
+  "reason": "Already picked on 23 Dec and waiting for the analyst. The S&P 500 inclusion and Qatar-substitute story is the same, and no new filing or dated event has appeared since.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 314.60001,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1948",
+  "ticker": "GASS",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "StealthGas as a cheap LPG carrier owner, 28.5% below its high",
+  "acted": false,
+  "ref": 7.429999828338623,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 7.429999828338623,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "sonnet",
+  "reason": "Q3 profit rose, but the dossier says the fleet mix is unverified and the 21% nine-month profit rise came from an insurance payout and ship sales. It is a laggard-catch-up idea with no clear Hormuz transmission.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 7.43,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1949",
+  "ticker": "OTLY",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "Oatly tender price far below market",
+  "acted": false,
+  "ref": 11.574999809265137,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 11.574999809265137,
+   "bench": 740.22998046875
+  },
+  "implied": null,
+  "stage": "sonnet",
+  "reason": "Rejected on 23 Dec. The tender at $4.13 per ADS against an $11.58 price is a technical tender with no new filing, so there is no trade.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 11.575,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": null,
+   "raw": null,
+   "sigma": null,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1950",
+  "ticker": "PETRONET.NS",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "Petronet LNG as the importer hit by the Qatar volume cut",
+  "acted": false,
+  "ref": 339.8999938964844,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 339.8999938964844,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "sonnet",
+  "reason": "Already on the watch list (open). The Qatar cut of one third is not new, and the pass-through to GAIL, IOCL and BPCL is unverified. The share of Petronet's sales that depends on Qatar was not found, so the exposure number is missing.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 339.89999,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1951",
+  "ticker": "CRBG",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "Corebridge/Equitable merger spread after the 15% drop",
+  "acted": false,
+  "ref": 33.04999923706055,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 33.04999923706055,
+   "bench": 740.22998046875
+  },
+  "implied": null,
+  "stage": "sonnet",
+  "reason": "The all-stock CRBG/EQH merger shows an implied gap of about 0.2%, so there is nothing left to pay. The cause of the 15% fall in early December is unconfirmed.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 32.95,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": null,
+   "raw": null,
+   "sigma": null,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1952",
+  "ticker": "CHTR",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "Charter stock is up a lot on promises (capex cut, cost savings, rival news) while Q3 operating results were weak",
+  "acted": false,
+  "ref": 184.16000366210938,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 184.16000366210938,
+   "bench": 739.6300048828125
+  },
+  "implied": "short",
+  "stage": "opus",
+  "reason": "No trade on this lead. Note lowers the desk's Dec 23 watch short to no thesis. Lean short with probability 0.20 and expected move of -10% if right, horizon 36 days through the Jan 29, 2027 Q4 results. The Q3 weakness is public since Nov 6 and largely priced, the rally followed guidance and rival events, and nothing reaches Q4 numbers within six weeks. The only event that would put a short back on ",
+  "source": "opus",
+  "lead_id": 2346,
+  "so_far": {
+   "now": 184.47,
+   "move": 0.0,
+   "bench": 0.00081,
+   "edge": -0.00081,
+   "raw": 0.0,
+   "sigma": -0.02155,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1953",
+  "ticker": "CEG",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "A PJM capacity auction cleared 16.3 GW short of target as data center load growth tightens the grid, which could lift capacity prices for merchant generators that sell into PJM.",
+  "acted": false,
+  "ref": 280.6549987792969,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 280.6549987792969,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "haiku",
+  "reason": "priority 0.06 below bar: Headline-only item from a tier 2 aggregator with no primary PJM source or auction date; the shortfall may already be public, and markets are closed on Dec 25.",
+  "source": "haiku",
+  "so_far": {
+   "now": 280.655,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1954",
+  "ticker": "MAERSK-B.CO",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "Asia-Europe container freight rates rose about 39% in a month, driven by port congestion and strong demand, which lifts carrier revenue per container while the congestion persists.",
+  "acted": false,
+  "ref": 21780.0,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-23",
+   "close": 21780.0,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "haiku",
+  "reason": "priority 0.06 below bar: Emkay analysis of a public freight-rate surge reported by ANI; rate indices are public and the item is a secondary interpretation, though the magnitude is large for carriers. Markets are closed on 25 Dec, so timing is soon rather than now.",
+  "source": "haiku",
+  "so_far": {
+   "now": 21780.0,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1955",
+  "ticker": "LOG.MC",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "Logista hit by Altria's plan to cut Imperial's indirect stake",
+  "acted": false,
+  "ref": 37.0,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 37.0,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "sonnet",
+  "reason": "The Logista share price already fell on the disposal path, and Logista's revenue dependence on Imperial was not found. The link needs that number first, and it is missing.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 37.0,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1956",
+  "ticker": "ABT",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "Abbott as a Medicare price-anchor beneficiary",
+  "acted": false,
+  "ref": 108.02999877929688,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 108.02999877929688,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "sonnet",
+  "reason": "Cologuard's share of Abbott sales was not found, so the read-across has no size. The Medicare $509 anchor is secondary and unverified.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 108.03,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1957",
+  "ticker": "DELL",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "Dell as GPU supplier to IREN",
+  "acted": false,
+  "ref": 369.7099914550781,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 369.7099914550781,
+   "bench": 740.22998046875
+  },
+  "implied": null,
+  "stage": "sonnet",
+  "reason": "The $6.7B of purchase orders has no stated share of Dell's sales, and the IREN guarantee link is unsized. The IREN story itself is not new.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 369.70999,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": null,
+   "raw": null,
+   "sigma": null,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1958",
+  "ticker": "2914.T",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "Imperial Brands reportedly signals support for a joint bid with Altria, a tobacco consolidation move that could reprice Japan Tobacco and the other large tobacco names.",
+  "acted": false,
+  "ref": 6130.0,
+  "benchmark": "^N225",
+  "base": {
+   "day": "2026-12-24",
+   "close": 6051.0,
+   "bench": 60299.3515625
+  },
+  "implied": "long",
+  "stage": "haiku",
+  "reason": "priority 0.05 below bar: Secondary aggregator report with no bid terms, target, or primary filing; the share move is cited but the underlying deal is unverified and markets are closed for the holiday.",
+  "source": "haiku",
+  "so_far": {
+   "now": 6143.0,
+   "move": 0.00212,
+   "bench": -0.0009,
+   "edge": -0.00302,
+   "raw": -0.00212,
+   "sigma": -0.07418,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1959",
+  "ticker": "MU",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "A BofA analyst forecasts DRAM contract prices could rise 80 to 100 percent year on year, which would lift memory makers' revenue and margins while Micron's flat margin guidance looks conservative.",
+  "acted": false,
+  "ref": 760.1900024414062,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 760.1900024414062,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "haiku",
+  "reason": "priority 0.06 below bar: Opinion piece on mainstream Yahoo Finance coverage, published two days before today and a holiday; forecast only, no first-party or confirmed pricing data, and the market likely already has the BofA view.",
+  "source": "haiku",
+  "so_far": {
+   "now": 760.19,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1960",
+  "ticker": "WOW.AX",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "Woolworths cyber-attack sales loss",
+  "acted": false,
+  "ref": 36.599998474121094,
+  "benchmark": "^AXJO",
+  "base": {
+   "day": "2026-12-24",
+   "close": 36.599998474121094,
+   "bench": 9026.900390625
+  },
+  "implied": "short",
+  "stage": "sonnet",
+  "reason": "Shares reportedly fell about 3% in the week of the attack, and the A$1.1bn quarterly hit estimate has been public since 22 Dec, so the main repricing is probably under way. No numbers were supplied for a full priced-in check. Coles is the cleaner expression.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 36.6,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1961",
+  "ticker": "ING.AX",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "Inghams supplier exposure to Woolworths",
+  "acted": false,
+  "ref": 1.9600000381469727,
+  "benchmark": "^AXJO",
+  "base": {
+   "day": "2026-12-24",
+   "close": 1.9600000381469727,
+   "bench": 9026.900390625
+  },
+  "implied": "short",
+  "stage": "sonnet",
+  "reason": "Guidance was already withdrawn with a A$10-20m H1 EBIT hit, so the news is out. Woolworths' share of Inghams sales was not found, and the desk rules require that number for supplier links.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 1.96,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1962",
+  "ticker": "SCG.AX",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "Scentre David Jones closures",
+  "acted": false,
+  "ref": 3.640000104904175,
+  "benchmark": "^AXJO",
+  "base": {
+   "day": "2026-12-24",
+   "close": 3.640000104904175,
+   "bench": 9026.900390625
+  },
+  "implied": "long",
+  "stage": "sonnet",
+  "reason": "David Jones was 1.8% of gross rent and 3.6% of FFO, and the desk already holds this on watch. Re-letting is slow and nothing new has been filed.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 3.64,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1963",
+  "ticker": "LRCX",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "MATCH Act chip-tool curbs",
+  "acted": false,
+  "ref": 179.0500030517578,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 179.0500030517578,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "sonnet",
+  "reason": "Lam and AMAT reportedly fell about 8% on the chip bill, per Tech Times (headline only). Signature is unconfirmed, and the move is likely already in the price.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 179.05,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1964",
+  "ticker": "VG",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "Venture Global 20-year Asian SPAs",
+  "acted": false,
+  "ref": 11.5600004196167,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 11.5600004196167,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "sonnet",
+  "reason": "99% of 2026 cargoes are already contracted. The new 20-year deals start in 2030 or later, which is a slow leg.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 11.56,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1965",
+  "ticker": "WES.AX",
+  "stance": "watch",
+  "flagged": "2026-12-25",
+  "idea": "Kmart customer data exposed through the Yotpo vendor breach, separate from the Woolworths hack; Bunnings breach is about 70,000 records and Officeworks has a separate Bazaarvoice breach. Kmart's share of Wesfarmers earnings was not found, s",
+  "acted": false,
+  "ref": 75.37999725341797,
+  "benchmark": "^AXJO",
+  "base": {
+   "day": "2026-12-24",
+   "close": 75.37999725341797,
+   "bench": 9026.900390625
+  },
+  "source": "sonnet",
+  "confidence": 0.4,
+  "via": "feed",
+  "so_far": {
+   "now": 75.38,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": null,
+   "raw": null,
+   "sigma": null,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1966",
+  "ticker": "COL.AX",
+  "stance": "watch_long",
+  "flagged": "2026-12-25",
+  "idea": "Coles is the direct beneficiary of Woolworths' 8 Dec cyber outage: about A$360m extra supermarket sales 8-22 Dec per reports, against UBS's A$1.1bn estimate of Woolworths' December-quarter hit. The notes say Coles' guidance wording conflict",
+  "acted": false,
+  "ref": 24.290000915527344,
+  "benchmark": "^AXJO",
+  "base": {
+   "day": "2026-12-24",
+   "close": 24.290000915527344,
+   "bench": 9026.900390625
+  },
+  "source": "sonnet",
+  "confidence": 0.6,
+  "via": "feed",
+  "so_far": {
+   "now": 24.29,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1967",
+  "ticker": "DHT",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "VLCC owner benefits from Hormuz transit disruption.",
+  "acted": false,
+  "ref": 23.8700008392334,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 23.8700008392334,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "sonnet",
+  "reason": "Rejected 23 Dec and already on the desk's watch list (open). The flag adds only an unverified single-source headline and no new filing or data.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 23.87,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1968",
+  "ticker": "XOM",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "Oil majors gain from a crude price spike on Hormuz risk.",
+  "acted": false,
+  "ref": 160.16000366210938,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 160.16000366210938,
+   "bench": 740.22998046875
+  },
+  "implied": null,
+  "stage": "sonnet",
+  "reason": "Integrated majors are too large for a Hormuz headline to be material to earnings. The flag gives no measurable transmission, and the story is two-sided and unverified.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 160.16,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": null,
+   "raw": null,
+   "sigma": null,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1969",
+  "ticker": "COL.AX",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "Coles guidance upgrade from Woolworths online outage",
+  "acted": false,
+  "ref": 24.290000915527344,
+  "benchmark": "^AXJO",
+  "base": {
+   "day": "2026-12-24",
+   "close": 24.290000915527344,
+   "bench": 9026.900390625
+  },
+  "implied": "short",
+  "stage": "opus",
+  "reason": "No trade. Keep COL.AX on watch. The driver is real and confirmed in Coles' release, and the wording conflict is resolved, but the price has already moved far more than the windfall is worth, and the next hard catalyst (half-year results, 25 Feb) falls outside the six-week window. Weak short lean, probability 0.35, expected move -4% over 42 days.",
+  "source": "opus",
+  "lead_id": 2488,
+  "so_far": {
+   "now": 24.29,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1970",
+  "ticker": "LNG",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "QatarEnergy's cut of LNG deliveries to Petronet by one third in 2027, read across to US LNG exporters Cheniere (LNG) and Venture Global (VG)",
+  "acted": false,
+  "ref": 314.6000061035156,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 314.6000061035156,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "opus",
+  "reason": "No thesis. The Petronet news is 11 days old and shares out Qatari damage already known rather than removing new supply, and it barely touches Cheniere's earnings. Keep as a narrative check, armed only for a new physical outage. Best lean long on LNG (Cheniere); Venture Global would be the better long if a new outage hits. Prices show no Qatari shortage: TTF fell to 66.03 EUR/MWh and bounced to abo",
+  "source": "opus",
+  "lead_id": 2347,
+  "so_far": {
+   "now": 314.60001,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1971",
+  "ticker": "APLD",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "Applied Digital as CoreWeave's landlord on AI credit stress",
+  "acted": false,
+  "ref": 11.760000228881836,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 11.760000228881836,
+   "bench": 740.22998046875
+  },
+  "implied": null,
+  "stage": "sonnet",
+  "reason": "CoreWeave's rent share of Applied Digital's sales is only the dossier's own arithmetic, with no reported figure. There is no dated event within six weeks and no first-hand data series to track.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 11.76,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": null,
+   "raw": null,
+   "sigma": null,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1972",
+  "ticker": "USAR",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "USA Rare Earth equity raise and $1.6B facility risk",
+  "acted": false,
+  "ref": 6.09499979019165,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 6.09499979019165,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "sonnet",
+  "reason": "The $1B+ equity raise is needed by 2027, with no dated trigger inside six weeks. The exposure size was not found.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 6.095,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1973",
+  "ticker": "ANT",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "Short ahead of the 5 Jan lock-up release",
+  "acted": false,
+  "ref": 157.0500030517578,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 157.0500030517578,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "sonnet",
+  "reason": "The 7.2% fall on 22 Dec has no explained cause. The lock-up release on 5 Jan is a dated event, but no first-hand data on the unlock size is in hand and the 15 Dec release was absorbed with a rally.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 157.05,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1974",
+  "ticker": "MNDO",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "MIND CTI/Enghouse merger arbitrage",
+  "acted": false,
+  "ref": 1.2400000095367432,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 1.2400000095367432,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "sonnet",
+  "reason": "A 3-5% gross spread is the author's own arithmetic from stale prices, no live quotes were obtained, and the target is tiny with illiquid trading.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 1.24,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1975",
+  "ticker": "RBLX",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "FTC sues Roblox over child privacy and safety claims.",
+  "acted": false,
+  "ref": 77.61000061035156,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 77.61000061035156,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "sonnet",
+  "reason": "The FTC suit was rejected on 23 Dec as widely reported. No penalty size or injunction terms are visible. No full session has traded since the news, but the driver is slow-moving legal process, not a repricing due within six weeks. It is also a Christmas-day headline with a thin market.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 77.61,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1976",
+  "ticker": "NVDA",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "China threatens retaliation against a new US chip export-control law, raising risk of Chinese curbs or boycotts that could cut US chipmakers' China sales and equipment exports.",
+  "acted": false,
+  "ref": 141.8300018310547,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 141.8300018310547,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "haiku",
+  "reason": "priority 0.06 below bar: Headline-only aggregator item on a government threat with no specifics on measures or timing; export-control escalation is a known risk, so the market may already partly price it.",
+  "source": "haiku",
+  "so_far": {
+   "now": 141.83,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1977",
+  "ticker": "RBLX",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "Holiday engagement strength and analyst upgrades are outweighing an FTC suit that has been public since December 22 and was quickly absorbed.",
+  "acted": false,
+  "ref": 77.61000061035156,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 77.61000061035156,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "readers",
+  "reason": "readers would not both trade (one would). The FTC item is three days stale; the stock fell about 3% and then recovered most of it. The Texas settlement and partial Delaware dismissal trim legal overhang. Resilience favours momentum, but a 39% 20-day run and thin holiday volume limit the edge, so size small.",
+  "source": "readers",
+  "lead_id": 2494,
+  "so_far": {
+   "now": 77.61,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1978",
+  "ticker": "VST",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "PJM's capacity auction cleared 16.3 GW short of its reliability target as data center load growth outpaces new supply, which should lift capacity prices for PJM-exposed generators.",
+  "acted": false,
+  "ref": 148.74000549316406,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 148.74000549316406,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "haiku",
+  "reason": "priority 0.10 below bar: Shortfall is a concrete measured reading that benefits PJM merchant generators, but the item is a secondary-tier news report on Christmas Day with US markets closed, and the auction result was likely public before this article.",
+  "source": "haiku",
+  "so_far": {
+   "now": 148.74001,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1979",
+  "ticker": "COL.AX",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "Coles beneficiary of Woolworths cyber outage, guidance above pcp.",
+  "acted": false,
+  "ref": 24.290000915527344,
+  "benchmark": "^AXJO",
+  "base": {
+   "day": "2026-12-24",
+   "close": 24.290000915527344,
+   "bench": 9026.900390625
+  },
+  "implied": "long",
+  "stage": "sonnet",
+  "reason": "The 23 Dec trading update is already public and COL.AX was rejected on 25 Dec. The upgrade is directional only, with no EBIT number, and extra costs are unquantified. Analysts expect Woolworths to win back share, which could fade the gain. No new filing since.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 24.29,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1980",
+  "ticker": "EDV.AX",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "Endeavour spillover from Woolworths cyber outage.",
+  "acted": false,
+  "ref": 3.180000066757202,
+  "benchmark": "^AXJO",
+  "base": {
+   "day": "2026-12-24",
+   "close": 3.180000066757202,
+   "bench": 9026.900390625
+  },
+  "implied": "short",
+  "stage": "sonnet",
+  "reason": "Endeavour's BWS and Dan Murphy's pickup and delivery run on Woolworths-provided technology, but the share of sales exposed was not found. Supplier and customer links need the number first.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 3.18,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1981",
+  "ticker": "WES.AX",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "Data breaches at Kmart, Bunnings and Officeworks via vendors Yotpo and Bazaarvoice.",
+  "acted": false,
+  "ref": 75.37999725341797,
+  "benchmark": "^AXJO",
+  "base": {
+   "day": "2026-12-24",
+   "close": 75.37999725341797,
+   "bench": 9026.900390625
+  },
+  "implied": "short",
+  "stage": "sonnet",
+  "reason": "The Wesfarmers breaches look small against group profit and no cost is quantified. Bunnings has no vendor link found. WES.AX was rejected on 25 Dec and nothing new has been filed.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 75.38,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1982",
+  "ticker": "MNOV",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "MediciNova's MN-166 (ibudilast) failed its primary endpoint in the COMBAT-ALS Phase 2b/3 trial in ALS, removing a key late-stage catalyst for the company's lead asset.",
+  "acted": false,
+  "ref": 0.46000000834465027,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 0.46000000834465027,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "haiku",
+  "reason": "priority 0.06 below bar: Company topline press release published 23 Dec via Yahoo Finance wire coverage, so the market has likely already absorbed it; the lead asset's failure is highly material to MNOV, but the news is stale and markets are closed on 25 Dec.",
+  "source": "haiku",
+  "so_far": {
+   "now": 0.46,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1983",
+  "ticker": "PNG.V",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "Mine countermeasures beneficiaries",
+  "acted": false,
+  "ref": 3.4800000190734863,
+  "benchmark": "^GSPTSE",
+  "base": {
+   "day": "2026-12-24",
+   "close": 3.4800000190734863,
+   "bench": 35460.30078125
+  },
+  "implied": "long",
+  "stage": "sonnet",
+  "reason": "Kraken has a weak link to the Hormuz mine-countermeasures theme. About 45% of its revenue is defence, but nothing ties that to Gulf awards, and its 2026 guidance was cut. There is no dated catalyst.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 3.48,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1984",
+  "ticker": "PRAX",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "Praxis PDUFA binary",
+  "acted": false,
+  "ref": 336.0,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 336.0,
+   "bench": 740.22998046875
+  },
+  "implied": null,
+  "stage": "sonnet",
+  "reason": "The next PDUFA date is 29 Jan, a binary event beyond the six-week window. No direction is evident, and the 27 Dec date is stale after the complete response letter.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 336.0,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": null,
+   "raw": null,
+   "sigma": null,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1985",
+  "ticker": "300972.SZ",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "Wancheng Group CSRC penalty and resignations",
+  "acted": false,
+  "ref": 163.9499969482422,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-25",
+   "close": 163.9499969482422,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "sonnet",
+  "reason": "This is a small CSRC penalty and a leadership change. The size of related-party dealings was not found, and there is no first-hand data on the price reaction.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 163.95,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1986",
+  "ticker": "APP",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "AppLovin cross-link to the Roblox enforcement wave",
+  "acted": false,
+  "ref": 505.6499938964844,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 505.6499938964844,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "sonnet",
+  "reason": "The San Diego County false-advertising suit is the closest cross-link, but its size is not found. The link is unsized and the desk rule requires the number first.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 505.64999,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1987",
+  "ticker": "MOD",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "Modexus arbitrage to Samsung's $267.35 cash deal",
+  "acted": false,
+  "ref": 252.47999572753906,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 252.47999572753906,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "sonnet",
+  "reason": "Merger arbitrage on a definitive cash deal dated 8 Dec. The spike came before the agreement, timing depends on regulatory approvals, and the remaining spread is unknown. Tradability is unverified.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 252.48,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1988",
+  "ticker": "SRFM",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "Surf Air reverse split short",
+  "acted": false,
+  "ref": 0.5529999732971191,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 0.5529999732971191,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "sonnet",
+  "reason": "The 1-for-6 reverse split takes effect 4 Jan, with Hudson Bay as noteholder. Dilution risk is plausible, but there is no measured data. Share price and liquidity are unverified, and the split was announced before the last week.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 0.553,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L1989",
+  "ticker": "MYR.AX",
+  "stance": "rejected",
+  "flagged": "2026-12-25",
+  "idea": "Myer competitor share gain",
+  "acted": false,
+  "ref": 0.1899999976158142,
+  "benchmark": "^AXJO",
+  "base": {
+   "day": "2026-12-24",
+   "close": 0.1899999976158142,
+   "bench": 9026.900390625
+  },
+  "implied": null,
+  "stage": "sonnet",
+  "reason": "The Gulf freight dossier did not verify MYR as a listed link. The David Jones watch is already on the desk list and ASX is closed until 29 Dec.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 0.19,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": null,
+   "raw": null,
+   "sigma": null,
+   "days": 1,
+   "done": false
+  }
  }
 ]

@@ -34582,5 +34582,1023 @@
     }
    ]
   }
+ },
+ {
+  "ts": "2026-12-24 22:45:37.268234",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "OPTU",
+     "lean": "short",
+     "reason": "Price is 0.53, under the $1 tradability floor. The desk also rejected OPTU on 18 Dec, and a filing already covers the restructuring terms, so the headline adds nothing new that could be traded.",
+     "idea": "Optimum Communications seeks $7.4B exit financing and plans to shed nearly $18B of debt, which implies equity wipe-out or heavy dilution."
+    },
+    {
+     "ticker": "LVWR",
+     "lean": "unclear",
+     "reason": "There is no price data, so the stock cannot be tradable or checked for pricing. The NYSE suspension gives no cause, and the desk rejected it on 15 Dec. Trading is halted, so no position can be taken.",
+     "idea": "NYSE suspended trading in LiveWire, Harley-Davidson's electric motorcycle unit, which may be heading for Chapter 11 and a court-supervised sale."
+    },
+    {
+     "ticker": "HOG",
+     "lean": "unclear",
+     "reason": "No LiveWire exposure figure was given for Harley-Davidson. A parent link needs the affected share of its own profit first, and the dossier gives none, so it is under the one-tenth bar by default.",
+     "idea": "Harley-Davidson as controlling owner of LiveWire after the NYSE suspension."
+    },
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "The desk rejected it on 23 and 24 Dec, and the claim is still single-source with no new verification. Tanker names DHT, TRMD and INSW are already on the desk's watch list. No full session has traded since the news, but nothing material has changed, and the earlier note says Iran also floated a reopening within two days.",
+     "idea": "Iran says mines hit two more tankers in the Strait of Hormuz, which could lift war-risk premiums and crude tanker rates."
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-24 23:45:37.780525",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "IMB.L",
+     "lean": "long",
+     "reason": "Rejected and researched on 24 Dec and on the held/watch list. The only new item is a conditional board recommendation, and no full session has traded since it (last close 3835, now 3835, +0.0%). The gain left to the offer price against the fall back to the pre-bid price is unverified, and there is no new filing to open.",
+     "idea": "Altria and JT's final roughly $38.6bn offer for Imperial Brands, with the board now conditionally backing it."
+    },
+    {
+     "ticker": "MO",
+     "lean": "unclear",
+     "reason": "This is the acquirer in a takeover, and no number links the deal to a measurable move in Altria. It is also covered by the Imperial item, which was already rejected and closed on 24 Dec.",
+     "idea": "Altria's reported $38bn best and final bid for Imperial."
+    },
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "Rejected on 23 Dec and again by readers on 24 Dec. The IRGC mine claim is single-source and unverified. The desk also already holds or has killed related watches on DHT, INSW and TRMD, and no full session has traded since the news (51.32, +0.0%). Nothing material is new beyond the same story, now with a count of three tankers.",
+     "idea": "Claimed mine strikes on three tankers lifting war-risk premiums and crude tanker rates."
+    },
+    {
+     "ticker": "DHT",
+     "lean": "long",
+     "reason": "Already on the watch list as open and rejected on 23 Dec. The same unverified single-source claim gives no new filing or official decision.",
+     "idea": "Tanker owner upside from the claimed mine strikes in Hormuz."
+    },
+    {
+     "ticker": "INSW",
+     "lean": "long",
+     "reason": "Already researched and held as a watch, with an earlier verdict killed. The same unverified Hormuz claim adds nothing material.",
+     "idea": "Tanker rates rising on Hormuz mine risk."
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-25 00:16:41.487601",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "PEN",
+     "lean": "short",
+     "reason": "Rejected 24 Dec and nothing new filed since. PEN trades about 1.4% above blended deal value despite an open FTC second request, but the dossier's spread comes from misaligned price snapshots and has to be re-run on live quotes. No dated event falls inside six weeks.",
+     "idea": "Penumbra trades above Boston Scientific deal value while an FTC second request is open"
+    },
+    {
+     "ticker": "AKAN",
+     "lean": "short",
+     "reason": "Already picked on 23 Dec for the delisting determination. The Dec 29 suspension was known then, and the hearing request is unconfirmed. Nothing new has been filed since the earlier pick.",
+     "idea": "Akanda suspension at open Dec 29 and preferred conversion that reprices off its own falling price"
+    },
+    {
+     "ticker": "WULF",
+     "lean": "unclear",
+     "reason": "Rejected 24 Dec, held as small, and already picked on 23 Dec. The Raylan notes story is the same one again. WULF's roughly 83.5% share of the coupon is noted, but no new filing has appeared.",
+     "idea": "TeraWulf Raylan $5.25B 10.25% notes funding the Anthropic campus"
+    },
+    {
+     "ticker": "EZGO",
+     "lean": "short",
+     "reason": "Share count and float are not found, and the $2.00 offer price against a $4.41 to $4.92 print may be a data error. The dilution is also not measured against float. The dossier's own 290% figure uses a stale share count. This needs the number first, so it stays a watch.",
+     "idea": "EZGO registered direct at $2.00 with zero-price warrants turning 1.5M warrants into 13.5M shares"
+    },
+    {
+     "ticker": "YAAS",
+     "lean": "short",
+     "reason": "Float and current share count are not found. The $20M Lumina SEPA at a 50% discount is clearly dilutive, but the size against the company is unmeasured, and the market cap figure is unverified from a single source. It is also a thin name that may fail the liquidity filter.",
+     "idea": "Youxin $20M SEPA with Lumina plus a $3M pre-paid advance due around Dec 28"
+    },
+    {
+     "ticker": "LPG",
+     "lean": "long",
+     "reason": "Dorian has over 99% of Q4 fleet days fixed above $116,000/day, yet the equity is down about 14% from its high. The dossier says the cause of the gap is unexplained and gives no dated event inside six weeks. VLGC peers DHT, TRMD and INSW are already held or rejected. This is a fundamental gap with no identified trigger.",
+     "idea": "Dorian LPG and BW LPG equities lag record VLGC rates and asset sale prices"
+    },
+    {
+     "ticker": "IDCC",
+     "lean": "unclear",
+     "reason": "The 'equity sale' is a share delivery to warrant counterparties with no cash received, and dilution is limited to the remaining warrants at a $105.30 strike. No direction or material size follows from it.",
+     "idea": "InterDigital share delivery to warrant counterparties"
+    },
+    {
+     "ticker": "NPWR",
+     "lean": "unclear",
+     "reason": "There is no revenue, and the $180M reimbursement arrangement with Saulsbury is not agreed. The Jan 15 and Mar 31 gates are dated, but there is no direction without the terms. It needs the Amendment No. 4 text opened first and is not ready for a deep dive today.",
+     "idea": "NET Power Saulsbury EPC gates on Jan 15 and Mar 31"
+    },
+    {
+     "ticker": "PBR",
+     "lean": "unclear",
+     "reason": "The pricing review extension to 30 Jun 2027 was published 22 Dec and is already known. No size is given for Vibra's exposure to import parity, so the supply share is not measured.",
+     "idea": "Petrobras extends fuel price review while import parity gaps stay wide"
+    },
+    {
+     "ticker": "BTE",
+     "lean": "unclear",
+     "reason": "The 2027 guide cut of about 12% is mostly sold Viking volume rather than an operating miss. It is not a mispricing driver, and there is no dated event in the window.",
+     "idea": "Baytex 2027 guidance cut after Viking sale to Saturn"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-25 00:30:07.970029",
+  "kind": "lead_dismissed",
+  "ref": "2486",
+  "payload": {
+   "reason": "IREN stays on WATCH, leaning short, with no triggers fired. No new financing or change in Microsoft's status found; the stock fell 10% on 22 December and recovered to $13.74, -3.1% over 4 sessions from $14.18. Opening a short into a thin holiday tape with ~30% short interest has no edge; kept armed for the financing announcement. Probability 0.35, expected move -12% over 45 days; next 5 sessions short with p 0.51 and 6% move, no edge over base rates."
+  }
+ },
+ {
+  "ts": "2026-12-25 00:30:08.209584",
+  "kind": "watch_rechecked",
+  "ref": "85",
+  "payload": {
+   "ticker": "IREN",
+   "new_thesis": null
+  }
+ },
+ {
+  "ts": "2026-12-25 00:32:19.960265",
+  "kind": "lead_dismissed",
+  "ref": "2319",
+  "payload": {
+   "reason": "Nothing to trade now: watch, leaning short. Nasdaq has frozen the stock indefinitely, so it cannot be shorted, and the drop implied by the cheap share sale cannot happen while trading is stopped. Discount was 72% against the last pre-deal price of $0.485, not 95%. The Dec 10 spike followed an announced contract, and the stock is halted under T12 rather than for volatility pauses. Likely outcomes are a long halt followed by delisting and OTC trading, or a reopening that gaps down before borrow is available."
+  }
+ },
+ {
+  "ts": "2026-12-25 01:01:01.484588",
+  "kind": "lead_dismissed",
+  "ref": "2316",
+  "payload": {
+   "reason": "The lead mostly falls apart once the filings are opened. The reported delivery slip is a lease amendment disclosed in September, and the Nov 2 on-track wording measures against that amended schedule. The Google backstop and warrant top-up have been public for weeks. The open question is whether the first Barber Lake rent starts by 31 Dec, likely answered only at Q4 results in late February. Verdict: watch, leaning short. No trade now."
+  }
+ },
+ {
+  "ts": "2026-12-25 01:02:55.441617",
+  "kind": "lead_dismissed",
+  "ref": "2414",
+  "payload": {
+   "reason": "Watch, no trade. The short driver is real (conversion overhang of new shares from the Series A preferred), but it is not the Nasdaq delisting headline. Borrow, liquidity and squeeze risk make it untradeable at useful size, so the desk stays on watch with the triggers and monitors listed."
+  }
+ },
+ {
+  "ts": "2026-12-25 01:17:10.145322",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "IMB.L",
+     "lean": "unclear",
+     "reason": "Researched and closed in the last 7 days and rejected on 24 Dec. The firm-offer deadline is 15 Jan, but the dossier gives no new filing and no price figures, so the gain left to a 40-pound offer against the pre-bid price cannot be judged.",
+     "idea": "Imperial Brands takeover by Japan Tobacco and Altria at 40 pounds, with one holder pushing for 52"
+    },
+    {
+     "ticker": "LNG",
+     "lean": "long",
+     "reason": "Already picked on 23 Dec and waiting for the analyst. The S&P 500 inclusion and Qatar-substitute story is the same, and no new filing or dated event has appeared since.",
+     "idea": "Cheniere as the US LNG substitute for Qatar plus S&P 500 passive buying"
+    },
+    {
+     "ticker": "LPG",
+     "lean": "long",
+     "reason": "VLGC fixtures above $116k a day are measurable, but the shares fell from about 57.6 to 42.9 on newbuild-wave fears. That gap rests on an inference with no sourced cause, and the Hormuz mine headline is contested (IRGC says five tankers hit, CENTCOM says none). No dated catalyst within six weeks.",
+     "idea": "Dorian LPG as a Hormuz beneficiary that lags spot rates"
+    },
+    {
+     "ticker": "GASS",
+     "lean": "long",
+     "reason": "Q3 profit rose, but the dossier says the fleet mix is unverified and the 21% nine-month profit rise came from an insurance payout and ship sales. It is a laggard-catch-up idea with no clear Hormuz transmission.",
+     "idea": "StealthGas as a cheap LPG carrier owner, 28.5% below its high"
+    },
+    {
+     "ticker": "OTLY",
+     "lean": "unclear",
+     "reason": "Rejected on 23 Dec. The tender at $4.13 per ADS against an $11.58 price is a technical tender with no new filing, so there is no trade.",
+     "idea": "Oatly tender price far below market"
+    },
+    {
+     "ticker": "DXLG",
+     "lean": "short",
+     "reason": "Rejected today. The partial tender at $0.85 against a $0.49 price works out to about $0.36 per original share, but the price is below $1 and fails the tradability filter.",
+     "idea": "Destination XL partial tender with a Dec 29 vote"
+    },
+    {
+     "ticker": "PETRONET.NS",
+     "lean": "short",
+     "reason": "Already on the watch list (open). The Qatar cut of one third is not new, and the pass-through to GAIL, IOCL and BPCL is unverified. The share of Petronet's sales that depends on Qatar was not found, so the exposure number is missing.",
+     "idea": "Petronet LNG as the importer hit by the Qatar volume cut"
+    },
+    {
+     "ticker": "CRBG",
+     "lean": "unclear",
+     "reason": "The all-stock CRBG/EQH merger shows an implied gap of about 0.2%, so there is nothing left to pay. The cause of the 15% fall in early December is unconfirmed.",
+     "idea": "Corebridge/Equitable merger spread after the 15% drop"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-25 01:30:21.774428",
+  "kind": "lead_dismissed",
+  "ref": "2346",
+  "payload": {
+   "reason": "No trade on this lead. Note lowers the desk's Dec 23 watch short to no thesis. Lean short with probability 0.20 and expected move of -10% if right, horizon 36 days through the Jan 29, 2027 Q4 results. The Q3 weakness is public since Nov 6 and largely priced, the rally followed guidance and rival events, and nothing reaches Q4 numbers within six weeks. The only event that would put a short back on the table is the biggest holder (Cox Enterprises) selling a block of stock.\n\nTriggers: event short on 'Cox Enterprises', 'Charter', 'secondary' or 'block sale'; event short on 'Charter', 'capex', 'raises'. No price trigger.\n\nMonitor searches: 'Charter broadband losses fourth quarter'; 'Cox Enterprises Charter stake sale'; 'Comcast fourth quarter broadband'; 'Optimum confirmation hearing'. Pages: ir.charter.com; SEC EDGAR CIK 1091667 (8-K, 13D/A, Form 4); FINRA short-interest release."
+  }
+ },
+ {
+  "ts": "2026-12-25 04:16:39.549951",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "IMB.L",
+     "lean": "unclear",
+     "reason": "Rejected 24 Dec and watch closed 7 days ago. The 24 Dec board 'minded to recommend' statement and the PUSU extension to 15 Jan are news, but the dossier has no price data and the primary RNS texts were not accessible. The bid-premium versus undisturbed-price case cannot be checked, and the spread is not measurable.",
+     "idea": "Imperial Brands: \u00a340 cash proposal from Altria and JT, conditional board recommendation, PUSU 15 Jan"
+    },
+    {
+     "ticker": "MO",
+     "lean": "unclear",
+     "reason": "Acquirer-side effects are unmeasured: size of debt, cash share and EPS impact were not found. The 15 Jan deadline sits inside the window, but a date is not a direction.",
+     "idea": "Altria as financing party in the Imperial bid"
+    },
+    {
+     "ticker": "LOG.MC",
+     "lean": "short",
+     "reason": "The Logista share price already fell on the disposal path, and Logista's revenue dependence on Imperial was not found. The link needs that number first, and it is missing.",
+     "idea": "Logista hit by Altria's plan to cut Imperial's indirect stake"
+    },
+    {
+     "ticker": "GRAL",
+     "lean": "unclear",
+     "reason": "Rejected 24 Dec. The approval was 15 Dec, over a week old with nothing filed since but the raise. The $91 raise is already priced, and the CMS coverage year (2028 vs 2029) is months away.",
+     "idea": "GRAIL Galleri FDA approval"
+    },
+    {
+     "ticker": "ABT",
+     "lean": "long",
+     "reason": "Cologuard's share of Abbott sales was not found, so the read-across has no size. The Medicare $509 anchor is secondary and unverified.",
+     "idea": "Abbott as a Medicare price-anchor beneficiary"
+    },
+    {
+     "ticker": "HOG",
+     "lean": "unclear",
+     "reason": "The lender link is tiny: the $9.0M DIP is about 0.4% of cash, the $21.5M new commitments are about 1.0%, and LiveWire is about 0.8% of motorcycle revenue. All are under a tenth, so pass. LVWR at $0.0831 already prices a wipeout.",
+     "idea": "Harley-Davidson as LiveWire lender and stalking-horse bidder"
+    },
+    {
+     "ticker": "LVWR",
+     "lean": "short",
+     "reason": "The stock closed at $0.0831 on 22 Dec, below the $1 tradability floor, and the wipeout is priced. Chapter 11 was filed 9 Dec, over a week ago, and the bid dates fall after the window.",
+     "idea": "LiveWire equity cancellation in Chapter 11"
+    },
+    {
+     "ticker": "OPTU",
+     "lean": "short",
+     "reason": "The RSA was signed 16 Dec, over a week ago. Common is cancelled except for a sliver of a 4.45% pool, a pool whose recovery value is not measurable today. The credible read-across names (CABO, CHTR) were rejected on 25 Dec. The exposure of JPM, BlackRock and Morgan Stanley is size not found.",
+     "idea": "Optimum Chapter 11 exit financing and equity treatment"
+    },
+    {
+     "ticker": "CABO",
+     "lean": "short",
+     "reason": "Rejected 25 Dec, and the price data conflict ($1.00 vs $2.51) with an NYSE suspension. No new information.",
+     "idea": "Cable One as a read-across to Optimum"
+    },
+    {
+     "ticker": "FRO",
+     "lean": "unclear",
+     "reason": "No mine hit was independently confirmed and transit counts for 20-24 Dec were not found, so there is no measurable driver. FRO, DHT, INSW, TNK and STNG are held on the watch list or were rejected within the week, with no new filings.",
+     "idea": "Tanker owners on the Hormuz mine claims"
+    },
+    {
+     "ticker": "IREN",
+     "lean": "short",
+     "reason": "Rejected 25 Dec and watch closed. The $6B gap is a planning target, the $2.4B burn figure is unsourced, and the 22 Dec registered direct is seen only as a headline with no size or price. Nothing material is new.",
+     "idea": "IREN funding gap"
+    },
+    {
+     "ticker": "DELL",
+     "lean": "unclear",
+     "reason": "The $6.7B of purchase orders has no stated share of Dell's sales, and the IREN guarantee link is unsized. The IREN story itself is not new.",
+     "idea": "Dell as GPU supplier to IREN"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-25 09:16:43.711323",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [
+    {
+     "tickers": [
+      "WES.AX"
+     ],
+     "direction_lean": "unclear",
+     "driver": "Kmart customer data exposed through the Yotpo vendor breach, separate from the Woolworths hack; Bunnings breach is about 70,000 records and Officeworks has a separate Bazaarvoice breach. Kmart's share of Wesfarmers earnings was not found, so materiality is unproven.",
+     "why_now": "Multiple breach disclosures landed in December; the notes call it an unpriced second-order angle. No last-close or price-now figures were supplied, so priced-in status is unchecked.",
+     "angle": "First get Kmart Group's share of WES EBIT from the FY26 results. Then open the WES ASX disclosures on Yotpo for the records count and the regulator (OAIC) response. Check Kmart online sales trends and any trading-update commentary. Kill if the exposure is limited to review and loyalty data with no sales loss, or Kmart is under a tenth of earnings and no outage or sales hit is shown. Do not chase: the Woolworths sales loss was operational, while this is data exposure only.",
+     "measurable_by": "WES ASX announcements, OAIC notifications, Kmart Group segment EBIT in the FY26 results, and Kmart web traffic and sales commentary.",
+     "sources": [
+      "https://mumbrella.com.au/woolworths-cyber-attacks-wipe-180m-from-sales-in-six-days-948149",
+      "https://www.afr.com/companies/retail/woolworths-hack-threatens-1-1b-sales-hit-spillover-to-endeavour-20261222-p61nh9"
+     ],
+     "urgency": "soon",
+     "priority": 2,
+     "from_leads": [],
+     "from_missions": []
+    },
+    {
+     "tickers": [
+      "COL.AX"
+     ],
+     "direction_lean": "long",
+     "driver": "Coles is the direct beneficiary of Woolworths' 8 Dec cyber outage: about A$360m extra supermarket sales 8-22 Dec per reports, against UBS's A$1.1bn estimate of Woolworths' December-quarter hit. The notes say Coles' guidance wording conflicts across sources.",
+     "why_now": "The sales shift is happening through the holiday period, and Coles withdrew guidance per Grafa. The next datapoint is the Q2 sales release, likely late January or February, so confirm it falls inside six weeks.",
+     "angle": "Open the Coles ASX release to confirm whether guidance was withdrawn or reaffirmed, and the source of the A$360m. Compare it with Coles' normal two-week sales (about A$1.6bn a week) to judge materiality; A$360m over two weeks is a large uplift. Check whether Woolworths is restoring online and in-store service, and whether the gain is temporary. Compare the share price move since 8 Dec against the last close. Kill if the figure is not company-sourced, or if the shares have already rallied past the gain.",
+     "measurable_by": "Coles ASX release, weekly card-spending data, Woolworths' system restoration updates, and the Coles Q2 sales date.",
+     "sources": [
+      "https://grafa.com/en/news/australia/coles-withdraws-guidance-amid-360m-sales-lift",
+      "https://www.afr.com/companies/retail/woolworths-hack-threatens-1-1b-sales-hit-spillover-to-endeavour-20261222-p61nh9"
+     ],
+     "urgency": "now",
+     "priority": 3,
+     "from_leads": [],
+     "from_missions": []
+    }
+   ],
+   "passed_on": [
+    {
+     "ticker": "WOW.AX",
+     "lean": "short",
+     "reason": "Shares reportedly fell about 3% in the week of the attack, and the A$1.1bn quarterly hit estimate has been public since 22 Dec, so the main repricing is probably under way. No numbers were supplied for a full priced-in check. Coles is the cleaner expression.",
+     "idea": "Woolworths cyber-attack sales loss"
+    },
+    {
+     "ticker": "ING.AX",
+     "lean": "short",
+     "reason": "Guidance was already withdrawn with a A$10-20m H1 EBIT hit, so the news is out. Woolworths' share of Inghams sales was not found, and the desk rules require that number for supplier links.",
+     "idea": "Inghams supplier exposure to Woolworths"
+    },
+    {
+     "ticker": "SCG.AX",
+     "lean": "long",
+     "reason": "David Jones was 1.8% of gross rent and 3.6% of FFO, and the desk already holds this on watch. Re-letting is slow and nothing new has been filed.",
+     "idea": "Scentre David Jones closures"
+    },
+    {
+     "ticker": "CRML",
+     "lean": "unclear",
+     "reason": "Rejected on 24 Dec. The make-whole clock runs from Closing, which had not occurred as of 21 Dec, and nothing new has been filed.",
+     "idea": "CRML make-whole dilution"
+    },
+    {
+     "ticker": "MP",
+     "lean": "long",
+     "reason": "The truce was extended to 10 July 2027 and the chip bill is a slow leg. DoD guarantee income is only about 5% of revenue, and no dated catalyst falls inside six weeks.",
+     "idea": "Critical minerals deadline on 1 Jan"
+    },
+    {
+     "ticker": "LRCX",
+     "lean": "short",
+     "reason": "Lam and AMAT reportedly fell about 8% on the chip bill, per Tech Times (headline only). Signature is unconfirmed, and the move is likely already in the price.",
+     "idea": "MATCH Act chip-tool curbs"
+    },
+    {
+     "ticker": "WULF",
+     "lean": "short",
+     "reason": "Rejected today. The 8-K details of the $5.25B notes were already known and nothing is new.",
+     "idea": "TeraWulf coupon exposure"
+    },
+    {
+     "ticker": "IREN",
+     "lean": "short",
+     "reason": "Rejected today and on the watch list. The $6B gap is second-hand, the capex figures conflict, and the 424B5 may be misdated.",
+     "idea": "IREN funding gap"
+    },
+    {
+     "ticker": "GRAL",
+     "lean": "long",
+     "reason": "Rejected on 24 Dec. Medicare payment starts no earlier than 2029, so there is nothing due within six weeks.",
+     "idea": "GRAIL Galleri Medicare read-across"
+    },
+    {
+     "ticker": "CRMT",
+     "lean": "unclear",
+     "reason": "The equity trades on OTC Pink as CRMTQ and fails the tradability filter. The confirmation hearing on 29 Dec gives the date but not the direction.",
+     "idea": "Car-Mart bankruptcy confirmation"
+    },
+    {
+     "ticker": "SOC",
+     "lean": "unclear",
+     "reason": "Sub-$1 share price (directors bought at $0.70) fails the tradability rule. Tranche B deadline is a date, not a direction.",
+     "idea": "Sable Tranche B"
+    },
+    {
+     "ticker": "HOG",
+     "lean": "unclear",
+     "reason": "The LiveWire loan of about $79.9M is only about 1.8% of 2025 revenue, under the one-tenth threshold.",
+     "idea": "Harley-Davidson loan to LiveWire"
+    },
+    {
+     "ticker": "PETRONET.NS",
+     "lean": "short",
+     "reason": "Already on the desk watch list (open), and my earlier pick on the same Petronet cut is waiting. The story was published on 14 Dec and the stock fell about 4% that day. Nothing new has been filed.",
+     "idea": "Qatar LNG cut to Petronet"
+    },
+    {
+     "ticker": "VG",
+     "lean": "long",
+     "reason": "99% of 2026 cargoes are already contracted. The new 20-year deals start in 2030 or later, which is a slow leg.",
+     "idea": "Venture Global 20-year Asian SPAs"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-25 10:46:35.465038",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "Rejected 23 Dec and again 24 Dec by readers. Today's flag is a single-source Iranian claim of mine strikes. The desk watch list already notes a two-sided weekend, with an unverified IRGC claim of 4 tankers hit by mines against Iran saying the strait could reopen within two days. No filing, official price series or insurer notice is cited, and no full session has traded since the news (last close 51.32, now 51.32). Nothing material has changed since the last verdict, and the 25 Dec flag is a repeat of the same story.",
+     "idea": "Mine strikes on tankers in Hormuz lift war-risk premiums, reroute cargoes and raise crude tanker rates."
+    },
+    {
+     "ticker": "INSW",
+     "lean": "long",
+     "reason": "Already on the desk's researched/held list (watch, open and killed) in the last 7 days. The mine-strike headline is the same story again, not a new filing or dated event.",
+     "idea": "Tanker owner benefits from Hormuz disruption and higher war-risk premiums."
+    },
+    {
+     "ticker": "DHT",
+     "lean": "long",
+     "reason": "Rejected 23 Dec and already on the desk's watch list (open). The flag adds only an unverified single-source headline and no new filing or data.",
+     "idea": "VLCC owner benefits from Hormuz transit disruption."
+    },
+    {
+     "ticker": "XOM",
+     "lean": "unclear",
+     "reason": "Integrated majors are too large for a Hormuz headline to be material to earnings. The flag gives no measurable transmission, and the story is two-sided and unverified.",
+     "idea": "Oil majors gain from a crude price spike on Hormuz risk."
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-25 11:15:39.126724",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "Rejected on 23 and 24 Dec. The mine claim is single-source and unverified (no UKMTO/JMIC entry, no owner or insurer confirmation). Dossier #2782 shows freight and tanker equities fell while claims were heavy (FRO -16%, DHT -12%, TD3C -30%), so claims alone have not moved the names. No full session has traded since the news, but nothing new and verified has appeared.",
+     "idea": "Claimed mine strikes on three tankers lift war-risk premiums and tanker rates (FRO, DHT, INSW, STNG)."
+    },
+    {
+     "ticker": "IMB.L",
+     "lean": "long",
+     "reason": "Rejected 24 Dec. No Rule 2.7 firm offer yet and the PUSU deadline is 15 Jan 2027. IMB.L at 3,835p leaves about 4.3% to the \u00a340 bid, and the fall back toward ~3,657p pre-bid is larger, so the spread does not pay for the risk. Already researched this week.",
+     "idea": "Merger arb on the Altria/JT \u00a340 proposal for Imperial Brands."
+    },
+    {
+     "ticker": "CABO",
+     "lean": "short",
+     "reason": "Rejected 25 Dec. Market cap is about $5.7M at $1.00 a share, which fails the liquidity filter. The put window (1-16 Feb) is beyond the six-week horizon.",
+     "idea": "Cable One equity faces a creditor-led outcome after the NYSE suspension and the 2028 convert put."
+    },
+    {
+     "ticker": "DY",
+     "lean": "short",
+     "reason": "Rejected 20 Dec. Brightspeed is about 9% of Dycom's Q3 contract revenue and $194M of receivables carry no specific reserve, but nothing new has been filed. The dossier gives no dated reserve event within six weeks.",
+     "idea": "Dycom exposure to the Brightspeed bankruptcy."
+    },
+    {
+     "ticker": "",
+     "lean": "short",
+     "reason": "Dilution names (EZGO, CLNN, SANA, WNW) are micro-caps with conflicting price data (EZGO $2.00 offering vs $4.89 last sale). They fail the liquidity rules and the offerings were priced 21-22 Dec, so the move is largely done.",
+     "idea": "Short holiday-week small caps hit by unnoticed dilution."
+    },
+    {
+     "ticker": "",
+     "lean": "unclear",
+     "reason": "Year-end index flows happened on 18 Dec and volume was back to normal by 21 Dec. No tax-loss reversal has been verified. The one dated item, the Anthropic lock-up on 5 Jan, is not a measured driver for a listed name.",
+     "idea": "Year-end index and tax-loss flows into 31 Dec."
+    },
+    {
+     "ticker": "MIND.TA",
+     "lean": "long",
+     "reason": "MIND CTI's spread of about 4.8% to the Enghouse deal is small and illiquid. The deal is $25.4m, and the Enghouse-side share of sales was not found.",
+     "idea": "Merger arb on Enghouse's MIND CTI takeover."
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-25 11:30:48.755511",
+  "kind": "lead_dismissed",
+  "ref": "2488",
+  "payload": {
+   "reason": "No trade. Keep COL.AX on watch. The driver is real and confirmed in Coles' release, and the wording conflict is resolved, but the price has already moved far more than the windfall is worth, and the next hard catalyst (half-year results, 25 Feb) falls outside the six-week window. Weak short lean, probability 0.35, expected move -4% over 42 days."
+  }
+ },
+ {
+  "ts": "2026-12-25 11:32:18.193832",
+  "kind": "lead_dismissed",
+  "ref": "2487",
+  "payload": {
+   "reason": "Drop it; not worth watching. The Kmart Yotpo breach is vendor-side review and loyalty data with no sales loss, the market has already shrugged it off, and the kill criteria are already met. Probability 0.08, expected move -3%, horizon 21 days. Lean short (weak), with one event trigger for a fast recheck on any Wesfarmers outage headline."
+  }
+ },
+ {
+  "ts": "2026-12-25 11:59:54.177595",
+  "kind": "lead_dismissed",
+  "ref": "2347",
+  "payload": {
+   "reason": "No thesis. The Petronet news is 11 days old and shares out Qatari damage already known rather than removing new supply, and it barely touches Cheniere's earnings. Keep as a narrative check, armed only for a new physical outage. Best lean long on LNG (Cheniere); Venture Global would be the better long if a new outage hits. Prices show no Qatari shortage: TTF fell to 66.03 EUR/MWh and bounced to about 70-71 on tanker attacks; JKM eased to $20.94 on 22 Dec. LNG closed at $306.63 on 18 Dec and is $314.60 now, with the move since 14 Dec attributed to S&P 500 inclusion. Dated events in the next six weeks are catalysts, but a date is not a direction."
+  }
+ },
+ {
+  "ts": "2026-12-25 12:15:44.484885",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "IMB.L",
+     "lean": "long",
+     "reason": "Imperial was researched and closed within the last week and rejected on 24 Dec. The only new development is the 15 Jan PUSU date, which is not a material change. The offer is about 4.3% below \u00a340 (3,835p), and with a permitted dividend of up to 170p the gain left is thin against the fall back to the 3,030p undisturbed price.",
+     "idea": "Takeover arbitrage on the Altria/JT \u00a340 proposal for Imperial Brands"
+    },
+    {
+     "ticker": "LOG.MC",
+     "lean": "short",
+     "reason": "Logista buys about \u20ac770m from Imperial, roughly 5.6% of its revenue, which is under the desk's one-tenth threshold. The shares already fell about 10% on 21 Dec. The planned block sale of about 20% is a slow leg.",
+     "idea": "Logista exposure to the Imperial deal and the planned 20% block sale"
+    },
+    {
+     "ticker": "IREN",
+     "lean": "short",
+     "reason": "IREN was researched and closed this week and rejected on 25 Dec. The $6B is a funding need, not a confirmed raise, and the 22 Dec offering size and terms are unverified. There is no new filing.",
+     "idea": "Short IREN on the $6B funding gap"
+    },
+    {
+     "ticker": "DELL",
+     "lean": "short",
+     "reason": "The Nscale exposure is a Jefferies figure, about 12% of FY28 revenue, and has not been independently checked. The trigger is a February Anthropic financing decision, which is outside the six-week window.",
+     "idea": "Short Dell on Nscale credit stress"
+    },
+    {
+     "ticker": "APLD",
+     "lean": "unclear",
+     "reason": "CoreWeave's rent share of Applied Digital's sales is only the dossier's own arithmetic, with no reported figure. There is no dated event within six weeks and no first-hand data series to track.",
+     "idea": "Applied Digital as CoreWeave's landlord on AI credit stress"
+    },
+    {
+     "ticker": "CRML",
+     "lean": "unclear",
+     "reason": "CRML was rejected on 24 Dec. The make-whole date cannot fall on 1 Jan because of the 60-day floor, Velta has not closed, and 1 Jan is a US market holiday. Nothing material has changed.",
+     "idea": "Critical Metals make-whole on the Velta deal around the 1 Jan deadline"
+    },
+    {
+     "ticker": "USAR",
+     "lean": "short",
+     "reason": "The $1B+ equity raise is needed by 2027, with no dated trigger inside six weeks. The exposure size was not found.",
+     "idea": "USA Rare Earth equity raise and $1.6B facility risk"
+    },
+    {
+     "ticker": "CRMT",
+     "lean": "short",
+     "reason": "The shareholder recovery is about 30 cents per share by one estimate, the 29 Dec hearing date is unverified and conflicts with local press that says January, and the stock is delisted. The stock is probably not tradable, and the SEC carve-out is an inference.",
+     "idea": "Car-Mart Chapter 11 sale and residual equity claim"
+    },
+    {
+     "ticker": "SOC",
+     "lean": "unclear",
+     "reason": "The 28 Dec Tranche B election is debt housekeeping with no direct equity effect, the amendments were already effective on 24 Dec, and the $102M placement is already closed. Directors bought about a third of the placement. No measurable driver remains.",
+     "idea": "Sable Offshore around the Tranche B election and NYSE cure period"
+    },
+    {
+     "ticker": "SLND",
+     "lean": "unclear",
+     "reason": "The 31 Dec preferred-share deadline is binary, but the direction is unknown. The surety exposure sizes were not found, and no filing is available to open for the missing-deadline case.",
+     "idea": "Southland preferred-share deadline and surety cash sweep risk"
+    },
+    {
+     "ticker": "WHLR",
+     "lean": "short",
+     "reason": "The 30 Dec 1-for-5 split is mechanical. The share count conflicts between the 8-K (3,017,834) and the 10-Q cover (1,788,532), and the stock is likely too small and illiquid. The dilution from share-settled notes is unsized.",
+     "idea": "Wheeler Real Estate reverse split and share-settled note dilution"
+    },
+    {
+     "ticker": "DXLG",
+     "lean": "unclear",
+     "reason": "DXLG was rejected on 25 Dec. The $0.85 headline is a partial, post-closing tender worth about $0.36 effective, and the board can refuse to approve it.",
+     "idea": "Destination XL tender offer arbitrage"
+    },
+    {
+     "ticker": "OTLY",
+     "lean": "unclear",
+     "reason": "OTLY was rejected on 23 Dec. The $4.13 tender is about one-third of the market price, so it is not a bid.",
+     "idea": "Oatly tender offer"
+    },
+    {
+     "ticker": "PEN",
+     "lean": "unclear",
+     "reason": "PEN was rejected on 24 Dec. The spread is negative, and the Penumbra election deadline on 22 Jan has no new information.",
+     "idea": "Penumbra/Boston Scientific merger spread"
+    },
+    {
+     "ticker": "CRWV",
+     "lean": "unclear",
+     "reason": "CRWV was rejected on 20 Dec. The index removal did not move the price: +7.6% on the deletion close, then -1.2% on the effective date. The stock has jumped 35% in a week and the tax-loss selling pattern is absent.",
+     "idea": "CoreWeave year-end flows and index deletion"
+    },
+    {
+     "ticker": "ANT",
+     "lean": "short",
+     "reason": "The 7.2% fall on 22 Dec has no explained cause. The lock-up release on 5 Jan is a dated event, but no first-hand data on the unlock size is in hand and the 15 Dec release was absorbed with a rally.",
+     "idea": "Short ahead of the 5 Jan lock-up release"
+    },
+    {
+     "ticker": "MNDO",
+     "lean": "long",
+     "reason": "A 3-5% gross spread is the author's own arithmetic from stale prices, no live quotes were obtained, and the target is tiny with illiquid trading.",
+     "idea": "MIND CTI/Enghouse merger arbitrage"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-25 12:46:32.549950",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "Rejected on 23 Dec and again on 24 Dec on the same claimed mine strikes. The IRGC claim is still single-source and unverified, and the desk watch list notes Iran saying the strait could reopen within two days. Nothing filed or confirmed since. FRO is also within the 7-day rejected list. No full session has traded since the news (51.32 unchanged), so it cannot be called priced in, but there is no new measurable driver.",
+     "idea": "Mine strikes on tankers in Hormuz lift tanker rates and war-risk premiums."
+    },
+    {
+     "ticker": "DHT",
+     "lean": "long",
+     "reason": "Already held as a watch (open) and rejected on 23 Dec. The same IRGC claim is repeated with no new confirmation such as Lloyd's or JWC listings or freight rate prints.",
+     "idea": "Hormuz tanker fires lift VLCC rates."
+    },
+    {
+     "ticker": "INSW",
+     "lean": "long",
+     "reason": "Already on watch (open); the same unverified IRGC story is repeated with no new filing or rate data. The first step is to check VLCC and Suez rates and war-risk quotes before any tanker name qualifies.",
+     "idea": "Tanker fires near Hormuz raise freight rates."
+    },
+    {
+     "ticker": "RBLX",
+     "lean": "short",
+     "reason": "The FTC suit was rejected on 23 Dec as widely reported. No penalty size or injunction terms are visible. No full session has traded since the news, but the driver is slow-moving legal process, not a repricing due within six weeks. It is also a Christmas-day headline with a thin market.",
+     "idea": "FTC sues Roblox over child privacy and safety claims."
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-25 13:15:36.177100",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "The claim is single-source IRGC (unverified), and Iran separately says the strait could reopen within two days, so the news is two-sided. FRO was rejected on 23 Dec and again on 24 Dec on the same story. This flag is only a repeat with no new filing or official confirmation. 25 Dec is a holiday with no full session since the news, so there is no price check, and no measured driver such as tanker rates or insurance quotes.",
+     "idea": "Claimed mine strikes on tankers lift war-risk premiums and crude tanker rates."
+    },
+    {
+     "ticker": "DHT",
+     "lean": "long",
+     "reason": "Already held on the watch list and rejected on 23 Dec. The same unverified IRGC story is not a material change.",
+     "idea": "Tanker owner benefits from Hormuz disruption."
+    },
+    {
+     "ticker": "INSW",
+     "lean": "long",
+     "reason": "Already on the watch list (open) and researched this week. The same uncorroborated story is not new, and no filing or official decision has arrived.",
+     "idea": "Tanker owner benefits from Hormuz disruption."
+    },
+    {
+     "ticker": "TNK",
+     "lean": "long",
+     "reason": "Same single-source IRGC claim, with the counter-claim that the strait could reopen. No measured rate or insurance data, and sister tanker names are already watched or rejected. Pass until Hormuz transit counts or spot rates confirm.",
+     "idea": "Tanker owner benefits from Hormuz disruption."
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-25 13:40:09.790795",
+  "kind": "read_twice",
+  "ref": "2494",
+  "payload": {
+   "ticker": "RBLX",
+   "agreed": false,
+   "reason": "readers would not both trade (one would)",
+   "swing": 4.4,
+   "a": {
+    "id": "R2494",
+    "theme": "single company",
+    "driver": "Holiday engagement strength and analyst upgrades are outweighing an FTC suit that has been public since December 22 and was quickly absorbed.",
+    "direction": "long",
+    "p_beat_5d": 0.55,
+    "exp_move_5d_pct": 5.5,
+    "falsifier": "Close below 75.4, the lawsuit-day close, or third-party data showing holiday-week concurrent users fading would show the reason was wrong.",
+    "trade": true,
+    "conviction": 2,
+    "horizon_sessions": 5,
+    "already_priced": "mostly",
+    "why": "The FTC item is three days stale; the stock fell about 3% and then recovered most of it. The Texas settlement and partial Delaware dismissal trim legal overhang. Resilience favours momentum, but a 39% 20-day run and thin holiday volume limit the edge, so size small."
+   },
+   "b": {
+    "id": "R2494",
+    "theme": "single company",
+    "driver": "FTC child-safety suit is three-day-old news the stock already absorbed; strong holiday engagement and momentum now drive the shares.",
+    "direction": "long",
+    "p_beat_5d": 0.53,
+    "exp_move_5d_pct": 5.0,
+    "falsifier": "A close below 75.43, the lawsuit-day low close, would show legal risk is outweighing engagement; a close above 78.08 would support the long.",
+    "trade": false,
+    "conviction": 1,
+    "horizon_sessions": 5,
+    "already_priced": "mostly",
+    "why": "The suit broke December 22; shares fell 3.4%, then recovered most of it. The Affiverse item is a stale repeat. The Texas settlement reduces one overhang, but an 83% 60-day run leaves profit-taking risk and little edge."
+   },
+   "thesis": null
+  }
+ },
+ {
+  "ts": "2026-12-25 14:16:17.756457",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "Single-source IRGC mine claim that the US denies and no UKMTO or JMIC product corroborates. Iran's own tallies conflict (two, three, 11, 14 ships). Oil trading was closed on 25 Dec, so no full session has traded since the news and the reaction cannot be measured. Rejected on 23 Dec and 24 Dec, and the 24 Dec readers' verdict was the same. Hormuz data show tanker equities fell with VLCC freight, not with transit counts. Earlier unverified claims faded within a day or two.",
+     "idea": "Claimed mine strikes on tankers lift war-risk premiums and crude tanker rates."
+    },
+    {
+     "ticker": "DHT",
+     "lean": "long",
+     "reason": "Same unverified mine claim. DHT is already on the watch list and was rejected on 23 Dec, with nothing new filed. DHT says it will not enter Hormuz, and its exposure size was not found.",
+     "idea": "VLCC owner benefits from Hormuz escalation."
+    },
+    {
+     "ticker": "COL.AX",
+     "lean": "long",
+     "reason": "The 23 Dec trading update is already public and COL.AX was rejected on 25 Dec. The upgrade is directional only, with no EBIT number, and extra costs are unquantified. Analysts expect Woolworths to win back share, which could fade the gain. No new filing since.",
+     "idea": "Coles beneficiary of Woolworths cyber outage, guidance above pcp."
+    },
+    {
+     "ticker": "ING.AX",
+     "lean": "short",
+     "reason": "Inghams already withdrew guidance and flagged a $10m-$20m first-half EBIT hit, so the news is disclosed and likely priced. Woolworths' share of Inghams sales was not found, and a supplier link needs that number first.",
+     "idea": "Inghams supplier loser from Woolworths outage."
+    },
+    {
+     "ticker": "EDV.AX",
+     "lean": "short",
+     "reason": "Endeavour's BWS and Dan Murphy's pickup and delivery run on Woolworths-provided technology, but the share of sales exposed was not found. Supplier and customer links need the number first.",
+     "idea": "Endeavour spillover from Woolworths cyber outage."
+    },
+    {
+     "ticker": "WES.AX",
+     "lean": "short",
+     "reason": "The Wesfarmers breaches look small against group profit and no cost is quantified. Bunnings has no vendor link found. WES.AX was rejected on 25 Dec and nothing new has been filed.",
+     "idea": "Data breaches at Kmart, Bunnings and Officeworks via vendors Yotpo and Bazaarvoice."
+    },
+    {
+     "ticker": "",
+     "lean": "short",
+     "reason": "The 8-K and 6-K sweep was a sample with thin coverage. The reverse splits and Nasdaq notices have no sized, tradable transmission, and the Ocean Power restatement predates the window. Nothing specific enough for a deep dive.",
+     "idea": "Christmas-week filing stress: Nasdaq deficiencies, reverse splits, restatements."
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-25 18:16:36.602508",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "IMB.L",
+     "lean": "long",
+     "reason": "Researched and rejected on 24 Dec, and nothing new has been filed since. The bid is still non-binding, and the put-up-or-shut-up deadline is 15 Jan. The price is 3835 against a \u00a340 cash proposal, so about 4% of upside is left, with a fall back toward 3657 or lower if the talks collapse. That does not pay, and the Logista and dividend details are slow-leg items.",
+     "idea": "Imperial Brands takeover by Altria and JT at \u00a340"
+    },
+    {
+     "ticker": "",
+     "lean": "unclear",
+     "reason": "Logista is a link to Imperial's event. The dossier gives ~\u20ac144m a year of dividends and a ~\u00a32.3bn loan, but no ticker and no share of Logista's own profit. It also depends on a bid that is not yet firm, so it is not an act-now driver.",
+     "idea": "Logista minorities hit by forced sell-down below 30% under Imperial bid"
+    },
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "FRO was rejected on 23 Dec and the stock is already up 24% since 15 Dec. The Hormuz data are conflicting and second-hand, and AFP found no mine strikes. There is nothing new to open.",
+     "idea": "Spot-levered tankers on Hormuz disruption"
+    },
+    {
+     "ticker": "DHT",
+     "lean": "short",
+     "reason": "DHT is already on the watch list as open and was rejected on 23 Dec. The dilution and overhang story is old, and there is no new filing.",
+     "idea": "DHT dilutive VLCC acquisition and resale overhang"
+    },
+    {
+     "ticker": "PNG.V",
+     "lean": "long",
+     "reason": "Kraken has a weak link to the Hormuz mine-countermeasures theme. About 45% of its revenue is defence, but nothing ties that to Gulf awards, and its 2026 guidance was cut. There is no dated catalyst.",
+     "idea": "Mine countermeasures beneficiaries"
+    },
+    {
+     "ticker": "PRAX",
+     "lean": "unclear",
+     "reason": "The next PDUFA date is 29 Jan, a binary event beyond the six-week window. No direction is evident, and the 27 Dec date is stale after the complete response letter.",
+     "idea": "Praxis PDUFA binary"
+    },
+    {
+     "ticker": "300972.SZ",
+     "lean": "short",
+     "reason": "This is a small CSRC penalty and a leadership change. The size of related-party dealings was not found, and there is no first-hand data on the price reaction.",
+     "idea": "Wancheng Group CSRC penalty and resignations"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-25 20:16:37.325306",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "IMB.L",
+     "lean": "long",
+     "reason": "Researched and rejected 24 Dec and held as a closed watch. The only change is the extension of the firm-offer deadline to 15 Jan 2027, and no Rule 2.7 firm offer exists. Price data was not supplied, so the gain left to \u00a340 against the pre-bid price cannot be computed.",
+     "idea": "Imperial Brands takeover arbitrage to the \u00a340 best and final proposal from Altria and Japan Tobacco"
+    },
+    {
+     "ticker": "RBLX",
+     "lean": "short",
+     "reason": "The FTC suit was filed around 21-23 Dec. Roblox closed at $78.08 on 21 Dec and slipped after hours. No post-news full-session numbers are provided, and the complaint text was not read. The Texas $75M settlement points to a manageable penalty, and the case needs an event months away.",
+     "idea": "Short Roblox on the FTC, Pennsylvania and Utah child-safety suit"
+    },
+    {
+     "ticker": "APP",
+     "lean": "short",
+     "reason": "The San Diego County false-advertising suit is the closest cross-link, but its size is not found. The link is unsized and the desk rule requires the number first.",
+     "idea": "AppLovin cross-link to the Roblox enforcement wave"
+    },
+    {
+     "ticker": "FRO",
+     "lean": "unclear",
+     "reason": "FRO, DHT and INSW were rejected or are already held or researched this week. The 25 Dec IRGC mine claims are unverified, with conflicting UKMTO reports of projectile strikes. Tanker equities rallied 7-14% in five days to 24 Dec, and no post-holiday trading data exists.",
+     "idea": "Tanker equities on Hormuz tanker fires and war-risk repricing"
+    },
+    {
+     "ticker": "GPUS",
+     "lean": "unclear",
+     "reason": "The $0.19 tender sits above the market price, but the price is under $1 and fails the tradability filter. Convertible dilution is also a concern.",
+     "idea": "Hyperscale Data $0.19 tender"
+    },
+    {
+     "ticker": "MOD",
+     "lean": "long",
+     "reason": "Merger arbitrage on a definitive cash deal dated 8 Dec. The spike came before the agreement, timing depends on regulatory approvals, and the remaining spread is unknown. Tradability is unverified.",
+     "idea": "Modexus arbitrage to Samsung's $267.35 cash deal"
+    },
+    {
+     "ticker": "SRFM",
+     "lean": "short",
+     "reason": "The 1-for-6 reverse split takes effect 4 Jan, with Hudson Bay as noteholder. Dilution risk is plausible, but there is no measured data. Share price and liquidity are unverified, and the split was announced before the last week.",
+     "idea": "Surf Air reverse split short"
+    },
+    {
+     "ticker": "MYR.AX",
+     "lean": "unclear",
+     "reason": "The Gulf freight dossier did not verify MYR as a listed link. The David Jones watch is already on the desk list and ASX is closed until 29 Dec.",
+     "idea": "Myer competitor share gain"
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-25 20:45:36.727546",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "Rejected 23 Dec and 24 Dec by readers; no new filing. The claim comes from a single Iranian source, with no full session traded since (last close 51.32, now 51.32, +0.0%). The desk watch list notes the IRGC mine claims are unverified and Iran has said the strait could reopen within two days under a new proposal, so the risk premium may fade. It is a rehash of the same story with no measured freight-rate data.",
+     "idea": "Claimed mine strikes on tankers lift war-risk premiums and crude tanker rates."
+    },
+    {
+     "ticker": "DHT",
+     "lean": "long",
+     "reason": "Rejected 23 Dec and already held as an open watch. The same unverified mine story brings no new filing or official decision, and no freight-rate series has confirmed it.",
+     "idea": "Tanker owner benefits from Hormuz mine incident and higher rates."
+    },
+    {
+     "ticker": "INSW",
+     "lean": "long",
+     "reason": "Already on the open watch list. The same single-source story is repeated with nothing material changed, and no session has traded since the news.",
+     "idea": "US tanker owner gains from higher war-risk and freight rates."
+    },
+    {
+     "ticker": "STNG",
+     "lean": "long",
+     "reason": "This is a product tanker owner, so the crude-tanker driver transmits only weakly. The mine claim is unverified, and no full session has traded since the headline, so we cannot judge whether it is priced. Nothing new beyond the repeated story.",
+     "idea": "Tanker rates up on Hormuz mine incident."
+    }
+   ]
+  }
+ },
+ {
+  "ts": "2026-12-25 21:45:35.386192",
+  "kind": "evaluated",
+  "ref": "",
+  "payload": {
+   "candidates": [],
+   "passed_on": [
+    {
+     "ticker": "FRO",
+     "lean": "long",
+     "reason": "Rejected on 23 Dec and 24 Dec, and the new flags add nothing material. The mine-strike claim comes from Iranian official sources and is unverified. The desk watch list also shows two-sided oil news: Iran says the strait could reopen within two days. It is Christmas Day, so there has been no full session since the news and no market confirmation. There is no first-hand freight-rate or war-risk-premium data yet.",
+     "idea": "Mine strikes on tankers near Hormuz could lift war-risk premiums and crude tanker rates."
+    },
+    {
+     "ticker": "DHT",
+     "lean": "long",
+     "reason": "DHT is already on the desk's open watch list and was rejected on 23 Dec. The same unverified story is repeated, with no new filing or official decision.",
+     "idea": "Tanker mine strikes could lift VLCC rates."
+    },
+    {
+     "ticker": "STNG",
+     "lean": "unclear",
+     "reason": "This is a product-tanker owner and the flags concern crude tankers. It has no measured rate data, and the story is the same one the desk already rejected and has not yet seen trade.",
+     "idea": "Hormuz mine strikes could lift tanker freight rates."
+    }
+   ]
+  }
  }
 ]
