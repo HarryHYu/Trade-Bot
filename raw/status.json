@@ -1,42 +1,43 @@
 {
- "at": "2026-12-25T12:22:29",
+ "at": "2026-12-25T12:52:29",
  "started": "2026-12-25T02:50:29",
  "code": "25013136e3",
  "items_24h": {
-  "news/consumer-heat": 90,
-  "news/supply-shocks": 68,
-  "gnews-roblox": 46,
-  "news/oil-supply": 44,
-  "gnews-oil": 42,
+  "news/consumer-heat": 89,
+  "news/supply-shocks": 69,
+  "news/oil-supply": 46,
+  "gnews-roblox": 45,
+  "gnews-oil": 41,
   "news/datacenters": 40,
-  "news/diesel crack spread": 39,
-  "news/recalls": 39,
+  "news/recalls": 38,
   "news/collapses": 33,
-  "news/Japan Tobacco Imperial": 32,
+  "news/diesel crack spread": 33,
+  "news/Japan Tobacco Imperial": 30,
   "news/IREN 6-K": 28,
-  "news/animal-disease": 26,
+  "news/animal-disease": 27,
   "news/IREN financing": 25,
-  "news/trade-rules": 25,
-  "news/chips": 24,
+  "news/trade-rules": 24,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
+  "news/chips": 23,
   "news/cyber": 23,
   "news/IREN registered direct offering": 19,
   "news/Imperial Brands Altria extension": 19,
-  "news/UKMTO tanker struck": 19,
-  "news/critical-minerals": 18,
-  "news/IREN proposed offering": 16,
-  "reuters-business": 16
+  "news/UKMTO tanker struck": 17,
+  "news/critical-minerals": 17,
+  "reuters-business": 17,
+  "news/IREN proposed offering": 16
  },
  "leads_24h": {
   "evaluated/dismissed": 3,
-  "official/reviewed": 22
+  "official/new": 1,
+  "official/reviewed": 25
  },
  "decisions_24h": {
   "closed": 1,
-  "evaluated": 17,
-  "inbox_imported": 3,
+  "evaluated": 18,
+  "inbox_imported": 2,
   "lead_dismissed": 8,
   "proposed": 5,
   "read_twice": 28,
@@ -54,8 +55,8 @@
    0.127
   ],
   "evaluate": [
-   17,
-   0.554
+   18,
+   0.579
   ],
   "explore": [
    532,
@@ -82,41 +83,44 @@
    0.016
   ],
   "triage": [
-   992,
-   0.284
+   980,
+   0.282
   ]
  },
  "items_1h": {
-  "news/collapses": 4,
+  "news/collapses": 5,
+  "news/consumer-heat": 3,
+  "news/oil-supply": 3,
+  "gnews-roblox": 2,
+  "news/Core Scientific 8-K": 2,
+  "news/David Jones preferred bidder": 2,
   "news/Raylan Finance notes": 2,
-  "news/consumer-heat": 2,
+  "news/Zim golden share": 2,
+  "news/animal-disease": 2,
   "news/crop-weather": 2,
-  "news/oil-supply": 2,
+  "news/cyber": 2,
+  "reuters-business": 2,
   "news/Altria does not intend Imperial": 1,
-  "news/Core Scientific 8-K": 1,
+  "news/Baltic Exchange tanker report TD3C": 1,
   "news/Core Scientific common stock offering": 1,
   "news/FOMC December 9 hike": 1,
   "news/Frontline fourth quarter results date": 1,
-  "news/Helios CoreWeave delay": 1,
-  "news/IREN 6-K": 1,
+  "news/Hormuz reopen": 1,
   "news/IREN Microsoft Horizon accepted": 1,
-  "news/IREN at-the-market increase": 1,
+  "news/IREN at-the-market": 1,
   "news/IREN financing": 1,
   "news/Imperial Brands Altria extension": 1,
   "news/Japan Tobacco Imperial": 1,
-  "news/Melrose rival bid": 1,
-  "news/Micron guidance fiscal second quarter": 1,
   "news/Nebius prepayment financing": 1,
-  "news/Nebius proposed offering": 1,
-  "news/Nvidia Taiwan export shipments review": 1,
-  "news/Oracle Jupiter terminate lease": 1,
-  "news/Riot Platforms Rockdale financing": 1,
-  "news/S&P Nvidia downgrade": 1
+  "news/Nvidia Taiwan export shipments review": 1
  },
- "leads_1h": {},
+ "leads_1h": {
+  "official/new": 1,
+  "official/reviewed": 3
+ },
  "decisions_1h": {
-  "evaluated": 1,
-  "lead_dismissed": 3
+  "evaluated": 2,
+  "lead_dismissed": 1
  },
  "spend_1h": {
   "direct": [
@@ -128,24 +132,24 @@
    0.029
   ],
   "evaluate": [
-   1,
-   0.051
+   2,
+   0.077
   ],
   "explore": [
    104,
    0.6
   ],
   "research": [
-   3,
-   1.434
+   1,
+   0.409
   ],
   "thesis_extract": [
-   3,
-   0.006
+   1,
+   0.002
   ],
   "triage": [
-   27,
-   0.008
+   35,
+   0.011
   ]
  },
  "untriaged": 0,
@@ -271,10 +275,10 @@
  ],
  "allowance_usd": {
   "day": 19.23,
-  "left": 10.93,
+  "left": 10.9,
   "readers": 3.85,
   "explore": 1.36,
-  "evaluate": 1.05,
+  "evaluate": 1.02,
   "research": 2.92,
   "review": 0.96
  },
