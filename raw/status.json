@@ -1,53 +1,51 @@
 {
- "at": "2026-12-25T07:22:29",
+ "at": "2026-12-25T07:52:29",
  "started": "2026-12-25T02:50:29",
  "code": "25013136e3",
  "items_24h": {
   "news/diesel crack spread": 90,
-  "news/consumer-heat": 85,
+  "news/consumer-heat": 86,
   "news/supply-shocks": 66,
-  "news/Japan Tobacco Imperial": 59,
-  "gnews-roblox": 58,
-  "gnews-oil": 55,
-  "news/oil-supply": 54,
+  "gnews-roblox": 59,
+  "news/Japan Tobacco Imperial": 55,
+  "gnews-oil": 50,
+  "news/oil-supply": 50,
   "news/datacenters": 38,
-  "news/recalls": 37,
-  "news/takeovers": 34,
-  "news/Imperial Brands Altria extension": 33,
-  "news/animal-disease": 33,
+  "news/recalls": 38,
+  "news/takeovers": 33,
+  "news/Imperial Brands Altria extension": 32,
   "news/trade-rules": 32,
-  "news/chips": 30,
+  "news/animal-disease": 31,
   "news/collapses": 29,
-  "news/IREN financing": 28,
+  "news/chips": 28,
   "news/cyber": 27,
+  "news/IREN financing": 26,
   "news/UKMTO tanker struck": 24,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
   "news/David Jones preferred bidder": 23,
   "news/IREN 6-K": 22,
-  "reuters-business": 20,
-  "news/IREN registered direct offering": 19
+  "news/IREN registered direct offering": 19,
+  "news/Imperial Brands due diligence": 19
  },
  "leads_24h": {
   "emergency/dismissed": 1,
   "evaluated/dismissed": 1,
-  "filing/reviewed": 1,
-  "official/reviewed": 54,
-  "results/reviewed": 2
+  "official/reviewed": 53
  },
  "decisions_24h": {
   "closed": 1,
   "emergency_check": 1,
-  "evaluated": 22,
+  "evaluated": 21,
   "fast_lane": 1,
   "inbox_imported": 9,
   "lead_dismissed": 9,
-  "proposed": 6,
-  "read_twice": 38,
+  "proposed": 5,
+  "read_twice": 28,
   "submitted": 2,
   "thesis_killed": 3,
-  "thesis_opened": 6,
+  "thesis_opened": 5,
   "watch_rechecked": 4
  },
  "spend_24h": {
@@ -60,8 +58,8 @@
    0.06
   ],
   "evaluate": [
-   22,
-   0.653
+   21,
+   0.627
   ],
   "evaluate_emergency": [
    1,
@@ -72,12 +70,12 @@
    1.305
   ],
   "reader_a": [
-   8,
-   0.815
+   6,
+   0.583
   ],
   "reader_b": [
-   8,
-   0.806
+   6,
+   0.578
   ],
   "research": [
    8,
@@ -96,53 +94,53 @@
    0.018
   ],
   "triage": [
-   1225,
-   0.355
+   1201,
+   0.347
   ]
  },
  "items_1h": {
-  "news/UKMTO tanker struck": 7,
-  "news/oil-supply": 4,
-  "news/supply-shocks": 4,
+  "news/Applied Digital Delta Forge notes priced": 7,
+  "gnews-oil": 3,
+  "gnews-roblox": 3,
+  "news/Micron guidance fiscal second quarter": 3,
   "news/consumer-heat": 3,
+  "news/cyber": 3,
+  "news/oil-supply": 3,
   "news/trade-rules": 3,
+  "news/Nscale financing close": 2,
+  "news/Petronet inventory loss": 2,
   "news/Trump Media bitcoin sold": 2,
-  "news/cyber": 2,
-  "gnews-roblox": 1,
   "news/Core Scientific common stock offering": 1,
-  "news/Core Scientific lease amendment CoreWeav": 1,
-  "news/CoreWeave bond yield": 1,
   "news/DayOne IPO lenders": 1,
   "news/Frontline FRO fixtures": 1,
-  "news/GRAIL Galleri coverage insurer": 1,
-  "news/Hafnia TORM distribution payment": 1,
-  "news/IREN 6-K": 1,
   "news/IREN Mackenzie financing": 1,
-  "news/IREN financing prepayment": 1,
+  "news/IREN convertible": 1,
+  "news/IREN convertible notes pricing": 1,
   "news/IREN offering": 1,
-  "news/IREN prices offering": 1,
-  "news/IREN sales agreement increase": 1,
-  "news/Nscale financing close": 1,
-  "news/Nvidia NT 10-Q second": 1,
-  "news/Petronet inventory loss": 1,
-  "news/Project Jupiter air permit": 1
+  "news/IREN registered direct offering": 1,
+  "news/MARA convertible": 1,
+  "news/Melrose national security": 1,
+  "news/Nebius prepayment financing": 1,
+  "news/Nvidia resume shipments Malaysia": 1,
+  "news/Project Jupiter air permit": 1,
+  "news/Riot Platforms offering": 1
  },
  "leads_1h": {},
  "decisions_1h": {},
  "spend_1h": {
   "triage": [
-   33,
-   0.01
+   25,
+   0.008
   ]
  },
- "untriaged": 0,
+ "untriaged": 4,
  "missions_24h": {
   "done": 17
  },
  "missions_waiting": 0,
  "opus_queue": {
   "waiting": 3,
-  "oldest_hours": 47.4,
+  "oldest_hours": 47.9,
   "in_work": 0
  },
  "health": {},
@@ -160,15 +158,6 @@
   "orders_to_make": {}
  },
  "theses_24h": [
-  {
-   "id": 100,
-   "ticker": "FLO",
-   "dir": "long",
-   "tier": "small",
-   "p": 0.545,
-   "move": 5.5,
-   "source": "readers"
-  },
   {
    "id": 101,
    "ticker": "CSV",
@@ -274,7 +263,7 @@
   "research": 4.36,
   "review": 0.96
  },
- "borrow_list": 18677,
+ "borrow_list": 18594,
  "disk_free_gb": 92.9,
  "errors_since_start": {
   "tradebot.collectors._safe_page:250 WARNING": 11,
