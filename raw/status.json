@@ -1,46 +1,44 @@
 {
- "at": "2026-12-25T14:22:29",
+ "at": "2026-12-25T14:52:29",
  "started": "2026-12-25T02:50:29",
  "code": "25013136e3",
  "items_24h": {
-  "news/consumer-heat": 87,
-  "news/supply-shocks": 64,
-  "news/oil-supply": 46,
-  "news/datacenters": 41,
+  "news/consumer-heat": 86,
+  "news/supply-shocks": 65,
+  "news/oil-supply": 45,
+  "gnews-roblox": 40,
+  "news/datacenters": 40,
   "news/recalls": 40,
-  "gnews-oil": 38,
-  "gnews-roblox": 37,
-  "news/collapses": 32,
+  "gnews-oil": 39,
+  "news/collapses": 31,
   "news/IREN 6-K": 30,
   "news/cyber": 29,
   "news/diesel crack spread": 27,
-  "news/IREN financing": 26,
   "news/animal-disease": 25,
-  "news/Japan Tobacco Imperial": 24,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
-  "news/trade-rules": 22,
-  "news/chips": 21,
+  "news/IREN financing": 23,
+  "news/Japan Tobacco Imperial": 21,
+  "news/trade-rules": 21,
   "news/IREN registered direct offering": 20,
+  "news/chips": 18,
+  "news/strikes": 18,
   "reuters-business": 17,
   "news/IREN proposed offering": 16,
   "news/critical-minerals": 16,
-  "news/strikes": 16,
   "news/UKMTO tanker struck": 15
  },
  "leads_24h": {
   "evaluated/dismissed": 3,
-  "official/reviewed": 22
+  "official/reviewed": 21
  },
  "decisions_24h": {
-  "closed": 1,
-  "evaluated": 18,
-  "inbox_imported": 2,
+  "evaluated": 17,
+  "inbox_imported": 1,
   "lead_dismissed": 8,
   "proposed": 4,
   "read_twice": 19,
-  "submitted": 2,
   "thesis_opened": 4,
   "watch_rechecked": 1
  },
@@ -54,8 +52,8 @@
    0.145
   ],
   "evaluate": [
-   18,
-   0.592
+   17,
+   0.569
   ],
   "explore": [
    604,
@@ -82,43 +80,42 @@
    0.016
   ],
   "triage": [
-   928,
-   0.269
+   908,
+   0.264
   ]
  },
  "items_1h": {
-  "news/animal-disease": 4,
+  "gnews-roblox": 4,
+  "news/strikes": 4,
   "gnews-oil": 3,
-  "news/plant-outages": 3,
-  "news/IREN 6-K": 2,
-  "news/IREN financing": 2,
-  "news/consumer-heat": 2,
+  "news/animal-disease": 3,
+  "news/Core Scientific equity offering": 2,
+  "news/Galleri CMS national coverage": 2,
   "news/oil-supply": 2,
-  "news/recalls": 2,
-  "news/strikes": 2,
-  "news/supply-shocks": 2,
   "news/war risk premium Hormuz falls": 2,
   "news/Anthropic covered interest TeraWulf": 1,
   "news/Avisar Ben-Horin ZIM": 1,
-  "news/ByteDance data centre loans Johor": 1,
-  "news/CoreWeave missed payment": 1,
+  "news/Baltic Exchange weekly report": 1,
+  "news/CVR Energy Icahn shares sale": 1,
+  "news/CoreWeave bonds yield": 1,
   "news/GRAIL Galleri coverage insurer": 1,
-  "news/Hafnia TORM distribution payment": 1,
-  "news/IREN registered direct offering": 1,
-  "news/Icahn Enterprises bondholders": 1,
+  "news/IREN Mackenzie financing": 1,
+  "news/IREN financing": 1,
   "news/Japan Tobacco Imperial": 1,
-  "news/Myer capital raising": 1,
-  "news/Nebius asset-backed financing": 1,
-  "news/Oracle Jupiter terminate lease": 1,
-  "news/Oracle bond offering": 1,
-  "news/S&P Nvidia downgrade": 1
+  "news/Oracle Fitch BBB-": 1,
+  "news/TeraWulf equity offering": 1,
+  "news/Terner ZIM Hapag": 1,
+  "news/UKMTO tanker Hormuz": 1,
+  "news/Zim Avisar Ben-Horin": 1,
+  "news/Zim Defense Ministry Hapag": 1,
+  "news/biotech": 1,
+  "news/cyber": 1
  },
  "leads_1h": {
   "official/reviewed": 1
  },
  "decisions_1h": {
-  "evaluated": 1,
-  "read_twice": 1
+  "evaluated": 1
  },
  "spend_1h": {
   "dossier": [
@@ -133,20 +130,12 @@
    72,
    0.36
   ],
-  "reader_a": [
-   1,
-   0.028
-  ],
-  "reader_b": [
-   1,
-   0.023
-  ],
   "triage": [
-   35,
-   0.011
+   23,
+   0.007
   ]
  },
- "untriaged": 0,
+ "untriaged": 3,
  "missions_24h": {
   "done": 41
  },
@@ -267,7 +256,7 @@
   "research": 2.92,
   "review": 0.96
  },
- "borrow_list": 18595,
+ "borrow_list": 18589,
  "disk_free_gb": 92.9,
  "errors_since_start": {
   "tradebot.collectors._safe_page:250 WARNING": 15,
