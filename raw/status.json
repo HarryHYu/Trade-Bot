@@ -1,19 +1,18 @@
 {
- "at": "2026-12-25T18:52:29",
+ "at": "2026-12-25T19:22:29",
  "started": "2026-12-25T02:50:29",
  "code": "25013136e3",
  "items_24h": {
   "news/consumer-heat": 75,
-  "news/supply-shocks": 52,
+  "news/supply-shocks": 55,
   "gnews-oil": 43,
   "news/recalls": 41,
-  "news/oil-supply": 39,
+  "news/oil-supply": 38,
   "gnews-roblox": 35,
-  "news/IREN 6-K": 30,
+  "news/IREN 6-K": 31,
   "news/cyber": 28,
-  "news/datacenters": 28,
+  "news/plant-outages": 28,
   "news/collapses": 27,
-  "news/plant-outages": 27,
   "news/animal-disease": 25,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
@@ -21,13 +20,14 @@
   "news/trade-rules": 19,
   "news/IREN registered direct offering": 18,
   "news/IREN proposed offering": 17,
-  "news/IREN financing": 16,
-  "news/Japan Tobacco Imperial": 16,
-  "news/UKMTO tanker struck": 16,
+  "news/UKMTO tanker struck": 17,
+  "news/datacenters": 16,
+  "news/Japan Tobacco Imperial": 15,
   "news/strikes": 15,
+  "reuters-business": 15,
+  "news/IREN financing": 14,
   "news/box-office": 14,
-  "news/critical-minerals": 14,
-  "reuters-business": 14
+  "news/critical-minerals": 14
  },
  "leads_24h": {
   "evaluated/dismissed": 3,
@@ -80,64 +80,46 @@
    0.016
   ],
   "triage": [
-   795,
-   0.238
+   775,
+   0.233
   ]
  },
  "items_1h": {
-  "news/plant-outages": 4,
-  "news/consumer-heat": 3,
+  "news/plant-outages": 3,
   "news/recalls": 3,
-  "news/IREN Mackenzie financing": 2,
-  "news/Iran US agreement Qatar": 2,
-  "news/Nebius prepayment financing": 2,
+  "news/supply-shocks": 3,
+  "news/Micron guidance fiscal second quarter": 2,
+  "news/TeraWulf notes pricing": 2,
+  "news/consumer-heat": 2,
   "news/trade-rules": 2,
   "gnews-roblox": 1,
-  "news/BIS license Malaysia data center guidanc": 1,
-  "news/Blue Owl Oracle": 1,
-  "news/CVR Energy Icahn shares sale": 1,
+  "news/Bloom Energy order cancel": 1,
   "news/Core Scientific lease amendment CoreWeav": 1,
-  "news/CoreWeave equity offering": 1,
   "news/Frontline FRO fixtures": 1,
+  "news/GRAIL Galleri coverage insurer": 1,
+  "news/Hormuz reopen agreement Iran US": 1,
   "news/Hormuz reopening agreement": 1,
-  "news/IREN Mackenzie": 1,
-  "news/IREN financing": 1,
-  "news/IREN prices offering": 1,
-  "news/IREN proposed offering": 1,
-  "news/Nebius asset-backed financing": 1,
+  "news/IREN 6-K": 1,
+  "news/IREN at-the-market increase": 1,
+  "news/Nscale financing": 1,
   "news/Oman Iran Hormuz deal reached": 1,
   "news/Oracle Jupiter force majeure": 1,
-  "news/Oracle third-party capacity": 1,
   "news/Search: Nscale financing Nvidia guarante": 1,
-  "news/TeraWulf notes pricing": 1
+  "news/TAE merger vote result": 1,
+  "news/TD3C Baltic VLCC": 1,
+  "news/UKMTO tanker struck": 1,
+  "news/collapses": 1,
+  "news/crop-weather": 1
  },
  "leads_1h": {},
- "decisions_1h": {
-  "evaluated": 1
- },
+ "decisions_1h": {},
  "spend_1h": {
-  "direct": [
-   1,
-   0.065
-  ],
-  "dossier": [
-   6,
-   0.022
-  ],
-  "evaluate": [
-   1,
-   0.039
-  ],
-  "explore": [
-   78,
-   0.672
-  ],
   "triage": [
-   26,
-   0.008
+   23,
+   0.007
   ]
  },
- "untriaged": 0,
+ "untriaged": 1,
  "missions_24h": {
   "done": 47
  },
@@ -236,7 +218,7 @@
  "errors_since_start": {
   "tradebot.collectors._safe_page:250 WARNING": 18,
   "tradebot.earnings.implied_move:62 WARNING": 15,
-  "tradebot.telegram.listen_forever:484 ConnectError": 8,
+  "tradebot.telegram.listen_forever:484 ConnectError": 10,
   "tradebot.run:39 ConnectError": 1
  }
 }
