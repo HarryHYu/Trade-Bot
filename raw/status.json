@@ -1,47 +1,47 @@
 {
- "at": "2026-12-25T13:22:29",
+ "at": "2026-12-25T13:52:29",
  "started": "2026-12-25T02:50:29",
  "code": "25013136e3",
  "items_24h": {
-  "news/consumer-heat": 92,
-  "news/supply-shocks": 66,
-  "gnews-roblox": 47,
-  "news/oil-supply": 47,
-  "gnews-oil": 40,
+  "news/consumer-heat": 91,
+  "news/supply-shocks": 65,
+  "news/oil-supply": 45,
+  "gnews-roblox": 43,
+  "gnews-oil": 42,
   "news/datacenters": 40,
-  "news/recalls": 39,
-  "news/collapses": 33,
-  "news/diesel crack spread": 33,
-  "news/cyber": 30,
-  "news/IREN 6-K": 28,
-  "news/Japan Tobacco Imperial": 27,
+  "news/recalls": 40,
+  "news/collapses": 32,
+  "news/IREN 6-K": 30,
+  "news/cyber": 29,
+  "news/diesel crack spread": 29,
   "news/animal-disease": 27,
-  "news/IREN financing": 24,
+  "news/IREN financing": 25,
+  "news/Japan Tobacco Imperial": 25,
+  "news/trade-rules": 24,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
-  "news/chips": 23,
-  "news/trade-rules": 23,
-  "news/IREN registered direct offering": 19,
-  "news/Imperial Brands Altria extension": 17,
+  "news/chips": 21,
+  "news/IREN registered direct offering": 20,
   "news/UKMTO tanker struck": 17,
-  "news/critical-minerals": 17,
+  "reuters-business": 17,
   "news/IREN proposed offering": 16,
-  "reuters-business": 16
+  "news/critical-minerals": 16,
+  "news/Imperial Brands Altria extension": 15
  },
  "leads_24h": {
   "evaluated/dismissed": 3,
-  "official/reviewed": 24
+  "official/reviewed": 23
  },
  "decisions_24h": {
   "closed": 1,
-  "evaluated": 19,
+  "evaluated": 18,
   "inbox_imported": 2,
   "lead_dismissed": 8,
-  "proposed": 5,
-  "read_twice": 28,
+  "proposed": 4,
+  "read_twice": 19,
   "submitted": 2,
-  "thesis_opened": 5,
+  "thesis_opened": 4,
   "watch_rechecked": 1
  },
  "spend_24h": {
@@ -54,20 +54,20 @@
    0.127
   ],
   "evaluate": [
-   19,
-   0.602
+   18,
+   0.577
   ],
   "explore": [
    532,
    3.135
   ],
   "reader_a": [
-   6,
-   0.583
+   5,
+   0.421
   ],
   "reader_b": [
-   6,
-   0.578
+   5,
+   0.42
   ],
   "research": [
    8,
@@ -82,54 +82,61 @@
    0.016
   ],
   "triage": [
-   976,
-   0.281
+   955,
+   0.275
   ]
  },
  "items_1h": {
-  "news/cyber": 8,
-  "news/oil-supply": 5,
-  "gnews-roblox": 4,
-  "news/consumer-heat": 4,
+  "news/cyber": 7,
+  "news/consumer-heat": 5,
+  "gnews-oil": 3,
   "news/Frontline fourth quarter results date": 3,
-  "news/David Jones preferred bidder": 2,
-  "news/Baltic Exchange tanker report TD3C": 1,
-  "news/Core Scientific 8-K": 1,
-  "news/Hormuz reopen": 1,
-  "news/IREN at-the-market": 1,
-  "news/Japan Tobacco Imperial": 1,
+  "news/plant-outages": 3,
+  "news/recalls": 3,
+  "gnews-roblox": 2,
+  "news/IREN 6-K": 2,
+  "news/animal-disease": 2,
+  "news/neocloud financing": 2,
+  "news/oil-supply": 2,
+  "news/supply-shocks": 2,
+  "news/ByteDance data centre loans Johor": 1,
+  "news/CoreWeave missed payment": 1,
+  "news/Hafnia TORM distribution payment": 1,
+  "news/IREN financing": 1,
+  "news/IREN registered direct offering": 1,
+  "news/Icahn Enterprises bondholders": 1,
+  "news/Myer capital raising": 1,
+  "news/Nebius asset-backed financing": 1,
   "news/Nscale Monarch financing": 1,
   "news/Nscale financing": 1,
-  "news/Zim golden share": 1,
-  "news/animal-disease": 1,
-  "news/box-office": 1,
-  "news/chips": 1,
-  "news/collapses": 1,
-  "news/neocloud financing": 1,
-  "news/plant-outages": 1,
-  "news/recalls": 1,
-  "news/supply-shocks": 1,
-  "reuters-business": 1,
-  "roblox/top-earning": 1,
-  "roblox/top-playing-now": 1
+  "news/Oracle Jupiter terminate lease": 1,
+  "news/Oracle bond offering": 1,
+  "news/S&P Nvidia downgrade": 1
  },
- "leads_1h": {
-  "official/reviewed": 4
- },
+ "leads_1h": {},
  "decisions_1h": {
-  "evaluated": 2
+  "evaluated": 1,
+  "read_twice": 1
  },
  "spend_1h": {
   "evaluate": [
-   2,
-   0.048
+   1,
+   0.022
+  ],
+  "reader_a": [
+   1,
+   0.028
+  ],
+  "reader_b": [
+   1,
+   0.023
   ],
   "triage": [
-   32,
-   0.01
+   40,
+   0.011
   ]
  },
- "untriaged": 2,
+ "untriaged": 1,
  "missions_24h": {
   "done": 35
  },
@@ -154,15 +161,6 @@
   "orders_to_make": {}
  },
  "theses_24h": [
-  {
-   "id": 101,
-   "ticker": "CSV",
-   "dir": "long",
-   "tier": "small",
-   "p": 0.56,
-   "move": 3.9,
-   "source": "readers"
-  },
   {
    "id": 102,
    "ticker": "CVI",
@@ -252,8 +250,8 @@
  ],
  "allowance_usd": {
   "day": 19.23,
-  "left": 10.87,
-  "readers": 3.85,
+  "left": 10.81,
+  "readers": 3.79,
   "explore": 1.36,
   "evaluate": 1.0,
   "research": 2.92,
