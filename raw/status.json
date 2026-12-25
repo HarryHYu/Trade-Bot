@@ -1,37 +1,38 @@
 {
- "at": "2026-12-25T17:22:29",
+ "at": "2026-12-25T17:52:29",
  "started": "2026-12-25T02:50:29",
  "code": "25013136e3",
  "items_24h": {
-  "news/consumer-heat": 81,
-  "news/supply-shocks": 58,
+  "news/consumer-heat": 78,
+  "news/supply-shocks": 57,
+  "gnews-oil": 43,
   "news/oil-supply": 42,
-  "gnews-oil": 41,
   "news/recalls": 39,
-  "gnews-roblox": 37,
-  "news/IREN 6-K": 31,
+  "gnews-roblox": 35,
   "news/datacenters": 31,
-  "news/collapses": 30,
-  "news/cyber": 28,
-  "news/animal-disease": 24,
+  "news/IREN 6-K": 30,
+  "news/collapses": 29,
+  "news/cyber": 29,
+  "news/animal-disease": 25,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
+  "news/plant-outages": 23,
   "news/IREN registered direct offering": 20,
-  "news/Japan Tobacco Imperial": 20,
-  "news/diesel crack spread": 20,
-  "news/plant-outages": 20,
+  "news/trade-rules": 20,
+  "news/Japan Tobacco Imperial": 19,
   "news/IREN financing": 18,
-  "news/UKMTO tanker struck": 18,
-  "news/trade-rules": 18,
-  "news/IREN proposed offering": 17,
-  "reuters-business": 17,
+  "reuters-business": 18,
+  "news/UKMTO tanker struck": 17,
+  "news/IREN proposed offering": 16,
   "news/strikes": 16,
-  "news/box-office": 15
+  "news/diesel crack spread": 15,
+  "news/critical-minerals": 14
  },
  "leads_24h": {
   "evaluated/dismissed": 3,
-  "official/reviewed": 18
+  "official/new": 1,
+  "official/reviewed": 17
  },
  "decisions_24h": {
   "evaluated": 15,
@@ -80,43 +81,45 @@
    0.016
   ],
   "triage": [
-   831,
-   0.246
+   823,
+   0.245
   ]
  },
  "items_1h": {
-  "news/plant-outages": 5,
-  "news/IREN Mackenzie financing": 4,
-  "news/consumer-heat": 4,
-  "news/UKMTO tanker struck Hormuz": 3,
-  "gnews-oil": 2,
-  "news/CoreWeave missed payment": 2,
+  "news/plant-outages": 4,
+  "gnews-oil": 3,
   "news/IREN 6-K": 2,
-  "news/Micron guidance fiscal second quarter": 2,
-  "news/Riot Platforms offering": 2,
-  "news/recalls": 2,
+  "news/Icahn Enterprises exchange offer": 2,
+  "news/Oracle S&P outlook negative": 2,
+  "news/consumer-heat": 2,
+  "news/trade-rules": 2,
   "news/Bloom Energy 8-K": 1,
   "news/Bloom Energy 8-K order": 1,
+  "news/Core Scientific lease amendment CoreWeav": 1,
+  "news/CoreWeave missed payment": 1,
+  "news/Hormuz reopen agreement Iran US": 1,
+  "news/IREN Mackenzie": 1,
+  "news/IREN Mackenzie financing": 1,
   "news/IREN Microsoft contract": 1,
-  "news/IREN Microsoft financing": 1,
-  "news/Icahn Enterprises exchange offer": 1,
-  "news/Icahn margin loan": 1,
-  "news/Iran US agreement Qatar": 1,
+  "news/IREN financing data center loan": 1,
+  "news/Nvidia resume shipments Malaysia": 1,
   "news/Nvidia self-report Gigabyte": 1,
   "news/Oracle Jupiter terminate lease": 1,
-  "news/Raylan Finance notes": 1,
-  "news/S&P Nvidia downgrade": 1,
-  "news/Search: Nscale financing Nvidia guarante": 1,
-  "news/TeraWulf notes pricing": 1,
+  "news/Oracle OpenAI contract": 1,
+  "news/Riot Platforms offering": 1,
   "news/UKMTO tanker struck": 1,
-  "news/Zim Hapag Terner": 1
+  "news/animal-disease": 1,
+  "news/box-office": 1,
+  "news/crop-weather": 1
  },
- "leads_1h": {},
+ "leads_1h": {
+  "official/new": 1
+ },
  "decisions_1h": {},
  "spend_1h": {
   "triage": [
-   31,
-   0.01
+   28,
+   0.009
   ]
  },
  "untriaged": 1,
