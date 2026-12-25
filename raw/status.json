@@ -1,33 +1,33 @@
 {
- "at": "2026-12-25T02:22:28",
- "started": "2026-12-24T20:50:29",
- "code": "7a6e705083",
+ "at": "2026-12-25T02:52:29",
+ "started": "2026-12-25T02:50:29",
+ "code": "25013136e3",
  "items_24h": {
-  "news/diesel crack spread": 116,
-  "news/consumer-heat": 90,
+  "news/diesel crack spread": 113,
+  "news/consumer-heat": 88,
   "news/supply-shocks": 67,
   "news/Japan Tobacco Imperial": 61,
   "gnews-roblox": 57,
   "news/oil-supply": 56,
   "gnews-oil": 55,
-  "news/animal-disease": 41,
-  "news/datacenters": 35,
-  "news/trade-rules": 35,
+  "news/animal-disease": 39,
+  "news/datacenters": 36,
+  "news/recalls": 35,
   "news/IREN financing": 34,
-  "news/recalls": 34,
   "news/Imperial Brands Altria extension": 33,
-  "news/cyber": 33,
+  "news/trade-rules": 33,
+  "news/cyber": 32,
   "news/takeovers": 32,
-  "news/chips": 27,
+  "news/chips": 26,
   "news/collapses": 26,
   "news/David Jones preferred bidder": 24,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
   "news/Imperial Brands due diligence": 22,
-  "reuters-business": 21,
+  "reuters-business": 22,
   "news/strikes": 18,
-  "news/IREN at-the-market increase": 17
+  "news/Micron guidance fiscal second quarter": 17
  },
  "leads_24h": {
   "emergency/dismissed": 1,
@@ -39,13 +39,12 @@
  "decisions_24h": {
   "closed": 1,
   "emergency_check": 1,
-  "evaluated": 23,
+  "evaluated": 22,
   "fast_lane": 1,
   "inbox_imported": 9,
   "lead_dismissed": 12,
   "proposed": 6,
   "read_twice": 38,
-  "research_interrupted": 1,
   "submitted": 2,
   "thesis_killed": 3,
   "thesis_opened": 6,
@@ -61,8 +60,8 @@
    0.037
   ],
   "evaluate": [
-   23,
-   0.651
+   22,
+   0.631
   ],
   "evaluate_emergency": [
    1,
@@ -89,71 +88,65 @@
    0.354
   ],
   "selftest": [
-   30,
-   0.243
+   29,
+   0.244
   ],
   "thesis_extract": [
    12,
    0.024
   ],
   "triage": [
-   1328,
-   0.378
+   1312,
+   0.374
   ]
  },
  "items_1h": {
   "news/IREN registered direct offering": 3,
-  "gnews-roblox": 2,
+  "news/supply-shocks": 3,
+  "news/FOMC December 9 hike": 2,
   "news/IREN 6-K": 2,
-  "news/IREN Mackenzie financing": 2,
-  "news/Imperial Brands due diligence": 2,
-  "news/Nvidia NT 10-Q second": 2,
+  "news/TeraWulf pricing senior secured notes": 2,
+  "news/biotech": 2,
   "news/consumer-heat": 2,
-  "news/supply-shocks": 2,
-  "news/Baltic Exchange weekly report": 1,
-  "news/Bloom Energy order cancel": 1,
+  "gnews-roblox": 1,
+  "news/Baltic TD3C": 1,
+  "news/Bloom Energy Oracle": 1,
+  "news/Core Scientific common stock offering": 1,
   "news/Core Scientific project bond pricing": 1,
-  "news/Hormuz reopening agreement": 1,
+  "news/Entity List Malaysia Singapore AI server": 1,
+  "news/GRAIL Galleri coverage insurer": 1,
   "news/Hormuz transits resume Kpler": 1,
   "news/IREN at-the-market": 1,
-  "news/IREN convertible notes pricing": 1,
   "news/IREN financing": 1,
-  "news/Imperial Brands Altria extension": 1,
+  "news/Imperial Brands due diligence": 1,
+  "news/Iran Oman Hormuz talks": 1,
+  "news/Iris 2 documento di offerta Consob": 1,
   "news/Japan Tobacco Imperial": 1,
   "news/Melrose national security": 1,
-  "news/Nvidia 10-Q filed": 1,
-  "news/Nvidia self-report Gigabyte": 1,
-  "news/OpenAI CoreWeave contract": 1,
-  "news/Petronet board meeting results": 1,
-  "news/Riot Platforms Rockdale financing": 1,
-  "news/TeraWulf prices senior secured notes": 1
+  "news/Micron guidance fiscal second quarter": 1,
+  "news/Nebius prepayment financing": 1,
+  "news/Nvidia NT 10-Q second": 1
  },
  "leads_1h": {},
- "decisions_1h": {
-  "lead_dismissed": 1
- },
+ "decisions_1h": {},
  "spend_1h": {
-  "research": [
-   1,
-   0.62
-  ],
-  "thesis_extract": [
-   1,
-   0.002
+  "selftest": [
+   7,
+   0.061
   ],
   "triage": [
-   27,
+   31,
    0.008
   ]
  },
- "untriaged": 0,
+ "untriaged": 1,
  "missions_24h": {
   "done": 11
  },
  "missions_waiting": 6,
  "opus_queue": {
   "waiting": 3,
-  "oldest_hours": 42.4,
+  "oldest_hours": 42.9,
   "in_work": 0
  },
  "health": {},
@@ -278,19 +271,16 @@
  ],
  "allowance_usd": {
   "day": 19.23,
-  "left": 15.31,
+  "left": 15.24,
   "readers": 3.85,
   "explore": 3.94,
   "evaluate": 1.26,
   "research": 4.36,
   "review": 0.96
  },
- "borrow_list": 18787,
+ "borrow_list": 18745,
  "disk_free_gb": 93.0,
  "errors_since_start": {
-  "tradebot.collectors._safe_page:240 WARNING": 101,
-  "tradebot.telegram.listen_forever:484 ConnectError": 2,
-  "tradebot.telegram.listen_forever:470 WARNING": 1,
-  "tradebot.telegram.listen_forever:484 ReadTimeout": 1
+  "tradebot.run:39 ConnectError": 1
  }
 }
