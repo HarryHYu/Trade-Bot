@@ -658,6 +658,11 @@ def came_true(judgement: dict[str, Any]) -> bool | None:
     return judgement["signal"] == "played_out" and judgement["verdict"] not in ("reasoning_error", "signal_missed")
 
 
+def said_nothing(judgement: dict[str, Any]) -> bool:
+    """The idea never named what should happen, so no later day can tell whether it was right (the look-back marks its notes that way)."""
+    return came_true(judgement) is None and str(judgement.get("notes", "")).startswith("[no real reason]")
+
+
 def thesis_summary(today: str | None = None) -> str:
     """PRIMARY success measure: was our reason right? From review-shift judgements, not prices. Price agreement is shown
     separately; a right thesis swamped by an external factor counts as right, with the factor recorded."""
@@ -682,7 +687,7 @@ def thesis_summary(today: str | None = None) -> str:
         by_src.setdefault(l.get("stage") or l.get("source", "manual"), []).append(bool(came_true(j)))
     kept, thrown = ([bool(came_true(j)) for l, j, _ in testable if (l["stance"] == "rejected") == out] for out in (False, True))
     lines = [f"Thesis right (our stated reason happened and our reasoning held): {sum(kept)}/{len(kept)} of the ideas we kept"
-             + (f"; {sum(thrown)}/{len(thrown)} of those we threw away came true all the same" if thrown else "") + f" ({len(rows) - len(testable)} still unclear)",
+             + (f"; {sum(thrown)}/{len(thrown)} of those we threw away came true all the same" if thrown else "") + f" ({len(rows) - len(testable) - (mute := sum(said_nothing(r[1]) for r in rows))} too early to tell, {mute} never said what should happen)",
              f"- right thesis, price went against us (external factor): {len(swamped)}",
              f"- price went our way for the wrong reason (lucky, not counted as right): {len(lucky)}"]
     lines += [f"- {src}: {sum(v)}/{len(v)} theses right" for src, v in sorted(by_src.items())]

@@ -32,3 +32,11 @@ Real causes of big moves the desk judged, and what preceded them.
 - For the models: Before an FDA decision, compare how successive 10-Qs describe the FDA meetings: a reassuring sentence had vanished before one rejection. After a rejection there is no second fall to be seen (25 cases since 2022, too few to be sure).
 - Our call: none (saw only after). Date known beforehand: yes; clue moderate.
 - Sources: https://www.stocktitan.net/news/PRAX/praxis-precision-medicines-provides-regulatory-and-clinical-gp8acjm5rl1p.html https://www.sec.gov/Archives/edgar/data/1689548/000168954826000099/prax-20261215.htm https://www.sec.gov/Archives/edgar/data/1689548/000168954826000101/prax-20261221.htm
+
+## MP from 2026-12-24: +11% in three and a half hours (thrown away by Claude Code for a wrong reason)
+- What actually moved it: at 17:38 UTC, 22 minutes before the early close, NBC reported that Trump will sign the chip-export bill S.6088 after all. China had been reported to weigh a rare-earth ban if it became law. MP Materials went from 37.38 (14:35 UTC) to 41.56 at the close and 43 after hours, USA Rare Earth and Energy Fuels alike; Applied Materials and Lam slipped about 1%.
+- Early signs (observable beforehand): the House had passed the bill 331 to 0 and the Senate without a vote against, so a veto could be overruled. Chip equipment had fallen 4 to 10% on the day of the vote and hardly came back when Trump voiced doubts: that market took the law as certain.
+- Look for next time: count the votes before believing the odds of a veto. Compare two markets that depend on the same decision; if one treats it as certain and the other does not, one of them is wrong. A price can jump on the decision itself, long before what people fear from it happens.
+- For the models: A law passed with more than two thirds in both houses survives a veto, whatever betting markets say about one. When two groups of stocks depend on the same decision and only one has moved, ask which is wrong. One case.
+- Our call: rejected long at 37.38, "67% veto, 14% signature" taken from a betting market. The ban itself had not come by 25 December.
+- Sources: https://www.nbcnews.com/business/economy/trump-sign-export-controls-bill-reservations-rcna616312 https://www.koreatimes.co.kr/world/20261225/trump-to-sign-bill-restricting-chinas-access-to-ai-chips-beijing-threatens-retaliation

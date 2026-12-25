@@ -63,10 +63,11 @@ def test_what_was_judged_here_shows_without_asking_for_prices(world, monkeypatch
     J = lambda signal, verdict, **k: dict(verdict=verdict, signal=signal, cause="driver", notes="n", judged="2026-12-24", actual_driver="the port reopened | for real") | k
     row = lambda i, t, stance, j=None, **k: dict(id=i, ticker=t, flagged="2026-12-20", stance=stance, idea="ships wait", source="sonnet", benchmark="SPY", ref=1.0) | ({"judgement": j} if j else {}) | k
     ledger.save("leads", [row("L1", "AAA", "watch_long"), row("L2", "BBB", "watch_short", J("failed", "lucky")), row("L3", "CCC", "rejected", J("played_out", "right_reason")),
-                          row("L4", "DDD", "watch_short", J("unclear", "unrelated")), row("L5", "EEE", "short", J("played_out", "signal_missed"))])
+                          row("L4", "DDD", "watch_short", J("unclear", "unrelated")), row("L5", "EEE", "short", J("played_out", "signal_missed")),
+                          row("L6", "FFF", "rejected", J("unclear", "unrelated", notes="[no real reason] only repeats the filing"))])
     ledger._judgements_file().write_text(json.dumps({"L1|AAA|2026-12-20": J("played_out", "right_reason") | {"ticker": "AAA", "flagged": "2026-12-20"}}))
     text = page.build()["README.md"]
-    assert "**1 of 3 (33%)** of the ideas we kept" in text and "threw away, 1 of 1 (100%) came true all the same" in text and "Another 1 cannot" in text
+    assert "**1 of 3 (33%)** of the ideas we kept" in text and "threw away, 1 of 1 (100%) came true all the same" in text and "Another 1 cannot be told yet, and 1 never said what should happen" in text
     assert "- **AAA: right**, 20 Dec  \n  We said: ships wait  \n  What happened: the port reopened \\| for real\n" in text and "BBB: wrong" in text and "**CCC:" not in text and not asked
 
 

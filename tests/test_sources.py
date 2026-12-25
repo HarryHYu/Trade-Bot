@@ -34,6 +34,28 @@ def test_an_error_page_is_not_news(tmp_path, monkeypatch):
     assert "Mozilla" not in seen[0]          # the SEC wants to know who asks
 
 
+def test_a_page_that_keeps_failing_is_left_alone_for_six_hours(monkeypatch):
+    import datetime as dt
+    from types import SimpleNamespace
+    from tradebot import collectors
+    clock, asked, down = [dt.datetime(2026, 12, 25)], [], [True]
+
+    def fetch(s):
+        asked.append(s.id)
+        return 1 / 0 if down[0] else {"title": "changed"}
+    monkeypatch.setattr(collectors, "utcnow", lambda: clock[0])
+    monkeypatch.setattr(collectors, "_FAILED", {})
+    monkeypatch.setattr(sources, "fetch_web_page", fetch)
+    page = SimpleNamespace(id=7, key="https://x.example")
+    for _ in range(36):                                 # six hours, every ten minutes
+        assert collectors._safe_page(page) is None
+        clock[0] += dt.timedelta(minutes=10)
+    assert len(asked) == 3
+    clock[0] += dt.timedelta(minutes=20)
+    down[0] = False
+    assert collectors._safe_page(page) == {"title": "changed"} == collectors._safe_page(page) and len(asked) == 5
+
+
 def _web(monkeypatch, answers, addresses):
     import httpx
     asked = []

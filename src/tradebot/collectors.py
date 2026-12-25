@@ -232,10 +232,20 @@ def run_all() -> dict[str, int]:
     return counts
 
 
+_FAILED: dict[int, tuple[int, dt.datetime]] = {}
+
+
 def _safe_page(s):
+    """A page that failed three times in a row is asked again only every six hours: some sites refuse programs, and three such pages were asked 144 times a day each."""
     from .sources import fetch_web_page
+    n, at = _FAILED.get(s.id, (0, utcnow()))
+    if n >= 3 and utcnow() - at < dt.timedelta(hours=6):
+        return None
     try:
-        return fetch_web_page(s)
+        item = fetch_web_page(s)
+        _FAILED.pop(s.id, None)
+        return item
     except Exception as e:
+        _FAILED[s.id] = (n + 1, utcnow())
         log.warning("web page %s failed: %s", s.key, e)
         return None

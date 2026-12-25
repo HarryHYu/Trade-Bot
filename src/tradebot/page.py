@@ -102,10 +102,11 @@ def _reasons() -> list[str]:
     if not said:
         return ["Nothing judged yet.", ""]
     kept, thrown = ([ok for x, ok in said if (x["stance"] == "rejected") == out] for out in (False, True))
+    mute = sum(ledger.said_nothing(x["judgement"]) for x, _ in known)
     share = lambda v: f"{sum(v)} of {len(v)} ({sum(v) / len(v):.0%})" if v else "none yet"
     out = [f"**{share(kept)}** of the ideas we kept and could check. Of the ideas we threw away, {share(thrown)} came true all the same: no sign so far that our choosing helps. "
            if thrown and kept and sum(thrown) / len(thrown) >= sum(kept) / len(kept) else f"**{share(kept)}** of the ideas we kept and could check. Of the ideas we threw away, {share(thrown)} came true. ",
-           f"Another {len(known) - len(said)} cannot be told yet. Right does not mean money made: often the price had moved before us.", ""]
+           f"Another {len(known) - len(said) - mute} cannot be told yet" + (f", and {mute} never said what should happen, so nobody can check them" if mute else "") + ". Right does not mean money made: often the price had moved before us.", ""]
     last: dict[str, tuple[dict[str, Any], bool]] = {}
     for x, ok in sorted(said, key=lambda y: y[0]["flagged"], reverse=True):
         if x["stance"] != "rejected":
