@@ -1,38 +1,39 @@
 {
- "at": "2026-12-25T08:52:29",
+ "at": "2026-12-25T09:22:29",
  "started": "2026-12-25T02:50:29",
  "code": "25013136e3",
  "items_24h": {
-  "news/diesel crack spread": 87,
+  "news/diesel crack spread": 88,
   "news/consumer-heat": 84,
   "news/supply-shocks": 66,
-  "gnews-roblox": 60,
-  "news/Japan Tobacco Imperial": 48,
-  "news/oil-supply": 48,
-  "gnews-oil": 46,
-  "news/datacenters": 39,
+  "gnews-roblox": 56,
+  "news/oil-supply": 47,
+  "news/Japan Tobacco Imperial": 46,
+  "gnews-oil": 45,
+  "news/datacenters": 40,
   "news/recalls": 37,
   "news/trade-rules": 32,
   "news/collapses": 31,
-  "news/animal-disease": 29,
+  "news/animal-disease": 27,
   "news/cyber": 27,
-  "news/Imperial Brands Altria extension": 26,
   "news/chips": 26,
   "news/IREN financing": 25,
-  "news/takeovers": 25,
-  "news/UKMTO tanker struck": 24,
+  "news/Imperial Brands Altria extension": 25,
+  "news/UKMTO tanker struck": 25,
+  "news/IREN 6-K": 24,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
   "news/David Jones preferred bidder": 23,
-  "news/IREN 6-K": 22,
-  "news/critical-minerals": 20,
-  "news/IREN registered direct offering": 19
+  "news/takeovers": 20,
+  "news/IREN registered direct offering": 19,
+  "news/critical-minerals": 18
  },
  "leads_24h": {
   "emergency/dismissed": 1,
   "evaluated/dismissed": 1,
-  "official/reviewed": 46
+  "evaluated/new": 2,
+  "official/reviewed": 42
  },
  "decisions_24h": {
   "closed": 1,
@@ -50,24 +51,24 @@
  },
  "spend_24h": {
   "direct": [
-   1,
-   0.065
+   2,
+   0.12
   ],
   "dossier": [
-   17,
-   0.06
+   23,
+   0.081
   ],
   "evaluate": [
    19,
-   0.567
+   0.597
   ],
   "evaluate_emergency": [
    1,
    0.008
   ],
   "explore": [
-   230,
-   1.305
+   343,
+   1.897
   ],
   "reader_a": [
    6,
@@ -86,61 +87,81 @@
    0.354
   ],
   "selftest": [
-   14,
-   0.123
+   7,
+   0.061
   ],
   "thesis_extract": [
    9,
    0.018
   ],
   "triage": [
-   1150,
-   0.33
+   1130,
+   0.324
   ]
  },
  "items_1h": {
+  "evaluator": 2,
   "gnews-roblox": 2,
-  "news/Altria does not intend Imperial": 2,
+  "news/IREN 6-K": 2,
   "news/collapses": 2,
-  "news/critical-minerals": 2,
-  "news/oil-supply": 2,
+  "news/datacenters": 2,
+  "news/diesel crack spread": 2,
   "news/supply-shocks": 2,
-  "reuters-business": 2,
-  "news/Baltic Exchange tanker report TD3C": 1,
   "news/Baltic Exchange weekly report": 1,
+  "news/Blaize private placement": 1,
   "news/Blaize reverse split": 1,
   "news/Core Scientific common stock offering": 1,
-  "news/Hormuz agreement Iran": 1,
+  "news/Core Scientific project bond pricing": 1,
   "news/Hormuz transits Kpler": 1,
-  "news/IREN 424B5": 1,
-  "news/IREN Mackenzie": 1,
-  "news/IREN Mackenzie extension": 1,
   "news/IREN Microsoft financing": 1,
+  "news/IREN Microsoft prepayment": 1,
+  "news/IREN convertible": 1,
   "news/IREN proposed offering": 1,
   "news/Imperial Brands Altria extension": 1,
-  "news/Megaspeed indictment": 1,
-  "news/Nasdaq-100 annual reconstitution CoreWea": 1,
-  "news/Nscale financing closes": 1,
-  "news/Nvidia Megaspeed revenue reclassified": 1,
-  "news/Oracle Jupiter force majeure": 1,
-  "news/Oracle capex lease": 1
+  "news/Imperial Brands due diligence": 1,
+  "news/Microsoft third-party capacity delays Ho": 1,
+  "news/Oracle S&P outlook negative": 1,
+  "news/Project Jupiter cancel": 1,
+  "news/Riot Platforms Rockdale financing": 1,
+  "news/Riot Platforms offering": 1,
+  "news/UKMTO tanker struck": 1
  },
- "leads_1h": {},
- "decisions_1h": {},
+ "leads_1h": {
+  "evaluated/new": 2
+ },
+ "decisions_1h": {
+  "evaluated": 1
+ },
  "spend_1h": {
+  "direct": [
+   1,
+   0.055
+  ],
+  "dossier": [
+   6,
+   0.021
+  ],
+  "evaluate": [
+   1,
+   0.055
+  ],
+  "explore": [
+   113,
+   0.591
+  ],
   "triage": [
-   27,
-   0.008
+   21,
+   0.006
   ]
  },
- "untriaged": 1,
+ "untriaged": 0,
  "missions_24h": {
-  "done": 17
+  "done": 23
  },
- "missions_waiting": 0,
+ "missions_waiting": 6,
  "opus_queue": {
-  "waiting": 2,
-  "oldest_hours": 44.9,
+  "waiting": 4,
+  "oldest_hours": 45.4,
   "in_work": 0
  },
  "health": {},
@@ -256,18 +277,19 @@
  ],
  "allowance_usd": {
   "day": 19.23,
-  "left": 14.58,
+  "left": 13.85,
   "readers": 3.85,
-  "explore": 3.38,
-  "evaluate": 1.22,
+  "explore": 2.71,
+  "evaluate": 1.16,
   "research": 4.36,
   "review": 0.96
  },
  "borrow_list": 18594,
  "disk_free_gb": 92.9,
  "errors_since_start": {
-  "tradebot.collectors._safe_page:250 WARNING": 11,
+  "tradebot.collectors._safe_page:250 WARNING": 15,
+  "tradebot.earnings.implied_move:62 WARNING": 6,
   "tradebot.run:39 ConnectError": 1,
-  "tradebot.earnings.implied_move:62 WARNING": 1
+  "tradebot.telegram.listen_forever:484 ConnectError": 1
  }
 }
