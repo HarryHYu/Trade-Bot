@@ -1,33 +1,33 @@
 {
- "at": "2026-12-25T15:52:29",
+ "at": "2026-12-25T16:22:29",
  "started": "2026-12-25T02:50:29",
  "code": "25013136e3",
  "items_24h": {
-  "news/consumer-heat": 85,
-  "news/supply-shocks": 65,
+  "news/consumer-heat": 84,
+  "news/supply-shocks": 62,
   "news/oil-supply": 41,
   "gnews-oil": 39,
-  "gnews-roblox": 38,
+  "gnews-roblox": 39,
   "news/datacenters": 37,
-  "news/recalls": 36,
-  "news/collapses": 33,
-  "news/IREN 6-K": 30,
+  "news/recalls": 37,
+  "news/collapses": 31,
+  "news/IREN 6-K": 29,
   "news/cyber": 29,
   "news/diesel crack spread": 27,
-  "news/animal-disease": 24,
+  "news/animal-disease": 25,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
-  "news/Japan Tobacco Imperial": 22,
-  "news/IREN financing": 21,
+  "news/Japan Tobacco Imperial": 21,
+  "news/IREN financing": 20,
   "news/IREN registered direct offering": 20,
-  "news/trade-rules": 20,
+  "news/trade-rules": 19,
   "news/strikes": 18,
   "reuters-business": 18,
-  "news/IREN proposed offering": 16,
-  "news/critical-minerals": 16,
+  "news/IREN proposed offering": 17,
+  "news/UKMTO tanker struck": 17,
   "news/plant-outages": 16,
-  "news/UKMTO tanker struck": 15
+  "news/critical-minerals": 15
  },
  "leads_24h": {
   "evaluated/dismissed": 3,
@@ -80,46 +80,46 @@
    0.016
   ],
   "triage": [
-   885,
-   0.259
+   870,
+   0.255
   ]
  },
  "items_1h": {
-  "news/consumer-heat": 4,
+  "news/UKMTO tanker struck": 4,
+  "gnews-roblox": 3,
   "news/Japan Tobacco Imperial": 2,
-  "news/Oracle bond offering": 2,
   "news/TeraWulf equity offering": 2,
-  "news/UKMTO tanker struck": 2,
-  "news/collapses": 2,
-  "news/plant-outages": 2,
-  "gnews-oil": 1,
-  "gnews-roblox": 1,
-  "news/Applied Digital CoreWeave lease": 1,
-  "news/ByteDance data centre loans Johor": 1,
-  "news/IREN 424B5": 1,
-  "news/Icahn Enterprises exchange offer": 1,
+  "news/White House Islamabad memorandum Iran": 2,
+  "news/consumer-heat": 2,
+  "news/Altria does not intend Imperial": 1,
+  "news/Core Scientific common stock offering": 1,
+  "news/Hormuz agreement Iran": 1,
+  "news/Hormuz transits resume": 1,
+  "news/IREN financing": 1,
+  "news/IREN proposed offering": 1,
+  "news/Icahn CVR Energy block": 1,
   "news/Imperial Brands Altria extension": 1,
-  "news/MARA convertible": 1,
   "news/Myer AGM trading update": 1,
-  "news/Nebius prepayment": 1,
-  "news/Nvidia NT 10-Q second": 1,
-  "news/Nvidia files 10-Q": 1,
+  "news/Oracle OpenAI contract": 1,
+  "news/Oracle bond offering": 1,
   "news/Search: Nebius financing": 1,
   "news/UKMTO tanker Hormuz": 1,
   "news/UKMTO tanker struck Hormuz": 1,
   "news/animal-disease": 1,
   "news/biotech": 1,
-  "news/critical-minerals": 1
+  "news/chips": 1,
+  "news/collapses": 1,
+  "news/cyber": 1
  },
  "leads_1h": {},
  "decisions_1h": {},
  "spend_1h": {
   "triage": [
-   29,
-   0.009
+   22,
+   0.007
   ]
  },
- "untriaged": 0,
+ "untriaged": 1,
  "missions_24h": {
   "done": 41
  },
@@ -233,19 +233,19 @@
  ],
  "allowance_usd": {
   "day": 19.23,
-  "left": 10.38,
+  "left": 10.37,
   "readers": 3.79,
   "explore": 0.98,
   "evaluate": 0.96,
   "research": 2.92,
   "review": 0.96
  },
- "borrow_list": 18589,
+ "borrow_list": 18592,
  "disk_free_gb": 92.9,
  "errors_since_start": {
   "tradebot.collectors._safe_page:250 WARNING": 18,
   "tradebot.earnings.implied_move:62 WARNING": 11,
-  "tradebot.telegram.listen_forever:484 ConnectError": 5,
+  "tradebot.telegram.listen_forever:484 ConnectError": 6,
   "tradebot.run:39 ConnectError": 1
  }
 }
