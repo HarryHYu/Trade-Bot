@@ -1,33 +1,33 @@
 {
- "at": "2026-12-25T02:52:29",
+ "at": "2026-12-25T03:22:29",
  "started": "2026-12-25T02:50:29",
  "code": "25013136e3",
  "items_24h": {
-  "news/diesel crack spread": 113,
+  "news/diesel crack spread": 105,
   "news/consumer-heat": 88,
   "news/supply-shocks": 67,
-  "news/Japan Tobacco Imperial": 61,
+  "news/Japan Tobacco Imperial": 62,
   "gnews-roblox": 57,
   "news/oil-supply": 56,
-  "gnews-oil": 55,
+  "gnews-oil": 51,
   "news/animal-disease": 39,
-  "news/datacenters": 36,
+  "news/datacenters": 37,
   "news/recalls": 35,
   "news/IREN financing": 34,
   "news/Imperial Brands Altria extension": 33,
+  "news/takeovers": 33,
   "news/trade-rules": 33,
-  "news/cyber": 32,
-  "news/takeovers": 32,
-  "news/chips": 26,
-  "news/collapses": 26,
+  "news/cyber": 31,
+  "news/chips": 28,
+  "news/collapses": 28,
   "news/David Jones preferred bidder": 24,
+  "reuters-business": 24,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
   "news/Imperial Brands due diligence": 22,
-  "reuters-business": 22,
   "news/strikes": 18,
-  "news/Micron guidance fiscal second quarter": 17
+  "news/IREN 6-K": 16
  },
  "leads_24h": {
   "emergency/dismissed": 1,
@@ -42,7 +42,7 @@
   "evaluated": 22,
   "fast_lane": 1,
   "inbox_imported": 9,
-  "lead_dismissed": 12,
+  "lead_dismissed": 10,
   "proposed": 6,
   "read_twice": 38,
   "submitted": 2,
@@ -80,8 +80,8 @@
    0.806
   ],
   "research": [
-   11,
-   6.659
+   9,
+   5.5
   ],
   "research_fast": [
    1,
@@ -92,40 +92,40 @@
    0.244
   ],
   "thesis_extract": [
-   12,
-   0.024
+   10,
+   0.02
   ],
   "triage": [
-   1312,
-   0.374
+   1289,
+   0.368
   ]
  },
  "items_1h": {
-  "news/IREN registered direct offering": 3,
-  "news/supply-shocks": 3,
+  "news/IREN 6-K": 4,
+  "news/supply-shocks": 4,
+  "reuters-business": 3,
+  "news/Bloom Energy order cancel": 2,
   "news/FOMC December 9 hike": 2,
-  "news/IREN 6-K": 2,
-  "news/TeraWulf pricing senior secured notes": 2,
+  "news/S&P Nvidia downgrade": 2,
+  "news/TeraWulf notes priced": 2,
   "news/biotech": 2,
+  "news/chips": 2,
+  "news/collapses": 2,
   "news/consumer-heat": 2,
-  "gnews-roblox": 1,
+  "news/critical-minerals": 2,
+  "news/datacenters": 2,
+  "news/Baltic Exchange weekly report": 1,
   "news/Baltic TD3C": 1,
   "news/Bloom Energy Oracle": 1,
+  "news/CleanSpark collateral": 1,
   "news/Core Scientific common stock offering": 1,
-  "news/Core Scientific project bond pricing": 1,
   "news/Entity List Malaysia Singapore AI server": 1,
   "news/GRAIL Galleri coverage insurer": 1,
-  "news/Hormuz transits resume Kpler": 1,
-  "news/IREN at-the-market": 1,
-  "news/IREN financing": 1,
-  "news/Imperial Brands due diligence": 1,
   "news/Iran Oman Hormuz talks": 1,
   "news/Iris 2 documento di offerta Consob": 1,
   "news/Japan Tobacco Imperial": 1,
-  "news/Melrose national security": 1,
   "news/Micron guidance fiscal second quarter": 1,
-  "news/Nebius prepayment financing": 1,
-  "news/Nvidia NT 10-Q second": 1
+  "news/Nebius Microsoft terminate": 1
  },
  "leads_1h": {},
  "decisions_1h": {},
@@ -135,18 +135,18 @@
    0.061
   ],
   "triage": [
-   31,
-   0.008
+   37,
+   0.011
   ]
  },
- "untriaged": 1,
+ "untriaged": 2,
  "missions_24h": {
   "done": 11
  },
  "missions_waiting": 6,
  "opus_queue": {
   "waiting": 3,
-  "oldest_hours": 42.9,
+  "oldest_hours": 43.4,
   "in_work": 0
  },
  "health": {},
@@ -279,8 +279,9 @@
   "review": 0.96
  },
  "borrow_list": 18745,
- "disk_free_gb": 93.0,
+ "disk_free_gb": 92.9,
  "errors_since_start": {
+  "tradebot.collectors._safe_page:250 WARNING": 9,
   "tradebot.run:39 ConnectError": 1
  }
 }
