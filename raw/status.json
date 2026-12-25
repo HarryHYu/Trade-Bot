@@ -1,42 +1,41 @@
 {
- "at": "2026-12-25T12:52:29",
+ "at": "2026-12-25T13:22:29",
  "started": "2026-12-25T02:50:29",
  "code": "25013136e3",
  "items_24h": {
-  "news/consumer-heat": 89,
-  "news/supply-shocks": 69,
-  "news/oil-supply": 46,
-  "gnews-roblox": 45,
-  "gnews-oil": 41,
+  "news/consumer-heat": 92,
+  "news/supply-shocks": 66,
+  "gnews-roblox": 47,
+  "news/oil-supply": 47,
+  "gnews-oil": 40,
   "news/datacenters": 40,
-  "news/recalls": 38,
+  "news/recalls": 39,
   "news/collapses": 33,
   "news/diesel crack spread": 33,
-  "news/Japan Tobacco Imperial": 30,
+  "news/cyber": 30,
   "news/IREN 6-K": 28,
+  "news/Japan Tobacco Imperial": 27,
   "news/animal-disease": 27,
-  "news/IREN financing": 25,
-  "news/trade-rules": 24,
+  "news/IREN financing": 24,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
   "news/chips": 23,
-  "news/cyber": 23,
+  "news/trade-rules": 23,
   "news/IREN registered direct offering": 19,
-  "news/Imperial Brands Altria extension": 19,
+  "news/Imperial Brands Altria extension": 17,
   "news/UKMTO tanker struck": 17,
   "news/critical-minerals": 17,
-  "reuters-business": 17,
-  "news/IREN proposed offering": 16
+  "news/IREN proposed offering": 16,
+  "reuters-business": 16
  },
  "leads_24h": {
   "evaluated/dismissed": 3,
-  "official/new": 1,
-  "official/reviewed": 25
+  "official/reviewed": 24
  },
  "decisions_24h": {
   "closed": 1,
-  "evaluated": 18,
+  "evaluated": 19,
   "inbox_imported": 2,
   "lead_dismissed": 8,
   "proposed": 5,
@@ -55,8 +54,8 @@
    0.127
   ],
   "evaluate": [
-   18,
-   0.579
+   19,
+   0.602
   ],
   "explore": [
    532,
@@ -83,76 +82,54 @@
    0.016
   ],
   "triage": [
-   980,
-   0.282
+   976,
+   0.281
   ]
  },
  "items_1h": {
-  "news/collapses": 5,
-  "news/consumer-heat": 3,
-  "news/oil-supply": 3,
-  "gnews-roblox": 2,
-  "news/Core Scientific 8-K": 2,
+  "news/cyber": 8,
+  "news/oil-supply": 5,
+  "gnews-roblox": 4,
+  "news/consumer-heat": 4,
+  "news/Frontline fourth quarter results date": 3,
   "news/David Jones preferred bidder": 2,
-  "news/Raylan Finance notes": 2,
-  "news/Zim golden share": 2,
-  "news/animal-disease": 2,
-  "news/crop-weather": 2,
-  "news/cyber": 2,
-  "reuters-business": 2,
-  "news/Altria does not intend Imperial": 1,
   "news/Baltic Exchange tanker report TD3C": 1,
-  "news/Core Scientific common stock offering": 1,
-  "news/FOMC December 9 hike": 1,
-  "news/Frontline fourth quarter results date": 1,
+  "news/Core Scientific 8-K": 1,
   "news/Hormuz reopen": 1,
-  "news/IREN Microsoft Horizon accepted": 1,
   "news/IREN at-the-market": 1,
-  "news/IREN financing": 1,
-  "news/Imperial Brands Altria extension": 1,
   "news/Japan Tobacco Imperial": 1,
-  "news/Nebius prepayment financing": 1,
-  "news/Nvidia Taiwan export shipments review": 1
+  "news/Nscale Monarch financing": 1,
+  "news/Nscale financing": 1,
+  "news/Zim golden share": 1,
+  "news/animal-disease": 1,
+  "news/box-office": 1,
+  "news/chips": 1,
+  "news/collapses": 1,
+  "news/neocloud financing": 1,
+  "news/plant-outages": 1,
+  "news/recalls": 1,
+  "news/supply-shocks": 1,
+  "reuters-business": 1,
+  "roblox/top-earning": 1,
+  "roblox/top-playing-now": 1
  },
  "leads_1h": {
-  "official/new": 1,
-  "official/reviewed": 3
+  "official/reviewed": 4
  },
  "decisions_1h": {
-  "evaluated": 2,
-  "lead_dismissed": 1
+  "evaluated": 2
  },
  "spend_1h": {
-  "direct": [
-   1,
-   0.065
-  ],
-  "dossier": [
-   7,
-   0.029
-  ],
   "evaluate": [
    2,
-   0.077
-  ],
-  "explore": [
-   104,
-   0.6
-  ],
-  "research": [
-   1,
-   0.409
-  ],
-  "thesis_extract": [
-   1,
-   0.002
+   0.048
   ],
   "triage": [
-   35,
-   0.011
+   32,
+   0.01
   ]
  },
- "untriaged": 0,
+ "untriaged": 2,
  "missions_24h": {
   "done": 35
  },
@@ -275,10 +252,10 @@
  ],
  "allowance_usd": {
   "day": 19.23,
-  "left": 10.9,
+  "left": 10.87,
   "readers": 3.85,
   "explore": 1.36,
-  "evaluate": 1.02,
+  "evaluate": 1.0,
   "research": 2.92,
   "review": 0.96
  },
@@ -287,7 +264,7 @@
  "errors_since_start": {
   "tradebot.collectors._safe_page:250 WARNING": 15,
   "tradebot.earnings.implied_move:62 WARNING": 11,
-  "tradebot.telegram.listen_forever:484 ConnectError": 3,
+  "tradebot.telegram.listen_forever:484 ConnectError": 4,
   "tradebot.run:39 ConnectError": 1
  }
 }
