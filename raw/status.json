@@ -1,24 +1,24 @@
 {
- "at": "2026-12-25T10:22:29",
+ "at": "2026-12-25T10:52:29",
  "started": "2026-12-25T02:50:29",
  "code": "25013136e3",
  "items_24h": {
-  "news/consumer-heat": 87,
-  "news/supply-shocks": 67,
-  "news/diesel crack spread": 65,
-  "gnews-roblox": 53,
+  "news/consumer-heat": 88,
+  "news/supply-shocks": 68,
+  "news/diesel crack spread": 55,
+  "gnews-roblox": 51,
   "news/oil-supply": 46,
-  "gnews-oil": 45,
-  "news/Japan Tobacco Imperial": 41,
+  "gnews-oil": 42,
+  "news/Japan Tobacco Imperial": 39,
   "news/datacenters": 39,
-  "news/recalls": 36,
+  "news/recalls": 38,
   "news/collapses": 31,
   "news/IREN 6-K": 27,
-  "news/IREN financing": 26,
-  "news/animal-disease": 26,
   "news/cyber": 26,
   "news/trade-rules": 26,
+  "news/animal-disease": 25,
   "news/chips": 25,
+  "news/IREN financing": 24,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
@@ -26,23 +26,22 @@
   "news/UKMTO tanker struck": 21,
   "news/Imperial Brands Altria extension": 20,
   "news/IREN registered direct offering": 19,
-  "news/critical-minerals": 18,
-  "reuters-business": 18
+  "news/IREN proposed offering": 17,
+  "news/critical-minerals": 17
  },
  "leads_24h": {
   "evaluated/dismissed": 1,
   "evaluated/new": 2,
-  "official/reviewed": 29
+  "official/reviewed": 30
  },
  "decisions_24h": {
   "closed": 1,
-  "evaluated": 17,
-  "inbox_imported": 9,
+  "evaluated": 18,
+  "inbox_imported": 4,
   "lead_dismissed": 8,
   "proposed": 5,
   "read_twice": 28,
   "submitted": 2,
-  "thesis_killed": 3,
   "thesis_opened": 5,
   "watch_rechecked": 4
  },
@@ -56,8 +55,8 @@
    0.081
   ],
   "evaluate": [
-   17,
-   0.525
+   18,
+   0.548
   ],
   "explore": [
    343,
@@ -84,42 +83,50 @@
    0.017
   ],
   "triage": [
-   1063,
-   0.305
+   1036,
+   0.298
   ]
  },
  "items_1h": {
   "news/IREN proposed offering": 10,
-  "news/consumer-heat": 6,
-  "news/IREN 6-K": 3,
+  "news/consumer-heat": 5,
   "news/IREN financing": 3,
-  "gnews-roblox": 2,
+  "news/oil-supply": 3,
   "news/DayOne licence": 2,
   "news/Hormuz transits Kpler": 2,
   "news/Search: Nebius Microsoft Vineland": 2,
-  "news/oil-supply": 2,
-  "news/plant-outages": 2,
-  "news/supply-shocks": 2,
+  "news/recalls": 2,
   "gnews-oil": 1,
-  "news/Araghchi negotiations Washington": 1,
   "news/Baltic Exchange weekly report": 1,
+  "news/Core Scientific 8-K": 1,
   "news/Frontline fixtures VLCC rate": 1,
-  "news/Gigabyte Nvidia export review": 1,
   "news/Hafnia TORM shares distribution payment ": 1,
-  "news/Hormuz agreement Iran": 1,
+  "news/Hormuz transits resume Kpler": 1,
+  "news/IREN 6-K": 1,
   "news/IREN convertible notes pricing": 1,
-  "news/IREN offering": 1,
   "news/IREN prices offering": 1,
-  "news/Megaspeed indictment": 1,
-  "news/Oracle Jupiter force majeure": 1,
-  "news/Oracle bond offering": 1,
-  "news/Petronet board meeting results": 1
+  "news/Nebius prepayment financing": 1,
+  "news/Nvidia resume shipments Malaysia": 1,
+  "news/S&P Nvidia downgrade": 1,
+  "news/UKMTO tanker struck": 1,
+  "news/Zim golden share": 1,
+  "news/asx-movers": 1,
+  "news/cyber": 1,
+  "news/datacenters": 1
  },
- "leads_1h": {},
- "decisions_1h": {},
+ "leads_1h": {
+  "official/reviewed": 1
+ },
+ "decisions_1h": {
+  "evaluated": 1
+ },
  "spend_1h": {
+  "evaluate": [
+   1,
+   0.023
+  ],
   "triage": [
-   20,
+   21,
    0.005
   ]
  },
@@ -130,7 +137,7 @@
  "missions_waiting": 6,
  "opus_queue": {
   "waiting": 4,
-  "oldest_hours": 46.4,
+  "oldest_hours": 46.9,
   "in_work": 0
  },
  "health": {},
@@ -246,10 +253,10 @@
  ],
  "allowance_usd": {
   "day": 19.23,
-  "left": 13.85,
+  "left": 13.82,
   "readers": 3.85,
   "explore": 2.71,
-  "evaluate": 1.16,
+  "evaluate": 1.14,
   "research": 4.36,
   "review": 0.96
  },
