@@ -1,17 +1,17 @@
 {
- "at": "2026-12-25T22:22:29",
+ "at": "2026-12-25T22:52:29",
  "started": "2026-12-25T02:50:29",
  "code": "25013136e3",
  "items_24h": {
-  "news/consumer-heat": 75,
-  "news/supply-shocks": 51,
+  "news/consumer-heat": 74,
+  "news/supply-shocks": 49,
   "gnews-oil": 38,
-  "gnews-roblox": 37,
-  "news/plant-outages": 34,
+  "gnews-roblox": 36,
+  "news/plant-outages": 35,
   "news/oil-supply": 33,
-  "news/recalls": 31,
   "news/IREN 6-K": 29,
-  "news/cyber": 25,
+  "news/recalls": 28,
+  "news/cyber": 24,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
@@ -20,14 +20,14 @@
   "news/collapses": 18,
   "news/trade-rules": 18,
   "news/IREN proposed offering": 16,
-  "news/critical-minerals": 16,
   "news/datacenters": 16,
   "news/IREN registered direct offering": 15,
-  "news/Japan Tobacco Imperial": 15,
+  "news/critical-minerals": 15,
   "reuters-business": 15,
-  "news/IREN financing": 13,
-  "news/chips": 13,
-  "news/strikes": 13
+  "news/Japan Tobacco Imperial": 14,
+  "news/chips": 14,
+  "news/strikes": 13,
+  "news/IREN Mackenzie financing": 12
  },
  "leads_24h": {
   "evaluated/dismissed": 3,
@@ -35,7 +35,7 @@
   "witness/reviewed": 1
  },
  "decisions_24h": {
-  "evaluated": 16,
+  "evaluated": 15,
   "lead_dismissed": 8,
   "read_twice": 1,
   "watch_rechecked": 1
@@ -50,8 +50,8 @@
    0.189
   ],
   "evaluate": [
-   16,
-   0.567
+   15,
+   0.539
   ],
   "explore": [
    753,
@@ -78,55 +78,39 @@
    0.016
   ],
   "triage": [
-   712,
-   0.214
+   702,
+   0.211
   ]
  },
  "items_1h": {
   "news/consumer-heat": 6,
-  "news/datacenters": 4,
+  "news/plant-outages": 4,
   "news/chips": 3,
-  "news/oil-supply": 3,
-  "news/CoreWeave missed payment": 2,
-  "news/plant-outages": 2,
+  "news/Bloom Energy order cancel": 2,
   "gnews-oil": 1,
-  "gnews-roblox": 1,
-  "news/Bloom Energy order cancel": 1,
-  "news/David Jones preferred bidder": 1,
+  "news/CoreWeave missed payment": 1,
   "news/Gigabyte December revenue": 1,
   "news/Gigabyte Nvidia export review": 1,
-  "news/IREN financing": 1,
-  "news/Japan Tobacco Imperial": 1,
-  "news/Myer AGM trading update": 1,
+  "news/IREN Mackenzie extension": 1,
+  "news/Melrose rival bid": 1,
+  "news/Nebius convertible notes offering": 1,
   "news/Nebius prepayment financing": 1,
+  "news/Oracle S&P outlook negative": 1,
   "news/TeraWulf notes priced": 1,
-  "news/animal-disease": 1,
-  "news/biotech": 1,
-  "news/strikes": 1,
-  "news/supply-shocks": 1,
-  "news/thetakeoverpanel.org.uk/disclosure": 1,
-  "news/trade-rules": 1,
+  "news/cyber": 1,
   "roblox/top-earning": 1,
-  "roblox/top-playing-now": 1
+  "roblox/top-playing-now": 1,
+  "steam/players": 1
  },
- "leads_1h": {
-  "official/reviewed": 2,
-  "witness/reviewed": 1
- },
- "decisions_1h": {
-  "evaluated": 1
- },
+ "leads_1h": {},
+ "decisions_1h": {},
  "spend_1h": {
-  "evaluate": [
-   1,
-   0.024
-  ],
   "triage": [
-   30,
-   0.009
+   20,
+   0.006
   ]
  },
- "untriaged": 1,
+ "untriaged": 0,
  "missions_24h": {
   "done": 53
  },
