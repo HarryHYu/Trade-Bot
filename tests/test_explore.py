@@ -53,7 +53,7 @@ def test_director_queues_missions_and_dispatch_runs_them(tmp_path, monkeypatch):
                               surprises=[], unverified=[], follow_up_angles=["next"], interest=4)
     fake = Fake({"direct": direction, "dossier": dossier})
     monkeypatch.setattr(explore, "claude", lambda: fake)
-    assert explore.direct() == 3
+    assert explore.direct() == 2
     with db.session() as s:
         assert len(s.scalars(db.select(db.Mission)).all()) == 2   # capped at missions_per_direction
     ids = [1]

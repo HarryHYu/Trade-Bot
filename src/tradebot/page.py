@@ -11,9 +11,9 @@ from typing import Any
 
 from sqlalchemy import func
 
-from . import budget, hedge, ledger, review, scoreboard
+from . import budget, cards, hedge, ledger, review, scoreboard
 from .broker import get_broker
-from .db import ApiUsage, Decision, Item, Proposal, Thesis, select, session, utcnow
+from .db import ApiUsage, Card, Decision, Item, Proposal, Thesis, select, session, utcnow
 
 log = logging.getLogger(__name__)
 BRANCH = "desk-page"
@@ -86,9 +86,26 @@ def _ideas(days: int = 7) -> list[str]:
     return [*(rows or ["None this week."]), ""]
 
 
+VIA = {"free": "found by a scout without an assignment", "link": "two facts put together", "sonnet": "passed on by Sonnet", "opus": "passed on by Opus"}
+
+
+def _found(days: int = 3) -> list[str]:
+    """What the scouts brought back, oddest first, and how far it got."""
+    f = cards.funnel()
+    now = f["now"]
+    said = {"new": "just in", "looking": "sent back: something is missing", "ready": "waiting for the two readers", "read": "read, not traded", "traded": "traded", "out": "not for us", "unread": "no room to read it"}
+    out = [f"In the last 24 hours {f['made']} finds, {f['by'].get('free', 0)} of them by scouts without an assignment. {now.get('traded', 0)} traded, {now.get('read', 0)} read and not traded, "
+           f"{f['waiting']} waiting to be read.", ""] if f["made"] else []
+    with session() as db:
+        rows = db.scalars(select(Card).where(Card.created_at >= utcnow() - dt.timedelta(days=days)).order_by((Card.status == "traded").desc(), Card.surprise.desc(), Card.id.desc()).limit(10)).all()
+        out += [_entry(f"**{_t(x.ticker) or 'nothing listed yet'}**: {said.get(x.status, x.status)}, {VIA.get(x.via, 'found on an assignment')}, {_day(x.created_at)}", _t(x.boxes.get("what"), 240),
+                       f"Why not: {_t(x.result, 200)}" if x.status in ("read", "out") else "") for x in rows]
+    return [*(out or ["Nothing yet."]), ""]
+
+
 def _thrown(days: int = 3) -> list[str]:
     since = (dt.date.fromisoformat(ledger._today()) - dt.timedelta(days=days)).isoformat()
-    who = {"claude_code": "Claude Code", "opus": "Opus", "readers": "two readers", "risk": "the limits", **{r: review.WHO[r] for r in review.RULES}, "sonnet": "Sonnet"}        # in this order: the last word first
+    who = {"claude_code": "Claude Code", "opus": "Opus", "readers": "two readers", "cards": "the card readers", "risk": "the limits", **{r: review.WHO[r] for r in review.RULES}, "sonnet": "Sonnet"}        # in this order: the last word first
     rows = [x for x in ledger.load("leads") if x["stance"] == "rejected" and x["flagged"] >= since and x.get("stage") in who and "no reason given" not in x.get("reason", "")]
     rows.sort(key=lambda x: x["flagged"], reverse=True)
     rows.sort(key=lambda x: list(who).index(x["stage"]))
@@ -136,7 +153,7 @@ def _money() -> list[str]:
 
 
 PARTS: tuple[tuple[str, Callable[[], list[str]]], ...] = (
-    ("", _account), ("What we hold", _holding), ("Closed in the last two weeks", _closed), ("Were our reasons right?", _reasons), ("Ideas of this week", _ideas),
+    ("", _account), ("What we hold", _holding), ("Closed in the last two weeks", _closed), ("Were our reasons right?", _reasons), ("What the scouts found lately", _found), ("Ideas of this week", _ideas),
     ("Thrown away lately, and why", _thrown), ("Is any of it working?", _working), ("What it costs", _money))
 
 

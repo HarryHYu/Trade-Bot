@@ -49,7 +49,7 @@ def on_thesis(thesis_id: int) -> None:
         th = db.get(Thesis, thesis_id)
         t = dict(ticker=th.ticker, tier=th.tier, direction=th.direction, driver=th.driver, p=th.probability,
                  move=th.expected_move_pct, horizon=th.horizon_days, source=(th.meta or {}).get("source", "opus"),
-                 quiet=(th.meta or {}).get("no_prediction"))      # a rule has a hit rate, not a forecast for each stock; the readers' chances are of beating the index (scoreboard.py)
+                 claim=(th.meta or {}).get("claim") or {}, quiet=(th.meta or {}).get("no_prediction"))      # a rule has a hit rate, not a forecast for each stock; the readers' chances are of beating the index (scoreboard.py)
     if thesis_id in _written():                          # by the opener or by catch_up, whichever came first
         return
     today = ledger._today()
@@ -57,7 +57,7 @@ def on_thesis(thesis_id: int) -> None:
     long = t["direction"] == "long"
     stance = ("long" if long else "short") if t["tier"] in ("small", "standard", "big") else ("watch_long" if long else "watch_short")
     ledger.add_lead(t["ticker"], stance, today, t["driver"][:240], acted=False, ref=ref, thesis_id=thesis_id, tier=t["tier"],
-                    source=t["source"], confidence=t["p"])
+                    source=t["source"], confidence=t["p"], **t["claim"])
     if t["p"] and t["move"] and not t["quiet"]:
         days = max(t["horizon"] or 14, 1)                              # calendar days
         ledger.predict(t["ticker"], f"{'Rises' if long else 'Falls'} {abs(t['move']):.0f}% within {days} days "

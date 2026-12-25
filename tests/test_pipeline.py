@@ -224,7 +224,7 @@ def test_rejections_are_paper_tracked_at_every_stage(world, monkeypatch):
                                    urgency="slow", reason="minor", direction="up")
         if purpose == "evaluate":
             return evaluate.Shortlist(candidates=[], passed_on=[evaluate.Passed(ticker="ABC", lean="short",
-                                                                                reason="already priced", idea="ABC loses share")])
+                                                                                reason="down 12% in the two sessions since 3 December", kind="moved", idea="ABC loses share")])
         return FakeClaude.parse(fake, purpose, model, system, user, schema, **kw)
     monkeypatch.setattr(fake, "parse", parse)
     with db.session() as s:

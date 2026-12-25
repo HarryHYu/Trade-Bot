@@ -11,6 +11,7 @@ from typing import Literal
 from pydantic import BaseModel, Field
 from sqlalchemy import update
 
+from .cards import STOPS, a_fact, date_in
 from .config import get_settings
 from .db import ArmedOrder, Decision, Item, Lead, Thesis, kv_get, kv_set, log_decision, select, session, utcnow
 from .knowledge import profile_context, append_lesson
@@ -35,6 +36,8 @@ For each item decide:
 - materiality 0-1: size of the effect relative to the affected company's business.
 - urgency: now (breaking, confirmed, tradable today), soon, slow.
 - direction: up or down for the first ticker if the driver clearly implies one, else unclear.
+- odd: true if a well-read person would say "wait, what?": something that does not fit, has stopped, is missing, is impossible or has never happened before. This has
+  nothing to do with what it may be worth: such items go to the scouts even if you see no company and no size. About one item in a hundred.
 Be harsh. Most items are noise; noise gets materiality near 0. Never invent tickers. Prefer drivers measurable in first-hand data."""
 
 
@@ -47,6 +50,7 @@ class TriageOut(BaseModel):
     urgency: Literal["now", "soon", "slow"]
     reason: str
     direction: Literal["up", "down", "unclear"] = "unclear"
+    odd: bool = False
 
 
 TIER_WEIGHT = {1: 1.0, 2: 0.8, 3: 0.7, 4: 0.45}
@@ -73,8 +77,8 @@ def triage_pending(limit: int = 200) -> int:
             row = db.get(Item, it.id)
             row.triaged, row.triage = True, t.model_dump()
             # Ticker-less drivers are kept too: the collator and the research sessions trace the links.
-            if t.driver and priority >= (0.12 if t.tickers else 0.2):
-                db.add(Lead(item_id=it.id, tickers=t.tickers, theme=t.driver, signal_kind=t.kind,
+            if t.odd or t.driver and priority >= (0.12 if t.tickers else 0.2):       # what is odd is kept whatever it seems to be worth, also when nobody can say yet what drives it
+                db.add(Lead(item_id=it.id, tickers=t.tickers, theme=t.driver or (it.title or t.reason)[:300], signal_kind=t.kind,
                             priority=priority, urgency=t.urgency, summary=t.reason))
                 made += 1
             elif t.driver and t.tickers and priority >= 0.05:
@@ -146,8 +150,8 @@ Rules from the desk's look-back at 409 past ideas (each one was checked against 
 - Before a short on funding stress, list cash, undrawn credit and money just raised against debt due, spending and deal payments.
   Covered: drop the short. Not covered: expect a share sale and avoid longs.
 - An idea, long or short, that reaches THIS company as the supplier, customer, lender, landlord or owner of the company in the news needs the affected
-  share of its own sales, loans or profit from a filing. Under 10%, or not found after opening its latest annual report: drop it and look at the most
-  exposed company. Such reasons came true before the price had them in 1 of 23 cases, against 30 of 115 for events at the company itself. A rival needs
+  share of its own sales, loans or profit from a filing. Under 10%: drop it and look at the most exposed company. Not found after opening its latest annual report: keep
+  the idea, write "size not found" with the document you opened, and list it as unverified (it can then only be a small position). Such reasons came true before the price had them in 1 of 23 cases, against 30 of 115 for events at the company itself. A rival needs
   no such share: say which product or market the two compete in and, if you can find it, how much of its sales that is.
 - Takeovers: confirm the bid is live, then today's offer value, the gain to it, the fall to the pre-bid price and the next decision
   date. Skip if the gain does not justify the fall.
@@ -184,6 +188,10 @@ VERDICT
 - probability: chance the driver goes through to the price, 0 to 1
 - expected_move_pct: size of the move if it does, in percent
 - horizon_days: calendar days until most of that move should be done
+- what should happen: who does what and how much, so that a stranger can check it, by which date (within six weeks), and the chance of that from 0 to 1, whatever the price
+  does. Also when there is no thesis: every idea is followed.
+- if there is no thesis, what stops it: moved, too_small, old, wrong_company, covered, not_true, swamped or odds, and the fact or number behind it with its date.
+  "Probably priced in" is no reason; "up 14% in the two sessions since 22 December and the contract is worth 5%" is one
 - next 5 sessions: long or short against the market, calibrated probability (0.5 = no view), move in percent if right
 - checks: real_and_size, noticed, transmission, reversal, override, reaction, each pass, concern or fail with the reason
 - catalysts, kill criteria, triggers, monitor, and the diligence items you could not verify"""
@@ -237,6 +245,11 @@ class ThesisOut(BaseModel):
     triggers: list[Trigger] = Field(default_factory=list, description="armed triggers for a watch verdict (see the note's section 6)")
     diligence: Diligence
     situation_updates: list[str] = Field(description="new forces acting on the company to add to its situation doc")
+    should_happen: str = Field(default="", description="what will happen if the idea is right: who, what, how much; not the share price")
+    by_date: str = Field(default="", description="YYYY-MM-DD by which it will be seen")
+    p_happens: float = Field(default=0, description="chance that it happens by then, 0 to 1")
+    stop_kind: Literal[tuple(STOPS)] = Field(default="none", description="if there is no thesis, what stops it: " + "; ".join(f"{k} = {v}" for k, v in STOPS.items()))
+    stop_fact: str = Field(default="", description="the fact or number behind that, with its date")
     summary: str
 
 
@@ -260,6 +273,48 @@ def fill_numbers(out: ThesisOut, note: str) -> ThesisOut:
         log.exception("no numbers for %s", out.ticker)
         return out
     return out.model_copy(update=n.model_dump())
+
+
+class Rest(BaseModel):
+    should_happen: str = Field(description="what will happen if the idea is right, so that a stranger can check it: who, what, how much; not the share price")
+    by_date: str = Field(description="YYYY-MM-DD: the day by which it will be seen, within six weeks")
+    p_happens: float = Field(ge=0, le=1, description="calibrated chance that it happens by then, whatever the price does")
+    kill_criteria: list[str] = Field(description="the events that would show the reason is wrong, one to three")
+    stop_kind: Literal[tuple(STOPS)] = Field(description="if the note has no thesis, what stops it: " + "; ".join(f"{k} = {v}" for k, v in STOPS.items()))
+    stop_fact: str = Field(description="the fact or number behind that, with its date, from the note; empty if the note has a thesis or holds no such fact")
+
+
+def holes(out: ThesisOut) -> list[str]:
+    """What the verdict leaves open. The same list for every idea."""
+    L = []
+    if len(out.should_happen.strip()) < 20:
+        L.append("what should happen")
+    if not date_in(out.by_date):
+        L.append("by which date")
+    if out.has_thesis and not out.kill_criteria:
+        L.append("what would show it is wrong")
+    if not out.has_thesis and not (out.stop_kind != "none" and a_fact(out.stop_fact)):
+        L.append("what stops it, with the fact or number")
+    return L
+
+
+def fill_rest(out: ThesisOut, note: str) -> ThesisOut:
+    """Of the first 383 ideas 65 never said what should happen, so nobody could tell later whether they were right. The researcher is asked once more, for that only."""
+    if not (open_ := holes(out)):
+        return out
+    try:
+        r = claude().parse("thesis_rest", get_settings().research_model, f"Today is {utcnow():%Y-%m-%d}. You wrote this research note but left something open: {'; '.join(open_)}. Fill in the form from the "
+                           "note's own evidence. Do not change its verdict.", note[-16000:], Rest, max_tokens=2500)
+    except Exception:
+        log.exception("%s: the verdict keeps its holes", out.ticker)
+        return out
+    new = {k: v for k, v in r.model_dump().items() if v and not (k == "kill_criteria" and out.kill_criteria) and not (k.startswith("stop_") and out.has_thesis)}
+    return out.model_copy(update=new)
+
+
+def _claim(out: ThesisOut) -> dict:
+    """What we said would happen: an idea is judged by this, not by the price."""
+    return dict(should=out.should_happen[:300], by=str(date_in(out.by_date) or ""), p_happens=round(out.p_happens, 3)) if out.should_happen else {}
 
 
 def tier_for(t: ThesisOut) -> str:
@@ -442,7 +497,7 @@ def _research_lead(lead_id: int, fast: bool = False) -> int | None:
                                  effort="medium" if fast else s.research_effort, max_searches=8 if fast else 15)
         with session() as db:
             kv_set(db, saved, note)
-    out = fill_numbers(_extract(note), note)
+    out = fill_rest(fill_numbers(_extract(note), note), note)
     tier = tier_for(out)
     dil = None
     if fast and tier in ("small", "standard", "big"):
@@ -479,8 +534,16 @@ def _research_lead(lead_id: int, fast: bool = False) -> int | None:
         else:
             dismissed = False
     if dismissed:
-        from . import ledger
-        ledger.reject((out.ticker or ticker).upper(), out.direction, "opus", out.summary, out.driver or lead.theme, lead_id=lead_id)
+        from . import cards, ledger
+        fact = a_fact(out.stop_fact) and out.stop_kind != "none"
+        ledger.reject((out.ticker or ticker).upper(), out.direction, "opus", f"{STOPS[out.stop_kind]}: {out.stop_fact}. {out.summary}" if fact else out.summary, out.driver or lead.theme,
+                      lead_id=lead_id, **_claim(out))
+        if not fact:                    # thrown out on an impression: two readers get to answer the same questions as for every other find
+            try:
+                cards.add(out.ticker or ticker, out.direction, {"what": out.driver or lead.theme, "source": item.url or "", "seen": f"{first:%Y-%m-%d}" if first else "", "link": out.mechanism,
+                                                                "size": out.diligence.materiality, "against": out.summary}, "opus", 3, lead_id=lead_id)
+            except Exception:
+                log.exception("lead %s did not get on a card", lead_id)
         _recheck_done(item, None)
         return None
     with session() as db:
@@ -492,7 +555,7 @@ def _research_lead(lead_id: int, fast: bool = False) -> int | None:
                     catalysts=out.catalysts, kill_criteria=out.kill_criteria, summary=out.summary,
                     situation_snapshot=profile_context(out.ticker), evidence=[{"item": item.id, "note": note[:20000]}],
                     meta={"hedge_idea": out.hedge_idea, "call_5d": [out.direction_5d, out.p_beat_5d, out.exp_move_5d_pct], "diligence": out.diligence.model_dump(),
-                          "diligence_run": dil, "fast": fast, "news_at": first and first.isoformat(), "full_diligence_done": bool(dil) and not fast})
+                          "diligence_run": dil, "fast": fast, "news_at": first and first.isoformat(), "full_diligence_done": bool(dil) and not fast, "claim": _claim(out)})
         db.add(th)
         lead.status = "thesis" if tier != "watch" else "watch"
         db.flush()

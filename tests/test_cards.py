@@ -1,0 +1,780 @@
+"""The strict half: from a find to two complete answers, and nothing lost on the way."""
+import datetime as dt
+
+import pytest
+from sqlalchemy import func
+
+from tradebot import brain, budget, cards, db, evaluate, explore, ledger, readers, recorder
+
+DAY = lambda n: (db.utcnow().date() + dt.timedelta(days=n)).isoformat()
+FULL = lambda **k: dict(what="A glue plant that makes 30% of Europe's cartons' glue burned down in Lemgo", source="https://fire.example/lemgo", seen=DAY(-1),
+                        link="CartonCo buys its glue there and has two weeks of stock", size="22% of its sales, https://cartonco.example/ar.pdf p. 41",
+                        against="It may have a second supplier in Italy", settles=f"{DAY(20)} trading update") | k
+BIG = dict(ticker="X", price_usd=50, dv=1e8, swing=3.0)
+
+
+@pytest.fixture
+def desk(tmp_path, monkeypatch):
+    db.init_db(f"sqlite:///{tmp_path}/c.db")
+    log = {"rejects": [], "calls": [], "prices": {}}
+    monkeypatch.setattr(readers, "quote", lambda tk: None if tk == "TINY" else log["prices"].get(tk, ([], dict(BIG, ticker=tk))))
+    monkeypatch.setattr(cards, "packet", lambda c: (f"CASE C{c.id} {c.ticker} {c.boxes['what']}", dict(BIG, ticker=c.ticker, full_sessions=1, move=0.4)))
+    monkeypatch.setattr(readers, "_backdrop", lambda: "flat")
+    monkeypatch.setattr(cards, "_dead", lambda text: False)
+    monkeypatch.setattr(cards.budget, "left", lambda g=None: 5.0)
+    monkeypatch.setattr(ledger, "reject", lambda tk, d, stage, why, idea, **k: log["rejects"].append((tk, d, stage, why, k)))
+    monkeypatch.setattr(recorder, "on_thesis", lambda tid: None)
+    return log
+
+
+def answer(form, cid, **k):
+    case = form.model_fields["cases"].annotation.__args__[0]
+    base = {q["key"]: f"answer to {q['key']} with 12%" for q in cards.questions()} | dict(
+        id=cid, theme="glue", driver="glue plant burned down", already_priced="no", should_happen="CartonCo cuts its delivery forecast by a tenth or more", by_date=DAY(20), p_happens=.6,
+        falsifier="CartonCo says it has a second supplier", direction="short", p_beat_5d=.62, exp_move_5d_pct=6, conviction=3, horizon_sessions=8, stop_kind="none", stop_fact="", trade=True, why="w")
+    return case(**(base | k))
+
+
+class Reader:
+    """Answers per purpose; what is not given is a complete yes."""
+    def __init__(self, log, **by):
+        self.log, self.by = log, by
+
+    def parse(self, purpose, model, system, user, schema, **k):
+        self.log["calls"].append((purpose, user))
+        ids = [x.split()[0] for x in user.split("CASE ")[1:]]
+        return schema(cases=[answer(schema, i, **self.by.get(purpose, {})) for i in ids])
+
+
+def ready(**k):
+    i = cards.add("CART.DE", "short", FULL(**k), "free", 5)
+    cards.advance()
+    return i
+
+
+def get(i):
+    with db.session() as s:
+        return s.get(db.Card, i)
+
+
+def test_every_box_and_question_has_what_it_needs():
+    assert all(b["must"] in ("url", "date", "number", "sourced", "text") and b["ask"] for b in cards.boxes()) and len({b["key"] for b in cards.boxes()}) == len(cards.boxes())
+    assert all(q["key"].isidentifier() and q["ask"] and q["because"] for q in cards.questions())
+    order = list(cards.read_form().model_fields["cases"].annotation.__args__[0].model_fields)
+    asked = [q["key"] for q in cards.questions()]
+    assert order[1:1 + len(asked)] == asked and order.index("trade") > order.index("stop_fact") > order.index(asked[-1])      # answers first, verdict last
+    import anthropic
+    for form in (cards.read_form(), cards.find_form(), cards.lookup_form(["ticker", "size"]), explore.dossier_form(), brain.ThesisOut, brain.Rest, evaluate.Shortlist):
+        anthropic.transform_schema(form.model_json_schema())
+
+
+@pytest.mark.parametrize("key,text,ok", [
+    ("source", "a newspaper", False), ("source", "https://x.example/a", True), ("seen", "last week", False), ("seen", DAY(-2), True), ("seen", DAY(3), False), ("seen", "2026-13-40", False),
+    ("size", "about 20% of sales", False), ("size", "20% of sales, https://x.example/ar", True), ("size", "https://x.example/2025/ar", False), ("size", "size not found", False),
+    ("size", "NOT FOUND, looked in: the annual report", True), ("settles", "none known", True), ("settles", DAY(-3), False), ("settles", f"{DAY(9)} ruling", True),
+    ("link", "n/a", False), ("link", "not found", False), ("link", "It buys its glue there", True)])
+def test_a_box_is_filled_only_by_what_it_is_for(key, text, ok):
+    assert cards.filled(next(b for b in cards.boxes() if b["key"] == key), text) is ok
+
+
+def test_a_complete_find_is_ready_at_once_and_a_gap_is_sent_back(desk):
+    assert get(ready()).status == "ready"
+    i = cards.add("GLUE.MI", "long", FULL(what="Italian rival gains orders after the fire", size="not found", link=""), "link", 3)
+    cards.advance()
+    c = get(i)
+    with db.session() as s:
+        m = s.get(db.Mission, c.lookup_id)
+        assert c.status == "looking" and m.kind == "lookup" and m.seeds == ["link", "size"] and "share of its sales" in m.brief
+        m.status, m.dossier = "done", {"boxes": {"link": "Sells the same glue to the same mills", "size": "not found", "looked_in": "annual report 2025, exchange notices"}}
+    cards.advance()
+    c = get(i)
+    assert c.status == "ready" and c.boxes["link"].startswith("Sells") and c.boxes["size"] == "NOT FOUND, looked in: annual report 2025, exchange notices"      # goes on all the same
+
+
+def test_a_find_without_a_company_is_not_thrown_away(desk):
+    i = cards.add("", "unclear", FULL(what="Nobody can buy reading glasses in Porto since Monday"), "free", 5)
+    cards.advance()
+    with db.session() as s:
+        m = s.get(db.Mission, get(i).lookup_id)
+        assert m.seeds == ["ticker"] and "ticker" in cards.lookup_form(m.seeds).model_fields
+        m.status, m.dossier = "done", {"boxes": {"ticker": "EL.PA", "looked_in": "importer list"}}
+    cards.advance()
+    assert get(i).ticker == "EL.PA" and get(i).status == "ready"
+    j = cards.add("none", "unclear", FULL(what="The bells of a village in Styria ring thirteen"), "free", 5)
+    cards.advance()
+    with db.session() as s:
+        first = get(j).lookup_id
+        s.get(db.Mission, first).status, s.get(db.Mission, first).finished_at = "failed", db.utcnow()
+        assert cards._today(s, "card_lookups") == 2
+    cards.advance()
+    assert get(j).status == "looking" and get(j).lookup_id == first               # not at once: what broke it is still there
+    with db.session() as s:
+        s.get(db.Mission, first).finished_at -= dt.timedelta(hours=2)
+    cards.advance()
+    cards.advance()
+    assert get(j).status == "looking" and get(j).lookup_id != first               # a look-up that failed is no answer: once more, and it does not count
+    with db.session() as s:
+        assert cards._today(s, "card_lookups") == 2
+    with db.session() as s:
+        m = s.get(db.Mission, get(j).lookup_id)
+        m.status, m.dossier = "done", {"boxes": {"ticker": "none", "looked_in": "the registry"}}
+    cards.advance()
+    assert get(j).status == "out" and get(j).result == "nothing listed is touched by it"         # on file, with the reason
+
+
+def test_a_look_up_nobody_gets_to_does_not_hold_the_card_for_ever(desk):
+    i = cards.add("GLUE.MI", "long", FULL(size=""), "event")
+    cards.advance()
+    with db.session() as s:
+        s.get(db.Mission, get(i).lookup_id).created_at -= dt.timedelta(hours=9)
+    cards.advance()
+    assert get(i).status == "ready" and get(i).boxes["size"] == "NOT FOUND, nobody got to look"
+    with db.session() as s:
+        s.get(db.Card, i).created_at -= dt.timedelta(hours=49)
+    cards.advance()
+    assert get(i).status == "unread" and desk["rejects"][0][:4] == ("GLUE.MI", "long", "unread", "not read: no room")         # followed on paper, but nobody has refused it
+
+
+def test_more_finds_than_room_are_compared_side_by_side(desk, monkeypatch):
+    ids = [cards.add(f"AB{c}", "long", FULL(what=f"{w} is closed since Monday"), "free", 4) for c, w in zip("CDEFG", ("Bridge", "Harbour", "Refinery", "Airport", "Smelter"))]
+    cards.advance()
+    asked = []
+
+    class Chooser(Reader):
+        def parse(self, purpose, model, system, user, schema, **k):
+            if purpose == "reader_choice":
+                asked.append(user)
+                return schema(order=[ids[2], 999, ids[2], ids[0]])
+            return super().parse(purpose, model, system, user, schema, **k)
+    monkeypatch.setattr(cards, "claude", lambda: Chooser(desk))
+    monkeypatch.setattr(cards, "_room", lambda c: 3)
+    cards.read()
+    assert [i for i in ids if get(i).status == "traded"] == [ids[0], ids[2], ids[4]] and "Smelter is closed" in asked[0]        # the two it named, then the newest
+    monkeypatch.setattr(cards, "_room", lambda c: 2)
+    cards.read()
+    assert len(asked) == 1 and get(ids[1]).status == get(ids[3]).status == "traded"                         # there was room for all that were left
+
+    class Down(Reader):
+        def parse(self, purpose, *a, **k):
+            raise RuntimeError("down")
+    monkeypatch.setattr(cards, "claude", lambda: Down(desk))
+    assert [x.id for x in cards._choose([get(i) for i in ids], 2)] == ids[::-1]
+
+
+def test_a_find_without_a_company_waits_for_the_next_days_look_ups(desk, monkeypatch):
+    monkeypatch.setattr(cards, "_cfg", lambda f=cards._cfg: f() | {"max_lookups_per_day": 0})
+    i, j = cards.add("", "unclear", FULL(), "free"), cards.add("CART.DE", "short", FULL(what="Workers strike at both Polish mills", size=""), "free")
+    cards.advance()
+    assert get(i).status == "new" and get(j).status == "ready" and get(j).boxes["size"].startswith("NOT FOUND")
+    with db.session() as s:
+        s.get(db.Card, i).created_at -= dt.timedelta(hours=25)
+    cards.advance()
+    assert get(i).status == "new"
+    with db.session() as s:
+        s.get(db.Card, i).created_at -= dt.timedelta(hours=25)
+    cards.advance()
+    assert get(i).status == "unread" and "nobody got to look" in get(i).result
+
+
+def test_no_price_is_tried_again_and_too_small_is_said(desk, monkeypatch):
+    monkeypatch.setattr(cards, "_dead", lambda text: (_ for _ in ()).throw(AssertionError("no page is asked for every three minutes")))
+    i, j = cards.add("TINY", "short", FULL(), "free"), cards.add("CART.DE", "short", FULL(), "free")
+    monkeypatch.setattr(readers, "quote", lambda tk: None if tk == "TINY" else (_ for _ in ()).throw(OSError("down")))
+    cards.advance()
+    assert get(i).status == "out" and "too small" in get(i).result and get(j).status == "new"
+
+
+def test_an_address_that_does_not_exist_is_an_empty_box(desk, monkeypatch):
+    monkeypatch.setattr(cards, "_dead", lambda text: "cartonco.example" in text)
+    i = cards.add("CART.DE", "short", FULL(), "free")
+    cards.advance()
+    with db.session() as s:
+        assert s.get(db.Mission, get(i).lookup_id).seeds == ["size"] and "https://cartonco.example/ar.pdf" in s.get(db.Mission, get(i).lookup_id).brief
+
+
+@pytest.mark.parametrize("answer,dead", [(404, True), (410, True), (200, False), (403, False), (OSError("no route"), False)])
+def test_only_a_page_that_is_gone_counts_as_invented(monkeypatch, answer, dead):
+    from tradebot import sources
+
+    def get_(url, *a, **k):
+        if isinstance(answer, Exception):
+            raise answer
+        return type("R", (), {"status_code": answer})()
+    monkeypatch.setattr(sources, "safe_get", get_)
+    assert cards._dead("22% of sales, https://x.example/ar.pdf p. 4") is dead and not cards._dead("no address")
+
+
+@pytest.mark.parametrize("text,is_one", [("Probably priced in after the 8-K", False), ("Down with the S&P 500 in the last 7 days", False), ("Read the exhibit of the 10-Q first", False),
+    ("Q3 was weak", False), ("up 14% since 22 December", True), ("worth $3 million", True), ("known since 4 November", True), ("one anonymous post of December 22", True), ("known since 2026-12-04", True), ("priced in for 2026", False), ("2 weeks of stock", True)])
+def test_a_fact_is_an_amount_or_a_date(text, is_one):
+    assert cards.a_fact(text) is is_one
+
+
+@pytest.mark.parametrize("said,symbol", [("RYA.IR (Ryanair Holdings)", "RYA.IR"), ("NASDAQ: AAPL", "AAPL"), ("ASX:CSL", "CSL.AX"), ("KRX: 005930", "005930.KS"), ("BRK.B", "BRK-B"), ("700.HK", "0700.HK"), ("BP.L", "BP.L"),
+    ("$lw", "LW"), ("NOT FOUND", ""), ("none (private company)", ""), ("No listed company", ""), ("XYZX:ABC", ""), ("N/A", ""), ("005930.KS", "005930.KS"), ("EssilorLuxottica (EL.PA)", "EL.PA"), ("EL.PA - EssilorLuxottica", "EL.PA"), ("Air (AIR.PA)", "AIR.PA"), ("Gold (GC=F)", ""),
+    ("TSE: 7203", "7203.T"), ("TSE: RY", "RY.TO"), ("OTCMKTS: TCEHY", "TCEHY"), ("Lamb Weston (NYSE: LW)", "LW"), ("Lamb Weston (LW)", "LW"), ("CSL (ASX)", "CSL.AX"), ("LW (NYSE)", "LW"), ("Shell (UK)", ""),
+    ("Apple", ""), ("gold", ""), ("BA LN", ""), ("ASML Holding", ""), ("NA.TO", "NA.TO"), ("AAPL, MSFT", "AAPL"), ("Kering S.A.", ""), ("00700.HK", "0700.HK"), ("Toyota Motor 7203.T", "7203.T"), ("", ""), ("005930", "")])
+def test_the_symbol_in_what_a_model_wrote(said, symbol):
+    assert cards._symbol(said) == symbol
+
+
+def test_dates_and_addresses_in_answers():
+    d = dt.date(2026, 12, 24)
+    assert all(cards.date_in(t) == d for t in ("2026-12-24", "24 December 2026", "Dec. 24, 2026", "on the 24th December 2026")) and cards.date_in("NOT FOUND, looked in: report of 2025-03-14") is None
+    assert cards.address("see <https://en.wikipedia.org/wiki/Hermes_(company)>.") == "https://en.wikipedia.org/wiki/Hermes_(company)" and cards.address("(https://x.example/a).") == "https://x.example/a"
+    seen = next(b for b in cards.boxes() if b["key"] == "seen")
+    assert cards.filled(seen, DAY(1)) and not cards.filled(seen, DAY(2))               # it is tomorrow in Sydney first
+
+
+def test_a_symbol_nobody_knows_is_looked_up_once(desk, monkeypatch):
+    from tradebot import market
+    asked = []
+
+    def quote(tk):
+        asked.append(tk)
+        raise market.Unknown(tk)
+    monkeypatch.setattr(readers, "quote", quote)
+    i = cards.add("CARTX", "short", FULL(), "free")
+    cards.advance()
+    cards.advance()
+    with db.session() as s:
+        m = s.get(db.Mission, get(i).lookup_id)
+        assert m.seeds == ["ticker"] and "CARTX was named" in m.brief and asked == ["CARTX"]
+        m.status, m.dossier = "done", {"boxes": {"ticker": "CARTY", "looked_in": "exchange"}}
+    cards.advance()
+    assert get(i).status == "out" and get(i).result == "there is no such symbol: CARTY" and len(asked) == 2
+
+
+def looked(i, **got):
+    with db.session() as s:
+        m = s.get(db.Mission, get(i).lookup_id)
+        m.status, m.finished_at, m.dossier = "done", db.utcnow(), {"boxes": {"looked_in": "the registry"} | got}
+    cards.advance()
+
+
+def test_a_company_without_a_readable_symbol_is_asked_for_again(desk):
+    i = cards.add("Fielmann of Hamburg", "short", FULL(what="Nobody can buy reading glasses in Porto since Monday"), "free")
+    cards.advance()
+    with db.session() as s:
+        assert "its finder named Fielmann of Hamburg" in s.get(db.Mission, get(i).lookup_id).brief
+    looked(i, ticker="Fielmann Group")
+    cards.advance()
+    with db.session() as s:
+        assert get(i).status == "looking" and "named Fielmann Group" in s.get(db.Mission, get(i).lookup_id).brief
+    looked(i, ticker="Fielmann, I think")
+    assert get(i).status == "unread" and "Fielmann, I think" in get(i).result             # not "nothing listed is touched by it"
+
+
+ON, OFF = "Ryanair cancels 92 flights at Dublin on Friday because its pilots go on strike", "Ryanair pilots call off Friday's strike at Dublin and all 92 flights go ahead"
+
+
+def test_the_strike_that_is_called_off_is_another_story(desk):
+    i = cards.add("RYA.IR", "short", FULL(what=ON), "event")
+    assert cards.add("RYA.IR", "long", FULL(what=OFF), "free") == i and "call off" in get(i).boxes["also"][0] and get(i).boxes["also"][0].endswith("(lean: long)")
+    assert cards.add("RYA.IR", "unclear", FULL(what=ON), "free") == i and len(get(i).boxes["also"]) == 1                # told twice in the same words
+    with db.session() as s:
+        s.get(db.Card, i).status = "read"
+    j = cards.add("RYA.IR", "long", FULL(what=OFF + " again"), "free")
+    assert j and j != i
+    with db.session() as s:
+        assert [d.payload["same"] for d in s.scalars(db.select(db.Decision).where(db.Decision.kind == "card_joined"))] == [False, True]
+
+
+def test_something_new_in_a_story_that_was_read_is_a_new_card(desk):
+    i = cards.add("RYA.IR", "short", FULL(what=ON, seen=DAY(-3)), "event")
+    with db.session() as s:
+        s.get(db.Card, i).status, s.get(db.Card, i).created_at = "read", db.utcnow() - dt.timedelta(days=2)
+    assert cards.add("RYA.IR", "short", FULL(what=ON, seen=DAY(-3)), "free") is None and cards.add("RYA.IR", "short", FULL(what=ON, seen=DAY(0)), "sonnet") is None        # an article's date
+    assert cards.add("RYA.IR", "short", FULL(what=ON + " and Saturday", seen=DAY(0)), "free")
+
+
+def test_every_story_told_on_an_open_card_is_kept(desk):
+    i = cards.add("CART.DE", "short", FULL(), "free")
+    for w in ("Bridge", "Harbour", "Refinery", "Airport", "Quarry"):
+        assert cards.add("CART.DE", "short", FULL(what=f"{w} number seven is closed since Monday evening"), "event") == i
+    j = cards.add("", "unclear", FULL(what="Every printer in Bavaria runs out of ink"), "free")
+    assert cards.add("", "unclear", FULL(what="Every printer in Bavaria runs out of ink, says a dealer from Fulda"), "free") == j
+    cards.advance()
+    looked(j, ticker="CART.DE")
+    also = " ".join(get(i).boxes["also"])
+    assert get(j).status == "out" and all(w in also for w in ("Bridge", "Harbour", "Refinery", "Airport", "Quarry", "printer", "Fulda"))
+
+
+def test_a_story_without_a_stock_that_was_read_for_one_is_not_read_again(desk):
+    i = cards.add("CART.DE", "short", FULL(), "free")
+    with db.session() as s:
+        s.get(db.Card, i).status = "read"
+    assert cards.add("", "unclear", FULL(), "event") is None
+    j = cards.add("", "unclear", FULL(what="Glue plant burned yesterday"), "event")
+    cards.advance()
+    looked(j, ticker="CART.DE")
+    assert get(j).status == "out" and f"on card {i}" in get(j).result
+
+
+def test_a_price_that_does_not_come_is_waited_for_from_when_the_stock_is_known(desk, monkeypatch):
+    j = cards.add("", "unclear", FULL(what="Every printer in Bavaria runs out of ink"), "free")
+    cards.advance()
+    with db.session() as s:
+        s.get(db.Card, j).created_at -= dt.timedelta(hours=30)
+    monkeypatch.setattr(readers, "quote", lambda tk: 1 / 0)
+    looked(j, ticker="INK.DE")
+    assert get(j).status == "new" and get(j).ticker == "INK.DE"
+    with db.session() as s:
+        s.get(db.Mission, get(j).lookup_id).finished_at -= dt.timedelta(hours=25)
+    cards.advance()
+    assert get(j).status == "out" and "no price" in get(j).result
+
+
+def test_what_is_passed_on_does_not_use_up_the_scouts_look_ups(desk):
+    for k in range(10):
+        cards.add("", "unclear", {"what": f"Passed on number {k}: {'abcdefghij'[k] * 6} {'klmnopqrst'[k] * 6}"}, "sonnet")
+    i = cards.add("", "unclear", FULL(what="Every printer in Bavaria runs out of ink"), "free")
+    cards.advance()
+    with db.session() as s:
+        assert (cards._today(s, "card_lookups_passed"), cards._today(s, "card_lookups")) == (8, 1) and s.get(db.Card, i).status == "looking"
+
+
+def test_a_look_up_that_nobody_begins_is_taken_from_the_queue(desk):
+    i = cards.add("CART.DE", "short", FULL(size=""), "free")
+    cards.advance()
+    with db.session() as s:
+        s.get(db.Mission, get(i).lookup_id).created_at -= dt.timedelta(hours=9)
+    cards.advance()
+    with db.session() as s:
+        assert s.get(db.Mission, get(i).lookup_id).status == "expired" and get(i).status == "ready"
+
+
+def test_slow_pages_do_not_hold_up_the_readers(desk, monkeypatch):
+    ids = [cards.add(t, "short", FULL(what=f"{t} is closed since Monday"), "free") for t in ("AAA", "BBB", "CCC")]
+    clock = [0.0]
+    monkeypatch.setattr(cards.time, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(cards, "_dead", lambda text: clock.__setitem__(0, clock[0] + 130) or False)
+    cards.advance()
+    assert sorted(get(i).status for i in ids) == ["new", "new", "ready"]
+    cards.advance()
+    assert [get(i).status for i in ids].count("ready") == 2
+
+
+def test_the_second_half_is_not_read_when_the_first_cost_too_much(desk, monkeypatch):
+    for t in ("AAA", "BBB", "CCC", "DDD", "EEE", "FFF", "GGG", "HHH"):
+        cards.add(t, "short", FULL(what=f"{t} is closed since Monday"), "free")
+    cards.advance()
+
+    class Dear(Reader):
+        def parse(self, *a, **k):
+            out = super().parse(*a, **k)
+            if len(self.log["calls"]) == 5:              # the choice, then two batches for two readers
+                monkeypatch.setattr(budget, "left", lambda g=None: 0.0)
+            return out
+    monkeypatch.setattr(cards, "_choose", lambda ready, room: ready)
+    desk["calls"].append(("", ""))
+    monkeypatch.setattr(cards, "claude", lambda: Dear(desk))
+    assert len(cards.read()) == 6 and len(desk["calls"]) == 5
+
+
+def test_what_the_finder_wrote_stays_readable(desk):
+    i = cards.add("CART.DE", "short", FULL(size="about 22% of its sales, annual report p. 41"), "free")
+    cards.advance()
+    with db.session() as s:
+        m = s.get(db.Mission, get(i).lookup_id)
+        m.status, m.dossier = "done", {"boxes": {"size": "not found", "looked_in": "report of 2025-03-14"}}
+    cards.advance()
+    assert get(i).boxes["size"].startswith("NOT FOUND, looked in: report") and "without a source that holds: about 22%" in get(i).boxes["size"]
+
+
+def test_a_look_up_that_names_a_stock_with_an_open_card_joins_it(desk):
+    i, j = cards.add("EL.PA", "long", FULL(what="A new lens factory opens in Porto"), "event"), cards.add("", "unclear", FULL(what="Nobody can buy reading glasses since Monday"), "free", 5)
+    cards.advance()
+    with db.session() as s:
+        m = s.get(db.Mission, get(j).lookup_id)
+        m.status, m.dossier = "done", {"boxes": {"ticker": "EL.PA", "looked_in": "importers"}}
+    cards.advance()
+    assert get(j).status == "out" and get(i).status == "ready" and "reading glasses" in get(i).boxes["also"][0] and get(i).surprise == 5
+
+
+def test_a_form_filled_with_nothing_is_no_find(desk):
+    assert [cards.add("BA", "long", FULL(what=w), "free") for w in ("", "not found", "NOT FOUND, looked in: news", "none", "n/a")] == [None] * 5
+
+
+def test_other_news_of_the_same_company_is_a_new_card(desk):
+    i = cards.add("BA", "short", FULL(what="Strike at a Wichita supplier halts the Boeing 737 line"), "event")
+    with db.session() as s:
+        s.get(db.Card, i).status = "read"
+    assert cards.add("BA", "long", FULL(what="Boeing wins a 9 billion dollar tanker order, to be built in Wichita"), "free") not in (i, None)
+    with db.session() as s:
+        for c in s.scalars(db.select(db.Card)):
+            c.status = "unread"
+    assert cards.add("BA", "short", FULL(what="Strike at a Wichita supplier halts the Boeing 737 line"), "event")          # nobody had read that one
+
+
+def test_a_case_that_spoils_the_answer_is_asked_alone_and_then_put_aside(desk, monkeypatch):
+    ids = [cards.add(t, "short", FULL(what=f"{w} is closed since Monday"), "free") for t, w in (("AAA", "Bridge"), ("BAD", "Harbour"), ("CCC", "Refinery"))]
+    cards.advance()
+
+    class Picky(Reader):
+        def parse(self, purpose, model, system, user, *a, **k):
+            if " BAD " in user:
+                raise ValueError("refused")
+            return super().parse(purpose, model, system, user, *a, **k)
+    monkeypatch.setattr(cards, "claude", lambda: Picky(desk))
+    assert len(cards.read()) == 2 and get(ids[1]).status == "ready"
+    ok = cards.add("DDD", "short", FULL(what="Airport is closed since Monday"), "free")
+    cards.advance()
+    assert len(cards.read()) == 1 and get(ok).status == "traded" and get(ids[1]).status == "unread" and desk["rejects"][-1][2:4] == ("unread", "not read: the readers failed on it twice")
+
+
+def test_when_nobody_answers_no_card_is_blamed(desk, monkeypatch):
+    ids = [cards.add(t, "short", FULL(what=f"{w} is closed since Monday"), "free") for t, w in (("AAA", "Bridge"), ("BBB", "Harbour"), ("CCC", "Refinery"))]
+    cards.advance()
+    calls = []
+
+    class Down:
+        def parse(self, purpose, *a, **k):
+            calls.append(purpose)
+            raise RuntimeError("down")
+    monkeypatch.setattr(cards, "claude", lambda: Down())
+    for _ in range(3):
+        assert cards.read() == []
+    assert [get(i).status for i in ids] == ["ready"] * 3 and len(calls) == 3 * 2 * 3           # the three together, then two alone, for each reader
+
+
+def test_answers_that_fail_do_not_use_up_the_tested_readers_money(desk, monkeypatch):
+    for t, w in (("AAA", "Bridge"), ("BBB", "Harbour"), ("CCC", "Refinery")):
+        cards.add(t, "short", FULL(what=f"{w} is closed since Monday"), "free")
+    cards.advance()
+    calls = []
+
+    class CutOff:
+        def parse(self, purpose, *a, **k):
+            calls.append(purpose)
+            monkeypatch.setattr(budget, "left", lambda g=None: 0.0)
+            raise ValueError("cut off at 24,000 tokens")
+    monkeypatch.setattr(cards, "claude", lambda: CutOff())
+    assert cards.read() == [] and len(calls) == 2
+
+
+def test_a_story_that_comes_in_while_the_card_is_read_gets_its_own(desk, monkeypatch):
+    i = ready()
+
+    class Late(Reader):
+        def parse(self, *a, **k):
+            cards.add("CART.DE", "short", FULL(what="Workers voted to strike from Monday at both Polish mills"), "event")
+            return super().parse(*a, **k)
+    monkeypatch.setattr(cards, "claude", lambda: Late(desk))
+    cards.read()
+    with db.session() as s:
+        a, b = s.scalars(db.select(db.Card).order_by(db.Card.id)).all()
+        assert a.id == i and a.status == "traded" and "also" not in a.boxes and b.status == "new" and "Polish mills" in b.boxes["what"] and b.boxes["source"] == "https://fire.example/lemgo"
+
+
+def test_the_day_of_the_news_has_no_hour(tmp_path, monkeypatch):
+    from tradebot import facts, market, simbroker
+    db.init_db(f"sqlite:///{tmp_path}/p.db")
+    now = dt.datetime(2026, 12, 23, 21, 50)
+    days = [d for d in (dt.date(2026, 9, 1) + dt.timedelta(days=k) for k in range(114)) if d.weekday() < 5]
+    b = [dict(t=dt.datetime(d.year, d.month, d.day, 14, 30), o=100, h=101, l=99, c=94.0 if d == days[-1] else 100.0, v=1e6) for d in days]
+    assert days[-1] == dt.date(2026, 12, 23)
+    for m in (cards, readers, facts, simbroker):
+        monkeypatch.setattr(m, "utcnow", lambda: now)
+    monkeypatch.setattr(simbroker, "market_open", lambda s: False)
+    monkeypatch.setattr(simbroker, "fx_to_usd", lambda s: 1.0)
+    monkeypatch.setattr(market, "bars", lambda *a, **k: b)
+    monkeypatch.setattr(market, "name", lambda tk: "Carton Co")
+    monkeypatch.setattr(readers, "tape", lambda *a: ["PRICES"])
+    monkeypatch.setattr(cards, "_worth", lambda *a: [])
+    monkeypatch.setattr(facts, "filings", lambda *a, **k: [])
+    card = lambda day: db.Card(id=1, ticker="CART", lean="short", boxes=FULL(seen=day))
+    text, info = cards.packet(card("2026-12-23"))
+    assert "may have come after the close" in text and "full_sessions" not in info
+    text, info = cards.packet(card("2026-12-22"))
+    assert info["full_sessions"] == 2 and round(info["move"]) == -6 and "hour is not known" not in text
+    assert "full_sessions" not in cards.packet(card("NOT FOUND, looked in: report of 2026-11-02"))[1]
+    for x in b:                                          # Sydney opens at 23:00 UTC of the day before: that session belongs to the day of the news
+        x["t"] = dt.datetime.combine(x["t"].date() - dt.timedelta(days=1), dt.time(23))
+    sydney = card("2026-12-22")
+    sydney.ticker = "CART.AX"
+    assert cards.packet(sydney)[1]["full_sessions"] == 2
+
+
+def test_no_market_value_from_the_shares_of_a_foreign_filer(monkeypatch):
+    from tradebot import datatools, facts
+    monkeypatch.setattr(datatools, "sec_financials", lambda *a, **k: "{}")
+    monkeypatch.setattr(facts, "shares_outstanding", lambda tk: "25,932.5M shares outstanding on 2025-12-31 (cover of the 20-F)")
+    assert "billion" not in cards._worth("TSM", 300.0)[0]
+    monkeypatch.setattr(facts, "shares_outstanding", lambda tk: "100.0M shares outstanding on 2025-12-31 (cover of the 10-Q)")
+    assert "$5.00 billion" in cards._worth("CART", 50.0)[0]
+
+
+def test_cards_leave_the_account_to_the_tested_readers(desk):
+    from tradebot import execution
+    with db.session() as s:
+        for n, (src, sym) in enumerate((("cards", "AAA"), ("cards", "BBB"), ("readers", "CCC"))):
+            t = db.Thesis(ticker=sym, security_type="x", driver="d", mechanism="m", direction="long", probability=.6, expected_move_pct=5, horizon_days=7, tier="small", checks=[], catalysts=[],
+                          kill_criteria=[], summary="s", meta={"source": src})
+            s.add(t)
+            s.flush()
+            s.add(db.Proposal(thesis_id=t.id, symbol=sym, side="buy", qty=1, entry_ref_price=50, notional=600, state="approved", client_order_id=f"c{n}"))
+    th = lambda src: db.Thesis(id=99, ticker="DDD", meta={"source": src})
+    own = lambda v: [{"symbol": "ZZZ", "market_value": v}]
+    assert execution._card_limit(th("cards"), 250, 10_000, own(1000)) == []
+    assert "their share" in execution._card_limit(th("cards"), 400, 10_000, own(1000))[0]              # 12% held and 4% more
+    assert "tested readers" in execution._card_limit(th("cards"), 250, 10_000, own(-4500))[0]          # 45% held, 18% on the way
+    assert execution._card_limit(th("readers"), 5000, 10_000, own(4500)) == []
+
+
+def test_the_same_story_is_one_card(desk):
+    i = cards.add("CART.DE", "short", FULL(size="", surprise=2), "event", 2)
+    assert cards.add("cart.de", "short", FULL(against="not found"), "free", 5) == i
+    c = get(i)
+    assert c.boxes["size"].startswith("22%") and c.boxes["against"].startswith("It may") and c.surprise == 5
+    assert cards.add("CART.DE", "short", FULL(what="Workers voted to strike from Monday at both Polish mills"), "free") == i and "strike" in get(i).boxes["also"][0]     # one card per stock
+    with db.session() as s:
+        s.get(db.Card, i).status = "read"
+    assert cards.add("CART.DE", "short", FULL(), "free") is None                                          # read lately: nothing new
+    assert cards.add("CART.DE", "long", FULL(what="Family offers to buy out the minority at a premium"), "free") not in (i, None)     # something new is
+
+
+def test_both_readers_answer_everything_and_agreement_becomes_a_trade(desk, monkeypatch):
+    i = ready()
+    monkeypatch.setattr(cards, "claude", lambda: Reader(desk))
+    made = cards.read()
+    with db.session() as s:
+        t = s.get(db.Thesis, made[0])
+        assert t.meta["source"] == "cards" and t.meta["enter"] == "next_open" and t.meta["claim"]["by"] == DAY(20) and t.meta["claim"]["p_happens"] == .6 and t.direction == "short"
+        assert db.rules_todo(s) == {str(t.id): 0}                                  # the order is not lost by a restart
+        d = s.scalars(db.select(db.Decision).where(db.Decision.kind == "card_read")).one().payload
+        assert d["agreed"] and d["via"] == "free" and d["holes"] == {} and d["a"]["money"]
+        assert not s.scalars(db.select(db.Decision).where(db.Decision.kind == "read_twice")).all()       # the readers' live test stays what it was
+    assert get(i).status == "traded" and get(i).thesis_id == made[0] and [p for p, _ in desk["calls"]].count("reader_card_a") == 1
+    assert cards.read() == []
+
+
+def test_an_unknown_size_halves_the_position(desk, monkeypatch):
+    ready()
+    i = cards.add("GLUE.MI", "long", FULL(what="Italian rival gains orders after the fire", size="NOT FOUND, looked in: annual report"), "free")
+    cards.advance()
+    monkeypatch.setattr(cards, "claude", lambda: Reader(desk))
+    cards.read()
+    with db.session() as s:
+        by = {t.ticker: t.meta["exits"]["risk_multiplier"] for t in s.scalars(db.select(db.Thesis))}
+    assert by == {"CART.DE": .5, "GLUE.MI": .25} and get(i).status == "traded"
+
+
+def test_a_no_without_a_fact_goes_back_and_a_no_with_one_is_followed(desk, monkeypatch):
+    i = ready()
+    no = dict(trade=False, stop_kind="odds", stop_fact="probably priced in")
+    fact = dict(trade=False, stop_kind="too_small", stop_fact="glue is 1% of its costs (annual report 2025)")
+    monkeypatch.setattr(cards, "claude", lambda: Reader(desk, reader_card_a=no, reader_card_a_again=fact, reader_card_b=fact))
+    assert cards.read() == []
+    again = next(u for p, u in desk["calls"] if p == "reader_card_a_again")
+    assert "stop_fact" in again and "probably priced in" in again and "CASE C" in again and "reader_card_b_again" not in dict(desk["calls"])
+    tk, side, stage, why, more = desk["rejects"][0]
+    assert (tk, side, stage) == ("CART.DE", "short", "cards") and "1% of its costs" in why and more["should"].startswith("CartonCo cuts") and get(i).status == "read"
+
+
+def test_an_answer_that_keeps_its_holes_does_not_trade(desk, monkeypatch):
+    ready()
+    hole = dict(should_happen="", by_date="soon")
+    monkeypatch.setattr(cards, "claude", lambda: Reader(desk, reader_card_b=hole, reader_card_b_again=hole))
+    assert cards.read() == [] and "kept its holes" in desk["rejects"][0][3]
+
+
+def test_a_chance_in_percent_is_understood():
+    form = cards.read_form()
+    r = answer(form, "C1", p_happens=60, p_beat_5d=62)
+    assert (r.p_happens, r.p_beat_5d) == (.6, .62) and answer(form, "C1", p_happens=1.0).p_happens == 1 and answer(form, "C1", p_beat_5d=.3).p_beat_5d == .5
+
+
+def test_moved_needs_a_move():
+    form = cards.read_form()
+    r = answer(form, "C1", trade=False, stop_kind="moved", stop_fact="it fell 9% on 22 December")
+    assert any("no full session" in f for f in cards.faults(r, dict(full_sessions=0, move=0.0)))
+    assert any("ordinary day" in f for f in cards.faults(r, dict(full_sessions=3, move=-1.1, swing=3.0)))
+    assert cards.faults(r, dict(full_sessions=3, move=-9.0, swing=3.0)) == [] and cards.faults(r, {}) == []
+    assert cards.faults(answer(form, "C1", by_date=DAY(90)), {})[0].startswith("by_date") and cards.faults(answer(form, "C1"), {}) == []
+
+
+def test_one_reader_missing_leaves_the_card_for_the_next_run(desk, monkeypatch):
+    i = ready()
+
+    class Half(Reader):
+        def parse(self, purpose, *a, **k):
+            if purpose.startswith("reader_card_b"):
+                raise RuntimeError("down")
+            return super().parse(purpose, *a, **k)
+    monkeypatch.setattr(cards, "claude", lambda: Half(desk))
+    assert cards.read() == [] and get(i).status == "ready"
+
+
+def test_the_tested_readers_money_is_not_touched(desk, monkeypatch):
+    monkeypatch.setattr(readers, "_cfg", lambda: {"max_per_day": 40, "max_per_run": 10})
+    monkeypatch.setattr(cards, "utcnow", lambda: dt.datetime(2026, 12, 28, 7, 30))        # 02:30 in New York: three more runs today
+    assert cards._room(cards._cfg() | {"max_per_run": 50, "max_per_day": 99}) == int((5 - 30 * cards.COST_READ) / cards.COST_CARD)
+    monkeypatch.setattr(cards.budget, "left", lambda g=None: 1.0)
+    assert cards._room(cards._cfg()) == 0
+    monkeypatch.setattr(cards, "utcnow", lambda: dt.datetime(2026, 12, 28, 22, 0))        # after the last one
+    assert cards._room(cards._cfg()) == int(1.0 / cards.COST_CARD)
+
+
+def test_a_stock_we_hold_is_not_read_again(desk, monkeypatch):
+    i = ready()
+    with db.session() as s:
+        s.add(db.Proposal(symbol="CART.DE", side="sell", qty=1, entry_ref_price=50, notional=50, state="filled", client_order_id="x"))
+    monkeypatch.setattr(cards, "claude", lambda: (_ for _ in ()).throw(AssertionError("nothing to read")))
+    assert cards.read() == [] and get(i).status == "out"
+
+
+# ---------- the free half ----------
+
+def test_half_the_explorers_go_out_free_and_repeats_are_struck_out(tmp_path, monkeypatch, desk):
+    from test_explore import Fake
+    monkeypatch.setattr(explore, "allowance_left", lambda: 9.0)
+    monkeypatch.setattr(explore, "_context", lambda: "ctx")
+    spec = lambda a, new="": explore.MissionSpec(angle=a, kind="chain", brief="b", seeds=[], whats_new=new)
+    with db.session() as s:
+        s.add(db.Mission(angle="Hormuz mines and tanker fires", kind="event", status="done"))
+    d = explore.Direction(missions=[spec("Tanker rates after the Hormuz mines"), spec("Hormuz tanker insurance", "Lloyd's list of 25 December"), spec("Eel smuggling and sushi chains"),
+                                    spec("Sushi chains and eel smuggling again"), spec("Lithium brine permits in Jujuy"), spec("Elevator shortage in Dutch hospitals")])
+    monkeypatch.setattr(explore, "claude", lambda: Fake({"direct": d}))
+    monkeypatch.setattr(explore, "get_settings", lambda: _settings(12))
+    assert explore.direct() == 12
+    with db.session() as s:
+        ms = s.scalars(db.select(db.Mission).where(db.Mission.status == "queued").order_by(db.Mission.id)).all()
+        assert [m.angle for m in ms if m.kind != "free"] == ["Hormuz tanker insurance", "Eel smuggling and sushi chains", "Lithium brine permits in Jujuy", "Elevator shortage in Dutch hospitals"]
+        assert sum(m.kind == "free" for m in ms) == 8 and {m.kind for m in ms[:2]} == {"free", "chain"} and "25 December" in next(m for m in ms if "insurance" in m.angle).brief
+        assert len({m.angle for m in ms if m.kind == "free"}) == 8
+
+
+def test_a_link_joins_two_known_stories_and_what_failed_blocks_nobody(tmp_path, desk):
+    spec = lambda a, kind="chain": explore.MissionSpec(angle=a, kind=kind, brief="b", seeds=[])
+    with db.session() as s:
+        s.add_all([db.Mission(angle="KLM cancels 92 long-haul flights for want of spare parts", kind="free", status="done"), db.Mission(angle="Titanium forge in Verdi closed after fire", kind="free", status="done"),
+                   db.Mission(angle="Swedish battery plant fire at Northvolt Skelleftea", kind="event", status="failed"), db.Mission(angle="Free: cocoa butter, used cars, hotel rooms", kind="free", status="queued"),
+                   db.Mission(angle="Iran third tanker mine strike", kind="event", status="done")])
+    was = [m.angle for m in explore._stories()]
+    assert len(was) == 3
+    link = spec("Titanium forge closed at Verdi and KLM flights without spare parts", "link")
+    good, struck = explore.fresh([link, spec("Northvolt Skelleftea battery fire"), spec("Cocoa butter shortage in Belgium"), spec("Copper mine strike vote in Peru"), spec("KLM flights and spare parts again")], was, 2)
+    assert struck == 1 and [m.angle[:8] for m in good] == ["Titanium", "Northvol", "Cocoa bu", "Copper m"]
+    assert explore.fresh([link], was, 2, [link.angle])[1] == 1                      # the same link twice is a repeat
+
+
+def _settings(n):
+    from tradebot.config import Settings
+    return Settings(missions_per_direction=n)
+
+
+def test_the_free_ones_go_out_even_without_the_director(monkeypatch, desk):
+    monkeypatch.setattr(explore, "allowance_left", lambda: 9.0)
+    monkeypatch.setattr(explore, "claude", lambda: (_ for _ in ()).throw(RuntimeError("down")))
+    monkeypatch.setattr(explore, "get_settings", lambda: _settings(4))
+    assert explore.direct() == 4
+
+
+def test_a_finished_mission_hands_over_and_a_look_up_comes_first(monkeypatch, desk):
+    seen = []
+
+    class C:
+        def agent(self, purpose, model, system, user, tools, run_tool, **k):
+            seen.append((purpose, system, user))
+            return "notes"
+
+        def parse(self, purpose, model, system, user, schema, **k):
+            if "boxes" not in schema.model_fields and "looked_in" in schema.model_fields:
+                return schema(size="31% of loans, https://x.example/10k", looked_in="10-K")
+            find = schema.model_fields["finds"].annotation.__args__[0]
+            return schema(summary="s", findings=[], affected=[], surprises=[], unverified=[], follow_up_angles=[], interest=4,
+                          finds=[find(ticker="CART.DE", direction="short", surprise=5, **FULL(size="not found"))])
+    monkeypatch.setattr(explore, "claude", lambda: C())
+    with db.session() as s:
+        s.add(db.Mission(angle="Free: job advertisements", kind="free", brief="No assignment. A place to begin: x. A way of looking: y."))
+    explore.run_mission(1)
+    with db.session() as s:
+        m, c = s.get(db.Mission, 1), s.scalars(db.select(db.Card)).one()
+        assert m.status == "done" and m.angle.startswith("A glue plant") and c.via == "free" and c.surprise == 5 and c.mission_id == 1
+    assert "no assignment" in seen[0][1].lower() and "MISSION" not in seen[0][2] and all(b["ask"] in seen[0][1] for b in cards.boxes())
+    cards.advance()
+    with db.session() as s:
+        s.add(db.Mission(angle="newer", kind="event", brief="b"))
+    run = []
+    monkeypatch.setattr(explore, "allowance_left", lambda: 9.0)
+    monkeypatch.setattr(explore, "_pool", type("P", (), {"submit": lambda self, f, i: run.append(i)})())
+    explore.dispatch()
+    look = get(1).lookup_id
+    assert run[0] == look                                      # a card waits for it
+    explore.run_mission(look)
+    cards.advance()
+    assert seen[-1][0] == "explore_lookup" and get(1).status == "ready" and get(1).boxes["size"].startswith("31%")
+
+
+def test_what_is_odd_is_kept_whatever_it_seems_worth(monkeypatch, desk):
+    out = lambda odd: brain.TriageOut(kind="witness", tickers=[], driver="All pigeons left Leeds station", novelty=.9, materiality=.01, urgency="slow", reason="r", odd=odd)
+    for n, odd in enumerate((True, False)):
+        with db.session() as s:
+            s.add(db.Item(source="forum", source_tier=4, external_id=f"o{n}", title="t", text="x"))
+        monkeypatch.setattr(brain, "claude", lambda odd=odd: type("C", (), {"parse": lambda self, *a, **k: out(odd)})())
+        brain.triage_pending()
+    with db.session() as s:
+        assert len(s.scalars(db.select(db.Lead)).all()) == 1
+    with db.session() as s:
+        s.add(db.Item(source="forum", source_tier=4, external_id="o9", title="Thirteen bells in Styria", text="x"))
+    monkeypatch.setattr(brain, "claude", lambda: type("C", (), {"parse": lambda self, *a, **k: out(True).model_copy(update={"driver": ""})})())
+    assert brain.triage_pending() == 1                       # nobody can say yet what drives it: kept under its title
+    monkeypatch.setattr(ledger, "movers_digest", lambda: "")
+    assert "Thirteen bells" in explore._context()
+    assert "STRANGE THINGS" in explore._context() and "pigeons" in explore._context()
+
+
+# ---------- the seniors ----------
+
+def test_a_no_from_opus_without_a_fact_is_asked_again():
+    base = dict(has_thesis=False, ticker="X", security_type="t", driver="d", mechanism="m", direction="long", probability=0, expected_move_pct=0, horizon_days=0, checks=[], catalysts=[],
+                kill_criteria=[], hedge_idea="", situation_updates=[], summary="priced in", diligence=dict(filings_reviewed="", earnings_quality="", product_scope="", buyer_channel="", materiality="",
+                                                                                                      competition="", consensus_and_guidance="", unverified=[]))
+    t = brain.ThesisOut(**base)
+    assert brain.holes(t) == ["what should happen", "by which date", "what stops it, with the fact or number"]
+    good = t.model_copy(update=dict(should_happen="The ministry signs the contract with X", by_date="2027-01-20", stop_kind="moved", stop_fact="up 14% since 22 December"))
+    assert brain.holes(good) == [] and brain.fill_rest(good, "n") is good
+
+
+def test_sonnet_passes_on_with_a_fact_or_the_idea_gets_a_card(desk, monkeypatch, tmp_path):
+    P = evaluate.Passed
+    out = evaluate.Shortlist(candidates=[], passed_on=[
+        P(ticker="AAA", lean="long", idea="Ferry line stops and buses take over in Bergen", kind="too_small", reason="2% of sales (annual report 2025)"),
+        P(ticker="BBB", lean="short", idea="Supplier of the failed bridge bearings in Riga", kind="size_missing", reason="share of sales not given", from_lead=1),
+        P(ticker="CCC", lean="long", idea="Reading glasses sold out in Porto since Monday", kind="odds", reason="no clear edge, see the 8-K"),
+        P(ticker="", lean="unclear", idea="A village in Styria rings thirteen bells every night", kind="no_room", reason="cannot place it"),
+        P(ticker="DDD", lean="long", idea="Opus judged this very story yesterday", kind="handled", reason="already researched"),
+        *[P(ticker="", lean="unclear", idea=w, kind="no_room", reason="cannot place it") for w in ("The bridge to Rügen is closed since Monday", "Cocoa butter is sold out in Ghent",
+            "Two refineries in Durban stand still", "Pilots avoid the airport of Funchal", "A quarry in Carrara floods for the third time")]])
+    with db.session() as s:
+        s.add(db.Item(source="n", source_tier=2, external_id="1", title="t", text="x", url="https://src.example/1", published_at=db.utcnow(), triaged=True, triage={}))
+        s.flush()
+        s.add(db.Lead(item_id=1, tickers=["BBB"], theme="t", signal_kind="data", priority=.5, urgency="soon"))
+    monkeypatch.setattr(evaluate, "_context", lambda since: ("ctx", [1]))
+    monkeypatch.setattr(evaluate.budget, "left", lambda g=None: 1.0)
+    monkeypatch.setattr(evaluate, "claude", lambda: type("C", (), {"parse": lambda self, *a, **k: out})())
+    evaluate.run()
+    assert [(r[0], r[2]) for r in desk["rejects"]] == [("AAA", "sonnet"), ("DDD", "sonnet")] and desk["rejects"][0][3].startswith("too_small: 2%")
+    with db.session() as s:
+        c = {x.ticker: x for x in s.scalars(db.select(db.Card))}
+        assert s.scalar(db.select(func.count()).select_from(db.Card).where(db.Card.ticker == "")) == 6             # those without a stock are never cut off: nobody else follows them
+        assert set(c) == {"BBB", "CCC", ""} and c["BBB"].via == "sonnet" and c["BBB"].boxes["source"] == "https://src.example/1" and c["BBB"].lead_id == 1
+
+
+def test_the_page_and_the_status_show_the_way_of_a_find(desk, monkeypatch):
+    from tradebot import page
+    ready()
+    f = cards.funnel()
+    assert f["made"] == 1 and f["by"] == {"free": 1} and f["now"] == {"ready": 1}
+    text = "\n".join(page._found())
+    assert "1 of them by scouts without an assignment" in text and "waiting for the two readers" in text
+
+
+def test_cards_are_scored_apart_from_the_readers(monkeypatch):
+    from tradebot import scoreboard
+    rows = [dict(id=i, ticker=f"T{i}", day="2026-12-28", until="2027-01-04", move=float(i), cost=.2, side=0, score=.1, p=.6, source="", traded=False) for i in range(8)]
+    mine = [dict(rows[0], id=100 + i, move=9.0, lane="cards", via=v) for i, v in enumerate(("free", "event", "sonnet"))]
+    monkeypatch.setattr(ledger, "load", lambda name: rows + mine)
+    text = scoreboard.summary()
+    assert "8 ideas scored so far" in text and "Finds read on cards: 3" in text and "found without an assignment: 1, 100% right" in text

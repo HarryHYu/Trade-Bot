@@ -39,15 +39,19 @@ What earns a slot (the desk's rules, learned from losses):
   direction, and having no date is not a reason to pass.
 - Drug companies: if a trial result or a regulator's decision is due while we would hold, older news on it is not a trade.
 - A link to another company's event as its supplier, customer, lender, landlord or owner is welcome when the flag or the dossier gives its size: the
-  affected share of this company's own sales, loans or profit. Put that number in the driver. If the number is missing or under a tenth, pass and say
-  so. Such links came true before the price had them in only 1 of 23 cases. A rival of the company in the news needs no such share: name the product or market where the two
+  affected share of this company's own sales, loans or profit. Put that number in the driver. Under a tenth: pass, with the number. Not given: do not throw it
+  away, pass it on as size_missing; the desk looks the number up and two readers judge it. Such links came true before the price had them in only 1 of 23 cases. A rival of the company in the news needs no such share: name the product or market where the two
   compete.
 - Takeovers: the gain left to today's offer value against the fall to the price before the bid. Skip if it does not pay.
 - "Its peers moved and it has not" is no reason: in 21,500 cases since 2021 such stocks did not catch up.
 - Shorts are allowed and often better in a falling market.
 Skip anything the desk already holds or researched in the last week (listed below) unless something material changed: a new
 filing, an official decision or a dated event since the last verdict is a material change; the same story again is not.
-Be selective: zero candidates is fine. Never invent tickers, numbers or URLs."""
+Be selective: zero candidates is fine. Never invent tickers, numbers or URLs.
+
+You rank; you do not bury. Every notable idea you do not pick is listed under passed_on with what stops it and a FACT somebody else can check: a number, a date, a
+name. "Seems priced in" or "no clear edge" is no fact. What you would like but have no room for is no_room. What is strange and what you cannot place is no_room as
+well, never left out because it is strange. Both get a card and are read by others."""
 
 
 class Candidate(BaseModel):
@@ -67,8 +71,12 @@ class Candidate(BaseModel):
 class Passed(BaseModel):
     ticker: str = Field(description="Yahoo symbol, or empty if there is no listed security")
     lean: Literal["long", "short", "unclear"] = Field(description="the direction the idea implied")
-    reason: str
     idea: str
+    kind: Literal["moved", "too_small", "old", "wrong_company", "covered", "not_true", "swamped", "odds", "untradable", "unproven", "handled", "size_missing", "no_room"] = Field(
+        default="odds", description="what stops it: already moved by what it is worth; too small for this company; known for long; not this company or no link; insured, hedged or paid for; the fact is "
+        "wrong; something bigger decides the price; real but the odds are poor; cannot be traded; nobody close to it confirms it; the desk holds it or has judged this very story in the last days; its size for the company is not given; good or strange but no room")
+    reason: str = Field(description="the fact behind it, with a number, a date or a name")
+    from_lead: int = Field(default=0, description="the lead# it came from, 0 if from a dossier")
 
 
 class Shortlist(BaseModel):
@@ -89,7 +97,7 @@ def _context(since: dt.datetime) -> tuple[str, list[int]]:
         leads = db.execute(select(Lead, Item).join(Item, Item.id == Lead.item_id)
                            .where(Lead.created_at >= min(since, utcnow() - dt.timedelta(hours=48)), Lead.status == "new", Lead.signal_kind.not_in(QUEUED))
                            .order_by(Lead.priority.desc()).limit(80)).all()
-        missions = db.scalars(select(Mission).where(Mission.status == "done", Mission.finished_at >= since)
+        missions = db.scalars(select(Mission).where(Mission.status == "done", Mission.finished_at >= since, Mission.kind != "lookup")
                               .order_by(Mission.id.desc()).limit(40)).all()
         recent = db.scalars(select(Thesis).where(Thesis.opened_at >= utcnow() - dt.timedelta(days=7))).all()
         waiting = db.scalars(select(Lead).where(Lead.status == "new", Lead.signal_kind.in_(QUEUED)).order_by(Lead.created_at.desc()).limit(40)).all()
@@ -228,10 +236,25 @@ def run(max_candidates: int = 4) -> int:
                      passed_on=[x.model_dump() for x in out.passed_on])
     # Score Sonnet's picks on their own, whatever Opus later decides, so the review can judge each stage; and paper-track
     # what Sonnet threw away, with why.
-    from . import ledger
+    from . import cards, ledger
+    carded = 0
     for x in out.passed_on:
-        if x.ticker:
-            ledger.reject(x.ticker.upper(), x.lean if x.lean != "unclear" else None, "sonnet", x.reason, x.idea)
+        soft = x.kind in ("no_room", "size_missing") or not (x.kind in ("untradable", "handled") or cards.a_fact(x.reason))
+        if not x.ticker and not soft:
+            continue                     # refused with a fact, and without a stock there is nothing to follow
+        if soft and (carded < 6 or not x.ticker) and cards._cfg()["enabled"]:       # not judged, or on an impression only: the questions are asked by others
+            try:
+                with session() as db:
+                    ld = db.get(Lead, x.from_lead) if x.from_lead else None
+                    it = db.get(Item, ld.item_id) if ld else None
+                    found = {"what": x.idea, "source": (it.url or "") if it else "", "seen": f"{it.published_at:%Y-%m-%d}" if it and it.published_at else "", "against": x.reason}
+                carded += cards.add(x.ticker, x.lean, found, "sonnet", 3, lead_id=x.from_lead or None) is not None
+                continue
+            except Exception:
+                log.exception("%s did not get on a card", x.ticker or x.idea[:60])
+        if not x.ticker:
+            continue
+        ledger.reject(x.ticker.upper(), x.lean if x.lean != "unclear" else None, "sonnet", f"{x.kind}: {x.reason}", x.idea)
     for tk, implied, theme, lid in quiet_rejects:
         ledger.reject(tk, implied, "sonnet", "not shortlisted (no reason given)", theme, lead_id=lid)
     for c in out.candidates[:max_candidates]:

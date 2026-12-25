@@ -527,3 +527,53 @@ def test_the_worst_price_is_in_the_stocks_own_currency(world, monkeypatch):
     assert execution.execute_approved() == 0
     prices["TBLD.L"] = 12.5 * .0125
     assert execution.execute_approved() == 1
+
+
+def test_trades_from_cards_leave_room_for_the_tested_readers(world, monkeypatch):
+    """The whole way with real orders. Found missing by an independent review: without the limit nothing failed."""
+    _, prices = world
+    prices |= {f"C{i}": 100.0 for i in range(9)} | {f"R{i}": 100.0 for i in range(9)}
+    real = execution.load_yaml
+    monkeypatch.setattr(execution, "load_yaml", lambda n: real(n) | ({"cards": {"max_share_pct": 15, "leave_free_pct": 25}} if n == "flow.yaml" else {}))
+    go = lambda tk, src: bool(execution.propose_for_thesis(_thesis(tk, source=src)))
+    size = lambda tk: _one(tk).notional / 10_000
+    assert go("C0", "cards")
+    n = int(.15 / size("C0"))                                          # so many fit into their share
+    assert 1 <= n < 8 and [go(f"C{i}", "cards") for i in range(1, 9)] == [i < n for i in range(1, 9)]
+    assert go("R0", "readers")                                         # they never stop a tested trade
+    execution.execute_approved()
+    execution.sync_fills()
+    assert _one("C0").state == _one("R0").state == "filled"
+    br = simbroker.SimBroker()
+    held = br.positions()
+    full = sum(abs(float(x["market_value"])) for x in held) / 100      # % of the account
+    assert full > 15
+    monkeypatch.setattr(execution, "load_yaml", lambda n: real(n) | ({"cards": {"max_share_pct": 99, "leave_free_pct": 85 - full - 3}} if n == "flow.yaml" else {}))
+    assert execution._card_limit(_get(_one("C0").thesis_id), 0, 10_000, held) == []         # what is held counts once, not again as an order
+
+
+def _get(tid):
+    with db.session() as s:
+        return s.get(db.Thesis, tid)
+
+
+def test_at_the_open_the_tested_trades_go_first_and_the_card_is_checked_again(world, monkeypatch):
+    _, prices = world
+    prices |= {"CARD": 100.0, "TEST": 100.0}
+    from tradebot import risk
+    real = execution.load_yaml
+    for tk, src in (("CARD", "cards"), ("TEST", "readers")):           # the card's order is the older one
+        assert execution.propose_for_thesis(_thesis(tk, source=src))
+    monkeypatch.setattr(risk, "load_yaml", lambda n: real(n) | ({"max_open_positions": 1} if n == "risk.yaml" else {}))
+    execution.execute_approved()
+    assert _state("TEST")[0][0] == "submitted" and _state("CARD")[0][0] == "canceled"
+
+
+def test_a_card_that_no_longer_fits_at_the_open_is_dropped(world, monkeypatch):
+    _, prices = world
+    prices["CARD"] = 100.0
+    assert execution.propose_for_thesis(_thesis("CARD", source="cards"))
+    real = execution.load_yaml
+    monkeypatch.setattr(execution, "load_yaml", lambda n: real(n) | ({"cards": {"max_share_pct": 1}} if n == "flow.yaml" else {}))
+    execution.execute_approved()
+    assert _state("CARD")[0][0] == "canceled" and "their share" in _state("CARD")[0][1]

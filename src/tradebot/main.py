@@ -7,7 +7,7 @@ import logging
 import httpx
 from apscheduler.schedulers.blocking import BlockingScheduler
 
-from . import brain, collectors, digest, earnings, evaluate, execution, explore, hedge, inbox, ledger, reflection, review, telegram
+from . import brain, cards, collectors, digest, earnings, evaluate, execution, explore, hedge, inbox, ledger, reflection, review, telegram
 from .broker import get_broker
 from .config import get_settings
 from .db import init_db, kv_get, session
@@ -55,6 +55,10 @@ def readers_cycle() -> None:
     from . import readers
     for tid in readers.run():
         execution.propose(tid)
+    try:
+        cards.read()                        # after the tested readers, with what is left of their money; rules_cycle makes the orders
+    except Exception:
+        log.exception("the cards were not read")
     telegram.announce_new_theses()
     telegram.announce_new_proposals()
 
@@ -146,6 +150,7 @@ def run() -> None:
     sch.add_job(_safe(_job("direct", explore.direct)), "interval", minutes=60, max_instances=1,
                 next_run_time=now + dt.timedelta(minutes=4))
     sch.add_job(_safe(_job("explore", explore.dispatch)), "interval", minutes=1, max_instances=1)
+    sch.add_job(_safe(_job("explore", cards.advance)), "interval", minutes=3, max_instances=1)          # what they find: boxes filled, empty ones sent back
     # Sonnet shortlists for Opus every hour, after the explorers have had time to file
     sch.add_job(_safe(_job("evaluate", evaluate.run)), "interval", minutes=30, max_instances=1,
                 next_run_time=now + dt.timedelta(minutes=25))

@@ -9,6 +9,8 @@ import uuid
 from typing import Any
 from zoneinfo import ZoneInfo
 
+from sqlalchemy import func
+
 from . import borrow, facts, hedge, simbroker
 from .broker import get_broker
 from .config import get_settings, load_yaml
@@ -138,7 +140,7 @@ def _propose(thesis_id: int) -> list[int]:
         sz.notional, sz.risk_usd = sz.notional * mult, sz.risk_usd * mult
         sz.reasons.append(why)
     own = [p for p in br.positions() if p["symbol"] != hedge.symbol()]   # the hedge takes no slot and lowers risk
-    violations = check_portfolio(th.ticker, sz.notional, equity, own, day_pnl_pct, th.tier, th.direction)
+    violations = check_portfolio(th.ticker, sz.notional, equity, own, day_pnl_pct, th.tier, th.direction) + _card_limit(th, sz.notional, equity, own)
     flagged = facts.no_buy(th.ticker) if th.direction == "long" else []
     with session() as db:
         from .risk import same_theme
@@ -150,7 +152,7 @@ def _propose(thesis_id: int) -> list[int]:
         if th.ticker == hedge.symbol():
             violations.append(f"{th.ticker} is the hedge")
         n = sum((x.meta or {}).get("source") == src for x in live)
-        room = {"readers": load_yaml("risk.yaml").get("max_reader_positions", 12)} | {k: (load_yaml("strategy.yaml").get(k) or {}).get("max_open", 5) for k in RULES}
+        room = {"readers": load_yaml("risk.yaml").get("max_reader_positions", 12), "cards": (load_yaml("flow.yaml").get("cards") or {}).get("max_open", 5)} | {k: (load_yaml("strategy.yaml").get(k) or {}).get("max_open", 5) for k in RULES}
         rest = load_yaml("risk.yaml").get("max_reader_untested", 99)
         untested = lambda x: (x.meta or {}).get("source") == "readers" and not (x.direction == "short" and ((x.meta or {}).get("swing") or 0) >= 4)
         if src in room and n >= room[src]:
@@ -159,8 +161,8 @@ def _propose(thesis_id: int) -> list[int]:
             violations.append(f"already {rest} open longs and calm shorts from readers, the rest of their places are for shorts in volatile stocks")
         if flagged:
             violations.append(f"not buying: {flagged[0]}")
-        # Only the readers label the theme; elsewhere security_type is a kind of stock ("biotech"), which is not one bet.
-        by_reader = lambda x: (x.meta or {}).get("source") == "readers"
+        # Only the readers label the theme; elsewhere security_type is a kind of stock ("biotech"), which is not one bet. The tested readers do not give up a place to a card.
+        by_reader = lambda x: (x.meta or {}).get("source") in ("readers", "cards")[:1 if src == "readers" else 2]
         if by_reader(th) and sum(by_reader(x) and x.direction == th.direction and same_theme(x.security_type, th.security_type) for x in live) >= cap:
             violations.append(f"already {cap} open {th.direction} positions on the theme '{th.security_type}'")
         if violations:
@@ -276,13 +278,30 @@ def _out_of_reach(br, p: Proposal) -> str | None:
     return f"the stock was split on {since[-1]}, after this was decided" if since else None
 
 
+def _card_limit(th: Thesis | None, notional: float, equity: float, own: list[dict[str, Any]]) -> list[str]:
+    """Finds from cards are untested. Together they get a small share of the account, and only while it has room left for the next trades of the tested readers: both share one
+    limit on what is held, and eight cards would have taken the money of six readers' trades."""
+    if th is None or (th.meta or {}).get("source") != "cards":
+        return []
+    c = load_yaml("flow.yaml").get("cards") or {}
+    with session() as db:
+        rows = db.execute(select(Proposal.symbol, Proposal.notional, Thesis.meta).join(Thesis, Thesis.id == Proposal.thesis_id)
+                          .where(Proposal.state.in_(LIVE), Proposal.role == "main", Proposal.thesis_id != th.id)).all()
+    held = {x["symbol"] for x in own}
+    mine = sum(n or 0 for _, n, meta in rows if (meta or {}).get("source") == "cards") + notional
+    gross = sum(abs(float(x["market_value"])) for x in own) + sum(n or 0 for sym, n, _ in rows if sym not in held) + notional
+    most, free = c.get("max_share_pct", 15), 100 - load_yaml("risk.yaml")["dry_powder_pct"] - c.get("leave_free_pct", 25)
+    return ([f"cards would hold {mine / equity:.0%} of the account, {most}% is their share"] if mine / equity * 100 > most else []) \
+        + ([f"the account would be {gross / equity:.0%} full; above {free}% the room is kept for the tested readers"] if gross / equity * 100 > free else [])
+
+
 def _no_room(br: Any, p: Proposal, th: Thesis | None) -> str | None:
     """The account's limits once more, at the moment of buying: a night's ideas were each checked against what was held then, not against each other."""
     acct = br.account()
     equity = float(acct["equity"])
     own = [x for x in br.positions() if x["symbol"] != hedge.symbol()]
     found = check_portfolio(p.symbol, p.notional or 0, equity, own, (equity / float(acct["last_equity"]) - 1) * 100, th.tier if th else "small", "long" if p.side == "buy" else "short")
-    return "; ".join(found) or None
+    return "; ".join(found + _card_limit(th, p.notional or 0, equity, own)) or None
 
 
 def _same_money(br: Any, p: Proposal) -> None:
@@ -318,7 +337,8 @@ def execute_approved() -> int:
         for p in db.scalars(select(Proposal).where(Proposal.state == "approved", Proposal.created_at < utcnow() - dt.timedelta(days=5))):
             p.state, p.note = "canceled", "never filled: its market did not trade within five days"
         approved = db.scalars(select(Proposal).where(Proposal.state == "approved")).all()
-    for p in approved:
+        cards = set(db.scalars(select(Thesis.id).where(Thesis.id.in_([p.thesis_id for p in approved]), func.json_extract(Thesis.meta, "$.source") == "cards")))
+    for p in sorted(approved, key=lambda p: p.thesis_id in cards):        # at the open the tested trades take their places first
         if not br.clock(p.symbol)["is_open"]:
             continue   # each exchange on its own hours; the order waits for the open
         with session() as db:

@@ -1,0 +1,118 @@
+# How an idea moves through the desk. Two halves, and they must not be mixed up:
+#
+#   FINDING IS FREE. Explorers look wherever they like and bring back whatever they like. Nothing is dropped for being strange, for fitting no
+#   category, or for lacking a number. (explore.py, pulse.py; `starts` below only gives each free explorer another place to begin.)
+#   WHAT HAPPENS TO A FIND IS STRICT. Every find goes on a card with the same boxes, code looks up what code can look up, an empty box is sent back to
+#   be looked up, two readers answer the same questions in the same order, and an answer with a hole in it is sent back. (cards.py)
+#
+# When an idea goes wrong or a big move is missed, ask which box or question would have caught it. If there is none, add one here, with the case that put it
+# there. Nothing else has to change: the forms are built from this file. Never add a limit on what may be looked at. A question informs, it does not
+# decide: a rule that says yes or no by itself has to pass a test on cases it was not made from first (knowledge/tuning_log.md).
+
+cards:
+  enabled: true
+  max_per_run: 8                 # after each of the four readers' runs, out of the readers' money
+  max_per_day: 24
+  max_lookups_per_day: 24
+  max_lookups_passed_on: 8       # of what Sonnet and Opus pass on, which comes without boxes: apart, so that it does not use up those of the scouts' finds
+  dedupe_days: 5
+  wait_hours: 48                 # a card nobody had room for by then is filed as not read, which is no verdict
+  look_hours: 8                  # an empty box that nobody could look up by then is marked so, and the card goes on
+  max_days: 42                   # "by when": the desk trades on what moves within about six weeks
+  max_open: 8
+  max_share_pct: 15              # of the account, all cards together, and only while this much is free on top of the cash reserve: the tested readers must
+  leave_free_pct: 25             # never find the account full of untested finds (with 14 of their own trades it is full already)
+  size_unknown_multiplier: 0.5   # the size box stayed empty: half of the smallest position
+  time_stop_days: 5
+  exits: {stop_atr_mult: 3.5, breakeven_at_r: 99, trail_activate_r: 99, risk_multiplier: 0.5}      # as the readers' trades, half their size
+
+explore:
+  free_share: 0.5                # of all missions: no assignment at all. 82% of the 355 missions of 22 to 25 December 2026 went back to a story of the three days before
+  repeat_words: 2                # a mission sharing this many key words with an earlier one needs a new dated fact
+
+# must: url | date | number | sourced (a number with its web address) | text. What a box has to hold to count as filled.
+boxes:
+  - {key: what, must: text, ask: "What is happening, in one sentence with its key number or name. The thing itself, not what it might mean. If the story is older than two weeks: what is new about it now, that is the find."}
+  - {key: source, must: url, ask: "The web address of the first-hand source: the filing, the agency, the data series, the company, the person who was there. A news article only if there is nothing closer."}
+  - {key: seen, must: date, ask: "The day it first became public anywhere, as YYYY-MM-DD. Not the day of the article you read. In an older story: the day of the new part."}
+  - {key: link, must: text, ask: "How it reaches this company's money, step by step: who pays whom less or more. If it runs through another company, name that company and the contract, product or loan."}
+  - {key: size, must: sourced, ask: "How big it is for this company: the share of its sales, profit, loans, assets or shares that is touched, in percent or money, with the web address of the source. Only the part this event touches: the 92 cancelled flights, not the whole airline."}
+  - {key: against, must: text, ask: "The strongest fact that speaks against it: already paid for, insured, hedged, guaranteed, announced before, or denied by somebody who knows."}
+  - {key: settles, must: date, none_ok: true, ask: "The next dated event that will show whether it is so, as YYYY-MM-DD and what it is. 'none known' if you looked and there is none."}
+
+# Asked in this order, of every card, by both readers. `because`: the mistake that put the question here (383 ideas judged in December 2026).
+questions:
+  - key: fact
+    ask: "What exactly happened, and does the first-hand source on the card say so? Give its number or sentence. If it is only second-hand, say so."
+    because: "23 of 268 ideas rested on wrong or old facts"
+  - key: company
+    ask: "Is it really this company and this ticker? Name what ties them together."
+    because: "Immunome (IMNM) was marked down for the failed trial of Immunic (IMUX)"
+  - key: new
+    ask: "When did it become public, how many full sessions have traded since, and who could already have known?"
+    because: "74 of 154 right reasons were already in the price"
+  - key: money
+    ask: "Follow the money to this company: who pays whom less or more, and what share of its sales, profit, loans, assets or shares is that?"
+    because: "51 ideas had a real event and the wrong link: a lender with 1% of its assets in the bankruptcy, a parent that did not owe the debt"
+  - key: worth
+    ask: "From that share: by how much should the stock move, how much has it moved since the last close before the news, and what is left? Write the sum."
+    because: "'priced in' was the least reliable reason for a rejection: 12 of 32 wrong ones, mostly without a look at the price"
+  - key: unseen
+    ask: "What do others not see, or read wrongly, and who still has to buy or sell because of it?"
+    because: "a story everybody has read is no reason by itself"
+  - key: against
+    ask: "What is the best reason that this is wrong? Look for money already raised, guarantees, insurance, hedges and what the company has said since."
+    because: "four ideas bet that Oracle would run short of money; it said it was funded to 2030"
+  - key: bigger
+    ask: "What bigger thing could swamp it in the next five sessions: sector, index, oil, interest rates, results, a trial or a court date?"
+    because: "31 right reasons were swamped by something bigger"
+  - key: settles
+    ask: "Which dated event settles it, and on what day?"
+    because: "known dates were overlooked at 15 companies"
+
+# Where a free explorer begins. Two are drawn at random; it may drop both at once. Add anything, the odder the better.
+starts:
+  places:
+    - "whats_moving: Wikipedia pages people suddenly look up"
+    - "whats_moving: Google searches rising in a country you pick, not the United States"
+    - "whats_moving: app charts of three countries, for an app that should not be there"
+    - "whats_moving: Steam's most played games against last week"
+    - "whats_moving: what people bet on, and which odds look wrong"
+    - "whats_moving: drug shortages and food recalls of the last days"
+    - "whats_moving: disasters and outbreaks under way"
+    - "whats_moving: what engineers and AI developers are passing around"
+    - "local newspapers of a region with one big factory, mine or port"
+    - "trade magazines nobody outside the trade reads: packaging, elevators, dental, seeds, cranes, funeral homes, fasteners, ice cream machines"
+    - "government tender and contract notices of a country other than the United States"
+    - "court dockets, class actions, injunctions and patent rulings of this week"
+    - "permits, moratoria, zoning fights and power connection queues"
+    - "port, canal, rail and airport notices; ships waiting, routes closed"
+    - "plant shutdowns, maintenance that takes longer than planned, force majeure letters"
+    - "job advertisements: a company suddenly hiring or dismissing a strange kind of person"
+    - "price lists nobody follows: helium, resin, eggs, cocoa butter, used cars, scrap, transformers, hotel rooms in one town, freight on one route"
+    - "customs and export statistics published this week by any country"
+    - "forums of people who do the work: truckers, nurses, farmers, pilots, electricians, collectors, shop staff"
+    - "import alerts, warning letters and inspection reports of regulators"
+    - "bankruptcy filings: the list of creditors, and who is on it"
+    - "annual and quarterly reports that name one customer or one supplier above ten percent"
+    - "company notices in small languages: Korean, Japanese, Polish, Turkish, Portuguese, Indonesian, Swedish"
+    - "strikes, lockouts and union votes with a date"
+    - "subsidies, bans, quotas and tariffs that begin or end within six weeks"
+    - "a product that is sold out, on a waiting list, or suddenly everywhere second-hand"
+    - "something breaking: a bridge, a cable, a satellite, a dam, a data centre, a payment system"
+    - "animals, crops and weather: disease, frost, pests, water levels"
+    - "schools, sports, music, games and films: what children and fans are doing this month that adults have not noticed"
+    - "scientific preprints, trial registries and patents that changed status this week"
+  lenses:
+    - "something that is counted every day and has suddenly changed"
+    - "two small facts from different places that belong together"
+    - "one supplier that everybody depends on without knowing it"
+    - "a rule, deadline or contract that begins or ends within weeks"
+    - "who is on the other side: who has to pay, insure, replace or refund this"
+    - "something that stopped, closed or went quiet"
+    - "something people queue for, hoard or steal"
+    - "a small line in a long document that contradicts the headline"
+    - "a number that is wrong or impossible, and why"
+    - "a listed company so dull that nobody writes about it, in the middle of something that is not dull"
+    - "a thing that happened before: what moved then, and is it starting again"
+    - "what a company does against what it says"

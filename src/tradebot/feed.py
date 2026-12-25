@@ -18,7 +18,7 @@ from sqlalchemy import func
 
 from . import ledger, scoreboard
 from .config import get_settings
-from .db import ApiUsage, ArmedOrder, Decision, Lead, Mission, Proposal, Thesis, kv_get, rules_todo, select, session, utcnow
+from .db import ApiUsage, ArmedOrder, Card, Decision, Lead, Mission, Proposal, Thesis, kv_get, rules_todo, select, session, utcnow
 
 log = logging.getLogger(__name__)
 BRANCH = "desk-feed"
@@ -97,7 +97,7 @@ def bundle(days: int = 30) -> dict[str, str | bytes]:
                                             notional=p.notional, created=p.created_at, filled=p.filled_at, closed=p.closed_at,
                                             note=p.note) for p in props])
         evals = db.scalars(select(Decision).where(Decision.kind.in_(["evaluated", "lead_dismissed", "proposal_blocked",
-                                                                      "thesis_opened", "earnings_predicted", "earnings_scored", "read_twice", "read_missing",
+                                                                      "thesis_opened", "earnings_predicted", "earnings_scored", "read_twice", "read_missing", "card_read",
                                                                       "diligence_started", "diligence_run", "watch_rechecked", "watch_stale", "thesis_killed", "armed_fired"]),
                                                   Decision.ts >= since).order_by(Decision.id)).all()
         files["decisions.json"] = _j([dict(ts=d.ts, kind=d.kind, ref=d.ref, payload=d.payload) for d in evals])
@@ -112,6 +112,8 @@ def bundle(days: int = 30) -> dict[str, str | bytes]:
                                              why=why(m.notes) if m.status == "failed" else None,
                                              affected=(m.dossier or {}).get("affected"), surprises=(m.dossier or {}).get("surprises"))
                                         for m in missions])
+        files["cards.json"] = _j([dict(id=x.id, made=x.created_at, ticker=x.ticker, lean=x.lean, via=x.via, surprise=x.surprise, status=x.status, result=x.result, boxes=x.boxes,
+                                       mission=x.mission_id, lookup=x.lookup_id, lead=x.lead_id, thesis=x.thesis_id) for x in db.scalars(select(Card).where(Card.created_at >= since).order_by(Card.id))])
         funnel = {k: db.scalar(select(func.count()).select_from(Lead).where(Lead.created_at >= since, *w)) or 0
                   for k, w in (("haiku_flags", [Lead.signal_kind != "evaluated"]),
                                ("sonnet_shortlist", [Lead.signal_kind == "evaluated"]))}
@@ -300,7 +302,8 @@ def status() -> dict[str, Any]:
         out["proposals_open"] = [dict(id=p.id, symbol=p.symbol, side=p.side, state=p.state, notional=p.notional, fill=p.fill_price) for p in
                                  db.scalars(select(Proposal).where(Proposal.state.in_(["proposed", "approved", "submitted", "filled"])))]
     out["allowance_usd"] = {"day": round(budget.daily_allowance(), 2), "left": round(budget.left(), 2)} | {g: round(budget.left(g), 2) for g in budget.GROUPS}
-    from . import borrow
+    from . import borrow, cards
+    out["cards_24h"] = cards.funnel()
     out["borrow_list"] = len(borrow.table())
     out["disk_free_gb"] = health.disk_free_gb()
     out["errors_since_start"] = dict(sorted(TALLY.counts.items(), key=lambda x: -x[1])[:40])

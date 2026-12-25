@@ -232,6 +232,26 @@ class Mission(Base):
     notes: Mapped[str] = mapped_column(Text, default="")
 
 
+class Card(Base):
+    """One find on its way through the strict half of the desk (cards.py): the same boxes for everything, whoever found it."""
+    __tablename__ = "cards"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    created_at: Mapped[dt.datetime] = mapped_column(DateTime, default=utcnow, index=True)
+    updated_at: Mapped[dt.datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow)
+    ticker: Mapped[str] = mapped_column(String(16), index=True)
+    lean: Mapped[str] = mapped_column(String(8), default="unclear")         # long|short|unclear, the finder's view
+    via: Mapped[str] = mapped_column(String(16), default="")                # who found it: free|link|event|theme|...|sonnet|opus
+    surprise: Mapped[int] = mapped_column(Integer, default=3)               # 1 on every front page .. 5 nobody has put this together
+    status: Mapped[str] = mapped_column(String(16), default="new", index=True)  # new|looking|ready|read|traded|out|unread
+    boxes: Mapped[dict[str, Any]] = mapped_column(default=dict)
+    mission_id: Mapped[int | None] = mapped_column(Integer)                 # the mission that found it
+    lookup_id: Mapped[int | None] = mapped_column(Integer)                  # the mission that looks up its empty boxes
+    lead_id: Mapped[int | None] = mapped_column(Integer)
+    thesis_id: Mapped[int | None] = mapped_column(Integer)
+    result: Mapped[str] = mapped_column(Text, default="")
+    reads: Mapped[list[Any]] = mapped_column(default=list)
+
+
 _engine = None
 _Session: sessionmaker[Session] | None = None
 

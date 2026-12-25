@@ -19,7 +19,7 @@ from .llm import spend_by_key
 log = logging.getLogger(__name__)
 
 
-WHO = {"claude_code": "Claude Code", "readers": "two readers", "new_shares": "rule: new shares", "doubled": "rule: doubled", "halted": "rule: halted", "insiders": "rule: insiders"}
+WHO = {"claude_code": "Claude Code", "readers": "two readers", "cards": "the card readers", "new_shares": "rule: new shares", "doubled": "rule: doubled", "halted": "rule: halted", "insiders": "rule: insiders"}
 RULES = ("doubled", "halted", "new_shares", "insiders")
 
 
@@ -85,7 +85,7 @@ def build(hours: int = 24) -> str:
         items = db.scalar(select(func.count()).select_from(Item).where(Item.observed_at >= since)) or 0
         leads = db.scalar(select(func.count()).select_from(Lead).where(Lead.created_at >= since, Lead.signal_kind != "evaluated")) or 0
         shortlisted = db.scalar(select(func.count()).select_from(Lead).where(Lead.created_at >= since, Lead.signal_kind == "evaluated")) or 0
-        missions = db.scalar(select(func.count()).select_from(Mission).where(Mission.finished_at >= since, Mission.status == "done")) or 0
+        missions = db.scalar(select(func.count()).select_from(Mission).where(Mission.finished_at >= since, Mission.status == "done", Mission.kind != "lookup")) or 0
         theses = db.scalars(select(Thesis).where(Thesis.opened_at >= since)).all()
         opened = db.scalars(select(Proposal).where(Proposal.filled_at >= since, Proposal.role == "main")).all()
         closed = db.scalars(select(Proposal).where(Proposal.closed_at >= since, Proposal.role == "main")).all()

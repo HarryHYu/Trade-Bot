@@ -1,24 +1,26 @@
-"""Exploration swarm. Sonnet (the director) reads what Haiku triage flagged and picks angles worth digging into;
-many Haiku explorers then dig: cover the main ground, follow links down rabbit holes, and file a dossier of facts
-with sources. Nobody here decides trades: the dossiers feed the collator's to-do list for the Ultra-plan sessions.
+"""The free half of the desk: finding things. Half of the Haiku explorers go out with no assignment at all and bring back whatever makes them say "wait, what?".
+The others dig where Sonnet (the director) sends them, and Sonnet may send nobody back to a story of the last three days without a new fact. Nothing is dropped here
+for being strange or for fitting no category. What an explorer brings back goes on a card, and from there on the way is the same for everything (cards.py).
 Spend is paced by a daily allowance so the month's pipeline budget is used evenly, never blown in an hour."""
 from __future__ import annotations
 
 import datetime as dt
 import json
 import logging
+import random
+import re
 import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Literal
 
 import httpx
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, create_model
 from sqlalchemy import func
 
-from . import datatools
-from .config import get_settings
-from .db import Item, Lead, Mission, select, session, utcnow
+from . import cards, datatools, pulse
+from .config import get_settings, load_yaml
+from .db import Card, Item, Lead, Mission, select, session, utcnow
 from .llm import CutShort, claude
 
 log = logging.getLogger(__name__)
@@ -67,7 +69,8 @@ def fetch_url(url: str, start: int = 0) -> str:
     from lxml import html as lh
     from .sources import safe_get
     r = safe_get(url, UA)
-    text = trafilatura.extract(r.text) or r.text[:3000]
+    data = r.text.lstrip()[:1] in ("{", "[")                # a data service: its numbers are what was asked for
+    text = r.text[:60000] if data else trafilatura.extract(r.text) or r.text[:3000]
     links = []
     try:
         doc = lh.fromstring(r.text)
@@ -102,9 +105,10 @@ EXPLORER_TOOLS: list[dict[str, Any]] = [
      "input_schema": {"type": "object", "properties": {"url": {"type": "string"}, "start": {"type": "integer"}}, "required": ["url"]}},
     {"name": "steam_players", "description": "Current concurrent players for a Steam app id.",
      "input_schema": {"type": "object", "properties": {"appid": {"type": "integer"}}, "required": ["appid"]}},
+    pulse.TOOL,
     *datatools.TOOL_DEFS,
 ]
-_FUNCS = {"news_search": news_search, "gdelt_search": gdelt_search, "fetch_url": fetch_url, "steam_players": steam_players}
+_FUNCS = {"news_search": news_search, "gdelt_search": gdelt_search, "fetch_url": fetch_url, "steam_players": steam_players, "whats_moving": pulse.whats_moving}
 
 
 def run_tool(name: str, inp: dict[str, Any]) -> str:
@@ -118,44 +122,119 @@ DIRECTOR_SYSTEM = """You direct a swarm of cheap research explorers for a tradin
 do not look for the final answer yourself. Your job is to pick ANGLES: the most promising things to dig into right now,
 and how to approach each one so the explorers come back with something a senior analyst can act on.
 
-Think like a curious, well-read investigator: things first (an outbreak, a shortage, a viral product, a collapse, a
+What the desk lives on is the moment somebody says "wait, what?": a thing that is happening now, that is odd or bigger than people think, and that nobody has
+connected to the company it hits. Think like a curious, well-read investigator: things first (an outbreak, a shortage, a viral product, a collapse, a
 ruling, a data spike, a political shift), then the chains around them: suppliers, buyers, competitors, substitutes,
-landlords, lenders, partners' partners, the market nobody is watching. Look for second- and third-order links, things
-the mainstream has not connected, and anything measurable in first-hand data. Also keep covering the main ground: the
-biggest stories of the day still deserve a pass for what everyone else is missing.
+landlords, lenders, partners' partners, the market nobody is watching. No topic is too strange or too small.
 
-Mix mission kinds: 'event' (a happening), 'theme' (a trend or area), 'security' (one company deep-dive), 'chain'
-(map who gains/loses around a driver), 'sweep' (broad scan of an area: e.g. small caps moving on no news, a country's
-business press, a niche community). Do not repeat recent missions unless something changed; build on their
-follow-up angles instead. Give each explorer a sharp brief and good seeds (search queries, URLs, tickers)."""
+You are free to send them anywhere, with three habits:
+- At least half of your missions start from something that is NOT in the flags below: your own knowledge of how the world hangs together, a place nobody
+  watches, a question nobody asks. The flags are what everybody else reads as well.
+- Do not go back to a story that is on the list of the last three days, unless something NEW and dated has happened to it since; then say in whats_new what
+  and when. In December 2026 four missions in five went back to a story of the three days before and found what was known already. Missions that go back
+  without such a fact are struck out by code.
+- Make links: look at what the scouts found lately and at the strange things below, and put two of them together that nobody has put together (kind 'link').
+  Say what would have to be true if they belong together, and let the explorer find out.
+
+Kinds: 'event' (a happening), 'theme' (a trend or area), 'security' (one company deep-dive), 'chain' (map who gains/loses around a driver), 'sweep' (broad scan
+of an area: small caps moving on no news, a country's business press, a niche community), 'link' (two facts that may belong together). Another half of the
+explorers is out with no assignment at all, so you need not cover everything. Give each explorer a sharp brief and good seeds (search queries, URLs, tickers)."""
 
 
 class MissionSpec(BaseModel):
     angle: str = Field(description="short title")
-    kind: Literal["event", "theme", "security", "chain", "sweep"]
+    kind: Literal["event", "theme", "security", "chain", "sweep", "link"]
     brief: str = Field(description="what to find out, what perspective to take, what would be surprising")
     seeds: list[str] = Field(description="starting search queries, URLs or tickers")
+    whats_new: str = Field(default="", description="only if the story is on the list of the last three days: the new fact and its date; else empty")
 
 
 class Direction(BaseModel):
     missions: list[MissionSpec]
 
 
+FREE_SYSTEM = """You are a scout with no assignment. Go and find something true that is happening right now and that makes a well-read person say "wait, what?":
+something odd, something that stopped, something far bigger or smaller than anybody thinks, a number that cannot be right, two facts from different places that
+belong together. Anything counts: an illness, a queue, a cracked bridge, a strange job advertisement, a game nobody expected, a clause in a contract, a frozen port,
+a price list, a rumour among people who do the work. Nothing is too odd, too small or too far from the stock market to look at, and you never have to justify where
+you look. If ten newspapers have it, it is not what you are looking for.
+
+How:
+- You get a place to begin and a way of looking. They are only there so that not everybody starts in the same spot: drop them the moment something better turns up.
+- Follow what surprises you, link by link, for as long as it stays interesting. When it turns out to be ordinary, leave it and start somewhere else. Go as far as
+  you like.
+- Go to where it is counted or written down first: the register, the docket, the tender, the notice, the price list, the timetable, the data series, the forum of the
+  people who do the work, in the local language. An article about it is only a pointer.
+- Then ask what follows from it, step by step: who pays for this, who sells more, who is stuck, who has to replace, insure, refund or hoard something? Walk along
+  the chain until you reach a company that is listed somewhere, on any exchange in the world, and find out how much it matters to that company. If you reach none,
+  report the find all the same.
+- Try to break it before you report it: is it really new, is it really this company, has somebody already paid for it?
+
+One real find is worth more than five so-so ones, and an honest "nothing today" is worth more than an ordinary story dressed up."""
+
+EXPLORER_SYSTEM = """You are a research explorer for a trading desk. You get a mission (an angle and a brief) but you are
+NOT limited to it: dig very deep. Cover the main ground first (the key facts, numbers, dates, who is involved), then
+follow the rabbit holes: open the links in what you read, chase primary sources (company announcements, filings,
+government and regulator pages, official data, trackers, local press, niche communities), and pull on anything
+surprising even if it leads somewhere new. Search many different phrasings and languages; use fetch_url on the best
+results and follow their links. Note every listed company that is touched, on any exchange, and how. If it is touched
+through another company as its supplier, customer, lender, landlord or owner, look up how much: which share of its own
+sales, loans or profit hangs on that company, with the source. If you cannot find it, write "size not found"; never
+estimate it. For a rival, name the product or market where the two compete."""
+
+RULES = """
+Rules: record facts with their source URL and date; mark anything second-hand or unverified; never invent numbers,
+tickers or URLs. Do not decide trades. When you have covered the ground and followed the best threads, stop and write
+your notes: what you found, the surprises, who is affected, what you could not verify, and angles worth a follow-up.
+
+HANDING OVER. End your notes with your best finds, three at most and none if there is none, each with the listed company it touches most, or none, and these facts. They are
+the same for every find, so look them up while you are at it; "not found" is a fine answer, a guess is not.
+What decides is whether it is true and how surprising it is. You found no listed company, it is private, you do not know how big it is, it looks too small to trade: hand it over all
+the same and say so. The desk looks up what is missing; what you leave out nobody ever sees.
+"""
+
+
+def explorer_system(kind: str) -> str:
+    return (FREE_SYSTEM if kind == "free" else EXPLORER_SYSTEM) + "\n" + RULES + cards.boxes_text()
+
+
+def _flow() -> dict[str, Any]:
+    f = load_yaml("flow.yaml") or {}
+    return {"free_share": 0.0, "repeat_words": 2} | (f.get("explore") or {}) | {"starts": f.get("starts") or {}}
+
+
+def _stories(days: int = 3, limit: int = 400) -> list[Mission]:
+    """What has been looked into or is about to be. A mission that failed or expired has told nobody anything, and where a free one begins is no story."""
+    with session() as db:
+        return list(db.scalars(select(Mission).where(Mission.created_at >= utcnow() - dt.timedelta(days=days), Mission.kind != "lookup", Mission.status.in_(["queued", "running", "done"]),
+                                                     ~Mission.angle.startswith("Free: ")).order_by(Mission.id.desc()).limit(limit)))
+
+
 def _context() -> str:
-    since = utcnow() - dt.timedelta(hours=6)
+    now = utcnow()
+    since = now - dt.timedelta(hours=6)
     with session() as db:
         leads = db.execute(select(Lead, Item).join(Item, Item.id == Lead.item_id).where(Lead.created_at >= since)
                            .order_by(Lead.priority.desc()).limit(80)).all()
-        recent = db.scalars(select(Mission).where(Mission.created_at >= utcnow() - dt.timedelta(days=2))
-                            .order_by(Mission.id.desc()).limit(40)).all()
-    parts = [f"NOW: {utcnow():%d %b %Y %H:%M} UTC\n\nLEADS FLAGGED BY TRIAGE (last 6h, best first):"]
+        odd = db.execute(select(Lead.theme, Item.title, Item.url).join(Item, Item.id == Lead.item_id).where(Lead.created_at >= now - dt.timedelta(hours=36), func.json_extract(Item.triage, "$.odd") == 1)
+                         .order_by(Lead.id.desc()).limit(25)).all()
+        found = db.scalars(select(Card).where(Card.created_at >= now - dt.timedelta(days=3)).order_by(Card.surprise.desc(), Card.id.desc()).limit(40)).all()
+    recent = _stories()
+    parts = [f"NOW: {now:%d %b %Y %H:%M} UTC"]
+    if odd:
+        parts.append("\nSTRANGE THINGS (seen in the feed in the last day and a half; nobody knows yet what they mean):")
+        parts += [f"- {theme} | {(title or '')[:150]} | {url or ''}" for theme, title, url in odd]
+    if found:
+        parts.append("\nWHAT THE SCOUTS FOUND LATELY (surprise 1 to 5; on their way to the readers, so do not research them again: use them for links):")
+        parts += [f"- [{c.surprise}] {c.ticker or 'nothing listed yet'}: {c.boxes.get('what', '')[:220]}" for c in found]
+    parts.append("\nLEADS FLAGGED BY TRIAGE (last 6h, best first):")
     parts += [f"- [{l.urgency} p={l.priority:.2f}] {l.theme} | tickers {','.join(l.tickers) or '-'} | {(i.title or '')[:150]} | {i.url or ''}"
               + (f" | published {i.published_at:%d %b %Y}" if i.published_at else "")
               for l, i in leads]
-    parts.append("\nRECENT MISSIONS (status, angle, and the follow-ups their explorers suggested):")
-    for m in recent:
-        follow = "; ".join((m.dossier or {}).get("follow_up_angles", [])[:4])
-        parts.append(f"- [{m.status}] {m.angle}" + (f" -> follow-ups: {follow}" if follow else ""))
+    parts.append("\nSTORIES OF THE LAST THREE DAYS (looked into already; the follow-ups are what their explorers suggested: worth a mission only where they lead to another story):")
+    for n, m in enumerate(recent[:160]):
+        follow = "; ".join((m.dossier or {}).get("follow_up_angles", [])[:3]) if n < 30 else ""
+        parts.append(f"- {m.angle[:120]}" + (f" -> follow-ups: {follow}" if follow else ""))
     watch = Path(get_settings().knowledge_dir) / "watch.md"
     if watch.exists():
         parts.append("\nDESK WATCH LIST (latest entries):\n" + watch.read_text()[-6000:])
@@ -166,39 +245,72 @@ def _context() -> str:
     return "\n".join(parts)
 
 
+# Two missions share these because they are about the same kind of thing, not because they are about the same thing.
+_KIND = {cards.words(w).pop() for w in """strike mine plant fire claim insurance ship shipping data center centre factory power energy port bank drug court ruling trial recall shortage outbreak bankruptcy
+closure supply chain rate cost global world european american chinese china europe states united national small large first local public government ministry regulator industry sector customer supplier demand
+production delay tender merger deal contract order notice filing exposure impact effect read-through winners losers""".split() if cards.words(w)}
+
+
+def fresh(missions: list[MissionSpec], earlier: list[str], n: int, links: list[str] = ()) -> tuple[list[MissionSpec], int]:
+    """Strikes out what goes back to a story without a new dated fact. Two that do have one may go back in each round. A link is made of two stories that are known: it repeats only an earlier link."""
+    key = lambda x: cards.words(x) - _KIND
+    told, joined, out, back, struck = [key(x) for x in earlier], [key(x) for x in links], [], 0, 0
+    for m in missions:
+        w = key(m.angle)
+        again = any(len(w & t) >= (max(n, len(w) * .6) if m.kind == "link" else n) for t in (joined if m.kind == "link" else told))
+        if again and (back >= 2 or not re.search(r"\d", m.whats_new)):
+            struck += 1
+            continue
+        back += again
+        out.append(m)
+        (joined if m.kind == "link" else told).append(w)          # nor twice in the same round
+    return out, struck
+
+
+def _free(n: int) -> list[Mission]:
+    """Explorers with no assignment. Code draws where each begins, so that they do not all start with the same story of the day."""
+    starts = _flow()["starts"]
+    places, lenses = starts.get("places") or [], starts.get("lenses") or []
+    if n <= 0 or not places or not lenses:
+        return []
+    draw = lambda pool: random.sample(pool, min(n, len(pool)))
+    return [Mission(angle=f"Free: {p[:150]}", kind="free", brief=f"No assignment. A place to begin: {p}. A way of looking: {q}.", seeds=[]) for p, q in zip(draw(places), draw(lenses) * n)]
+
+
 def direct() -> int:
-    s = get_settings()
+    s, f = get_settings(), _flow()
     if allowance_left() <= 0:
         return 0
     with session() as db:
-        queued = db.scalar(select(func.count()).select_from(Mission).where(Mission.status == "queued")) or 0
+        queued = db.scalar(select(func.count()).select_from(Mission).where(Mission.status == "queued", Mission.kind != "lookup")) or 0
     if queued >= s.missions_per_direction * 2:
         return 0   # explorers are behind; don't pile up
-    d = claude().parse("direct", s.director_model, DIRECTOR_SYSTEM,
-                       _context() + f"\n\nIssue {s.missions_per_direction} missions now.", Direction,
-                       effort="medium", max_tokens=12000)
+    total = s.missions_per_direction
+    want = total - round(total * f["free_share"])
+    sent: list[Mission] = []
+    try:
+        d = claude().parse("direct", s.director_model, DIRECTOR_SYSTEM, _context() + f"\n\nIssue {want} missions now.", Direction, effort="medium", max_tokens=12000)
+        was = _stories()
+        good, struck = fresh(d.missions[:want], [m.angle for m in was if m.kind != "link"], f["repeat_words"], [m.angle for m in was if m.kind == "link"])
+        sent = [Mission(angle=m.angle, kind=m.kind, brief=m.brief + (f"\nNEW SINCE THE LAST LOOK: {m.whats_new}" if m.whats_new else ""), seeds=m.seeds) for m in good]
+        if struck:
+            log.info("%s missions struck out: stories of the last three days with nothing new", struck)
+    except Exception:
+        if not f["free_share"]:
+            raise
+        log.exception("the director failed: only free missions this time")      # those need nobody
+    free = _free(total - len(sent) if f["free_share"] else 0)
+    # Spread evenly: the queue is worked off from the end and the money is often gone before its beginning, so neither kind may stand all at one end.
+    place = lambda v: [((i + .5) / len(v), m) for i, m in enumerate(v)]
+    both = [m for _, m in sorted(place(sent) + place(free), key=lambda x: x[0])]
     with session() as db:
-        for m in d.missions[: s.missions_per_direction]:
-            db.add(Mission(angle=m.angle, kind=m.kind, brief=m.brief, seeds=m.seeds))
-    return len(d.missions)
+        for m in both:
+            db.add(m)
+            db.flush()
+    return len(both)
 
 
 # ---------- explorers (Haiku) ----------
-
-EXPLORER_SYSTEM = """You are a research explorer for a trading desk. You get a mission (an angle and a brief) but you are
-NOT limited to it: dig very deep. Cover the main ground first (the key facts, numbers, dates, who is involved), then
-follow the rabbit holes: open the links in what you read, chase primary sources (company announcements, filings,
-government and regulator pages, official data, trackers, local press, niche communities), and pull on anything
-surprising even if it leads somewhere new. Search many different phrasings and languages; use fetch_url on the best
-results and follow their links. Note every listed company that is touched, on any exchange, and how. If it is touched
-through another company as its supplier, customer, lender, landlord or owner, look up how much: which share of its own
-sales, loans or profit hangs on that company, with the source. If you cannot find it, write "size not found"; never
-estimate it. For a rival, name the product or market where the two compete.
-
-Rules: record facts with their source URL and date; mark anything second-hand or unverified; never invent numbers,
-tickers or URLs. Do not decide trades. When you have covered the ground and followed the best threads, stop and write
-your notes: what you found, the surprises, who is affected, what you could not verify, and angles worth a follow-up."""
-
 
 class Finding(BaseModel):
     fact: str
@@ -215,6 +327,21 @@ class Dossier(BaseModel):
     unverified: list[str]
     follow_up_angles: list[str]
     interest: int = Field(ge=1, le=5, description="how likely this contains something the market has not priced")
+    finds: list[Any] = Field(default_factory=list)
+
+
+def dossier_form() -> type[BaseModel]:
+    """The dossier with one entry for each find, which has a field for every box in flow.yaml."""
+    return create_model("Dossier", __base__=Dossier, finds=(list[cards.find_form()], Field(description="the finds worth a closer look by the desk, best first, three at most, each with the listed "
+                                                                                         "company or fund it touches most or with none; an empty list if there is nothing but what everybody knows")))
+
+
+def _parse(notes: str, system: str, form: type[BaseModel]) -> Any:
+    ask = lambda room: claude().parse("dossier", get_settings().explorer_model, system, notes[:60000] or "no notes", form, max_tokens=room)
+    try:
+        return ask(8000)
+    except (ValueError, CutShort):             # now and then the answer breaks off half way; the notes cost ten times as much as asking again
+        return ask(16000)
 
 
 def run_mission(mid: int) -> None:
@@ -222,25 +349,38 @@ def run_mission(mid: int) -> None:
     with session() as db:
         m = db.get(Mission, mid)
         m.status, m.started_at = "running", utcnow()
-        task = f"MISSION ({m.kind}): {m.angle}\n\nBRIEF: {m.brief}\n\nSEEDS: {json.dumps(m.seeds)}\n\nToday is {utcnow():%Y-%m-%d}."
+        kind, angle, keys = m.kind, m.angle, list(m.seeds)
+        task = (f"{m.brief}\n\nToday is {utcnow():%Y-%m-%d}." if kind in ("lookup", "free") else
+                f"MISSION ({m.kind}): {m.angle}\n\nBRIEF: {m.brief}\n\nSEEDS: {json.dumps(m.seeds)}\n\nToday is {utcnow():%Y-%m-%d}.")
     try:
-        notes = claude().agent("explore", s.explorer_model, EXPLORER_SYSTEM, task, EXPLORER_TOOLS, run_tool,
-                               effort="medium", max_turns=s.explorer_max_turns,
-                               max_searches=s.explorer_web_searches, max_fetches=0)
-        ask = lambda room: claude().parse("dossier", s.explorer_model, "Turn these research notes into a dossier. Keep every source URL exactly as written.",
-                                     notes[:60000] or "no notes", Dossier, max_tokens=room)
-        try:
-            dossier = ask(8000)
-        except (ValueError, CutShort):             # now and then the answer breaks off half way; the notes cost ten times as much as asking again
-            dossier = ask(16000)
+        if kind == "lookup":
+            notes = claude().agent("explore_lookup", s.explorer_model, cards.LOOKUP_SYSTEM, task, EXPLORER_TOOLS, run_tool, effort="medium", max_turns=min(s.explorer_max_turns, 14),
+                                   max_searches=min(s.explorer_web_searches, 3), max_fetches=0)
+            got = _parse(notes, "Fill in the form from these notes. Take over only what they say, with the web address and the date.", cards.lookup_form(keys))
+            dossier = {"summary": angle, "boxes": got.model_dump()}
+        else:
+            if kind == "free":
+                known = "\n".join(f"- {x.angle[:110]}" for x in _stories()[:120] if x.id != mid and x.status != "queued")
+                task += f"\n\nTHE DESK KNOWS THESE ALREADY. Do not bring them back, unless something new has happened to one of them; then that is the find, with its date:\n{known or '- nothing yet'}"
+            notes = claude().agent("explore", s.explorer_model, explorer_system(kind), task, EXPLORER_TOOLS, run_tool,
+                                   effort="medium", max_turns=s.explorer_max_turns,
+                                   max_searches=s.explorer_web_searches, max_fetches=0)
+            d = _parse(notes, "Turn these research notes into a dossier. Keep every source URL exactly as written. Take over only what the notes say: where they do not give what a field asks for, "
+                              "write 'not found'.", dossier_form())
+            dossier = d.model_dump()
+            if kind == "free":                  # so that the next ones know what it was about
+                angle = " ".join(str((dossier["finds"] or [{}])[0].get("what") or dossier["summary"]).split())[:240]
         with session() as db:
             m = db.get(Mission, mid)
-            m.status, m.finished_at, m.dossier, m.notes = "done", utcnow(), dossier.model_dump(), notes[:20000]
+            m.status, m.finished_at, m.dossier, m.notes, m.angle = "done", utcnow(), dossier, notes[:20000], angle
     except Exception as e:
         log.exception("mission %s failed", mid)
         with session() as db:
             m = db.get(Mission, mid)
             m.status, m.finished_at, m.notes = "failed", utcnow(), str(e)[:2000]
+        return
+    if kind != "lookup":
+        cards.take(mid)
 
 
 _pool: ThreadPoolExecutor | None = None
@@ -259,7 +399,8 @@ def dispatch() -> int:
             m.status, m.finished_at, m.notes = "expired", utcnow(), "waited a day"
         running = db.scalar(select(func.count()).select_from(Mission).where(Mission.status == "running")) or 0
         room = s.explorer_concurrency - running
-        ids = db.scalars(select(Mission.id).where(Mission.status == "queued").order_by(Mission.id.desc()).limit(max(room, 0))).all()
+        # First the empty boxes of a card that waits, then the newest missions
+        ids = db.scalars(select(Mission.id).where(Mission.status == "queued").order_by((Mission.kind == "lookup").desc(), Mission.id.desc()).limit(max(room, 0))).all()
         for i in ids:
             db.get(Mission, i).status = "running"
     for i in ids:
@@ -276,7 +417,7 @@ def recover() -> None:
 
 def recent_dossiers(since: dt.datetime, limit: int = 40) -> str:
     with session() as db:
-        ms = db.scalars(select(Mission).where(Mission.status == "done", Mission.finished_at >= since)
+        ms = db.scalars(select(Mission).where(Mission.status == "done", Mission.finished_at >= since, Mission.kind != "lookup")
                         .order_by(Mission.id.desc()).limit(limit)).all()
     out = []
     for m in ms:

@@ -16,6 +16,10 @@ Reviews and tuning stay here too: REVIEW.md. Data arrives on the branches `desk-
 How a round goes: scouts side by side, each on its own ground -> the lead picks -> one deep check and one sceptic for each pick -> the lead decides ->
 files in `inbox/` plus a scan note -> look whether the bot took them. Success is whether the stated reason was right, not whether the price went our way.
 
+## The rule the pipeline is built on (25 December 2026, the owner's words)
+"our system and prompts will be strict on input output flow of things but the bot still has absolute freedom in finding and spotting whatever it wants". Finding is free (`explore.py`, `pulse.py`),
+what happens to a find is strict and the same every time (`cards.py`, `config/flow.yaml`). When something is missed, a question or a box is added; what may be looked at is never narrowed.
+
 ## Server pipeline
 The server bot now does everything itself: Haiku scans, Sonnet shortlists, Opus researches and makes the calls, the
 built-in simulator paper-trades them automatically, and every idea, prediction and trade is recorded in the ledger

@@ -43,12 +43,20 @@ Do not default to short because the story sounds bad: a stock already down hard 
 Probabilities must be calibrated: if you say 0.6 on ten cases, about six should work. Return one entry for every case."""
 
 
-class Read(BaseModel):
+class Clamped(BaseModel):
+    """Bounds are stated, then clamped: one number outside its range must not throw away a whole batch of paid reads."""
+    @field_validator("p_beat_5d", "exp_move_5d_pct", "conviction", "horizon_sessions", check_fields=False)
+    @classmethod
+    def clamp(cls, v: float, info: ValidationInfo) -> float:
+        lo, hi = {"p_beat_5d": (0.5, 0.97), "exp_move_5d_pct": (0, 100), "conviction": (0, 5), "horizon_sessions": (1, 30)}[info.field_name]
+        return min(max(v, lo), hi)
+
+
+class Read(Clamped):
     id: str = Field(description="case id")
     theme: str = Field(description="the shared bet this belongs to, 2-4 words, or 'single company'")
     driver: str = Field(description="the one driver, under 25 words")
     direction: Literal["long", "short"] = Field(description="your best direction, even if you would not trade")
-    # Bounds are stated, then clamped: one number outside its range must not throw away a whole batch of paid reads.
     p_beat_5d: float = Field(description="0.5 to 0.97: calibrated probability that over the next 5 sessions from the next open the "
                                                           "stock moves your way relative to its benchmark. 0.5 = no view")
     exp_move_5d_pct: float = Field(description="zero or more: benchmark-relative move in percent over 5 sessions if you are right")
@@ -58,13 +66,6 @@ class Read(BaseModel):
     horizon_sessions: int = Field(description="1 to 30")
     already_priced: Literal["no", "partly", "mostly", "overshot"]
     why: str = Field(description="under 45 words")
-
-
-    @field_validator("p_beat_5d", "exp_move_5d_pct", "conviction", "horizon_sessions")
-    @classmethod
-    def clamp(cls, v: float, info: ValidationInfo) -> float:
-        lo, hi = {"p_beat_5d": (0.5, 0.97), "exp_move_5d_pct": (0, 100), "conviction": (0, 5), "horizon_sessions": (1, 30)}[info.field_name]
-        return min(max(v, lo), hi)
 
 
 class Reads(BaseModel):
@@ -96,28 +97,44 @@ def _done(b: list[dict[str, Any]], symbol: str) -> list[dict[str, Any]]:
     return b[:-1] if b and market_open(ledger._home(symbol)) and ledger.session_day(symbol, b[-1]["t"]) >= ledger.session_day(symbol, utcnow()) else b
 
 
-def packet(cid: str, ticker: str, lead: Lead, item: Item) -> tuple[str, dict[str, Any]] | None:
-    """The case text, or None when the security cannot be traded sensibly."""
-    from . import ledger, market
+def quote(ticker: str) -> tuple[list[dict[str, Any]], dict[str, Any]] | None:
+    """Completed sessions of a year and what they say about size and swing, or None when the security cannot be traded sensibly."""
+    from . import market
     from .simbroker import fx_to_usd
-    c = _cfg()
     b = _done(market.bars(ticker, "1y"), ticker)
     if len(b) < 61:
         return None
     cl, fx = [x["c"] for x in b], fx_to_usd(ticker)
     dv = st.mean(x["c"] * x["v"] for x in b[-20:]) * fx
-    if dv < c["min_dollar_volume_usd"] or (cl[-1] * fx < 1 and not ticker.endswith((".AX", ".L"))):
+    if dv < _cfg()["min_dollar_volume_usd"] or (cl[-1] * fx < 1 and not ticker.endswith((".AX", ".L"))):
         return None
-    pct = lambda a, z: f"{(z / a - 1) * 100:+.1f}%"
-    tr = [max(y["h"] - y["l"], abs(y["h"] - x["c"]), abs(y["l"] - x["c"])) for x, y in zip(b, b[1:]) if y["h"] and y["l"]]
     rets = [z / a - 1 for a, z in zip(cl, cl[1:])]
+    return b, dict(ticker=ticker, price_usd=cl[-1] * fx, dv=dv, swing=round(st.stdev(rets[-60:]) * 100, 1))
+
+
+def packet(cid: str, ticker: str, lead: Lead, item: Item) -> tuple[str, dict[str, Any]] | None:
+    """The case text, or None when the security cannot be traded sensibly."""
+    from . import market
+    q = quote(ticker)
+    if q is None:
+        return None
     name = market.name(ticker)
     lean = {"up": "long", "down": "short"}.get((item.triage or {}).get("direction") or "", "none")
     L = [f"CASE {cid}  {ticker}  {name}", f"DECISION TIME: {utcnow():%Y-%m-%d %H:%M} UTC.", "",
          "IDEAS THE DESK HAD ON FILE (unverified; written by cheaper models):",
          f"- [{lead.created_at:%Y-%m-%d}] {lead.theme} Reader's note: {lead.summary} (their lean: {lean})",
-         f"\nTHE ITEM ITSELF ({item.source}): {item.title}", (item.text or "")[:4500],
-         "\nHEADLINES (newest last):"]
+         f"\nTHE ITEM ITSELF ({item.source}): {item.title}", (item.text or "")[:4500]]
+    return "\n".join(L + tape(ticker, name, *q)), q[1]
+
+
+def tape(ticker: str, name: str, b: list[dict[str, Any]], info: dict[str, Any]) -> list[str]:
+    """Headlines and prices, the part of a case that no model had a hand in."""
+    from . import facts, ledger, market
+    cl, dv = [x["c"] for x in b], info["dv"]
+    pct = lambda a, z: f"{(z / a - 1) * 100:+.1f}%"
+    tr = [max(y["h"] - y["l"], abs(y["h"] - x["c"]), abs(y["l"] - x["c"])) for x, y in zip(b, b[1:]) if y["h"] and y["l"]]
+    rets = [z / a - 1 for a, z in zip(cl, cl[1:])]
+    L = ["\nHEADLINES (newest last):"]
     try:
         L += _headlines(name, ticker) or ["- none found"]
     except Exception:
@@ -133,10 +150,9 @@ def packet(cid: str, ticker: str, lead: Lead, item: Item) -> tuple[str, dict[str
         L.append(f"Benchmark {ix}: 5d {pct(ib[-6], ib[-1])}, 20d {pct(ib[-21], ib[-1])}")
     except Exception:
         pass
-    from . import facts
     L += [f"WARNING (looked up by code): {f}" for f in facts.no_buy(ticker)]
     L.append("Last 25 closes: " + " ".join(f"{x['t']:%m-%d}:{x['c']:.4g}" for x in b[-25:]))
-    return "\n".join(L), dict(ticker=ticker, price_usd=cl[-1] * fx, dv=dv, swing=round(st.stdev(rets[-60:]) * 100, 1))
+    return L
 
 
 def _backdrop() -> str:

@@ -115,10 +115,16 @@ shadow-mode parameter testing, web portal, voice notes in chat. The schema alrea
 ## Exploration swarm (default mode)
 The API does the wide, cheap work; deep research and trade decisions happen in Claude Code sessions on the Ultra plan.
 - **Haiku triage** reads every collected item (33+ news searches, RSS, Steam, SEC) and flags drivers, ticker or not.
-- **Sonnet director** (hourly) reads the flags, recent dossiers and the watch list, and issues ~12 missions: angles to dig into
-  (events, themes, single companies, who-wins/who-loses chains, broad sweeps). It does not judge trades.
-- **Haiku explorers** (6 at a time) run each mission: Bing/Google News, GDELT, page reading with link-following, SEC filings,
-  prices, Steam, a few paid web searches. Each files a dossier: facts with sources, companies touched, surprises, follow-ups.
+- **Finding is free.** Of ~12 missions an hour half are *free*: an explorer without any assignment, who gets only a random place to begin and a way of looking
+  (`starts` in `config/flow.yaml`) and brings back whatever makes a well-read person say "wait, what?". The other half are angles picked by the **Sonnet director** (events, themes,
+  companies, chains, sweeps, and links between two finds that nobody has put together); code strikes out those that go back to a story of the last three days without a new dated fact.
+- **Haiku explorers** (6 at a time) run each mission: Bing/Google News, GDELT, page reading with link-following, SEC filings, prices, a few paid web searches, and `whats_moving`
+  (`pulse.py`): page views, searches, app and game charts, bets, shortages, disasters, counted at the source. Triage marks what is *odd*, and that is kept whatever it seems to be worth.
+- **What happens to a find is strict** (`cards.py`, the boxes and questions are in `config/flow.yaml`): every find goes on a card with the same boxes; code adds price since the news, value, sales,
+  filings; an empty box or a made-up web address is sent back once to be looked up, then marked NOT FOUND and the card goes on; if more cards wait than can be read (24 a day), Sonnet compares them side by side and picks; two readers answer the same questions in the same order before they decide;
+  an answer with a hole is sent back; "no" needs an amount or a date; what is refused is followed on paper. Trades from cards are half the size of the
+  tested readers' and together at most 15% of the account. When something goes wrong or is missed: add a box or a question there, never a limit on what
+  may be looked at.
 - **Sonnet collator** (5x a day) turns flags + dossiers into a ranked to-do list: Telegram Research topic, `data/digests/`,
   and the `desk-feed` branch if `GITHUB_FEED_TOKEN` is set.
 - Spend is paced: all monthly key credit (`ANTHROPIC_KEY_CREDITS_USD`, capped by `MONTHLY_SPEND_CAP_USD`) minus `PIPELINE_RESERVE_USD`
@@ -133,7 +139,8 @@ Everything runs on the server by itself; the API does all of it and the ledger j
 |---|---|---|---|
 | Collectors | none | every 10 min | items (news searches, RSS, SEC, Steam, Roblox, web pages) |
 | Triage | Haiku | every 5 min | flags (drivers, with or without tickers) |
-| Director + explorers | Sonnet + Haiku swarm | hourly / continuous | missions and dossiers (facts with sources) |
+| Director + explorers | Sonnet + Haiku swarm | hourly / continuous | missions and dossiers (facts with sources), half of them without an assignment |
+| Cards | code, Haiku for empty boxes, two Opus readers | every 3 min; read after the readers' four runs | every find in the same boxes, the same questions, a trade or a refusal with a fact (source "cards") |
 | Evaluator | Sonnet | hourly | shortlist of candidates with an angle (also scored as ideas, source "sonnet") |
 | Research + diligence | Opus (specialists Sonnet, judge Opus) | every 30 min, 2 at a time, daily cap | theses with tier, probability, move, horizon (scored, source "opus") |
 | Earnings protocol | Opus | daily | KPI ranges and reaction calls (scored after the report) |

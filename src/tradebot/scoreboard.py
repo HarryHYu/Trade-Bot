@@ -66,10 +66,12 @@ def update(max_new: int = 150) -> int:
     have = {r["id"] for r in rows}
     now, new = utcnow(), []
     with session() as db:
-        ds = [(d.id, d.ts, d.ref, d.payload) for d in db.scalars(select(Decision).where(
-            Decision.kind == "read_twice", Decision.ts <= now - dt.timedelta(days=6), Decision.ts >= now - dt.timedelta(days=40)).order_by(Decision.id))]
+        ds = [(d.id, d.ts, d.ref, {**d.payload, "lane": "cards"} if d.kind == "card_read" else d.payload) for d in db.scalars(select(Decision).where(
+            Decision.kind.in_(["read_twice", "card_read"]), Decision.ts <= now - dt.timedelta(days=6), Decision.ts >= now - dt.timedelta(days=40)).order_by(Decision.id))]
         src = {}
-        for _, _, ref, _ in ds:
+        for _, _, ref, p in ds:
+            if p.get("lane"):                       # its number is that of a card, not of a lead
+                continue
             ld = db.get(Lead, int(ref)) if str(ref).isdigit() else None
             it = db.get(Item, ld.item_id) if ld else None
             src[ref] = "results" if it and "2.02" in ((it.meta or {}).get("items") or []) else (it.source if it else "")
@@ -86,10 +88,10 @@ def update(max_new: int = 150) -> int:
         late = ts <= now - dt.timedelta(days=35)          # tried every day for a month
         o = o or late and _booked(p.get("thesis"), p["ticker"])
         if late and not o:
-            new.append(dict(id=did, ticker=p["ticker"], unscored=True, agreed=bool(p.get("agreed")), traded=p.get("thesis") in filled))
+            new.append(dict(id=did, ticker=p["ticker"], **({"lane": p["lane"]} if p.get("lane") else {}), unscored=True, agreed=bool(p.get("agreed")), traded=p.get("thesis") in filled))
         elif o:
             sign = lambda r: 1 if r["direction"] == "long" else -1
-            new.append(dict(id=did, ticker=p["ticker"], source=src.get(ref, ""), side=sign(p["a"]) if p.get("agreed") else 0, swing=p.get("swing"),
+            new.append(dict(id=did, ticker=p["ticker"], source="" if p.get("lane") else src.get(ref, ""), **({"lane": p["lane"], "via": p.get("via")} if p.get("lane") else {}), side=sign(p["a"]) if p.get("agreed") else 0, swing=p.get("swing"),
                             traded=filled.get(p.get("thesis")) == o["day"],         # one that was bought a day late is not the trade that is scored here
                             p=round((p["a"]["p_beat_5d"] + p["b"]["p_beat_5d"]) / 2, 4),
                             score=round(sum((r["p_beat_5d"] - .5) * sign(r) for r in (p["a"], p["b"])) / 2, 4),
@@ -156,11 +158,28 @@ def trades(rows: list[dict[str, Any]]) -> dict[str, Any] | None:
     return dict(n=len(v), days=len(days), right=sum(x > 0 for x in v) / len(v), mean=st.mean(v), low=m[50], high=m[949])
 
 
+def card_lines(rows: list[dict[str, Any]] | None = None) -> list[str]:
+    """The finds that went over a card, against everything else read for the same day. Kept apart from the readers, whose live test was fixed before there were cards."""
+    mine = [r for r in relative(ledger.load("reads") if rows is None else rows) if r.get("lane") == "cards"]
+    if not mine:
+        return []
+    beat = lambda v: sum(x["rel"] * x["score"] > 0 for x in v) / len(v)
+    out = [f"Finds read on cards: {len(mine)} scored after five sessions, direction right in {beat(mine):.0%} (judge at 100: knowledge/tuning_log.md)"]
+    for name, sub in (("found without an assignment", [r for r in mine if r.get("via") == "free"]), ("found on Sonnet's assignments", [r for r in mine if r.get("via") not in ("free", "sonnet", "opus")]),
+                      ("passed on by Sonnet or Opus", [r for r in mine if r.get("via") in ("sonnet", "opus")])):
+        if sub:
+            out.append(f"  {name}: {len(sub)}, {beat(sub):.0%} right")
+    if t := trades(mine):
+        out.append(f"  traded: {t['n']} on {t['days']} days, {t['right']:.0%} right, {t['mean']:+.1f}% each (90% range {t['low']:+.1f} to {t['high']:+.1f})")
+    return out
+
+
 def summary() -> str:
-    all_rows = ledger.load("reads")
+    everything = ledger.load("reads")
+    all_rows, cards = [r for r in everything if r.get("lane") != "cards"], card_lines(everything)
     rows, real = relative(all_rows), live(all_rows)
     if len(rows) < 30:
-        return f"Reader skill: {len(rows)} ideas scored so far, 30 needed for a first look."
+        return "\n".join([f"Reader skill: {len(rows)} ideas scored so far, 30 needed for a first look.", *cards])
     s, r = _ranks([x["score"] for x in rows]), _ranks([x["rel"] for x in rows])
     ic = st.correlation(s, r) if len(set(s)) > 1 and len(set(r)) > 1 else 0.0
     out = [f"Reader skill over {len(rows)} ideas read (5 sessions, against the average idea of the same day, after costs):",
@@ -179,7 +198,7 @@ def summary() -> str:
         out.append(f"  stopped trading: {stopped} scored at the last price" + (f", {len(lost)} without any price left, not scored: {', '.join(lost[-5:])}" if lost else ""))
     for n in LATER:
         for name, side in (("longs", 1), ("shorts", -1)):
-            t = trades([x for x in relative(ledger.load("reads"), f"move{n}") if x["side"] == side])
+            t = trades([x for x in relative(all_rows, f"move{n}") if x["side"] == side])
             if t:
                 out.append(f"  {name} both agree, held {n} sessions: {t['n']}, {t['right']:.0%} right, {t['mean']:+.1f}% each ({t['low']:+.1f} to {t['high']:+.1f})")
-    return "\n".join(out)
+    return "\n".join(out + cards)

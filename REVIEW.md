@@ -14,6 +14,7 @@ Then read as needed from `origin/desk-feed:feed/`: `theses.json` (Opus calls wit
 `trades_bot.json` (fills, exits, reasons), `decisions.json` (Sonnet shortlists and pass-reasons, Opus dismissals, risk blocks,
 earnings calls), `REPORT.md`'s live test (only trades that were really made count), `pipeline.json` (funnel and spend by stage), `missions_3d.json` (explorer dossiers),
 `knowledge_changes.json` (situation notes the server wrote), raw ledger in `ledger/`. Prices: Yahoo chart API (curl works).
+`cards.json` (every find: its boxes, who found it, how far it got, what the two readers answered is in `decisions.json` under `card_read`).
 Also read `knowledge/tuning_log.md` (what was changed before and why) so changes are judged, not repeated.
 
 First of all look at the machine itself: `git show origin/desk-raw:raw/status.json` (every 30 minutes) has `health` (what is wrong right now),
@@ -53,6 +54,8 @@ REPORT's "Thesis accuracy"; price statistics are evidence for judging, never the
   commit that file and the server merges it into its live ledger.
 - **Calibration:** resolved probability predictions (Brier, hit rate by probability bucket). Are Opus's probabilities and
   expected moves too high or too low? Earnings KPI ranges: hit rate and lean vs consensus.
+- **When an idea was wrong, or a big move was missed:** which box or question of `config/flow.yaml` would have caught it? If there is one, why did the answer not? If there is none, add one, with the
+  case that put it there in `because`. Tighten what happens to a find, never what may be found. Ideas from cards carry `should`, `by` and `p_happens`: judge those, not the price.
 - **Patterns:** cluster errors by security type, tier, direction, horizon, driver kind, market regime. Fewer than ~20 cases
   is a hypothesis, not a finding; say which.
 - **Cost:** spend per stage vs what each stage produced.
@@ -67,7 +70,7 @@ Allowed changes, smallest effective change first, one idea per change:
 - `config/strategy.yaml`, `config/risk.yaml` (stops, targets, time stops, tier risk, regime filter), `config/sources.yaml`
   (add or drop sources and news searches). What the owner changed in chat lies in `data/rule_overrides.json` on the server and wins over these files.
 - Prompts in `src/tradebot/brain.py` (TRIAGE_SYSTEM, RESEARCH_SYSTEM), `evaluate.py` (EVALUATE_SYSTEM), `explore.py`
-  (DIRECTOR_SYSTEM, EXPLORER_SYSTEM), `diligence.py`; tier rules in `brain.tier_for`.
+  (DIRECTOR_SYSTEM, FREE_SYSTEM, EXPLORER_SYSTEM), `cards.py` (READ_SYSTEM, LOOKUP_SYSTEM; boxes and questions in `config/flow.yaml`), `diligence.py`; tier rules in `brain.tier_for`.
 - Budget split in `src/tradebot/budget.py` GROUPS if a stage is starved or wasteful.
 
 Rules: run `uv run pytest -q` before committing any code change; never raise risk limits above risk.yaml's current caps by more
