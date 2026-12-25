@@ -1,41 +1,41 @@
 {
- "at": "2026-12-25T22:52:29",
- "started": "2026-12-25T02:50:29",
- "code": "25013136e3",
+ "at": "2026-12-25T23:23:11",
+ "started": "2026-12-25T23:21:11",
+ "code": "7ffd3c4c6d",
  "items_24h": {
-  "news/consumer-heat": 74,
+  "news/consumer-heat": 73,
   "news/supply-shocks": 49,
   "gnews-oil": 38,
-  "gnews-roblox": 36,
+  "gnews-roblox": 35,
   "news/plant-outages": 35,
-  "news/oil-supply": 33,
+  "news/oil-supply": 34,
   "news/IREN 6-K": 29,
-  "news/recalls": 28,
+  "news/recalls": 26,
   "news/cyber": 24,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
-  "news/animal-disease": 20,
-  "news/UKMTO tanker struck": 19,
-  "news/collapses": 18,
-  "news/trade-rules": 18,
+  "news/UKMTO tanker struck": 22,
+  "news/collapses": 19,
+  "news/animal-disease": 18,
+  "news/datacenters": 17,
+  "news/trade-rules": 17,
   "news/IREN proposed offering": 16,
-  "news/datacenters": 16,
-  "news/IREN registered direct offering": 15,
-  "news/critical-minerals": 15,
   "reuters-business": 15,
-  "news/Japan Tobacco Imperial": 14,
+  "news/IREN registered direct offering": 14,
   "news/chips": 14,
+  "news/critical-minerals": 14,
   "news/strikes": 13,
-  "news/IREN Mackenzie financing": 12
+  "news/IREN Mackenzie financing": 12,
+  "news/IREN financing": 12
  },
  "leads_24h": {
   "evaluated/dismissed": 3,
-  "official/reviewed": 14,
+  "official/reviewed": 15,
   "witness/reviewed": 1
  },
  "decisions_24h": {
-  "evaluated": 15,
+  "evaluated": 16,
   "lead_dismissed": 8,
   "read_twice": 1,
   "watch_rechecked": 1
@@ -50,8 +50,8 @@
    0.189
   ],
   "evaluate": [
-   15,
-   0.539
+   16,
+   0.563
   ],
   "explore": [
    753,
@@ -78,36 +78,50 @@
    0.016
   ],
   "triage": [
-   702,
-   0.211
+   686,
+   0.207
   ]
  },
  "items_1h": {
-  "news/consumer-heat": 6,
-  "news/plant-outages": 4,
-  "news/chips": 3,
-  "news/Bloom Energy order cancel": 2,
-  "gnews-oil": 1,
-  "news/CoreWeave missed payment": 1,
-  "news/Gigabyte December revenue": 1,
-  "news/Gigabyte Nvidia export review": 1,
+  "news/UKMTO tanker struck": 3,
+  "news/plant-outages": 3,
+  "news/supply-shocks": 3,
+  "news/consumer-heat": 2,
+  "gnews-roblox": 1,
+  "news/Bloom Energy order cancel": 1,
+  "news/Core Scientific project bond pricing": 1,
+  "news/Hafnia TORM shares distribution payment ": 1,
   "news/IREN Mackenzie extension": 1,
+  "news/Imperial Brands Altria extension": 1,
   "news/Melrose rival bid": 1,
   "news/Nebius convertible notes offering": 1,
-  "news/Nebius prepayment financing": 1,
+  "news/Oracle Jupiter loan": 1,
   "news/Oracle S&P outlook negative": 1,
-  "news/TeraWulf notes priced": 1,
+  "news/chips": 1,
+  "news/collapses": 1,
+  "news/crop-weather": 1,
   "news/cyber": 1,
+  "news/datacenters": 1,
+  "news/oil-supply": 1,
+  "news/outbreaks": 1,
   "roblox/top-earning": 1,
   "roblox/top-playing-now": 1,
   "steam/players": 1
  },
- "leads_1h": {},
- "decisions_1h": {},
+ "leads_1h": {
+  "official/reviewed": 1
+ },
+ "decisions_1h": {
+  "evaluated": 1
+ },
  "spend_1h": {
+  "evaluate": [
+   1,
+   0.023
+  ],
   "triage": [
    20,
-   0.006
+   0.007
   ]
  },
  "untriaged": 0,
@@ -187,19 +201,21 @@
  ],
  "allowance_usd": {
   "day": 19.23,
-  "left": 9.02,
+  "left": 8.99,
   "readers": 3.79,
   "explore": -0.19,
-  "evaluate": 0.83,
+  "evaluate": 0.81,
   "research": 2.92,
   "review": 0.96
  },
+ "cards_24h": {
+  "made": 0,
+  "by": {},
+  "now": {},
+  "empty": {},
+  "waiting": 0
+ },
  "borrow_list": 18591,
- "disk_free_gb": 92.9,
- "errors_since_start": {
-  "tradebot.collectors._safe_page:250 WARNING": 21,
-  "tradebot.earnings.implied_move:62 WARNING": 18,
-  "tradebot.telegram.listen_forever:484 ConnectError": 10,
-  "tradebot.run:39 ConnectError": 1
- }
+ "disk_free_gb": 92.4,
+ "errors_since_start": {}
 }
