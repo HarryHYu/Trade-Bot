@@ -1,40 +1,40 @@
 {
- "at": "2026-12-25T15:22:29",
+ "at": "2026-12-25T15:52:29",
  "started": "2026-12-25T02:50:29",
  "code": "25013136e3",
  "items_24h": {
-  "news/consumer-heat": 88,
-  "news/supply-shocks": 66,
-  "news/oil-supply": 43,
-  "gnews-roblox": 40,
+  "news/consumer-heat": 85,
+  "news/supply-shocks": 65,
+  "news/oil-supply": 41,
   "gnews-oil": 39,
-  "news/recalls": 39,
-  "news/datacenters": 38,
-  "news/collapses": 32,
+  "gnews-roblox": 38,
+  "news/datacenters": 37,
+  "news/recalls": 36,
+  "news/collapses": 33,
   "news/IREN 6-K": 30,
-  "news/cyber": 30,
+  "news/cyber": 29,
   "news/diesel crack spread": 27,
-  "news/animal-disease": 25,
+  "news/animal-disease": 24,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
-  "news/IREN financing": 23,
+  "news/Japan Tobacco Imperial": 22,
+  "news/IREN financing": 21,
   "news/IREN registered direct offering": 20,
-  "news/Japan Tobacco Imperial": 20,
   "news/trade-rules": 20,
-  "news/strikes": 19,
+  "news/strikes": 18,
   "reuters-business": 18,
-  "news/critical-minerals": 17,
   "news/IREN proposed offering": 16,
-  "news/plant-outages": 15,
-  "news/box-office": 14
+  "news/critical-minerals": 16,
+  "news/plant-outages": 16,
+  "news/UKMTO tanker struck": 15
  },
  "leads_24h": {
   "evaluated/dismissed": 3,
-  "official/reviewed": 19
+  "official/reviewed": 18
  },
  "decisions_24h": {
-  "evaluated": 16,
+  "evaluated": 15,
   "inbox_imported": 1,
   "lead_dismissed": 8,
   "proposed": 4,
@@ -52,8 +52,8 @@
    0.145
   ],
   "evaluate": [
-   16,
-   0.541
+   15,
+   0.519
   ],
   "explore": [
    604,
@@ -80,42 +80,42 @@
    0.016
   ],
   "triage": [
-   902,
-   0.262
+   885,
+   0.259
   ]
  },
  "items_1h": {
-  "gnews-oil": 4,
-  "gnews-roblox": 4,
   "news/consumer-heat": 4,
-  "news/strikes": 4,
-  "news/Core Scientific equity offering": 2,
-  "news/Galleri CMS national coverage": 2,
-  "news/UKMTO tanker Hormuz": 2,
-  "news/animal-disease": 2,
-  "news/supply-shocks": 2,
+  "news/Japan Tobacco Imperial": 2,
+  "news/Oracle bond offering": 2,
+  "news/TeraWulf equity offering": 2,
+  "news/UKMTO tanker struck": 2,
+  "news/collapses": 2,
+  "news/plant-outages": 2,
+  "gnews-oil": 1,
+  "gnews-roblox": 1,
   "news/Applied Digital CoreWeave lease": 1,
-  "news/Baltic Exchange weekly report": 1,
   "news/ByteDance data centre loans Johor": 1,
-  "news/CVR Energy Icahn shares sale": 1,
-  "news/CoreWeave bonds yield": 1,
   "news/IREN 424B5": 1,
-  "news/IREN Mackenzie financing": 1,
   "news/Icahn Enterprises exchange offer": 1,
+  "news/Imperial Brands Altria extension": 1,
   "news/MARA convertible": 1,
+  "news/Myer AGM trading update": 1,
   "news/Nebius prepayment": 1,
   "news/Nvidia NT 10-Q second": 1,
   "news/Nvidia files 10-Q": 1,
-  "news/Oracle Fitch BBB-": 1,
-  "news/Oracle bond offering": 1,
-  "news/Terner ZIM Hapag": 1,
-  "news/Zim Avisar Ben-Horin": 1
+  "news/Search: Nebius financing": 1,
+  "news/UKMTO tanker Hormuz": 1,
+  "news/UKMTO tanker struck Hormuz": 1,
+  "news/animal-disease": 1,
+  "news/biotech": 1,
+  "news/critical-minerals": 1
  },
  "leads_1h": {},
  "decisions_1h": {},
  "spend_1h": {
   "triage": [
-   30,
+   29,
    0.009
   ]
  },
@@ -243,7 +243,7 @@
  "borrow_list": 18589,
  "disk_free_gb": 92.9,
  "errors_since_start": {
-  "tradebot.collectors._safe_page:250 WARNING": 15,
+  "tradebot.collectors._safe_page:250 WARNING": 18,
   "tradebot.earnings.implied_move:62 WARNING": 11,
   "tradebot.telegram.listen_forever:484 ConnectError": 5,
   "tradebot.run:39 ConnectError": 1
