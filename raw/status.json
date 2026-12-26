@@ -1,22 +1,22 @@
 {
- "at": "2026-12-26T07:23:11",
+ "at": "2026-12-26T07:53:11",
  "started": "2026-12-25T23:21:11",
  "code": "7ffd3c4c6d",
  "items_24h": {
-  "news/consumer-heat": 63,
+  "news/consumer-heat": 62,
   "news/supply-shocks": 41,
-  "news/plant-outages": 37,
+  "news/plant-outages": 38,
   "news/oil-supply": 35,
-  "news/recalls": 35,
-  "gnews-roblox": 32,
-  "news/cyber": 26,
+  "news/recalls": 34,
+  "gnews-roblox": 30,
+  "news/cyber": 25,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
   "reuters-business": 19,
-  "gnews-oil": 18,
   "news/IREN financing": 18,
   "news/UKMTO tanker struck": 18,
+  "gnews-oil": 16,
   "news/collapses": 16,
   "news/trade-rules": 16,
   "news/IREN 6-K": 15,
@@ -24,10 +24,10 @@
   "news/strikes": 14,
   "news/datacenters": 13,
   "news/animal-disease": 12,
-  "news/chips": 11,
+  "news/chips": 12,
   "news/Hormuz reopen agreement Iran US": 10,
   "news/critical-minerals": 10,
-  "news/Micron guidance fiscal second quarter": 9
+  "news/Icahn Enterprises exchange offer": 9
  },
  "leads_24h": {
   "evaluated/dismissed": 2,
@@ -38,10 +38,11 @@
  "decisions_24h": {
   "card_joined": 13,
   "card_made": 40,
+  "card_read": 8,
   "card_repeat": 1,
   "evaluated": 18,
   "lead_dismissed": 3,
-  "read_twice": 1
+  "read_twice": 2
  },
  "spend_24h": {
   "direct": [
@@ -65,12 +66,24 @@
    0.583
   ],
   "reader_a": [
-   1,
-   0.028
+   2,
+   0.053
   ],
   "reader_b": [
+   2,
+   0.053
+  ],
+  "reader_card_a": [
+   3,
+   0.361
+  ],
+  "reader_card_b": [
+   3,
+   0.359
+  ],
+  "reader_choice": [
    1,
-   0.023
+   0.021
   ],
   "research": [
    3,
@@ -81,54 +94,69 @@
    0.006
   ],
   "triage": [
-   584,
-   0.181
+   578,
+   0.18
   ]
  },
  "items_1h": {
-  "news/Hormuz reopen agreement Iran US": 7,
-  "news/Petronet board meeting results": 3,
+  "news/Icahn Enterprises exchange offer": 4,
+  "news/consumer-heat": 3,
   "gnews-roblox": 2,
-  "news/consumer-heat": 2,
-  "news/critical-minerals": 2,
-  "news/oil-supply": 2,
-  "news/Araghchi negotiations Washington": 1,
+  "news/Iran US ceasefire Qatar": 2,
+  "news/Micron guidance fiscal second quarter": 2,
+  "news/chips": 2,
+  "gnews-oil": 1,
+  "news/Blaize private placement": 1,
   "news/Cancerguard FDA": 1,
-  "news/DayOne IPO lenders": 1,
+  "news/Frontline fourth quarter results date": 1,
   "news/GRAIL Galleri coverage insurer": 1,
-  "news/GRAIL preliminary fourth quarter": 1,
   "news/Hormuz transits Kpler": 1,
-  "news/IREN Microsoft financing closes": 1,
-  "news/IREN financing": 1,
-  "news/Iran US ceasefire Qatar": 1,
+  "news/IREN Microsoft financing": 1,
+  "news/Icahn Enterprises tender results": 1,
   "news/Melrose Advent Bain firm offer": 1,
   "news/Nvidia Nasdaq deficiency": 1,
-  "news/Nvidia Nasdaq deficiency notice": 1,
-  "news/Nvidia files 10-Q": 1,
-  "news/UKMTO tanker struck": 1,
-  "news/chips": 1,
+  "news/Petronet board meeting results": 1,
+  "news/critical-minerals": 1,
   "news/crop-weather": 1,
+  "news/oil-supply": 1,
   "news/plant-outages": 1,
-  "news/supply-shocks": 1,
-  "news/trade-rules": 1
+  "news/trade-rules": 1,
+  "news/\u6280\u5609 \u8f1d\u9054 \u8abf\u67e5": 1,
+  "roblox/top-earning": 1,
+  "roblox/top-playing-now": 1
  },
- "leads_1h": {
-  "official/reviewed": 1
- },
+ "leads_1h": {},
  "decisions_1h": {
-  "evaluated": 1
+  "card_read": 8,
+  "read_twice": 1
  },
  "spend_1h": {
-  "evaluate": [
+  "reader_a": [
    1,
-   0.027
+   0.025
+  ],
+  "reader_b": [
+   1,
+   0.03
+  ],
+  "reader_card_a": [
+   3,
+   0.361
+  ],
+  "reader_card_b": [
+   3,
+   0.359
+  ],
+  "reader_choice": [
+   1,
+   0.021
   ],
   "triage": [
-   19,
-   0.007
+   20,
+   0.006
   ]
  },
- "untriaged": 0,
+ "untriaged": 1,
  "missions_24h": {
   "done": 83,
   "failed: explore: model refused": 1
@@ -206,8 +234,8 @@
  ],
  "allowance_usd": {
   "day": 20.72,
-  "left": 19.1,
-  "readers": 4.14,
+  "left": 18.3,
+  "readers": 3.35,
   "explore": 3.82,
   "evaluate": 1.24,
   "research": 7.87,
@@ -224,8 +252,9 @@
    "event": 1
   },
   "now": {
-   "ready": 24,
-   "out": 10,
+   "read": 8,
+   "out": 11,
+   "ready": 15,
    "looking": 5,
    "new": 1
   },
@@ -233,12 +262,12 @@
    "size": 17,
    "settles": 4
   },
-  "waiting": 24
+  "waiting": 15
  },
- "borrow_list": 18590,
+ "borrow_list": 18589,
  "disk_free_gb": 92.3,
  "errors_since_start": {
-  "tradebot.collectors._safe_page:250 WARNING": 12,
+  "tradebot.collectors._safe_page:250 WARNING": 13,
   "tradebot.telegram.listen_forever:484 ConnectError": 3,
   "tradebot.telegram.listen_forever:470 WARNING": 1,
   "tradebot.telegram.listen_forever:484 ReadTimeout": 1,
