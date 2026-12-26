@@ -1,27 +1,27 @@
 {
- "at": "2026-12-26T13:53:11",
+ "at": "2026-12-26T14:23:11",
  "started": "2026-12-25T23:21:11",
  "code": "7ffd3c4c6d",
  "items_24h": {
-  "news/consumer-heat": 55,
-  "news/plant-outages": 39,
+  "news/consumer-heat": 59,
+  "news/plant-outages": 40,
   "news/supply-shocks": 38,
-  "news/oil-supply": 32,
+  "news/oil-supply": 31,
   "news/recalls": 30,
   "gnews-roblox": 27,
-  "news/outbreaks": 24,
+  "news/outbreaks": 25,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
   "news/trade-rules": 20,
   "reuters-business": 20,
   "news/UKMTO tanker struck": 19,
-  "news/cyber": 19,
+  "news/cyber": 18,
   "news/IREN financing": 14,
-  "news/strikes": 14,
   "gnews-oil": 13,
-  "news/datacenters": 13,
+  "news/strikes": 13,
   "news/collapses": 12,
+  "news/datacenters": 12,
   "news/chips": 11,
   "news/Hormuz reopen agreement Iran US": 10,
   "news/Icahn Enterprises exchange offer": 10,
@@ -32,14 +32,15 @@
  "leads_24h": {
   "analysis/reviewed": 1,
   "data/reviewed": 4,
+  "evaluated/new": 1,
   "official/reviewed": 17,
   "recap_or_promo/reviewed": 2,
   "rumour/reviewed": 1,
   "witness/reviewed": 2
  },
  "decisions_24h": {
-  "card_joined": 27,
-  "card_made": 100,
+  "card_joined": 32,
+  "card_made": 106,
   "card_read": 16,
   "card_repeat": 4,
   "evaluated": 19,
@@ -52,15 +53,15 @@
   ],
   "dossier": [
    117,
-   0.234
+   0.227
   ],
   "evaluate": [
    19,
-   0.684
+   0.686
   ],
   "explore": [
-   891,
-   3.247
+   879,
+   2.996
   ],
   "explore_lookup": [
    173,
@@ -91,47 +92,47 @@
    0.049
   ],
   "triage": [
-   548,
+   549,
    0.175
   ]
  },
  "items_1h": {
-  "gnews-roblox": 3,
+  "news/consumer-heat": 5,
   "news/Iran US ceasefire Qatar": 2,
   "news/Zim golden share": 2,
-  "news/consumer-heat": 2,
+  "news/animal-disease": 2,
   "news/oil-supply": 2,
-  "news/outbreaks": 2,
   "news/plant-outages": 2,
-  "news/supply-shocks": 2,
   "news/trade-rules": 2,
-  "news/Blaize reverse split": 1,
-  "news/CoreWeave loan closes / funded": 1,
+  "evaluator": 1,
+  "gnews-roblox": 1,
   "news/David Jones preferred bidder": 1,
   "news/Hafnia TORM distribution payment": 1,
-  "news/Hormuz agreement Iran": 1,
-  "news/IEP bondholders Gibson Dunn": 1,
-  "news/Icahn Enterprises tender results": 1,
-  "news/Melrose national security": 1,
-  "news/Nebius prepayment financing": 1,
+  "news/IREN financing": 1,
+  "news/Japan Tobacco Imperial": 1,
   "news/Nebius proposed offering": 1,
+  "news/Nvidia Nasdaq deficiency notice": 1,
+  "news/Petronet board meeting results": 1,
+  "news/STRC dividend rate January": 1,
+  "news/TeraWulf prices senior secured notes": 1,
   "news/UKMTO tanker struck": 1,
   "news/UKMTO tanker struck Hormuz": 1,
   "news/collapses": 1,
-  "news/cyber": 1,
-  "news/recalls": 1,
-  "roblox/top-earning": 1
+  "news/outbreaks": 1,
+  "roblox/top-earning": 1,
+  "roblox/top-playing-now": 1,
+  "steam/players": 1
  },
  "leads_1h": {
-  "official/reviewed": 1,
-  "rumour/reviewed": 1
+  "evaluated/new": 1,
+  "official/reviewed": 2
  },
  "decisions_1h": {
-  "card_joined": 1,
-  "card_made": 9,
+  "card_joined": 6,
+  "card_made": 15,
   "card_read": 8,
   "card_repeat": 1,
-  "evaluated": 1,
+  "evaluated": 2,
   "read_twice": 2
  },
  "spend_1h": {
@@ -140,16 +141,16 @@
    0.072
   ],
   "dossier": [
-   6,
-   0.011
+   12,
+   0.022
   ],
   "evaluate": [
-   1,
-   0.04
+   2,
+   0.083
   ],
   "explore": [
-   42,
-   0.129
+   102,
+   0.238
   ],
   "reader_a": [
    1,
@@ -185,10 +186,10 @@
   "done": 114,
   "failed: explore: model refused": 2
  },
- "missions_waiting": 6,
+ "missions_waiting": 0,
  "opus_queue": {
-  "waiting": 0,
-  "oldest_hours": 0,
+  "waiting": 1,
+  "oldest_hours": 0.1,
   "in_work": 0
  },
  "health": {},
@@ -258,20 +259,20 @@
  ],
  "allowance_usd": {
   "day": 20.72,
-  "left": 15.24,
+  "left": 15.08,
   "readers": 2.47,
-  "explore": 1.96,
-  "evaluate": 0.96,
+  "explore": 1.84,
+  "evaluate": 0.91,
   "research": 7.87,
   "review": 1.04
  },
  "cards_24h": {
-  "made": 100,
+  "made": 106,
   "by": {
-   "free": 44,
+   "free": 48,
    "sweep": 4,
-   "link": 18,
-   "chain": 10,
+   "link": 19,
+   "chain": 11,
    "sonnet": 14,
    "event": 6,
    "theme": 4
@@ -279,17 +280,17 @@
   "now": {
    "read": 16,
    "out": 24,
-   "ready": 34,
-   "new": 26
+   "ready": 39,
+   "new": 27
   },
   "empty": {
-   "size": 43,
+   "size": 47,
    "settles": 13,
-   "source": 7,
+   "source": 8,
    "seen": 5,
    "link": 7
   },
-  "waiting": 34
+  "waiting": 39
  },
  "borrow_list": 18582,
  "disk_free_gb": 92.3,
