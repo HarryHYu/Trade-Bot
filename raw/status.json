@@ -1,14 +1,14 @@
 {
- "at": "2026-12-26T19:23:11",
+ "at": "2026-12-26T19:53:11",
  "started": "2026-12-25T23:21:11",
  "code": "7ffd3c4c6d",
  "items_24h": {
-  "news/consumer-heat": 78,
+  "news/consumer-heat": 80,
   "news/supply-shocks": 45,
   "news/oil-supply": 35,
   "news/outbreaks": 30,
-  "news/plant-outages": 28,
-  "gnews-roblox": 27,
+  "gnews-roblox": 28,
+  "news/plant-outages": 25,
   "news/recalls": 24,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
@@ -16,18 +16,18 @@
   "news/trade-rules": 22,
   "reuters-business": 21,
   "news/cyber": 17,
+  "news/UKMTO tanker struck": 16,
+  "news/box-office": 16,
   "news/IREN financing": 15,
-  "news/UKMTO tanker struck": 15,
-  "news/box-office": 14,
   "news/datacenters": 14,
-  "news/collapses": 12,
-  "news/animal-disease": 11,
+  "news/animal-disease": 12,
   "gnews-oil": 10,
   "news/biotech": 10,
   "news/chips": 10,
   "news/Hormuz reopen agreement Iran US": 9,
-  "news/Nvidia Nasdaq deficiency": 9,
-  "news/strikes": 9
+  "news/collapses": 9,
+  "news/strikes": 9,
+  "news/Icahn Enterprises exchange offer": 8
  },
  "leads_24h": {
   "analysis/reviewed": 2,
@@ -106,58 +106,54 @@
    0.004
   ],
   "triage": [
-   550,
-   0.172
+   548,
+   0.171
   ]
  },
  "items_1h": {
   "news/consumer-heat": 5,
-  "gnews-roblox": 3,
   "news/Hormuz reopening agreement": 3,
-  "news/cyber": 3,
+  "news/box-office": 3,
+  "news/supply-shocks": 3,
+  "gnews-roblox": 2,
+  "news/CoreWeave bonds yield": 2,
   "news/David Jones preferred bidder": 2,
-  "news/Hormuz agreement Iran": 2,
-  "news/oil-supply": 2,
-  "news/supply-shocks": 2,
-  "gnews-oil": 1,
-  "news/DayOne licence": 1,
+  "news/Icahn Enterprises tender results": 2,
+  "news/animal-disease": 2,
+  "news/Hormuz agreement Iran": 1,
+  "news/IREN Mackenzie financing": 1,
+  "news/IREN Microsoft prepayment": 1,
+  "news/IREN convertible": 1,
+  "news/Imperial Brands Altria extension": 1,
   "news/Melrose Advent Bain firm offer": 1,
-  "news/Nvidia Taiwan export shipments": 1,
-  "news/Oracle Jupiter terminate lease": 1,
-  "news/Search: neocloud construction paused": 1,
-  "news/TAE merger vote results": 1,
-  "news/animal-disease": 1,
-  "news/box-office": 1,
+  "news/Melrose national security": 1,
+  "news/Nvidia NT 10-Q second": 1,
+  "news/S&P Nvidia downgrade": 1,
+  "news/UKMTO tanker struck": 1,
   "news/collapses": 1,
-  "news/datacenters": 1,
-  "news/takeovers": 1,
+  "news/cyber": 1,
+  "news/trade-rules": 1,
+  "news/war risk premium Hormuz falls": 1,
   "reuters-business": 1,
-  "roblox/top-earning": 1,
-  "roblox/top-playing-now": 1,
-  "steam/players": 1
+  "roblox/top-earning": 1
  },
  "leads_1h": {
-  "analysis/reviewed": 1,
-  "official/reviewed": 1
+  "analysis/reviewed": 1
  },
  "decisions_1h": {
-  "evaluated": 2
+  "evaluated": 1
  },
  "spend_1h": {
-  "direct": [
-   1,
-   0.078
-  ],
   "evaluate": [
-   2,
-   0.045
+   1,
+   0.02
   ],
   "triage": [
-   22,
-   0.006
+   26,
+   0.007
   ]
  },
- "untriaged": 0,
+ "untriaged": 1,
  "missions_24h": {
   "done": 132,
   "failed: explore: model refused": 2
