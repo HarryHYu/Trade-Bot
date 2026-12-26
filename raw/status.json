@@ -1,36 +1,36 @@
 {
- "at": "2026-12-26T18:53:11",
+ "at": "2026-12-26T19:23:11",
  "started": "2026-12-25T23:21:11",
  "code": "7ffd3c4c6d",
  "items_24h": {
   "news/consumer-heat": 78,
-  "news/supply-shocks": 46,
-  "news/oil-supply": 36,
+  "news/supply-shocks": 45,
+  "news/oil-supply": 35,
   "news/outbreaks": 30,
-  "news/plant-outages": 29,
-  "gnews-roblox": 26,
-  "news/recalls": 25,
+  "news/plant-outages": 28,
+  "gnews-roblox": 27,
+  "news/recalls": 24,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
   "news/trade-rules": 22,
   "reuters-business": 21,
-  "news/UKMTO tanker struck": 16,
-  "news/cyber": 16,
+  "news/cyber": 17,
   "news/IREN financing": 15,
+  "news/UKMTO tanker struck": 15,
+  "news/box-office": 14,
   "news/datacenters": 14,
-  "news/box-office": 13,
   "news/collapses": 12,
+  "news/animal-disease": 11,
   "gnews-oil": 10,
-  "news/Hormuz reopen agreement Iran US": 10,
-  "news/animal-disease": 10,
   "news/biotech": 10,
   "news/chips": 10,
+  "news/Hormuz reopen agreement Iran US": 9,
   "news/Nvidia Nasdaq deficiency": 9,
   "news/strikes": 9
  },
  "leads_24h": {
-  "analysis/reviewed": 1,
+  "analysis/reviewed": 2,
   "data/reviewed": 7,
   "evaluated/dismissed": 2,
   "official/reviewed": 20,
@@ -44,7 +44,7 @@
   "card_read": 24,
   "card_repeat": 7,
   "emergency_check": 1,
-  "evaluated": 24,
+  "evaluated": 25,
   "lead_dismissed": 2,
   "read_twice": 4
  },
@@ -58,8 +58,8 @@
    0.255
   ],
   "evaluate": [
-   24,
-   0.853
+   25,
+   0.873
   ],
   "evaluate_emergency": [
    1,
@@ -106,43 +106,42 @@
    0.004
   ],
   "triage": [
-   552,
+   550,
    0.172
   ]
  },
  "items_1h": {
-  "news/consumer-heat": 6,
+  "news/consumer-heat": 5,
   "gnews-roblox": 3,
-  "news/supply-shocks": 3,
+  "news/Hormuz reopening agreement": 3,
+  "news/cyber": 3,
+  "news/David Jones preferred bidder": 2,
   "news/Hormuz agreement Iran": 2,
-  "news/cyber": 2,
   "news/oil-supply": 2,
+  "news/supply-shocks": 2,
   "gnews-oil": 1,
-  "news/Blaize reverse split": 1,
   "news/DayOne licence": 1,
+  "news/Melrose Advent Bain firm offer": 1,
   "news/Nvidia Taiwan export shipments": 1,
   "news/Oracle Jupiter terminate lease": 1,
-  "news/Oracle bond offering": 1,
   "news/Search: neocloud construction paused": 1,
   "news/TAE merger vote results": 1,
-  "news/TeraWulf notes pricing": 1,
-  "news/Trump Media liquidation Blockchain.com": 1,
-  "news/Zim Hapag Terner": 1,
+  "news/animal-disease": 1,
+  "news/box-office": 1,
   "news/collapses": 1,
   "news/datacenters": 1,
-  "news/recalls": 1,
   "news/takeovers": 1,
-  "news/trade-rules": 1,
+  "reuters-business": 1,
   "roblox/top-earning": 1,
   "roblox/top-playing-now": 1,
   "steam/players": 1
  },
  "leads_1h": {
-  "data/reviewed": 1,
+  "analysis/reviewed": 1,
   "official/reviewed": 1
  },
  "decisions_1h": {
-  "evaluated": 1
+  "evaluated": 2
  },
  "spend_1h": {
   "direct": [
@@ -150,15 +149,15 @@
    0.078
   ],
   "evaluate": [
-   1,
-   0.025
+   2,
+   0.045
   ],
   "triage": [
-   20,
+   22,
    0.006
   ]
  },
- "untriaged": 2,
+ "untriaged": 0,
  "missions_24h": {
   "done": 132,
   "failed: explore: model refused": 2
@@ -236,10 +235,10 @@
  ],
  "allowance_usd": {
   "day": 20.72,
-  "left": 11.87,
+  "left": 11.84,
   "readers": 1.71,
   "explore": 0.73,
-  "evaluate": 0.7,
+  "evaluate": 0.68,
   "research": 6.78,
   "review": 1.04
  },
@@ -274,7 +273,7 @@
  "disk_free_gb": 92.3,
  "errors_since_start": {
   "tradebot.collectors._safe_page:250 WARNING": 19,
-  "tradebot.telegram.listen_forever:484 ConnectError": 9,
+  "tradebot.telegram.listen_forever:484 ConnectError": 10,
   "tradebot.explore.run_mission:377 RuntimeError": 2,
   "tradebot.telegram.listen_forever:470 WARNING": 1,
   "tradebot.telegram.listen_forever:484 ReadTimeout": 1,
