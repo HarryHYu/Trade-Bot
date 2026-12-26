@@ -1,28 +1,28 @@
 {
- "at": "2026-12-26T22:23:11",
+ "at": "2026-12-26T22:53:11",
  "started": "2026-12-25T23:21:11",
  "code": "7ffd3c4c6d",
  "items_24h": {
-  "news/consumer-heat": 80,
+  "news/consumer-heat": 79,
   "news/supply-shocks": 46,
-  "news/oil-supply": 32,
+  "news/oil-supply": 33,
+  "gnews-roblox": 30,
   "news/outbreaks": 30,
-  "gnews-roblox": 29,
+  "news/recalls": 24,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
-  "news/recalls": 23,
-  "news/plant-outages": 22,
+  "reuters-business": 23,
+  "news/box-office": 22,
   "news/trade-rules": 22,
-  "reuters-business": 22,
-  "news/box-office": 21,
-  "news/cyber": 20,
+  "news/cyber": 19,
+  "news/plant-outages": 19,
   "news/IREN financing": 15,
   "news/UKMTO tanker struck": 14,
+  "news/UKMTO tanker Hormuz": 12,
   "gnews-oil": 11,
   "news/animal-disease": 11,
   "news/datacenters": 11,
-  "news/UKMTO tanker Hormuz": 10,
   "news/Hormuz reopen agreement Iran US": 9,
   "news/Oracle Jupiter terminate lease": 9,
   "news/biotech": 9,
@@ -107,56 +107,46 @@
    0.006
   ],
   "triage": [
-   540,
+   544,
    0.167
   ]
  },
  "items_1h": {
-  "gnews-roblox": 4,
+  "news/UKMTO tanker Hormuz": 4,
   "news/GRAIL Galleri coverage insurer": 3,
-  "news/DataOne Vineland": 2,
+  "news/Applied Digital Delta Forge notes priced": 2,
+  "news/JKM spot LNG weekly": 2,
   "news/Nvidia NT 10-Q second": 2,
-  "news/Oracle Jupiter terminate lease": 2,
-  "news/UKMTO tanker Hormuz": 2,
+  "news/box-office": 2,
   "news/consumer-heat": 2,
-  "news/supply-shocks": 2,
-  "news/Applied Digital Delta Forge notes priced": 1,
-  "news/Bloom Energy order cancel": 1,
+  "reuters-business": 2,
+  "gnews-roblox": 1,
+  "news/Altria bridge loan Imperial": 1,
+  "news/Bloom Energy 8-K": 1,
+  "news/Bloom Energy 8-K order": 1,
+  "news/CoreWeave grace period": 1,
   "news/David Jones preferred bidder": 1,
   "news/Entity List Malaysia Singapore AI server": 1,
-  "news/IREN 6-K": 1,
+  "news/Hormuz LNG tanker": 1,
   "news/IREN financing": 1,
-  "news/Imperial Brands due diligence": 1,
-  "news/JKM spot LNG weekly": 1,
   "news/Riot Anthropic credit support": 1,
+  "news/TAE merger vote results": 1,
   "news/UKMTO tanker struck Hormuz": 1,
   "news/asx-movers": 1,
-  "news/box-office": 1,
-  "news/critical-minerals": 1,
-  "news/datacenters": 1,
-  "news/warnings": 1,
-  "reuters-business": 1,
-  "roblox/top-earning": 1
+  "news/oil-supply": 1,
+  "news/recalls": 1,
+  "news/supply-shocks": 1,
+  "news/upgrades": 1
  },
  "leads_1h": {},
- "decisions_1h": {
-  "read_twice": 2
- },
+ "decisions_1h": {},
  "spend_1h": {
-  "reader_a": [
-   1,
-   0.051
-  ],
-  "reader_b": [
-   1,
-   0.049
-  ],
   "triage": [
-   16,
-   0.004
+   17,
+   0.005
   ]
  },
- "untriaged": 1,
+ "untriaged": 0,
  "missions_24h": {
   "done": 146,
   "failed: explore: model refused": 2
@@ -234,7 +224,7 @@
  ],
  "allowance_usd": {
   "day": 20.72,
-  "left": 10.06,
+  "left": 10.05,
   "readers": 1.61,
   "explore": -0.07,
   "evaluate": 0.57,
