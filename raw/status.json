@@ -1,47 +1,46 @@
 {
- "at": "2026-12-26T01:23:11",
+ "at": "2026-12-26T01:53:11",
  "started": "2026-12-25T23:21:11",
  "code": "7ffd3c4c6d",
  "items_24h": {
   "news/consumer-heat": 68,
-  "news/supply-shocks": 43,
+  "news/supply-shocks": 45,
   "news/oil-supply": 37,
-  "gnews-roblox": 35,
   "news/plant-outages": 35,
-  "news/recalls": 29,
+  "gnews-roblox": 34,
+  "news/recalls": 31,
   "gnews-oil": 27,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
-  "news/IREN 6-K": 23,
   "news/UKMTO tanker struck": 23,
   "news/cyber": 23,
+  "news/IREN 6-K": 21,
   "reuters-business": 21,
   "news/collapses": 19,
+  "news/strikes": 16,
   "news/trade-rules": 16,
-  "news/strikes": 15,
   "news/IREN financing": 14,
-  "news/animal-disease": 14,
+  "news/chips": 14,
   "news/critical-minerals": 14,
   "news/IREN proposed offering": 13,
-  "news/chips": 13,
+  "news/animal-disease": 13,
   "news/datacenters": 13,
   "news/biotech": 12,
   "news/IREN registered direct offering": 11
  },
  "leads_24h": {
   "evaluated/dismissed": 2,
-  "official/new": 1,
-  "official/reviewed": 15,
+  "official/reviewed": 16,
   "recap_or_promo/reviewed": 2,
   "witness/reviewed": 1
  },
  "decisions_24h": {
   "card_joined": 7,
-  "card_made": 22,
+  "card_made": 23,
   "card_repeat": 1,
-  "evaluated": 16,
-  "lead_dismissed": 4,
+  "evaluated": 17,
+  "lead_dismissed": 3,
   "read_twice": 1
  },
  "spend_24h": {
@@ -54,8 +53,8 @@
    0.199
   ],
   "evaluate": [
-   16,
-   0.563
+   17,
+   0.589
   ],
   "explore": [
    734,
@@ -74,16 +73,16 @@
    0.023
   ],
   "research": [
-   4,
-   2.054
+   3,
+   1.434
   ],
   "selftest": [
    7,
    0.061
   ],
   "thesis_extract": [
-   4,
-   0.007
+   3,
+   0.006
   ],
   "triage": [
    645,
@@ -91,73 +90,54 @@
   ]
  },
  "items_1h": {
-  "news/oil-supply": 4,
-  "news/recalls": 4,
   "news/consumer-heat": 3,
+  "news/recalls": 3,
+  "news/supply-shocks": 3,
   "news/biotech": 2,
-  "gnews-roblox": 1,
+  "news/cyber": 2,
+  "news/oil-supply": 2,
+  "news/strikes": 2,
+  "news/Bloom Energy order cancel": 1,
+  "news/Core Scientific lease amendment CoreWeav": 1,
   "news/David Jones preferred bidder": 1,
-  "news/Nebius convertible notes offering": 1,
+  "news/Frontline FRO": 1,
+  "news/Frontline fourth quarter results date": 1,
   "news/Nvidia Taiwan export shipments review": 1,
   "news/Oracle 10-Q financing": 1,
   "news/Oracle bond offering": 1,
-  "news/QatarEnergy force majeure lifted": 1,
+  "news/Petronet board meeting results": 1,
   "news/Raylan Finance notes": 1,
+  "news/Riot Platforms Rockdale financing": 1,
+  "news/Riot Platforms offering": 1,
   "news/Search: Nebius financing": 1,
   "news/TeraWulf prices senior secured notes": 1,
   "news/Trump Media offering": 1,
-  "news/Vineland data center injunction": 1,
   "news/Zim Hapag Terner": 1,
-  "news/cyber": 1,
-  "news/fda": 1,
-  "news/strikes": 1,
-  "news/supply-shocks": 1,
-  "news/trade-rules": 1,
-  "roblox/top-earning": 1,
-  "roblox/top-playing-now": 1,
-  "steam/players": 1
+  "news/chips": 1,
+  "news/fda": 1
  },
  "leads_1h": {
-  "official/new": 1,
-  "official/reviewed": 2
+  "official/reviewed": 1
  },
  "decisions_1h": {
-  "card_joined": 7,
-  "card_made": 22,
-  "card_repeat": 1,
+  "card_made": 2,
   "evaluated": 2
  },
  "spend_1h": {
-  "direct": [
-   1,
-   0.057
-  ],
-  "dossier": [
-   29,
-   0.048
-  ],
   "evaluate": [
    2,
-   0.09
-  ],
-  "explore": [
-   119,
-   0.329
-  ],
-  "explore_lookup": [
-   92,
-   0.347
+   0.05
   ],
   "triage": [
-   18,
-   0.006
+   21,
+   0.007
   ]
  },
  "untriaged": 0,
  "missions_24h": {
   "done": 69
  },
- "missions_waiting": 1,
+ "missions_waiting": 2,
  "opus_queue": {
   "waiting": 0,
   "oldest_hours": 0,
@@ -230,26 +210,26 @@
  ],
  "allowance_usd": {
   "day": 20.72,
-  "left": 19.82,
+  "left": 19.79,
   "readers": 4.14,
   "explore": 4.4,
-  "evaluate": 1.34,
+  "evaluate": 1.31,
   "research": 7.87,
   "review": 1.04
  },
  "cards_24h": {
-  "made": 22,
+  "made": 23,
   "by": {
    "free": 10,
    "sweep": 3,
    "link": 4,
    "chain": 3,
-   "sonnet": 2
+   "sonnet": 3
   },
   "now": {
    "ready": 15,
    "out": 6,
-   "looking": 1
+   "looking": 2
   },
   "empty": {
    "size": 9,
