@@ -1,27 +1,27 @@
 {
- "at": "2026-12-26T04:53:11",
+ "at": "2026-12-26T05:23:11",
  "started": "2026-12-25T23:21:11",
  "code": "7ffd3c4c6d",
  "items_24h": {
   "news/consumer-heat": 64,
-  "news/supply-shocks": 45,
+  "news/supply-shocks": 44,
+  "news/recalls": 38,
   "news/oil-supply": 36,
-  "news/recalls": 36,
+  "news/plant-outages": 36,
   "gnews-roblox": 33,
-  "news/plant-outages": 33,
-  "gnews-oil": 26,
-  "news/cyber": 26,
+  "news/cyber": 27,
   "news/UKMTO tanker struck": 25,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
-  "reuters-business": 19,
-  "news/IREN 6-K": 17,
+  "gnews-oil": 23,
+  "reuters-business": 20,
+  "news/IREN 6-K": 18,
   "news/IREN financing": 16,
   "news/collapses": 16,
   "news/trade-rules": 16,
-  "news/strikes": 15,
   "news/datacenters": 14,
+  "news/strikes": 14,
   "news/IREN proposed offering": 13,
   "news/animal-disease": 12,
   "news/biotech": 11,
@@ -81,33 +81,36 @@
    0.006
   ],
   "triage": [
-   607,
+   608,
    0.188
   ]
  },
  "items_1h": {
-  "gnews-roblox": 2,
-  "news/Oracle Jupiter terminate lease": 2,
-  "news/recalls": 2,
-  "news/supply-shocks": 2,
+  "news/IREN 6-K": 3,
+  "news/plant-outages": 3,
+  "news/recalls": 3,
+  "gnews-roblox": 1,
   "news/Altria does not intend Imperial": 1,
-  "news/Bloom Energy 8-K order": 1,
   "news/IREN convertible": 1,
-  "news/IREN offering": 1,
   "news/Icahn Enterprises exchange offer": 1,
-  "news/Nvidia NT 10-Q second": 1,
+  "news/Icahn Enterprises tender results": 1,
+  "news/Megaspeed indictment": 1,
+  "news/Melrose rival bid": 1,
+  "news/Myer capital raising": 1,
+  "news/Nscale Monarch financing": 1,
+  "news/Nscale financing": 1,
+  "news/Nvidia Nasdaq deficiency": 1,
+  "news/Nvidia Nasdaq deficiency notice": 1,
+  "news/Oracle Jupiter terminate lease": 1,
+  "news/Oracle S&P outlook negative": 1,
   "news/Petronet board meeting results": 1,
   "news/Project Jupiter cancel": 1,
   "news/S&P Nvidia downgrade": 1,
   "news/UKMTO tanker struck": 1,
   "news/UKMTO tanker struck Hormuz": 1,
   "news/ZIM special dividend": 1,
-  "news/biotech": 1,
-  "news/fda": 1,
-  "news/oil-supply": 1,
-  "roblox/top-earning": 1,
-  "roblox/top-playing-now": 1,
-  "steam/players": 1
+  "news/animal-disease": 1,
+  "news/consumer-heat": 1
  },
  "leads_1h": {},
  "decisions_1h": {
@@ -121,8 +124,8 @@
    0.061
   ],
   "dossier": [
-   20,
-   0.03
+   18,
+   0.028
   ],
   "evaluate": [
    1,
@@ -133,15 +136,15 @@
    0.258
   ],
   "explore_lookup": [
-   46,
-   0.236
+   33,
+   0.186
   ],
   "triage": [
-   10,
-   0.004
+   19,
+   0.006
   ]
  },
- "untriaged": 1,
+ "untriaged": 0,
  "missions_24h": {
   "done": 83,
   "failed: explore: model refused": 1
