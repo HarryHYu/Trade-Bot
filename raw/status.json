@@ -1,14 +1,14 @@
 {
- "at": "2026-12-26T03:53:11",
+ "at": "2026-12-26T04:23:11",
  "started": "2026-12-25T23:21:11",
  "code": "7ffd3c4c6d",
  "items_24h": {
-  "news/consumer-heat": 66,
-  "news/supply-shocks": 44,
-  "news/oil-supply": 36,
+  "news/consumer-heat": 65,
+  "news/supply-shocks": 46,
+  "news/oil-supply": 37,
   "news/recalls": 36,
-  "news/plant-outages": 35,
   "gnews-roblox": 33,
+  "news/plant-outages": 33,
   "gnews-oil": 27,
   "news/cyber": 26,
   "news/UKMTO tanker struck": 24,
@@ -24,9 +24,9 @@
   "news/datacenters": 14,
   "news/IREN proposed offering": 13,
   "news/animal-disease": 12,
-  "news/critical-minerals": 12,
+  "news/biotech": 11,
   "news/chips": 11,
-  "news/biotech": 10,
+  "news/critical-minerals": 11,
   "news/CoreWeave missed payment": 9
  },
  "leads_24h": {
@@ -39,7 +39,7 @@
   "card_joined": 7,
   "card_made": 23,
   "card_repeat": 1,
-  "evaluated": 17,
+  "evaluated": 16,
   "lead_dismissed": 3,
   "read_twice": 1
  },
@@ -49,20 +49,20 @@
    0.242
   ],
   "dossier": [
-   72,
-   0.199
+   68,
+   0.178
   ],
   "evaluate": [
-   17,
-   0.589
+   16,
+   0.543
   ],
   "explore": [
-   734,
-   4.13
+   642,
+   3.585
   ],
   "explore_lookup": [
-   92,
-   0.347
+   105,
+   0.396
   ],
   "reader_a": [
    1,
@@ -81,50 +81,57 @@
    0.006
   ],
   "triage": [
-   622,
-   0.191
+   616,
+   0.19
   ]
  },
  "items_1h": {
-  "news/recalls": 4,
-  "news/datacenters": 3,
-  "news/IREN financing": 2,
-  "news/supply-shocks": 2,
-  "news/Altria does not intend Imperial": 1,
+  "news/supply-shocks": 3,
+  "news/recalls": 2,
+  "gnews-roblox": 1,
   "news/Blaize 8-K": 1,
+  "news/Bloom Energy 8-K order": 1,
   "news/Core Scientific project bond": 1,
   "news/David Jones preferred bidder": 1,
   "news/Hafnia TORM distribution payment": 1,
   "news/IREN 6-K": 1,
-  "news/IREN at-the-market": 1,
+  "news/IREN financing": 1,
+  "news/IREN offering": 1,
   "news/Icahn Enterprises tender results": 1,
-  "news/Nscale Monarch financing": 1,
-  "news/Oracle bond offering": 1,
+  "news/Nvidia NT 10-Q second": 1,
+  "news/Oracle Jupiter terminate lease": 1,
   "news/TeraWulf notes pricing": 1,
   "news/UKMTO tanker struck": 1,
   "news/UKMTO tanker struck Hormuz": 1,
-  "news/activists": 1,
   "news/biotech": 1,
-  "news/consumer-heat": 1,
   "news/cyber": 1,
-  "news/diesel crack spread": 1,
-  "news/ebola": 1,
+  "news/oil-supply": 1,
   "news/trade-rules": 1,
-  "news/viral-brands": 1
+  "roblox/top-earning": 1,
+  "roblox/top-playing-now": 1,
+  "steam/players": 1
  },
  "leads_1h": {},
  "decisions_1h": {},
  "spend_1h": {
+  "dossier": [
+   2,
+   0.002
+  ],
+  "explore_lookup": [
+   13,
+   0.05
+  ],
   "triage": [
-   23,
-   0.007
+   13,
+   0.004
   ]
  },
  "untriaged": 0,
  "missions_24h": {
-  "done": 69
+  "done": 65
  },
- "missions_waiting": 2,
+ "missions_waiting": 0,
  "opus_queue": {
   "waiting": 0,
   "oldest_hours": 0,
@@ -197,9 +204,9 @@
  ],
  "allowance_usd": {
   "day": 20.72,
-  "left": 19.78,
+  "left": 19.73,
   "readers": 4.14,
-  "explore": 4.4,
+  "explore": 4.35,
   "evaluate": 1.31,
   "research": 7.87,
   "review": 1.04
@@ -214,15 +221,14 @@
    "sonnet": 3
   },
   "now": {
-   "ready": 15,
-   "out": 6,
-   "looking": 2
+   "ready": 17,
+   "out": 6
   },
   "empty": {
-   "size": 9,
-   "settles": 3
+   "size": 11,
+   "settles": 4
   },
-  "waiting": 15
+  "waiting": 17
  },
  "borrow_list": 18587,
  "disk_free_gb": 92.3,
