@@ -1,66 +1,66 @@
 {
- "at": "2026-12-26T13:23:11",
+ "at": "2026-12-26T13:53:11",
  "started": "2026-12-25T23:21:11",
  "code": "7ffd3c4c6d",
  "items_24h": {
-  "news/consumer-heat": 56,
-  "news/plant-outages": 41,
-  "news/supply-shocks": 40,
-  "news/recalls": 32,
-  "news/oil-supply": 31,
-  "gnews-roblox": 26,
+  "news/consumer-heat": 55,
+  "news/plant-outages": 39,
+  "news/supply-shocks": 38,
+  "news/oil-supply": 32,
+  "news/recalls": 30,
+  "gnews-roblox": 27,
   "news/outbreaks": 24,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
-  "reuters-business": 21,
+  "news/trade-rules": 20,
+  "reuters-business": 20,
+  "news/UKMTO tanker struck": 19,
   "news/cyber": 19,
-  "news/trade-rules": 19,
-  "news/UKMTO tanker struck": 18,
-  "gnews-oil": 16,
-  "news/IREN financing": 15,
-  "news/strikes": 15,
+  "news/IREN financing": 14,
+  "news/strikes": 14,
+  "gnews-oil": 13,
   "news/datacenters": 13,
-  "news/IREN 6-K": 11,
-  "news/animal-disease": 11,
+  "news/collapses": 12,
   "news/chips": 11,
-  "news/collapses": 11,
   "news/Hormuz reopen agreement Iran US": 10,
   "news/Icahn Enterprises exchange offer": 10,
-  "news/biotech": 10
+  "news/biotech": 10,
+  "news/IREN 6-K": 9,
+  "news/Nvidia Nasdaq deficiency": 9
  },
  "leads_24h": {
   "analysis/reviewed": 1,
   "data/reviewed": 4,
-  "official/reviewed": 16,
+  "official/reviewed": 17,
   "recap_or_promo/reviewed": 2,
-  "rumour/new": 1,
+  "rumour/reviewed": 1,
   "witness/reviewed": 2
  },
  "decisions_24h": {
-  "card_joined": 26,
-  "card_made": 91,
-  "card_read": 8,
-  "card_repeat": 3,
-  "evaluated": 18,
-  "read_twice": 2
+  "card_joined": 27,
+  "card_made": 100,
+  "card_read": 16,
+  "card_repeat": 4,
+  "evaluated": 19,
+  "read_twice": 3
  },
  "spend_24h": {
   "direct": [
-   6,
-   0.379
+   7,
+   0.451
   ],
   "dossier": [
-   111,
-   0.223
+   117,
+   0.234
   ],
   "evaluate": [
-   18,
-   0.644
+   19,
+   0.684
   ],
   "explore": [
-   849,
-   3.118
+   891,
+   3.247
   ],
   "explore_lookup": [
    173,
@@ -68,94 +68,124 @@
   ],
   "reader_a": [
    2,
-   0.053
+   0.064
   ],
   "reader_b": [
    2,
-   0.053
+   0.074
   ],
   "reader_card_a": [
-   3,
-   0.361
+   6,
+   0.709
+  ],
+  "reader_card_a_again": [
+   1,
+   0.062
   ],
   "reader_card_b": [
-   3,
-   0.359
+   6,
+   0.716
   ],
   "reader_choice": [
-   1,
-   0.021
+   2,
+   0.049
   ],
   "triage": [
-   560,
-   0.178
+   548,
+   0.175
   ]
  },
  "items_1h": {
-  "news/outbreaks": 6,
-  "news/supply-shocks": 5,
-  "gnews-oil": 2,
-  "gnews-roblox": 2,
+  "gnews-roblox": 3,
+  "news/Iran US ceasefire Qatar": 2,
+  "news/Zim golden share": 2,
   "news/consumer-heat": 2,
-  "news/cyber": 2,
   "news/oil-supply": 2,
+  "news/outbreaks": 2,
   "news/plant-outages": 2,
+  "news/supply-shocks": 2,
+  "news/trade-rules": 2,
   "news/Blaize reverse split": 1,
   "news/CoreWeave loan closes / funded": 1,
+  "news/David Jones preferred bidder": 1,
+  "news/Hafnia TORM distribution payment": 1,
   "news/Hormuz agreement Iran": 1,
   "news/IEP bondholders Gibson Dunn": 1,
-  "news/IREN 6-K": 1,
   "news/Icahn Enterprises tender results": 1,
   "news/Melrose national security": 1,
-  "news/Microsoft third-party capacity delays Ho": 1,
   "news/Nebius prepayment financing": 1,
-  "news/Nvidia receives Nasdaq notice": 1,
-  "news/Oracle S&P outlook negative": 1,
-  "news/Super Micro indictment Megaspeed": 1,
-  "news/biotech": 1,
-  "news/box-office": 1,
-  "news/datacenters": 1,
-  "news/diesel crack spread": 1,
-  "news/recalls": 1
+  "news/Nebius proposed offering": 1,
+  "news/UKMTO tanker struck": 1,
+  "news/UKMTO tanker struck Hormuz": 1,
+  "news/collapses": 1,
+  "news/cyber": 1,
+  "news/recalls": 1,
+  "roblox/top-earning": 1
  },
  "leads_1h": {
-  "data/reviewed": 2,
-  "rumour/new": 1
+  "official/reviewed": 1,
+  "rumour/reviewed": 1
  },
  "decisions_1h": {
-  "card_joined": 7,
-  "card_made": 16,
+  "card_joined": 1,
+  "card_made": 9,
+  "card_read": 8,
   "card_repeat": 1,
-  "evaluated": 1
+  "evaluated": 1,
+  "read_twice": 2
  },
  "spend_1h": {
   "direct": [
    1,
-   0.069
+   0.072
   ],
   "dossier": [
-   13,
-   0.031
+   6,
+   0.011
   ],
   "evaluate": [
    1,
-   0.055
+   0.04
   ],
   "explore": [
-   139,
-   0.324
+   42,
+   0.129
+  ],
+  "reader_a": [
+   1,
+   0.039
+  ],
+  "reader_b": [
+   1,
+   0.044
+  ],
+  "reader_card_a": [
+   3,
+   0.348
+  ],
+  "reader_card_a_again": [
+   1,
+   0.062
+  ],
+  "reader_card_b": [
+   3,
+   0.356
+  ],
+  "reader_choice": [
+   1,
+   0.028
   ],
   "triage": [
-   29,
-   0.008
+   22,
+   0.007
   ]
  },
  "untriaged": 0,
  "missions_24h": {
-  "done": 108,
+  "done": 114,
   "failed: explore: model refused": 2
  },
- "missions_waiting": 0,
+ "missions_waiting": 6,
  "opus_queue": {
   "waiting": 0,
   "oldest_hours": 0,
@@ -228,38 +258,38 @@
  ],
  "allowance_usd": {
   "day": 20.72,
-  "left": 16.38,
-  "readers": 3.35,
-  "explore": 2.18,
-  "evaluate": 1.0,
+  "left": 15.24,
+  "readers": 2.47,
+  "explore": 1.96,
+  "evaluate": 0.96,
   "research": 7.87,
   "review": 1.04
  },
  "cards_24h": {
-  "made": 91,
+  "made": 100,
   "by": {
-   "free": 38,
+   "free": 44,
    "sweep": 4,
-   "link": 16,
+   "link": 18,
    "chain": 10,
-   "sonnet": 13,
+   "sonnet": 14,
    "event": 6,
    "theme": 4
   },
   "now": {
-   "read": 8,
-   "out": 23,
-   "ready": 41,
-   "new": 19
+   "read": 16,
+   "out": 24,
+   "ready": 34,
+   "new": 26
   },
   "empty": {
-   "size": 41,
-   "settles": 12,
-   "source": 6,
-   "seen": 4,
-   "link": 6
+   "size": 43,
+   "settles": 13,
+   "source": 7,
+   "seen": 5,
+   "link": 7
   },
-  "waiting": 41
+  "waiting": 34
  },
  "borrow_list": 18582,
  "disk_free_gb": 92.3,
