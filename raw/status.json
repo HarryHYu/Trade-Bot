@@ -1,37 +1,39 @@
 {
- "at": "2026-12-26T10:53:11",
+ "at": "2026-12-26T11:23:11",
  "started": "2026-12-25T23:21:11",
  "code": "7ffd3c4c6d",
  "items_24h": {
-  "news/consumer-heat": 59,
-  "news/plant-outages": 37,
-  "news/supply-shocks": 37,
-  "news/recalls": 33,
+  "news/consumer-heat": 56,
+  "news/plant-outages": 38,
+  "news/supply-shocks": 36,
   "news/oil-supply": 32,
+  "news/recalls": 32,
   "gnews-roblox": 27,
   "news/cyber": 25,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
-  "reuters-business": 21,
+  "reuters-business": 22,
+  "news/trade-rules": 19,
   "news/UKMTO tanker struck": 18,
-  "news/IREN financing": 16,
   "news/collapses": 16,
-  "news/trade-rules": 16,
-  "gnews-oil": 15,
-  "news/strikes": 14,
+  "news/IREN financing": 15,
+  "news/outbreaks": 15,
+  "news/strikes": 15,
+  "gnews-oil": 14,
   "news/animal-disease": 13,
   "news/chips": 12,
   "news/datacenters": 12,
   "news/IREN 6-K": 11,
-  "news/outbreaks": 11,
   "news/Hormuz reopen agreement Iran US": 10,
   "news/Icahn Enterprises exchange offer": 10,
   "news/crop-weather": 10
  },
  "leads_24h": {
+  "analysis/new": 1,
   "data/reviewed": 2,
-  "official/reviewed": 19,
+  "official/new": 1,
+  "official/reviewed": 18,
   "recap_or_promo/reviewed": 2,
   "witness/reviewed": 1
  },
@@ -50,16 +52,16 @@
    0.308
   ],
   "dossier": [
-   100,
-   0.214
+   94,
+   0.197
   ],
   "evaluate": [
    18,
-   0.625
+   0.604
   ],
   "explore": [
-   770,
-   3.691
+   685,
+   3.053
   ],
   "explore_lookup": [
    173,
@@ -94,58 +96,60 @@
    0.006
   ],
   "triage": [
-   566,
-   0.179
+   567,
+   0.181
   ]
  },
  "items_1h": {
-  "news/outbreaks": 8,
-  "news/Oracle Jupiter terminate lease": 3,
+  "news/outbreaks": 10,
+  "news/trade-rules": 3,
+  "news/CoreWeave lease termination": 2,
+  "news/Oracle Jupiter terminate lease": 2,
   "news/Trump Media at-the-market": 2,
-  "news/consumer-heat": 2,
+  "news/Trump Media offering": 2,
   "news/ebola": 2,
-  "news/war risk premium Hormuz falls": 2,
-  "gnews-roblox": 1,
+  "news/oil-supply": 2,
   "news/Araghchi negotiations Washington": 1,
-  "news/Bloom Energy 8-K order": 1,
-  "news/CoreWeave loan launch": 1,
-  "news/Frontline FRO": 1,
-  "news/IREN financing": 1,
+  "news/Bloom Energy Oracle": 1,
+  "news/Core Scientific lease amendment CoreWeav": 1,
+  "news/CoreWeave missed payment": 1,
+  "news/GRAIL Galleri coverage insurer": 1,
   "news/IREN proposed offering": 1,
-  "news/Icahn Enterprises exchange offer": 1,
-  "news/Icahn Enterprises tender results": 1,
   "news/Imperial Brands due diligence": 1,
-  "news/Melrose rival bid": 1,
+  "news/Myer capital raising": 1,
+  "news/Nvidia receives Nasdaq notice": 1,
+  "news/Oracle Jupiter loan": 1,
+  "news/Project Jupiter air permit hearing": 1,
+  "news/QatarEnergy force majeure lifted": 1,
+  "news/Super Micro indictment Megaspeed": 1,
   "news/UKMTO tanker struck": 1,
   "news/box-office": 1,
-  "news/cyber": 1,
-  "news/supply-shocks": 1,
-  "reuters-business": 1,
-  "roblox/top-earning": 1,
-  "roblox/top-playing-now": 1,
-  "steam/players": 1
+  "news/consumer-heat": 1,
+  "news/cyber": 1
  },
  "leads_1h": {
+  "analysis/new": 1,
   "data/reviewed": 2,
-  "official/reviewed": 1
+  "official/new": 1,
+  "official/reviewed": 2
  },
  "decisions_1h": {
   "card_made": 1,
-  "evaluated": 1
+  "evaluated": 2
  },
  "spend_1h": {
   "evaluate": [
-   1,
-   0.025
+   2,
+   0.046
   ],
   "triage": [
-   21,
-   0.007
+   31,
+   0.012
   ]
  },
  "untriaged": 0,
  "missions_24h": {
-  "done": 97,
+  "done": 91,
   "failed: explore: model refused": 1
  },
  "missions_waiting": 0,
@@ -221,10 +225,10 @@
  ],
  "allowance_usd": {
   "day": 20.72,
-  "left": 17.42,
+  "left": 17.39,
   "readers": 3.35,
   "explore": 3.03,
-  "evaluate": 1.15,
+  "evaluate": 1.13,
   "research": 7.87,
   "review": 1.04
  },
