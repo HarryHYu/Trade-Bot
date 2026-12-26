@@ -1,39 +1,39 @@
 {
- "at": "2026-12-26T16:53:11",
+ "at": "2026-12-26T17:23:11",
  "started": "2026-12-25T23:21:11",
  "code": "7ffd3c4c6d",
  "items_24h": {
-  "news/consumer-heat": 72,
-  "news/supply-shocks": 41,
-  "news/plant-outages": 37,
-  "news/oil-supply": 33,
+  "news/consumer-heat": 73,
+  "news/supply-shocks": 42,
+  "news/plant-outages": 36,
+  "news/oil-supply": 34,
   "news/outbreaks": 30,
-  "news/recalls": 27,
+  "news/recalls": 26,
   "gnews-roblox": 24,
+  "news/trade-rules": 24,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
-  "news/trade-rules": 23,
   "reuters-business": 22,
-  "news/UKMTO tanker struck": 17,
+  "news/UKMTO tanker struck": 16,
   "news/IREN financing": 15,
   "news/cyber": 15,
+  "news/box-office": 13,
   "news/datacenters": 13,
-  "gnews-oil": 10,
-  "news/Hormuz reopen agreement Iran US": 10,
+  "news/Hormuz reopen agreement Iran US": 11,
+  "news/animal-disease": 11,
+  "news/chips": 11,
+  "news/collapses": 11,
   "news/Icahn Enterprises exchange offer": 10,
-  "news/animal-disease": 10,
-  "news/box-office": 10,
-  "news/chips": 10,
-  "news/collapses": 10,
-  "news/IREN 6-K": 9,
-  "news/Nvidia Nasdaq deficiency": 9
+  "gnews-oil": 9,
+  "news/Nvidia Nasdaq deficiency": 9,
+  "news/biotech": 9
  },
  "leads_24h": {
   "analysis/reviewed": 1,
   "data/reviewed": 6,
   "evaluated/dismissed": 2,
-  "official/reviewed": 18,
+  "official/reviewed": 19,
   "recap_or_promo/reviewed": 2,
   "rumour/reviewed": 1,
   "witness/reviewed": 2
@@ -41,11 +41,11 @@
  "decisions_24h": {
   "card_joined": 39,
   "card_made": 121,
-  "card_read": 16,
+  "card_read": 24,
   "card_repeat": 4,
-  "evaluated": 22,
+  "evaluated": 23,
   "lead_dismissed": 2,
-  "read_twice": 3
+  "read_twice": 4
  },
  "spend_24h": {
   "direct": [
@@ -57,8 +57,8 @@
    0.252
   ],
   "evaluate": [
-   22,
-   0.787
+   23,
+   0.81
   ],
   "explore": [
    1014,
@@ -69,28 +69,28 @@
    0.838
   ],
   "reader_a": [
-   2,
-   0.064
+   3,
+   0.087
   ],
   "reader_b": [
-   2,
-   0.074
+   3,
+   0.098
   ],
   "reader_card_a": [
-   6,
-   0.709
+   9,
+   1.054
   ],
   "reader_card_a_again": [
    1,
    0.062
   ],
   "reader_card_b": [
-   6,
-   0.716
+   9,
+   1.044
   ],
   "reader_choice": [
-   2,
-   0.049
+   3,
+   0.086
   ],
   "research": [
    2,
@@ -101,54 +101,76 @@
    0.004
   ],
   "triage": [
-   553,
-   0.175
+   559,
+   0.176
   ]
  },
  "items_1h": {
-  "news/consumer-heat": 12,
-  "news/supply-shocks": 4,
-  "gnews-roblox": 3,
-  "news/David Jones shortlist": 3,
-  "news/box-office": 3,
-  "news/plant-outages": 3,
-  "news/trade-rules": 3,
+  "news/consumer-heat": 9,
+  "news/box-office": 7,
+  "news/supply-shocks": 5,
+  "news/trade-rules": 4,
+  "news/DHT business update fourth quarter": 2,
   "news/animal-disease": 2,
-  "news/outbreaks": 2,
-  "reuters-business": 2,
-  "gnews-oil": 1,
-  "news/DHT business update fourth quarter": 1,
+  "news/oil-supply": 2,
+  "gnews-roblox": 1,
   "news/Gigabyte Nvidia export review": 1,
   "news/Hormuz LNG tanker": 1,
+  "news/Hormuz reopen agreement Iran US": 1,
   "news/IREN financing": 1,
-  "news/Oman Iran Hormuz deal reached": 1,
+  "news/IREN registered direct offering": 1,
+  "news/Search: Nebius financing": 1,
   "news/Super Micro indictment Megaspeed": 1,
-  "news/TAE merger vote result": 1,
+  "news/TeraWulf equity offering": 1,
   "news/UKMTO tanker Hormuz": 1,
+  "news/Zim golden share": 1,
+  "news/biotech": 1,
+  "news/chips": 1,
+  "news/collapses": 1,
   "news/critical-minerals": 1,
-  "news/datacenters": 1,
   "news/ebola": 1,
-  "news/oil-supply": 1,
-  "roblox/top-earning": 1,
-  "roblox/top-playing-now": 1
+  "news/outbreaks": 1,
+  "news/plant-outages": 1
  },
  "leads_1h": {
-  "official/reviewed": 1
+  "official/reviewed": 2
  },
  "decisions_1h": {
-  "evaluated": 1
+  "card_read": 8,
+  "evaluated": 2,
+  "read_twice": 1
  },
  "spend_1h": {
   "evaluate": [
+   2,
+   0.045
+  ],
+  "reader_a": [
    1,
-   0.021
+   0.023
+  ],
+  "reader_b": [
+   1,
+   0.023
+  ],
+  "reader_card_a": [
+   3,
+   0.345
+  ],
+  "reader_card_b": [
+   3,
+   0.328
+  ],
+  "reader_choice": [
+   1,
+   0.037
   ],
   "triage": [
-   39,
-   0.01
+   41,
+   0.011
   ]
  },
- "untriaged": 1,
+ "untriaged": 0,
  "missions_24h": {
   "done": 126,
   "failed: explore: model refused": 2
@@ -226,10 +248,10 @@
  ],
  "allowance_usd": {
   "day": 20.72,
-  "left": 13.25,
-  "readers": 2.47,
+  "left": 12.47,
+  "readers": 1.71,
   "explore": 1.23,
-  "evaluate": 0.81,
+  "evaluate": 0.79,
   "research": 6.78,
   "review": 1.04
  },
@@ -245,9 +267,9 @@
    "theme": 4
   },
   "now": {
-   "read": 16,
-   "out": 26,
-   "ready": 44,
+   "read": 24,
+   "out": 28,
+   "ready": 34,
    "new": 35
   },
   "empty": {
@@ -257,13 +279,13 @@
    "seen": 6,
    "link": 9
   },
-  "waiting": 44
+  "waiting": 34
  },
- "borrow_list": 18582,
+ "borrow_list": 18581,
  "disk_free_gb": 92.3,
  "errors_since_start": {
   "tradebot.collectors._safe_page:250 WARNING": 16,
-  "tradebot.telegram.listen_forever:484 ConnectError": 6,
+  "tradebot.telegram.listen_forever:484 ConnectError": 9,
   "tradebot.explore.run_mission:377 RuntimeError": 2,
   "tradebot.telegram.listen_forever:470 WARNING": 1,
   "tradebot.telegram.listen_forever:484 ReadTimeout": 1,
