@@ -1,63 +1,69 @@
 {
- "at": "2026-12-26T00:23:11",
+ "at": "2026-12-26T00:53:11",
  "started": "2026-12-25T23:21:11",
  "code": "7ffd3c4c6d",
  "items_24h": {
-  "news/consumer-heat": 73,
-  "news/supply-shocks": 49,
+  "news/consumer-heat": 71,
+  "news/supply-shocks": 48,
+  "gnews-roblox": 35,
+  "news/oil-supply": 35,
   "news/plant-outages": 35,
-  "gnews-roblox": 34,
-  "news/oil-supply": 33,
-  "news/IREN 6-K": 29,
+  "news/recalls": 28,
   "gnews-oil": 27,
-  "news/recalls": 25,
+  "news/IREN 6-K": 26,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
   "news/UKMTO tanker struck": 23,
   "news/cyber": 23,
-  "reuters-business": 22,
+  "reuters-business": 21,
   "news/collapses": 19,
   "news/trade-rules": 16,
   "news/datacenters": 15,
-  "news/strikes": 15,
   "news/IREN financing": 14,
   "news/IREN proposed offering": 14,
   "news/animal-disease": 14,
   "news/critical-minerals": 14,
+  "news/strikes": 14,
   "news/chips": 13,
-  "news/IREN registered direct offering": 12,
-  "news/biotech": 11
+  "news/IREN registered direct offering": 11,
+  "news/IREN Mackenzie financing": 10
  },
  "leads_24h": {
-  "evaluated/dismissed": 3,
-  "official/reviewed": 13,
-  "recap_or_promo/new": 1,
-  "recap_or_promo/reviewed": 1,
+  "evaluated/dismissed": 2,
+  "official/new": 1,
+  "official/reviewed": 14,
+  "recap_or_promo/reviewed": 2,
   "witness/reviewed": 1
  },
  "decisions_24h": {
-  "evaluated": 15,
-  "lead_dismissed": 8,
-  "read_twice": 1,
-  "watch_rechecked": 1
+  "card_joined": 7,
+  "card_made": 21,
+  "card_repeat": 1,
+  "evaluated": 16,
+  "lead_dismissed": 6,
+  "read_twice": 1
  },
  "spend_24h": {
   "direct": [
-   4,
-   0.25
+   5,
+   0.307
   ],
   "dossier": [
-   49,
-   0.172
+   78,
+   0.219
   ],
   "evaluate": [
-   15,
-   0.514
+   16,
+   0.579
   ],
   "explore": [
-   682,
-   4.174
+   801,
+   4.502
+  ],
+  "explore_lookup": [
+   92,
+   0.347
   ],
   "reader_a": [
    1,
@@ -68,59 +74,78 @@
    0.023
   ],
   "research": [
-   8,
-   4.374
+   6,
+   3.28
   ],
   "selftest": [
    7,
    0.061
   ],
   "thesis_extract": [
-   8,
-   0.016
+   6,
+   0.012
   ],
   "triage": [
-   660,
+   658,
    0.2
   ]
  },
  "items_1h": {
   "reuters-business": 7,
+  "news/recalls": 3,
   "news/CoreWeave missed payment": 2,
   "news/IREN financing": 2,
   "news/Oracle S&P outlook negative": 2,
-  "news/strikes": 2,
-  "news/supply-shocks": 2,
-  "news/Frontline FRO": 1,
+  "news/oil-supply": 2,
+  "gnews-roblox": 1,
   "news/Frontline fourth quarter results date": 1,
   "news/GRAIL Galleri coverage insurer": 1,
   "news/Hormuz reopen agreement Iran US": 1,
-  "news/IREN Mackenzie": 1,
-  "news/Nvidia Nasdaq deficiency notice": 1,
+  "news/Nebius convertible notes offering": 1,
   "news/Nvidia receives Nasdaq notice": 1,
-  "news/Search: Nebius convertible": 1,
+  "news/QatarEnergy force majeure lifted": 1,
   "news/Strategy USD Reserve reallocate": 1,
-  "news/UKMTO tanker Hormuz": 1,
-  "news/UKMTO tanker struck": 1,
+  "news/Vineland data center injunction": 1,
   "news/Zim golden share": 1,
   "news/consumer-heat": 1,
-  "news/neocloud financing": 1,
+  "news/strikes": 1,
+  "news/supply-shocks": 1,
   "news/trade-rules": 1,
   "roblox/top-earning": 1,
   "roblox/top-playing-now": 1,
   "steam/players": 1
  },
  "leads_1h": {
-  "recap_or_promo/new": 1,
-  "recap_or_promo/reviewed": 1
+  "official/new": 1,
+  "official/reviewed": 1,
+  "recap_or_promo/reviewed": 2
  },
  "decisions_1h": {
-  "evaluated": 1
+  "card_joined": 7,
+  "card_made": 21,
+  "card_repeat": 1,
+  "evaluated": 2
  },
  "spend_1h": {
-  "evaluate": [
+  "direct": [
    1,
-   0.021
+   0.057
+  ],
+  "dossier": [
+   29,
+   0.048
+  ],
+  "evaluate": [
+   2,
+   0.086
+  ],
+  "explore": [
+   119,
+   0.329
+  ],
+  "explore_lookup": [
+   92,
+   0.347
   ],
   "triage": [
    24,
@@ -129,7 +154,7 @@
  },
  "untriaged": 0,
  "missions_24h": {
-  "done": 48
+  "done": 75
  },
  "missions_waiting": 0,
  "opus_queue": {
@@ -204,21 +229,33 @@
  ],
  "allowance_usd": {
   "day": 20.72,
-  "left": 20.7,
+  "left": 19.85,
   "readers": 4.14,
-  "explore": 5.18,
-  "evaluate": 1.43,
+  "explore": 4.4,
+  "evaluate": 1.36,
   "research": 7.87,
   "review": 1.04
  },
  "cards_24h": {
-  "made": 0,
-  "by": {},
-  "now": {},
-  "empty": {},
-  "waiting": 0
+  "made": 21,
+  "by": {
+   "free": 10,
+   "sweep": 3,
+   "link": 4,
+   "chain": 3,
+   "sonnet": 1
+  },
+  "now": {
+   "ready": 15,
+   "out": 6
+  },
+  "empty": {
+   "size": 9,
+   "settles": 3
+  },
+  "waiting": 15
  },
- "borrow_list": 18591,
+ "borrow_list": 18580,
  "disk_free_gb": 92.4,
  "errors_since_start": {
   "tradebot.collectors._safe_page:250 WARNING": 9
