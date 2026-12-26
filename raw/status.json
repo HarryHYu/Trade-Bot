@@ -1,32 +1,32 @@
 {
- "at": "2026-12-26T07:53:11",
+ "at": "2026-12-26T08:23:11",
  "started": "2026-12-25T23:21:11",
  "code": "7ffd3c4c6d",
  "items_24h": {
-  "news/consumer-heat": 62,
+  "news/consumer-heat": 63,
   "news/supply-shocks": 41,
-  "news/plant-outages": 38,
+  "news/plant-outages": 37,
   "news/oil-supply": 35,
-  "news/recalls": 34,
+  "news/recalls": 35,
   "gnews-roblox": 30,
-  "news/cyber": 25,
+  "news/cyber": 24,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
-  "reuters-business": 19,
+  "news/UKMTO tanker struck": 19,
   "news/IREN financing": 18,
-  "news/UKMTO tanker struck": 18,
+  "reuters-business": 18,
   "gnews-oil": 16,
   "news/collapses": 16,
   "news/trade-rules": 16,
   "news/IREN 6-K": 15,
+  "news/strikes": 15,
   "news/IREN proposed offering": 14,
-  "news/strikes": 14,
+  "news/chips": 13,
   "news/datacenters": 13,
   "news/animal-disease": 12,
-  "news/chips": 12,
   "news/Hormuz reopen agreement Iran US": 10,
-  "news/critical-minerals": 10,
+  "news/crop-weather": 10,
   "news/Icahn Enterprises exchange offer": 9
  },
  "leads_24h": {
@@ -50,8 +50,8 @@
    0.303
   ],
   "dossier": [
-   86,
-   0.206
+   91,
+   0.208
   ],
   "evaluate": [
    18,
@@ -62,8 +62,8 @@
    3.844
   ],
   "explore_lookup": [
-   138,
-   0.583
+   160,
+   0.749
   ],
   "reader_a": [
    2,
@@ -95,35 +95,35 @@
   ],
   "triage": [
    578,
-   0.18
+   0.179
   ]
  },
  "items_1h": {
   "news/Icahn Enterprises exchange offer": 4,
-  "news/consumer-heat": 3,
+  "news/Nvidia Nasdaq deficiency notice": 3,
   "gnews-roblox": 2,
-  "news/Iran US ceasefire Qatar": 2,
   "news/Micron guidance fiscal second quarter": 2,
   "news/chips": 2,
+  "news/consumer-heat": 2,
+  "news/oil-supply": 2,
   "gnews-oil": 1,
+  "news/Araghchi negotiations Washington": 1,
   "news/Blaize private placement": 1,
-  "news/Cancerguard FDA": 1,
+  "news/Core Scientific common stock offering": 1,
+  "news/DHT business update fourth quarter": 1,
   "news/Frontline fourth quarter results date": 1,
-  "news/GRAIL Galleri coverage insurer": 1,
-  "news/Hormuz transits Kpler": 1,
   "news/IREN Microsoft financing": 1,
   "news/Icahn Enterprises tender results": 1,
-  "news/Melrose Advent Bain firm offer": 1,
+  "news/Iran US ceasefire Qatar": 1,
   "news/Nvidia Nasdaq deficiency": 1,
-  "news/Petronet board meeting results": 1,
-  "news/critical-minerals": 1,
+  "news/Riot Platforms offering": 1,
+  "news/UKMTO tanker struck": 1,
+  "news/activists": 1,
   "news/crop-weather": 1,
-  "news/oil-supply": 1,
+  "news/neocloud bond spread": 1,
   "news/plant-outages": 1,
-  "news/trade-rules": 1,
-  "news/\u6280\u5609 \u8f1d\u9054 \u8abf\u67e5": 1,
-  "roblox/top-earning": 1,
-  "roblox/top-playing-now": 1
+  "news/recalls": 1,
+  "news/strikes": 1
  },
  "leads_1h": {},
  "decisions_1h": {
@@ -131,6 +131,14 @@
   "read_twice": 1
  },
  "spend_1h": {
+  "dossier": [
+   5,
+   0.002
+  ],
+  "explore_lookup": [
+   22,
+   0.166
+  ],
   "reader_a": [
    1,
    0.025
@@ -152,16 +160,16 @@
    0.021
   ],
   "triage": [
-   20,
+   21,
    0.006
   ]
  },
- "untriaged": 1,
+ "untriaged": 0,
  "missions_24h": {
-  "done": 83,
+  "done": 88,
   "failed: explore: model refused": 1
  },
- "missions_waiting": 5,
+ "missions_waiting": 0,
  "opus_queue": {
   "waiting": 0,
   "oldest_hours": 0,
@@ -234,9 +242,9 @@
  ],
  "allowance_usd": {
   "day": 20.72,
-  "left": 18.3,
+  "left": 18.13,
   "readers": 3.35,
-  "explore": 3.82,
+  "explore": 3.65,
   "evaluate": 1.24,
   "research": 7.87,
   "review": 1.04
@@ -253,16 +261,15 @@
   },
   "now": {
    "read": 8,
-   "out": 11,
-   "ready": 15,
-   "looking": 5,
+   "out": 15,
+   "ready": 16,
    "new": 1
   },
   "empty": {
-   "size": 17,
-   "settles": 4
+   "size": 20,
+   "settles": 5
   },
-  "waiting": 15
+  "waiting": 16
  },
  "borrow_list": 18589,
  "disk_free_gb": 92.3,
