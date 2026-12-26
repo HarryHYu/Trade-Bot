@@ -1,28 +1,28 @@
 {
- "at": "2026-12-26T22:53:11",
+ "at": "2026-12-26T23:23:11",
  "started": "2026-12-25T23:21:11",
  "code": "7ffd3c4c6d",
  "items_24h": {
-  "news/consumer-heat": 79,
-  "news/supply-shocks": 46,
-  "news/oil-supply": 33,
-  "gnews-roblox": 30,
+  "news/consumer-heat": 81,
+  "news/supply-shocks": 43,
+  "news/oil-supply": 32,
   "news/outbreaks": 30,
+  "gnews-roblox": 29,
   "news/recalls": 24,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
+  "news/box-office": 23,
   "reuters-business": 23,
-  "news/box-office": 22,
   "news/trade-rules": 22,
   "news/cyber": 19,
   "news/plant-outages": 19,
   "news/IREN financing": 15,
-  "news/UKMTO tanker struck": 14,
   "news/UKMTO tanker Hormuz": 12,
+  "news/datacenters": 12,
   "gnews-oil": 11,
+  "news/UKMTO tanker struck": 11,
   "news/animal-disease": 11,
-  "news/datacenters": 11,
   "news/Hormuz reopen agreement Iran US": 9,
   "news/Oracle Jupiter terminate lease": 9,
   "news/biotech": 9,
@@ -31,10 +31,11 @@
  },
  "leads_24h": {
   "analysis/reviewed": 2,
+  "data/new": 1,
   "data/reviewed": 7,
   "evaluated/dismissed": 3,
   "evaluated/filtered": 1,
-  "official/reviewed": 17,
+  "official/reviewed": 16,
   "recap_or_promo/reviewed": 2,
   "rumour/reviewed": 1,
   "witness/reviewed": 1
@@ -45,7 +46,7 @@
   "card_read": 24,
   "card_repeat": 8,
   "emergency_check": 1,
-  "evaluated": 24,
+  "evaluated": 23,
   "lead_dismissed": 3,
   "read_twice": 6
  },
@@ -59,8 +60,8 @@
    0.286
   ],
   "evaluate": [
-   24,
-   0.893
+   23,
+   0.87
   ],
   "evaluate_emergency": [
    1,
@@ -107,43 +108,45 @@
    0.006
   ],
   "triage": [
-   544,
-   0.167
+   541,
+   0.166
   ]
  },
  "items_1h": {
-  "news/UKMTO tanker Hormuz": 4,
-  "news/GRAIL Galleri coverage insurer": 3,
+  "news/consumer-heat": 3,
   "news/Applied Digital Delta Forge notes priced": 2,
-  "news/JKM spot LNG weekly": 2,
-  "news/Nvidia NT 10-Q second": 2,
+  "news/UKMTO tanker Hormuz": 2,
   "news/box-office": 2,
-  "news/consumer-heat": 2,
-  "reuters-business": 2,
+  "news/datacenters": 2,
   "gnews-roblox": 1,
   "news/Altria bridge loan Imperial": 1,
   "news/Bloom Energy 8-K": 1,
   "news/Bloom Energy 8-K order": 1,
+  "news/Core Scientific project bond": 1,
   "news/CoreWeave grace period": 1,
-  "news/David Jones preferred bidder": 1,
-  "news/Entity List Malaysia Singapore AI server": 1,
+  "news/Galleri CMS national coverage": 1,
   "news/Hormuz LNG tanker": 1,
-  "news/IREN financing": 1,
-  "news/Riot Anthropic credit support": 1,
+  "news/IREN registered direct offering": 1,
+  "news/JKM spot LNG weekly": 1,
+  "news/Search: Nebius convertible": 1,
   "news/TAE merger vote results": 1,
-  "news/UKMTO tanker struck Hormuz": 1,
-  "news/asx-movers": 1,
+  "news/critical-minerals": 1,
+  "news/ebola": 1,
   "news/oil-supply": 1,
+  "news/outbreaks": 1,
   "news/recalls": 1,
-  "news/supply-shocks": 1,
-  "news/upgrades": 1
+  "news/strikes": 1,
+  "news/upgrades": 1,
+  "reuters-business": 1
  },
- "leads_1h": {},
+ "leads_1h": {
+  "data/new": 1
+ },
  "decisions_1h": {},
  "spend_1h": {
   "triage": [
-   17,
-   0.005
+   21,
+   0.006
   ]
  },
  "untriaged": 0,
