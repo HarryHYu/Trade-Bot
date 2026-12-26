@@ -1,36 +1,37 @@
 {
- "at": "2026-12-26T17:53:11",
+ "at": "2026-12-26T18:23:11",
  "started": "2026-12-25T23:21:11",
  "code": "7ffd3c4c6d",
  "items_24h": {
   "news/consumer-heat": 75,
-  "news/supply-shocks": 44,
+  "news/supply-shocks": 46,
   "news/oil-supply": 34,
-  "news/plant-outages": 33,
   "news/outbreaks": 31,
+  "news/plant-outages": 31,
   "news/recalls": 27,
-  "gnews-roblox": 24,
+  "gnews-roblox": 25,
+  "news/trade-rules": 24,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
-  "news/trade-rules": 23,
   "reuters-business": 21,
-  "news/IREN financing": 16,
   "news/UKMTO tanker struck": 16,
-  "news/box-office": 14,
+  "news/IREN financing": 15,
   "news/cyber": 14,
+  "news/box-office": 13,
   "news/datacenters": 13,
-  "news/chips": 11,
-  "news/collapses": 11,
+  "news/collapses": 12,
   "news/Hormuz reopen agreement Iran US": 10,
   "news/animal-disease": 10,
   "news/biotech": 10,
+  "news/chips": 10,
   "gnews-oil": 9,
   "news/Nvidia Nasdaq deficiency": 9,
   "news/strikes": 9
  },
  "leads_24h": {
   "analysis/reviewed": 1,
+  "data/new": 1,
   "data/reviewed": 6,
   "evaluated/dismissed": 2,
   "official/reviewed": 19,
@@ -44,30 +45,30 @@
   "card_read": 24,
   "card_repeat": 7,
   "emergency_check": 1,
-  "evaluated": 24,
+  "evaluated": 23,
   "lead_dismissed": 2,
   "read_twice": 4
  },
  "spend_24h": {
   "direct": [
-   9,
-   0.604
+   8,
+   0.539
   ],
   "dossier": [
-   141,
-   0.278
+   135,
+   0.255
   ],
   "evaluate": [
-   24,
-   0.867
+   23,
+   0.828
   ],
   "evaluate_emergency": [
    1,
    0.007
   ],
   "explore": [
-   1118,
-   3.828
+   1040,
+   3.156
   ],
   "explore_lookup": [
    173,
@@ -106,48 +107,46 @@
    0.004
   ],
   "triage": [
-   557,
-   0.174
+   552,
+   0.173
   ]
  },
  "items_1h": {
-  "news/box-office": 5,
-  "news/consumer-heat": 5,
-  "news/supply-shocks": 4,
+  "news/supply-shocks": 5,
+  "news/consumer-heat": 4,
   "gnews-oil": 2,
-  "news/biotech": 2,
+  "news/recalls": 2,
   "news/trade-rules": 2,
+  "gnews-roblox": 1,
   "news/Araghchi negotiations Washington": 1,
-  "news/DHT business update fourth quarter": 1,
-  "news/Hormuz reopen agreement Iran US": 1,
+  "news/Blaize reverse split": 1,
   "news/IREN Mackenzie financing": 1,
   "news/IREN financing": 1,
-  "news/IREN registered direct offering": 1,
   "news/Imperial Brands due diligence": 1,
   "news/Myer AGM trading update": 1,
-  "news/Search: Nebius financing": 1,
+  "news/Oracle bond offering": 1,
   "news/Strategy 8-K bitcoin sold": 1,
-  "news/TeraWulf equity offering": 1,
-  "news/Zim golden share": 1,
-  "news/animal-disease": 1,
-  "news/chips": 1,
+  "news/TeraWulf notes pricing": 1,
+  "news/Trump Media liquidation Blockchain.com": 1,
+  "news/Zim Hapag Terner": 1,
+  "news/biotech": 1,
+  "news/box-office": 1,
   "news/collapses": 1,
-  "news/ebola": 1,
-  "news/oil-supply": 1,
   "news/outbreaks": 1,
-  "news/recalls": 1
+  "roblox/top-earning": 1,
+  "roblox/top-playing-now": 1,
+  "steam/players": 1
  },
  "leads_1h": {
-  "official/reviewed": 2
+  "data/new": 1,
+  "official/reviewed": 1
  },
  "decisions_1h": {
   "card_joined": 6,
   "card_made": 14,
-  "card_read": 8,
   "card_repeat": 3,
   "emergency_check": 1,
-  "evaluated": 2,
-  "read_twice": 1
+  "evaluated": 1
  },
  "spend_1h": {
   "direct": [
@@ -159,8 +158,8 @@
    0.026
   ],
   "evaluate": [
-   2,
-   0.081
+   1,
+   0.057
   ],
   "evaluate_emergency": [
    1,
@@ -170,34 +169,14 @@
    104,
    0.318
   ],
-  "reader_a": [
-   1,
-   0.023
-  ],
-  "reader_b": [
-   1,
-   0.023
-  ],
-  "reader_card_a": [
-   3,
-   0.345
-  ],
-  "reader_card_b": [
-   3,
-   0.328
-  ],
-  "reader_choice": [
-   1,
-   0.037
-  ],
   "triage": [
-   33,
-   0.009
+   24,
+   0.007
   ]
  },
  "untriaged": 0,
  "missions_24h": {
-  "done": 138,
+  "done": 132,
   "failed: explore: model refused": 2
  },
  "missions_waiting": 0,
@@ -273,7 +252,7 @@
  ],
  "allowance_usd": {
   "day": 20.72,
-  "left": 11.98,
+  "left": 11.97,
   "readers": 1.71,
   "explore": 0.81,
   "evaluate": 0.72,
@@ -310,7 +289,7 @@
  "borrow_list": 18581,
  "disk_free_gb": 92.3,
  "errors_since_start": {
-  "tradebot.collectors._safe_page:250 WARNING": 16,
+  "tradebot.collectors._safe_page:250 WARNING": 19,
   "tradebot.telegram.listen_forever:484 ConnectError": 9,
   "tradebot.explore.run_mission:377 RuntimeError": 2,
   "tradebot.telegram.listen_forever:470 WARNING": 1,
