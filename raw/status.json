@@ -1,39 +1,40 @@
 {
- "at": "2026-12-27T07:23:11",
+ "at": "2026-12-27T07:53:11",
  "started": "2026-12-25T23:21:11",
  "code": "7ffd3c4c6d",
  "items_24h": {
-  "news/consumer-heat": 98,
+  "news/consumer-heat": 100,
+  "news/municipal bond fund flows January 2027": 60,
   "news/MidCap Financial special dividend Ares": 57,
-  "news/municipal bond fund flows January 2027": 56,
+  "news/MidCap Financial Investment Ares Capital": 52,
   "news/municipal bond tax exemption bill": 52,
-  "news/MidCap Financial Investment Ares Capital": 51,
   "news/Strategy 8-K preferred repurchase": 51,
   "news/Strategy repurchases STRD stock": 51,
   "news/Affle Perion acquisition closing": 46,
-  "news/supply-shocks": 39,
+  "news/supply-shocks": 40,
   "news/Strategy digital credit repurchase STRD ": 38,
   "news/closed-end fund discounts municipal Janu": 36,
   "news/Bass Pro Sportsman's Warehouse FTC": 35,
   "news/outbreaks": 32,
   "news/box-office": 31,
-  "gnews-roblox": 27,
+  "news/oil-supply": 27,
+  "gnews-roblox": 26,
   "news/cyber": 26,
-  "news/oil-supply": 26,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
-  "news/chips": 23,
+  "news/chips": 22,
   "news/trade-rules": 22,
   "reuters-business": 19,
   "news/Perion Network Affle merger shareholder ": 18,
-  "news/plant-outages": 18
+  "news/plant-outages": 17
  },
  "leads_24h": {
   "analysis/reviewed": 3,
   "data/reviewed": 8,
   "evaluated/dismissed": 4,
   "evaluated/filtered": 1,
+  "official/new": 1,
   "official/reviewed": 12,
   "rumour/reviewed": 2,
   "witness/reviewed": 1
@@ -49,7 +50,7 @@
   "inbox_imported": 7,
   "lead_dismissed": 4,
   "proposed": 2,
-  "read_twice": 6,
+  "read_twice": 7,
   "source_added": 13,
   "thesis_opened": 5,
   "watch_rechecked": 1
@@ -85,15 +86,15 @@
   ],
   "reader_a": [
    4,
-   0.139
+   0.151
   ],
   "reader_b": [
    4,
-   0.147
+   0.165
   ],
   "reader_card_a": [
    9,
-   1.054
+   1.014
   ],
   "reader_card_a_again": [
    1,
@@ -101,11 +102,11 @@
   ],
   "reader_card_b": [
    9,
-   1.044
+   1.003
   ],
   "reader_choice": [
    3,
-   0.086
+   0.116
   ],
   "research": [
    4,
@@ -117,49 +118,72 @@
   ],
   "triage": [
    584,
-   0.173
+   0.174
   ]
  },
  "items_1h": {
-  "news/MidCap Financial special dividend Ares": 7,
-  "news/oil-supply": 3,
-  "news/box-office": 2,
-  "news/critical-minerals": 2,
-  "news/municipal bond fund flows January 2027": 2,
-  "gnews-oil": 1,
+  "news/municipal bond fund flows January 2027": 5,
+  "news/consumer-heat": 4,
+  "news/oil-supply": 4,
+  "news/Sportsman's Warehouse tender offer comme": 3,
+  "gnews-oil": 2,
+  "news/MidCap Financial Investment Ares Capital": 2,
+  "news/MidCap Financial special dividend Ares": 2,
+  "news/Bloom Energy Oracle": 1,
   "news/CleanSpark collateral": 1,
+  "news/CoreWeave equity offering": 1,
   "news/DayOne licence": 1,
   "news/Gigabyte Nvidia export review": 1,
   "news/Hormuz LNG tanker": 1,
   "news/Hormuz reopen": 1,
   "news/IREN Mackenzie financing": 1,
-  "news/IREN financing": 1,
-  "news/Melrose rival bid": 1,
-  "news/MidCap Financial Investment Ares Capital": 1,
+  "news/Megaspeed indictment": 1,
+  "news/Micron guidance fiscal second quarter": 1,
   "news/Nscale financing": 1,
-  "news/Nvidia 8-K Item 3.01": 1,
+  "news/Nvidia NT 10-Q second": 1,
   "news/Nvidia receives Nasdaq notice": 1,
-  "news/Raylan Finance notes": 1,
+  "news/Oracle 10-Q financing": 1,
   "news/Strategy repurchases STRD stock": 1,
-  "news/Super Micro indictment Megaspeed": 1,
-  "news/asx-movers": 1,
-  "news/biotech": 1,
-  "news/closed-end fund discounts municipal Janu": 1,
-  "news/consumer-heat": 1
+  "news/TeraWulf pricing senior secured notes": 1,
+  "news/UKMTO tanker struck": 1,
+  "news/asx-movers": 1
  },
  "leads_1h": {
+  "official/new": 1,
   "official/reviewed": 1
  },
  "decisions_1h": {
-  "evaluated": 1
+  "card_read": 8,
+  "evaluated": 1,
+  "read_twice": 2
  },
  "spend_1h": {
   "evaluate": [
    1,
    0.024
   ],
+  "reader_a": [
+   1,
+   0.037
+  ],
+  "reader_b": [
+   1,
+   0.049
+  ],
+  "reader_card_a": [
+   3,
+   0.321
+  ],
+  "reader_card_b": [
+   3,
+   0.318
+  ],
+  "reader_choice": [
+   1,
+   0.051
+  ],
   "triage": [
-   19,
+   17,
    0.006
   ]
  },
@@ -303,8 +327,8 @@
  ],
  "allowance_usd": {
   "day": 22.73,
-  "left": 20.34,
-  "readers": 4.55,
+  "left": 19.56,
+  "readers": 3.77,
   "explore": 4.24,
   "evaluate": 1.36,
   "research": 8.01,
@@ -323,9 +347,9 @@
    "security": 10
   },
   "now": {
-   "read": 13,
+   "read": 20,
    "out": 39,
-   "ready": 62,
+   "ready": 55,
    "new": 43
   },
   "empty": {
@@ -336,13 +360,13 @@
    "link": 15,
    "against": 1
   },
-  "waiting": 75
+  "waiting": 67
  },
  "borrow_list": 18663,
  "disk_free_gb": 92.2,
  "errors_since_start": {
   "tradebot.collectors._safe_page:250 WARNING": 26,
-  "tradebot.collectors.run_all:230 WARNING": 15,
+  "tradebot.collectors.run_all:230 WARNING": 17,
   "tradebot.telegram.listen_forever:484 ConnectError": 14,
   "tradebot.telegram.listen_forever:470 WARNING": 2,
   "tradebot.telegram.listen_forever:484 ReadTimeout": 2,
