@@ -7295,7 +7295,7 @@
   "p": 0.0,
   "move": 0.0,
   "horizon": 30,
-  "status": "open",
+  "status": "closed",
   "driver": "Gulf tanker attacks spreading to UAE anchorages, Basra transfer area and Saudi waters",
   "mechanism": "Fewer usable ships and longer voyages push up product-tanker spot rates, which feed into quarterly earnings, dividends and asset values. The attacks add to a war premium in place since early 2026 and are not a new shock.",
   "checks": [
@@ -8083,6 +8083,434 @@
    "China extends the export truce or eases controls, or the stock closes below 8.60."
   ],
   "summary": "The stock gapped down to about $8.69 on Dec 24 but closed at $9.35, showing dip demand. It remains 29% lower over 60 days, and year-end selling should fade. An 18% weekly run, dilution risk and truce headlines argue for small size.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 106,
+  "opened": "2026-12-27 05:02:11.399842",
+  "ticker": "MFIC",
+  "type": "merger_target",
+  "tier": "watch",
+  "source": "claude_code",
+  "direction": "long",
+  "opened_as": [
+   "watch",
+   "long"
+  ],
+  "p": 0.55,
+  "move": 6.0,
+  "horizon": 42,
+  "status": "open",
+  "driver": "Ares Capital buys MidCap Financial for $1.21 cash plus $9.67 in Ares shares counted at book value; before closing MidCap must pay out untaxed profit, estimated at $1.51 a share in cash.",
+  "mechanism": "At 18.29 for Ares the parts are worth about 10.45, the share costs 9.90. The gap closes when the date of the vote and the one-off dividend are known. That will probably be in March, for a closing around 1 April, not within our six weeks: the merger papers say the amount is only known shortly before closing, and 20 earlier mergers of such lenders took 91 to 269 days from the first papers.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "Signed contract, fixed dollar amounts; $1.51 is on page 60 of the merger papers, as an estimate that may still change a lot."
+   },
+   {
+    "name": "noticed",
+    "verdict": "concern",
+    "reasoning": "Public since 25 November and printed on one website since; no article found that works out the sum."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "The dividend in cash instead of Ares shares is worth only about 8 cents more. What closes the gap is time."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "8.38 before the offer, 15% lower."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "Loans that pay no interest rose to 5.7% of the portfolio from 2.6%, and the bank limit was lowered for the quarters to December and March: could mean more losses."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "The gap was 8 to 9% in mid-December and is already down to about 5%."
+   }
+  ],
+  "catalysts": [
+   "Merger papers declared effective and vote date set, probably January or February 2027",
+   "One-off dividend, probably March 2027",
+   "Closing about 2027-04-01"
+  ],
+  "kill": [
+   "The contract is renegotiated or ended",
+   "Holders of its loan funds refuse consent",
+   "The vote is put off for lack of votes"
+  ],
+  "summary": "Not a buy at 9.90. The deal looks sound, but the reason we liked, a cash dividend of $1.51 that hardly anybody mentions, will most likely only come in March. For the next six weeks a sceptic got +0.8% on average. Worth buying once the date of the vote is known, or at about 9.60 with Ares at 18.29; the lower price alone is no signal, because it may only follow Ares down.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Merger papers (N-14) of 25 November, contract of 26 October, bank amendment of 22 December, last quarterly report, Ares's call of 27 October.",
+   "earnings_quality": "The quarter to September lost $42m after dividends.",
+   "product_scope": "The whole company.",
+   "buyer_channel": "Ares Capital; US antitrust clearance came on 3 December.",
+   "materiality": "The offer is the whole value of the share.",
+   "competition": "Four other lenders declined to bid.",
+   "consensus_and_guidance": "Not decisive.",
+   "unverified": [
+    "Whether the one-off dividend is paid to all holders or only on closing",
+    "Losses of the December quarter"
+   ]
+  },
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 107,
+  "opened": "2026-12-27 05:02:11.785726",
+  "ticker": "PERI",
+  "type": "merger_target",
+  "tier": "small",
+  "source": "claude_code",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.87,
+  "move": 4.0,
+  "horizon": 39,
+  "status": "open",
+  "driver": "Perion's owners vote on 31 December on Affle's $11.70 cash offer; the share trades at 11.17 because the market still prices the risk that it does not close.",
+  "mechanism": "Affle pays $11.70 a share in cash: a $200m bank loan plus the group's own cash, no financing condition, and Perion can go to court to make it complete. After the vote come at least 30 days of Israeli waiting time and the remaining approvals, so payment is possible from about 30 January. As each step is ticked off, the gap of 4.7% should close to 1 or 2%. The second bidder withdrew on 20 December, which is why the share fell from 11.64 to 11.18; in 12 of 12 earlier cases we found, the first buyer then still closed.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "Signed agreement, cash, price fixed at 11.70 against 11.17. Nothing to estimate in the size."
+   },
+   {
+    "name": "noticed",
+    "verdict": "concern",
+    "reasoning": "Merger funds hold it and know the terms. The gap is a price for risk, not a secret."
+   },
+   {
+    "name": "transmission",
+    "verdict": "pass",
+    "reasoning": "If it closes, holders get 11.70. Our account cannot hand shares in, it sells in the market at 11.6 or more."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "If it fails, 8.50 to 8.70, a fall of 23%, and it would open there: no stop helps."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "Third-quarter sales were 18% lower than a year before. A bad fourth quarter gives Affle a motive to complain, though not a clear right to leave."
+   },
+   {
+    "name": "reaction",
+    "verdict": "pass",
+    "reasoning": "Fell with the second bidder's exit and has stood between 11.15 and 11.18 since; Affle's own share rose 9.4% that day."
+   }
+  ],
+  "catalysts": [
+   "Owners' vote 2026-12-31",
+   "US antitrust waiting time confirmed as over",
+   "End of the Israeli waiting time about 2027-01-30",
+   "Contract runs out 2027-04-30"
+  ],
+  "kill": [
+   "The vote on 31 December fails or is put off",
+   "The US authority asks for more documents (second request)",
+   "Affle claims a material adverse change or asks for a lower price"
+  ],
+  "summary": "Perion is being bought for $11.70 cash and costs 11.17. Vote on 31 December, money from about the end of January. 0.87 is the chance that it stays on track until 5 February, not that it is paid by then (0.6). A small edge: with the bad cases counted, a sceptic got +1.5% and I got +3% on average; if it breaks, it costs about 23% overnight, so the position is held to 2.5% of the account. Right if the vote passes and the approvals come. Limit 11.20; may go to 11.35 once a filing says the US waiting time is over.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Merger agreement and the company's reports of 14 to 23 December, all 6-K; Affle's statements in India; 25 Israeli takeovers and 12 cases in which a second bidder left.",
+   "earnings_quality": "Not decisive: cash price. Third-quarter sales -18%.",
+   "product_scope": "The whole company is bought.",
+   "buyer_channel": "Affle (India), $200m loan from Citi and own cash, no financing condition, can be forced to complete.",
+   "materiality": "The offer is the whole value of the share.",
+   "competition": "A rival bidder left on 20 December.",
+   "consensus_and_guidance": "Not decisive.",
+   "unverified": [
+    "Whether the US waiting time is over: it should have ended on 16 December, but the release of 20 December still lists required regulatory approvals",
+    "Which other countries must agree: they are named only in a confidential annex"
+   ]
+  },
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 108,
+  "opened": "2026-12-27 05:02:11.983362",
+  "ticker": "SPWH",
+  "type": "merger_target",
+  "tier": "watch",
+  "source": "claude_code",
+  "direction": "long",
+  "opened_as": [
+   "watch",
+   "long"
+  ],
+  "p": 0.64,
+  "move": 10.0,
+  "horizon": 25,
+  "status": "open",
+  "driver": "Great Outdoors Group (Bass Pro Shops, Cabela's) buys Sportsman's Warehouse for $3.05 cash; its offer to the holders must start by 29 December.",
+  "mechanism": "Once the offer runs, holders are paid after at least ten business days, about 13 to 15 January. The share stands at 2.75, 10.9% under the price, because the US competition authority stopped the same buyer in 2021. The papers of the offer have to say what contact there is with the authorities. Without any, most of the gap should close within days; with one, the share falls towards 1.40.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "Signed on 14 December, cash, 3.05 against 2.75."
+   },
+   {
+    "name": "noticed",
+    "verdict": "concern",
+    "reasoning": "The history of 2021 is known to everybody who trades this; the gap is the price of it."
+   },
+   {
+    "name": "transmission",
+    "verdict": "pass",
+    "reasoning": "Offer, then cash within weeks."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "1.39 before the offer: half the money is gone overnight if the authorities step in."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "The FTC's staff was against the $18 deal in 2021. The chain is much smaller and weaker now, and the contract names no antitrust filing, but the authority can act without one."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "Up from 2.58 to 2.75 in four sessions."
+   }
+  ],
+  "catalysts": [
+   "Offer must start by 2026-12-29",
+   "Offer can end from about 2027-01-13",
+   "Contract runs out 2027-04-14"
+  ],
+  "kill": [
+   "No offer started by 30 December",
+   "The offer is extended because of a competition authority",
+   "The FTC or a state asks for documents"
+  ],
+  "summary": "Not a buy yet. Bass Pro pays $3.05 cash for Sportsman's Warehouse, the share costs 2.75. The same buyer was stopped in 2021. My guess: paid 64%, still open 20%, stopped by the authorities 12%, buyer walks 4%, which is worth 2.67 to 2.76, so no gain today. If the offer papers, due by Tuesday, mention no authority, the odds are better and a small buy up to 2.75 makes sense.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "8-K of 14 December with the contract; the FTC's papers on 2021; the new thresholds for merger notices.",
+   "earnings_quality": "Not decisive: cash price.",
+   "product_scope": "The whole company.",
+   "buyer_channel": "The largest rival buys the smaller one: hunting and fishing shops, partly in the same towns.",
+   "materiality": "The offer is the whole value of the share.",
+   "competition": "This is the risk itself.",
+   "consensus_and_guidance": "Not decisive.",
+   "unverified": [
+    "Whether any authority has already been in touch: not public until the offer papers are"
+   ]
+  },
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 109,
+  "opened": "2026-12-27 05:02:26.282047",
+  "ticker": "STRD",
+  "type": "other",
+  "tier": "watch",
+  "source": "claude_code",
+  "direction": "long",
+  "opened_as": [
+   "watch",
+   "long"
+  ],
+  "p": 0.6,
+  "move": 10.0,
+  "horizon": 30,
+  "status": "open",
+  "driver": "Strategy has bought back about $4 billion of its STRC preferred since July and carried it back to 98.76. The same programme may also buy STRD, the junior preferred, which costs 67 cents on the dollar.",
+  "mechanism": "A dollar spent on STRC at 99 retires 1.01 of face value and 12 cents of yearly dividend; spent on STRD at 67 it retires 1.49 and 15 cents. STRD trades only about $9 million a day, STRC buying ran at $328 million in the last reported week. If Strategy starts on STRD, even a small part of that would move the price for weeks.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "concern",
+    "reasoning": "The programme names STRD, $965 million is still allowed, cash is $1.08 billion. But no STRD share has been bought so far."
+   },
+   {
+    "name": "noticed",
+    "verdict": "concern",
+    "reasoning": "STRD rose 16% from 21 to 24 December, about 7 points more than bitcoin explains. Somebody may be guessing the same."
+   },
+   {
+    "name": "transmission",
+    "verdict": "pass",
+    "reasoning": "STRC went from 87 on 4 December to 98.8 on the 24th. Bitcoin rose too, from about 45,400 to 49,200, but that is 8% against 13%, and most of the rest was the company's own buying."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "STRD follows bitcoin about 0.76 to 1 and fell to 51 on 16 December."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "Its dividend is not cumulative: a skipped payment is gone."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "In September and October STRC was already at 99 to 100 and Strategy still bought only STRC, $100 to 228 million a week."
+   }
+  ],
+  "catalysts": [
+   "Strategy's weekly 8-K, normally Monday morning New York time; next 2026-12-28"
+  ],
+  "kill": [
+   "Strategy says the programme stays with STRC only",
+   "Bitcoin below 43,000",
+   "STRD dividend not declared"
+  ],
+  "summary": "Not a buy. Strategy's own buying has carried its STRC preferred back to 98.76. The programme also allows STRD at 67, which would be the better bargain for the company. It never bought any, not even in the autumn when STRC was at par, so I give it well under one in ten for January. If a weekly report shows it, a small buy makes sense. The 60% is the chance that it then works, not that it happens.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "All 8-Ks of Strategy from June to 21 December 2026 with the weekly buy-backs; 10-Q for September; the programme's text of 29 June.",
+   "earnings_quality": "Not decisive.",
+   "product_scope": "One of five preferred shares.",
+   "buyer_channel": "The buyer would be the company itself, paid with new common shares.",
+   "materiality": "Large: $1.4 billion face value of STRD against about $9 million traded a day.",
+   "competition": "Not relevant.",
+   "consensus_and_guidance": "The company calls STRC 'the initial priority' and names no next one.",
+   "unverified": [
+    "Whether the company plans to go on to STRD at all"
+   ]
+  },
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 110,
+  "opened": "2026-12-27 05:02:26.571936",
+  "ticker": "XMPT",
+  "type": "other",
+  "tier": "small",
+  "source": "claude_code",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.7,
+  "move": 5.5,
+  "horizon": 30,
+  "status": "open",
+  "driver": "People are selling US city-bond funds at a loss before 31 December for tax, on top of record bond supply and five weeks of outflows. XMPT, a basket of about 38 such funds, is down 15% this year and trades at twice its usual volume.",
+  "mechanism": "XMPT owns closed-end funds that hold US city bonds and trade below the value of what they own. That gap went from about 2% in August to about 8% now. Tax selling ends on 31 December, January interest and redemptions are reinvested, so the gap should narrow and the bonds recover a little. Test on 277 funds, 2006 to 2025, rule fixed before looking and repeated by a second, separately written program: city-bond funds down on the year and at least 2 points cheaper than usual gained 4.1% on average over 20 sessions, 13 of 15 years up, 2.5 points of it from the narrowing gap. The same rule at other month ends gave 0.3%. 37 of 67 such funds qualify today.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "AllianceBernstein counts $7.5bn a day of bonds offered for sale and names tax-loss selling; Bond Buyer says the lists overwhelmed dealers on 22 December. XMPT fell from 20.05 on 11 November to 18.41 on 23 December."
+   },
+   {
+    "name": "noticed",
+    "verdict": "concern",
+    "reasoning": "Widely written about: Herzfeld, Forbes, Nuveen and AllianceBernstein all point to it. It was well known in earlier years too and still worked."
+   },
+   {
+    "name": "transmission",
+    "verdict": "pass",
+    "reasoning": "The basket follows the prices of its funds, so a narrower gap arrives in full. Same plan on XMPT itself (open of the fourth-last session, 19 sessions): after years down 10% or more +5.0% (2013), +5.5% (2018), +7.1% (2022); over all 15 year ends +2.2%, 12 up."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "Part of the wider gap is deserved: Nuveen funds cut their payout by about 6% in December, and today's gap is only 1.6 points wider than the five-year normal. The two earlier years like that (2010, 2016) paid just +1.5% and +2.9%."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "Interest rates can swamp it. In the three Januaries with a clear rise in the ten-year yield (2018, 2022, 2024) XMPT lost 0.7%, 7.4% and 1.1%. The Fed decides on 27 January and a rise is about 85% priced; the plan is out on the 26th."
+   },
+   {
+    "name": "reaction",
+    "verdict": "pass",
+    "reasoning": "The price has stood still since 18 December (18.59, then 18.60 on the 24th) although the bonds behind the funds lost another 1 to 2%."
+   }
+  ],
+  "catalysts": [
+   "31 December: last day for tax selling",
+   "about 4 January: next payout notices of the Nuveen funds",
+   "8 January: US jobs report",
+   "13 January: US inflation",
+   "26 January: planned exit, one day before the Fed decision"
+  ],
+  "kill": [
+   "By 15 January the average gap of city-bond funds is still 7% or wider although the value of the bonds held steady: the reason is wrong",
+   "City-bond funds still lose money in the weeks to 6 and 13 January",
+   "A bill or official proposal to end or limit the tax break on city bonds",
+   "The ten-year Treasury yield closes above 5.30%"
+  ],
+  "summary": "Every December people sell losing funds for tax, and buyers come back in January. City-bond funds have lost about 16% this year, so the selling is heavy, and it ends on Thursday. XMPT is a basket of 38 of them. Honest average: about +2.5%, chance of a gain about 70%, bad case -4 to -8% if interest rates jump. When it works, comparable years gave 5 to 7%, but those are three years only. Sold on 26 January at the latest, the day before the Fed decides. Right if the gap between price and value narrows, whatever the bonds do; wrong if it is still 7% or more in mid-January while the bonds are steady.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "No company here. Read: VanEck's fund page for XMPT, AllianceBernstein, Nuveen and Bond Buyer market notes to 24 December, Nuveen's merger filing for two small funds into NZF, NZF's holdings report.",
+   "earnings_quality": "Not a company. The funds borrow about 40% on top of their own money; the short-term city-bond rate jumped from 2.26% to 3.27% on 9 December, which costs income if it stays there.",
+   "product_scope": "About 38 closed-end city-bond funds, mostly Nuveen, BlackRock and Invesco, largest about 7%.",
+   "buyer_channel": "Mostly private US savers in the 24 to 37% tax bracket. They are the ones who sell for tax in December and buy back in January.",
+   "materiality": "A gap 3 points narrower alone is worth about 3%; in the comparable years the bonds added 0 to 5%.",
+   "competition": "Alternatives looked at: NZF, NVG, NEA, NAC single funds. Same pattern, but each carries its own risk (payout cut, merger vote on 21 January, new shares sold below value). The basket spreads it.",
+   "consensus_and_guidance": "AllianceBernstein and Nuveen expect redemptions to exceed supply in January; Hilltop expects unusually high supply. Disputed.",
+   "unverified": [
+    "Size of new city-bond supply in January 2027",
+    "How many of the 38 funds will cut their payout again in January"
+   ]
+  },
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 111,
+  "opened": "2026-12-27 17:12:07.085476",
+  "ticker": "DGXX",
+  "type": "AI data-centre hosting",
+  "tier": "small",
+  "source": "cards",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.55,
+  "move": 11.5,
+  "horizon": 17,
+  "status": "open",
+  "driver": "Contracted AI revenue near $74M a year starts turning into billing in January while tax-loss selling of a beaten-down stock ends.",
+  "mechanism": "Cerebras pays about $40M a year and Modal about $34M ($171.6M/5). Together $74M, against annualised sales of roughly $48M and market value of $223M. / Modal: $34M a year at an assumed 25% margin after GPU costs is $8.6M; at 5x, $43M or 19%. Moved 2.04 to 2.20, +8%. Roughly 10% left, very uncertain.",
+  "checks": [],
+  "catalysts": [
+   "2027-02-05: Digi Power X publicly confirms that Phase 1 at Columbiana was delivered and Cerebras billing has started."
+  ],
+  "kill": [
+   "A company statement delaying Phase 1 billing beyond January, or a discounted share sale to fund GPUs.",
+   "A company notice delaying Phase 1 billing beyond January, or a large discounted share offering."
+  ],
+  "summary": "Two contracts worth about $74M a year against $223M market value, billing due in January, tax-loss selling ending. The stock kept only 8% of the Modal news. Small size: dilution and volatility are the risks.",
   "outcome": null,
   "failed_check": null,
   "diligence": null,

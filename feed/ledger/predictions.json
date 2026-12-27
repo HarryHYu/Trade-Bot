@@ -396,5 +396,160 @@
    "mode": "any"
   },
   "thesis_id": 90
+ },
+ {
+  "id": "P15",
+  "subject": "MFIC",
+  "question": "Rises 6% within 42 days (thesis #106, watch)",
+  "kind": "probability",
+  "made": "2026-12-27",
+  "resolve_by": "2027-02-07",
+  "low": null,
+  "high": null,
+  "point": null,
+  "consensus": null,
+  "direction": null,
+  "probability": 0.55,
+  "notes": "",
+  "status": "open",
+  "actual": null,
+  "outcome": null,
+  "score": null,
+  "auto": {
+   "symbol": "MFIC",
+   "op": "move_pct_ge",
+   "level": 6.0,
+   "ref": 9.899999618530273,
+   "mode": "any",
+   "base": {
+    "day": "2026-12-24",
+    "close": 9.899999618530273
+   }
+  },
+  "thesis_id": 106
+ },
+ {
+  "id": "P16",
+  "subject": "PERI",
+  "question": "Rises 4% within 39 days (thesis #107, small)",
+  "kind": "probability",
+  "made": "2026-12-27",
+  "resolve_by": "2027-02-04",
+  "low": null,
+  "high": null,
+  "point": null,
+  "consensus": null,
+  "direction": null,
+  "probability": 0.87,
+  "notes": "",
+  "status": "open",
+  "actual": null,
+  "outcome": null,
+  "score": null,
+  "auto": {
+   "symbol": "PERI",
+   "op": "move_pct_ge",
+   "level": 4.0,
+   "ref": 11.170000076293945,
+   "mode": "any",
+   "base": {
+    "day": "2026-12-24",
+    "close": 11.170000076293945
+   }
+  },
+  "thesis_id": 107
+ },
+ {
+  "id": "P17",
+  "subject": "SPWH",
+  "question": "Rises 10% within 25 days (thesis #108, watch)",
+  "kind": "probability",
+  "made": "2026-12-27",
+  "resolve_by": "2027-01-21",
+  "low": null,
+  "high": null,
+  "point": null,
+  "consensus": null,
+  "direction": null,
+  "probability": 0.64,
+  "notes": "",
+  "status": "open",
+  "actual": null,
+  "outcome": null,
+  "score": null,
+  "auto": {
+   "symbol": "SPWH",
+   "op": "move_pct_ge",
+   "level": 10.0,
+   "ref": 2.75,
+   "mode": "any",
+   "base": {
+    "day": "2026-12-24",
+    "close": 2.75
+   }
+  },
+  "thesis_id": 108
+ },
+ {
+  "id": "P18",
+  "subject": "STRD",
+  "question": "Rises 10% within 30 days (thesis #109, watch)",
+  "kind": "probability",
+  "made": "2026-12-27",
+  "resolve_by": "2027-01-26",
+  "low": null,
+  "high": null,
+  "point": null,
+  "consensus": null,
+  "direction": null,
+  "probability": 0.6,
+  "notes": "",
+  "status": "open",
+  "actual": null,
+  "outcome": null,
+  "score": null,
+  "auto": {
+   "symbol": "STRD",
+   "op": "move_pct_ge",
+   "level": 10.0,
+   "ref": 66.9800033569336,
+   "mode": "any",
+   "base": {
+    "day": "2026-12-24",
+    "close": 66.9800033569336
+   }
+  },
+  "thesis_id": 109
+ },
+ {
+  "id": "P19",
+  "subject": "XMPT",
+  "question": "Rises 6% within 30 days (thesis #110, small)",
+  "kind": "probability",
+  "made": "2026-12-27",
+  "resolve_by": "2027-01-26",
+  "low": null,
+  "high": null,
+  "point": null,
+  "consensus": null,
+  "direction": null,
+  "probability": 0.7,
+  "notes": "",
+  "status": "open",
+  "actual": null,
+  "outcome": null,
+  "score": null,
+  "auto": {
+   "symbol": "XMPT",
+   "op": "move_pct_ge",
+   "level": 5.5,
+   "ref": 18.600000381469727,
+   "mode": "any",
+   "base": {
+    "day": "2026-12-24",
+    "close": 18.600000381469727
+   }
+  },
+  "thesis_id": 110
  }
 ]

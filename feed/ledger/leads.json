@@ -38779,7 +38779,7 @@
   "reason": "Court approval of the Chapter 11 plan was telegraphed. Equity impairment is likely already priced, and the desk has no measured edge. The suppliers and creditors are not identified as listed and material.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.191,
+   "now": 0.18,
    "move": 0.0,
    "bench": 0.06332,
    "edge": -0.06332,
@@ -41576,7 +41576,7 @@
   "source": "sonnet",
   "confidence": 0.8,
   "so_far": {
-   "now": 0.191,
+   "now": 0.18,
    "move": 0.0,
    "bench": 0.01765,
    "edge": 0.01765,
@@ -41699,7 +41699,7 @@
   "source": "filter",
   "lead_id": 1955,
   "so_far": {
-   "now": 0.191,
+   "now": 0.18,
    "move": 0.0,
    "bench": 0.01765,
    "edge": null,
@@ -43687,13 +43687,13 @@
   "reason": "Item 2.05 restructuring is usually priced on the day it is filed. Content is unknown, and a cost-cut is often received well. There is no measurable driver or transmission chain.",
   "source": "sonnet",
   "so_far": {
-   "now": 0.11,
-   "move": -0.26667,
+   "now": 0.1095,
+   "move": -0.28008,
    "bench": 0.01765,
-   "edge": -0.28432,
-   "raw": -0.26667,
-   "sigma": -2.83209,
-   "days": 4,
+   "edge": -0.29773,
+   "raw": -0.28008,
+   "sigma": null,
+   "days": 1,
    "done": false
   }
  },
@@ -53265,13 +53265,13 @@
   "reason": "priority 0.06 below bar: Unverified group claim relayed via a secondary aggregator with no independent confirmation, damage details, or official response; if confirmed it is a material supply shock for Saudi refining.",
   "source": "haiku",
   "so_far": {
-   "now": 26.28,
-   "move": -0.00076,
+   "now": 26.08,
+   "move": -0.00836,
    "bench": 0.00788,
    "edge": null,
    "raw": null,
    "sigma": null,
-   "days": 1,
+   "days": 2,
    "done": false
   }
  },
@@ -54282,13 +54282,13 @@
   "reason": "The date is in every calendar since a year, and the calendars disagree (30 December or 28 January). It is a monthly trickle, not a block. Our test of 1,022 such dates: coins lose about 1.3 to 1.7 points more than usual in the week before, nothing after, and in the second half of 2026 nothing at all. A third of the market value is in bets, most of the squeezed ones shorts",
   "source": "claude_code",
   "so_far": {
-   "now": 2.628,
-   "move": 0.05797,
-   "bench": 0.01816,
-   "edge": 0.03981,
-   "raw": 0.05797,
-   "sigma": 0.38931,
-   "days": 3,
+   "now": 2.674,
+   "move": 0.07649,
+   "bench": 0.02897,
+   "edge": 0.04752,
+   "raw": 0.07649,
+   "sigma": 0.40239,
+   "days": 4,
    "done": false
   }
  },
@@ -54311,13 +54311,13 @@
   "reason": "Picked by looking back: one coin out of a hundred with a good record. The rule itself is weak (1,022 cases) and has faded in 2026, and the coin is just under our volume limit",
   "source": "claude_code",
   "so_far": {
-   "now": 0.06897,
-   "move": -0.06469,
-   "bench": 0.01816,
-   "edge": -0.08285,
-   "raw": -0.06469,
-   "sigma": -0.84847,
-   "days": 3,
+   "now": 0.06936,
+   "move": -0.0594,
+   "bench": 0.02897,
+   "edge": -0.08837,
+   "raw": -0.0594,
+   "sigma": -0.7838,
+   "days": 4,
    "done": false
   }
  },
@@ -60541,7 +60541,17 @@
   "stage": "readers",
   "reason": "readers would not both trade (neither would). The slide to about 10 before November 30 fits an earlier rejection, and no late-December wire mentions one. The stock has already faded from 29 to about 22.6 and steadied. Post-halt drift leans short, but filing news or a deal could squeeze it.",
   "source": "readers",
-  "lead_id": 2530
+  "lead_id": 2530,
+  "so_far": {
+   "now": 22.61,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
  },
  {
   "id": "L2106",
@@ -60561,6 +60571,4970 @@
   "stage": "readers",
   "reason": "readers would not both trade (neither would). A low-coupon 2050 bond trades at a deep discount partly because long rates are high, so 51 cents is not a default signal. Credit worry is widely known. The rebound from 95 has stalled near 120, leaving little edge either way.",
   "source": "readers",
-  "lead_id": 2531
+  "lead_id": 2531,
+  "so_far": {
+   "now": 120.04,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2107",
+  "ticker": "FLNG",
+  "stance": "rejected",
+  "flagged": "2026-12-26",
+  "idea": "Middle East LNG tanker shipping through the Strait of Hormuz has recovered to about 50% of pre-crisis levels, easing transit constraints for Qatari and Gulf LNG cargoes and affecting carrier utilisation and freight rates.",
+  "acted": false,
+  "ref": 21.40999984741211,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 21.40999984741211,
+   "bench": 740.22998046875
+  },
+  "implied": null,
+  "stage": "haiku",
+  "reason": "priority 0.06 below bar: Recent Nikkei Asia report giving a shipping-volume metric, but mainstream trade coverage makes it partly priced in; effect on listed carriers is second-order and the direction is unclear.",
+  "source": "haiku",
+  "so_far": {
+   "now": 21.41,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": null,
+   "raw": null,
+   "sigma": null,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2108",
+  "ticker": "APLD",
+  "stance": "rejected",
+  "flagged": "2026-12-26",
+  "idea": "Applied Digital's subsidiary priced $1.49B of senior secured notes due 2031 to finance its Delta Forge data center build, adding secured debt against that project.",
+  "acted": false,
+  "ref": 11.760000228881836,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 11.760000228881836,
+   "bench": 740.22998046875
+  },
+  "implied": null,
+  "stage": "haiku",
+  "reason": "priority 0.10 below bar: Same-day pricing of a large secured debt raise for a data center project; the item is an aggregator rewrite of a company financing notice, so the market may already have it, but the size is material to APLD's balance sheet.",
+  "source": "haiku",
+  "so_far": {
+   "now": 11.76,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": null,
+   "raw": null,
+   "sigma": null,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2109",
+  "ticker": "5028.KL",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Malaysia's immigration systems (MyBorderPass, NIISe, myIMMs) failed nationwide on 2026-12-26 for about two hours, forcing manual checks at 114 checkpoints; the cause is unnamed.",
+  "acted": false,
+  "ref": 0.7400000095367432,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 0.7400000095367432,
+   "bench": 740.22998046875
+  },
+  "implied": null,
+  "stage": "unread",
+  "reason": "cannot be traded sensibly: too small, too cheap, too new, or no price",
+  "source": "unread",
+  "card": 141,
+  "via": "free",
+  "so_far": {
+   "now": 0.74,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": null,
+   "raw": null,
+   "sigma": null,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2110",
+  "ticker": "FRVO",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "DOE conditional commitment of up to $4.8B for Fervo Cape Station expansion (16 Dec)",
+  "acted": false,
+  "ref": 17.280000686645508,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 17.280000686645508,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "sonnet",
+  "reason": "moved: Stock already rose about 23% on the news; the parent's exposure is only a $60M completion guarantee (up to $79M), about 2.1-2.8% of $2,790.7M equity. The loan is project-level and conditional.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 17.28,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2111",
+  "ticker": "KWS.DE",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Russia 2027 zero import quotas for beet, maize, sunflower and soy seed; KWS cuts organic growth guidance to 2-4%",
+  "acted": false,
+  "ref": 56.79999923706055,
+  "benchmark": "^GDAXI",
+  "base": {
+   "day": "2026-12-23",
+   "close": 56.79999923706055,
+   "bench": 26305.619140625
+  },
+  "implied": "short",
+  "stage": "sonnet",
+  "reason": "handled: KWS.DE was rejected on 26 Dec and the ad hoc was already public; beet seed is about 6% of sales, with an impact of low double-digit million euros plus a EUR 13m impairment.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 56.8,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2112",
+  "ticker": "OPTU",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Optimum's prepackaged Chapter 11 plan gives existing common holders 4.45% of reorganised equity, with part of that pool redirected to Next Alt (Drahi's controlling vehicle) as consideration for RSA support.",
+  "acted": false,
+  "ref": 0.5299999713897705,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 0.5299999713897705,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "unread",
+  "reason": "cannot be traded sensibly: too small, too cheap, too new, or no price",
+  "source": "unread",
+  "card": 175,
+  "via": "free",
+  "so_far": {
+   "now": 0.53,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2113",
+  "ticker": "RCI-B.TO",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Canadian telecom Rogers disclosed a cyberattack that may have exposed customer data, creating breach-remediation, regulatory and churn costs for the company.",
+  "acted": false,
+  "ref": 55.47999954223633,
+  "benchmark": "^GSPTSE",
+  "base": {
+   "day": "2026-12-24",
+   "close": 55.47999954223633,
+   "bench": 35460.30078125
+  },
+  "implied": "short",
+  "stage": "haiku",
+  "reason": "priority 0.06 below bar: Company statement on a possible data breach; scope and cost not yet quantified, and the holiday timing limits immediate trading relevance.",
+  "source": "haiku",
+  "so_far": {
+   "now": 55.48,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2114",
+  "ticker": "TRMD",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Attacks on oil tankers and Hormuz traffic closure",
+  "acted": false,
+  "ref": 38.13999938964844,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 38.13999938964844,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "opus",
+  "reason": "something bigger decides the price: The LR2 index is about $300k/day in mid-December, 7.5% below the October peak, and brokers see it softening. TRMD is only +2.8% (37.11 to 38.14) over three sessions of new attacks. There is no catalyst inside six weeks.. Neither trigger has fired. Verdict stays watch; there is no trade on either side.\n\nTRMD is held at watch, leaning long, with no thesis.",
+  "source": "opus",
+  "lead_id": 2538,
+  "should": "By 31 Jan 2027, the Baltic TC1 (Gulf to Japan large product tanker) rate prints above $350,000/day in a weekly report, alongside confirmed halts of clean product exports from Gulf ports. Chance 0.15. The opposite case, a US\u2013Iran agreement announced to reopen Hormuz by 31 Jan 2027, has a chance of 0.",
+  "by": "2027-01-31",
+  "p_happens": 0.15,
+  "so_far": {
+   "now": 38.14,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2115",
+  "ticker": "OPTU",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Optimum (ex-Altice USA) prepackaged Chapter 11: common holders get 4.45% of reorganised equity, part diverted to Drahi's Next Alt",
+  "acted": false,
+  "ref": 0.5299999713897705,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 0.5299999713897705,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "sonnet",
+  "reason": "moved: Filed 2026-12-16; 247wallst reported a drop of as much as 25% after hours on the Chapter 11 report. The 8-K diversion line is a detail within an already-known wipeout, the outside equity share conflicts across sources, and no price after the report was supplied to prove room left. Likely also fails the $1 / $2M-a-day tradability test.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 0.53,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2116",
+  "ticker": "ORCL",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Oracle CDS record, reported 51-cent bond and Abilene JV stress",
+  "acted": false,
+  "ref": 120.04000091552734,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 120.04000091552734,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "sonnet",
+  "reason": "handled: ORCL is already on the desk watch list (open). The CDS eased after the Q2 beat. The 51-cent bond and the 32% H200 drop are unverified, and the H200 data conflicts with the claim.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 120.04,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2117",
+  "ticker": "WULF",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "TeraWulf $5.25B 10.25% notes due 2031, with Anthropic and Google carrying part of coupon and rent",
+  "acted": false,
+  "ref": 10.680000305175781,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 10.680000305175781,
+   "bench": 740.22998046875
+  },
+  "implied": null,
+  "stage": "sonnet",
+  "reason": "handled: WULF is already held as small/open and was rejected on 25 Dec. Notes are priced with a coupon subsidy and a rent backstop, and nothing new has been filed.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 10.68,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": null,
+   "raw": null,
+   "sigma": null,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2118",
+  "ticker": "MDLN",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Medline FDA warning letters (March and June 2026) and Tracy fire",
+  "acted": false,
+  "ref": 42.099998474121094,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 42.099998474121094,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "sonnet",
+  "reason": "old: Securities class action filed 2026-11-25 and the guidance cut is already known. No new filing since, and the impact size was not found.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 42.1,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2119",
+  "ticker": "META",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "India SIM-binding rule for messaging apps hits WhatsApp",
+  "acted": false,
+  "ref": 736.8900146484375,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 736.8900146484375,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "sonnet",
+  "reason": "unproven: The deadline of 1 January went to a graded opt-in rollout about a week after Meta objected. India's share of revenue or users was not disclosed.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 736.89001,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2120",
+  "ticker": "NNVC",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Phase IIB of ORACLE-BDBV trial of NV-387 oral gummies for Bundibugyo started in DRC on 4 Dec 2026, with five patients enrolled",
+  "acted": false,
+  "ref": 1.0700000524520874,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 1.0700000524520874,
+   "bench": 740.22998046875
+  },
+  "implied": null,
+  "stage": "unread",
+  "reason": "cannot be traded sensibly: too small, too cheap, too new, or no price",
+  "source": "unread",
+  "card": 183,
+  "via": "theme",
+  "so_far": {
+   "now": 1.07,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": null,
+   "raw": null,
+   "sigma": null,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2121",
+  "ticker": "OSUR",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "FDA emergency authorisation for OraQuick Ebola 2.0 rapid antigen test, which detects Bundibugyo, Zaire, Sudan and Ta\u00ef Forest, with initial sales in Q3 2026",
+  "acted": false,
+  "ref": 3.5999999046325684,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 3.5999999046325684,
+   "bench": 740.22998046875
+  },
+  "implied": null,
+  "stage": "unread",
+  "reason": "cannot be traded sensibly: too small, too cheap, too new, or no price",
+  "source": "unread",
+  "card": 182,
+  "via": "theme",
+  "so_far": {
+   "now": 3.6,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": null,
+   "raw": null,
+   "sigma": null,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2122",
+  "ticker": "TEVA",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Teva to close its Haarlem oncology plant by 2029 (about 250 jobs lost); the Dutch minister blames insurers' purchasing policy",
+  "acted": false,
+  "ref": 40.83000183105469,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 40.83000183105469,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "sonnet",
+  "reason": "too_small: The closure date is 2029, so nothing reprices within six weeks. About 250 jobs is tiny against Teva's workforce. The dossier says size is not found and it is unknown whether the closure was already in the restructuring plan. It has no measurable near-term driver.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 40.83,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2123",
+  "ticker": "OSUR",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "OraSure's FDA-authorised Bundibugyo rapid antigen test could draw Ebola orders",
+  "acted": false,
+  "ref": 3.5999999046325684,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 3.5999999046325684,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "sonnet",
+  "reason": "handled: OSUR is already on the desk watch list (stop 3.85 close). Dossier #3001 found no WHO, UNICEF or Africa CDC tender in December 2026, and Ebola sales are not broken out of $30.9M quarterly revenue.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 3.6,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2124",
+  "ticker": "TSLA",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Used Cybertruck asking prices up 21% after Tesla wound down the model",
+  "acted": false,
+  "ref": 393.5199890136719,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 393.5199890136719,
+   "bench": 740.22998046875
+  },
+  "implied": null,
+  "stage": "sonnet",
+  "reason": "too_small: The 21% rise comes from an asking-price index with no sample size or method. The Cybertruck is a small share of Tesla sales, and the story was published Dec 20.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 393.51999,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": null,
+   "raw": null,
+   "sigma": null,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2125",
+  "ticker": "HNSA.ST",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Hansa imlifidase FDA CRL on 2026-12-18 over third-party plant cGMP, tied by analysts to the Simtra Halle warning letter",
+  "acted": false,
+  "ref": 29.18000030517578,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-23",
+   "close": 29.18000030517578,
+   "bench": 740.22998046875
+  },
+  "implied": null,
+  "stage": "sonnet",
+  "reason": "unproven: CRL dated 2026-12-18, so the news is already about 9 days old. Hansa declined to confirm the named site, and the Simtra link rests on analyst and trade coverage. Hansa's release says no clinical safety or efficacy deficiencies. No resubmission date or reinspection date is found.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 29.18,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": null,
+   "raw": null,
+   "sigma": null,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2126",
+  "ticker": "CAMX.ST",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Camurus CAM2029 CRL on 2026-12-19 tied to a former European contract manufacturer",
+  "acted": false,
+  "ref": 840.5,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-23",
+   "close": 840.5,
+   "bench": 740.22998046875
+  },
+  "implied": null,
+  "stage": "sonnet",
+  "reason": "old: The CRL was on 2026-12-19. Camurus has already replaced the manufacturer, and its release does not name the site. The Simtra link is unconfirmed and no size is given. No new filing has appeared since.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 840.5,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": null,
+   "raw": null,
+   "sigma": null,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2127",
+  "ticker": "TRMD",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "TORM freight benefit from Gulf of Oman tanker attacks of 2026-12-24",
+  "acted": false,
+  "ref": 38.13999938964844,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 38.13999938964844,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "sonnet",
+  "reason": "handled: TRMD was rejected on 27 Dec and is on the desk's recent watch list as killed or closed. December freight is falling, and Gulf-of-Oman share of TCE is not found. No UKMTO notice, war-risk quote or Brent move dated 26-27 Dec was found.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 38.14,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2128",
+  "ticker": "MFIC",
+  "stance": "watch_long",
+  "flagged": "2026-12-27",
+  "idea": "Ares Capital buys MidCap Financial for $1.21 cash plus $9.67 in Ares shares counted at book value; before closing MidCap must pay out untaxed profit, estimated at $1.51 a share in cash.",
+  "acted": false,
+  "ref": 9.899999618530273,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 9.899999618530273,
+   "bench": 740.22998046875
+  },
+  "thesis_id": 106,
+  "tier": "watch",
+  "source": "claude_code",
+  "confidence": 0.55,
+  "so_far": {
+   "now": 9.9,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2129",
+  "ticker": "PERI",
+  "stance": "long",
+  "flagged": "2026-12-27",
+  "idea": "Perion's owners vote on 31 December on Affle's $11.70 cash offer; the share trades at 11.17 because the market still prices the risk that it does not close.",
+  "acted": false,
+  "ref": 11.170000076293945,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 11.170000076293945,
+   "bench": 740.22998046875
+  },
+  "thesis_id": 107,
+  "tier": "small",
+  "source": "claude_code",
+  "confidence": 0.87,
+  "so_far": {
+   "now": 11.17,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2130",
+  "ticker": "SPWH",
+  "stance": "watch_long",
+  "flagged": "2026-12-27",
+  "idea": "Great Outdoors Group (Bass Pro Shops, Cabela's) buys Sportsman's Warehouse for $3.05 cash; its offer to the holders must start by 29 December.",
+  "acted": false,
+  "ref": 2.75,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 2.75,
+   "bench": 740.22998046875
+  },
+  "thesis_id": 108,
+  "tier": "watch",
+  "source": "claude_code",
+  "confidence": 0.64,
+  "so_far": {
+   "now": 2.75,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2131",
+  "ticker": "ACB",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Organigram buys Aurora Cannabis in January: C$3.75 cash plus 3.0431 Organigram shares each. Both votes passed on 23 December, regulators agreed; on 24 December the package was worth 4.6% more than the price",
+  "acted": false,
+  "ref": 4.269999980926514,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 4.269999980926514,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "Most of the gap is gone: it was about 17% on 10 December, before the votes. Two fifths of the package is Organigram stock at $0.61, which we may not sell short to cover ourselves (floor $5), and one bad day in it eats the rest. Prediction: gap under 1.5% on the last trading day, chance 0.85",
+  "source": "claude_code",
+  "so_far": {
+   "now": 4.27,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2132",
+  "ticker": "XPOF",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Fund 1, with about a fifth of Xponential Fitness in shares and swaps, offered $5.61 to $7.00 a share on 30 October; the price is $4.74",
+  "acted": false,
+  "ref": 4.739999771118164,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 4.739999771118164,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "It controls nothing and has no financing in place, the board has said nothing public in eight weeks, same-store sales fall 7.5% and there is $521m of debt on $200m of market value. The bidder has moved shares into swaps (9.9% to 8.4% held). Chance of a signed deal by early February about 0.15",
+  "source": "claude_code",
+  "so_far": {
+   "now": 4.74,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2133",
+  "ticker": "GTE",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Gran Tierra sold its South American fields for $1.33bn and buys back about a fifth of its shares at $9.95 to $10.95 until 19 January; the price stands at the floor of that range",
+  "acted": false,
+  "ref": 9.949999809265137,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 9.949999809265137,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "The rest is thin: the 2027 plan burns $47-57m, two unproven wells in Azerbaijan, Canada earns only $7-17m a year. I get about $11 a share, 5 to 8% above the price, so chance times move stays at or under 3",
+  "source": "claude_code",
+  "so_far": {
+   "now": 9.95,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2134",
+  "ticker": "GSHD",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Goosehead Insurance corrected its accounts late, costs grow 22% against core sales 13%",
+  "acted": false,
+  "ref": 38.20000076293945,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 38.20000076293945,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "claude_code",
+  "reason": "Traded value about $14m a day, under our $20m floor for shorts. The late report is now filed, so the trigger is behind us; it had already fallen 6.6% on 24 December",
+  "source": "claude_code",
+  "so_far": {
+   "now": 38.2,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2135",
+  "ticker": "RNGR",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "IES Holdings (8.9%) now pushes Ranger Energy openly for a bigger buyback",
+  "acted": false,
+  "ref": 11.520000457763672,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 11.520000457763672,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "Effect too small: a somewhat bigger buyback in a stock that trades about $3m a day. Chance times move about 3 at best",
+  "source": "claude_code",
+  "so_far": {
+   "now": 11.52,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2136",
+  "ticker": "SPG.DE",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Springer Nature's platforms have been down since 24 December. Prediction: at or under 24.00 euros by 8 January",
+  "acted": false,
+  "ref": 25.0,
+  "benchmark": "^GDAXI",
+  "base": {
+   "day": "2026-12-23",
+   "close": 25.0,
+   "bench": 26305.619140625
+  },
+  "implied": "short",
+  "stage": "claude_code",
+  "reason": "Only a prediction (chance 0.55): about 1.5m euros traded a day, and the company statement was read second-hand. Wrong if the sites are back by 29 December and it holds above 24.50",
+  "source": "claude_code",
+  "so_far": {
+   "now": 25.0,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2137",
+  "ticker": "WCN",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Waste Connections: landfill emergency declared on 24 December after the close, orders by the environment agency. Prediction: 5% behind WM and RSG by 12 February",
+  "acted": false,
+  "ref": 174.82000732421875,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 174.82000732421875,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "claude_code",
+  "reason": "Only a prediction (chance 0.55): the gap to WM and RSG is already about $4.6bn against my guess of $1.1bn of cost, so chance times move is 1.6",
+  "source": "claude_code",
+  "so_far": {
+   "now": 174.82001,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2138",
+  "ticker": "SMCI",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Super Micro asks holders on 4 February to raise the allowed shares from 1.0bn to 1.75bn, after a rise of 31% in ten days",
+  "acted": false,
+  "ref": 27.68000030517578,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 27.68000030517578,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "claude_code",
+  "reason": "It says it has no current plan to issue, and no date forces a sale. A guess about intentions in a stock that swings this much is not a reason",
+  "source": "claude_code",
+  "so_far": {
+   "now": 27.68,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2139",
+  "ticker": "FRO",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Tanker owners earn far more than their price suggests while the Gulf stays closed",
+  "acted": false,
+  "ref": 51.31999969482422,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 51.31999969482422,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "Chance 0.55 for 7-8%, so 2.5, under 3. It has already risen 24% since 15 December. After 18 earlier surges like this the group was only 1.1% higher ten sessions on",
+  "source": "claude_code",
+  "so_far": {
+   "now": 51.32,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2140",
+  "ticker": "NAT",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Nordic American Tankers rose 19% in five days while rates for its own ship class fell. Prediction: 4% behind FRO, DHT, INSW and TNK in ten sessions",
+  "acted": false,
+  "ref": 7.610000133514404,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 7.610000133514404,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "claude_code",
+  "reason": "Only a prediction (chance 0.55): the vice-chairman bought 500,000 shares on 21 December, and past spikes of this stock faded only about 1%",
+  "source": "claude_code",
+  "so_far": {
+   "now": 7.61,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2141",
+  "ticker": "VG",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Venture Global earns $600-650m more or less for each dollar in the gas price in 2027, and European gas fell 18% in ten sessions while the stock rose",
+  "acted": false,
+  "ref": 11.5600004196167,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 11.5600004196167,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "claude_code",
+  "reason": "The gap is smaller than it looks: allowing for the rise of energy shares the stock is 7% ahead of gas, and in the past two years such a gap was followed by gains as often as by falls. 74% of 2027 cargoes are sold ahead",
+  "source": "claude_code",
+  "so_far": {
+   "now": 11.56,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2142",
+  "ticker": "MOS",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Mosaic: sulphur has halved, worth about $1bn a year against today's contract price and a market value of $7.1bn",
+  "acted": false,
+  "ref": 22.420000076293945,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 22.420000076293945,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "The market already expects about $600m more profit in 2027, as much as I get after lower phosphate prices. Would change my mind: the first-quarter Tampa sulphur contract at $400 or less while phosphate stays above $750 a tonne",
+  "source": "claude_code",
+  "so_far": {
+   "now": 22.42,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2143",
+  "ticker": "IVN.TO",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Ivanhoe sells smelter acid at $915 a tonne; contracts reprice around February after sulphur halved. Prediction: 5% behind copper miners (COPX) by 18 February",
+  "acted": false,
+  "ref": 6.099999904632568,
+  "benchmark": "^GSPTSE",
+  "base": {
+   "day": "2026-12-24",
+   "close": 6.099999904632568,
+   "bench": 35460.30078125
+  },
+  "implied": "short",
+  "stage": "claude_code",
+  "reason": "Only a prediction (chance 0.5): priced under US$5, and no December price for acid in Congo was found. Wrong if new contracts stay above $800",
+  "source": "claude_code",
+  "so_far": {
+   "now": 6.1,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2144",
+  "ticker": "PLS.AX",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Zimbabwe bans exports of lithium concentrate from 1 January, up to 8% of world supply",
+  "acted": false,
+  "ref": 2.8399999141693115,
+  "benchmark": "^AXJO",
+  "base": {
+   "day": "2026-12-24",
+   "close": 2.8399999141693115,
+   "bench": 9026.900390625
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "A committee of five ministries is reviewing a delay, February's halt became quotas by April, and it is up 18% in ten days. I put strict enforcement at 0.35 to 0.4",
+  "source": "claude_code",
+  "so_far": {
+   "now": 2.84,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2145",
+  "ticker": "ZTS",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Screwworm in US cattle sells more Zoetis treatments",
+  "acted": false,
+  "ref": 84.3499984741211,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 84.3499984741211,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "My guess is $15-20m a year, 0.2% of sales, and it has already risen 7% in five days",
+  "source": "claude_code",
+  "so_far": {
+   "now": 84.35,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2146",
+  "ticker": "BAVA.CO",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Mpox spreads in the US and Brazil orders vaccine",
+  "acted": false,
+  "ref": 264.6000061035156,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-23",
+   "close": 264.6000061035156,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "About 56 US cases a week and no wider vaccination advice; Brazil's order is about 1% of sales",
+  "source": "claude_code",
+  "so_far": {
+   "now": 264.60001,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2147",
+  "ticker": "PAYTM.NS",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "India's 30% limit on a payment app's share takes effect on 31 December and would hold back PhonePe and Google Pay",
+  "acted": false,
+  "ref": 1611.0,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 1611.0,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "Reports say it will be put off a fourth time, no notice has come, and the fee Paytm hopes for was just postponed without a date",
+  "source": "claude_code",
+  "so_far": {
+   "now": 1611.0,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2148",
+  "ticker": "ENSG",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Nursing-home operators cannot use PointClickCare after an outage",
+  "acted": false,
+  "ref": 201.72999572753906,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 201.72999572753906,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "claude_code",
+  "reason": "No company has named a cost. Look again only if the system is still down around 5 January",
+  "source": "claude_code",
+  "so_far": {
+   "now": 201.73,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2149",
+  "ticker": "RDNT",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "RadNet had an outage of its systems",
+  "acted": false,
+  "ref": 62.95000076293945,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 62.95000076293945,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "claude_code",
+  "reason": "The company says it is not material, and nothing found says otherwise",
+  "source": "claude_code",
+  "so_far": {
+   "now": 62.95,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2150",
+  "ticker": "RGP",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Resources Connection sells its consulting arm for $60m, about as much as the whole company was worth, and has two activists on board",
+  "acted": false,
+  "ref": 2.869999885559082,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 2.869999885559082,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "Results on 6 January: six of the last eight results days fell, 13% on average. The company's own forecast means a loss of about $5m in the quarter. After the sale we count $3.10 to 3.35 of cash a share. Look again on 7 January, buy only if cash before the sale is $50m or more and the price is clearly under $3.10",
+  "source": "claude_code",
+  "so_far": {
+   "now": 2.87,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2151",
+  "ticker": "EVGO",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "LS Power, which controls EVgo, offered the other shareholders $2.00 cash on 2 November; price $1.49. Prediction: no signed deal by 5 February, chance 0.8",
+  "acted": false,
+  "ref": 1.4900000095367432,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 1.4900000095367432,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "49 earlier offers by controlling owners: 68% were signed in the end, but only about 17% this fast, 10% were withdrawn. Expected gain at 1.49 between minus 1 and plus 3.5%. Fair from about $1.30. The company also cut its 2026 sales forecast",
+  "source": "claude_code",
+  "so_far": {
+   "now": 1.49,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2152",
+  "ticker": "VNDA",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Bausch Health offers $7.00 cash for Vanda, price 5.17. Prediction: no signed deal by 7 February, chance 0.88",
+  "acted": false,
+  "ref": 5.170000076293945,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 5.170000076293945,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "The board said no unanimously and put up a poison pill. The same board refused 7.25 to 7.75 in 2024 and the share drifted down. The FDA has just turned down a drug, and the company burns about $30m a quarter",
+  "source": "claude_code",
+  "so_far": {
+   "now": 5.17,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2153",
+  "ticker": "SEER",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Seer buys back up to $40m of its shares at 2.05 to 2.35, price 1.95, cash about $3.52 a share",
+  "acted": false,
+  "ref": 1.9500000476837158,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 1.9500000476837158,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "Our account cannot hand shares in to the offer, it can only sell in the market. The offer ends on 29 December and the support goes with it. Not later either: after 135 such offers the shares fell 3.5% behind in 20 sessions (forced_sellers.md). It also trades only about $2m a day",
+  "source": "claude_code",
+  "so_far": {
+   "now": 1.95,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2154",
+  "ticker": "KNOP",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "The parent Knutsen NYK offers $12.50 a unit for KNOT Offshore Partners, price 11.72",
+  "acted": false,
+  "ref": 11.720000267028809,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 11.720000267028809,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "Not binding, and a signed deal before February is unlikely. The gap of 6.7% is thin against a fall to about 9.50 to 10 if the offer goes away",
+  "source": "claude_code",
+  "so_far": {
+   "now": 11.72,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2155",
+  "ticker": "KLXE",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Steel Partners offers $1.25 cash for KLX Energy, price 1.10, and wants an answer by 28 December",
+  "acted": false,
+  "ref": 1.100000023841858,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 1.100000023841858,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "Only a letter, subject to a look at the books and to the board dropping its poison pill. Heavy debt, a reverse split because of Nasdaq's $1 rule, price 0.85 before the offer. A no from the board costs more than a yes brings",
+  "source": "claude_code",
+  "so_far": {
+   "now": 1.1,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2156",
+  "ticker": "ZIM",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Hapag-Lloyd buys ZIM for $35 cash, price 33.33. Israel must agree; the buyers have improved their plan for the Israeli part, and new ministers now decide",
+  "acted": false,
+  "ref": 33.33000183105469,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 33.33000183105469,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "The gap of 5% hangs on one political decision without a date; the contract runs to 17 February and then by itself to 30 June. No way for us to judge it better than the market, and the fall without the deal would be several times the gain",
+  "source": "claude_code",
+  "so_far": {
+   "now": 33.33,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2157",
+  "ticker": "INMD",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "InMode's chief executive offered $16.20 a share",
+  "acted": false,
+  "ref": 12.220000267028809,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 12.220000267028809,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "Stale: the offer ran out on 15 September and was not renewed. The board's committee is still looking at other options, nothing dated",
+  "source": "claude_code",
+  "so_far": {
+   "now": 12.22,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2158",
+  "ticker": "CMRC",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Haveli buys Commerce.com for $4.15 cash; price 4.16",
+  "acted": false,
+  "ref": 4.159999847412109,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 4.159999847412109,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "A cent above the offer already. Only a higher bid would pay: Rezolve's share offer was turned down in April, no search for others is planned, and the break-up fee is $14m. Expected gain about zero",
+  "source": "claude_code",
+  "so_far": {
+   "now": 4.16,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2159",
+  "ticker": "BEP",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Brookfield Renewable merged its two shares into one and fell 5.2% more than its peers on 24 December, with 8.5m shares in the closing auction: index funds sold",
+  "acted": false,
+  "ref": 34.61000061035156,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 34.61000061035156,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "988 such falls on index days since 2014 did not come back: -0.05% after five sessions, -0.36% after ten (forced_sellers.md)",
+  "source": "claude_code",
+  "so_far": {
+   "now": 34.61,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2160",
+  "ticker": "DLNG",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Dynagas LNG: a UK ban leaves two ships for Russia's Yamal plant (34% of sales) without insurance from 1 January; price 3.03. Prediction: insurers from other countries are found by mid-January and the next report confirms it, chance 0.7",
+  "acted": false,
+  "ref": 3.0299999713897705,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 3.0299999713897705,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "Not tradable for us: about $0.1m a day against our floor of $2m. Six sister ships have already moved to insurers in Japan and Norway, and the company seems to cover its debts even without these two contracts",
+  "source": "claude_code",
+  "so_far": {
+   "now": 3.03,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2161",
+  "ticker": "DIN",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Arkhouse and Cobblers Cove bid $39 for Dine Brands (Applebee's, IHOP), then sold shares themselves at 37.50 to 39 on 9 to 18 November. Prediction: no signed deal and at or under $33 by 5 February, chance 0.5",
+  "acted": false,
+  "ref": 36.15999984741211,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 36.15999984741211,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "claude_code",
+  "reason": "Only a prediction: about $10m a day is under our floor of $20m for shorts, and a higher bid would hurt. They say they sold shares because a poison pill stops them from swapping positions. The board has already said no",
+  "source": "claude_code",
+  "so_far": {
+   "now": 36.16,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2162",
+  "ticker": "KBR",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "KBR hands its holders 80% of its government business (Trinzic) on 4 January: owners who never wanted the shares might dump them",
+  "acted": false,
+  "ref": 36.33000183105469,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 36.33000183105469,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "63 spin-offs since 2014: no clear pattern for the new share in its first weeks, and +0.2% for the parent in the last week before (forced_sellers.md)",
+  "source": "claude_code",
+  "so_far": {
+   "now": 36.33,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2163",
+  "ticker": "LCII",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "LCI is bought by Patrick for 1.244 Patrick shares: worth 1.6% more than the price",
+  "acted": false,
+  "ref": 97.31999969482422,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 97.31999969482422,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "Both votes are through, only the authorities are left, and the rest is thin for a deal that may take until June",
+  "source": "claude_code",
+  "so_far": {
+   "now": 97.32,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2164",
+  "ticker": "HELE",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "The owner of Remington (Spectrum Brands and Oaktree) offers $37 cash for Helen of Troy, price 34.31",
+  "acted": false,
+  "ref": 34.310001373291016,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 34.310001373291016,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "The board refused twice and calls it far too low, the bidder has not moved since 12 November. Before the offer it stood near 28; the next results may move it more than the bid",
+  "source": "claude_code",
+  "so_far": {
+   "now": 34.31,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2165",
+  "ticker": "CARS",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Capital One buys Cars.com for $17.00 cash, price 17.01",
+  "acted": false,
+  "ref": 17.010000228881836,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 17.010000228881836,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "Nothing left: a cent above the offer, and the approvals take until spring",
+  "source": "claude_code",
+  "so_far": {
+   "now": 17.01,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2166",
+  "ticker": "IMBBY",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Imperial Brands receipts trade below the London share; a firm offer must come by 15 January",
+  "acted": false,
+  "ref": 47.02000045776367,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 47.02000045776367,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "413 earlier gaps of this kind did not pay after costs, and nothing dated in our favour before the 15th",
+  "source": "claude_code",
+  "so_far": {
+   "now": 47.02,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2167",
+  "ticker": "HLAG.DE",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Container lines earn more while ships go round Africa",
+  "acted": false,
+  "ref": 130.10000610351562,
+  "benchmark": "^GDAXI",
+  "base": {
+   "day": "2026-12-23",
+   "close": 130.10000610351562,
+   "bench": 26305.619140625
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "Ten years of data show nothing: after jumps in freight rates the shares did no better than before, and futures expect falling rates",
+  "source": "claude_code",
+  "so_far": {
+   "now": 130.10001,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2168",
+  "ticker": "NEXI.MI",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Hackers took card data from Nexi, which handles card payments for most Italian banks; told to the public on 25 December, Milan opens again on the 28th",
+  "acted": false,
+  "ref": 4.465000152587891,
+  "benchmark": "^STOXX50E",
+  "base": {
+   "day": "2026-12-23",
+   "close": 4.465000152587891,
+   "bench": 6257.18994140625
+  },
+  "implied": "short",
+  "stage": "claude_code",
+  "reason": "Nexi speaks of about 42,000 payments out of some 42 billion a year, and says strong authentication stops their use. Too small to touch profits; a fine from the data protection office would come much later. Would change my mind: a much larger number",
+  "source": "claude_code",
+  "so_far": {
+   "now": 4.465,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2169",
+  "ticker": "BLKB",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Blackbaud bought 8 million of its own shares, about 18%, from the investor Clearlake at 51.77 on 1 December, with borrowed money. The share now costs 46.72",
+  "acted": false,
+  "ref": 46.720001220703125,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 46.720001220703125,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "Fewer shares should lift profit per share by roughly a tenth, but nobody has to notice before the outlook for 2027 with the results in February, outside our window. Clearlake still has 1.75m shares it may sell and no longer has to report. Look again before the February results",
+  "source": "claude_code",
+  "so_far": {
+   "now": 46.72,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2170",
+  "ticker": "MTO.L",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "OCS buys Mitie for 218.5p in cash, price 212. The competition authority's first decision is due by 20 January",
+  "acted": false,
+  "ref": 212.0,
+  "benchmark": "^FTSE",
+  "base": {
+   "day": "2026-12-24",
+   "close": 212.0,
+   "bench": 10938.0
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "2.5% left after stamp duty, and 29% to lose. That needs 92% certainty to break even, about what I would give it, and the court date after the decision is not set",
+  "source": "claude_code",
+  "so_far": {
+   "now": 212.0,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2171",
+  "ticker": "EZJ.L",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Apollo buys easyJet for 715p in cash, price 696. The EU's merger decision is due by 25 January",
+  "acted": false,
+  "ref": 695.7999877929688,
+  "benchmark": "^FTSE",
+  "base": {
+   "day": "2026-12-24",
+   "close": 695.7999877929688,
+   "bench": 10938.0
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "2.3% left after stamp duty against 43% to lose, and the separate check who may own an EU airline is still open without a date",
+  "source": "claude_code",
+  "so_far": {
+   "now": 695.79999,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2172",
+  "ticker": "FPR.AX",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "SG Fleet buys FleetPartners for A$5.30 in cash, price A$5.01. The competition authority's first decision is due by 5 February, the vote is on 9 February",
+  "acted": false,
+  "ref": 5.010000228881836,
+  "benchmark": "^AXJO",
+  "base": {
+   "day": "2026-12-24",
+   "close": 5.010000228881836,
+   "bench": 9026.900390625
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "Two direct rivals merge, so a long second inquiry is a real risk. 44% to lose against 5.8% to gain needs 88% certainty, about what a researcher gave it. Money only on 31 March, after our six weeks, and about $1.3m a day traded is too thin for our rules",
+  "source": "claude_code",
+  "so_far": {
+   "now": 5.01,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2173",
+  "ticker": "4626.T",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "KKR buys Taiyo Holdings for 4,750 yen in cash, price 4,575. The start of the offer is planned for early February",
+  "acted": false,
+  "ref": 4575.0,
+  "benchmark": "^N225",
+  "base": {
+   "day": "2026-12-25",
+   "close": 4575.0,
+   "bench": 60245.0390625
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "The start has already slipped twice, from October to November to February, and China's approval is open. 3.8% to gain, paid around March at best. Would change my mind: China clears it and the start date is fixed",
+  "source": "claude_code",
+  "so_far": {
+   "now": 4575.0,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2174",
+  "ticker": "MYX.AX",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Gedeon Richter buys Mayne Pharma for A$6.40 in cash, price A$6.20. The vote is on 3 February",
+  "acted": false,
+  "ref": 6.199999809265137,
+  "benchmark": "^AXJO",
+  "base": {
+   "day": "2026-12-24",
+   "close": 6.199999809265137,
+   "bench": 9026.900390625
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "The vote is not the hurdle, the Treasurer is: they blocked the last buyer in 2025 and no date for the new decision is known. 3.2% to gain, 48% to lose, money on 2 April, and under $2m a day is traded",
+  "source": "claude_code",
+  "so_far": {
+   "now": 6.2,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2175",
+  "ticker": "EQNR",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "The EU bans Russian gas shipped under long contracts from 1 January, about 15.5 million tonnes a year, while its stores are only 55% full",
+  "acted": false,
+  "ref": 38.540000915527344,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 38.540000915527344,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "Public for a year and in the gas price, which still fell from 87 to 64 euros in December on hopes for Hormuz. The EU said on 17 December the ban stands. No fact of ours that gas traders lack. Would change my mind: Russia's Arctic plant cuts output because its ice ships cannot make the longer trips",
+  "source": "claude_code",
+  "so_far": {
+   "now": 38.54,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2176",
+  "ticker": "AMR",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "A 100% tariff on anthracite coal from 11 January. Shares of US steelmaking-coal miners rose with it, though they dig a different coal; no US anthracite miner is listed",
+  "acted": false,
+  "ref": 151.32000732421875,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 151.32000732421875,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "claude_code",
+  "reason": "The rise is small once the market is taken off: the S&P gained about 5% in the same days. No date on which the mistake would be noticed. Written down to see whether AMR falls behind HCC and the market by the end of January",
+  "source": "claude_code",
+  "so_far": {
+   "now": 151.32001,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2177",
+  "ticker": "LPG",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Dorian LPG has over 99% of this quarter's ship days booked above $116,000, analysts assume about $70,000 for the next one, and a dry Panama Canal means longer trips for gas ships",
+  "acted": false,
+  "ref": 50.09000015258789,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 50.09000015258789,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "Gas carriers kept their 3 canal slots a day in September's cut. Newest bookings equal about $114,000 a day, down from $211,000 on 11 December. The gap to the analysts is worth 2% of the price and only shows in May. Sum over the cases: 48.8 against 50.09. Would change my mind: 45 or less, after a week of rising rates",
+  "source": "claude_code",
+  "so_far": {
+   "now": 50.09,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2178",
+  "ticker": "BHF",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Fell 35% after its cash deal was ended; another bidder once named a higher price.",
+  "acted": false,
+  "ref": 28.43000030517578,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 28.43000030517578,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "Sceptic: that bid is old, S&P and Moody's cut the insurers, two big sellers stopped selling its annuities, capital really near 370%, no dated event before February. 36 broken deals: the weeks after the first shock averaged -0.6%. Look again at $23 or on a priced bid.",
+  "source": "claude_code",
+  "so_far": {
+   "now": 28.43,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2179",
+  "ticker": "GPRO",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Merger pays about $0.99 in cash plus a tenth of a share against a price of $0.71.",
+  "acted": false,
+  "ref": 0.7120000123977661,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 0.7120000123977661,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "Under our $1 floor. The $395M that pays for it runs out on 31 December, before the vote of 4 January.",
+  "source": "claude_code",
+  "so_far": {
+   "now": 0.712,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2180",
+  "ticker": "RWAY",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Offer to buy Runway Growth shares at $7.00, above the price.",
+  "acted": false,
+  "ref": 6.289999961853027,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 6.289999961853027,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "The offer covers only 4.8% of the shares, so most of what is handed in comes back. It runs to 11 March.",
+  "source": "claude_code",
+  "so_far": {
+   "now": 6.29,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2181",
+  "ticker": "IMXI",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "International Money Express fell after Western Union's purchase was ended.",
+  "acted": false,
+  "ref": 4.880000114440918,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 4.880000114440918,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "No other bidder. The finance chief and the president are leaving, three directors too.",
+  "source": "claude_code",
+  "so_far": {
+   "now": 4.88,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2182",
+  "ticker": "CART",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Cash deal at $65 against a price of $56.50.",
+  "acted": false,
+  "ref": 56.5,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 56.5,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "Closes only at the end of 2027 and hangs on the regulators. The gap is pay for a long wait, nothing in it moves within six weeks.",
+  "source": "claude_code",
+  "so_far": {
+   "now": 56.5,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2183",
+  "ticker": "SHLS",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Shoals against its peers in solar parts.",
+  "acted": false,
+  "ref": 6.809999942779541,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 6.809999942779541,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "Only works as two trades against each other, which the desk cannot place as one. No date.",
+  "source": "claude_code",
+  "so_far": {
+   "now": 6.81,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2184",
+  "ticker": "PWP",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Perella Weinberg fell 26% when two senior health bankers were said to leave for Evercore.",
+  "acted": false,
+  "ref": 8.0600004196167,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 8.0600004196167,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "The fall has the right reason: a small adviser is its people, and it already failed to keep others. Nothing dated turns it around.",
+  "source": "claude_code",
+  "so_far": {
+   "now": 8.06,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2185",
+  "ticker": "PLAB",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Photronics fell 23% after beating estimates.",
+  "acted": false,
+  "ref": 19.020000457763672,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 19.020000457763672,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "The forecast for the next quarter was cut because memory chip makers order fewer masks. A right reason, and still true.",
+  "source": "claude_code",
+  "so_far": {
+   "now": 19.02,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2186",
+  "ticker": "SGRY",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Surgery Partners has a signed $25 cash deal; a rival renewed $28 plus a waiting fee on 22 December. The share costs 27.75.",
+  "acted": false,
+  "ref": 27.75,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 27.75,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "36 earlier cases with a higher rival, five and a half weeks on: +0.7% on average, typical case -0.3%, 17 up. Where the board feared the rival could not close: 2 of 10 up. The rival's deal would take 12 to 18 months; back at the signed price means -10%. My sum of the cases gives about 27.2. Neither side pays.",
+  "source": "claude_code",
+  "so_far": {
+   "now": 27.75,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2187",
+  "ticker": "TRLV",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Trulieve sells only medical cannabis, which the DEA judge's ruling of 18 December leaves alone, yet it fell 27%. A cannabis fund that must pay out its investors was selling it.",
+  "acted": false,
+  "ref": 8.039999961853027,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 8.039999961853027,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "Same day the US tax office (Notice 2027-6) said tax relief does not reach back to earlier years: Trulieve has $625M of those open, about its whole fall in value. The fund made only 8% of that week's volume. A rise in Florida volumes is real (+16%) but was not proven to bring money. Sceptic: 42% up 15% first, 48% down 12% first. No gain.",
+  "source": "claude_code",
+  "so_far": {
+   "now": 8.04,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2188",
+  "ticker": "ZGN",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Zegna fell 24% in ten sessions on four times the volume without any news, and the selling dried up from 22 December: a forced seller may be done.",
+  "acted": false,
+  "ref": 9.75,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 9.75,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "No proof of who sold. The same pattern in 374 cases since 2014 was up after ten sessions in 49%, so 'the seller is done' is no reason to buy. Cucinelli and Ferragamo fell 12 to 14% in the same days, so part of it is the sector. The family's filings of 21 December are only old loyalty votes converting.",
+  "source": "claude_code",
+  "so_far": {
+   "now": 9.75,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2189",
+  "ticker": "VSNT",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Blavatnik's Access Industries buys the Versant shares that carry a third of the votes (22 December). A new controlling holder could merge or sell the cable channels.",
+  "acted": false,
+  "ref": 42.7400016784668,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 42.7400016784668,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "The price is not published, the closing is only due in the first quarter, and the filing says nothing changes in management or operations. Up 12% since the week before. Nothing dated falls within the 42 days we may hold.",
+  "source": "claude_code",
+  "so_far": {
+   "now": 42.74,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2190",
+  "ticker": "FRVO",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Fervo Energy is up 80% in three weeks after a US loan commitment of up to $4.8 billion.",
+  "acted": false,
+  "ref": 17.280000686645508,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 17.280000686645508,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "Plain, public cause and already in the price; the loan is conditional and no money flows before it closes.",
+  "source": "claude_code",
+  "so_far": {
+   "now": 17.28,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2191",
+  "ticker": "GGAL",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Argentina's banks bounced 14% in ten sessions from a 40% fall as country risk eased before the bond payment of January.",
+  "acted": false,
+  "ref": 31.959999084472656,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 31.959999084472656,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "A bet on the whole country with a well-known cause (credit line, IMF money, talk of bond buying). We know nothing here that the bond market does not.",
+  "source": "claude_code",
+  "so_far": {
+   "now": 31.96,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2192",
+  "ticker": "SATA",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Strive pays a high fixed dividend and buys its own preferred back; at 83 it looks cheap against a face value of 100.",
+  "acted": false,
+  "ref": 82.94999694824219,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 82.94999694824219,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "Same backing in June also traded at 83.5. 6.6% above the line bitcoin implies. The company would rather raise the rate than buy back. Backing only 1.25 times. Average outcome +1.5%. Look again if a weekly filing shows fewer than 14,030,176 shares.",
+  "source": "claude_code",
+  "so_far": {
+   "now": 82.95,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2193",
+  "ticker": "SAIC",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "US security agencies urged faster change to new encryption; the software names ran, SAIC gave its 13% jump back although it raised its forecast.",
+  "acted": false,
+  "ref": 147.86000061035156,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 147.86000061035156,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "It fell for a plain reason: next year's free cash guided to $530M from about $600M, growth of 2%, one programme costing $200-300M of sales, new finance chief. The encryption order is only $62M. No date before March.",
+  "source": "claude_code",
+  "so_far": {
+   "now": 147.86,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2194",
+  "ticker": "MUSA",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "The gap between pump and wholesale petrol prices on the Gulf Coast is 63 cents against 40-43 in the last two quarters: fat margins for Murphy USA.",
+  "acted": false,
+  "ref": 485.9100036621094,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 485.9100036621094,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "The gap does explain the margin (r 0.70) but not the share into its results: 52 quarters, r 0.02 to 0.28; fourth quarters averaged -3.7% against the market.",
+  "source": "claude_code",
+  "so_far": {
+   "now": 485.91,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2195",
+  "ticker": "WERN",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "The gap between pump and wholesale diesel is a record $1.72: truckers buy wholesale and are paid by the pump price.",
+  "acted": false,
+  "ref": 26.25,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 26.25,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "Only five earlier jumps of 15 cents or more: truckers -0.5% against the market afterwards; in the closest case (spring 2026) they fell 3 to 24%.",
+  "source": "claude_code",
+  "so_far": {
+   "now": 26.25,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2196",
+  "ticker": "RWT",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Redwood gives up its property-fund status and books a tax gain of $0.73-0.77 a share on a price of 2.45; funds that must hold such trusts sell.",
+  "acted": false,
+  "ref": 2.450000047683716,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 2.450000047683716,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "One-for-five reverse split on 31 December: our own rule bars buying for 14 days. The forced selling is still ahead. Look again in late January.",
+  "source": "claude_code",
+  "so_far": {
+   "now": 2.45,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2197",
+  "ticker": "BSBR",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Santander offers 0.4246 of its own share for each Santander Brasil share, worth $4.86 against a price of 4.82, until 28 January.",
+  "acted": false,
+  "ref": 4.820000171661377,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 4.820000171661377,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "Under 1% to earn, and it needs a short in Santander against it, which this account cannot hold next to it.",
+  "source": "claude_code",
+  "so_far": {
+   "now": 4.82,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2198",
+  "ticker": "UNF",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "UniFirst has halved since the US and seven states sued to stop Cintas buying it for $331 a share; if the deal dies Cintas owes it $350M ($19 a share).",
+  "acted": false,
+  "ref": 192.57000732421875,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 192.57000732421875,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "Trial only on 14 June 2027. Without the deal I make it 168 to 180 including the fee, so 192 already holds only a small chance of a win. No date inside six weeks.",
+  "source": "claude_code",
+  "so_far": {
+   "now": 192.57001,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2199",
+  "ticker": "SLAB",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Texas Instruments pays $231 cash for Silicon Labs; the share is 224.75 and China took up its review in August.",
+  "acted": false,
+  "ref": 224.75,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 224.75,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "2.8% to earn against about -39% if it fails (it stood near 137 before). China's 180 days run into February; no sign yet that it will be done in our six weeks.",
+  "source": "claude_code",
+  "so_far": {
+   "now": 224.75,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2200",
+  "ticker": "GIL",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "On 18 December the US trade court opened refunds of old tariff payments (over $30 billion) to importers who never sued.",
+  "acted": false,
+  "ref": 34.52000045776367,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 34.52000045776367,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "372 company reports read: nearly all have their money already. What is still owed is 0 to 5% of the value of any share we could trade (Gildan $18M, MasterBrand $2.8M). Payments not before March.",
+  "source": "claude_code",
+  "so_far": {
+   "now": 34.52,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2201",
+  "ticker": "STRD",
+  "stance": "watch_long",
+  "flagged": "2026-12-27",
+  "idea": "Strategy has bought back about $4 billion of its STRC preferred since July and carried it back to 98.76. The same programme may also buy STRD, the junior preferred, which costs 67 cents on the dollar.",
+  "acted": false,
+  "ref": 66.9800033569336,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 66.9800033569336,
+   "bench": 740.22998046875
+  },
+  "thesis_id": 109,
+  "tier": "watch",
+  "source": "claude_code",
+  "confidence": 0.6,
+  "so_far": {
+   "now": 66.98,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2202",
+  "ticker": "XMPT",
+  "stance": "long",
+  "flagged": "2026-12-27",
+  "idea": "People are selling US city-bond funds at a loss before 31 December for tax, on top of record bond supply and five weeks of outflows. XMPT, a basket of about 38 such funds, is down 15% this year and trades at twice its usual volume.",
+  "acted": false,
+  "ref": 18.600000381469727,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 18.600000381469727,
+   "bench": 740.22998046875
+  },
+  "thesis_id": 110,
+  "tier": "small",
+  "source": "claude_code",
+  "confidence": 0.7,
+  "so_far": {
+   "now": 18.6,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2203",
+  "ticker": "FRSH",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Ivanti switched off its whole cloud service desk on 21 December after stolen customer credentials; a rebuild is needed and no date is given. Freshworks sells the nearest replacement and its share has not moved (10.65 to 10.45).",
+  "acted": false,
+  "ref": 10.449999809265137,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 10.449999809265137,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "claude_code",
+  "reason": "No report of a customer changing yet. My rough guess, not a sourced figure: even a fifth of Ivanti's cloud customers would add only 2 to 3% to Freshworks' sales, and such a change takes months. Look again at its results in February, or earlier if Ivanti is still down in mid-January.",
+  "source": "claude_code",
+  "so_far": {
+   "now": 10.45,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2204",
+  "ticker": "FRO",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Second tanker hits mine near Hormuz; tanker owners gain from disrupted supply and higher rates",
+  "acted": false,
+  "ref": 51.31999969482422,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 51.31999969482422,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "sonnet",
+  "reason": "handled: The desk judged this story on 27 Dec (claude_code: chance 0.55 for 7-8%, under the 3 threshold; FRO already +24% since 15 Dec) and rejected FRO on 23 Dec. No filing or official decision since. Close 51.32 on 24 Dec, no full session since, so the move is not yet priced but nothing new either.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 51.32,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2205",
+  "ticker": "INSW",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Hormuz tanker fires lift tanker rates",
+  "acted": false,
+  "ref": 109.30999755859375,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 109.30999755859375,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "sonnet",
+  "reason": "handled: INSW is already on the desk list as watch/open and was researched in the last 7 days. The same story again is not a material change, and the IRGC mine claim remains unverified.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 109.31,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2206",
+  "ticker": "EBS",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Retail biodefense buying on Ebola and Russian plague headlines, in a thinly traded stock with no licensed Bundibugyo product.",
+  "acted": false,
+  "ref": 5.610000133514404,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 5.610000133514404,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "readers",
+  "reason": "readers would not both trade (neither would). The outbreak is long-running public news and Emergent's Ebola antibody targets Zaire, not Bundibugyo. The stock is already up 15% in five days. Plague headlines and the Saudi approval give some momentum, but retail spikes usually fade, so there is little edge.",
+  "source": "readers",
+  "lead_id": 2536,
+  "so_far": {
+   "now": 5.61,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2207",
+  "ticker": "NVDA",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "The S&P credit downgrade hit on 22 December and was fully recovered within a session, leaving a rebound against target cuts and chip controls.",
+  "acted": false,
+  "ref": 141.8300018310547,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 141.8300018310547,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "readers",
+  "reason": "readers would not both trade (one would). The downgrade is real per Yahoo headlines but stale: shares fell to 134.9, then closed at 141.8. Absorbing bad news after a 38% slide leans mildly long. Weak semis, chip controls and target cuts offset that, so no clear edge.",
+  "source": "readers",
+  "lead_id": 2539,
+  "so_far": {
+   "now": 141.83,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2208",
+  "ticker": "HNSA.ST",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Manufacturing-only rejection delays the US launch by an unknown time; the stock is down 37.6% and may be near the end of forced selling.",
+  "acted": false,
+  "ref": 29.18000030517578,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-23",
+   "close": 29.18000030517578,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "cards",
+  "reason": "readers would not both trade (neither would). real, but the odds and the size do not beat the costs: Down 37.6% since 2026-12-04, still falling 3.6% on 2026-12-23; 5.1% daily volatility against a 53% chance and no dated catalyst.",
+  "source": "cards",
+  "card": 185,
+  "via": "free",
+  "should": "Hansa publicly gives a resubmission path or timetable for imlifidase in the US, with no new clinical trial demanded by the FDA.",
+  "by": "2027-02-07",
+  "p_happens": 0.4,
+  "so_far": {
+   "now": 29.18,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2209",
+  "ticker": "WCN",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "State emergency raises the odds of larger remediation or relocation costs at Chiquita Canyon, but no amount has been ordered.",
+  "acted": false,
+  "ref": 174.82000732421875,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 174.82000732421875,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "cards",
+  "reason": "readers would not both trade (neither would). too small for this company: My guess of $200-400M extra cost is only 0.5-0.9% of the $43.74B market value; the 2026-12-24 proclamation shows no cost order.",
+  "source": "cards",
+  "card": 154,
+  "via": "free",
+  "should": "A state, federal or county body issues a new order making Waste Connections pay for relocation or added remediation at Chiquita Canyon.",
+  "by": "2027-02-07",
+  "p_happens": 0.35,
+  "so_far": {
+   "now": 174.82001,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2210",
+  "ticker": "ONEX.TO",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Strike threat at a regional airline that is a small, indirect part of Onex's asset value.",
+  "acted": false,
+  "ref": 115.13999938964844,
+  "benchmark": "^GSPTSE",
+  "base": {
+   "day": "2026-12-24",
+   "close": 115.13999938964844,
+   "bench": 35460.30078125
+  },
+  "implied": "short",
+  "stage": "cards",
+  "reason": "readers would not both trade (neither would). too small for this company: A 10% WestJet markdown is about US$20M if the 202 in the Q3 2026 supplemental is US$M, roughly 0.35% of Onex; stock already -0.9% since 2026-12-21.",
+  "source": "cards",
+  "card": 31,
+  "via": "free",
+  "should": "WestJet Encore and its flight attendants' union still have no announced tentative agreement by 7 February, keeping the 14 February strike date alive.",
+  "by": "2027-02-07",
+  "p_happens": 0.7,
+  "so_far": {
+   "now": 115.14,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2211",
+  "ticker": "DDR.AX",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Whether the partner-tenancy breach grows into data theft, lost Microsoft business or claims against Dicker Data.",
+  "acted": false,
+  "ref": 15.600000381469727,
+  "benchmark": "^AXJO",
+  "base": {
+   "day": "2026-12-24",
+   "close": 15.600000381469727,
+   "bench": 9026.900390625
+  },
+  "implied": "long",
+  "stage": "cards",
+  "reason": "readers would not both trade (neither would). too small for this company: 62 tenancies at 53 partners against about A$3.9bn gross revenue (finder's figure); stock fell to 15.10, then closed at 15.60 on 23 December.",
+  "source": "cards",
+  "card": 147,
+  "via": "link",
+  "should": "Dicker Data discloses confirmed customer data theft, or a quantified financial cost, from the Microsoft tenancy breach.",
+  "by": "2027-02-05",
+  "p_happens": 0.11,
+  "so_far": {
+   "now": 15.6,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2212",
+  "ticker": "QMCO",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Momentum and possible share supply drive QMCO; the CatDV flaw touches only a small product line.",
+  "acted": false,
+  "ref": 20.860000610351562,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 20.860000610351562,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "cards",
+  "reason": "readers would not both trade (neither would). too small for this company: One customer environment reported, against $90M quarterly sales; the stock rose 10.4% from 18.90 to 20.86 between 22 and 24 December.",
+  "source": "cards",
+  "card": 148,
+  "via": "link",
+  "should": "Quantum or CISA publicly confirms that at least one more CatDV customer was compromised through these flaws.",
+  "by": "2027-02-05",
+  "p_happens": 0.21,
+  "so_far": {
+   "now": 20.86,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2213",
+  "ticker": "BAVA.CO",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Whether sustained US clade Ib spread produces a new Jynneos order or wider vaccination advice.",
+  "acted": false,
+  "ref": 264.6000061035156,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-23",
+   "close": 264.6000061035156,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "cards",
+  "reason": "readers would not both trade (neither would). nobody close to it confirms it: say what the only source is and its date: The only source is the CDC notice of 21 December, which reports cases, not purchases; the last US order cited is the $97M option of May 2026.",
+  "source": "cards",
+  "card": 140,
+  "via": "free",
+  "should": "Bavarian Nordic announces a new US government Jynneos order or exercised option worth at least $50M.",
+  "by": "2027-02-05",
+  "p_happens": 0.055,
+  "so_far": {
+   "now": 264.60001,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2214",
+  "ticker": "FRVO",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "A conditional DOE loan cuts Cape Station funding risk, but the stock has already gained 28% and closing remains uncertain.",
+  "acted": false,
+  "ref": 17.280000686645508,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 17.280000686645508,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "cards",
+  "reason": "readers would not both trade (neither would). the price has already moved by what it is worth: Up 28.0% from 13.5 on 2026-12-15 to 17.28 on 2026-12-24, about my 20-30% estimate of the loan's value; the last five sessions were -4.4%.",
+  "source": "cards",
+  "card": 166,
+  "via": "free",
+  "should": "The DOE loan stays conditional: Fervo announces no financial close and no first draw on the $4.8B facility.",
+  "by": "2027-01-29",
+  "p_happens": 0.915,
+  "so_far": {
+   "now": 17.28,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2215",
+  "ticker": "AKER.OL",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Nscale's paused Anthropic campus threatens the value of Aker's stake until financing is secured, expected around the first quarter of 2027.",
+  "acted": false,
+  "ref": 1016.0,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-23",
+   "close": 1016.0,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "cards",
+  "reason": "readers would not both trade (neither would). the price has already moved by what it is worth: Fell 11.6% from 1062 on 8 December to 939 on 11 December, then recovered 8.2% to 1016 by 23 December; net -4.3%.",
+  "source": "cards",
+  "card": 176,
+  "via": "link",
+  "should": "Nscale does not announce completed financing for the West Virginia Anthropic campus, so the project's funding remains open.",
+  "by": "2027-01-29",
+  "p_happens": 0.835,
+  "so_far": {
+   "now": 1016.0,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2216",
+  "ticker": "MO",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "FDA Import Alert 98-08 on Helix Sweden on! pouches",
+  "acted": false,
+  "ref": 77.41999816894531,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 77.41999816894531,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "sonnet",
+  "reason": "too_small: The alert is for a labelling defect ('sale only allowed in the United States'), not an authorization failure. Oral tobacco is at most 11.7% of Altria revenue and on! is not broken out. Dated 18 Dec, more than a week old.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 77.42,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2217",
+  "ticker": "ORSTED.CO",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Denmark cancelled 1 GW offshore wind tender, raised subsidy ceiling",
+  "acted": false,
+  "ref": 156.85000610351562,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-23",
+   "close": 156.85000610351562,
+   "bench": 740.22998046875
+  },
+  "implied": null,
+  "stage": "sonnet",
+  "reason": "unproven: The cancellation was reported on 9 Dec, more than a week ago. The Orsted link as a bidder is unverified and no size is given, and there is no first-party notice from the Danish Energy Agency.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 156.85001,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": null,
+   "raw": null,
+   "sigma": null,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2218",
+  "ticker": "AUQ.AX",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "South West Pinnacle lifted its stake in Alara Resources to 12.66% through a rights issue.",
+  "acted": false,
+  "ref": 0.05700000002980232,
+  "benchmark": "^AXJO",
+  "base": {
+   "day": "2026-12-24",
+   "close": 0.05700000002980232,
+   "bench": 9026.900390625
+  },
+  "implied": null,
+  "stage": "unread",
+  "reason": "cannot be traded sensibly: too small, too cheap, too new, or no price",
+  "source": "unread",
+  "card": 210,
+  "via": "chain",
+  "so_far": {
+   "now": 0.057,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": null,
+   "raw": null,
+   "sigma": null,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2219",
+  "ticker": "AGEN",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Agenus CIME registry suspension signals supply or financing trouble",
+  "acted": false,
+  "ref": 5.929999828338623,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 5.929999828338623,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "sonnet",
+  "reason": "unproven: No manufacturing cause is shown in the notes. The Q3 10-Q shows $66.9M cash, a going-concern warning and runway to Q3 2027. The financing risk is slow and no dated trigger falls inside six weeks.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 5.93,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2220",
+  "ticker": "4042.T",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Tosoh reportedly suspended dental zirconia powder supply to China",
+  "acted": false,
+  "ref": 2556.0,
+  "benchmark": "^N225",
+  "base": {
+   "day": "2026-12-25",
+   "close": 2556.0,
+   "bench": 60245.0390625
+  },
+  "implied": null,
+  "stage": "sonnet",
+  "reason": "unproven: The only source is a ChemNet headline of 16 Nov 2026, which could not be opened or sized. Tosoh's own filings show East Asia dental zirconia shipments rising.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 2556.0,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": null,
+   "raw": null,
+   "sigma": null,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2221",
+  "ticker": "AUSS.OL",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Peru anchovy shutdown squeezes fishmeal supply",
+  "acted": false,
+  "ref": 89.4000015258789,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-23",
+   "close": 89.4000015258789,
+   "bench": 740.22998046875
+  },
+  "implied": null,
+  "stage": "sonnet",
+  "reason": "old: Already in company filings; the shares rose on the Q3 results. Austral caught 20% of quota, offset partly by the Chilean unit, and Peru's share of group sales is not found.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 89.4,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": null,
+   "raw": null,
+   "sigma": null,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2222",
+  "ticker": "005930.KS",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Samsung says it is diversifying HBM supply and expects to rank first in HBM market share next year, which would shift share away from SK Hynix and Micron in AI memory.",
+  "acted": false,
+  "ref": 183700.0,
+  "benchmark": "^KS11",
+  "base": {
+   "day": "2026-12-24",
+   "close": 183700.0,
+   "bench": 5246.43017578125
+  },
+  "implied": "long",
+  "stage": "haiku",
+  "reason": "priority 0.07 below bar: Company forward-looking claim relayed second-hand by a secondary outlet with no specifics on volumes or customers; mainstream AI-memory coverage likely already priced much of the HBM competition story.",
+  "source": "haiku",
+  "so_far": {
+   "now": 183700.0,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2223",
+  "ticker": "AAPL",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "TOT Power Control patent verdict of $110.7M cut to nominal $2 in Delaware",
+  "acted": false,
+  "ref": 345.6700134277344,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 345.6700134277344,
+   "bench": 740.22998046875
+  },
+  "implied": null,
+  "stage": "sonnet",
+  "reason": "odds: The $110.7M verdict is negligible against Apple's revenue, and Reuters and the docket were not opened. It is a damages-apportionment point, not an Apple event.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 345.67001,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": null,
+   "raw": null,
+   "sigma": null,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2224",
+  "ticker": "AMZN",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Kove $525M verdict overturned by the Federal Circuit",
+  "acted": false,
+  "ref": 274.2099914550781,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 274.2099914550781,
+   "bench": 740.22998046875
+  },
+  "implied": null,
+  "stage": "sonnet",
+  "reason": "odds: Widely covered and not checked against the court's own text. The $525M is small against Amazon's size and no new filing is cited.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 274.20999,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": null,
+   "raw": null,
+   "sigma": null,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2225",
+  "ticker": "VYLR",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "UK maize growers were warned that FAO 180-and-earlier maize seed is about 30% below normal volumes for spring 2027 after drought hit European seed crops; the scale of any UK shortfall is unclear.",
+  "acted": false,
+  "ref": 67.68000030517578,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 67.68000030517578,
+   "bench": 740.22998046875
+  },
+  "implied": null,
+  "stage": "unread",
+  "reason": "cannot be traded sensibly: too small, too cheap, too new, or no price",
+  "source": "unread",
+  "card": 233,
+  "via": "free",
+  "so_far": {
+   "now": 67.68,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": null,
+   "raw": null,
+   "sigma": null,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2226",
+  "ticker": "4063.T",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Shin-Etsu Chemical fined over gallium exports by China",
+  "acted": false,
+  "ref": 5483.0,
+  "benchmark": "^N225",
+  "base": {
+   "day": "2026-12-25",
+   "close": 5483.0,
+   "bench": 60245.0390625
+  },
+  "implied": "short",
+  "stage": "sonnet",
+  "reason": "too_small: The fine of \u00a5445m is about 0.16% of interim net profit (\u00a5286.9bn).",
+  "source": "sonnet",
+  "so_far": {
+   "now": 5483.0,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2227",
+  "ticker": "SONY",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Tariff-refund consumer class actions against Sony, Logitech, GoPro",
+  "acted": false,
+  "ref": 26.559999465942383,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 26.559999465942383,
+   "bench": 740.22998046875
+  },
+  "implied": null,
+  "stage": "sonnet",
+  "reason": "too_small: Widely covered, with sums small against the companies (Logitech refund $61M, Sony $500M refund received). No docket was verified.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 26.56,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": null,
+   "raw": null,
+   "sigma": null,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2228",
+  "ticker": "GTI",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "A Ukrainian strike on the Elektrodetal plant in Bryansk Oblast, Russia, which may produce graphite electrodes for electric-arc steelmaking, could tighten global graphite electrode supply and lift prices for producers.",
+  "acted": false,
+  "ref": 2.700000047683716,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-10-28",
+   "close": 2.700000047683716,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "haiku",
+  "reason": "priority 0.08 below bar: Zelenskyy's confirmation is an official source, but the plant's output and the strike's damage are unverified, and the effect on Western and Asian electrode makers is second-order and likely small.",
+  "source": "haiku",
+  "final": {
+   "now": 2.7,
+   "move": 0.0,
+   "bench": 0.02645,
+   "edge": 0.02645,
+   "raw": -0.0,
+   "sigma": null,
+   "days": 1,
+   "done": true
+  }
+ },
+ {
+  "id": "L2229",
+  "ticker": "4063.T",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "A one-off Chinese gallium fine of about \u00a510bn, tiny against Shin-Etsu's market value, with possible but unproven supply restrictions.",
+  "acted": false,
+  "ref": 5483.0,
+  "benchmark": "^N225",
+  "base": {
+   "day": "2026-12-25",
+   "close": 5483.0,
+   "bench": 60245.0390625
+  },
+  "implied": "long",
+  "stage": "cards",
+  "reason": "readers would not both trade (neither would). too small for this company: CNY 445m is about \u00a510bn, roughly 0.1% of market value; the stock already fell 1.0% from 5540 to 5483 between 22 and 25 December 2026.",
+  "source": "cards",
+  "card": 245,
+  "via": "link",
+  "should": "Shin-Etsu books or discloses the penalty without cutting full-year profit guidance because of it, and announces no halt of its Changting operations.",
+  "by": "2027-02-05",
+  "p_happens": 0.905,
+  "so_far": {
+   "now": 5483.0,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2230",
+  "ticker": "DY",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Whether the bankruptcy court lets Brightspeed pay lien-holding contractors, protecting Dycom's $194.3M of unreserved receivables and contract assets.",
+  "acted": false,
+  "ref": 179.6300048828125,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 179.6300048828125,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "cards",
+  "reason": "readers would not both trade (neither would). insured, guaranteed, hedged or already paid for: The interim order allows up to $180.9M of vendor payments, including up to $163.9M of lien claims, against Dycom's roughly $132M listed claim; final hearing 11 January 2027.",
+  "source": "cards",
+  "card": 234,
+  "via": "free",
+  "should": "Court enters a final order letting Brightspeed pay construction and supply vendors at least the interim $180.9M, without a cut to that cap.",
+  "by": "2027-01-22",
+  "p_happens": 0.825,
+  "so_far": {
+   "now": 179.63,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2231",
+  "ticker": "RIOT",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Extension or replacement of a lightly drawn, non-recourse Rockdale bridge loan before its 31 December maturity.",
+  "acted": false,
+  "ref": 17.6299991607666,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 17.6299991607666,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "cards",
+  "reason": "readers would not both trade (neither would). too small for this company: Only $20.8M was drawn at 30 September 2026, per the desk's 18 December check: 0.3% of $6.61bn market value, against $669M of cash.",
+  "source": "cards",
+  "card": 248,
+  "via": "link",
+  "should": "Riot extends, repays or replaces the Rockdale interim loan, with no payment default or acceleration disclosed.",
+  "by": "2027-01-15",
+  "p_happens": 0.945,
+  "so_far": {
+   "now": 17.63,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2232",
+  "ticker": "HUT",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Hut 8 pays its affiliate to clear about 200 MW of mining so the power can serve AI customers.",
+  "acted": false,
+  "ref": 58.900001525878906,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 58.900001525878906,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "cards",
+  "reason": "readers would not both trade (neither would). known for long: 8-K filed 2026-12-01; 18 full sessions have traded, with a swing from 56.35 to 67.99 and back to 58.9.",
+  "source": "cards",
+  "card": 249,
+  "via": "link",
+  "should": "ABTC vacates the roughly 200 MW covered by the notice, and Hut 8 or ABTC confirms the removal publicly.",
+  "by": "2027-01-29",
+  "p_happens": 0.4,
+  "so_far": {
+   "now": 58.9,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2233",
+  "ticker": "ERIE",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Stolen policy and claims data brings notification costs, lawsuits and possible policyholder loss to a fee-based manager.",
+  "acted": false,
+  "ref": 254.0399932861328,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 254.0399932861328,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "cards",
+  "reason": "readers would not both trade (neither would). too small for this company: Assumed one-off cost of $20-50M against $207M operating profit in the September 2026 quarter; stock only -0.4% since 2026-12-18.",
+  "source": "cards",
+  "card": 235,
+  "via": "link",
+  "should": "At least one proposed class action over the December 2026 data theft is filed against Erie Indemnity or Erie Insurance.",
+  "by": "2027-01-29",
+  "p_happens": 0.89,
+  "so_far": {
+   "now": 254.03999,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2234",
+  "ticker": "QAN.AX",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "The one-week A220 pilot bans end, removing a small disruption; fuel cost and the index matter far more.",
+  "acted": false,
+  "ref": 9.880000114440918,
+  "benchmark": "^AXJO",
+  "base": {
+   "day": "2026-12-24",
+   "close": 9.880000114440918,
+   "bench": 9026.900390625
+  },
+  "implied": "long",
+  "stage": "cards",
+  "reason": "readers would not both trade (neither would). too small for this company: Net 11 flights cancelled on 2026-12-21 against A$25.5bn FY26 revenue; notified bans end 2026-12-27.",
+  "source": "cards",
+  "card": 241,
+  "via": "free",
+  "should": "QantasLink A220 flying returns to its normal schedule, with no new pilot work bans taking effect.",
+  "by": "2027-01-10",
+  "p_happens": 0.825,
+  "so_far": {
+   "now": 9.88,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2235",
+  "ticker": "AGEN",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Botensilimab supply paperwork gap adds doubt to a going-concern biotech that may need new equity.",
+  "acted": false,
+  "ref": 5.929999828338623,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 5.929999828338623,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "cards",
+  "reason": "readers would not both trade (neither would). the price has already moved by what it is worth: Down 11.6% from 6.71 (2026-12-16) to 5.93 (2026-12-24), about $35M of value, against one 132-patient trial suspended for paperwork.",
+  "source": "cards",
+  "card": 203,
+  "via": "free",
+  "should": "ClinicalTrials.gov still lists CIME trial NCT06346197 as suspended, not recruiting, on 2027-01-31, with no replacement botensilimab batch recorded.",
+  "by": "2027-01-31",
+  "p_happens": 0.81,
+  "so_far": {
+   "now": 5.93,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2236",
+  "ticker": "AAL.L",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Value lost on the Los Bronces halt far exceeds the lost output, unless the permit itself is threatened.",
+  "acted": false,
+  "ref": 3194.0,
+  "benchmark": "^FTSE",
+  "base": {
+   "day": "2026-12-24",
+   "close": 3194.0,
+   "bench": 10938.0
+  },
+  "implied": "long",
+  "stage": "cards",
+  "reason": "readers would not both trade (one would). real, but the odds and the size do not beat the costs: Already up 3.8% from 3,077 (22 December) to 3,194 (24 December); no restart decision is due until about 15 January, and a 54% chance of 3.5% barely covers costs.",
+  "source": "cards",
+  "card": 243,
+  "via": "free",
+  "should": "Anglo American or Chile's regulator confirms Los Bronces has resumed at least partial operations after the 15-business-day suspension, without permit revocation.",
+  "by": "2027-01-31",
+  "p_happens": 0.575,
+  "so_far": {
+   "now": 3194.0,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2237",
+  "ticker": "AAL.L",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Los Bronces halt after the 25 Nov spill",
+  "acted": false,
+  "ref": 3194.0,
+  "benchmark": "^FTSE",
+  "base": {
+   "day": "2026-12-24",
+   "close": 3194.0,
+   "bench": 10938.0
+  },
+  "implied": "short",
+  "stage": "sonnet",
+  "reason": "too_small: The potential loss is about 15 kt, roughly 4% of the Chilean 2026 forecast, and the group share is smaller still. The permit risk rests on secondary reports, and the halt was ordered on 19 Dec.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 3194.0,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2238",
+  "ticker": "IREN",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Microsoft contract exposure",
+  "acted": false,
+  "ref": 13.739999771118164,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 13.739999771118164,
+   "bench": 740.22998046875
+  },
+  "implied": null,
+  "stage": "sonnet",
+  "reason": "handled: Rejected on 25 Dec. The Microsoft contract is about $9.7B, with roughly 96% of GPU capex covered by prepayments and financing.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 13.74,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": null,
+   "raw": null,
+   "sigma": null,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2239",
+  "ticker": "HUT",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "ABTC related-party buyout of up to about $410.7M",
+  "acted": false,
+  "ref": 58.900001525878906,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 58.900001525878906,
+   "bench": 740.22998046875
+  },
+  "implied": null,
+  "stage": "sonnet",
+  "reason": "unproven: The monthly buyout over 36 months involves a controlled affiliate, and the backstops for the frontier leases were not found. There is no dated trigger within six weeks.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 58.9,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": null,
+   "raw": null,
+   "sigma": null,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2240",
+  "ticker": "MAERSK-B.CO",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Rhine low-water surcharges",
+  "acted": false,
+  "ref": 21780.0,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-23",
+   "close": 21780.0,
+   "bench": 740.22998046875
+  },
+  "implied": null,
+  "stage": "sonnet",
+  "reason": "covered: The surcharges are passed to customers, so the P&L effect is small against Q2 2026 revenue of $15.8B.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 21780.0,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": null,
+   "raw": null,
+   "sigma": null,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2241",
+  "ticker": "RIOT",
+  "stance": "watch",
+  "flagged": "2026-12-27",
+  "idea": "Riot's $573M interim loan funding the 191 MW Rockdale build matures 2026-12-31 and no replacement financing has been filed. That is roughly 60% of the $950.2M cash and bitcoin held at 2026-09-30.",
+  "acted": false,
+  "ref": 17.6299991607666,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 17.6299991607666,
+   "bench": 740.22998046875
+  },
+  "source": "sonnet",
+  "confidence": 0.8,
+  "via": "explorers",
+  "so_far": {
+   "now": 17.63,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": null,
+   "raw": null,
+   "sigma": null,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2242",
+  "ticker": "CBRS",
+  "stance": "watch_short",
+  "flagged": "2026-12-27",
+  "idea": "The IPO class action (Rendeiro v. Cerebras, 3:26-cv-16800) alleges the chips last 1.5-2.5 years against a 3-5 year depreciation life. PP&E rose from $437M to $1,508M in nine months, so a policy change would hit gross margin directly.",
+  "acted": false,
+  "ref": 131.30999755859375,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 131.30999755859375,
+   "bench": 740.22998046875
+  },
+  "source": "sonnet",
+  "confidence": 0.6,
+  "via": "explorers",
+  "so_far": {
+   "now": 131.31,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2243",
+  "ticker": "RIOT",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Morgan Stanley facility maturity on 31 Dec 2026",
+  "acted": false,
+  "ref": 17.6299991607666,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 17.6299991607666,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "opus",
+  "reason": "too small for this company: Only $20.8M was borrowed at 30 Sep 2026 (10-Q), about 2% of the $950M of cash and bitcoin and 0.3% of the about $6.6B market value. The loan is non-recourse to Riot (8-K dated 10 Aug 2026). The maturity has been public since 10 Aug 2026 and widely covered.. No thesis. The Morgan Stanley loan is real but too small to move the stock, the desk already rejected it on 18 Dec",
+  "source": "opus",
+  "lead_id": 2547,
+  "should": "By 7 Feb 2027, Riot files an 8-K or press release showing the Morgan Stanley facility extended, repaid, or replaced by Rockdale project financing. If a share sale or a default happens instead, that is the opposite outcome. Chance of an extension/repayment/refinancing disclosure: 0.5. Chance the Rock",
+  "by": "2027-02-07",
+  "p_happens": 0.5,
+  "so_far": {
+   "now": 17.63,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2244",
+  "ticker": "CBRS",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Cerebras useful-life estimate for data-centre and computer equipment (1.5-2.5 year wear-out claim) flattering gross margin, with IPO class action as context",
+  "acted": false,
+  "ref": 131.30999755859375,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 131.30999755859375,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "opus",
+  "reason": "known for long: The 1.5-3 to 3-5 year life change was reported about 5 Nov 2026 and the Culper report came 28 Oct 2026 (stock -5.66% to $112.56). The stock then rose from $81.71 (5 Nov) to $131.31 (24 Dec), +46% in 20 days, all public (moved).. No thesis. Keep CBRS as a watch-short with event triggers only. The useful-life claim is real and could be about 12 gross-margin points at a 2-year life, b",
+  "source": "opus",
+  "lead_id": 2548,
+  "should": "By 7 Feb 2027, Cerebras files an 8-K or announces it is shortening the useful life of data-centre and computer equipment below 3-5 years, or takes an impairment on WSE systems.",
+  "by": "2027-02-07",
+  "p_happens": 0.04,
+  "so_far": {
+   "now": 131.31,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2245",
+  "ticker": "DGXX",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Digi Power X as Cerebras tenant: take-or-pay colocation, Phase 1 about $402M, about 82% of annualized Q3 revenue",
+  "acted": false,
+  "ref": 2.200000047683716,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 2.200000047683716,
+   "bench": 740.22998046875
+  },
+  "implied": null,
+  "stage": "sonnet",
+  "reason": "unproven: The $402M and 82% figures are the explorer's own arithmetic. Billing for Phase 1 is only 'scheduled', with no confirmed date inside six weeks. The Cerebras class action cites no event that hits DGXX, and CBRS was already rejected on 27 Dec.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 2.2,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": null,
+   "raw": null,
+   "sigma": null,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2246",
+  "ticker": "CBRS",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Cerebras depreciation life vs Rendeiro class action; a 2-3 year life would cut Q3 gross margin from about 20% to 5-13%",
+  "acted": false,
+  "ref": 131.30999755859375,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 131.30999755859375,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "sonnet",
+  "reason": "old: The 10-Q was filed 2026-11-12 and CBRS was rejected on 27 Dec. No peer (CRWV uses six years) has changed its life, and no new filing has appeared since.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 131.31,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2247",
+  "ticker": "RIOT",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Rockdale $573M bridge loan maturing 2026-12-31 with no extension filed",
+  "acted": false,
+  "ref": 17.6299991607666,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 17.6299991607666,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "sonnet",
+  "reason": "swamped: Only $20.8M was drawn at 2026-09-30. An extension can be signed by consenting lenders without an 8-K. RIOT was rejected on 27 Dec and nothing has been filed since.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 17.63,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2248",
+  "ticker": "001230.KS",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Dongkuk Steel Pohang CS line fire",
+  "acted": false,
+  "ref": 2245.0,
+  "benchmark": "^KS11",
+  "base": {
+   "day": "2026-12-24",
+   "close": 2245.0,
+   "bench": 5246.43017578125
+  },
+  "implied": "short",
+  "stage": "sonnet",
+  "reason": "too_small: Lost output is about 25.5bn won, about 0.8% of 3.2034tn won revenue, and it is mostly bridged. The listing is also unresolved.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 2245.0,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2249",
+  "ticker": "GSM",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "China silicon metal export pull-forward ahead of a customs broker rule",
+  "acted": false,
+  "ref": 2.5,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 2.5,
+   "bench": 740.22998046875
+  },
+  "implied": null,
+  "stage": "sonnet",
+  "reason": "unproven: The pull-forward comes from a single SMM analysis, unconfirmed by a second source. Ferroglobe's exposure is not confirmed and Announcement 167 text was not obtained.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 2.5,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": null,
+   "raw": null,
+   "sigma": null,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2250",
+  "ticker": "DGXX",
+  "stance": "long",
+  "flagged": "2026-12-27",
+  "idea": "Contracted AI revenue near $74M a year starts turning into billing in January while tax-loss selling of a beaten-down stock ends.",
+  "acted": false,
+  "ref": 2.200000047683716,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 2.200000047683716,
+   "bench": 740.22998046875
+  },
+  "thesis_id": 111,
+  "tier": "small",
+  "source": "cards",
+  "confidence": 0.55,
+  "should": "Digi Power X publicly confirms that Phase 1 at Columbiana was delivered and Cerebras billing has started.",
+  "by": "2027-02-05",
+  "p_happens": 0.545,
+  "so_far": {
+   "now": 2.2,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2251",
+  "ticker": "ERIE",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "One-off breach costs are small against a fee business earning over $200M operating profit a quarter.",
+  "acted": false,
+  "ref": 254.0399932861328,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 254.0399932861328,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "cards",
+  "reason": "readers would not both trade (neither would). too small for this company: Assumed $20-50M one-off cost is about 0.2-0.4% of market value; the stock is already -0.4% since 18 December.",
+  "source": "cards",
+  "card": 252,
+  "via": "link",
+  "should": "Erie files no SEC statement calling the December breach financially material or putting its cost above $50M.",
+  "by": "2027-02-05",
+  "p_happens": 0.91,
+  "so_far": {
+   "now": 254.03999,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2252",
+  "ticker": "4704.T",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "A contained breach that the market has already shrugged off, with the stock 7% above its pre-news close.",
+  "acted": false,
+  "ref": 8309.0,
+  "benchmark": "^N225",
+  "base": {
+   "day": "2026-12-25",
+   "close": 8309.0,
+   "bench": 60245.0390625
+  },
+  "implied": "short",
+  "stage": "cards",
+  "reason": "readers would not both trade (neither would). too small for this company: Trend says no impact on products or contracts; the stock rose from 7764 on 14 December to 8309 on 25 December, +7.0%.",
+  "source": "cards",
+  "card": 206,
+  "via": "link",
+  "should": "Trend Micro issues no profit warning or forecast cut that blames the NemesIIS leak.",
+  "by": "2027-02-05",
+  "p_happens": 0.96,
+  "so_far": {
+   "now": 8309.0,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2253",
+  "ticker": "9434.T",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "A resold app platform's security flaw is immaterial to telecom earnings; defensive momentum drives the shares.",
+  "acted": false,
+  "ref": 252.0,
+  "benchmark": "^N225",
+  "base": {
+   "day": "2026-12-25",
+   "close": 252.0,
+   "bench": 60245.0390625
+  },
+  "implied": "long",
+  "stage": "cards",
+  "reason": "readers would not both trade (neither would). too small for this company: No cost to SoftBank Corp. is identified; it is only the reseller, and shares rose 4.6% from 241 to 252 since 16 December.",
+  "source": "cards",
+  "card": 204,
+  "via": "link",
+  "should": "At least one of the 13 affected banks publicly announces that its suspended smartphone app is available again.",
+  "by": "2027-01-22",
+  "p_happens": 0.815,
+  "so_far": {
+   "now": 252.0,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2254",
+  "ticker": "GRAL",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "The completed $402.6M raise removes supply and funding worries ahead of the January conference.",
+  "acted": false,
+  "ref": 90.38999938964844,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 90.38999938964844,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "cards",
+  "reason": "readers would not both trade (one would). real, but the odds and the size do not beat the costs: The offering closed by 22 December at $91 against a 90.39 close; no fresh catalyst until mid-January, with 5.7% daily volatility.",
+  "source": "cards",
+  "card": 222,
+  "via": "event",
+  "should": "GRAIL publishes preliminary fourth-quarter or full-year 2026 Galleri revenue or test volume, showing year-on-year growth, around the J.P. Morgan conference.",
+  "by": "2027-01-20",
+  "p_happens": 0.7,
+  "so_far": {
+   "now": 90.39,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2255",
+  "ticker": "CBRS",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Alleged short chip life would raise depreciation, but AI news and momentum currently set the price.",
+  "acted": false,
+  "ref": 131.30999755859375,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 131.30999755859375,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "cards",
+  "reason": "readers would not both trade (neither would). known for long: The wear-out claim has been public since 28 October 2026; the stock rose from 119.3 to 131.3 over 41 sessions since.",
+  "source": "cards",
+  "card": 242,
+  "via": "free",
+  "should": "Cerebras discloses a shorter useful life for its computer equipment, or an impairment of deployed CS-3 systems, in an SEC filing.",
+  "by": "2027-02-05",
+  "p_happens": 0.025,
+  "so_far": {
+   "now": 131.31,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2256",
+  "ticker": "ORCL",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Large future lease obligations depend on concentrated AI customers paying on time, while a post-results rebound and year-end flows drive the near-term price.",
+  "acted": false,
+  "ref": 120.04000091552734,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 120.04000091552734,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "cards",
+  "reason": "readers would not both trade (neither would). known for long: The $263B was published in the 10-Q on 2026-12-15; the stock has since traded eight sessions and stands 21.7% above its 2026-12-14 close.",
+  "source": "cards",
+  "card": 151,
+  "via": "security",
+  "should": "Oracle announces at least $5B of new debt, equity or customer-funded financing to support its data-centre build-out.",
+  "by": "2027-02-05",
+  "p_happens": 0.425,
+  "so_far": {
+   "now": 120.04,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2257",
+  "ticker": "GLEN.L",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Lower cobalt by-product sales raise net copper costs modestly, while metal prices, trading profits and buybacks dominate the shares.",
+  "acted": false,
+  "ref": 483.1000061035156,
+  "benchmark": "^FTSE",
+  "base": {
+   "day": "2026-12-24",
+   "close": 483.1000061035156,
+   "bench": 10938.0
+  },
+  "implied": "long",
+  "stage": "cards",
+  "reason": "readers would not both trade (neither would). too small for this company: The $0.19/lb increase reported 2026-12-07 is about $335M on an assumed 0.8 Mt of copper; only half is from cobalt and part is non-cash.",
+  "source": "cards",
+  "card": 162,
+  "via": "link",
+  "should": "Glencore's full-year production report shows 2026 own-sourced cobalt output below 22,000 t, after 13,700 t in the first nine months.",
+  "by": "2027-02-05",
+  "p_happens": 0.81,
+  "so_far": {
+   "now": 483.10001,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2258",
+  "ticker": "CODX",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Co-Diagnostics announced a Bundibugyo PCR assay development programme with its Indian JV CoSara on 26 May; the product is not for sale.",
+  "acted": false,
+  "ref": 0.5099999904632568,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 0.5099999904632568,
+   "bench": 740.22998046875
+  },
+  "implied": null,
+  "stage": "unread",
+  "reason": "cannot be traded sensibly: too small, too cheap, too new, or no price",
+  "source": "unread",
+  "card": 278,
+  "via": "chain",
+  "so_far": {
+   "now": 0.51,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": null,
+   "raw": null,
+   "sigma": null,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2259",
+  "ticker": "NNVC",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "NanoViricides had about $2.6M of cash at 30 Sep 2026 against roughly $3.6M of quarterly operating burn, with no revenue.",
+  "acted": false,
+  "ref": 1.0700000524520874,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 1.0700000524520874,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "unread",
+  "reason": "cannot be traded sensibly: too small, too cheap, too new, or no price",
+  "source": "unread",
+  "card": 277,
+  "via": "chain",
+  "so_far": {
+   "now": 1.07,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2260",
+  "ticker": "GSK.L",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "GSK paused enrolment in all five Phase 3 mo-rez trials after reported sepsis cases",
+  "acted": false,
+  "ref": 1929.0,
+  "benchmark": "^FTSE",
+  "base": {
+   "day": "2026-12-24",
+   "close": 1929.0,
+   "bench": 10938.0
+  },
+  "implied": "short",
+  "stage": "sonnet",
+  "reason": "odds: Share price recovered on the day; peak sales estimate over $2.7bn is about 6-8% of roughly \u00a334bn of 2026 sales (unverified), and the sepsis deaths are unconfirmed. A dosing reassessment is not a termination, and there is no dated catalyst within six weeks.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 1929.0,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2261",
+  "ticker": "NNVC",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "NanoViricides as an Ebola countermeasure play on the 14,000-case Bundibugyo outbreak",
+  "acted": false,
+  "ref": 1.0700000524520874,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 1.0700000524520874,
+   "bench": 740.22998046875
+  },
+  "implied": null,
+  "stage": "sonnet",
+  "reason": "unproven: No revenue, $2.58M cash against a $3.64M quarterly burn, and the ATM allows up to $8.38M. Its market cap is likely too small to trade, and a financing call fails the liquidity rule.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 1.07,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": null,
+   "raw": null,
+   "sigma": null,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2262",
+  "ticker": "CODX",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Co-Diagnostics Bundibugyo PCR assay via the CoSara JV",
+  "acted": false,
+  "ref": 0.5099999904632568,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 0.5099999904632568,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "sonnet",
+  "reason": "untradable: The assay is in development, not for sale, and under FDA review, so there are no sales to measure. Size was not found.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 0.51,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": -0.0,
+   "raw": -0.0,
+   "sigma": -0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2263",
+  "ticker": "3993.HK",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "CMOC as the largest unsold cobalt holder under Congo's export suspension from 30 Nov",
+  "acted": false,
+  "ref": 11.319999694824219,
+  "benchmark": "^HSI",
+  "base": {
+   "day": "2026-12-24",
+   "close": 11.319999694824219,
+   "bench": 22697.41015625
+  },
+  "implied": null,
+  "stage": "sonnet",
+  "reason": "old: The suspension took effect 30 Nov and was covered by 9 Dec. The 87,033 t figure is derived (production minus sales), not reported, and cobalt's share of CMOC revenue was not found.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 11.32,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": null,
+   "raw": null,
+   "sigma": null,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2264",
+  "ticker": "CORZ",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Core Scientific $925M drawn on its $1.125B Morgan Stanley bridge, with a $3.0B market-cap draw gate",
+  "acted": false,
+  "ref": 11.510000228881836,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 11.510000228881836,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "sonnet",
+  "reason": "handled: CORZ was killed on the watch list and rejected on 23 Dec. The gate equals about $9.31 a share against an undated $11.51 snapshot, and there is no new filing.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 11.51,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2265",
+  "ticker": "VIP",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "New York's Responsible Data Center Development Act, signed 2026-12-24, extends the hyperscale permit pause, but its end is tied to an environmental review rather than a set date, while the sponsor describes it as ending in 2027.",
+  "acted": false,
+  "ref": 0.5600000023841858,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 0.5600000023841858,
+   "bench": 740.22998046875
+  },
+  "implied": null,
+  "stage": "unread",
+  "reason": "cannot be traded sensibly: too small, too cheap, too new, or no price",
+  "source": "unread",
+  "card": 290,
+  "via": "free",
+  "so_far": {
+   "now": 0.56,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": null,
+   "raw": null,
+   "sigma": null,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2266",
+  "ticker": "GRID.L",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Gresham House Energy Storage Fund says its 480MW Rayleigh battery site may slip past its expected 2030 grid connection after the 18 Dec Phase 2 halt; other GRID assets are unaffected.",
+  "acted": false,
+  "ref": 102.5,
+  "benchmark": "^FTSE",
+  "base": {
+   "day": "2026-12-24",
+   "close": 102.5,
+   "bench": 10938.0
+  },
+  "implied": "short",
+  "stage": "unread",
+  "reason": "cannot be traded sensibly: too small, too cheap, too new, or no price",
+  "source": "unread",
+  "card": 296,
+  "via": "chain",
+  "so_far": {
+   "now": 102.5,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2267",
+  "ticker": "GRID.L",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "UK grid connection freeze (Gate 2 Phase 2 reset, 18 Dec order) strands Gresham House Energy Storage's Rayleigh battery site",
+  "acted": false,
+  "ref": 102.5,
+  "benchmark": "^FTSE",
+  "base": {
+   "day": "2026-12-24",
+   "close": 102.5,
+   "bench": 10938.0
+  },
+  "implied": "short",
+  "stage": "sonnet",
+  "reason": "unproven: Rayleigh is 480MW of about 2,246MW (about 21% of MW) and may slip past 2030, but it is excluded from NAV. No revenue share was found and the effect is years away, not within six weeks.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 102.5,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": 0.0,
+   "raw": 0.0,
+   "sigma": 0.0,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2268",
+  "ticker": "IVN.TO",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Ivanhoe cut 2027 guidance to 300-350kt from 380-420kt after ARSP orders on Kamoa tenders",
+  "acted": false,
+  "ref": 6.099999904632568,
+  "benchmark": "^GSPTSE",
+  "base": {
+   "day": "2026-12-24",
+   "close": 6.099999904632568,
+   "bench": 35460.30078125
+  },
+  "implied": null,
+  "stage": "sonnet",
+  "reason": "old: The guidance cut dates from November and the ARSP order from 16 Dec. Nothing has been filed since, so the repricing has had time to occur.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 6.1,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": null,
+   "raw": null,
+   "sigma": null,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2269",
+  "ticker": "ERIE",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Erie Indemnity 8-K Item 8.01 on exfiltration of policy and claims data, possibly tied to the ZeroTier wave",
+  "acted": false,
+  "ref": 254.0399932861328,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 254.0399932861328,
+   "bench": 740.22998046875
+  },
+  "implied": null,
+  "stage": "sonnet",
+  "reason": "unproven: No link to ZeroTier was established and no revenue exposure was sized. No 8-K Item 1.05 was filed by a listed company in the window.",
+  "source": "sonnet",
+  "so_far": {
+   "now": 254.03999,
+   "move": 0.0,
+   "bench": 0.0,
+   "edge": null,
+   "raw": null,
+   "sigma": null,
+   "days": 1,
+   "done": false
+  }
+ },
+ {
+  "id": "L2270",
+  "ticker": "MOS",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Mosaic idled plants amid a sulphur price spike, and Canadian water systems are short of fluoride",
+  "acted": false,
+  "ref": 22.420000076293945,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 22.420000076293945,
+   "bench": 740.22998046875
+  },
+  "implied": "long",
+  "stage": "sonnet",
+  "reason": "unproven: Mosaic idled South Fort Meade, Uncle Sam and Faustina on 2026-12-08. Whether Mosaic supplies the missing fluorosilicic acid is unverified, no dollar exposure was found, and the story is already heavily covered.",
+  "source": "sonnet"
+ },
+ {
+  "id": "L2271",
+  "ticker": "SDZ.SW",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Sandoz sole-supplier shortage of etanercept 25 mg in Canada",
+  "acted": false,
+  "ref": 84.66000366210938,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-23",
+   "close": 84.66000366210938,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "sonnet",
+  "reason": "too_small: The shortage has been on Health Canada's Tier 3 list since 2026-11-12. The 25 mg strength is almost certainly immaterial against roughly USD 11.1bn of 2025 sales.",
+  "source": "sonnet"
+ },
+ {
+  "id": "L2272",
+  "ticker": "MU",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Micron reportedly has no customer above 10% of sales",
+  "acted": false,
+  "ref": 760.1900024414062,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 760.1900024414062,
+   "bench": 740.22998046875
+  },
+  "implied": null,
+  "stage": "sonnet",
+  "reason": "unproven: The claim comes from a second-hand Motley Fool piece dated 2026-10-14. The 10-Q was not opened, and there is no dated driver in the next six weeks.",
+  "source": "sonnet"
+ },
+ {
+  "id": "L2273",
+  "ticker": "MRNA",
+  "stance": "rejected",
+  "flagged": "2026-12-27",
+  "idea": "Ebola case-count headline is incremental; the stock trades on the melanoma vaccine rerating and year-end positioning in 2026's top S&P winner.",
+  "acted": false,
+  "ref": 250.86000061035156,
+  "benchmark": "SPY",
+  "base": {
+   "day": "2026-12-24",
+   "close": 250.86000061035156,
+   "bench": 740.22998046875
+  },
+  "implied": "short",
+  "stage": "readers",
+  "reason": "readers would not both trade (neither would). The outbreak is long-running public news with little revenue relative to Moderna's valuation. Good news on 23-24 December failed to lift the stock, and deferred gain-taking may hit in January. Strong momentum, thin holiday trading and possible Ebola headline spikes make a short unattractive.",
+  "source": "readers",
+  "lead_id": 2559
  }
 ]
