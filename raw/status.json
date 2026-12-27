@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T20:23:11",
+ "at": "2026-12-27T20:53:11",
  "started": "2026-12-25T23:21:11",
  "code": "7ffd3c4c6d",
  "items_24h": {
@@ -8,41 +8,41 @@
   "news/municipal bond fund flows January 2027": 61,
   "news/MidCap Financial special dividend Ares": 60,
   "news/municipal bond tax exemption bill": 60,
-  "news/cyber": 57,
+  "news/cyber": 56,
   "news/Strategy 8-K preferred repurchase": 55,
   "news/Strategy repurchases STRD stock": 55,
   "news/Affle Perion acquisition closing": 52,
   "news/Bass Pro Sportsman's Warehouse FTC": 48,
-  "news/supply-shocks": 44,
+  "news/supply-shocks": 43,
   "news/Strategy digital credit repurchase STRD ": 38,
   "news/closed-end fund discounts municipal Janu": 36,
   "news/chips": 35,
-  "news/box-office": 34,
+  "news/box-office": 33,
   "news/oil-supply": 30,
-  "news/strikes": 27,
+  "news/strikes": 28,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
+  "news/trade-rules": 23,
   "news/Perion Network Affle merger shareholder ": 22,
-  "news/trade-rules": 22,
+  "gnews-roblox": 19,
   "reuters-business": 19,
-  "gnews-roblox": 18,
   "news/fda": 18
  },
  "leads_24h": {
   "analysis/reviewed": 1,
-  "data/reviewed": 3,
-  "evaluated/dismissed": 4,
+  "data/reviewed": 5,
+  "evaluated/dismissed": 3,
   "official/reviewed": 14,
   "rumour/reviewed": 1,
   "witness/reviewed": 1
  },
  "decisions_24h": {
   "armed": 3,
-  "card_joined": 65,
-  "card_made": 136,
+  "card_joined": 66,
+  "card_made": 139,
   "card_read": 24,
-  "card_repeat": 13,
+  "card_repeat": 14,
   "evaluated": 27,
   "inbox_imported": 7,
   "lead_dismissed": 4,
@@ -59,19 +59,19 @@
   ],
   "direct": [
    11,
-   0.832
+   0.835
   ],
   "dossier": [
-   164,
-   0.254
+   168,
+   0.256
   ],
   "evaluate": [
    27,
-   0.941
+   0.943
   ],
   "explore": [
-   1176,
-   3.55
+   1224,
+   3.691
   ],
   "explore_lookup": [
    152,
@@ -106,65 +106,71 @@
    0.008
   ],
   "triage": [
-   649,
+   646,
    0.195
   ]
  },
  "items_1h": {
-  "news/consumer-heat": 5,
-  "news/fda": 3,
-  "gnews-roblox": 2,
+  "news/consumer-heat": 4,
+  "gnews-roblox": 3,
   "news/Icahn Enterprises tender results": 2,
-  "news/Nvidia receives Nasdaq notice": 2,
   "news/Trump Media bitcoin sold": 2,
   "news/activists": 2,
   "news/box-office": 2,
-  "news/chips": 2,
   "news/cyber": 2,
   "news/ebola": 2,
+  "news/fda": 2,
   "news/Blaize 8-K": 1,
   "news/Blaize private placement": 1,
-  "news/David Jones preferred bidder": 1,
-  "news/Hormuz reopening agreement": 1,
-  "news/Iran US agreement Qatar": 1,
-  "news/Melrose rival bid": 1,
+  "news/Japan Tobacco Imperial": 1,
   "news/Nebius prepayment financing": 1,
-  "news/Nscale financing closes": 1,
   "news/Oracle Moody's downgrade": 1,
-  "news/contracts": 1,
-  "news/municipal bond tax exemption bill": 1,
+  "news/chips": 1,
+  "news/neocloud bond spread": 1,
+  "news/oil-supply": 1,
   "news/outbreaks": 1,
-  "news/recalls": 1,
-  "news/takeovers": 1
+  "news/plant-outages": 1,
+  "news/strikes": 1,
+  "news/supply-shocks": 1,
+  "news/trade-rules": 1,
+  "roblox/top-earning": 1,
+  "roblox/top-playing-now": 1,
+  "steam/players": 1
  },
  "leads_1h": {
-  "official/reviewed": 1
+  "data/reviewed": 2
  },
  "decisions_1h": {
-  "card_made": 2,
+  "card_joined": 4,
+  "card_made": 16,
+  "card_repeat": 1,
   "evaluated": 2
  },
  "spend_1h": {
-  "dossier": [
+  "direct": [
    1,
-   0.001
+   0.083
+  ],
+  "dossier": [
+   13,
+   0.023
   ],
   "evaluate": [
    2,
-   0.041
+   0.07
   ],
   "explore": [
-   6,
-   0.006
+   131,
+   0.374
   ],
   "triage": [
    25,
-   0.007
+   0.008
   ]
  },
  "untriaged": 1,
  "missions_24h": {
-  "done": 163,
+  "done": 167,
   "failed: explore: model refused": 1
  },
  "missions_waiting": 0,
@@ -319,51 +325,51 @@
  ],
  "allowance_usd": {
   "day": 22.73,
-  "left": 12.89,
+  "left": 12.37,
   "readers": 2.31,
-  "explore": 0.69,
-  "evaluate": 0.72,
+  "explore": 0.22,
+  "evaluate": 0.67,
   "research": 7.11,
   "review": 1.14
  },
  "cards_24h": {
-  "made": 136,
+  "made": 139,
   "by": {
-   "free": 29,
-   "security": 4,
-   "link": 39,
-   "sonnet": 34,
-   "chain": 14,
-   "theme": 6,
-   "event": 10
+   "free": 27,
+   "chain": 18,
+   "sonnet": 35,
+   "link": 38,
+   "theme": 9,
+   "event": 10,
+   "security": 2
   },
   "now": {
-   "read": 18,
-   "ready": 48,
-   "new": 58,
-   "out": 11,
+   "read": 16,
+   "ready": 47,
+   "new": 65,
+   "out": 10,
    "traded": 1
   },
   "empty": {
+   "settles": 30,
+   "source": 22,
+   "link": 22,
    "size": 50,
-   "seen": 20,
-   "link": 24,
-   "against": 2,
-   "settles": 32,
-   "source": 23
+   "seen": 18,
+   "against": 1
   },
-  "waiting": 96
+  "waiting": 100
  },
- "borrow_list": 18644,
+ "borrow_list": 18642,
  "disk_free_gb": 92.2,
  "errors_since_start": {
   "tradebot.collectors._safe_page:250 WARNING": 32,
-  "tradebot.telegram.listen_forever:484 ConnectError": 28,
+  "tradebot.telegram.listen_forever:484 ConnectError": 29,
   "tradebot.collectors.run_all:230 WARNING": 17,
   "tradebot.explore.run_mission:377 RuntimeError": 3,
+  "tradebot.earnings.implied_move:62 WARNING": 3,
   "tradebot.telegram.listen_forever:470 WARNING": 2,
   "tradebot.telegram.listen_forever:484 ReadTimeout": 2,
-  "tradebot.earnings.implied_move:62 WARNING": 2,
   "tradebot.collectors.rss:59 WARNING": 2,
   "tradebot.cash.flag:149 WARNING": 1
  }
