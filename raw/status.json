@@ -1,33 +1,33 @@
 {
- "at": "2026-12-27T02:53:11",
+ "at": "2026-12-27T03:23:11",
  "started": "2026-12-25T23:21:11",
  "code": "7ffd3c4c6d",
  "items_24h": {
-  "news/consumer-heat": 97,
+  "news/consumer-heat": 96,
   "news/supply-shocks": 41,
   "news/outbreaks": 31,
-  "gnews-roblox": 29,
+  "gnews-roblox": 30,
   "news/oil-supply": 28,
+  "news/cyber": 27,
   "news/box-office": 26,
-  "news/cyber": 26,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
-  "news/trade-rules": 20,
+  "news/trade-rules": 21,
   "news/plant-outages": 19,
-  "news/recalls": 19,
   "reuters-business": 19,
+  "news/recalls": 16,
   "news/chips": 15,
   "news/IREN financing": 14,
-  "news/datacenters": 13,
   "gnews-oil": 12,
   "news/animal-disease": 12,
   "news/Oracle Jupiter terminate lease": 10,
   "news/UKMTO tanker Hormuz": 10,
+  "news/datacenters": 10,
   "news/UKMTO tanker struck": 9,
-  "news/ebola": 9,
   "news/David Jones preferred bidder": 8,
-  "news/Hormuz reopen agreement Iran US": 8
+  "news/Hormuz reopen agreement Iran US": 8,
+  "news/IREN 6-K": 8
  },
  "leads_24h": {
   "analysis/reviewed": 3,
@@ -107,30 +107,36 @@
    0.008
   ],
   "triage": [
-   555,
-   0.165
+   549,
+   0.163
   ]
  },
  "items_1h": {
-  "news/consumer-heat": 7,
-  "news/cyber": 4,
   "news/David Jones preferred bidder": 3,
+  "news/consumer-heat": 3,
+  "news/Imperial Brands due diligence": 2,
   "news/Nvidia resume shipments Malaysia": 2,
   "news/TAE merger vote results": 2,
-  "news/UKMTO tanker struck Hormuz": 2,
-  "news/chips": 2,
+  "news/activists": 2,
+  "news/cyber": 2,
+  "gnews-roblox": 1,
+  "news/Bloom Energy 8-K": 1,
+  "news/DHT business update fourth quarter": 1,
+  "news/GRAIL Galleri coverage insurer": 1,
+  "news/Hormuz transits resume Kpler": 1,
+  "news/IREN financing": 1,
   "news/Icahn Enterprises bondholders": 1,
-  "news/Imperial Brands due diligence": 1,
   "news/Japan Tobacco Imperial": 1,
   "news/Nebius proposed offering": 1,
+  "news/Oracle S&P outlook negative": 1,
   "news/S&P Nvidia downgrade": 1,
+  "news/Strategy USD Reserve reallocate": 1,
+  "news/VLCC rates": 1,
   "news/box-office": 1,
+  "news/chips": 1,
+  "news/contracts": 1,
   "news/outbreaks": 1,
-  "news/strikes": 1,
-  "news/trade-rules": 1,
-  "roblox/top-earning": 1,
-  "roblox/top-playing-now": 1,
-  "steam/players": 1
+  "news/supply-shocks": 1
  },
  "leads_1h": {
   "rumour/reviewed": 1
@@ -144,8 +150,8 @@
    0.021
   ],
   "triage": [
-   22,
-   0.007
+   19,
+   0.006
   ]
  },
  "untriaged": 0,
@@ -226,7 +232,7 @@
  ],
  "allowance_usd": {
   "day": 22.73,
-  "left": 21.06,
+  "left": 21.05,
   "readers": 4.55,
   "explore": 4.74,
   "evaluate": 1.5,
@@ -263,7 +269,7 @@
   "waiting": 67
  },
  "borrow_list": 18584,
- "disk_free_gb": 92.3,
+ "disk_free_gb": 92.2,
  "errors_since_start": {
   "tradebot.collectors._safe_page:250 WARNING": 23,
   "tradebot.telegram.listen_forever:484 ConnectError": 12,
