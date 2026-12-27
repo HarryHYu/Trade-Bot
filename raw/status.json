@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T14:23:11",
+ "at": "2026-12-27T14:53:11",
  "started": "2026-12-25T23:21:11",
  "code": "7ffd3c4c6d",
  "items_24h": {
@@ -12,41 +12,41 @@
   "news/Strategy repurchases STRD stock": 55,
   "news/Affle Perion acquisition closing": 46,
   "news/Bass Pro Sportsman's Warehouse FTC": 46,
-  "news/supply-shocks": 40,
+  "news/supply-shocks": 42,
   "news/Strategy digital credit repurchase STRD ": 38,
   "news/closed-end fund discounts municipal Janu": 36,
   "news/box-office": 32,
-  "news/oil-supply": 32,
-  "news/cyber": 31,
-  "news/chips": 28,
+  "news/cyber": 32,
+  "news/oil-supply": 31,
+  "news/chips": 29,
   "gnews-roblox": 26,
+  "news/trade-rules": 25,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
-  "news/trade-rules": 23,
-  "gnews-oil": 19,
-  "reuters-business": 19,
+  "reuters-business": 20,
+  "gnews-oil": 18,
   "news/Perion Network Affle merger shareholder ": 18,
-  "news/strikes": 17
+  "news/strikes": 18
  },
  "leads_24h": {
   "analysis/reviewed": 2,
-  "data/reviewed": 4,
-  "evaluated/dismissed": 5,
+  "data/reviewed": 3,
+  "evaluated/dismissed": 4,
   "evaluated/filtered": 1,
   "official/reviewed": 12,
   "rumour/reviewed": 1
  },
  "decisions_24h": {
   "armed": 3,
-  "card_joined": 66,
-  "card_made": 144,
+  "card_joined": 64,
+  "card_made": 142,
   "card_read": 24,
-  "card_repeat": 12,
+  "card_repeat": 13,
   "emergency_check": 1,
   "evaluated": 24,
   "inbox_imported": 7,
-  "lead_dismissed": 6,
+  "lead_dismissed": 5,
   "proposed": 2,
   "read_twice": 5,
   "source_added": 13,
@@ -64,19 +64,19 @@
   ],
   "dossier": [
    164,
-   0.274
+   0.27
   ],
   "evaluate": [
    24,
-   0.893
+   0.889
   ],
   "evaluate_emergency": [
    1,
    0.007
   ],
   "explore": [
-   1275,
-   3.743
+   1237,
+   3.616
   ],
   "explore_lookup": [
    152,
@@ -103,53 +103,50 @@
    0.135
   ],
   "research": [
-   6,
-   3.361
+   5,
+   2.908
   ],
   "thesis_extract": [
-   6,
-   0.012
+   5,
+   0.01
   ],
   "triage": [
-   605,
+   607,
    0.18
   ]
  },
  "items_1h": {
-  "news/fda": 10,
-  "news/consumer-heat": 4,
-  "news/strikes": 3,
-  "evaluator": 2,
+  "news/fda": 8,
+  "news/consumer-heat": 5,
+  "news/supply-shocks": 3,
+  "news/trade-rules": 3,
   "news/biotech": 2,
-  "news/oil-supply": 2,
-  "news/Bass Pro Sportsman's Warehouse FTC": 1,
+  "news/recalls": 2,
+  "news/strikes": 2,
+  "news/ByteDance data centre loans Johor": 1,
+  "news/Core Scientific offering": 1,
   "news/Core Scientific project bond pricing": 1,
-  "news/IREN financing": 1,
+  "news/DayOne licence": 1,
   "news/MARA convertible": 1,
   "news/Nscale Monarch financing": 1,
-  "news/TeraWulf prices senior secured notes": 1,
-  "news/Trump Media bitcoin sold": 1,
   "news/Vineland data center injunction": 1,
-  "news/activists": 1,
   "news/bitcoin miner curtail": 1,
   "news/chips": 1,
   "news/closures": 1,
-  "news/collapses": 1,
   "news/cyber": 1,
   "news/ebola": 1,
-  "news/trade-rules": 1,
+  "news/oil-supply": 1,
+  "reuters-business": 1,
   "roblox/top-earning": 1,
   "roblox/top-playing-now": 1,
   "steam/players": 1
  },
  "leads_1h": {
-  "evaluated/dismissed": 2,
   "official/reviewed": 1
  },
  "decisions_1h": {
-  "card_joined": 4,
-  "card_made": 11,
-  "card_read": 8,
+  "card_joined": 5,
+  "card_made": 12,
   "card_repeat": 1,
   "evaluated": 2,
   "lead_dismissed": 2
@@ -157,31 +154,19 @@
  "spend_1h": {
   "direct": [
    1,
-   0.073
+   0.075
   ],
   "dossier": [
    13,
-   0.026
+   0.022
   ],
   "evaluate": [
    2,
-   0.086
+   0.075
   ],
   "explore": [
-   129,
-   0.339
-  ],
-  "reader_card_a": [
-   3,
-   0.341
-  ],
-  "reader_card_b": [
-   3,
-   0.342
-  ],
-  "reader_choice": [
-   1,
-   0.048
+   109,
+   0.399
   ],
   "research": [
    2,
@@ -192,11 +177,11 @@
    0.004
   ],
   "triage": [
-   30,
-   0.01
+   29,
+   0.009
   ]
  },
- "untriaged": 0,
+ "untriaged": 1,
  "missions_24h": {
   "done": 163,
   "failed: explore: model refused": 1
@@ -336,39 +321,39 @@
  ],
  "allowance_usd": {
   "day": 22.73,
-  "left": 15.39,
+  "left": 14.85,
   "readers": 3.04,
-  "explore": 2.06,
-  "evaluate": 1.05,
+  "explore": 1.58,
+  "evaluate": 1.01,
   "research": 7.11,
   "review": 1.14
  },
  "cards_24h": {
-  "made": 144,
+  "made": 142,
   "by": {
+   "sonnet": 26,
    "free": 33,
-   "link": 41,
-   "event": 8,
-   "chain": 19,
-   "sonnet": 24,
-   "security": 10,
-   "theme": 9
+   "link": 42,
+   "security": 12,
+   "chain": 14,
+   "theme": 9,
+   "event": 6
   },
   "now": {
-   "ready": 55,
-   "read": 16,
-   "new": 52,
-   "out": 21
+   "ready": 57,
+   "new": 53,
+   "out": 17,
+   "read": 15
   },
   "empty": {
+   "link": 19,
    "size": 54,
-   "settles": 26,
-   "source": 18,
-   "seen": 15,
-   "link": 17,
+   "settles": 27,
+   "seen": 17,
+   "source": 20,
    "against": 2
   },
-  "waiting": 87
+  "waiting": 93
  },
  "borrow_list": 18664,
  "disk_free_gb": 92.2,
