@@ -1,33 +1,33 @@
 {
- "at": "2026-12-27T05:23:11",
+ "at": "2026-12-27T05:53:11",
  "started": "2026-12-25T23:21:11",
  "code": "7ffd3c4c6d",
  "items_24h": {
-  "news/consumer-heat": 100,
+  "news/consumer-heat": 101,
+  "news/municipal bond fund flows January 2027": 53,
+  "news/municipal bond tax exemption bill": 52,
   "news/MidCap Financial Investment Ares Capital": 50,
   "news/MidCap Financial special dividend Ares": 50,
   "news/Strategy 8-K preferred repurchase": 50,
   "news/Strategy repurchases STRD stock": 50,
-  "news/municipal bond fund flows January 2027": 50,
-  "news/municipal bond tax exemption bill": 50,
-  "news/Affle Perion acquisition closing": 45,
-  "news/supply-shocks": 40,
+  "news/Affle Perion acquisition closing": 46,
+  "news/supply-shocks": 39,
   "news/Strategy digital credit repurchase STRD ": 37,
-  "news/Bass Pro Sportsman's Warehouse FTC": 33,
+  "news/Bass Pro Sportsman's Warehouse FTC": 35,
+  "news/closed-end fund discounts municipal Janu": 35,
   "news/outbreaks": 32,
   "gnews-roblox": 29,
-  "news/closed-end fund discounts municipal Janu": 29,
   "news/box-office": 28,
-  "news/oil-supply": 28,
-  "news/cyber": 26,
+  "news/oil-supply": 27,
+  "news/cyber": 25,
+  "roblox/top-earning": 24,
+  "roblox/top-playing-now": 24,
   "steam/players": 24,
-  "news/trade-rules": 23,
-  "roblox/top-earning": 23,
-  "roblox/top-playing-now": 23,
-  "news/chips": 20,
+  "news/chips": 23,
+  "news/trade-rules": 22,
   "reuters-business": 19,
   "news/Perion Network Affle merger shareholder ": 18,
-  "news/plant-outages": 16
+  "news/plant-outages": 15
  },
  "leads_24h": {
   "analysis/reviewed": 3,
@@ -55,9 +55,13 @@
   "watch_rechecked": 1
  },
  "spend_24h": {
+  "chat": [
+   2,
+   0.047
+  ],
   "direct": [
-   10,
-   0.728
+   11,
+   0.805
   ],
   "dossier": [
    160,
@@ -112,27 +116,27 @@
    0.008
   ],
   "triage": [
-   584,
+   583,
    0.173
   ]
  },
  "items_1h": {
+  "news/municipal bond fund flows January 2027": 53,
+  "news/municipal bond tax exemption bill": 52,
   "news/MidCap Financial Investment Ares Capital": 50,
   "news/MidCap Financial special dividend Ares": 50,
   "news/Strategy 8-K preferred repurchase": 50,
   "news/Strategy repurchases STRD stock": 50,
-  "news/municipal bond fund flows January 2027": 50,
-  "news/municipal bond tax exemption bill": 50,
-  "news/Affle Perion acquisition closing": 45,
+  "news/Affle Perion acquisition closing": 46,
   "news/Strategy digital credit repurchase STRD ": 37,
-  "news/Bass Pro Sportsman's Warehouse FTC": 33,
-  "news/closed-end fund discounts municipal Janu": 29,
+  "news/Bass Pro Sportsman's Warehouse FTC": 35,
+  "news/closed-end fund discounts municipal Janu": 35,
   "news/Perion Network Affle merger shareholder ": 18,
-  "news/Sportsman's Warehouse tender offer comme": 6,
+  "news/Sportsman's Warehouse tender offer comme": 7,
   "news/chips": 3,
   "news/Frontline FRO": 2,
+  "news/Melrose rival bid": 2,
   "news/Nvidia NT 10-Q second": 2,
-  "news/box-office": 2,
   "news/consumer-heat": 2,
   "news/supply-shocks": 2,
   "gnews-oil": 1,
@@ -140,50 +144,42 @@
   "news/Blaize NeoTensr payment": 1,
   "news/Bloom Energy order cancel": 1,
   "news/CoreWeave convertible": 1,
-  "news/Melrose rival bid": 1,
-  "news/Nvidia receives Nasdaq notice": 1
+  "news/CoreWeave lease termination": 1,
+  "news/IREN registered direct offering": 1
  },
- "leads_1h": {
-  "official/reviewed": 1
- },
+ "leads_1h": {},
  "decisions_1h": {
   "armed": 3,
-  "card_joined": 6,
-  "card_made": 13,
-  "evaluated": 2,
+  "evaluated": 1,
   "inbox_imported": 7,
   "proposed": 2,
   "source_added": 13,
   "thesis_opened": 5
  },
  "spend_1h": {
+  "chat": [
+   2,
+   0.047
+  ],
   "direct": [
    1,
-   0.076
-  ],
-  "dossier": [
-   12,
-   0.023
+   0.077
   ],
   "evaluate": [
-   2,
-   0.078
-  ],
-  "explore": [
-   84,
-   0.191
+   1,
+   0.024
   ],
   "triage": [
-   51,
-   0.016
+   50,
+   0.015
   ]
  },
- "untriaged": 1,
+ "untriaged": 0,
  "missions_24h": {
   "done": 159,
   "failed: explore: model refused": 1
  },
- "missions_waiting": 0,
+ "missions_waiting": 12,
  "opus_queue": {
   "waiting": 0,
   "oldest_hours": 0,
@@ -318,9 +314,9 @@
  ],
  "allowance_usd": {
   "day": 22.73,
-  "left": 20.5,
+  "left": 20.37,
   "readers": 4.55,
-  "explore": 4.32,
+  "explore": 4.24,
   "evaluate": 1.39,
   "research": 8.01,
   "review": 1.14
@@ -358,7 +354,7 @@
  "errors_since_start": {
   "tradebot.collectors._safe_page:250 WARNING": 23,
   "tradebot.telegram.listen_forever:484 ConnectError": 13,
-  "tradebot.collectors.run_all:230 WARNING": 8,
+  "tradebot.collectors.run_all:230 WARNING": 10,
   "tradebot.telegram.listen_forever:470 WARNING": 2,
   "tradebot.telegram.listen_forever:484 ReadTimeout": 2,
   "tradebot.explore.run_mission:377 RuntimeError": 2,
