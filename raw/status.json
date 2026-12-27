@@ -1,33 +1,33 @@
 {
- "at": "2026-12-27T17:23:11",
+ "at": "2026-12-27T17:53:11",
  "started": "2026-12-25T23:21:11",
  "code": "7ffd3c4c6d",
  "items_24h": {
-  "news/consumer-heat": 84,
+  "news/consumer-heat": 85,
   "news/MidCap Financial Investment Ares Capital": 63,
   "news/municipal bond fund flows January 2027": 61,
   "news/MidCap Financial special dividend Ares": 59,
   "news/municipal bond tax exemption bill": 59,
   "news/Strategy 8-K preferred repurchase": 55,
   "news/Strategy repurchases STRD stock": 55,
+  "news/cyber": 55,
   "news/Affle Perion acquisition closing": 52,
-  "news/cyber": 52,
   "news/Bass Pro Sportsman's Warehouse FTC": 48,
-  "news/supply-shocks": 43,
+  "news/supply-shocks": 45,
   "news/Strategy digital credit repurchase STRD ": 38,
   "news/closed-end fund discounts municipal Janu": 36,
-  "news/box-office": 32,
-  "news/chips": 30,
+  "news/box-office": 34,
+  "news/chips": 31,
   "news/oil-supply": 30,
+  "news/strikes": 25,
+  "gnews-roblox": 24,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
-  "gnews-roblox": 23,
-  "news/strikes": 23,
   "news/Perion Network Affle merger shareholder ": 22,
   "news/trade-rules": 22,
-  "reuters-business": 19,
-  "gnews-oil": 17
+  "reuters-business": 20,
+  "gnews-oil": 15
  },
  "leads_24h": {
   "analysis/reviewed": 2,
@@ -40,10 +40,9 @@
  "decisions_24h": {
   "armed": 3,
   "card_joined": 71,
-  "card_made": 151,
+  "card_made": 152,
   "card_read": 24,
   "card_repeat": 13,
-  "emergency_check": 1,
   "evaluated": 25,
   "inbox_imported": 7,
   "lead_dismissed": 4,
@@ -60,23 +59,19 @@
   ],
   "direct": [
    12,
-   0.906
+   0.91
   ],
   "dossier": [
-   176,
-   0.286
+   175,
+   0.285
   ],
   "evaluate": [
    25,
-   0.938
-  ],
-  "evaluate_emergency": [
-   1,
-   0.007
+   0.934
   ],
   "explore": [
-   1312,
-   3.785
+   1317,
+   3.986
   ],
   "explore_lookup": [
    152,
@@ -111,60 +106,65 @@
    0.008
   ],
   "triage": [
-   616,
-   0.185
+   624,
+   0.188
   ]
  },
  "items_1h": {
   "news/cyber": 10,
-  "news/plant-outages": 6,
-  "news/IREN financing": 5,
   "news/box-office": 5,
-  "news/strikes": 5,
+  "news/supply-shocks": 5,
+  "news/IREN financing": 4,
   "news/outbreaks": 4,
-  "news/ebola": 3,
-  "news/Bass Pro Sportsman's Warehouse FTC": 2,
+  "news/consumer-heat": 3,
+  "gnews-roblox": 2,
+  "news/TeraWulf equity offering": 2,
   "news/TeraWulf prices senior secured notes": 2,
+  "news/chips": 2,
+  "news/ebola": 2,
+  "news/strikes": 2,
   "news/trade-rules": 2,
   "reuters-business": 2,
-  "gnews-roblox": 1,
-  "news/Araghchi negotiations Washington": 1,
   "news/Baltic Exchange weekly report": 1,
+  "news/Bass Pro Sportsman's Warehouse FTC": 1,
+  "news/Core Scientific common stock offering": 1,
+  "news/CoreWeave bonds yield": 1,
+  "news/CoreWeave loan launch": 1,
   "news/Entity List Malaysia Singapore AI server": 1,
   "news/Gigabyte Entity List": 1,
+  "news/Hormuz LNG tanker": 1,
   "news/IREN financing prepayment": 1,
-  "news/Melrose rival bid": 1,
   "news/Nscale financing close": 1,
-  "news/Oman Iran Hormuz deal reached": 1,
-  "news/Sportsman's Warehouse tender offer comme": 1,
-  "news/chips": 1,
-  "news/consumer-heat": 1,
-  "news/crop-weather": 1,
-  "news/supply-shocks": 1
+  "news/Oman Iran Hormuz deal reached": 1
  },
  "leads_1h": {
-  "data/reviewed": 2
+  "official/reviewed": 1
  },
  "decisions_1h": {
-  "card_joined": 3,
-  "card_made": 7,
+  "card_joined": 9,
+  "card_made": 21,
   "card_read": 8,
+  "card_repeat": 3,
   "evaluated": 2,
   "proposed": 1,
   "thesis_opened": 1
  },
  "spend_1h": {
+  "direct": [
+   1,
+   0.082
+  ],
   "dossier": [
-   3,
-   0.006
+   14,
+   0.03
   ],
   "evaluate": [
    2,
-   0.056
+   0.087
   ],
   "explore": [
-   24,
-   0.067
+   133,
+   0.586
   ],
   "reader_card_a": [
    3,
@@ -179,16 +179,16 @@
    0.052
   ],
   "triage": [
-   45,
-   0.013
+   44,
+   0.012
   ]
  },
- "untriaged": 1,
+ "untriaged": 0,
  "missions_24h": {
-  "done": 175,
+  "done": 174,
   "failed: explore: model refused": 1
  },
- "missions_waiting": 0,
+ "missions_waiting": 1,
  "opus_queue": {
   "waiting": 0,
   "oldest_hours": 0,
@@ -340,40 +340,40 @@
  ],
  "allowance_usd": {
   "day": 22.73,
-  "left": 13.72,
+  "left": 13.03,
   "readers": 2.31,
-  "explore": 1.32,
-  "evaluate": 0.89,
+  "explore": 0.7,
+  "evaluate": 0.83,
   "research": 7.11,
   "review": 1.14
  },
  "cards_24h": {
-  "made": 151,
+  "made": 152,
   "by": {
    "free": 34,
-   "link": 42,
-   "security": 12,
-   "chain": 14,
-   "sonnet": 32,
    "theme": 9,
-   "event": 8
+   "chain": 16,
+   "link": 44,
+   "security": 7,
+   "sonnet": 32,
+   "event": 10
   },
   "now": {
-   "new": 58,
-   "out": 17,
-   "ready": 53,
+   "out": 13,
+   "ready": 54,
    "read": 22,
+   "new": 62,
    "traded": 1
   },
   "empty": {
-   "size": 58,
-   "link": 23,
    "seen": 21,
-   "settles": 31,
+   "size": 58,
+   "settles": 33,
    "source": 24,
+   "link": 23,
    "against": 2
   },
-  "waiting": 90
+  "waiting": 95
  },
  "borrow_list": 18643,
  "disk_free_gb": 92.2,
