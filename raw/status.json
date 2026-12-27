@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T11:53:11",
+ "at": "2026-12-27T12:23:11",
  "started": "2026-12-25T23:21:11",
  "code": "7ffd3c4c6d",
  "items_24h": {
@@ -9,24 +9,24 @@
   "news/MidCap Financial special dividend Ares": 59,
   "news/municipal bond tax exemption bill": 59,
   "news/Strategy 8-K preferred repurchase": 55,
-  "news/Strategy repurchases STRD stock": 54,
+  "news/Strategy repurchases STRD stock": 55,
   "news/Affle Perion acquisition closing": 46,
-  "news/Bass Pro Sportsman's Warehouse FTC": 43,
-  "news/supply-shocks": 42,
+  "news/supply-shocks": 45,
+  "news/Bass Pro Sportsman's Warehouse FTC": 44,
   "news/Strategy digital credit repurchase STRD ": 38,
   "news/closed-end fund discounts municipal Janu": 36,
-  "news/box-office": 34,
-  "news/cyber": 31,
+  "news/box-office": 33,
+  "news/cyber": 32,
   "news/oil-supply": 30,
-  "gnews-roblox": 28,
+  "gnews-roblox": 27,
   "news/chips": 27,
+  "news/trade-rules": 24,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
-  "news/trade-rules": 23,
   "gnews-oil": 21,
-  "news/outbreaks": 20,
   "news/Perion Network Affle merger shareholder ": 18,
+  "news/outbreaks": 18,
   "reuters-business": 16
  },
  "leads_24h": {
@@ -44,7 +44,7 @@
   "card_read": 24,
   "card_repeat": 12,
   "emergency_check": 1,
-  "evaluated": 25,
+  "evaluated": 24,
   "inbox_imported": 7,
   "lead_dismissed": 4,
   "proposed": 2,
@@ -67,8 +67,8 @@
    0.281
   ],
   "evaluate": [
-   25,
-   0.921
+   24,
+   0.894
   ],
   "evaluate_emergency": [
    1,
@@ -115,36 +115,36 @@
    0.008
   ],
   "triage": [
-   609,
-   0.18
+   607,
+   0.178
   ]
  },
  "items_1h": {
   "news/MidCap Financial Investment Ares Capital": 11,
-  "news/Bass Pro Sportsman's Warehouse FTC": 6,
-  "news/municipal bond tax exemption bill": 4,
-  "gnews-roblox": 2,
+  "news/Bass Pro Sportsman's Warehouse FTC": 7,
+  "news/consumer-heat": 4,
+  "news/cyber": 3,
+  "news/supply-shocks": 3,
   "news/Core Scientific equity offering": 2,
-  "news/consumer-heat": 2,
-  "news/cyber": 2,
+  "news/Icahn Enterprises bondholders": 2,
+  "news/municipal bond tax exemption bill": 2,
   "news/oil-supply": 2,
   "news/strikes": 2,
-  "gnews-oil": 1,
-  "news/Applied Digital Delta Forge notes priced": 1,
+  "news/trade-rules": 2,
+  "gnews-roblox": 1,
+  "news/Applied Digital CoreWeave lease": 1,
   "news/CleanSpark collateral": 1,
   "news/Hormuz transits resume": 1,
-  "news/Petronet board meeting results": 1,
+  "news/IREN Mackenzie financing": 1,
+  "news/Myer AGM trading update": 1,
   "news/Project Jupiter cancel": 1,
+  "news/Strategy repurchases STRD stock": 1,
+  "news/Super Micro indictment Megaspeed": 1,
   "news/TeraWulf notes priced": 1,
-  "news/TeraWulf pricing senior secured notes": 1,
+  "news/TeraWulf prices senior secured notes": 1,
   "news/UKMTO tanker struck": 1,
-  "news/datacenters": 1,
-  "news/outbreaks": 1,
-  "news/recalls": 1,
-  "news/supply-shocks": 1,
-  "news/takeovers": 1,
-  "news/trade-rules": 1,
-  "reuters-business": 1
+  "news/White House Islamabad memorandum Iran": 1,
+  "news/datacenters": 1
  },
  "leads_1h": {},
  "decisions_1h": {
@@ -170,11 +170,11 @@
    0.398
   ],
   "triage": [
-   21,
-   0.007
+   29,
+   0.008
   ]
  },
- "untriaged": 0,
+ "untriaged": 1,
  "missions_24h": {
   "done": 163,
   "failed: explore: model refused": 1
@@ -314,7 +314,7 @@
  ],
  "allowance_usd": {
   "day": 22.73,
-  "left": 17.94,
+  "left": 17.93,
   "readers": 3.77,
   "explore": 2.83,
   "evaluate": 1.19,
@@ -348,7 +348,7 @@
   },
   "waiting": 84
  },
- "borrow_list": 18663,
+ "borrow_list": 18662,
  "disk_free_gb": 92.2,
  "errors_since_start": {
   "tradebot.collectors._safe_page:250 WARNING": 26,
