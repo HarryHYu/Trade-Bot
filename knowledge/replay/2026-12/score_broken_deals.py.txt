@@ -31,11 +31,11 @@ for y in range(2015,2027):
 # result = close 28 sessions later / entry - 1, minus SPY over the same days
 # group A= all; group B = price on +12 at least 10% BELOW the close of the first day after the break (kept falling); group C = the rest
 import json,re,numpy as np,httpx,collections
-H=json.load(open("hits.json")); B="/tmp/claude-0/-home-user-trade-bot/be52eb79-90d2-5f90-97b7-511b4804d4a5/scratchpad/edgar/final_v3/"
+H=json.load(open("hits.json")); B="work/edgar/final_v3/"
 Z=[]
 for f in("mat15","mat5","mat"):
     z=np.load(B+f+".npz",allow_pickle=True); Z.append(({str(t):i for i,t in enumerate(z["T"])},[str(d)[:10] for d in z["days"]],z["C"],z["V"],f))
-tk=json.load(open("/tmp/claude-0/-home-user-trade-bot/be52eb79-90d2-5f90-97b7-511b4804d4a5/scratchpad/edgar/tickers.json"))
+tk=json.load(open("work/edgar/tickers.json"))
 c2t=collections.defaultdict(list)
 for v in (tk.values() if isinstance(tk,dict) else tk):
     if isinstance(v,dict): c2t[int(v["cik_str"])].append(v["ticker"])
