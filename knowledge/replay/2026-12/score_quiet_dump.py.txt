@@ -1,0 +1,37 @@
+import numpy as np,sys,glob,os
+B='final_v3/'  # price tables of the backtests
+def load(n):
+    return np.load(B+n+".npz",allow_pickle=True)
+rows=[]
+for n,lo,hi in(("mat15","2014-06","2021-01"),("mat5","2021-01","2025-01"),("mat","2025-01","2026-12-20")):
+    z=load(n); T=[str(t) for t in z["T"]]; D=[str(x)[:10] for x in z["days"]]; C=z["C"].astype(float); V=z["V"].astype(float); O=z["O"].astype(float)
+    P=z["P"].astype(float) if "P" in z.files else C
+    if n=="mat" : print(z.files,C.shape,D[0],D[-1])
+    spy=T.index("SPY") if "SPY" in T else None
+    with np.errstate(all="ignore"):
+        R=C[:,1:]/C[:,:-1]-1; med=np.nanmedian(R,axis=0)
+        cm=np.concatenate([[0],np.nancumsum(np.nan_to_num(med))])
+        for j in range(75,len(D)-1):
+            if not(lo<=D[j]<hi): continue
+            # quiet window: last 3 sessions j-2..j ; selling window: j-10..j-3 (8 sessions)
+            c0=C[:,j-11]; c1=C[:,j-3]; cj=C[:,j]; px=P[:,j]
+            base=np.nanmedian(V[:,j-71:j-11],axis=1); sel=np.nanmean(V[:,j-10:j-2],axis=1); q=np.nanmean(V[:,j-2:j+1],axis=1)
+            worst=np.nanmin(R[:,j-11:j-3],axis=1); turn=base*px
+            ok=(c1/c0-1<=-.18)&(worst>-.12)&(sel>=2.5*base)&(q<=.6*sel)&(abs(cj/c1-1)<=.04)&(px>=5)&(turn>=5e6)
+            for i in np.where(ok)[0]:
+                o={}
+                for h in(5,10,20):
+                    if j+h<len(D) and np.isfinite(C[i,j+h]) and np.isfinite(O[i,j+1]): o[h]=(C[i,j+h]/O[i,j+1]-1, C[i,j+h]/O[i,j+1]-1-(cm[j+h]-cm[j]))
+                rows.append((D[j],T[i],c1[i]/c0[i]-1,sel[i]/base[i],med[j-11:j-3].sum(),o))
+rows.sort(); last={}; K=[]
+import datetime as d
+for r in rows:
+    if r[1] in last and (d.date.fromisoformat(r[0])-last[r[1]]).days<30: continue
+    last[r[1]]=d.date.fromisoformat(r[0]); K.append(r)
+print("cases",len(K))
+def show(Q,l):
+    for h in(5,10,20):
+        a=np.array([r[5][h][0] for r in Q if h in r[5]]); b=np.array([r[5][h][1] for r in Q if h in r[5]])
+        if len(a)>3: print(f"  {l} {h}d n={len(a)} mean {100*a.mean():+.1f}% med {100*np.median(a):+.1f}% up {100*(a>0).mean():.0f}% | vs median stock {100*b.mean():+.1f}% med {100*np.median(b):+.1f}% better {100*(b>0).mean():.0f}% | <-10%: {100*(a<-.10).mean():.0f}% >+10%: {100*(a>.10).mean():.0f}%")
+show(K,"all"); show([r for r in K if r[4]>-.04],"market calm"); show([r for r in K if r[0]<"2021"],"2014-20"); show([r for r in K if "2021"<=r[0]<"2025"],"2021-24"); show([r for r in K if r[0]>="2025"],"2025-26")
+for r in K[-25:]: print(r[0],r[1],f"{100*r[2]:.0f}% vol x{r[3]:.1f}",{h:f"{100*v[0]:+.0f}%" for h,v in r[5].items()})

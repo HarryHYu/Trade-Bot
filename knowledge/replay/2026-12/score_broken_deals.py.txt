@@ -1,0 +1,87 @@
+# Broken deals: search of the filings (part 1) and count (part 2). Paths are those of the session of 27 December 2026.
+# every 8-K with item 1.02 that speaks of a terminated merger agreement, 2015-01 to 2026-11, no picking
+import httpx,time,json,re
+c=httpx.Client(headers={"User-Agent":"tradebot research"},timeout=60,follow_redirects=True)
+Q=['"terminated the Merger Agreement"','"termination of the Merger Agreement"','"terminate the Merger Agreement"','"terminating the Merger Agreement"']
+out={}
+for y in range(2015,2027):
+    for h in(("01-01","06-30"),("07-01","12-31")):
+        for q in Q:
+            fr=0
+            while True:
+                for k in range(4):
+                    r=c.get("https://efts.sec.gov/LATEST/search-index",params={"q":q,"forms":"8-K","startdt":f"{y}-{h[0]}","enddt":f"{y}-{h[1]}","from":fr}); time.sleep(1.05)
+                    if r.status_code==200: break
+                    time.sleep(4)
+                if r.status_code!=200: print("fail",y,h,q,fr); break
+                H=r.json()["hits"]; 
+                for x in H["hits"]:
+                    s=x["_source"]
+                    if "1.02" in (s.get("items") or []):
+                        out[s["adsh"]]=dict(date=s["file_date"],names=s["display_names"],ciks=s["ciks"],items=s["items"],doc=x["_id"])
+                fr+=100
+                if fr>=H["total"]["value"] or fr>=600 or not H["hits"]: break
+    print(y,len(out),flush=True); json.dump(out,open("hits.json","w"))
+
+# ---------------- part 2
+# RULES FIXED BEFORE LOOKING AT ANY OUTCOME (27 Dec 2026, 03:2x UTC)
+# case   = 8-K with item 1.02 naming a terminated merger agreement, filer listed, price table has it
+# broke  = close on day 0/+1 (filing day or next) is >=10% below the close the day before the filing, price >=5 before, median turnover 20d >= $2M
+# entry  = close of session +12 after the filing (Brighthouse: 7 Dec -> 24 Dec is +13)
+# result = close 28 sessions later / entry - 1, minus SPY over the same days
+# group A= all; group B = price on +12 at least 10% BELOW the close of the first day after the break (kept falling); group C = the rest
+import json,re,numpy as np,httpx,collections
+H=json.load(open("hits.json")); B="/tmp/claude-0/-home-user-trade-bot/be52eb79-90d2-5f90-97b7-511b4804d4a5/scratchpad/edgar/final_v3/"
+Z=[]
+for f in("mat15","mat5","mat"):
+    z=np.load(B+f+".npz",allow_pickle=True); Z.append(({str(t):i for i,t in enumerate(z["T"])},[str(d)[:10] for d in z["days"]],z["C"],z["V"],f))
+tk=json.load(open("/tmp/claude-0/-home-user-trade-bot/be52eb79-90d2-5f90-97b7-511b4804d4a5/scratchpad/edgar/tickers.json"))
+c2t=collections.defaultdict(list)
+for v in (tk.values() if isinstance(tk,dict) else tk):
+    if isinstance(v,dict): c2t[int(v["cik_str"])].append(v["ticker"])
+def spy(D):
+    c=httpx.Client(headers={"User-Agent":"Mozilla/5.0"},timeout=30)
+    import datetime as d
+    r=c.get("https://query1.finance.yahoo.com/v8/finance/chart/SPY",params={"period1":1388534400,"period2":1798300000,"interval":"1d"}).json()["chart"]["result"][0]
+    return {d.datetime.fromtimestamp(t,d.UTC).strftime("%Y-%m-%d"):x for t,x in zip(r["timestamp"],r["indicators"]["adjclose"][0]["adjclose"]) if x}
+S=spy(0); rows=[];seen=set();miss=0;notk=0
+for a,h in sorted(H.items(),key=lambda x:x[1]["date"]):
+    T=[]
+    for n in h["names"]:
+        m=re.search(r"\(([A-Z0-9,\-\. ]+)\)\s+\(CIK",n)
+        if m: T+= [x.strip() for x in m.group(1).split(",")]
+    for k in h["ciks"]: T+=c2t.get(int(k),[])
+    T=list(dict.fromkeys(T))
+    if not T: notk+=1; continue
+    for t in T:
+        for M,D,C,V,f in Z:
+            if t not in M: continue
+            i=M[t]; j=np.searchsorted(D,h["date"])
+            if j<25 or j>=len(D)-2: continue
+            a_=max(22,j-60); d1=C[i,a_:j+2]/C[i,a_-1:j+1]-1
+            if not np.isfinite(d1).any(): continue
+            j=a_+int(np.nanargmin(d1)); p0=C[i,j-1]
+            if j<25 or not np.isfinite(p0): continue
+            lo=C[i,j]
+            to=np.nanmedian(C[i,j-21:j-1]*V[i,j-21:j-1])
+            if not(lo/p0-1<=-.10 and p0>=5 and to>=2e6 and j<len(D)-14): continue
+            k=0
+            e=j+k+12; q=e+28
+            if e>=len(D): continue
+            key=(t,h["date"][:7]); 
+            if key in seen: continue
+            seen.add(key)
+            q2=min(q,len(D)-1); w=C[i,e:q2+1]
+            if not np.isfinite(C[i,e]): continue
+            last=w[np.isfinite(w)][-1]; r=last/C[i,e]-1; s=S[D[q2]]/S[D[e]]-1 if D[q2] in S and D[e] in S else np.nan
+            rows.append(dict(t=t,name=h["names"][0][:34],date=D[j],p0=p0,brk=C[i,j+k]/p0-1,after=C[i,e]/C[i,j+k]-1,entry=C[i,e],r=r,x=r-s,hi=np.nanmax(w)/C[i,e]-1,lo=np.nanmin(w)/C[i,e]-1,n=q2-e,to=to/1e6,f=f,url=h["doc"]))
+            break
+json.dump(rows,open("rows2.json","w"),default=float)
+print("hits",len(H),"no ticker (delisted)",notk,"cases",len(rows))
+def show(n,R):
+    if not R: print(n,0); return
+    x=np.array([r["x"] for r in R]); r_=np.array([r["r"] for r in R])
+    print(f"{n}: n={len(R)} mean x {x.mean()*100:+.1f}% median {np.median(x)*100:+.1f}% up {np.mean(x>0)*100:.0f}% | raw mean {r_.mean()*100:+.1f}% med {np.median(r_)*100:+.1f}% | touched +15%: {np.mean([q['hi']>=.15 for q in R])*100:.0f}%  -20%: {np.mean([q['lo']<=-.2 for q in R])*100:.0f}% | t {x.mean()/(x.std(ddof=1)/len(x)**.5) if len(x)>2 else 0:.1f}")
+show("A all",rows); show("B kept falling >=10%",[r for r in rows if r["after"]<=-.10]); show("C rest",[r for r in rows if r["after"]>-.10])
+show("price fell >=25% at the break",[r for r in rows if r["brk"]<=-.25]); show("Dec breaks",[r for r in rows if r["date"][5:7]=="12"])
+for r in rows: print(f"{r['date']} {r['t']:6} {r['name']:34} p0 {r['p0']:7.2f} break {r['brk']*100:+5.0f}% next12 {r['after']*100:+5.0f}% then {r['r']*100:+5.0f}% x {r['x']*100:+5.0f}% hi {r['hi']*100:+4.0f} lo {r['lo']*100:+4.0f} n{r['n']} ${r['to']:.0f}M")

@@ -1,0 +1,98 @@
+{
+ "ticker": "MFIC",
+ "security_type": "merger_target",
+ "direction": "long",
+ "driver": "Ares Capital buys MidCap Financial for $1.21 cash plus $9.67 in Ares shares counted at book value; before closing MidCap must pay out untaxed profit, estimated at $1.51 a share in cash.",
+ "mechanism": "At 18.29 for Ares the parts are worth about 10.45, the share costs 9.90. The gap closes when the date of the vote and the one-off dividend are known. That will probably be in March, for a closing around 1 April, not within our six weeks: the merger papers say the amount is only known shortly before closing, and 20 earlier mergers of such lenders took 91 to 269 days from the first papers.",
+ "probability": 0.55,
+ "expected_move_pct": 6,
+ "horizon_days": 42,
+ "tier": "watch",
+ "entry_limit": 9.9,
+ "time_stop_days": 28,
+ "exits": {
+  "stop_pct": 9,
+  "target_r_min": 0.5,
+  "breakeven_at_r": 99,
+  "trail_activate_r": 99,
+  "max_position_pct": 3
+ },
+ "triggers": [
+  {
+   "kind": "event",
+   "direction": "long",
+   "keywords": [
+    "midcap financial",
+    "special meeting"
+   ],
+   "expires_days": 60,
+   "description": "A date is set for the vote of MidCap Financial's holders on the merger with Ares Capital, or the one-off dividend of $1 or more is declared. Buy small only if the price is under the fair limit = 0.92 x (2.72 + 0.4226 x price of ARCC) and the dividend does not depend on holding until the closing day."
+  }
+ ],
+ "checks": [
+  {
+   "name": "real_and_size",
+   "verdict": "pass",
+   "reasoning": "Signed contract, fixed dollar amounts; $1.51 is on page 60 of the merger papers, as an estimate that may still change a lot."
+  },
+  {
+   "name": "noticed",
+   "verdict": "concern",
+   "reasoning": "Public since 25 November and printed on one website since; no article found that works out the sum."
+  },
+  {
+   "name": "transmission",
+   "verdict": "concern",
+   "reasoning": "The dividend in cash instead of Ares shares is worth only about 8 cents more. What closes the gap is time."
+  },
+  {
+   "name": "reversal",
+   "verdict": "concern",
+   "reasoning": "8.38 before the offer, 15% lower."
+  },
+  {
+   "name": "override",
+   "verdict": "concern",
+   "reasoning": "Loans that pay no interest rose to 5.7% of the portfolio from 2.6%, and the bank limit was lowered for the quarters to December and March: could mean more losses."
+  },
+  {
+   "name": "reaction",
+   "verdict": "concern",
+   "reasoning": "The gap was 8 to 9% in mid-December and is already down to about 5%."
+  }
+ ],
+ "catalysts": [
+  "Merger papers declared effective and vote date set, probably January or February 2027",
+  "One-off dividend, probably March 2027",
+  "Closing about 2027-04-01"
+ ],
+ "kill_criteria": [
+  "The contract is renegotiated or ended",
+  "Holders of its loan funds refuse consent",
+  "The vote is put off for lack of votes"
+ ],
+ "monitor": [
+  "MidCap Financial Investment Ares Capital merger special meeting",
+  "MidCap Financial special dividend Ares"
+ ],
+ "diligence": {
+  "filings_reviewed": "Merger papers (N-14) of 25 November, contract of 26 October, bank amendment of 22 December, last quarterly report, Ares's call of 27 October.",
+  "earnings_quality": "The quarter to September lost $42m after dividends.",
+  "product_scope": "The whole company.",
+  "buyer_channel": "Ares Capital; US antitrust clearance came on 3 December.",
+  "materiality": "The offer is the whole value of the share.",
+  "competition": "Four other lenders declined to bid.",
+  "consensus_and_guidance": "Not decisive.",
+  "unverified": [
+   "Whether the one-off dividend is paid to all holders or only on closing",
+   "Losses of the December quarter"
+  ]
+ },
+ "sources": [
+  "https://www.sec.gov/Archives/edgar/data/1287750/000110465926132180.txt",
+  "https://www.sec.gov/Archives/edgar/data/1278752/0001193125-26-432622.txt",
+  "https://www.sec.gov/Archives/edgar/data/1278752/0001193125-26-506950.txt",
+  "https://www.sec.gov/Archives/edgar/data/1278752/000119312526447829/mfic-20260930.htm"
+ ],
+ "summary": "Not a buy at 9.90. The deal looks sound, but the reason we liked, a cash dividend of $1.51 that hardly anybody mentions, will most likely only come in March. For the next six weeks a sceptic got +0.8% on average. Worth buying once the date of the vote is known, or at about 9.60 with Ares at 18.29; the lower price alone is no signal, because it may only follow Ares down."
+}

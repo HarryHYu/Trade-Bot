@@ -1,0 +1,49 @@
+"""Forced index selling: a calm, liquid stock falls alone on an index-change day on many times its usual volume. What next?
+Rules fixed before looking: price>=5, median turnover>=5M, own daily noise<=2.5%, volume>=4x median20, own move that day<=-2.5% (mirror: >=+2.5%). Buy next open."""
+import numpy as np,datetime as d,sys,warnings; warnings.filterwarnings("ignore")
+B="../../edgar/final_v3/"
+def flowdays(days):
+    D=[d.date.fromisoformat(x) for x in days]; out={}
+    ym={}
+    for i,x in enumerate(D): ym.setdefault((x.year,x.month),[]).append(i)
+    for (y,m),ix in ym.items():
+        fr=[i for i in ix if D[i].weekday()==4]
+        if m in(3,6,9,12):
+            t=[i for i in ix if 15<=D[i].day<=21 and D[i].weekday()==4]
+            if t: out[t[0]]="S&P/FTSE"
+        if m in(2,5,8,11) and ix[-1]!=len(D)-1: out[ix[-1]]="MSCI"
+        if m==6 and fr: out[fr[-1]]="Russell"
+    return out
+def run(f,lo,hi):
+    z=np.load(B+f,allow_pickle=True); T,days,O,C,V,P=(z[k] for k in("T","days","O","C","V","P")); n=len(days)
+    R=np.full(C.shape,np.nan); R[:,1:]=C[:,1:]/C[:,:-1]-1; R[np.abs(R)>1]=np.nan
+    fl=flowdays(days); ev=[]
+    for i in range(61,n-21):
+        if not lo<=days[i]<hi: continue
+        dv=np.nanmedian(P[:,i-20:i]*V[:,i-20:i],axis=1); mv=np.nanmedian(V[:,i-20:i],axis=1)
+        U=(P[:,i]>=5)&(dv>=5e6)&np.isfinite(R[:,i]); 
+        if U.sum()<200: continue
+        mk=np.nanmedian(R[U][:,i-60:i+1],axis=0); own=R[:,i-60:i+1]-mk; sd=np.nanstd(own[:,:-1],axis=1); o=own[:,-1]
+        base=U&(sd<=.025)&(V[:,i]>=4*mv)
+        for side,m in(("down",base&(o<=-.025)),("up",base&(o>=.025))):
+            for j in np.where(m)[0]:
+                r=[]
+                for h in(1,5,10,20):
+                    a=C[:,i+h]/O[:,i+1]-1; g=U&(sd<=.025)&np.isfinite(a)&(np.abs(a)<1); r.append(a[j]-np.nanmean(a[g]))
+                gap=O[j,i+1]/C[j,i]-1
+                ev.append((fl.get(i,"other day"),side,T[j],days[i],100*o[j],V[j,i]/mv[j],100*gap,*[100*x for x in r]))
+    return ev
+E=run("mat15.npz","2014-07-01","2021-03-01")+run("mat5.npz","2021-04-01","2025-01-31")+run("mat.npz","2025-02-01","2026-12-31")
+import pickle; pickle.dump(E,open("ev.pkl","wb"))
+def line(lab,X):
+    if len(X)<5: print(f"{lab:42} n={len(X)}"); return
+    A=np.array([x[7:11] for x in X],float); g={}
+    for x,a in zip(X,A): g.setdefault(x[3],[]).append(a)
+    G=np.array([np.nanmean(v,axis=0) for v in g.values()]); t=np.nanmean(G,axis=0)/(np.nanstd(G,axis=0)/np.sqrt(len(G)))
+    print(f"{lab:42} n={len(X):4} days={len(G):4} "+" ".join(f"{h}d {np.nanmean(A[:,k]):+.2f}/{np.nanmedian(A[:,k]):+.2f} up{100*np.nanmean(A[:,k]>0):.0f}% t{t[k]:+.1f} |" for k,h in enumerate((1,5,10,20))))
+for side in("down","up"):
+    for k in("S&P/FTSE","MSCI","Russell"): line(f"{side} {k}",[e for e in E if e[0]==k and e[1]==side])
+    X=[e for e in E if e[0]!="other day" and e[1]==side]; line(f"{side} ALL index days",X)
+    line("  2014-2020",[e for e in X if e[3]<"2021"]); line("  2021-2026",[e for e in X if e[3]>="2021"])
+    line("  move 4% or more",[e for e in X if abs(e[4])>=4]); line("  volume 6x or more",[e for e in X if e[5]>=6])
+    line(f"{side} other days (mostly news)",[e for e in E if e[0]=="other day" and e[1]==side])

@@ -1,0 +1,93 @@
+{
+ "ticker": "XMPT",
+ "security_type": "other",
+ "direction": "long",
+ "driver": "People are selling US city-bond funds at a loss before 31 December for tax, on top of record bond supply and five weeks of outflows. XMPT, a basket of about 38 such funds, is down 15% this year and trades at twice its usual volume.",
+ "mechanism": "XMPT owns closed-end funds that hold US city bonds and trade below the value of what they own. That gap went from about 2% in August to about 8% now. Tax selling ends on 31 December, January interest and redemptions are reinvested, so the gap should narrow and the bonds recover a little. Test on 277 funds, 2006 to 2025, rule fixed before looking and repeated by a second, separately written program: city-bond funds down on the year and at least 2 points cheaper than usual gained 4.1% on average over 20 sessions, 13 of 15 years up, 2.5 points of it from the narrowing gap. The same rule at other month ends gave 0.3%. 37 of 67 such funds qualify today.",
+ "probability": 0.7,
+ "expected_move_pct": 5.5,
+ "horizon_days": 30,
+ "tier": "small",
+ "entry_limit": 18.95,
+ "time_stop_days": 19,
+ "exits": {
+  "stop_pct": 6.5,
+  "target_r_min": 1.5,
+  "breakeven_at_r": 99,
+  "trail_activate_r": 99,
+  "max_position_pct": 6
+ },
+ "checks": [
+  {
+   "name": "real_and_size",
+   "verdict": "pass",
+   "reasoning": "AllianceBernstein counts $7.5bn a day of bonds offered for sale and names tax-loss selling; Bond Buyer says the lists overwhelmed dealers on 22 December. XMPT fell from 20.05 on 11 November to 18.41 on 23 December."
+  },
+  {
+   "name": "noticed",
+   "verdict": "concern",
+   "reasoning": "Widely written about: Herzfeld, Forbes, Nuveen and AllianceBernstein all point to it. It was well known in earlier years too and still worked."
+  },
+  {
+   "name": "transmission",
+   "verdict": "pass",
+   "reasoning": "The basket follows the prices of its funds, so a narrower gap arrives in full. Same plan on XMPT itself (open of the fourth-last session, 19 sessions): after years down 10% or more +5.0% (2013), +5.5% (2018), +7.1% (2022); over all 15 year ends +2.2%, 12 up."
+  },
+  {
+   "name": "reversal",
+   "verdict": "concern",
+   "reasoning": "Part of the wider gap is deserved: Nuveen funds cut their payout by about 6% in December, and today's gap is only 1.6 points wider than the five-year normal. The two earlier years like that (2010, 2016) paid just +1.5% and +2.9%."
+  },
+  {
+   "name": "override",
+   "verdict": "concern",
+   "reasoning": "Interest rates can swamp it. In the three Januaries with a clear rise in the ten-year yield (2018, 2022, 2024) XMPT lost 0.7%, 7.4% and 1.1%. The Fed decides on 27 January and a rise is about 85% priced; the plan is out on the 26th."
+  },
+  {
+   "name": "reaction",
+   "verdict": "pass",
+   "reasoning": "The price has stood still since 18 December (18.59, then 18.60 on the 24th) although the bonds behind the funds lost another 1 to 2%."
+  }
+ ],
+ "catalysts": [
+  "31 December: last day for tax selling",
+  "about 4 January: next payout notices of the Nuveen funds",
+  "8 January: US jobs report",
+  "13 January: US inflation",
+  "26 January: planned exit, one day before the Fed decision"
+ ],
+ "kill_criteria": [
+  "By 15 January the average gap of city-bond funds is still 7% or wider although the value of the bonds held steady: the reason is wrong",
+  "City-bond funds still lose money in the weeks to 6 and 13 January",
+  "A bill or official proposal to end or limit the tax break on city bonds",
+  "The ten-year Treasury yield closes above 5.30%"
+ ],
+ "monitor": [
+  "municipal bond fund flows January 2027",
+  "closed-end fund discounts municipal January 2027",
+  "municipal bond tax exemption bill"
+ ],
+ "diligence": {
+  "filings_reviewed": "No company here. Read: VanEck's fund page for XMPT, AllianceBernstein, Nuveen and Bond Buyer market notes to 24 December, Nuveen's merger filing for two small funds into NZF, NZF's holdings report.",
+  "earnings_quality": "Not a company. The funds borrow about 40% on top of their own money; the short-term city-bond rate jumped from 2.26% to 3.27% on 9 December, which costs income if it stays there.",
+  "product_scope": "About 38 closed-end city-bond funds, mostly Nuveen, BlackRock and Invesco, largest about 7%.",
+  "buyer_channel": "Mostly private US savers in the 24 to 37% tax bracket. They are the ones who sell for tax in December and buy back in January.",
+  "materiality": "A gap 3 points narrower alone is worth about 3%; in the comparable years the bonds added 0 to 5%.",
+  "competition": "Alternatives looked at: NZF, NVG, NEA, NAC single funds. Same pattern, but each carries its own risk (payout cut, merger vote on 21 January, new shares sold below value). The basket spreads it.",
+  "consensus_and_guidance": "AllianceBernstein and Nuveen expect redemptions to exceed supply in January; Hilltop expects unusually high supply. Disputed.",
+  "unverified": [
+   "Size of new city-bond supply in January 2027",
+   "How many of the 38 funds will cut their payout again in January"
+  ]
+ },
+ "hedge_idea": "A small short in Treasuries (IEF) would take out most of the interest-rate risk; not done, to keep one clear reason per trade.",
+ "sources": [
+  "https://www.alliancebernstein.com/us/en-us/investments/solutions/municipal-bond-investments/muniland.html",
+  "https://www.bondbuyer.com/news/munis-sell-off-with-usts-little-changed",
+  "https://www.webull.com/news/16134646103000064",
+  "https://www.vaneck.com/us/en/investments/cef-municipal-income-etf-xmpt/",
+  "https://www.nuveen.com/en-us/insights/municipal-bond-investing/muni-minute",
+  "knowledge/replay/2026-12/forced_sellers.md"
+ ],
+ "summary": "Every December people sell losing funds for tax, and buyers come back in January. City-bond funds have lost about 16% this year, so the selling is heavy, and it ends on Thursday. XMPT is a basket of 38 of them. Honest average: about +2.5%, chance of a gain about 70%, bad case -4 to -8% if interest rates jump. When it works, comparable years gave 5 to 7%, but those are three years only. Sold on 26 January at the latest, the day before the Fed decides. Right if the gap between price and value narrows, whatever the bonds do; wrong if it is still 7% or more in mid-January while the bonds are steady."
+}

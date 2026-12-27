@@ -1,0 +1,93 @@
+{
+ "ticker": "STRD",
+ "security_type": "other",
+ "direction": "long",
+ "driver": "Strategy has bought back about $4 billion of its STRC preferred since July and carried it back to 98.76. The same programme may also buy STRD, the junior preferred, which costs 67 cents on the dollar.",
+ "mechanism": "A dollar spent on STRC at 99 retires 1.01 of face value and 12 cents of yearly dividend; spent on STRD at 67 it retires 1.49 and 15 cents. STRD trades only about $9 million a day, STRC buying ran at $328 million in the last reported week. If Strategy starts on STRD, even a small part of that would move the price for weeks.",
+ "probability": 0.6,
+ "expected_move_pct": 10,
+ "horizon_days": 30,
+ "tier": "watch",
+ "time_stop_days": 20,
+ "exits": {
+  "stop_pct": 10,
+  "target_r_min": 0.5,
+  "breakeven_at_r": 99,
+  "trail_activate_r": 99,
+  "max_position_pct": 1.5
+ },
+ "triggers": [
+  {
+   "kind": "event",
+   "direction": "long",
+   "keywords": [
+    "strategy",
+    "strd"
+   ],
+   "expires_days": 35,
+   "description": "Strategy Inc reports that it has BOUGHT BACK STRD shares (a number above zero in the STRD row of its weekly 8-K), or says it will buy STRD next. Not enough: a table that shows a dash for STRD, buying of STRC only, dividends, or commentary. No buy if STRD is already up more than 12% on the news."
+  }
+ ],
+ "checks": [
+  {
+   "name": "real_and_size",
+   "verdict": "concern",
+   "reasoning": "The programme names STRD, $965 million is still allowed, cash is $1.08 billion. But no STRD share has been bought so far."
+  },
+  {
+   "name": "noticed",
+   "verdict": "concern",
+   "reasoning": "STRD rose 16% from 21 to 24 December, about 7 points more than bitcoin explains. Somebody may be guessing the same."
+  },
+  {
+   "name": "transmission",
+   "verdict": "pass",
+   "reasoning": "STRC went from 87 on 4 December to 98.8 on the 24th. Bitcoin rose too, from about 45,400 to 49,200, but that is 8% against 13%, and most of the rest was the company's own buying."
+  },
+  {
+   "name": "reversal",
+   "verdict": "concern",
+   "reasoning": "STRD follows bitcoin about 0.76 to 1 and fell to 51 on 16 December."
+  },
+  {
+   "name": "override",
+   "verdict": "concern",
+   "reasoning": "Its dividend is not cumulative: a skipped payment is gone."
+  },
+  {
+   "name": "reaction",
+   "verdict": "concern",
+   "reasoning": "In September and October STRC was already at 99 to 100 and Strategy still bought only STRC, $100 to 228 million a week."
+  }
+ ],
+ "catalysts": [
+  "Strategy's weekly 8-K, normally Monday morning New York time; next 2026-12-28"
+ ],
+ "kill_criteria": [
+  "Strategy says the programme stays with STRC only",
+  "Bitcoin below 43,000",
+  "STRD dividend not declared"
+ ],
+ "monitor": [
+  "Strategy repurchases STRD stock",
+  "Strategy digital credit repurchase STRD STRK",
+  "Strategy 8-K preferred repurchase"
+ ],
+ "diligence": {
+  "filings_reviewed": "All 8-Ks of Strategy from June to 21 December 2026 with the weekly buy-backs; 10-Q for September; the programme's text of 29 June.",
+  "earnings_quality": "Not decisive.",
+  "product_scope": "One of five preferred shares.",
+  "buyer_channel": "The buyer would be the company itself, paid with new common shares.",
+  "materiality": "Large: $1.4 billion face value of STRD against about $9 million traded a day.",
+  "competition": "Not relevant.",
+  "consensus_and_guidance": "The company calls STRC 'the initial priority' and names no next one.",
+  "unverified": [
+   "Whether the company plans to go on to STRD at all"
+  ]
+ },
+ "sources": [
+  "https://www.sec.gov/Archives/edgar/data/1050446/000119312526504333/mstr-20261221.htm",
+  "https://www.strategy.com/press/strategy-announces-digital-credit-capital-framework_06-29-2026"
+ ],
+ "summary": "Not a buy. Strategy's own buying has carried its STRC preferred back to 98.76. The programme also allows STRD at 67, which would be the better bargain for the company. It never bought any, not even in the autumn when STRC was at par, so I give it well under one in ten for January. If a weekly report shows it, a small buy makes sense. The 60% is the chance that it then works, not that it happens."
+}

@@ -1,0 +1,86 @@
+# part 1: test.py, run by the lines below it (t3.py reads it)
+import json,numpy as np,datetime as d,re,warnings,sys; warnings.filterwarnings("ignore")
+from collections import defaultdict
+O=json.load(open("docs.json")); R=json.load(open("idx.json")); am=defaultdict(list)
+for r in R:
+    if r[0]=="SC TO-I/A": am[r[2]].append(r[3])
+Z={p:np.load(f"../../edgar/final_v3/{p}.npz",allow_pickle=True) for p in("mat15","mat5","mat")}; Z={k:{x:z[x] for x in z.files} for k,z in Z.items()}
+span={"mat15":("2014-07-01","2021-12-15"),"mat5":("2021-12-15","2025-02-01"),"mat":("2025-02-01","2027-01-01")}
+ix={k:({t:i for i,t in enumerate(z["T"])},list(z["days"])) for k,z in Z.items()}
+mk={}
+for k,z in Z.items():
+    ok=(z["P"]>=1)&(np.nan_to_num(z["P"]*z["V"])>=5e5); r=np.full(z["C"].shape,np.nan); r[:,1:]=z["C"][:,1:]/z["C"][:,:-1]-1; r[(np.abs(r)>.5)|~ok]=np.nan; mk[k]=np.cumprod(1+np.nan_to_num(np.nanmean(r,axis=0)))
+num=lambda s: float(s.replace(",","").rstrip(".")) if s else None
+FUND=re.compile(r"fund|trust,? inc|income|municipal|portfolio|closed|opportunit|equity & |dividend|virtus|blackrock|nuveen|eaton|pimco|gabelli|aberdeen|abrdn|capital corp$|bdc|lending|japan|korea|mexico|india|china region|taiwan",re.I)
+rows=[]; seen={}
+for o in sorted(O,key=lambda o:o["date"]):
+    if not o["odd"] or o["opt"] or o["notes"]: continue
+    try: e=d.datetime.strptime(o["exp"].title(),"%B %d, %Y").date().isoformat()
+    except Exception: continue
+    if o["tk"] in seen and (d.date.fromisoformat(o["date"])-d.date.fromisoformat(seen[o["tk"]])).days<100: continue
+    A=[a for a in am[o["cik"]] if a>o["date"] and (d.date.fromisoformat(a)-d.date.fromisoformat(o["date"])).days<=150]
+    fin=max(A) if A else e; fin=max(fin,e) if e<"2030" else fin
+    k=[k for k,(a,b) in span.items() if a<=o["date"]<b]
+    if not k: continue
+    k=k[0]; ti,days=ix[k]
+    if o["tk"] not in ti: continue
+    i=ti[o["tk"]]; z=Z[k]; at=lambda D:next((n for n,x in enumerate(days) if x>D),None)
+    a0=at(o["date"]); x0=at(fin); xe=at(e)
+    if a0 is None or a0<3 or xe is None: continue
+    C,Op,P,V,M=z["C"][i],z["O"][i],z["P"][i],z["V"][i],mk[k]
+    dv=np.nanmedian((P*V)[max(0,a0-25):a0-1])
+    f=lambda n1,n2: 100*((C[n2]/Op[n1]-1)-(M[n2]/M[n1-1]-1)) if n2<len(days) and np.isfinite(C[n2]) and np.isfinite(Op[n1]) else np.nan
+    g=lambda n1,n2: 100*((C[n2]/C[n1]-1)-(M[n2]/M[n1]-1)) if n2<len(days) and n1>=0 else np.nan
+    seen[o["tk"]]=o["date"]
+    r=dict(tk=o["tk"],name=o["name"][:26],date=o["date"],exp=e,fin=fin,fund=bool(FUND.search(o["name"])),rng=o["rng"],fix=o["fix"],px=float(P[xe-2]) if xe>1 else np.nan,dv=float(dv),run=g(a0-3,xe-2),dump=g(xe-2,min(xe+1,len(days)-1)))
+    if o["rng"]: v=sorted(num(q) for q in o["rng"]); r["lo"],r["hi"]=v
+    if x0: 
+        for h in(1,5,10,20,30,60): r[f"d{h}"]=f(x0,x0+h-1)
+        for h in(5,10,20,30): r[f"e{h}"]=f(xe+0,xe+h-1)
+    rows.append(r)
+json.dump(rows,open("rows.json","w"),default=float)
+def line(l,X):
+    s=f"{l:44} n={len(X):3} "
+    for h in("run","dump","e5","e10","e20","e30","d5","d10","d20","d30","d60"):
+        v=np.array([x.get(h,np.nan) for x in X],float); v=v[np.isfinite(v)]
+        if len(v)>4: s+=f"| {h} {v.mean():+.1f}/{np.median(v):+.1f} {100*(v>0).mean():.0f}% t{v.mean()/(v.std(ddof=1)/len(v)**.5):+.1f} "
+    print(s)
+print("mean/median against the market, share above 0, t. e = bought at the open after the closing date; d = bought the day after the final results filing")
+S=[r for r in rows if not r["fund"]]; line("companies, all",S); line("funds",[r for r in rows if r["fund"]])
+line("turnover >=1M a day",[r for r in S if r["dv"]>=1e6]); line("turnover 0.3 to 10M",[r for r in S if 3e5<=r["dv"]<1e7]); line("price under 10",[r for r in S if r["px"]<10])
+line("2014-2020",[r for r in S if r["date"]<"2021"]); line("2021-2026",[r for r in S if r["date"]>="2021"])
+W=[r for r in S if r.get("lo")]; line("with a range",W); line(" price under the lowest offer price at the end",[r for r in W if r["px"]<r["lo"]]); line(" price in or above the range",[r for r in W if r["px"]>=r["lo"]])
+print(); 
+for r in W:
+    if r["px"]<r["lo"]*1.0: print(r["tk"],r["name"],r["date"],"exp",r["exp"],"fin",r["fin"],"range",r["lo"],r["hi"],"px %.2f"%r["px"],"dv %.1fM"%(r["dv"]/1e6),*(f"{h}:{r.get(h,float('nan')):+.0f}" for h in("run","dump","e5","e10","e20","d5","d10","d20")))
+
+# ---------- part 2: t3.py
+import numpy as np
+src=open("test.py").read().split('print("mean/median')[0].replace('json.dump(rows','0 and json.dump(rows')
+# extra measures inside the loop: bought at the open n sessions after the filing, sold at the close two sessions before the closing date; benchmark = liquid stocks, buy and hold
+src=src.replace("    rows.append(r)","""    r["end"]=float(P[xe-2]); 
+    for lag in(1,5,8):
+        n1=a0+lag-1; n2=xe-3
+        if n2>n1+2 and np.isfinite(Op[n1]) and np.isfinite(C[n2]):
+            u=(z["P"][:,n1-1]>=5)&(np.nan_to_num(z["P"][:,n1-1]*z["V"][:,n1-1])>=5e6); b=z["C"][:,n2]/z["O"][:,n1]-1; b=b[u&np.isfinite(b)&(np.abs(b)<1)]
+            r[f"h{lag}"]=100*(C[n2]/Op[n1]-1-b.mean()); r[f"raw{lag}"]=100*(C[n2]/Op[n1]-1); r[f"p{lag}"]=float(P[n1-1]); r[f"len{lag}"]=n2-n1+1
+            r[f"mn{lag}"]=100*(np.nanmin(C[n1:n2+1])/Op[n1]-1)
+    if xe+20<len(days):
+        n1=xe; u=(z["P"][:,n1-1]>=5)&(np.nan_to_num(z["P"][:,n1-1]*z["V"][:,n1-1])>=2e7)
+        for h in(5,10,20):
+            b=z["C"][:,n1+h-1]/z["O"][:,n1]-1; b=b[u&np.isfinite(b)&(np.abs(b)<1)]; r[f"q{h}"]=100*(C[n1+h-1]/Op[n1]-1-b.mean())
+    rows.append(r)""")
+exec(src)
+def L(l,X,keys):
+    s=f"{l:52} n={len(X):3} "
+    for h in keys:
+        v=np.array([x.get(h,np.nan) for x in X],float); v=v[np.isfinite(v)]
+        if len(v)>4: s+=f"| {h} {v.mean():+.1f}/{np.median(v):+.1f} up{100*(v>0).mean():.0f}% t{v.mean()/(v.std(ddof=1)/len(v)**.5):+.1f} "
+    print(s)
+S=[r for r in rows if not r["fund"]]; B=[r for r in S if r["dv"]>=2e7 and r["px"]>=5]
+print("AFTER THE END, against liquid stocks bought and held"); L("shortable",B,("q5","q10","q20")); L("  to 2020",[r for r in B if r["date"]<"2021"],("q5","q10","q20")); L("  since 2021",[r for r in B if r["date"]>="2021"],("q5","q10","q20"))
+print("WHILE IT RUNS: bought 1, 5 or 8 sessions after the filing, sold 3 sessions before the end")
+K=("h1","raw1","h5","raw5","h8","raw8","mn5"); L("all companies",S,K); L("  to 2020",[r for r in S if r["date"]<"2021"],K); L("  since 2021",[r for r in S if r["date"]>="2021"],K); L("  turnover 1 to 20M",[r for r in S if 1e6<=r["dv"]<2e7],K); L("  turnover 1M and more",[r for r in S if r["dv"]>=1e6],K)
+W=[r for r in S if r.get("lo") and r.get("p5")]
+for a,b,n in((0,.97,"price more than 3% under the lowest offer price"),(.97,1.03,"price within 3% of the lowest offer price"),(1.03,9,"price above that")): L(f"  after 5 sessions: {n}",[r for r in W if a<=r["p5"]/r["lo"]<b],K)
+X=[r for r in W if .96<=r["p5"]/r["lo"]<1.04]; print(); [print(r["tk"],r["date"],"exp",r["exp"],"range",r["lo"],r["hi"],"p5 %.2f end %.2f dv %.1fM"%(r["p5"],r["end"],r["dv"]/1e6),"raw5 %+.1f h5 %+.1f worst %+.1f"%(r["raw5"],r["h5"],r["mn5"])) for r in X]

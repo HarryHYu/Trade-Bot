@@ -1,0 +1,146 @@
+# Closed-end funds at year end. Four small programs in the order they were run (27 December 2026): RULE (fixed first), list.py, dl.py, t.py, m.py
+
+# ===== RULE.md
+# Fixed before any price was looked at (27 Dec 2026):
+# US closed-end funds with a published net asset value. On the 4th-last session of the year (close):
+#  loss  = price return since the first session of the year (without distributions) < 0
+#  cheap = discount today at least 2 points wider than its own average over the past 250 sessions
+# Buy at that close, hold 20 sessions. Measured: price return incl. distributions, minus the average of ALL funds of the same type on the same dates; and the raw return; and change in discount.
+# Same rule at the end of March, June, September as a control. Turnover floor $1M a day (at the time).
+
+# ===== list.py
+import httpx,json,re,concurrent.futures as cf
+y=httpx.Client(headers={"User-Agent":"Mozilla/5.0"},timeout=30)
+u=httpx.Client(headers={"User-Agent":"tradebot research"},timeout=60)
+L={}
+for f in("otherlisted","nasdaqlisted"):
+    for l in u.get(f"https://www.nasdaqtrader.com/dynamic/symdir/{f}.txt").text.splitlines()[1:]:
+        p=l.split("|")
+        if len(p)<7: continue
+        etf=p[4] if f=="otherlisted" else p[6]
+        if etf=="Y" or "$" in p[0] or "." in p[0]: continue
+        if re.search(r"fund|trust|income|municipal|capital allocation|opportunit|portfolio|strateg|gabelli|nuveen|blackrock|pimco|eaton|term|inc\. ?-|closed",p[1],re.I): L[p[0]]=p[1]
+print(len(L))
+def nav(t):
+    for k in range(3):
+        try:
+            j=y.get(f"https://query1.finance.yahoo.com/v8/finance/chart/X{t}X",params={"range":"1mo","interval":"1d"}).json()["chart"]
+            if j["error"]: return None
+            q=j["result"][0]; v=[z for z in q["indicators"]["quote"][0]["close"] if z]; return (v[-1],q["meta"].get("longName") or q["meta"].get("shortName"),q["meta"].get("instrumentType")) if v else None
+        except Exception: pass
+with cf.ThreadPoolExecutor(8) as ex: N=dict(zip(L,ex.map(nav,L)))
+G={t:dict(name=L[t],nav=N[t][0],nn=N[t][1],ty=N[t][2]) for t in L if N[t]}
+json.dump(G,open("cef.json","w")); print(len(G)); print([ (t,g["name"][:30],round(g["nav"],2),g["nn"],g["ty"]) for t,g in list(G.items())[:12]])
+
+# ===== dl.py
+import httpx,json,pickle,datetime as d,concurrent.futures as cf
+y=httpx.Client(headers={"User-Agent":"Mozilla/5.0"},timeout=60)
+G=json.load(open("cef.json"))
+def get(s):
+    for k in range(4):
+        try:
+            j=y.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{s}",params={"period1":1104537600,"period2":1798329600,"interval":"1d","events":"div,split"}).json()["chart"]
+            if j["error"]: return None
+            r=j["result"][0]; q=r["indicators"]["quote"][0]; f=lambda t:d.datetime.fromtimestamp(t,d.UTC).strftime("%Y%m%d")
+            ev=r.get("events",{}); return dict(c={f(t):x for t,x in zip(r["timestamp"],q["close"]) if x},v={f(t):x for t,x in zip(r["timestamp"],q["volume"]) if x},d={f(z["date"]):z["amount"] for z in ev.get("dividends",{}).values()},s={f(z["date"]):(z["numerator"],z["denominator"]) for z in ev.get("splits",{}).values()})
+        except Exception: pass
+J=[s for t in G for s in(t,f"X{t}X")]
+with cf.ThreadPoolExecutor(8) as ex: R=dict(zip(J,ex.map(get,J)))
+pickle.dump(R,open("px.pkl","wb")); print(len(J),sum(v is not None for v in R.values()))
+for t in("NEA","PDI","ADX","ACP"): a,b=R[t],R[f"X{t}X"]; print(t,min(a["c"]),len(a["c"]),min(b["c"]),len(b["c"]),max(b["c"]),len(a["d"]),a["s"],b["s"])
+
+# ===== t.py
+import pickle,json,re,numpy as np
+R=pickle.load(open("px.pkl","rb")); G=json.load(open("cef.json"))
+def typ(n):
+    n=n.lower()
+    if re.search(r"muni|tax.?free|tax.?exempt|tax.?advantaged (?!div|glo|tot)",n): return "muni"
+    if re.search(r"bond|credit|high income|high yield|duration|mortgage|floating|senior|loan|debt|pimco|fixed|corporate|strategic income|government|preferred|multisector",n): return "bond"
+    return "equity"
+cal=sorted({k for t in("NEA","GAB","ADX","NVG","ETV") if R.get(t) for k in R[t]["c"] if R[t]["c"]}); 
+from collections import Counter
+cn=Counter(k for t in G if R[t] for k in R[t]["c"]); cal=[k for k in sorted(cn) if cn[k]>30]; ix={k:i for i,k in enumerate(cal)}
+F={}
+for t,g in G.items():
+    a,b=R[t],R[f"X{t}X"]
+    if not a or not b: continue
+    c=np.full(len(cal),np.nan); n=c.copy(); v=c.copy(); dv=np.zeros(len(cal))
+    for k,x in a["c"].items():
+        if k in ix: c[ix[k]]=x; v[ix[k]]=a["v"].get(k,0)
+    for k,x in b["c"].items():
+        if k in ix: n[ix[k]]=x
+    for k,x in a["d"].items():
+        j=np.searchsorted(cal,k); 
+        if j<len(cal): dv[j]+=x
+    F[t]=dict(c=c,n=n,v=v,d=dv,ty=typ(g["name"]+" "+(g["nn"] or "")))
+def run(month,entry=-4,hold=20,wide=2,floor=1.0,loss=True,lookback=250):
+    rows=[]
+    for yr in range(2006,2027):
+        s=[i for i,k in enumerate(cal) if k[:4]==str(yr)]; m=[i for i in s if k_month(i)<=month]
+        if not s: continue
+        e=[i for i in s if k_month(i)==month]
+        if len(e)<15: continue
+        i=e[entry]; j=i+hold
+        if j>=len(cal): continue
+        st=s[0]; day=[]
+        for t,f in F.items():
+            c,n=f["c"],f["n"]
+            if np.isnan([c[i],n[i],c[j],n[j]]).any(): continue
+            w=(c/n-1)[max(0,i-lookback):i]; w=w[~np.isnan(w)]
+            if len(w)<200: continue
+            to=np.nanmean((c*f["v"])[i-20:i])/1e6
+            D=c[i]/n[i]-1; pr=c[i]/c[st]-1 if not np.isnan(c[st]) else np.nan
+            if abs(D)>.6 or abs(c[j]/c[i]-1)>.6: continue
+            r=(c[j]+f["d"][i+1:j+1].sum())/c[i]-1; nr=(n[j]+f["d"][i+1:j+1].sum())/n[i]-1
+            day.append((t,f["ty"],D,D-w.mean(),pr,r,nr,c[j]/n[j]-1-D,to))
+        for x in day:
+            peers=[z[5] for z in day if z[1]==x[1]]
+            sel=(x[4]<0 or not loss) and x[3]<=-wide/100 and x[8]>=floor
+            rows.append((yr,*x,x[5]-np.mean(peers),sel))
+    return rows
+k_month=lambda i:int(cal[i][4:6])
+def show(rows,lab):
+    S=[r for r in rows if r[-1]]
+    if not S: print(lab,"none"); return
+    ys=sorted({r[0] for r in S}); Y=[np.mean([r[10] for r in S if r[0]==y]) for y in ys]; A=[np.mean([r[6] for r in S if r[0]==y]) for y in ys]; D=[np.mean([r[8] for r in S if r[0]==y]) for y in ys]; N=[np.mean([r[7] for r in S if r[0]==y]) for y in ys]
+    t=lambda z:np.mean(z)/(np.std(z,ddof=1)/len(z)**.5) if len(z)>2 else 0
+    print(f"{lab}: n {len(S)} years {len(ys)} | raw per fund {100*np.mean([r[6] for r in S]):+.2f}% up {np.mean([r[6]>0 for r in S]):.0%} | by year raw {100*np.mean(A):+.2f} (t {t(A):.1f}, {sum(a>0 for a in A)}/{len(A)}) | value itself {100*np.mean(N):+.2f} | discount change {100*np.mean(D):+.2f} (t {t(D):.1f}, {sum(a>0 for a in D)}/{len(D)}) | against peers {100*np.mean(Y):+.2f} (t {t(Y):.1f}, {sum(a>0 for a in Y)}/{len(Y)})")
+    return ys,A,D
+if __name__=="__main__":
+    print(Counter(f["ty"] for f in F.values()),cal[0],cal[-1])
+    for m in(12,3,6,9):
+        rows=run(m); r=show(rows,f"month {m}")
+        if m==12: print("  years:",*[f"{y}:{100*a:+.1f}/{100*b:+.1f}(n{sum(1 for q in rows if q[-1] and q[0]==y)})" for y,a,b in zip(*r)])
+    for ty in("muni","bond","equity"): show([r for r in run(12) if r[2]==ty],"Dec "+ty)
+
+# ===== m.py
+import t as T
+from t import *
+import sys
+def rows2(entry=-4,hold=20,lookback=250,month=12):
+    out=[]
+    for yr in range(2006,2027):
+        s=[i for i,k in enumerate(cal) if k[:4]==str(yr)]; e=[i for i in s if k_month(i)==month]
+        if len(e)<15 and yr<2026: continue
+        i=e[entry]; j=i+hold; st=s[0]
+        if j>=len(cal): continue
+        for t,f in F.items():
+            c,n=f["c"],f["n"]
+            if np.isnan([c[i],n[i],c[j],n[j],c[st]]).any(): continue
+            w=(c/n-1)[max(0,i-lookback):i]; w=w[~np.isnan(w)]; w=w[abs(w)<.5]
+            if len(w)<200: continue
+            D=c[i]/n[i]-1; D2=c[j]/n[j]-1
+            if abs(D)>.4 or abs(D2)>.4: continue
+            path=(c[i+1:j+1]/c[i]-1); 
+            out.append(dict(yr=yr,t=t,ty=f["ty"],D=D,dw=D-np.median(w),pr=c[i]/c[st]-1,r=(c[j]+f["d"][i+1:j+1].sum())/c[i]-1,p=c[j]/c[i]-1,nr=(n[j]+f["d"][i+1:j+1].sum())/n[i]-1,dc=D2-D,to=np.nanmean((c*f["v"])[i-20:i])/1e6,mx=np.nanmax(path),mn=np.nanmin(path),nb=n[i]/n[max(0,i-20)]-1,cb=c[i]/c[max(0,i-20)]-1))
+    return out
+if __name__=="__main__":
+    for hold in(20,26):
+        O=rows2(hold=hold)
+        for ty in("muni","bond","equity"):
+            Q=[o for o in O if o["ty"]==ty and o["pr"]<0 and o["dw"]<=-.02 and o["to"]>=1]
+            Y=sorted({o["yr"] for o in Q}); g=lambda k,q:100*np.mean([o[k] for o in q])
+            print(f"== {ty} hold {hold}: n {len(Q)} years {len(Y)} mean by year total {np.mean([g('r',[o for o in Q if o['yr']==y]) for y in Y]):+.2f} price only {np.mean([g('p',[o for o in Q if o['yr']==y]) for y in Y]):+.2f} discount {np.mean([g('dc',[o for o in Q if o['yr']==y]) for y in Y]):+.2f}")
+            for y in Y:
+                q=[o for o in Q if o["yr"]==y]; a=[o for o in O if o["ty"]==ty and o["yr"]==y]
+                print(f"   {y} n{len(q):3d}/{len(a)} total {g('r',q):+.1f} price {g('p',q):+.1f} value {g('nr',q):+.1f} disc {g('D',q):+.1f} -> chg {g('dc',q):+.1f} | best {g('mx',q):+.1f} worst {g('mn',q):+.1f} | before: year {g('pr',q):+.0f}% value20d {g('nb',q):+.1f} price20d {g('cb',q):+.1f}")

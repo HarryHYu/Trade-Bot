@@ -1,0 +1,87 @@
+{
+ "ticker": "PERI",
+ "security_type": "merger_target",
+ "direction": "long",
+ "driver": "Perion's owners vote on 31 December on Affle's $11.70 cash offer; the share trades at 11.17 because the market still prices the risk that it does not close.",
+ "mechanism": "Affle pays $11.70 a share in cash: a $200m bank loan plus the group's own cash, no financing condition, and Perion can go to court to make it complete. After the vote come at least 30 days of Israeli waiting time and the remaining approvals, so payment is possible from about 30 January. As each step is ticked off, the gap of 4.7% should close to 1 or 2%. The second bidder withdrew on 20 December, which is why the share fell from 11.64 to 11.18; in 12 of 12 earlier cases we found, the first buyer then still closed.",
+ "probability": 0.87,
+ "expected_move_pct": 4.0,
+ "horizon_days": 39,
+ "tier": "small",
+ "entry_limit": 11.2,
+ "time_stop_days": 27,
+ "exits": {
+  "stop_pct": 3.2,
+  "target_r_min": 0.5,
+  "breakeven_at_r": 99,
+  "trail_activate_r": 99,
+  "max_position_pct": 2.5
+ },
+ "checks": [
+  {
+   "name": "real_and_size",
+   "verdict": "pass",
+   "reasoning": "Signed agreement, cash, price fixed at 11.70 against 11.17. Nothing to estimate in the size."
+  },
+  {
+   "name": "noticed",
+   "verdict": "concern",
+   "reasoning": "Merger funds hold it and know the terms. The gap is a price for risk, not a secret."
+  },
+  {
+   "name": "transmission",
+   "verdict": "pass",
+   "reasoning": "If it closes, holders get 11.70. Our account cannot hand shares in, it sells in the market at 11.6 or more."
+  },
+  {
+   "name": "reversal",
+   "verdict": "concern",
+   "reasoning": "If it fails, 8.50 to 8.70, a fall of 23%, and it would open there: no stop helps."
+  },
+  {
+   "name": "override",
+   "verdict": "concern",
+   "reasoning": "Third-quarter sales were 18% lower than a year before. A bad fourth quarter gives Affle a motive to complain, though not a clear right to leave."
+  },
+  {
+   "name": "reaction",
+   "verdict": "pass",
+   "reasoning": "Fell with the second bidder's exit and has stood between 11.15 and 11.18 since; Affle's own share rose 9.4% that day."
+  }
+ ],
+ "catalysts": [
+  "Owners' vote 2026-12-31",
+  "US antitrust waiting time confirmed as over",
+  "End of the Israeli waiting time about 2027-01-30",
+  "Contract runs out 2027-04-30"
+ ],
+ "kill_criteria": [
+  "The vote on 31 December fails or is put off",
+  "The US authority asks for more documents (second request)",
+  "Affle claims a material adverse change or asks for a lower price"
+ ],
+ "monitor": [
+  "Perion Network Affle merger shareholder vote",
+  "Perion Affle HSR approval",
+  "Affle Perion acquisition closing"
+ ],
+ "diligence": {
+  "filings_reviewed": "Merger agreement and the company's reports of 14 to 23 December, all 6-K; Affle's statements in India; 25 Israeli takeovers and 12 cases in which a second bidder left.",
+  "earnings_quality": "Not decisive: cash price. Third-quarter sales -18%.",
+  "product_scope": "The whole company is bought.",
+  "buyer_channel": "Affle (India), $200m loan from Citi and own cash, no financing condition, can be forced to complete.",
+  "materiality": "The offer is the whole value of the share.",
+  "competition": "A rival bidder left on 20 December.",
+  "consensus_and_guidance": "Not decisive.",
+  "unverified": [
+   "Whether the US waiting time is over: it should have ended on 16 December, but the release of 20 December still lists required regulatory approvals",
+   "Which other countries must agree: they are named only in a confidential annex"
+  ]
+ },
+ "sources": [
+  "https://www.sec.gov/Archives/edgar/data/1338940/000117891326005789/exhibit_99-1.htm",
+  "https://www.sec.gov/Archives/edgar/data/1338940/000117891326005446/exhibit_99-1.htm",
+  "https://www.sec.gov/Archives/edgar/data/1338940/000117891326004939/exhibit_99-1.htm"
+ ],
+ "summary": "Perion is being bought for $11.70 cash and costs 11.17. Vote on 31 December, money from about the end of January. 0.87 is the chance that it stays on track until 5 February, not that it is paid by then (0.6). A small edge: with the bad cases counted, a sceptic got +1.5% and I got +3% on average; if it breaks, it costs about 23% overnight, so the position is held to 2.5% of the account. Right if the vote passes and the approvals come. Limit 11.20; may go to 11.35 once a filing says the US waiting time is over."
+}

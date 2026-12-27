@@ -1,0 +1,65 @@
+import numpy as np,warnings; warnings.filterwarnings("ignore")
+B="../../edgar/final_v3/"
+A=np.load(B+"mat15.npz",allow_pickle=True); M=np.load(B+"mat5.npz",allow_pickle=True)
+tabs=[(z["T"],[str(x) for x in z["days"]],z["O"],z["C"],z["V"],z["P"]) for z in(A,M)]
+for t in tabs: print(len(t[0]),t[1][0],t[1][-1])
+def run(y,m,thr=-.5,tv=2e6,exits=(5,10),offs=4,verbose=False):
+    """loser portfolio around the end of month m of year y"""
+    out=None
+    for T,D,O,C,V,P in tabs:
+        ix=[i for i,x in enumerate(D) if x[:7]==f"{y}-{m:02d}"]
+        nx=[i for i,x in enumerate(D) if x[:7]==(f"{y+1}-01" if m==12 else f"{y}-{m+1:02d}")]
+        if len(ix)<15 or len(nx)<max(exits): continue
+        # start of the look-back: one year before for controls, first session of the year for December
+        s=[i for i,x in enumerate(D) if x>=(f"{y}-01-01" if m==12 else f"{y-1}-{m:02d}-28")]
+        if not s or D[s[0]][:7] not in (f"{y}-01",f"{y-1}-{m:02d}",f"{y-1}-{m+1:02d}" if m<12 else ""): continue
+        a=ix[-offs]; p=a-1; s=s[0]
+        tn=np.nanmean((P*V)[:,p-19:p+1],axis=1); ok=(P[:,p]>=1)&(tn>=tv)&np.isfinite(O[:,a])
+        r=C[:,p]/C[:,s]-1; L=ok&(r<=thr)
+        res={"y":y,"m":m,"n":int(L.sum())}
+        for h in exits:
+            e=nx[h-1]; g=C[:,e]/O[:,a]-1; g=np.where(np.abs(g)<3,g,np.nan)
+            res[f"x{h}"]=100*(np.nanmean(g[L])-np.nanmean(g[ok])); res[f"raw{h}"]=100*np.nanmean(g[L]); res[f"med{h}"]=100*(np.nanmedian(g[L])-np.nanmedian(g[ok])); res[f"up{h}"]=100*np.nanmean(g[L][np.isfinite(g[L])]>0)
+        e=ix[-1]; g=C[:,e]/O[:,a]-1; res["xYE"]=100*(np.nanmean(g[L])-np.nanmean(g[ok]))
+        out=res
+    return out
+def show(rows,lab,ks=("xYE","x5","x10","med5","med10")):
+    rows=[r for r in rows if r and r["n"]>=5]; print(f"{lab:46} years {len(rows)} names {sum(r['n'] for r in rows)}",end=" ")
+    for k in ks:
+        v=np.array([r[k] for r in rows]); print(f"| {k} {v.mean():+.1f} t{v.mean()/(v.std(ddof=1)/len(v)**.5):+.1f} pos {int((v>0).sum())}/{len(v)} w/o best {np.sort(v)[:-1].mean():+.1f}",end=" ")
+    print()
+if __name__=="__main__":
+    R=[run(y,12) for y in range(2014,2026)]
+    for r in R: print({k:round(v,1) for k,v in r.items()} if r else None)
+    show(R,"MAIN: down 50%+, end of December")
+    for m in(3,6,9): show([run(y,m) for y in range(2015,2027)],f"control: end of month {m}")
+
+# ---------- tax2.py: with 2025, and how much is market swing
+import numpy as np,tax
+z=np.load(tax.B+"mat.npz",allow_pickle=True); tax.tabs.append((z["T"],[str(x) for x in z["days"]],z["O"],z["C"],z["V"],z["P"]))
+R=[tax.run(y,12) for y in range(2014,2026)]; print({k:round(float(v),1) for k,v in R[-1].items()})
+tax.show(R,"MAIN with 2025")
+# is it only market swing? each year's excess against the market's own move in the same days
+r=[x for x in R if x]; ex=np.array([x["x5"] for x in r]); mk=np.array([x["raw5"]-x["x5"] for x in r]); b=np.polyfit(mk,ex,1); res=ex-np.polyval(b,mk); n=len(ex)
+se=np.sqrt((res**2).sum()/(n-2)*(1/n+mk.mean()**2/((mk-mk.mean())**2).sum())); print("years",[x["y"] for x in r]); print("market",mk.round(1)); print("excess",ex.round(1)); print(f"excess at a flat market {b[1]:+.1f}% (t {b[1]/se:+.1f}), slope {b[0]:.2f}")
+
+# ---------- bdc.py: listed lenders
+# Rule fixed first: listed lenders (BDCs), bought at the open of the 4th-last session of the year, sold at the close of the 5th / 10th session of January, minus the average of all stocks with $1 and $2M a day. Split: group down in the year or not.
+import numpy as np,tax
+z=np.load(tax.B+"mat.npz",allow_pickle=True); tax.tabs.append((z["T"],[str(x) for x in z["days"]],z["O"],z["C"],z["V"],z["P"]))
+G="ARCC MAIN OBDC FSK BXSL GBDC HTGC TSLX MFIC PSEC NMFC CSWC TCPC SLRC CGBD BBDC GSBD OCSL PNNT PFLT TRIN TPVG HRZN FDUS GAIN GLAD MSDL CCAP BCSF KBDC NCDL".split()
+rows=[]
+for y in range(2014,2026):
+    out=None
+    for T,D,O,C,V,P in tax.tabs:
+        ix=[i for i,x in enumerate(D) if x[:7]==f"{y}-12"]; nx=[i for i,x in enumerate(D) if x[:7]==f"{y+1}-01"]; s=[i for i,x in enumerate(D) if x[:7]==f"{y}-01"]
+        if len(ix)<15 or len(nx)<10: continue
+        a=ix[-4]; p=a-1; g=np.isin(T,G)&np.isfinite(C[:,p])&np.isfinite(O[:,a]); tn=np.nanmean((P*V)[:,p-19:p+1],axis=1); ok=(P[:,p]>=1)&(tn>=2e6)&np.isfinite(O[:,a])
+        r={"y":y,"n":int(g.sum())}
+        for h in(5,10):
+            q=C[:,nx[h-1]]/O[:,a]-1; q=np.where(np.abs(q)<1,q,np.nan); r[f"raw{h}"]=100*np.nanmean(q[g]); r[f"x{h}"]=r[f"raw{h}"]-100*np.nanmean(q[ok]); m=q[(T=="MFIC")|(T=="AINV")]; r[f"mfic{h}"]=100*m[0]-r[f"raw{h}"] if len(m) else np.nan
+        st=s[0] if s else 0; r["ytd"]=100*np.nanmean((C[:,p]/C[:,st]-1)[g]) if D[st][:4]==str(y) else np.nan
+        dec=[i for i,x in enumerate(D) if x[:7]==f"{y}-11"]; r["dec"]=100*np.nanmean((C[:,p]/C[:,dec[-1]]-1)[g]); out=r
+    if out: rows.append(out); print({k:round(float(v),1) for k,v in out.items()})
+for k in("x5","raw5","x10","raw10","mfic5","mfic10"):
+    v=np.array([r[k] for r in rows]); v=v[np.isfinite(v)]; print(k,f"{v.mean():+.1f} t{v.mean()/(v.std(ddof=1)/len(v)**.5):+.1f} pos {(v>0).sum()}/{len(v)}")

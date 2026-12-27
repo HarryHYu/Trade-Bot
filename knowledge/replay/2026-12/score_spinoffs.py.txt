@@ -1,0 +1,103 @@
+import json,numpy as np,datetime as d,httpx,time,warnings; warnings.filterwarnings("ignore")
+import concurrent.futures as cf
+R=json.load(open("idx.json")); T=json.load(open("../selftender/tick.json")); S={}
+for r in R: S.setdefault(r[2],[]).append(r)
+y=httpx.Client(headers={"User-Agent":"Mozilla/5.0"},timeout=40,follow_redirects=True)
+import os
+if not os.path.exists("px.json"):
+    def g(k):
+        for _ in range(3):
+            try:
+                j=y.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{T[k]}?period1=1388534400&period2=1798416000&interval=1d&events=split").json()["chart"]["result"][0]; q=j["indicators"]["quote"][0]; ad=j["indicators"].get("adjclose",[{}])[0].get("adjclose") or q["close"]
+                sp=[(e["date"],e["numerator"]/e["denominator"]) for e in (j.get("events",{}).get("splits",{}) or {}).values()]
+                L=[]
+                for a,o,c,v,ac in zip(j["timestamp"],q["open"],q["close"],q["volume"],ad):
+                    if c and o:
+                        f=1.
+                        for dt,x in sp:
+                            if dt>a+3600: f*=x
+                        L.append((d.datetime.fromtimestamp(a,d.UTC).date().isoformat(),o,c,(v or 0),ac,c*f))
+                return k,L
+            except Exception: time.sleep(1)
+        return k,[]
+    with cf.ThreadPoolExecutor(6) as ex: P=dict(ex.map(g,[k for k in S if k in T]))
+    json.dump(P,open("px.json","w"))
+P=json.load(open("px.json"))
+# market: liquid stocks bought and held, from the three tables
+Z={p:np.load(f"../../edgar/final_v3/{p}.npz",allow_pickle=True) for p in("mat15","mat5","mat")}; Z={k:{x:z[x] for x in z.files} for k,z in Z.items()}
+def bench(a,b):
+    for k in("mat15","mat5","mat"):
+        D=list(Z[k]["days"])
+        if a in D and b in D:
+            i,j=D.index(a),D.index(b); z=Z[k]; u=(z["P"][:,i-1]>=5)&(np.nan_to_num(z["P"][:,i-1]*z["V"][:,i-1])>=5e6) if i else z["P"][:,i]>=5
+            x=z["C"][:,j]/z["O"][:,i]-1; x=x[u&np.isfinite(x)&(np.abs(x)<1)]; return x.mean()
+rows=[]
+for k,L in P.items():
+    if len(L)<30: continue
+    f0=min(r[3] for r in S[k]); f1=max(r[3] for r in S[k]); a=d.date.fromisoformat(L[0][0]); 
+    # a real new listing: the first price lies after the first filing and within 120 days of the last one
+    if not(L[0][0]>f0 and -5<=(a-d.date.fromisoformat(f1)).days<=120): continue
+    # first regular session: first day with real volume
+    v=[x[3]*x[5] for x in L]; s=next((n for n in range(min(15,len(L)-25)) if v[n]>=1e6),0)
+    r=dict(tk=T[k],name=S[k][0][1][:28],first=L[s][0],px=L[s][5],dv=float(np.median(v[s:s+10])))
+    ok=True
+    for lab,n1 in(("a",1),("b",5),("c",10),("d",20)):
+        for h in(5,10,20,40):
+            if s+n1+h-1<len(L):
+                x=L[s+n1+h-1][2]/L[s+n1][1]-1; b=bench(L[s+n1][0],L[s+n1+h-1][0]); r[f"{lab}{h}"]=100*(x-b) if b is not None else np.nan
+    r["day1"]=100*(L[s][2]/L[s][1]-1); rows.append(r)
+json.dump(rows,open("rows.json","w"))
+def line(l,X):
+    s=f"{l:34} n={len(X):3} "
+    for h in("day1","a5","a10","a20","a40","b10","b20","b40","c20","d20"):
+        v=np.array([x.get(h,np.nan) for x in X],float); v=v[np.isfinite(v)]
+        if len(v)>4: s+=f"| {h} {v.mean():+.1f}/{np.median(v):+.1f} up{100*(v>0).mean():.0f}% t{v.mean()/(v.std(ddof=1)/len(v)**.5):+.1f} "
+    print(s)
+print("a = bought at the open of day 2, b = day 6, c = day 11, d = day 21; number = sessions held; against liquid stocks")
+line("all spin-offs",rows); A=[r for r in rows if r["px"]>=5 and r["dv"]>=2e7]; line("price>=5, turnover>=20M",A); line("  to 2020",[r for r in A if r["first"]<"2021"]); line("  since 2021",[r for r in A if r["first"]>="2021"])
+line("turnover 2 to 20M",[r for r in rows if 2e6<=r["dv"]<2e7]); line("turnover under 2M",[r for r in rows if r["dv"]<2e6])
+for r in sorted(A,key=lambda r:r["first"])[-22:]: print(r["tk"],r["name"],r["first"],"px %.1f dv %.0fM"%(r["px"],r["dv"]/1e6),*(f"{h}:{r.get(h,float('nan')):+.0f}" for h in("a5","a10","a20","a40")))
+
+# ---------- second pass: counted from the first proper day, with the parents
+import json,numpy as np,datetime as d,httpx,time,os
+src=open("spin.py").read().split("rows=[]")[0]; exec(src)
+rows=json.load(open("rows.json")); inv={T[k]:k for k in P}
+A=[r for r in rows if r["px"]>=5 and r["dv"]>=2e7]
+PAR=dict(x.split(":") for x in "DNOW:NOV KEYS:A UE:VNO CC:DD PYPL:EBAY FCPT:DRI FTV:DHR ASIX:HON ADNT:JCI LW:CAG HGV:HLT PK:HLT CARS:TGNA JBGS:VNO CNR:CNX NVT:PNR REZI:HON DOW:DD CTVA:DD KTB:VFC SPHR:MSGS CNXC:SNX DTM:DTE GXO:XPO JXN:PUK SLVM:IP KD:IBM ONL:O EMBC:BDX ESAB:ENOV RXO:XPO MBC:FBIN CR:CXT KNF:MDU PHIN:BWA VSTS:ARMK VLTO:DHR NATL:VYX SOLV:MMM GEV:GE CURB:SITC AMTM:J ECG:MDU SNDK:WDC RAL:FTV SOLS:HON Q:DD VGNT:APTV FDXF:FDX MBGL:SPGI MFP:MIDD ADIG:REZI MSGR:MSGS".split())
+def g(t):
+    for _ in range(3):
+        try:
+            j=y.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{t}?period1=1388534400&period2=1798416000&interval=1d").json()["chart"]["result"][0]; q=j["indicators"]["quote"][0]; ac=j["indicators"]["adjclose"][0]["adjclose"]
+            return t,{d.datetime.fromtimestamp(a,d.UTC).date().isoformat():(o*x/c,x) for a,o,c,x in zip(j["timestamp"],q["open"],q["close"],ac) if o and c and x}
+        except Exception: time.sleep(1)
+    return t,{}
+if not os.path.exists("par.json"):
+    with cf.ThreadPoolExecutor(6) as ex: json.dump(dict(ex.map(g,sorted(set(PAR.values())))),open("par.json","w"))
+Q=json.load(open("par.json")); allD=sorted(set(sum([list(Z[k]["days"]) for k in Z],[])))
+out=[]
+for r in A:
+    L=P[inv[r["tk"]]]; i0=next(i for i,x in enumerate(L) if x[0]==r["first"]); lo=max(0,i0-1); w=L[lo:lo+16]; mx=max(x[3] for x in w); s=lo+next(n for n,x in enumerate(w) if x[3]>=.4*mx)
+    e=dict(tk=r["tk"],reg=L[s][0],shift=s-i0)
+    for k in(0,1,2,3,4,5,6,7,8,10):
+        for h in(20,):
+            if s+k+h-1<len(L):
+                b=bench(L[s+k][0],L[s+k+h-1][0]); e[f"k{k}"]=100*(L[s+k+h-1][2]/L[s+k][1]-1-b) if b is not None else np.nan
+    if s+4<len(L): b=bench(L[s][0],L[s+4][0]); e["wk1"]=100*(L[s+4][2]/L[s][1]-1-(b or 0))
+    pr=Q.get(PAR.get(r["tk"],""),{})
+    if pr:
+        ds=sorted(pr); reg=L[s][0]; j=next((n for n,x in enumerate(ds) if x>=reg),None)
+        if j and j>25 and j+25<len(ds):
+            f=lambda a,b_: 100*(pr[ds[b_]][1]/pr[ds[a]][0]-1-(bench(ds[a],ds[b_]) or np.nan))
+            e["par-4"]=f(j-4,j-1); e["par-5"]=f(j-5,j-1); e["par-10"]=f(j-10,j-1); e["par-20"]=f(j-20,j-1); e["par+5"]=f(j+1,j+5); e["par+20"]=f(j+1,j+20)
+    out.append(e)
+json.dump(out,open("out2.json","w"))
+def st(l,X,k):
+    v=np.array([r.get(k,np.nan) for r in X],float); v=v[np.isfinite(v)]
+    if len(v)>5: print(f"  {l:28} {k:6} n={len(v):2} mean {v.mean():+.1f} median {np.median(v):+.1f} up {100*(v>0).mean():.0f}% t {v.mean()/(v.std(ddof=1)/len(v)**.5):+.1f}")
+print("regular start against first price, sessions:",sorted(e["shift"] for e in out))
+st("first week of regular trade",out,"wk1")
+print("bought at the open k sessions after the first regular day (0 = that day), held 20 sessions")
+for k in(0,1,2,3,4,5,6,7,8,10): st("all",out,f"k{k}")
+for k in(2,5): st("to 2020",[e for e in out if e["reg"]<"2021"],f"k{k}"); st("since 2021",[e for e in out if e["reg"]>="2021"],f"k{k}")
+print("the parent against the market"); 
+for k in("par-20","par-10","par-5","par-4","par+5","par+20"): st("all",out,k); st("to 2020",[e for e in out if e["reg"]<"2021"],k); st("since 2021",[e for e in out if e["reg"]>="2021"],k)
