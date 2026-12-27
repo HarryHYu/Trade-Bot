@@ -1,40 +1,40 @@
 {
- "at": "2026-12-27T10:53:11",
+ "at": "2026-12-27T11:23:11",
  "started": "2026-12-25T23:21:11",
  "code": "7ffd3c4c6d",
  "items_24h": {
   "news/consumer-heat": 100,
   "news/municipal bond fund flows January 2027": 61,
   "news/MidCap Financial special dividend Ares": 59,
+  "news/municipal bond tax exemption bill": 57,
   "news/Strategy 8-K preferred repurchase": 55,
-  "news/municipal bond tax exemption bill": 55,
   "news/Strategy repurchases STRD stock": 54,
   "news/MidCap Financial Investment Ares Capital": 52,
   "news/Affle Perion acquisition closing": 46,
-  "news/supply-shocks": 41,
+  "news/supply-shocks": 42,
   "news/Strategy digital credit repurchase STRD ": 38,
   "news/Bass Pro Sportsman's Warehouse FTC": 37,
   "news/closed-end fund discounts municipal Janu": 36,
   "news/box-office": 34,
-  "news/oil-supply": 33,
-  "news/cyber": 29,
+  "news/oil-supply": 32,
+  "news/cyber": 30,
+  "gnews-roblox": 27,
   "news/chips": 27,
-  "gnews-roblox": 26,
-  "news/outbreaks": 25,
-  "news/trade-rules": 25,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
-  "gnews-oil": 20,
+  "news/trade-rules": 22,
+  "gnews-oil": 21,
+  "news/outbreaks": 21,
   "news/Perion Network Affle merger shareholder ": 18,
-  "news/plant-outages": 16
+  "reuters-business": 16
  },
  "leads_24h": {
-  "analysis/reviewed": 3,
+  "analysis/reviewed": 2,
   "data/reviewed": 6,
   "evaluated/dismissed": 4,
   "evaluated/filtered": 1,
-  "official/reviewed": 14,
+  "official/reviewed": 12,
   "rumour/reviewed": 2,
   "witness/reviewed": 1
  },
@@ -45,7 +45,7 @@
   "card_read": 24,
   "card_repeat": 12,
   "emergency_check": 1,
-  "evaluated": 26,
+  "evaluated": 25,
   "inbox_imported": 7,
   "lead_dismissed": 4,
   "proposed": 2,
@@ -68,8 +68,8 @@
    0.287
   ],
   "evaluate": [
-   26,
-   0.95
+   25,
+   0.929
   ],
   "evaluate_emergency": [
    1,
@@ -116,46 +116,46 @@
    0.008
   ],
   "triage": [
-   614,
-   0.182
+   603,
+   0.178
   ]
  },
  "items_1h": {
-  "news/strikes": 3,
+  "news/strikes": 4,
   "gnews-roblox": 2,
-  "news/box-office": 2,
-  "news/consumer-heat": 2,
   "news/cyber": 2,
-  "news/oil-supply": 2,
-  "news/trade-rules": 2,
+  "news/municipal bond tax exemption bill": 2,
+  "gnews-oil": 1,
+  "news/Applied Digital Delta Forge notes priced": 1,
   "news/CoreWeave loan pricing": 1,
   "news/David Jones preferred bidder": 1,
   "news/Hormuz reopen agreement Iran US": 1,
   "news/Hormuz transits resume": 1,
-  "news/IREN financing": 1,
   "news/Icahn Enterprises bondholders": 1,
-  "news/Iran US ceasefire Qatar": 1,
   "news/Nscale Monarch financing": 1,
   "news/Nscale financing": 1,
   "news/Oracle downgrade junk": 1,
-  "news/Search: Nebius financing": 1,
+  "news/Petronet board meeting results": 1,
   "news/Strategy 8-K preferred repurchase": 1,
+  "news/TeraWulf pricing senior secured notes": 1,
   "news/White House Islamabad memorandum Iran": 1,
   "news/activists": 1,
   "news/biotech": 1,
+  "news/box-office": 1,
   "news/chips": 1,
   "news/critical-minerals": 1,
-  "news/crop-weather": 1
+  "news/oil-supply": 1,
+  "news/outbreaks": 1
  },
  "leads_1h": {},
  "decisions_1h": {},
  "spend_1h": {
   "triage": [
-   29,
-   0.009
+   19,
+   0.007
   ]
  },
- "untriaged": 0,
+ "untriaged": 3,
  "missions_24h": {
   "done": 162,
   "failed: explore: model refused": 2
@@ -334,7 +334,7 @@
  "errors_since_start": {
   "tradebot.collectors._safe_page:250 WARNING": 26,
   "tradebot.collectors.run_all:230 WARNING": 17,
-  "tradebot.telegram.listen_forever:484 ConnectError": 14,
+  "tradebot.telegram.listen_forever:484 ConnectError": 15,
   "tradebot.explore.run_mission:377 RuntimeError": 3,
   "tradebot.telegram.listen_forever:470 WARNING": 2,
   "tradebot.telegram.listen_forever:484 ReadTimeout": 2,
