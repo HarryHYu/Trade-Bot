@@ -1,22 +1,22 @@
 {
- "at": "2026-12-27T18:53:11",
+ "at": "2026-12-27T19:23:11",
  "started": "2026-12-25T23:21:11",
  "code": "7ffd3c4c6d",
  "items_24h": {
-  "news/consumer-heat": 86,
+  "news/consumer-heat": 89,
   "news/MidCap Financial Investment Ares Capital": 63,
   "news/municipal bond fund flows January 2027": 61,
   "news/MidCap Financial special dividend Ares": 60,
   "news/municipal bond tax exemption bill": 59,
+  "news/cyber": 56,
   "news/Strategy 8-K preferred repurchase": 55,
   "news/Strategy repurchases STRD stock": 55,
-  "news/cyber": 54,
   "news/Affle Perion acquisition closing": 52,
   "news/Bass Pro Sportsman's Warehouse FTC": 48,
-  "news/supply-shocks": 47,
+  "news/supply-shocks": 46,
   "news/Strategy digital credit repurchase STRD ": 38,
-  "news/box-office": 36,
   "news/closed-end fund discounts municipal Janu": 36,
+  "news/box-office": 35,
   "news/chips": 33,
   "news/oil-supply": 31,
   "news/strikes": 27,
@@ -25,18 +25,18 @@
   "steam/players": 24,
   "news/trade-rules": 23,
   "news/Perion Network Affle merger shareholder ": 22,
-  "gnews-roblox": 21,
-  "reuters-business": 21,
-  "news/IREN financing": 16
+  "gnews-roblox": 20,
+  "reuters-business": 20,
+  "news/IREN financing": 17
  },
  "leads_24h": {
-  "analysis/reviewed": 2,
+  "analysis/reviewed": 1,
   "data/reviewed": 3,
   "evaluated/dismissed": 4,
   "evaluated/filtered": 1,
   "official/reviewed": 13,
   "rumour/reviewed": 1,
-  "witness/new": 1
+  "witness/reviewed": 1
  },
  "decisions_24h": {
   "armed": 3,
@@ -68,7 +68,7 @@
   ],
   "evaluate": [
    26,
-   0.953
+   0.958
   ],
   "explore": [
    1317,
@@ -107,54 +107,52 @@
    0.008
   ],
   "triage": [
-   642,
-   0.194
+   649,
+   0.195
   ]
  },
  "items_1h": {
-  "news/consumer-heat": 7,
-  "news/supply-shocks": 5,
-  "news/oil-supply": 3,
-  "news/IREN financing": 2,
-  "news/box-office": 2,
-  "news/chips": 2,
-  "news/ebola": 2,
-  "news/outbreaks": 2,
-  "news/recalls": 2,
+  "news/consumer-heat": 9,
+  "news/IREN financing": 3,
+  "news/cyber": 3,
+  "news/JKM spot LNG weekly": 2,
+  "news/oil-supply": 2,
   "news/strikes": 2,
+  "news/supply-shocks": 2,
   "news/trade-rules": 2,
-  "news/ByteDance data centre loans Johor": 1,
-  "news/Cancerguard FDA": 1,
+  "gnews-oil": 1,
   "news/DayOne licence": 1,
-  "news/Hormuz LNG tanker": 1,
-  "news/Melrose national security": 1,
+  "news/Frontline FRO": 1,
+  "news/Iran US agreement Qatar": 1,
   "news/Melrose rival bid": 1,
   "news/MidCap Financial special dividend Ares": 1,
   "news/Nscale financing": 1,
-  "news/Nvidia resume shipments Malaysia": 1,
+  "news/Oracle Moody's downgrade": 1,
   "news/Project Jupiter air permit": 1,
-  "news/Project Jupiter cancel": 1,
-  "news/Search: Nebius convertible": 1,
-  "news/Terner ZIM Hapag": 1,
-  "news/collapses": 1
+  "news/Raylan Finance notes": 1,
+  "news/TeraWulf notes priced": 1,
+  "news/TeraWulf prices senior secured notes": 1,
+  "news/TeraWulf pricing senior secured notes": 1,
+  "news/Zim Hapag Terner": 1,
+  "news/box-office": 1,
+  "news/chips": 1,
+  "news/closures": 1
  },
  "leads_1h": {
-  "official/reviewed": 2,
-  "witness/new": 1
+  "witness/reviewed": 1
  },
  "decisions_1h": {
-  "card_joined": 1,
   "card_repeat": 1,
   "evaluated": 2
  },
  "spend_1h": {
   "evaluate": [
    2,
-   0.043
+   0.046
   ],
   "triage": [
    38,
-   0.012
+   0.011
   ]
  },
  "untriaged": 0,
@@ -314,10 +312,10 @@
  ],
  "allowance_usd": {
   "day": 22.73,
-  "left": 12.98,
+  "left": 12.95,
   "readers": 2.31,
   "explore": 0.7,
-  "evaluate": 0.79,
+  "evaluate": 0.76,
   "research": 7.11,
   "review": 1.14
  },
@@ -349,7 +347,7 @@
   },
   "waiting": 95
  },
- "borrow_list": 18643,
+ "borrow_list": 18644,
  "disk_free_gb": 92.2,
  "errors_since_start": {
   "tradebot.collectors._safe_page:250 WARNING": 32,
