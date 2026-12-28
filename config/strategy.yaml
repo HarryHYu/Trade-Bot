@@ -190,5 +190,10 @@ readers:
   # usual 1.5-ATR stop and trail made +0.6% each, this +1.4% (before allowing for the index). They buy at the next open, also as tested.
   # risk_multiplier 1 puts 0.5% of the account at the wide stop, which is a slightly SMALLER position than before (0.25% at a tight stop).
   exits: {stop_atr_mult: 3.5, breakeven_at_r: 99, trail_activate_r: 99, risk_multiplier: 1.0}
-  short_min_price: 5             # cheaper or smaller stocks usually cannot be borrowed, so they are not shorted
+  short_min_price: 5             # below these two limits a short only under thin_shorts
   short_min_dollar_volume_usd: 20000000
+  # Until 28 December 2026 every short below the limits was thrown away because "such shares usually cannot be borrowed". The real list says otherwise (Cogent at $4.18: 1.5% a year, 3.7
+  # million shares to lend). In the blind tests of October to December 45 such shorts that both readers wanted, in shares that cost 20% a year or less today, made +3.5% each in five sessions
+  # against the other cases of the day, after 0.6% costs (t 3.3, 62% right); shorts in the same kind of share that the readers did not want lost 0.6% (371). Eight weeks only: half the size.
+  # Looked at again after 30 closed ones: under zero, and the limits come back. knowledge/replay/2026-12/cheap_shorts.md
+  thin_shorts: {min_price: 2, min_dollar_volume_usd: 3000000, max_borrow_fee_pct: 20, min_available: 100000, size: 0.5}

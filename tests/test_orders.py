@@ -629,3 +629,18 @@ def test_an_opinion_must_be_worth_its_costs(world, monkeypatch):
     assert execution._not_worth_its_costs(th, "opus", 124.0, 20.0) == []
     th.ticker = "1234.HK"
     assert "4.3%" in execution._not_worth_its_costs(th, "opus", 124.0, 1.24)[0]
+
+
+def test_a_readers_short_in_a_cheap_share_is_half_as_large_and_not_sent_once_the_loan_is_dear(world, monkeypatch):
+    from tradebot import borrow, readers
+    _, prices = world
+    lent = {"AAA": (1.5, 3_700_000), "BBB": (1.5, 3_700_000), "BIG": (1.5, 3_700_000)}
+    monkeypatch.setattr(borrow, "table", lambda *a, **k: lent)
+    qty = {}
+    for tk, info in (("AAA", dict(price_usd=4.18, dv=2.5e7)), ("BBB", dict(price_usd=4.18, dv=2.5e7)), ("BIG", dict(price_usd=100.0, dv=9e7))):
+        prices[tk] = 100.0
+        execution.propose_for_thesis(_thesis(tk, direction="short", source="readers", swing=5.0, **readers.terms("short", info, {"stop_atr_mult": 3.5, "risk_multiplier": 1.0})))
+        qty[tk] = _one(tk).qty
+    assert qty["AAA"] == qty["BBB"] == pytest.approx(qty["BIG"] / 2, rel=1e-2)
+    lent["BBB"] = (45.0, 200_000)
+    assert execution.execute_approved() == 2 and _one("BBB").state != "submitted" and "borrowing costs 45%" in _one("BBB").note

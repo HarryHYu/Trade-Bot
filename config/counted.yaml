@@ -1126,6 +1126,20 @@ counted:
   sure: nothing
   years: "2018-2026"
   report: "ten_questions.md"
+- id: government_shareholder
+  event: "The US government takes, or is said to want, shares or warrants in a listed company"
+  then: "No buy: +4.3% against its trade's fund in 10 sessions, but the middle case -2.3% and only 9 of 22 up (t 0.9). The opening is already 12% up; after 20 sessions 8.6% behind."
+  n: 22
+  sure: nothing
+  years: "2025-2026"
+  report: "ten_questions.md"
+- id: theme_fund_change
+  event: "A theme fund (uranium, silver, lithium, solar, hydrogen) must buy or sell many days' trading of a small share because its list changes"
+  then: "Nothing left: +9.0% to the day of the change until June 2022, +0.6% in 78 cases since (t 0.5), before costs."
+  n: 110
+  sure: nothing
+  years: "2019-2026"
+  report: "ten_questions.md"
 - id: rival_goes_bankrupt
   event: "A listed competitor of a US company files for Chapter 11 or is wound up"
   then: "The rivals left over gain nothing: +0.1% against similar shares in 20 sessions (middle -0.7%, t 0.1), +0.5% in 60. Named competitors +0.7% (53 cases, t 0.5). Half of the firms had already reported a default or delisting."

@@ -1,4 +1,4 @@
-# Ten questions we had never asked (28 December 2026)
+# Twelve questions we had never asked (28 December 2026)
 
 Each has a rule that was written down before any price was loaded (`RULE.md` in the test folder; the rule is repeated here in short). Shares that were delisted are often missing from the price source; where that matters it says so.
 
@@ -101,4 +101,26 @@ Large ones that may come in 2027: Barrick's American mines (January possible), O
 Rule: short at the opening after a jump of 20% or more on such news, ten sessions. 28 cases (40 asked for): the usual share falls 13%, the average seller loses 2.7% (t -0.3) and 12.7% after a fee of 1% a session. Five cases went 43 to 195% against the seller; one rose fourteenfold on the way. 194 further companies have no prices any more.
 Where a paper for new shares followed (the desk's own rule), the short after the PAPER made about +18% in five sessions, 8 of 10 (seen afterwards). Waiting for the paper is the better trade.
 
-Rules and scripts of sections 4 to 10 stay in the test folders; every rule was written and sealed with a checksum before a price was loaded.
+## 11. Washington becomes a shareholder: no trade
+
+Rule: buy at the first opening after the first news that a US office will take shares, warrants or a similar claim in a listed company, ten sessions, against the fund of its trade. News since July 2025. Asked for: 25 cases, +5%, t 2.
+
+22 cases: +4.3% on average, but the middle one lost 2.3% and only 9 rose (t 0.9). The jump comes before anyone can buy: the middle opening is 12% up. After 20 sessions the shares are 8.6% BEHIND their fund (t -2.4, 6 of 22 up); seen afterwards, in a rule that failed, so it needs its own test.
+Shorting after a day of +40% or more lost 12.8% in five cases.
+A part of this search that looked for early signs in earnings calls used a site whose rules forbid robots. Those pages are deleted and that part is left out.
+
+## 12. Theme funds that must trade many days' volume of a small share: missed
+
+Funds for silver, copper, uranium, lithium, hydrogen, batteries, solar and gold follow lists that change on a printed day. Rule: buy what joins and short what leaves, from the first opening after the notice to the close before the change, when the funds need three days of the share's normal trading or more; against the fund itself. Asked for: +2.5%, t 2.7, 60 cases, both halves above zero.
+
+| | cases / reviews | average | t |
+|---|---|---|---|
+| **rule** | 110 / 50 | +3.0% | 2.2 |
+| to June 2022 / since July 2022 | 32 / 78 | +9.0 / +0.6% | 4.3 / 0.5 |
+| under three days of trading | 405 / 127 | +1.8% | 3.6 |
+| same shares, 60 sessions earlier | 89 / 39 | +1.3% | 1.7 |
+| ten sessions after the change, the other way | 105 / 47 | +1.5% | 1.1 |
+
+**Failed**, and what there was is gone since 2022. Costs are not taken off. The 49 cases with the printed weight show -0.8%; all of the gain comes from cases whose weight the helper had to guess. 602 changes have no price any more (mostly cannabis), and several index makers do not let robots read their lists.
+
+Rules and scripts of sections 4 to 12 stay in the test folders; every rule was written and sealed with a checksum before a price was loaded.

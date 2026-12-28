@@ -26,7 +26,7 @@ def desk(tmp_path, monkeypatch):
     return now
 
 
-def add(now, ticker, days_ago, a, b, agreed, filled=False, swing=None, **trade):
+def add(now, ticker, days_ago, a, b, agreed, filled=False, swing=None, thin=False, **trade):
     """`filled`: the order was; None: it was cancelled; False: there was none."""
     with db.session() as s:
         tid = None
@@ -37,7 +37,7 @@ def add(now, ticker, days_ago, a, b, agreed, filled=False, swing=None, **trade):
             tid = th.id
             s.add(db.Proposal(thesis_id=tid, symbol=ticker, side="buy", qty=1, entry_ref_price=1, notional=1, client_order_id=f"o{tid}",
                               **dict(state="filled" if filled else "canceled", fill_price=1.0 if filled else None, filled_at=now - dt.timedelta(days=days_ago) if filled else None) | trade))
-        s.add(db.Decision(kind="read_twice", ref="0", ts=now - dt.timedelta(days=days_ago, hours=2), payload=dict(ticker=ticker, agreed=agreed, a=a, b=b, thesis=tid, swing=swing)))
+        s.add(db.Decision(kind="read_twice", ref="0", ts=now - dt.timedelta(days=days_ago, hours=2), payload=dict(ticker=ticker, agreed=agreed, a=a, b=b, thesis=tid, swing=swing, thin=thin)))
 
 
 def test_a_read_is_scored_from_the_next_open_once_five_sessions_are_over(desk):
@@ -93,6 +93,17 @@ def test_the_live_test_is_shown_by_itself(desk):
     scoreboard.update()
     out = scoreboard.summary()
     assert "(judge at 40, then 80: prereg.md): 12 on 4 days" in out and "longs (judge at 80, then 160): 12 on 4 days" in out and "do not count" not in out
+
+
+def test_shorts_in_cheap_shares_stay_out_of_the_live_test(desk):
+    """Its terms were fixed on 24 December for shares of $5 and $20M a day or more."""
+    shorts_and_others(desk, (8, 14, 20, 26))
+    for d in (8, 14, 20, 26):
+        for i in range(10, 13):
+            add(desk, f"T{i}", d, read("short"), read("short"), True, True, 5.0, thin=True)
+    scoreboard.update()
+    out = scoreboard.summary()
+    assert "(judge at 40, then 80: prereg.md): 12 on 4 days" in out and "(judge at 30: cheap_shorts.md): 12 on 4 days" in out
 
 
 def test_ideas_that_were_not_traded_do_not_count_in_the_live_test(desk):

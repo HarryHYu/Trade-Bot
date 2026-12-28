@@ -91,7 +91,7 @@ def update(max_new: int = 150) -> int:
             new.append(dict(id=did, ticker=p["ticker"], **({"lane": p["lane"]} if p.get("lane") else {}), unscored=True, agreed=bool(p.get("agreed")), traded=p.get("thesis") in filled))
         elif o:
             sign = lambda r: 1 if r["direction"] == "long" else -1
-            new.append(dict(id=did, ticker=p["ticker"], source="" if p.get("lane") else src.get(ref, ""), **({"lane": p["lane"], "via": p.get("via")} if p.get("lane") else {}), side=sign(p["a"]) if p.get("agreed") else 0, swing=p.get("swing"),
+            new.append(dict(id=did, ticker=p["ticker"], source="" if p.get("lane") else src.get(ref, ""), **({"lane": p["lane"], "via": p.get("via")} if p.get("lane") else {}), **({"thin": True} if p.get("thin") else {}), side=sign(p["a"]) if p.get("agreed") else 0, swing=p.get("swing"),
                             traded=filled.get(p.get("thesis")) == o["day"],         # one that was bought a day late is not the trade that is scored here
                             p=round((p["a"]["p_beat_5d"] + p["b"]["p_beat_5d"]) / 2, 4),
                             score=round(sum((r["p_beat_5d"] - .5) * sign(r) for r in (p["a"], p["b"])) / 2, 4),
@@ -184,10 +184,10 @@ def summary() -> str:
     ic = st.correlation(s, r) if len(set(s)) > 1 and len(set(r)) > 1 else 0.0
     out = [f"Reader skill over {len(rows)} ideas read (5 sessions, against the average idea of the same day, after costs):",
            f"  ranking {ic:+.2f} (chance alone reaches {1.65 / len(rows) ** .5:.2f}; the tests had +0.12 to +0.17 on news)"]
-    wild = lambda x: x["side"] < 0 and (x.get("swing") or 0) >= 4
+    wild = lambda x: x["side"] < 0 and (x.get("swing") or 0) >= 4 and not x.get("thin")         # its terms are of 24 December: $5 and $20M a day or more
     for name, sub in (("both agree", rows), ("  news", [x for x in rows if x["source"] != "results"]), ("  results", [x for x in rows if x["source"] == "results"]),
                       ("  THE LIVE TEST: shorts in stocks swinging 4%+ (judge at 40, then 80: prereg.md)", [x for x in rows if wild(x)]),
-                      ("  THE LIVE TEST: longs (judge at 80, then 160)", [x for x in rows if x["side"] > 0]), ("  chance said 55%+", [x for x in rows if x["p"] >= .55]), ("  chance said under 55%", [x for x in rows if x["p"] < .55])):
+                      ("  THE LIVE TEST: longs (judge at 80, then 160)", [x for x in rows if x["side"] > 0]), ("  shorts under $5 or $20M a day (judge at 30: cheap_shorts.md)", [x for x in rows if x["side"] < 0 and x.get("thin")]), ("  chance said 55%+", [x for x in rows if x["p"] >= .55]), ("  chance said under 55%", [x for x in rows if x["p"] < .55])):
         test = [x for x in sub if x["id"] in real] if "LIVE TEST" in name else sub
         t = trades(test)
         if t:

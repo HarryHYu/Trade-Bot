@@ -169,11 +169,11 @@ def _propose(thesis_id: int) -> list[int]:
         n = sum((x.meta or {}).get("source") == src and x.id not in gone for x in live)
         room = {"readers": load_yaml("risk.yaml").get("max_reader_positions", 12), "cards": (load_yaml("flow.yaml").get("cards") or {}).get("max_open", 5)} | {k: (load_yaml("strategy.yaml").get(k) or {}).get("max_open", 5) for k in RULES}
         rest = load_yaml("risk.yaml").get("max_reader_untested", 99)
-        untested = lambda x: (x.meta or {}).get("source") == "readers" and not (x.direction == "short" and ((x.meta or {}).get("swing") or 0) >= 4)
+        untested = lambda x: (x.meta or {}).get("source") == "readers" and not (x.direction == "short" and ((x.meta or {}).get("swing") or 0) >= 4 and not (x.meta or {}).get("thin_short"))
         if src in room and n >= room[src]:
             violations.append(f"already {n} open positions from {src}")
         elif untested(th) and sum(map(untested, live)) >= rest:
-            violations.append(f"already {rest} open longs and calm shorts from readers, the rest of their places are for shorts in volatile stocks")
+            violations.append(f"already {rest} open longs and calm or cheap shorts from readers, the rest of their places are for shorts in volatile stocks")
         if flagged:
             violations.append(f"not buying: {flagged[0]}")
         # Only the readers label the theme; elsewhere security_type is a kind of stock ("biotech"), which is not one bet. The tested readers do not give up a place to a card.

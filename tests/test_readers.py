@@ -2,7 +2,7 @@ import datetime as dt
 
 import pytest
 
-from tradebot import db, readers
+from tradebot import borrow, db, readers
 
 
 def rd(cid="R1", **k):
@@ -20,10 +20,26 @@ def test_both_readers_must_trade_the_same_way():
     assert not readers.agreed(rd(), None, BIG)[0]
 
 
-def test_stocks_that_cannot_be_borrowed_are_not_shorted():
-    s = rd(direction="short")
-    assert readers.agreed(s, s, BIG)[0] and not readers.agreed(s, s, TINY)[0]
-    assert readers.agreed(rd(), rd(), TINY)[0]        # buying them is possible
+def test_a_cheap_share_is_shorted_only_when_the_real_list_lends_it_cheaply(monkeypatch):
+    s, lent = rd(direction="short"), {"v": (1.5, 3_700_000)}
+    monkeypatch.setattr(borrow, "look", lambda tk: lent["v"])
+    assert readers.agreed(s, s, BIG)[0] and readers.agreed(s, s, TINY)[0]
+    for v, why in (((152.0, 150_000), "borrowing costs 152% a year"), ((5.0, 400), "only 400 shares"), ((0.0, 0), "only 0 shares"), (None, "no list")):
+        lent["v"] = v
+        ok, said = readers.agreed(s, s, TINY)
+        assert not ok and why in said and readers.agreed(s, s, BIG)[0]
+        assert readers.agreed(rd(), rd(), TINY)[0]    # buying them is possible
+    lent["v"] = (1.5, 3_700_000)
+    for odd in (dict(price_usd=1.9), dict(dv=2.9e6), dict(ticker="ABC.AX")):
+        assert not readers.agreed(s, s, TINY | odd)[0]
+
+
+def test_a_thin_short_is_half_as_large_and_falls_away_when_the_loan_gets_dear():
+    was = {"stop_atr_mult": 3.5, "risk_multiplier": 1.0}
+    assert readers.terms("long", TINY, was) == readers.terms("short", BIG, was) == {"exits": was}
+    t = readers.terms("short", TINY, was)
+    assert t["exits"] == {"stop_atr_mult": 3.5, "risk_multiplier": .5} and t["max_borrow_fee_pct"] == 20 and was["risk_multiplier"] == 1.0
+    assert readers.terms("short", TINY, {"risk_multiplier": .5})["exits"]["risk_multiplier"] == .25
 
 
 @pytest.fixture

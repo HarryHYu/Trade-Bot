@@ -250,6 +250,12 @@ diary:
     title: "Shares that move up from the S&P SmallCap 600 to the MidCap 400"
     rule: "Count the moves announced since 28 December 2026: short from the next opening to the closing auction before the effective day. A trade only with 25 or more cases and +2% or more against the Russell 2000."
     known: "-3.3% in 124 cases since 2017, found afterwards, but only -0.9% since mid-2024 (ten_questions.md)."
+  - id: cheap-shorts-2027-06-30
+    day: 2027-06-30
+    who: hand
+    title: "Judge the readers' shorts in cheap and small shares"
+    rule: "At 30 closed trades or today: under zero against the day's average after costs and fees, and the old limits ($5, $20 million a day) come back; at or above +1.5% they get the normal size."
+    known: "+3.5% in 45 old cases, 62% right, eight weeks only (cheap_shorts.md)."
   - id: fund-rights-2028-06-30
     day: 2028-06-30
     who: hand

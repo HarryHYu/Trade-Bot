@@ -18,7 +18,7 @@ from zoneinfo import ZoneInfo
 import httpx
 from pydantic import BaseModel, Field, ValidationInfo, field_validator
 
-from . import budget
+from . import borrow, budget
 from .config import get_settings, load_yaml
 from .db import Decision, Item, Lead, Proposal, Thesis, kv_get, kv_set, log_decision, rules_todo, select, session, utcnow
 from .llm import claude
@@ -74,7 +74,7 @@ class Reads(BaseModel):
 
 def _cfg() -> dict[str, Any]:
     return {"enabled": False, "max_per_run": 10, "max_per_day": 40, "wild_per_run": 6, "batch": 6, "dedupe_days": 5, "min_dollar_volume_usd": 2e6,
-            "short_min_price": 5.0, "short_min_dollar_volume_usd": 2e7} | (load_yaml("strategy.yaml").get("readers") or {})
+            "short_min_price": 5.0, "short_min_dollar_volume_usd": 2e7, "thin_shorts": {}} | (load_yaml("strategy.yaml").get("readers") or {})
 
 
 def _headlines(name: str, ticker: str, n: int = 28) -> list[str]:
@@ -262,8 +262,33 @@ def _mark_seen(tickers: list[str], db: Any = None) -> None:
         kv_set(db, "readers_seen", json.dumps(seen | {t: utcnow().isoformat() for t in tickers}))
 
 
+def _thin(info: dict[str, Any], c: dict[str, Any]) -> bool:
+    return info["price_usd"] < c["short_min_price"] or info["dv"] < c["short_min_dollar_volume_usd"]
+
+
+def _no_thin_short(info: dict[str, Any], t: dict[str, Any]) -> str:
+    """Why a cheap or little traded share is not shorted; empty when the list of shares to borrow really has it, at a low fee."""
+    if not t or info["price_usd"] < t["min_price"] or info["dv"] < t["min_dollar_volume_usd"]:
+        return "too cheap or too little traded"
+    if "." in info["ticker"]:
+        return "too cheap or too little traded for a short outside the US"
+    lent = borrow.look(info["ticker"])
+    if lent and t["min_available"] > lent[1]:
+        return f"only {lent[1]:,} shares to borrow"
+    return borrow.problem(info["ticker"], t["max_borrow_fee_pct"])
+
+
+def terms(direction: str, info: dict[str, Any], exits: dict[str, Any]) -> dict[str, Any]:
+    """Exits and size of an idea both readers want; a short in a cheap or little traded share is smaller, and falls away if the loan has become dear by the open."""
+    c = _cfg()
+    if direction != "short" or not _thin(info, c):
+        return {"exits": exits}
+    t = c["thin_shorts"]
+    return {"exits": exits | {"risk_multiplier": exits.get("risk_multiplier", 1.0) * t["size"]}, "thin_short": True, "max_borrow_fee_pct": t["max_borrow_fee_pct"]}
+
+
 def agreed(a: Read | None, b: Read | None, info: dict[str, Any]) -> tuple[bool, str]:
-    """The tested rule, plus one limit from reality: tiny or cheap stocks usually cannot be borrowed, so they are not shorted."""
+    """The tested rule, plus one limit from reality: a share that nobody lends cheaply is not shorted."""
     c = _cfg()
     if a is None or b is None:
         return False, "a read is missing"
@@ -271,8 +296,8 @@ def agreed(a: Read | None, b: Read | None, info: dict[str, Any]) -> tuple[bool, 
         return False, f"readers would not both trade ({'one' if a.trade or b.trade else 'neither'} would)"
     if a.direction != b.direction:
         return False, "readers disagree on direction"
-    if a.direction == "short" and (info["price_usd"] < c["short_min_price"] or info["dv"] < c["short_min_dollar_volume_usd"]):
-        return False, "short agreed, but too small or cheap to borrow"
+    if a.direction == "short" and _thin(info, c) and (no := _no_thin_short(info, c["thin_shorts"])):
+        return False, f"short agreed, but {no}"
     return True, "both readers would trade it"
 
 
@@ -354,6 +379,7 @@ def _run() -> list[int]:
         return []
     ids = list(cases)
     back = _backdrop()
+    borrow.table()                                      # fetched here, so that nobody waits for it with the database open
     batches = [ids[i:i + c["batch"]] for i in range(0, len(ids), c["batch"])]
     jobs = [(which, b) for b in batches for which in ("a", "b")]
 
@@ -389,7 +415,7 @@ def _run() -> list[int]:
                     continue
                 ok, why = agreed(a, b, info)
                 tid = _thesis(db, lid, a, b, info, c) if ok else None
-                log_decision(db, "read_twice", lid, ticker=info["ticker"], agreed=ok, reason=why, swing=info.get("swing"), a=a.model_dump(), b=b.model_dump(), thesis=tid)
+                log_decision(db, "read_twice", lid, ticker=info["ticker"], agreed=ok, reason=why, swing=info.get("swing"), thin=ok and a.direction == "short" and _thin(info, c), a=a.model_dump(), b=b.model_dump(), thesis=tid)
                 _mark_seen([info["ticker"]], db)
         except Exception:
             log.exception("could not file the reads of %s", info["ticker"])
@@ -417,8 +443,8 @@ def _thesis(db: Any, lid: int, a: Read, b: Read, info: dict[str, Any], c: dict[s
                 horizon_days=max(7, round(max(a.horizon_sessions, b.horizon_sessions) * 7 / 5)), tier="small", checks=[],
                 catalysts=[], kill_criteria=[a.falsifier, b.falsifier], summary=a.why,
                 evidence=[{"reads": [a.model_dump(), b.model_dump()]}], meta={"source": "readers", "full_diligence_done": True, "no_prediction": True,
-                      "enter": "next_open", "swing": info.get("swing"), "time_stop_days": c.get("time_stop_days", 5),
-                      "exits": c.get("exits") or {}})
+                      "enter": "next_open", "swing": info.get("swing"), "time_stop_days": c.get("time_stop_days", 5)}
+                | terms(a.direction, info, c.get("exits") or {}))
     db.add(th)
     db.flush()
     log_decision(db, "thesis_opened", th.id, tier="small", ticker=th.ticker, summary=a.why, source="readers")

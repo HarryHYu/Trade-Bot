@@ -28,7 +28,7 @@ from .config import get_settings, load_yaml
 from .db import Card, Mission, Proposal, Thesis, kv_get, kv_set, log_decision, rules_todo, select, session, utcnow
 from .knowledge import with_counts
 from .llm import claude
-from .readers import Clamped, Read, agreed
+from .readers import Clamped, Read, agreed, terms
 
 log = logging.getLogger(__name__)
 OPEN = ("new", "looking", "ready")
@@ -949,7 +949,7 @@ def _thesis(db: Any, card: Card, a: Any, b: Any, info: dict[str, Any], c: dict[s
                 horizon_days=max(7, round(max(a.horizon_sessions, b.horizon_sessions) * 7 / 5)), tier="small", checks=[], catalysts=[f"{a.by_date}: {a.should_happen}"],
                 kill_criteria=[a.falsifier, b.falsifier], summary=a.why, evidence=[{"url": card.boxes.get("source"), "reads": [a.model_dump(), b.model_dump()]}],
                 meta={"source": "cards", "card": card.id, "via": card.via, "full_diligence_done": True, "no_prediction": True, "enter": "next_open", "swing": info.get("swing"),
-                      "size_unknown": small, "time_stop_days": c["time_stop_days"], "exits": exits, "claim": _claim(a, b),
+                      "size_unknown": small, "time_stop_days": c["time_stop_days"], **terms(a.direction, info, exits), "claim": _claim(a, b),
                       "count_says": [a.count_says, b.count_says], "this_time": [a.this_time[:300], b.this_time[:300]]})
     db.add(th)
     db.flush()

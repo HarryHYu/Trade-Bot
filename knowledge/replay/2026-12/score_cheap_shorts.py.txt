@@ -1,0 +1,58 @@
+import sys,json,collections as C
+sys.path.insert(0,"/tmp/claude-0/s/995571481561/scratchpad/tests")
+from bt import *
+B="/home/user/trade-bot/knowledge/replay/2026-12/"
+SETS={"confirm":("confirmation_cases.json","confirm"),"results":("results_test_cases.json","results"),"news3":("news_test_cases.json","news3"),"calm8":("calm8_test_cases.json","calm8"),"shorts5":("shorts5_test_cases.json","shorts5"),"shorts6":("shorts6_test_cases.json","shorts6")}
+fee={}; av={}
+for l in open("/tmp/claude-0/s/995571481561/scratchpad/borrow/28.txt"):
+    p=l.split()
+    if not p or p[0]!="US": continue
+    if p[1]=="CHEAP":
+        for t in p[2:]: fee[t]=1.0; av[t]=1e7
+    else:
+        fee[p[1]]=float(p[2]); av[p[1]]=float(p[3]) if len(p)>3 else 0
+DI={x:i for i,x in enumerate(DAYS)}
+def ret(tk,day,n=5):
+    i=TI.get(tk); j=DI.get(day)
+    if i is None or j is None or j+n-1>=ND or not (O[i,j]>0) or not np.isfinite(CL[i,j+n-1]): return None
+    return float(np.clip(CL[i,j+n-1]/O[i,j]-1,-.2,.2))
+R=[]
+for s,(cf,dn) in SETS.items():
+    c=json.load(open(B+cf)); c=c["cases"] if isinstance(c,dict) else c
+    a=json.load(open(B+f"decisions_{dn}_a.json")); b=json.load(open(B+f"decisions_{dn}_b.json"))
+    rows=[(x,ret(x["tk"],x["entry_day"])) for x in c]
+    day=C.defaultdict(list)
+    for x,r in rows:
+        if r is not None: day[x["entry_day"]].append(r)
+    seen=set()
+    for x,r in rows:
+        A,D=a.get(x["id"]),b.get(x["id"])
+        if r is None or not A or not D: continue
+        k=(x["tk"],x["entry_day"])
+        if k in seen or len(day[x["entry_day"]])<3: continue
+        seen.add(k); i=TI[x["tk"]]; j=DI[x["entry_day"]]
+        R.append(dict(s=s,tk=x["tk"],d=x["entry_day"],r=r,x=-(r-np.mean(day[x["entry_day"]])),both=A["trade"] and D["trade"] and A["direction"]==D["direction"]=="short",
+                 longs=A["trade"] and D["trade"] and A["direction"]==D["direction"]=="long",px=float(P[i,j-1]),to=float(TO[i,j-1]),fee=fee.get(x["tk"]),av=av.get(x["tk"],0),wk=d.date.fromisoformat(x["entry_day"]).isocalendar()[:2]))
+def st(L,name,cost=.006,usefee=True):
+    if len(L)<5: print(f"{name}: {len(L)} cases, too few"); return
+    f=np.array([(min(r['fee'],1000) if r['fee'] is not None and usefee else 0)/100*7/365 for r in L]); v=np.array([r["x"] for r in L])-cost-f; raw=np.array([-r["r"] for r in L])-cost-f
+    m=v.mean(); w=C.defaultdict(float)
+    for r,q in zip(L,v): w[r["wk"]]+=q-m
+    se=sum(q*q for q in w.values())**.5/len(L)
+    print(f"{name}: n={len(L)} weeks={len(w)} {100*m:+.2f}% (median {100*np.median(v):+.2f}, right {100*(v>0).mean():.0f}%, t {m/se:.1f}) plain {100*raw.mean():+.2f}%")
+if __name__=="__main__":
+    S=[r for r in R if r["both"]]; print(len(R),"cases;",len(S),"both short")
+    st(S,"all both short, no fee",usefee=False)
+    IN=[r for r in S if r["px"]>=5 and r["to"]>=20e6]; OUT=[r for r in S if not(r["px"]>=5 and r["to"]>=20e6)]
+    st(IN,"inside the limits"); st(OUT,"below the limits, no fee",usefee=False)
+    Bq=[r for r in OUT if r["px"]>=2 and r["to"]>=3e6]
+    st(Bq,"below, $2+/$3M+, no fee",usefee=False)
+    st([r for r in Bq if r["fee"] is not None and r["fee"]<=20],"GROUP B (question): fee today <=20%")
+    st([r for r in Bq if r["fee"] is not None and r["fee"]<=20 and r["av"]>=1e5],"  of those 100,000+ to lend")
+    st([r for r in Bq if r["fee"] is not None and 20<r["fee"]<=100],"fee 20-100%")
+    st([r for r in Bq if r["fee"] is not None and r["fee"]>100],"fee >100%")
+    st([r for r in Bq if r["fee"] is None],"not on the list")
+    for s in SETS: st([r for r in Bq if r["fee"] is not None and r["fee"]<=20 and r["s"]==s],"  B "+s)
+    st([r for r in Bq if r["fee"] is not None and r["fee"]<=20 and r["px"]<5],"  B under $5"); st([r for r in Bq if r["fee"] is not None and r["fee"]<=20 and r["px"]>=5],"  B $5+ but thin")
+    st([r for r in IN if r["fee"] is not None and r["fee"]<=20],"inside, fee <=20")
+    ot=[r for r in R if not r["both"] and not(r["px"]>=5 and r["to"]>=20e6) and r["px"]>=2 and r["to"]>=3e6 and r["fee"] is not None and r["fee"]<=20]; st(ot,"control: same kind of share, readers did not want the short")
