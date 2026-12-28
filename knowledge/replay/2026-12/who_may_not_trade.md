@@ -22,3 +22,25 @@ All 1,821 notices of Japan Securities Finance since April 2023, plus a list of d
 - Weak spots: prices of companies that no longer exist are missing (21 to 187 a group), the lists of what can be borrowed are today's.
 
 Script: `score_tokyo_credit.py.txt`.
+
+## Korea: credit buyers shut out, then let back in; three days of auctions only (28 December 2026)
+
+The exchange marks shares that rose too fast (투자경고, "investment warning"): no buying on credit, the full price in advance. Later it lets them go. A second brake (단기과열, "overheated") allows only one auction every half hour for three days.
+The lists of past notices are closed to scripts, so the days were rebuilt from the published arithmetic on closing prices: 18 of 19 shares rebuilt as warned on 28 December really carry the mark, 7 of 7 auction dates in the press fit. 2018 to
+November 2026, against 20 similar shares, rule and guess written first.
+
+| bought at the opening of | cases | sessions | before costs | after costs | t | half are below |
+|---|---|---|---|---|---|---|
+| the first free day after the warning | 1,444 | 5 | +0.2% | -0.7% | -0.7 | -3.8% |
+| | | 20 | -1.0% | -1.8% | -1.3 | -7.4% |
+| the first day of auctions only | 1,441 | 3 | +1.2% | +0.4% | 0.9 | -0.8% |
+| the first normal day after them | 1,443 | 5 | -0.8% | -1.7% | -2.8 | -4.3% |
+
+- **No trade.** Letting buyers back in brings no jump: everybody can work out the release days ahead, and only about one KOSDAQ share in six may be bought on credit at all.
+- **Do not buy into the warning** (seen afterwards, no rule for it): from the opening of its first day -4.5% in five sessions (1,413 cases, t -3.5), about half of it is the usual fall after such a run.
+- The third brake, a one-day ban on short selling, cannot be tested: the daily short sales are published only where scripts are not allowed.
+
+**All of it together, Hong Kong, Tokyo, Korea:** a brake that makes buying dearer or slower moves nothing one could earn. What paid was a group that may not buy AT ALL from a set day on and has to be replaced by others (Hong Kong's removals). And a share that has
+just been released from a brake is not cheap: it falls on in Tokyo and does nothing in Korea.
+
+Script: `score_korea_brakes.py.txt`.

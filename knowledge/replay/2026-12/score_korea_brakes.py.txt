@@ -1,0 +1,279 @@
+# ---- load.py
+"""prices -> one npz: dates x shares. Closes are split-adjusted, not dividend-adjusted; adj holds the dividend-adjusted close."""
+import json,os,glob,datetime as dt,numpy as np
+B="koreaban/data/"
+def one(f):
+    try: r=json.load(open(f))["chart"]["result"][0]
+    except Exception: return None
+    if not r.get("timestamp"): return None
+    q=r["indicators"]["quote"][0]; a=r["indicators"].get("adjclose",[{}])[0].get("adjclose") or q["close"]
+    out={}
+    for i,t in enumerate(r["timestamp"]):
+        d=(dt.datetime.fromtimestamp(t,dt.UTC)+dt.timedelta(hours=9)).date()
+        if None in (q["open"][i],q["high"][i],q["low"][i],q["close"][i]): continue
+        out[d]=(q["open"][i],q["high"][i],q["low"][i],q["close"][i],q["volume"][i] or 0,a[i])
+    return out,r["meta"].get("symbol"),r.get("events",{}).get("splits")
+def main():
+    D={};none=[]
+    for f in sorted(glob.glob(B+"px/*.json")):
+        s=os.path.basename(f)[:-5]; o=one(f)
+        if not o or len(o[0])<80: none.append(s); continue
+        D[s]=o[0]
+    import collections
+    c=collections.Counter(d for s in D for d in D[s])
+    days=sorted(d for d in c if c[d]>=0.3*max(c[e] for e in c if abs((e-d).days)<40)); ix={d:i for i,d in enumerate(days)}
+    syms=[s for s in D if not s.startswith("^")]
+    X=np.full((6,len(days),len(syms)),np.nan,dtype=np.float64)
+    for j,s in enumerate(syms):
+        for d,v in D[s].items():
+            if d in ix: X[:,ix[d],j]=v
+    I=np.full((2,len(days)),np.nan)
+    for k,s in enumerate(("^KS11","^KQ11")):
+        for d,v in D[s].items():
+            if d in ix: I[k,ix[d]]=v[3]
+        for t in range(1,len(days)):
+            if np.isnan(I[k,t]): I[k,t]=I[k,t-1]
+    np.savez_compressed(B+"px.npz",X=X,I=I,days=np.array([d.isoformat() for d in days]),syms=np.array(syms))
+    print(len(days),days[0],days[-1],len(syms),"no price or too short",len(none),none[:40])
+    print("dropped days",[ (d.isoformat(),c[d]) for d in sorted(c) if d not in ix][-20:])
+if __name__=="__main__": main()
+# ---- events.py
+"""Rebuild the exchange's measures from prices (RULE.md section 1). No returns are looked at here."""
+import numpy as np,json,collections,sys
+B="koreaban/data/"
+def load():
+    z=np.load(B+"px.npz"); return z["X"],z["I"],z["days"],z["syms"]
+_m=json.load(open(B+'mst.json')); _m=[r for r in _m if (r.get('그룹코드') or r.get('증권그룹구분코드')) in('ST','FS','DR')]
+BIG={f"{r['code']}.{r['mkt']}" for r in sorted(_m,key=lambda r:-int(r.get('시가총액') or r.get('전일기준 시가총액 (억)') or 0))[:100]}
+def rebuild(X,I,days,syms,double=True,lagB=0,baseC=2,start=0):
+    O,H,L,C,V,A=X; T,N=C.shape; out=[]; under=np.zeros((T,N),bool); auct=np.zeros((T,N),bool); prn=np.zeros((T,N),bool); notes=[]; big=BIG
+    for j in range(N):
+        c=C[:,j]; ok=~np.isnan(c); t0=np.argmax(ok)
+        if ok.sum()<80: continue
+        c=c.copy()
+        for t in range(t0+1,T):
+            if np.isnan(c[t]): c[t]=c[t-1]
+        v=np.nan_to_num(V[:,j]); h=np.where(np.isnan(H[:,j]),c,H[:,j]); l=np.where(np.isnan(L[:,j]),c,L[:,j])
+        late=int(np.searchsorted(days,'2026-05-22')); ix=I[0] if syms[j].endswith("KS") else I[1]
+        def r(k):
+            z=np.full(T,np.nan); z[t0+k:]=c[t0+k:]/c[t0:T-k]; return z
+        def ri(k):
+            z=np.full(T,np.nan); z[k:]=ix[k:]/ix[:-k]; return z
+        r3,r5,r15=r(3),r(5),r(15); i5,i15=ri(5)-1,ri(15)-1
+        mx=np.full(T,np.nan)
+        for t in range(t0+14,T): mx[t]=c[t-14:t].max()
+        top=c>mx*(1+1e-9)
+        with np.errstate(invalid="ignore"):
+            hit=top&(v>0)&~((syms[j] in big)&(np.arange(T)>=late))&((r3>=2)|((r5>=1.6)&(r5-1>=5*i5))|((r15>=2)&(r15-1>=3*i15)))
+            stay=(r5>=1.6)|(r15>=2)|top
+        # warning
+        pre=-99; D=-1
+        for t in range(t0+15,T):
+            if D<0:
+                if hit[t]:
+                    if (not double) or (pre+lagB<=t<=pre+9+lagB and pre>0): D=t+1; pre=-99
+                    elif not(pre>0 and t<pre+10+lagB): pre=t+1
+            else:
+                if t<T: under[t,j]=True
+                if t-D+1>=10 and not stay[t]:
+                    out.append(("B",j,D,t+1)); D=-1
+        if D>=0:
+            if D<T: under[D:,j]=True
+            out.append(("B",j,D,-1))
+        # overheated, auctions
+        cs=np.concatenate([[0],np.cumsum(c[t0:])]); vs=np.concatenate([[0],np.cumsum(v[t0:])]); rg=(h-l)/((h+l)/2); rs=np.concatenate([[0],np.cumsum(rg[t0:])])
+        pre=-99; one=-99; S=-1; t=t0+42
+        while t<T:
+            k=t-t0
+            if S<0:
+                base=(cs[k]-cs[k-40])/40 if baseC else (cs[k+1]-cs[k-39])/40; vb=(vs[k+1-baseC]-vs[k-39-baseC])/40; rb=(rs[k+1-baseC]-rs[k-39-baseC])/40      # the 40 sessions before the two days
+                f=c[t]>=1.3*base and (v[t]+v[t-1])/2>=6*vb and vb>0 and (rg[t]+rg[t-1])/2>=1.5*rb and v[t]>0
+                f=f and c[t]>c[t-1]
+                if f:                                     # three hits on up-days: 1 silent, 2 = pre-notice next day, 3 = auctions next day
+                    if pre>0 and t<=pre+9:
+                        nxt=under[t+1,j] if t+1<T else under[t,j]
+                        if c[t]>c[pre-1] and not under[t,j] and not nxt: S=t+1; ref=c[t]; pre=-99; one=-99; end=S+2
+                    elif one>0 and t<=one+10: pre=t+1; one=-99; notes.append((j,pre))
+                    else: one=t
+                if pre>0 and t+1<T and t+1<=pre+9: prn[t+1,j]=True
+            else:
+                auct[t,j]=True
+                if t==end:
+                    if c[t]>=1.2*ref: end+=3
+                    else: out.append(("C",j,S,t+1)); S=-1
+            t+=1
+        if S>=0:
+            if S<T: auct[S:,j]=True
+            out.append(("C",j,S,-1))
+    rebuild.prn=prn; rebuild.notes=notes; return out,under,auct
+if __name__=="__main__":
+    X,I,days,syms=load(); M={f"{r['code']}.{r['mkt']}":r for r in json.load(open(B+"mst.json"))}; days=list(days)
+    pref=np.array([not s[:6].endswith("0") for s in syms]); ks=np.array([s.endswith("KS") for s in syms])
+    f=lambda s:M[s].get("시장경고") or M[s].get("시장 경고 구분 코드")
+    g=lambda s:M[s].get("단기과열") or M[s].get("단기과열종목구분코드")
+    real={s for s in syms if f(s) in("02","03")}; t=days.index("2026-12-28"); R2={s for s in syms if g(s)=="2"}
+    for kw in (dict(),):
+        ev,un,au=rebuild(X,I,days,syms,**kw); print("==",kw)
+        cb=collections.Counter(days[e[2]][:4] for e in ev if e[0]=="B" and e[2]<len(days)); cm=collections.Counter(days[e[2]][:7] for e in ev if e[0]=="B" and e[2]<len(days))
+        print("warnings 2022..26",{y:cb[y] for y in ("2018","2019","2020","2021","2022","2023","2024","2025","2026")},"true 143 ~223 241 395; Mar 26",cm["2026-03"],"(73) Apr",cm["2026-04"],"(83)")
+        mine={syms[j] for j in range(len(syms)) if un[t,j]}; print("  flag 28 Dec: true",len(real),"mine",len(mine),"both",len(real&mine),"only mine",[M[s]["name"] for s in mine-real],"only true",[M[s]["name"] for s in real-mine])
+        ce=[(j,days[a]) for k,j,a,b in ev if k=="C" and a<len(days)]; cc=collections.Counter(d[:4] for j,d in ce)
+        y23=[(ks[j]) for j,d in ce if "2023-01-01"<=d<="2023-08-22"]; print("  auctions",dict(sorted(cc.items())),"true 2022 117; 2023 to 22 Aug",len(y23),"KOSPI",sum(y23),"(141, 48)")
+        m2={syms[j] for j in range(len(syms)) if au[t,j]}; print("  in auctions 28 Dec mine",[(M[s]["name"],g(s)) for s in m2],"true",[M[s]["name"] for s in R2])
+        R1={s for s in syms if g(s)=="1"}; m1={syms[j] for j in range(len(syms)) if rebuild.prn[t,j]}; print("  pre-notice flag 28 Dec: true",len(R1),"mine",len(m1),"both",len(R1&m1),"only mine",[(M[s]["name"],g(s)) for s in m1-R1],"only true",[M[s]["name"] for s in R1-m1])
+        nk=[(days[p],ks[j]) for j,p in rebuild.notes if p<len(days)]; print("  KOSPI pre-notices 21H1,22H1,22H2,23H1,23H2,24H1(26 Jun)",[sum(1 for d,k in nk if k and a<=d<=b) for a,b in (("2021-01","2021-06-31"),("2022-01","2022-06-31"),("2022-07","2022-12-32"),("2023-01","2023-06-31"),("2023-07","2023-12-32"),("2024-01","2024-06-26"))],"true 174 71 52 83 74 109")
+        for s,d in (("376900.KQ","2026-03-23"),("000890.KS","2026-06-24")):
+            print("  ",s,"true",d,"mine",[(days[a],days[b] if b>0 else None) for k,j,a,b in ev if k=="B" and syms[j]==s and days[a][:4]=="2026"])
+        for s,d in (("383310.KQ","2023-03-09 2023-07-25"),("065350.KQ","2023-08-03"),("229640.KS","2023-08-04"),("069460.KS","2023-08-04"),("217820.KQ","2023-08-17")):
+            print("  ",s,"true",d,"mine",[days[a] for k,j,a,b in ev if k=="C" and syms[j]==s and days[a][:4]=="2023"])
+# ---- calc.py
+import numpy as np,json,collections,sys,pickle
+sys.path.insert(0,"koreaban/scripts")
+from events import load,rebuild,B
+HOLDS=(1,3,5,10,20)
+def roll_mean(a,k):
+    b=np.nan_to_num(a); cs=np.vstack([np.zeros((1,a.shape[1])),np.cumsum(b,0)]); out=np.full(a.shape,np.nan); out[k-1:]=(cs[k:]-cs[:-k])/k; return out
+class W:
+    def __init__(s):
+        s.X,s.I,s.days,s.syms=load(); O,H,L,C,V,A=s.X; s.O,s.C,s.V=O,C,V
+        for t in range(1,C.shape[0]):                    # carry the last price through missing days
+            m=np.isnan(C[t]); C[t,m]=C[t-1,m]; A[t,m]=A[t-1,m]; V[t,m]=0; O[t,m]=C[t,m]
+        s.V=np.nan_to_num(V); s.fac=A/C
+        s.ev,s.under,s.auct=rebuild(s.X,s.I,s.days,s.syms,True)
+        s.meas=s.under|s.auct
+        lr=np.full(C.shape,np.nan); lr[1:]=np.log(C[1:]/C[:-1]); s.lr=lr
+        s.have=np.cumsum(~np.isnan(C),0)
+        m1=roll_mean(lr,60); m2=roll_mean(lr**2,60); s.sd=np.sqrt(np.maximum(m2-m1**2,1e-12)); s.val=roll_mean(C*s.V,20)
+        s.val60=C*s.V
+        s.jump=np.abs(np.expm1(np.nan_to_num(lr)))>0.31
+        s.jc=np.vstack([np.zeros((1,C.shape[1]),int),np.cumsum(s.jump,0)])
+        g=np.full(C.shape,np.nan); g[1:]=np.expm1(np.log(np.where(O[1:]>0,O[1:],np.nan)/C[:-1])); s.gap=g
+        s.kq=np.array([x.endswith("KQ") for x in s.syms]); s.T,s.N=C.shape
+        s.mc=np.vstack([np.zeros((1,s.N),int),np.cumsum(s.meas,0)])
+        for k in (5,10,20): 
+            r=np.full(C.shape,np.nan); r[k:]=np.log(C[k:]/C[:-k]); setattr(s,f"r{k}",r)
+        mx=np.full(C.shape,np.nan)
+        for t in range(14,s.T): mx[t]=np.nanmax(np.nan_to_num(C[t-14:t+1]),0)
+        s.dh=np.log(C/np.where(mx>0,mx,np.nan))
+        s._nb={}
+    def clean(s,j,a,b): a=max(a,0); return s.jc[min(b,s.T-1)+1,j]-s.jc[a,j]==0
+    def nb(s,e,kq):
+        """yardstick candidates on day e: features at e-1"""
+        if (e,kq) not in s._nb:
+            m=(s.kq==kq)&(s.have[e-1]>=61)&(s.V[e]>0)&(s.O[e]>0)&(s.val[e-1]>1e7)&(s.sd[e-1]>1e-4)&((s.mc[e+1]-s.mc[max(e-20,0)])==0)&((s.jc[e+1]-s.jc[max(e-60,0)])==0)
+            ix=np.flatnonzero(m); f=np.column_stack([np.log(s.sd[e-1,ix]),np.log(s.val[e-1,ix])]); s._nb[(e,kq)]=(ix,f,f.std(0))
+        return s._nb[(e,kq)]
+    def ret(s,j,e,h):
+        x=min(e+h-1,s.T-1); return s.C[x,j]*s.fac[x,j]/(s.O[e,j]*s.fac[e,j])-1
+    def why(s,j,e,h=20):
+        if e+h-1>=s.T: return "too late"
+        if e<62 or s.have[e-1,j]<61: return "too short"
+        if s.V[e,j]<=0: return "halt on the entry day"
+        if s.gap[e,j]>=0.295: return "locked at the upper limit"
+        if not s.clean(j,e-40,e+h-1): return "jump beyond the limit"
+        if not s.val[e-1,j]>0: return "no turnover"
+        return ""
+    def abn(s,j,e,holds=HOLDS,k=20):
+        ix,f,sc=s.nb(e,s.kq[j]); q=np.array([np.log(s.sd[e-1,j]),np.log(s.val[e-1,j])])
+        d=(((f-q)/sc)**2).sum(1); d[ix==j]=1e9; n=ix[np.argsort(d)[:k]]; out=[]
+        for h in holds:
+            x=e+h-1; r=s.C[x,n]*s.fac[x,n]/(s.O[e,n]*s.fac[e,n])-1; good=(s.jc[x+1,n]-s.jc[e,n])==0
+            out.append((s.ret(j,e,h),float(np.nanmean(r[good]))))
+        return out
+def cost(v): return 0.0078 if v>=2.8e9 else 0.0138
+def stat(r,m):
+    r=np.asarray(r,float); m=np.asarray(m); n=len(r)
+    if n<5: return dict(n=n)
+    mu=r.mean(); g=[r[m==u]-mu for u in np.unique(m)]; G=len(g); se=np.sqrt(sum(x.sum()**2 for x in g)*G/max(G-1,1))/n
+    mm=np.array([r[m==u].mean() for u in np.unique(m)]); t2=mm.mean()/(mm.std(ddof=1)/np.sqrt(G)) if G>2 else np.nan
+    return dict(n=n,G=G,mean=mu*100,med=np.median(r)*100,win=(r>0).mean()*100,t=mu/se,t2=t2,trim=np.sort(r)[:int(np.floor(n*0.95))].mean()*100)
+def cases(w,kind,shift=0,lo="2018-01-01",hi="2026-11-30"):
+    drop=collections.Counter(); out=[]; last={}
+    for k,j,a,b in w.ev:
+        if k!=kind[0] or a>=w.T: continue
+        e=b if kind in("B1","C2") else a
+        if e<0 or e>=w.T: drop["still on"]+=1; continue
+        if not lo<=w.days[e]<=hi: continue
+        if j in last and e-last[j]<=20: drop["repeat"]+=1; continue
+        last[j]=e; e+=shift
+        if e<1 or e>=w.T: drop["too late"]+=1; continue
+        y=w.why(j,e)
+        if y: drop[y]+=1; continue
+        ab=w.abn(j,e); v=w.val[e-1,j]
+        out.append(dict(j=j,e=e,a=a,sym=w.syms[j],day=w.days[e],v=v,raw=[x[0] for x in ab],ex=[x[0]-x[1] for x in ab],net=[x[0]-x[1]-cost(v) for x in ab],gap=w.gap[e,j],r20=w.r20[e-1,j],r5=w.r5[e-1,j],dh=w.dh[e-1,j]))
+    return out,drop
+def show(cs,label,key="net"):
+    if not cs: print(label,"none"); return
+    m=np.array([c["day"][:7] for c in cs]); d=np.array([c["day"] for c in cs]); 
+    print(f"--- {label}: {len(cs)} cases, {key}")
+    for i,h in enumerate(HOLDS):
+        r=np.array([c[key][i] for c in cs]); s=stat(r,m); 
+        if len(cs)<5: print(h,s); continue
+        a,b=r[d<"2022-07-01"],r[d>="2022-07-01"]; R=np.array([c["raw"][i] for c in cs])
+        print(f"  {h:2d}: mean {s['mean']:+6.2f} median {s['med']:+6.2f} win {s['win']:3.0f}% t {s['t']:+5.2f}/{s['t2']:+5.2f} months {s['G']}  halves {a.mean()*100 if len(a) else 0:+6.2f} ({len(a)}) {b.mean()*100 if len(b) else 0:+6.2f} ({len(b)})  without best 5% {s['trim']:+6.2f}  raw {R.mean()*100:+6.2f}")
+# ---- main.py
+import sys,pickle
+sys.path.insert(0,"koreaban/scripts")
+from calc import *
+w=W(); pickle.dump(w,open(B+"w.pkl","wb"),protocol=4)
+M={f"{r['code']}.{r['mkt']}":r for r in json.load(open(B+"mst.json"))}; R={}
+for k in("B1","C1","C2"):
+    cs,dr=cases(w,k); R[k]=cs; print("=====",k,"kept",len(cs),"dropped",dict(dr))
+    show(cs,k+" all"); show(cs,k+" all, before costs","ex")
+    big=[c for c in cs if c["v"]>=4.2e9]; show(big,k+" above $3M a day"); show(big,k+" above $3M, before costs","ex")
+    print("  gap at the opening: mean %.2f%% ; run 20 sessions before %.0f%% ; below 15-day high %.0f%%"%(100*np.mean([c["gap"] for c in cs]),100*np.expm1(np.median([c["r20"] for c in cs])),100*np.expm1(np.median([c["dh"] for c in cs]))))
+cr=[c for c in R["B1"] if (M[c["sym"]].get("신용가능") or M[c["sym"]].get("신용주문 가능 여부"))=="Y"]; show(cr,"B2 credit-eligible today"); show([c for c in cr if c["v"]>=4.2e9],"B2 above $3M")
+pickle.dump(R,open(B+"cases.pkl","wb"))
+# ---- attack.py
+import sys,pickle
+sys.path.insert(0,"koreaban/scripts")
+import calc
+from calc import *
+sys.modules["__main__"].W=W
+w=pickle.load(open(B+"w.pkl","rb")); R=pickle.load(open(B+"cases.pkl","rb"))
+print("### false dates (net; same shares, other entry day)")
+for k in("B1","C1","C2"):
+    for s in (-20,-5,5,20):
+        cs,dr=cases(w,k,shift=s); show(cs,f"{k} entry {s:+d} sessions","ex")
+print("### path: mean result against the yardstick, opening to close and close to opening, by session around the free day")
+def path(ks,name,rng):
+    print(name); 
+    for off in rng:
+        oc=[];co=[];mo=[]
+        for c in ks:
+            e=c["e"]+off; j=c["j"]
+            if e<62 or e>=w.T or w.V[e,j]<=0 or w.V[e-1,j]<=0 or w.jump[e,j]: continue
+            ix,f,sc=w.nb(c["e"],w.kq[j]); q=np.array([np.log(w.sd[c["e"]-1,j]),np.log(w.val[c["e"]-1,j])]); d=(((f-q)/sc)**2).sum(1); d[ix==j]=1e9; n=ix[np.argsort(d)[:20]]
+            a=w.C[e,j]/w.O[e,j]-1; b=w.O[e,j]/w.C[e-1,j]-1; an=np.nanmean(w.C[e,n]/w.O[e,n]-1); bn=np.nanmean(w.O[e,n]/w.C[e-1,n]-1)
+            oc.append(a-an); co.append(b-bn); mo.append(w.days[e][:7])
+        s=stat(oc,mo); t=stat(co,mo); print(f"  {off:+3d}: overnight {t['mean']:+5.2f} (t {t['t']:+4.1f})  day {s['mean']:+5.2f} median {s['med']:+5.2f} (t {s['t']:+4.1f}) n {s['n']}")
+path(R["B1"],"B: 0 = first free session (designation = -10 for most)",range(-10,8))
+path(R["C1"],"C: 0 = first auction session, 3 = first free one",range(0,8))
+print("### twins")
+MO=np.array([d[:7] for d in w.days]); 
+val=np.log(np.where(w.val>0,w.val,np.nan)); sd=np.log(w.sd)
+def twins(k,holds=HOLDS):
+    cs=R[k]; ex=[];tw=[];keep=[];bal=[]
+    by=collections.defaultdict(list)
+    for c in cs: by[(c["day"][:7],bool(w.kq[c["j"]]))].append(c)
+    for (m,kq),L in by.items():
+        E=np.flatnonzero(MO==m); E=E[(E>=62)&(E+19<w.T)]; F=[];ID=[]
+        for e in E:
+            j=np.flatnonzero((w.kq==kq)&(w.have[e-1]>=61)&(w.V[e]>0)&(w.V[e-1]>0)&(w.gap[e]<0.295)&((w.mc[e+1]-w.mc[max(e-40,0)])==0)&((w.jc[min(e+20,w.T-1)+0]-w.jc[max(e-40,0)])==0)&(w.r20[e-1]>0.08))
+            if len(j): F.append(np.column_stack([w.r5[e-1,j],w.r10[e-1,j],w.r20[e-1,j],w.dh[e-1,j],sd[e-1,j],val[e-1,j]])); ID+= [(int(x),int(e)) for x in j]
+        if not F: continue
+        F=np.vstack(F); sc=np.array([0.10,0.12,0.15,0.08,0.3,1.0]); g=~np.isnan(F).any(1); F=F[g]; ID=[x for x,y in zip(ID,g) if y]
+        for c in L:
+            j,e=c["j"],c["e"]; q=np.array([w.r5[e-1,j],w.r10[e-1,j],w.r20[e-1,j],w.dh[e-1,j],sd[e-1,j],val[e-1,j]]); d=(((F-q)/sc)**2).sum(1); d[[x[0]==j for x in ID]]=1e9
+            o=np.argsort(d); pick=[];seen=set()
+            for i in o[:60]:
+                if ID[i][0] in seen: continue
+                if d[i]>6: break
+                seen.add(ID[i][0]); pick.append(i)
+                if len(pick)==5: break
+            if len(pick)<2: continue
+            z=np.mean([[x[0]-x[1] for x in w.abn(ID[i][0],ID[i][1],holds)] for i in pick],0); keep.append(c); tw.append(z); bal.append((q,F[pick].mean(0)))
+    a=np.array([c["ex"] for c in keep]); b=np.array(tw); m=np.array([c["day"][:7] for c in keep]); print(f"--- {k}: {len(keep)} of {len(cs)} cases have at least 2 twins; before costs, against the yardstick")
+    Q=np.array([x[0] for x in bal]); P=np.array([x[1] for x in bal]); print("   balance r5 r10 r20 below-high ln-swing ln-value: cases",np.round(np.nanmean(Q,0),2),"twins",np.round(np.nanmean(P,0),2))
+    for i,h in enumerate(holds): s=stat(a[:,i]-b[:,i],m); print(f"  {h:2d}: cases {a[:,i].mean()*100:+5.2f} twins {b[:,i].mean()*100:+5.2f} difference {s['mean']:+5.2f} median {s['med']:+5.2f} t {s['t']:+4.2f}/{s['t2']:+4.2f}")
+for k in("B1","C1","C2"): twins(k)
