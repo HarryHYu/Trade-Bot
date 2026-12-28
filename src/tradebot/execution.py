@@ -130,7 +130,7 @@ def _propose(thesis_id: int) -> list[int]:
     price = br.last_price(th.ticker)
     bars = br.daily_bars(th.ticker)
     from .risk import chasing
-    chase = chasing(th.direction, bars, price, load_yaml("strategy.yaml").get("no_long_after_jump_pct", 25))
+    chase = chasing(th.direction, bars, price, load_yaml("strategy.yaml").get("no_long_after_jump_pct", 25), wild_pct=load_yaml("strategy.yaml").get("no_long_after_jump_wild_pct"))
     chase = chase or (_just_split(th.ticker) if th.direction == "long" else None)
     if chase:
         _risk_reject(th, chase)
@@ -268,7 +268,7 @@ def _chasing_now(br, p: Proposal) -> str | None:
     from .risk import chasing, wild_gap
     try:
         cfg, bars, px = load_yaml("strategy.yaml"), br.daily_bars(p.symbol), br.last_price(p.symbol)
-        return chasing("long", bars, px, cfg.get("no_long_after_jump_pct", 25)) or wild_gap(bars, px, cfg.get("no_long_after_gap_pct", 8), utcnow())
+        return chasing("long", bars, px, cfg.get("no_long_after_jump_pct", 25), wild_pct=cfg.get("no_long_after_jump_wild_pct")) or wild_gap(bars, px, cfg.get("no_long_after_gap_pct", 8), utcnow())
     except Exception:
         log.exception("could not re-check %s before buying", p.symbol)
         return None

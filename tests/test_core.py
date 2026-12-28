@@ -136,6 +136,13 @@ def test_no_buying_right_after_a_huge_jump():
     assert "sessions: not chasing" in risk.chasing("long", run, 15.6, 25) and risk.chasing("long", run, 14.5, 25) is None
 
 
+def test_a_wild_share_is_not_bought_after_a_smaller_jump_either():
+    b = lambda move: [dict(c=20 * (1 + move) ** (i % 2)) for i in range(26)] + [dict(c=20.0), dict(c=24.4), dict(c=24.0)]
+    assert "jumped 22%" in risk.chasing("long", b(.06), 24.0, 25, wild_pct=20) and risk.chasing("long", b(.06), 24.0, 25) is None
+    assert risk.chasing("long", b(.01), 24.0, 25, wild_pct=20) is None and risk.chasing("short", b(.06), 24.0, 25, wild_pct=20) is None
+    assert risk.chasing("long", b(.06)[-12:], 24.0, 25, wild_pct=20) is None                    # too young to say how wild it is
+
+
 def test_a_wild_share_that_opens_far_higher_is_not_bought():
     import datetime as dt
     now = dt.datetime(2026, 12, 28, 14, 40)

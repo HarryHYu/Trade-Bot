@@ -11,6 +11,7 @@ trail_activate_r: 1.0            # once up 1R, a trailing stop follows the best 
 trail_atr_mult: 1.0              # trailing distance in ATRs below the best price (above, for shorts)
 no_long_after_jump_pct: 25       # no buying within 5 sessions of a one-day jump bigger than this, or after a rise of twice this in 5 sessions: such stocks
                                  # then lag similar ones by 2 to 12% in a week (2021 to 2026, both halves; doubled.md). Shorts are not affected.
+no_long_after_jump_wild_pct: 20  # the same for a share that moved 4%+ a day before its jump: 20 to 25% up in a day, then -1.9% in five sessions, -2.7% in ten (held_its_low.md)
 no_long_after_gap_pct: 8         # no buying of a wild share (6%+ a day) that opens more than this above its last close: -1.7% by that evening, -6.6% more in ten sessions (4,390 cases, opening.md)
 no_long_after_reverse_split_days: 14   # such stocks then lag similar ones by 5 to 10% in a week (2015 to 2026; lockups_splits.md)
 target_r_min: 3.0                # hard take-profit at max(expected move, 3R); the trail usually exits first

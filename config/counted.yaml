@@ -230,6 +230,34 @@ counted:
   sure: leaning
   years: "2021-2026"
   report: "doubled.md"
+- id: up_20_to_25_in_one_day
+  event: "A US share ($1+, $2M+ traded a day) jumps 20 to 25% in one day"
+  then: "If it already moved 4%+ a day before: 1.9% behind similar shares in five sessions, 2.7% in ten, before and after 2024. If it was calm: nothing (-0.3% in five sessions). The desk does not buy the wild ones for five sessions."
+  n: 5852
+  sure: leaning
+  years: "2018-2026"
+  report: "held_its_low.md"
+- id: gave_back_part_of_its_jump
+  event: "A US share that jumped 15%+ in a day has given back a quarter to 60% of it ('the entry is better now')"
+  then: "The entry is not better: 0.6% behind similar shares in five sessions (t -3.4), 2.2% in twenty (t -8.3), before and after 2024."
+  n: 11594
+  sure: against
+  years: "2018-2026"
+  report: "held_its_low.md"
+- id: holds_above_its_low
+  event: "A US share 40%+ below its high of the last 60 sessions has held above its low for a week or more ('it has based')"
+  then: "Nothing: -0.05% against similar shares in five sessions, -0.5% in twenty."
+  n: 6501
+  sure: nothing
+  years: "2018-2026"
+  report: "held_its_low.md"
+- id: at_its_52_week_low
+  event: "A US share closes at its lowest of the last 52 weeks ('cheap enough now')"
+  then: "Nothing to buy: -0.2% against similar shares in five sessions, -0.4% in twenty; -0.9% in twenty since July 2024."
+  n: 20668
+  sure: nothing
+  years: "2018-2026"
+  report: "held_its_low.md"
 - id: down_50_in_one_day
   event: "A US stock ($5+, $20M+ traded a day) loses half its price or more in one day"
   then: "No bounce: another 13.1% behind similar stocks in five sessions from the next opening since 2024, 6.1% before (33 cases)."

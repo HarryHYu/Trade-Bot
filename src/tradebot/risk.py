@@ -100,14 +100,17 @@ def tax_selling(direction: str, text: str) -> bool:
     return direction == "long" and bool(re.search(r"(?i)\btax[- ]?(loss|sell)|\byear[- ]end sell", text or ""))
 
 
-def chasing(direction: str, bars: list[dict[str, Any]], price: float, limit_pct: float, sessions: int = 5) -> str | None:
+def chasing(direction: str, bars: list[dict[str, Any]], price: float, limit_pct: float, sessions: int = 5, wild_pct: float | None = None) -> str | None:
     """Buying right after a huge jump loses money. Over the next week, against similar stocks, June 2021 to December 2026: after +25 to 50% in a day
-    -3%, after more -10%, after +50 to 100% in five days -3%, after more -12% (knowledge/replay/2026-12/doubled.md)."""
+    -3%, after more -10%, after +50 to 100% in five days -3%, after more -12% (knowledge/replay/2026-12/doubled.md).
+    In a share that moved 4% or more a day before its jump, 20 to 25% is already too much: -1.9% in five sessions, -2.7% in ten (3,464 cases since 2018); in a calmer one it is not (held_its_low.md)."""
     if direction != "long" or not limit_pct or len(bars) < 2:
         return None
     c = [b["c"] for b in bars[-sessions - 1:]] + [price]
     best = max(z / a - 1 for a, z in zip(c, c[1:])) * 100
-    if best > limit_pct:
+    old = [b["c"] for b in bars[-sessions - 21:-sessions]]
+    wild = len(old) == 21 and sum(abs(z / a - 1) for a, z in zip(old, old[1:])) / 20 >= .04
+    if best > (min(limit_pct, wild_pct) if wild and wild_pct else limit_pct):
         return f"jumped {best:.0f}% in a day within the last {sessions} sessions: not chasing"
     run = (price / c[0] - 1) * 100
     return f"up {run:.0f}% in {len(c) - 1} sessions: not chasing" if run > 2 * limit_pct else None
