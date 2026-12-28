@@ -1147,6 +1147,13 @@ counted:
   sure: nothing
   years: "2025-2026"
   report: "ten_questions.md"
+- id: hires_restructuring_advisers
+  event: "A company in debt is reported to have hired restructuring or debt advisers: short it?"
+  then: "The short made +1.5% in five sessions before costs (46 cases, t 0.4), -7.8% since 2023. Right two times in three, but 7 of 46 cost 30% or more. Most of the fall comes before one can get in."
+  n: 46
+  sure: nothing
+  years: "2019-2026"
+  report: "ten_questions.md"
 - id: rival_goes_bankrupt
   event: "A listed competitor of a US company files for Chapter 11 or is wound up"
   then: "The rivals left over gain nothing: +0.1% against similar shares in 20 sessions (middle -0.7%, t 0.1), +0.5% in 60. Named competitors +0.7% (53 cases, t 0.5). Half of the firms had already reported a default or delisting."

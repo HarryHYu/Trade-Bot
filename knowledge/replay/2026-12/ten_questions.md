@@ -1,4 +1,4 @@
-# Thirteen questions we had never asked (28 December 2026)
+# Fourteen questions we had never asked (28 December 2026)
 
 Each has a rule that was written down before any price was loaded (`RULE.md` in the test folder; the rule is repeated here in short). Shares that were delisted are often missing from the price source; where that matters it says so.
 
@@ -140,4 +140,17 @@ The case: 50% on Canadian cars from 1 January 2027, still unsigned on 28 Decembe
 Buying the shares that would suffer, three days before: +1.3% in 28 cases (t 1.0). **Failed.** Where the tariff did start on time they lost 4.8%. For Magna that makes about +1% for a real chance of -9%: no trade.
 A signature came only one or two days before, so a missing order three days before says little. (Steps already signed in advance are different: 13 of 20 started on time.) Outcomes come from headlines and one law firm's list, not from each order; seven of the 18 share one day, 1 August 2025.
 
-Rules and scripts of sections 4 to 13 stay in the test folders; every rule was written and sealed with a checksum before a price was loaded.
+## 14. A company hires restructuring advisers: no trade
+
+The case: Cogent, 28 December. Rule: short from the first opening after the report, five sessions, against similar shares. Asked for: 40 cases, +3%, t 2.7.
+
+| | cases | average | middle | t | 2019-22 / 2023-26 |
+|---|---|---|---|---|---|
+| five sessions | 46 | +1.5% | +4.8% | 0.4 | +8.6% / -7.8% |
+| under $5 | 34 | +0.9% | +4.0% | 0.2 | +6.6% / -7.2% |
+| $2 million a day or more | 36 | -5.3% | +1.8% | -1.4 | +0.3% / -11.6% |
+
+**Failed.** The short is right two times in three and then loses very big: Carvana, CommScope, Children's Place, Hertz, Lucid. The share has fallen 9.5% on average before anybody can get in.
+The list came from web searches, so it leans towards famous names. Seen afterwards, no result: where the company itself told it (five cases) the short made 25.6%. The Cogent short was withdrawn before it opened and is followed on paper.
+
+Rules and scripts of sections 4 to 14 stay in the test folders; every rule was written and sealed with a checksum before a price was loaded.
