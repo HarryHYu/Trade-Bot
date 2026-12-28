@@ -1422,6 +1422,13 @@ counted:
   sure: leaning
   years: "2015-2025"
   report: "forced_sellers.md"
+- id: year_end_below_the_high_only
+  event: "'Tax selling ends on 31 December' said of a US share that is far below its high but not down for the year"
+  then: "Nothing: shares 50%+ below the year's high but down less than 25% since New Year made +0.6% against all others over the turn of the year (t 0.3), 5 of 8 years. Look at the change since New Year first."
+  n: 331
+  sure: nothing
+  years: "2018-2025"
+  report: "prereg.md"
 - id: year_end_listed_lenders
   event: "Listed US lenders (BDCs) said to be pushed down by tax selling in December"
   then: "Nothing: +0.6% over the turn of the year (t 0.9), 6 of 12 years up."
