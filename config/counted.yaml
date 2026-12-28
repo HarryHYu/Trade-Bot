@@ -514,6 +514,13 @@ counted:
   sure: nothing
   years: "2022-2026"
   report: "filings2.md"
+- id: new_holder_above_5_percent_smaller
+  event: "An investor, pushy or not, reports more than 5% of a smaller US company or fund (first Schedule 13D; 'the stake raises the odds of a sale')"
+  then: "Nothing any more: +2.1% against similar shares in twenty sessions up to 2024 (1,002 cases, t 2.1), 0.0% since December 2024 (387). Larger ones -2.4% since then. The stake itself is no reason to buy; a dated demand or offer might be."
+  n: 1389
+  sure: nothing
+  years: "2018-2026"
+  report: "us_forms.md"
 - id: draft_meeting_papers
   event: "A wild US stock (5%+ a day) files first drafts of papers for a shareholder meeting (PRE 14A)"
   then: "Nothing: +0.35% against similar stocks in five sessions from the next opening (t 0.4). The fall seen since October 2025 did not repeat."

@@ -16,6 +16,16 @@
 
 **The same picture as everywhere: in a calm share a form tells nothing that the price does not know. In a wild one every form that hangs on money or on new shares is followed by a fall.** A vote or a stock plan is not.
 
+**A new 5% holder, once more** (added 28 December, 23:45 UTC). Three of the ten trades open tonight lean on "an active investor has bought a stake" (Flowers Foods, Carriage Services, the Liberty fund). Since December 2024 the paper is called SCHEDULE 13D and stood in a line of its own:
+
+| | up to 2024, 20 sessions | since December 2024, 20 sessions |
+|---|---|---|
+| larger | -1.4% (736, t -2.5) | -2.4% (276, t -2.1) |
+| smaller | +2.1% (1,002, t 2.1) | **0.0% (387)** |
+| wild | -2.3% (286) | -3.3% (166, t -1.1) |
+
+So the gain in smaller companies did not last. The trades stay as they are (they belong to the readers' live record), but the readers now see this count. All kinds of holders are in it: which of them made public demands was not sorted out.
+
 ## Is it the form, or the new shares that come with it?
 
 Rule fixed before any trade was simulated: wild shares ($5+, $20M+ a day, swing 6%+) after items 5.03 or 3.03, but **without** a filing for new shares (S-1, F-1, EFFECT, item 3.02) in the ten sessions before. Guess: nothing left.
