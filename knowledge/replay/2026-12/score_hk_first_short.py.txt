@@ -1,0 +1,71 @@
+# # Hong Kong: the day a share may be sold short for the first time. Written 13:27:04 UTC 28 December 2026, before any price
+# Why: Hong Kong allows short selling only in shares on the exchange's list; until a share is on it nobody can take the other side of an overpriced one. Studies of 1994 to 2003 found falls after shares were added.
+# GUESS by forced_dates.md: nobody could step in front (short selling was forbidden), holders could have sold: works, -3% or lower in 20 sessions. Shares taken off the list: nothing.
+# EVENTS: a code that stands on a list and not on the one before (all lists May 2016 to December 2026, day = effective date of the list). Shares only, no funds, no second currencies. Shares with fewer than 60 sessions of trading: shown apart (new listings).
+# A code that was on any list within the last 250 days does not count (suspensions, new codes).
+# MEASURE: opening of the first session on or after the day, 20 sessions, against Hong Kong shares of the same turnover tenth (table of the headline search), HK$8M a day and more. Also 5 and 40 to see the path.
+# PASS: average -4% or lower, t -2.5 (months as groups), 60+ cases, both halves (to 2020, from 2021) -2% or lower, and at least 2 points lower than the same shares 60 sessions earlier and later. Also shown: HK$39+ and HK$156M a day (what we may short).
+
+# ---- get.py
+import ssl,sys,time,urllib.request,os
+ctx=ssl.create_default_context(cafile="/root/.ccr/ca-bundle.crt"); B="https://www.hkex.com.hk/-/media/HKEX-Market/Services/Trading/Securities/Securities-Lists/Designated-Securities-Eligible-for-Short-Selling/ds_list"
+N=open("names.txt").read().split(); p=int(sys.argv[1])
+for n in N[p::2]:
+    f=f"ds/{n}.csv"
+    if os.path.exists(f): continue
+    for k in range(4):
+        try:
+            b=urllib.request.urlopen(urllib.request.Request(B+n+".csv",headers={"User-Agent":"Mozilla/5.0"}),timeout=30,context=ctx).read()
+            if b"<html" not in b[:600].lower() and len(b)>5000: open(f,"wb").write(b)
+            else: print("bad",n,len(b),flush=True)
+            break
+        except Exception as e: time.sleep(1+k); err=e
+    else: print("fail",n,err,flush=True)
+    time.sleep(.45)
+print("done",p,flush=True)
+
+# ---- calc.py
+import csv,io,os,re,numpy as np,collections as C,warnings,sys; warnings.simplefilter("ignore")
+z=np.load("../hkfactory/mat.npz"); days=np.array([str(d) for d in z["days"]]); N=[str(n) for n in z["names"]]; ix={int(re.sub(r"\D","",n)):i for i,n in enumerate(N)}; a=np.load("../hkfactory/ar.npz"); X20=a["x20"]; X5=a["x5"]; TO=a["to"]; RP=a["rawp"]; TR=a["trade"]; OK=a["ok"]; BAD=a["badd"]; Cl=z["C"]; ND=len(days)
+first=np.array([np.where(np.isfinite(r))[0][0] if np.isfinite(r).any() else 10**6 for r in Cl])
+if __name__=="__main__": print({k:(a[k].dtype,np.nanmin(a[k].astype(float)),np.nanmax(a[k].astype(float))) for k in a.files})
+L=[]
+for f in sorted(os.listdir("ds")):
+    t=open("ds/"+f,"rb").read().decode("utf-8-sig","replace"); m=re.search(r"Effective date\s*:?\s*(\d\d)/(\d\d)/(\d{4})",t,re.I); day=f"{m[3]}-{m[2]}-{m[1]}" if m else f"{f[:4]}-{f[4:6]}-{f[6:8]}"; S=set()
+    for r in csv.reader(io.StringIO(t)):
+        if len(r)>=5 and r[0].strip().isdigit() and r[1].strip().isdigit():
+            if r[4].strip().upper().startswith("EQ") and r[3].strip().upper()=="HKD": S.add(int(r[1]))
+    if len(S)>200: L.append((day,S,f))
+L.sort(key=lambda q:q[0]); print("lists",len(L),L[0][0],L[-1][0],"sizes",len(L[0][1]),len(L[-1][1]))
+last={c:L[0][0] for c in L[0][1]}; add=[];rem=[]
+for (d0,A,_),(d1,B,_) in zip(L,L[1:]):
+    for c in B-A:
+        if c not in last or (np.datetime64(d1)-np.datetime64(last[c])).astype(int)>250: add.append((d1,c))
+    for c in A-B: rem.append((d1,c))
+    for c in B|A: last[c]=d1
+def cases(E):
+    R=[];lost=0
+    for d,c in E:
+        i=ix.get(c)
+        if i is None: lost+=1; continue
+        k=int(np.searchsorted(days,d)); R.append((d,c,i,k))
+    return R,lost
+def st(v,g):
+    v=np.array(v,float); ok=np.isfinite(v); v=v[ok]; g=np.array(g)[ok]
+    if len(v)<8: return f"n {len(v):3d}               "
+    b=C.defaultdict(float)
+    for x,q in zip(v,g): b[q]+=x-v.mean()
+    return f"n {len(v):3d} {100*v.mean():+5.1f}% t {v.mean()/(np.sqrt(sum(x*x for x in b.values()))/len(v)):+4.1f} mid {100*np.median(v):+5.1f}"
+def at(M,i,k): return M[i,k] if 0<=k<ND else np.nan
+def show(name,R):
+    m=[r[0][:7] for r in R]
+    print(f"{name:34s} 5: {st([at(X5,r[2],r[3]) for r in R],m)} | 20: {st([at(X20,r[2],r[3]) for r in R],m)} | 21-40: {st([at(X20,r[2],r[3]+20) for r in R],m)} | 20 before: {st([at(X20,r[2],r[3]-20) for r in R],m)} | 60 earlier: {st([at(X20,r[2],r[3]-60) for r in R],m)} | 60 later: {st([at(X20,r[2],r[3]+60) for r in R],m)}")
+if __name__=="__main__":
+    print("added",len(add),"taken off",len(rem),C.Counter(d[:4] for d,_ in add))
+    for nm,E in(("ADDED",add),("TAKEN OFF",rem)):
+        R,lost=cases(E); R=[r for r in R if 0<r[3]<ND]; print(nm,"without prices",lost,"with",len(R))
+        old=[r for r in R if r[3]-first[r[2]]>=60 and at(TO,r[2],r[3]-1)>=8e6]; new=[r for r in R if r[3]-first[r[2]]<60]
+        show("60+ sessions, HK$8M+",old); show(" to 2020",[r for r in old if r[0]<"2021"]); show(" from 2021",[r for r in old if r[0]>="2021"])
+        show(" HK$39+ and HK$156M+",[r for r in old if at(RP,r[2],r[3]-1)>=39 and at(TO,r[2],r[3]-1)>=156e6]); show(" HK$156M+ any price",[r for r in old if at(TO,r[2],r[3]-1)>=156e6]); show(" HK$8 to 156M",[r for r in old if at(TO,r[2],r[3]-1)<156e6]); show(" listed under 250 sessions",[r for r in old if r[3]-first[r[2]]<250])
+        show(" listed longer",[r for r in old if r[3]-first[r[2]]>=250])
+    json=__import__("json"); json.dump(dict(add=add,rem=rem),open("events.json","w"))
