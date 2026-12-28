@@ -1,6 +1,6 @@
 """Imports what the Claude Code sessions (on the Ultra plan) decide: since 24 December 2026 they are the desk's main brain.
 The thinking happens there; here we only validate, apply hard caps, and hand the idea to the normal flow. A file opens an idea,
-or, with "close", ends one, or, with "rejected" or "read", lists what was looked at and thrown away. The format is in inbox/README.md."""
+or, with "close", ends one, or, with "promise", says what must be seen if its reason is right, or, with "rejected" or "read", lists what was looked at and thrown away. The format is in inbox/README.md."""
 from __future__ import annotations
 
 import datetime as dt
@@ -105,6 +105,28 @@ def _thrown_away(name: str, raw: dict) -> None:
         log_decision(db, "inbox_imported", name, rejected=len(rows), written=n, cards=read)
 
 
+def _promises(name: str, raw: dict) -> None:
+    """What must be seen, and by when, if the reason of an open idea is right: written by hand for ideas that only named a share price."""
+    from . import ledger
+    from .readers import no_event, price_only
+    rows = [(str(x["ticker"]).upper(), dict(should=str(x["should"])[:300], by=str(dt.date.fromisoformat(x["by"])), p_happens=float(x["p"]))) for x in raw["promise"]]      # all or none
+    for tk, said in rows:
+        if not 0 < said["p_happens"] < 1 or price_only(said["should"]) or no_event(said["should"]):
+            raise ValueError(f"{tk}: needs a chance between 0 and 1, and something that is seen besides the price")
+    found = []
+    with session() as db:
+        for tk, said in rows:
+            ths = list(db.scalars(select(Thesis).where(Thesis.ticker == tk, Thesis.status == "open")))
+            if not ths:
+                raise ValueError(f"no open idea on {tk}")
+            for th in ths:
+                th.meta = {**(th.meta or {}), "claim": said}
+                found.append((th.id, said))
+        log_decision(db, "inbox_imported", name, promised=[i for i, _ in found])
+    for tid, said in found:
+        ledger.update("leads", {"thesis_id": tid}, **said)
+
+
 def _seen(name: str, raw: dict) -> None:
     """Finds of the bot that a session has read and that are no idea at all (no size, no day, wrong company): closed with the reason, not followed on paper."""
     from . import cards
@@ -130,6 +152,9 @@ def import_inbox() -> list[int]:
                 continue
             if "rejected" in raw:
                 _thrown_away(f.name, raw)
+                continue
+            if "promise" in raw:
+                _promises(f.name, raw)
                 continue
             if "read" in raw:
                 _seen(f.name, raw)

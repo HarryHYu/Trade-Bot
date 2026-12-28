@@ -161,6 +161,8 @@ def ledger_judge(lead_id: str, verdict: str, signal: str, cause: str, notes: str
 def ledger_tojudge(n: int = 15):
     """The biggest unjudged surprises, kept or rejected, for a review shift to judge."""
     from . import ledger
+    for l in ledger.due():
+        print(f"  DAY HAS COME {l['id']} {l['ticker']} {l['stance']}, said {l['flagged']} for {l['by']}: {l['should']}")
     print("\n".join(ledger.biggest_calls(n=n)) or "Nothing to judge.")
 
 

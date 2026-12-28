@@ -260,7 +260,7 @@ def test_what_leaves_at_the_open_makes_room_for_what_comes_in(world, monkeypatch
 
 
 def test_an_order_without_room_waits_half_an_hour(world, monkeypatch):
-    monkeypatch.setattr(execution, "_no_room", lambda br, p, th: "max open positions")
+    monkeypatch.setattr(execution, "_no_room", lambda br, p, th, waits: "max open positions")
     execution.propose_for_thesis(_thesis("XYZ"))
     opened = db.utcnow() - dt.timedelta(minutes=10)
     monkeypatch.setattr(simbroker, "session_start", lambda s, now=None: opened)
@@ -504,7 +504,7 @@ def test_a_split_is_applied_once_when_two_threads_look(world, monkeypatch):
 
 def test_an_order_cancelled_by_a_reset_is_not_bought(world, monkeypatch):
     execution.propose_for_thesis(_thesis("XYZ"))
-    monkeypatch.setattr(execution, "_no_room", lambda br, p, th: br.reset(10000))          # /resetpaper while the pass is running
+    monkeypatch.setattr(execution, "_no_room", lambda br, p, th, waits: br.reset(10000))          # /resetpaper while the pass is running
     assert execution.execute_approved() == 0 and simbroker.SimBroker().positions() == [] and _one().state == "canceled"
 
 

@@ -56,6 +56,7 @@ class SimPosition(Base):
 
 
 _px_cache: dict[str, tuple[float, float]] = {}
+_own_px: dict[str, float] = {}                       # the same price in the share's own currency
 _traded_at: dict[str, float] = {}      # when each quoted security last traded, as Yahoo reports it
 _unsure: set[str] = set()              # holdings whose price may still hide a split (adjust_splits)
 _no_price: set[str] = set()            # holdings valued at their last known price because Yahoo did not answer; not traded meanwhile
@@ -94,7 +95,8 @@ _EVE, _NEW_YEAR, _EPIPHANY = dt.date(2026, 12, 31), dt.date(2027, 1, 1), dt.date
 OFF: dict[str, dict[dt.date, dt.time | None]] = {s: {_NEW_YEAR: None} for s in EXCHANGES if s not in (".NS", ".BO", ".SR")}
 for _days, _at, _suffixes in (((_EVE,), None, ".T .KS .KQ .BK .JK .DE .MI .VI .SW .ST .OL .CO .HE .WA .SA"), ((_EPIPHANY,), None, ".ST .HE .WA .AT"), ((dt.date(2027, 1, 4),), None, ".NZ"),
                               ((dt.date(2027, 1, 11),), None, ".T"), ((dt.date(2027, 1, 26),), None, ".AX .NS .BO"), ((_EVE,), dt.time(12, 0), ".HK .SI .JO"), ((_EVE,), dt.time(12, 30), ".L .IL .IR"),
-                              ((_EVE,), dt.time(12, 45), ".NZ"), ((_EVE,), dt.time(13, 5), ".LS"), ((_EVE,), dt.time(14, 5), ".PA .AS .BR .MC"), ((_EVE,), dt.time(14, 10), ".AX")):
+                              ((_EVE,), dt.time(12, 45), ".NZ"), ((_EVE,), dt.time(13, 5), ".LS"), ((_EVE,), dt.time(14, 5), ".PA .AS .BR .MC"), ((_EVE,), dt.time(14, 10), ".AX"),
+                              ((dt.date(2026, 12, 30),), dt.time(14, 5), ".DE .VI")):        # Deutsche Boerse's calendar for the end of 2026
     for _s in _suffixes.split():
         OFF.setdefault(_s, {}).update(dict.fromkeys(_days, _at))
 
@@ -162,10 +164,11 @@ def quote(symbol: str) -> float:
         return hit[1]
     res = _chart(symbol)
     closes = [c for c in (res.get("indicators", {}).get("quote", [{}])[0].get("close") or []) if c]
-    px = float(closes[-1] if closes else res["meta"]["regularMarketPrice"]) * fx_to_usd(symbol)
+    own = float(closes[-1] if closes else res["meta"]["regularMarketPrice"])
+    px = own * fx_to_usd(symbol)
     if not px > 0:
         raise LookupError(f"no price for {symbol}")
-    _px_cache[symbol] = (time.time(), px)
+    _px_cache[symbol], _own_px[symbol] = (time.time(), px), own
     _traded_at[symbol] = float(res["meta"].get("regularMarketTime") or 0)
     return px
 
@@ -231,6 +234,7 @@ def short_may_fill(symbol: str) -> bool:
         _uptick.pop(symbol, None)
         return True
     now, px = time.time(), quote(symbol)
+    px = _own_px.get(symbol, px)                    # a new exchange rate is no uptick
     seen = _uptick.get(symbol)
     if seen is None or now - seen[1] > 1800:        # looked at for the first time, or on another day
         _uptick[symbol] = [now, now, px]

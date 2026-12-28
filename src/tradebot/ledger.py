@@ -684,6 +684,11 @@ def said_nothing(judgement: dict[str, Any]) -> bool:
     return came_true(judgement) is None and str(judgement.get("notes", "")).startswith(("[no real reason]", "[right but already priced]"))
 
 
+def due(today: str | None = None) -> list[dict[str, Any]]:
+    """Ideas that said what would be seen by a day which has come, and that nobody has judged yet. Kept or thrown away; the oldest first."""
+    return sorted((l for l in load("leads") if l.get("should") and l.get("by") and l["by"] <= (today or _today()) and not l.get("judgement")), key=lambda l: l["by"])
+
+
 def thesis_summary(today: str | None = None) -> str:
     """PRIMARY success measure: was our reason right? From review-shift judgements, not prices. Price agreement is shown
     separately; a right thesis swamped by an external factor counts as right, with the factor recorded."""
@@ -712,6 +717,8 @@ def thesis_summary(today: str | None = None) -> str:
              f"- right thesis, price went against us (external factor): {len(swamped)}",
              f"- price went our way for the wrong reason (lucky, not counted as right): {len(lucky)}"]
     lines += [f"- {src}: {sum(v)}/{len(v)} theses right" for src, v in sorted(by_src.items())]
+    if said := [(l["p_happens"], bool(came_true(j))) for l, j, _ in testable if l.get("p_happens")]:
+        lines.append(f"- of what we said would be seen: {st.mean(p for p, _ in said):.0%} expected on average, {st.mean(ok for _, ok in said):.0%} came ({len(said)} ideas)")
     for l, j, _ in swamped[:5]:
         lines.append(f"  swamped: {l['ticker']}: {j.get('external_factor') or j.get('actual_driver', '')[:140]}")
     return "\n".join(lines)

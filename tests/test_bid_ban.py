@@ -65,3 +65,55 @@ def test_buying_waits_for_nothing(world, monkeypatch):  # noqa: F811
     monkeypatch.setattr(simbroker, "bid_ban", lambda s: True)
     execution.propose_for_thesis(_thesis("XYZ"))
     assert execution.execute_approved() == 1
+
+
+def shorts_lent(monkeypatch):
+    monkeypatch.setattr("tradebot.borrow.look", lambda s: (10.0, 90000))
+    monkeypatch.setattr("tradebot.borrow.refusal", lambda s, q: None)
+
+
+def read(pid):
+    with db.session() as s:
+        return s.get(db.Proposal, pid)
+
+
+def test_a_short_that_waits_for_its_price_keeps_its_place(world, monkeypatch):  # noqa: F811
+    from tradebot import risk
+    fake, prices = world
+    shorts_lent(monkeypatch)
+    prices["LATER"] = 50.0
+    monkeypatch.setattr(simbroker, "bid_ban", lambda s: s == "XYZ")
+    rules = risk.load_yaml
+    monkeypatch.setattr(risk, "load_yaml", lambda n: dict(rules(n)) | ({"max_open_positions": 1} if n == "risk.yaml" else {}))
+    short = execution.propose_for_thesis(_thesis("XYZ", direction="short"))[0]
+    later = execution.propose_for_thesis(_thesis("LATER"))[0]
+    execution.execute_approved()
+    assert read(short).state == "approved" and read(later).state == "canceled" and "max open" in read(later).note
+    prices["XYZ"] = 101
+    assert execution.execute_approved() == 1 and read(short).state == "submitted"
+
+
+def test_a_new_exchange_rate_is_no_uptick(monkeypatch):
+    rate, own = [.1285], [100.0]
+    monkeypatch.setattr(simbroker, "_px_cache", {})
+    monkeypatch.setattr(simbroker, "fx_to_usd", lambda s: rate[0])
+    monkeypatch.setattr(simbroker, "_chart", lambda s: {"meta": {}, "indicators": {"quote": [{"close": own}]}})
+    look = lambda: (simbroker._px_cache.clear(), simbroker.short_may_fill("2513.HK"))[1]
+    assert not look()
+    rate[0] = .1290
+    assert not look()
+    rate[0], own[0] = .1280, 100.2
+    assert look()
+
+
+def test_nothing_is_sent_once_the_exchange_has_shut(world, monkeypatch):  # noqa: F811
+    pid = execution.propose_for_thesis(_thesis("XYZ"))[0]
+    monkeypatch.setattr(simbroker.SimBroker, "clock", lambda self, symbol=None: {"is_open": True})        # asked a moment before the close
+    monkeypatch.setattr(simbroker, "market_open", lambda sym=None, now=None: False)
+    assert execution.execute_approved() == 0 and read(pid).state == "approved"
+
+
+def test_a_trade_from_opening_to_opening_leaves_at_the_bell_however_long_it_waited():
+    late = dt.datetime(2026, 12, 29, 2, 5)
+    assert execution._hold_until("2513.HK", late, 5).time() == dt.time(2, 5)
+    assert execution._hold_until("2513.HK", late, 5, bell=True).time() == dt.time(1, 30)

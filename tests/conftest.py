@@ -51,6 +51,7 @@ def no_borrow_download(monkeypatch):
     monkeypatch.setattr(simbroker, "_no_price", set())
     monkeypatch.setattr(simbroker, "_banned", {})
     monkeypatch.setattr(simbroker, "_uptick", {})
+    monkeypatch.setattr(simbroker, "_own_px", {})
     monkeypatch.setattr(ledger, "_hist_failed", {})
     monkeypatch.setattr(market, "_down", [0, 0.0])
     monkeypatch.setattr(market, "_called", {})

@@ -49,17 +49,18 @@ def _account() -> list[str]:
 def _holding() -> list[str]:
     rows = []
     with session() as db:
-        mine = {p.symbol: (p.filled_at, th.driver if th else p.rationale, review._who(th)) for p, th in
+        mine = {p.symbol: (p.filled_at, th.driver if th else p.rationale, review._who(th), (th.meta or {}).get("claim") if th else None) for p, th in
                 db.execute(select(Proposal, Thesis).outerjoin(Thesis, Thesis.id == Proposal.thesis_id).where(Proposal.state == "filled", Proposal.role == "main"))}
         waiting = db.scalars(select(Proposal).where(Proposal.state == "approved", Proposal.role == "main")).all()
     waits = [f"{_t(market.called(p.symbol))} {_bet(p.side == 'sell')}" + (f" ({small})" if (small := borrow.paper_only(p.symbol, p.qty, p.entry_ref_price)) else "") for p in waiting]
     for p in get_broker().positions():
         q, paid, now = (float(p[k]) for k in ("qty", "avg_entry_price", "current_price"))
-        since, why, who = mine.get(p["symbol"], (None, "", ""))
+        since, why, who, said = mine.get(p["symbol"], (None, "", "", None))
         if p["symbol"] == hedge.symbol():
             why, who = "bets against the whole market, so that the rest is about the stocks and not about the market's mood", "protection"
         rows.append(_entry(f"**{_t(market.called(p['symbol']))} {_bet(q < 0)}**: {review._pct((now / paid - 1) * (1 if q > 0 else -1))} ({review._usd(float(p['unrealized_pl']))})"
-                           + (f" since {_day(since)}" if since else "") + f", {'bought' if q > 0 else 'sold short'} at {paid:,.2f}, now {now:,.2f}", f"{_t(who)}: {_t(why, 300)}" + (f" ({small})" if (small := borrow.paper_only(p["symbol"], q, now)) else "")))
+                           + (f" since {_day(since)}" if since else "") + f", {'bought' if q > 0 else 'sold short'} at {paid:,.2f}, now {now:,.2f}", f"{_t(who)}: {_t(why, 300)}" + (f" ({small})" if (small := borrow.paper_only(p["symbol"], q, now)) else ""),
+                           f"Our reason was right if{f' by {_when(said['by'])}' if said.get('by') else ''}: {_t(said['should'], 300)}" if said and said.get("should") else ""))
     out = [*rows, ""] if rows else ["Nothing right now.", ""]
     return out + ([f"Waiting for the next open: {', '.join(waits[:12])}", ""] if waits else [])
 

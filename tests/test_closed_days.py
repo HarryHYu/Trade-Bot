@@ -13,6 +13,7 @@ def test_no_exchange_is_open_on_its_holiday_or_after_an_early_close():
     assert not simbroker.market_open("7203.T", at(2026, 12, 31, 1)) and simbroker.market_open("7203.T", at(2026, 12, 30, 1)) and simbroker.market_open("7203.T", at(2027, 1, 4, 1))
     assert simbroker.market_open("0700.HK", at(2026, 12, 31, 3, 59)) and not simbroker.market_open("0700.HK", at(2026, 12, 31, 4, 0))
     assert simbroker.market_open("BP.L", at(2026, 12, 31, 12, 29)) and not simbroker.market_open("BP.L", at(2026, 12, 31, 12, 30)) and simbroker.market_open("BP.L", at(2026, 12, 30, 12, 30))
+    assert simbroker.market_open("SAP.DE", at(2026, 12, 30, 13, 4)) and not simbroker.market_open("SAP.DE", at(2026, 12, 30, 13, 5)) and simbroker.market_open("MC.PA", at(2026, 12, 30, 15))
     assert simbroker.market_open("RELIANCE.NS", at(2027, 1, 1, 5)) and simbroker.market_open("SPY", at(2026, 12, 31, 20, 59)) and simbroker.market_open("BTC-USD", at(2027, 1, 1, 5))
 
 

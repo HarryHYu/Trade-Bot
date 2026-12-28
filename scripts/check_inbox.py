@@ -29,13 +29,14 @@ def main() -> int:
                 pass
         early, inbox._too_early = inbox._too_early, lambda raw: early(raw) and False       # read now what waits for its moment
         closes = [f for f in inbox.INBOX.glob("*.json") if '"close"' in f.read_text()[:200]]
-        real = inbox._end, ledger.reject
+        real = inbox._end, inbox._promises, ledger.reject
         inbox._end = lambda name, raw: print(f"{name}: ends every open idea on {raw['close'].upper()}: {raw['reason']}")
+        inbox._promises = lambda name, raw: [print(f"{name}: {x['ticker']} is right if by {x['by']} ({float(x['p']):.0%}): {x['should']}") for x in raw["promise"]]
         ledger.reject = lambda tk, way, stage, why, idea: print(f"  thrown away: {tk} {way}: {why[:110]}") or {"id": 0}
         try:
             ids = inbox.import_inbox()
         finally:
-            inbox._end, ledger.reject = real
+            inbox._end, inbox._promises, ledger.reject = real
             inbox._too_early = early
         for name, w in sorted(waits.items()):
             if w:

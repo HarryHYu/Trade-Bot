@@ -186,3 +186,23 @@ def test_a_file_waits_for_its_moment_and_is_void_after_its_last(box, monkeypatch
     clock[0] = dt.datetime(2027, 1, 4, 5, 6)
     assert inbox.import_inbox() == [] and said[1] == "DROPPED OSUR: its days are over"
     assert put("d", _good(not_before="2026-12-29T05:05")) == [] and "time zone" in said[2]
+
+
+def test_an_open_idea_gets_a_reason_that_can_be_judged_on_its_day(box, monkeypatch):
+    from tradebot import ledger
+    put, sent = box
+    monkeypatch.setattr(ledger, "last_close", lambda t: ("2026-12-24", 10.0))
+    [tid] = put("a", _good())
+    said = dict(ticker="osur", should="Quidel files a higher bid for the company with the SEC", by="2027-01-20", p=.4)
+    n = len(sent)
+    put("b", {"promise": [said, said | {"ticker": "NOTHERE"}]})
+    put("c", {"promise": [said | {"should": "It closes above $130"}]})
+    assert len(sent) == n + 2 and not any(l.get("should") for l in ledger.load("leads"))                    # one mistake and nothing of the file counts
+    put("d", {"promise": [said]})
+    [lead] = [l for l in ledger.load("leads") if l.get("thesis_id") == tid]
+    assert (lead["by"], lead["p_happens"]) == ("2027-01-20", .4) and "Quidel" in lead["should"]
+    with db.session() as s:
+        assert s.get(db.Thesis, tid).meta["claim"]["should"] == lead["should"]
+    assert ledger.due("2027-01-19") == [] and [l["ticker"] for l in ledger.due("2027-01-20")] == ["OSUR"]
+    ledger.judge(lead["id"], "right_reason", "played_out", "driver", "It did", when="2027-01-20")
+    assert ledger.due("2027-01-21") == [] and "40% expected on average, 100% came (1 ideas)" in ledger.thesis_summary("2027-01-21")

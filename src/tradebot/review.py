@@ -114,6 +114,9 @@ def build(hours: int = 24) -> str:
 
     # scorecard: thesis accuracy first, price outcomes second
     lines.append("\nThesis accuracy (was our reason right?):\n" + ledger.thesis_summary(today))
+    if ripe := ledger.due(today):
+        lines.append(f"\nThe day has come, did it happen? ({len(ripe)}, to be judged in a review session; the share price is no proof)")
+        lines += [f"  {l['id']} {l['ticker']} {l['stance']}, said {l['flagged']} for {l['by']}" + (f" ({l['p_happens']:.0%})" if l.get("p_happens") else "") + f": {l['should'][:240]}" for l in ripe[:25]]
     trades = ledger.load("trades")
     closed_t = [t for t in trades if t["status"] == "closed" and t.get("exit")]
     if closed_t:

@@ -317,11 +317,12 @@ def _card_limit(th: Thesis | None, notional: float, equity: float, own: list[dic
         + ([f"the account would be {gross / equity:.0%} full; above {free}% the room is kept for the tested readers"] if gross / equity * 100 > free else [])
 
 
-def _no_room(br: Any, p: Proposal, th: Thesis | None) -> str | None:
-    """The account's limits once more, at the moment of buying: a night's ideas were each checked against what was held then, not against each other."""
+def _no_room(br: Any, p: Proposal, th: Thesis | None, waits: list[dict[str, Any]] | None = None) -> str | None:
+    """The account's limits once more, at the moment of buying: a night's ideas were each checked against what was held then, not against each other.
+    `waits`: shorts ahead of it in the row that may only be sold once the price ticks up. They keep their place."""
     acct = br.account()
     equity = float(acct["equity"])
-    own = [x for x in br.positions() if x["symbol"] != hedge.symbol()]
+    own = [x for x in br.positions() if x["symbol"] != hedge.symbol()] + (waits or [])
     found = check_portfolio(p.symbol, p.notional or 0, equity, own, (equity / float(acct["last_equity"]) - 1) * 100, th.tier if th else "small", "long" if p.side == "buy" else "short")
     return "; ".join(found + _card_limit(th, p.notional or 0, equity, own)) or None
 
@@ -357,9 +358,10 @@ def execute_approved() -> int:
         for p in db.scalars(select(Proposal).where(Proposal.state == "proposed", Proposal.expires_at < utcnow())):
             p.state = "expired"
         for p in db.scalars(select(Proposal).where(Proposal.state == "approved", Proposal.created_at < utcnow() - dt.timedelta(days=5))):
-            p.state, p.note = "canceled", "never filled: its market did not trade within five days"
+            p.state, p.note = "canceled", "never filled within five days: its market did not trade, or a short found no price it may be sold at"
         approved = db.scalars(select(Proposal).where(Proposal.state == "approved")).all()
         cards = set(db.scalars(select(Thesis.id).where(Thesis.id.in_([p.thesis_id for p in approved]), func.json_extract(Thesis.meta, "$.source") == "cards")))
+    waits: list[dict[str, Any]] = []
     for p in sorted(approved, key=lambda p: p.thesis_id in cards):        # at the open the tested trades take their places first
         if not br.clock(p.symbol)["is_open"]:
             continue   # each exchange on its own hours; the order waits for the open
@@ -386,7 +388,7 @@ def execute_approved() -> int:
                 continue
             try:
                 why = ("its idea was dropped meanwhile" if th and th.status != "open" else None) or _day_is_near(th) or _chasing_now(br, p) or _out_of_reach(br, p) or (_loan(p, th) if p.side == "sell" else next((f"not buying: {x}" for x in facts.no_buy(p.symbol)), None))
-                full = None if why else _no_room(br, p, th)
+                full = None if why else _no_room(br, p, th, waits)
                 if full and utcnow() - (simbroker.session_start(p.symbol) or dt.datetime.min) < WAIT_FOR_ROOM:
                     continue            # what leaves at the open has not all traded yet
                 why = why or full
@@ -405,10 +407,13 @@ def execute_approved() -> int:
             continue
         try:
             if p.role == "main" and p.side == "sell" and getattr(br, "name", "") == "sim" and not simbroker.short_may_fill(p.symbol):
+                waits.append({"symbol": p.symbol, "market_value": p.notional or 0})
                 continue                # the exchange lets it be offered only above the bid: again on the next pass
         except Exception:
             log.exception("could not see whether %s may be sold short now, again on the next pass", p.symbol)
             continue
+        if getattr(br, "name", "") == "sim" and not simbroker.market_open(p.symbol):
+            continue                    # it shut while this pass was running: sent now, it would be filled tomorrow without any of these checks
         with ACTING:                    # /flatten waits for the order that is on its way, and sees it
             with session() as db:
                 if is_halted(db):       # /halt or /flatten came while this pass was running
@@ -446,16 +451,17 @@ def _loan(p: Proposal, th: Thesis | None) -> str | None:
     return None
 
 
-def _hold_until(symbol: str, filled: dt.datetime, days: float) -> dt.datetime:
+def _hold_until(symbol: str, filled: dt.datetime, days: float, bell: bool = False) -> dt.datetime:
     """The same time of day so many sessions later. A fill of the first half hour leaves with the opening bell, so that its place is free for the
-    orders of that open: at the very minute of its fill it left just after they had been turned away."""
+    orders of that open: at the very minute of its fill it left just after they had been turned away. `bell`: a trade tested
+    from opening to opening leaves with it even if its short had to wait for the price."""
     from .market import sessions_later
     from .simbroker import NY, _exchange, closed_days
     ex = _exchange(symbol)
     tz = ZoneInfo(ex[0] if ex else "UTC")
     at = filled.replace(tzinfo=dt.UTC).astimezone(tz)
     clock = at.time()
-    if ex and dt.timedelta(0) <= at - dt.datetime.combine(at.date(), ex[1], tz) < WAIT_FOR_ROOM:
+    if ex and (bell or dt.timedelta(0) <= at - dt.datetime.combine(at.date(), ex[1], tz) < WAIT_FOR_ROOM):
         clock = ex[1]
     closed = () if symbol.endswith(".HK") else closed_days(symbol)       # Hong Kong's two rules, and orders already waiting, count its holidays into `days`
     return dt.datetime.combine(sessions_later(at.date(), round(days), us=tz == NY, closed=closed), clock, tz).astimezone(dt.UTC).replace(tzinfo=None)
@@ -504,7 +510,8 @@ def _book_fills(br: Any) -> tuple[list[int], list[int]]:
                     p.stop_price, p.take_profit, p.risk_usd = (x * k if x else x for x in (p.stop_price, p.take_profit, p.risk_usd))
                 th = db.get(Thesis, p.thesis_id) if p.thesis_id else None
                 days = ((th.meta or {}).get("time_stop_days") if th else None) or load_yaml("strategy.yaml").get("default_time_stop_days", 5)
-                p.hold_until = _opening((th.meta or {})["out"], p.symbol) if th and (th.meta or {}).get("out") else _hold_until(p.symbol, p.filled_at, days)
+                p.hold_until = _opening((th.meta or {})["out"], p.symbol) if th and (th.meta or {}).get("out") else _hold_until(
+                    p.symbol, p.filled_at, days, bell=bool(th and (th.meta or {}).get("enter") == "next_open"))
                 filled.append(p.id)
             elif p.state == "submitted" and o["status"] in ("canceled", "expired", "rejected"):
                 p.state = "canceled"
