@@ -1,13 +1,13 @@
 {
- "at": "2026-12-28T19:02:38",
- "started": "2026-12-28T19:00:38",
- "code": "5782d5ad78",
+ "at": "2026-12-28T19:12:29",
+ "started": "2026-12-28T19:10:29",
+ "code": "bb582da006",
  "items_24h": {
   "notices/HK": 270,
   "notices/AU": 166,
   "notices/NORDIC": 126,
   "notices/FR": 122,
-  "news/consumer-heat": 116,
+  "news/consumer-heat": 117,
   "notices/JP": 113,
   "news/strikes": 83,
   "news/supply-shocks": 69,
@@ -15,9 +15,9 @@
   "gnews-oil": 59,
   "news/Hong Kong AI shares lock-up January 2027": 58,
   "news/Turing AI data Chinese labs": 53,
-  "news/oil-supply": 49,
+  "news/oil-supply": 52,
   "news/chips": 48,
-  "news/trade-rules": 47,
+  "news/trade-rules": 48,
   "reuters-business": 37,
   "notices/NO": 36,
   "news/box-office": 33,
@@ -57,6 +57,7 @@
   "proposal_blocked": 1,
   "proposed": 5,
   "read_twice": 19,
+  "research_interrupted": 1,
   "source_added": 9,
   "submitted": 8,
   "thesis_killed": 2,
@@ -133,36 +134,36 @@
    0.022
   ],
   "triage": [
-   2010,
-   0.548
+   2019,
+   0.551
   ]
  },
  "items_1h": {
-  "news/consumer-heat": 9,
+  "news/consumer-heat": 7,
   "news/UKMTO tanker struck": 5,
-  "gnews-roblox": 4,
+  "gnews-oil": 4,
   "news/IREN financing": 4,
   "news/UKMTO tanker Hormuz": 4,
-  "gnews-oil": 3,
-  "news/box-office": 3,
+  "news/oil-supply": 4,
+  "news/trade-rules": 4,
   "news/chips": 3,
   "news/recalls": 3,
-  "news/trade-rules": 3,
+  "gnews-roblox": 2,
   "news/David Jones preferred bidder": 2,
   "news/Nvidia receives Nasdaq notice": 2,
   "news/Turing AI data Chinese labs": 2,
   "news/UKMTO tanker struck Hormuz": 2,
+  "news/box-office": 2,
+  "news/cyber": 2,
   "news/datacenters": 2,
   "news/municipal bond fund flows January 2027": 2,
   "news/supply-shocks": 2,
-  "news/takeovers": 2,
   "notices/FR": 2,
   "evaluator": 1,
   "news/David Jones shortlist": 1,
   "news/DayOne licence": 1,
-  "news/IREN proposed offering": 1,
-  "news/Icahn Enterprises exchange offer": 1,
-  "news/Imperial Brands Altria extension": 1
+  "news/Hormuz LNG tanker": 1,
+  "news/Hormuz reopen agreement Iran US": 1
  },
  "leads_1h": {
   "evaluated/new": 1,
@@ -173,7 +174,8 @@
   "card_joined": 1,
   "card_made": 2,
   "evaluated": 2,
-  "inbox_imported": 4
+  "inbox_imported": 4,
+  "research_interrupted": 1
  },
  "spend_1h": {
   "evaluate": [
@@ -181,18 +183,18 @@
    0.07
   ],
   "triage": [
-   74,
-   0.022
+   69,
+   0.021
   ]
  },
- "untriaged": 2,
+ "untriaged": 1,
  "missions_24h": {
   "done": 195
  },
- "missions_waiting": 7,
+ "missions_waiting": 9,
  "opus_queue": {
   "waiting": 1,
-  "oldest_hours": 0.1,
+  "oldest_hours": 0.2,
   "in_work": 0
  },
  "health": {},
@@ -381,7 +383,7 @@
  ],
  "allowance_usd": {
   "day": 25.69,
-  "left": 9.74,
+  "left": 9.73,
   "readers": 1.88,
   "explore": 0.87,
   "evaluate": 0.67,
@@ -402,8 +404,8 @@
   "now": {
    "out": 49,
    "read": 59,
-   "new": 35,
-   "looking": 3,
+   "new": 33,
+   "looking": 5,
    "unread": 2
   },
   "empty": {
@@ -415,7 +417,7 @@
   },
   "waiting": 0
  },
- "borrow_list": 19116,
+ "borrow_list": 19114,
  "borrow_lists_abroad": {
   "HK": 705,
   "T": 748,
