@@ -1,25 +1,25 @@
 {
- "at": "2026-12-28T13:53:20",
+ "at": "2026-12-28T14:23:20",
  "started": "2026-12-28T12:51:20",
  "code": "a1881c9af7",
  "items_24h": {
-  "notices/HK": 244,
+  "notices/HK": 249,
   "notices/AU": 166,
-  "notices/NORDIC": 118,
+  "notices/NORDIC": 119,
   "notices/JP": 113,
-  "news/consumer-heat": 97,
+  "news/consumer-heat": 98,
   "news/cyber": 70,
   "news/strikes": 63,
+  "news/supply-shocks": 60,
   "news/Hong Kong AI shares lock-up January 2027": 56,
-  "news/supply-shocks": 55,
   "news/oil-supply": 49,
-  "gnews-oil": 40,
+  "gnews-oil": 41,
+  "news/chips": 41,
+  "news/trade-rules": 40,
   "news/box-office": 39,
-  "news/trade-rules": 39,
-  "news/chips": 38,
-  "reuters-business": 34,
+  "reuters-business": 35,
+  "notices/NO": 33,
   "notices/KR": 30,
-  "notices/NO": 28,
   "news/recalls": 25,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
@@ -27,32 +27,30 @@
   "sec/6-K": 23,
   "news/IREN financing": 21,
   "gnews-roblox": 20,
-  "news/ebola": 19
+  "news/datacenters": 20
  },
  "leads_24h": {
   "analysis/reviewed": 1,
   "data/reviewed": 6,
-  "emergency/dismissed": 2,
+  "emergency/dismissed": 3,
   "evaluated/dismissed": 5,
   "evaluated/filtered": 4,
   "filing/reviewed": 3,
-  "official/new": 3,
-  "official/reviewed": 79,
+  "official/reviewed": 82,
   "recap_or_promo/reviewed": 1,
-  "rumour/new": 1,
-  "rumour/reviewed": 12,
+  "rumour/reviewed": 13,
   "witness/reviewed": 2
  },
  "decisions_24h": {
   "card_joined": 89,
-  "card_made": 154,
+  "card_made": 155,
   "card_read": 24,
   "card_repeat": 18,
-  "emergency_check": 3,
+  "emergency_check": 4,
   "evaluated": 39,
-  "fast_lane": 2,
-  "inbox_imported": 6,
-  "lead_dismissed": 9,
+  "fast_lane": 3,
+  "inbox_imported": 7,
+  "lead_dismissed": 8,
   "proposed": 4,
   "read_twice": 12,
   "source_added": 3,
@@ -66,24 +64,24 @@
    1.114
   ],
   "dossier": [
-   178,
+   177,
    0.28
   ],
   "evaluate": [
    39,
-   1.371
+   1.376
   ],
   "evaluate_emergency": [
-   3,
-   0.022
+   4,
+   0.03
   ],
   "evaluate_trigger": [
    1,
    0.0
   ],
   "explore": [
-   1368,
-   3.943
+   1356,
+   3.932
   ],
   "explore_lookup": [
    159,
@@ -110,71 +108,66 @@
    0.196
   ],
   "research": [
-   7,
-   4.399
+   5,
+   3.504
   ],
   "research_fast": [
-   2,
-   0.554
+   3,
+   0.931
   ],
   "selftest": [
    7,
    0.06
   ],
   "thesis_extract": [
-   9,
-   0.019
+   8,
+   0.017
   ],
   "triage": [
-   1646,
-   0.458
+   1672,
+   0.464
   ]
  },
  "items_1h": {
-  "notices/HK": 24,
-  "news/consumer-heat": 9,
-  "sec/8-K": 8,
+  "notices/HK": 19,
+  "news/consumer-heat": 10,
   "news/supply-shocks": 7,
-  "news/Hong Kong AI shares lock-up January 2027": 6,
+  "news/Hong Kong AI shares lock-up January 2027": 5,
+  "notices/NO": 5,
   "gnews-roblox": 4,
-  "notices/NORDIC": 4,
-  "news/chips": 3,
-  "reuters-business": 3,
-  "evaluator": 2,
-  "news/Strategy repurchases STRD stock": 2,
+  "news/chips": 4,
+  "news/trade-rules": 4,
+  "sec/8-K": 4,
+  "news/datacenters": 3,
+  "news/Strategy 8-K preferred repurchase": 2,
   "news/animal-disease": 2,
   "news/oil-supply": 2,
   "news/recalls": 2,
   "news/strikes": 2,
   "news/takeovers": 2,
-  "news/trade-rules": 2,
-  "notices/NO": 2,
+  "reuters-business": 2,
   "sec/6-K": 2,
   "gnews-oil": 1,
   "news/Applied Digital CoreWeave lease": 1,
-  "news/Bass Pro Sportsman's Warehouse FTC": 1,
   "news/Bloom Energy 8-K order": 1,
-  "news/DayOne licence": 1,
+  "news/Bloom Energy Oracle": 1,
+  "news/Bloom Energy order cancel": 1,
+  "news/CoreWeave equity offering": 1,
   "news/GRAIL Galleri coverage insurer": 1
  },
  "leads_1h": {
-  "emergency/dismissed": 1,
-  "evaluated/dismissed": 1,
-  "evaluated/filtered": 1,
+  "emergency/dismissed": 2,
   "filing/reviewed": 3,
-  "official/new": 3,
-  "official/reviewed": 14,
-  "recap_or_promo/reviewed": 1,
-  "rumour/new": 1,
-  "rumour/reviewed": 2
+  "official/reviewed": 7,
+  "rumour/reviewed": 1
  },
  "decisions_1h": {
-  "card_made": 2,
+  "card_made": 1,
   "card_read": 8,
   "emergency_check": 2,
   "evaluated": 2,
-  "fast_lane": 1,
-  "inbox_imported": 2,
+  "fast_lane": 2,
+  "inbox_imported": 1,
   "lead_dismissed": 3,
   "proposed": 2,
   "read_twice": 10,
@@ -183,15 +176,11 @@
  "spend_1h": {
   "evaluate": [
    2,
-   0.081
+   0.056
   ],
   "evaluate_emergency": [
    2,
-   0.013
-  ],
-  "evaluate_trigger": [
-   1,
-   0.0
+   0.015
   ],
   "reader_a": [
    2,
@@ -214,25 +203,25 @@
    0.08
   ],
   "research": [
-   2,
-   1.937
+   1,
+   1.296
   ],
   "research_fast": [
-   1,
-   0.239
+   2,
+   0.616
   ],
   "thesis_extract": [
    3,
    0.007
   ],
   "triage": [
-   329,
-   0.083
+   86,
+   0.023
   ]
  },
- "untriaged": 3,
+ "untriaged": 2,
  "missions_24h": {
-  "done": 177
+  "done": 176
  },
  "missions_waiting": 0,
  "opus_queue": {
@@ -393,20 +382,20 @@
  ],
  "allowance_usd": {
   "day": 25.69,
-  "left": 14.56,
+  "left": 14.13,
   "readers": 3.25,
   "explore": 2.52,
-  "evaluate": 0.94,
-  "research": 5.69,
+  "evaluate": 0.9,
+  "research": 5.31,
   "review": 1.28
  },
  "cards_24h": {
-  "made": 154,
+  "made": 155,
   "by": {
    "link": 31,
    "free": 28,
    "security": 10,
-   "sonnet": 40,
+   "sonnet": 41,
    "event": 27,
    "chain": 15,
    "theme": 3
@@ -414,7 +403,7 @@
   "now": {
    "new": 58,
    "read": 16,
-   "out": 34,
+   "out": 35,
    "traded": 1,
    "ready": 45
   },
@@ -425,9 +414,9 @@
    "link": 23,
    "settles": 28
   },
-  "waiting": 95
+  "waiting": 94
  },
- "borrow_list": 18648,
+ "borrow_list": 18843,
  "borrow_lists_abroad": {
   "HK": 705,
   "T": 748,
@@ -436,7 +425,8 @@
  "disk_free_gb": 91.2,
  "errors_since_start": {
   "tradebot.collectors._safe_page:250 WARNING": 9,
-  "tradebot.borrow.load:110 WARNING": 3,
-  "apscheduler.scheduler._process_jobs:1199 WARNING": 1
+  "tradebot.borrow.load:110 WARNING": 4,
+  "apscheduler.scheduler._process_jobs:1199 WARNING": 1,
+  "tradebot.telegram.listen_forever:484 ConnectError": 1
  }
 }
