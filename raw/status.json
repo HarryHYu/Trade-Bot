@@ -1,19 +1,19 @@
 {
- "at": "2026-12-28T22:12:29",
- "started": "2026-12-28T21:10:29",
- "code": "59c85b3f76",
+ "at": "2026-12-28T22:22:31",
+ "started": "2026-12-28T22:20:31",
+ "code": "e337a94f67",
  "items_24h": {
+  "notices/AU": 272,
   "notices/HK": 270,
-  "notices/AU": 263,
-  "news/consumer-heat": 140,
+  "news/consumer-heat": 138,
   "notices/FR": 131,
-  "notices/NORDIC": 128,
+  "notices/NORDIC": 129,
   "notices/JP": 113,
-  "news/strikes": 86,
+  "news/strikes": 87,
   "news/supply-shocks": 76,
   "news/cyber": 63,
+  "gnews-oil": 58,
   "news/Hong Kong AI shares lock-up January 2027": 58,
-  "gnews-oil": 57,
   "news/trade-rules": 54,
   "news/Turing AI data Chinese labs": 53,
   "news/oil-supply": 53,
@@ -21,13 +21,13 @@
   "notices/TW": 45,
   "notices/NO": 42,
   "news/recalls": 40,
-  "sec/8-K": 38,
-  "news/box-office": 36,
+  "sec/8-K": 39,
   "gnews-roblox": 35,
+  "news/box-office": 35,
   "reuters-business": 35,
   "news/AfterQuery China sales": 33,
   "news/datacenters": 33,
-  "sec/6-K": 31
+  "sec/6-K": 32
  },
  "leads_24h": {
   "analysis/reviewed": 4,
@@ -37,7 +37,7 @@
   "evaluated/filtered": 6,
   "evaluated/new": 1,
   "filing/reviewed": 4,
-  "official/new": 1,
+  "official/new": 7,
   "official/reviewed": 107,
   "recap_or_promo/reviewed": 1,
   "rumour/reviewed": 20,
@@ -50,10 +50,10 @@
   "card_read": 24,
   "card_repeat": 16,
   "emergency_check": 5,
-  "evaluated": 34,
+  "evaluated": 33,
   "fast_lane": 3,
   "hedge": 2,
-  "inbox_imported": 21,
+  "inbox_imported": 22,
   "lead_dismissed": 11,
   "looked_back": 12,
   "proposal_blocked": 1,
@@ -76,8 +76,8 @@
    0.28
   ],
   "evaluate": [
-   34,
-   1.323
+   33,
+   1.3
   ],
   "evaluate_emergency": [
    5,
@@ -136,47 +136,48 @@
    0.024
   ],
   "triage": [
-   2287,
-   0.606
+   2307,
+   0.611
   ]
  },
  "items_1h": {
-  "notices/AU": 96,
+  "notices/AU": 102,
   "notices/TW": 44,
-  "news/consumer-heat": 16,
-  "sec/8-K": 16,
-  "sec/4": 5,
+  "sec/8-K": 14,
+  "news/consumer-heat": 13,
+  "sec/424B3": 8,
+  "sec/4": 6,
+  "news/UKMTO tanker struck Hormuz": 5,
   "news/recalls": 4,
+  "news/trade-rules": 4,
+  "sec/6-K": 4,
+  "news/Raylan Finance notes": 3,
+  "news/UKMTO tanker Hormuz": 3,
   "news/UKMTO tanker struck": 3,
-  "news/UKMTO tanker struck Hormuz": 3,
-  "news/supply-shocks": 3,
-  "sec/6-K": 3,
+  "news/box-office": 3,
   "news/Core Scientific 8-K": 2,
-  "news/UKMTO tanker Hormuz": 2,
+  "news/Nvidia 8-K Item 3.01": 2,
+  "news/TeraWulf equity offering": 2,
+  "news/TeraWulf notes priced": 2,
+  "news/TeraWulf notes pricing": 2,
+  "news/TeraWulf prices senior secured notes": 2,
   "news/animal-disease": 2,
-  "news/box-office": 2,
   "news/chips": 2,
+  "news/closures": 2,
   "news/diesel crack spread": 2,
-  "news/memoryindex.io/dram-prices": 2,
-  "news/steam-records": 2,
-  "news/trade-rules": 2,
-  "sec/424B3": 2,
-  "gnews-roblox": 1,
-  "news/BIS licence ByteDance Malaysia": 1,
-  "news/Core Scientific offering": 1,
-  "news/CoreWeave bond yield": 1,
-  "news/CoreWeave loan closes / funded": 1
+  "news/memoryindex.io/dram-prices": 2
  },
  "leads_1h": {
   "filing/reviewed": 1,
-  "official/new": 1,
-  "official/reviewed": 11
+  "official/new": 7,
+  "official/reviewed": 9
  },
  "decisions_1h": {
   "card_joined": 2,
   "card_made": 1,
   "emergency_check": 1,
   "evaluated": 2,
+  "inbox_imported": 1,
   "read_twice": 7
  },
  "spend_1h": {
@@ -197,18 +198,18 @@
    0.146
   ],
   "triage": [
-   229,
-   0.049
+   249,
+   0.055
   ]
  },
- "untriaged": 3,
+ "untriaged": 4,
  "missions_24h": {
   "done": 203
  },
  "missions_waiting": 3,
  "opus_queue": {
   "waiting": 1,
-  "oldest_hours": 1.7,
+  "oldest_hours": 1.9,
   "in_work": 0
  },
  "health": {},
@@ -401,7 +402,7 @@
  ],
  "allowance_usd": {
   "day": 25.69,
-  "left": 7.42,
+  "left": 7.41,
   "readers": 1.59,
   "explore": -0.09,
   "evaluate": 0.49,
@@ -419,10 +420,10 @@
    "chain": 16
   },
   "now": {
-   "read": 49,
-   "new": 47,
+   "read": 87,
    "out": 45,
    "unread": 2,
+   "new": 9,
    "ready": 1
   },
   "empty": {
@@ -434,15 +435,12 @@
   },
   "waiting": 1
  },
- "borrow_list": 19112,
+ "borrow_list": 19072,
  "borrow_lists_abroad": {
   "HK": 702,
   "T": 523,
   "AX": 199
  },
  "disk_free_gb": 91.1,
- "errors_since_start": {
-  "tradebot.collectors._safe_page:250 WARNING": 9,
-  "tradebot.filings.work:260 WARNING": 1
- }
+ "errors_since_start": {}
 }
