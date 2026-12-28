@@ -1,0 +1,102 @@
+# # Companies calling in their public warrants. Written 13:24:02 UTC 28 December 2026, before any price was looked at
+# Who has to act: holders of warrants must pay $11.50 a share (or swap without cash) within about 30 days or get $0.01/$0.10. New shares come out in that month, and holders without the cash sell shares to pay.
+# Could they protect themselves? Yes, by selling the share short, where it can be borrowed. Could others step in front? Yes: the notice is public and the share trades far above $11.50.
+# GUESS (forced_dates.md): most of the fall on the day of the notice; from the next opening on less than 3% below other shares; a small recovery after the last day.
+# CASES: first press release or notice of a company per call (new call only after 120 days), found in the SEC's text search 2018 to 2026, that CALLS warrants (not a completed redemption, not an offering). Company still listed; $1+ and $2M+ a day before.
+# MEASURE: against shares of the same daily swing (ar_small). A) opening after the notice, 20 sessions (the 30 days). B) from the 21st session, 20 sessions.
+# PASS A (short): -5% or lower, t -2.5, 40+ cases, both halves (to 2021, from 2022) below -2%. PASS B (long): +4%, t 2.5, the same conditions. Also shown: shares we may short ($5+, $20M+ a day).
+
+# ---- fts.py
+import json,ssl,time,urllib.request,urllib.parse,sys
+ctx=ssl.create_default_context(cafile="/root/.ccr/ca-bundle.crt"); hits={}
+def get(q,a,b,fr):
+    u="https://efts.sec.gov/LATEST/search-index?"+urllib.parse.urlencode({"q":q,"forms":"8-K,6-K","dateRange":"custom","startdt":a,"enddt":b,"from":fr})
+    for k in range(5):
+        try: return json.loads(urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"tradebot research"}),timeout=30,context=ctx).read())
+        except Exception as e: err=e; time.sleep(1.5+k)
+    print("fail",a,fr,err,flush=True); return {"hits":{"hits":[],"total":{"value":0}}}
+Q=['"redeem all of its outstanding public warrants"','"redemption of all outstanding public warrants"','"redemption of its public warrants"','"redemption of public warrants"','"notice of redemption" "public warrants" "redemption date"','"redeem all outstanding warrants"','"redemption of its outstanding warrants"','"redemption of outstanding warrants"']
+part=int(sys.argv[1]); 
+for q in Q[part::4]:
+    for y in range(2018,2027):
+        for h in (("01-01","06-30"),("07-01","12-31")):
+            fr=0
+            while True:
+                j=get(q,f"{y}-{h[0]}",f"{y}-{h[1]}",fr); H=j["hits"]["hits"]
+                for x in H:
+                    s=x["_source"]; hits[x["_id"]]=dict(d=s["file_date"],n=s["display_names"],form=s.get("form"),items=s.get("items"),t=s.get("file_type"),q=q)
+                fr+=len(H); time.sleep(.5)
+                if not H or fr>=j["hits"]["total"]["value"] or fr>=400: break
+    print(q,len(hits),flush=True); json.dump(hits,open(f"hits{part}.json","w"))
+print("done",flush=True)
+
+# ---- docs.py
+import json,os,re,ssl,time,urllib.request,sys,html
+ctx=ssl.create_default_context(cafile="/root/.ccr/ca-bundle.crt"); A={}
+for p in range(4): A|=json.load(open(f"hits{p}.json"))
+tk={int(v["cik_str"]):v["ticker"] for v in reversed(json.load(open("../usforms/tickers.json")).values() if False else list(json.load(open("../usforms/tickers.json")).values()))}
+L=[]
+for i,h in A.items():
+    m=[int(x) for x in re.findall(r"CIK (\d{10})",str(h["n"]))]
+    for c in m:
+        if c in tk: L.append((h["d"],tk[c],c,i,h["t"])); break
+L.sort(); os.makedirs("docs",exist_ok=True); part=int(sys.argv[1]); out=[]
+for d,t,c,i,ty in L[part::3]:
+    ac,f=i.split(":"); fn=f"docs/{ac}_{f}".replace("/","_",0)
+    fn="docs/"+re.sub(r"[^\w.-]","_",i)
+    if not os.path.exists(fn):
+        for k in range(4):
+            try: open(fn,"wb").write(urllib.request.urlopen(urllib.request.Request(f"https://www.sec.gov/Archives/edgar/data/{c}/{ac.replace('-','')}/{f}",headers={"User-Agent":"tradebot research"}),timeout=30,context=ctx).read()); break
+            except Exception as e: time.sleep(1+k)
+        time.sleep(.45)
+json.dump(L,open("list.json","w")); print("done",part,len(L),len({x[1] for x in L}))
+
+# ---- sel.py
+import json,re,os,html,collections as C,datetime as D
+L=json.load(open("list.json")); out=[]
+for d,t,c,i,ty in L:
+    fn="docs/"+re.sub(r"[^\w.-]","_",i)
+    if not os.path.exists(fn): continue
+    x=open(fn,encoding="utf8",errors="replace").read(); x=html.unescape(re.sub(r"<[^>]+>"," ",x)); x=re.sub(r"\s+"," ",x)
+    if re.search(r"initial public offering of|consummated the IPO|closing of its initial public",x[:3000],re.I) and "will redeem" not in x: continue
+    call=re.search(r"(will redeem|will be redeem|elected to redeem|intends to redeem|calling for redemption|call(?:ed|s)? for (?:the )?redemption|announce[sd]? (?:that it will |the )?rede[a-z]+ (?:of )?(?:all |its |the )|to redeem all|has issued a notice of redemption|notice of redemption)",x[:6000],re.I)
+    done=re.search(r"(complet(?:ed|ion of)[^.]{0,60}redemption|results of (?:the |its )?redemption|redemption[^.]{0,40}(?:was|has been) completed)",x[:2500],re.I)
+    rd=re.search(r"(?:redemption date|redeem[^.]{0,200}? on|5:00 p\.?m\.?,? (?:New York City|Eastern|New York)[^.]{0,30}? on)[^.]{0,60}?((?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, 20\d\d)",x,re.I)
+    out.append((d,t,ty,bool(call),bool(done),rd[1] if rd else None,x[:160]))
+by=C.defaultdict(list)
+for r in out: by[r[1]].append(r)
+ev=[]
+for t,R in by.items():
+    last=None
+    for r in sorted(R):
+        if not r[3] or r[4]: continue
+        dd=D.date.fromisoformat(r[0])
+        if r[5]:
+            try:
+                e=D.datetime.strptime(r[5],"%B %d, %Y").date()
+                if not 10<=(e-dd).days<=75: continue
+            except ValueError: pass
+        if last and (dd-last).days<120: continue
+        last=dd; ev.append(r)
+json.dump(ev,open("ev.json","w")); print(len(out),len(ev))
+for r in ev: print(r[0],r[1],r[2],r[5],"|",r[6][:110])
+
+# ---- calc.py
+import numpy as np,json,collections as C
+z=np.load("../../px/px.npz"); days=np.array([str(d) for d in z["days"]]); T=[str(t) for t in z["T"]]; P=z["P"]; r=np.load("../../px/roll.npz"); TO=r["TO"]; SW=r["SW"]; a=np.load("../usforms/ar_small.npz"); X=a["x20"]; X5=a["x5"]; O=z["O"]; Cl=z["C"]; ND=len(days)
+R=[]
+for d,t,*_ in json.load(open("ev.json")):
+    if t in("FLL",) or t not in T: continue
+    i=T.index(t); k=int(np.searchsorted(days,d,side="right"))
+    if k<61 or k+40>=ND or not(P[i,k-1]>=1 and TO[i,k-1]>=2e6): continue
+    big=P[i,k-1]>=5 and TO[i,k-1]>=20e6
+    R.append((d,t,X[i,k],X5[i,k],X[i,k+20],Cl[i,k-1]/Cl[i,k-2]-1 if k>1 else np.nan,O[i,k]/Cl[i,k-1]-1,big,X[i,k-40]))
+def st(v,m):
+    v=np.array(v,float); g=np.isfinite(v); v=v[g]; m=np.array(m)[g]; 
+    if len(v)<5: return f"n {len(v)}"
+    b=C.defaultdict(float)
+    for x,q in zip(v,m): b[q]+=x-v.mean()
+    return f"n {len(v)} {100*v.mean():+.1f}% t {v.mean()/(np.sqrt(sum(x*x for x in b.values()))/len(v)):+.1f} middle {100*np.median(v):+.1f}"
+for n,Q in(("all",R),("to 2021",[q for q in R if q[0]<"2022"]),("from 2022",[q for q in R if q[0]>="2022"]),("shortable size",[q for q in R if q[7]])):
+    m=[q[0][:7] for q in Q]; print(n,"| A 20 sessions",st([q[2] for q in Q],m),"| 5 sessions",st([q[3] for q in Q],m),"| B sessions 21-40",st([q[4] for q in Q],m),"| 40 earlier",st([q[8] for q in Q],m),"| notice day",st([q[5] for q in Q],m),"| gap",st([q[6] for q in Q],m))
+for q in sorted(R,key=lambda q:q[2]): print(q[0],q[1],*(f"{100*x:+.0f}" for x in q[2:7]),q[7],end=" ; ")
