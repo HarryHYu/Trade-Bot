@@ -41,6 +41,7 @@ turned into Hong Kong shares at the listing, far more than were sold. Those 38: 
 
 **On which day does it happen? On the day itself.** The 42 cases day by day against the other young listings: the five weeks before -11% together, spread out, no single day of weight; the two sessions before -1.1 and -1.8%; **the day the shares come
 free -9.5% (t 3.6)**; the day after -0.8%, the second -1.4%; then nothing for five weeks. Anything that only had to do with the kind of company would not know the day.
+Is it worth going in earlier? The 23 sessions before (day -25 to -3) cost 11.1%, but t is only 2.2 (first half of the cases 1.2), against 14.6% and t 4.7 for the five sessions around the day. Not solid enough: the rule stays as it is. After the second day there is nothing left (+1.3% in five weeks).
 
 **Does it also work when frozen shares are turned into Hong Kong shares later ("full circulation")? No.** Rule written before any price: every paper from January 2018 to 15 November 2026 that names the first trading day of such shares,
 short at the first opening after the paper, five sessions. 117 papers name a day; with HK$20 million a day and at least a quarter more shares, 22 cases are left (40 were asked for, so no verdict): -1.0% (t -0.5), after 20 sessions +3.6% (t 1.6),
