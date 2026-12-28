@@ -360,3 +360,26 @@ that way on the day itself. The buys both wanted show what it does: +5.0% with s
 How well the readers' order fits the first day: 0.024 for evening decisions, 0.057 for morning ones (one standard error 0.022): a trace at most. In the days after the first it is 0.056 and 0.076. **The rules that are live do not rest on it.**
 
 **From now on:** a headline without a clock time counts as published at the END of its day; one file holds cases of one day only (a later case in the same file showed what the market did after an earlier one).
+
+## What must happen for the reasons of the trades held on 28 December (written 28 Dec, 23:27 UTC; New York closed)
+
+**Why.** Until today the two filing readers only wrote down at which share price they would be wrong. Nine trades carried such a line, so nobody could have said later whether the *reason* had been right. From tonight they must name something other than the price; these ones get it by hand, before it happens. The price decides nothing here.
+
+| trade | the reason, in short | right if this is seen | by | chance |
+|---|---|---|---|---|
+| Flowers (FLO), bought | an activist with 7.2% pushes for a new board | Hestia files a new paper or letter with demands or names, or the company announces talks or a change of its board | 20 Jan | 35% |
+| Carriage (CSV), bought | an activist with 7.3% raises the odds of a sale | Engine publishes a letter or nominees, or the company says that it looks at a sale | 20 Jan | 35% |
+| CVR Energy (CVI), bought | tax selling ends on 31 December | the group test below | 8 Jan | 55% |
+| Ionis (IONS), bought | the same, and $374M cash | the group test below (the cash was known) | 8 Jan | 55% |
+| TeraWulf (WULF), bought | the bond is placed, no more money needed; tax selling ends | the $5.25B bond is paid in full AND no sale of new or convertible shares is announced | 15 Jan | 80% |
+| Almonty (ALM), bought | the Sangdong mine runs, China may tighten again | Almonty publishes tonnes or first deliveries from continuous running, or Beijing tightens its rules for tungsten | 14 Jan | 35% |
+| Surgery Partners (SGRY), bought | two bidders | HealthSpan raises, or the board calls the $28 bid better | 25 Jan | 50% |
+| Liberty All-Star (USA), bought | Saba goes on buying, the discount shrinks | Saba files a higher stake, or the discount to the fund's assets is at least one point smaller than on 28 December | 13 Jan | 50% |
+| Perion (PERI), bought | the $11.70 offer goes through | the owners vote yes | 31 Dec | 93% |
+| XMPT, bought | tax selling of city-bond funds ends | the average discount of its funds is at least one point smaller than on 28 December | 26 Jan | 65% |
+| Z.AI (2513.HK), order waiting, short | frozen shares come free on 8 January | fewer than half of the frozen shares are promised to stay AND turnover in the five sessions from that day is at least 1.5 times that of the ten before | 15 Jan | 65% |
+| Xunce (3317.HK), order waiting, short | the same on 30 December | the same | 6 Jan | 65% |
+
+**The group test for "tax selling ends".** Five of the ten trades lean on it (Flowers, CVR, Ionis, TeraWulf, Almonty say so in their notes), and our own count says "leaning, not proven" (+2.6%, 8 of 11 years). So it is one bet, not five. US shares that are down 50% or more since the last close of 2025 on 28 December ($1 and more, $2M a day and more), from the opening of 29 December to the close of 8 January, against all US shares with the same floors. **Right if they do better by 1% or more.** If they do not, the reason was wrong for all five, also for those that went up.
+
+**Judged** on 26 January, all in one go.

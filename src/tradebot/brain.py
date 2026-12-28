@@ -16,6 +16,7 @@ from .config import get_settings
 from .db import ArmedOrder, Decision, Item, Lead, Thesis, kv_get, kv_set, log_decision, select, session, utcnow
 from .knowledge import append_lesson, profile_context, with_counts
 from .llm import claude
+from .readers import FAILS, SHOULD, price_only
 
 log = logging.getLogger(__name__)
 
@@ -286,10 +287,10 @@ def fill_numbers(out: ThesisOut, note: str) -> ThesisOut:
 
 
 class Rest(BaseModel):
-    should_happen: str = Field(description="what will happen if the idea is right, so that a stranger can check it: who, what, how much; not the share price")
+    should_happen: str = Field(description=SHOULD)
     by_date: str = Field(description="YYYY-MM-DD: the day by which it will be seen, within six weeks")
     p_happens: float = Field(ge=0, le=1, description="calibrated chance that it happens by then, whatever the price does")
-    kill_criteria: list[str] = Field(description="the events that would show the reason is wrong, one to three")
+    kill_criteria: list[str] = Field(description=f"one to three, each: {FAILS}")
     stop_kind: Literal[tuple(STOPS)] = Field(description="if the note has no thesis, what stops it: " + "; ".join(f"{k} = {v}" for k, v in STOPS.items()))
     stop_fact: str = Field(description="the fact or number behind that, with its date, from the note; empty if the note has a thesis or holds no such fact")
     count_says: Literal[tuple(COUNTS)] = Field(description="what the desk's own count of such events (the note names the line) says about the note's direction: " + "; ".join(f"{k} = {v}" for k, v in COUNTS.items()))
@@ -304,12 +305,12 @@ def against_our_count(out: ThesisOut) -> bool:
 def holes(out: ThesisOut) -> list[str]:
     """What the verdict leaves open. The same list for every idea."""
     L = []
-    if len(out.should_happen.strip()) < 20:
-        L.append("what should happen")
+    if len(out.should_happen.strip()) < 20 or price_only(out.should_happen):
+        L.append("what should happen, other than this share's price")
     if not date_in(out.by_date):
         L.append("by which date")
-    if out.has_thesis and not out.kill_criteria:
-        L.append("what would show it is wrong")
+    if out.has_thesis and all(price_only(x) for x in out.kill_criteria):
+        L.append("what would show that the reason is wrong, other than this share's price")
     if not out.has_thesis and not (out.stop_kind != "none" and a_fact(out.stop_fact)):
         L.append("what stops it, with the fact or number")
     if out.has_thesis and (out.count_says == "not stated" or against_our_count(out)):
@@ -327,7 +328,7 @@ def fill_rest(out: ThesisOut, note: str) -> ThesisOut:
     except Exception:
         log.exception("%s: the verdict keeps its holes", out.ticker)
         return out
-    new = {k: v for k, v in r.model_dump().items() if v and not (k == "kill_criteria" and out.kill_criteria) and not (k.startswith("stop_") and out.has_thesis)
+    new = {k: v for k, v in r.model_dump().items() if v and not (k == "kill_criteria" and not all(price_only(x) for x in out.kill_criteria)) and not (k.startswith("stop_") and out.has_thesis)
            and not (k == "count_says" and out.count_says != "not stated") and not (k == "this_time" and a_fact(out.this_time))}      # what the note said stands
     return out.model_copy(update=new)
 

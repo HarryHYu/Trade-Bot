@@ -832,9 +832,19 @@ def test_a_no_from_opus_without_a_fact_is_asked_again():
                 kill_criteria=[], hedge_idea="", situation_updates=[], summary="priced in", diligence=dict(filings_reviewed="", earnings_quality="", product_scope="", buyer_channel="", materiality="",
                                                                                                       competition="", consensus_and_guidance="", unverified=[]))
     t = brain.ThesisOut(**base)
-    assert brain.holes(t) == ["what should happen", "by which date", "what stops it, with the fact or number"]
+    assert brain.holes(t) == ["what should happen, other than this share's price", "by which date", "what stops it, with the fact or number"]
     good = t.model_copy(update=dict(should_happen="The ministry signs the contract with X", by_date="2027-01-20", stop_kind="moved", stop_fact="up 14% since 22 December"))
     assert brain.holes(good) == [] and brain.fill_rest(good, "n") is good
+    trade = good.model_copy(update=dict(has_thesis=True, count_says="for", kill_criteria=["A close below $23.50"]))
+    assert brain.holes(trade) == ["what would show that the reason is wrong, other than this share's price"]
+    assert brain.holes(trade.model_copy(update=dict(kill_criteria=["A close below $23.50", "The ministry signs with Y"]))) == []
+    assert brain.holes(good.model_copy(update=dict(should_happen="The stock closes above $30 by January"))) == ["what should happen, other than this share's price"]
+
+
+def test_a_card_answer_that_only_names_the_share_price_is_sent_back():
+    r = answer(cards.read_form(), "C1", falsifier="The stock closes below $4.56 within two weeks", should_happen="Shares rally above $6 as sellers stop")
+    said = " ".join(cards.faults(r, {}))
+    assert "falsifier: that is only this share's price" in said and "should_happen: that is only this share's price" in said
 
 
 def test_opus_answers_to_our_own_count_too():

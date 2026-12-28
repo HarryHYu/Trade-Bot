@@ -7,7 +7,8 @@ from tradebot import borrow, db, readers
 
 def rd(cid="R1", **k):
     return readers.Read(**(dict(id=cid, theme="single company", driver="d", direction="long", p_beat_5d=.6, exp_move_5d_pct=6, falsifier="f",
-                                trade=True, conviction=2, horizon_sessions=8, already_priced="partly", why="w") | k))
+                                trade=True, conviction=2, horizon_sessions=8, already_priced="partly", why="w", should_happen="Hestia files an amended 13D naming directors", by_date="2027-01-15", p_happens=.5,
+                                reason_fails_if="Hestia sells its stake") | k))
 
 
 THIN = dict(min_price=2, min_dollar_volume_usd=3e6, max_borrow_fee_pct=20, min_available=100_000, size=.5)
@@ -75,7 +76,7 @@ def test_each_idea_is_read_twice_and_only_agreement_becomes_a_thesis(desk):
     made = readers.run()
     with db.session() as s:
         t = s.scalars(db.select(db.Thesis)).all()
-        assert [x.ticker for x in t] == ["AAA"] and t[0].tier == "small" and made == [t[0].id] and t[0].kill_criteria == ["f", "f"] and t[0].meta["time_stop_days"] == 5
+        assert [x.ticker for x in t] == ["AAA"] and t[0].tier == "small" and made == [t[0].id] and t[0].kill_criteria == ["Hestia sells its stake"] * 2 and t[0].meta["claim"]["should"].startswith("Hestia files") and t[0].meta["claim"]["by"] == "2027-01-15" and t[0].meta["time_stop_days"] == 5
         assert t[0].meta["no_prediction"]                                           # the scoreboard judges these chances, not the ledger
         assert [d.payload["thesis"] for d in s.scalars(db.select(db.Decision).where(db.Decision.kind == "read_twice").order_by(db.Decision.id))] == [t[0].id, None]
     assert desk["rejects"] == [("BBB", "readers")]                                  # the other one is still paper-tracked
@@ -329,3 +330,38 @@ def test_a_find_about_a_new_listing_is_read_but_stays_out_of_the_readers_test(mo
     assert readers.quote("VYLR") is None
     n["n"] = 90
     assert "60d +0.0%; 1y range" in "\n".join(readers.tape("VYLR", "Vylor Inc.", *readers.quote("VYLR")))
+
+
+@pytest.mark.parametrize("text, only", [
+    ("The stock fails to reclaim 27.5 by early January, or closes below 25.5 on heavy volume.", True),
+    ("A close below $23.50.", True), ("Shares fall 10% within two weeks", True), ("The stock rebounds as tax selling ends", True), ("Wrong if it closes below $4.56, showing the gain is gone.", True),
+    ("Engine publishes a letter or nominees and the stock holds above 33; wrong if it closes back below 31.5 without news.", False),
+    ("A close below 9.2, or a new equity or convertible raise, would show financing worries still dominate.", False),
+    ("HealthSpan raises or the bid is declared superior (right); UnitedHealth withdraws or the committee rejects it on antitrust risk (wrong).", False),
+    ("CartonCo says it has a second supplier", False), ("Beijing extends the export truce or eases controls", False),
+    ("The company reports at least 40,000 ounces for the fourth quarter by 20 January", False), ("Hestia files an amended 13D naming directors", False)])
+def test_a_share_price_is_no_event(text, only):
+    assert readers.price_only(text) is only
+
+
+def test_what_we_promised_is_an_event_of_a_reader_on_the_same_side():
+    price, event = dict(should_happen="The stock closes above $5.33 by mid-January", p_happens=.8), dict(should_happen="Hestia files an amended 13D naming directors", p_happens=.4)
+    assert readers.claim(rd(**event), rd(**price)) == dict(should=event["should_happen"], by="2027-01-15", p_happens=.6)
+    assert readers.claim(rd(**price), rd(**event))["should"] == event["should_happen"]
+    assert readers.claim(rd(**price), rd(direction="short", **event)) == {} == readers.claim(rd(**price), rd(**price))
+    assert readers.claim(rd(**event), rd(direction="short", **event))["p_happens"] == .4 and rd(p_happens=62).p_happens == .62
+
+
+def test_the_promise_is_asked_after_the_verdict():
+    names = list(readers.Read.model_fields)
+    assert names.index("why") < names.index("should_happen") and set(names[names.index("why") + 1:]) == {"should_happen", "by_date", "p_happens", "reason_fails_if"}
+
+
+@pytest.mark.parametrize("text, nothing", [
+    ("Hyliion announces no binding, dollar-quantified order worth at least $10M in any press release or 8-K.", True),
+    ("No Eikon director reports an open-market purchase on Form 4 AND no new positive clinical data is released.", True),
+    ("Fermi names no customer and discloses a new convertible bond in an 8-K.", False), ("The company does not file its late report by 15 January", False),
+    ("Norsk Hydro cuts output at two plants", False), ("Hestia files an amended 13D naming directors", False)])
+def test_that_nothing_happens_is_no_promise(text, nothing):
+    assert readers.no_event(text) is nothing
+    assert (readers.claim(rd(should_happen=text), rd(should_happen=text)) == {}) is nothing

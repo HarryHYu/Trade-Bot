@@ -28,7 +28,7 @@ from .config import get_settings, load_yaml
 from .db import Card, Mission, Proposal, Thesis, kv_get, kv_set, log_decision, rules_todo, select, session, utcnow
 from .knowledge import with_counts
 from .llm import claude
-from .readers import Clamped, Read, agreed, terms
+from .readers import FAILS, SHOULD, Clamped, Read, agreed, claim, no_event, price_only, terms
 
 log = logging.getLogger(__name__)
 OPEN = ("new", "looking", "ready")
@@ -665,10 +665,10 @@ def read_form(max_days: int = 42) -> type[BaseModel]:
     old = {n: (f.annotation, f) for n, f in Read.model_fields.items()}
     pick = lambda *names: {n: old[n] for n in names}
     case = create_model("CardRead", __base__=_Chances, **pick("id"), **{q["key"]: (str, Field(description=q["ask"])) for q in questions()}, **pick("theme", "driver", "already_priced"),
-                        should_happen=(str, Field(description="what will happen if the idea is right, so that a stranger can check it: who, what, how much. Not the share price. Under 30 words")),
+                        should_happen=(str, Field(description=SHOULD)),
                         by_date=(str, Field(description=f"YYYY-MM-DD: the day by which it will be seen, within {max_days} days")),
                         p_happens=(float, Field(description="0 to 1: calibrated probability that this happens by then, whatever the price does")),
-                        **pick("falsifier", "direction"),
+                        falsifier=(str, Field(description=FAILS)), **pick("direction"),
                         count_says=(Literal[tuple(COUNTS)], Field(description="what the counted line you named says about YOUR direction: " + "; ".join(f"{k} = {v}" for k, v in COUNTS.items()))),
                         this_time=(str, Field(description="only if you would trade although the count says nothing or speaks against you: the fact, with its number or date, that is true here and was not "
                                                           "true of the usual case we counted. Else empty")),
@@ -687,11 +687,17 @@ def faults(r: Any, facts: dict[str, Any], max_days: int = 42) -> list[str]:
             out.append(f"{q['key']}: not answered")
     if len(r.should_happen.strip()) < 20:
         out.append("should_happen: say who does what, so that somebody else can check it")
+    elif price_only(r.should_happen):
+        out.append("should_happen: that is only this share's price. A price can be right for the wrong reason: say who does or publishes what, or in which group of shares it must be seen too")
+    elif no_event(r.should_happen):
+        out.append("should_happen: that nothing will be announced is right nearly always. Name something that happens if the reason is right and would not if it were wrong")
     d, today = date_in(r.by_date), utcnow().date()
     if d is None or not today < d <= today + dt.timedelta(days=max_days + 3):
         out.append(f"by_date: a day between {today + dt.timedelta(days=1)} and {today + dt.timedelta(days=max_days)}, as YYYY-MM-DD")
     if len(r.falsifier.strip()) < 15:
         out.append("falsifier: name the event that would show the reason was wrong")
+    elif price_only(r.falsifier):
+        out.append("falsifier: that is only this share's price, and the stop takes care of that. Name what somebody would do, say or publish if the REASON were wrong")
     none = re.match(r"\W*(none|no (\w+ )?line)\b", r.before.strip(), re.I) if hasattr(r, "before") else None
     if hasattr(r, "before") and bool(none) != (r.count_says == "none_fits"):
         out.append(f"count_says is '{r.count_says}', but under 'before' you " + ("say that no line fits" if none else "name a line, or do not begin with 'none fits:'") + ": which is it?")
@@ -928,15 +934,10 @@ def _read(c: dict[str, Any]) -> list[int]:
             else:
                 no = next((r for r in (a, b) if not r.trade), a)
                 ledger.reject(x.ticker, a.direction, "cards", f"{why}. {STOPS[no.stop_kind]}: {no.stop_fact}" if no.stop_kind != "none" else f"{why}. {no.why}", a.driver, card=x.id, via=x.via,
-                              **_claim(a, b))
+                              **claim(a, b))
         except Exception:
             log.exception("card %s was read but is not in the ledger", x.id)
     return made
-
-
-def _claim(a: Any, b: Any) -> dict[str, Any]:
-    """What we said would happen, whatever the price does: this is what an idea is judged by."""
-    return dict(should=a.should_happen[:300], by=str(date_in(a.by_date) or ""), p_happens=round((a.p_happens + b.p_happens) / 2, 3))
 
 
 def _thesis(db: Any, card: Card, a: Any, b: Any, info: dict[str, Any], c: dict[str, Any]) -> int:
@@ -949,7 +950,7 @@ def _thesis(db: Any, card: Card, a: Any, b: Any, info: dict[str, Any], c: dict[s
                 horizon_days=max(7, round(max(a.horizon_sessions, b.horizon_sessions) * 7 / 5)), tier="small", checks=[], catalysts=[f"{a.by_date}: {a.should_happen}"],
                 kill_criteria=[a.falsifier, b.falsifier], summary=a.why, evidence=[{"url": card.boxes.get("source"), "reads": [a.model_dump(), b.model_dump()]}],
                 meta={"source": "cards", "card": card.id, "via": card.via, "full_diligence_done": True, "no_prediction": True, "enter": "next_open", "swing": info.get("swing"),
-                      "size_unknown": small, "time_stop_days": c["time_stop_days"], **terms(a.direction, info, exits), "claim": _claim(a, b),
+                      "size_unknown": small, "time_stop_days": c["time_stop_days"], **terms(a.direction, info, exits), "claim": claim(a, b),
                       "count_says": [a.count_says, b.count_says], "this_time": [a.this_time[:300], b.this_time[:300]]})
     db.add(th)
     db.flush()

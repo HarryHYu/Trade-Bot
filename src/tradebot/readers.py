@@ -8,6 +8,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import logging
+import re
 import statistics as st
 import threading
 from concurrent.futures import ThreadPoolExecutor
@@ -43,6 +44,42 @@ Do not default to short because the story sounds bad: a stock already down hard 
 Probabilities must be calibrated: if you say 0.6 on ten cases, about six should work. Return one entry for every case."""
 
 
+# Success is the reason being right, not the price moving our way. So every idea names something else than its own share price.
+_GROUP = "If the reason is only about who buys or sells (tax selling ends, shorts must cover), name the GROUP of shares in which it must be seen as well, and against what; one share alone proves nothing"
+SHOULD = ("what somebody will SEE if the reason is right and would NOT see if it were wrong, so that a stranger can check it: who does or publishes what, how much, and where it can be read. Something that "
+          "happens: 'announces no deal', or a step that comes in any case, is right nearly always and proves nothing. Not this share's price. " + _GROUP + ". Under 40 words")
+FAILS = "the event that would show the REASON was wrong: who does, says or publishes what. Not this share's price, the stop takes care of that. Under 30 words"
+_MOVES = r"clos\w+|close|trad\w+|fall\w*|fell|drops?|dropp\w+|ris\w+|rall\w+|rebound\w*|bounc\w+|reclaim\w*|holds?|holding|stays?|breaks?|clears?|gains?|loses?|outperform\w*|beats?|lags?|slips?|slides?|sinks?"
+_PRICE = re.compile(rf"(?i)\b(?:{_MOVES})\b.{{0,40}}?(?:\b(?:below|above|under|over|back to|past|at least)\b|[$€£¥%]|\d)|\b(?:stock|shares?|price)\b.{{0,30}}?\b(?:{_MOVES})\b")
+_TAIL = re.compile(r"(?i)^(?:and |but )?(?:eras|show|confirm|prov|mean|signal|suggest|leav)\w*\b|^(?:which|that|would|despite|on|by|with|before|within|without|then|so)\b")
+
+
+def price_only(text: str) -> bool:
+    """Does this name nothing but the share's own price? "It closes below $25.50, or fails to reclaim 27.5"."""
+    parts = [p.strip() for p in re.split(r"[;,.](?!\d)|\bor\b", re.sub(r"(?i)\b(?:right|wrong|confirmed|disproved) if\b|\(right\)|\(wrong\)", "", text))]
+    parts = [p for p in parts if len(p.split()) > 2 and not _TAIL.match(p)]
+    return bool(parts) and all(_PRICE.search(p) for p in parts)
+
+
+_NOTHING = re.compile(r"(?i)^\W*no\b|\b(?:announce|report|name|file|disclose|publishe|sign|release|win|get)s?\s+(?:no|nothing)\b")
+
+
+def no_event(text: str) -> bool:
+    """"X announces no large order": right nearly always, whatever the reason was worth. A set day that passes without what was due ("does not file by 15 January") is an event."""
+    parts = [p for p in re.split(r"(?i);|\band\b", text) if len(p.split()) > 2]
+    return bool(parts) and all(_NOTHING.search(p) for p in parts)
+
+
+def claim(a: Any, b: Any) -> dict[str, Any]:
+    """What we said would happen, whatever the price does: this is what an idea is judged by. The first reader's word, the second's if the first only named a price."""
+    from .cards import date_in
+    both = [a, b] if a.direction == b.direction else [a]        # the other one's event would speak for the opposite trade
+    for r in both:
+        if len(r.should_happen.strip()) >= 20 and not price_only(r.should_happen) and not no_event(r.should_happen):
+            return dict(should=r.should_happen[:300], by=str(date_in(r.by_date) or ""), p_happens=round(sum(x.p_happens for x in both) / len(both), 3))
+    return {}
+
+
 class Clamped(BaseModel):
     """Bounds are stated, then clamped: one number outside its range must not throw away a whole batch of paid reads."""
     @field_validator("p_beat_5d", "exp_move_5d_pct", "conviction", "horizon_sessions", check_fields=False)
@@ -66,6 +103,17 @@ class Read(Clamped):
     horizon_sessions: int = Field(description="1 to 30")
     already_priced: Literal["no", "partly", "mostly", "overshot"]
     why: str = Field(description="under 45 words")
+    # Asked last: what is written after the verdict cannot change it, so the reads stay comparable with the tested ones. Until 28 December 2026 these ideas said only at which share price
+    # they were wrong, and nobody could tell later whether the REASON had been right.
+    should_happen: str = Field(description=SHOULD)
+    by_date: str = Field(description="YYYY-MM-DD: the day by which it will be seen, within 42 days of the decision time")
+    p_happens: float = Field(description="0 to 1: calibrated probability that this happens by then, whatever the price does")
+    reason_fails_if: str = Field(description=FAILS)
+
+    @field_validator("p_happens", mode="before")
+    @classmethod
+    def fraction(cls, v: Any) -> Any:
+        return min(max(v / 100 if v > 1 else v, 0), 1) if isinstance(v, (int, float)) else v
 
 
 class Reads(BaseModel):
@@ -430,16 +478,16 @@ def _run() -> list[int]:
             continue
         if ok:
             made.append(tid)
-        after.append((lid, info["ticker"], a, tid, why))
+        after.append((lid, info["ticker"], a, b, tid, why))
     if got["a"] or got["b"]:                            # with the API down, a restart may try again
         _finished()
     from . import ledger, recorder
-    for lid, tk, a, tid, why in after:
+    for lid, tk, a, b, tid, why in after:
         try:
             if tid:
                 recorder.on_thesis(tid)
             else:
-                ledger.reject(tk, a.direction, "readers", f"{why}. {a.why}", a.driver, lead_id=lid)
+                ledger.reject(tk, a.direction, "readers", f"{why}. {a.why}", a.driver, lead_id=lid, **claim(a, b))
         except Exception:
             log.exception("%s was read but is not in the ledger", tk)
     return made
@@ -449,9 +497,9 @@ def _thesis(db: Any, lid: int, a: Read, b: Read, info: dict[str, Any], c: dict[s
     th = Thesis(lead_id=lid, ticker=info["ticker"], security_type=a.theme[:64], driver=a.driver, mechanism=f"{a.why} / {b.why}",
                 direction=a.direction, probability=(a.p_beat_5d + b.p_beat_5d) / 2, expected_move_pct=(a.exp_move_5d_pct + b.exp_move_5d_pct) / 2,
                 horizon_days=max(7, round(max(a.horizon_sessions, b.horizon_sessions) * 7 / 5)), tier="small", checks=[],
-                catalysts=[], kill_criteria=[a.falsifier, b.falsifier], summary=a.why,
+                catalysts=[f"{a.by_date}: {a.should_happen}"], kill_criteria=[a.reason_fails_if, b.reason_fails_if], summary=a.why,
                 evidence=[{"reads": [a.model_dump(), b.model_dump()]}], meta={"source": "readers", "full_diligence_done": True, "no_prediction": True,
-                      "enter": "next_open", "swing": info.get("swing"), "time_stop_days": c.get("time_stop_days", 5)}
+                      "enter": "next_open", "swing": info.get("swing"), "time_stop_days": c.get("time_stop_days", 5), "claim": claim(a, b)}
                 | terms(a.direction, info, c.get("exits") or {}))
     db.add(th)
     db.flush()
