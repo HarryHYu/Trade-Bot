@@ -1,0 +1,178 @@
+# Decisions with a date. On its day (12:00 UTC unless `at` says otherwise) the bot sends one scout with `ask`, `rule` and `known`; what comes back goes to the two readers like any other card.
+# `who: hand` = shown on the page, judged by hand (the bot cannot trade it or it is only a prediction). `days` = how many days late it may still go out after an outage (2 unless given).
+# Read again every five minutes or so, no restart needed. Rules are written BEFORE the day and are not softened on it.
+diary:
+  - id: tariff-2026-12-31
+    day: 2026-12-31
+    title: "US import tax on sofas and kitchen cabinets: put off again?"
+    tickers: [W, RH, WSM, MBC]
+    ask: "The US tax on imported upholstered furniture is to rise from 25 to 30% and on kitchen cabinets to 50% on 1 January 2027. Has the White House signed or announced that it is put off, lowered or dropped?"
+    rule: "Long Wayfair (W) only if a proclamation or an official statement of the last three days puts the rise off, and Wayfair has moved less than 4% since. No official word means no trade."
+    known: "A year ago the same step was put off in the evening of 31 December; on 2 January 2026 Wayfair rose 6.1%, RH 8.0%, Williams-Sonoma 5.2%. Of 20 US tariff steps signed in advance in 2025 and 2026, 13 started on time and 6 were put off."
+  - id: china-answer-2027-01-04
+    day: 2027-01-04
+    title: "China's answer to the US chip-export law"
+    tickers: [MP]
+    ask: "Has China's commerce ministry (mofcom.gov.cn) announced a new ban or limit on exports of rare earths, magnets or other metals since the US chip-export bill (S.6088) became law?"
+    rule: "Long MP Materials only if a ministry notice with a number and a starting day is out, it goes beyond the limits of 2025, and MP has risen less than 8% since the last close before it. Threats and newspaper reports are not enough."
+    known: "Trump said on 24 December that he would sign; MP rose 11% that day. The trade truce runs out on 10 January 2027. China was reported to weigh a rare-earth ban."
+  - id: ondo-2027-01-04
+    day: 2027-01-04
+    who: hand
+    title: "Ondo: 918 million tokens come free on 17 January, 19% of what is out"
+    rule: "If at all: short from 10 January to the close of 16 January, small, with bitcoin against it, never over the day itself."
+    known: "126 earlier releases: coins lost 6.1% against bitcoin in the seven days before, 83% fell; on a stricter count the effect was too weak to pass (knowledge/replay/2026-12/token_releases.md)."
+  - id: calmaine-2027-01-05
+    day: 2027-01-05
+    days: 1
+    title: "Cal-Maine the day before its results"
+    tickers: [CALM]
+    ask: "Cal-Maine Foods reports its quarter on 6 January (check the day and the hour on its own site). What do analysts expect for sales and profit a share today, what does a dozen eggs cost in New York (USDA daily report), and is there new bird flu in a large layer farm?"
+    rule: "Short CALM only if ALL hold: analysts still expect a loss of $1.10 a share or smaller; New York large eggs cost 90 cents a dozen or less; no layer farm above one million hens hit since 24 December; the share stands at $62 or higher. Out right after the results."
+    known: "Our own sum: sales of $520 to 548 million against $575.5 million expected, a loss of $1.20 to 1.50 a share against $1.00 expected. After its last three misses it opened 7% lower and won nearly all of it back by the close."
+  - id: rgp-2027-01-07
+    day: 2027-01-07
+    title: "Resources Connection after its results"
+    tickers: [RGP]
+    ask: "Resources Connection (RGP) reported its quarter on 6 January after the close. How much cash did it hold at the end of the quarter, how large was the loss, and is the sale of its consulting arm for $60 million still going ahead (when does it close)?"
+    rule: "Long RGP only if ALL hold: cash before the sale is $50 million or more; the loss is no larger than the company had forecast; the sale is still on; the share costs less than $2.95."
+    known: "After the sale we count $3.10 to 3.35 of cash a share. Two activists sit on the board. Six of the last eight results days fell, 13% on average."
+  - id: truce-2027-01-08
+    day: 2027-01-08
+    title: "The US-China trade truce runs out on 10 January"
+    tickers: [MP]
+    ask: "Has the trade truce between the US and China that runs out on 10 January 2027 been extended in writing, or has either side announced what applies from 11 January (tariffs, rare earths, port fees)?"
+    rule: "Long MP Materials only if China has announced in writing that limits on rare earths come back on a named day and MP has risen less than 8% since. If the truce is extended there is no trade: MP fell 5 to 9% at once the last time."
+  - id: agility-2027-01-08
+    day: 2027-01-08
+    who: hand
+    title: "Agility Robotics: up to 206 million locked shares may come free"
+    rule: "Prediction only: it falls behind other small companies by 5% or more in five sessions. Count the days with an average price of $12 or more again; the 15th sets the shares free."
+  - id: v2x-2027-01-13
+    day: 2027-01-13
+    title: "V2X: is the large contract being filled?"
+    tickers: [VVX]
+    ask: "Look up federal contract 15JPSS26C00000450 (V2X) on usaspending.gov and in the government's contract list. Has a change of $100 million or more been added since 28 December 2026? Has V2X or anybody in the press written about it?"
+    rule: "Long V2X only if a change of $100 million or more is in the government's list, V2X has not announced it, and the share has moved less than 4% since the day it appeared."
+    known: "Ceiling $1.7 billion, $193.6 million committed by December. It is partly old work under a new number."
+  - id: telesat-2027-01-19
+    day: 2027-01-19
+    title: "Telesat: the truce with its lenders ended on 18 January"
+    tickers: [TSAT]
+    ask: "Telesat's agreement with its lenders not to act ran to 18 January 2027. Was it extended, was a deal signed (how many warrants, what interest, which security), or did it lapse?"
+    rule: "Short Telesat only if new shares or warrants for 15% or more of the company were agreed, the share has fallen less than 8% since, and it trades $20 million a day or more. An extension means no trade."
+    known: "On 21 December the lenders asked for warrants over 22.5% and 15% interest; Telesat offered 2.5% and 7.5%."
+  - id: complaints-2027-01-22
+    day: 2027-01-22
+    who: hand
+    title: "Four lenders with a jump in customer complaints"
+    rule: "Prediction only: Synchrony, Capital One, Regions and KeyCorp do worse than other lenders until 22 January."
+  - id: muni-2027-01-26
+    day: 2027-01-26
+    who: hand
+    title: "Tax selling in bond funds is over: XMPT must be sold, PFFA prediction judged"
+    rule: "XMPT is sold today at the latest. Prediction: PFFA rose 3% or more from the opening of 29 December, 2% more than bonds and shares explain."
+  - id: v2x-2027-01-27
+    day: 2027-01-27
+    title: "V2X: second look at the large contract"
+    tickers: [VVX]
+    ask: "Look up federal contract 15JPSS26C00000450 (V2X) on usaspending.gov and in the government's contract list. Has a change of $100 million or more been added since 13 January 2027? Has V2X or anybody in the press written about it?"
+    rule: "Long V2X only if a change of $100 million or more is in the government's list, V2X has not announced it, and the share has moved less than 4% since the day it appeared."
+  - id: nickel-2027-01-29
+    day: 2027-01-28
+    days: 4
+    title: "Nickel Industries' quarterly report"
+    tickers: [NIC.AX]
+    ask: "Nickel Industries (NIC.AX) publishes its December quarter by 29 January. How far is its new Excelsior plant (ENC) in use, as a share of its capacity, and what does a tonne cost to make there?"
+    rule: "Long only if the plant ran above half of its capacity at the end of the quarter AND a tonne cost less than $11,500, and the share has risen less than 6% since the report."
+  - id: blackbaud-2027-02-03
+    day: 2027-02-03
+    title: "Blackbaud before its results"
+    tickers: [BLKB]
+    ask: "When does Blackbaud report its year? What profit a share do analysts expect for 2027, and do their numbers already count the 8 million shares (about 18%) it bought back on 1 December 2026? Has Clearlake sold its last 1.75 million shares?"
+    rule: "Long only if the results are due within ten sessions, analysts' 2027 number is still what it was before 1 December (within 3%), and the share stands below the $51.77 the company paid."
+  - id: brighthouse-2027-02-10
+    day: 2027-02-10
+    title: "Brighthouse: a new bidder with a price?"
+    tickers: [BHF]
+    ask: "Since its cash deal was ended, has anybody named a price for Brighthouse Financial in a filing or a signed letter? What did it report for the fourth quarter (capital ratio, sales of annuities)?"
+    rule: "Long only on a bid with a price that is at least 15% above the share, or if the share is at $23 or lower while the capital ratio is still 370% or higher."
+  - id: zim-2027-02-10
+    day: 2027-02-10
+    title: "ZIM: has Israel agreed to the sale?"
+    tickers: [ZIM]
+    ask: "Hapag-Lloyd buys ZIM for $35 in cash. The contract's first deadline is 17 February 2027. Has the Israeli government agreed or refused, or is the deadline moved to 30 June?"
+    rule: "Long only if the government has agreed in writing and the share still stands 3% or more below $35. A refusal: no trade, it falls at once."
+  - id: hangseng-2027-02-22
+    day: 2027-02-22
+    days: 5
+    title: "Hong Kong: which shares may mainland investors no longer buy from 8 March?"
+    tickers: ["1675.HK", "2583.HK", "9993.HK", "2609.HK", "6683.HK"]
+    ask: "Hang Seng Indexes published its half-yearly review about 19 February. Which companies leave the Hang Seng Composite Index, and are they on the mainland buyers' list (Stock Connect) today? Give every name with its code, its first day off the list and whether it may be sold short."
+    rule: "No find to hand over: the trade starts only at the close of 5 March and ends at the close of 8 March, and it is entered by hand. Write the list of names into the summary."
+    known: "51 earlier cases: +9.1% short from the close before to the close of the first day (knowledge/replay/2026-12/hk_removed.md)."
+  - id: valeo-2027-02-25
+    day: 2027-02-25
+    days: 3
+    title: "Valeo's results: who pays for BMW's recall?"
+    tickers: [FR.PA]
+    ask: "Valeo reports its year on 25 February. Does it set money aside for the starters in BMW's recall, how much, and does BMW say who pays?"
+    rule: "Short only if Valeo sets aside 100 million euros or more or says the bill is open, the share has fallen less than 5% since, and it trades $20 million a day or more."
+    known: "The bill could be 120 to 415 million euros."
+  - id: hlb-2027-02-25
+    day: 2027-02-25
+    title: "HLB (Korea): six weeks before the American drug decision"
+    tickers: [028300.KQ]
+    ask: "The American drug agency decides on HLB's liver cancer drug (rivoceranib with camrelizumab) on 9 April 2027. Are the factories that had the faults still cleared, has any new fault list come out, and is the day unchanged?"
+    rule: "Long only if ALL hold: both factories are cleared on the agency's own list or by its letter; the day is unchanged; the share has risen less than 15% in the last 20 sessions."
+    known: "Refused before because of faults in the factory. Of refusals that hung on a factory, new drugs from a factory with an open worst mark were refused again in 8 of 9 cases."
+  - id: inhibrx-2027-03-02
+    day: 2027-03-02
+    title: "Inhibrx: six weeks before the American drug decision"
+    tickers: [INBX]
+    ask: "The American drug agency decides on Inhibrx's ozekibart on 14 April 2027. Do both makers of the drug still have open objections from the agency's inspections (inspection list, warning letters, form 483), and is the day unchanged?"
+    rule: "Short only if ALL hold: at least one maker has the worst mark (OAI) or an open warning letter today; the day is unchanged; the share trades $20 million a day or more; it can be borrowed. Out before the decision if a maker is cleared."
+    known: "New drugs from a factory with the worst mark were refused in 8 of 9 cases. In December it traded $18 million a day, just too little."
+  - id: nikkei-2027-03-08
+    day: 2027-03-08
+    days: 5
+    title: "Which companies join the Nikkei 225 at the end of March?"
+    ask: "Nikkei publishes its spring review of the Nikkei 225 in early March. Which companies are added and which leave, from which day, and how many days of trading do the index funds have to buy?"
+    rule: "No find to hand over: a paper short of the additions starts at the close of the last day before they join (about 31 March) and is entered by hand. Write the names into the summary."
+    known: "Seen afterwards only: 29 earlier additions fell 5.5% behind after that close. It needs new cases."
+  - id: unicycive-2027-03-10
+    day: 2027-03-10
+    title: "Unicycive: two weeks before the American drug decision"
+    tickers: [UNCY]
+    ask: "The American drug agency decides on Unicycive's oxylanthanum carbonate on 25 March 2027. Which factory makes it now, what mark did its last inspection get, is the day unchanged, and for how many quarters does the company's cash last?"
+    rule: "Long only if ALL hold: the new maker has no open worst mark or warning letter; the day is unchanged; cash lasts more than two quarters; the share has risen less than 20% in the last 20 sessions."
+    known: "Refused once because of its former maker's factory; it changed the maker and handed in again."
+  - id: congo-2027-03-30
+    day: 2027-03-30
+    title: "Congo looks at its cobalt limits again"
+    ask: "Congo reviews its export limits for cobalt at the end of March 2027. Were they changed, by how many tonnes, and from which day? Which listed companies dig or refine cobalt outside Congo, and what share of their sales is it?"
+    rule: "Hand over a find only if a decree or a notice of the regulator (ARECOMS) names new amounts that differ from the old ones by 20% or more, and the company it touches gets 15% or more of its sales from cobalt."
+  - id: tyvaso-2027-06-09
+    day: 2027-06-09
+    title: "United Therapeutics: two weeks before the decision on ralinepag"
+    tickers: [UTHR]
+    ask: "The American drug agency decides on ralinepag on 24 June 2027. Does the only maker of the drug still have the worst mark from its last inspection, and is the day unchanged?"
+    rule: "Short only if the only maker has an open worst mark (OAI) or warning letter today, the day is unchanged, and the company itself has not told its shareholders about it."
+    known: "New drugs from a factory with the worst mark were refused in 8 of 9 cases, but large companies hardly moved (19 cases, middle value -0.4%)."
+  - id: recount-2027-07-01
+    day: 2027-07-01
+    who: hand
+    title: "Count again, new cases only"
+    rule: "Shares that doubled; broke companies with wild shares before any filing; share sales done in one night in wild shares. Each passed or nearly passed on old cases and needs new ones."
+  - id: prescriptions-2027-08-02
+    day: 2027-08-02
+    title: "Prescriptions by video: the American exception ends on 15 August"
+    tickers: [LFMD, HIMS, TDOC]
+    ask: "The American rule that lets doctors prescribe controlled drugs by video without having met the patient ends on 15 August 2027. Has it been extended again (Federal Register), and which listed company gets more than 15% of its sales from such prescriptions?"
+    rule: "Short only if two weeks before the end nothing has been published or sent to the White House for review, and the company's own report says that 15% or more of its sales hang on it."
+    known: "It has been extended every time so far; the last extension came on 28 December 2026."
+  - id: hkunlock-2027-09-30
+    day: 2027-09-30
+    who: hand
+    title: "Judge the rule for Hong Kong lock-ups"
+    rule: "Keep it only if the shorts made since December 2026 earned money after costs and fees."

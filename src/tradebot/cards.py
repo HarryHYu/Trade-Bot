@@ -285,10 +285,15 @@ def take(mid: int) -> list[int]:
     with session() as db:
         m = db.get(Mission, mid)
         kind, rows = m.kind, list((m.dossier or {}).get("finds") or [])
-    out = []
+    from . import diary
+    out, rule = [], diary.rule_of(mid) if kind == "diary" and rows else ""
     for f in rows[:3]:
         try:
             out.append(add(f.get("ticker", ""), f.get("direction", "unclear"), f, kind, f.get("surprise", 3), mission_id=mid))
+            if rule and out[-1]:
+                with session() as db:
+                    card = db.get(Card, out[-1])
+                    card.boxes = dict(card.boxes) | {"also": [*card.boxes.get("also", []), rule]}
         except Exception:
             log.exception("a find of mission %s did not get on a card", mid)
     return [i for i in out if i]
@@ -336,9 +341,9 @@ def _count(db: Any, what: str, n: int) -> None:
 
 
 def _rank(card: Card) -> tuple[Any, ...]:
-    """Which cards first: what surprises most, then what is best documented, then what is newest."""
+    """Which cards first: what has its day today, then what surprises most, then what is best documented, then what is newest."""
     empty = sum(str(card.boxes.get(b["key"], "")).startswith(NOT_FOUND) for b in boxes())
-    return -card.surprise, empty, -card.id
+    return card.via != "diary", -card.surprise, empty, -card.id
 
 
 def advance() -> None:
@@ -544,7 +549,7 @@ def _choose(cards: list[Card], room: int) -> list[Card]:
         return cards
     by = {x.id: x for x in show}
     first = [by.pop(i) for i in dict.fromkeys(got) if i in by]
-    return first + [x for x in cards if x not in first]
+    return sorted(first + [x for x in cards if x not in first], key=lambda x: x.via != "diary")        # a decision with a date is not put off for a livelier card
 
 
 # ---------- two readers, the same questions ----------

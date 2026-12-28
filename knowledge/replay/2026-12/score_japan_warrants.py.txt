@@ -1,0 +1,93 @@
+import numpy as np,json,datetime as dt,collections
+B='/tmp/claude-0/s/995571481561/scratchpad/tests/mswarrants'
+z=np.load(B+'/prices/mat.npz'); codes=list(z['codes']); ci={k:i for i,k in enumerate(codes)}; cal=z['cal']; fx=z['fx']
+O,H,Lo,C,A,V=[x.astype(float) for x in z['X']]; N,T=C.shape
+C0=np.where(C>0,C,np.nan); TV=C0*V; RG=np.where(V>0,(H-Lo)/C0,np.nan)
+def roll(M,n=20,need=15):
+    ok=np.isfinite(M); s=np.cumsum(np.where(ok,M,0),1); k=np.cumsum(ok,1); s2=s.copy();k2=k.copy(); s2[:,n:]-=s[:,:-n]; k2[:,n:]-=k[:,:-n]
+    r=np.where(k2>=need,s2/np.maximum(k2,1),np.nan); r[:,:n-1]=np.nan; return r
+TV20=roll(TV); RG20=roll(RG); LTV=np.log(np.where(TV20>0,TV20,np.nan)); LRG=np.log(np.where(RG20>0,RG20,np.nan))
+AF=np.full_like(A,np.nan); last=np.full(N,np.nan)
+for t in range(T): last=np.where(np.isfinite(A[:,t]),A[:,t],last); AF[:,t]=last          # carried forward
+DR=np.full_like(A,np.nan); DR[:,1:]=AF[:,1:]/AF[:,:-1]-1; BAD=(DR>3)|(DR<-.8)
+OP=O*A/C0                                                              # opening, dividend adjusted
+R20=np.full_like(A,np.nan); R20[:,20:]=AF[:,20:]/AF[:,:-20]-1
+isco=np.array([k not in('1306',) for k in codes]); lastvalid=np.array([np.where(np.isfinite(A[i]))[0].max() if np.isfinite(A[i]).any() else -1 for i in range(N)])
+own=collections.defaultdict(list)                                      # sessions with an MS notice, to leave out of the comparison
+def setown(notices):
+    for code,day in notices:
+        if code in ci: own[ci[code]].append(day)
+    global OWN; OWN={i:np.array(sorted(set(v))) for i,v in own.items()}
+def busy(day):
+    out=np.zeros(N,bool)
+    for i,v in OWN.items():
+        j=np.searchsorted(v,day,side='right'); out[i]=j>0 and v[j-1]>=day-90
+    return out
+def entry(pub):
+    d=dt.datetime.fromisoformat(pub); day=(d.date()-dt.date(1970,1,1)).days
+    j=int(np.searchsorted(cal,day))
+    if j<T and cal[j]==day and d.time()>dt.time(8,0): j+=1
+    return j
+def usd(i,t): return TV20[i,t]/fx[t]
+def peers(i,t0,b,x,ret=False,k=20):
+    ok=isco&np.isfinite(LTV[:,t0])&np.isfinite(LRG[:,t0])&np.isfinite(OP[:,b])&np.isfinite(A[:,x])&(V[:,b]>0)&~busy(int(cal[t0])); ok[i]=False; ok&=~BAD[:,max(b-1,0):x+1].any(1)
+    if not(np.isfinite(LTV[i,t0]) and np.isfinite(LRG[i,t0])): return None
+    d=((LTV[:,t0]-LTV[i,t0])/np.nanstd(LTV[ok,t0]))**2+((LRG[:,t0]-LRG[i,t0])/np.nanstd(LRG[ok,t0]))**2
+    if ret:
+        L=np.log1p(np.clip(R20[:,t0],-.95,None)); ok&=np.isfinite(L)
+        if not np.isfinite(L[i]): return None
+        d=d+((L-L[i])/np.nanstd(L[ok]))**2
+    d=np.where(ok,d,np.inf); return np.argsort(d,kind='stable')[:k]
+def trade(i,b,n,ret=False,short_ok=False):
+    """b = entry session index, closing of session n"""
+    x=b+n-1; t0=b-1
+    if x>=T or t0<20: return None
+    if not(np.isfinite(OP[i,b]) and V[i,b]>0): return None
+    if lastvalid[i]<x: x_i=None; return None
+    p=peers(i,t0,b,x,ret)
+    if p is None or len(p)<20: return None
+    r=AF[i,x]/OP[i,b]-1; c=float(np.mean(AF[p,x]/OP[p,b]-1)); return r,c,r-c
+def cost(u): return .004 if u>=2e6 else .015
+def mon(b): return str(np.datetime64(int(cal[b]),'D'))[:7]
+def clus(v,m):
+    v=np.array(v,float); m=np.array(m); n=len(v)
+    if n<3: return (v.mean() if n else np.nan),np.nan,0
+    u=v-v.mean(); g=np.unique(m); G=len(g); se=np.sqrt(sum(u[m==k].sum()**2 for k in g)*G/max(G-1,1))/n; return v.mean(),v.mean()/se,G
+def line(name,rows):
+    """rows: list of (value, month)"""
+    if not rows: print(f'{name:58s} n=0'); return
+    v=np.array([r[0] for r in rows]); m,t,G=clus(v,[r[1] for r in rows]); h=len(v)//2
+    s=np.sort(v); k=max(1,int(np.ceil(.05*len(v))))
+    print(f'{name:58s} n={len(v):4d} mon={G:3d} avg={m*100:+6.2f}% t={t:+5.2f} med={np.median(v)*100:+6.2f}% >0 {np.mean(v>0)*100:3.0f}% halves {v[:h].mean()*100 if h else np.nan:+6.2f}/{v[h:].mean()*100:+6.2f} wo best5% {s[:-k].mean()*100 if len(v)>k else np.nan:+6.2f} wo worst5% {s[k:].mean()*100 if len(v)>k else np.nan:+6.2f}')
+import sys; sys.path.insert(0,'/tmp/claude-0/s/995571481561/scratchpad/tests/mswarrants/scripts')
+from engine import *
+import pickle
+D=json.load(open(B+'/cases_all.json')); setown([tuple(x) for x in D['ms_notices']]); SP=json.load(open(B+'/prices/splits.json'))
+cnt=collections.Counter(); HOR={'A':(5,20,60),'B':(5,20,40),'B_open':(5,20,40),'B2':(5,20,40)}
+allissue=collections.defaultdict(list)
+for e in D['A']: allissue[e['code']].append(entry(e['pub']))
+def run(g):
+    out=[]
+    for e in D[g]:
+        i=ci.get(e['code'])
+        if i is None or not np.isfinite(A[i]).any(): cnt[g,'no Yahoo prices (delisted)']+=1; continue
+        b=entry(e['pub'])
+        if b>=T: cnt[g,'too recent']+=1; continue
+        if not np.isfinite(TV20[i,b-1]): cnt[g,'under 15 sessions of prices before / not listed / gap']+=1; continue
+        for k in range(4):                       # trading halt at entry: first session with a trade, at most 3 later
+            if b+k<T and np.isfinite(OP[i,b+k]) and V[i,b+k]>0: b=b+k; break
+        else: cnt[g,'no trade at entry']+=1; continue
+        u=usd(i,b-1); e=dict(e,i=i,b=b,usd=u,rg=RG20[i,b-1],r20=R20[i,b-1],mon=mon(b),gap=OP[i,b]/AF[i,b-1]-1,y=int(mon(b)[:4]))
+        if not u>=1e5: cnt[g,'turnover under $0.1M a day']+=1; continue
+        if BAD[i,b-1:min(b+61,T)].any(): cnt[g,'share itself with a +300/-80% day, looked at']+=1; print('BAD',g,e['code'],e['pub'],[(str(np.datetime64(int(cal[t]),'D')),round(DR[i,t],2)) for t in np.where(BAD[i,b-1:min(b+61,T)])[0]+b-1])
+        for n in HOR[g]:
+            e[f'x{n}']=trade(i,b,n); e[f'm{n}']=trade(i,b,n,ret=True)
+            bb=b-20; e[f'f{n}']=trade(i,bb,n) if bb>25 else None
+        # previous 20 sessions against similar shares, for the picture
+        if g.startswith('B'):
+            nx=[t for t in allissue[e['code']] if t>=b]; e['next']=(nx[0]-b) if nx else None; e['same']=bool(nx and nx[0]==b)
+        out.append(e)
+    return out
+R={g:run(g) for g in HOR}
+for k,v in sorted(cnt.items()): print(k,v)
+pickle.dump(R,open(B+'/result.pkl','wb')); print({g:len(v) for g,v in R.items()})

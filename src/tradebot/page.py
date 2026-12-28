@@ -86,7 +86,17 @@ def _ideas(days: int = 7) -> list[str]:
     return [*(rows or ["None this week."]), ""]
 
 
-VIA = {"free": "found by a scout without an assignment", "link": "two facts put together", "sonnet": "passed on by Sonnet", "opus": "passed on by Opus"}
+VIA = {"free": "found by a scout without an assignment", "link": "two facts put together", "sonnet": "passed on by Sonnet", "opus": "passed on by Opus", "diary": "from our diary"}
+
+
+def _diary() -> list[str]:
+    """Decisions that have a date: what comes next, and what the last ones brought."""
+    from . import diary
+    ahead, past = diary.shown()
+    out = [_entry(f"**{_day(e['due'])}**: {_t(e['title'])}", _t(e["rule"], 260), "Judged by hand, the bot cannot trade it." if e["who"] != "bot" else "") for e in ahead]
+    if past:
+        out += ["", "Lately:", ""] + [_entry(f"**{_day(e['due'])}**: {_t(e['title'])}", _t(said, 260)) for e, said in past[:6]]
+    return [*(out or ["Nothing written down."]), ""]
 
 
 def _found(days: int = 3) -> list[str]:
@@ -153,7 +163,7 @@ def _money() -> list[str]:
 
 
 PARTS: tuple[tuple[str, Callable[[], list[str]]], ...] = (
-    ("", _account), ("What we hold", _holding), ("Closed in the last two weeks", _closed), ("Were our reasons right?", _reasons), ("What the scouts found lately", _found), ("Ideas of this week", _ideas),
+    ("", _account), ("What we hold", _holding), ("Closed in the last two weeks", _closed), ("Were our reasons right?", _reasons), ("Dates we are waiting for", _diary), ("What the scouts found lately", _found), ("Ideas of this week", _ideas),
     ("Thrown away lately, and why", _thrown), ("Is any of it working?", _working), ("What it costs", _money))
 
 

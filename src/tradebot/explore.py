@@ -221,7 +221,8 @@ the same and say so. The desk looks up what is missing; what you leave out nobod
 
 
 def explorer_system(kind: str) -> str:
-    return (FREE_SYSTEM if kind == "free" else EXPLORER_SYSTEM) + "\n" + RULES + cards.boxes_text()
+    from . import diary
+    return {"free": FREE_SYSTEM, "diary": diary.SYSTEM}.get(kind, EXPLORER_SYSTEM) + "\n" + RULES + cards.boxes_text()
 
 
 def _flow() -> dict[str, Any]:
@@ -392,7 +393,8 @@ def run_mission(mid: int) -> None:
                                    effort="medium", max_turns=s.explorer_max_turns,
                                    max_searches=s.explorer_web_searches, max_fetches=0)
             d = _parse(notes, "Turn these research notes into a dossier. Keep every source URL exactly as written. Take over only what the notes say: where they do not give what a field asks for, "
-                              "write 'not found'.", dossier_form())
+                              "write 'not found'." + (" Begin the summary with whether our rule is met. Unless the notes say that every condition is met, there is no find about it." if kind == "diary" else ""),
+                       dossier_form())
             dossier = d.model_dump()
             if kind == "free":                  # so that the next ones know what it was about
                 angle = " ".join(str((dossier["finds"] or [{}])[0].get("what") or dossier["summary"]).split())[:240]
@@ -425,8 +427,8 @@ def dispatch() -> int:
             m.status, m.finished_at, m.notes = "expired", utcnow(), "waited a day"
         running = db.scalar(select(func.count()).select_from(Mission).where(Mission.status == "running")) or 0
         room = s.explorer_concurrency - running
-        # First the empty boxes of a card that waits, then the newest missions
-        ids = db.scalars(select(Mission.id).where(Mission.status == "queued").order_by((Mission.kind == "lookup").desc(), Mission.id.desc()).limit(max(room, 0))).all()
+        # First what is due today, then the empty boxes of a card that waits, then the newest missions
+        ids = db.scalars(select(Mission.id).where(Mission.status == "queued").order_by((Mission.kind == "diary").desc(), (Mission.kind == "lookup").desc(), Mission.id.desc()).limit(max(room, 0))).all()
         for i in ids:
             db.get(Mission, i).status = "running"
     for i in ids:

@@ -372,3 +372,18 @@ A prospectus 424B5 can open a running sale (from now on a broker sells new share
 **Not passed, and the guess was wrong: it makes no difference whether the seller stays.** What counts is once more how wild the share is and whether one of the three papers of the live rule is there. So the reason is less "somebody sells every day" than "new shares meet a
 price nobody can explain". Nothing changes in the rule. The 31 one-night deals in the wildest shares are the best candidate for a fourth paper; found afterwards, so only new cases may decide (look again July 2027).
 Script: `score_running_sales.py.txt`.
+
+## Japan: warrants whose price moves along with the share (28 December 2026)
+
+The Japanese way of selling new shares bit by bit: a bank gets warrants, exercises them a little below the price of the day and sells the shares, for months. 759 starts and 475 ends since November 2013, from the exchange's notices; rule and list fixed before any price (`score_japan_warrants.py.txt`), against 20 similar shares, from the next opening.
+
+| | cases | 5 sessions | 20 sessions | t | halves |
+|---|---|---|---|---|---|
+| **start is announced** (before costs) | 586 | -1.2% | **-4.2%** | -5.8 | -2.9 / -5.4% |
+| the same, $1M a day or more | 331 | -0.1% | -2.8% | -2.7 | -2.7 / -2.9% |
+| all warrants used up, the seller is gone (after costs) | 409 | -1.0% | -0.1% | -0.1 | +1.8 / -1.9% |
+
+- **Buying when the seller is gone fails**, as in America (`seller_gone.md`): the last warrants go in a jump of 19.5%, the notice marks its peak, and one company in five starts again within half a year.
+- **Size decides, not how wild the share is:** new shares under 10% of the old ones +0.7%, 10 to 15% -1.4%, 15 to 25% -5.5%, above 25% -7.3% (20 sessions). In America it is the other way round: there the daily swing decides.
+- Use: do not buy such a share for a month after the notice when it is 15% or more. A short only if it can be borrowed (from $2M a day: -4.8%, 127 cases, t -3.3, seen afterwards). The bot has been saving Japan's lending list every day since 28 December; look at it after 20 new cases.
+- Weak spots: a tenth of the companies is gone from the price table; the sizes were read by a machine (two readings agree in 404 of 556, and the result holds in those).

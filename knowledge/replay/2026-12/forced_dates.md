@@ -34,7 +34,7 @@ Where others can step in front, the move comes before the day, and on the day th
 | America, a company calls in its warrants: holders must pay for the new shares within 30 days; they can sell short, and everybody reads the notice (written 13:24 UTC, before any price) | most of the fall on the day of the notice, less than 3% afterwards, a small recovery after the last day. **About right:** -2.8% on the day (39 cases, t -2.7), -3.8% in the next 20 sessions (t -1.5, not proven, half of them below -3.3%), +1.4% afterwards |
 | Hong Kong, a share may be sold short for the first time: until that day nobody was allowed to take the other side, and holders had no reason to hurry (written 13:27 UTC, before any price) | works: -3% or lower in the 20 sessions from that day; shares taken off the short-selling list: nothing. **Wrong:** +0.1% (106 cases, t 0.0; half of them below -1.8%), and only three of them were large enough for us. Taken off the short-selling list: -1.6% (62, t -0.6). All 646 lists since May 2016. So permission to SELL short changes little; what changed the price was that a whole group of holders lost the right to BUY (row above) |
 | Shares thrown out of MSCI, Nikkei, KOSPI 200, ASX and the like: funds must sell at one known close, everybody can sell ahead (written 28 December, 15:01 UTC, before the test began) | the fall comes before the day; afterwards a small recovery, under 2% in 20 sessions: no trade **Right:** -1.1% in the 20 sessions before, -0.8% on the day (t -3.9), then +0.2 to -0.3%; bought at the close of the day and held 20 sessions -0.8% after costs (1,436 cases on 122 days) |
-| New shares after a bankruptcy: lenders get shares they never wanted, nobody could sell them short before, hardly anybody follows them (written 15:01 UTC) | works: the shares beat others in the first 30 sessions, by 4% or more |
+| New shares after a bankruptcy: lenders get shares they never wanted, nobody could sell them short before, hardly anybody follows them (written 15:01 UTC) | works: the shares beat others in the first 30 sessions, by 4% or more **Wrong:** 5.8% WORSE than small companies after costs (57 cases, t -2.5), see below |
 | An American company is bought by a foreign one and paid in its shares: American funds may not keep them (written 15:01 UTC) | nothing after the day: deal funds have sold the buyer's shares short for months and hand over the new ones |
 | A coin is thrown off a large exchange: holders must sell or move it by a set day, anybody can sell it short (written 15:01 UTC) | most of the fall within the first hours; from the next day to the last day of trading under 5% more |
 | A fund that was never traded (private lending, property) gets listed on an exchange: its holders were locked in for years and may sell from that day; hardly any shares to borrow, nobody could sell short before (written 15:27 UTC, before the test began) | works: it falls 5% or more behind funds of the same kind in the first 20 sessions; on the later release days of the locked parts, which are announced, under 2%; after half a year part of it comes back |
@@ -122,3 +122,17 @@ Rule first (`score_index_out.py.txt`). MSCI, FTSE and ASX 200 from November 2014
 - **Both fail.** What was thrown out does not bounce. What was taken in rises 2.5% before the day and gives 1.5% back after it, too little for a short once fees are paid.
 - Weak spot: a fifth of the shares have no prices any more (taken over or gone), mostly British and Taiwanese ones.
 - Seen afterwards, only to be followed on paper: shares taken into the Nikkei 225, sold short at the close of the day, fell 5.5% in 20 sessions (29 cases on 16 days, t 3.6; one of about 40 groups looked at). Next: announcement early March, day 31 March 2027.
+
+## New shares after an American bankruptcy (28 December, 15:40 UTC)
+
+Rule first (`score_after_bankruptcy.py.txt`). 130 companies that left Chapter 11 with new shares; bought at the close of the fifth session, 30 sessions, against the fund of small companies, after costs.
+
+| | cases | average | middle | t | to 2017 / since |
+|---|---|---|---|---|---|
+| bought in the first week | 57 | **-5.8%** | -4.5% | -2.5 | -4.9 / -7.0% |
+| bought after 60 sessions | 59 | -5.4% | -5.3% | -1.6 | -7.1 / -3.2% |
+| bought on the first day on NYSE or Nasdaq after trading over the counter | 21 | -2.0% | -5.3% | -0.6 | - |
+
+- **My guess (+4% or more) was wrong.** The lenders do sell, but nobody is waiting to buy, and the selling goes on for months. Nor is it a short: +1.1% without the best five cases, before the fee for borrowing.
+- Weak spots: 38 companies have no price near the day; the number depends on the window (20 sessions: -1.0%).
+- **What this adds to the comparison:** forced, unknown amount, NO set day on which it ends. All that worked so far had an end that everybody could see.

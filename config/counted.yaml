@@ -915,6 +915,27 @@ counted:
   sure: nothing
   years: "2018-2026"
   report: twins.md
+- id: shares_after_bankruptcy
+  event: "A US company leaves Chapter 11 and its lenders get newly issued shares"
+  then: "Bought in the first week: 5.8% WORSE than small companies in 30 sessions after costs (t -2.5), and no better when bought after 60 sessions. The lenders sell for months. No safe short either."
+  n: 57
+  sure: against
+  years: "2010-2026"
+  report: forced_dates.md
+- id: japan_warrants_start
+  event: "A Japanese company announces warrants with a moving exercise price (a bank sells new shares bit by bit)"
+  then: "4.2% behind similar shares in 20 sessions from the next opening (t -5.8). Size decides: under 10% new shares nothing, 15 to 25% -5.5%, above 25% -7.3%. Do not buy. Few can be borrowed for a short."
+  n: 586
+  sure: solid
+  years: "2013-2026"
+  report: new_shares.md
+- id: japan_warrants_end
+  event: "A Japanese company reports that all warrants with a moving exercise price are used up: the seller is gone"
+  then: "Nothing: -0.1% in 20 sessions after costs, middle case -3.5%. The last ones go in a jump of 19.5%, the notice marks its peak, and one company in five starts again within half a year."
+  n: 409
+  sure: nothing
+  years: "2013-2026"
+  report: new_shares.md
 - id: nordic_notice
   event: "A company in Sweden, Denmark, Finland or Norway publishes a notice (manager's trade, own purchases, big holder, order, inside information)"
   then: "Nothing after the next opening: none of 666 kinds of headline since 2015 held in both halves (828,000 notices). What it means for another company is not tested."
@@ -969,7 +990,7 @@ counted:
   then: "+9.8% on average for small holders who swapped; fewer than the 40 cases asked for."
   n: 12
   sure: leaning
-  years: "2009-2026"
+  years: "2010-2026"
   report: "forced_dates.md"
 - id: small_holders_cashed_out
   event: "A company plans a reverse split that pays small holders out in cash"
