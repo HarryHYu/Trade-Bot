@@ -1,16 +1,16 @@
 {
- "at": "2026-12-28T23:42:30",
- "started": "2026-12-28T23:40:30",
- "code": "bc09f380aa",
+ "at": "2026-12-28T23:52:30",
+ "started": "2026-12-28T23:50:30",
+ "code": "b0d7ed18c4",
  "items_24h": {
-  "notices/AU": 303,
+  "notices/AU": 304,
   "notices/HK": 285,
-  "news/consumer-heat": 144,
+  "news/consumer-heat": 146,
   "notices/FR": 131,
   "notices/NORDIC": 130,
   "notices/JP": 113,
   "news/strikes": 91,
-  "news/supply-shocks": 85,
+  "news/supply-shocks": 86,
   "news/cyber": 62,
   "gnews-oil": 60,
   "news/Hong Kong AI shares lock-up January 2027": 58,
@@ -18,12 +18,12 @@
   "news/Turing AI data Chinese labs": 53,
   "news/trade-rules": 51,
   "news/Cogent Communications asset sale": 50,
-  "news/chips": 48,
+  "news/chips": 49,
   "notices/TW": 45,
   "notices/NO": 42,
-  "news/recalls": 41,
+  "news/recalls": 40,
   "sec/8-K": 40,
-  "gnews-roblox": 37,
+  "gnews-roblox": 38,
   "news/UKMTO tanker struck Hormuz": 35,
   "notices/KR": 34,
   "news/AfterQuery China sales": 33,
@@ -47,14 +47,14 @@
  "decisions_24h": {
   "armed": 2,
   "card_joined": 73,
-  "card_made": 144,
+  "card_made": 142,
   "card_read": 24,
   "card_repeat": 16,
   "emergency_check": 7,
-  "evaluated": 33,
+  "evaluated": 32,
   "fast_lane": 4,
   "hedge": 2,
-  "inbox_imported": 27,
+  "inbox_imported": 30,
   "lead_dismissed": 12,
   "looked_back": 12,
   "proposal_blocked": 1,
@@ -77,8 +77,8 @@
    0.28
   ],
   "evaluate": [
-   33,
-   1.3
+   32,
+   1.272
   ],
   "evaluate_emergency": [
    7,
@@ -141,48 +141,44 @@
    0.026
   ],
   "triage": [
-   2423,
-   0.642
+   2429,
+   0.643
   ]
  },
  "items_1h": {
   "news/Cogent Communications asset sale": 50,
   "news/Cogent Communications CCOI refinancing": 18,
-  "notices/AU": 15,
-  "news/UKMTO tanker struck Hormuz": 10,
+  "notices/AU": 14,
+  "news/UKMTO tanker struck Hormuz": 8,
   "news/supply-shocks": 8,
-  "news/consumer-heat": 5,
+  "news/consumer-heat": 7,
   "news/oil-supply": 5,
   "news/Cogent Communications lenders restructur": 4,
-  "news/UKMTO tanker struck": 4,
+  "gnews-roblox": 3,
   "news/chips": 3,
-  "gnews-roblox": 2,
   "news/Anthropic covered interest TeraWulf": 2,
-  "news/FOMC December 9 hike": 2,
   "news/Nscale financing": 2,
   "news/TeraWulf notes pricing": 2,
   "news/TeraWulf pricing senior secured notes": 2,
-  "news/UKMTO tanker Hormuz": 2,
-  "news/cyber": 2,
-  "notices/HK": 2,
+  "news/UKMTO tanker struck": 2,
+  "news/diesel crack spread": 2,
   "sec/4": 2,
   "gnews-oil": 1,
-  "news/Blaize 8-K": 1,
   "news/Core Scientific equity offering": 1,
+  "news/Core Scientific project bond pricing": 1,
   "news/CoreWeave bonds / CoreWeave CDS": 1,
-  "news/CoreWeave bonds yield": 1
+  "news/CoreWeave loan launch": 1,
+  "news/CoreWeave term loan priced": 1,
+  "news/DataOne Vineland": 1,
+  "news/David Jones preferred bidder": 1
  },
  "leads_1h": {
-  "analysis/new": 1,
-  "official/new": 14
+  "official/new": 13
  },
  "decisions_1h": {
   "emergency_check": 1,
-  "inbox_imported": 4,
-  "proposed": 1,
-  "source_added": 3,
-  "thesis_killed": 1,
-  "thesis_opened": 1
+  "inbox_imported": 6,
+  "thesis_killed": 1
  },
  "spend_1h": {
   "evaluate_emergency": [
@@ -190,18 +186,18 @@
    0.007
   ],
   "triage": [
-   91,
-   0.027
+   83,
+   0.024
   ]
  },
- "untriaged": 0,
+ "untriaged": 1,
  "missions_24h": {
   "done": 203
  },
  "missions_waiting": 3,
  "opus_queue": {
   "waiting": 1,
-  "oldest_hours": 3.2,
+  "oldest_hours": 3.4,
   "in_work": 0
  },
  "health": {},
@@ -411,37 +407,39 @@
   "review": 1.28
  },
  "cards_24h": {
-  "made": 144,
+  "made": 142,
   "by": {
-   "sonnet": 35,
    "event": 29,
+   "sonnet": 33,
    "free": 32,
    "link": 21,
    "security": 11,
    "chain": 16
   },
   "now": {
-   "read": 89,
+   "read": 87,
    "out": 45,
    "unread": 2,
    "new": 7,
    "ready": 1
   },
   "empty": {
-   "link": 12,
-   "size": 46,
-   "settles": 15,
+   "settles": 13,
+   "size": 44,
+   "link": 10,
    "source": 9,
    "seen": 7
   },
   "waiting": 1
  },
- "borrow_list": 19078,
+ "borrow_list": 19079,
  "borrow_lists_abroad": {
   "HK": 701,
-  "T": 520,
+  "T": 516,
   "AX": 199
  },
  "disk_free_gb": 91.1,
- "errors_since_start": {}
+ "errors_since_start": {
+  "tradebot.inbox.import_inbox:174 WARNING": 1
+ }
 }
