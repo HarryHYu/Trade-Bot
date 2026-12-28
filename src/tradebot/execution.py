@@ -365,7 +365,7 @@ def execute_approved() -> int:
                 log.exception("no price to compare with the limit of %s, again on the next pass", p.symbol)
                 continue
             try:
-                why = ("its idea was dropped meanwhile" if th and th.status != "open" else None) or _chasing_now(br, p) or _out_of_reach(br, p) or (borrow.refusal(p.symbol, p.qty) if p.side == "sell" else next((f"not buying: {x}" for x in facts.no_buy(p.symbol)), None))
+                why = ("its idea was dropped meanwhile" if th and th.status != "open" else None) or _chasing_now(br, p) or _out_of_reach(br, p) or (_loan(p, th) if p.side == "sell" else next((f"not buying: {x}" for x in facts.no_buy(p.symbol)), None))
                 full = None if why else _no_room(br, p, th)
                 if full and utcnow() - (simbroker.session_start(p.symbol) or dt.datetime.min) < WAIT_FOR_ROOM:
                     continue            # what leaves at the open has not all traded yet
@@ -404,6 +404,13 @@ def execute_approved() -> int:
                 with session() as db:
                     db.get(Proposal, p.id).note = f"submit error: {e}"
     return n
+
+
+def _loan(p: Proposal, th: Thesis | None) -> str | None:
+    """Why the shares for a short cannot be borrowed as the order is about to go out. A rule decides in the evening: by the open the fee may be past its limit, and then the trade is no longer the tested one."""
+    limit = (th.meta or {}).get("max_borrow_fee_pct") if th else None
+    lent = borrow.look(p.symbol) if limit else None
+    return f"borrowing costs {lent[0]:.0f}% a year by now, the rule allows {limit:g}%" if lent and lent[0] > limit else borrow.refusal(p.symbol, p.qty)
 
 
 def _hold_until(symbol: str, filled: dt.datetime, days: float) -> dt.datetime:

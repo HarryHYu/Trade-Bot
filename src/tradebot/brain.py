@@ -133,7 +133,7 @@ Method:
    - reaction: when the market does see it, how will it interpret it? For binary events (FDA, court, licence) weigh the
      record (advisory votes, prior rejections, rescue changes to the filing): they are rarely coin flips. For results
      days: a price that slid or climbed over the month before says nothing either way (26,000 cases since 2022), judge by the leading data.
-   Then the desk's own count: name the line of WHAT WE COUNTED that fits this kind of event, size of company and daily swing, with its number, or write "none fits". If the line says that
+   Then the desk's own count: name the line of WHAT WE COUNTED that fits this kind of event, size of company and daily swing, by its name, or write "none fits". If the line says that
    nothing usually happens, or the opposite of your idea, give the fact (with number or date) that is true here and was not true of those cases. Without one it is a watch, however good the story.
 4. Name the catalyst that forces repricing, and the kill criteria that would prove you wrong.
 5. List what the desk should keep watching for this driver (monitor): news search queries and specific URLs
@@ -327,7 +327,8 @@ def fill_rest(out: ThesisOut, note: str) -> ThesisOut:
     except Exception:
         log.exception("%s: the verdict keeps its holes", out.ticker)
         return out
-    new = {k: v for k, v in r.model_dump().items() if v and not (k == "kill_criteria" and out.kill_criteria) and not (k.startswith("stop_") and out.has_thesis)}
+    new = {k: v for k, v in r.model_dump().items() if v and not (k == "kill_criteria" and out.kill_criteria) and not (k.startswith("stop_") and out.has_thesis)
+           and not (k == "count_says" and out.count_says != "not stated") and not (k == "this_time" and a_fact(out.this_time))}      # what the note said stands
     return out.model_copy(update=new)
 
 
@@ -600,7 +601,7 @@ def _research_lead(lead_id: int, fast: bool = False) -> int | None:
     try:
         if tier == "watch" and out.triggers:
             from . import armed
-            armed.arm(tid, out.triggers)
+            armed.arm(tid, [t for t in out.triggers if t.kind != "price" or not against_our_count(out)])      # a price is no fact that makes this case different
     except Exception:
         log.exception("triggers of thesis %s could not be armed", tid)
     from . import recorder

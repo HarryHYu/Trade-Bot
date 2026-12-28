@@ -399,3 +399,10 @@ def test_the_index_must_have_closed_too_before_an_idea_is_settled(tmp_path, monk
 
 def test_a_coin_is_measured_against_bitcoin():
     assert [ledger.benchmark_for(s) for s in ("LIT39125-USD", "BTC-USD", "3260.TWO", "CL=F", "NVDA", "BRK-B")] == ["BTC-USD", "SPY", "^TWII", "SPY", "SPY", "SPY"]
+
+
+def test_a_second_trade_of_a_rule_gets_its_own_line(tmp_path, monkeypatch):
+    _setup(tmp_path, monkeypatch)
+    add = lambda day, tid: ledger.add_lead("XYZ", "avoid", day, "new shares", ref=22.0, source="new_shares", thesis_id=tid)["id"]
+    first = add("2026-12-21", 1)
+    assert add("2026-12-22", 1) == first and add("2026-12-29", 2) != first        # the first short is closed, the next filing opened another within two weeks

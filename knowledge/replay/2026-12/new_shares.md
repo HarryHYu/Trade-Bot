@@ -308,3 +308,22 @@ The wilder the share, the more a sale of new shares costs it, step by step; the 
 **Changed:** range of 26 to 40%: half the money, and only where borrowing costs at most 50% a year (it earned +4.2% before borrowing; if only half of that is real, a dear loan eats it). 40% and more: as before.
 **Honest:** seen on the same years as everything else here, so expect half. About 20 to 40 such shorts a year, fewer once the broker has none to lend.
 Scripts: `score_new_shares_smaller.py.txt`, `score_new_shares_by_range.py.txt`.
+
+## Is it the filing, or do such shares simply fall? (28 December 2026, 15:10 UTC)
+All forms and all 8-K items in the shares with a range of 40% and more ($5+, $20M+ a day, since 2018), measured like the live rule: short ten sessions, stop, 0.6% costs, 100% a year for borrowing.
+Marks first: t 3.3 (about 25 forms), four points better than equally wild shares without any paper that brings shares, both halves. My guess: the prospectuses 424B3 and 424B5 as well, nothing else.
+
+| filing | shorts | average | t (months) | to 2022 / since |
+|---|---|---|---|---|
+| **no such paper (equally wild)** | 888 | **+0.6%** | 0.4 | -3.4 / +4.4% |
+| S-1 | 37 | +17.8% | 4.4 | +15.6 / +19.2% |
+| registration effective | 70 | +15.0% | 4.6 | +7.0 / +21.3% |
+| private sale (8-K 3.02) | 84 | +15.0% | 4.4 | +15.1 / +14.9% |
+| 6-K of a foreign company, any content | 108 | +10.4% | 3.0 | +4.2 / +13.2% |
+| prospectus 424B5 | 57 | +8.4% | 1.8 | +3.2 / +13.4% |
+| results, contracts, other news (8-K 2.02, 1.01, 8.01) | 40 to 95 | -1.3 to +3.3% | up to 1.0 | |
+| insiders' trades (Form 4) | 134 | -9.4% | -2.7 | -11.7 / -6.3% |
+
+So the fall comes with the filing, not with the wildness: the three papers of the live rule stand alone and nothing else passes. Whoever is short such a share without one of these papers earns nothing. My guess about 424B5 was
+right in size but not proven; 424B3 has too few cases. Foreign companies' 6-Ks come close: they hold sales of shares among much else, and picking those out by their words failed yesterday's mark.
+Script: `score_wild_shares_all_forms.py.txt`.

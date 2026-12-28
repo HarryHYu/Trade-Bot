@@ -617,7 +617,7 @@ def faults(r: Any, facts: dict[str, Any], max_days: int = 42) -> list[str]:
         out.append(f"by_date: a day between {today + dt.timedelta(days=1)} and {today + dt.timedelta(days=max_days)}, as YYYY-MM-DD")
     if len(r.falsifier.strip()) < 15:
         out.append("falsifier: name the event that would show the reason was wrong")
-    none = re.match(r"\W*none (of them )?fits?\b", r.before.strip(), re.I) if hasattr(r, "before") else None
+    none = re.match(r"\W*(none|no (\w+ )?line)\b", r.before.strip(), re.I) if hasattr(r, "before") else None
     if hasattr(r, "before") and bool(none) != (r.count_says == "none_fits"):
         out.append(f"count_says is '{r.count_says}', but under 'before' you " + ("say that no line fits" if none else "name a line, or do not begin with 'none fits:'") + ": which is it?")
     if r.trade and r.count_says in ("nothing", "against") and (len(r.this_time.strip()) < 25 or not a_fact(r.this_time)):

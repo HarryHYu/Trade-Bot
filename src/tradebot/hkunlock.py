@@ -231,7 +231,8 @@ def run() -> list[int]:
                         kill_criteria=["The old holders promise to keep their shares for longer", "A takeover offer or a trading halt"],
                         summary=f"{tk}: {driver}. It trades only in Hong Kong. 42 such shares then did 13% worse than other young listings within five sessions, seven in ten fell, a few crashes made most of it.",
                         evidence=[{"url": REPORT.format(y=x["listed"].year), "note": f"listed {x['listed']}, turnover HK${turn / 1e6:.0f}M a day"}],
-                        meta={"source": "hk_unlock", "full_diligence_done": True, "enter": "next_open", "no_prediction": True, "time_stop_days": days, "exits": c["exits"]})
+                        meta={"source": "hk_unlock", "full_diligence_done": True, "enter": "next_open", "no_prediction": True, "time_stop_days": days, "exits": c["exits"],
+                              "max_borrow_fee_pct": c["max_borrow_fee_pct"]})
             db.add(th)
             db.flush()
             log_decision(db, "thesis_opened", th.id, tier="small", ticker=tk, summary=th.summary, source="hk_unlock")

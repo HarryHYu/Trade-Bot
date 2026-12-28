@@ -346,7 +346,8 @@ def _fade(s: str, day: dt.date, kind: str, last: bool = True) -> list[int]:
         th = Thesis(ticker=s, security_type=kind, direction="short", tier="small", probability=.65, expected_move_pct=10, horizon_days=7, checks=[], catalysts=[],
                     driver=driver, mechanism=mechanism, kill_criteria=["A takeover offer above the price"], summary=summary,
                     evidence=[{"note": f"run {run_:.2f}, day {move:.2f}, ${dv / 1e6:.0f}M a day, borrow {lend[0]:.0f}% a year, {lend[1]:,} shares" + (", no US quarterly numbers" if bare else "")}],
-                    meta={"source": kind, "full_diligence_done": True, "enter": "next_open", "no_prediction": True, "time_stop_days": c["time_stop_days"], "exits": exits})
+                    meta={"source": kind, "full_diligence_done": True, "enter": "next_open", "no_prediction": True, "time_stop_days": c["time_stop_days"], "exits": exits,
+                          "max_borrow_fee_pct": c["max_borrow_fee_pct"]})
         db.add(th)
         db.flush()
         log_decision(db, "thesis_opened", th.id, tier="small", ticker=s, summary=th.summary, source=kind)

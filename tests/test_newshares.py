@@ -6,7 +6,7 @@ import pytest
 from tradebot import borrow, db, execution, filings, ledger, market, newshares, recorder, simbroker
 
 NOW = dt.datetime(2026, 12, 24, 1, 0)                     # evening of 23 December in New York
-CFG = dict(enabled=True, min_daily_swing_pct=6, min_dollar_volume_usd=2e7, min_price=5, dedupe_days=14, flag_days=7, ban_days=28, max_borrow_fee_pct=100, max_quarters_of_cash=4, max_open=8, time_stop_days=5,
+CFG = dict(enabled=True, min_daily_swing_pct=6, min_dollar_volume_usd=2e7, min_price=5, flag_days=7, ban_days=28, max_borrow_fee_pct=100, max_quarters_of_cash=4, max_open=8, time_stop_days=5,
            time_stop_days_registration=10, min_range_pct=26, exits={"stop_atr_mult": 2.0, "risk_multiplier": 1.0}, widest={"from_range_pct": 40, "max_borrow_fee_pct": 150, "exits": {"risk_multiplier": 1.5}})
 
 
@@ -95,6 +95,7 @@ def test_the_next_filing_counts_once_the_short_is_closed_but_not_while_it_is_ope
     later(3, "S-1"); seen_now(3)
     assert newshares.run() == []                                                   # still open
     with db.session() as s:
+        db.rules_todo(s, {first: None})
         p = s.scalars(db.select(db.Proposal)).one(); p.state, p.closed_at = "closed", NOW + dt.timedelta(days=7)
     later(8, "S-1/A"); seen_now(8)
     second, = newshares.run()
@@ -241,8 +242,60 @@ def test_without_a_borrow_list_the_filing_is_looked_at_again(world, monkeypatch)
     assert len(newshares.run()) == 1 and newshares.run() == []
 
 
-def test_rows_from_before_the_change_do_not_block_a_real_signal():
-    assert not newshares._done_with({"what": "424B5 (share sale prospectus)"}) and newshares._done_with({"what": "S-1 (registration of new shares)"})
+def _wide(rng):
+    return lambda tk, *a, **k: {"wild": True, "swing": 9.4, "range": rng, "dv": 9e7, "price": 20}
+
+
+def test_a_refused_filing_does_not_silence_the_company(world, monkeypatch):
+    """Until 28 December 2026 a registration that came while the share was too calm, or cost too much to borrow, used up the company's turn for two weeks."""
+    monkeypatch.setattr(newshares, "check", _wide(21))
+    item("WILD", "S-1")
+    assert newshares.run() == [] and "range" in world_rejects[0][3]
+    monkeypatch.setattr(newshares, "check", _wide(49))
+    item("WILD", "S-1/A")
+    first, = newshares.run()
+    item("WILD", "EFFECT")
+    assert newshares.run() == []                                       # its order is still being made
+    with db.session() as s:
+        db.rules_todo(s, {first: None})
+        s.add(db.Proposal(thesis_id=first, symbol="WILD", side="sell", qty=1, entry_ref_price=20, notional=20, state="canceled", client_order_id="x"))
+        s.get(db.Thesis, first).status = "rejected"
+    item("WILD", "S-1/A")
+    assert len(newshares.run()) == 1                                   # the order never went out: the next filing counts
+
+
+def test_two_filings_of_one_evening_bring_one_order(world):
+    item("WILD", "S-1"), item("WILD", "8-K", ["3.02"]), item("WILD", "EFFECT")
+    assert len(newshares.run()) == 1 and newshares.run() == []
+
+
+@pytest.mark.parametrize("due, kept", [(dt.datetime(2026, 12, 24, 14, 30), True), (dt.datetime(2026, 12, 28, 14, 30), False)])
+def test_a_filing_on_the_shorts_last_evening_keeps_it_open(world, monkeypatch, due, kept):
+    monkeypatch.setattr(newshares, "check", _wide(45))
+    item("WILD", "8-K", ["3.02"])
+    first, = newshares.run()
+    with db.session() as s:
+        db.rules_todo(s, {first: None})
+        s.add(db.Proposal(thesis_id=first, symbol="WILD", side="sell", qty=1, entry_ref_price=20, notional=20, state="filled", client_order_id="x", hold_until=due))
+    item("WILD", "S-1")
+    assert newshares.run() == []
+    with db.session() as s:
+        until = s.scalars(db.select(db.Proposal.hold_until)).one()
+    assert until == (dt.datetime(2027, 1, 11, 14, 30) if kept else due)         # ten sessions after the opening at which it was to leave
+    item("WILD", "EFFECT")
+    assert newshares.run() == []
+
+
+def test_a_fee_that_rose_overnight_stops_the_short_at_the_open(world, monkeypatch):
+    monkeypatch.setattr(newshares, "check", _wide(45))
+    item("WILD", "S-1")
+    tid, = newshares.run()
+    p = db.Proposal(symbol="WILD", side="sell", qty=10)
+    with db.session() as s:
+        th = s.get(db.Thesis, tid)
+    assert th.meta["max_borrow_fee_pct"] == 150 and execution._loan(p, th) is None
+    monkeypatch.setattr(borrow, "table", lambda: {"WILD": (400.0, 50000)})
+    assert "400% a year" in execution._loan(p, th) and execution._loan(p, None) is None        # an idea without a limit is refused only when nothing is lent
 
 
 def test_a_listing_notice_or_resale_prospectus_only_warns(world):
@@ -269,9 +322,11 @@ def test_a_later_warning_counts_after_a_harmless_filing_and_each_filing_is_looke
     assert "listing rule" in newshares.flag("CALM") and len(asked) == 3
 
 
-def test_a_filing_for_new_shares_bans_buying_for_a_month_but_a_second_short_is_possible_after_two_weeks(world, monkeypatch):
+def test_a_filing_for_new_shares_bans_buying_for_a_month_but_a_second_short_is_possible(world, monkeypatch):
     item("WILD", "S-1")
-    assert len(newshares.run()) == 1
+    first, = newshares.run()
+    with db.session() as s:
+        db.rules_todo(s, {first: None})                     # its order was made, filled and closed long ago
     later = NOW + dt.timedelta(days=20)
     monkeypatch.setattr(newshares, "utcnow", lambda: later)
     assert "718" in newshares.flag("WILD") and newshares.run() == []

@@ -375,3 +375,24 @@ def test_flags_that_came_during_the_last_look_are_seen_in_the_next(world):
     with db.session() as s:
         db.kv_set(s, "evaluate_last", db.utcnow().isoformat())
     assert lid in evaluate._context(db.utcnow())[1]
+
+
+def test_a_price_does_not_order_what_our_count_forbids(world, monkeypatch):
+    """An idea our count speaks against is only watched. Its price trigger ordered it all the same a day later; an event that really happens still may."""
+    price = brain.Trigger(kind="price", direction="long", op="close_above", level=10, description="closes above 10")
+    event = brain.Trigger(kind="event", direction="long", keywords=["xyz", "contract", "signed"], description="the contract is signed")
+    out = brain.ThesisOut(has_thesis=True, ticker="XYZ", security_type="t", driver="d", mechanism="m", direction="long", probability=.6, expected_move_pct=9, horizon_days=9, checks=[], catalysts=[],
+                          kill_criteria=["k"], hedge_idea="", situation_updates=[], summary="s", should_happen="The ministry signs the contract with X", by_date="2027-01-20", count_says="nothing",
+                          diligence=dict(filings_reviewed="", earnings_quality="", product_scope="", buyer_channel="", materiality="", competition="", consensus_and_guidance="", unverified=[]),
+                          triggers=[price, event])
+    armed_with = []
+    from tradebot import armed
+    monkeypatch.setattr(brain, "_extract", lambda note: out)
+    monkeypatch.setattr(brain, "fill_rest", lambda o, n: o)
+    monkeypatch.setattr(armed, "arm", lambda tid, triggers: armed_with.extend(triggers))
+    with db.session() as s:
+        lead = _pick(s, "XYZ", .9)
+    tid = brain.research_lead(lead)
+    with db.session() as s:
+        assert s.get(db.Thesis, tid).tier == "watch"
+    assert armed_with == [event]

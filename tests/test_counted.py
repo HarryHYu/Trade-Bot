@@ -22,7 +22,7 @@ def test_every_line_can_be_checked():
 
 def test_the_readers_and_the_research_see_the_table_the_scouts_do_not():
     table = knowledge.counted()
-    assert table.count("\n") == len(ROWS) and table.split("\n")[1].startswith("1. ") and "None cases" not in table and "[[" not in table
+    assert table.count("\n") == len(ROWS) and table.split("\n")[1].startswith(ROWS[0]["id"] + ": ") and "None cases" not in table and "[[" not in table
     assert knowledge.with_counts(cards.READ_SYSTEM).startswith(cards.READ_SYSTEM) and knowledge.with_counts("x").endswith(table)
     assert not any("WHAT WE COUNTED" in str(v) for m in (explore,) for k, v in vars(m).items() if k.isupper())        # they are to find what nobody has counted yet
     assert "WHAT WE COUNTED" in next(q["ask"] for q in cards.questions() if q["key"] == "before")
@@ -42,6 +42,6 @@ def test_what_all_lines_say_together_stands_above_them():
 
 
 def test_a_line_without_a_number_of_cases_does_not_invent_one(monkeypatch):
-    monkeypatch.setattr(knowledge, "load_yaml", lambda name: {"counted": [{"event": "It  rains", "then": "Fell\n 2%", "n": None, "sure": "odd"}, {"event": "b", "then": "c", "n": 4, "sure": "solid"}]})
-    assert knowledge.counted().split("\n")[1:] == ["1. It rains -> Fell 2% [not proven]", "2. b -> c [4 cases, tested twice]"]
+    monkeypatch.setattr(knowledge, "load_yaml", lambda name: {"counted": [{"id": "rain", "event": "It  rains", "then": "Fell\n 2%", "n": None, "sure": "odd"}, {"id": "b_b", "event": "b", "then": "c", "n": 4, "sure": "solid"}]})
+    assert knowledge.counted().split("\n")[1:] == ["rain: It rains -> Fell 2% [not proven]", "b_b: b -> c [4 cases, tested twice]"]
     assert brain.with_counts is knowledge.with_counts

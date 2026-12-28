@@ -58,7 +58,7 @@ questions:
     ask: "From that share: by how much should the stock move, how much has it moved since the last close before the news, and what is left? Write the sum."
     because: "'priced in' was the least reliable reason for a rejection: 12 of 32 wrong ones, mostly without a look at the price"
   - key: before
-    ask: "How often has this been seen before, and what did the share do then? If a line of WHAT WE COUNTED fits this event, give its number, say what fits and what does not, and what followed. If none fits, begin with 'none fits:' and the kind of event in under ten words, as a line of the table would put it; then two or three past cases with company, year and what the share did next, or say that you know of none."
+    ask: "How often has this been seen before, and what did the share do then? If a line of WHAT WE COUNTED fits this event, give its name, say what fits and what does not, and what followed. If none fits, begin with 'none fits:' and the kind of event in under ten words, as a line of the table would put it; then two or three past cases with company, year and what the share did next, or say that you know of none."
     because: "by 28 December 2026 the desk had counted dozens of kinds of events over years; apart from a few warnings the readers never saw those numbers"
   - key: unseen
     ask: "What do others not see, or read wrongly, and who still has to buy or sell because of it?"

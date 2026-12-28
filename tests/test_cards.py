@@ -750,6 +750,32 @@ def test_opus_answers_to_our_own_count_too():
     assert not brain.against_our_count(says(has_thesis=False, count_says="nothing"))
 
 
+def test_what_the_note_said_about_our_count_is_not_written_over(monkeypatch):
+    """Asked for a missing date, the cheap model also filled in a new answer to the count, and with it a trade became a watch, or a watch a trade."""
+    base = dict(has_thesis=True, ticker="X", security_type="t", driver="d", mechanism="m", direction="long", probability=.6, expected_move_pct=9, horizon_days=9, checks=[], catalysts=[],
+                kill_criteria=["k"], hedge_idea="", situation_updates=[], summary="s", should_happen="The ministry signs the contract with X", by_date="",
+                diligence=dict(filings_reviewed="", earnings_quality="", product_scope="", buyer_channel="", materiality="", competition="", consensus_and_guidance="", unverified=[]))
+    rest = dict(should_happen="", by_date="2027-01-20", p_happens=.6, kill_criteria=["k"], stop_kind="none", stop_fact="")
+    fact = "the contract is 140% of last year's sales, $310M"
+
+    def fill(says, this, new, new_this):
+        monkeypatch.setattr(brain, "claude", lambda: type("C", (), {"parse": lambda self, *a, **k: brain.Rest(**rest, count_says=new, this_time=new_this)})())
+        return brain.fill_rest(brain.ThesisOut(**base, count_says=says, this_time=this), "n")
+    r = fill("nothing", fact, "nothing", "it is much bigger than usual")
+    assert r.by_date == "2027-01-20" and r.this_time == fact and not brain.against_our_count(r)
+    assert fill("for", "", "nothing", "").count_says == "for"
+    assert brain.against_our_count(fill("against", "", "none_fits", "")) and not brain.against_our_count(fill("against", "", "against", fact))
+    assert fill("not stated", "", "none_fits", "").count_says == "none_fits"
+
+
+@pytest.mark.parametrize("before, says, fine", [
+    ("None of the lines fits: a glue plant burns down. BASF fell 1% in 2016", "none_fits", True), ("**No line fits**, a dam breaks. Vale fell 24% in January 2019", "none_fits", True),
+    ("none: a dam breaks. Vale fell 24% in January 2019", "none_fits", True), ("nordic_notice fits. It then fell 3%", "for", True),
+    ("nordic_notice is near, but the size differs. It then fell 3%", "none_fits", False), ("None fits: a dam breaks. Vale fell 24% in 2019", "for", False)])
+def test_no_line_fits_may_be_said_in_other_words(before, says, fine):
+    assert (cards.faults(answer(cards.read_form(), "C1", before=before, count_says=says), {}) == []) == fine
+
+
 def test_sonnet_passes_on_with_a_fact_or_the_idea_gets_a_card(desk, monkeypatch, tmp_path):
     P = evaluate.Passed
     out = evaluate.Shortlist(candidates=[], passed_on=[

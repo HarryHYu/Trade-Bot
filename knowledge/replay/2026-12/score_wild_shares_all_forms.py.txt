@@ -1,0 +1,60 @@
+exec(open("smallwide/t.py").read().split('def cases2')[0])
+# wide[i,k]: share qualifies on the day before entry k
+TR=np.fmax(H[:,1:]-L[:,1:],np.fmax(abs(H[:,1:]-Cl[:,:-1]),abs(L[:,1:]-Cl[:,:-1])))/Cl[:,1:]; TR=np.pad(TR,((0,0),(1,0)),constant_values=np.nan)
+fin=np.isfinite(TR); cs=np.cumsum(np.where(fin,TR,0),1); cn=np.cumsum(fin,1); RG=np.full_like(Cl,np.nan)      # range known before session k
+RG[:,21:]=2*(cs[:,20:-1]-cs[:,:-21])/np.maximum(cn[:,20:-1]-cn[:,:-21],1)
+Q=np.zeros((N,ND),bool); Q[:,62:]=(SW[:,61:-1]>=.06)&(TO[:,61:-1]>=2e7)&(P[:,61:-1]>=5)&(RG[:,62:]>=.40)&np.isfinite(O[:,62:]); Q[[TI[x] for x in("IWM","SPY","QQQ","XBI")]]=False
+h0=bisect.bisect_left(days,"2018-01-01"); Q[:,:h0]=False; Q[:,ND-10:]=False
+print("share-days this wide:",Q.sum(),"shares:",Q.any(1).sum(), "check",round(float(RG[TI['UMAC'],bisect.bisect_left(days,'2024-12-18')]),3),round(float(rng(TI['UMAC'],bisect.bisect_left(days,'2024-12-18'))),3))
+memo={}
+def res(i,k):
+    if (i,k) not in memo:
+        s=sum(a+m for _,a,m in path(i,k,10,2,1.0,.006)); l=CF[i,k+9]/O[i,k]-1-.006-(CF[IW,k+9]/(O[IW,k] if np.isfinite(O[IW,k]) else CF[IW,k-1])-1); memo[(i,k)]=(s,l)
+    return memo[(i,k)]
+E_=CC.defaultdict(lambda:CC.defaultdict(set))
+for a,b,c in EV:
+    b=int(b)
+    if b<ND and Q[a,b]: E_[FO[c]][int(a)].add(b)
+allf=CC.defaultdict(lambda:np.zeros((N,ND),bool))
+LIVE=set(RULE); SUP={"S-1","S-1/A","F-1","F-1/A","S-1MEF","EFFECT","424B3","424B4","424B5","424B7","424B2","S-3","S-3/A","S-3ASR","F-3","F-3/A","F-3ASR"}
+live=np.zeros((N,ND),bool); sup=np.zeros((N,ND),bool)
+for a,b,c in EV:
+    if b<ND:
+        if FO[c] in LIVE: live[a,b]=True
+        if FO[c] in SUP: sup[a,b]=True
+for i,D_ in ev.items():
+    for k in D_: live[i,k]=True; sup[i,k]=True
+for i,fo,it,ac,fd,an in json.load(open("items8k/k8.json")):
+    if fo!="8-K": continue
+    t=dt.datetime.fromisoformat(ac.replace("Z","+00:00")).astimezone(NY); d0=t.date().isoformat()
+    k=bisect.bisect_left(days,d0) if (t.hour,t.minute)<(9,25) else bisect.bisect_right(days,d0)
+    if k<ND:
+        if "3.02" in it: live[i,k]=sup[i,k]=True
+        if Q[i,k]:
+            for x in it.split(","):
+                if x!="9.01": E_["8-K "+x][i].add(k)
+def near(M,back,fwd):       # any True in [k-back,k+fwd]
+    c=np.pad(np.cumsum(M,1),((0,0),(1,0))); k=np.arange(ND); return c[:,np.minimum(k+fwd+1,ND)]-c[:,np.maximum(k-back,0)]>0
+nl,ns=near(live,10,5),near(sup,10,0)
+# yardstick: every tenth session of such a share without any supply paper
+pl=[]; 
+for i in np.where((Q&~ns).any(1))[0]:
+    last=-99
+    for k in np.where(Q[i]&~ns[i])[0]:
+        if k-last>=10: last=k; pl.append((k,*res(i,k),T[i]))
+def pr(nm,X,j):
+    v=np.array([z[j] for z in X]); ks=[z[0] for z in X]; m,t,G=tstat(v,[mo(k) for k in ks]); h=[100*np.mean([z[j] for z in X if a<=days[z[0]]<b] or [np.nan]) for a,b in (("2018","2023"),("2023","2027"))]
+    return f"{100*m:+6.1f} (t {t:+4.1f}, mid {100*np.median(v):+5.1f}, {h[0]:+5.1f}/{h[1]:+5.1f})"
+yS,yL=np.mean([z[1] for z in pl]),np.mean([z[2] for z in pl]); print("YARDSTICK no paper: n",len(pl),"shares",len({z[3] for z in pl}),"short",pr("",pl,1),"| long",pr("",pl,2))
+rows=[]
+for f,D_ in E_.items():
+    X=[]
+    for i,ks in D_.items():
+        last=-99
+        for k in sorted(ks):
+            if k-last<10 or (f not in LIVE and f!="8-K 3.02" and nl[i,k]): continue
+            last=k; X.append((k,*res(i,k),T[i]))
+    if len(X)>=25: rows.append((f,X))
+rows.sort(key=lambda r:-np.mean([z[1] for z in r[1]]))
+for f,X in rows:
+    s,l=np.mean([z[1] for z in X]),np.mean([z[2] for z in X]); print(f"{f:16s} n {len(X):4d} shares {len({z[3] for z in X}):4d} SHORT {pr('',X,1)} over yardstick {100*(s-yS):+5.1f} | LONG {pr('',X,2)} {100*(l-yL):+5.1f}")

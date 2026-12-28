@@ -15,8 +15,6 @@ import logging
 import math
 from typing import Any
 
-from sqlalchemy import func
-
 from . import borrow, cash, ledger
 from .config import load_yaml
 from .db import Item, Proposal, Thesis, kv_get, kv_set, log_decision, rules_todo, select, session, utcnow
@@ -34,7 +32,7 @@ KEY = "newshares_seen"
 
 
 def _cfg() -> dict[str, Any]:
-    return {"enabled": False, "min_daily_swing_pct": 6.0, "min_dollar_volume_usd": 2e7, "min_price": 5.0, "dedupe_days": 14, "flag_days": 7, "ban_days": 28,
+    return {"enabled": False, "min_daily_swing_pct": 6.0, "min_dollar_volume_usd": 2e7, "min_price": 5.0, "flag_days": 7, "ban_days": 28,
             "max_borrow_fee_pct": 50, "max_quarters_of_cash": 4, "max_open": 8, "time_stop_days": 5,
             "time_stop_days_registration": 10, "min_range_pct": 26, "exits": {}, "widest": {"from_range_pct": 40, "max_borrow_fee_pct": 150, "exits": {"risk_multiplier": 1.5}}} | (load_yaml("strategy.yaml").get("new_shares") or {})
 
@@ -101,26 +99,25 @@ def _banned(tk: str, row: dict[str, Any]) -> bool:
     return bool(row["wild"] and flag(tk) and not row["what"].startswith(tuple(KNOWN)))
 
 
-def _done_with(row: dict[str, Any]) -> bool:
-    return row.get("short", not row.get("what", "").startswith(("424B", "8-K 3.01", "S-3", "F-3", "POS AM")))
-
-
 def run() -> list[int]:
     """Look at new-share filings since the last bell. Returns ids of new theses."""
     c = _cfg()
     if not c["enabled"]:
         return []
     now, made = utcnow(), []
-    fresh = (now - dt.timedelta(days=c["dedupe_days"])).isoformat()
     with session() as db:
-        seen = {k: v for k, v in _seen(db).items() if v["at"] >= (now - dt.timedelta(days=max(c["dedupe_days"], c["ban_days"]))).isoformat()}
+        seen = {k: v for k, v in _seen(db).items() if v["at"] >= (now - dt.timedelta(days=max(14, c["ban_days"]))).isoformat()}
         rows = [(i.id, i.meta["ticker"].upper(), i.meta["form"], i.meta.get("items") or [], i.published_at or i.observed_at, i.url) for i in
                 db.scalars(select(Item).where(Item.source.startswith("sec/"), Item.observed_at >= now - dt.timedelta(days=4)).order_by(Item.id))
                 if (i.meta or {}).get("ticker") and what((i.meta or {}).get("form", ""), (i.meta or {}).get("items") or [])]
-        # A short that is closed again leaves room for the next filing inside the two weeks: 38 such second shorts since 2018 made +14.7% each (t 6.5, both halves), often the
-        # registration of shares that were sold privately a week before. A filing while the short is still open changes nothing (85 cases, +1.0%, chance).
-        free = {tk for tk, at in db.execute(select(Proposal.symbol, func.max(Proposal.closed_at)).join(Thesis, Proposal.thesis_id == Thesis.id).where(
-            Thesis.security_type == "new shares", Proposal.role == "main", Proposal.state == "closed").group_by(Proposal.symbol)) if at and tk in seen and at.isoformat() > seen[tk]["at"]}
+        # Only a short that is on its way or open keeps the company's next filing out (85 cases, +1.0%, chance). Once it is closed the next one counts: 38 such second shorts since 2018 made
+        # +14.7% each (t 6.5, both halves), often the registration of shares that were sold privately a week before. Nor does a filing that was refused, or whose order never came about,
+        # silence the company for two weeks, as it did until 28 December 2026: the tests looked at every filing.
+        ours = db.execute(select(Proposal.symbol, Proposal.id, Proposal.state, Proposal.hold_until).join(Thesis, Proposal.thesis_id == Thesis.id).where(
+            Thesis.security_type == "new shares", Proposal.role == "main", Proposal.state.in_(("proposed", "approved", "submitted", "filled")))).all()
+        waiting = [int(t) for t in rules_todo(db)]
+        busy = {x[0] for x in ours} | set(db.scalars(select(Thesis.ticker).where(Thesis.id.in_(waiting), Thesis.security_type == "new shares", Thesis.status == "open")))
+        leaving = {tk: pid for tk, pid, state, until in ours if state == "filled" and until and now <= until <= now + dt.timedelta(hours=17)}      # out at the next opening
     failed: set[str] = set()
     for iid, tk, form, items, filed, url in rows:
         if tk in failed:           # after a failed look the stock's later filings wait too, or this one would be passed over
@@ -128,7 +125,7 @@ def run() -> list[int]:
         words = what(form, items)
         form = "8-K 3.01" if words == WARN["8-K 3.01"] else form
         short, old = form not in WARN, seen.get(tk)
-        if old and (iid <= old.get("id", 0) or (old["at"] >= fresh and _done_with(old) and tk not in free if short else _banned(tk, old))):      # a warning does not use up the stock's turn
+        if old and (iid <= old.get("id", 0) or (tk in busy and tk not in leaving if short else _banned(tk, old))):
             continue
         try:
             k = check(tk, filed, LOOSER.get(form), late_too=True)
@@ -162,6 +159,14 @@ def run() -> list[int]:
         if why:
             ledger.reject(tk, "short", "new_shares", why, f"{form}, {words}")      # still tracked, to see what the unborrowable ones do
             continue
+        if tk in leaving:                  # the test closed the old short and opened a new one at the same bell: here it simply stays, without paying for both
+            from .execution import _hold_until
+            with session() as db:
+                p = db.get(Proposal, leaving.pop(tk))
+                p.hold_until = _hold_until(tk, p.hold_until, days)
+                log_decision(db, "kept_longer", p.id, ticker=tk, until=f"{p.hold_until:%Y-%m-%d}", reason=f"{form}, {words}")
+            continue
+        busy.add(tk)                       # its other filings of the same evening bring no second order
         with session() as db:
             th = Thesis(ticker=tk, security_type="new shares", direction="short", tier="small", probability=.62, expected_move_pct=4,
                         horizon_days=14 if days > 5 else 7, checks=[], catalysts=[], driver=f"Files to issue new shares: {form}, {words}",
@@ -169,7 +174,8 @@ def run() -> list[int]:
                         kill_criteria=["The offering is withdrawn"], summary=f"{tk} filed {form} on {filed:%Y-%m-%d}. Stocks this wild then fell 3 to 6% more than "
                         "their lookalikes over five sessions, the widest most of all.", evidence=[{"url": url, "note": json.dumps(k)}],
                         meta={"source": "new_shares", "item_id": iid, "full_diligence_done": True, "enter": "next_open", "no_prediction": True,
-                              "time_stop_days": days, "exits": c["exits"] | wide.get("exits", {})})
+                              "time_stop_days": days, "exits": c["exits"] | wide.get("exits", {}),
+                              "max_borrow_fee_pct": wide.get("max_borrow_fee_pct", c["max_borrow_fee_pct"])})
             db.add(th)
             db.flush()
             log_decision(db, "thesis_opened", th.id, tier="small", ticker=tk, summary=th.summary, source="new_shares")

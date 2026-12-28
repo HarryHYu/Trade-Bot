@@ -82,10 +82,10 @@ def counted() -> str:
         return ""
     one = lambda text: " ".join(str(text).split())
     many = lambda r: f"{r['n']} cases, " if r.get("n") else ""
-    line = lambda i, r: f"{i}. {one(r['event'])} -> {one(r['then'])} [{many(r)}{SURE.get(str(r.get('sure')), 'not proven')}]"
+    line = lambda r: f"{r.get('id', 'no name')}: {one(r['event'])} -> {one(r['then'])} [{many(r)}{SURE.get(str(r.get('sure')), 'not proven')}]"
     return ("WHAT WE COUNTED (our own tests on past years; the share against similar shares, from the moment one could act). An event has to fit the line in kind, size of company and "
             "daily swing, not only sound like it. A line gives the usual case: say what is different this time if you go against it."
-            + "".join(f" {one(t)}" for t in file.get("in_short") or []) + "\n" + "\n".join(line(i, r) for i, r in enumerate(rows, 1)))
+            + "".join(f" {one(t)}" for t in file.get("in_short") or []) + "\n" + "\n".join(map(line, rows)))
 
 
 def with_counts(system: str) -> str:
