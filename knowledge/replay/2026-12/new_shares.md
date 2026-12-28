@@ -260,7 +260,7 @@ Guess: forced buying lifts them. **Wrong way round:** from the next opening $5+ 
 **No short:** with a stop +5.1% in ten sessions at 50% a year (+0.1% to 2021), +1.8% at 150%, -3.1% at 300%, and a share on this list is one that nobody can lend; that is why it is on the list. The live rule's shorts did better on listed shares (+7.2 against +1.5% in five sessions, 88 cases), so the rule does not avoid them: the broker's list decides.
 Script: `score_undelivered.py.txt`.
 
-## How big may it get? Written down before the first live trade of the new rule (28 December 2026, 15:02 UTC)
+## How big may it get? Written down before the first live trade of the new rule (28 December 2026, 15:01 UTC)
 
 The rule as it runs now, day by day through the whole account since 2018 (419 shorts, eight at most, borrowing at 100% a year, `score_new_shares_size.py.txt`):
 

@@ -1,0 +1,31 @@
+import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from run import *
+import pickle
+print('hayauma check: starts after 3 Apr 2023',val[0],'found in official',val[1],'missing',val[2],'| official starts',val[3],'of these with prices but not in hayauma',val[4])
+for k,v in sorted(cnt.items()): print('  ',k,v)
+print('kept, with prices',collections.Counter((e['kind'],e['src']) for e in K))
+for k,s in sorted(gone.items()): print('  no price, kind',k,len(s),'shares')
+rows=[]
+for e in K:
+    if e['kind']=='1' and e['src']=='haya' and val[1]<.9*val[0]: continue
+    r=one(e['kind'],e['i'],e['ent']); 
+    if r is None: cnt['not measurable '+e['kind']]+=1; continue
+    r.update(e); r['date']=dstr(e['ent']); r['wk']=wk(e['ent']); f=one(e['kind'],e['i'],e['ent']-40)
+    r['false']=f; p=np.load(J+f"/px/{e['code']}.npz"); q=np.where(p['d']==cal[e['ent']])[0]
+    r['onepx']=bool(len(q) and p['h'][q[0]]==p['l'][q[0]]); i,t=e['i'],e['ent']; m=t-1
+    ac=A[i,m:t+20]/C[i,m:t+20]; r['exdiv']=bool(len(ac)>1 and np.nanmax(np.abs(np.diff(np.log(ac))))>5e-4)
+    r['path']=[float(A[i,m+s]/A[i,m]-1) if 0<=m+s<T else np.nan for s in range(-10,21)]
+    r['mpath']=None; rows.append(r)
+P=pool(); print('pool C',P.shape); sp=P[:,:6].std(0)
+MK={}
+for r in rows:
+    if r['kind'] not in('1','1up'): continue
+    i,m=r['i'],r['m']; x=np.array([LT[i,m],LS[i,m],R5[i,m],R20[i,m],LX[i,m],DEV[i,m]])
+    if not np.isfinite(x).all(): continue
+    d=(((P[:,:6]-x)/sp)**2).sum(1); o=np.argpartition(d,10)[:10]; r['C']={h:P[o,6+j].mean() for j,h in enumerate(H)}; r['Cbal']=P[o,:6].mean(0).tolist(); r['Cx']=x.tolist()
+    r['mk']={}
+    for h in H:
+        if h in r['ret']:
+            if (r['ent'],h) not in MK: MK[(r['ent'],h)]=mkt(r['ent'],h)
+            r['mk'][h]=MK[(r['ent'],h)]
+pickle.dump((rows,dict(cnt)),open(B+'/rows.pkl','wb')); print('rows',len(rows),{k:v for k,v in cnt.items() if 'measurable' in k})

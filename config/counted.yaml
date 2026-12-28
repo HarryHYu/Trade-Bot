@@ -831,6 +831,20 @@ counted:
   sure: nothing
   years: "2015-2026"
   report: "forced_dates.md"
+- id: tokyo_credit_brake_on
+  event: "Tokyo: buying a hot share on credit needs a higher deposit, or selling it short on credit is stopped"
+  then: "Nothing to trade: from the next opening 0.0% in ten sessions for large ones with the deposit (127), -2.4% where short selling is stopped (50, not proven, no squeeze). Part of the fall is gone by the first opening."
+  n: 1803
+  sure: nothing
+  years: "2019-2026"
+  report: "who_may_not_trade.md"
+- id: tokyo_credit_brake_lifted
+  event: "Tokyo: the extra deposit for buying a hot share on credit is lifted again"
+  then: "Do not buy: -5.9% behind similar shares in ten sessions (smaller ones, t -7.3, every year), -5.4% for large ones. A short is not proven (+4.7%, t 2.3) and most can hardly be borrowed."
+  n: 533
+  sure: solid
+  years: "2019-2026"
+  report: "who_may_not_trade.md"
 - id: nordic_notice
   event: "A company in Sweden, Denmark, Finland or Norway publishes a notice (manager's trade, own purchases, big holder, order, inside information)"
   then: "Nothing after the next opening: none of 666 kinds of headline since 2015 held in both halves (828,000 notices). What it means for another company is not tested."
