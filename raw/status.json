@@ -1,22 +1,22 @@
 {
- "at": "2026-12-28T15:22:30",
- "started": "2026-12-28T15:20:31",
- "code": "3ea571e2ae",
+ "at": "2026-12-28T15:32:31",
+ "started": "2026-12-28T15:30:32",
+ "code": "09957b7d37",
  "items_24h": {
   "notices/HK": 270,
   "notices/AU": 166,
   "notices/NORDIC": 120,
   "notices/JP": 113,
-  "news/consumer-heat": 99,
+  "news/consumer-heat": 100,
   "news/cyber": 76,
-  "news/strikes": 68,
-  "news/supply-shocks": 62,
+  "news/strikes": 69,
+  "news/supply-shocks": 63,
   "notices/FR": 58,
   "news/Hong Kong AI shares lock-up January 2027": 56,
-  "gnews-oil": 50,
+  "gnews-oil": 51,
   "news/oil-supply": 49,
+  "news/trade-rules": 42,
   "news/chips": 41,
-  "news/trade-rules": 40,
   "news/box-office": 39,
   "reuters-business": 36,
   "notices/NO": 34,
@@ -26,8 +26,8 @@
   "roblox/top-playing-now": 24,
   "sec/6-K": 24,
   "steam/players": 24,
-  "news/IREN financing": 22,
-  "gnews-roblox": 21
+  "news/IREN financing": 23,
+  "gnews-roblox": 22
  },
  "leads_24h": {
   "analysis/reviewed": 1,
@@ -39,14 +39,14 @@
   "official/new": 5,
   "official/reviewed": 85,
   "recap_or_promo/reviewed": 1,
-  "rumour/new": 1,
+  "rumour/new": 2,
   "rumour/reviewed": 13,
   "witness/new": 1,
   "witness/reviewed": 2
  },
  "decisions_24h": {
-  "card_joined": 87,
-  "card_made": 163,
+  "card_joined": 84,
+  "card_made": 162,
   "card_read": 24,
   "card_repeat": 18,
   "emergency_check": 4,
@@ -66,12 +66,12 @@
  },
  "spend_24h": {
   "direct": [
-   13,
-   1.293
+   12,
+   1.217
   ],
   "dossier": [
-   184,
-   0.297
+   175,
+   0.287
   ],
   "evaluate": [
    38,
@@ -86,8 +86,8 @@
    0.0
   ],
   "explore": [
-   1487,
-   4.208
+   1436,
+   4.106
   ],
   "explore_lookup": [
    159,
@@ -130,41 +130,41 @@
    0.017
   ],
   "triage": [
-   1807,
-   0.498
+   1817,
+   0.501
   ]
  },
  "items_1h": {
   "notices/FR": 58,
-  "notices/HK": 21,
-  "gnews-oil": 9,
-  "news/supply-shocks": 8,
-  "news/consumer-heat": 7,
+  "notices/HK": 17,
+  "gnews-oil": 10,
+  "news/supply-shocks": 9,
+  "news/consumer-heat": 8,
   "news/cyber": 7,
   "news/strikes": 6,
-  "news/Icahn Enterprises exchange offer": 5,
-  "news/Icahn Enterprises tender results": 5,
-  "news/takeovers": 4,
+  "news/trade-rules": 4,
   "news/Strategy 8-K preferred repurchase": 3,
-  "news/Bass Pro Sportsman's Warehouse FTC": 2,
+  "news/takeovers": 3,
+  "gnews-roblox": 2,
   "news/Imperial Brands Altria extension": 2,
   "news/Imperial Brands due diligence": 2,
   "news/Japan Tobacco Imperial": 2,
   "news/Strategy 8-K bitcoin sold": 2,
   "news/municipal bond tax exemption bill": 2,
-  "news/plant-outages": 2,
   "news/recalls": 2,
-  "news/short-reports": 2,
-  "news/trade-rules": 2,
   "reuters-business": 2,
-  "gnews-roblox": 1,
-  "news/Baltic Exchange tanker report TD3C": 1,
-  "news/Bloom Energy 8-K": 1
+  "news/Bloom Energy 8-K": 1,
+  "news/Bloom Energy 8-K order": 1,
+  "news/CoreWeave equity offering": 1,
+  "news/CoreWeave missed payment": 1,
+  "news/Entity List Malaysia Singapore AI server": 1,
+  "news/Hormuz LNG tanker": 1,
+  "news/Hormuz reopen agreement Iran US": 1
  },
  "leads_1h": {
   "official/new": 5,
-  "official/reviewed": 4,
-  "rumour/new": 1,
+  "official/reviewed": 1,
+  "rumour/new": 2,
   "witness/new": 1
  },
  "decisions_1h": {
@@ -172,9 +172,7 @@
   "card_made": 20,
   "card_repeat": 1,
   "evaluated": 1,
-  "hedge": 2,
-  "proposal_blocked": 1,
-  "submitted": 8
+  "submitted": 1
  },
  "spend_1h": {
   "direct": [
@@ -194,13 +192,13 @@
    0.664
   ],
   "triage": [
-   165,
-   0.044
+   160,
+   0.043
   ]
  },
  "untriaged": 2,
  "missions_24h": {
-  "done": 183
+  "done": 174
  },
  "missions_waiting": 5,
  "opus_queue": {
@@ -359,7 +357,7 @@
  ],
  "allowance_usd": {
   "day": 25.69,
-  "left": 13.11,
+  "left": 13.1,
   "readers": 3.25,
   "explore": 1.57,
   "evaluate": 0.87,
@@ -367,32 +365,32 @@
   "review": 1.28
  },
  "cards_24h": {
-  "made": 163,
+  "made": 162,
   "by": {
-   "free": 30,
    "sonnet": 39,
    "event": 30,
+   "free": 29,
    "chain": 23,
    "link": 29,
    "theme": 3,
    "security": 9
   },
   "now": {
-   "ready": 50,
+   "ready": 49,
    "out": 35,
    "new": 63,
    "read": 15
   },
   "empty": {
-   "size": 60,
    "source": 16,
    "seen": 14,
    "link": 21,
+   "size": 59,
    "settles": 27
   },
   "waiting": 98
  },
- "borrow_list": 18937,
+ "borrow_list": 18927,
  "borrow_lists_abroad": {
   "HK": 705,
   "T": 748,
