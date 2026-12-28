@@ -1,0 +1,36 @@
+import numpy as np,warnings,sys; warnings.simplefilter("ignore")
+D=sys.argv[1]; FX={"hkfactory":1/7.8,"aufactory":.7,"nordfactory":.1}[D]
+PH={"hkfactory":["[Placing]","[Issue of Shares under a General Mandate]"],"aufactory":["[Placement]"],"nordfactory":["directed share issue","private placement","riktad nyemission","rights issue","företrädesemission"]}[D]
+z=np.load(f"../{D}/ev.npz"); m=np.load(f"../{D}/mat.npz"); p=[str(x) for x in z["phr"]]; ids=[p.index(x) for x in PH if x in p]; print(D,PH,"found",len(ids))
+O,C,V,DV=[m[k].astype(float) for k in("O","C","V","DIV")]; O[~(O>0)]=np.nan; C[~(C>0)]=np.nan; V=np.nan_to_num(V); DV=np.nan_to_num(DV); N,ND=C.shape; days=np.array([str(d) for d in m["days"]])
+fx=np.full(N,FX)
+if D=="nordfactory": nm=[str(s) for s in m["names"]]; fx=np.array([1.1 if s.endswith(".HE") else .15 if s.endswith(".CO") else .1 for s in nm])
+fr=z["rows"]; rows=np.unique(fr[np.isin(fr[:,1],ids),0]); E=z["E"][rows]
+CF=C.copy()
+for j in range(1,ND): k=np.isnan(CF[:,j]); CF[k,j]=CF[k,j-1]
+r=np.full((N,ND),np.nan); r[:,1:]=CF[:,1:]/CF[:,:-1]-1; r[(V<=0)]=np.nan; jump=(r>3)|(r<-.75)
+val=C*V*fx[:,None]
+from numpy.lib.stride_tricks import sliding_window_view as sw
+W=np.full((N,ND),np.nan); T=np.full((N,ND),np.nan)
+W[:,21:]=np.nanmean(sw(np.abs(r),20,axis=1)[:,1:-1],axis=-1)[:,:ND-21]; T[:,21:]=np.nanmedian(np.nan_to_num(sw(val,20,axis=1)[:,1:-1]),axis=-1)[:,:ND-21]
+ev=np.zeros((N,ND),bool); ev[E[:,0],E[:,1]]=True
+c=np.cumsum(ev,1); near=np.zeros((N,ND),bool); near[:,20:]=(c[:,20:]-c[:,:-20])>0; near[:,:20]=c[:,:20]>0           # notice in the last 20 sessions incl. today
+prev=np.zeros((N,ND),bool); prev[:,1:]=near[:,:-1]; first=ev&~prev
+CD=np.cumsum(DV,1); JC=np.cumsum(jump,1); g=np.digitize(W,[.03,.06]); G=["calm <3%","3-6%","6%+"]
+H=(5,10,20); X={}
+for h in H:
+    R=np.full((N,ND),np.nan); R[:,:ND-h+1]=(CF[:,h-1:]+CD[:,h-1:]-CD[:,:ND-h+1])/O[:,:ND-h+1]-1; b=np.zeros((N,ND)); b[:,:ND-h+1]=JC[:,h-1:]-JC[:,:ND-h+1]; R[b>0]=np.nan; X[h]=np.minimum(R,2)
+ok=np.isfinite(O)&(V>0)&(O*fx[:,None]>.01)
+mon=np.array([d[:7] for d in days])
+def tm(x,k):
+    u,i=np.unique(k,return_inverse=True); s=np.bincount(i,x-x.mean()); n=len(x); return x.mean()/np.sqrt((s**2).sum()*len(u)/max(len(u)-1,1))*n
+for lim in (1e6,5e6):
+    base=ok&(T>=lim)&np.isfinite(W); print(f"--- turnover ${lim/1e6:.0f}M+ a day"); print("group      | n | "+" | ".join(f"{h} s: raw, vs same wildness, t, median, <=2020, >=2021" for h in H))
+    for q in range(3):
+        out=[]; n=0
+        for h in H:
+            B=np.where(base&(g==q)&~near,X[h],np.nan); cnt=np.isfinite(B).sum(0); bm=np.nanmean(B,0); bm[cnt<5]=np.nan
+            mm={u:np.nanmean(B[:,mon==u]) for u in np.unique(mon)}; bm=np.where(np.isfinite(bm),bm,[mm[u] for u in mon])
+            i,j=np.where(first&base&(g==q)&np.isfinite(X[h])); x=X[h][i,j]-bm[j]; k=np.isfinite(x); i,j,x=i[k],j[k],x[k]; n=len(x)
+            y=days[j]<"2021"; out.append(f"{X[h][i,j].mean()*100:+.1f} {x.mean()*100:+.1f} t{tm(x,mon[j]):+.1f} med{np.median(x)*100:+.1f} {x[y].mean()*100:+.1f}/{x[~y].mean()*100:+.1f}" if n>9 else f"n={n}")
+        print(f"{G[q]:9s} | {n} | "+" | ".join(out)+f" | wild alone 5s {np.nanmean(np.where(base&(g==q)&~near,X[5],np.nan))*100:+.2f}")

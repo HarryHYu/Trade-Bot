@@ -183,3 +183,19 @@ By stop distance, ten sessions: under 26% +4.1 / +3.8% (to 2021 / since), middle
 **What this means for the size.** The bot sizes by the stop (0.5% of the account at two ranges, at most 1.5%), so the best cases get the smallest positions. With the same money in every trade (2% of the account) the same shorts would have made 7.1% of the account a year instead of 3.4, with a worst fall of 7.5% instead of 4.6% (per unit of fall: better, 0.95 against 0.74).
 **Not changed yet:** a test on 24 December with older cases (2015 to May 2021, two of the forms) had failed. Two independent checks are running, one of them on 2010 to 2017.
 Weak: borrowing fees of the past are not known; the wildest shares are the dearest. At 250% a year the +9.4% would be about +5%.
+
+## The same in other countries? (28 December 2026)
+
+Rule, guess and mark written before the numbers (`score_wild_abroad.py.txt`). First notice of a sale of new shares in 20 sessions, shares above $1M a day, from the next opening, against equally wild shares of the same market without such a notice. Wild = moves 6% or more on an average day.
+
+| | calm (under 3%) | 3 to 6% | **6% and more** |
+|---|---|---|---|
+| Australia ("Placement"), 5 sessions | +0.2% (186) | -2.4% (116, t -2.9) | **-7.3% (51, t -3.9)**, to 2020 -7.2, since -7.3 |
+| Australia, 10 sessions | +0.7% | -2.6% | -7.8% (t -3.3) |
+| Hong Kong (placing, general mandate), 5 sessions | -0.4% (1,309) | +0.6% (543) | +3.5% (146); to 2020 +7.7, since -0.4 |
+| Nordics (directed issue, rights issue), 5 sessions | -1.3% (111, t -3.0) | -2.5% (20) | too few |
+
+**Australia passes the mark (3 points, t 2, both halves, 40+ cases): the same step pattern as in the United States.** Nothing happens in the first two sessions; the fall comes in sessions 3 to 10, when the new shares are handed out and may be sold. 76% fell more than their peers. False dates 40 sessions earlier: +3.5%. Equally wild Australian shares without a placing rose 0.8%.
+Weak: half of the cases are from shares of $1 to 2M a day; above $2M a day -6.4% (27, t -2.5), but +0.3% in the nine cases to 2020. Borrowing small Australian shares is rarely possible.
+**Hong Kong fails, and points the other way before 2021** (small companies there place shares with friends of the house).
+Used for: a line in the readers' table (do not buy a wild Australian share in the ten sessions after a placing). No short rule.
