@@ -1,0 +1,122 @@
+
+# ===== RULE.md
+# # Tax selling in preferred shares and exchange-traded notes ($25 papers). Written 12:58:42 UTC 28 December 2026, before any price
+# Why: city-bond funds that fell during the year are sold by private holders in December and come back in January (+3 to +4% in 20 sessions). Preferred shares and baby bonds have the same holders, cannot really be sold short and are too small for professionals. By our guess of today (forced_dates.md) the same must happen here.
+# UNIVERSE: everything on today's official lists of the American exchanges whose name says preferred, depositary shares, notes due, debentures, and whose price lies between $8 and $30 on the day (called or dead ones are missing).
+# At least 200 sessions of prices, on 90% of the last 60 sessions traded, turnover on average at least $100,000 a day.
+# DECISION: close of the fourth last session of December (this year today, 28 December). LOSER: price 10% or more below the price 250 sessions before. Buy at the next opening, sell at the close 20 sessions after the decision day. Costs 0.6% there and back. Distributions not counted (say so; they add about 0.5%).
+# MEASURE: losers minus all other papers of the universe (not down 10%) on the same days; losers alone; other months (same rule on the fourth last session of January to November). One year one vote, years with at least 5 losers; 2006 to 2025.
+# PASS: losers minus others at least +1.5% after costs, t at least 2.7, 70% of years positive, last ten years at least +1.5%; alone at least +2.0%; other months at least 1.5 points lower. Without 2008 still at least +1.2%.
+# Second case, needs t 3.0: only papers with a turnover of $1M a day or more (what we may really buy). Beside it: 5 and 10 sessions; losers of 20%+.
+# Funds of them that can be bought: PFF, PGX, PFFA (described only).
+# Change 12:59:01 UTC, still no price loaded: the New York list is closed to programs; its preferred shares come from the SEC's ticker file instead (tickers with -P). Notes listed in New York are missing.
+
+# ===== RULE2.md
+# # Second look, written 13:00:17 UTC 28 December 2026, after the first result (t 0.8, failed), so the bar is higher
+# Question: is anything left of the losers' gain after taking out what Treasuries, junk bonds and shares did in the same days?
+# Every loser: weekly returns of the 250 sessions before the decision on TLT, HYG and SPY (ridge, small); what is left over 20 sessions from the opening after the decision = own return minus the three betas times their returns (from the same opening).
+# The same for the others (not down 10%) and for other months. Years 2008 to 2025, one year one vote, at least 5 losers.
+# PASS: left over at least +2.0% after costs for the losers, t at least 3.0, 80% of years positive, at least 1.5 points more than in other months. If it passes, a small trade in a fund (PFF or PFFA) or five large papers at the next opening; it shares its reason with XMPT, so together no more than one normal position.
+# Beside it: PFF and PFFA themselves, the same way, all years; and only the years in which half the papers were down 10% (2018, 2022: too few to prove anything).
+
+# ===== pull.py
+import json,ssl,time,urllib.request,urllib.error,os,concurrent.futures as cf,datetime as dt
+ctx=ssl.create_default_context(cafile="/root/.ccr/ca-bundle.crt")
+def px(s):
+    f=f"px/{s}.json"
+    if os.path.exists(f): return 0
+    for k in range(7):
+        try:
+            d=json.loads(urllib.request.urlopen(urllib.request.Request(f"https://query1.finance.yahoo.com/v8/finance/chart/{s}?period1=1072915200&period2=1798502400&interval=1d",headers={"User-Agent":"Mozilla/5.0"}),timeout=30,context=ctx).read())["chart"]["result"][0]
+            off=d["meta"]["gmtoffset"]; q=d["indicators"]["quote"][0]; t=d.get("timestamp") or []
+            json.dump([[str(dt.date.fromtimestamp(a+off)),o,c,v] for a,o,c,v in zip(t,q.get("open",[]),q.get("close",[]),q.get("volume",[])) if c],open(f,"w")); return 1
+        except urllib.error.HTTPError as e:
+            if e.code in(400,404): json.dump([],open(f,"w")); return 2
+            time.sleep(3+3*k)
+        except Exception: time.sleep(1+k)
+    return -1
+t=time.time(); S=[s for s,_ in json.load(open("all.json"))]+["SPY","PFF","PGX","PFFA"]
+with cf.ThreadPoolExecutor(7) as ex: r=list(ex.map(px,S))
+print({k:r.count(k) for k in set(r)},round(time.time()-t),"s")
+
+# ===== score.py
+import json,os,numpy as np,collections as C
+S=json.load(open("all.json")); spy=json.load(open("px/SPY.json")); cal=[r[0] for r in spy]; ix={d:i for i,d in enumerate(cal)}; N=len(cal)
+codes=[];O=[];K=[];V=[]; short=0
+for s,n in S:
+    r=json.load(open(f"px/{s}.json"))
+    if len(r)<60: short+=1; continue
+    o=np.full(N,np.nan);k=np.full(N,np.nan);v=np.zeros(N)
+    for d,a,b,c in r:
+        i=ix.get(d)
+        if i is not None: o[i]=a or np.nan;k[i]=b;v[i]=c or 0
+    codes.append(s);O.append(o);K.append(k);V.append(v)
+O,K,V=map(np.array,(O,K,V)); KF=K.copy()
+for j in range(1,N): m=np.isnan(KF[:,j]); KF[m,j]=KF[m,j-1]
+TV=np.nan_to_num(K)*V; TR=(V>0)&np.isfinite(K)
+ym=C.defaultdict(list); [ym[(int(d[:4]),int(d[5:7]))].append(i) for i,d in enumerate(cal)]
+def trade(y,m,h=20,down=-.10,lo=1e5,nth=4,how="open",full=False):
+    L=ym.get((y,m),[])
+    if len(L)<15: return None
+    j=L[-nth]
+    if j<250 or j+h>=N: return None
+    p=K[:,j]; tv=TV[:,j-59:j+1].mean(axis=1); ok=(p>=8)&(p<=30)&(tv>=lo)&(TR[:,j-59:j+1].mean(axis=1)>=.9)&(np.isfinite(K[:,j-250:j+1]).sum(axis=1)>=200)
+    p0=O[:,j+1] if how=="open" else p; p0=np.where(np.isfinite(p0),p0,np.nan); ok&=np.isfinite(p0)
+    r=KF[:,j+h]/p0-1; ch=p/KF[:,j-250]-1; a=ok&(ch<=down); b=ok&(ch>-.10)
+    if a.sum()<5 or b.sum()<5: return None
+    if full: return [(codes[q],round(100*r[q],1)) for q in np.where(a)[0]]
+    return r[a].mean()-.006-r[b].mean(), r[a].mean()-.006, a.sum(), b.sum(), np.median(r[a])-.006-np.median(r[b])
+T=lambda v:v.mean()/v.std(ddof=1)*len(v)**.5 if len(v)>2 else float("nan")
+def show(t,lst=False,**kw):
+    v=[(y,x) for y in range(2005,2026) if (x:=trade(y,12,**kw))]
+    if len(v)<3: print(f"{t:36s} only {len(v)} years"); return
+    d=np.array([x[0] for _,x in v]); a=np.array([x[1] for _,x in v]); la=np.array([x[0] for y,x in v if y>=2016]); w8=np.array([x[0] for y,x in v if y!=2008]); f=[x for y in range(2005,2027) for m in range(1,12) if (x:=trade(y,m,**kw))]; fd=np.array([x[0] for x in f]); fa=np.array([x[1] for x in f])
+    print(f"{t:36s} years {len(d):2d} losers/yr {np.mean([x[2] for _,x in v]):3.0f} | minus others {100*d.mean():+.2f}% (t {T(d):+.1f}) pos {100*(d>0).mean():3.0f}% middle {100*np.mean([x[4] for _,x in v]):+.2f}% | last ten {100*la.mean():+.2f}% ({len(la)}) | without 2008 {100*w8.mean():+.2f}% (t {T(w8):+.1f}) | alone {100*a.mean():+.2f}% (t {T(a):+.1f}) pos {100*(a>0).mean():.0f}% | other months {100*fd.mean():+.2f} / {100*fa.mean():+.2f}% (n {len(fd)})")
+    if lst: print("     ",[(y,round(100*x[0],1),round(100*x[1],1),int(x[2])) for y,x in v])
+print(len(codes),"papers with prices, too short:",short,cal[0],cal[-1])
+show("MAIN losers 10%+",True); show("turnover $1M+",True,lo=1e6); show("5 sessions",h=5); show("10 sessions",h=10); show("losers 20%+",down=-.2); show("sixth last session",nth=6); show("last session",nth=1); show("bought at the close",how="close")
+for s in ("PFF","PGX","PFFA"):
+    r={d:(o,c) for d,o,c,_ in json.load(open(f"px/{s}.json"))}; out=[];oth=[]
+    for (y,m),L in ym.items():
+        if len(L)<15 or L[-4]+20>=N: continue
+        a,b=r.get(cal[L[-4]+1]),r.get(cal[L[-4]+20])
+        if a and b and a[0]: (out if m==12 else oth).append((y,100*(b[1]/a[0]-1)))
+    x=np.array([q for _,q in out]); z=np.array([q for _,q in oth]); print(s,f"December {x.mean():+.2f}% (t {T(x):+.1f}, {len(x)} years) other months {z.mean():+.2f}%",[(y,round(q,1)) for y,q in out])
+j=N-1; tv=TV[:,j-59:j+1].mean(axis=1); ch=K[:,j]/KF[:,j-250]-1; q=[(codes[i],round(float(K[i,j]),2),round(100*float(ch[i])),round(float(tv[i])/1e6,2)) for i in range(len(codes)) if np.isfinite(K[i,j]) and 8<=K[i,j]<=30 and ch[i]<=-.10 and tv[i]>=1e5]
+print("now down 10%+:",len(q),"of",int(((K[:,j]>=8)&(K[:,j]<=30)&(tv>=1e5)).sum()),sorted(q,key=lambda x:-x[3])[:30])
+
+# ===== score2.py
+import io,contextlib
+with contextlib.redirect_stdout(io.StringIO()): from score import *
+from pull import px
+for s in("TLT","HYG"): px(s)
+def fund(s):
+    o=np.full(N,np.nan);k=np.full(N,np.nan)
+    for d,a,b,_ in json.load(open(f"px/{s}.json")):
+        if d in ix: o[ix[d]]=a or np.nan;k[ix[d]]=b
+    for j in range(1,N):
+        if np.isnan(k[j]): k[j]=k[j-1]
+    return o,k
+F={s:fund(s) for s in("TLT","HYG","SPY","PFF","PFFA","PGX","MUB","XMPT") if px(s)>=0}; X3=("TLT","HYG","SPY")
+def beta(kk,j):
+    w=np.arange(j-245,j+1,5); f=np.array([F[s][1][w[1:]]/F[s][1][w[:-1]]-1 for s in X3]).T; y=kk[w[1:]]/kk[w[:-1]]-1; g=np.isfinite(y)&np.isfinite(f).all(axis=1)
+    if g.sum()<30: return None
+    A=f[g]-f[g].mean(0); b=y[g]-y[g].mean(); return np.linalg.solve(A.T@A+1e-4*np.eye(3)*g.sum()/50,A.T@b)
+def left(o,kk,j,h=20):
+    b=beta(kk,j)
+    if b is None or not np.isfinite(o[j+1]): return None
+    return kk[j+h]/o[j+1]-1-sum(q*(F[s][1][j+h]/F[s][0][j+1]-1) for q,s in zip(b,X3))
+def year(y,m,h=20,nth=4,lo=1e5):
+    L=ym.get((y,m),[]); 
+    if len(L)<15 or (j:=L[-nth])<260 or j+h>=N or not np.isfinite(F["HYG"][1][j-245]): return None
+    p=K[:,j]; tv=TV[:,j-59:j+1].mean(axis=1); ok=(p>=8)&(p<=30)&(tv>=lo)&(TR[:,j-59:j+1].mean(axis=1)>=.9)&(np.isfinite(K[:,j-250:j+1]).sum(axis=1)>=200)&np.isfinite(O[:,j+1]); ch=p/KF[:,j-250]-1
+    a=[x for i in np.where(ok&(ch<=-.1))[0] if (x:=left(O[i],KF[i],j,h)) is not None]; b=[x for i in np.where(ok&(ch>-.1))[0] if (x:=left(O[i],KF[i],j,h)) is not None]
+    return (np.mean(a)-.006 if len(a)>=5 else np.nan, np.mean(b)-.006 if len(b)>=5 else np.nan, len(a), np.median(a)-.006 if len(a)>=5 else np.nan)
+for h,nth in((20,4),(20,1),(10,4)):
+    v=[(y,x) for y in range(2008,2026) if (x:=year(y,12,h,nth))]; a=np.array([x[0] for _,x in v]); b=np.array([x[1] for _,x in v]); o=np.array([x[0] for y in range(2008,2027) for m in range(1,12) if (x:=year(y,m,h,nth))]); a1=a[np.isfinite(a)]; o1=o[np.isfinite(o)]; b1=b[np.isfinite(b)]
+    print(f"{h} sessions from {nth}. last: losers left over {100*a1.mean():+.2f}% (t {T(a1):+.1f}, {len(a1)} years, {100*(a1>0).mean():.0f}% up) | others {100*b1.mean():+.2f}% (t {T(b1):+.1f}, {len(b1)}) | losers other months {100*o1.mean():+.2f}% (n {len(o1)})")
+    print("    ",[(y,round(100*x[0],1),round(100*x[3],1),x[2]) for y,x in v if np.isfinite(x[0])])
+for s in("PFF","PFFA","PGX"):
+    o,k=F[s]; r=[(y,left(o,k,ym[(y,12)][-4])) for y in range(2008,2026) if np.isfinite(k[ym[(y,12)][-4]-245])]; r=[(y,x) for y,x in r if x is not None]; z=[left(o,k,L[-4]) for (y,m),L in ym.items() if m<12 and len(L)>14 and L[-4]>260 and L[-4]+20<N and np.isfinite(k[L[-4]-245]) and np.isfinite(F["HYG"][1][L[-4]-245])]; z=np.array([x for x in z if x is not None]); x=np.array([q for _,q in r])
+    print(s,f"left over {100*x.mean():+.2f}% (t {T(x):+.1f}, {len(x)}) other months {100*z.mean():+.2f}%",[(y,round(100*q,1)) for y,q in r])
+j=N-1; print("this year so far (250 sessions):",{s:round(100*(F[s][1][j]/F[s][1][j-250]-1),1) for s in F},"| beta of PFF",beta(F["PFF"][1],j).round(2),"PFFA",beta(F["PFFA"][1],j).round(2))

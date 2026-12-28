@@ -28,5 +28,7 @@ Where others can step in front, the move comes before the day, and on the day th
 | Japan, households buy ahead of shareholder presents: everybody can buy ahead | little or nothing in the last weeks, a fall afterwards |
 | Hong Kong, mainland buyers get access on a set day: everybody can buy ahead | nothing from the day on; any gain comes between the notice and the day |
 
+| America, preferred shares that fell, end of December: private holders, no shares to borrow (tested at 13:00 UTC, an hour after the guess was made) | works. Result: right direction (+2.1%, 8 of 9 years) but far from proven (t 0.8): **not confirmed** |
+
 Three right out of five would be chance. Results are filled in below as they come.
 

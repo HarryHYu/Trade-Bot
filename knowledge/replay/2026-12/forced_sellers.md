@@ -98,7 +98,14 @@ In the ten sessions before the day they lag in all four (-0.8 to -1.7%). So the 
 **A surprise that did not hold up.** Australia's smallest companies also gain at New Year, which is no tax day there: +2.9% (t 7.1, 15 of 17 years). In 136 single shares a year that one can really buy: **0.0%**. Only miners and explorers rose (+2.2%, t 3.0).
 And the American funds of small miners: GDXJ +4.4% on its own (t 2.5), +3.6% against SPY (t 1.8), +0.7% in the last eight years. Asked for was t 3.0. No trade. An index of tiny shares is not something one can buy: always repeat it with single shares.
 
-Scripts: `score_topix_cuts.py.txt`, `score_year_end_abroad.py.txt`, `score_own_tender.py.txt`, `score_index_days.py.txt`, `score_spinoffs.py.txt`, `score_year_end.py.txt`, `score_broken_deals.py.txt`, `score_quiet_dump.py.txt`, `score_closed_end_funds.py.txt`.
+Scripts: `score_preferreds.py.txt`, `score_topix_cuts.py.txt`, `score_year_end_abroad.py.txt`, `score_own_tender.py.txt`, `score_index_days.py.txt`, `score_spinoffs.py.txt`, `score_year_end.py.txt`, `score_broken_deals.py.txt`, `score_quiet_dump.py.txt`, `score_closed_end_funds.py.txt`.
+
+## Preferred shares and exchange-traded notes at year end, 28 December 2026
+
+Same holders as the city-bond funds, so the same should happen. Rule written first: papers of $8 to $30 that are 10% or more below the price of a year ago, bought at the opening after the fourth last session of December, 20 sessions.
+Nine years with at least five such losers: **+2.1% against the other papers, t 0.8; on their own +3.9%** (eight of nine years up, other months -0.2%). January 2016 (-15%, nine papers, oil and mortgage companies) spoils it. After taking out what bonds and shares did in the same days: +1.9%, t 0.9. **Failed.**
+But it is a matter of a few years: in 2018 (61 losers) and 2022 (242 losers) they made +10.0 and +11.2%, of which +6 is left after taking out the markets. This year 208 of 372 papers are down 10% or more. So it is written down as a prediction, not bought:
+**PFFA up 3% or more from the opening of 29 December 2026 to 26 January 2027, and 2% better than bonds and shares explain.** If a third such year works, the rule for later is: only when more than a third of the papers are losers.
 
 ## Tokyo: shares whose weight in the TOPIX index is cut in steps, 28 December 2026
 
