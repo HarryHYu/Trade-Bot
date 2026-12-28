@@ -1,49 +1,53 @@
 {
- "at": "2026-12-28T09:23:11",
+ "at": "2026-12-28T09:53:11",
  "started": "2026-12-25T23:21:11",
  "code": "7ffd3c4c6d",
  "items_24h": {
-  "news/consumer-heat": 76,
+  "news/consumer-heat": 78,
   "news/cyber": 69,
   "news/oil-supply": 53,
-  "news/strikes": 50,
+  "news/strikes": 53,
   "news/supply-shocks": 45,
   "news/box-office": 37,
-  "news/trade-rules": 37,
-  "news/chips": 36,
+  "news/trade-rules": 36,
+  "news/chips": 33,
   "gnews-oil": 32,
   "reuters-business": 30,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
   "gnews-roblox": 21,
-  "news/fda": 21,
-  "news/recalls": 21,
+  "news/fda": 20,
+  "news/recalls": 20,
   "news/IREN financing": 19,
-  "news/UKMTO tanker struck": 19,
   "news/ebola": 19,
   "news/Bass Pro Sportsman's Warehouse FTC": 17,
+  "news/UKMTO tanker struck": 17,
   "news/datacenters": 17,
-  "news/plant-outages": 16,
+  "news/plant-outages": 17,
   "news/UKMTO tanker Hormuz": 15,
   "news/UKMTO tanker struck Hormuz": 15,
-  "news/outbreaks": 13
+  "news/critical-minerals": 14
  },
  "leads_24h": {
   "data/reviewed": 5,
+  "emergency/dismissed": 1,
   "evaluated/dismissed": 3,
-  "official/new": 3,
-  "official/reviewed": 29,
+  "evaluated/new": 2,
+  "official/reviewed": 35,
+  "rumour/new": 1,
   "rumour/reviewed": 7,
-  "witness/reviewed": 1
+  "witness/reviewed": 2
  },
  "decisions_24h": {
-  "card_joined": 75,
-  "card_made": 132,
+  "card_joined": 81,
+  "card_made": 140,
   "card_read": 24,
-  "card_repeat": 10,
+  "card_repeat": 15,
+  "emergency_check": 1,
   "evaluated": 34,
-  "lead_dismissed": 3,
+  "fast_lane": 1,
+  "lead_dismissed": 4,
   "proposed": 1,
   "read_twice": 2,
   "thesis_opened": 1,
@@ -51,20 +55,24 @@
  },
  "spend_24h": {
   "direct": [
-   11,
-   0.886
+   12,
+   0.993
   ],
   "dossier": [
-   165,
-   0.25
+   178,
+   0.275
   ],
   "evaluate": [
    34,
-   1.124
+   1.166
+  ],
+  "evaluate_emergency": [
+   1,
+   0.009
   ],
   "explore": [
-   1203,
-   3.666
+   1320,
+   3.928
   ],
   "explore_lookup": [
    159,
@@ -94,83 +102,105 @@
    3,
    1.412
   ],
+  "research_fast": [
+   1,
+   0.315
+  ],
   "thesis_extract": [
-   3,
-   0.006
+   4,
+   0.008
   ],
   "triage": [
-   806,
-   0.249
+   807,
+   0.25
   ]
  },
  "items_1h": {
-  "news/strikes": 13,
-  "news/datacenters": 8,
-  "news/oil-supply": 5,
+  "news/strikes": 11,
   "gnews-oil": 4,
   "news/Hormuz reopen agreement Iran US": 4,
-  "news/UKMTO tanker Hormuz": 4,
-  "news/Strategy 8-K preferred repurchase": 2,
+  "news/oil-supply": 4,
+  "news/UKMTO tanker Hormuz": 3,
+  "news/critical-minerals": 3,
+  "evaluator": 2,
   "news/UKMTO tanker struck": 2,
   "news/UKMTO tanker struck Hormuz": 2,
-  "news/box-office": 2,
-  "news/critical-minerals": 2,
+  "news/consumer-heat": 2,
   "news/cyber": 2,
+  "news/warnings": 2,
+  "reuters-business": 2,
+  "news/Avio comunicato 103": 1,
   "news/Bass Pro Sportsman's Warehouse FTC": 1,
-  "news/Core Scientific project bond": 1,
+  "news/Blaize restatement": 1,
   "news/IREN 6-K": 1,
   "news/IREN Microsoft financing": 1,
-  "news/MidCap Financial special dividend Ares": 1,
-  "news/Nebius convertible notes": 1,
-  "news/Project Jupiter air permit": 1,
   "news/Strategy USD Reserve reallocate": 1,
+  "news/TeraWulf notes priced": 1,
   "news/Trump Media margin call": 1,
-  "news/chips": 1,
-  "news/consumer-heat": 1,
-  "news/ebola": 1,
-  "news/municipal bond tax exemption bill": 1
+  "news/animal-disease": 1,
+  "news/bitcoin quantum OpenAI NSA": 1,
+  "news/box-office": 1,
+  "news/chips": 1
  },
  "leads_1h": {
-  "data/reviewed": 1,
-  "official/new": 3,
-  "official/reviewed": 4,
-  "rumour/reviewed": 5
+  "emergency/dismissed": 1,
+  "evaluated/new": 2,
+  "official/reviewed": 7,
+  "rumour/new": 1,
+  "rumour/reviewed": 4,
+  "witness/reviewed": 1
  },
  "decisions_1h": {
-  "card_joined": 3,
-  "card_made": 11,
-  "evaluated": 2
+  "card_joined": 7,
+  "card_made": 8,
+  "card_repeat": 5,
+  "emergency_check": 1,
+  "evaluated": 2,
+  "fast_lane": 1,
+  "lead_dismissed": 1
  },
  "spend_1h": {
   "direct": [
    1,
-   0.092
+   0.107
   ],
   "dossier": [
-   12,
-   0.017
+   13,
+   0.025
   ],
   "evaluate": [
    2,
-   0.077
+   0.096
+  ],
+  "evaluate_emergency": [
+   1,
+   0.009
   ],
   "explore": [
-   100,
+   117,
+   0.262
+  ],
+  "research_fast": [
+   1,
    0.315
   ],
+  "thesis_extract": [
+   1,
+   0.002
+  ],
   "triage": [
-   54,
-   0.018
+   48,
+   0.016
   ]
  },
  "untriaged": 0,
  "missions_24h": {
-  "done": 164
+  "done": 176
  },
  "missions_waiting": 0,
  "opus_queue": {
-  "waiting": 0,
-  "oldest_hours": 0,
+  "waiting": 2,
+  "oldest_hours": 0.1,
   "in_work": 0
  },
  "health": {},
@@ -274,51 +304,52 @@
  ],
  "allowance_usd": {
   "day": 25.69,
-  "left": 21.73,
+  "left": 20.94,
   "readers": 4.34,
-  "explore": 4.3,
-  "evaluate": 1.39,
-  "research": 9.24,
+  "explore": 3.91,
+  "evaluate": 1.32,
+  "research": 8.93,
   "review": 1.28
  },
  "cards_24h": {
-  "made": 132,
+  "made": 140,
   "by": {
-   "free": 25,
-   "link": 35,
-   "event": 17,
-   "sonnet": 36,
+   "free": 26,
+   "link": 38,
+   "event": 19,
+   "sonnet": 38,
    "security": 5,
    "chain": 11,
    "theme": 3
   },
   "now": {
-   "ready": 50,
-   "new": 32,
+   "ready": 52,
+   "new": 36,
    "read": 18,
-   "out": 31,
+   "out": 33,
    "traded": 1
   },
   "empty": {
-   "size": 61,
+   "size": 63,
    "settles": 35,
-   "source": 25,
-   "seen": 21,
-   "link": 28
+   "source": 26,
+   "seen": 22,
+   "link": 29
   },
-  "waiting": 101
+  "waiting": 103
  },
  "borrow_list": 18684,
  "disk_free_gb": 92.1,
  "errors_since_start": {
   "tradebot.collectors._safe_page:250 WARNING": 38,
-  "tradebot.telegram.listen_forever:484 ConnectError": 35,
+  "tradebot.telegram.listen_forever:484 ConnectError": 36,
   "tradebot.collectors.run_all:230 WARNING": 17,
   "tradebot.earnings.implied_move:62 WARNING": 4,
   "tradebot.telegram.listen_forever:470 WARNING": 3,
   "tradebot.telegram.listen_forever:484 ReadTimeout": 3,
   "tradebot.explore.run_mission:377 RuntimeError": 3,
   "tradebot.collectors.rss:59 WARNING": 2,
-  "tradebot.cash.flag:149 WARNING": 1
+  "tradebot.cash.flag:149 WARNING": 1,
+  "tradebot.llm._begin_again:187 WARNING": 1
  }
 }
