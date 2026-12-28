@@ -1,37 +1,38 @@
 {
- "at": "2026-12-28T05:23:11",
+ "at": "2026-12-28T05:53:11",
  "started": "2026-12-25T23:21:11",
  "code": "7ffd3c4c6d",
  "items_24h": {
   "news/consumer-heat": 77,
-  "news/cyber": 53,
-  "news/oil-supply": 44,
-  "news/supply-shocks": 43,
+  "news/cyber": 55,
+  "news/oil-supply": 45,
+  "news/supply-shocks": 44,
+  "news/box-office": 37,
   "news/trade-rules": 37,
-  "news/box-office": 36,
-  "news/chips": 31,
+  "news/chips": 29,
   "news/strikes": 29,
-  "reuters-business": 26,
-  "roblox/top-earning": 25,
-  "roblox/top-playing-now": 25,
-  "gnews-oil": 24,
+  "reuters-business": 28,
+  "gnews-oil": 25,
+  "roblox/top-earning": 24,
+  "roblox/top-playing-now": 24,
   "steam/players": 24,
   "news/fda": 22,
-  "news/recalls": 21,
+  "news/recalls": 22,
   "news/plant-outages": 20,
-  "news/Bass Pro Sportsman's Warehouse FTC": 18,
   "news/IREN financing": 17,
-  "news/UKMTO tanker struck": 16,
-  "news/ebola": 16,
+  "news/UKMTO tanker struck": 17,
+  "news/ebola": 17,
+  "news/Bass Pro Sportsman's Warehouse FTC": 16,
   "gnews-roblox": 15,
   "news/MidCap Financial Investment Ares Capital": 14,
-  "news/municipal bond fund flows January 2027": 13,
+  "news/UKMTO tanker struck Hormuz": 12,
   "news/outbreaks": 12,
   "news/MidCap Financial special dividend Ares": 11
  },
  "leads_24h": {
   "data/reviewed": 4,
   "evaluated/dismissed": 3,
+  "official/new": 1,
   "official/reviewed": 22,
   "rumour/reviewed": 1,
   "witness/reviewed": 1
@@ -49,13 +50,9 @@
   "watch_rechecked": 1
  },
  "spend_24h": {
-  "chat": [
-   2,
-   0.047
-  ],
   "direct": [
-   12,
-   0.946
+   11,
+   0.869
   ],
   "dossier": [
    176,
@@ -102,69 +99,55 @@
    0.006
   ],
   "triage": [
-   697,
-   0.216
+   708,
+   0.219
   ]
  },
  "items_1h": {
   "news/Nvidia receives Nasdaq notice": 3,
-  "news/animal-disease": 3,
-  "news/consumer-heat": 3,
   "news/warnings": 3,
-  "news/David Jones preferred bidder": 2,
-  "news/Icahn Enterprises exchange offer": 2,
+  "news/Japan Tobacco Imperial": 2,
+  "news/animal-disease": 2,
+  "news/box-office": 2,
+  "news/cyber": 2,
   "news/oil-supply": 2,
-  "news/supply-shocks": 2,
-  "news/trade-rules": 2,
-  "gnews-roblox": 1,
+  "news/recalls": 2,
+  "reuters-business": 2,
+  "gnews-oil": 1,
   "news/Applied Digital Delta Forge notes priced": 1,
-  "news/Japan Tobacco Imperial": 1,
-  "news/MARA convertible": 1,
+  "news/CoreWeave missed payment": 1,
+  "news/David Jones preferred bidder": 1,
+  "news/Gigabyte Nvidia export review": 1,
+  "news/Imperial Brands Altria extension": 1,
   "news/Nebius asset-backed financing": 1,
-  "news/TeraWulf prices senior secured notes": 1,
+  "news/Nscale financing": 1,
+  "news/Nvidia Nasdaq deficiency": 1,
+  "news/Nvidia Nasdaq deficiency notice": 1,
   "news/UKMTO tanker Hormuz": 1,
   "news/UKMTO tanker struck": 1,
   "news/UKMTO tanker struck Hormuz": 1,
   "news/ZIM special dividend": 1,
-  "news/asx-movers": 1,
-  "news/box-office": 1,
-  "news/chips": 1,
-  "news/collapses": 1,
-  "news/datacenters": 1,
-  "news/plant-outages": 1
+  "news/biotech": 1,
+  "news/chips": 1
  },
  "leads_1h": {
-  "official/reviewed": 3
+  "official/new": 1,
+  "official/reviewed": 1
  },
  "decisions_1h": {
-  "card_joined": 11,
-  "card_made": 7,
-  "card_repeat": 2,
-  "evaluated": 2
+  "evaluated": 1
  },
  "spend_1h": {
-  "direct": [
-   1,
-   0.079
-  ],
-  "dossier": [
-   12,
-   0.023
-  ],
   "evaluate": [
-   2,
-   0.079
-  ],
-  "explore": [
-   119,
-   0.416
+   1,
+   0.025
   ],
   "triage": [
-   35,
-   0.011
+   32,
+   0.01
   ]
  },
- "untriaged": 0,
+ "untriaged": 2,
  "missions_24h": {
   "done": 175,
   "failed: explore: model refused": 1
@@ -276,7 +259,7 @@
  ],
  "allowance_usd": {
   "day": 25.69,
-  "left": 23.23,
+  "left": 23.22,
   "readers": 5.14,
   "explore": 4.72,
   "evaluate": 1.6,
@@ -311,11 +294,11 @@
   },
   "waiting": 109
  },
- "borrow_list": 18626,
+ "borrow_list": 18724,
  "disk_free_gb": 92.2,
  "errors_since_start": {
   "tradebot.collectors._safe_page:250 WARNING": 35,
-  "tradebot.telegram.listen_forever:484 ConnectError": 32,
+  "tradebot.telegram.listen_forever:484 ConnectError": 33,
   "tradebot.collectors.run_all:230 WARNING": 17,
   "tradebot.earnings.implied_move:62 WARNING": 4,
   "tradebot.telegram.listen_forever:470 WARNING": 3,
