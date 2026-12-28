@@ -1,33 +1,33 @@
 {
- "at": "2026-12-27T23:53:11",
+ "at": "2026-12-28T00:23:11",
  "started": "2026-12-25T23:21:11",
  "code": "7ffd3c4c6d",
  "items_24h": {
-  "news/consumer-heat": 88,
+  "news/consumer-heat": 86,
   "news/MidCap Financial Investment Ares Capital": 63,
   "news/MidCap Financial special dividend Ares": 61,
+  "news/cyber": 61,
   "news/municipal bond fund flows January 2027": 61,
-  "news/cyber": 60,
   "news/municipal bond tax exemption bill": 60,
   "news/Strategy 8-K preferred repurchase": 55,
   "news/Strategy repurchases STRD stock": 55,
-  "news/Affle Perion acquisition closing": 52,
+  "news/Affle Perion acquisition closing": 53,
   "news/Bass Pro Sportsman's Warehouse FTC": 50,
-  "news/supply-shocks": 42,
+  "news/supply-shocks": 39,
   "news/Strategy digital credit repurchase STRD ": 38,
   "news/chips": 38,
   "news/closed-end fund discounts municipal Janu": 36,
   "news/box-office": 35,
-  "news/oil-supply": 34,
-  "news/trade-rules": 30,
-  "news/strikes": 29,
+  "news/oil-supply": 35,
+  "news/trade-rules": 31,
+  "news/strikes": 30,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
   "reuters-business": 23,
   "news/Perion Network Affle merger shareholder ": 22,
   "news/fda": 20,
-  "news/IREN financing": 18
+  "news/plant-outages": 19
  },
  "leads_24h": {
   "data/reviewed": 4,
@@ -38,8 +38,8 @@
  },
  "decisions_24h": {
   "armed": 3,
-  "card_joined": 73,
-  "card_made": 150,
+  "card_joined": 76,
+  "card_made": 143,
   "card_read": 24,
   "card_repeat": 13,
   "evaluated": 30,
@@ -61,20 +61,20 @@
    0.93
   ],
   "dossier": [
-   178,
-   0.276
+   177,
+   0.272
   ],
   "evaluate": [
    30,
-   1.042
+   1.036
   ],
   "explore": [
-   1319,
-   3.883
+   1301,
+   3.866
   ],
   "explore_lookup": [
-   152,
-   0.683
+   162,
+   0.74
   ],
   "reader_a": [
    2,
@@ -106,59 +106,72 @@
   ],
   "triage": [
    693,
-   0.212
+   0.213
   ]
  },
  "items_1h": {
   "news/box-office": 3,
-  "news/cyber": 3,
   "news/oil-supply": 3,
-  "news/Hormuz reopen": 2,
-  "news/Melrose rival bid": 2,
-  "news/Myer capital raising": 2,
-  "news/chips": 2,
+  "news/consumer-heat": 2,
+  "news/cyber": 2,
   "news/plant-outages": 2,
-  "news/IREN Microsoft prepayment": 1,
+  "news/recalls": 2,
+  "news/strikes": 2,
+  "gnews-oil": 1,
+  "gnews-roblox": 1,
+  "news/Affle Perion acquisition closing": 1,
+  "news/Core Scientific 8-K": 1,
+  "news/David Jones preferred bidder": 1,
+  "news/Entity List Malaysia Singapore AI server": 1,
+  "news/Hormuz reopen": 1,
   "news/IREN financing": 1,
   "news/Iran US ceasefire Qatar": 1,
-  "news/MidCap Financial special dividend Ares": 1,
-  "news/Nvidia Nasdaq deficiency": 1,
-  "news/Nvidia receives Nasdaq notice": 1,
-  "news/TeraWulf equity offering": 1,
+  "news/Raylan Finance notes": 1,
   "news/TeraWulf notes priced": 1,
-  "news/consumer-heat": 1,
+  "news/TeraWulf prices senior secured notes": 1,
+  "news/chips": 1,
+  "news/critical-minerals": 1,
   "news/ebola": 1,
+  "news/neocloud financing": 1,
   "news/outbreaks": 1,
-  "news/recalls": 1,
-  "news/strikes": 1,
-  "news/trade-rules": 1,
-  "reuters-business": 1,
-  "roblox/top-earning": 1,
-  "roblox/top-playing-now": 1
+  "news/trade-rules": 1
  },
  "leads_1h": {
   "official/reviewed": 2
  },
  "decisions_1h": {
-  "card_made": 2,
-  "evaluated": 1
+  "card_joined": 9,
+  "card_made": 4,
+  "evaluated": 2
  },
  "spend_1h": {
+  "dossier": [
+   34,
+   0.02
+  ],
   "evaluate": [
-   1,
-   0.027
+   2,
+   0.054
+  ],
+  "explore": [
+   9,
+   0.058
+  ],
+  "explore_lookup": [
+   159,
+   0.726
   ],
   "triage": [
-   24,
+   28,
    0.008
   ]
  },
  "untriaged": 0,
  "missions_24h": {
-  "done": 177,
+  "done": 176,
   "failed: explore: model refused": 1
  },
- "missions_waiting": 2,
+ "missions_waiting": 0,
  "opus_queue": {
   "waiting": 0,
   "oldest_hours": 0,
@@ -309,43 +322,43 @@
   }
  ],
  "allowance_usd": {
-  "day": 22.73,
-  "left": 11.84,
-  "readers": 2.25,
-  "explore": -0.09,
-  "evaluate": 0.55,
-  "research": 7.11,
-  "review": 1.14
+  "day": 25.69,
+  "left": 24.85,
+  "readers": 5.14,
+  "explore": 5.62,
+  "evaluate": 1.77,
+  "research": 9.76,
+  "review": 1.28
  },
  "cards_24h": {
-  "made": 150,
+  "made": 143,
   "by": {
-   "free": 29,
-   "chain": 20,
-   "sonnet": 38,
+   "free": 27,
    "link": 42,
+   "sonnet": 35,
    "theme": 9,
-   "event": 10,
+   "chain": 17,
+   "event": 11,
    "security": 2
   },
   "now": {
-   "read": 16,
-   "ready": 53,
-   "new": 70,
-   "out": 10,
+   "out": 37,
+   "read": 15,
+   "ready": 54,
+   "new": 36,
    "traded": 1
   },
   "empty": {
-   "settles": 33,
+   "size": 62,
+   "settles": 35,
    "source": 23,
+   "seen": 20,
    "link": 25,
-   "size": 55,
-   "seen": 19,
    "against": 1
   },
-  "waiting": 106
+  "waiting": 112
  },
- "borrow_list": 18643,
+ "borrow_list": 18640,
  "disk_free_gb": 92.2,
  "errors_since_start": {
   "tradebot.collectors._safe_page:250 WARNING": 32,
