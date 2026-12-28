@@ -13,11 +13,12 @@ cards:
   enabled: true
   max_per_run: 8                 # after each of the four readers' runs, out of the readers' money
   max_per_day: 24
-  max_lookups_per_day: 24
+  max_lookups_per_day: 60       # was 24. On 28 December 2026 77 of 98 waiting finds had no amount because nobody got to look; out of the scouts' money: fewer finds, fuller ones
   max_lookups_passed_on: 8       # of what Sonnet and Opus pass on, which comes without boxes: apart, so that it does not use up those of the scouts' finds
   dedupe_days: 5
   wait_hours: 48                 # a card nobody had room for by then is filed as not read, which is no verdict
   look_hours: 8                  # an empty box that nobody could look up by then is marked so, and the card goes on
+  bare_hours: 24                 # a find that says neither how it reaches the company nor how much it is waits this long for a look-up, then it is filed as not read
   max_days: 42                   # "by when": the desk trades on what moves within about six weeks
   max_open: 8
   max_share_pct: 15              # of the account, all cards together, and only while this much is free on top of the cash reserve: the tested readers must

@@ -13,6 +13,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import logging
+import math
 import re
 import threading
 import time
@@ -42,7 +43,7 @@ def _flow() -> dict[str, Any]:
 
 
 def _cfg() -> dict[str, Any]:
-    return {"enabled": False, "max_per_run": 8, "max_per_day": 24, "max_lookups_per_day": 24, "max_lookups_passed_on": 8, "dedupe_days": 5, "wait_hours": 48, "look_hours": 8, "max_days": 42,
+    return {"enabled": False, "max_per_run": 8, "max_per_day": 24, "max_lookups_per_day": 24, "max_lookups_passed_on": 8, "dedupe_days": 5, "wait_hours": 48, "look_hours": 8, "bare_hours": 24, "max_days": 42,
             "size_unknown_multiplier": 0.5, "time_stop_days": 5, "exits": {}} | (_flow().get("cards") or {})
 
 
@@ -382,6 +383,19 @@ def _pot(card: Card, c: dict[str, Any]) -> tuple[str, int]:
     return ("card_lookups_passed", c["max_lookups_passed_on"]) if card.via in ("sonnet", "opus") else ("card_lookups", c["max_lookups_per_day"])
 
 
+def _by_now(most: int) -> int:
+    """The day's look-ups are spread over the day, or the finds of the night take them all and nothing is left for what comes up while New York trades."""
+    return math.ceil(most * min((utcnow().hour + 5) / 24, 1))
+
+
+def _stale(card: Card) -> str:
+    """Public for more than three weeks, and no day within reach that will show whether it is so: 74 of 154 right reasons were in the price already."""
+    seen, ahead, today = date_in(card.boxes.get("seen", "")), date_in(card.boxes.get("settles", "")), utcnow().date()
+    if card.via == "diary" or card.boxes.get("also") or seen is None or (today - seen).days <= 21 or ahead and today <= ahead <= today + dt.timedelta(days=_cfg()["max_days"]):
+        return ""
+    return f"public since {seen} and no day ahead that settles it"
+
+
 def _dead(text: str) -> bool:
     """The page it names does not exist: a cheap model now and then makes up an address, and with it the number. A page that is only shut to scripts is not dead."""
     from . import sources
@@ -482,7 +496,7 @@ def _step(cid: int, c: dict[str, Any]) -> dict[str, Any] | None:
             card.boxes = dict(card.boxes) | {k: f"not found: the address given does not exist ({card.boxes[k][:300]})" for k in gone}
         need = gaps(card)
         pot, most = _pot(card, c)
-        if need and not looked and _today(db, pot) < most:
+        if need and not looked and _today(db, pot) < _by_now(most):
             m = Mission(angle=f"Fill the card: {card.ticker or card.boxes['what'][:60]}", kind="lookup", brief=_brief(card, need), seeds=need)
             db.add(m)
             db.flush()
@@ -491,6 +505,12 @@ def _step(cid: int, c: dict[str, Any]) -> dict[str, Any] | None:
         elif "ticker" in need:                     # today's look-ups are used up; a find is not thrown away for that
             if late:
                 _close(card, "unread", "nobody got to look which company it touches")
+        elif why := _stale(card):
+            _close(card, "unread", why)
+            return _note(card, why)
+        elif {"link", "size"} <= set(need) and not looked:      # a headline and a name: 34 of the 98 finds that waited on 28 December 2026 were that, and none was an idea
+            if age > dt.timedelta(hours=c["bare_hours"]):
+                _close(card, "unread", "it came without a way to the company's money and without an amount, and nobody got to look")
         else:
             if need:
                 _give_up(card, "nobody got to look")

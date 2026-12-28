@@ -113,7 +113,7 @@ def test_a_find_read_by_hand_is_not_paid_for_again(box, monkeypatch):
     from tradebot import db, ledger
     monkeypatch.setattr(ledger, "reject", lambda *a, **k: {"id": 1})
     with db.session() as s:
-        for i, state in ((1, "ready"), (2, "read"), (3, "new"), (4, "ready")):
+        for i, state in ((1, "ready"), (2, "read"), (3, "new"), (4, "ready"), (5, "ready")):
             s.add(db.Card(id=i, ticker=f"T{i}", status=state, result="the readers said no" if state == "read" else "", boxes={"what": "w"}))
     one = {"direction": "short", "idea": "i", "reason": "in the price"}
     put("cards", {"rejected": [one | {"ticker": f"T{i}", "card": i} for i in (1, 2, 3, 99)] + [one | {"ticker": "T5"}]})
@@ -121,6 +121,9 @@ def test_a_find_read_by_hand_is_not_paid_for_again(box, monkeypatch):
         assert [(s.get(db.Card, i).status, s.get(db.Card, i).result) for i in (1, 2, 3, 4)] == [
             ("read", "read by hand: in the price"), ("read", "the readers said no"), ("read", "read by hand: in the price"), ("ready", "")]
         assert s.scalars(db.select(db.Decision).where(db.Decision.ref == "cards.json")).one().payload["cards"] == 2
+    put("seen", {"read": [{"card": 5, "why": "no amount, no day"}, {"card": 2, "why": "again"}]})
+    with db.session() as s:
+        assert s.get(db.Card, 5).result == "read by hand: no amount, no day" and s.get(db.Card, 2).result == "the readers said no"
     made = put("idea", _good(card=4))
     with db.session() as s:
         assert s.get(db.Card, 4).status == "read" and s.get(db.Card, 4).result.startswith(f"read by hand: taken up as idea {made[0]}")

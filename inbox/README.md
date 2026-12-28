@@ -68,6 +68,7 @@ One file a round, `YYYYMMDD-HHMM-rejected.json`. They are followed on paper like
 
 The bot makes about 160 finds a day and can pay to read 24. All that wait are on the branch `desk-raw`, `raw/waiting.json`, new every half hour. Whoever reads one here adds `"card": 412` (its `id`)
 to the line under `rejected`, or to the idea that came of it: the find then counts as read, and the bot's readers spend their money on another one.
+Finds that are no idea at all (no amount, no day, wrong company) need no direction and are not followed on paper: `{"read": [{"card": 412, "why": "no amount for this company, known since June"}]}`.
 
 ## Try a file before pushing it
 

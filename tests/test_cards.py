@@ -21,6 +21,7 @@ def desk(tmp_path, monkeypatch):
     monkeypatch.setattr(cards, "packet", lambda c: (f"CASE C{c.id} {c.ticker} {c.boxes['what']}", dict(BIG, ticker=c.ticker, full_sessions=1, move=0.4)))
     monkeypatch.setattr(readers, "_backdrop", lambda: "flat")
     monkeypatch.setattr(cards, "_dead", lambda text: False)
+    monkeypatch.setattr(cards, "_by_now", lambda most: most)
     monkeypatch.setattr(cards.budget, "left", lambda g=None: 5.0)
     monkeypatch.setattr(ledger, "reject", lambda tk, d, stage, why, idea, **k: log["rejects"].append((tk, d, stage, why, k)))
     monkeypatch.setattr(recorder, "on_thesis", lambda tid: None)
@@ -332,6 +333,35 @@ def test_what_is_passed_on_does_not_use_up_the_scouts_look_ups(desk):
     cards.advance()
     with db.session() as s:
         assert (cards._today(s, "card_lookups_passed"), cards._today(s, "card_lookups")) == (8, 1) and s.get(db.Card, i).status == "looking"
+
+
+def test_a_bare_headline_waits_for_a_look_up_and_never_reaches_the_readers(desk, monkeypatch):
+    monkeypatch.setattr(cards, "_cfg", lambda c=cards._cfg(): c | {"max_lookups_passed_on": 0, "max_lookups_per_day": 0})
+    bare = cards.add("CART.DE", "short", {"what": "Glue is short in Bavaria"}, "sonnet")
+    half = cards.add("BOX.DE", "short", FULL(what="Every printer in Bremen runs out of ink", size=""), "free")
+    cards.advance()
+    assert (get(bare).status, get(half).status) == ("new", "ready")
+    with db.session() as s:
+        s.get(db.Card, bare).created_at -= dt.timedelta(hours=25)
+    cards.advance()
+    assert get(bare).status == "unread" and "without an amount" in get(bare).result
+
+
+def test_an_old_story_without_a_day_ahead_is_not_read(desk):
+    old = lambda tk, what, **k: cards.add(tk, "short", FULL(what=what) | {"seen": DAY(-40)} | k, "free")
+    a = old("CART.DE", "Glue is short in Bavaria since the plant burned", settles="none known")
+    b = old("BOX.DE", "Every printer in Bremen runs out of ink", settles=f"{DAY(10)} the court decides")
+    c = old("INK.DE", "Harbour cranes in Lagos stand still", settles=f"{DAY(90)} the yearly report")
+    cards.advance()
+    assert [get(i).status for i in (a, b, c)] == ["unread", "ready", "unread"] and "no day ahead" in get(a).result
+    assert sorted(r[0] for r in desk["rejects"]) == ["CART.DE", "INK.DE"]
+
+
+def test_look_ups_are_spread_over_the_day(monkeypatch):
+    for hour, n in ((0, 13), (7, 30), (18, 58), (19, 60), (23, 60)):
+        monkeypatch.setattr(cards, "utcnow", lambda hour=hour: dt.datetime(2027, 1, 4, hour, 30))
+        assert cards._by_now(60) == n
+    assert cards._by_now(0) == 0
 
 
 def test_a_look_up_that_nobody_begins_is_taken_from_the_queue(desk):
