@@ -1,9 +1,9 @@
 {
- "at": "2026-12-28T01:23:11",
+ "at": "2026-12-28T01:53:11",
  "started": "2026-12-25T23:21:11",
  "code": "7ffd3c4c6d",
  "items_24h": {
-  "news/consumer-heat": 85,
+  "news/consumer-heat": 81,
   "news/MidCap Financial Investment Ares Capital": 63,
   "news/MidCap Financial special dividend Ares": 61,
   "news/municipal bond fund flows January 2027": 61,
@@ -14,20 +14,20 @@
   "news/Affle Perion acquisition closing": 53,
   "news/Bass Pro Sportsman's Warehouse FTC": 50,
   "news/Strategy digital credit repurchase STRD ": 38,
+  "news/oil-supply": 38,
   "news/supply-shocks": 38,
+  "news/trade-rules": 37,
   "news/closed-end fund discounts municipal Janu": 36,
-  "news/oil-supply": 36,
-  "news/trade-rules": 36,
   "news/box-office": 34,
-  "news/chips": 33,
-  "news/strikes": 30,
+  "news/chips": 31,
+  "news/strikes": 29,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
   "reuters-business": 23,
   "news/Perion Network Affle merger shareholder ": 22,
   "news/fda": 20,
-  "gnews-oil": 19
+  "news/plant-outages": 19
  },
  "leads_24h": {
   "data/reviewed": 4,
@@ -105,72 +105,40 @@
    0.006
   ],
   "triage": [
-   692,
+   691,
    0.213
   ]
  },
  "items_1h": {
-  "news/trade-rules": 5,
-  "news/consumer-heat": 4,
-  "gnews-oil": 3,
   "news/UKMTO tanker struck Hormuz": 3,
-  "news/supply-shocks": 2,
-  "gnews-roblox": 1,
+  "news/oil-supply": 3,
+  "news/Hormuz reopen": 2,
+  "news/Strategy 8-K bitcoin sold": 2,
+  "news/consumer-heat": 2,
+  "news/ebola": 2,
+  "news/trade-rules": 2,
+  "gnews-oil": 1,
   "news/Bloom Energy order cancel": 1,
-  "news/CoreWeave missed payment": 1,
   "news/Iran Oman Hormuz talks": 1,
   "news/Nebius prepayment financing": 1,
+  "news/Project Jupiter air permit": 1,
   "news/TeraWulf prices senior secured notes": 1,
-  "news/Trump Media offering": 1,
-  "news/chips": 1,
+  "news/UKMTO tanker struck": 1,
+  "news/biotech": 1,
   "news/cyber": 1,
   "news/datacenters": 1,
-  "news/ebola": 1,
-  "news/oil-supply": 1,
-  "news/recalls": 1,
+  "news/diesel crack spread": 1,
+  "reuters-business": 1,
   "roblox/top-earning": 1,
   "roblox/top-playing-now": 1,
-  "steam/players": 1,
-  "watch_recheck": 1
+  "steam/players": 1
  },
- "leads_1h": {
-  "evaluated/dismissed": 1
- },
- "decisions_1h": {
-  "card_joined": 7,
-  "card_made": 10,
-  "evaluated": 1,
-  "lead_dismissed": 1,
-  "watch_rechecked": 1
- },
+ "leads_1h": {},
+ "decisions_1h": {},
  "spend_1h": {
-  "direct": [
-   1,
-   0.086
-  ],
-  "dossier": [
-   8,
-   0.016
-  ],
-  "evaluate": [
-   1,
-   0.043
-  ],
-  "explore": [
-   94,
-   0.23
-  ],
-  "research": [
-   1,
-   0.516
-  ],
-  "thesis_extract": [
-   1,
-   0.002
-  ],
   "triage": [
-   25,
-   0.007
+   19,
+   0.006
   ]
  },
  "untriaged": 0,
@@ -363,9 +331,9 @@
    "link": 27,
    "against": 1
   },
-  "waiting": 108
+  "waiting": 107
  },
- "borrow_list": 18640,
+ "borrow_list": 18636,
  "disk_free_gb": 92.2,
  "errors_since_start": {
   "tradebot.collectors._safe_page:250 WARNING": 35,
