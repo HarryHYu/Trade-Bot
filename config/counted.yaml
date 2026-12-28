@@ -943,6 +943,62 @@ counted:
   sure: leaning
   years: "2019-2026"
   report: forced_dates.md
+- id: coin_dropped_by_exchange
+  event: "A big exchange (Binance) says it will drop a crypto coin on a set day"
+  then: "Down 28% by the first evening, another 36% by the last day (middle of 173 coins, 91% fell). As a short it still lost 17% a trade: 8 of 66 coins more than doubled on the way."
+  n: 173
+  sure: solid
+  years: "2018-2026"
+  report: "coins_exchanges.md"
+- id: coin_new_on_exchange
+  event: "A crypto coin starts trading on Binance or Upbit"
+  then: "Fell 7.7% behind bitcoin in ten days from the first full day (t 4.3), nearly all of it in 2025; nothing in 2023, 2024 and, after funding costs, 2026. Single coins tripled. No trade."
+  n: 327
+  sure: leaning
+  years: "2017-2026"
+  report: "coins_exchanges.md"
+- id: coin_on_warning_list
+  event: "Binance puts a crypto coin on its warning list (monitoring tag)"
+  then: "Nothing a short could earn: +1.8% in ten days after costs (t 0.4). But 95 of the last 114 dropped coins stood there first, usually about 60 days before."
+  n: 93
+  sure: nothing
+  years: "2023-2026"
+  report: "coins_exchanges.md"
+- id: takeover_bid_refused
+  event: "A company publicly refuses a takeover bid"
+  then: "Nothing for 20 sessions (-0.9%), 3.9% behind its sector after 60 (t -2.6). Neither big holders, cash, price against the bid nor a pill told good from bad. A quarter were sold within two years."
+  n: 133
+  sure: nothing
+  years: "2012-2026"
+  report: "refused_bids.md"
+- id: fda_decision_postponed
+  event: "The FDA moves the decision date for a drug back, usually by three months"
+  then: "Nothing: the share hardly moved on the news (-0.4%) and did 2.7% better than alike ones in 20 sessions, by chance (t 0.8). Too few cases for more."
+  n: 33
+  sure: nothing
+  years: "2018-2026"
+  report: "kinds_of_news.md"
+- id: biotech_job_cuts
+  event: "A drug company cuts 10 to 60% of its staff"
+  then: "Nothing: -2.6% with the news, then +0.5% in 5 and +1.2% in 20 sessions against alike shares (t 0.2 and 0.5)."
+  n: 38
+  sure: nothing
+  years: "2018-2026"
+  report: "kinds_of_news.md"
+- id: dividend_cut
+  event: "A company stops or cuts its dividend"
+  then: "-5.9% with the news, 1.7% more on the first day after it (t -2.2), then nothing in 5 and 20 sessions. Two thirds of the cases are from spring 2020."
+  n: 46
+  sure: nothing
+  years: "2018-2026"
+  report: "kinds_of_news.md"
+- id: early_results_above_forecast
+  event: "A company announces before the date that its results beat its own forecast"
+  then: "+3.3% with the news, then nothing to gain: +0.7% on the first day, -1.2% in 5 and -2.0% in 20 sessions against alike shares (t -1.8 and -1.4)."
+  n: 56
+  sure: nothing
+  years: "2018-2026"
+  report: "kinds_of_news.md"
 - id: nordic_notice
   event: "A company in Sweden, Denmark, Finland or Norway publishes a notice (manager's trade, own purchases, big holder, order, inside information)"
   then: "Nothing after the next opening: none of 666 kinds of headline since 2015 held in both halves (828,000 notices). What it means for another company is not tested."

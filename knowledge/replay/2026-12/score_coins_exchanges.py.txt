@@ -1,0 +1,157 @@
+import sys; sys.path.insert(0,"/tmp/claude-0/s/995571481561/scratchpad/tests/coinout/scripts"); sys.path.insert(0,"/home/user/trade-bot/.venv/lib/python3.12/site-packages")
+from load import *
+import math,statistics as st,collections
+def tcl(r,g):
+    n=len(r); m=sum(r)/n; s=collections.defaultdict(float)
+    for x,k in zip(r,g): s[k]+=x-m
+    G=len(s); 
+    if G<3: return float("nan")
+    v=sum(z*z for z in s.values())*G/(G-1); return m/(math.sqrt(v)/n) if v else float("nan")
+def tdm(r,g):
+    d=collections.defaultdict(list)
+    for x,k in zip(r,g): d[k].append(x)
+    q=[sum(v)/len(v) for v in d.values()]
+    return st.mean(q)/(st.stdev(q)/math.sqrt(len(q))) if len(q)>2 else float("nan")
+def show(T,label,key="r"):
+    """T: list of dict r, g(day), name"""
+    if not T: print(label,"none"); return
+    r=[x[key] for x in T]; g=[x["g"] for x in T]; ds=sorted(set(g)); mid=ds[len(ds)//2]; f=lambda q:f"{100*sum(q)/len(q):+.1f}%({len(q)})" if q else "-"
+    s=sorted(T,key=lambda x:x[key]); nb=[x[key] for x in s[:-5]]
+    print(f"{label:34s} n {len(r)} days {len(ds)} mean {100*sum(r)/len(r):+.1f}% med {100*st.median(r):+.1f}% win {100*sum(x>0 for x in r)/len(r):.0f}% t_cl {tcl(r,g):.2f} t_day {tdm(r,g):.2f} | halves {f([x for x,k in zip(r,g) if k<mid])} {f([x for x,k in zip(r,g) if k>=mid])} | <2024-07 {f([x for x,k in zip(r,g) if k<'2024-07-01'])} >= {f([x for x,k in zip(r,g) if k>='2024-07-01'])} | w/o best5 {f(nb)} | worst {s[0]['name']} {100*s[0][key]:+.0f}%, {s[1]['name'] if len(s)>1 else ''} {100*s[1][key] if len(s)>1 else 0:+.0f}% best {s[-1]['name']} {100*s[-1][key]:+.0f}%")
+def fund_sum(p,a,b):
+    """what a SHORT earns: sum of rates paid in (a,b]; None if month missing"""
+    F=funding(p,a,b)
+    if any(v is None for v in F.values()): return None
+    return sum(v for t,v in F.items() if not isinstance(t,str) and a<t<=b)
+def trade(c,t0,Tin,Tout,name,side=-1,ser=None):
+    BT=btc(); 
+    s,x=spotser(c,t0); p,y=perpser(c,t0); out={"name":name,"g":str(dt.datetime.fromtimestamp(t0/1000,U))[:10],"c":c}
+    for lab,z in(("perp",y),("spot",x)):
+        pin=at(z,Tin)
+        if pin is None: continue
+        To,pout=last(z,Tout,Tin)
+        if To is None or To<=Tin: continue
+        days=(To-Tin)/D; bi,bo=BT[Tin-H][3],BT[To-H][3]; coin=pout/pin-1; bt=bo/bi-1; g=side*(coin-bt)
+        out[lab]=dict(gross=g,r=g-0.005-0.0005*days,days=days,coin=coin,btc=bt,out=str(dt.datetime.fromtimestamp(To/1000,U))[:13],vol=sum(z[q][4] for q in z if Tin-20*D<=q<Tin)/20,maxadv=max(z[q][1] for q in z if Tin<=q<To)/pin-1)
+        if lab=="perp":
+            f=fund_sum(p,Tin,To); out[lab]["fund"]=f; out[lab]["rf"]=None if f is None else g-0.005-side*f if side>0 else g-0.005+f
+    return out
+def flat(L,lab,key="r"): return [dict(x[lab],name=x["name"],g=x["g"],c=x["c"]) for x in L if lab in x and x[lab].get(key) is not None]
+import sys; sys.path.insert(0,"/tmp/claude-0/s/995571481561/scratchpad/tests/coinout/scripts")
+from score import *
+E=json.load(open(B+"events_bin.json")); 
+def entry(t): return -(-(t+H)//H)*H
+def lastday(n):
+    """ms 00:00 of last trading day"""
+    if n.get("end"): return ms(n["end"]+"T00:00:00")
+    m=0
+    for c in n["coins"]:
+        s,x=spotser(c,ms(n["t"])); m=max(m,max([q for q in x if x[q][4]>0],default=0))
+    return m//D*D
+if __name__=="__main__":
+    A=[];late=[]
+    for n in E["A"]:
+        t=ms(n["t"]); Hh=entry(t); L=lastday(n); n["L"]=L; To=min(L,Hh+14*D)
+        for c in n["coins"]:
+            if To<=Hh: late.append(c); continue
+            A.append(trade(c,t,Hh,To,f"{c} {n['t'][:10]}"))
+    json.dump(A,open(B+"A.json","w")); print("too late",late, "last days where no date in title",[(n["t"][:10],str(dt.datetime.fromtimestamp(n["L"]/1000,U))[:10]) for n in E["A"] if not n.get("end")])
+    show(flat(A,"perp"),"A MAIN perp"); show(flat(A,"perp","rf"),"A perp, real funding","rf"); show(flat(A,"spot"),"A all coins on spot"); show([x for x in flat([z for z in A if "perp" not in z],"spot")],"A no perpetual (spot)")
+    show(flat(A,"perp"),"A perp gross","gross")
+    print("days held",st.mean([x["days"] for x in flat(A,"perp")]),"mean funding of short",st.mean([x["fund"] for x in flat(A,"perp","rf")]), "vol", st.median([x["vol"] for x in flat(A,"perp")]))
+    Bv=[]
+    for n in E["B"]:
+        t=ms(n["t"]); Hh=entry(t)
+        if Hh+10*D>END: print("not finished",n["coins"]); continue
+        for c in n["coins"]: Bv.append(trade(c,t,Hh,Hh+10*D,f"{c} {n['t'][:10]}"))
+    json.dump(Bv,open(B+"B.json","w"))
+    show(flat(Bv,"perp"),"B MAIN perp"); show(flat(Bv,"perp","rf"),"B perp, real funding","rf"); show(flat(Bv,"spot"),"B all coins on spot"); show(flat([z for z in Bv if "perp" not in z],"spot"),"B no perpetual (spot)")
+    for k,L in(("A",A),("B",Bv)):
+        print(k,"without any price",[x["name"] for x in L if "spot" not in x and "perp" not in x])
+        for x in sorted(flat(L,"perp"),key=lambda z:z["r"]): print("  ",x["name"],f"r {100*x['r']:+.0f}% coin {100*x['coin']:+.0f}% btc {100*x['btc']:+.0f}% days {x['days']:.1f} out {x['out']} fund {100*x['fund'] if x['fund'] is not None else float('nan'):+.1f}% worst rise {100*x['maxadv']:+.0f}% vol {x['vol']/1e6:.1f}M") if k=="A" else None
+import sys; sys.path.insert(0,"/tmp/claude-0/s/995571481561/scratchpad/tests/coinout/scripts")
+from score import *
+ev=sorted(json.load(open(B+"events_C.json")),key=lambda e:e[1]); seen={}; use=[]; dup=0
+for e in ev:
+    if e[1]<ms("2018-01-01T00:00:00") and e[2]=="binance": pass
+    if e[0] in seen and e[1]-seen[e[0]]<=30*D: dup+=1; continue
+    seen[e[0]]=e[1]; use.append(e)
+def upx(c,L):
+    f=B+f"px/first/u_{c}_{L//D}.json"
+    if os.path.exists(f): return {int(k):v for k,v in json.load(open(f)).items()}
+    to=dt.datetime.fromtimestamp((L+40*D)/1000,U)
+    for k in range(6):
+        r=subprocess.run(["curl","-s","-m","25","-A","tradebot research","-w","%{http_code}",f"https://api.upbit.com/v1/candles/days?market=KRW-{c}&count=45&to={to:%Y-%m-%dT00:00:00}Z"],capture_output=True).stdout
+        if r[-3:]==b"200": break
+        time.sleep(1+k)
+    o={ms(x["candle_date_time_utc"]):x["trade_price"] for x in json.loads(r[:-3])}; json.dump(o,open(f,"w")); time.sleep(.12); return o
+def one(e):
+    c,L,ex,_=e; T0=L+2*D; r={"name":f"{c} {ex[0]} {str(dt.datetime.fromtimestamp(L/1000,U))[:10]}","g":str(dt.datetime.fromtimestamp(L/1000,U))[:10],"ex":ex,"c":c,"L":L}
+    if T0+10*D>END: return None
+    try:
+        q=trade(c,L,T0,T0+10*D,r["name"]); r.update({k:v for k,v in q.items() if k in("perp","spot")})
+        for h in(5,20):
+            if T0+h*D<=END:
+                z=trade(c,L,T0,T0+h*D,r["name"]); r[f"h{h}"]=(z.get("perp") or z.get("spot") or {}).get("gross")
+        if ex=="upbit":
+            a,b=upx(c,L),upx("BTC",L)
+            for h in(5,10,20):
+                i,j=T0-D,T0+(h-1)*D
+                if T0+h*D<=END and i in a and j in a and i in b and j in b: r[f"u{h}"]=-(a[j]/a[i]-b[j]/b[i])
+    except Exception as ee: r["err"]=repr(ee)
+    return r
+if __name__=="__main__":
+    t0=time.time(); btc(); upx_ready=0
+    def w(e): return one(e) if time.time()-t0<275 else "T"
+    with cf.ThreadPoolExecutor(6) as ex: R=list(ex.map(w,use))
+    print("cases",len(use),"dup",dup,"unfinished",sum(r=="T" for r in R),"too young",sum(r is None for r in R),"err",[r for r in R if isinstance(r,dict) and "err" in r][:3])
+    if any(r=="T" for r in R): sys.exit()
+    R=[r for r in R if r]; json.dump(R,open(B+"C.json","w"))
+    def f(sel,k="r"): return flat([r for r in R if sel(r)],"perp",k)
+    show(f(lambda r:1),"C MAIN perp"); 
+    M=f(lambda r:1); print("   months as groups t",round(tcl([x["r"] for x in M],[x["g"][:7] for x in M]),2))
+    show(f(lambda r:1,"rf"),"C real funding","rf"); show(f(lambda r:r["ex"]=="binance"),"C Binance"); show(f(lambda r:r["ex"]=="upbit"),"C Upbit")
+    N=[r for r in R if "perp" not in r]; show(flat(N,"spot"),"C no perpetual (Binance spot)"); show([dict(r=r["u10"]-.01,name=r["name"],g=r["g"]) for r in N if "u10" in r and "spot" not in r],"C no perp, Upbit price only")
+    for e in("binance","upbit"):
+        for h in(5,20): show([dict(r=r[f"h{h}"],name=r["name"],g=r["g"]) for r in R if r["ex"]==e and "perp" in r and r.get(f"h{h}") is not None],f"  {e} {h}d gross (perp coins)")
+import sys; sys.path.insert(0,"/tmp/claude-0/s/995571481561/scratchpad/tests/coinout/scripts")
+from getD import *
+BT=btc(); Dv=[]; paths={}; bad=[];miss=[]; src=collections.Counter(); P=[]
+def dclose(z,T): v=z.get(T-D); return v[0] if v else None
+for n in E["A"]:
+    L=lastday(n); t=ms(n["t"])
+    for c in n["coins"]:
+        s,x=spotser(c,t); ref=last(x,L,L-2*D)[1]; ok=False
+        # question 1 and 2: spot path
+        p0=x.get(t//H*H-H,[0]*4)[3] if x else None
+        if p0:
+            q={"name":f"{c} {n['t'][:10]}","g":n["t"][:10]}; b0=BT[t//H*H-H][3]
+            for lab,T in(("1h",t//H*H+H),("H",entry(t)),("+6h",entry(t)+6*H),("day1",(t//D+1)*D),("last",L),("end",None)):
+                if lab=="end": T,v=last(x,L+2*D,L)
+                else: v=last(x,min(T,END),t//H*H)[1]
+                if v and T: q[lab]=v/p0-1-(BT[min(T,END)-H][3]/b0-1)
+            if "day1" in q and "last" in q: q["day1_last"]=(1+q["last"])/(1+q["day1"])-1
+            P.append(q)
+        if not ref: miss.append(c); continue
+        for ex in("gate","kucoin","mexc","okx","yahoo"):
+            z=oth(ex,c,L-3*D,min(L+25*D,END)); pin=dclose(z,L)
+            if pin is None: continue
+            if abs(pin/ref-1)>.15: bad.append((c,ex,round(pin/ref-1,2))); continue
+            r={"name":f"{c} {n['t'][:10]}","g":str(dt.datetime.fromtimestamp(L/1000,U))[:10],"ex":ex,"c":c}
+            for h in(5,10,20):
+                if L+h*D>END: continue
+                k=[q for q in z if L<=q+D<=L+h*D]; 
+                if not k: continue
+                T=max(k)+D
+                if T==L: continue
+                r[f"x{h}"]=z[T-D][0]/pin-1-(BT[L+h*D-H][3]/BT[L-H][3]-1); r[f"c{h}"]=z[T-D][0]/pin-1
+            if "x10" in r: r["r"]=r["x10"]-0.005-0.0005*10; Dv.append(r); src[ex]+=1; ok=True
+            break
+        if not ok: miss.append(c)
+print(src,"no other price",len(miss)); print("same ticker, other price (left out):",bad)
+show(Dv,"D MAIN buy last close, 10d"); show([x for x in Dv if x["ex"]!="yahoo"],"D real exchange only"); show([x for x in Dv if x["ex"]=="yahoo"],"D yahoo average price")
+for h in(5,20): show([x for x in Dv if f"x{h}" in x],f"  after last day, {h}d vs btc gross",f"x{h}")
+print("Path on Binance spot against bitcoin from last hour before the notice:")
+for lab in("1h","H","+6h","day1","last","day1_last","end"):
+    v=[q[lab] for q in P if lab in q]; w=[q[lab] for q in P if lab in q and q["g"]>="2024-07-01"]; print(f"  {lab:10s} n {len(v)} mean {100*st.mean(v):+.1f}% med {100*st.median(v):+.1f}% down {100*sum(a<0 for a in v)/len(v):.0f}% | since 2024-07 med {100*st.median(w):+.1f}% ({len(w)})")
+json.dump({"D":Dv,"P":P},open(B+"D.json","w"))

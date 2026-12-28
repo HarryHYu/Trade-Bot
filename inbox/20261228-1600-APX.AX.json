@@ -1,0 +1,112 @@
+{
+ "ticker": "APX.AX",
+ "security_type": "second-hand-beneficiary",
+ "direction": "long",
+ "driver": "US sellers of expert training data are leaving China under pressure from Congress: Surge AI is winding down, Mercor stops by 31 December, SourceX has halted all talks.",
+ "mechanism": "Appen, an Australian company, earns 62% of its sales from selling the same kind of data to Chinese model builders. If AfterQuery or Turing stop as well, tens of millions of dollars a year look for a new supplier; every $10 million is 3 to 4% of Appen's sales. What has left so far is too small: China was under 1% of sales at both Surge and Mercor.",
+ "probability": 0.45,
+ "expected_move_pct": 15.0,
+ "horizon_days": 35,
+ "tier": "watch",
+ "time_stop_days": 15,
+ "exits": {},
+ "triggers": [
+  {
+   "kind": "event",
+   "direction": "long",
+   "keywords": [
+    "afterquery",
+    "china"
+   ],
+   "expires_days": 35,
+   "description": "AfterQuery (at least $50 million a year from Chinese labs, by a press estimate) says it stops selling to China. Buy Appen only if it is not already up more than 12% from A$1.80. A mere repetition of the letters of December does not count."
+  },
+  {
+   "kind": "event",
+   "direction": "long",
+   "keywords": [
+    "turing",
+    "chinese labs"
+   ],
+   "expires_days": 35,
+   "description": "Turing says it stops selling to Chinese labs. Same condition. A mere repetition of the letters of December does not count."
+  },
+  {
+   "kind": "event",
+   "direction": "long",
+   "keywords": [
+    "appen",
+    "congress"
+   ],
+   "expires_days": 35,
+   "description": "Somebody names Appen together with the House committee. If the committee turns on Appen itself, the idea is dead; if a paper names it as the winner, check whether the price has moved already."
+  }
+ ],
+ "checks": [
+  {
+   "name": "real_and_size",
+   "verdict": "concern",
+   "reasoning": "The exits are real and dated. The amount is not: a press estimate puts all US vendors at about $500 million a year in China, but the three that have left are small there."
+  },
+  {
+   "name": "noticed",
+   "verdict": "concern",
+   "reasoning": "No paper found that names Appen as the winner, but the share rose 8% on 17 December, the day of the committee's letters, and 10.8% since 14 December."
+  },
+  {
+   "name": "transmission",
+   "verdict": "concern",
+   "reasoning": "Chinese labs are said to buy mostly from domestic suppliers; what Appen gets of the rest is my inference."
+  },
+  {
+   "name": "reversal",
+   "verdict": "concern",
+   "reasoning": "Appen also counts seven of the eight largest US model builders as customers. Congress or those customers could make it choose."
+  },
+  {
+   "name": "override",
+   "verdict": "concern",
+   "reasoning": "The report for the last quarter comes at the end of January; the share fell 28% on such a report in April."
+  },
+  {
+   "name": "reaction",
+   "verdict": "concern",
+   "reasoning": "Closed at A$1.795 on 24 December, high A$1.85 on 22 December."
+  }
+ ],
+ "catalysts": [
+  "31 December: Mercor's end date",
+  "about 15 January: answers due to the House committee",
+  "end of January: Appen's report for the December quarter"
+ ],
+ "kill_criteria": [
+  "The House committee or a US customer turns on Appen",
+  "AfterQuery and Turing say they stay in China"
+ ],
+ "monitor": [
+  "AfterQuery China sales",
+  "Turing AI data Chinese labs",
+  "Appen China data labelling"
+ ],
+ "diligence": {
+  "filings_reviewed": "Appen's quarterly report of 29 October 2026, half-year report of 27 August, full-year report for 2025, investor slides of August.",
+  "earnings_quality": "Third quarter: sales $73.9 million (+34%), China $46.1 million (+61%), profit before interest, tax and depreciation $10.3 million. Full-year guidance kept, lower half of $270 to 300 million.",
+  "product_scope": "China sells training data for language models, robots and cars; expert work and coding data since 2026.",
+  "buyer_channel": "Large Chinese technology companies; the five largest customers of the group were 74% of sales in 2025.",
+  "materiality": "$10 million a year is 3 to 4% of sales.",
+  "competition": "Domestic Chinese suppliers, which the labs are said to prefer.",
+  "consensus_and_guidance": "No analyst numbers looked up.",
+  "unverified": [
+   "how much the three departed vendors sold in China",
+   "whether any of it went to Appen",
+   "whether US rules could reach Appen's American company"
+  ]
+ },
+ "sources": [
+  "https://chinaselectcommittee.house.gov/media/press-releases/moolenaar-data-labelling-companies-jeopardize-america-s-competitive-advantage-in-ai-race",
+  "https://fortune.com/2026/12/24/mercor-china-ai-training-data-sales-brendan-foody/",
+  "https://casrai.org/news/us-ai-training-data-suppliers-quit-china-congress-2026",
+  "https://announcements.asx.com.au/asxpdf/20261029/pdf/075yd0l9znkw74.pdf"
+ ],
+ "summary": "Watched, not bought: the American rivals that have left China so far were small there. It becomes a trade when AfterQuery or Turing leave too."
+}
