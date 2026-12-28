@@ -109,3 +109,20 @@ from +7.2% to +10.8% of the account and the worst single loss from -2.1% to -1.7
 It stays, because it passes the marks that were fixed for it, but there is no room left: 10 of 15 quarters were asked for and 10 came. After costs the older years were never far from zero (t 1.0 in 2015 to 2021, 1.3 in 2022 to September 2025).
 In 2024 the rule did nothing (-0.6% against lookalikes, 110 cases). At the live size with the 1.5% limit all shorts since 2022 add up to +10.8% of the account, and +8.9 of that comes from the months since October 2025, the period in which the rule was found.
 So the live record decides. It is judged after 30 closed trades, like the other rules.
+
+## Smaller companies: they fall as much, but the short does not pay (28 December 2026)
+
+Rule written at 13:49 UTC, before any trade was simulated; that the shares fall was known. Same filings (S-1 family and private sales, 8-K item 3.02), swing 6%+, price $5+, since 2018, hedged with the Russell 2000 (IWM), stop two daily ranges.
+
+| dollars traded a day | trades | ten sessions, after costs and borrowing | without the best 5% |
+|---|---|---|---|
+| 20M+ (the live rule's group) | 625 | **+5.9%** (t 5.4; +4.7 to 2021, +6.6 since) | +3.1% |
+| 5 to 20M | 296 | +1.9% (t 1.2) | -1.2% |
+| 2 to 5M | 213 | -4.2% (t -1.9) | -7.4% |
+
+Asked for: +3%, t 2.5. **Not passed, the rule's lower limit stays at $20M a day.** Spreads and lending fees eat it (assumed: 1.5% and 100% a year, 2.5% and 150%).
+
+What it is good for: against similar shares these smaller ones lose 4.6% in five sessions and 12% in twenty (1,456 filings, $1+, $2M+ a day, both halves). So from 28 December **nobody at the desk buys them for 28 days** after such a filing
+(`smaller` in `newshares.py`); until now the ban covered only the larger ones. Prospectuses (424B4, 424B5) of such companies count as a warning for a week, as before for larger ones.
+
+Script: `score_new_shares_small.py.txt`.

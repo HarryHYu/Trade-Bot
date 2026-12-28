@@ -51,3 +51,21 @@ NOT FOUND can also mean that nobody got to look, and the fact behind a "no" has 
 - **Free against assigned:** share of missions that bring a find at all, share of finds on a story the desk had already, surprise as the finder sees it against the readers' answer to `unseen`.
   If at the end of January the free ones bring no more new stories than the assigned ones, `free_share` goes down; if they bring more and are no worse, it goes up.
 - **Which boxes stay empty, which questions are sent back most:** `cards_24h` in the status, `holes` in `card_read`. A box that is empty on most cards is asked for wrongly or cannot be known: rewrite it.
+
+## The table of what we counted, in front of the readers (28 December 2026)
+
+`config/counted.yaml`: 118 lines, one for each kind of event this desk ever counted, with number of cases, what the share did and how sure that is. The readers and the research model get it below their instructions; the question `before` asks which line fits.
+The scouts do not get it: they are to find what nobody has counted.
+
+Tested on old finds of November and December, readers and judges blind to prices and to each other:
+
+| | first try, 160 finds | second try, 130 other finds, table corrected |
+|---|---|---|
+| lines quoted that fit the event (each quote; each different pair) | 85%; 79% | **96%; 93%** |
+| two readers quote the same line | 96% | 98% |
+| do the answers foresee the price better than without the table? | 0.234 and 0.225 against 0.217 and 0.215 (rank correlation): no difference one could rely on | not measured |
+
+Mark for the second try, written before: 85% both ways and 70% the same line. Passed, so it goes in. **It does no harm; that it helps is not proven.** What it does do: 57% of the finds in the second try got the line "an ordinary report in a calm share: nothing", which is what ten thousand cases say.
+
+Seen on the way: a third of the finds of November and December said that the content of the report "is not visible". Since 24 December every report is opened. One gap was left and is closed now: when a press release was attached, the report's own text was dropped,
+and with it the terms. Example of the day: XPLR Infrastructure's exhibit was a voting agreement; that the whole company is being bought stood only in the report.

@@ -1,0 +1,30 @@
+import sys,os
+os.chdir("../items8k"); src=open("se.py").read().split("res=[];S={}")[0]; sys.argv=["x","small"]; exec(src)
+r=np.load("../../px/roll.npz"); SW,TO=r["SW"],r["TO"]; Of,Cf,Hf,Lf,P=[z[k].astype(float) for k in "OCHLP"]; T=[str(t) for t in z["T"]]; iw=T.index("IWM"); D=np.array(days,dtype="datetime64[D]")
+v=np.load("../usforms/ev.npz"); A,F=v["A"],[str(f) for f in v["F"]]; core={i for i,f in enumerate(F) if f in {"S-1","F-1","S-1/A","F-1/A","EFFECT","S-1MEF"}}
+E=[(i,k,"S") for i,k,f in A if f in core]+[(i,k,"3") for i,DD in by.items() for k,ps in DD.items() if any("3.02" in p for p in ps)]
+tr=np.nanmax(np.stack([Hf[:,1:]-Lf[:,1:],abs(Hf[:,1:]-Cf[:,:-1]),abs(Lf[:,1:]-Cf[:,:-1])]),0)
+cases=[];last={}
+for i,k,w in sorted(set(E)):
+    if k<max(62,s0) or k+20>ND or k-last.get(i,-99)<10: continue
+    if not(P[i,k-1]>=5 and SW[i,k-1]>=.06 and TO[i,k-1]>=2e6 and Of[i,k]>0 and Cf[i,k-1]>0): continue
+    last[i]=k; cases.append((i,k,w,TO[i,k-1],np.nanmean(tr[i,k-15:k-1])))
+def trade(c,h,st,cost,fee):
+    i,k,_,_,atr=c; o=Of[i,k]; stop=o+st*atr
+    for j in range(k,k+h):
+        if Cf[i,j]>0 and Hf[i,j]>=stop: x=max(stop,Of[i,j]); e=j; break
+    else:
+        g=[j for j in range(k,k+h) if Cf[i,j]>0]
+        if not g: return None
+        e=g[-1]; x=Cf[i,e]
+    return -(x/o-1)+Cf[iw,e]/Of[iw,k]-1-cost-fee*((D[e]-D[k]).astype(int)+1)/365
+def line(n,Q,h,cost,fee,st=2):
+    x=[(mon[c[1]],t,c[1]) for c in Q if (t:=trade(c,h,st,cost,fee)) is not None and np.isfinite(t)]; a=np.array([q[1] for q in x]); g=C.defaultdict(float)
+    if len(a)<20: print(n,h,len(a)); return
+    for m,t,_ in x: g[m]+=t-a.mean()
+    one=[t for _,t,k in x if k<half]; two=[t for _,t,k in x if k>=half]; b=np.sort(a)[:-max(1,round(.05*len(a)))]
+    print(f"{n:26s} {h:2d}: n {len(a):4d} {100*a.mean():+5.1f}% t {a.mean()/(np.sqrt(sum(q*q for q in g.values()))/len(a)):+.1f} won {100*(a>0).mean():.0f}% | to 2021 {100*np.mean(one):+5.1f} ({len(one)}) from 2022 {100*np.mean(two):+5.1f} ({len(two)}) | without best 5% {100*b.mean():+5.1f} | worst {100*a.min():.0f}%")
+for n,lo,hi,cost,fee in(("20M+ a day",20e6,1e18,.006,.5),("5 to 20M a day",5e6,20e6,.015,1.),("2 to 5M a day",2e6,5e6,.025,1.5)):
+    Q=[c for c in cases if lo<=c[3]<hi]
+    for h in(5,10,20): line(n,Q,h,cost,fee)
+    for w in "S3": line("   "+("S-1 family" if w=="S" else "3.02 alone"),[c for c in Q if c[2]==w],10,cost,fee)

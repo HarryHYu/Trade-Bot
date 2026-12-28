@@ -71,3 +71,12 @@ H shares traded only in Hong Kong, HK$20 million a day, five sessions. Written d
 - First cases: 51World 6651 and OneRobotics 6600 (30 December, taken one session late), Biren 6082 (4 January), Zhipu 2513 and Iluvatar 9903 (8 January), Ribo 6938 (11 January), Busy Ming 1768 (28 January). Three of them are Chinese AI names: one bet, not three.
 
 Scripts: `score_hk_lockups.py.txt`, `score_hk_conversions.py.txt`, `score_asx_escrow.py.txt`, `score_japan_lockups.py.txt`.
+
+## One session late, and after a big fall (28 December 2026, 13:56 UTC)
+
+51World lost 19%, Xunce 20% and OneRobotics 9% on 28 December, two sessions before their day: the opening at which the rule sells. It went live after that opening. Is it still worth it a day later? The same 42 companies:
+
+- Short at the opening **one** session before the day, out after four: 11.9% worse than other young listings (t -4.1), 30 of 42 fell.
+- A fall of 8% or more the session before does not use it up: 3 cases, all three fell on (-17, -22, -45%). Before the usual entry: 5 cases, 4 fell on. Few cases, but nothing says "too late".
+
+The bot had looked at both shares and left them; probably nobody lent them that hour. From now on a share refused for want of shares to borrow is asked for again until the opening, and on the next evening too.
