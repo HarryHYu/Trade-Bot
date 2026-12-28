@@ -75,11 +75,13 @@ def _end(name: str, raw: dict) -> None:
 
 def _thrown_away(name: str, raw: dict) -> None:
     """What the session looked at and did not take, with the reason: followed on paper like every other rejection, to see whether the choosing helps."""
-    from . import ledger
+    from . import cards, ledger
+    nos = [int(x.get("card") or 0) for x in raw["rejected"]]
     rows = [(str(x["ticker"]).upper(), {"long": "long", "short": "short"}[x["direction"]], str(x["reason"]), str(x["idea"])) for x in raw["rejected"]]      # all or none
     n = sum(bool(ledger.reject(tk, way, SOURCE, why, idea)) for tk, way, why, idea in rows)
     with session() as db:
-        log_decision(db, "inbox_imported", name, rejected=len(rows), written=n)
+        read = sum(cards.read_by_hand(db, cid, why) for cid, (*_, why, _idea) in zip(nos, rows) if cid)
+        log_decision(db, "inbox_imported", name, rejected=len(rows), written=n, cards=read)
 
 
 def import_inbox() -> list[int]:
@@ -100,7 +102,7 @@ def import_inbox() -> list[int]:
             if "rejected" in raw:
                 _thrown_away(f.name, raw)
                 continue
-            plan, triggers = _plan(raw), [Trigger(**x) for x in raw.get("triggers", [])]
+            plan, triggers, card = _plan(raw), [Trigger(**x) for x in raw.get("triggers", [])], int(raw.get("card") or 0)
             out = ThesisOut(has_thesis=True, ticker=raw["ticker"], security_type=raw.get("security_type", "_default"),
                             driver=raw["driver"], mechanism=raw["mechanism"], direction=raw["direction"],
                             probability=raw["probability"], expected_move_pct=raw["expected_move_pct"],
@@ -130,6 +132,9 @@ def import_inbox() -> list[int]:
                               "full_diligence_done": True, "fast": False, "source": SOURCE} | plan)
             db.add(th)
             db.flush()
+            if card:
+                from . import cards
+                cards.read_by_hand(db, card, f"taken up as idea {th.id} ({tier})")
             log_decision(db, "inbox_imported", f.name, thesis=th.id, tier=tier)
             log_decision(db, "thesis_opened", th.id, tier=tier, ticker=th.ticker, summary=out.summary, origin="inbox")
             tid = th.id

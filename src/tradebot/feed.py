@@ -58,9 +58,9 @@ def _j(rows: Any) -> str:
     return _line(rows, indent=1) + "\n"
 
 
-def _cards(db: Any, since: dt.datetime) -> str:
+def _cards(db: Any, since: dt.datetime, *only: Any) -> str:
     return _j([dict(id=x.id, made=x.created_at, ticker=x.ticker, lean=x.lean, via=x.via, surprise=x.surprise, status=x.status, result=x.result, boxes=x.boxes, before=[str(r.get("before") or "")[:300] for r in x.reads or [] if isinstance(r, dict)],
-                    mission=x.mission_id, lookup=x.lookup_id, lead=x.lead_id, thesis=x.thesis_id) for x in db.scalars(select(Card).where(Card.created_at >= since).order_by(Card.id))])
+                    mission=x.mission_id, lookup=x.lookup_id, lead=x.lead_id, thesis=x.thesis_id) for x in db.scalars(select(Card).where(Card.created_at >= since, *only).order_by(Card.id))])
 
 
 def bundle(days: int = 30) -> dict[str, str | bytes]:
@@ -351,7 +351,8 @@ def status() -> dict[str, Any]:
 def export_status() -> None:
     if get_settings().github_feed_token:
         files: dict[str, str | bytes] = {"status.json": _j(status())}
-        if utcnow().hour % 6 == 1 and utcnow().minute < 30:       # the finds of two days, four times a day: whoever reviews them need not wait for the nightly bundle
-            with session() as db:
+        with session() as db:
+            files["waiting.json"] = _cards(db, utcnow() - dt.timedelta(days=5), Card.status == "ready")      # every find nobody has read yet: the bot makes 160 a day and can pay for 24
+            if utcnow().hour % 6 == 1 and utcnow().minute < 30:       # the finds of two days, four times a day: whoever reviews them need not wait for the nightly bundle
                 files["cards.json"] = _cards(db, utcnow() - dt.timedelta(days=2))
         push(files, f"Status {utcnow():%Y-%m-%d %H:%M} UTC", RAW_BRANCH, "raw")

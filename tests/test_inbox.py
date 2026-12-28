@@ -108,6 +108,25 @@ def test_what_was_thrown_away_is_followed_on_paper(box, monkeypatch):
     assert put("s", {"rejected": [one, {"ticker": "X"}]}) == [] and len(said) == 1 and len(rows) == 2       # a mistake: nothing of the file counts
 
 
+def test_a_find_read_by_hand_is_not_paid_for_again(box, monkeypatch):
+    put, said = box
+    from tradebot import db, ledger
+    monkeypatch.setattr(ledger, "reject", lambda *a, **k: {"id": 1})
+    with db.session() as s:
+        for i, state in ((1, "ready"), (2, "read"), (3, "new"), (4, "ready")):
+            s.add(db.Card(id=i, ticker=f"T{i}", status=state, result="the readers said no" if state == "read" else "", boxes={"what": "w"}))
+    one = {"direction": "short", "idea": "i", "reason": "in the price"}
+    put("cards", {"rejected": [one | {"ticker": f"T{i}", "card": i} for i in (1, 2, 3, 99)] + [one | {"ticker": "T5"}]})
+    with db.session() as s:
+        assert [(s.get(db.Card, i).status, s.get(db.Card, i).result) for i in (1, 2, 3, 4)] == [
+            ("read", "read by hand: in the price"), ("read", "the readers said no"), ("read", "read by hand: in the price"), ("ready", "")]
+        assert s.scalars(db.select(db.Decision).where(db.Decision.ref == "cards.json")).one().payload["cards"] == 2
+    made = put("idea", _good(card=4))
+    with db.session() as s:
+        assert s.get(db.Card, 4).status == "read" and s.get(db.Card, 4).result.startswith(f"read by hand: taken up as idea {made[0]}")
+    assert said == []
+
+
 def test_a_file_waits_for_its_moment_and_is_void_after_its_last(box, monkeypatch):
     import datetime as dt
     put, said = box

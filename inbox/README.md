@@ -64,6 +64,11 @@ Drops every open idea on that stock, whoever had it: a position is closed as soo
 One file a round, `YYYYMMDD-HHMM-rejected.json`. They are followed on paper like the ideas we kept, so that we see whether the choosing helps.
 `direction` is the way the idea would have been traded.
 
+## Read the bot's waiting finds for it
+
+The bot makes about 160 finds a day and can pay to read 24. All that wait are on the branch `desk-raw`, `raw/waiting.json`, new every half hour. Whoever reads one here adds `"card": 412` (its `id`)
+to the line under `rejected`, or to the idea that came of it: the find then counts as read, and the bot's readers spend their money on another one.
+
 ## Try a file before pushing it
 
 `PYTHONPATH=src python scripts/check_inbox.py` reads all files into an empty throw-away database and says what the bot would make of each.

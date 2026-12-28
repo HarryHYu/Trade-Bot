@@ -332,6 +332,15 @@ def _close(card: Card, status: str, why: str) -> None:
     card.status, card.result = status, why
 
 
+def read_by_hand(db: Any, cid: int, why: str) -> bool:
+    """A session on the plan has read this find: the bot need not pay two readers for it. What they have read already stays as it is."""
+    card = db.get(Card, cid)
+    if card is None or card.status not in OPEN:
+        return False
+    _close(card, "read", f"read by hand: {why}"[:600])
+    return True
+
+
 def _today(db: Any, what: str) -> int:
     return int(kv_get(db, f"{what}:{utcnow():%Y-%m-%d}", "0"))
 
