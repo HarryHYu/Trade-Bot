@@ -45,3 +45,29 @@ preferred shares left out it is +1.2%). That is $11 a time, and minus $24 with a
 - **Split-offs** (a parent swaps its own shares for a daughter's at a discount, small holders first): +9.8% on average, 12 cases with prices since 2009, below the 40 needed. The best lead of the three: act on paper when the next one is filed.
 - Small holders paid out before a reverse split: 8 cases, half above +3.8%, one -64% (Anebulo dropped its plan because small holders crowded in).
 - Buying and simply holding over the end of the offer earns nothing (-0.2%, 112 cases), so our simulator, which can only buy and sell, cannot earn this. On paper today: SEER ($1.95 against at least $2.05, ends 29 Dec), about $9 on 99 shares.
+
+## Hong Kong's regulator warns: nearly all shares sit with a few holders
+
+Rule first (`score_hk_concentration.py.txt`), 28 December 2026, 13:44 UTC. The same thought: after such a warning careful buyers and lending brokers stay away, the few holders can only sell to each other. All 183 notices since June 2014; 151 have an opening the day after, 61 are large enough for the comparison with shares of the same trading volume.
+
+| | average | t | middle | fell behind |
+|---|---|---|---|---|
+| first night (cannot be traded) | -1.9% (151) | -4.5 | 0.0% | 49% |
+| 5 sessions from the next opening | **-12.0%** (61) | -3.9 | -9.0% | 67% |
+| 20 sessions | -9.8% (60) | -1.8 | -9.3% | 75% |
+
+I had guessed -15% in the first night and -8% after it. It is the other way round: the first morning is almost harmless, the fall comes in the week after. The mark was set on 20 sessions (t of 2), and that is missed, so by the rule it is **no trade and only a hint**; five sessions were reported beside it, not chosen.
+Only 17 cases traded HK$20M a day (-15.6% in the week), and such shares can hardly be borrowed. It goes to the readers as one line of the table of counts: do not buy in the week after the warning.
+
+## The FDA lets its own date pass and says nothing (28 Dec, 13:50 UTC)
+
+57 cases since 2010 where the date passed with no approval, no refusal and no new date; 54 have an ending. The list was frozen before any price was loaded.
+
+- 70% were approved in the end, 24% refused, the rest withdrawn. Within 60 days: 24% approved. When the reason was workload or nothing was said: 79% approved. When a plant had not been inspected: 58%, none within 60 days.
+- The share does little: -1% on the miss, +1% on the approval, -25% on a refusal (medians).
+- As a trade against other biotech shares, after costs: bought in the second session +2.4% (24 cases, t 0.4, median -0.3%), without the best case -2.2%. Bought after five weeks -1.1% (20 cases). Mark was +5% and t 2: **fails**.
+- Reason it fails: there is no forced buyer and no date. The approval is what everybody already expects; only the refusal is news.
+- Savara ($4.22), the live case: about +3% expected before costs, 54% that nothing happens before 8 February. No trade, followed on paper.
+- Weak spots: misses before 2024 were often never reported, ten cases have no prices, only seven finished cases since 2025.
+
+Scripts and cases: `score_fda_missed.py.txt`, `fda_missed_cases.csv`.

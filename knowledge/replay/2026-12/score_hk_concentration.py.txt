@@ -1,0 +1,36 @@
+# # Hong Kong's regulator warns that nearly all shares of a company sit with a few holders. What does the share do afterwards? 13:43:58 UTC 28 December 2026, before any price
+# WHY: the Southbound finding says that shares fall for days when a group of buyers goes away. After this warning brokers stop lending on the share and careful buyers stay away; the few holders can only sell to each other.
+# DATA: all notices of the SFC's own page (since July 2009; those with prices in our Hong Kong table, 2014 to 2026, count). Announcements come after the close as a rule.
+# TRADE looked at: first opening after the announcement day, 5 and 20 sessions, against Hong Kong shares of the same trading volume (ar.npz as in the headline search). The first night itself is reported, it cannot be traded.
+# SHORT is a trade if: 40+ cases, average below -5% in 20 sessions after 1.5% costs, t under -2.5, both halves below zero, AND at least 20 of them on the broker's list of shares to lend today (otherwise it is only a reason not to buy).
+# A REASON NOT TO BUY if: 40+ cases, average below -3%, t under -2.
+# My guess: the first night -15%, then another -8% in 20 sessions; hardly any can be borrowed.
+import json,numpy as np,datetime as dt,bisect,collections as C
+H="../hkfactory/"; z=np.load(H+"mat.npz"); names=[str(x) for x in z["names"]]; days=[str(d) for d in z["days"]]; a=np.load(H+"ar.npz"); X5,X20,TO=a["x5"],a["x20"],a["to"]; print(names[:3],days[0],days[-1]); IX={int(''.join(q for q in n if q.isdigit()) or 0):i for i,n in enumerate(names)}
+O,Cl,V=z["O"],z["C"],z["V"]; rows=json.load(open("rows.json"))[1:]; D=[]
+for r in rows:
+    try: d=dt.datetime.strptime(" ".join(r[0].replace("June","Jun").replace("July","Jul").replace("Sept","Sep").split()),"%d %b %Y").date().isoformat()
+    except Exception as e: print(r); continue
+    D.append((d,int("".join(q for q in r[2] if q.isdigit()) or 0),r[3]))
+print(len(D),"notices;",sum(d>=days[0] for d,_,_ in D),"since",days[0]); miss=[]; E=[]
+for d,c,n in D:
+    if d<days[0]: continue
+    if c not in IX: miss.append((d,c,n)); continue
+    E.append((IX[c],bisect.bisect_right(days,d),d,c,n))
+print("no prices",len(miss))
+def cap(x): return x
+R=[]
+for i,k,d,c,n in E:
+    if k+20>len(days): continue
+    pv=[j for j in range(k-1,max(k-10,0),-1) if Cl[i,j]>0]
+    if not pv or not O[i,k]>0: continue
+    R.append((d,c,n,O[i,k]/Cl[i,pv[0]]-1,X5[i,k],X20[i,k],TO[i,k-1] if np.isfinite(TO[i,k-1]) else 0))
+f=lambda v:np.array([x for x in v if np.isfinite(x)])
+def st(v,m):
+    ok=[(x,q) for x,q in zip(v,m) if np.isfinite(x)]; x=np.array([q[0] for q in ok]); g=C.defaultdict(float)
+    if len(x)<5: return len(x)
+    for a_,b in ok: g[b]+=a_-x.mean()
+    return f"n {len(x)} avg {100*x.mean():+.1f}% t {x.mean()/(np.sqrt(sum(q*q for q in g.values()))/len(x)):+.1f} middle {100*np.median(x):+.1f} below zero {100*(x<0).mean():.0f}%"
+def show(t,R):
+    m=[r[0][:7] for r in R]; print(t,"| first night",st([r[3] for r in R],m),"\n     5:",st([r[4] for r in R],m),"\n    20:",st([r[5] for r in R],m))
+show("all",R); s=sorted(R); h=len(s)//2; show("first half to "+s[h][0],s[:h]); show("second half",s[h:]); show("HK$20M+ a day",[r for r in R if r[6]>=20e6]); show("under",[r for r in R if r[6]<20e6]); print(sorted([(r[0],r[1],r[2][:25],round(100*r[5])if np.isfinite(r[5]) else None) for r in R])[-14:])

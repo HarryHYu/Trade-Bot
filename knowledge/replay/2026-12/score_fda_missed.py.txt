@@ -1,0 +1,52 @@
+import csv,sys,datetime as dt,statistics as st,math
+R='/tmp/claude-0/s/995571481561/scratchpad/tests/fda_missed/'
+sys.path.insert(0,R+'src')
+from bars import bars
+xb=bars('XBI'); XO={d:o for d,o,c,v in xb}; XC={d:c for d,o,c,v in xb}; xd=[x[0] for x in xb]
+def sess(date,t,cal):
+    # first session in which news can be traded
+    i=next((k for k,x in enumerate(cal) if x>=date),None)
+    if i is None: return None
+    if cal[i]==date and t=='post': i+=1
+    return i if i<len(cal) else None
+def add(d,n): return (dt.date.fromisoformat(d)+dt.timedelta(n)).isoformat()
+rows=list(csv.DictReader(open(R+'cases.csv'))); out=[]
+for x in rows:
+    b=bars(x['yh']); o={'id':x['id'],'group':x['group'],'outcome':x['outcome'],'tent':x['tentative']}
+    cal=[z[0] for z in b]
+    if len(b)<50 or cal[0]>x['ann_date']: o['miss']='NO PRICE'; out.append(o); continue
+    s1=sess(x['ann_date'],x['ann_time'],cal); ds=sess(x['decision_date'],x['dec_time'],cal) if x['decision_date'] else None
+    if x['decision_date'] and ds is None: ds=len(cal)+99
+    o['s1']=cal[s1]; o['miss']=100*(b[s1][2]/b[s1-1][2]-1); o['missx']=o['miss']-100*(XC[cal[s1]]/XC[cal[s1-1]]-1)
+    if ds and ds<len(cal): o['dec']=cal[ds]; o['decm']=100*(b[ds][2]/b[ds-1][2]-1); o['days']=(dt.date.fromisoformat(x['decision_date'])-dt.date.fromisoformat(max(x['ann_date'],x['goal']))).days
+    for nm,k in (('c1',s1+1),('c2',s1+24)):
+        if k>=len(cal): continue
+        if ds is not None and ds<=k: o[nm+'n']='decided before entry'; continue
+        end=add(cal[k],42)
+        if ds is not None and ds<len(cal) and cal[ds]<=end: e=ds+1; why='dec'
+        else:
+            e=max(i for i in range(len(cal)) if cal[i]<=end); why='42d'
+            if end>cal[-1]: why='running'
+        e=min(e,len(cal)-1)
+        r=100*(b[e][2]/b[k][1]-1); m=100*(XC[cal[e]]/XO[cal[k]]-1)
+        o[nm]=r-m-1; o[nm+'r']=r; o[nm+'w']=f'{cal[k]}->{cal[e]} {why}'
+    out.append(o)
+if __name__=='__main__':
+    f=lambda v: f'{v:+6.1f}' if isinstance(v,float) else f'{str(v or "-")[:9]:>6}'
+    for o in out: print(f"{o['id']:6}{o['group']} {o['outcome'][:8]:9}{o.get('s1','-'):11} miss {f(o.get('miss'))} vsXBI {f(o.get('missx'))} | days {str(o.get('days','-')):>4} dec {f(o.get('decm'))} | C1 {f(o.get('c1'))} raw {f(o.get('c1r'))} {o.get('c1w',o.get('c1n','-')):32} | C2 {f(o.get('c2'))} {o.get('c2w',o.get('c2n','-'))}")
+    def S(nm,sel,lab):
+        v=[(o['id'],o[nm]) for o in out if nm in o and 'running' not in o[nm+'w'] and sel(o)]; a=[z for _,z in v]
+        if len(a)<2: print(lab,nm,len(a)); return
+        sd=st.stdev(a); w=max(a); a2=sorted(a)[:-1]
+        print(f'{lab:34}{nm} n={len(a):2} mean {st.mean(a):+.1f} median {st.median(a):+.1f} t {st.mean(a)/(sd/math.sqrt(len(a))):+.2f} win {100*sum(z>0 for z in a)/len(a):.0f}% sd {sd:.0f} without best {st.mean(a2):+.1f} min {min(a):+.1f} max {max(a):+.1f}')
+    lit=lambda o:o['id'] not in('MNKD2','AVDL2','COLL2')
+    for nm in('c1','c2'):
+        S(nm,lit,'HEADLINE all groups'); S(nm,lambda o:lit(o) and o['group']=='M','main (nothing said/workload)')
+        S(nm,lambda o:lit(o) and o['group']=='I','inspection'); S(nm,lambda o:lit(o) and o['group']=='P','panel')
+        S(nm,lambda o:lit(o) and o['group']!='P','without panel cases'); S(nm,lambda o:True,'incl. repeat product (MNKD2)')
+    a=[o['miss'] for o in out if isinstance(o.get('miss'),float)]; print('miss reaction n',len(a),'mean',round(st.mean(a),1),'median',round(st.median(a),1))
+    for g in 'MIP':
+        a=[o['miss'] for o in out if isinstance(o.get('miss'),float) and o['group']==g]; print(g,len(a),round(st.mean(a),1),round(st.median(a),1))
+    for oc in('approved','refused','withdrawn'):
+        a=[o['decm'] for o in out if 'decm' in o and o['outcome']==oc]; print('decision move',oc,len(a),round(st.mean(a),1) if a else '',round(st.median(a),1) if a else '',[round(z) for z in a])
+    print('no price:',[o['id'] for o in out if o['miss']=='NO PRICE'])
