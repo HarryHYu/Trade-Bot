@@ -31,7 +31,7 @@ def answer(form, cid, **k):
     case = form.model_fields["cases"].annotation.__args__[0]
     base = {q["key"]: f"answer to {q['key']} with 12%" for q in cards.questions()} | dict(
         id=cid, theme="glue", driver="glue plant burned down", already_priced="no", should_happen="CartonCo cuts its delivery forecast by a tenth or more", by_date=DAY(20), p_happens=.6,
-        falsifier="CartonCo says it has a second supplier", direction="short", p_beat_5d=.62, exp_move_5d_pct=6, conviction=3, horizon_sessions=8, stop_kind="none", stop_fact="", trade=True, why="w")
+        falsifier="CartonCo says it has a second supplier", direction="short", count_says="for", this_time="", p_beat_5d=.62, exp_move_5d_pct=6, conviction=3, horizon_sessions=8, stop_kind="none", stop_fact="", trade=True, why="w")
     return case(**(base | k))
 
 
@@ -737,6 +737,19 @@ def test_a_no_from_opus_without_a_fact_is_asked_again():
     assert brain.holes(good) == [] and brain.fill_rest(good, "n") is good
 
 
+def test_opus_answers_to_our_own_count_too():
+    base = dict(has_thesis=True, ticker="X", security_type="t", driver="d", mechanism="m", direction="long", probability=.6, expected_move_pct=9, horizon_days=9, checks=[], catalysts=[],
+                kill_criteria=["k"], hedge_idea="", situation_updates=[], summary="s", should_happen="The ministry signs the contract with X", by_date="2027-01-20",
+                diligence=dict(filings_reviewed="", earnings_quality="", product_scope="", buyer_channel="", materiality="", competition="", consensus_and_guidance="", unverified=[]))
+    t = brain.ThesisOut(**base)
+    says = lambda **k: t.model_copy(update=k)
+    assert len(brain.holes(t)) == 1 and not brain.against_our_count(t)                                            # not stated: asked for once, the trade does not hang on it
+    assert brain.holes(says(count_says="none_fits")) == brain.holes(says(count_says="for")) == []
+    assert brain.against_our_count(says(count_says="nothing", this_time="a much better story")) and brain.holes(says(count_says="against"))
+    assert not brain.against_our_count(says(count_says="nothing", this_time="the contract is 140% of last year's sales, $310M"))
+    assert not brain.against_our_count(says(has_thesis=False, count_says="nothing"))
+
+
 def test_sonnet_passes_on_with_a_fact_or_the_idea_gets_a_card(desk, monkeypatch, tmp_path):
     P = evaluate.Passed
     out = evaluate.Shortlist(candidates=[], passed_on=[
@@ -824,3 +837,13 @@ def test_a_refusal_by_yahoo_is_said_and_not_taken_for_an_unknown_company(monkeyp
     monkeypatch.setattr(company, "_kept", {})
     monkeypatch.setattr(company.httpx, "get", lambda *a, **k: type("R", (), {"status_code": 429})())
     assert "says nothing about" in company.company("Capstone Copper") and company.symbol_for("Capstone Copper") == ""
+
+
+def test_nobody_trades_against_our_own_count_without_a_fact_that_makes_this_case_different():
+    form = cards.read_form()
+    say = lambda **k: [x.split(":")[0] for x in cards.faults(answer(form, "C1", **k).model_copy(), {})]
+    assert say() == [] and say(count_says="nothing", trade=False, stop_kind="odds", stop_fact="the count says 0.1% in 5,646 cases") == []
+    assert say(count_says="nothing") == say(count_says="against", this_time="this time it is really much bigger than usual") == ["this_time"]
+    assert say(count_says="nothing", this_time="nobody lends the share: 0 of 1.2 million free shares on 27 December") == []
+    assert say(count_says="none_fits")[0].startswith("count_says") and say(before="None fits: a dam breaks. 2019 Vale fell 24%.")[0].startswith("count_says")
+    assert say(count_says="none_fits", before="none fits: a dam breaks. Vale, January 2019, fell 24% in a day") == []

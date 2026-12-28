@@ -574,6 +574,9 @@ STOPS = {"none": "you would trade it", "moved": "the price has already moved by 
          "swamped": "something bigger decides the price", "odds": "real, but the odds and the size do not beat the costs"}
 
 
+COUNTS = {"for": "the share usually went your way", "against": "it usually went the other way", "nothing": "it usually did nothing beyond similar shares", "none_fits": "no line fits this event"}
+
+
 class _Chances(Clamped):
     @field_validator("p_beat_5d", "p_happens", mode="before", check_fields=False)
     @classmethod
@@ -590,7 +593,11 @@ def read_form(max_days: int = 42) -> type[BaseModel]:
                         should_happen=(str, Field(description="what will happen if the idea is right, so that a stranger can check it: who, what, how much. Not the share price. Under 30 words")),
                         by_date=(str, Field(description=f"YYYY-MM-DD: the day by which it will be seen, within {max_days} days")),
                         p_happens=(float, Field(description="0 to 1: calibrated probability that this happens by then, whatever the price does")),
-                        **pick("falsifier", "direction", "p_beat_5d", "exp_move_5d_pct", "conviction", "horizon_sessions"),
+                        **pick("falsifier", "direction"),
+                        count_says=(Literal[tuple(COUNTS)], Field(description="what the counted line you named says about YOUR direction: " + "; ".join(f"{k} = {v}" for k, v in COUNTS.items()))),
+                        this_time=(str, Field(description="only if you would trade although the count says nothing or speaks against you: the fact, with its number or date, that is true here and was not "
+                                                          "true of the usual case we counted. Else empty")),
+                        **pick("p_beat_5d", "exp_move_5d_pct", "conviction", "horizon_sessions"),
                         stop_kind=(Literal[tuple(STOPS)], Field(description="why you would not trade it: " + "; ".join(f"{k} = {v}" for k, v in STOPS.items()))),
                         stop_fact=(str, Field(description="the fact or number behind that, with its date; empty if you would trade")),
                         **pick("trade", "why"))
@@ -610,6 +617,12 @@ def faults(r: Any, facts: dict[str, Any], max_days: int = 42) -> list[str]:
         out.append(f"by_date: a day between {today + dt.timedelta(days=1)} and {today + dt.timedelta(days=max_days)}, as YYYY-MM-DD")
     if len(r.falsifier.strip()) < 15:
         out.append("falsifier: name the event that would show the reason was wrong")
+    none = re.match(r"\W*none (of them )?fits?\b", r.before.strip(), re.I) if hasattr(r, "before") else None
+    if hasattr(r, "before") and bool(none) != (r.count_says == "none_fits"):
+        out.append(f"count_says is '{r.count_says}', but under 'before' you " + ("say that no line fits" if none else "name a line, or do not begin with 'none fits:'") + ": which is it?")
+    if r.trade and r.count_says in ("nothing", "against") and (len(r.this_time.strip()) < 25 or not a_fact(r.this_time)):
+        out.append(f"this_time: you would trade although our count says '{r.count_says}'. Name the fact, with a number or a date, that is true here and was not true of the usual case; a good story is "
+                   "none. If there is no such fact, do not trade it")
     if r.trade and r.stop_kind != "none":
         out.append(f"you would trade it and also give '{r.stop_kind}' as the reason not to: which is it?")
     if r.trade and r.p_beat_5d <= .5:
@@ -859,7 +872,8 @@ def _thesis(db: Any, card: Card, a: Any, b: Any, info: dict[str, Any], c: dict[s
                 horizon_days=max(7, round(max(a.horizon_sessions, b.horizon_sessions) * 7 / 5)), tier="small", checks=[], catalysts=[f"{a.by_date}: {a.should_happen}"],
                 kill_criteria=[a.falsifier, b.falsifier], summary=a.why, evidence=[{"url": card.boxes.get("source"), "reads": [a.model_dump(), b.model_dump()]}],
                 meta={"source": "cards", "card": card.id, "via": card.via, "full_diligence_done": True, "no_prediction": True, "enter": "next_open", "swing": info.get("swing"),
-                      "size_unknown": small, "time_stop_days": c["time_stop_days"], "exits": exits, "claim": _claim(a, b)})
+                      "size_unknown": small, "time_stop_days": c["time_stop_days"], "exits": exits, "claim": _claim(a, b),
+                      "count_says": [a.count_says, b.count_says], "this_time": [a.this_time[:300], b.this_time[:300]]})
     db.add(th)
     db.flush()
     log_decision(db, "thesis_opened", th.id, tier="small", ticker=th.ticker, summary=a.why, source="cards")

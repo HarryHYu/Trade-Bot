@@ -11,7 +11,7 @@ from typing import Literal
 from pydantic import BaseModel, Field
 from sqlalchemy import update
 
-from .cards import STOPS, a_fact, date_in
+from .cards import COUNTS, STOPS, a_fact, date_in
 from .config import get_settings
 from .db import ArmedOrder, Decision, Item, Lead, Thesis, kv_get, kv_set, log_decision, select, session, utcnow
 from .knowledge import append_lesson, profile_context, with_counts
@@ -133,6 +133,8 @@ Method:
    - reaction: when the market does see it, how will it interpret it? For binary events (FDA, court, licence) weigh the
      record (advisory votes, prior rejections, rescue changes to the filing): they are rarely coin flips. For results
      days: a price that slid or climbed over the month before says nothing either way (26,000 cases since 2022), judge by the leading data.
+   Then the desk's own count: name the line of WHAT WE COUNTED that fits this kind of event, size of company and daily swing, with its number, or write "none fits". If the line says that
+   nothing usually happens, or the opposite of your idea, give the fact (with number or date) that is true here and was not true of those cases. Without one it is a watch, however good the story.
 4. Name the catalyst that forces repricing, and the kill criteria that would prove you wrong.
 5. List what the desk should keep watching for this driver (monitor): news search queries and specific URLs
    (status pages, trackers, regulator pages) whose changes would confirm or kill it.
@@ -256,6 +258,8 @@ class ThesisOut(BaseModel):
     p_happens: float = Field(default=0, description="chance that it happens by then, 0 to 1")
     stop_kind: Literal[tuple(STOPS)] = Field(default="none", description="if there is no thesis, what stops it: " + "; ".join(f"{k} = {v}" for k, v in STOPS.items()))
     stop_fact: str = Field(default="", description="the fact or number behind that, with its date")
+    count_says: Literal[(*COUNTS, "not stated")] = Field(default="not stated", description="what the desk's own count of such events says about the direction, as the note has it: " + "; ".join(f"{k} = {v}" for k, v in COUNTS.items()))
+    this_time: str = Field(default="", description="if that count says nothing or the opposite: the fact, with number or date, that makes this case different")
     summary: str
 
 
@@ -288,6 +292,13 @@ class Rest(BaseModel):
     kill_criteria: list[str] = Field(description="the events that would show the reason is wrong, one to three")
     stop_kind: Literal[tuple(STOPS)] = Field(description="if the note has no thesis, what stops it: " + "; ".join(f"{k} = {v}" for k, v in STOPS.items()))
     stop_fact: str = Field(description="the fact or number behind that, with its date, from the note; empty if the note has a thesis or holds no such fact")
+    count_says: Literal[tuple(COUNTS)] = Field(description="what the desk's own count of such events (the note names the line) says about the note's direction: " + "; ".join(f"{k} = {v}" for k, v in COUNTS.items()))
+    this_time: str = Field(description="if the count says nothing or the opposite: the fact, with its number or date, that is true here and was not true of the usual case. Empty if there is none; a good story is none")
+
+
+def against_our_count(out: ThesisOut) -> bool:
+    """A trade in a kind of event that, by our own count, does nothing or the opposite, and nobody can say what is different this time."""
+    return out.has_thesis and out.count_says in ("nothing", "against") and not a_fact(out.this_time)
 
 
 def holes(out: ThesisOut) -> list[str]:
@@ -301,6 +312,8 @@ def holes(out: ThesisOut) -> list[str]:
         L.append("what would show it is wrong")
     if not out.has_thesis and not (out.stop_kind != "none" and a_fact(out.stop_fact)):
         L.append("what stops it, with the fact or number")
+    if out.has_thesis and (out.count_says == "not stated" or against_our_count(out)):
+        L.append("what our own count of such events says, and what is different here if it says nothing or the opposite")
     return L
 
 
@@ -505,6 +518,9 @@ def _research_lead(lead_id: int, fast: bool = False) -> int | None:
             kv_set(db, saved, note)
     out = fill_rest(fill_numbers(_extract(note), note), note)
     tier = tier_for(out)
+    if tier in ("small", "standard", "big") and against_our_count(out):
+        log.info("%s: only watched, our count of such events says '%s' and the note names no fact that is different", out.ticker, out.count_says)
+        tier = "watch"
     dil = None
     if fast and tier in ("small", "standard", "big"):
         brief = (f"{when}\nTICKER {out.ticker}, {out.direction}. BREAKING DRIVER: {out.driver}\nMECHANISM: {out.mechanism}\n"
@@ -561,7 +577,8 @@ def _research_lead(lead_id: int, fast: bool = False) -> int | None:
                     catalysts=out.catalysts, kill_criteria=out.kill_criteria, summary=out.summary,
                     situation_snapshot=profile_context(out.ticker), evidence=[{"item": item.id, "note": note[:20000]}],
                     meta={"hedge_idea": out.hedge_idea, "call_5d": [out.direction_5d, out.p_beat_5d, out.exp_move_5d_pct], "diligence": out.diligence.model_dump(),
-                          "diligence_run": dil, "fast": fast, "news_at": first and first.isoformat(), "full_diligence_done": bool(dil) and not fast, "claim": _claim(out)})
+                          "diligence_run": dil, "fast": fast, "news_at": first and first.isoformat(), "full_diligence_done": bool(dil) and not fast, "claim": _claim(out),
+                          "count_says": out.count_says, "this_time": out.this_time[:300]})
         db.add(th)
         lead.status = "thesis" if tier != "watch" else "watch"
         db.flush()
