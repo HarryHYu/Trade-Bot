@@ -139,3 +139,25 @@ Rule and mark written at 14:00 UTC, before any trade was simulated. Same trade a
 
 Asked for: +3.5%, t 3, both halves +2%. **Not passed; they stay a warning not to buy.** Why weaker: a prospectus comes when the sale is done and priced, often at the day's low; the S-1 says that a sale is still to come. What has not happened yet is what pays.
 Script: `score_prospectus_short.py.txt`.
+
+## Which private share sales make a wild share fall? (28 December 2026)
+
+Rule and guess written at 14:01 UTC, before anybody had read a text. All 524 reports of item 3.02 since 2018 by wild shares ($5+, swing 6%+, $2M+ a day). Four readers filled in a form (`form_private_sales.md`) without name, date or price; a second reader on 88 of them agreed on the group in 95%.
+
+**Guess:** it falls when somebody will want to sell again (cash from funds, lenders: group A), not when the buyer is bound to the company (sellers of a business, partners, insiders, or a price above the market: group B). **Asked for:** 5 points difference in twenty sessions, t 2, both halves.
+
+| against similar shares | cases | 5 sessions | 20 sessions | to 2022 | since 2023 |
+|---|---|---|---|---|---|
+| A: funds, lenders | 303 | -4.4% | -13.1% (t -6.1) | -9.9% | -14.6% |
+| B: sellers of a business, partners, insiders | 157 | -3.3% | -8.7% (t -3.3) | -10.8% | -7.1% |
+| neither (SPAC mergers, old warrants used, staff) | 63 | -10.9% | -22.4% (t -5.8) | -15.8% | -28.2% |
+
+**A minus B: -4.4 points, t -1.3, and nothing to 2022. Guess wrong, the live rule leaves nobody out.** The second guess (worse when the shares are to be registered for resale within 60 days) was wrong too. A share of a company that hands out new shares falls whoever gets them.
+
+Seen afterwards, so hints only:
+
+* **A SPAC merger closes and its shares are handed out: -15.9% in five, -27.2% in twenty sessions** (43 cases, t -5.5; -16% and -37% in the halves). Such shares are often hard to borrow, so perhaps no short, but certainly nothing to buy.
+* Holders use old warrants or preferred shares: -21.6% in twenty sessions (24).
+* No fall at all: **convertible bonds sold to big funds under Rule 144A** (+0.4%, 36 cases, both halves zero), and shares bought by **insiders** or a parent (+1.7%, 45). A test of all convertible-bond nights is running. If it says the same, the live rule stops shorting them.
+
+Weak: the price was hardly ever stated in a comparable way (463 of 524 "not said"), so "below or above the market" could not be tested.

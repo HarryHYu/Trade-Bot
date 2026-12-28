@@ -1,0 +1,43 @@
+import json,glob,collections as C,os,numpy as np,sys
+cs=json.load(open("cases.json")); key=json.load(open("key.json")); A={}; R2={}
+for f in sorted(glob.glob("ans/*.jsonl")):
+    for l in open(f):
+        l=l.strip()
+        if l: j=json.loads(l); (R2 if "/r2_" in f else A)[j["id"]]=j
+print("read",len(A),"second",len(R2)); 
+for q in("kind","buyer","price","resale","warrants","notes"): print(q,C.Counter(a[q] for a in A.values()).most_common(9)," agreement",round(np.mean([A[i][q]==R2[i][q] for i in R2 if i in A]),2) if R2 else "")
+def group(a):
+    if a["kind"] in("acquisition",) or a["buyer"] in("strategic","insiders","sellers") or a["price"]=="above": return "B"
+    if a["kind"] in("cash_equity","cash_convert","lender_fee","debt_swap") and a["buyer"] in("funds","lenders","mixed","not_said"): return "A"
+    return "C"
+print("groups",C.Counter(group(a) for a in A.values()),"agreement",round(np.mean([group(A[i])==group(R2[i]) for i in R2 if i in A]),2))
+if len(sys.argv)<2: sys.exit()
+z=np.load("../../px/px.npz"); days=[str(d) for d in z["days"]]; a=np.load("../usforms/ar_small.npz"); X5,X20=a["x5"],a["x20"]; r=np.load("../../px/roll.npz"); SW=r["SW"].astype(float); TO=r["TO"].astype(float)
+# extra: against shares with the same swing and 6%+
+rows=[(key[i],a) for i,a in A.items()]; D=[]
+for n,a in rows:
+    c=cs[n]; D.append(dict(a,i=c["i"],k=c["k"],big=c["big"],m=int(days[c["k"]][:4])*12+int(days[c["k"]][5:7]),y=int(days[c["k"]][:4]),x5=float(X5[c["i"],c["k"]]),x20=float(X20[c["i"],c["k"]]),g=group(a)))
+def st(v,m):
+    v=np.array(v); m=np.array(m); 
+    if len(v)<8: return f"n {len(v):3d}   -    "
+    mu=v.mean(); u,inv=np.unique(m,return_inverse=True); q=np.bincount(inv,v-mu); return f"n {len(v):3d} {100*mu:+6.1f}% t {mu/(np.sqrt((q**2).sum())/len(v)):+4.1f}"
+def show(nm,f):
+    s=[d for d in D if f(d)]; out=[nm.ljust(30)]
+    for q in("x5","x20"):
+        g=[d for d in s if np.isfinite(d[q])]; out.append(q+" "+st([d[q] for d in g],[d["m"] for d in g]))
+    g=[d for d in s if np.isfinite(d["x20"])]; out.append("to 2022 "+st([d["x20"] for d in g if d["y"]<=2022],[d["m"] for d in g if d["y"]<=2022])); out.append("from 2023 "+st([d["x20"] for d in g if d["y"]>2022],[d["m"] for d in g if d["y"]>2022])); print(" | ".join(out))
+def diff(f,g,q="x20",y=lambda d:True):
+    a=[d for d in D if f(d) and y(d) and np.isfinite(d[q])]; b=[d for d in D if g(d) and y(d) and np.isfinite(d[q])]
+    ma,mb=np.mean([d[q] for d in a]),np.mean([d[q] for d in b]); s=C.defaultdict(float)
+    for d in a: s[d["m"]]+=(d[q]-ma)/len(a)
+    for d in b: s[d["m"]]-=(d[q]-mb)/len(b)
+    return f"{100*(ma-mb):+.1f} points, t {(ma-mb)/np.sqrt(sum(v*v for v in s.values())):+.1f} ({len(a)} against {len(b)})"
+for g in "ABC": show("group "+g,lambda d:d["g"]==g)
+for q in("x5","x20"): print("A minus B",q,diff(lambda d:d["g"]=="A",lambda d:d["g"]=="B",q),"| to 2022",diff(lambda d:d["g"]=="A",lambda d:d["g"]=="B",q,lambda d:d["y"]<=2022),"| from 2023",diff(lambda d:d["g"]=="A",lambda d:d["g"]=="B",q,lambda d:d["y"]>2022))
+show("A large only",lambda d:d["g"]=="A" and d["big"]); show("B large only",lambda d:d["g"]=="B" and d["big"]); show("C large only",lambda d:d["g"]=="C" and d["big"])
+print("--- second guess"); inA=lambda d:d["g"]=="A"
+show("A, resale within 60 days",lambda d:inA(d) and d["resale"]=="within_60_days"); show("A, other",lambda d:inA(d) and d["resale"]!="within_60_days"); print(diff(lambda d:inA(d) and d["resale"]=="within_60_days",lambda d:inA(d) and d["resale"]!="within_60_days"))
+show("A, new shares 10%+",lambda d:inA(d) and (d.get("pct_new") or 0)>=10); show("A, under 10%",lambda d:inA(d) and d.get("pct_new") is not None and d["pct_new"]<10)
+print("--- description")
+for q in("kind","buyer","price","warrants","notes","resale"):
+    for v,_ in C.Counter(d[q] for d in D).most_common(8): show(f"{q}={v}",lambda d:d[q]==v)
