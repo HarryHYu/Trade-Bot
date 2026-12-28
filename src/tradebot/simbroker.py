@@ -88,6 +88,22 @@ EXCHANGES = {
 }
 
 
+# Weekdays on which exchanges abroad stay closed (None) or stop early (local time). The days round New Year as Yahoo's prices of a year before show them; 4, 11 and 26 January from the public holidays.
+# New York follows market._holidays. The list ends in January 2027: to be carried on before the Lunar New Year (Korea, Hong Kong, China, Taiwan, from 5 February).
+_EVE, _NEW_YEAR, _EPIPHANY = dt.date(2026, 12, 31), dt.date(2027, 1, 1), dt.date(2027, 1, 6)
+OFF: dict[str, dict[dt.date, dt.time | None]] = {s: {_NEW_YEAR: None} for s in EXCHANGES if s not in (".NS", ".BO", ".SR")}
+for _days, _at, _suffixes in (((_EVE,), None, ".T .KS .KQ .BK .JK .DE .MI .VI .SW .ST .OL .CO .HE .WA .SA"), ((_EPIPHANY,), None, ".ST .HE .WA .AT"), ((dt.date(2027, 1, 4),), None, ".NZ"),
+                              ((dt.date(2027, 1, 11),), None, ".T"), ((dt.date(2027, 1, 26),), None, ".AX .NS .BO"), ((_EVE,), dt.time(12, 0), ".HK .SI .JO"), ((_EVE,), dt.time(12, 30), ".L .IL .IR"),
+                              ((_EVE,), dt.time(12, 45), ".NZ"), ((_EVE,), dt.time(13, 5), ".LS"), ((_EVE,), dt.time(14, 5), ".PA .AS .BR .MC"), ((_EVE,), dt.time(14, 10), ".AX")):
+    for _s in _suffixes.split():
+        OFF.setdefault(_s, {}).update(dict.fromkeys(_days, _at))
+
+
+def closed_days(symbol: str) -> set[dt.date]:
+    """The weekdays abroad on which this share does not trade."""
+    return {d for d, at in OFF.get(_suffix(symbol), {}).items() if at is None}
+
+
 def _exchange(symbol: str) -> tuple[str, dt.time, dt.time] | None:
     if "-USD" in symbol or symbol.endswith("=F") or symbol.endswith("=X"):
         return None   # crypto, futures and FX: treated as always open
@@ -101,8 +117,11 @@ def market_open(symbol: str, now: dt.datetime | None = None) -> bool:
     ex = _exchange(symbol)
     if ex is None:
         return True
+    from . import market
     n = (now or dt.datetime.now(dt.UTC)).astimezone(ZoneInfo(ex[0]))
-    return n.weekday() < 5 and ex[1] <= n.time() < ex[2]
+    if n.weekday() > 4 or n.date() in closed_days(symbol) or ex[0] == "America/New_York" and n.date() in market._holidays(n.year):
+        return False
+    return ex[1] <= n.time() < (OFF.get(_suffix(symbol), {}).get(n.date()) or ex[2])
 
 
 def _chart(symbol: str) -> dict[str, Any]:

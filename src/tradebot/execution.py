@@ -443,14 +443,15 @@ def _hold_until(symbol: str, filled: dt.datetime, days: float) -> dt.datetime:
     """The same time of day so many sessions later. A fill of the first half hour leaves with the opening bell, so that its place is free for the
     orders of that open: at the very minute of its fill it left just after they had been turned away."""
     from .market import sessions_later
-    from .simbroker import NY, _exchange
+    from .simbroker import NY, _exchange, closed_days
     ex = _exchange(symbol)
     tz = ZoneInfo(ex[0] if ex else "UTC")
     at = filled.replace(tzinfo=dt.UTC).astimezone(tz)
     clock = at.time()
     if ex and dt.timedelta(0) <= at - dt.datetime.combine(at.date(), ex[1], tz) < WAIT_FOR_ROOM:
         clock = ex[1]
-    return dt.datetime.combine(sessions_later(at.date(), round(days), us=tz == NY), clock, tz).astimezone(dt.UTC).replace(tzinfo=None)
+    closed = () if symbol.endswith(".HK") else closed_days(symbol)       # Hong Kong's two rules, and orders already waiting, count its holidays into `days`
+    return dt.datetime.combine(sessions_later(at.date(), round(days), us=tz == NY, closed=closed), clock, tz).astimezone(dt.UTC).replace(tzinfo=None)
 
 
 def _day_is_near(th: Thesis | None) -> str | None:

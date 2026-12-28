@@ -5,6 +5,7 @@ from __future__ import annotations
 import datetime as dt
 import statistics
 import time
+from collections.abc import Collection
 from functools import lru_cache
 from typing import Any
 
@@ -213,9 +214,9 @@ def _holidays(year: int) -> set[dt.date]:
     return moved | {nth(1, 0, 3), nth(2, 0, 3), dt.date(year, f // 31, f % 31 + 1) - dt.timedelta(days=2), may - dt.timedelta(days=may.weekday()), nth(9, 0, 1), nth(11, 3, 4)}
 
 
-def sessions_later(day: dt.date, n: int, us: bool = True) -> dt.date:
-    """The n-th trading day after `day`; outside the US every weekday counts as one."""
+def sessions_later(day: dt.date, n: int, us: bool = True, closed: Collection[dt.date] = ()) -> dt.date:
+    """The n-th trading day after `day`; outside the US every weekday counts as one, but for the days in `closed`."""
     while n > 0:
         day += dt.timedelta(days=1)
-        n -= day.weekday() < 5 and not (us and day in _holidays(day.year))
+        n -= day.weekday() < 5 and day not in (_holidays(day.year) if us else closed)
     return day
