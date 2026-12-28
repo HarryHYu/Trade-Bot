@@ -1,0 +1,82 @@
+"""Equal-weight sector funds: forced trades with a known size. Rule in RULE.md, hashed before."""
+import sys,json,glob,collections as C,bisect,datetime as d,re,pickle
+import numpy as np, warnings; warnings.simplefilter("ignore")
+sys.path.insert(0,"/tmp/claude-0/s/995571481561/scratchpad/tests")
+from bt import *
+R=[json.load(open(f)) for f in glob.glob("np/*.json")]
+Q=C.defaultdict(dict)
+for r in R: Q[r["fund"]][r["day"]]=r
+def di(day): return bisect.bisect_right(DAYS,day)-1          # last session on or before
+# --- cusip -> ticker by price on several quarter ends: the quoted price of the day must equal valUSD/shares
+px=C.defaultdict(dict); nm={}
+for r in R:
+    for cu,isin,name,sh,val,tk in r["h"]:
+        if sh and val and sh>0 and cu and cu!="000000000": px[cu][r["day"]]=val/sh; nm[cu]=name
+days=sorted({r["day"] for r in R}); col={q:P[:,di(q)] for q in days}
+norm=lambda s:set(w for w in re.findall(r"[a-z0-9]+",s.lower()) if w not in {"inc","corp","co","ltd","plc","the","group","holdings","holding","class","a","company","corporation","and","of","bancorp","international"})
+NN=[norm(n) for n in NAMES]; MAP={}; bad=0
+for cu,v in px.items():
+    ok=np.zeros(len(T)); n=0
+    for q,p in v.items():
+        ok+=np.abs(col[q]/p-1)<.0016; n+=1
+    best=np.where(ok>=max(1,.6*n))[0]
+    if not len(best): bad+=1; continue
+    w=norm(nm[cu]); sc=[(len(w&NN[i])/max(1,len(w)),ok[i]) for i in best]; k=max(range(len(best)),key=lambda j:sc[j])
+    if sc[k][0]>=.34 or (n>=4 and ok[best[k]]>=.8*n and len(best)==1): MAP[cu]=int(best[k])
+    else: bad+=1
+print("cusips",len(px),"mapped",len(MAP),"not",bad)
+# --- fund growth by new money; shares traded
+def third_friday(y,m):
+    x=d.date(y,m,1); x+=d.timedelta((4-x.weekday())%7+14); return x.isoformat()
+qe=sorted({q for f in Q.values() for q in f if q[5:] in("03-31","06-30","09-30","12-31")})
+TR=C.defaultdict(lambda:C.defaultdict(float)); DAYV=np.where(np.isfinite(CL*V),CL*V,np.nan); G=[]
+SPL=P/CL                                                      # true price over adjusted price: jumps show splits
+for f,byq in Q.items():
+    for a,b in zip(qe,qe[1:]):
+        if a not in byq or b not in byq: continue
+        ha={};hb={}
+        for h,o in((byq[a]["h"],ha),(byq[b]["h"],hb)):
+            for cu,_,_,sh,val,_ in h:
+                if cu in MAP: o[MAP[cu]]=o.get(MAP[cu],0)+sh
+        ja,jb=di(a),di(b); tot=sum(ha[i]*P[i,ja] for i in ha if np.isfinite(P[i,ja])); 
+        rr=[(ha[i]*P[i,ja],CL[i,jb]/CL[i,ja]) for i in ha if np.isfinite(P[i,ja]) and np.isfinite(CL[i,jb]/CL[i,ja])]
+        if not rr or len(rr)<.6*len(ha): continue
+        ret=sum(w*x for w,x in rr)/sum(w for w,_ in rr); g=byq[b]["net"]/(byq[a]["net"]*ret); G.append(g)
+        y,m=int(b[:4]),int(b[5:7]); D=di(third_friday(y,m))
+        for i in set(ha)|set(hb):
+            s=SPL[i,ja]/SPL[i,jb]                              # split between the two quarter ends
+            s=round(s,3) if np.isfinite(s) and (s>1.2 or s<.83) else 1.0
+            TR[D][i]+=hb.get(i,0)-ha.get(i,0)*s*g
+print("growth middle",np.median(G),np.percentile(G,[5,95]))
+M60=np.full_like(CL,np.nan); M60[:,60:]=CL[:,60:]/CL[:,:-60]-1
+rows=[]
+for D,tr in sorted(TR.items()):
+    adv=np.nanmean(DAYV[:,D-30:D-10],axis=1); dose=np.zeros(len(T))
+    for i,x in tr.items():
+        if adv[i]>0 and np.isfinite(P[i,D]): dose[i]=x*P[i,D]/adv[i]
+    for sh_,lab in((0,"real"),(-21,"false")):
+        E=D+sh_
+        base=np.isfinite(CL[:,E])&(P[:,E-15]>=3)&(TO[:,E-15]>=2e6)&np.isfinite(SW[:,E-15])&np.isfinite(M60[:,E-15])
+        calm=np.where(base&(np.abs(dose)<.1))[0]
+        F=np.c_[np.log(SW[:,E-15]+1e-4),np.log(TO[:,E-15]+1),np.clip(M60[:,E-15],-.6,1.5)]; F=(F-np.nanmean(F[base],0))/np.nanstd(F[base],0)
+        cap=lambda a:np.clip(a,-.6,.6)
+        def ret(ix):
+            ix=np.asarray(ix); g=lambda q:CL[ix,q] if q<ND else np.full(len(ix),np.nan)
+            o=O[ix,E+1] if E+1<ND else np.full(len(ix),np.nan)
+            return dict(A=cap(g(E)/g(E-5)-1),A2=cap(g(E-5)/g(E-15)-1),B=cap(g(E+10)/g(E)-1),B2=cap(g(E+10)/o-1),B1=cap(g(E+1)/g(E)-1))
+        for i in np.where(base&(np.abs(dose)>=.02))[0]:
+            near=calm[np.argsort(((F[calm]-F[i])**2).sum(1))[:20]]; me,al=ret([i]),ret(near)
+            rows.append(dict(lab=lab,D=DAYS[D],i=int(i),t=T[i],dose=float(dose[i]),**{k:float(np.sign(dose[i])*(me[k][0]-np.nanmean(al[k]))) for k in me}))
+pickle.dump(rows,open("rows.pkl","wb")); print(len(rows),"quarters",len({r["D"] for r in rows}))
+cl=[(0,.25),(.25,1),(1,3),(3,5),(5,99)]
+def st(x,g):
+    x=np.array(x);ok=np.isfinite(x);x=x[ok];g=np.array(g)[ok]
+    if len(x)<8:return f"{len(x):5d}  -"
+    m=x.mean(); s=sum(((x[g==q]-m).sum())**2 for q in set(g))**.5/len(x); return f"{len(x):5d} {100*m:+6.2f}% mid {100*np.median(x):+6.2f}% t{m/s:+5.1f}"
+for lab in("real","false"):
+    for a,b in cl:
+        z=[r for r in rows if r["lab"]==lab and a<=abs(r["dose"])<b]; print(lab,f"{a}-{b} days")
+        for k in("A2","A","B1","B","B2"): print("   ",k,st([r[k] for r in z],[r["D"] for r in z]),"| to 2022",st([r[k] for r in z if r["D"]<"2023"],[r["D"] for r in z if r["D"]<"2023"]),"| since",st([r[k] for r in z if r["D"]>="2023"],[r["D"] for r in z if r["D"]>="2023"]))
+for sg in(1,-1):
+    z=[r for r in rows if r["lab"]=="real" and r["dose"]*sg>=3]; print("funds","buy" if sg>0 else "sell",">=3 days:",*(k+" "+st([r[k] for r in z],[r["D"] for r in z]) for k in("A","B")))
+top=sorted([r for r in rows if r["lab"]=="real"],key=lambda r:-abs(r["dose"]))[:12]; print([(r["D"],r["t"],round(r["dose"],1)) for r in top])

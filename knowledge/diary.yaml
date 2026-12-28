@@ -30,6 +30,12 @@ diary:
     ask: "Cal-Maine Foods reports its quarter on 6 January (check the day and the hour on its own site). What do analysts expect for sales and profit a share today, what does a dozen eggs cost in New York (USDA daily report), and is there new bird flu in a large layer farm?"
     rule: "Short CALM only if ALL hold: analysts still expect a loss of $1.10 a share or smaller; New York large eggs cost 90 cents a dozen or less; no layer farm above one million hens hit since 24 December; the share stands at $62 or higher. Out right after the results."
     known: "Our own sum: sales of $520 to 548 million against $575.5 million expected, a loss of $1.20 to 1.50 a share against $1.00 expected. After its last three misses it opened 7% lower and won nearly all of it back by the close."
+  - id: funds-2027-01-06
+    day: 2027-01-06
+    who: hand
+    title: "What the equal-weight funds had to buy on 18 December"
+    rule: "Prediction only: IRD, ALKS, WS, FRNM and DMRA together fall 2% or more behind similar shares from the close of 18 December to the close of 5 January."
+    known: "47 earlier cases of three days of trading or more: -6.2% (seen afterwards, knowledge/replay/2026-12/forced_dates.md)."
   - id: rgp-2027-01-07
     day: 2027-01-07
     title: "Resources Connection after its results"
@@ -147,6 +153,11 @@ diary:
     ask: "The American drug agency decides on Unicycive's oxylanthanum carbonate on 25 March 2027. Which factory makes it now, what mark did its last inspection get, is the day unchanged, and for how many quarters does the company's cash last?"
     rule: "Long only if ALL hold: the new maker has no open worst mark or warning letter; the day is unchanged; cash lasts more than two quarters; the share has risen less than 20% in the last 20 sessions."
     known: "Refused once because of its former maker's factory; it changed the maker and handed in again."
+  - id: funds-2027-03-18
+    day: 2027-03-18
+    who: hand
+    title: "Equal-weight sector funds trade on 19 March: which shares must they buy for two days or more?"
+    rule: "Work the amounts out from the funds' own daily lists before the close of 19 March; paper short of every share at $5 and $20M a day or more that they must buy for three days or more, at that close, ten sessions."
   - id: congo-2027-03-30
     day: 2027-03-30
     title: "Congo looks at its cobalt limits again"

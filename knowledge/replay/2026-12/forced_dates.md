@@ -38,7 +38,7 @@ Where others can step in front, the move comes before the day, and on the day th
 | An American company is bought by a foreign one and paid in its shares: American funds may not keep them (written 15:01 UTC) | nothing after the day: deal funds have sold the buyer's shares short for months and hand over the new ones |
 | A coin is thrown off a large exchange: holders must sell or move it by a set day, anybody can sell it short (written 15:01 UTC) | most of the fall within the first hours; from the next day to the last day of trading under 5% more |
 | A fund that was never traded (private lending, property) gets listed on an exchange: its holders were locked in for years and may sell from that day; hardly any shares to borrow, nobody could sell short before (written 15:27 UTC, before the test began) | works: it falls 5% or more behind funds of the same kind in the first 20 sessions; on the later release days of the locked parts, which are announced, under 2%; after half a year part of it comes back |
-| America, the sector funds that set all their shares back to equal weights on the third Friday of March, June, September and December (XBI, XES, XRT and a dozen more): the amount they must trade is known in advance and can be put in days of ordinary trading, and everybody can step in front (written 15:27 UTC, before any number) | the size decides: under one day nothing; over five days the share moves 2% or more in the funds' direction in the five sessions up to the day and gives about half of it back in the ten after; bought or sold after the day it earns less than 1.5%: no trade |
+| America, the sector funds that set all their shares back to equal weights on the third Friday of March, June, September and December (XBI, XES, XRT and a dozen more): the amount they must trade is known in advance and can be put in days of ordinary trading, and everybody can step in front (written 15:27 UTC, before any number) | the size decides: under one day nothing; over five days the share moves 2% or more in the funds' direction in the five sessions up to the day and gives about half of it back in the ten after; bought or sold after the day it earns less than 1.5%: no trade **Could not be tested as written:** only 10 cases above five days. Seen afterwards: size does decide, but only where the funds had to BUY, see below |
 
 Three right out of five would be chance. Results are filled in below as they come.
 
@@ -136,3 +136,22 @@ Rule first (`score_after_bankruptcy.py.txt`). 130 companies that left Chapter 11
 - **My guess (+4% or more) was wrong.** The lenders do sell, but nobody is waiting to buy, and the selling goes on for months. Nor is it a short: +1.1% without the best five cases, before the fee for borrowing.
 - Weak spots: 38 companies have no price near the day; the number depends on the window (20 sessions: -1.0%).
 - **What this adds to the comparison:** forced, unknown amount, NO set day on which it ends. All that worked so far had an end that everybody could see.
+
+## Forced trades with a known size: the equal-weight sector funds (28 December, 15:45 UTC)
+
+18 SPDR sector funds must bring all their shares back to equal weights after the close of the third Friday of March, June, September and December. From their own reports to the SEC since 2019 (28 quarters, 523 reports) the amount is known share by share. Rule first (`score_equal_weight_funds.py.txt`); against 20 similar shares the funds hardly trade; shares from $3 and $2M a day.
+
+What the share did in the ten sessions AFTER the day:
+
+| the funds had to | buy: cases | after | sell: cases | after | same shares 21 sessions earlier (buy) |
+|---|---|---|---|---|---|
+| 0.5 to 1 day of ordinary trading | 877 | +0.1% | 628 | +0.4% | -0.5% |
+| 1 to 2 days | 426 | -1.4% | 320 | 0.0% | -0.3% |
+| 2 to 3 days | 106 | -2.6% | 89 | -0.6% | +1.2% |
+| 3 days or more | 47 | **-6.2%** (t -5.5, middle -4.0%) | 36 | +2.9% (t 1.0) | +2.4% |
+
+- **By the rule: failed.** The class it was about (over five days) has 10 cases.
+- **Seen afterwards: the more days of trading had to be bought, the more came back.** Both periods alike (-5.6% to 2022, -7.5% since). It fits the comparison above, but it was picked out of ten lines.
+- **Hardly a trade any more:** on 18 December 2026 not one share reached three days and five reached two; most are small drug companies below our limit for shorts ($20M a day).
+- **New cases, names written down before any price after 18 December was looked at** (from the funds' lists of 24 December): Opus Genetics (IRD) 2.8 days, Alkermes (ALKS) 2.6, Worthington Steel (WS) 2.3, FRNM 2.1, DMRA 2.0. Prediction: together 2% or more behind similar shares from the close of 18 December to the close of 5 January.
+- Weak spots: a third of the shares ever held has no price any more; money that flowed in or out during the quarter is only estimated.
