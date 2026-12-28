@@ -33,7 +33,7 @@ Where others can step in front, the move comes before the day, and on the day th
 | America, a private-equity owner sells his last shares: nobody can know the day before, everybody knows it after (written 13:01 UTC, before the test began) | the share does better afterwards than where the owner still holds a large part, but only by a little |
 | America, a company calls in its warrants: holders must pay for the new shares within 30 days; they can sell short, and everybody reads the notice (written 13:24 UTC, before any price) | most of the fall on the day of the notice, less than 3% afterwards, a small recovery after the last day. **About right:** -2.8% on the day (39 cases, t -2.7), -3.8% in the next 20 sessions (t -1.5, not proven, half of them below -3.3%), +1.4% afterwards |
 | Hong Kong, a share may be sold short for the first time: until that day nobody was allowed to take the other side, and holders had no reason to hurry (written 13:27 UTC, before any price) | works: -3% or lower in the 20 sessions from that day; shares taken off the short-selling list: nothing. **Wrong:** +0.1% (106 cases, t 0.0; half of them below -1.8%), and only three of them were large enough for us. Taken off the short-selling list: -1.6% (62, t -0.6). All 646 lists since May 2016. So permission to SELL short changes little; what changed the price was that a whole group of holders lost the right to BUY (row above) |
-| Shares thrown out of MSCI, Nikkei, KOSPI 200, ASX and the like: funds must sell at one known close, everybody can sell ahead (written 28 December, 15:01 UTC, before the test began) | the fall comes before the day; afterwards a small recovery, under 2% in 20 sessions: no trade |
+| Shares thrown out of MSCI, Nikkei, KOSPI 200, ASX and the like: funds must sell at one known close, everybody can sell ahead (written 28 December, 15:01 UTC, before the test began) | the fall comes before the day; afterwards a small recovery, under 2% in 20 sessions: no trade **Right:** -1.1% in the 20 sessions before, -0.8% on the day (t -3.9), then +0.2 to -0.3%; bought at the close of the day and held 20 sessions -0.8% after costs (1,436 cases on 122 days) |
 | New shares after a bankruptcy: lenders get shares they never wanted, nobody could sell them short before, hardly anybody follows them (written 15:01 UTC) | works: the shares beat others in the first 30 sessions, by 4% or more |
 | An American company is bought by a foreign one and paid in its shares: American funds may not keep them (written 15:01 UTC) | nothing after the day: deal funds have sold the buyer's shares short for months and hand over the new ones |
 | A coin is thrown off a large exchange: holders must sell or move it by a set day, anybody can sell it short (written 15:01 UTC) | most of the fall within the first hours; from the next day to the last day of trading under 5% more |
@@ -109,3 +109,16 @@ Rule first (`score_taiwan_cover.py.txt`). All annual meetings from 2015 to 2026 
 - A second count from the exchange's raw files, dead companies included, gives the same.
 
 **What this adds to the comparison above:** ask not only whether somebody is forced, but how many days of ordinary trading the forced amount is. In Hong Kong's removals mainland holders own about 19 days of trading in the middle case (40 shares removed in March, September and December 2026, from the exchange's own holdings page; 17 days in the 28 larger ones; `score_hk_holdings.py.txt`), Taiwan's covering is a third of one. Two groups are no proof; the next tests should carry this number.
+
+## Shares thrown out of indices abroad (28 December, 15:28 UTC)
+
+Rule first (`score_index_out.py.txt`). MSCI, FTSE and ASX 200 from November 2014, Nikkei 225 from 2015, Hang Seng from 2021, STOXX 600 from September 2023; entry at the close at which the funds must trade, 20 sessions, against 15 similar shares, after costs.
+
+| | cases / days | average | middle | t | to Oct 2020 / since |
+|---|---|---|---|---|---|
+| buy what was thrown out | 1,436 / 122 | **-0.8%** | -1.1% | -2.0 | -0.7 / -0.8% |
+| short what was taken in | 422 / 102 | +1.2% | +0.7% | 1.8 | 0.0 / +1.9% |
+
+- **Both fail.** What was thrown out does not bounce. What was taken in rises 2.5% before the day and gives 1.5% back after it, too little for a short once fees are paid.
+- Weak spot: a fifth of the shares have no prices any more (taken over or gone), mostly British and Taiwanese ones.
+- Seen afterwards, only to be followed on paper: shares taken into the Nikkei 225, sold short at the close of the day, fell 5.5% in 20 sessions (29 cases on 16 days, t 3.6; one of about 40 groups looked at). Next: announcement early March, day 31 March 2027.

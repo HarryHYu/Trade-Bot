@@ -894,6 +894,27 @@ counted:
   sure: nothing
   years: "2015-2026"
   report: forced_dates.md
+- id: index_out_abroad
+  event: "A share is thrown out of an index abroad (MSCI, FTSE, Nikkei, ASX, Hang Seng, STOXX): index funds sell at one known close"
+  then: "Does not bounce: -0.8% after costs in 20 sessions from that close (1,436 cases). Fell 1.1% in the 20 sessions before and 0.8% on the day."
+  n: 1436
+  sure: nothing
+  years: "2014-2026"
+  report: forced_dates.md
+- id: index_in_abroad
+  event: "A share is taken into an index abroad: index funds buy at one known close"
+  then: "Rose 2.5% in the 20 sessions before, gave back 1.5% in the 20 after (422 cases); as a short +1.2% after costs, before the borrowing fee, not proven (t 1.8)."
+  n: 422
+  sure: leaning
+  years: "2014-2026"
+  report: forced_dates.md
+- id: share_class_gap
+  event: "Two share classes of the same company drift unusually far apart"
+  then: "Buying the cheap and selling the dear one: +1.6% in 20 sessions to 2026 (80 cases), but the middle case 0.0% and -0.3% since mid 2022. Half of the gaps stay."
+  n: 80
+  sure: nothing
+  years: "2018-2026"
+  report: twins.md
 - id: nordic_notice
   event: "A company in Sweden, Denmark, Finland or Norway publishes a notice (manager's trade, own purchases, big holder, order, inside information)"
   then: "Nothing after the next opening: none of 666 kinds of headline since 2015 held in both halves (828,000 notices). What it means for another company is not tested."

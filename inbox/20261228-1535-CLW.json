@@ -1,0 +1,113 @@
+{
+ "ticker": "CLW",
+ "security_type": "industrial-supply-shock",
+ "direction": "long",
+ "driver": "A tornado stopped Smurfit Westrock's Evadale mill in Texas on 22 December; it makes about 9% of North America's bleached cardboard for cups and cartons, and no restart date is known.",
+ "mechanism": "Clearwater makes only this grade and sells it to independent converters. If Evadale stays shut for more than about four weeks, its customers need some 10,000 tons a week from others, the industry runs from 86-90% to 95-99% of capacity, and Clearwater sells more tons at better prices (management: the last $60 a ton was worth over $70 million a year, against a market value of about $300 million). If Evadale restarts within two or three weeks, nothing of this happens.",
+ "probability": 0.3,
+ "expected_move_pct": 15.0,
+ "horizon_days": 35,
+ "tier": "watch",
+ "time_stop_days": 20,
+ "exits": {},
+ "triggers": [
+  {
+   "kind": "event",
+   "direction": "long",
+   "keywords": [
+    "evadale",
+    "force majeure"
+   ],
+   "expires_days": 35,
+   "description": "Smurfit Westrock tells customers it cannot deliver from Evadale. Buy Clearwater only if it is not already up more than 12% from $18.7 and the text speaks of weeks, not days."
+  },
+  {
+   "kind": "event",
+   "direction": "long",
+   "keywords": [
+    "evadale",
+    "restart"
+   ],
+   "expires_days": 35,
+   "description": "News on the restart. Buy only if the restart is put off beyond the end of January or one of the two paper machines is damaged. A restart in the first half of January ends the idea."
+  },
+  {
+   "kind": "event",
+   "direction": "long",
+   "keywords": [
+    "evadale",
+    "clearwater"
+   ],
+   "expires_days": 35,
+   "description": "Trade press or the company links the outage to Clearwater. Check whether tons or prices are named; not enough: a mere comment."
+  }
+ ],
+ "checks": [
+  {
+   "name": "real_and_size",
+   "verdict": "concern",
+   "reasoning": "The stop is real, its length is not known. The sheriff spoke of catastrophic damage, but the weather service's survey of 23 December names a guard hut, a mobile home and a large metal warehouse, and drone photos of the same morning show the machine hall and the boilers standing. That points to days or a few weeks."
+  },
+  {
+   "name": "noticed",
+   "verdict": "concern",
+   "reasoning": "Graphic Packaging, which makes the same grade, rose 8.6% from 22 to 24 December; Clearwater 4.8%, all of it after its new credit terms. No paper names Clearwater together with Evadale."
+  },
+  {
+   "name": "transmission",
+   "verdict": "concern",
+   "reasoning": "Clearwater's own Augusta mill runs 10 to 15% below target, so it may not have the tons to sell. Price rises need two quarters to reach the results."
+  },
+  {
+   "name": "reversal",
+   "verdict": "concern",
+   "reasoning": "A restart notice takes the idea away at once."
+  },
+  {
+   "name": "override",
+   "verdict": "concern",
+   "reasoning": "Lenders had to loosen Clearwater's loan terms on 22 December."
+  },
+  {
+   "name": "reaction",
+   "verdict": "pass",
+   "reasoning": "+4.1% since 22 December against +1.2% for the market, on small volume."
+  }
+ ],
+ "catalysts": [
+  "Restart or damage notice for Evadale, no date",
+  "January price report for bleached board",
+  "Smurfit Westrock's results, about 10 February"
+ ],
+ "kill_criteria": [
+  "Evadale restarts or gets a restart date before the end of January",
+  "Clearwater cuts its own output again"
+ ],
+ "monitor": [
+  "Evadale mill restart",
+  "Smurfit Westrock Evadale force majeure",
+  "SBS paperboard price increase"
+ ],
+ "diligence": {
+  "filings_reviewed": "Smurfit Westrock 10-K 2025 (mill table), Clearwater's third-quarter slides and its 8-K of 22 December, the weather service's damage survey of 23 December, 15 drone photos from the local paper.",
+  "earnings_quality": "Weak: Augusta below target, loan terms loosened.",
+  "product_scope": "Clearwater sells bleached board only since it sold its tissue business.",
+  "buyer_channel": "Independent converters of cups and cartons.",
+  "materiality": "A lasting $60 a ton would be worth more than $70 million a year.",
+  "competition": "Graphic Packaging (Texarkana), Sappi (Somerset) and Suzano (Pine Bluff) can deliver too.",
+  "consensus_and_guidance": "Not checked.",
+  "unverified": [
+   "how long the mill stays shut",
+   "whether all 531,000 tons are bleached board",
+   "whether Clearwater has free tons"
+  ]
+ },
+ "sources": [
+  "https://kfdm.com/news/local/statement-from-evadale-paper-mill-owner-and-tornado-victims-funeral-services-gofundme",
+  "https://www.kjas.com/news/local_news/article_7e4d58bb-23d0-467d-8db9-a5dbf7c19bbc.html",
+  "https://forecast.weather.gov/product.php?site=LCH&issuedby=LCH&product=PNS",
+  "https://www.sec.gov/Archives/edgar/data/2005951/000162828026012555/smur-20251231.htm",
+  "https://www.sec.gov/Archives/edgar/data/1441236/000162828026081156/clw-20261222.htm"
+ ],
+ "summary": "Watched, not bought: a competitor's mill is down after a tornado, but the photos and the official damage survey speak for a restart within weeks."
+}

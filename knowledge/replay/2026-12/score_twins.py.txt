@@ -1,0 +1,37 @@
+import numpy as np,datetime as dt,collections as C,sys
+z=np.load("px/px.npz",allow_pickle=True); T=[str(x) for x in z["T"]]; TI={t:i for i,t in enumerate(T)}; D=[str(x) for x in z["days"]]; O,CL,V,P=(z[k] for k in "OCVP"); ND=len(D)
+import warnings; warnings.simplefilter("ignore")
+PAIRS="BATRA BATRK,BELFA BELFB,CENT CENTA,DGICA DGICB,FOX FOXA,FWONA FWONK,GLIBA GLIBK,GOOG GOOGL,KELYA KELYB,LBTYA LBTYK,LILA LILAK,LLYVA LLYVK,METC METCB,NWS NWSA,RDI RDIB,RUSHA RUSHB,SENEA SENEB,Z ZG,AGM AGM-A,AKO-A AKO-B,BF-A BF-B,BH BH-A,BIO BIO-B,CRD-A CRD-B,GEF GEF-B,GTN GTN-A,HEI HEI-A,HVT HVT-A,LEN LEN-B,MKC MKC-V,MOG-A MOG-B,TAP TAP-A,UA UAA,WLY WLYB,WSO WSO-B,LBRDA LBRDK,PBR PBR-A,CCL CUK,UHAL UHAL-B,CWEN CWEN-A,BRK-A BRK-B,BBD BBDO,STZ STZ-B,CIG CIG-C,EBR EBR-B,PARA PARAA,DISCA DISCK,LSXMA LSXMK".split(",")
+PAIRS=[p.split() for p in PAIRS if all(x in TI for x in p.split())]; print(len(PAIRS),"pairs in the table")
+to=lambda i:np.array([np.nanmean((CL[i]*V[i])[max(0,j-20):j]) if j>5 else np.nan for j in range(ND)])
+ev=[]
+for a,b in PAIRS:
+    i,k=TI[a],TI[b]; ta,tb=to(i),to(k); g=np.log(P[i]/P[k]) if a not in("BRK-A","METC") else np.log(CL[i]/CL[k]); last=-99
+    for j in range(260,ND-1):
+        w=g[j-250:j]; w=w[np.isfinite(w)]
+        if len(w)<200 or not np.isfinite(g[j]) : continue
+        x=g[j]-w.mean(); s=w.std()
+        if s<=0 or abs(x/s)<3 or abs(x)<.02 or j-last<20: 
+            if s>0 and abs(x/s)>=3 and abs(x)>=.02: last=j
+            continue
+        if min(P[i,j],P[k,j])<5 or min(ta[j],tb[j])<1e6: continue
+        last=j; side=-np.sign(x); r={}
+        for h in (5,20,60):
+            e=min(j+h,ND-1)
+            if j+h>ND-1: continue
+            r[h]=side*((CL[i,e]/O[i,j+1])-(CL[k,e]/O[k,j+1]))-(.005 if min(ta[j],tb[j])>=5e6 else .008)
+        ev.append((D[j],a,b,x,x/s,min(ta[j],tb[j]),r))
+def show(E,h,nm):
+    v=np.array([e[6][h] for e in E if h in e[6]]); m=[e[0][:7] for e in E if h in e[6]]
+    if len(v)<8: print(f"{nm:34} hold {h:2d} n {len(v)}"); return
+    d=v-v.mean(); g=C.defaultdict(float)
+    for a,b in zip(m,d): g[a]+=b
+    se=np.sqrt(sum(x*x for x in g.values()))/len(v); o=np.array([x<"2022-07" for x in m]); print(f"{nm:34} hold {h:2d} n {len(v):3d} from {len({e[1] for e in E}):2d} companies {100*v.mean():+5.2f}% t {v.mean()/se:+4.1f} middle {100*np.median(v):+5.2f} won {100*(v>0).mean():3.0f}%  {100*v[o].mean():+5.2f} / {100*v[~o].mean():+5.2f}  worst {100*v.min():+5.1f}")
+for h in (5,20,60): show(ev,h,"all, $1M+ a day")
+for h in (5,20,60): show([e for e in ev if e[5]>=5e6],h,"both $5M+ a day")
+for h in (20,): show([e for e in ev if abs(e[3])>=.05],h,"gap 5%+"); show([e for e in ev if abs(e[4])>=5],h,"z 5+")
+print(C.Counter(e[1] for e in ev).most_common(12)); print("latest"); [print(e[0],e[1],e[2],f"gap {100*e[3]:+.1f}% z {e[4]:+.1f}",{h:round(100*x,1) for h,x in e[6].items()}) for e in sorted(ev)[-12:]]
+print("today"); 
+for a,b in PAIRS:
+    i,k=TI[a],TI[b]; g=np.log(CL[i]/CL[k]); w=g[-251:-1]; w=w[np.isfinite(w)]; x=g[-1]-w.mean()
+    if abs(x/w.std())>2.2: print(a,b,f"gap {100*x:+.1f}% z {x/w.std():+.1f}")

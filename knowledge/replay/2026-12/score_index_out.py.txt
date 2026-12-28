@@ -1,0 +1,187 @@
+# ---- score.py
+# builds every case with its comparison group exactly as RULE.md says -> scored.pkl
+import json,bisect,numpy as np,pickle,sys,collections as CO,datetime as dt,warnings; warnings.simplefilter('ignore')
+B='idxout/'
+FX=json.load(open(B+'fx.json'))
+def fx(k,d):
+    if k in('GBp','GBX'): return fx('GBP',d)/100
+    if k in(None,'None'): return np.nan
+    if k=='USD': return 1.
+    if k not in FX: return np.nan
+    r=FX[k]; i=bisect.bisect_right([x[0] for x in r],d)-1; return r[max(i,0)][1]
+MAP=json.load(open(B+'map.json')); ev=[]
+for r in json.load(open(B+'msci_cases0.json')):
+    if 'skip' in r or r['eff']<'2014-11-01': continue
+    s=MAP.get('|'.join((r['mk'],r['c'],r['n']))); s=s.replace('.TWO','.TW') if s else s
+    ev.append(dict(ix='MSCI',mk=r['mk'],s=r['grp'][0],g=r['grp'],fr=r['from'],n=r['n'],c=r['c'],sym=s,ann=r['ann'],eff=r['eff']))
+for r in json.load(open(B+'other_cases.json')):
+    if r['eff']<'2014-11-01': continue
+    ev.append(dict(ix=r['ix'],mk=r['mk'],s=r['s'],g=r['ix']+r['s'],fr='',n=r['n'],c=r['mk'],sym=r['sym'],ann=r['ann'],eff=r['eff']))
+if __name__=='__main__':
+    chg=CO.defaultdict(list)                                   # every index change per symbol, for the +-30 session rule
+    for e in ev:
+        if e['sym']: chg[e['mk'],e['sym']].append(e['eff'])
+    # small-cap <-> standard moves that are not cases still count as a change
+    for r in json.load(open(B+'msci_cases0.json')):
+        s=MAP.get('|'.join((r['mk'],r['c'],r['n'])))
+        if s: chg[r['mk'],s.replace('.TWO','.TW')].append(r['eff'])
+    out=[]; why=CO.Counter()
+    for mk in ('JP','HK','KR','TW','AU','ND','UK','EU'):
+        z=np.load(f'{B}m_{mk}.npz',allow_pickle=True); S=[str(x) for x in z['S']]; D=[str(x) for x in z['D']]; K=[str(x) for x in z['K']]; C=z['C'].astype('f8'); A=z['A'].astype('f8'); V=np.nan_to_num(z['V'].astype('f8')); I={s:i for i,s in enumerate(S)}
+        has=np.isfinite(A)&(A>0)
+        F=A.copy(); C2=C.copy()                                # forward fill, at most 10 sessions
+        for j in range(1,F.shape[1]):
+            m=~np.isfinite(F[:,j]); F[m,j]=F[m,j-1]; C2[m,j]=C2[m,j-1]
+        idx=np.where(has,np.arange(has.shape[1]),-1); last=np.maximum.accumulate(idx,axis=1); stale=np.arange(has.shape[1])-last
+        R=np.full_like(F,np.nan); R[:,1:]=F[:,1:]/F[:,:-1]-1
+        first=np.where(has.any(1),has.argmax(1),10**9)
+        TV=np.where(np.isfinite(C),C,0)*V
+        suf=np.array([s.split('.')[-1] for s in S]); calS={}
+        if mk in('EU','ND','UK'):
+            for q in set(suf):
+                n=(V[suf==q]>0).sum(0).astype(float); med=np.array([np.median(n[max(0,j-20):j+21]) for j in range(len(n))]); calS[q]=n>=.4*np.maximum(med,1)
+        CI={(s,x) for (m,s),l in chg.items() if m==mk for x in l}; cj=CO.defaultdict(list)
+        for s,x in CI:
+            if s in I: cj[I[s]].append(bisect.bisect_right(D,x)-1)
+        byE=CO.defaultdict(list)
+        for e in ev:
+            if e['mk']==mk: byE[e['eff'],e['ann']].append(e)
+        for (eff,ann),L in sorted(byE.items()):
+            j=bisect.bisect_right(D,eff)-1; a0=bisect.bisect_right(D,ann)-1
+            fxk={k:fx(k,ann) for k in set(K)}; fv=np.array([fxk[k] for k in K])
+            if a0<25 or j<62: 
+                for e in L: e['st']='too early'; out.append(e)
+                continue
+            tv=np.median(TV[:,a0-19:a0+1],axis=1)*fv; nvol=(V[:,a0-19:a0+1]>0).sum(1); sd=np.nanstd(R[:,a0-19:a0+1],axis=1)
+            r60=F[:,j-1]/F[:,j-61]-1; hi=min(j+30,len(D)-1); w=R[:,j-20:hi+1]; bad=(np.nan_to_num(w)>.8).any(1)|(np.nan_to_num(w)<-.6).any(1)
+            okp=(stale[:,j]<=2)&(first<=j-61)&(nvol>=15)&(sd>=.004)&~bad&np.isfinite(r60)&(tv>0)
+            near_chg=np.zeros(len(S),bool)
+            for i,l in cj.items():
+                if any(abs(x-j)<=30 for x in l): near_chg[i]=True
+            pool=okp&~near_chg&(tv>=3e5); seen=set()
+            if pool.sum()<20:
+                for e in L: e['st']='too early'; out.append(e)
+                continue
+            lt=np.log(np.maximum(tv,1)); slt=lt[pool].std(); q1,q2=np.percentile(r60[pool],[1,99]); s60=np.clip(r60[pool],q1,q2).std()
+            for e in L:
+                e['j']=j; i=I.get(e['sym']) if e['sym'] else None
+                if i is None: e['st']='no price file'; out.append(e); continue
+                jj=j
+                if calS and not calS[suf[i]][j]:
+                    while jj>0 and not calS[suf[i]][jj]: jj-=1
+                if first[i]>a0-20: e['st']='not listed 20 sessions before / wrong or new line'; out.append(e); continue
+                if stale[i,jj]>10: e['st']='no price at that time (gone or halted)'; out.append(e); continue
+                e['tv']=tv[i]; e['volx']=V[i,jj]/max(np.median(V[i,a0-19:a0+1]),1)
+                if nvol[i]<15 or V[i,jj]<=0: e['st']='suspended / hardly traded'; out.append(e); continue
+                if sd[i]<.004: e['st']='pinned to a bid'; out.append(e); continue
+                if bad[i]: e['st']='one-day jump (data or event)'; e['jump']=(float(np.nanmin(w[i])),float(np.nanmax(w[i]))); out.append(e); continue
+                if not np.isfinite(r60[i]): e['st']='less than 60 sessions'; out.append(e); continue
+                if (e['sym'],e['s']) in seen: e['st']='double'; out.append(e); continue
+                p=np.where(pool&(np.abs(lt-lt[i])<=np.log(3)))[0]; p=p[p!=i]
+                if len(p)<10: e['st']='no comparison'; out.append(e); continue
+                di=((lt[p]-lt[i])/slt)**2+((np.clip(r60[p],q1,q2)-np.clip(r60[i],q1,q2))/s60)**2; near=p[np.argsort(di)[:15]]
+                seen.add((e['sym'],e['s'])); e['st']='ok'; e['nc']=len(near); e['near']=[S[x] for x in near]; e['r60']=r60[i]; e['jj']=jj; e['D']=D[jj]
+                def ret(k,u,v): return F[k,min(v,len(D)-1)]/F[k,u]-1
+                pth={}
+                for h in range(-20,31):
+                    if jj+h>=len(D): continue
+                    base=jj
+                    if h>=0: x=ret(i,jj,jj+h); y=np.nanmean(ret(near,jj,jj+h))
+                    else: x=F[i,jj]/F[i,jj+h]-1; y=np.nanmean(F[near,jj]/F[near,jj+h]-1)      # return FROM day h to E
+                    pth[h]=(x,y)
+                e['p']=pth; f=lambda u,v:(ret(i,u,v),np.nanmean(ret(near,u,v)))
+                e['pre20']=f(jj-20,jj-1); e['annE']=f(min(a0,jj-1),jj-1); e['ann1']=f(a0,min(a0+1,jj-1)); e['dayE']=f(jj-1,jj)
+                e['late']={k:(f(jj+k,jj+k+20) if jj+k+20<len(D) else None) for k in(1,2)}
+                e['plac']=f(jj-60,jj-40) if jj-60>=max(first[i],0) and np.isfinite(F[near,jj-60]).all() else None
+                e['pool']=(np.nanmean(F[pool,min(jj+20,len(D)-1)]/F[pool,jj]-1)) if jj+20<len(D) else None
+                gp=lambda u,v:(ret(i,u,v),float(np.nanmean(np.clip(F[pool,v]/F[pool,u]-1,-.6,1.5)))) if 0<=u<v<len(D) else None
+                e['gp']={'pre20':gp(jj-20,jj-1),'annE':gp(min(a0,jj-2),jj-1),'dayE':gp(jj-1,jj),**{h:gp(jj,jj+h) for h in(5,10,20,30)}}
+                e['full20']=jj+20<len(D); out.append(e)
+        print(mk,len([e for e in out if e['mk']==mk]),CO.Counter(e['st'] for e in out if e['mk']==mk).most_common(),flush=True)
+    pickle.dump(out,open(B+'scored.pkl','wb'))
+    print(CO.Counter(e['st'] for e in out))
+    # is the mapping right?  on the effective close the volume of a rightly mapped share must jump
+    for mk in('JP','HK','KR','TW','AU','ND','UK','EU'):
+        x=[e['volx'] for e in out if e['mk']==mk and e['st']=='ok' and e['ix']=='MSCI' and e['tv']>2e6]; print(mk,'volume on E / usual: median',round(np.median(x),1),'share below 1.2x',round(np.mean(np.array(x)<1.2),2),len(x))
+# ---- result.py
+import pickle,numpy as np,collections as CO,sys
+B='idxout/'
+O=[e for e in pickle.load(open(B+'scored.pkl','rb')) if e['st']=='ok']
+COST={'JP':.004,'AU':.004,'UK':.011}; cost=lambda e:COST.get(e['mk'],.006)
+def stat(x,day):
+    x=np.array(x); n=len(x)
+    if n<5: return None
+    m=x.mean(); g=CO.defaultdict(float); gm=CO.defaultdict(list)
+    for v,d in zip(x,day): g[d]+=v-m; gm[d].append(v)
+    G=len(g); t=m/((sum(v*v for v in g.values()))**.5/n*np.sqrt(G/max(G-1,1))) if G>1 else 0
+    dm=np.array([np.mean(v) for v in gm.values()]); return n,G,100*m,100*np.median(x),t,100*dm.mean(),dm.mean()/(dm.std(ddof=1)/np.sqrt(G)) if G>1 else 0,100*(x>0).mean()
+def trade(side,sel,h=20,net=True):
+    r=[]
+    seen=set()
+    for e in O:
+        if e['s']!=('R' if side>0 else 'A') or not sel(e) or h not in e['p'] or not e['full20'] and h>=20: continue
+        k=(e['mk'],e['sym'],e['D'])
+        if k in seen: continue
+        seen.add(k); x,y=e['p'][h]; r.append((side*(x-y)-(cost(e) if net else 0),e['D'],e))
+    return r
+def line(lbl,side,sel,h=20):
+    r=trade(side,sel,h); s=stat([a for a,_,_ in r],[b for _,b,_ in r])
+    if not s: print(f'{lbl:42s} too few ({len(r)})'); return
+    a=[x for x,d,_ in r if d<'2020-11-01']; b=[x for x,d,_ in r if d>='2020-11-01']; w=sorted([x for x,_,_ in r])[:-5]
+    print(f'{lbl:42s} n={s[0]:5d} days={s[1]:3d} net {s[2]:+.2f}% med {s[3]:+.2f} t {s[4]:+.1f} | day-vote {s[5]:+.2f} t {s[6]:+.1f} | win {s[7]:.0f}% | bef {100*np.mean(a) if a else float("nan"):+.2f} aft {100*np.mean(b) if b else float("nan"):+.2f} | w/o best5 {100*np.mean(w) if w else 0:+.2f}')
+if __name__=='__main__':
+    big=lambda m:(lambda e:e['tv']>=m*1e6); SH=('JP','HK','AU','UK','ND','EU'); not26=lambda e:e['eff']<'2026-11-15'
+    print('=== A buy removed, 20 sessions, >= $2M, after costs'); A=lambda f=lambda e:1:(lambda e:e['tv']>=2e6 and not26(e) and f(e)); line('ALL (main)',1,A())
+    for h in(5,10,30): line(f'  hold {h}',1,A(),h)
+    for g in('R1','R2'): line('MSCI '+g,1,A(lambda e:e['g']==g))
+    line('MSCI all',1,A(lambda e:e['ix']=='MSCI'))
+    for ix in('N225','ASX200','FTSE100','FTSE250','STOXX600','HSI'): line(ix,1,A(lambda e:e['ix']==ix))
+    for mk in('JP','HK','KR','TW','AU','UK','ND','EU'): line('MSCI '+mk,1,A(lambda e:e['ix']=='MSCI' and e['mk']==mk)); line('   R1 '+mk,1,A(lambda e:e['g']=='R1' and e['mk']==mk)); line('   R2 '+mk,1,A(lambda e:e['g']=='R2' and e['mk']==mk))
+    line('ALL >=$20M',1,A(lambda e:e['tv']>=2e7))
+    print('=== B short added, 20 sessions, >= $20M, JP HK AU Europe, after costs'); Bf=lambda f=lambda e:1:(lambda e:e['tv']>=2e7 and e['mk'] in SH and not26(e) and f(e)); line('ALL (main)',-1,Bf())
+    for h in(5,10,30): line(f'  hold {h}',-1,Bf(),h)
+    for g in('A1','A2'): line('MSCI '+g,-1,Bf(lambda e:e['g']==g))
+    line('MSCI all',-1,Bf(lambda e:e['ix']=='MSCI'))
+    for ix in('N225','ASX200','FTSE100','FTSE250','STOXX600','HSI'): line(ix,-1,Bf(lambda e:e['ix']==ix))
+    for mk in SH: line('MSCI '+mk,-1,Bf(lambda e:e['ix']=='MSCI' and e['mk']==mk))
+    print('(description) added KR',end=' '); line('',-1,lambda e:e['tv']>=2e7 and e['mk']=='KR' and not26(e)); print('(description) added TW',end=' '); line('',-1,lambda e:e['tv']>=2e7 and e['mk']=='TW' and not26(e))
+    print('=== PATH against alike, no costs, %: E-20..E-1 | announcement..E-1 | day after announcement | day E | E+5 +10 +20 +30')
+    def path(lbl,sel):
+        r={};q=[]
+        for e in O:
+            if sel(e) and e['full20'] and (e['mk'],e['sym'],e['D']) not in r: r[e['mk'],e['sym'],e['D']]=1; q.append(e)
+        d=[e['D'] for e in q]; f=lambda k:[e[k][0]-e[k][1] for e in q]; c=[]
+        for k in('pre20','annE','ann1','dayE'): s=stat(f(k),d); c.append(f'{s[2]:+.2f}(t{s[4]:+.1f})')
+        for h in(5,10,20,30):
+            u=[(e['p'][h][0]-e['p'][h][1],e['D']) for e in q if h in e['p']]; s=stat([x for x,_ in u],[y for _,y in u]); c.append(f'{s[2]:+.2f}(t{s[4]:+.1f})')
+        print(f'{lbl:26s} n={len(q):5d} '+' '.join(c))
+    for lb,sel in (('removed all',lambda e:e['s']=='R'),('  R1',lambda e:e['g']=='R1'),('  R2',lambda e:e['g']=='R2'),('added all',lambda e:e['s']=='A'),('  A1',lambda e:e['g']=='A1'),('  A2',lambda e:e['g']=='A2')): path(lb,lambda e:e['tv']>=2e6 and not26(e) and sel(e))
+    for mk in('JP','HK','KR','TW','AU','UK','ND','EU'):
+        for s in 'RA': path(f'{mk} {s} (all indices)',lambda e:e['mk']==mk and e['s']==s and e['tv']>=2e6 and not26(e))
+    for ix in('N225','ASX200','FTSE100','FTSE250','STOXX600'):
+        for s in 'RA': path(f'{ix} {s}',lambda e:e['ix']==ix and e['s']==s and e['tv']>=2e6 and not26(e))
+# ---- more.py
+import pickle,numpy as np,collections as CO,sys
+B='idxout/'; sys.path.insert(0,B+'scripts'); import result as R; from result import stat,O,cost,trade
+SH=('JP','HK','AU','UK','ND','EU'); n26=lambda e:e['eff']<'2026-11-15'
+def uniq(sel):
+    d={}
+    for e in O:
+        if sel(e) and e['full20'] and n26(e): d.setdefault((e['mk'],e['sym'],e['D'],e['s']),e)
+    return list(d.values())
+print('PATH against the plain average of the whole market pool (no matching), no costs')
+def path(l,q):
+    c=[]
+    for k in('pre20','annE','dayE',5,10,20,30):
+        u=[(e['gp'][k][0]-e['gp'][k][1],e['D']) for e in q if e['gp'].get(k)]; s=stat([a for a,_ in u],[b for _,b in u]); c.append(f'{k}:{s[2]:+.2f}(t{s[4]:+.1f})')
+    print(f'{l:22s} n={len(q)} '+' '.join(c))
+for l,f in (('removed >=2M',lambda e:e['s']=='R' and e['tv']>=2e6),(' R1',lambda e:e['g']=='R1' and e['tv']>=2e6),(' R2',lambda e:e['g']=='R2' and e['tv']>=2e6),('added >=2M',lambda e:e['s']=='A' and e['tv']>=2e6),(' A1',lambda e:e['g']=='A1' and e['tv']>=2e6),(' A2',lambda e:e['g']=='A2' and e['tv']>=2e6),('B set >=20M',lambda e:e['s']=='A' and e['tv']>=2e7 and e['mk'] in SH),('N225 A',lambda e:e['ix']=='N225' and e['s']=='A'),('N225 R',lambda e:e['ix']=='N225' and e['s']=='R')): path(l,uniq(f))
+for mk in('JP','HK','KR','TW','AU','UK','ND','EU'):
+    for s in'RA': path(f' {mk} {s}',uniq(lambda e:e['mk']==mk and e['s']==s and e['tv']>=2e6))
+def show(l,side,q):
+    x=sorted(((side*(e['p'][20][0]-e['p'][20][1])-cost(e),e) for e in q),key=lambda a:a[0]); print(l); 
+    for v,e in x[:8]+x[-12:]: print(f"   {100*v:+.1f}% own {100*e['p'][20][0]:+.1f} alike {100*e['p'][20][1]:+.1f} {e['ix']} {e['g']} {e['mk']} {e['sym']} {e['n']} {e['D']} tv {e['tv']/1e6:.1f}M")
+show('A extremes',1,uniq(lambda e:e['s']=='R' and e['tv']>=2e6)); show('B extremes',-1,uniq(lambda e:e['s']=='A' and e['tv']>=2e7 and e['mk'] in SH))
+print('N225 additions, short, net:'); 
+for e in uniq(lambda e:e['ix']=='N225' and e['s']=='A'): print('  ',e['D'],e['sym'],f"{100*(-(e['p'][20][0]-e['p'][20][1])-cost(e)):+.1f} own {100*e['p'][20][0]:+.1f} | 5d {100*(e['p'][5][0]-e['p'][5][1]):+.1f} tv {e['tv']/1e6:.0f}M")
+print('A2 >=20M by market/year:',CO.Counter((e['mk']) for e in uniq(lambda e:e['g']=='A2' and e['tv']>=2e7 and e['mk'] in SH)),CO.Counter(e['D'][:4] for e in uniq(lambda e:e['g']=='A2' and e['tv']>=2e7 and e['mk'] in SH)))
