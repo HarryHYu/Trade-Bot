@@ -251,6 +251,8 @@ Marks written first (sha256 668eccf5...). Base: the rule as sharpened above, bor
 Without its three best cases B still makes +11.5%. Typical order of events: shares sold privately, a week later the registration that lets their buyers sell. Until today the bot looked away for two weeks after the first filing. Now the company's next filing counts as soon as the short is closed; while it is open nothing changes. Few cases, and borrowing gets dearer the second time: the fee limit applies as always.
 Script: `score_new_shares_again.py.txt`.
 
+**Foreign companies' 6-K sales, only wide ranges** (marks first, 5a09e18b...): +6.6% in ten sessions at 100% a year (48 shorts, t 1.6), but -5.5% to 2021 and +14.5% since. Not passed (t 2 and both halves asked), as guessed. They stay a warning, no short.
+
 ## Shares that sellers did not deliver: a warning, no trade (28 December 2026)
 
 Rule and guess written first. A share comes on the exchanges' list after five sessions with 10,000+ undelivered shares and 0.5%+ of all shares; after 13 sessions the sellers must buy in. Rebuilt from the SEC's files, 2017 to November 2026 (the exchange's own list agrees on the first day in 5 of 5 cases that could be compared).
