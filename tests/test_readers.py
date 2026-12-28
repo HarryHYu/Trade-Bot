@@ -365,3 +365,11 @@ def test_the_promise_is_asked_after_the_verdict():
 def test_that_nothing_happens_is_no_promise(text, nothing):
     assert readers.no_event(text) is nothing
     assert (readers.claim(rd(should_happen=text), rd(should_happen=text)) == {}) is nothing
+
+
+def test_a_stake_in_per_cent_is_no_share_price():
+    from tradebot.readers import price_only
+    for t in ("Engine holds over 10% of the company", "Saba raises its stake above 6%", "A new 13D shows Hestia holding above 8%"):
+        assert not price_only(t)
+    for t in ("The stock holds above $5", "The share falls 5% in the week", "Shares fall more than 5% of their value"):
+        assert price_only(t)

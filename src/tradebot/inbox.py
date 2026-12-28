@@ -105,15 +105,20 @@ def _thrown_away(name: str, raw: dict) -> None:
         log_decision(db, "inbox_imported", name, rejected=len(rows), written=n, cards=read)
 
 
-def _promises(name: str, raw: dict) -> None:
-    """What must be seen, and by when, if the reason of an open idea is right: written by hand for ideas that only named a share price."""
-    from . import ledger
+def _said(raw: dict) -> list[tuple[str, dict]]:
+    """The promises of a file, or the reason why it is refused. scripts/check_inbox.py asks the same."""
     from .readers import no_event, price_only
     rows = [(str(x["ticker"]).upper(), dict(should=str(x["should"])[:300], by=str(dt.date.fromisoformat(x["by"])), p_happens=float(x["p"]))) for x in raw["promise"]]      # all or none
     for tk, said in rows:
         if not 0 < said["p_happens"] < 1 or price_only(said["should"]) or no_event(said["should"]):
             raise ValueError(f"{tk}: needs a chance between 0 and 1, and something that is seen besides the price")
-    found = []
+    return rows
+
+
+def _promises(name: str, raw: dict) -> None:
+    """What must be seen, and by when, if the reason of an open idea is right: written by hand for ideas that only named a share price."""
+    from . import ledger
+    rows, found = _said(raw), []
     with session() as db:
         for tk, said in rows:
             ths = list(db.scalars(select(Thesis).where(Thesis.ticker == tk, Thesis.status == "open")))

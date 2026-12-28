@@ -51,6 +51,7 @@ SHOULD = ("what somebody will SEE if the reason is right and would NOT see if it
 FAILS = "the event that would show the REASON was wrong: who does, says or publishes what. Not this share's price, the stop takes care of that. Under 30 words"
 _MOVES = r"clos\w+|close|trad\w+|fall\w*|fell|drops?|dropp\w+|ris\w+|rall\w+|rebound\w*|bounc\w+|reclaim\w*|holds?|holding|stays?|breaks?|clears?|gains?|loses?|outperform\w*|beats?|lags?|slips?|slides?|sinks?"
 _PRICE = re.compile(rf"(?i)\b(?:{_MOVES})\b.{{0,40}}?(?:\b(?:below|above|under|over|back to|past|at least)\b|[$€£¥%]|\d)|\b(?:stock|shares?|price)\b.{{0,30}}?\b(?:{_MOVES})\b")
+_STAKE = re.compile(r"(?i)\b(?:holds?|holding|owns?|raises?|builds?|lifts?|cuts?|trims?)\b.{0,30}?(?:%|\bper cent\b|\bpercent\b).{0,12}?\b(?:of|in|stake)\b|\bstakes?\b.{0,25}?(?:%|\bper cent\b|\bpercent\b)|\b13[DG]\b")      # "Engine holds over 10% of the company" is no price
 _TAIL = re.compile(r"(?i)^(?:and |but )?(?:eras|show|confirm|prov|mean|signal|suggest|leav)\w*\b|^(?:which|that|would|despite|on|by|with|before|within|without|then|so)\b")
 
 
@@ -58,7 +59,7 @@ def price_only(text: str) -> bool:
     """Does this name nothing but the share's own price? "It closes below $25.50, or fails to reclaim 27.5"."""
     parts = [p.strip() for p in re.split(r"[;,.](?!\d)|\bor\b", re.sub(r"(?i)\b(?:right|wrong|confirmed|disproved) if\b|\(right\)|\(wrong\)", "", text))]
     parts = [p for p in parts if len(p.split()) > 2 and not _TAIL.match(p)]
-    return bool(parts) and all(_PRICE.search(p) for p in parts)
+    return bool(parts) and all(_PRICE.search(p) and not _STAKE.search(p) for p in parts)
 
 
 _NOTHING = re.compile(r"(?i)^\W*no\b|\b(?:announce|report|name|file|disclose|publishe|sign|release|win|get)s?\s+(?:no|nothing)\b")

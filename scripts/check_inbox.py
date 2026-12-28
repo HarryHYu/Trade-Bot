@@ -31,7 +31,7 @@ def main() -> int:
         closes = [f for f in inbox.INBOX.glob("*.json") if '"close"' in f.read_text()[:200]]
         real = inbox._end, inbox._promises, ledger.reject
         inbox._end = lambda name, raw: print(f"{name}: ends every open idea on {raw['close'].upper()}: {raw['reason']}")
-        inbox._promises = lambda name, raw: [print(f"{name}: {x['ticker']} is right if by {x['by']} ({float(x['p']):.0%}): {x['should']}") for x in raw["promise"]]
+        inbox._promises = lambda name, raw: [print(f"{name}: {tk} is right if by {x['by']} ({x['p_happens']:.0%}): {x['should']}") for tk, x in inbox._said(raw)]
         ledger.reject = lambda tk, way, stage, why, idea: print(f"  thrown away: {tk} {way}: {why[:110]}") or {"id": 0}
         try:
             ids = inbox.import_inbox()

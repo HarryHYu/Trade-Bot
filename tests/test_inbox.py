@@ -206,3 +206,12 @@ def test_an_open_idea_gets_a_reason_that_can_be_judged_on_its_day(box, monkeypat
     assert ledger.due("2027-01-19") == [] and [l["ticker"] for l in ledger.due("2027-01-20")] == ["OSUR"]
     ledger.judge(lead["id"], "right_reason", "played_out", "driver", "It did", when="2027-01-20")
     assert ledger.due("2027-01-21") == [] and "40% expected on average, 100% came (1 ideas)" in ledger.thesis_summary("2027-01-21")
+
+
+def test_the_checker_refuses_the_promises_the_bot_refuses():
+    from pathlib import Path
+    good = {"ticker": "xyz", "should": "Engine names its own candidates for the board", "by": "2027-01-20", "p": .35}
+    assert inbox._said({"promise": [good]}) == [("XYZ", {"should": good["should"], "by": "2027-01-20", "p_happens": .35})]
+    with pytest.raises(ValueError, match="XYZ: needs a chance"):
+        inbox._said({"promise": [good, good | {"should": "The share closes above $12"}]})
+    assert "inbox._said" in (Path(__file__).parent.parent / "scripts" / "check_inbox.py").read_text()
