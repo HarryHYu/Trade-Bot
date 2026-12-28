@@ -1,0 +1,110 @@
+"""
+# Second rule: the very wild share that jumps at the opening (written 15:49 UTC, after seeing the first numbers on shares that still exist; the check below is on what I have NOT seen)
+Event, known at the evening of session X: (1) average absolute daily return of the last 20 sessions, X included, is 12% or more; (2) true price of the day $5 or more; (3) average dollar turnover of the last 20 sessions $20M or more; (4) X opened more than 8% above the close before;
+the evening before X the share was already at $5+, $20M+ and 6%+. One case per share in 10 sessions.
+Trade: short at the opening of X+1, out at the close of the 10th session; stop when the share trades 50% above the entry (filled there, or at the opening if that is higher). Result = minus the share's return, plus IWM's over the same time, minus 1.2% costs (0.5% more after a stop), minus a borrowing fee.
+Main number: with a fee of 100% a year. Beside it 40% and 300%.
+Seen so far on shares that still exist (2018 to December 2026): 547 cases, +9.2% at a fee of 40%, +5.5% at 150%; to June 2022 +3.6%, since +13.0%. Not seen: companies that no longer exist; 2010 to 2017; any other program.
+Mark for the check: a second program gets the same number within 2 points; companies that no longer exist: 30+ cases, +3% or more at 100% fee; each calendar half since 2018 above zero at 100% fee; without the best 5% of cases still above zero.
+If it passes: it goes into the bot small (1.5% of the account at most, only if the share can be borrowed for 150% a year or less) or, if I doubt the fees, written down only until 30 new cases with real fees are in.
+My guess: passes on the old companies (+8%), about zero before 2018.
+"""
+import sys; sys.path.insert(0,".."); from bt import *
+import warnings; warnings.simplefilter("ignore")
+gap=np.full_like(CL,np.nan); gap[:,1:]=O[:,1:]/CL[:,:-1]-1; iw=TI["IWM"]; H=10
+base=(P>=5)&(TO>=2e7)&(SW>=.06)
+def real(i,j,h=H,fee=.4):                                  # short from the opening of j to the close of j+h-1, against IWM, after costs
+    q=j+h-1
+    if q>=ND or not(np.isfinite(CL[i,q]) and O[i,j]>0): return np.nan
+    return -(CL[i,q]/O[i,j]-1)+(CL[iw,q]/O[iw,j]-1)-.012-fee*h*1.4/365
+def st(x):
+    x=[v for v in x if np.isfinite(v[1])]
+    if len(x)<15: return f"{len(x)} too few"
+    a=np.array([v for _,v in x]); m=a.mean(); w=C.defaultdict(float)
+    for g,v in x: w[g]+=v-m
+    return f"n={len(a):5d} {100*m:+6.2f}% mid {100*np.median(a):+6.2f} up {100*(a>0).mean():.0f}% t {m/(sum(v*v for v in w.values())**.5/len(a)):+.1f} worst {100*a.min():.0f} 5%-tail {100*np.percentile(a,5):.0f}"
+wk=[d.date.fromisoformat(x).isocalendar()[:2] for x in DAYS]
+def pick(mask,gapdays=10,shift=0):                          # mask[i,j]: event seen at the end of j; entry j+1
+    out=[]; last={}
+    for j in range(45,ND-1):
+        for i in np.where(mask[:,j])[0]:
+            if i in last and j-last[i]<gapdays: continue
+            last[i]=j; e=j+1+shift
+            if e<30: continue
+            out.append((i,e))
+    return out
+prev=np.zeros_like(base); prev[:,1:]=base[:,:-1]
+ok=prev&(P>=5)
+M=dict(down=ok&(gap<-.08),up=ok&(gap>.08),flat=ok&(np.abs(gap)<.03),mid=ok&(np.abs(gap)>=.03)&(np.abs(gap)<=.08))
+E={k:pick(v) for k,v in M.items()}
+W=lambda L,**k:[(wk[j],real(i,j,**k)) for i,j in L]
+for k in E: print(k,"all",st(W(E[k])),"| to 6/22",st(W([x for x in E[k] if DAYS[x[1]]<"2022-07"])),"| since",st(W([x for x in E[k] if DAYS[x[1]]>="2022-07"])))
+print("-- 21 sessions earlier, same shares"); 
+for k in("down","up"): print(k,st(W([(i,j-21) for i,j in E[k] if j>60])),"| since",st(W([(i,j-21) for i,j in E[k] if DAYS[j]>="2022-07"])))
+print("-- years"); 
+for y in range(2018,2027): print(y,"down",st(W([x for x in E["down"] if DAYS[x[1]][:4]==str(y)])),"| up",st(W([x for x in E["up"] if DAYS[x[1]][:4]==str(y)])),"| flat",st(W([x for x in E["flat"] if DAYS[x[1]][:4]==str(y)])))
+RG=(np.nan_to_num(np.load("../../px/px.npz",allow_pickle=True)["H"])/np.maximum(np.load("../../px/px.npz",allow_pickle=True)["L"],1e-9)-1)
+import numpy as np
+print("-- by swing"); 
+for a,b in((.06,.08),(.08,.12),(.12,9)): 
+    for k in("down","up","flat"): print(a,k,st(W([(i,j) for i,j in E[k] if a<=SW[i,j-1]<b])))
+print("-- fee 100%:",{k:st(W(E[k],fee=1.0)) for k in("down","up")})
+print("-- each share only once a year:",{k:st(W([x for n,x in {(i,DAYS[j][:4]):(i,j) for i,j in E[k][::-1]}.items()])) for k in("down","up")})
+import pickle; pickle.dump(E,open("ev.pkl","wb"))
+import sys; sys.path.insert(0,".."); from bt import *
+import warnings,pickle; warnings.simplefilter("ignore")
+z=np.load("../../px/px.npz",allow_pickle=True); HI,LO=z["H"],z["L"]; E=pickle.load(open("ev.pkl","rb")); iw=TI["IWM"]
+wk=[d.date.fromisoformat(x).isocalendar()[:2] for x in DAYS]
+print("worst real cases:"); 
+for k in("down","up"):
+    w=sorted([(CL[i,j+9]/O[i,j]-1,T[i],DAYS[j],round(float(P[i,j-1]),2)) for i,j in E[k] if j+9<ND and np.isfinite(CL[i,j+9])],reverse=True)[:6]; print(k,[(b,c,p,f"{100*a:.0f}%") for a,b,c,p in w])
+def real(i,j,h,fee,stop):
+    e=O[i,j]; 
+    if not e>0: return np.nan
+    for q in range(j,min(j+h,ND)):
+        if stop and np.isfinite(HI[i,q]) and HI[i,q]>=e*(1+stop):
+            x=max(O[i,q] if q>j else e*(1+stop),e*(1+stop)); n=q-j+1; return -(x/e-1)+(CL[iw,q]/O[iw,j]-1)-.012-.005-fee*n*1.4/365
+    q=j+h-1
+    if q>=ND or not np.isfinite(CL[i,q]): return np.nan
+    return -(CL[i,q]/e-1)+(CL[iw,q]/O[iw,j]-1)-.012-fee*h*1.4/365
+def st(x):
+    x=[v for v in x if np.isfinite(v[1])]
+    if len(x)<15: return f"{len(x)} too few"
+    a=np.array([v for _,v in x]); m=a.mean(); w=C.defaultdict(float)
+    for g,v in x: w[g]+=v-m
+    return f"n={len(a):4d} {100*m:+6.2f}% mid {100*np.median(a):+6.2f} t {m/(sum(v*v for v in w.values())**.5/len(a)):+.1f} worst {100*a.min():.0f}"
+for k in("down","up","flat"):
+    for lo,hi in((.06,.08),(.08,.12),(.12,9)):
+        L=[(i,j) for i,j in E[k] if lo<=SW[i,j-1]<hi]
+        for stop in(.3,.5,1.0): print(k,f"swing {lo}-{hi} stop {stop}",*[nm+" "+st([(wk[j],real(i,j,10,.4,stop)) for i,j in L if a<=DAYS[j]<b]) for nm,a,b in(("all","2000","2100"),("| to 6/22","2000","2022-07"),("| since","2022-07","2100"))], "| fee 150%",st([(wk[j],real(i,j,10,1.5,stop)) for i,j in L]))
+import sys; sys.path.insert(0,".."); 
+exec(open("b.py").read().split("for k in(\"down\",\"up\",\"flat\")")[0].replace('print("worst real cases:")','0').replace("print(k,[(b","0 and print(k,[(b"))
+import json
+v=np.load("../usforms/ev.npz"); A,F=v["A"],[str(f) for f in v["F"]]; print("forms rows",len(A),"cols",A[:2])
+SALE={"S-1","S-1/A","F-1","F-1/A","EFFECT","424B4","424B5","424B3","S-3","F-3","S-3ASR","F-3ASR"}; CORE={"S-1","S-1/A","F-1","F-1/A","EFFECT"}
+isS=np.zeros((len(T),ND+2),bool); isC=isS.copy()
+for i,k,f in A:
+    if k<ND:
+        if F[f] in SALE: isS[i,int(k)]=True
+        if F[f] in CORE: isC[i,int(k)]=True
+# private sales 8-K 3.02
+import os
+cwd=os.getcwd()
+try:
+    os.chdir("../items8k"); src=open("se.py").read().split("res=[];S={}")[0]; sys_argv=sys.argv; sys.argv=["x","small"]; ns={}; exec(src,ns); by=ns["by"]; days2=[str(x) for x in ns["days"]]; T2=[str(x) for x in ns["z"]["T"]]; print("same table",days2==DAYS,T2==T,len(by))
+    for i,DD in by.items():
+        for k,ps in DD.items():
+            if any("3.02" in p for p in ps) and k<ND: isS[i,k]=isC[i,k]=True
+except Exception as e: print("8k table",type(e).__name__,e)
+os.chdir(cwd)
+W=lambda L,s=.5,f=.4,h=10:[(wk[j],real(i,j,h,f,s)) for i,j in L]
+def three(L,**k): return st(W(L,**k))+" | to 6/22 "+st(W([x for x in L if DAYS[x[1]]<"2022-07"],**k))+" | since "+st(W([x for x in L if DAYS[x[1]]>="2022-07"],**k))
+for k in("up","down","flat"):
+    L=[(i,j) for i,j in E[k] if SW[i,j-1]>=.12]
+    core=[x for x in L if isC[x[0],max(0,x[1]-10):x[1]+1].any()]; any_=[x for x in L if isS[x[0],max(0,x[1]-20):x[1]+1].any()]; none=[x for x in L if not isS[x[0],max(0,x[1]-20):x[1]+1].any()]
+    print(k,"all",three(L)); print("   core paper in 10 sessions",three(core)); print("   any sale paper in 20",three(any_)); print("   NO paper in 20",three(none)); print("   NO paper, fee 150%",three(none,f=1.5)); print("   NO paper, 5 sessions",three(none,h=5))
+    later=[x for x in none if isS[x[0],x[1]+1:x[1]+11].any()]; print("   no paper before, but one in the ten sessions after:",len(later),"of",len(none),three(later) if len(later)>14 else "")
+pickle.dump(None,open("/dev/null","wb"))
+L=[(i,j) for i,j in E["up"] if SW[i,j-1]>=.12]
+print("turnover:",*[f"{a}-{b}M "+st(W([x for x in L if a*1e6<=TO[x[0],x[1]-1]<b*1e6])) for a,b in((20,50),(50,150),(150,1e6))],sep="\n  ")
+print("open now or lately:",[(T[i],DAYS[j],round(float(P[i,j-1]),2)) for i,j in E["up"]+E["down"] if SW[i,j-1]>=.12 and DAYS[j]>="2026-12-01"])

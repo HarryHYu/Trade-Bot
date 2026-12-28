@@ -1,0 +1,74 @@
+# own engine: one share = rows of its own sessions; rule RULE2.md
+import numpy as np, datetime as D, math, collections as C
+S="/tmp/claude-0/s/995571481561/scratchpad/"; E0=D.date(1970,1,1).toordinal()
+dn=lambda s:D.date.fromisoformat(s).toordinal()-E0
+iso=lambda k:D.date.fromordinal(int(k)+E0).isoformat()
+def rmean(x,n):
+    out=np.full(len(x),np.nan)
+    if len(x)<n: return out
+    bad=~np.isfinite(x); cs=np.cumsum(np.r_[0.,np.where(bad,0,x)]); cb=np.cumsum(np.r_[0,bad]); m=(cs[n:]-cs[:-n])/n; m[(cb[n:]-cb[:-n])>0]=np.nan; out[n-1:]=m; return out
+class Sh:
+    def __init__(s,name,d,o,h,l,c,v,p):
+        s.name=name; s.d,s.o,s.h,s.l,s.c,s.v,s.p=[np.asarray(z,float) for z in(d,o,h,l,c,v,p)]; s.d=s.d.astype(int)
+        r=np.full(len(s.c),np.nan); r[1:]=s.c[1:]/s.c[:-1]-1; s.r=r
+        s.sw=rmean(np.abs(r),20); s.to=rmean(s.c*np.nan_to_num(s.v),20); g=np.full(len(s.c),np.nan); g[1:]=s.o[1:]/s.c[:-1]-1; s.g=g
+def cand(s,sw=.12,p=5,to=20e6,gap=(.08,99),sw0=.06):
+    with np.errstate(invalid="ignore"):
+        ok=(s.sw>=sw)&(s.p>=p)&(s.to>=to)&(s.g>gap[0])&(s.g<=gap[1]); pre=(s.p>=5)&(s.to>=20e6)&(s.sw>=sw0); ok[1:]&=pre[:-1]; ok[0]=False
+    return np.flatnonzero(ok)
+def space(ix,n=10):
+    r=[];last=-99999
+    for k in ix:
+        if k-last>=n: r.append(int(k)); last=k
+    return r
+IW={}
+def sess_iwm(z):
+    i=list(z["T"]).index("IWM"); return {dn(str(d)):(float(o),float(c)) for d,o,c in zip(z["days"],z["O"][i],z["C"][i])}
+def trade(s,k,hold=10,stop=.5,delay=1,entry="open",slip=0.,cap=None):
+    """returns gross pieces: dict(ret, iwm, days, stopped, e, j) or None if impossible"""
+    e=k+delay; n=len(s.d)
+    if entry=="close": pass
+    if e>=n: return None
+    E=s.o[e] if entry=="open" else s.c[e]
+    if not np.isfinite(E) or E<=0: return None
+    lim=E*(1+stop); last=min(e+hold-1,n-1); hit=False; px=s.c[last]; j=last
+    for q in range(e if entry=="open" else e+1,last+1):
+        if s.h[q]>=lim:
+            o=s.o[q] if q>e and np.isfinite(s.o[q]) else lim
+            px=max(lim,o)*(1+slip); hit=True; j=q; break
+    a=IW.get(int(s.d[e])); b=IW.get(int(s.d[j])); iw=(b[1]/(a[0] if entry=="open" else a[1])-1) if a and b and np.isfinite(a[0]) else 0.
+    full=(e+hold-1<n) or hit
+    return dict(ret=px/E-1,iwm=iw,days=int(s.d[j]-s.d[e]+1),hit=hit,E=E,e=e,j=j,full=full,noiwm=not(a and b))
+def net(t,fee,cost=.012,sc=.005): return -t["ret"]+t["iwm"]-cost-(sc if t["hit"] else 0)-fee*t["days"]/365
+def tstat(v,g):
+    v=np.asarray(v,float); n=len(v)
+    if n<3: return np.nan
+    m=v.mean(); q=C.defaultdict(float)
+    for a,b in zip(g,v): q[a]+=b-m
+    G=len(q); s=math.sqrt(sum(x*x for x in q.values())*G/max(G-1,1))/n
+    return m/s if s else np.nan
+def wk(d): y=D.date.fromordinal(int(d)+E0).isocalendar(); return (y[0],y[1])
+def mo(d): return iso(d)[:7]
+def line(lab,R,fees=(.4,1.,3.)):
+    if not R: print(f"{lab:46s} n 0"); return
+    d=[s.d[t["e"]] for s,k,t in R]; W=[wk(x) for x in d]; M=[mo(x) for x in d]; out=f"{lab:46s} n {len(R):4d} "
+    for f in fees:
+        v=np.array([net(t,f) for _,_,t in R]); out+=f"| {int(f*100)}%: {100*v.mean():+6.1f} med {100*np.median(v):+6.1f} tw {tstat(v,W):+4.1f} tm {tstat(v,M):+4.1f} "
+    v=np.array([net(t,1.) for _,_,t in R]); print(out+f"| won {100*(v>0).mean():3.0f}% worst {100*v.min():5.0f} stop {100*np.mean([t['hit'] for *_,t in R]):3.0f}%",flush=True)
+def panel(minrows=30):
+    z=np.load(S+"px/px.npz"); IW.update(sess_iwm(z)); dd=np.array([dn(str(d)) for d in z["days"]]); A={k:z[k].astype(float) for k in "OHLCVP"}; T=[str(t) for t in z["T"]]; out=[]
+    for i,t in enumerate(T):
+        if t in("SPY","IWM","XBI","QQQ"): continue
+        g=np.isfinite(A["C"][i])&(A["C"][i]>0)
+        if g.sum()<minrows: continue
+        s=Sh(t,dd[g],*[A[k][i][g] for k in "OHLCVP"]); s.i=i; s.k=np.flatnonzero(g); out.append(s)
+    return out,z
+def run(sh,ck={},gapn=10,**tk):
+    R=[];inc=0;no=0
+    for s in sh:
+        for k in space(cand(s,**ck),gapn):
+            t=trade(s,k,**tk)
+            if t is None: no+=1; continue
+            if not t["full"]: inc+=1; continue
+            R.append((s,k,t))
+    return R,inc,no

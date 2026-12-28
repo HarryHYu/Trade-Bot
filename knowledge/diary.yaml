@@ -132,6 +132,12 @@ diary:
     ask: "The American drug agency decides on HLB's liver cancer drug (rivoceranib with camrelizumab) on 9 April 2027. Are the factories that had the faults still cleared, has any new fault list come out, and is the day unchanged?"
     rule: "Long only if ALL hold: both factories are cleared on the agency's own list or by its letter; the day is unchanged; the share has risen less than 15% in the last 20 sessions."
     known: "Refused before because of faults in the factory. Of refusals that hung on a factory, new drugs from a factory with an open worst mark were refused again in 8 of 9 cases."
+  - id: wild-jump-2027-03-01
+    day: 2027-03-01
+    who: hand
+    title: "Count wild shares after a big jump again, with real borrowing fees"
+    rule: "Shares that move 12%+ a day and open more than 8% up: short at the next opening, ten sessions, stop at +50%, with the fee the bot stored that evening (desk-raw, raw/borrow). A rule only if 30 new cases make +3% or more after real fees."
+    known: "Failed narrowly on 28 December 2026: +5.8% at a fee of 100% on shares that still exist, +1.7% on companies that are gone, nothing before mid-2022 (opening.md)."
   - id: inhibrx-2027-03-02
     day: 2027-03-02
     title: "Inhibrx: six weeks before the American drug decision"
