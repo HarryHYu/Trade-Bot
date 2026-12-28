@@ -1,23 +1,23 @@
 {
- "at": "2026-12-28T16:22:36",
- "started": "2026-12-28T16:20:37",
- "code": "18e4df5d10",
+ "at": "2026-12-28T16:32:32",
+ "started": "2026-12-28T16:30:32",
+ "code": "1a92d65350",
  "items_24h": {
   "notices/HK": 270,
   "notices/AU": 166,
-  "notices/NORDIC": 121,
+  "notices/NORDIC": 123,
   "notices/JP": 113,
   "news/consumer-heat": 99,
-  "news/strikes": 70,
-  "news/cyber": 69,
-  "news/supply-shocks": 65,
+  "news/strikes": 73,
+  "news/cyber": 67,
+  "news/supply-shocks": 66,
   "notices/FR": 60,
   "news/Hong Kong AI shares lock-up January 2027": 57,
-  "gnews-oil": 53,
+  "gnews-oil": 54,
   "news/Turing AI data Chinese labs": 50,
   "news/oil-supply": 49,
-  "news/trade-rules": 43,
-  "news/chips": 41,
+  "news/trade-rules": 46,
+  "news/chips": 42,
   "reuters-business": 38,
   "news/box-office": 37,
   "notices/NO": 35,
@@ -26,17 +26,17 @@
   "news/AfterQuery China sales": 26,
   "news/plant-outages": 25,
   "sec/6-K": 25,
-  "news/IREN financing": 24,
-  "roblox/top-earning": 24
+  "gnews-roblox": 24,
+  "news/IREN financing": 24
  },
  "leads_24h": {
   "analysis/reviewed": 1,
-  "data/reviewed": 6,
+  "data/reviewed": 5,
   "emergency/dismissed": 3,
   "evaluated/dismissed": 5,
   "evaluated/filtered": 4,
   "filing/reviewed": 3,
-  "official/new": 5,
+  "official/new": 8,
   "official/reviewed": 84,
   "recap_or_promo/reviewed": 1,
   "rumour/new": 2,
@@ -131,8 +131,8 @@
    0.017
   ],
   "triage": [
-   1852,
-   0.51
+   1863,
+   0.513
   ]
  },
  "items_1h": {
@@ -142,28 +142,28 @@
   "news/SBS paperboard price increase": 12,
   "news/plant-outages": 8,
   "news/supply-shocks": 7,
+  "news/strikes": 5,
   "news/Evadale mill restart": 4,
   "news/collapses": 4,
+  "news/trade-rules": 4,
   "gnews-oil": 3,
   "news/Hormuz reopen agreement Iran US": 3,
   "news/consumer-heat": 3,
   "news/cyber": 3,
+  "news/datacenters": 3,
   "news/recalls": 3,
-  "news/strikes": 3,
-  "news/trade-rules": 3,
+  "notices/NORDIC": 3,
   "gnews-roblox": 2,
   "news/Bass Pro Sportsman's Warehouse FTC": 2,
-  "news/IREN financing": 2,
   "news/Micron guidance fiscal second quarter": 2,
-  "news/STRC dividend rate January": 2,
-  "news/datacenters": 2,
+  "news/chips": 2,
   "notices/FR": 2,
   "reuters-business": 2,
   "news/Entity List Malaysia Singapore AI server": 1,
   "news/Hafnia TORM distribution payment": 1
  },
  "leads_1h": {
-  "rumour/new": 1
+  "official/new": 3
  },
  "decisions_1h": {
   "armed": 2,
@@ -173,15 +173,15 @@
  },
  "spend_1h": {
   "triage": [
-   74,
-   0.022
+   82,
+   0.023
   ]
  },
- "untriaged": 4,
+ "untriaged": 2,
  "missions_24h": {
   "done": 174
  },
- "missions_waiting": 5,
+ "missions_waiting": 34,
  "opus_queue": {
   "waiting": 0,
   "oldest_hours": 0,
@@ -376,8 +376,9 @@
   },
   "now": {
    "read": 58,
-   "new": 63,
+   "new": 38,
    "out": 34,
+   "looking": 25,
    "ready": 5
   },
   "empty": {
@@ -389,12 +390,14 @@
   },
   "waiting": 9
  },
- "borrow_list": 18924,
+ "borrow_list": 19124,
  "borrow_lists_abroad": {
   "HK": 705,
   "T": 748,
   "AX": 199
  },
  "disk_free_gb": 91.1,
- "errors_since_start": {}
+ "errors_since_start": {
+  "tradebot.telegram.listen_forever:484 ConnectError": 1
+ }
 }
