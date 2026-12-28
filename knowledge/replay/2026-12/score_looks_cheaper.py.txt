@@ -1,0 +1,153 @@
+import sys,json,numpy as np,datetime as d,os,warnings,collections; warnings.simplefilter('ignore')
+B='/tmp/claude-0/s/995571481561/scratchpad/tests/lookcheap/'; HS=(0,1,3,5,10)
+JT=[(100,30),(200,50),(500,80),(700,100),(1000,150),(1500,300),(2000,400),(3000,500),(5000,700),(7000,1000),(10000,1500),(15000,3000),(20000,4000),(30000,5000),(50000,7000),(70000,10000),(100000,15000),(150000,30000),(200000,40000),(300000,50000),(500000,70000),(700000,100000),(1000000,150000),(1e18,3e5)]
+def lim(m,day,base):
+    if m=='kr': return .15 if day<'2015-06-15' else .30
+    if m=='tw': return .07 if day<'2015-06-01' else .10
+    if m=='ind': return .20
+    if m=='jp': return next(l for p,l in JT if base<p)/base
+    return 9.
+def atlim(m,day,base,move,ishigh):
+    if m=='us': return False
+    if m=='ind' and ishigh and min(abs(move-.05),abs(move-.10))<.003: return True
+    return move>=lim(m,day,base)-.007
+class M:
+    def __init__(s,m):
+        z=np.load(B+f'panel_{m}.npz',allow_pickle=True); s.m=m; s.T=[str(x) for x in z['T']]; s.D=[str(x) for x in z['days']]
+        s.O,s.H,s.L,s.C,s.V,s.fx=(z[k] for k in('O','H','L','C','V','fx')); A=z['A']
+        n,k=s.C.shape; tr=(s.V>0)&~np.isnan(s.C); s.tr=tr
+        ix=np.where(~np.isnan(s.C),np.arange(k),-1); ix=np.maximum.accumulate(ix,axis=1); s.CF=np.where(ix>=0,np.take_along_axis(s.C,np.maximum(ix,0),1),np.nan)
+        s.AF=np.where(ix>=0,np.take_along_axis(A,np.maximum(ix,0),1),np.nan); s.AF=np.where(s.AF>0,s.AF,np.nan); s.CT=s.CF*s.AF; s.OT=s.O*s.AF
+        s.last=np.where(tr.any(1),k-1-np.argmax(tr[:,::-1],1),-1)
+        s.U=np.where(tr,s.C*s.V,0)/s.fx; s.nt=np.cumsum(tr,1); s.liq={}; s.ev=[]; s.block=np.zeros((n,k),bool)
+        di=s.D; import bisect
+        raw=collections.defaultdict(list)
+        for t,i,day,r,rs in json.load(open(B+f'events_{m}.json')): raw[i].append((day,r,rs))
+        s.raw=raw
+        for i,L in raw.items():
+            for day,r,rs in L:
+                j=bisect.bisect_left(di,day)
+                if r>1.05-1e-9 or r<.95: s.block[i,max(0,j-20):j+21]=True
+        s.drop=collections.Counter(); 
+        for i,L in raw.items():
+            lastj=-99
+            for day,r,rs in sorted(L):
+                if r<1.05-1e-9: continue
+                j=bisect.bisect_left(di,day)
+                while j<k and not tr[i,j]: j+=1
+                if j>=k or (d.date.fromisoformat(di[j])-d.date.fromisoformat(day)).days>40: s.drop['no trading after']+=1; continue
+                p=j-1
+                while p>=0 and not tr[i,p]: p-=1
+                if p<0 or s.nt[i,p]<26: s.drop['short history']+=1; continue
+                if j-lastj<20: s.drop['second event within 20']+=1; continue
+                lastj=j
+                q=s.liqm(j)[i]
+                if not q>=.2e6: s.drop['below $0.2M']+=1; continue
+                f=np.prod([x[1] for x in L if x[0]>=day]); base=s.C[i,p]*f; basel=base/r
+                if base/s.fx[p]<.05: s.drop['penny']+=1; continue
+                dv=(s.AF[i,j]/s.AF[i,p]) if m=='tw' else 1.; mv=dv*s.C[i,j]/s.C[i,p]-1; x=np.log1p(mv)
+                bad=(abs(mv)>lim(m,di[j],basel)+.015) if m in('kr','tw','ind') else (abs(x)>np.log(r)/2 if r>=1.5 else abs(mv)>.6)
+                if bad: s.drop['data error']+=1; s.ev.append(dict(i=i,t=s.T[i],day=di[j],j=j,p=p,r=r,mv=mv,bad=1)); continue
+                pp=p-1
+                while pp>=0 and not tr[i,pp]: pp-=1
+                e=dict(i=i,t=s.T[i],day=di[j],yd=day,j=j,p=p,r=r,mv=mv,bad=0,liq=q,halt=j-p-1,base=basel,
+                    upA=atlim(m,di[p],s.C[i,pp]*f,s.C[i,p]/s.C[i,pp]-1,s.C[i,p]>=s.H[i,p]-1e-9) if pp>=0 else False,
+                    upB=atlim(m,di[j],basel,dv*s.O[i,j]/s.C[i,p]-1,s.O[i,j]>=s.H[i,j]-1e-9),
+                    upC=atlim(m,di[j],basel,mv,s.C[i,j]>=s.H[i,j]-1e-9))
+                e['kind']='split' if m=='kr' and e['halt']>=2 else ('bonus' if m=='kr' else 'all')
+                e['g']='large' if r>=2-1e-6 else ('middle' if r>=1.3-1e-6 else 'small')
+                s.ev.append(e)
+        s.ixs={}
+    def liqm(s,j):
+        if j not in s.liq:
+            a=s.U[:,max(0,j-25):j-5]; s.liq[j]=np.median(a,axis=1) if a.shape[1]>=15 else np.full(len(s.T),np.nan)
+        return s.liq[j]
+    def ctl(s,e,j):
+        # the 40 shares nearest in liquidity without own event
+        q=s.liqm(j); ok=(q>0)&~s.block[:,j]&s.tr[:,e['p'] if j==e['j'] else j-1]&s.tr[:,j]; ok[e['i']]=False
+        w=np.where(ok)[0]; return w[np.argsort(np.abs(np.log(q[w]/q[e['i']])))[:40]] if len(w)>=40 else None
+    def bench(s,W,a,b,op=False):
+        x=(s.CT[W,b]/(s.OT[W,a] if op else s.CT[W,a]))-1; return np.nanmean(np.clip(x,-.6,.6))
+    def idx(s,t):
+        n={'kr':'^KQ11' if t.endswith('.KQ') else '^KS11','jp':'^N225','ind':'^NSEI','tw':'^TWII','us':'^GSPC'}[s.m]
+        if n not in s.ixs:
+            p=B+f'px/ix_{n[1:]}.json'
+            if not os.path.exists(p):
+                import httpx
+                r=httpx.get(f'https://query1.finance.yahoo.com/v8/finance/chart/%5E{n[1:]}?period1=1262304000&period2=1798329600&interval=1d',headers={'User-Agent':'Mozilla/5.0'},verify='/root/.ccr/ca-bundle.crt',timeout=30); open(p,'wb').write(r.content)
+            x=json.load(open(p))['chart']['result'][0]; g=x['indicators']['quote'][0]; z=x['meta']['gmtoffset']
+            c={str(d.date.fromordinal(719163+(t+z)//86400)):(o,y) for t,o,y in zip(x['timestamp'],g['open'],g['close']) if y}
+            o=np.full(len(s.D),np.nan); y=o.copy(); l=np.nan
+            for i,q in enumerate(s.D):
+                if q in c: o[i]=c[q][0] or np.nan; l=c[q][1]
+                y[i]=l
+            s.ixs[n]=(o,y)
+        return s.ixs[n]
+def deliver(m,e,L):
+    if m=='kr': return L if e['kind']=='bonus' else 0
+    if m=='tw': return 25
+    if m=='ind': return 2 if e['day']>='2024-10-01' else 10
+    return 0
+def calc(s,shift=0,Lk=15,HX=HS):
+    out=[]; k=len(s.D)
+    for e in s.ev:
+        if e['bad']: continue
+        i=e['i']; j=e['j']+shift; p=e['p'] if shift==0 else j-1
+        if shift: 
+            if j-26<0 or j>=k: continue
+            if not (s.tr[i,j] and s.tr[i,p]): continue
+        W=s.ctl(e,j)
+        if W is None: continue
+        c=s.CT[i]; r=dict(e); r['month']=s.D[j][:7]; r['yr']=int(s.D[j][:4]); io,ic=s.idx(e['t'])
+        cost=(.006 if e['liq']>=2e6 else .02)+(.0018 if s.m=='kr' else 0); r['cost']=cost; Ld=deliver(s.m,e,Lk)
+        o=s.OT[i,j]
+        for h in HX:
+            if j+h>=k or s.last[i]<j+h: continue
+            a=c[j+h]/c[p]-1; b=s.bench(W,p,j+h); r[f'A{h}']=a-b-cost; r[f'Ar{h}']=a; r[f'Ai{h}']=a-(ic[j+h]/ic[p]-1)-cost
+            if o==o and o>0:
+                a2=c[j+h]/o-1; r[f'B{h}']=a2-s.bench(W,j,j+h,True)-cost; r[f'Br{h}']=a2; r[f'Bi{h}']=a2-(ic[j+h]/io[j]-1)-cost if io[j] else np.nan
+            if Ld==0: r[f'P{h}']=r[f'A{h}']; r[f'Pr{h}']=a
+            else:
+                q=max(h,Ld)
+                if j+q<k and s.last[i]>=j+q:
+                    w=1/e['r']; a3=c[j+q]/c[p]-1; r[f'P{h}']=w*(a-b)+(1-w)*(a3-s.bench(W,p,j+q))-cost; r[f'Pr{h}']=w*a+(1-w)*a3
+        r['gap']=o/c[p]-1
+        for h in (5,10,20,60):
+            if j+h<k and s.last[i]>=j+h: r[f'X{h}']=c[j+h]/c[j]-1-s.bench(W,j,j+h)
+            if j+h<k and s.last[i]>=j+h: r[f'Xr{h}']=c[j+h]/c[j]-1
+        out.append(r)
+    return out
+def st(R,k,f=lambda r:True):
+    L=[(r[k],r['month'],r['yr']) for r in R if k in r and r[k]==r[k] and f(r)]
+    if len(L)<5: return None
+    x=np.array([l[0] for l in L]); mu=x.mean(); g=collections.defaultdict(float)
+    for v,mo,_ in L: g[mo]+=v-mu
+    G=len(g); se=np.sqrt(sum(v*v for v in g.values())*G/max(1,G-1))/len(x)
+    y=np.array([l[2] for l in L]); h=lambda q:100*x[q].mean() if q.sum() else np.nan
+    return dict(n=len(x),mo=G,mean=100*mu,med=100*np.median(x),t=mu/se if se else np.nan,up=100*(x>0).mean(),h1=h(y<=2018),h2=h(y>=2019))
+def fm(a): return 'too few' if a is None else f"n={a['n']:4d} months={a['mo']:3d} mean {a['mean']:+6.2f} med {a['med']:+6.2f} t {a['t']:+5.1f} up {a['up']:3.0f}% | -2018 {a['h1']:+6.2f} 2019- {a['h2']:+6.2f}"
+def main(m):
+    s=M(m); print('=====',m,'dropped:',dict(s.drop)); R=calc(s)
+    import pickle; pickle.dump(R,open(B+f'cases_{m}.pkl','wb')); pickle.dump([e for e in s.ev if e['bad']],open(B+f'bad_{m}.pkl','wb'))
+    groups=[('large','bonus'),('large','split'),('middle','bonus'),('small','bonus')] if m=='kr' else [('large','all'),('middle','all'),('small','all')]
+    for g,kd in groups:
+        Q=[r for r in R if r['g']==g and r['kind']==kd]; print(f'\n### {m} {g} {kd}: {len(Q)} cases, ratio median',np.median([r['r'] for r in Q]) if Q else '')
+        if len(Q)<5: continue
+        print(' at upper limit: close before %d, opening %d, close of day 0 %d | $2M+ %d, $10M+ %d | opening gap mean %+.2f%% median %+.2f%%'%(sum(r['upA'] for r in Q),sum(r['upB'] for r in Q),sum(r['upC'] for r in Q),sum(r['liq']>=2e6 for r in Q),sum(r['liq']>=1e7 for r in Q),100*np.nanmean([r['gap'] for r in Q]),100*np.nanmedian([r['gap'] for r in Q])))
+        a=[r for r in Q if not r['upA']]; b=[r for r in Q if not r['upB']]
+        for h in HS: print(f'  A paper    d{h:<2d}',fm(st(a,f'A{h}')))
+        for h in HS: print(f'  A possible d{h:<2d}',fm(st(a,f'P{h}')))
+        for h in HS: print(f'  B opening  d{h:<2d}',fm(st(b,f'B{h}')))
+        for k,l,q in(('Ar0','A raw d0 ',a),('Ai0','A-index d0',a),('Pr0','A poss raw',a),('Br0','B raw d0 ',b),('Bi0','B-index d0',b)): print(f'  {l:14s}',fm(st(q,k)))
+        for k,q in(('A0',a),('P0',a),('B0',b)):
+            print(f'  {k} $2M+       ',fm(st(q,k,lambda r:r['liq']>=2e6))); print(f'  {k} $10M+      ',fm(st(q,k,lambda r:r['liq']>=1e7)))
+            v=sorted([r[k] for r in q if k in r and r[k]==r[k]]); c=v[-max(1,round(.05*len(v)))] if v else 0; print(f'  {k} w/o best 5%',fm(st(q,k,lambda r:r[k]<c)))
+        for h in(5,10,20,60): print(f'  after close d0 +{h:<2d} (no costs)',fm(st(Q,f'X{h}')))
+        for h in(5,10,20): print(f'  same after a limit day  +{h:<2d}',fm(st(Q,f'X{h}',lambda r:r['upC'])))
+        for h in(5,10,20): print(f'  same after other days   +{h:<2d}',fm(st(Q,f'X{h}',lambda r:not r['upC'])))
+    for sh in(-20,20):
+        F=calc(s,sh)
+        for g,kd in groups: 
+            q=[r for r in F if r['g']==g and r['kind']==kd]; print(f'false dates {sh:+d} {g} {kd}: A0',fm(st(q,'A0')),'\n      A5',fm(st(q,'A5')),'\n      B0',fm(st(q,'B0')))
+if __name__=='__main__':
+    for m in sys.argv[1:]: main(m)

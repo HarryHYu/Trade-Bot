@@ -845,6 +845,20 @@ counted:
   sure: solid
   years: "2019-2026"
   report: "who_may_not_trade.md"
+- id: korea_india_bonus_shares
+  event: "A Korean company gives free bonus shares (one or more per old share), or an Indian one a bonus or split"
+  then: "Do not buy for 20 sessions from that day: -10.6% behind similar shares in Korea (424, t -9), -6.2% in India (535, t -10). The jump on the day itself cannot be cashed: the free shares arrive about three weeks later."
+  n: 959
+  sure: solid
+  years: "2010-2026"
+  report: "looks_cheaper.md"
+- id: japan_split
+  event: "A Japanese company splits its shares: one share looks cheaper from one day to the next"
+  then: "Nothing: bought at the close before and sold at the close of the day -1.0% after costs, the 20 sessions after +0.3%."
+  n: 1782
+  sure: nothing
+  years: "2010-2026"
+  report: "looks_cheaper.md"
 - id: nordic_notice
   event: "A company in Sweden, Denmark, Finland or Norway publishes a notice (manager's trade, own purchases, big holder, order, inside information)"
   then: "Nothing after the next opening: none of 666 kinds of headline since 2015 held in both halves (828,000 notices). What it means for another company is not tested."
