@@ -25,8 +25,8 @@ NOBODY = re.compile(r"customer|cutomer|purchaser|payer|agencies of|defense (?:pr
                     r"manufactur|party|wholesaler|reseller|lessee|borrower|segment|provider|insur|commercial|medicaid|medicare|patient|processor|issuer|channel|domestic|foreign|related|affiliat|consumer|platform|product|operator|buyer|dealer|government sources|"
                     r"revenue|sales$|sources$|agreement|program|services sector|market|subscription|^project |combined|specialty pharmacy$|^(?:company|company [a-z]\b.*|carrier one|subsidiary one|automotive.*|enterprises|medical|men|women|williams|target|cardinal|apa|prevail|ignite|booking|ensign|lear|cms|qid|claro|desmet|"
                     r"educational services|e ?commerce|rail ?road|state|local small.*|managed care|naming rights|population health.*|residential.*|security integration.*|state (?:and|correctional).*|step.*|supply and.*|truckload.*|multi.*|microwave.*|group purchasing.*|stadium.*|pre k|"
-                    r"light passenger.*|international|two .*|three .*|four .*|one .*|bloomberg.*|family and.*|federal (?:gov|corr).*|u\.? ?s\.? (?:gov|fed|market).*|united states (?:gov|fed).*|government.*|eu based.*|commodity.*|fintech.*|transaero|oakwood|sinclair.*|classic custom|horizon power.*|waterworks|sde|nxc|msc)$|^.{1,2}$", re.I)
-SAME = {"SK Hynix": ["SK Hynix"], "Walmart": ["Walmart", "Wal Mart", "Walmart Sams Club", "Walmart And Subsidiaries", "Walmart Inc. Member", "Wal Mart Stores Inc And The Kroger"], "Amazon": ["Amazon", "Amazoncom", "Amazon.com"], "McKesson": ["Mc Kesson", "Mckesson", "McKesson", "Mckesson Specialty Care Distribution"],
+                    r"light passenger.*|international|two .*|three .*|four .*|one .*|bloomberg.*|family and.*|federal (?:gov|corr).*|u\.? ?s\.? (?:gov|fed|market).*|united states (?:gov|fed).*|government.*|eu based.*|commodity.*|fintech.*|transaero|oakwood|sinclair.*|classic custom|horizon power.*|waterworks|sde|nxc|msc|adm|woodward|ranor|stadco.*|husky technologies|ferguson home|isabella pearl.*|s and p500 bank|wal mart stores inc and the kroger)$|^.{1,2}$", re.I)
+SAME = {"SK Hynix": ["SK Hynix"], "Walmart": ["Walmart", "Wal Mart", "Walmart Sams Club", "Walmart And Subsidiaries", "Walmart Inc. Member"], "Amazon": ["Amazon", "Amazoncom", "Amazon.com"], "McKesson": ["Mc Kesson", "Mckesson", "McKesson", "Mckesson Specialty Care Distribution"],
         "Cencora": ["Cencora", "Amerisource Bergen", "Cencora Incorporation", "ASD Specialty Healthcare"], "RTX": ["RTX", "Rtx", "Raytheon", "Rtx Raytheon", "Raytheon Technologies"], "Maersk": ["MAERSK", "Maersk", "Maersk Line AS"], "Hapag-Lloyd": ["HAPAGLLOYD", "Hapag Lloyd"],
         "CMA CGM": ["CMACGM"], "FedEx": ["Fed Ex", "Federal Express"], "T-Mobile": ["T Mobile"], "Exxon Mobil": ["Exxon Mobil", "Exxon Mobil Corporation Exxon Mobil"], "Shell": ["Shell", "Royal Dutch Shell", "Shell Trading US"], "BP": ["British Petroleum", "BP America"],
         "General Motors": ["General Motors"], "Ford": ["Ford", "Ford Motor"], "Toyota": ["Toyota", "Toyota Motor"], "Home Depot": ["Home Depot", "The Home Depot"], "Kroger": ["The Kroger", "Kroger"], "McDonald's": ["Mcdonalds", "Mc Donalds"], "Lowe's": ["Lowes"], "AT&T": ["ATT", "AT And T Mobility", "At T"],
@@ -70,6 +70,8 @@ def build() -> dict:
             part = dict(x.split("=", 1) for x in r["seg"].split(";") if "=" in x)
             if set(part) - {"ConcentrationRiskByBenchmark", "ConcentrationRiskByType", "MajorCustomers"}:            # of one segment, product, country or daughter only
                 continue
+            if re.search("supplier", part.get("ConcentrationRiskByType", ""), re.I) or "Volume" in part.get("ConcentrationRiskByBenchmark", ""):          # Apple is Ingram Micro's supplier
+                continue
             if not part.get("MajorCustomers") or not re.search("sales|revenue", part.get("ConcentrationRiskByBenchmark", ""), re.I) or not 0 < float(r["v"] or 0) <= 1:
                 continue
             key, new = (r["cik"], part["MajorCustomers"]), (r["filed"], r["day"], int(r["q"] or 0), float(r["v"]), r["name"])
@@ -84,6 +86,9 @@ def build() -> dict:
             seat = out[first.get(name, name)]
             if tick[cik] not in seat or seat[tick[cik]][1] < day:
                 seat[tick[cik]] = [round(share * 100, 1), day, " ".join(w.capitalize() if w.isupper() and len(w) > 3 else w for w in who.split())]
+    a, b = out.get("McKesson", {}).get("ADCT"), out.get("Cencora", {}).get("ADCT")
+    if a and b and a[0] == 40.0 and b[0] == 36.0:            # the company mixed the two up in its own file for the machines (September 2026); its report says it the other way round
+        a[0], b[0] = b[0], a[0]
     return dict(sorted(out.items()))
 
 

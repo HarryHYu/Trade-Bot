@@ -257,9 +257,25 @@ def test_headlines_about_a_customer(monkeypatch):
     out = depends.alarms([("SK Hynix seeks Korean probe card suppliers as HBM demand surges - digitimes", "https://a"), ("SK hynix reportedly seeks Korean probe card suppliers as HBM demand surges - Other", "https://b"),
                           ("Hapag Lloyd cancels orders for six ships", "https://c"), ("He could not afford it: stores shut", "https://d"), ("Shell shuts plant", "https://e"), ("Nice weather in Seoul - SK Hynix", ""), (None, None),
                           ("Ford halts F-150 production", "https://f"), ("Ford cuts orders in Spain", ""), ("Ford strike looms at Kentucky factory", ""), ("Ford shuts Cologne plant next summer", "")])
-    assert [x.split(" | ")[1] for x in out] == ["Hapag-Lloyd brings Global Ship (GSL) 21% of its sales", "SK Hynix brings Formfactor (FORM) 24.5% of its sales"] + ["Ford brings Dana (DAN) 32% of its sales"] * 3
+    assert [x.split(" | ")[1] for x in out] == ["Hapag-Lloyd brings Global Ship (GSL) 21% of its sales (to 2025-12)", "SK Hynix brings Formfactor (FORM) 24.5% of its sales (to 2026-09)"] + ["Ford brings Dana (DAN) 32% of its sales (to 2025-12)"] * 4
+    assert len(depends.alarms([("Ford axes jobs, halts one plant", ""), ("Hapag Lloyd axes jobs, halts one plant", ""), ("SK Hyn\u0131x halts one plant", "")])) == 2            # two customers, one wording; a Turkish letter
+
     monkeypatch.setattr(depends, "table", lambda: {})
     assert depends.alarms([("Ford halts F-150 production", "")]) == []
+
+
+def test_whose_per_cent_it_is():
+    said = lambda name, text: depends._said(text, name)[0]
+    three = "Our three largest customers, General Motors Company, Ford Motor Company and Stellantis, accounted for 27%, 21% and 16%, respectively, of our annual sales."
+    assert (said("General Motors", three), said("Ford", three), said("Stellantis", three)) == (27, 21, 16)
+    assert said("Stellantis", "We depend on sales to GM, Ford and Stellantis. Sales to GM were approximately 44% of our net sales in 2025.") is None
+    assert said("Walmart", "We sell on Amazon and on others, such as Walmart. In 2025 and 2024, 86% and 92% of our revenue was through Amazon, respectively.") is None
+    assert said("Nscale", "In 2025 and 2024 Nscale accounted for 89.6 % and 88.4 % of total revenues, respectively.") == 89.6
+    assert said("Amazon", "In 2025 and 2024, approximately 98% and 99%, respectively, of our revenue was through or with the Amazon sales platform.") == 98
+    assert said("TikTok", "In 2025 20% and 15% of our revenue was derived from the sale of products on Amazon and TikTok, respectively.") == 15
+    assert said("Walmart", "Our two largest customers are Target® and Walmart®, which accounted for 26.6% and 26.1%, respectively, of our net sales in 2025.") == 26.1
+    assert said("Walmart", "Walmart Inc. and The Kroger Co., accounted for approximately 36% of volume and 29% of net sales.") is None
+    assert depends._said("Applebee's accounted for 22% of our rental revenue.", "Apple") is None
 
 
 def test_the_table_of_customers_is_there():

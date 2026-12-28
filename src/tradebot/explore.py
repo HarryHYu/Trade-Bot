@@ -288,7 +288,12 @@ def _context() -> str:
     if odd:
         parts.append("\nSTRANGE THINGS (seen in the feed in the last day and a half; nobody knows yet what they mean):")
         parts += [f"- {theme} | {(title or '')[:150]} | {url or ''}" for theme, title, url in odd]
-    if hangs := depends.alarms([(t, u) for t, u in heads]):
+    try:                                        # a slip in here must not stop the director
+        hangs = depends.alarms([(t, u) for t, u in heads])
+    except Exception:
+        log.exception("headlines about customers")
+        hangs = []
+    if hangs:
         parts.append("\nHEADLINES ABOUT SOMEBODY ON WHOM A LISTED COMPANY HANGS (code found the name; most of them mean nothing for that company. Where the event could change what the customer buys from it, that is a good 'link' mission: read the "
                      "original in its own language first, a headline often says the opposite. That the customer's share jumped or fell is no reason: in 445 cases the supplier had moved with it by the evening and did nothing more):")
         parts += hangs

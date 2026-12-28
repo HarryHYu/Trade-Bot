@@ -21,20 +21,49 @@ NOT_A_TIE = re.compile(r"compet|formerly|previously served|\bserved (?:as|on)|di
 OPENED, PATIENCE, SIZED = 14, 60.0, 8
 
 
+_PCT = re.compile(r"(\d{1,3}(?:\.\d+)?)\s?%")
+_NOT_ITS = re.compile(r"(?:than|exceed\w*|over|under|least|increas\w*|decreas\w*|grew|declin\w*|rose|fell|up|down|interest|rate|discount|stake|own(?:s|ed)?|holds?)(?: (?:in|of|on|by|is|was|were|to|from|approximately|about|an?|the|our))*\s*$", re.I)
+_NO_SHARE = re.compile(r"volatil|beneficial|stock outstanding|ownership interest|aggregate ownership|collectively|aggregate|combined|together|in total|(?:de|in)crease of", re.I)      # of a share price, of the stock, of several names at once
+_NEXT = re.compile(r"(?:,\s*(?:and\s+)?|;\s*|\s(?:and|&)\s+)(?=[A-Z])")
+
+
+def _share(before: str, after: str) -> float | None:
+    """The per cent that belongs to the name between these two pieces, or none: "GM, Ford and Stellantis accounted for 27%, 21% and 16%, respectively" is 16 for Stellantis, and "Sales to GM were 44%" in the next sentence is not its own."""
+    after = re.split(r"(?<!Inc)(?<!Corp)(?<!Co)(?<!Ltd)\.\s+(?=[A-Z])", after)[0]
+    got = [m for m in _PCT.finditer(after) if float(m[1]) <= 100]
+    if got:
+        between, others = after[:got[0].start()], len(_NEXT.findall(after[:got[0].start()]))
+        if others or "respectively" in after and re.search(r"[A-Z][A-Za-z.&'® -]+(?:,|\sand)\s+(?:and\s+)?$", before):                # a list of names, then a list of figures
+            row = [float(m[1]) for m in got if "respectively" not in after or m.start() < after.index("respectively")]
+            return row[-1 - others] if "respectively" in after and len(row) > others else None
+        if not _NOT_ITS.search(between[-60:]) and not re.search(r"\binterest\b|per annum|matur", before[-100:] + between, re.I) and len(re.findall(r"\d[\d.,]*", between)) < 4:
+            return float(got[0][1])
+    near, row = before[-160:], []
+    for m in _PCT.finditer(near):                           # "98% and 99%, respectively, of our revenue was from ...": the figures that stand together
+        row = [*row, m] if row and m.start() - row[-1].end() < 12 else [m]
+    tail = near[row[-1].end():] if row else ""
+    if not row or not re.search(r"\b(?:from|to|by|with|through|on)\b[^.;%(*]*$", tail) or re.search(r"\([\d*]\)", tail) or _NOT_ITS.search(near[:row[0].start()][-60:]):
+        return None
+    n = len(_NEXT.findall(tail + "X"))                    # the name itself comes next
+    n = n if "respectively" in tail + after[:120] and len(row) > n else -1 if not n else None
+    return float(row[n][1]) if n is not None and float(row[n][1]) <= 100 else None
+
+
 def _said(text: str, name: str) -> tuple[float | None, bool, str] | None:
     """The passage that says most about the tie: the share in per cent that stands with the name, whether it is about money at all, and the words."""
-    best: tuple[tuple[bool, bool, float], tuple[float | None, bool, str]] | None = None
+    best: tuple[tuple[bool, bool, bool, float], tuple[float | None, bool, str]] | None = None
     big = re.sub(r"\W", "", name)[:1].isupper()             # "E-Store" is a company, "e-store" is a shop on the net
-    for m in list(m for m in re.finditer(r"\W{1,3}".join(re.escape(x) for x in re.findall(r"\w+", name)), text, re.I) if not big or m[0][0].isupper())[:400]:        # "Thrombin-JMI" is also written "Thrombin JMI"
+    for m in list(m for m in re.finditer(r"(?<!\w)" + r"\W{1,3}".join(re.escape(x) for x in re.findall(r"\w+", name)) + r"(?!\w)", text, re.I) if not big or m[0][0].isupper())[:400]:        # "Thrombin-JMI" is also written "Thrombin JMI"
         a = max(m.start() - 260, 0)
         a = max(a, text.rfind(". ", a, m.start()) + 2 if ". " in text[a:m.start()] else a)
         z = text.find(". ", m.end() + 20, m.end() + 300)
         z = z + 1 if z > 0 else m.end() + 220
         words = " ".join(text[a:z].split())
         tie = bool(MONEY.search(words)) and not NOT_A_TIE.search(words)
-        after, before = re.findall(r"(\d{1,3}(?:\.\d+)?)\s?%", text[m.end():min(z, m.end() + 160)]), re.findall(r"(\d{1,3}(?:\.\d+)?)\s?%", text[max(a, m.start() - 120):m.start()])
-        share = next((float(x) for x in after[:1] + before[-1:] if float(x) <= 100), None) if tie else None
-        rank = (share is not None, tie, share or 0.0)
+        share = _share(text[a:m.start()], text[m.end():min(z, m.end() + 200)]) if tie else None
+        if share is not None and _NO_SHARE.search(words):
+            share = None
+        rank = (share is not None and bool(re.search(r"revenue|sales", words, re.I)) and "receivable" not in words, share is not None, tie, share or 0.0)
         if best is None or rank > best[0]:
             best = (rank, (share, tie, words))
     return best[1] if best else None
@@ -53,7 +82,7 @@ def who_depends_on(name: str, days: int = 400) -> str:
         for place, h in enumerate((d or {}).get("hits", [])):
             s = h["_source"]
             who = re.sub(r"\s*\(CIK \d+\)", "", (s.get("display_names") or ["?"])[0])
-            if name.lower() in who.lower() or not h["_id"].lower().endswith((".htm", ".html", ".txt")):
+            if re.search(rf"(?<!\w){re.escape(name)}(?!\w)", who, re.I) or not h["_id"].lower().endswith((".htm", ".html", ".txt")):
                 continue
             e: dict[str, Any] = by.setdefault((s.get("ciks") or [who])[0], {"who": who, "rank": 0.0, "papers": []})
             e["rank"] += 1 / (20 + place)
@@ -80,7 +109,7 @@ def who_depends_on(name: str, days: int = 400) -> str:
         else:
             only.append(e["who"] + (f" (\"{got[2][:160]}\")" if got and len(only) < 4 else "" if got else " (the words were not found again in its paper)"))
     told.sort(key=lambda x: -(x[0] if x[0] is not None else -1.0))
-    L = [f"{len(by)} companies name \"{name}\" in reports of the last {days} days. The per cent is the first one that stands beside the name: read the sentence, it may be of another customer or another year."]
+    L = [f"{len(by)} companies name \"{name}\" in reports of the last {days} days. The per cent stands beside the name: read the sentence, it may be of another year, of one product, or of what the company BUYS there."]
     for n, (share, who, p, words) in enumerate(told):
         ticker, size = re.search(r"\(([A-Z][A-Z0-9-]{0,6})", who), ""
         if ticker and n < SIZED and time.monotonic() < end + 20:
@@ -103,41 +132,43 @@ def who_depends_on(name: str, days: int = 400) -> str:
 
 BUSINESS = re.compile(r"\b(?:suppliers?|vendors?|supply (?:deal|contract|chain)|sourc(?:e|es|ing)|in-?house|contracts?|orders?|tender|bankrupt\w*|chapter 11|insolven\w*|default\w*|cash crunch|cancel\w*|terminat\w*|scrap(?:s|ped)?|halt\w*|paus(?:e|es|ed)|suspend\w*|"
                       r"shut(?:s|ting|down)?|clos(?:es|ing|ure|ures)|strikes?|walkouts?|lay-?offs?|cuts? (?:production|output|orders|spending|capex|jobs)|production|plants?|destock\w*|inventor(?:y|ies)|delist\w*|drops?|dropped|switch\w*|replac\w*|renew\w*|exclusive\w*|partner\w*|"
-                      r"expan(?:d|ds|sion)|capex|builds?|stores?|ban(?:s|ned)?|tariffs?|outage|cyber\w*|fire|explosion|merger?|acquires?|takeover|buyout|spin-?off)\b", re.I)
-PER_NAME, ALARMS = 3, 40
+                      r"recall\w*|clos(?:e|ed)|cuts?|stop(?:s|ped)?|ends?|ended|slash\w*|idl(?:es|ed|ing)|delay\w*|dump(?:s|ed)|ditch\w*|los(?:es|t|ing)|expan(?:d|ds|sion)|capex|builds?|stores?|ban(?:s|ned)?|tariffs?|outage|cyber\w*|fire|explosion|merger?|acquires?|takeover|buyout|spin-?off)\b", re.I)
+PER_NAME, ALARMS = 5, 40
 
 
 def table() -> dict[str, dict[str, list[Any]]]:
     """Customer -> {ticker: [per cent of its sales, last day of the period, company]}; made by scripts/customers_table.py."""
     f = Path(get_settings().knowledge_dir) / "who_hangs_on_whom.json"
     try:
-        return json.loads(f.read_text())
+        t = json.loads(f.read_text())
+        return t if isinstance(t, dict) else {}
     except (OSError, ValueError):
         return {}
 
 
 def alarms(titles: list[tuple[str, str]], least: float = 20.0) -> list[str]:
     """Out of (headline, address): those about the business of a customer that brings a listed company a fifth of its sales or more, rare names first."""
-    small = {n: sorted(((t, v[0], v[2]) for t, v in who.items() if v[0] >= least), key=lambda x: -x[1]) for n, who in table().items()}
+    small = {n: sorted(((t, v[0], v[2], v[1]) for t, v in who.items() if v[0] >= least), key=lambda x: -x[1]) for n, who in table().items()}
     small = {n: v for n, v in small.items() if v and len(n) > 1}
     if not small:
         return []
-    find = re.compile(r"(?<![\w-])(" + "|".join(sorted((r"[\s-]?".join(re.escape(w) for w in re.split(r"[\s-]+", n)) for n in small), key=len, reverse=True)) + r")(?![\w-])", re.I)
+    find = re.compile(r"(?<![\w-])(?<!Portland )(" + "|".join(sorted((r"[\s-]?".join(re.escape(w) for w in re.split(r"[\s-]+", n)) for n in small), key=len, reverse=True)) + r")(?![\w-])(?! (?:sauce|pie|cider|eggs?|company|companies|national)\b)", re.I)          # Portland General Electric, apple sauce, shell eggs, a shell company
     same = lambda s: re.sub(r"[\s-]+", "", s).lower()
-    names, got, seen = {same(n): n for n in small}, {}, set()
+    names, got, seen = {same(n): n for n in small}, {}, {}
     for title, url in titles:
         said = re.sub(r"\s[-|\u2013]\s[^-|\u2013]{2,40}$", "", " ".join((title or "").split()))                 # without the name of the paper: "- Bloomberg"
         for m in find.finditer(said):
-            n = names[same(m[1])]
-            if not m[1][0].isupper() or not BUSINESS.search(said[:m.start()] + " " + said[m.end():]) or (key := frozenset(re.findall(r"\w{5,}", said.lower()))) in seen:
+            n = names.get(same(m[1]))                       # none: "Hyn\u0131x" with a Turkish i is found, but is written otherwise
+            if not n or not m[1][0].isupper() or not BUSINESS.search(said[:m.start()] + " " + said[m.end():]):
                 continue
-            if any(len(key & old) > 0.6 * min(len(key), len(old)) for old in seen if key and old):                         # the same story in another paper
+            key, told = frozenset(re.findall(r"\w{4,}", said.lower())), seen.setdefault(n, set())
+            if key in told or len(told) < 200 and any(len(key & old) > 0.6 * min(len(key), len(old)) for old in told if min(len(key), len(old)) > 3):       # the same story in another paper
                 continue
-            seen.add(key)
+            told.add(key)
             got.setdefault(n, []).append((said[:150], url or ""))
             break
     rows = [(len(v), n, t, u) for n, v in got.items() for t, u in v[:PER_NAME]]
-    return [f"- {t} | {n} brings " + ", ".join(f"{who} ({tick}) {p:g}% of its sales" for tick, p, who in small[n][:4]) + f" | {u}" for _, n, t, u in sorted(rows)[:ALARMS]]
+    return [f"- {t} | {n} brings " + ", ".join(f"{who} ({tick}) {p:g}% of its sales (to {day[:4]}-{day[4:6]})" for tick, p, who, day in small[n][:4]) + f" | {u}" for _, n, t, u in sorted(rows)[:ALARMS]]
 
 
 TOOL = {"name": "who_depends_on", "description": "The shortest way from a thing that has happened to the small company it is BIG for. Give the name of the company, brand, plant, programme or agency that is in trouble, in a boom, on strike, "
