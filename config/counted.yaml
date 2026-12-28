@@ -1,0 +1,992 @@
+# What a share did after each kind of event, counted by the desk up to 28 December 2026.
+# sure: solid = passed a rule fixed beforehand and seen again on other years or by a second program; leaning = right direction, not proven;
+#       nothing = no effect (or far too few cases); against = the popular belief is wrong and the opposite happened.
+# n = cases behind the first number in `then`; null = the report gives none. "Similar stocks" = same day, size and daily swing.
+in_short:      # what all lines together say; stands above the table
+  - "In a calm share (under 4 to 6% a day) no kind of ordinary filing moved the price further after the next opening."
+  - "In a wild one a single kind did: the company sells new shares. With those cases taken out, a short after 26 other kinds of filing lost 1.5 to 3.4% on average."
+  - "What still paid although everybody could know it: somebody HAS to sell, or may no longer buy, from a set day on, and nobody had a reason to act before."
+
+counted:
+
+# --- new shares and money running out
+- id: new_shares_wild
+  event: "A US stock ($5+, $20M+ a day, swings 6%+) files to sell new shares (S-1, F-1, registration effective, 8-K item 3.02)"
+  then: "Fell 3.8% more than lookalikes in five sessions from the next opening (2022 to 2025; 2.6% before, 6.3% since); as a short +1.6% after costs, not certain (t 1.3)."
+  n: 323
+  sure: solid
+  years: "2015-2026"
+  report: "new_shares.md"
+- id: new_shares_calm
+  event: "A US company whose stock swings under 4% a day files to sell new shares"
+  then: "Nothing: 0.0% against lookalikes in five sessions from the next opening. In stocks swinging 4 to 6% a day it was -0.8%, which could be chance."
+  n: 1982
+  sure: nothing
+  years: "2022-2025"
+  report: "new_shares.md"
+- id: new_shares_company_has_cash
+  event: "A wild US stock (6%+ a day) files to sell new shares, but is profitable or has cash for 4+ quarters"
+  then: "No fall to earn: the short lost 0.7% after all costs in five sessions from the next opening, while the same short in all other companies made 2.3%."
+  n: 129
+  sure: nothing
+  years: "2022-2026"
+  report: "cash.md"
+- id: fda_date_passed
+  event: "The FDA lets its decision date for a drug pass without approval, refusal or a new date"
+  then: "70% approved in the end (24% within 60 days), 24% refused. Median move -1% on the miss, +1% on approval, -25% on refusal. Buying after the miss: +2.4% against biotech after costs, could be chance."
+  n: 57
+  sure: nothing
+  years: "2010-2026"
+  report: "forced_dates.md"
+- id: private_sale_wild
+  event: "A US stock that swings 6%+ a day reports that it sold shares privately (8-K item 3.02)"
+  then: "Fell 5.1% behind shares that swing as much in five sessions from the next opening, 9.9% in twenty; smaller ones ($1+, $2M+ a day) 4.6 and 12.2% (614 cases). Large ones as a short +4.3% after costs in five sessions."
+  n: 288
+  sure: solid
+  years: "2018-2026"
+  report: "sources.md"
+- id: spac_merger_closed
+  event: "A SPAC merger has just closed and the new shares are handed out; the share costs $5+ and swings 6%+ a day"
+  then: "Fell 27.2% behind similar shares in twenty sessions (t -5.5). Only if it swung that much BEFORE the closing: quiet SPAC shares at about $10 cost a short 11.9% (108 cases), some shoot up."
+  n: 43
+  sure: leaning
+  years: "2018-2026"
+  report: "new_shares.md"
+- id: private_sale_to_whom
+  event: "A wild US share (6%+ a day): new shares go to partners or sellers of a business instead of funds ('they will not sell')"
+  then: "Falls too: -8.7% in twenty sessions against -13.1% when funds or lenders get them, no sure difference (t -1.3). Exceptions so far: insiders or a parent buy (+1.7%, 45), convertible bonds under Rule 144A (+0.4%, 36)."
+  n: 157
+  sure: leaning
+  years: "2018-2026"
+  report: "new_shares.md"
+- id: private_sale_calm
+  event: "A larger US stock ($5+, $20M+ a day) that swings under 6% a day reports that it sold shares privately (8-K item 3.02)"
+  then: "Nothing: +0.1% in five sessions, +0.3% in twenty. Often shares given as payment for a purchase or to holders of a bond."
+  n: 1701
+  sure: nothing
+  years: "2018-2026"
+  report: "sources.md"
+- id: deal_after_press_report_wild
+  event: "A US stock ($5+, $20M+ a day, swings 6%+) signs an agreement (8-K 1.01) within ten sessions after a press report (8-K 7.01)"
+  then: "Lagged shares that swing as much by 9.6% in twenty sessions (6.1% before 2022), but a short with a stop made only 0.7% after costs. A reason not to buy."
+  n: 161
+  sure: leaning
+  years: "2018-2026"
+  report: "sources.md"
+- id: share_sale_priced
+  event: "A wild US stock (6%+ a day) files the final papers of a share sale (424B5, 424B4)"
+  then: "Fell 4.0% more than lookalikes in five sessions from the next opening since October 2025, 4.6 and 8.7% in 2022 to 2025, only 1.0% before. Reason not to buy, no short."
+  n: 155
+  sure: leaning
+  years: "2015-2026"
+  report: "new_shares.md"
+- id: shelf_registration
+  event: "A wild US stock (6%+ a day) files a shelf registration (S-3, F-3) that only allows share sales later"
+  then: "No steady fall against lookalikes in five sessions from the next opening: +0.6% in 2022 to 2025, +1.2% in 2015 to 2021, -6.4% since October 2025 (42 cases)."
+  n: 68
+  sure: nothing
+  years: "2015-2026"
+  report: "new_shares.md"
+- id: news_then_registration
+  event: "A large, liquid US company reports news in an 8-K and registers new shares (S-1) within ten sessions"
+  then: "Fell 10.5% behind stocks that swing as much, in 20 sessions from the next opening (2022 to 2026, t -3.1); 9.9% in 2018 to 2021."
+  n: 91
+  sure: solid
+  years: "2018-2026"
+  report: "sources.md"
+- id: resale_prospectus
+  event: "A resale prospectus (424B3) lets earlier investors sell their shares in a US stock that swings 5%+ a day"
+  then: "Lagged similar stocks by 2.51% in five sessions from the next opening (t -4.6), all four years below zero; 3.01% since October 2025."
+  n: 893
+  sure: solid
+  years: "2022-2026"
+  report: "filings2.md"
+- id: private_share_sale_form_d
+  event: "A larger US company ($5+, $20M+ traded a day) files a Form D for a private share sale"
+  then: "Lagged similar stocks by 2.67% in five sessions from the next opening; t -2.3 just missed the mark of -2.5. Since October 2025 3.19%."
+  n: 125
+  sure: leaning
+  years: "2022-2026"
+  report: "filings2.md"
+- id: huge_share_issue
+  event: "A company is about to issue new shares worth more than half of those outstanding, not yet all delivered"
+  then: "11 of 12 cases then lagged the market, at about 9 companies. Mostly tiny stocks, hard to borrow; one rose 36% on a tender offer."
+  n: 12
+  sure: leaning
+  years: "2026"
+  report: "rules.md"
+- id: merger_closed_with_new_shares
+  event: "A US company ($1+, $2M+ a day) closes a merger and issues new shares for it (8-K items 2.01 with 3.02)"
+  then: "Fell 5.8% behind similar stocks in ten sessions from the next opening (t -4.4); 5.7% since October 2025. Worst for blank-cheque mergers (-12 to -16%)."
+  n: 220
+  sure: solid
+  years: "2022-2026"
+  report: "bank_tests.md"
+- id: merger_closed_without_new_shares
+  event: "A US company has bought another one or a business and issued no new shares for it (8-K item 2.01 alone; not a sale of the company itself)"
+  then: "Nothing: -0.2% against similar stocks in ten sessions from the next opening (t -0.5), -0.6% since October 2025."
+  n: 788
+  sure: nothing
+  years: "2022-2026"
+  report: "bank_tests.md"
+- id: warrants_called
+  event: "A US company calls in its public warrants; holders must pay for new shares within about 30 days"
+  then: "Fell 2.8% on the day of the notice (t -2.7). Afterwards another 3.8% in 20 sessions, not proven (t -1.5), then +1.4%."
+  n: 39
+  sure: leaning
+  years: "2018-2026"
+  report: "forced_dates.md"
+- id: cash_under_two_quarters
+  event: "A US company ($2M+ traded a day, stock swings 4%+) has cash for less than two quarters of losses; its own report gives the figures (not just: it raises debt or is in trouble)"
+  then: "Lagged similar stocks by 3.8% over the next 20 sessions (t -8.7). A reason not to buy."
+  n: 3962
+  sure: solid
+  years: "2022-2025"
+  report: "price_table.md"
+- id: spike_of_a_company_without_cash
+  event: "A US stock jumps 40%+ in five sessions while the company has cash for less than two quarters"
+  then: "Fell 14.4% behind similar stocks in 20 sessions (t -6.7); after the same jump companies with 8+ quarters of cash did 1.2% better. Mostly doubled, halted and new-share cases."
+  n: 215
+  sure: leaning
+  years: "2022-2026"
+  report: "cash.md"
+- id: funding_worry_already_covered
+  event: "Worries how a large company will pay debt or spending, although cash, credit lines and money just raised cover it"
+  then: "Shorting it failed: 11 of 13 beat the market. Four of the 13 are Oracle, and one December rebound helped."
+  n: 13
+  sure: leaning
+  years: "2026"
+  report: "rules.md"
+- id: listing_notice
+  event: "A US company tells the market it breaks a listing rule of its exchange (8-K item 3.01)"
+  then: "Lagged similar stocks by 2.45% in five sessions from the next opening (2022 to 2025, t -3.5), 4.01% since; but nothing in 2018 to 2021, and nothing in large stocks that swing under 6% a day."
+  n: 343
+  sure: leaning
+  years: "2022-2026"
+  report: "filings2.md"
+
+# --- jumps, crashes, halts
+- id: doubled_in_five_sessions
+  event: "A US stock ($5+, $20M+ traded a day) doubles within five sessions"
+  then: "Lagged similar stocks by 9.5% in five sessions from the next opening, another 7.7% to session 20 (2015 to 2021; worse since). As a short not proven: +3.3% (t 1.4)."
+  n: 249
+  sure: solid
+  years: "2015-2026"
+  report: "doubled.md"
+- id: up_50_to_100_in_five_sessions
+  event: "A US stock ($5+, $20M+ traded a day) rises 50 to 100% within five sessions"
+  then: "Lagged similar stocks by 3.4% in five sessions from the next opening since 2024, by 3.1% before. As a short nothing left after costs."
+  n: 839
+  sure: leaning
+  years: "2021-2026"
+  report: "doubled.md"
+- id: up_50_in_one_day
+  event: "A US stock ($5+, $20M+ traded a day) jumps 50% or more in one day"
+  then: "Lagged similar stocks by 10.6% in five sessions from the next opening since 2024, by 8.5% before. As a short nothing left after costs."
+  n: 435
+  sure: leaning
+  years: "2021-2026"
+  report: "doubled.md"
+- id: up_25_to_50_in_one_day
+  event: "A US stock ($5+, $20M+ traded a day) jumps 25 to 50% in one day"
+  then: "Lagged similar stocks by 2.9% in five sessions from the next opening since 2024, by 2.0% before. As a short nothing left after costs."
+  n: 938
+  sure: leaning
+  years: "2021-2026"
+  report: "doubled.md"
+- id: down_50_in_one_day
+  event: "A US stock ($5+, $20M+ traded a day) loses half its price or more in one day"
+  then: "No bounce: another 13.1% behind similar stocks in five sessions from the next opening since 2024, 6.1% before (33 cases)."
+  n: 57
+  sure: leaning
+  years: "2021-2026"
+  report: "doubled.md"
+- id: calm_stock_moves_10_in_a_day
+  event: "A calm, larger US stock rises or falls 10% in one day"
+  then: "Nothing in five sessions from the next opening against similar stocks: +0.4 and 0.0% up to 2023, +0.1 and 0.0% since."
+  n: null
+  sure: nothing
+  years: "2021-2026"
+  report: "doubled.md"
+- id: very_large_stock_up_15_in_a_day
+  event: "A very large stock ($500M+ traded a day) jumps 15% or more in one day"
+  then: "Fading it does not work, nor does following: +1.4% against similar stocks in five sessions from the next opening, -2.0% since October 2025."
+  n: 247
+  sure: nothing
+  years: "2022-2026"
+  report: "bank_tests.md"
+- id: halted_for_moving_too_fast
+  event: "Trading in a US stock ($5+, $20M+ a day) is paused because the price moves too fast (volatility halt, LUDP)"
+  then: "Lagged similar stocks by 9.6% in five sessions from the next opening (t -7.6). Shorting those that closed up made 6.1% after costs, but only 0.8% since October 2025."
+  n: 461
+  sure: solid
+  years: "2021-2026"
+  report: "halts.md"
+- id: halted_for_news
+  event: "Trading in a US stock is halted for pending news (codes T1 to T3)"
+  then: "Nothing: +2.2% against similar stocks in five sessions from the next opening (t 1.3)."
+  n: 73
+  sure: nothing
+  years: "2026"
+  report: "halts.md"
+- id: spike_of_foreign_company_without_us_numbers
+  event: "A small foreign company listed in the US, without US quarterly numbers, doubles in five sessions or is halted while rising"
+  then: "The short made 9.4% after costs in five sessions from the next opening (t 2.6), 9.9% since October 2025; other companies 3.5%. Whether shares can be borrowed is not known."
+  n: 181
+  sure: solid
+  years: "2022-2026"
+  report: "cash.md"
+- id: old_crash_then_tripled
+  event: "A US stock that once crashed 60%+ in a day now stands at three times its low since"
+  then: "Fell 19.7% behind similar stocks in 20 sessions from the next opening (t -4.9), 23% since October 2025. Mostly because of the fresh jump, not the old crash."
+  n: 96
+  sure: solid
+  years: "2022-2026"
+  report: "bank_tests.md"
+- id: slides_without_news
+  event: "A stock is dumped without news, down 18%+ in eight sessions on heavy volume, and then goes quiet for three sessions"
+  then: "No bounce: -0.2% ten sessions after the next opening (49% up), +1.4% after 20; a fifth of them lost another 10%."
+  n: 374
+  sure: nothing
+  years: "2014-2026"
+  report: "forced_sellers.md"
+- id: chart_and_volume_signals
+  event: "A larger US stock shows a chart or volume signal: new 52-week high, gap, heavy volume, long run, heavy short selling"
+  then: "Nothing over 5 to 20 sessions from the next opening: the strongest of 40 results is what luck gives; daily short-selling volume says 0.00."
+  n: null
+  sure: nothing
+  years: "2025-2026"
+  report: "links.md"
+- id: reverse_split
+  event: "A US stock ($1+, $2M+ traded a day) merges its shares (reverse split)"
+  then: "Lagged similar stocks by 4.6% in five sessions from the opening one session later (t -2.4), 8.2 and 9.7% in later years. As a short +0.6% (t 0.3): not proven."
+  n: 94
+  sure: solid
+  years: "2015-2026"
+  report: "lockups_splits.md"
+- id: forward_split
+  event: "A US stock splits its shares into more, cheaper ones (forward split)"
+  then: "Nothing against similar stocks in five sessions, in 87 cases to September 2025 and 27 since."
+  n: 87
+  sure: nothing
+  years: "2021-2026"
+  report: "lockups_splits.md"
+
+# --- quarterly results
+- id: buy_before_results
+  event: "A lively US stock (4%+ a day, $5+, $20M+ traded) reports results in the coming days"
+  then: "Rose 0.34% more than similar stocks from five sessions before to the last close before (t 1.2, asked for 0.50%): nothing left after costs."
+  n: 1996
+  sure: leaning
+  years: "2022-2026"
+  report: "pre_results.md"
+- id: slid_before_results
+  event: "A stock has slid for weeks into its results day ('bad news is priced in')"
+  then: "Says nothing: +0.15% against similar stocks in five sessions from the last opening before the news (t 0.7), the same since October 2025."
+  n: 3630
+  sure: nothing
+  years: "2022-2026"
+  report: "drift_before.md"
+- id: ran_up_before_results
+  event: "A stock has run up for weeks into its results day ('sell the news')"
+  then: "No fall: +0.22% against similar stocks in five sessions from the last opening before the news (t 1.2), +0.68% since October 2025."
+  n: 3626
+  sure: nothing
+  years: "2022-2026"
+  report: "drift_before.md"
+- id: peers_reported_badly_or_well
+  event: "Close rivals have just reported badly (or well) and a similar US company reports later"
+  then: "Says nothing: +0.1% after bad and +0.2% after good peers, against similar stocks, five sessions from the last opening before its own results."
+  n: 2800
+  sure: nothing
+  years: "2022-2026"
+  report: "bank_tests.md"
+- id: same_quarter_last_year
+  event: "A stock fell (or jumped) on the same quarter's results a year ago and is about to report again"
+  then: "Says nothing: +0.1% after a bad and +0.3% after a good year-ago reaction, five sessions from the last opening before the news."
+  n: 2900
+  sure: nothing
+  years: "2022-2026"
+  report: "bank_tests.md"
+- id: drift_after_results
+  event: "A US stock jumps or falls on its results; does it go on in the same direction?"
+  then: "Nothing that shows in both halves, over 5, 10 and 20 sessions, whatever the size of the first reaction."
+  n: 13500
+  sure: nothing
+  years: "2021-2026"
+  report: "doubled.md"
+- id: jump_on_results_given_back
+  event: "A stock jumps on good results and later gives the whole jump back"
+  then: "Buying then made 1.4% against the middle stock in ten sessions since 2014 (t 4.9), but nothing since 2021 (t 1.8) and 2025 (t -0.1)."
+  n: 2909
+  sure: nothing
+  years: "2014-2026"
+  report: "forced_sellers.md"
+- id: strong_growth_speeding_up
+  event: "A US company reports sales up 25%+, growing faster than before, with clearly better profit"
+  then: "+1.8% against similar stocks in 20 sessions from the next opening (t 2.3), but +0.8% since October 2025 (t 1.1). Nothing to trade."
+  n: 1076
+  sure: nothing
+  years: "2022-2026"
+  report: "better_numbers.md"
+- id: first_profit
+  event: "A US company reports its first profit after three or more quarters of loss"
+  then: "+2.4% against similar stocks in 20 sessions from the next opening (t 2.5), then the opposite: -1.7% since October 2025. Nothing to trade."
+  n: 422
+  sure: nothing
+  years: "2022-2026"
+  report: "better_numbers.md"
+- id: first_loss
+  event: "A US company reports its first loss after three or more quarters of profit"
+  then: "Nothing: -0.4% against similar stocks in 20 sessions from the next opening (t -1.2), -0.6% since October 2025."
+  n: 871
+  sure: nothing
+  years: "2022-2026"
+  report: "better_numbers.md"
+- id: growth_slowing_profit_falling
+  event: "A US company reports slowing growth and falling profit"
+  then: "Nothing: -0.5% against similar stocks in 20 sessions from the next opening (t -1.0), +1.0% since October 2025. The market has read the numbers by then."
+  n: 1796
+  sure: nothing
+  years: "2022-2026"
+  report: "better_numbers.md"
+- id: new_chief_executive_crushed_stock
+  event: "A stock 40%+ below its high has a new chief executive and is about to report results"
+  then: "Too few to decide, no rise seen: -2.5% against similar stocks in five sessions from the last opening before the results."
+  n: 20
+  sure: nothing
+  years: "2022-2026"
+  report: "bank_tests.md"
+
+# --- other company news and filings
+- id: ordinary_report_calm
+  event: "A US company files an ordinary report (8-K): agreement (1.01), results (2.02), debt (2.03), restructuring (2.05), write-down (2.06), officers (5.02), other (7.01, 8.01); the stock swings < 6% a day"
+  then: "Nothing: each kind between -0.3 and +0.1% against similar stocks in five sessions from the next opening, smaller companies hardly worse. That a report was filed says nothing; only what is in it can."
+  n: 12884
+  sure: nothing
+  years: "2018-2026"
+  report: "sources.md"
+- id: ordinary_report_wild
+  event: "The same ordinary report (agreement, debt, officers, press release, other news), but the stock swings 6%+ a day"
+  then: "1 to 4% behind similar stocks in five sessions since 2022 (after results: nothing), but nothing steady before. Too uneven for a short, no reason to buy."
+  n: 1356
+  sure: leaning
+  years: "2018-2026"
+  report: "sources.md"
+- id: agreement_ended
+  event: "A US company reports that an important agreement has ended or been cancelled (8-K item 1.02)"
+  then: "Smaller companies (under $20M a day) lagged by 1.2% in five sessions (t -3.4), those that swing 6%+ a day by 5.4% (133 cases, both halves alike). Large calm ones: nothing (-0.2%)."
+  n: 1156
+  sure: leaning
+  years: "2018-2026"
+  report: "sources.md"
+- id: debt_called_early
+  event: "A US company reports an event that lets lenders demand their money early (8-K item 2.04)"
+  then: "No further fall: -0.5% against similar stocks in five sessions from the next opening (large ones), -0.2% (smaller ones)."
+  n: 117
+  sure: nothing
+  years: "2018-2026"
+  report: "sources.md"
+- id: old_accounts_not_reliable
+  event: "A US company says its past accounts can no longer be relied on (8-K item 4.02)"
+  then: "Not proven: -1.7% in five sessions for large ones (t -1.6), -0.4% for smaller ones (206 cases)."
+  n: 93
+  sure: nothing
+  years: "2018-2026"
+  report: "sources.md"
+- id: foreign_company_news_6k
+  event: "A foreign company listed in the US files news (6-K), its stock swings 5%+ a day"
+  then: "Lagged similar stocks by 0.96% in five sessions from the next opening; passed by a hair (t -2.58), too small to block a trade. 2.22% since October 2025."
+  n: 2243
+  sure: solid
+  years: "2022-2026"
+  report: "filings2.md"
+- id: merger_message_425
+  event: "A US company files a message to shareholders about a merger paid in shares (Form 425)"
+  then: "Nothing in the usual case (-0.7% against similar shares in twenty sessions, 1,475 larger ones). Only wild shares (6%+ a day) fell: -11.5% (113 cases, both halves)."
+  n: 2744
+  sure: leaning
+  years: "2018-2026"
+  report: "us_forms.md"
+- id: holder_rights_changed
+  event: "A US company changes the rights of its shareholders or its charter (8-K items 3.03, 5.03): new class of preferred shares, poison pill, more shares allowed"
+  then: "Nothing (calm shares +0.1 to +0.2% in twenty sessions). Wild ones fell only when a sale of new shares came with it; without one a short lost 3.5% (124 cases)."
+  n: 5316
+  sure: leaning
+  years: "2018-2026"
+  report: "us_forms.md"
+- id: shareholder_vote_result
+  event: "A US company reports how its shareholders voted (8-K item 5.07)"
+  then: "Nothing: +0.4% in larger and +0.5% in smaller companies against similar shares in twenty sessions."
+  n: 20102
+  sure: nothing
+  years: "2018-2026"
+  report: "us_forms.md"
+- id: report_late
+  event: "A US company tells the SEC that its quarterly or annual report will be late (NT 10-Q, NT 10-K)"
+  then: "No sure move against similar shares: between -1.9 and +0.6% in twenty sessions. Not worth a trade by itself; the reason given may be."
+  n: 874
+  sure: nothing
+  years: "2018-2026"
+  report: "us_forms.md"
+- id: tender_offer_by_other
+  event: "A bidder files a takeover offer to shareholders (SC TO-T), or an investor asks shareholders for votes against the board (DFAN14A, PREC14A)"
+  then: "Nothing from the next opening on: -0.9 to +0.5% in twenty sessions for larger companies. The price is right after the first day."
+  n: 470
+  sure: nothing
+  years: "2018-2026"
+  report: "us_forms.md"
+- id: new_holder_above_5_percent
+  event: "An investor reports more than 5% of a larger US company (Schedule 13D)"
+  then: "Next to nothing: -0.54% against similar stocks in five sessions from the next opening (t -1.0). The -3.36% first seen since October 2025 did not repeat on older years."
+  n: 325
+  sure: nothing
+  years: "2022-2026"
+  report: "filings2.md"
+- id: draft_meeting_papers
+  event: "A wild US stock (5%+ a day) files first drafts of papers for a shareholder meeting (PRE 14A)"
+  then: "Nothing: +0.35% against similar stocks in five sessions from the next opening (t 0.4). The fall seen since October 2025 did not repeat."
+  n: 317
+  sure: nothing
+  years: "2022-2026"
+  report: "filings2.md"
+- id: insiders_pay_up
+  event: "Insiders buy $100,000+ of their own US stock (swings 3%+, $2M to $50M a day), already up 20%+ in 60 sessions"
+  then: "Beat similar stocks by 2.38% in 20 sessions from the opening after the filing (t 2.2), but only 52% beat their lookalikes; against the index nothing left after costs."
+  n: 180
+  sure: solid
+  years: "2015-2026"
+  report: "insiders.md"
+- id: insiders_buy_otherwise
+  event: "Directors or officers buy their own company's shares without a rise before, often after a fall"
+  then: "Any purchase: +0.3% against similar stocks in 20 sessions from the opening after the filing; three or more insiders +0.1%; after a fall of 20%+ -0.9%."
+  n: 31587
+  sure: nothing
+  years: "2015-2021"
+  report: "insiders.md"
+- id: insiders_plan_to_sell
+  event: "Insiders announce planned sales of their shares (Form 144), one or many in a week"
+  then: "Nothing: -0.09% over 5 or 20 sessions, also in large or volatile stocks."
+  n: 14510
+  sure: nothing
+  years: "2025-2026"
+  report: "pre_results.md"
+- id: strategic_alternatives
+  event: "A US company says it is exploring strategic alternatives (perhaps a sale)"
+  then: "Not proven: +1.9% against similar stocks in 20 sessions from the next opening (t 1.7). Where the news itself said so: 37 cases, +1.5%, t 0.4."
+  n: 181
+  sure: nothing
+  years: "2022-2026"
+  report: "bank_tests.md"
+- id: wells_notice
+  event: "A US company discloses a Wells notice: SEC staff mean to recommend charges"
+  then: "Too few to decide, no fall seen: +0.9% on average against similar stocks in 20 sessions from the next opening, 7 of 13 ahead; one since at -23%."
+  n: 13
+  sure: nothing
+  years: "2022-2026"
+  report: "wells.md"
+- id: civil_investigative_demand
+  event: "A US company says it received a civil investigative demand (a state fraud or competition inquiry)"
+  then: "Did not fall afterwards: +2.6% for the share against similar stocks in 20 sessions (t 1.6). No short."
+  n: null
+  sure: nothing
+  years: "2019-2026"
+  report: "sources.md"
+- id: government_contract
+  event: "A US company wins a government contract that is big for its size"
+  then: "Not proven: +1.57% against similar stocks in 20 sessions after the contract is public (t 1.0), and -0.56% without the best five."
+  n: 109
+  sure: nothing
+  years: "2019-2026"
+  report: "sources.md"
+- id: product_recall
+  event: "A company recalls food, drugs or consumer goods"
+  then: "No fall: the short lost 0.17% against similar stocks in 20 sessions (t -0.6), also for recalls worth 1% of sales or more (-0.20%)."
+  n: 819
+  sure: nothing
+  years: "2018-2026"
+  report: "sources.md"
+- id: vehicle_recall
+  event: "A car maker or supplier recalls vehicles, or the US road safety agency opens a defect investigation"
+  then: "No fall: a short made 1.23% on the first 433 cases, but only 0.07% against similar stocks in 20 sessions on fresh ones (t 0.3)."
+  n: 698
+  sure: nothing
+  years: "2010-2026"
+  report: "sources.md"
+- id: complaints_about_a_lender
+  event: "Customer complaints about a US bank or lender surge in the public database (CFPB)"
+  then: "Lagged similar stocks by 2.25% in 20 sessions (t 2.5, asked for 2.7), but other lenders by only 1.2% (t 1.5)."
+  n: 191
+  sure: leaning
+  years: "2017-2026"
+  report: "sources.md"
+- id: bad_phrase_in_quarterly_report
+  event: "A US company's quarterly report uses a worrying phrase for the first time"
+  then: "No fall: the short lost 0.30% against similar stocks in 20 sessions (t -0.3)."
+  n: 166
+  sure: nothing
+  years: "2019-2026"
+  report: "sources.md"
+- id: good_phrase_in_quarterly_report
+  event: "A US company's quarterly report uses a promising phrase for the first time"
+  then: "Nothing proven: +0.54% against similar stocks in 20 sessions (t 0.9)."
+  n: 430
+  sure: nothing
+  years: "2019-2026"
+  report: "sources.md"
+- id: quiet_change_in_quarterly_report
+  event: "A US company quietly changes the wording of its quarterly report, mostly for the worse"
+  then: "Trading on it lost 1.85% against similar stocks in 20 sessions (t -1.1): no reason to sell short."
+  n: 109
+  sure: nothing
+  years: "2026"
+  report: "sources.md"
+- id: game_launch_player_counts
+  event: "A new game starts with many or few players on Steam"
+  then: "Nothing: +1.87% in the expected direction against similar stocks in 20 sessions (t 0.9), but +4.05% on false dates."
+  n: 55
+  sure: nothing
+  years: "2019-2026"
+  report: "sources.md"
+- id: developer_downloads
+  event: "Downloads of a software company's developer packages speed up or slow down before its results"
+  then: "Not proven: +0.89% in the expected direction against similar stocks (t 1.7), and nothing since mid 2024."
+  n: 767
+  sure: nothing
+  years: "2018-2026"
+  report: "sources.md"
+
+# --- drugs
+- id: good_drug_news
+  event: "A company announces its own drug approval, good trial result or favourable FDA decision"
+  then: "The news was true in 18 of 18 ideas, but the typical share lost 1.1% against the market in the ten sessions after we read it."
+  n: 15
+  sure: nothing
+  years: "2026"
+  report: "control.md"
+- id: trial_failed
+  event: "A company's drug trial misses its goal or is given up, and the share falls 15%+ that day"
+  then: "Nothing sure after the first day: +0.1% in five, -3.0% in twenty, +2.2% in sixty sessions against similar shares (t under 1). After falls of 60%+ no bounce either."
+  n: 54
+  sure: nothing
+  years: "2018-2026"
+  report: "trials.md"
+- id: trial_stopped
+  event: "The FDA stops a company's drug trial (clinical hold), and the share falls 15%+ that day"
+  then: "Went on falling: -9.1% in twenty sessions against similar shares (t -1.8), but only since 2022. No reason to buy; too few cases for a short."
+  n: 41
+  sure: leaning
+  years: "2018-2026"
+  report: "trials.md"
+- id: fda_rejection
+  event: "The FDA refuses a company's drug (complete response letter); will the share fall a second time?"
+  then: "No second fall seen, too few to decide: +10.2% on average against similar stocks in 20 sessions from the opening after the first session; +3.4% since (8 cases)."
+  n: 17
+  sure: nothing
+  years: "2022-2026"
+  report: "bank_tests.md"
+- id: fda_factory_faults
+  event: "An FDA decision is due on a drug whose factory has open inspection faults"
+  then: "Worst inspection mark: new drugs refused in 8 of 9 cases, new uses of old drugs passed in 13 of 14. On refusal small shares fell 22%, large ones 0.4% (middle)."
+  n: 48
+  sure: leaning
+  years: "not given"
+  report: "sources.md"
+- id: fda_warning_letter
+  event: "The FDA publishes a warning letter to a listed company"
+  then: "No fall: the short lost 0.12% against similar stocks in 20 sessions (t -0.1)."
+  n: 65
+  sure: nothing
+  years: "2021-2026"
+  report: "sources.md"
+
+# --- links between companies
+- id: peers_moved_this_one_not_yet
+  event: "Close peers jump 5%+ in a day and this US stock has hardly moved ('it will catch up')"
+  then: "It does not catch up: +0.03% against similar stocks in five sessions from the next opening, and +0.61% since October 2025."
+  n: 2370
+  sure: nothing
+  years: "2021-2026"
+  report: "links.md"
+- id: peers_fell_this_one_not_yet
+  event: "Close peers fall 5%+ in a day and this US stock holds up ('it is next')"
+  then: "It does not follow them down: +0.53% against similar stocks in five sessions from the next opening, +0.62% since October 2025. No late short."
+  n: 1547
+  sure: nothing
+  years: "2021-2026"
+  report: "links.md"
+- id: trouble_at_a_customer_or_supplier
+  event: "Trouble at one company; the idea is to short its supplier, customer, lender or landlord"
+  then: "About 0% against the market on average: 24 of these shorts rose, 17 fell. High exposure alone did not help either."
+  n: 43
+  sure: nothing
+  years: "2026"
+  report: "rules.md"
+- id: diesel_price_jump_truckers
+  event: "Diesel at the pump jumps against wholesale prices; what do trucking shares do?"
+  then: "Nothing in five earlier jumps: -0.5% against the market."
+  n: 5
+  sure: nothing
+  years: "not given"
+  report: "forced_sellers.md"
+- id: cruise_lines_fall_together
+  event: "The US cruise lines fall together on bad news, such as US military strikes near Cuba"
+  then: "Buying them at the opening of such a day gave +0.4% on average: no trade."
+  n: 68
+  sure: nothing
+  years: "2010-2026"
+  report: "tuning_log.md"
+
+# --- shares that come free on a known day
+- id: hong_kong_first_year_ends
+  event: "A mainland Chinese company traded only in Hong Kong (HK$20M+ a day) reaches twelve months; frozen old shares come free"
+  then: "Fell 13.3% behind other young listings in five sessions from the opening two sessions before (t 4.3), 9.5% on the day itself. One session after the day nothing is left."
+  n: 42
+  sure: solid
+  years: "2019-2026"
+  report: "hk_lockups.md"
+- id: hong_kong_first_year_ends_also_mainland_listed
+  event: "A Chinese company listed in Hong Kong AND in Shanghai or Shenzhen reaches twelve months after its Hong Kong listing"
+  then: "Nothing: the short lost 0.4% in five sessions (t -0.2). Its old shares are mainland shares and do not come free in Hong Kong."
+  n: 21
+  sure: nothing
+  years: "2019-2026"
+  report: "hk_lockups.md"
+- id: hong_kong_later_conversion
+  event: "A Chinese company turns more frozen shares into Hong Kong shares later on ('full circulation')"
+  then: "Nothing: the short lost 1.0% in five sessions from the first opening after the notice (t -0.5); too few cases for a verdict."
+  n: 22
+  sure: nothing
+  years: "2018-2026"
+  report: "hk_lockups.md"
+- id: hong_kong_six_month_lockup
+  event: "The six-month lock-up of a young Hong Kong listing (not a mainland company's H share) ends"
+  then: "Lagged other young listings by 2.9% in five sessions (t 2.4; asked for 2.7 and 60 cases). Not proven."
+  n: 41
+  sure: leaning
+  years: "2012-2018"
+  report: "hk_lockups.md"
+- id: us_ipo_lockup_ends
+  event: "The 180-day lock-up of a US listing ends and insiders may sell for the first time"
+  then: "No fall from that day's opening: +0.7% against similar stocks in five sessions (2015 to 2021, t 0.8), +2.7 and +3.4% in later years. Buying it failed its test."
+  n: 157
+  sure: against
+  years: "2015-2026"
+  report: "lockups_splits.md"
+- id: spac_early_unlock
+  event: "Insiders of a company listed through a SPAC may sell early because the price stayed above $12"
+  then: "Fell 2.1% against small companies in five sessions from that day's close (t -0.5), hardly more than on ordinary days; without the best two it rose 1.9%."
+  n: 11
+  sure: nothing
+  years: "2021-2026"
+  report: "early_unlock.md"
+- id: japan_180_days
+  event: "180 days after a Japanese listing the frozen shares of big holders come free"
+  then: "Lagged other young listings by 2.4% in five sessions from two sessions before; 0.9% left after costs for a short (t 1.3): not proven. Most of it comes earlier."
+  n: 178
+  sure: leaning
+  years: "2016-2026"
+  report: "hk_lockups.md"
+- id: japan_share_offering
+  event: "A Japanese company or property trust sells new shares at a discount; the new shares have now been delivered"
+  then: "No recovery: -0.6% (companies) and +0.1% (trusts) in 20 sessions after delivery, after costs. The fall comes before: -9.3% from the announcement to the delivery."
+  n: 243
+  sure: nothing
+  years: "2015-2026"
+  report: "sources.md"
+- id: japan_90_days
+  event: "90 days after a Japanese listing the frozen shares of big holders come free"
+  then: "Nothing in five sessions from two sessions before the day."
+  n: 98
+  sure: nothing
+  years: "2016-2026"
+  report: "hk_lockups.md"
+- id: australia_escrow_ends
+  event: "Escrowed shares of an Australian company come free"
+  then: "Nothing: the short lost 0.5% in 20 sessions (t -0.2), the same as on false dates. 64 of the 74 had already been sold short before."
+  n: 74
+  sure: nothing
+  years: "2017-2026"
+  report: "hk_lockups.md"
+- id: crypto_unlock_week_before
+  event: "A block of 10%+ of a crypto token's supply comes free in the coming week"
+  then: "Fell 4.4% against bitcoin in the seven days BEFORE the day, after costs (t 2.0), right in 75%; since 2023 7.3%. But a month earlier also 3.5%."
+  n: 119
+  sure: leaning
+  years: "2018-2026"
+  report: "token_releases.md"
+- id: crypto_unlock_day
+  event: "The day itself on which a block of crypto tokens (5%+ of supply) comes free"
+  then: "Nothing from the day on. A short from two days before to two after made 2.2% after costs, at false dates 1.6 and 1.4%: such tokens are weak all year."
+  n: 134
+  sure: nothing
+  years: "2018-2026"
+  report: "token_releases.md"
+
+# --- listings, index changes, access
+- id: ipo_quiet_period_ends
+  event: "25 days after a US listing banks may write about the share (quiet period ends)"
+  then: "Nothing: +0.9% on average, 52% up."
+  n: 739
+  sure: nothing
+  years: "not given"
+  report: "forced_sellers.md"
+- id: spin_off_new_share
+  event: "A company is spun off and its new share starts trading ($5+, $20M+ a day)"
+  then: "No clear pattern: +0.8% in the first week, 51% up. Bought in the first ten days and held 20 sessions, the typical case made 0.2 to 2.8%, about half rose."
+  n: 63
+  sure: nothing
+  years: "2014-2026"
+  report: "forced_sellers.md"
+- id: spin_off_parent
+  event: "The parent company around the day it spins off a daughter"
+  then: "+0.2% in the last five sessions before, +1.5% in the five after (t 2.0), and that only since 2021. No reason to trade."
+  n: 51
+  sure: nothing
+  years: "2014-2026"
+  report: "forced_sellers.md"
+- id: index_day_fall
+  event: "A stock falls alone, 2.5%+ behind its peers, on huge volume on a day when index funds rearrange"
+  then: "It does not come back: -0.06% after one session, -0.05% after five, -0.36% after ten."
+  n: 988
+  sure: nothing
+  years: "2014-2026"
+  report: "forced_sellers.md"
+- id: tokyo_index_weight_cut
+  event: "Tokyo's TOPIX index cuts a share's weight in steps, and index funds must sell on a known day"
+  then: "Bought at that close +2.6% in five sessions (t 2.6, asked for 2.7), but only 3 of 6 dates positive; one vote per date +0.4%. Failed."
+  n: 133
+  sure: nothing
+  years: "2022-2026"
+  report: "forced_sellers.md"
+- id: hong_kong_opened_to_mainland_buyers
+  event: "Mainland Chinese investors may buy a Hong Kong share from a set day (added to Stock Connect)"
+  then: "Nothing proven: +1.1% from the day on (t 1.0); between notice and day +2.7%, hardly more than on false dates."
+  n: 376
+  sure: nothing
+  years: "2014-2026"
+  report: "forced_dates.md"
+- id: hong_kong_first_day_of_short_selling
+  event: "A Hong Kong share may be sold short for the first time (added to the exchange's short-selling list)"
+  then: "Nothing: +0.1% in the 20 sessions from that day (t 0.0), half of them below -1.8%. Taken off the list: -1.6% (62 cases, t -0.6)."
+  n: 106
+  sure: nothing
+  years: "2016-2026"
+  report: "forced_dates.md"
+- id: hong_kong_closed_to_mainland_buyers
+  event: "A Hong Kong share is taken off the list mainland Chinese investors may buy (Stock Connect); they may only sell"
+  then: "Falls 7 to 9% on that very day, nearly all before 10:30; afterwards nothing sure. Known two weeks ahead from Hang Seng's results, so only a short at the close BEFORE the day pays (+9.1%, chosen afterwards)."
+  n: 66
+  sure: leaning
+  years: "2017-2026"
+  report: "hk_removed.md"
+
+# --- offers and deals
+- id: australia_placement_wild
+  event: "An Australian company whose share moves 3% or more on an average day sells new shares to big investors (placement)"
+  then: "Behind equally wild shares by 7.3% in 5 sessions if it moves 6%+ a day (51), by 2.4% at 3 to 6% (116); calm shares: nothing (186). The fall comes in sessions 3 to 10, when the new shares arrive. Do not buy; can rarely be shorted."
+  n: 167
+  sure: leaning
+  years: "2015-2026"
+  report: "new_shares.md"
+- id: nordic_notice
+  event: "A company in Sweden, Denmark, Finland or Norway publishes a notice (manager's trade, own purchases, big holder, order, inside information)"
+  then: "Nothing after the next opening: none of 666 kinds of headline since 2015 held in both halves (828,000 notices). What it means for another company is not tested."
+  n: null
+  sure: nothing
+  years: "2015-2026"
+  report: "sources.md"
+- id: hong_kong_placing
+  event: "A Hong Kong company sells new shares (a placing, or an issue under the general mandate)"
+  then: "Since 2021 -4.3% (placing) and -2.6% (general mandate, 1,127 cases, t -4.8) against similar shares in twenty sessions; nothing in 2015 to 2020. No reason to buy; as a short not certain."
+  n: 475
+  sure: leaning
+  years: "2015-2026"
+  report: "sources.md"
+- id: hong_kong_profit_warning
+  event: "A Hong Kong company warns that its profit falls, or says that it will rise (profit warning, positive profit alert)"
+  then: "It opens 2.1% lower or 2.8% higher, and then nothing more comes: the price is right after one opening."
+  n: null
+  sure: nothing
+  years: "2015-2026"
+  report: "sources.md"
+- id: hong_kong_few_holders_warning
+  event: "Hong Kong's regulator (SFC) warns that nearly all shares of a company are held by a few people (high shareholding concentration)"
+  then: "Fell 12.0% behind shares of the same trading volume in five sessions from the next opening (t -3.9), 9.8% in twenty (t -1.8: mark missed). The first night only -1.9%. Do not buy; hardly any can be borrowed."
+  n: 61
+  sure: leaning
+  years: "2014-2026"
+  report: "forced_dates.md"
+- id: own_tender_offer_ended
+  event: "A US company's own offer to buy back its shares at a set price (tender offer, SC TO-I) has ended"
+  then: "Fell 3.5% behind the average share in 20 sessions from the opening after the last day (t -3.0); larger ones 4.6%, 67% of them lagged."
+  n: 135
+  sure: leaning
+  years: "2014-2026"
+  report: "forced_sellers.md"
+- id: own_tender_offer_running
+  event: "A smaller US stock ($1 to 20M traded a day) while the company's own buy-back offer is still open"
+  then: "Gained 4.0% on the market from the fifth day to three sessions before the end (t 2.7), 79% up. Nothing where the price stood within 3% of the lowest offer price."
+  n: 40
+  sure: leaning
+  years: "2014-2026"
+  report: "forced_sellers.md"
+- id: small_holders_first_offer
+  event: "A company offers to buy back shares and takes holders of fewer than 100 shares first (odd lots)"
+  then: "Buying and handing in up to 99 shares made 3.9% on average (about $11), 0.4% without the five best: failed narrowly. Bought 2%+ below the lowest offer price, all 18 paid."
+  n: 114
+  sure: leaning
+  years: "2016-2026"
+  report: "forced_dates.md"
+- id: split_off_small_holders_first
+  event: "A parent offers to swap its own shares for a daughter's at a discount (split-off), small holders first"
+  then: "+9.8% on average for small holders who swapped; fewer than the 40 cases asked for."
+  n: 12
+  sure: leaning
+  years: "2009-2026"
+  report: "forced_dates.md"
+- id: small_holders_cashed_out
+  event: "A company plans a reverse split that pays small holders out in cash"
+  then: "Half of the cases above +3.8%, but one lost 64% when the company dropped its plan. Too few to decide."
+  n: 8
+  sure: leaning
+  years: "not given"
+  report: "forced_dates.md"
+- id: deal_breaks
+  event: "A takeover is called off and the target falls 10%+ ('deal funds have sold, now it comes back')"
+  then: "No bounce: -0.6% against the S&P 500 in 28 sessions from the 12th session after, 47% up. Those still sinking by then lost 8.4% (10 cases)."
+  n: 36
+  sure: nothing
+  years: "2015-2026"
+  report: "forced_sellers.md"
+- id: rival_bid
+  event: "A second bidder offers more for a company that already has a signed cash takeover"
+  then: "Nothing left in the price: +0.7% on average in 28 sessions, bought two sessions after the rival's price; typical case -0.3%, 17 of 36 up."
+  n: 36
+  sure: nothing
+  years: "2014-2026"
+  report: "forced_sellers.md"
+- id: australia_share_purchase_plan
+  event: "An Australian company closes a share purchase plan (cheap new shares for small holders)"
+  then: "0.0% in 20 sessions once the new shares are out: nothing left after costs."
+  n: 226
+  sure: nothing
+  years: "2015-2026"
+  report: "forced_dates.md"
+- id: australia_halt_lifted
+  event: "The trading halt of a small Australian company is lifted, nearly always after a sale of new shares at a discount"
+  then: "Fell 2.0% behind shares of the same volume in five sessions from the next opening (t -5.2), 1.3% before 2021. 1.4% left for a short after costs, asked for 1.5%."
+  n: 547
+  sure: leaning
+  years: "2015-2026"
+  report: "sources.md"
+- id: japan_shareholder_presents
+  event: "Japanese households buy a share ahead of the record day for shareholder presents"
+  then: "-0.7% in the last 30 sessions before the day: nothing left after costs. No fall afterwards either (-0.1%)."
+  n: 5646
+  sure: nothing
+  years: "2012-2026"
+  report: "forced_dates.md"
+
+# --- turn of the year
+- id: year_end_city_bond_funds
+  event: "US closed-end funds of city bonds, down on the year and cheaper than usual, in the last sessions of December"
+  then: "+4.1% in 20 sessions from the close of the fourth-last session (t 2.9), 13 of 15 years up; without 2008 about 3.0%. A clear rise in interest rates beats it."
+  n: 190
+  sure: solid
+  years: "2006-2025"
+  report: "forced_sellers.md"
+- id: year_end_closed_end_funds
+  event: "Any US closed-end fund, down on the year and cheaper than usual against its assets, in the last sessions of December"
+  then: "+2.8% in 20 sessions from the close of the fourth-last session (t 2.7), 17 of 19 years up; share funds +2.6%, other bond funds +3.3%."
+  n: 781
+  sure: solid
+  years: "2006-2025"
+  report: "forced_sellers.md"
+- id: year_end_losers_us
+  event: "US shares down 50%+ in the year, sold for tax until 31 December ('January bounce')"
+  then: "+2.6% against all shares from the fourth-last session of December to the fifth of January (t 1.8), 8 of 11 years. Missed its mark; in weak Januaries they fell behind."
+  n: 1179
+  sure: leaning
+  years: "2015-2025"
+  report: "forced_sellers.md"
+- id: year_end_listed_lenders
+  event: "Listed US lenders (BDCs) said to be pushed down by tax selling in December"
+  then: "Nothing: +0.6% over the turn of the year (t 0.9), 6 of 12 years up."
+  n: 12
+  sure: nothing
+  years: "2014-2025"
+  report: "forced_sellers.md"
+- id: year_end_preferred_shares
+  event: "US preferred shares and exchange-traded notes 10%+ below last year's price at the end of December"
+  then: "+2.1% against other such papers in 20 sessions from the opening after the fourth-last session (t 0.8). Failed; strong only in 2018 and 2022, when losers were many."
+  n: 9
+  sure: leaning
+  years: "2006-2025"
+  report: "forced_sellers.md"
+- id: year_end_korea
+  event: "Large private holders in Korea sell small shares before the year-end tax date"
+  then: "The KOSDAQ index beat big companies by 3.8% in ten sessions from the last day over 26 years, but by only 0.4% in the last ten."
+  n: 26
+  sure: nothing
+  years: "2000-2025"
+  report: "forced_sellers.md"
+- id: year_end_canada
+  event: "Beaten-down small Canadian shares after the last day for tax-loss sales in December"
+  then: "+4.3% in ten sessions from that day's close (t 2.0) and 2.8% better than shares that had not fallen (t 1.7). Too few can really be bought: not proven."
+  n: 446
+  sure: leaning
+  years: "2008-2025"
+  report: "forced_sellers.md"
+- id: tax_day_britain_australia
+  event: "Small British shares after 5 April, or small Australian shares after 30 June, the last tax day"
+  then: "Right direction, not proven: Britain's AIM +1.1% against the big companies in ten sessions (31 years, t 1.8), Australia's smallest +1.6% (17 years, t 2.6)."
+  n: 31
+  sure: leaning
+  years: "1996-2026"
+  report: "forced_sellers.md"
+- id: new_year_tiny_shares
+  event: "Australia's smallest companies, or funds of small miners, at New Year"
+  then: "The Australian index gained 2.9%, but single shares one can really buy 0.0%. The small-miner fund GDXJ: +0.7% in the last eight years."
+  n: 17
+  sure: nothing
+  years: "2009-2025"
+  report: "forced_sellers.md"
+
+habits:
+- text: "The stated reason was right in 154 of 268 ideas (57%), but only 49 were still worth trading: 74 had already moved, 31 were swamped by something bigger."
+  n: 268
+  report: "REPORT.md"
+- text: "Of 32 ideas wrongly dropped, 12 were called 'already priced in' and 8 were judged without opening the filing."
+  n: 32
+  report: "REPORT.md"
+- text: "'Priced in' is the least reliable no: of 18 ideas rejected for it, 12 were wrong stops, 5 harmless, 1 right. Quote the price before the news."
+  n: 18
+  report: "rules.md"
+- text: "When a reason was wrong, 51 times the link between event and share was wrong, 35 times the outcome was misjudged, 23 times the facts were wrong."
+  n: 268
+  report: "REPORT.md"
+- text: "Ideas through a supplier, customer, lender, landlord or owner: the reason came true in 3 of 23, against 76 of 115 at the company in the news."
+  n: 23
+  report: "linked.md"
+- text: "Stopped production was over soon (battery plants after four days, ports within two weeks); no damage was found at the companies downstream."
+  n: 2
+  report: "linked.md"
+- text: "Of 383 ideas, reasons through a second company came true in 36%, those hitting a whole sector in 61%; but being right about a sector earned nothing (-1.5%)."
+  n: 383
+  report: "sources.md"
+- text: "65 of 383 judged ideas never said what should happen, 81 rested on old or wrong facts, 23 missed the link."
+  n: 383
+  report: "tuning_log.md"
+- text: "Reasons we threw away came true more often (59%, 94 of 159 stocks) than those we kept (53%, 29 of 55): our choosing did not find the better ones."
+  n: 159
+  report: "control.md"
+- text: "About two thirds of what our shorts seemed to earn was the kind of stock: small wild shares fell in those weeks, news or not."
+  n: 96
+  report: "control.md"
+- text: "Of 112 very large moves 33 were whole-sector moves, 20 results, 12 drug trials; for 10 no cause was found. Look at the sector before explaining one share."
+  n: 112
+  report: "REPORT.md"
+- text: "A known date says when, not which way: of 9 dated drug results among the biggest moves 6 went up and 3 down."
+  n: 9
+  report: "rules.md"

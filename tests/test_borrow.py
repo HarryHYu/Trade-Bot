@@ -149,3 +149,13 @@ def test_a_short_waits_for_a_list_that_is_on_its_way(lists, monkeypatch):
     gate.set()
     borrow._loading["HK"][0].join(5)
     assert "0 shares available" in borrow.refusal("6651.HK", 10)
+
+
+def test_the_status_says_why_a_list_is_missing(lists, monkeypatch):
+    def load(f="usa.txt"):
+        if f == "japan.txt":
+            raise ConnectionResetError
+        return ABROAD if f == "hongkong.txt" else ABROAD.replace("#EOF", "")
+    monkeypatch.setattr(borrow, "_download", load)
+    st = borrow.state_abroad()
+    assert st["HK"] > 0 and st["T"] == "ConnectionResetError" and "rows, cut off, BHP" in st["AX"]

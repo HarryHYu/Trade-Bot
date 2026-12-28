@@ -22,6 +22,7 @@ SHORT = {"S-1": "registration of new shares", "S-1/A": "amended registration of 
          "F-1/A": "amended registration of new shares", "S-1MEF": "larger registration of new shares", "EFFECT": "registration now effective"}
 WARN = {"424B5": "share sale prospectus", "424B4": "share sale prospectus", "424B3": "resale prospectus", "8-K 3.01": "notice that it breaks a listing rule"}
 LOOSER = {"424B3": (5.0, 2e6, 1.0), "8-K 3.01": (0.0, 2e6, 1.0)}      # daily swing, dollar volume and price from which these were tested
+SMALLER = (6.0, 2e6, 1.0)      # as wild, but too small or cheap to short: 1,456 filings since 2018, -4.6% in five sessions and -12% in twenty; a short earned nothing after costs
 KNOWN = {"424B3": "1,324 such cases since 2022 the stock then lagged its lookalikes by 2 to 3%", "8-K 3.01": "505 such cases since 2022 the stock then lagged its lookalikes by 2 to 4%",
          "424B": "692 such cases since 2015 the stock then lagged its lookalikes by 1 to 5%"}
 FORMS = SHORT | WARN
@@ -59,13 +60,14 @@ def flag(ticker: str) -> str | None:
     known = next((v for k, v in KNOWN.items() if s["what"].startswith(k)), None)
     if s["at"] < (utcnow() - dt.timedelta(days=_cfg()["flag_days" if known else "ban_days"])).isoformat():
         return None
-    known = known or "718 such cases since 2015 the stock then lagged its lookalikes by 3 to 6%"
+    known = known or ("1,456 such cases of smaller companies since 2018 the stock then lagged its lookalikes by 4 to 5% (12% in twenty sessions)" if s.get("smaller") else
+                      "718 such cases since 2015 the stock then lagged its lookalikes by 3 to 6%")
     return f"{s['what']} filed {s['filed'][:10]}, in a stock that moves {s['swing']:.0f}% on a normal day: in {known} within five sessions (two times in three)"
 
 
 def check(ticker: str, filed: dt.datetime, floors: tuple[float, float, float] | None = None, late_too: bool = False) -> dict[str, Any] | None:
     """The numbers the rule needs, or None when the filing is older than the last opening bell (too late to enter as tested). With late_too the numbers
-    come anyway, marked late: too late to short, but nobody should be buying the stock either."""
+    come anyway, marked late: too late to short, but nobody should be buying the stock either. The same for a stock marked smaller."""
     from . import market
     from .readers import _done
     from .simbroker import fx_to_usd, session_start
@@ -80,10 +82,12 @@ def check(ticker: str, filed: dt.datetime, floors: tuple[float, float, float] | 
     cl, fx = [x["c"] for x in b], fx_to_usd(ticker)
     s, dv = swing(cl), sum(x["c"] * x["v"] for x in b[-20:]) / 20 * fx
     lo = floors or (c["min_daily_swing_pct"], c["min_dollar_volume_usd"], c["min_price"])
-    ok = s >= lo[0] and dv >= lo[1] and cl[-1] * fx >= lo[2]
+    over = lambda low: s >= low[0] and dv >= low[1] and cl[-1] * fx >= low[2]
+    less = floors is None and not over(lo) and over(SMALLER)
+    ok = less or over(lo)
     if ok and market.is_fund(ticker):
         return {"wild": False, "why": "a fund, not a company"}
-    return ({"late": True} if late else {}) | {"wild": ok, "swing": round(s, 1), "dv": round(dv), "price": round(cl[-1] * fx, 2), "why": "" if ok else "too calm, small or cheap"}
+    return ({"late": True} if late else {}) | ({"smaller": True} if less else {}) | {"wild": ok, "swing": round(s, 1), "dv": round(dv), "price": round(cl[-1] * fx, 2), "why": "" if ok else "too calm, small or cheap"}
 
 
 def _banned(tk: str, row: dict[str, Any]) -> bool:
@@ -125,7 +129,7 @@ def run() -> list[int]:
             log.info("new-shares check failed for %s: %s", tk, type(e).__name__)
             failed.add(tk)
             continue      # looked at again on the next pass
-        short = short and not k.get("late")
+        short = short and not k.get("late") and not k.get("smaller")
         if old and (flag(tk) and not k["wild"] or not short and _banned(tk, old)):      # a filing that means nothing does not lift a warning that stands
             seen[tk] = old | {"id": iid}
             continue

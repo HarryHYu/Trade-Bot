@@ -25,6 +25,7 @@ from sqlalchemy import func
 from . import budget
 from .config import get_settings, load_yaml
 from .db import Card, Mission, Proposal, Thesis, kv_get, kv_set, log_decision, rules_todo, select, session, utcnow
+from .knowledge import with_counts
 from .llm import claude
 from .readers import Clamped, Read, agreed
 
@@ -566,6 +567,7 @@ since 22 December and the contract is worth 5%" is one. Every idea is followed w
 
 Probabilities must be calibrated: if you say 0.6 on ten cases, about six should work. Return one entry for every case."""
 
+
 STOPS = {"none": "you would trade it", "moved": "the price has already moved by what it is worth", "too_small": "too small for this company", "old": "known for long",
          "wrong_company": "it is not this company, or the link does not hold", "covered": "insured, guaranteed, hedged or already paid for", "not_true": "the fact is wrong or reverses",
          "unproven": "nobody close to it confirms it: say what the only source is and its date",
@@ -703,7 +705,7 @@ def _ask(which: str, ids: list[str], text: dict[str, str], info: dict[str, dict[
     s, form = get_settings(), read_form(c["max_days"])
     line, have = "\n" + "#" * 60 + "\n", {}
     order = ids if which == "a" else ids[::-1]
-    go = lambda model, purpose, some, extra: {r.id: r for r in claude().parse(purpose, model, READ_SYSTEM, line.join(f"{text[i]}\n{back}{extra(i)}" for i in some), form,
+    go = lambda model, purpose, some, extra: {r.id: r for r in claude().parse(purpose, model, with_counts(READ_SYSTEM), line.join(f"{text[i]}\n{back}{extra(i)}" for i in some), form,
                                                                              effort=s.research_effort, max_tokens=24000).cases if r.id in some}
     try:
         have |= go(s.reader_model, f"reader_card_{which}", order, lambda i: "")

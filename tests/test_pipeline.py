@@ -472,3 +472,13 @@ def test_an_order_that_cannot_fill_gives_its_slot_back(world, monkeypatch):
         s.scalars(db.select(db.Proposal)).one().created_at = db.utcnow() - dt.timedelta(days=6)
     execution.execute_approved()
     assert _state("XYZ")[0][0] == "canceled" and execution.propose_for_thesis(_thesis("XYZ"))
+
+
+def test_the_evaluator_sees_the_release_and_the_terms(world):
+    with db.session() as s:
+        it = db.Item(source="sec/8-K", source_tier=1, external_id="two", title="8-K - Abc (ABC)", text="RELEASE: " + "glad " * 520 + "\n\nTHE REPORT ITSELF: Item 3.02 sold at $1.05 a share " + "x " * 900, triage={})
+        s.add(it)
+        s.flush()
+        s.add(db.Lead(item_id=it.id, tickers=["ABC"], theme="flag", signal_kind="official", priority=0.5))
+    line = next(l for l in evaluate._context(db.utcnow() - dt.timedelta(hours=1))[0].split("\n") if "text: RELEASE" in l)
+    assert "THE REPORT ITSELF: Item 3.02 sold at $1.05" in line and len(line) < 1300

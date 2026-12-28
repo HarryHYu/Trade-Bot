@@ -287,3 +287,28 @@ def test_a_report_with_two_events_is_judged_on_both(world):
     item("WILD", "8-K", ["3.01", "3.02"])
     assert len(newshares.run()) == 1 and theses()[0][0] == "WILD"      # new shares of a wild stock: still the short
     assert "8-K 3.01" in newshares.flag("MILD") and "3.02" not in newshares.flag("MILD")
+
+
+def test_a_smaller_wild_stock_is_never_shorted_but_nobody_buys_it_for_a_month(world, monkeypatch):
+    world["SMALL"], world["PENNY"] = series(9, vol=3e5), series(9, price=.5, vol=5e7)      # $6M a day at $20; $25M a day at 50 cents
+    world["CHEAP"] = series(9, price=3, vol=5e7)
+    for tk in ("SMALL", "CHEAP", "PENNY", "TINY"):
+        item(tk, "S-1")
+    item("SMALL", "424B3")                                   # a warning for a week does not take the place of the ban for a month
+    asked = _counting(monkeypatch)
+    assert newshares.run() == newshares.run() == [] and theses() == [] and asked.count("CHEAP") == 1
+    assert all("1,456 such cases of smaller" in newshares.flag(tk) for tk in ("SMALL", "CHEAP")) and newshares.flag("PENNY") is None and newshares.flag("TINY") is None
+    monkeypatch.setattr(newshares, "utcnow", lambda: NOW + dt.timedelta(days=20))
+    assert newshares.flag("SMALL")
+    monkeypatch.setattr(newshares, "utcnow", lambda: NOW + dt.timedelta(days=29))
+    assert newshares.flag("SMALL") is None
+
+
+def test_a_smaller_stock_that_grows_is_shorted_on_its_next_filing(world, monkeypatch):
+    monkeypatch.setattr(borrow, "table", lambda: {"GROWS": (30.0, 50000)})
+    world["GROWS"] = series(9, vol=3e5)
+    item("GROWS", "8-K", ["3.01", "3.02"])
+    assert newshares.run() == [] and "3.02" not in newshares.flag("GROWS") and "8-K (unregistered sale" in newshares.flag("GROWS")
+    world["GROWS"] = series(9)
+    item("GROWS", "S-1")
+    assert len(newshares.run()) == 1 and "718" in newshares.flag("GROWS")

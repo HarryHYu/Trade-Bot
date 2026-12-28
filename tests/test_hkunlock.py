@@ -291,3 +291,26 @@ def test_what_leaves_at_the_same_opening_takes_no_place(desk, monkeypatch):
     assert execution._propose(new)
     trade("filled", hold=overdue, tk="2009.HK", source="hk_unlock")             # a halted share that could not be left
     assert not execution._propose(trade(None, tk="6083.HK", source="hk_unlock")) and "already" in desk.rejected[-1]
+
+
+def test_what_nobody_lends_at_noon_is_asked_for_again_until_the_opening_and_the_day_after(desk, monkeypatch):
+    lent = {"6082.HK": (12.0, 0)}
+    monkeypatch.setattr(borrow, "look", lent.get)
+    assert hkunlock.run() == hkunlock.run() == [] and len(desk.rejected) == 1 and sum("titleSearch" in u for u in desk.asked) == 1      # written down once, its paper opened once
+    lent["6082.HK"] = (12.0, 50_000)
+    assert len(hkunlock.run()) == 1 and hkunlock.run() == []
+
+
+def test_a_share_that_can_be_borrowed_a_day_later_is_shorted_a_day_later(desk, monkeypatch):
+    lent = {"6082.HK": (250.0, 10**6)}
+    monkeypatch.setattr(borrow, "look", lent.get)
+    assert hkunlock.run() == []
+    with db.session() as s:                                         # as the version before wrote it down
+        rows = hkunlock._seen(s)
+        rows["6082.HK"].pop("again")
+        db.kv_set(s, hkunlock.KEY, json.dumps(rows))
+    desk.now, lent["6082.HK"] = dt.datetime(2026, 12, 30, 20, 0, tzinfo=HK), (30.0, 10**6)
+    assert len(hkunlock.run()) == 1
+    with db.session() as s:
+        row = hkunlock._seen(s)["6082.HK"]
+    assert (row["from"], row["entry"], row["again"]) == ("2026-12-29", "2026-12-31", False)

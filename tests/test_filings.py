@@ -136,3 +136,15 @@ def test_small_companies_listing_notices_and_resale_prospectuses_are_kept_for_th
     assert not one("424B3") and not one("8-K", "Item 3.01: y")
     value[0] = 6e6
     assert "rule_only" not in one("424B3")["meta"] and one("8-K", "Item 3.01: y")["source"] == "sec/8-K"
+
+
+def test_the_terms_in_the_report_stand_beside_the_press_release(monkeypatch):
+    """28 December 2026: the only "release" of XPLR's sale was a voting agreement; that the company is being bought stood in the report alone, which nobody saw."""
+    pages = {"m": "<p>cover page</p> Item 1.01. Entry into a Material Definitive Agreement. Agreement and Plan of Merger " + "terms " * 900,
+             "x": "<p>EX-99.1 2 a.htm EX-99.1 VOTING AND SUPPORT AGREEMENT " + "whereas " * 900 + "</p>", "y": "Second exhibit " + "more " * 900}
+    monkeypatch.setattr(filings, "_get", lambda u: pages[u])
+    docs = [("8-K", "m"), ("EX-99.1", "x"), ("EX-99.2", "y")]
+    new, old = filings.body("8-K", docs, ["1.01", "9.01"]), filings.body("8-K", docs, ["2.02", "9.01"])
+    assert "Agreement and Plan of Merger" in new and new.index("VOTING") < new.index("THE REPORT ITSELF: Item 1.01") < new.index("Second exhibit") and len(new) <= 6000
+    assert "THE REPORT ITSELF" not in old and "Second exhibit" in old                 # results: the release has the numbers, the report only points to it
+    assert filings.body("8-K", docs[:1], ["8.01"]).startswith("Item 1.01")

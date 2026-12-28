@@ -13,6 +13,7 @@ import re
 import threading
 import time
 from collections import Counter
+from collections.abc import Collection
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
@@ -107,7 +108,10 @@ def documents(index_url: str) -> list[tuple[str, str]]:
     return [(t.strip(), "https://www.sec.gov" + u.replace("/ix?doc=", "")) for u, t in rows if u.lower().endswith((".htm", ".html", ".txt", ".xml"))]
 
 
-def body(form: str, docs: list[tuple[str, str]]) -> str:
+TERMS = {"1.01", "1.02", "2.01", "2.03", "2.04", "2.05", "2.06", "3.01", "3.02", "3.03", "4.01", "4.02", "5.01"}      # events whose terms stand in the report itself: the press release praises, the report says at what price
+
+
+def body(form: str, docs: list[tuple[str, str]], items: Collection[str] = ()) -> str:
     main = next((u for t, u in docs if t.upper().startswith(form.upper())), None)
     exhibits = [u for t, u in docs if t.upper().startswith("EX-99")][:2]
     parts = []
@@ -115,11 +119,15 @@ def body(form: str, docs: list[tuple[str, str]]) -> str:
         t = re.sub(r"^EX-99\S*\s+\d+\s+\S+\s+(EX-99\S*\s+)?", "", _plain(_get(u)))
         g = _guidance(t)
         parts.append(f"RELEASE: {t[:2600]}" + (f"\nGUIDANCE PART: {g}" if g else ""))
-    if main and (not parts or form != "8-K"):
+    if main and (not parts or form != "8-K" or TERMS & set(items)):
         t = _plain(_get(main))
         i = re.search(r"Item\s+\d\.\d\d", t)
         cover = t[:3000].rfind("40-F")        # a 6-K opens with a page of boilerplate that ends at "Form 40-F"
-        parts.append(t[i.start() if i else cover + 4 if cover > 0 else 0:][:3000])
+        said = t[i.start() if i else cover + 4 if cover > 0 else 0:]
+        if parts and form == "8-K":
+            parts.insert(1, f"THE REPORT ITSELF: {said[:2400]}")
+        else:
+            parts.append(said[:3000])
     return "\n\n".join(parts)[:6000]
 
 
@@ -180,7 +188,7 @@ def _one(form: str, e: Any, name: str, cik: str, cfg: dict[str, Any]) -> tuple[s
             return "read", dict(source="sec/4", source_tier=1, external_id=e["id"], url=e["link"], title=f"4 - {name} ({tk})", text=text, published_at=_ts(e.get("updated_parsed")),
                                 meta={"ticker": tk, "form": "4", "items": items, "trade": trade})
     else:
-        text = body(form, docs)
+        text = body(form, docs, items)
     if not text:
         return "nothing to read", None
     return "read", dict(source=f"sec/{form}", source_tier=1, external_id=e["id"], url=e["link"],

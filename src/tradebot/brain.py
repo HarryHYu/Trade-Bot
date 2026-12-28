@@ -14,7 +14,7 @@ from sqlalchemy import update
 from .cards import STOPS, a_fact, date_in
 from .config import get_settings
 from .db import ArmedOrder, Decision, Item, Lead, Thesis, kv_get, kv_set, log_decision, select, session, utcnow
-from .knowledge import profile_context, append_lesson
+from .knowledge import append_lesson, profile_context, with_counts
 from .llm import claude
 
 log = logging.getLogger(__name__)
@@ -499,7 +499,7 @@ def _research_lead(lead_id: int, fast: bool = False) -> int | None:
             f"PRICE ACTION (use for the 'noticed' check; a big move since the item means the market may have it):\n"
             f"{json.dumps(px, default=str)}\n\n{_fact_sheet(ticker, item)}\n\n{profile_context(ticker)}{_movers_context()}")
     if not note:                # written by an earlier try that broke off afterwards
-        note = claude().research("research_fast" if fast else "research", s.research_model, RESEARCH_SYSTEM, user,
+        note = claude().research("research_fast" if fast else "research", s.research_model, with_counts(RESEARCH_SYSTEM), user,
                                  effort="medium" if fast else s.research_effort, max_searches=8 if fast else 15)
         with session() as db:
             kv_set(db, saved, note)

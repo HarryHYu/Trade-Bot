@@ -115,7 +115,9 @@ def _context(since: dt.datetime) -> tuple[str, list[int]]:
         parts.append(f"- lead#{l.id} [{l.urgency} p={l.priority:.2f} {l.signal_kind}] {l.theme} | tickers {','.join(l.tickers) or '-'} | "
                      f"{(i.title or '')[:160]} | {i.url or ''} | {_published(i)}")
         if i.text:
-            body = " ".join(re.sub(r"<[^>]*>?|&\w+;", " ", i.text[:3000]).split())[:1200 if i.source.startswith("sec/") else 400]
+            clean = lambda t, n: " ".join(re.sub(r"<[^>]*>?|&\w+;", " ", t[:3000]).split())[:n]
+            release, itself, report = i.text.partition("THE REPORT ITSELF: ")
+            body = f"{clean(release, 700)} {itself}{clean(report, 500)}" if itself else clean(i.text, 1200 if i.source.startswith("sec/") else 400)
             if body and body[:60] != (i.title or "")[:60]:      # a news feed's text is often just the headline again
                 parts.append(f"  text: {body}")
         fact = px.get((l.tickers[0].upper(), i.published_at)) if l.tickers else None

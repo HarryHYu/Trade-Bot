@@ -91,6 +91,25 @@ def _searches(monkeypatch, titles=("Fabryka stoi",)):
     return seen
 
 
+def test_when_one_of_taiwans_two_exchanges_is_down_the_other_still_counts(monkeypatch):
+    row = {"發言日期": "1151228", "公司代號": "3037", "公司名稱": "欣興", "主旨 ": "停工", "說明": "1.事實"}
+    down = {"tpex"}
+
+    class Answer:
+        def json(self):
+            return [row]
+
+    def get(url, **k):
+        if any(d in url for d in down):
+            raise httpx.ConnectError("525")
+        return Answer()
+    monkeypatch.setattr(pulse, "_get", get)
+    assert [r[1] for r in notices._taiwan(2)] == ["欣興 3037.TW"]
+    down.add("twse")
+    with pytest.raises(httpx.ConnectError):                                 # both down is a list that did not answer, not a quiet day
+        notices._taiwan(2)
+
+
 def test_news_of_a_country_is_asked_for_in_its_own_edition(monkeypatch):
     seen = _searches(monkeypatch)
     assert "Fabryka stoi" in explore.news_search("pożar", "pl", 3)

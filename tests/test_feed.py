@@ -60,6 +60,7 @@ def test_status_counts_every_stage_and_never_repeats_an_error_text(tmp_path, mon
         s.add(db.Item(source="sec/8-K", external_id="1", title="t"))
         s.add(db.ApiUsage(key_index=0, model="m", purpose="reader_a", cost_usd=0.1))
         db.log_decision(s, "read_twice", 1, agreed=True)
+        db.kv_set(s, "hk_unlock_seen", json.dumps({"6651.HK": {"entry": "2026-12-29", "why": "no shares to borrow"}, "3317.HK": {"entry": "2026-12-29", "why": ""}}))
     log = logging.getLogger("tradebot.x")
     log.addHandler(feed.TALLY)
     try:
@@ -68,9 +69,29 @@ def test_status_counts_every_stage_and_never_repeats_an_error_text(tmp_path, mon
         log.exception("failed with SECRET123")
     out = json.dumps(feed.status(), default=str)
     st = json.loads(out)
+    assert st["scan"]["hk_unlocks_seen"] == {"6651.HK": "2026-12-29: no shares to borrow", "3317.HK": "2026-12-29: short"}       # a number alone did not say why nothing was traded
     assert st["items_1h"] == {"sec/8-K": 1} and st["decisions_24h"] == {"read_twice": 1} and st["spend_1h"]["reader_a"] == [1, 0.1]
     assert any("ValueError" in k for k in st["errors_since_start"]) and "SECRET123" not in out and len(st["code"]) == 10
     log.removeHandler(feed.TALLY)
+
+
+def test_the_finds_go_out_four_times_a_day_and_the_status_every_half_hour(tmp_path, monkeypatch):
+    import datetime as dt
+    from tradebot import db
+    db.init_db(f"sqlite:///{tmp_path}/c.db")
+    monkeypatch.setattr(feed, "get_settings", lambda: Settings(github_feed_token="x"))
+    sent = []
+    monkeypatch.setattr(feed, "push", lambda files, *a: sent.append(files))
+    for hour, minute in ((1, 10), (1, 40), (2, 10), (7, 10)):
+        now = dt.datetime(2026, 12, 29, hour, minute)
+        monkeypatch.setattr(feed, "utcnow", lambda now=now: now)
+        with db.session() as s:
+            s.query(db.Card).delete()
+            s.add(db.Card(ticker="OLD", boxes={"what": "w"}, created_at=now - dt.timedelta(days=3)))
+            s.add(db.Card(ticker="NEW", boxes={"what": "w"}, created_at=now - dt.timedelta(hours=3), reads=[{"before": "none fits: a port closes"}, {}]))
+        feed.export_status()
+    assert [sorted(f) for f in sent] == [["cards.json", "status.json"], ["status.json"], ["status.json"], ["cards.json", "status.json"]]
+    assert [(c["ticker"], c["before"]) for c in json.loads(sent[0]["cards.json"])] == [("NEW", ["none fits: a port closes", ""])]
 
 
 @pytest.mark.parametrize("text, out", [

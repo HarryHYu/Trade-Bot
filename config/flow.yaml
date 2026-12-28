@@ -57,6 +57,9 @@ questions:
   - key: worth
     ask: "From that share: by how much should the stock move, how much has it moved since the last close before the news, and what is left? Write the sum."
     because: "'priced in' was the least reliable reason for a rejection: 12 of 32 wrong ones, mostly without a look at the price"
+  - key: before
+    ask: "How often has this been seen before, and what did the share do then? If a line of WHAT WE COUNTED fits this event, give its number, say what fits and what does not, and what followed. If none fits, begin with 'none fits:' and the kind of event in under ten words, as a line of the table would put it; then two or three past cases with company, year and what the share did next, or say that you know of none."
+    because: "by 28 December 2026 the desk had counted dozens of kinds of events over years; apart from a few warnings the readers never saw those numbers"
   - key: unseen
     ask: "What do others not see, or read wrongly, and who still has to buy or sell because of it?"
     because: "a story everybody has read is no reason by itself"
@@ -103,6 +106,8 @@ starts:
     - "animals, crops and weather: disease, frost, pests, water levels"
     - "schools, sports, music, games and films: what children and fans are doing this month that adults have not noticed"
     - "scientific preprints, trial registries and patents that changed status this week"
+    - "lists that shut somebody out: what an exchange, a broker, a fund, a platform or a state says may no longer be traded, held, sold or used, and from which day"
+    - "capital increases outside the United States: who gets the new shares, at what price, and from which day they may sell them"
   lenses:
     - "something that is counted every day and has suddenly changed"
     - "two small facts from different places that belong together"
@@ -116,3 +121,5 @@ starts:
     - "a listed company so dull that nobody writes about it, in the middle of something that is not dull"
     - "a thing that happened before: what moved then, and is it starting again"
     - "what a company does against what it says"
+    - "somebody who HAS to sell, pay, hand back or stop buying from a set day on, like it or not, while nobody has had a reason to act before"
+    - "a right that runs out (to buy, to hold, to sell, to use, to import), and who is left without it"

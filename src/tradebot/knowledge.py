@@ -8,7 +8,7 @@ from __future__ import annotations
 import datetime as dt
 from pathlib import Path
 
-from .config import get_settings
+from .config import get_settings, load_yaml
 
 SECTIONS = {"situation": "situation.md", "lesson": "lessons.md", "profile": "profile.md"}
 
@@ -67,3 +67,26 @@ def profile_context(ticker: str) -> str:
     if brief := _both(f"types/{kind}/briefing.md"):
         parts.append(f"TYPE BRIEFING ({kind}):\n" + brief)
     return "\n\n".join(parts)
+
+
+SURE = {"solid": "tested twice", "leaning": "not proven", "nothing": "no effect", "against": "the popular belief is wrong"}
+
+
+def counted() -> str:
+    """Every kind of event this desk has counted over years, one line each. A reader who has the number in front of it need not guess how often such a story moved a share.
+    Until 28 December 2026 these numbers lay in long reports and, apart from a few warnings, no prompt showed them. Empty when there is no such file.
+    The scouts do not get it: they are to find what nobody has counted yet."""
+    file = load_yaml("counted.yaml")
+    rows = [r for r in (file.get("counted") or []) if isinstance(r, dict) and r.get("event") and r.get("then")]
+    if not rows:
+        return ""
+    one = lambda text: " ".join(str(text).split())
+    many = lambda r: f"{r['n']} cases, " if r.get("n") else ""
+    line = lambda i, r: f"{i}. {one(r['event'])} -> {one(r['then'])} [{many(r)}{SURE.get(str(r.get('sure')), 'not proven')}]"
+    return ("WHAT WE COUNTED (our own tests on past years; the share against similar shares, from the moment one could act). An event has to fit the line in kind, size of company and "
+            "daily swing, not only sound like it. A line gives the usual case: say what is different this time if you go against it."
+            + "".join(f" {one(t)}" for t in file.get("in_short") or []) + "\n" + "\n".join(line(i, r) for i, r in enumerate(rows, 1)))
+
+
+def with_counts(system: str) -> str:
+    return f"{system}\n\n{table}" if (table := counted()) else system

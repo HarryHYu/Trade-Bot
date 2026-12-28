@@ -58,6 +58,11 @@ def _j(rows: Any) -> str:
     return _line(rows, indent=1) + "\n"
 
 
+def _cards(db: Any, since: dt.datetime) -> str:
+    return _j([dict(id=x.id, made=x.created_at, ticker=x.ticker, lean=x.lean, via=x.via, surprise=x.surprise, status=x.status, result=x.result, boxes=x.boxes, before=[str(r.get("before") or "")[:300] for r in x.reads or [] if isinstance(r, dict)],
+                    mission=x.mission_id, lookup=x.lookup_id, lead=x.lead_id, thesis=x.thesis_id) for x in db.scalars(select(Card).where(Card.created_at >= since).order_by(Card.id))])
+
+
 def bundle(days: int = 30) -> dict[str, str | bytes]:
     """Everything a reviewer needs, as files: ledger, theses with their reasoning, trades, the pipeline's choices, spend."""
     since = utcnow() - dt.timedelta(days=days)
@@ -112,8 +117,7 @@ def bundle(days: int = 30) -> dict[str, str | bytes]:
                                              why=why(m.notes) if m.status == "failed" else None,
                                              affected=(m.dossier or {}).get("affected"), surprises=(m.dossier or {}).get("surprises"))
                                         for m in missions])
-        files["cards.json"] = _j([dict(id=x.id, made=x.created_at, ticker=x.ticker, lean=x.lean, via=x.via, surprise=x.surprise, status=x.status, result=x.result, boxes=x.boxes,
-                                       mission=x.mission_id, lookup=x.lookup_id, lead=x.lead_id, thesis=x.thesis_id) for x in db.scalars(select(Card).where(Card.created_at >= since).order_by(Card.id))])
+        files["cards.json"] = _cards(db, since)
         funnel = {k: db.scalar(select(func.count()).select_from(Lead).where(Lead.created_at >= since, *w)) or 0
                   for k, w in (("haiku_flags", [Lead.signal_kind != "evaluated"]),
                                ("sonnet_shortlist", [Lead.signal_kind == "evaluated"]))}
@@ -295,7 +299,9 @@ def status() -> dict[str, Any]:
         out["health"] = json.loads(kv_get(db, "health", "{}"))
         size = lambda key: len(json.loads(kv_get(db, key, "null")) or [])
         out["scan"] = {"day": kv_get(db, "scan_day"), "tries": json.loads(kv_get(db, "scan_tries", "{}")), "stocks": (json.loads(kv_get(db, "scan_movers", "null")) or {}).get("stocks"),
-                       "halted_last_month": size("scan_halts"), "doubled_last_month": size("scan_doubled"), "filings_on_file": size("newshares_seen"), "hk_unlocks_seen": size("hk_unlock_seen"), "orders_to_make": rules_todo(db)}
+                       "halted_last_month": size("scan_halts"), "doubled_last_month": size("scan_doubled"), "filings_on_file": size("newshares_seen"),
+                       "hk_unlocks_seen": {k: f"{v.get('entry', '')}: {v.get('why') or 'short'}"[:110] for k, v in json.loads(kv_get(db, "hk_unlock_seen", "{}")).items()},
+                       "orders_to_make": rules_todo(db)}
         out["theses_24h"] = [dict(id=t.id, ticker=t.ticker, dir=t.direction, tier=t.tier, p=t.probability, move=t.expected_move_pct,
                                   source=(t.meta or {}).get("source", "opus")) for t in
                              db.scalars(select(Thesis).where(Thesis.opened_at >= now - dt.timedelta(hours=24)))]
@@ -305,7 +311,7 @@ def status() -> dict[str, Any]:
     from . import borrow, cards
     out["cards_24h"] = cards.funnel()
     out["borrow_list"] = len(borrow.table())
-    out["borrow_lists_abroad"] = {m: len(borrow.abroad(m)) for m in borrow.ABROAD}
+    out["borrow_lists_abroad"] = borrow.state_abroad()
     out["disk_free_gb"] = health.disk_free_gb()
     out["errors_since_start"] = dict(sorted(TALLY.counts.items(), key=lambda x: -x[1])[:40])
     return out
@@ -313,4 +319,8 @@ def status() -> dict[str, Any]:
 
 def export_status() -> None:
     if get_settings().github_feed_token:
-        push({"status.json": _j(status())}, f"Status {utcnow():%Y-%m-%d %H:%M} UTC", RAW_BRANCH, "raw")
+        files: dict[str, str | bytes] = {"status.json": _j(status())}
+        if utcnow().hour % 6 == 1 and utcnow().minute < 30:       # the finds of two days, four times a day: whoever reviews them need not wait for the nightly bundle
+            with session() as db:
+                files["cards.json"] = _cards(db, utcnow() - dt.timedelta(days=2))
+        push(files, f"Status {utcnow():%Y-%m-%d %H:%M} UTC", RAW_BRANCH, "raw")

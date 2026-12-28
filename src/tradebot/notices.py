@@ -68,12 +68,19 @@ def _korea(days: int) -> list[Row]:
 
 
 def _taiwan(days: int) -> list[Row]:
-    out = []
+    out, failed = [], []
     for url, ending in (("https://openapi.twse.com.tw/v1/opendata/t187ap04_L", ".TW"), ("https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap04_O", ".TWO")):
-        for x in pulse._get(url).json():
+        try:
+            listed = pulse._get(url).json()
+        except Exception as e:                       # two exchanges: when one does not answer the other still counts
+            failed.append(e)
+            continue
+        for x in listed:
             x = {k.strip(): v for k, v in x.items()}
             code, name = x.get("公司代號") or x.get("SecuritiesCompanyCode", ""), x.get("公司名稱") or x.get("CompanyName", "")
             out.append((x.get("發言日期", ""), f"{name} {code}{ending}", f"{x.get('主旨', '')} | {x.get('說明', '')[:350]}", url))
+    if len(failed) == 2:
+        raise failed[0]
     return out
 
 
@@ -132,7 +139,7 @@ def _brazil(days: int) -> list[Row]:
 
 def _france(days: int) -> list[Row]:
     rows = pulse._get("https://www.info-financiere.gouv.fr/api/explore/v2.1/catalog/datasets/flux-amf-new-prod/records", limit=100, order_by="uin_dat_amf desc",
-                      where=f'uin_dat_amf >= "{_day(days):%Y-%m-%d}"').json()["results"]
+                      where=f'uin_dat_amf >= "{_day(max(days, 6)):%Y-%m-%d}"').json()["results"]   # the ministry's copy runs days behind around holidays
     return [(x["uin_dat_amf"][:16], f"{x['identificationsociete_iso_nom_soc']} ({x.get('identificationsociete_iso_cd_isi') or ''})", x["informationdeposee_inf_tit_inf"] or "",
              "https://www.info-financiere.gouv.fr/") for x in rows]
 

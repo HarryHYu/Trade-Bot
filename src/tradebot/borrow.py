@@ -105,13 +105,20 @@ def abroad(market: str, max_age: float = 3600) -> dict[str, tuple[float, int]]:
             text = _download(file)
             rows = parse(text)
             if sure in rows and "#EOF" in text:
-                c.update(at=time.time(), rows=rows)
+                c.update(at=time.time(), rows=rows, why="")
             else:
+                c["why"] = f"{len(rows)} rows, {'whole' if '#EOF' in text else 'cut off'}, {sure} {'there' if sure in rows else 'missing'}"
                 log.warning("borrow list %s breaks off or is written differently: %s rows, %s missing", file, len(rows), sure)
         except Exception as e:
+            c["why"] = type(e).__name__
             log.warning("borrow list %s unavailable: %s", file, type(e).__name__)
     _renew(market, c, max_age, load)
     return c["rows"] if time.time() - c["at"] < 86400 else {}
+
+
+def state_abroad() -> dict[str, int | str]:
+    """For the status report: how many shares each list has, or why there is none (our own words, no text from outside)."""
+    return {m: len(abroad(m)) or _abroad[m].get("why") or "not loaded yet" for m in ABROAD}
 
 
 def allowed_hk(symbol: str) -> bool | None:

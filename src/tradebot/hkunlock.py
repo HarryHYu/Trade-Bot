@@ -191,19 +191,19 @@ def run() -> list[int]:
         ours = short_now(db)
     made: list[int] = []
     for x in due(opens):
-        tk = x["code"]
-        if tk in seen:
+        tk, before = x["code"], seen.get(x["code"])
+        if before and not before.get("again", before["why"].startswith(("only ", "borrowing costs"))):      # rows from before 28 December do not say
             continue
         try:
             bars = _done(market.bars(tk, "3mo"), tk)
             if len(bars) < 25:
                 raise ValueError("short history")
             turn = turnover(bars)
-            row = {"unlock": x["unlock"].isoformat(), "from": now.date().isoformat(), "entry": opens.isoformat(), "until": session_from(opens, c["sessions"]).isoformat(), "turnover_hkd": round(turn), "name": x["name"], "free": False}
+            row = {"unlock": x["unlock"].isoformat(), "from": (before or {}).get("from") or now.date().isoformat(), "entry": opens.isoformat(), "until": session_from(opens, c["sessions"]).isoformat(), "turnover_hkd": round(turn), "name": x["name"], "free": False}
             driver = (f"{x['name']} listed on {x['listed']:%d %B %Y}. Shares from before the listing were frozen for twelve months and may be sold from {x['unlock']:%d %B %Y}")
-            why = "" if turn >= c["min_turnover_hkd"] else "too little traded"
+            why, again = "" if turn >= c["min_turnover_hkd"] else "too little traded", False
             if not why:
-                if also_mainland(tk):
+                if not (before or {}).get("free") and also_mainland(tk):      # the paper that says so is opened once
                     why = "also trades in mainland China: its old shares are mainland shares and cannot be sold in Hong Kong. Comparison group of the rule, expected to do nothing"
                 else:
                     row["free"] = True
@@ -211,14 +211,15 @@ def run() -> list[int]:
                     if lend is None and borrow.allowed_hk(tk) is None:
                         raise ValueError("no list of shares to borrow")
                     why = "already short on another idea" if tk in ours else borrow.problem(tk, c["max_borrow_fee_pct"]) if lend is not None else ""
+                    again = bool(why) and tk not in ours      # what nobody lends at noon may be lent in the evening, or a day later, when the trade still worked: asked until it is too late
         except Exception as e:                               # looked at again on the next pass, until the market opens
             log.warning("Hong Kong unlock check failed for %s: %s %s", tk, type(e).__name__, str(e)[:120])
             continue
-        seen[tk] = row | {"why": why}
+        seen[tk] = row | {"why": why, "again": again}
         if why:
             with session() as db:
                 kv_set(db, KEY, json.dumps(seen))
-            if turn >= c["min_turnover_hkd"] and tk not in ours:
+            if turn >= c["min_turnover_hkd"] and tk not in ours and not before:
                 ledger.reject(tk, "short", "hk_unlock", why, driver, group="other reasons" if row["free"] else "nothing comes free")        # still followed: mainland companies are the comparison
             continue
         out = session_from(opens, c["sessions"])
