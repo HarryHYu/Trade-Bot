@@ -1,0 +1,51 @@
+one=[];szs=[]
+src=open("t.py").read(); i=src.index("for n,lo,hi,cost,fee in"); exec(src[:i])
+Q=[c for c in cases if c[3]>=20e6]; h0=int(np.argmax(np.array([str(d) for d in D])>="2018-01-01"))
+def days(c,h,st=2):
+    """day by day: return on the money shorted, against the opening price, hedge apart"""
+    i,k,_,_,atr=c; o=Of[i,k]; stop=o+st*atr; last=o; il=Of[iw,k]; out=[]
+    for j in range(k,k+h):
+        cl=Cf[i,j] if Cf[i,j]>0 else last; end=j==k+h-1
+        if Cf[i,j]>0 and Hf[i,j]>=stop: cl=max(stop,Of[i,j]); end=True
+        out.append((j,-(cl-last)/o,(Cf[iw,j]-il)/Of[iw,k])); last=cl; il=Cf[iw,j]
+        if end: break
+    return out
+def run(cap,h,mx,hedge,cost=.006,fee=.5):
+    one.clip if 0 else None; one.clear(); szs.clear(); pnl=np.zeros(ND); open_=[]; n=skip=0; use=np.zeros(ND)
+    for c in sorted(Q,key=lambda c:(c[1],-c[3])):
+        k=c[1]; open_=[e for e in open_ if e>=k]
+        if len(open_)>=mx: skip+=1; continue
+        d=days(c,h)
+        if not d: continue
+        size=min(cap,.005/max(1e-3,2*c[4]/Of[c[0],k])); n+=1; open_.append(d[-1][0]); one.append(size*sum(x[1]-(d[q-1][1] if 0 else 0) for q,x in enumerate(d))); szs.append(size)
+        for q,(j,r,m) in enumerate(d): pnl[j]+=size*(r+(m if hedge else 0)-fee/252-(cost if q==0 else 0)); use[j]+=size
+    eq=np.cumprod(1+pnl[h0:]); dd=(eq/np.maximum.accumulate(eq)-1).min(); y=len(eq)/252; mo=[pnl[h0+a:h0+a+21].sum() for a in range(0,len(eq)-21,21)]
+    yr={}
+    for j in range(h0,ND): yr.setdefault(str(D[j])[:4],[]).append(pnl[j])
+    sh=pnl[h0:].mean()/pnl[h0:].std()*np.sqrt(252)
+    return n,skip,eq[-1]**(1/y)-1,dd,min(mo),sh,use.max(),{a:round(100*(np.prod(1+np.array(b))-1)) for a,b in yr.items()}
+
+H=int(np.argmax(np.array([str(d) for d in D])>="2022-01-01"))
+for h in (5,10):
+    x=[]
+    for c in Q:
+        d=days(c,h)
+        if d: x.append((c[1],2*c[4]/Of[c[0],c[1]],sum(0 for _ in d)+sum(r+m-.5/252 for _,r,m in d)-.006))
+    x=np.array(x); q=np.quantile(x[:,1],[1/3,2/3])
+    for nm,g in (("to 2021",x[:,0]<H),("from 2022",x[:,0]>=H)):
+        print(f"hold {h} {nm}: "+" | ".join(f"stop {a} n {m.sum()} {100*x[m,2].mean():+.1f}% (t {x[m,2].mean()/x[m,2].std()*m.sum()**.5:+.1f}, worst {100*x[m,2].min():.0f}%)" for a,m in ((f"<{100*q[0]:.0f}%",g&(x[:,1]<q[0])),("middle",g&(x[:,1]>=q[0])&(x[:,1]<q[1])),(f">{100*q[1]:.0f}%",g&(x[:,1]>=q[1])))))
+def eq(size,h):
+    global run
+    return run
+src=open("/tmp/claude-0/s/995571481561/scratchpad/tests/newsmall/acct2.py").read(); r2=src[src.index("def run(cap,"):src.index("\nH=int(")].replace("min(cap,.005/max(1e-3,2*c[4]/Of[c[0],k]))","cap"); exec(r2)
+for h in (5,10):
+    for cap in (.013,.015,.02,.025,.03):
+        n,sk,g,dd,w,sh,u,yr=run(cap,h,8,True); print(f"SAME MONEY hold {h:2d} size {100*cap:4.1f}%: {n} trades, {100*g:+5.1f}% a year, worst fall {100*dd:.1f}%, worst month {100*w:.1f}%, Sharpe {sh:.2f}, worst trade {100*min(one):.2f}% of the account, at most {100*u:.0f}% shorted {yr}")
+
+W=lambda c:2*c[4]/Of[c[0],c[1]]
+Q0=list(Q)
+for lo,hi in ((0,.2),(.2,.3),(.3,.4),(.4,.6),(.6,9)):
+    g=[c for c in Q0 if lo<=W(c)<hi]; r=[sum(r+m-.5/252 for _,r,m in days(c,10))-.006 for c in g]; r=np.array(r); print(f"stop {lo:.0%} to {hi:.0%}: n {len(r)} mean {100*r.mean():+.1f}% median {100*np.median(r):+.1f}% won {100*(r>0).mean():.0f}% worst {100*r.min():.0f}%  turnover median {np.median([c[3] for c in g])/1e6:.0f}M price median {np.median([P[c[0],c[1]-1] for c in g]):.0f}")
+for lo in (0,.3,.4):
+    Q[:]=[c for c in Q0 if W(c)>=lo]
+    for cap in (.02,.03): n,sk,g,dd,w,sh,u,yr=run(cap,10,8,True); print(f"only stop>={lo:.0%}, same money {cap:.0%}, 10 sessions: {n} trades {100*g:+.1f}% a year, worst fall {100*dd:.1f}%, Sharpe {sh:.2f}, worst trade {100*min(one):.2f}% {yr}")

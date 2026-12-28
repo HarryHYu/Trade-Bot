@@ -166,3 +166,20 @@ Weak: the price was hardly ever stated in a comparable way (463 of 524 "not said
 
 Rule fixed at 14:14 UTC. 329 first reports of item 5.06 ("no longer a shell") since 2018; short at the next opening, twenty sessions, stop at +50%, borrowing at 150% a year. **Not passed:** larger shares ($20M+ a day) +6.9% (38 trades, t 1.4), to 2021 +1.2%; all from $2M a day **-4.5%** (153).
 It is not the SPAC, it is the wildness again: shares that already swung 6% or more a day before the closing **+13.7% (44, t 2.5)**, those that lay still at $10 **-11.9% (108, t -4.4)**: some of them shoot up. The live rule asks for a swing of 6% and gets only the first kind. It stays as it is.
+
+## Do the wildest shares fall anyway, or because of the new shares? (28 December 2026)
+
+Rule and guess written at 14:14 UTC. Shares whose two average daily ranges are 40% or more of the price ($5+, $20M+ a day), 2018 to November 2026. Same short in both groups: next opening, stop two ranges, index hedge, 0.6% costs, borrowing at 50% a year.
+
+| | 5 sessions | to 2021 | since 2022 | 10 sessions |
+|---|---|---|---|---|
+| filed for new shares (S-1, F-1, EFFECT, item 3.02) | **+9.4% (231, t 4.8)**, 74% won | +6.6% (77) | +10.7% (154) | +10.0% |
+| equally wild, no such paper for 20 sessions | -3.1% (1,301, t -1.8) | -5.0% | -1.0% | -4.7% |
+
+**The paper makes the difference: 12 to 15 points (t 5.0 and 4.4).** My guess for the shares without a paper was +4%; wrong, whoever shorts a wild share just for being wild loses money. And in the calmer shares the paper alone earns only 1 to 4%. It takes both: a price that nobody can explain, and somebody who gets new shares at once.
+
+By stop distance, ten sessions: under 26% +4.1 / +3.8% (to 2021 / since), middle +1.9 / +1.3%, over 39% +7.8 / +14.3%.
+
+**What this means for the size.** The bot sizes by the stop (0.5% of the account at two ranges, at most 1.5%), so the best cases get the smallest positions. With the same money in every trade (2% of the account) the same shorts would have made 7.1% of the account a year instead of 3.4, with a worst fall of 7.5% instead of 4.6% (per unit of fall: better, 0.95 against 0.74).
+**Not changed yet:** a test on 24 December with older cases (2015 to May 2021, two of the forms) had failed. Two independent checks are running, one of them on 2010 to 2017.
+Weak: borrowing fees of the past are not known; the wildest shares are the dearest. At 250% a year the +9.4% would be about +5%.

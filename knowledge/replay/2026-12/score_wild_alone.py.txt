@@ -1,0 +1,62 @@
+import bisect
+import sys,os
+os.chdir("../items8k"); src=open("se.py").read().split("res=[];S={}")[0]; sys.argv=["x","small"]; exec(src)
+r=np.load("../../px/roll.npz"); SW,TO=r["SW"],r["TO"]; Of,Cf,Hf,Lf,P=[z[k].astype(float) for k in "OCHLP"]; T=[str(t) for t in z["T"]]; iw=T.index("IWM"); D=np.array(days,dtype="datetime64[D]")
+v=np.load("../usforms/ev.npz"); A,F=v["A"],[str(f) for f in v["F"]]; core={i for i,f in enumerate(F) if f in {"S-1","F-1","S-1/A","F-1/A","EFFECT","S-1MEF"}}
+SALE={"S-1","S-1/A","F-1","F-1/A","EFFECT","424B4","424B5","424B3","S-3","F-3","S-3ASR","F-3ASR"}; SKIP={"CORRESP","UPLOAD","DRS","DRS/A","DRSLTR","LETTER"}
+B=C.defaultdict(set)
+for i,k,f in A:
+    if F[f] in SALE: B[i].add(int(k))
+for i,DD in by.items():
+    for k,ps in DD.items():
+        if any("3.02" in p for p in ps): B[i].add(k)
+tr=np.nanmax(np.stack([Hf[:,1:]-Lf[:,1:],abs(Hf[:,1:]-Cf[:,:-1]),abs(Lf[:,1:]-Cf[:,:-1])]),0)
+def trade(c,h,st,cost,fee):
+    i,k,_,_,atr=c; o=Of[i,k]; stop=o+st*atr
+    for j in range(k,k+h):
+        if Cf[i,j]>0 and Hf[i,j]>=stop: x=max(stop,Of[i,j]); e=j; break
+    else:
+        g=[j for j in range(k,k+h) if Cf[i,j]>0]
+        if not g: return None
+        e=g[-1]; x=Cf[i,e]
+    return -(x/o-1)+Cf[iw,e]/Of[iw,k]-1-cost-fee*((D[e]-D[k]).astype(int)+1)/365
+H=bisect.bisect_left([str(d) for d in D],"2022-01-01")
+
+sale0=C.defaultdict(list)
+import numpy as _n
+CF=np.where(Cf>0,Cf,np.nan)
+# mean true range over the 15 sessions before k, as in the trade itself
+
+atr=np.full(Of.shape,np.nan)
+for k in range(62,ND): atr[:,k]=np.nanmean(tr[:,k-15:k-1],1)
+R2=2*atr/np.where(Of>0,Of,np.nan)
+ctl=[];new=[]
+isS=np.zeros((Of.shape[0],ND),bool)
+for i,ks in B.items():
+    for k in ks:
+        if k<ND: isS[i,k]=True
+for i in range(Of.shape[0]):
+    last=-99
+    for k in range(max(62,s0),ND-10):
+        if k-last<10 or not(R2[i,k]>=.4 and P[i,k-1]>=5 and TO[i,k-1]>=2e7 and Cf[i,k-1]>0): continue
+        if isS[i,k-20:k+1].any(): continue
+        last=k; dbl=bool(np.nanmax(Cf[i,k-5:k])/np.nanmin(Cf[i,k-10:k])>=2); ctl.append((i,k,dbl,TO[i,k-1],atr[i,k]))
+CORE={"S-1","S-1/A","F-1","F-1/A","EFFECT"}
+S=set((int(i),int(k)) for i,k,f in A if F[f] in CORE)|{(i,k) for i,DD in by.items() for k,ps in DD.items() if any("3.02" in p for p in ps)}
+last={}
+for i,k in sorted(S):
+    if k<max(62,s0) or k>ND-10 or k-last.get(i,-99)<10 or not(R2[i,k]>=.4 and P[i,k-1]>=5 and TO[i,k-1]>=2e7 and Cf[i,k-1]>0): continue
+    last[i]=k; new.append((i,k,bool(np.nanmax(Cf[i,k-5:k])/np.nanmin(Cf[i,k-10:k])>=2),TO[i,k-1],atr[i,k]))
+H=bisect.bisect_left([str(d) for d in D],"2022-01-01"); ym=lambda k:int(str(D[k])[:4])*12+int(str(D[k])[5:7])
+def st(Q,h=10):
+    x=[(c[1],trade(c,h,2,.006,.5)) for c in Q]; x=[(k,v) for k,v in x if v is not None and np.isfinite(v)]
+    def one(L):
+        if len(L)<8: return f"n {len(L)}"
+        v=np.array([b for _,b in L]); mu=v.mean(); u,inv=np.unique([ym(k) for k,_ in L],return_inverse=True); q=np.bincount(inv,v-mu); return f"n {len(v):4d} {100*mu:+5.1f}% t {mu/(np.sqrt((q**2).sum())/len(v)):+4.1f} won {100*(v>0).mean():.0f}%"
+    b=np.sort([v for _,v in x]); return one(x)+" | to 2021 "+one([a for a in x if a[0]<H])+" | from 2022 "+one([a for a in x if a[0]>=H])+f" | without best 5% {100*b[:-max(1,round(.05*len(b)))].mean():+.1f} worst {100*b[0]:.0f}", x
+for h in (5,10):
+    a,x=st(new,h); b,y=st(ctl,h); print("hold",h); print(" new shares        ",a); print(" none (control)    ",b); print(" control, not doubled",st([c for c in ctl if not c[2]],h)[0]); print(" new, not doubled  ",st([c for c in new if not c[2]],h)[0])
+    ma,mb=np.mean([v for _,v in x]),np.mean([v for _,v in y]); g=C.defaultdict(float)
+    for k,v in x: g[ym(k)]+=(v-ma)/len(x)
+    for k,v in y: g[ym(k)]-=(v-mb)/len(y)
+    print(f" difference {100*(ma-mb):+.1f} points, t {(ma-mb)/np.sqrt(sum(q*q for q in g.values())):+.1f}")
