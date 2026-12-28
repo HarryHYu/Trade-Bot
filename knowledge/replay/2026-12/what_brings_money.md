@@ -1,21 +1,22 @@
-# What brings the account money, rule by rule (28 December 2026, 20:30 UTC)
+# What brings the account money, rule by rule (28 December 2026, 20:50 UTC)
 
-Trades of the past counted with today's rules and today's sizes, after costs and borrowing. "A year" is in percent of the whole account.
+Trades of the past counted with today's rules and today's sizes, after borrowing and after the fees a small account really pays (`fees.md`; an earlier version took 0.6% a trade, which was too little). The two rows of new shares are counted again trade by trade, Hong Kong and halted shares only corrected by the difference in costs ("about"). "A year" is in percent of the whole account.
 
 | rule | trades a year | earned a trade | money in one trade | adds a year, 2021 to 2026 | in 2026 | proven? |
 |---|---|---|---|---|---|---|
-| New shares, very wild (two days' range 40%+) | 28 (2025 and 2026: 40) | +9.1% | 1.2% | **+3.1%** (from -1.1 to +7.1) | +7.1% | two independent checks |
-| New shares, wild (26 to 40%) | 34 | +3.2% | 0.8% | +0.8% | +0.5% | weak, half size |
-| Hong Kong, end of the first year | 6 (2026: 18; **2027: about 37**) | +13% | 1.5% | +1.3% | +4.2% | one test, a second program |
-| Halted for moving too fast | 94 | +0.8 to +6% | 1% | +4.3% | +1.3% | passed, much weaker since October 2025 |
+| New shares, very wild (two days' range 40%+) | 28 (2025 and 2026: 40) | +8.1% | 1.2% | **+2.8%** (from -1.3 to +6.7) | +6.7% | two independent checks |
+| New shares, wild (26 to 40%) | 34 | +2.2% | 0.8% | +0.6% | +0.2% | weak, half size |
+| Hong Kong, end of the first year | 6 (2026: 18; **2027: about 37**) | about +9% (+13% before costs; an earlier version called that "after costs") | 1.5% | about +0.8% | about +3% | one test, a second program |
+| Halted for moving too fast | 94 | about 0 to +5.5% | 1% | about +3.7% | about +0.7% | passed, much weaker since October 2025 |
 | Fund rights offers (**not live**, waits for real borrowing fees) | 15 | about +1.5% | up to 8% | about +1.5% | about +1.5% | passed on older years |
 | Closed-end funds over the turn of the year | 1 or 2 | +2.8% | 8% | +0.3% | open | passed |
-| Hong Kong shares before a large dividend | 76, two in three in May and June | +0.6% since 2021 | 1.25% (half size) | about +0.5%, perhaps nothing | open | passed on 13 older years, faded since 2021 |
+| Hong Kong shares before a large dividend (**only written down**) | 76, two in three in May and June | +1.1% since 2021 before costs | - | - | - | real, but the fees take it: HK$18 an order |
+| Singapore shares before a large dividend (**no trade**) | about 15 | +1.5% since 2021 before costs | - | - | - | real, but the fees take it: S$2.50 an order |
 | One-time dividends in the US | 9 | +2.5% | 2.5% | +0.5% | open | passed on older years |
 | US shares after a large dividend, short (**only written down**) | about 70 | -1.25% before costs | - | - | - | **failed**: hangs on a few cases, half a per cent since 2022 |
 | Everything the scouts and readers think up | - | - | 1 to 8% | not known | not known | **no: 53% of kept ideas right, 59% of the ones thrown away** |
 
-If everything could be borrowed: about +11% a year. If only a quarter could, as an earlier look at undelivered shares suggests may be nearer the truth: +3 to +4%.
+If everything could be borrowed: about +10% a year. If only a quarter could, as an earlier look at undelivered shares suggests may be nearer the truth: about +3%.
 
 **What follows**
 1. **Money is not what is missing.** The very wild shorts tie up 1 to 2% of the account on an average day. Nine tenths of the account does nothing.

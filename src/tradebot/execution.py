@@ -101,6 +101,17 @@ def propose_for_thesis(thesis_id: int) -> list[int]:
     return out
 
 
+def _not_worth_its_costs(th: Thesis, src: str | None, notional: float, price: float) -> list[str]:
+    """An opinion has to bring more than the broker takes: $124 in Hong Kong pay 3.7% in fees alone. The rules were tested with their costs, they decide for themselves."""
+    if src in RULES or (th.meta or {}).get("rule") in RULES or not th.probability or not th.expected_move_pct:
+        return []
+    gain = th.expected_move_pct * (1.5 * th.probability - .5)          # the move if we are right, half of it back if we are wrong
+    cost, least = 100 * simbroker.round_trip(th.ticker, notional, price), load_yaml("risk.yaml").get("min_gain_after_costs_pct", 1.5)
+    if (th.meta or {}).get("armed_fired"):              # its chance was given for the time before the trigger, when it was no trade yet
+        return [f"not worth its costs: they take {cost:.1f}% of ${notional:,.0f}"] if cost > 2 * least else []
+    return [f"not worth its costs: they take {cost:.1f}% of ${notional:,.0f}, and the idea is good for {gain:.1f}%"] if gain - cost < least else []
+
+
 def _propose(thesis_id: int) -> list[int]:
     s = get_settings()
     br = get_broker()
@@ -141,6 +152,7 @@ def _propose(thesis_id: int) -> list[int]:
         sz.reasons.append(why)
     own = [p for p in br.positions() if p["symbol"] != hedge.symbol()]   # the hedge takes no slot and lowers risk
     violations = check_portfolio(th.ticker, sz.notional, equity, own, day_pnl_pct, th.tier, th.direction) + _card_limit(th, sz.notional, equity, own)
+    violations += _not_worth_its_costs(th, src, sz.notional, price)
     flagged = facts.no_buy(th.ticker) if th.direction == "long" else []
     with session() as db:
         from .risk import same_theme

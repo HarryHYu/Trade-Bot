@@ -27,13 +27,13 @@ def test_buy_sell_cash_commission_and_pnl(sim):
     b, prices = sim
     o = b.submit_bracket("XYZ", "buy", 10, None, None, "c1")
     assert o["status"] == "filled" and o["filled_avg_price"] == pytest.approx(100.05)
-    assert float(b.account()["cash"]) == pytest.approx(10000 - 1000.5 - 1.0)
+    assert float(b.account()["cash"]) == pytest.approx(10000 - 1000.5 - .38)                       # 35 cents for the broker, 0.3 cents a share for the exchange
     prices["XYZ"] = 110.0
     pos = b.positions()[0]
     assert float(pos["qty"]) == 10 and float(pos["unrealized_pl"]) == pytest.approx(99.5)
     b.close_position("XYZ")
     assert b.positions() == []
-    assert float(b.account()["equity"]) == pytest.approx(10000 - 1000.5 - 1 + 1099.45 - 1)
+    assert float(b.account()["equity"]) == pytest.approx(10000 - 1000.5 - .38 + 1099.45 - .38)
 
 
 def test_the_state_takes_its_share_where_it_does(sim, monkeypatch):
@@ -44,8 +44,16 @@ def test_the_state_takes_its_share_where_it_does(sim, monkeypatch):
         monkeypatch.setattr(simbroker, "tradable_now", lambda s: True)
         b.submit_bracket(sym, side, 10, None, None, f"t{i}")
         fees[sym, side] = b.order_by_client_id(f"t{i}")["commission"]
-    assert fees["XYZ", "sell"] == fees["2451.TW", "buy"] == fees["ABC.L", "sell"] == pytest.approx(1.0)
-    assert fees["2451.TW", "sell"] == pytest.approx(1 + 3, abs=.01) and fees["ABC.L", "buy"] == pytest.approx(1 + 5, abs=.01)
+    assert (fees["XYZ", "sell"], fees["2451.TW", "buy"], fees["ABC.L", "sell"]) == (pytest.approx(.38), pytest.approx(2.42), pytest.approx(1.28))
+    assert fees["2451.TW", "sell"] == pytest.approx(2.42 + 3, abs=.01) and fees["ABC.L", "buy"] == pytest.approx(1.28 + 5, abs=.01)
+
+
+def test_a_small_trade_pays_the_least_amount_twice(monkeypatch):
+    monkeypatch.setattr(simbroker, "_slippage", lambda s: .001)
+    assert simbroker.fee("XYZ", 1000, 20) == pytest.approx(3.5 + 3) and simbroker.fee("XYZ", 3, 5) == pytest.approx(.15 + .009) and simbroker.fee("BTC-USD", .01, 90000) == 1
+    assert simbroker.fee("1234.HK", 100, 1.24) == 2.3 and simbroker.fee("1234.HK", 1e4, 10) == pytest.approx(60) and simbroker.fee("X.SR", 10, 10) == 2
+    assert simbroker.round_trip("1234.HK", 124, 1.24) == pytest.approx(4.6 / 124 + .002 + .002) and simbroker.round_trip("XYZ", 0, 5) == 0
+    assert all(s in simbroker.EXCHANGES for s in simbroker.FEES)
 
 
 def test_short_and_idempotent_orders(sim):
@@ -122,8 +130,8 @@ def test_session_start_and_small_trade_commission(sim):
     assert simbroker.session_start("BHP.AX", now) == dt.datetime(2026, 12, 23, 23, 0) and simbroker.session_start("BTC-USD") is None
     b, prices = sim
     prices["PEN"] = 5.0
-    b.submit_bracket("PEN", "buy", 10, None, None, "p1")                             # $50: 1% is less than the $1 minimum
-    assert float(b.account()["cash"]) == pytest.approx(10000 - 50.025 - 0.50025)
+    b.submit_bracket("PEN", "buy", 10, None, None, "p1")
+    assert float(b.account()["cash"]) == pytest.approx(10000 - 50.025 - .35 - .03)
 
 
 def test_every_exchange_keeps_its_own_hours():

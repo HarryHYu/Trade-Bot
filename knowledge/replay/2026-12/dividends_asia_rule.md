@@ -1,0 +1,16 @@
+# The ten sessions before a large dividend in thirteen more markets. Written 28 December 2026, 20:22 UTC, before any price was loaded
+Same trade as in Hong Kong. Shares: all companies of a market in the list of the world's 11,000 largest companies loaded earlier today (chosen by today's size, a weak point: comparison is always with the others of the same list, and with the same share a month earlier).
+Markets: Indonesia, Singapore, Malaysia, Thailand, Vietnam, India, China (Shanghai and Shenzhen together), Saudi Arabia, the smaller Gulf states together (Emirates, Kuwait, Qatar, Oman), Turkey, Brazil, Poland, South Africa. January 2010 to December 2026.
+Dividend 3 to under 25% of the price; at least US$0.5M a day (20 sessions); in at the opening ten sessions before the day without it, out at the opening of that day, dividend in full; against the average of the others on the same days (at least 15).
+PASS (thirteen looks, so a high bar): +1.5% on average, t 4, 100 cases, both halves (cut 1 January 2019) above +0.5%, +0.7% above the same shares a month earlier, and still +1.0% when bought only five sessions before (by then nearly all are announced).
+Whatever passes is not traded before the notices have been checked case by case (was the dividend known at the purchase?) and a source for the days is found.
+GUESSES: Indonesia +2.0 passes; Thailand +1.0, Malaysia +0.7, Singapore +0.7, Saudi Arabia +1.0, Gulf +1.0, Turkey +1.0, Vietnam +1.0, India +0.5, China +0.5, Brazil +0.3, Poland +0.5, South Africa +0.3: all fail.
+# Singapore: was the dividend already announced? Written 28 December 2026, 20:30 UTC, before the exchange's list was matched with any price
+The first look (51 large shares, 223 cases, +1.7%) did not know when a dividend was announced. The exchange's list (api.sgx.com, kind DIVIDEND) has both days.
+Cases: every share on the exchange's list of securities with prices at Yahoo; dividends of one day added up, converted to the share's currency; 3 to under 25% of the price; at least US$0.5M a day; announced at the latest the day before the purchase; in at the opening ten sessions before the day without it, out at the opening of that day, with the dividend; against the average of all other Singapore shares on the same days.
+PASS: +1.0% on average with t 3; both halves (cut 1 January 2019) and the years since 2021 each above +0.5%; 0.6 better than the same shares at seven other times (30, 45, 60, 75, 90, 105, 120 sessions earlier); shares that were NOT among the 51 of the first look: +0.7%.
+Reported too, not a mark: out at the last close with the dividend (nobody has to hit the opening price); cases announced later than the purchase; bought from the day after the notice at the earliest.
+GUESS: +1.1%, passes; the other shares +0.9; announced later +2.5.
+
+Addendum, 20:36 UTC, still before any price: the list goes back to 1992, prices to about 2000. The years 2000 to 2009 were never looked at: they must pass on their own (+1.0%, t 2.5, at least 100 cases), with the same rule.
+Amounts "LESS TAX" (until 2007) count as printed times 0.8. Shares are joined by the exchange's own number (ibmCode) to today's ticker; companies that have left cannot be priced (weak point, answered by "seven other times").

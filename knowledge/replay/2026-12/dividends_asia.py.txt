@@ -1,0 +1,36 @@
+import json,gzip,os,sys,numpy as np,collections as C,datetime as d,bisect,warnings; warnings.simplefilter("ignore")
+src=open("../spabroad/go.py").read(); exec(src.split("def market")[0]); exec("def say"+src.split("def say")[1].split("for m,fl in((")[0].replace('"2021"','"2019"')); src2=open("../spabroad/elsewhere.py").read(); exec("def cases"+src2.split("def cases")[1].split("def show")[0])
+TRY={2010:1.5,2012:1.8,2014:2.2,2016:3,2018:4.8,2019:5.7,2020:7,2021:9,2022:16.5,2023:24,2024:33,2025:39,2026:45}
+M={"Indonesia":(["JK"],16000),"Singapore":(["SI"],1.33),"Malaysia":(["KL"],4.3),"Thailand":(["BK"],33),"Vietnam":(["VN"],24500),"India":(["NS"],80),"China":(["SS","SZ"],7),"Saudi Arabia":(["SR"],3.75),"Gulf":(["AE","KW","QA","OM"],None),"Turkey":(["IS"],None),"Brazil":(["SA"],5),"Poland":(["WA"],4),"South Africa":(["JO"],1700)}
+SUB={"AE":3.67,"KW":305,"QA":3.64,"OM":.385}
+def load(sf):
+    P={}
+    for f in sorted(os.listdir("px")):
+        t=f[:-3]
+        if t.rsplit(".",1)[1] not in sf: continue
+        try: x=json.load(gzip.open("px/"+f))["chart"]["result"][0]; q=x["indicators"]["quote"][0]; ts=x["timestamp"]
+        except Exception: continue
+        off=x["meta"].get("gmtoffset",0); day=lambda t:d.datetime.fromtimestamp(t+off,d.UTC).date().isoformat(); dv=C.defaultdict(float)
+        for e in ((x.get("events") or {}).get("dividends") or {}).values(): dv[day(e["date"])]+=e.get("amount") or 0
+        P[t]=([day(k) for k in ts],q,dv)
+    return P
+def table(P,fx):
+    cnt=C.Counter(x for p in P.values() for x in set(p[0])); most=max(cnt.values()); days=sorted(x for x,n in cnt.items() if n>=max(5,.25*np.median([m for m in cnt.values()]))); ix={x:i for i,x in enumerate(days)}; nm=sorted(P); N,ND=len(nm),len(days)
+    O,Cl,V,DV,U=(np.full((N,ND),np.nan) for _ in range(5)); DV[:]=0
+    for i,t in enumerate(nm):
+        dd,q,dv=P[t]; k=SUB.get(t.rsplit(".",1)[1]) or fx
+        for x,o,c,v in zip(dd,q["open"],q["close"],q["volume"]):
+            j=ix.get(x)
+            if j is not None and c and c>0: O[i,j]=o or np.nan; Cl[i,j]=c; V[i,j]=(v or 0)/(k or TRY[max(y for y in TRY if y<=int(x[:4]))])
+        for x,a in dv.items():
+            j=bisect.bisect_left(days,x)
+            if j<ND: DV[i,j]+=a
+    O[O<=0]=np.nan; O[V==0]=np.nan
+    return O,Cl,V,DV,days,nm
+if __name__=="__main__":
+    for name,(sf,fx) in M.items():
+        if sys.argv[1:] and name not in sys.argv[1:]: continue
+        O,Cl,V,DV,days,nm=table(load(sf),fx); same=np.nanmean(O[:,1:]==Cl[:,:-1])
+        global_floor=.5e6; R=cases(O,Cl,V,DV,days,nm,global_floor,Ws=(10,5)); print(f"===== {name}: {len(nm)} shares, {len(days)} sessions from {days[0]}, dividends {int((DV>0).sum())}, opening = close before in {100*same:.0f}%")
+        Q=[r for r in R if r["W"]==10 and r["D"]>=3]; say(Q,"RULE 3-25%, ten sessions"); say(Q,"   a month earlier","pl"); say(Q,"   the last night","night"); say(Q,"   five after","aft"); say([r for r in R if r["W"]==5 and r["D"]>=3],"   bought five sessions before")
+        for lo,hi in((1.5,3),(3,5),(5,8),(8,25)): say([r for r in R if r["W"]==10 and lo<=r["D"]<hi],f"   {lo}-{hi}%")

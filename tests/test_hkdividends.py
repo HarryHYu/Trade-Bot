@@ -49,8 +49,9 @@ def shop(desk, monkeypatch):  # noqa: F811
         return old(url, **k)
     monkeypatch.setattr(pulse, "_get", get)
     monkeypatch.setattr(hkdividends, "_read", {"at": None, "rows": []})
+    monkeypatch.setattr(hkdividends.ledger, "reject", lambda *a, **k: desk.rejected.append(a) or {"id": 1})
     monkeypatch.setattr(market, "dollars_for", lambda cur, ask: {"HKD": .128, "CNY": .14}[cur])
-    monkeypatch.setattr(hkdividends, "_cfg", lambda: dict(enabled=True, min_pct=3, max_pct=25, min_turnover_hkd=1e7, sessions=10, at_least=6, max_open=8, exits={"stop_pct": 20}))
+    monkeypatch.setattr(hkdividends, "_cfg", lambda: dict(enabled=True, trade=True, min_pct=3, max_pct=25, min_turnover_hkd=1e7, sessions=10, at_least=6, max_open=8, exits={"stop_pct": 20}))
     return desk
 
 
@@ -131,3 +132,15 @@ def test_an_amount_that_grows_on_the_list_is_looked_at_again(shop):
     assert len(hkdividends.run()) == 1 and hkdividends.run() == []
     with db.session() as s:
         assert s.scalars(db.select(db.Thesis)).one().meta["out"] == "2027-01-14"
+
+
+def test_only_written_down_while_it_does_not_trade(shop, monkeypatch):
+    shop.now = dt.datetime(2026, 12, 29, 20, 0, tzinfo=HK)
+    cfg = hkdividends._cfg() | {"trade": False}
+    monkeypatch.setattr(hkdividends, "_cfg", lambda: cfg)
+    good = hkdividends.ledger.reject
+    monkeypatch.setattr(hkdividends.ledger, "reject", lambda *a, **k: None)                 # no price just now
+    assert hkdividends.run() == [] and shop.rejected == []
+    monkeypatch.setattr(hkdividends.ledger, "reject", good)
+    assert hkdividends.run() == [] and hkdividends.run() == [] and theses() == []
+    assert len(shop.rejected) == 1 and shop.rejected[0][0] == "1234.HK" and shop.rejected[0][3].startswith("only written down")

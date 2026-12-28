@@ -21,8 +21,13 @@ from .db import Base, KV, is_halted, kv_get, kv_set, select, session, utcnow
 SLIPPAGE = 0.0005          # the least you lose on every fill: 5 bps
 SLIP_OF_SWING = 0.05       # wild stocks have wide spreads: 5% of a normal day's move, so 0.1% in a stock that moves 2% a day and 0.5% at 10%
 SLIPPAGE_MAX = 0.01
-COMMISSION_PER_SHARE = 0.005
-COMMISSION_MIN = 1.0
+# What a small account pays for one order, in dollars: the price list of Interactive Brokers on 28 December 2026 (the cheaper of its two plans) and about what the exchange takes on top. (part of the value, least
+# amount). Until then a flat $1 stood here: three times too much in New York, less than half the truth in Hong Kong, a third of it in Sydney.
+_EURO = (.0006, 1.33)
+FEES = {".HK": (.0006, 2.30), ".SI": (.0012, 1.92), ".AX": (.0009, 3.26), ".T": (.0006, .49), ".KS": (.0007, 2.80), ".KQ": (.0007, 2.80), ".TW": (.0009, 2.42), ".TWO": (.0009, 2.42), ".KL": (.0012, 2.88),
+        ".SS": (.0006, 2.25), ".SZ": (.0006, 2.25), ".NS": (.0002, .06), ".BO": (.0002, .06), ".L": (.0006, 1.28), ".IL": (.0006, 1.70), ".ST": (.0006, .95), ".OL": (.0006, 1.01), ".CO": (.0006, 1.43),
+        ".SW": (.0006, 1.73), ".WA": (.0006, 1.20), ".TO": (.002, .70), ".V": (.002, .70), ".CN": (.002, .70), ".NE": (.002, .70)} | dict.fromkeys((".PA", ".AS", ".BR", ".MC", ".MI", ".VI", ".DE", ".HE", ".LS", ".IR"), _EURO)
+ELSEWHERE = (.0015, 2.0)    # exchanges that are not in that list
 TAXES = {".L": (.005, 0), ".IR": (.01, 0), ".TW": (0, .003), ".TWO": (0, .003), ".HK": (.001, .001), ".NS": (.001, .001), ".BO": (.001, .001)}   # the state's share of a purchase and of a sale
 log = logging.getLogger(__name__)
 NY = ZoneInfo("America/New_York")
@@ -197,6 +202,25 @@ def _slippage(symbol: str) -> float:
     return s
 
 
+def fee(symbol: str, qty: float, px: float) -> float:
+    """What the broker and the exchange take for one order, in dollars, without the state's share (TAXES)."""
+    n, value = abs(qty), abs(qty) * px
+    if _exchange(symbol) is None:                      # coins
+        return min(max(1.0, .005 * n), .01 * value)
+    suffix = "." + symbol.upper().rpartition(".")[2]
+    if suffix not in EXCHANGES:                        # New York: 0.35 cents a share, at least 35 cents, at most 1% of the value; 0.3 cents a share to the exchange
+        return min(max(.35, .0035 * n), .01 * value) + .003 * n
+    part, least = FEES.get(suffix, ELSEWHERE)
+    return max(part * value, least)
+
+
+def round_trip(symbol: str, notional: float, px: float) -> float:
+    """What getting in and out again costs, as a part of the money in the trade: fees, taxes and the spread. A small trade pays the least amount twice, and that is often more than the idea can bring."""
+    if not notional or not px:
+        return 0.0
+    return 2 * fee(symbol, notional / px, px) / abs(notional) + sum(TAXES.get("." + symbol.upper().rpartition(".")[2], (0, 0))) + 2 * _slippage(symbol)
+
+
 def _terms(symbol: str) -> tuple[float, float] | None:
     """Price and spread for a fill now; None while the market is closed. Asked for before the database is written to: it stays locked for
     everybody else until the answer is there."""
@@ -292,8 +316,8 @@ class SimBroker:
 
     def _fill(self, db, o: SimOrder, px: float, slip: float) -> None:
         px = px * (1 + slip) if o.side == "buy" else px * (1 - slip)
-        fee = min(max(COMMISSION_MIN, COMMISSION_PER_SHARE * abs(o.qty)), 0.01 * abs(o.qty) * px)  # IBKR-style: $1 minimum, 1% maximum
-        fee += abs(o.qty) * px * TAXES.get("." + o.symbol.upper().rpartition(".")[2], (0, 0))[o.side != "buy"]
+        cost = fee(o.symbol, o.qty, px)
+        cost += abs(o.qty) * px * TAXES.get("." + o.symbol.upper().rpartition(".")[2], (0, 0))[o.side != "buy"]
         signed = o.qty if o.side == "buy" else -o.qty
         pos = db.get(SimPosition, o.symbol)
         if pos is None:
@@ -307,8 +331,8 @@ class SimBroker:
             pos.qty = new_qty
             if abs(pos.qty) < 1e-9:
                 db.delete(pos)
-        kv_set(db, "sim_cash", str(self._cash(db) - signed * px - fee))
-        o.status, o.filled_avg_price, o.commission, o.filled_at = "filled", px, fee, utcnow()
+        kv_set(db, "sim_cash", str(self._cash(db) - signed * px - cost))
+        o.status, o.filled_avg_price, o.commission, o.filled_at = "filled", px, cost, utcnow()
 
     def order_by_client_id(self, cid: str) -> dict[str, Any] | None:
         with session() as db:

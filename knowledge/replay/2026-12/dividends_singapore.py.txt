@@ -1,0 +1,93 @@
+import json,gzip,os,re,sys,numpy as np,collections as C,datetime as d,bisect,warnings; warnings.simplefilter("ignore")
+sys.path.insert(0,"../divasia"); f=lambda x:d.datetime.fromtimestamp((x+8*3600e3)/1e3,d.UTC).date().isoformat() if x else None
+A=json.load(open("div.json")); meta=json.load(open("meta.json"))["data"]; M={x["ibmCode"]:x["stockCode"] for x in meta if x.get("ibmCode") and x.get("stockCode")}
+FX={"SGD":1.0,"USD":1.35,"HKD":.173,"AUD":.95,"EUR":1.5,"GBP":1.8,"RMB":.2,"CNY":.2,"JPY":.0105,"MYR":.31,"IDR":.0001,"THB":.041,"NZD":.88,"PHP":.025,"TWD":.044,"CAD":1.05,"INR":.018}
+def cash(p):
+    p=p.upper().replace(",",""); g=re.search(r"\b(SGD|USD|HKD|AUD|EUR|GBP|RMB|CNY|JPY|MYR|IDR|THB|NZD|PHP|TWD|CAD|INR)\s*(\d*\.?\d+)",p)
+    return (g[1],float(g[2])*(.8 if "LESS TAX" in p else 1)) if g else None
+D=C.defaultdict(list); bad=0
+for a in A:
+    t=M.get(a["ibmCode"]); q=cash(a["particulars"] or "")
+    if not t or not a["exDate"]: continue
+    if not q: bad+=1; continue
+    D[(t,f(a["exDate"]))].append((q,f(a["dateAnnc"])))
+P={}
+for g in sorted(os.listdir("px")):
+    try: x=json.load(gzip.open("px/"+g))["chart"]["result"][0]; q=x["indicators"]["quote"][0]; ts=x["timestamp"]
+    except Exception: continue
+    off=x["meta"].get("gmtoffset",28800); P[g[:-3]]=([d.datetime.fromtimestamp(t+off,d.UTC).date().isoformat() for t in ts],q,x["meta"].get("currency","SGD"),
+        {d.datetime.fromtimestamp(e["date"]+off,d.UTC).date().isoformat():e["amount"] for e in ((x.get("events") or {}).get("dividends") or {}).values() if e.get("amount")},
+        [(d.datetime.fromtimestamp(e["date"]+off,d.UTC).date().isoformat(),e["numerator"]/e["denominator"]) for e in ((x.get("events") or {}).get("splits") or {}).values() if e.get("denominator")])
+cnt=C.Counter(x for p in P.values() for x in set(p[0])); days=sorted(x for x,n in cnt.items() if n>=max(40,.25*np.median(list(cnt.values())))); ix={x:i for i,x in enumerate(days)}; nm=sorted(P); N,ND=len(nm),len(days); I={t:i for i,t in enumerate(nm)}
+O,Cl,V,DV=(np.full((N,ND),np.nan) for _ in range(4)); DV[:]=0; AN={}
+for i,t in enumerate(nm):
+    dd,q,cur,yd,sp=P[t]; k=FX.get(cur,1)/1.35
+    for x,o,c,v in zip(dd,q["open"],q["close"],q["volume"]):
+        j=ix.get(x)
+        if j is not None and c and c>0: O[i,j]=o or np.nan; Cl[i,j]=c; V[i,j]=(v or 0)*k
+O[O<=0]=np.nan; O[V==0]=np.nan
+chk=[];lost=0
+for (t,ex),L in D.items():
+    if t not in I or ex<days[0]: continue
+    j=bisect.bisect_left(days,ex)
+    if j>=ND: continue
+    dd,q,cur,yd,sp=P[t]; amt=sum(FX[c]*v for (c,v),_ in L)/FX.get(cur,1)
+    for day,r in sp:
+        if day>ex: amt/=r
+    y=yd.get(ex)
+    if y: chk.append(amt/y)
+    if y and not .67<amt/y<1.5: amt=y            # Yahoo and the exchange disagree: the printed amount is in another unit or a split is missing
+    elif not y and any(abs(r-1)>.01 for day,r in sp if day>ex): lost+=1; continue
+    DV[I[t],j]+=amt; AN[(I[t],j)]=max(a for _,a in L)
+chk=np.array(chk)
+if __name__=="__main__": print(f"{N} shares, {ND} sessions {days[0]}..{days[-1]}, dividends placed {len(AN)}, no amount {bad}, left out {lost}; list/Yahoo middle {np.median(chk):.3f}, within 5%: {100*np.mean(abs(chk-1)<.05):.0f}% of {len(chk)}; Yahoo misses {len(AN)-len(chk)}")
+big=set(x[:-6] for x in os.listdir("../divasia/px") if x.endswith(".SI.gz"))
+def way(i,j,W,out="open"):
+    """from the opening W sessions before j to the opening of j (or the close before it), with dividends"""
+    a=O[i,j-W]
+    if out=="open": return (O[i,j]+DV[i,j-W+1:j+1].sum())/a-1
+    return (Cl[i,j-1]+DV[i,j-W+1:j].sum())/a-1
+cum=np.nancumsum(DV,1)
+def spanall(j,W,out):
+    a=O[:,j-W]; e=O[:,j] if out=="open" else Cl[:,j-1]; hi=j if out=="open" else j-1
+    return (e+(cum[:,hi]-cum[:,j-W]))/a-1
+T20=np.full((N,ND),np.nan); cv=np.nan_to_num(Cl*V); cs=np.cumsum(cv,1); T20[:,20:]=(cs[:,20:]-cs[:,:-20])/20
+cache={}
+def base(j,W,out,floor=.5e6):
+    key=(j,W,out)
+    if key not in cache: cache[key]=(spanall(j,W,out),T20[:,j-W-1]>=floor)
+    return cache[key]
+def lead(i,j,W,out):
+    if j-W-21<0 or j>=ND: return np.nan
+    r,ok=base(j,W,out); ok=ok&np.isfinite(r)&(abs(r)<1.5); ok[i]=False
+    return r[i]-r[ok].mean() if ok.sum()>=15 and np.isfinite(r[i]) else np.nan
+def cases(W=10,lo=3,hi=25,floor=.5e6):
+    R=[]
+    for (i,j),an in AN.items():
+        if j-W-21<0: continue
+        pc=Cl[i,j-W-1]; y=100*DV[i,j]/pc if pc else np.nan
+        if not lo<=y<hi or not T20[i,j-W-1]>=floor: continue
+        if DV[i,j-W+1:j].sum()>0: continue
+        x=lead(i,j,W,"open")
+        if not np.isfinite(x): continue
+        own=[lead(i,j-b,W,"open") for b in (30,45,60,75,90,105,120) if j-b-W-21>=0]; own=[z for z in own if np.isfinite(z)]
+        R.append(dict(t=nm[i],i=i,j=j,day=days[j],y=y,x=100*x,c=100*lead(i,j,W,"close"),own=100*np.mean(own) if own else np.nan,known=an<days[j-W],an=an,big=nm[i] in big,turn=T20[i,j-W-1]))
+    return R
+def say(R,l,k="x"):
+    x=np.array([r[k] for r in R]); ok=np.isfinite(x); x=x[ok]; R=[r for r,o in zip(R,ok) if o]
+    if len(x)<8: print(f"   {l}: only {len(x)}"); return
+    g=C.defaultdict(list); [g[r["day"][:7]].append(v) for r,v in zip(R,x)]; s=np.array([sum(v-x.mean() for v in vs) for vs in g.values()]); se=np.sqrt((s**2).sum())/len(x)
+    print(f"   {l}: n={len(x)} {x.mean():+.2f} (t by month {x.mean()/se:.1f}) mid {np.median(x):+.2f} ahead {100*(x>0).mean():.0f}% worst {x.min():.0f}")
+if __name__=="__main__":
+    R=cases(); K=[r for r in R if r["known"]]; new=[r for r in K if r["day"]>="2010"]; old=[r for r in K if r["day"]<"2010"]
+    print("ALL",len(R),"known at the purchase",len(K))
+    print("2010-2026 KNOWN"); say(new,"RULE"); say(new,"same shares, seven other times","own"); say([r for r in new if r["day"]<"2019"],"2010-18"); say([r for r in new if r["day"]>="2019"],"2019-26"); say([r for r in new if r["day"]>="2021"],"2021-26"); say([r for r in new if r["day"]>="2021"],"2021-26 own normal","own")
+    say([r for r in new if not r["big"]],"shares not in the first look"); say([r for r in new if r["big"]],"shares of the first look"); say(new,"out at the last close with it","c"); say([r for r in new if r["day"]>="2021"],"2021-26 out at the last close","c")
+    say([r for r in R if r["day"]>="2010" and not r["known"]],"announced after the purchase")
+    print("2000-2009 KNOWN"); say(old,"RULE"); say(old,"own normal","own"); say(old,"out at the last close","c"); say([r for r in R if r["day"]<"2010" and not r["known"]],"announced after the purchase")
+    print("BY SIZE of the dividend, known, all years")
+    for a,b in((3,4),(4,5),(5,7),(7,25)): say([r for r in K if a<=r["y"]<b],f"{a}-{b}%")
+    print("BY YEAR"); print("   "+", ".join(f"{y}: {np.mean([r['x'] for r in K if r['day'][:4]==y]):+.1f} ({sum(r['day'][:4]==y for r in K)})" for y in sorted({r["day"][:4] for r in K})))
+    for W in (8,6,4):
+        Q=[r for r in cases(W) if r["known"]]; print("bought",W,"sessions before"); say([r for r in Q if r["day"]>="2010"],"2010-26"); say([r for r in Q if r["day"]>="2021"],"2021-26")
+    json.dump([{k:(v if not isinstance(v,(np.floating,np.integer,np.bool_)) else v.item()) for k,v in r.items()} for r in R],open("cases.json","w"))

@@ -1,7 +1,7 @@
 """Buy a Hong Kong share ten sessions before it goes without a large dividend, sell at the opening of that day. No model.
 Who wants the payment has to buy before a day everybody can see, and the exchange makes companies name that day about two weeks ahead. 609 cases of 2003 to 2014, years nobody had looked at when the rule was
-written: +3.0% against all shares of the same turnover (t 9), every single year above zero; 1,804 cases since 2015: +1.4%, after costs +1.1% (t 5.7), since 2021 +0.7%. In the US and the Nordic countries there is
-no such run. About half comes in the last night: the price falls by only 80 to 90% of the dividend. knowledge/replay/2026-12/hk_dividends.md
+written: +3.0% against all shares of the same turnover (t 9), every single year above zero; 1,804 cases since 2015: +1.4%, but since 2021 little is left after costs, and all of it hangs on the opening price of that day. About half comes in the last night: the price falls by only 80 to 90% of the dividend.
+Only written down (`trade: false`): an order in Hong Kong costs at least HK$18, which is 3.7% in and out for a position of $124. knowledge/replay/2026-12/hk_dividends.md
 The days and amounts come from the exchange's own list, "Dividends & Other Entitlements"."""
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ _read: dict[str, Any] = {"at": None, "rows": []}
 
 
 def _cfg() -> dict[str, Any]:
-    return {"enabled": False, "min_pct": 3.0, "max_pct": 25.0, "min_turnover_hkd": 1e7, "sessions": 10, "at_least": 6, "max_open": 8, "exits": {}} | (load_yaml("strategy.yaml").get(SOURCE) or {})
+    return {"enabled": False, "trade": False, "min_pct": 3.0, "max_pct": 25.0, "min_turnover_hkd": 1e7, "sessions": 10, "at_least": 6, "max_open": 8, "exits": {}} | (load_yaml("strategy.yaml").get(SOURCE) or {})
 
 
 # ---------- the exchange's list ----------
@@ -130,13 +130,16 @@ def run() -> list[int]:
     for x, key, hkd, pct, turn, why in sorted(found, key=lambda f: -f[3]):       # the largest first, for there are only so many places
         tk, day = x["code"], x["ex"]
         seen[key] = {"ex": day.isoformat(), "pct": pct, "turnover_hkd": round(turn), "why": why, "cash": x["cash"]}
+        driver = f"{x['name']} pays HK${hkd:.3g} a share, {pct:g}% of the price; from {day:%d %B %Y} a buyer no longer gets it"
+        if why == "we hold it" or not why and not c["trade"]:
+            if ledger.reject(tk, "long", SOURCE, why or "only written down: at our size the fees take more than it brings", driver) is None:       # no price just now: on the next pass
+                seen.pop(key)
+                continue
+            seen[key]["why"] = why or "only written down"
         with session() as db:                                 # marked as seen together with the trade, or not at all
             kv_set(db, KEY, json.dumps(seen))
-            if why:
-                if why == "we hold it":
-                    ledger.reject(tk, "long", SOURCE, why, f"{x['name']} pays {pct:g}% of its price, last day with it before {day:%d %B %Y}")
+            if seen[key]["why"]:
                 continue
-            driver = f"{x['name']} pays HK${hkd:.3g} a share, {pct:g}% of the price; from {day:%d %B %Y} a buyer no longer gets it"
             days = sum((opens + dt.timedelta(days=k)).weekday() < 5 for k in range(1, (day - opens).days + 1))        # the desk counts weekdays abroad; holidays are weekdays there
             th = Thesis(ticker=tk, security_type=SOURCE, direction="long", tier="small", probability=.6, expected_move_pct=5, horizon_days=(day - opens).days + 1, checks=[], catalysts=[], driver=driver,
                         mechanism="Who wants the payment has to buy before a day everybody can see. Rule counted on 2,413 cases since 2003; no model opinion.", kill_criteria=["The dividend is withdrawn or its day is moved"],

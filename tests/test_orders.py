@@ -607,3 +607,18 @@ def test_a_trade_for_a_fixed_day_ends_on_it_however_late_it_was_filled(world, mo
         assert execution._day_is_near(th) is None
         clock["now"] = dt.datetime(2027, 1, 5, 14, 31)
         assert "too late" in execution._day_is_near(th)
+
+
+def test_an_opinion_must_be_worth_its_costs(world, monkeypatch):
+    th = db.Thesis(ticker="1234.HK", direction="long", tier="small", probability=.56, expected_move_pct=9, meta={"source": "readers"})
+    monkeypatch.setattr(simbroker, "_slippage", lambda s: .002)
+    said = execution._not_worth_its_costs(th, "readers", 124.0, 1.24)
+    assert len(said) == 1 and "4.3% of $124" in said[0] and "good for 3.1%" in said[0]
+    assert execution._not_worth_its_costs(th, "readers", 1500.0, 1.24) == []                 # large enough
+    assert execution._not_worth_its_costs(th, "hk_unlock", 124.0, 1.24) == []                # a tested rule decides for itself
+    th.ticker = "XYZ"
+    assert execution._not_worth_its_costs(th, "readers", 124.0, 20.0) == []                  # New York is cheap
+    th.meta, th.probability = {"armed_fired": "x"}, .4
+    assert execution._not_worth_its_costs(th, "opus", 124.0, 20.0) == []
+    th.ticker = "1234.HK"
+    assert "4.3%" in execution._not_worth_its_costs(th, "opus", 124.0, 1.24)[0]

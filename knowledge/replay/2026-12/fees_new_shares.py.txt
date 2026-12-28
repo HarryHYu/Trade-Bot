@@ -1,0 +1,21 @@
+src=open("t.py").read(); exec(src[:src.index("for n,lo,hi,cost,fee in")])
+Q=[c for c in cases if c[3]>=20e6]; ds=[str(d) for d in D]; out=[]
+for c in Q:
+    i,k,w,_,atr=c; rng=2*atr/Of[i,k]
+    if rng<.26 or ds[k]<"2018": continue
+    wide=rng>=.4; h=10 if w=="S" else 5; t=trade(c,h,2,0,1.0 if wide else .5)
+    if t is None or not np.isfinite(t): continue
+    out.append([T[i],ds[k],w,round(rng,3),round(float(t),4),min(.015,(.0075 if wide else .0025)/rng),h])
+
+import collections
+def slip(i,k):
+    c=np.array(Cf[i,max(k-126,0):k],float); c=c[np.isfinite(c)&(c>0)]; r=abs(c[1:]/c[:-1]-1)
+    return float(np.clip(.05*r.mean(),.0005,.01)) if len(r)>5 else .003
+ix={t:i for i,t in enumerate(T)}; dx={d:k for k,d in enumerate(ds)}
+for nm,g in (("26 to 40",[x for x in out if x[3]<.4]),("40 and more",[x for x in out if x[3]>=.4])):
+    for how in ("0.6% a trade","real fees at our size"):
+        y=collections.defaultdict(list); net=[]; al=[]
+        for x in g:
+            i,k=ix[x[0]],dx[x[1]]; n=x[5]*1e4; q=n/float(Of[i,k]); a=.006 if how[0]=="0" else 2*(min(max(.35,.0035*q),.01*n)+.003*q)/n+2*slip(i,k); net.append(x[4]-a); al.append(a); y[x[1][:4]].append((x[4]-a)*x[5]*100)
+        z=[sum(b) for a,b in y.items() if a>="2021"]; m=[v for v,x in zip(net,g) if x[1]>="2021"]
+        print(f"{nm}, {how}: {len(g)} trades, costs {100*np.mean(al):.2f}%, a trade {100*np.mean(net):+.1f}% (2021 on {100*np.mean(m):+.1f}%, {len(m)/6:.0f} a year), size {100*np.mean([x[5] for x in g]):.2f}%, a year since 2021 {np.mean(z):+.2f}% ({min(z):+.1f} to {max(z):+.1f}), 2026 {sum(y['2026']):+.1f}%")

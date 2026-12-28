@@ -3,6 +3,7 @@ max_risk_per_trade_pct: 0.5        # max loss at stop, % of equity (many small t
 tier_risk_multiplier: {small: 0.5, standard: 1.0, big: 1.5}
 fractional_shares: true            # the simulator can hold fractions; turn off for a broker that cannot short them
 max_position_pct: 8                # max notional in one name, % of equity
+min_gain_after_costs_pct: 1.5      # an opinion (not a tested rule) must still be good for this much after fees, taxes and spread at the size it would get
 max_gross_exposure_pct: 120
 max_open_positions: 30             # the rule trades are 1 to 1.5% of the account each; the exposure limits above and dry powder below are the real brake
 max_reader_positions: 14           # of those; the readers' edge is not proven, so they may not fill every slot

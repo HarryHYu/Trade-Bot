@@ -55,7 +55,8 @@ Somebody who had not seen my programs counted everything again, with a plan writ
 - **Everything hangs on the opening.** On the day itself the share opens too high and falls 0.8% until 10:30. Sold at the close of that day, or at the last close before, nothing is left (-0.1% since 2021).
 - One trade swings by 7.7%, and since two in three fall into May and June there are only about six independent seasons since 2021.
 
-So it runs at **half the usual size** (about 1.25% of the account each), as a trial. What decides is what the opening really pays us.
+**And then the fees.** An order in Hong Kong costs at least HK$18 ($2.30) with a cheap broker (price list of Interactive Brokers, read on 28 December 2026). For a position of $124 that is 3.7% in and out, for one of $800 still 0.6%, and 0.2% tax comes on top.
+For an account of $10,000 nothing is left. So the rule only **writes its cases down** (`trade: false`); looked at again on 15 July 2027.
 
 ## In the bot
 `src/tradebot/hkdividends.py`, block `hk_dividend` in `config/strategy.yaml`. Days and amounts come from the exchange's own daily list, "Dividends & Other Entitlements" (www3.hkexnews.hk/reports/doe/eent.htm). The paper account takes 10% off every Hong Kong dividend.
