@@ -1,19 +1,19 @@
 {
- "at": "2026-12-28T14:53:20",
- "started": "2026-12-28T12:51:20",
- "code": "a1881c9af7",
+ "at": "2026-12-28T15:02:38",
+ "started": "2026-12-28T15:00:38",
+ "code": "a3e7875e6a",
  "items_24h": {
-  "notices/HK": 253,
+  "notices/HK": 264,
   "notices/AU": 166,
   "notices/NORDIC": 119,
   "notices/JP": 113,
   "news/consumer-heat": 99,
-  "news/cyber": 74,
-  "news/strikes": 64,
-  "news/supply-shocks": 61,
+  "news/cyber": 75,
+  "news/strikes": 66,
+  "news/supply-shocks": 60,
   "news/Hong Kong AI shares lock-up January 2027": 56,
-  "news/oil-supply": 50,
-  "gnews-oil": 43,
+  "news/oil-supply": 49,
+  "gnews-oil": 48,
   "news/box-office": 40,
   "news/chips": 40,
   "news/trade-rules": 40,
@@ -23,8 +23,8 @@
   "news/recalls": 25,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
+  "sec/6-K": 24,
   "steam/players": 24,
-  "sec/6-K": 23,
   "news/IREN financing": 22,
   "gnews-roblox": 21,
   "news/datacenters": 20
@@ -36,17 +36,19 @@
   "evaluated/dismissed": 5,
   "evaluated/filtered": 4,
   "filing/reviewed": 3,
-  "official/new": 1,
-  "official/reviewed": 86,
+  "official/new": 2,
+  "official/reviewed": 85,
   "recap_or_promo/reviewed": 1,
+  "rumour/new": 1,
   "rumour/reviewed": 13,
+  "witness/new": 1,
   "witness/reviewed": 2
  },
  "decisions_24h": {
   "card_joined": 84,
-  "card_made": 144,
+  "card_made": 148,
   "card_read": 24,
-  "card_repeat": 17,
+  "card_repeat": 18,
   "emergency_check": 4,
   "evaluated": 39,
   "fast_lane": 3,
@@ -64,12 +66,12 @@
  },
  "spend_24h": {
   "direct": [
-   11,
-   1.039
+   12,
+   1.165
   ],
   "dossier": [
-   165,
-   0.258
+   174,
+   0.272
   ],
   "evaluate": [
    39,
@@ -84,8 +86,8 @@
    0.0
   ],
   "explore": [
-   1259,
-   3.544
+   1399,
+   4.003
   ],
   "explore_lookup": [
    159,
@@ -128,27 +130,27 @@
    0.017
   ],
   "triage": [
-   1704,
-   0.473
+   1723,
+   0.477
   ]
  },
  "items_1h": {
-  "news/supply-shocks": 9,
-  "notices/HK": 9,
-  "news/consumer-heat": 7,
-  "notices/NO": 6,
+  "notices/HK": 15,
+  "gnews-oil": 8,
+  "news/consumer-heat": 8,
+  "news/supply-shocks": 8,
+  "news/cyber": 6,
   "news/Icahn Enterprises exchange offer": 5,
   "news/Icahn Enterprises tender results": 5,
-  "news/cyber": 5,
+  "news/strikes": 5,
   "news/Strategy 8-K preferred repurchase": 4,
   "news/trade-rules": 4,
-  "gnews-oil": 3,
+  "notices/NO": 4,
   "news/Strategy 8-K bitcoin sold": 3,
-  "news/chips": 3,
-  "news/datacenters": 3,
-  "news/strikes": 3,
   "news/takeovers": 3,
   "news/Bass Pro Sportsman's Warehouse FTC": 2,
+  "news/CoreWeave equity offering": 2,
+  "news/chips": 2,
   "news/oil-supply": 2,
   "news/recalls": 2,
   "news/short-reports": 2,
@@ -156,26 +158,36 @@
   "sec/8-K": 2,
   "gnews-roblox": 1,
   "news/Baltic Exchange tanker report TD3C": 1,
-  "news/Bloom Energy Oracle": 1,
-  "news/Bloom Energy order cancel": 1
+  "news/Bloom Energy 8-K": 1,
+  "news/Bloom Energy 8-K order": 1
  },
  "leads_1h": {
   "emergency/dismissed": 1,
-  "official/new": 1,
-  "official/reviewed": 5
+  "official/new": 2,
+  "official/reviewed": 5,
+  "rumour/new": 1,
+  "witness/new": 1
  },
  "decisions_1h": {
-  "card_made": 2,
+  "card_made": 6,
+  "card_repeat": 1,
   "emergency_check": 1,
   "evaluated": 2,
   "fast_lane": 1,
   "hedge": 2,
-  "inbox_imported": 1,
   "lead_dismissed": 1,
   "proposal_blocked": 1,
   "submitted": 8
  },
  "spend_1h": {
+  "direct": [
+   1,
+   0.125
+  ],
+  "dossier": [
+   9,
+   0.014
+  ],
   "evaluate": [
    2,
    0.059
@@ -183,6 +195,10 @@
   "evaluate_emergency": [
    1,
    0.008
+  ],
+  "explore": [
+   140,
+   0.458
   ],
   "research_fast": [
    1,
@@ -193,13 +209,13 @@
    0.002
   ],
   "triage": [
-   88,
-   0.024
+   96,
+   0.026
   ]
  },
- "untriaged": 1,
+ "untriaged": 6,
  "missions_24h": {
-  "done": 164
+  "done": 173
  },
  "missions_waiting": 0,
  "opus_queue": {
@@ -219,7 +235,13 @@
   "halted_last_month": 279,
   "doubled_last_month": 3,
   "filings_on_file": 48,
-  "hk_unlocks_seen": 5,
+  "hk_unlocks_seen": {
+   "6651.HK": "2026-12-29: only 0 shares to borrow",
+   "6600.HK": "2026-12-29: only 0 shares to borrow",
+   "2657.HK": "2026-12-29: too little traded",
+   "3317.HK": "2026-12-29: already short on another idea",
+   "2671.HK": "2026-12-29: too little traded"
+  },
   "orders_to_make": {}
  },
  "theses_24h": [
@@ -352,28 +374,28 @@
  ],
  "allowance_usd": {
   "day": 25.69,
-  "left": 14.09,
+  "left": 13.49,
   "readers": 3.25,
-  "explore": 2.52,
+  "explore": 1.93,
   "evaluate": 0.87,
   "research": 5.31,
   "review": 1.28
  },
  "cards_24h": {
-  "made": 144,
+  "made": 148,
   "by": {
-   "free": 26,
+   "free": 27,
    "sonnet": 39,
    "event": 27,
    "chain": 15,
-   "link": 26,
+   "link": 29,
    "theme": 3,
    "security": 8
   },
   "now": {
    "ready": 42,
    "out": 32,
-   "new": 55,
+   "new": 59,
    "read": 15
   },
   "empty": {
@@ -385,18 +407,14 @@
   },
   "waiting": 91
  },
- "borrow_list": 18843,
+ "borrow_list": 18870,
  "borrow_lists_abroad": {
   "HK": 705,
   "T": 748,
-  "AX": 0
+  "AX": "199 rows, whole, BHP missing"
  },
  "disk_free_gb": 91.2,
  "errors_since_start": {
-  "tradebot.collectors._safe_page:250 WARNING": 9,
-  "tradebot.borrow.load:110 WARNING": 5,
-  "apscheduler.scheduler._process_jobs:1199 WARNING": 1,
-  "tradebot.telegram.listen_forever:484 ConnectError": 1,
-  "tradebot.telegram.go:98 ConnectError": 1
+  "tradebot.borrow.load:111 WARNING": 1
  }
 }
