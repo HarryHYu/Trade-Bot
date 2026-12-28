@@ -1,0 +1,74 @@
+import sys; sys.path.insert(0,"/tmp/claude-0/s/995571481561/scratchpad/tests")
+from bt import *
+import json,gzip,pickle
+from cand import rev,ast,last,M
+S="/tmp/claude-0/s/995571481561/scratchpad/tests/"
+V=json.load(open("verdict.json")); L=[e for e in json.load(open("cand.json")) if V[e["acc"]]=="ok"]
+lines=C.defaultdict(set)
+for v in json.load(open(S+"usforms/tickers.json")).values():
+    if v["ticker"] in TI: lines[int(v["cik_str"])].add(TI[v["ticker"]])
+for c,m in M.items():
+    for t in m[3]:
+        if t in TI: lines[c].add(TI[t])
+code=C.defaultdict(set)
+for c in lines:
+    if c in M: code[M[c][2]].add(c)
+same=C.defaultdict(set)
+for e in json.load(open("ev103.json")): same[e[6]].add(e[0])
+def build(shift=0,min_usd=2e6):
+    """list of cases: {e, j, rivals:[(ticker, cik)]}; shift: sessions added to the entry day"""
+    out=[]; lastj={}; W=C.Counter()
+    for e in sorted(L,key=lambda e:e["t"]):
+        j=first_after(e["day"]); s=j-1
+        if j>=ND or s<25: W["edge"]+=1; continue
+        k=lastj.get(e["sic"])
+        if k is not None and j-k<60: W["within 60 sessions of another in the code"]+=1; continue
+        lastj[e["sic"]]=j; r=[]
+        for c in code[e["sic"]]-same[e["acc"]]:
+            I=[i for i in lines[c] if np.isfinite(TO[i,s])]
+            if not I: continue
+            i=max(I,key=lambda i:TO[i,s])
+            if P[i,s]>=5 and TO[i,s]>=min_usd: r.append((T[i],c))
+        if not r: W["no rival"]+=1; continue
+        out.append(dict(e=e,j=j,riv=r))
+    return out,W
+def run(cases,holds=(5,20,60),min_usd=2e6,shift=0,pick=None):
+    ev=[]
+    for n,c in enumerate(cases):
+        j=c["j"]+shift
+        if not 26<=j<ND: continue
+        for t,k in (pick(c) if pick else c["riv"]): ev.append(dict(t=t,day=DAYS[j-1],side=1,g=n))
+    R=score(ev,holds=holds,min_px=5 if not shift else 1,min_usd=min_usd if not shift else 0); by=C.defaultdict(list)
+    for r in R: by[r["g"]].append(r)
+    out=[]
+    for n,v in by.items():
+        h={}
+        for q in holds:
+            x=[r["h"][q] for r in v if q in r["h"]]
+            if x: h[q]=tuple(np.mean([y[k] for y in x]) for k in range(3))
+        if h: out.append(dict(case=cases[n],n=n,entry=v[0]["entry"],week=v[0]["week"],h=h,k=len(v),each={r["t"]:{q:r["h"][q][0] for q in r["h"]} for r in v}))
+    return out
+def closest(c):
+    e=c["e"]
+    if not e["rev"]: return []
+    q=[(abs(np.log(max(x,1)/e["rev"])),t,k) for t,k in c["riv"] if (x:=last(rev,k,e["fd"],30,800)) and x>0]
+    return [min(q)[1:]] if q else []
+def before(cases,n=5):
+    """5 sessions up to the last close before entry, against 40 alike chosen before those sessions"""
+    out=[]
+    for c in cases:
+        s=c["j"]-1; b=s-n; x=[]
+        for t,_ in c["riv"]:
+            i=TI[t]; ok=(P[:,b]>=5)&(TO[:,b]>=2e6)&np.isfinite(SW[:,b])&np.isfinite(M20[:,b])&np.isfinite(CL[:,s]); ok[i]=False; idx=np.where(ok)[0]
+            if not(np.isfinite(SW[i,b]) and np.isfinite(M20[i,b]) and TO[i,b]>0 and np.isfinite(CL[i,b])): continue
+            f=[np.log(SW[idx,b]+1e-4),np.log(TO[idx,b]),np.clip(M20[idx,b],-.6,1)]; g=[np.log(SW[i,b]+1e-4),np.log(TO[i,b]),np.clip(M20[i,b],-.6,1)]
+            near=idx[np.argsort(sum(((a-q)/(a.std()+1e-9))**2 for a,q in zip(f,g)))[:40]]
+            r=CL[i,s]/CL[i,b]-1; x.append((np.clip(r,-.6,.6)-np.nanmean(np.clip(CL[near,s]/CL[near,b]-1,-.6,.6)),r,0))
+        if x: out.append(dict(case=c,entry=DAYS[c["j"]],week=d.date.fromisoformat(DAYS[c["j"]]).isocalendar()[:2],h={n:tuple(np.mean([y[k] for y in x]) for k in range(3))}))
+    return out
+if __name__=="__main__":
+    A,W=build(); few=[c for c in A if len(c["riv"])<=8]; many=[c for c in A if len(c["riv"])>8]
+    print("cases",len(L),dict(W),"few",len(few),"many",len(many),"rivals in few",sum(len(c["riv"]) for c in few))
+    RF,RM,RC=run(few),run(many),run(A,pick=closest)
+    show(RF,"FEW sellers (MAIN=20d)"); show(RM,"MANY sellers"); show(RC,"closest in sales, all codes"); show(before(few),"5 sessions BEFORE, few"); show(before(many),"5 sessions BEFORE, many")
+    pickle.dump((RF,RM,RC),open("res.pkl","wb"))

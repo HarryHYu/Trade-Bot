@@ -248,3 +248,19 @@ def test_who_depends_on(monkeypatch):
     monkeypatch.setattr(depends.datatools, "_efts", lambda ask, turns=3: {"hits": [], "total": {"value": 0}})
     assert "Only companies listed in America" in depends.who_depends_on("Kioti") and depends.who_depends_on(None).startswith("name:")
     assert "who_depends_on" in explore.FREE_SYSTEM and "who_depends_on" in explore._FUNCS and any(t["name"] == "who_depends_on" for t in explore.EXPLORER_TOOLS)
+
+
+def test_headlines_about_a_customer(monkeypatch):
+    monkeypatch.setattr(depends, "table", lambda: {"SK Hynix": {"FORM": [24.5, "20260930", "Formfactor"]}, "Hapag-Lloyd": {"GSL": [21.0, "20251231", "Global Ship"], "XX": [16.0, "20251231", "Small part"]},
+                                                   "Ford": {"DAN": [32.0, "20251231", "Dana"]}, "Shell": {"RIG": [12.0, "20251231", "Transocean"]}})
+    out = depends.alarms([("SK Hynix seeks Korean probe card suppliers as HBM demand surges - digitimes", "https://a"), ("SK hynix reportedly seeks Korean probe card suppliers as HBM demand surges - Other", "https://b"),
+                          ("Hapag Lloyd cancels orders for six ships", "https://c"), ("He could not afford it: stores shut", "https://d"), ("Shell shuts plant", "https://e"), ("Nice weather in Seoul - SK Hynix", ""), (None, None),
+                          ("Ford halts F-150 production", "https://f"), ("Ford cuts orders in Spain", ""), ("Ford strike looms at Kentucky factory", ""), ("Ford shuts Cologne plant next summer", "")])
+    assert [x.split(" | ")[1] for x in out] == ["Hapag-Lloyd brings Global Ship (GSL) 21% of its sales", "SK Hynix brings Formfactor (FORM) 24.5% of its sales"] + ["Ford brings Dana (DAN) 32% of its sales"] * 3
+    monkeypatch.setattr(depends, "table", lambda: {})
+    assert depends.alarms([("Ford halts F-150 production", "")]) == []
+
+
+def test_the_table_of_customers_is_there():
+    t = depends.table()
+    assert t["SK Hynix"]["FORM"][0] > 20 and len(t) > 150 and all(0 < v[0] <= 100 for who in t.values() for v in who.values())

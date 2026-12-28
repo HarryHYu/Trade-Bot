@@ -66,3 +66,24 @@ Looking for unusual links stays part of the work. Only the free pass is gone. Sc
 - `LEDGER_DIR=<ledger> uv run python scripts/score_linked.py <labels.json> 2026-12-24` counts and applies the rule; `tests/test_score_linked.py` holds it fixed.
 
 The sorting of 24 December is kept in `linked_labels.json` (idea, ticker and day; first sorter, second sorter).
+
+## Does a company gain when its listed rival goes bankrupt? (28 December 2026)
+
+Asked because a scout found the Korean tractor maker TYM, whose rival Daedong is in trouble. Rule and guess (+0.3% in 20 sessions, "fails") were written down before any price was loaded.
+
+- Cases: the SEC papers of October 2017 to November 2026 in which a listed company of some size reports its own bankruptcy (8-K, item 1.03; every paper read, the verdict frozen before scoring). Rivals: the other listed companies with the same four-figure industry code, $5 and $2 million a day or more. Bought at the first opening after the paper, measured against the 40 shares most alike.
+
+| | Cases | 20 sessions | 60 sessions |
+|---|---|---|---|
+| One to eight rivals in the code (the rule) | 102 | +0.1% (middle -0.7%, t 0.1) | +0.5% (t 0.4) |
+| More than eight rivals | | +0.3% | |
+| The one rival closest in sales | | +0.7% | |
+| Competitors named in the bankrupt company's own reports (second look, chosen after the first result) | 53 | +0.7% (t 0.5) | +4.1% (t 1.6) |
+
+- **Failed.** Asked for: +1%, t 2.7, 40 cases, the same sign in both halves (it was -0.1% before July 2024, +0.9% after).
+- The paper comes two days after the court (middle case), and 47 of the 102 had reported a default or a delisting in the 90 days before. The gain, where there is one, is spread over months in which everybody watches the rival die.
+- The +4.1% of the named competitors rests on a few cases (Avis after Hertz +37%). Looked at afterwards: a mark for later, not a trade.
+- Not in the table: rivals that have since been bought or gone under themselves.
+- TYM stays on paper.
+
+Script: `score_rival_court.py.txt`.

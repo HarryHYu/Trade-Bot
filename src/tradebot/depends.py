@@ -4,16 +4,19 @@ while a listed landlord had written that 90% of its sales came from that very fi
 from __future__ import annotations
 
 import datetime as dt
+import json
 import re
 import time
+from pathlib import Path
 from typing import Any
 
 from . import datatools, papers
+from .config import get_settings
 from .db import utcnow
 
 FORMS = "10-K,10-Q,20-F,40-F,S-1,F-1,S-4,424B4"
 ASKED = ('"of our revenue"', '"accounted for"', '"our customers"')      # three ways a report speaks of whom it lives on; a company found by several of them comes first
-MONEY = re.compile(r"revenue|sales|customer|purchas|supplier|suppl(?:y|ies)|\brent|tenant|lease|receivable|backlog|distribut|licen[cs]|lender|royalt|contract", re.I)
+MONEY = re.compile(r"revenue|sales|customer|purchas|supplier|suppl(?:y|ies)|\brent|tenant|lease|receivable|backlog|distribut|licen[cs]|lender|royalt|contract|agreement|depend|\brel(?:y|ies|iance)\b|exclusive|\bsole", re.I)
 NOT_A_TIE = re.compile(r"compet|formerly|previously served|\bserved (?:as|on)|director of|board of|peer group|non-executive|chief (?:executive|financial)|years? of experience|comparator", re.I)
 OPENED, PATIENCE, SIZED = 14, 60.0, 8
 
@@ -21,7 +24,8 @@ OPENED, PATIENCE, SIZED = 14, 60.0, 8
 def _said(text: str, name: str) -> tuple[float | None, bool, str] | None:
     """The passage that says most about the tie: the share in per cent that stands with the name, whether it is about money at all, and the words."""
     best: tuple[tuple[bool, bool, float], tuple[float | None, bool, str]] | None = None
-    for m in list(re.finditer(r"\W{1,3}".join(re.escape(x) for x in name.split()), text, re.I))[:400]:
+    big = re.sub(r"\W", "", name)[:1].isupper()             # "E-Store" is a company, "e-store" is a shop on the net
+    for m in list(m for m in re.finditer(r"\W{1,3}".join(re.escape(x) for x in re.findall(r"\w+", name)), text, re.I) if not big or m[0][0].isupper())[:400]:        # "Thrombin-JMI" is also written "Thrombin JMI"
         a = max(m.start() - 260, 0)
         a = max(a, text.rfind(". ", a, m.start()) + 2 if ". " in text[a:m.start()] else a)
         z = text.find(". ", m.end() + 20, m.end() + 300)
@@ -40,7 +44,7 @@ def who_depends_on(name: str, days: int = 400) -> str:
     """Every American-listed company whose reports name this one, those that say how much of their business it is first."""
     from . import company
     name = " ".join(re.sub(r"[\"“”]", " ", name or "").split())
-    if len(name) < 3:
+    if len(re.sub(r"\W", "", name)) < 3:
         return "name: the company, brand, plant or programme that something has happened to, as a report would write it (\"Nscale\", not \"Nscale Global Holdings Limited\")"
     today, by, failed = utcnow().date(), {}, 0
     for extra in ASKED:
@@ -74,7 +78,7 @@ def who_depends_on(name: str, days: int = 400) -> str:
         if got and got[1]:
             told.append((got[0], e["who"], p, got[2]))
         else:
-            only.append(e["who"])
+            only.append(e["who"] + (f" (\"{got[2][:160]}\")" if got and len(only) < 4 else "" if got else " (the words were not found again in its paper)"))
     told.sort(key=lambda x: -(x[0] if x[0] is not None else -1.0))
     L = [f"{len(by)} companies name \"{name}\" in reports of the last {days} days. The per cent is the first one that stands beside the name: read the sentence, it may be of another customer or another year."]
     for n, (share, who, p, words) in enumerate(told):
@@ -86,12 +90,54 @@ def who_depends_on(name: str, days: int = 400) -> str:
                 size = " | size not known: ask company"
         L.append(f"- {f'{share:g}%' if share is not None else 'no per cent'} | {who}{size} | {p[3]} of {p[2]} | {p[4]}\n   \"{words[:420]}\"")
     if only:
-        L.append("Name it only as a rival, in a person's career or in passing: " + "; ".join(only[:12]))
+        L.append("Name it, but not in a sentence about business with it (a rival, a person's career, a list): " + "; ".join(only[:12]))
     if shut:
         L.append(f"Not opened, so nothing is known about them: {'; '.join(shut[:12])}" + (f" and {len(shut) - 12} more" if len(shut) > 12 else ""))
     if failed:
         L.append("Part of the search did not answer: the list may lack some.")
     return "\n".join(L)
+
+
+# ---------- the other way round: a headline about somebody on whom a small listed company hangs ----------
+# On 24 December the feed held "SK Hynix seeks Korean probe card suppliers". Triage tied it to a Korean toolmaker and called it unimportant; FormFactor has 24.5% of its sales from SK Hynix.
+
+BUSINESS = re.compile(r"\b(?:suppliers?|vendors?|supply (?:deal|contract|chain)|sourc(?:e|es|ing)|in-?house|contracts?|orders?|tender|bankrupt\w*|chapter 11|insolven\w*|default\w*|cash crunch|cancel\w*|terminat\w*|scrap(?:s|ped)?|halt\w*|paus(?:e|es|ed)|suspend\w*|"
+                      r"shut(?:s|ting|down)?|clos(?:es|ing|ure|ures)|strikes?|walkouts?|lay-?offs?|cuts? (?:production|output|orders|spending|capex|jobs)|production|plants?|destock\w*|inventor(?:y|ies)|delist\w*|drops?|dropped|switch\w*|replac\w*|renew\w*|exclusive\w*|partner\w*|"
+                      r"expan(?:d|ds|sion)|capex|builds?|stores?|ban(?:s|ned)?|tariffs?|outage|cyber\w*|fire|explosion|merger?|acquires?|takeover|buyout|spin-?off)\b", re.I)
+PER_NAME, ALARMS = 3, 40
+
+
+def table() -> dict[str, dict[str, list[Any]]]:
+    """Customer -> {ticker: [per cent of its sales, last day of the period, company]}; made by scripts/customers_table.py."""
+    f = Path(get_settings().knowledge_dir) / "who_hangs_on_whom.json"
+    try:
+        return json.loads(f.read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def alarms(titles: list[tuple[str, str]], least: float = 20.0) -> list[str]:
+    """Out of (headline, address): those about the business of a customer that brings a listed company a fifth of its sales or more, rare names first."""
+    small = {n: sorted(((t, v[0], v[2]) for t, v in who.items() if v[0] >= least), key=lambda x: -x[1]) for n, who in table().items()}
+    small = {n: v for n, v in small.items() if v and len(n) > 1}
+    if not small:
+        return []
+    find = re.compile(r"(?<![\w-])(" + "|".join(sorted((r"[\s-]?".join(re.escape(w) for w in re.split(r"[\s-]+", n)) for n in small), key=len, reverse=True)) + r")(?![\w-])", re.I)
+    same = lambda s: re.sub(r"[\s-]+", "", s).lower()
+    names, got, seen = {same(n): n for n in small}, {}, set()
+    for title, url in titles:
+        said = re.sub(r"\s[-|\u2013]\s[^-|\u2013]{2,40}$", "", " ".join((title or "").split()))                 # without the name of the paper: "- Bloomberg"
+        for m in find.finditer(said):
+            n = names[same(m[1])]
+            if not m[1][0].isupper() or not BUSINESS.search(said[:m.start()] + " " + said[m.end():]) or (key := frozenset(re.findall(r"\w{5,}", said.lower()))) in seen:
+                continue
+            if any(len(key & old) > 0.6 * min(len(key), len(old)) for old in seen if key and old):                         # the same story in another paper
+                continue
+            seen.add(key)
+            got.setdefault(n, []).append((said[:150], url or ""))
+            break
+    rows = [(len(v), n, t, u) for n, v in got.items() for t, u in v[:PER_NAME]]
+    return [f"- {t} | {n} brings " + ", ".join(f"{who} ({tick}) {p:g}% of its sales" for tick, p, who in small[n][:4]) + f" | {u}" for _, n, t, u in sorted(rows)[:ALARMS]]
 
 
 TOOL = {"name": "who_depends_on", "description": "The shortest way from a thing that has happened to the small company it is BIG for. Give the name of the company, brand, plant, programme or agency that is in trouble, in a boom, on strike, "

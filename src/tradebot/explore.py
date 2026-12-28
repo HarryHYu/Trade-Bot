@@ -271,12 +271,17 @@ def _context() -> str:
                            .order_by(Lead.priority.desc()).limit(80)).all()
         odd = db.execute(select(Lead.theme, Item.title, Item.url).join(Item, Item.id == Lead.item_id).where(Lead.created_at >= now - dt.timedelta(hours=36), func.json_extract(Item.triage, "$.odd") == 1)
                          .order_by(Lead.id.desc()).limit(25)).all()
+        heads = db.execute(select(Item.title, Item.url).where(Item.observed_at >= now - dt.timedelta(hours=14)).order_by(Item.id.desc()).limit(8000)).all()
         found = db.scalars(select(Card).where(Card.created_at >= now - dt.timedelta(days=3)).order_by(Card.surprise.desc(), Card.id.desc()).limit(40)).all()
     recent = _stories()
     parts = [f"NOW: {now:%d %b %Y %H:%M} UTC"]
     if odd:
         parts.append("\nSTRANGE THINGS (seen in the feed in the last day and a half; nobody knows yet what they mean):")
         parts += [f"- {theme} | {(title or '')[:150]} | {url or ''}" for theme, title, url in odd]
+    if hangs := depends.alarms([(t, u) for t, u in heads]):
+        parts.append("\nHEADLINES ABOUT SOMEBODY ON WHOM A LISTED COMPANY HANGS (code found the name; most of them mean nothing for that company. Where the event could change what the customer buys from it, that is a good 'link' mission: read the "
+                     "original in its own language first, a headline often says the opposite):")
+        parts += hangs
     if found:
         parts.append("\nWHAT THE SCOUTS FOUND LATELY (surprise 1 to 5; on their way to the readers, so do not research them again: use them for links):")
         parts += [f"- [{c.surprise}] {c.ticker or 'nothing listed yet'}: {c.boxes.get('what', '')[:220]}" for c in found]
