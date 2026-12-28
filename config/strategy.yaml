@@ -128,6 +128,22 @@ hk_dividend:
   max_open: 8
   exits: {stop_pct: 20, breakeven_at_r: 99, trail_activate_r: 99, target_r_min: 10, risk_multiplier: 0.5}   # about 1.25% of the account; a stop between 10 and 20% changes nothing
 
+# Short a listed fund while it sells new shares to its own holders, from the second session after the record day to the opening of the last day (fundrights.py). The small model reads the two days out of the papers,
+# code checks them (72 old papers: no wrong day, no false find; it found 17 wrong record days in our own list, which also lacked twelve offers). Against the 20 most similar funds, distributions paid: +2.7% since 2018 (91 cases,
+# t 5.1; +1.8% in the 34 since 2025), +5.0% in 2004 to 2017 (41, t 5.4, pass mark written before). First real fees on 28 December 2026: 359 of 392 funds at 10% a year or less; in those +2.9% (87 cases), about +2.1% after
+# trading costs and the loan. Begun a session later: +2.6%. The Cornerstone funds (CLM, CRF) went against it: -2.9% in 8 cases. About 15 offers a year, 17 sessions each.
+# Judged at 25 closed trades or on 30 June 2028: stays with +1.5% or more against the market after costs and fees.
+fund_rights:
+  enabled: true
+  trade: true
+  min_price: 3
+  min_dollar_volume_usd: 1000000
+  max_borrow_fee_pct: 10
+  at_least: 5                    # sessions left until the last day
+  at_latest: 8                   # sessions after the usual first one
+  max_open: 4
+  exits: {stop_pct: 10, breakeven_at_r: 99, trail_activate_r: 99, target_r_min: 10, risk_multiplier: 1.0}   # about 5% of the account
+
 # A share in the five sessions from the first morning without a large dividend (payouts.py), without any model: behind the market by 1.1% on 2,577 cases since 2004. Only written down. With the days the bot finds
 # by itself (2018 to June 2025, 503 cases) -1.25%, but without the 5% best cases only -0.25% (asked: -0.4%), and -0.46% since 2022: about what trading and borrowing cost. Looked at again on 31 December 2027
 # with the cases collected until then and their real fees: traded from -0.6% on, at 60 cases or more.

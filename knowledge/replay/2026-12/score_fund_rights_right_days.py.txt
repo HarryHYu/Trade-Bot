@@ -1,0 +1,29 @@
+import sys
+s=open("final.py").read(); k=s.index('if __name__=="__main__":\n'); exec(s[:k])
+sys.path.insert(0,"/home/user/trade-bot/src")
+from tradebot import papers,fundrights as f
+D_=dt.date.fromisoformat if "dt" in globals() else None
+import datetime as dt,re
+D_=dt.date.fromisoformat; L=json.load(open("list.json")); M="(?:"+"|".join(f.MONTHS)+")"; DAY=rf"({M}\s+\d{{1,2}},?\s+20\d\d)"
+iso=lambda s:dt.datetime.strptime(re.sub(r"\s+"," ",s).replace(",",""),"%B %d %Y").date().isoformat()
+def text(i): return papers.clean(papers._bare(open("doc/"+i.replace(":","_")[:150],encoding="utf8",errors="ignore").read()))[:400000]
+new=[];seen=set()
+for x in sorted((x for x in L if x["t"] in ("CLM","CRF","ASG","USA")),key=lambda x:x["day"]):
+    s=f.excerpts(text(x["id"]))
+    if not s: continue
+    c=C.Counter(); e=C.Counter()
+    for m in re.finditer(rf"(?:record date|holders of record|of record (?:as of|on|at)|owns on)[^.]{{0,140}}?{DAY}",s,re.I): c[iso(m.group(1))]+=1
+    for m in re.finditer(rf"(?:will expire|expiration date|expires?)[^.]{{0,140}}?{DAY}",s,re.I): e[iso(m.group(1))]+=1
+    p=[(c[a]+e[b],a,b) for a in c for b in e if 10<=(D_(b)-D_(a)).days<=75 and abs((D_(a)-D_(x["day"])).days)<=75]
+    if p:
+        w,a,b=max(p)
+        if (x["t"],b[:7]) not in seen: seen.add((x["t"],b[:7])); new.append(dict(t=x["t"],first=x["day"],exp=b,rec="",rec2=a)); print(x["t"],x["day"],a,b,w)
+have={(e["t"],e["exp"][:7]) for e in E2}; new=[n for n in new if (n["t"],n["exp"][:7]) not in have]
+ALL=E2+new; R=go(ALL); new=[n for n in new if not (n["t"]=="ASG" and n["first"]>"2021")]; ALL=E2+new; R=go(ALL); json.dump(ALL,open("events3.json","w")); print("new",len(new),[(round(100*float(r[0]),1),r[2],r[1]) for r in go(new)]); print("ALL",st(R)); print("to 2021",st([r for r in R if r[1]<"2022"]),"| since 2022",st([r for r in R if r[1]>="2022"]),"| since 2025",st([r for r in R if r[1]>="2025"]))
+
+for c in (3,10): print("fee today <=",c,st(go(ALL,filt=lambda e:FEE.get(e["t"],99)<=c)),"| since 2022",st([r for r in go(ALL,filt=lambda e:FEE.get(e["t"],99)<=c) if r[1]>="2022"]))
+print("without CLM, CRF",st(go(ALL,filt=lambda e:e["t"] not in ("CLM","CRF"))))
+for e in ALL: e["prem"]=None
+print("late 1",st(go(ALL,late=1)),"| close",st(go(ALL,out="close"))); print("false",st([]))
+print({y:(len(v),round(100*float(np.mean(v)),1)) for y,v in sorted({y:[r[0] for r in R if r[1][:4]==y] for y in {r[1][:4] for r in R}}.items())})
+fee=np.mean([FEE.get(e["t"],np.nan) for e in ALL if FEE.get(e["t"],99)<=10]); print("mean fee of those <=10",fee,"-> for 17 sessions",fee*25/360)

@@ -65,7 +65,7 @@ def _plan(raw: dict) -> dict:
         out |= {"rule": raw["rule"], "exits": dict(ours["exits"])}
         out.setdefault("time_stop_days", ours.get("time_stop_days") or ours.get("sessions"))
         if not out["time_stop_days"]:
-            raise ValueError(f"the rule {raw['rule']} needs time_stop_days: sessions until the share trades without the dividend")
+            raise ValueError(f"the rule {raw['rule']} needs time_stop_days: sessions until the share trades without the dividend, or until the offer ends")
         if raw["direction"] == "short" and ours.get("max_borrow_fee_pct"):
             out.setdefault("max_borrow_fee_pct", ours["max_borrow_fee_pct"])
     for k, v in (raw.get("exits") or {}).items():

@@ -1055,14 +1055,77 @@ counted:
   n: 476
   sure: nothing
   years: "2016-2026"
-  report: six_questions.md
+  report: ten_questions.md
 - id: japan_buyout_raised
   event: "A Japanese company gets a tender offer for all its shares: will the price be raised?"
   then: "Raised in 7% of cases (+19.6%), failed in 5%. Buying at or under 1% above the offer: +0.4% after costs (432 cases, t 1.9), +0.05% without the best five. Raised in 11% if the management buys, 14% below book, 1% if the parent buys."
   n: 505
   sure: nothing
   years: "2018-2026"
-  report: six_questions.md
+  report: ten_questions.md
+- id: plant_accident_small
+  event: "Fire, explosion, deadly accident or strike at a small American company's own plant."
+  then: "Nothing: shares moved +1% before anyone could sell; short afterwards +0.1% in 5 sessions, -1.6% in 20 (16 serious cases); 25 smaller ones the same. Few cases."
+  n: 41
+  sure: nothing
+  years: "2024-2026"
+  report: ten_questions.md
+- id: cash_takeover_gap
+  event: "A US company has a signed cash takeover and trades 5%, 8% or 15% below the agreed price ('the gap is free money')"
+  then: "A wide gap is no reason to buy: at 8%+ one deal in five was called off and the share then fell 43%, left +2.0% after costs (46 cases, t 0.5). Gap 2 to 5%: 6% called off, +0.6%. A price ABOVE the agreed one lost 2.2% (74 cases)."
+  n: 773
+  sure: nothing
+  years: "2015-2026"
+  report: "ten_questions.md"
+- id: short_interest_jump
+  event: "The fortnightly official short-sale numbers show that half as many shares again are sold short ('somebody knows something', or 'squeeze ahead')"
+  then: "Neither: 0.3% behind similar shares in 20 sessions (t 1.0). A jump mostly comes from dividends, mergers and index changes. Crowded means 9.4+ days of trading to buy back."
+  n: 1239
+  sure: nothing
+  years: "2018-2026"
+  report: "ten_questions.md"
+- id: sp_index_join
+  event: "A US share is announced as a new member of the S&P 500, MidCap 400 or SmallCap 600"
+  then: "It jumps 6.2% overnight, before anyone can buy; from the next opening to the day funds must buy only +0.5%, and -0.3% since July 2024. S&P 500 alone +2.3% (54 cases, t 2.1)."
+  n: 456
+  sure: nothing
+  years: "2017-2026"
+  report: "ten_questions.md"
+- id: sp_index_leave
+  event: "A US share is thrown out of the S&P 500, 400 or 600, or moves UP from the 600 to the 400"
+  then: "Thrown out: -2.0% overnight, -1.3% more to the last day, no reliable bounce. Moved up from 600 to 400: fell 3.3% to the last day (124 cases), but only 0.9% since mid-2024; funds that must sell are larger than those that buy."
+  n: 124
+  sure: leaning
+  years: "2017-2026"
+  report: "ten_questions.md"
+- id: company_dissolves
+  event: "A US company decides to dissolve and pay out what is left; its own estimate per share stands well above the price"
+  then: "Do not buy for the estimate: -4.6% in the middle, -21% on average (88 cases; -30% since 2018), four in ten lost more than 15%. What had been paid out in the end came out near the middle of the estimate only where a payout came at all."
+  n: 88
+  sure: against
+  years: "2010-2026"
+  report: "ten_questions.md"
+- id: leaves_the_exchange
+  event: "A company says it will leave the exchange by its own wish (goes dark, ends its US listing)"
+  then: "Falls 26% (US) or 10% (foreign ones) from the day before to the day after, before anyone can act; then 5% more to the last day (t 2.2), about 3% after costs, in shares hardly anybody lends. Buying on the last day: -1.5% in 20 sessions."
+  n: 321
+  sure: leaning
+  years: "2010-2026"
+  report: "ten_questions.md"
+- id: holder_of_a_new_listing
+  event: "A listed company or fund owns a big stake in a firm that gets its first stock-exchange listing ('buy the owner instead')"
+  then: "The owner falls: 2.9% behind its index in ten sessions from the eve of the listing (t 5.3); 5.5% where the stake was 40%+ of the owner's value (81 cases), 0.9% at 20 to 40%. Before, it had run ahead by 4%. Do not hold it over the first day."
+  n: 236
+  sure: leaning
+  years: "2012-2026"
+  report: "ten_questions.md"
+- id: hype_pivot
+  event: "A small US company turns overnight into something fashionable (AI, crypto treasury, quantum, rare earths) and jumps 20% or more"
+  then: "No short on the headline: the usual one falls 13% in ten sessions, but a few double or rise tenfold first, average -2.7% for the seller (28 cases, t -0.3), before fees near 1% a session. Wait for the paper that sells new shares: the desk's own rule does that."
+  n: 28
+  sure: nothing
+  years: "2018-2026"
+  report: "ten_questions.md"
 - id: rival_goes_bankrupt
   event: "A listed competitor of a US company files for Chapter 11 or is wound up"
   then: "The rivals left over gain nothing: +0.1% against similar shares in 20 sessions (middle -0.7%, t 0.1), +0.5% in 60. Named competitors +0.7% (53 cases, t 0.5). Half of the firms had already reported a default or delisting."
@@ -1156,8 +1219,8 @@ counted:
   report: "opening.md"
 - id: fund_rights_offer
   event: "A listed closed-end fund (or a listed lender like it) lets its holders buy new shares below the market price until a set last day"
-  then: "It fell 2.9% behind similar funds between record day and last day (75 cases since 2018), 5.0% in 41 older ones; nothing to gain afterwards. Do not buy or hold it before the last day; a short only if borrowing costs under 10% a year."
-  n: 116
+  then: "It fell 2.7% behind similar funds between record day and last day (91 cases since 2018, 1.8% since 2025), 5.0% in 41 older ones; nothing to gain afterwards. Do not buy or hold it before the last day. The desk's own rule sells it short: leave it to that."
+  n: 132
   sure: solid
   years: "2004-2026"
   report: "fund_rights.md"

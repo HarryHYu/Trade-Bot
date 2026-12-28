@@ -23,7 +23,7 @@ WAIT_FOR_ROOM = dt.timedelta(minutes=30)                 # after the open: the t
 LIVE = ["proposed", "approved", "submitted", "filled"]   # proposal states that hold, or are about to hold, a position
 
 
-RULES = ("new_shares", "doubled", "halted", "insiders", "hk_unlock", "special_dividend", "after_payout", "hk_dividend")       # trades from a tested rule, without a model
+RULES = ("new_shares", "doubled", "halted", "insiders", "hk_unlock", "special_dividend", "after_payout", "hk_dividend", "fund_rights")       # trades from a tested rule, without a model
 
 
 def propose(thesis_id: int) -> list[int]:
@@ -637,7 +637,7 @@ def _close(br: Any, p: Proposal, reason: str, px: float, at: float | None = None
     from .telegram import send_later
     with session() as db:
         th = db.get(Thesis, p.thesis_id) if p.thesis_id else None
-        waits = bool(th and (th.meta or {}).get("out")) and reason == "time_stop"
+        waits = bool(th and th.direction == "long" and (th.meta or {}).get("out")) and reason == "time_stop"
     send_later(f"EXIT {p.symbol} ({reason}) @ {px:.2f}  pnl ${net:,.0f}" + (" (without the dividend it was held for: that is booked at noon in New York)" if waits else ""), topic="Alerts")
 
 

@@ -418,8 +418,8 @@ def add_lead(ticker: str, stance: str, flagged: str, idea: str, acted: bool = Fa
     with LOCK:
         rows = load("leads")
         src = extra.get("source")
-        if src in ("claude_code", "sonnet", "haiku", "filter", "sonnet_emergency", "doubled", "halted", "new_shares", "insiders", "hk_unlock", "special_dividend", "after_payout", "hk_dividend"):
-            days = 13 if src in ("doubled", "halted", "new_shares", "insiders", "hk_unlock", "special_dividend", "after_payout", "hk_dividend") else 3        # a fixed rule counts a stock again after ten sessions, as in its test
+        if src in ("claude_code", "sonnet", "haiku", "filter", "sonnet_emergency", "doubled", "halted", "new_shares", "insiders", "hk_unlock", "special_dividend", "after_payout", "hk_dividend", "fund_rights"):
+            days = 13 if src in ("doubled", "halted", "new_shares", "insiders", "hk_unlock", "special_dividend", "after_payout", "hk_dividend", "fund_rights") else 3        # a fixed rule counts a stock again after ten sessions, as in its test
             cutoff = (dt.date.fromisoformat(flagged) - dt.timedelta(days=days)).isoformat()
             dup = next((r for r in rows if r["ticker"] == ticker and r.get("source") == src and r["stance"] == stance
                         and r["flagged"] >= cutoff and not (r.get("thesis_id") and extra.get("thesis_id") and r["thesis_id"] != extra["thesis_id"]) and (src != "claude_code" or r.get("implied") == extra.get("implied"))), None)

@@ -19,14 +19,6 @@ diary:
     ask: "Anywhere in the world: which group of holders is forced by a rule, a court, a regulator or a contract to sell a listed share by a set day two to thirty days from now, or loses the right to buy it? Look in: exchange and regulator notices (company_notices), shares dropped from trading links or lending lists, sanctions with a last trading day, funds that are wound up, owners ordered to sell a stake, licences that end, ownership limits for foreigners that change, a fund whose rules no longer allow a holding."
     rule: "Hand over only if ALL hold, each with its number and its source: somebody HAS to trade or may no longer buy, it is no choice; the day is set and lies 2 to 30 days ahead; the amount is at least 15 days of the share's ordinary trading; and it is news of the last ten days or hardly anybody has written about it. Direction: against the forced side while it lasts, short if they must sell."
     known: "Shares dropped from Hong Kong's link with the mainland fell 13% in ten sessions: holders own about 17 days of trading and nobody on their side may buy. Being forced is not enough: index funds (one known close), short sellers in Taiwan (a third of a day), funds that double a share's move (a few percent of one day), companies thrown out of an index: all nothing."
-  - id: fund-rights
-    day: 2027-01-04
-    every: 7
-    at: "03:30"
-    title: "A listed fund sells new shares to its own holders"
-    ask: "Which American closed-end fund or listed lender (business development company) has announced a rights offer: every holder gets rights to buy new shares below the market price until a set last day? Use sec_search for the last 14 days with '\"rights offering\" \"record date\"' and forms 424B3, 424B5, 424B2, 497, N-2, N-2/A, 8-K, and with '\"subscription rights\" \"expiration date\"'. Known candidate: Gabelli Utility Trust (GUT), which filed the papers for a new shelf on 21 December 2026."
-    rule: "Short from the second session AFTER the record day to the close of the last day, only if ALL hold: record day and last day are printed in the paper, at least eight sessions lie between them, the record day is not yet past by more than five sessions, the share costs $3 or more and trades $1 million a day or more. In 'size' give how many new shares there are for each old one, and in 'settles' the last day."
-    known: "116 such offers since 2004: the share fell 3 to 5% behind similar funds in these 18 sessions, 73 to 83% of them did. On the record day itself it loses another 2%, which a short seller owes the lender. After the last day nothing happens. Borrowing must cost under 10% a year; the desk checks that itself (fund_rights.md)."
   - id: tariff-2026-12-31
     day: 2026-12-31
     title: "US import tax on sofas and kitchen cabinets: put off again?"
@@ -34,6 +26,20 @@ diary:
     ask: "The US tax on imported upholstered furniture is to rise from 25 to 30% and on kitchen cabinets to 50% on 1 January 2027. Has the White House signed or announced that it is put off, lowered or dropped?"
     rule: "Long Wayfair (W) only if a proclamation or an official statement of the last three days puts the rise off, and Wayfair has moved less than 4% since. No official word means no trade."
     known: "A year ago the same step was put off in the evening of 31 December; on 2 January 2026 Wayfair rose 6.1%, RH 8.0%, Williams-Sonoma 5.2%. Of 20 US tariff steps signed in advance in 2025 and 2026, 13 started on time and 6 were put off."
+  - id: fermi-2027-01-02
+    day: 2027-01-02
+    title: "Fermi: may the university end the lease of its site?"
+    tickers: [FRMI]
+    ask: "Fermi America (FRMI) wrote in its quarterly report of 12 November 2026 that Texas Tech University has to give the go-ahead for building by 31 December 2026, or it may end the 99-year lease of the site; for that a tenant for 200 megawatts must have signed. What has the company, the university system or a filing said since 28 December: a longer deadline, a signed tenant, a notice that the lease ends, or nothing?"
+    rule: "Long FRMI only if a longer deadline of three months or more or a signed tenant of 200 megawatts or more is published in writing after 28 December 2026 and the share has risen less than 15% since the last close before it. No short: the share costs about $2.30. If nothing is published, say so: that is a find for the readers too."
+    known: "On 28 December: $2.28, market value about $1.5 billion, debt about $1.0 billion, no signed tenant; one customer has paid $200 million in advance and the university speaks well of the project."
+  - id: hubgroup-2027-01-02
+    day: 2027-01-02
+    title: "Hub Group: four late reports, and the exchange decides"
+    tickers: [HUBG]
+    ask: "Hub Group (HUBG) had until 31 December 2026 to hand in four late reports and said on 22 December that it cannot. What has the Nasdaq hearing panel decided (a longer time and until when, or removal), has the new auditor signed, and have the lenders put off their own date of 31 January 2027?"
+    rule: "Long HUBG only if the panel grants more time in writing AND the auditor has signed AND the share is still 25% or more below its price of early October. Short only if removal from the exchange is announced and the share still costs $5 or more. Otherwise watch."
+    known: "On 28 December: $18.67, down 38% in 60 days, market value about $1.1 billion. The plan given to the exchange runs to 26 February, the lenders' date is 31 January. Late reports as a group moved nothing (report_late in our table)."
   - id: china-answer-2027-01-04
     day: 2027-01-04
     title: "China's answer to the US chip-export law"
@@ -238,3 +244,15 @@ diary:
     title: "Hong Kong shares before a large dividend: the first season is over"
     rule: "Trade it only if the cases written down since December 2026 (40 or more) beat all Hong Kong shares by 2% or more: an order there costs at least HK$18, so $800 are needed for 0.6% in fees. Otherwise strike the rule."
     known: "Only written down since 28 December 2026. Since 2021 the old cases left +1.1% before costs, and all of it hung on the opening price of the last morning."
+  - id: sp-600-to-400-2027-12-31
+    day: 2027-12-31
+    who: hand
+    title: "Shares that move up from the S&P SmallCap 600 to the MidCap 400"
+    rule: "Count the moves announced since 28 December 2026: short from the next opening to the closing auction before the effective day. A trade only with 25 or more cases and +2% or more against the Russell 2000."
+    known: "-3.3% in 124 cases since 2017, found afterwards, but only -0.9% since mid-2024 (ten_questions.md)."
+  - id: fund-rights-2028-06-30
+    day: 2028-06-30
+    who: hand
+    title: "Judge the rule for funds that sell new shares to their holders"
+    rule: "At 25 closed trades or today: keep it only if the shorts brought 1.5% or more against the market after costs and borrowing fees."
+    known: "Old cases: +2.7% since 2018 (91), +1.8% in the 34 since 2025, before about 0.8% for costs and fees (fund_rights.md)."
