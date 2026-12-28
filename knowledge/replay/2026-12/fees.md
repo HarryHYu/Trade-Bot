@@ -31,3 +31,22 @@ The spread comes on top: 0.1% for calm shares, up to 2% for the wildest.
 4. **An opinion (a reader, a card, a note of mine) is only traded when it is still good for 1.5% after its costs** at the size it would get (`min_gain_after_costs_pct` in `config/risk.yaml`). Otherwise it is written down and scored like every rejected idea.
 
 Program: `fees_new_shares.py.txt`.
+
+## What a small account cannot place at all (28 December 2026, 23:15 UTC)
+
+I had missed this until now. In Hong Kong a normal order is a whole number of lots, and each company sets how many shares that is; in Tokyo, Shanghai and Singapore it is 100 shares. The paper account trades single shares there. A real one cannot (parts of a lot are only traded in a side market, without a promise of a price).
+
+One lot in the 63 past cases of the Hong Kong rule, at the price of the day we would have entered: half of them under $672, a quarter over $1,208, the dearest $11,048. The rule puts 1.5% of the account into a trade:
+
+| account | cases that could really have been placed at 1.5% | at up to 8% |
+|---|---|---|
+| **$10,000** | **5 of 63** | 34 |
+| $25,000 | 16 | 57 |
+| $50,000 | 34 | 58 |
+| $100,000 | 51 | 61 |
+
+The two orders waiting tonight: one lot of Z.AI (2513.HK) costs about $11,400, one lot of Xunce (3317.HK) about $14,900. Each is more than the whole account.
+
+**What follows.** The trades stay, because on paper they still answer the question whether the reason is right. But they are now marked as "only on paper" on the page and in the daily message, and Hong Kong counts as nothing in what an account of this size could earn. Taking one lot anyway would mean 7% of the account in half of the cases, five times what the rule allows itself.
+
+Program: `hk_lots.py.txt` (lot sizes of today from the exchange's own list; a company can have changed its lot since).

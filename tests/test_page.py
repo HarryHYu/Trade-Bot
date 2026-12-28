@@ -103,3 +103,18 @@ def test_only_the_page_is_written_without_a_past(monkeypatch):
     respx.get(f"{API}/git/ref/heads/desk-raw").mock(return_value=httpx.Response(502))
     with pytest.raises(httpx.HTTPStatusError):          # not "the branch is gone, start it anew"
         feed.push({"status.json": "{}"}, "m", "desk-raw", "raw")
+
+
+def test_a_trade_no_real_account_of_this_size_could_place_says_so(world, monkeypatch):  # noqa: F811
+    from tradebot import review
+    monkeypatch.setattr("tradebot.review._spy_change", lambda since: 0.0)
+    with db.session() as s:
+        s.add(db.Thesis(id=60, ticker="7203.T", driver="d", mechanism="", direction="long", probability=.5, expected_move_pct=5, horizon_days=10, tier="small"))
+        s.add(db.Proposal(thesis_id=60, symbol="7203.T", side="buy", qty=8, entry_ref_price=18, notional=144, state="approved", client_order_id="lot"))
+    assert "7203.T rises (only on paper: the smallest order there is 100 shares, $1,800)" in page.build()["README.md"]
+    assert "Only possible on paper, a real order there would be too large for this account: 7203.T" in review.brief()
+
+
+def test_the_daily_message_knows_a_closed_market():
+    from tradebot import review
+    assert not review._us_day(db.dt.date(2027, 1, 1)) and not review._us_day(db.dt.date(2027, 1, 2)) and review._us_day(db.dt.date(2027, 1, 4)) and review._us_day(db.dt.date(2026, 12, 31))

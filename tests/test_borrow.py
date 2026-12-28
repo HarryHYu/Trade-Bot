@@ -92,6 +92,25 @@ def test_the_exchange_says_which_shares_may_be_sold_short(lists, monkeypatch):
     assert borrow.allowed_hk("2396.HK") is None and borrow.refusal("2396.HK", 10) is None
 
 
+def test_an_order_smaller_than_one_lot_is_only_possible_on_paper(lists, monkeypatch):
+    import types
+
+    from test_hkunlock import book
+
+    from tradebot import pulse
+    head = ["Stock Code", "Name of Securities", "Board Lot", "Shortsell Eligible"]
+    rows = [head, ["00700", "TENCENT", "100", "Y"], ["02513", "Z.AI", "100", "Y"], ["01398", "ICBC", "1,000", "Y"], *[[f"{i:05d}", "X", "2,000", "N"] for i in range(10000, 12100)]]
+    monkeypatch.setattr(borrow, "_download", lambda f="usa.txt": 1 / 0)
+    monkeypatch.setattr(pulse, "_get", lambda url: types.SimpleNamespace(content=book(rows)))
+    assert borrow.paper_only("2513.HK", -1.3, 113.95) == "only on paper: the smallest order there is 100 shares, $11,395"
+    assert borrow.paper_only("1398.HK", 999, 1) and not borrow.paper_only("1398.HK", -1000, 1) and not borrow.paper_only("8888.HK", 1, 1)       # not on the list: nothing is claimed
+    assert "100 shares" in borrow.paper_only("7203.T", 20, 18) and not borrow.paper_only("7203.T", 100, 18)
+    assert not borrow.paper_only("SPY", .5, 600) and not borrow.paper_only("BP.L", 1, 5) and not borrow.paper_only("BTC-USD", .001, 90000)
+    monkeypatch.setattr(borrow, "_hk", {"at": 0.0, "tried": 0.0, "codes": {}})
+    monkeypatch.setattr(pulse, "_get", lambda url: 1 / 0)
+    assert borrow.paper_only("2513.HK", 1, 113.95) == ""
+
+
 def test_a_list_that_does_not_come_holds_nobody_up_for_long(lists, monkeypatch):
     import threading
     import time

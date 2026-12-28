@@ -11,7 +11,7 @@ from typing import Any
 
 from sqlalchemy import func
 
-from . import budget, cards, hedge, ledger, lookback, review, scoreboard
+from . import borrow, budget, cards, hedge, ledger, lookback, review, scoreboard
 from .broker import get_broker
 from .db import ApiUsage, Card, Decision, Item, Proposal, Thesis, select, session, utcnow
 
@@ -51,14 +51,14 @@ def _holding() -> list[str]:
     with session() as db:
         mine = {p.symbol: (p.filled_at, th.driver if th else p.rationale, review._who(th)) for p, th in
                 db.execute(select(Proposal, Thesis).outerjoin(Thesis, Thesis.id == Proposal.thesis_id).where(Proposal.state == "filled", Proposal.role == "main"))}
-        waits = [f"{_t(p.symbol)} {_bet(p.side == 'sell')}" for p in db.scalars(select(Proposal).where(Proposal.state == "approved", Proposal.role == "main"))]
+        waits = [f"{_t(p.symbol)} {_bet(p.side == 'sell')}" + (f" ({small})" if (small := borrow.paper_only(p.symbol, p.qty, p.entry_ref_price)) else "") for p in db.scalars(select(Proposal).where(Proposal.state == "approved", Proposal.role == "main"))]
     for p in get_broker().positions():
         q, paid, now = (float(p[k]) for k in ("qty", "avg_entry_price", "current_price"))
         since, why, who = mine.get(p["symbol"], (None, "", ""))
         if p["symbol"] == hedge.symbol():
             why, who = "bets against the whole market, so that the rest is about the stocks and not about the market's mood", "protection"
         rows.append(_entry(f"**{_t(p['symbol'])} {_bet(q < 0)}**: {review._pct((now / paid - 1) * (1 if q > 0 else -1))} ({review._usd(float(p['unrealized_pl']))})"
-                           + (f" since {_day(since)}" if since else "") + f", {'bought' if q > 0 else 'sold short'} at {paid:,.2f}, now {now:,.2f}", f"{_t(who)}: {_t(why, 300)}"))
+                           + (f" since {_day(since)}" if since else "") + f", {'bought' if q > 0 else 'sold short'} at {paid:,.2f}, now {now:,.2f}", f"{_t(who)}: {_t(why, 300)}" + (f" ({small})" if (small := borrow.paper_only(p["symbol"], q, now)) else "")))
     out = [*rows, ""] if rows else ["Nothing right now.", ""]
     return out + ([f"Waiting for the next open: {', '.join(waits[:12])}", ""] if waits else [])
 

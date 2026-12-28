@@ -163,7 +163,7 @@ after_payout:
 
 # Short a Hong Kong share when its first year ends and the frozen shares of the old holders come free (hkunlock.py), without any model. 63 H shares since 2019: +8.7% against other young listings in five
 # sessions (t 4.5; a second program +9.2%, t 4.1). All of it from companies that trade only in Hong Kong (42: +13.3%, t 4.3); that split was seen afterwards, the others are written down as comparison.
-# No limit on the share price, as in the test. Weak points in hk_lockups.md. Judged at 30 cases or on 30 September 2027: stays with 4% or more against young listings, and clearly more than the comparison.
+# No limit on the share price, as in the test. Weak points in hk_lockups.md. Only on paper at this size of account: one lot costs $672 in the middle case, more than four times the trade (fees.md). Judged at 30 cases or on 30 September 2027: stays with 4% or more against young listings, and clearly more than the comparison.
 hk_unlock:
   enabled: true
   min_turnover_hkd: 20000000     # a day, average of 20 sessions

@@ -1,0 +1,23 @@
+import json,statistics as st,glob,os
+T="/tmp/claude-0/s/995571481561/scratchpad/tests/"; L=json.load(open(T+"lots/lots.json"))
+M=json.load(open(T+"hklock/main.json")); v=[]; miss=[]
+for r in M:
+    k=r["code"].split(".")[0].zfill(5)
+    if k in L: v.append((L[k][0]*r["px"]/7.78,r["code"],r["name"][:28],r["unlock"]))
+    else: miss.append(r["code"])
+v.sort(); n=[x[0] for x in v]; q=lambda p:n[int(p*(len(n)-1))]
+print("past unlock shorts",len(v),"not found",miss); print("one lot in $: 10%% %.0f, 25%% %.0f, median %.0f, 75%% %.0f, 90%% %.0f, max %.0f"%tuple(map(q,(.1,.25,.5,.75,.9,1))))
+for a in (10e3,25e3,50e3,100e3,250e3): print("account",int(a),"lot fits into 1.5%%: %d of %d; into 8%%: %d"%(sum(x<=a*.015 for x in n),len(n),sum(x<=a*.08 for x in n)))
+P={}
+for f in glob.glob(T+"hklock/n27/*.json"):
+    d=json.load(open(f)); 
+    try:
+        b=d if isinstance(d,list) else d.get("bars") or d.get("rows") or d["chart"]["result"][0]
+        px=None
+        if isinstance(b,list): x=b[-1]; px=x.get("c") if isinstance(x,dict) else x[4] if len(x)>4 else x[1]
+        else: px=[c for c in b["indicators"]["quote"][0]["close"] if c][-1]
+        P[os.path.basename(f)[:-5]]=px
+    except Exception as e: print(f,type(e).__name__); break
+u=sorted((L[k.split(".")[0].zfill(5)][0]*p/7.78,k) for k,p in P.items() if k.split(".")[0].zfill(5) in L and p)
+print("now, shares in the 2027 folder",len(u)); n=[x[0] for x in u]
+if n: print("median",st.median(n),[ (k,round(x)) for x,k in u if k in ("2513.HK","3317.HK","6082.HK","9903.HK","6938.HK","1768.HK","2706.HK")]); print({int(a):sum(x<=a*.015 for x in n) for a in (10e3,25e3,50e3,100e3,250e3,1e6)})

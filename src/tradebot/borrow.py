@@ -132,8 +132,11 @@ def allowed_hk(symbol: str) -> bool | None:
             head = next(i for i, r in enumerate(rows) if "Stock Code" in r and "Shortsell Eligible" in r)
             code, yes = rows[head].index("Stock Code"), rows[head].index("Shortsell Eligible")
             codes = {r[code].zfill(5): r[yes].strip().upper() == "Y" for r in rows[head + 1:] if len(r) > yes and r[code].strip().isdigit()}
+            many = rows[head].index("Board Lot") if "Board Lot" in rows[head] else None
+            lots = {r[code].zfill(5): int(r[many].replace(",", "")) for r in rows[head + 1:]
+                    if many is not None and len(r) > max(code, many) and r[code].strip().isdigit() and r[many].replace(",", "").strip().isdigit()}
             if codes.get("00700") and len(codes) > 2000:
-                _hk.update(at=time.time(), codes=codes)
+                _hk.update(at=time.time(), codes=codes, lots=lots)
             else:
                 log.warning("Hong Kong's list of securities is written differently: %s rows", len(codes))
         except Exception as e:
@@ -141,6 +144,19 @@ def allowed_hk(symbol: str) -> bool | None:
     _renew("HK shares", _hk, 43200, load)
     codes = _hk["codes"] if time.time() - _hk["at"] < 5 * 86400 else {}
     return codes.get(symbol.upper().removesuffix(".HK").zfill(5), False) if codes else None
+
+
+LOTS = {"T": 100, "SS": 100, "SZ": 100, "SI": 100, "KL": 100, "JK": 100, "BK": 100}      # an ordinary order there is a multiple of this many shares; in Hong Kong each company sets its own
+
+
+def paper_only(symbol: str, qty: float, px: float) -> str:
+    """The paper account trades parts of a lot, a real one cannot: says so, or nothing. One lot of Z.AI cost $11,400 on 28 December 2026, more than the whole account."""
+    name, _, market = symbol.upper().rpartition(".")
+    if market == "HK" and name:
+        lot = (_hk.get("lots") or {}).get(name.zfill(5), 0) if allowed_hk(symbol) is not None else 0
+    else:
+        lot = LOTS.get(market, 0) if name else 0
+    return f"only on paper: the smallest order there is {lot:,} shares, ${lot * px:,.0f}" if abs(qty) < lot else ""
 
 
 def look(symbol: str) -> tuple[float, int] | None:

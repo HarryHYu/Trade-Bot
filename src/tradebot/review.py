@@ -10,7 +10,7 @@ from pathlib import Path
 
 from sqlalchemy import func
 
-from . import budget, hedge, ledger, scoreboard
+from . import borrow, budget, hedge, ledger, scoreboard
 from .broker import get_broker
 from .db import Decision, Item, Lead, Mission, Proposal, Thesis, select, session, utcnow
 from .llm import spend_by_key
@@ -44,6 +44,11 @@ def rule_record() -> str:
 
 def _pct(x: float | None) -> str:
     return "-" if x is None else f"{round(x * 100, 1) or 0:+.1f}%"
+
+
+def _us_day(day: dt.date) -> bool:
+    from .market import _holidays
+    return day.weekday() < 5 and day not in _holidays(day.year)
 
 
 def _spy_change(since: str) -> float | None:
@@ -155,7 +160,7 @@ def brief(hours: int = 24) -> str:
         a = br.account()
         eq, start = float(a["equity"]), get_settings().sim_starting_cash
         L += [f"DAILY REVIEW {today}", f"Paper account ${eq:,.0f}: {_pct(eq / float(a['last_equity']) - 1)} today, {_pct(eq / start - 1)} since the start. "
-              f"US market {_pct(_spy_change((dt.date.today() - dt.timedelta(days=1)).isoformat()))} today."]
+              + (f"US market {_pct(_spy_change((dt.date.today() - dt.timedelta(days=1)).isoformat()))} today." if _us_day(dt.date.today()) else "The US market was closed today.")]
         pos = [(p["symbol"], float(p["qty"]), (float(p["current_price"]) / float(p["avg_entry_price"]) - 1) * (1 if float(p["qty"]) > 0 else -1), float(p["unrealized_pl"]))
                for p in br.positions() if p["symbol"] != hedge.symbol()]
         if pos:
@@ -179,11 +184,14 @@ def brief(hours: int = 24) -> str:
         done = [f"  {p.symbol} {side(p)} {_usd(p.pnl_usd or 0)} ({WHY.get(p.exit_reason or '', p.exit_reason)})" for p in closed]
         new = [f"  {p.symbol} {side(p)} ({_who(by.get(p.thesis_id))}): {textwrap.shorten(by[p.thesis_id].driver if p.thesis_id in by else p.rationale or '', 90, placeholder=' ...')}" for p in opened]
         wait = [f"{p.symbol} {side(p)}" for p in waiting]
+        small = sorted({p.symbol for p in [*opened, *waiting] if borrow.paper_only(p.symbol, p.qty, p.entry_ref_price)})
     for head, rows in (("Closed", done), ("Opened", new)):
         if rows:
             L.append(f"\n{head} {len(rows)}:\n" + "\n".join(rows[:6]) + (f"\n  and {len(rows) - 6} more" if len(rows) > 6 else ""))
     if wait:
         L.append(f"\nWaiting for the next open: {_some(wait, 8)}")
+    if small:
+        L.append(f"Only possible on paper, a real order there would be too large for this account: {_some(small, 8)}")
     first = ledger.thesis_summary(today).splitlines()
     L.append("\nWere our reasons right? " + (first[0].split(": ", 1)[1] if first[0].startswith("Thesis right") else "Nothing judged yet."))
     test = [x.strip().replace("THE LIVE TEST: ", "").split(" (judge")[0] + ": " + x.split("): ", 1)[1].split(" (90%")[0] for x in scoreboard.summary().splitlines() if "THE LIVE TEST" in x]
