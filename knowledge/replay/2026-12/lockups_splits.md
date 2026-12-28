@@ -37,3 +37,18 @@ The lock-up trade had t 3.4 and 2.4 on the two recent stretches and is nothing o
 **The price table was corrected on 24 December 2026.** It had left out splits made after the price files end, so some stocks showed a price many times too high. All numbers above are computed again; no verdict changed. The first correction went too far: it also undid 31 splits
 that Yahoo never worked into its closes. That dropped 4 of the 94 cases of test 2 (TOPS three times, MBRX once, really at $1.72 to $4.70) and made it look failed (-3.3%, t -1.8). With those splits left alone it is -4.6% (94, t -2.4) as before. The pass is thin: it
 hangs on those four cases. The later years say the same more clearly (-8.2% and -9.7%).
+
+## After a blank-cheque merger: the ban ends about 180 days after the closing (28 December 2026, 16:57 UTC)
+
+Rule first (`score_spac_bans_end.py.txt`): the American twin of the Hong Kong rule, nearly all shares frozen, a small float, the day known. Short two sessions before day 180, against the 40 most alike shares, before costs. Day = closing + 180; the contracts were not read.
+
+| day after the closing | cases | 5 sessions | 10 sessions |
+|---|---|---|---|
+| 120 | 164 | -0.5% | +1.6% |
+| 150 | 159 | +2.6% | +2.2% |
+| **180** | 152 | **+0.5%** (t 0.4) | +2.0% (t 1.7) |
+| 210 | 155 | +1.6% | +1.0% |
+| 365 | 145 | +2.0% | +2.7% |
+
+**Fails** (asked: +4% and 3 points more than on days 120 and 150). These shares sink all the time, the day adds nothing. Why Hong Kong is different is a guess: there the law itself freezes every old share to the same day without exceptions, while American contracts end early, for some holders sooner than for others, and the company
+registers the shares for resale long before.
