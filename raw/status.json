@@ -1,35 +1,36 @@
 {
- "at": "2026-12-28T22:32:30",
- "started": "2026-12-28T22:30:31",
- "code": "ff55a8928d",
+ "at": "2026-12-28T22:52:30",
+ "started": "2026-12-28T22:50:30",
+ "code": "4f50ab9b33",
  "items_24h": {
-  "notices/HK": 277,
-  "notices/AU": 274,
+  "notices/AU": 290,
+  "notices/HK": 284,
   "news/consumer-heat": 140,
   "notices/FR": 131,
   "notices/NORDIC": 129,
   "notices/JP": 113,
-  "news/strikes": 91,
-  "news/supply-shocks": 76,
-  "news/cyber": 63,
-  "gnews-oil": 58,
+  "news/strikes": 92,
+  "news/supply-shocks": 78,
+  "news/cyber": 64,
+  "gnews-oil": 59,
   "news/Hong Kong AI shares lock-up January 2027": 58,
+  "news/oil-supply": 54,
   "news/Turing AI data Chinese labs": 53,
-  "news/oil-supply": 53,
-  "news/trade-rules": 53,
+  "news/trade-rules": 52,
   "news/chips": 48,
   "notices/TW": 45,
   "notices/NO": 42,
   "news/recalls": 40,
   "sec/8-K": 40,
   "gnews-roblox": 35,
-  "news/box-office": 35,
-  "reuters-business": 35,
+  "notices/KR": 34,
+  "reuters-business": 34,
   "news/AfterQuery China sales": 33,
-  "news/datacenters": 33,
-  "sec/6-K": 32
+  "news/box-office": 33,
+  "news/datacenters": 32
  },
  "leads_24h": {
+  "analysis/new": 1,
   "analysis/reviewed": 4,
   "data/reviewed": 2,
   "emergency/dismissed": 4,
@@ -37,7 +38,7 @@
   "evaluated/filtered": 6,
   "evaluated/new": 1,
   "filing/reviewed": 4,
-  "official/new": 11,
+  "official/new": 15,
   "official/reviewed": 108,
   "recap_or_promo/reviewed": 1,
   "rumour/reviewed": 20,
@@ -53,17 +54,17 @@
   "evaluated": 33,
   "fast_lane": 4,
   "hedge": 2,
-  "inbox_imported": 22,
+  "inbox_imported": 24,
   "lead_dismissed": 12,
   "looked_back": 12,
   "proposal_blocked": 1,
-  "proposed": 5,
+  "proposed": 6,
   "read_twice": 25,
   "research_interrupted": 1,
-  "source_added": 9,
+  "source_added": 12,
   "submitted": 8,
   "thesis_killed": 2,
-  "thesis_opened": 7,
+  "thesis_opened": 8,
   "watch_rechecked": 1
  },
  "spend_24h": {
@@ -140,73 +141,65 @@
    0.026
   ],
   "triage": [
-   2340,
-   0.619
+   2370,
+   0.627
   ]
  },
  "items_1h": {
-  "notices/AU": 104,
-  "notices/TW": 44,
-  "news/consumer-heat": 14,
+  "notices/AU": 34,
+  "notices/HK": 14,
   "sec/424B3": 11,
-  "sec/8-K": 9,
-  "notices/HK": 7,
-  "news/UKMTO tanker struck": 6,
+  "news/UKMTO tanker struck": 8,
+  "sec/4": 8,
+  "news/consumer-heat": 7,
+  "news/strikes": 7,
   "news/UKMTO tanker struck Hormuz": 6,
-  "news/strikes": 6,
+  "sec/8-K": 6,
   "news/Raylan Finance notes": 5,
-  "sec/4": 5,
-  "news/UKMTO tanker Hormuz": 4,
+  "news/UKMTO tanker Hormuz": 5,
+  "news/supply-shocks": 5,
   "news/trade-rules": 4,
-  "sec/6-K": 4,
+  "notices/KR": 4,
+  "news/Hormuz transits resume": 3,
   "news/Nvidia 8-K Item 3.01": 3,
   "news/TeraWulf equity offering": 3,
   "news/TeraWulf notes pricing": 3,
-  "news/recalls": 3,
-  "news/supply-shocks": 3,
-  "news/Core Scientific 8-K": 2,
+  "sec/6-K": 3,
+  "gnews-oil": 2,
+  "news/Nvidia receives Nasdaq notice": 2,
   "news/TeraWulf notes priced": 2,
   "news/TeraWulf prices senior secured notes": 2,
   "news/TeraWulf pricing senior secured notes": 2,
-  "news/box-office": 2,
-  "news/closures": 2
+  "news/box-office": 2
  },
  "leads_1h": {
+  "analysis/new": 1,
   "emergency/dismissed": 1,
-  "filing/reviewed": 1,
-  "official/new": 11,
-  "official/reviewed": 10
+  "official/new": 15,
+  "official/reviewed": 5
  },
  "decisions_1h": {
-  "card_joined": 2,
-  "card_made": 1,
-  "emergency_check": 2,
-  "evaluated": 2,
+  "emergency_check": 1,
+  "evaluated": 1,
   "fast_lane": 1,
-  "inbox_imported": 1,
+  "inbox_imported": 3,
   "lead_dismissed": 1,
-  "read_twice": 7
+  "proposed": 1,
+  "source_added": 3,
+  "thesis_opened": 1
  },
  "spend_1h": {
   "evaluate": [
-   2,
-   0.09
+   1,
+   0.04
   ],
   "evaluate_emergency": [
-   2,
-   0.012
+   1,
+   0.007
   ],
   "fund_rights": [
    10,
    0.003
-  ],
-  "reader_a": [
-   2,
-   0.14
-  ],
-  "reader_b": [
-   2,
-   0.146
   ],
   "research_fast": [
    1,
@@ -217,18 +210,18 @@
    0.002
   ],
   "triage": [
-   270,
-   0.061
+   159,
+   0.043
   ]
  },
- "untriaged": 1,
+ "untriaged": 4,
  "missions_24h": {
   "done": 203
  },
  "missions_waiting": 3,
  "opus_queue": {
   "waiting": 1,
-  "oldest_hours": 2.1,
+  "oldest_hours": 2.4,
   "in_work": 0
  },
  "health": {},
@@ -319,6 +312,15 @@
    "p": 0.56,
    "move": 14.0,
    "source": "claude_code"
+  },
+  {
+   "id": 119,
+   "ticker": "CCOI",
+   "dir": "short",
+   "tier": "small",
+   "p": 0.61,
+   "move": 13.0,
+   "source": "claude_code"
   }
  ],
  "proposals_open": [
@@ -336,6 +338,14 @@
    "side": "sell",
    "state": "approved",
    "notional": 149.1866039955117,
+   "fill": null
+  },
+  {
+   "id": 16,
+   "symbol": "CCOI",
+   "side": "sell",
+   "state": "approved",
+   "notional": 28.98620880961418,
    "fill": null
   },
   {
@@ -421,7 +431,7 @@
  ],
  "allowance_usd": {
   "day": 25.69,
-  "left": 6.84,
+  "left": 6.83,
   "readers": 1.59,
   "explore": -0.09,
   "evaluate": 0.48,
@@ -439,10 +449,10 @@
    "chain": 16
   },
   "now": {
-   "read": 87,
+   "read": 89,
    "out": 45,
    "unread": 2,
-   "new": 9,
+   "new": 7,
    "ready": 1
   },
   "empty": {
@@ -454,11 +464,11 @@
   },
   "waiting": 1
  },
- "borrow_list": 19082,
+ "borrow_list": 19077,
  "borrow_lists_abroad": {
-  "HK": 702,
-  "T": 523,
-  "AX": 199
+  "HK": 701,
+  "T": 520,
+  "AX": 198
  },
  "disk_free_gb": 91.1,
  "errors_since_start": {}
