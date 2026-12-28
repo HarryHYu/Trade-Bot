@@ -1,33 +1,33 @@
 {
- "at": "2026-12-28T15:32:31",
- "started": "2026-12-28T15:30:32",
- "code": "09957b7d37",
+ "at": "2026-12-28T15:52:33",
+ "started": "2026-12-28T15:50:33",
+ "code": "9637e4e9b6",
  "items_24h": {
   "notices/HK": 270,
   "notices/AU": 166,
   "notices/NORDIC": 120,
   "notices/JP": 113,
-  "news/consumer-heat": 100,
-  "news/cyber": 76,
-  "news/strikes": 69,
-  "news/supply-shocks": 63,
+  "news/consumer-heat": 101,
+  "news/cyber": 72,
+  "news/strikes": 70,
+  "news/supply-shocks": 64,
   "notices/FR": 58,
   "news/Hong Kong AI shares lock-up January 2027": 56,
-  "gnews-oil": 51,
+  "gnews-oil": 53,
   "news/oil-supply": 49,
   "news/trade-rules": 42,
-  "news/chips": 41,
+  "news/chips": 40,
   "news/box-office": 39,
   "reuters-business": 36,
   "notices/NO": 34,
   "notices/KR": 30,
-  "news/recalls": 24,
+  "news/recalls": 25,
+  "sec/6-K": 25,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
-  "sec/6-K": 24,
   "steam/players": 24,
   "news/IREN financing": 23,
-  "gnews-roblox": 22
+  "news/datacenters": 23
  },
  "leads_24h": {
   "analysis/reviewed": 1,
@@ -37,7 +37,7 @@
   "evaluated/filtered": 4,
   "filing/reviewed": 3,
   "official/new": 5,
-  "official/reviewed": 85,
+  "official/reviewed": 84,
   "recap_or_promo/reviewed": 1,
   "rumour/new": 2,
   "rumour/reviewed": 13,
@@ -45,23 +45,24 @@
   "witness/reviewed": 2
  },
  "decisions_24h": {
-  "card_joined": 84,
-  "card_made": 162,
+  "armed": 1,
+  "card_joined": 83,
+  "card_made": 160,
   "card_read": 24,
   "card_repeat": 18,
   "emergency_check": 4,
-  "evaluated": 38,
+  "evaluated": 37,
   "fast_lane": 3,
   "hedge": 2,
-  "inbox_imported": 7,
+  "inbox_imported": 9,
   "lead_dismissed": 8,
   "proposal_blocked": 1,
   "proposed": 4,
   "read_twice": 12,
-  "source_added": 3,
+  "source_added": 6,
   "submitted": 8,
   "thesis_killed": 1,
-  "thesis_opened": 4,
+  "thesis_opened": 5,
   "watch_rechecked": 1
  },
  "spend_24h": {
@@ -74,8 +75,8 @@
    0.287
   ],
   "evaluate": [
-   38,
-   1.328
+   37,
+   1.292
   ],
   "evaluate_emergency": [
    4,
@@ -130,49 +131,50 @@
    0.017
   ],
   "triage": [
-   1817,
-   0.501
+   1828,
+   0.503
   ]
  },
  "items_1h": {
   "notices/FR": 58,
   "notices/HK": 17,
   "gnews-oil": 10,
-  "news/supply-shocks": 9,
-  "news/consumer-heat": 8,
-  "news/cyber": 7,
-  "news/strikes": 6,
-  "news/trade-rules": 4,
-  "news/Strategy 8-K preferred repurchase": 3,
-  "news/takeovers": 3,
-  "gnews-roblox": 2,
-  "news/Imperial Brands Altria extension": 2,
+  "news/strikes": 7,
+  "news/supply-shocks": 7,
+  "news/consumer-heat": 6,
+  "news/collapses": 3,
+  "news/cyber": 3,
+  "news/datacenters": 3,
+  "news/Hormuz reopen agreement Iran US": 2,
   "news/Imperial Brands due diligence": 2,
   "news/Japan Tobacco Imperial": 2,
-  "news/Strategy 8-K bitcoin sold": 2,
+  "news/Nvidia receives Nasdaq notice": 2,
+  "news/Strategy 8-K preferred repurchase": 2,
   "news/municipal bond tax exemption bill": 2,
-  "news/recalls": 2,
-  "reuters-business": 2,
+  "news/trade-rules": 2,
+  "sec/6-K": 2,
+  "gnews-roblox": 1,
   "news/Bloom Energy 8-K": 1,
   "news/Bloom Energy 8-K order": 1,
   "news/CoreWeave equity offering": 1,
   "news/CoreWeave missed payment": 1,
-  "news/Entity List Malaysia Singapore AI server": 1,
+  "news/Hafnia TORM distribution payment": 1,
   "news/Hormuz LNG tanker": 1,
-  "news/Hormuz reopen agreement Iran US": 1
+  "news/IREN Mackenzie": 1
  },
  "leads_1h": {
-  "official/new": 5,
-  "official/reviewed": 1,
+  "official/new": 4,
   "rumour/new": 2,
   "witness/new": 1
  },
  "decisions_1h": {
+  "armed": 1,
   "card_joined": 3,
-  "card_made": 20,
+  "card_made": 19,
   "card_repeat": 1,
-  "evaluated": 1,
-  "submitted": 1
+  "inbox_imported": 2,
+  "source_added": 3,
+  "thesis_opened": 1
  },
  "spend_1h": {
   "direct": [
@@ -183,20 +185,16 @@
    19,
    0.038
   ],
-  "evaluate": [
-   1,
-   0.029
-  ],
   "explore": [
    228,
    0.664
   ],
   "triage": [
-   160,
-   0.043
+   149,
+   0.039
   ]
  },
- "untriaged": 2,
+ "untriaged": 1,
  "missions_24h": {
   "done": 174
  },
@@ -263,6 +261,15 @@
    "p": 0.575,
    "move": 1.4,
    "source": "readers"
+  },
+  {
+   "id": 115,
+   "ticker": "CLW",
+   "dir": "long",
+   "tier": "watch",
+   "p": 0.3,
+   "move": 15.0,
+   "source": "claude_code"
   }
  ],
  "proposals_open": [
@@ -365,9 +372,9 @@
   "review": 1.28
  },
  "cards_24h": {
-  "made": 162,
+  "made": 160,
   "by": {
-   "sonnet": 39,
+   "sonnet": 37,
    "event": 30,
    "free": 29,
    "chain": 23,
@@ -376,21 +383,21 @@
    "security": 9
   },
   "now": {
-   "ready": 49,
-   "out": 35,
+   "ready": 48,
    "new": 63,
+   "out": 34,
    "read": 15
   },
   "empty": {
-   "source": 16,
-   "seen": 14,
-   "link": 21,
-   "size": 59,
-   "settles": 27
+   "link": 20,
+   "size": 58,
+   "settles": 26,
+   "source": 15,
+   "seen": 13
   },
   "waiting": 98
  },
- "borrow_list": 18927,
+ "borrow_list": 18925,
  "borrow_lists_abroad": {
   "HK": 705,
   "T": 748,
