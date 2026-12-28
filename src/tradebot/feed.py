@@ -234,6 +234,37 @@ def export_raw(max_days: int = 12) -> int:
     return len(files)
 
 
+def export_borrow() -> int:
+    """What it costs to borrow every share, once a day in the evening, when the rules decide: raw/borrow/DATE.txt.gz. Nobody sells the past of these fees to us, and
+    without it nobody can say what the short rules would really have earned. One line per share: market, symbol, fee in percent a year, shares available. Those that
+    cost under 1% with 100,000 or more to lend stand together in one line per market: a share that is in neither place could not be borrowed."""
+    import gzip
+    from . import borrow
+    from .db import kv_set
+    now = utcnow()
+    if not get_settings().github_feed_token or now.weekday() > 4 or now.time() < dt.time(21, 30):
+        return 0
+    with session() as db:
+        if kv_get(db, "borrow_day") == now.date().isoformat():
+            return 0
+    lists = {"US": borrow.table()} | {m: borrow.abroad(m) for m in borrow.ABROAD}
+    if not lists["US"]:                                    # asked again half an hour later
+        return 0
+    lines = []
+    for market, rows in lists.items():
+        cheap = sorted(s for s, (fee, n) in rows.items() if fee < 1 and n >= 100_000)
+        lines += [f"{market} CHEAP " + " ".join(cheap)] if cheap else []
+        lines += [f"{market} {s} {fee:g} {n}" for s, (fee, n) in sorted(rows.items()) if fee >= 1 or n < 100_000]
+    try:
+        push({f"borrow/{now:%Y-%m-%d}.txt.gz": gzip.compress("\n".join(lines).encode(), 9)}, f"Fees for borrowing shares, {now:%Y-%m-%d}", RAW_BRANCH, "raw")
+    except Exception as e:
+        from .telegram import redact
+        raise RuntimeError(redact(f"{type(e).__name__}: {e}")) from None
+    with session() as db:
+        kv_set(db, "borrow_day", now.date().isoformat())
+    return len(lines)
+
+
 class ErrorTally(logging.Handler):
     """Counts errors by place and exception type. Messages are left out on purpose: the status file is public and an error
     text can contain a URL with a key in it."""

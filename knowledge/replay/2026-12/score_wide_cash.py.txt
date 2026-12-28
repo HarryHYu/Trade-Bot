@@ -1,0 +1,23 @@
+import sys,json,os,datetime as dt,numpy as np
+sys.path.insert(0,"src")
+from tradebot import cash
+D="widecash/"; C=json.load(open(D+"cases.json"))
+def left(cik,day):
+    f=f"{D}cf/{cik}.json"
+    if not cik or not os.path.exists(f): return "?"
+    g=json.load(open(f)); g={t:{"units":{"USD":[e for e in v if e["filed"]<day]}} for t,v in g.items()}
+    r=cash.read({"us-gaap":g},dt.date.fromisoformat(day))
+    if not r: return None
+    if (dt.date.fromisoformat(day)-dt.date.fromisoformat(r["end"])).days>200: return None
+    return r["left"]
+def st(X):
+    r=np.array([z[1] for z in X]); 
+    if len(r)<2: return "-"
+    G={}; [G.setdefault(z[0][:7],[]).append(z[1]-r.mean()) for z in X]
+    se=np.sqrt(sum(sum(v)**2 for v in G.values()))/len(r); h=[100*np.mean([z[1] for z in X if a<=z[0]<b] or [np.nan]) for a,b in (("2018","2022"),("2022","2025"),("2025","2027"))]
+    return f"n {len(r):3d}  {100*r.mean():+6.1f}%  t {r.mean()/se:+4.1f}  won {100*np.mean(r>0):3.0f}%  mid {100*np.median(r):+5.1f}  "+" / ".join(f"{x:+.1f}" for x in h)
+for nm,lo,hi in (("40%+",.4,99),("26-40%",.26,.4)):
+    X=[z+[left(z[5],z[0])] for z in C if lo<=z[4]<hi]; print(nm,"all",st(X))
+    for g,ff in (("plenty: 4 quarters+ or profit",lambda q:isinstance(q,float) and q>=4 or q==99),("   of these profit",lambda q:q==99),("2 to 4",lambda q:isinstance(q,(int,float)) and 2<=q<4),("under 2",lambda q:isinstance(q,(int,float)) and q<2),("no numbers",lambda q:q is None),("not fetched",lambda q:q=="?")):
+        print("  ",g.ljust(32),st([z for z in X if ff(z[-1])]))
+json.dump([z+[left(z[5],z[0])] for z in C],open(D+"split.json","w"))

@@ -52,6 +52,30 @@ def test_raw_export_sends_each_finished_day_once(tmp_path, monkeypatch):
     assert feed.export_raw() == 0 and len(sent) == 1     # nothing new, and today waits until it is finished
 
 
+def test_the_fees_for_borrowing_are_written_down_every_evening(tmp_path, monkeypatch):
+    import datetime as dt
+    import gzip
+    from tradebot import borrow, db
+    db.init_db(f"sqlite:///{tmp_path}/b.db")
+    monkeypatch.setattr(feed, "get_settings", lambda: Settings(github_feed_token="t"))
+    clock, sent, us = [dt.datetime(2026, 12, 28, 20, 0)], [], {}
+    monkeypatch.setattr(feed, "utcnow", lambda: clock[0])
+    monkeypatch.setattr(feed, "push", lambda files, msg, branch, root: sent.append((files, branch, root)))
+    monkeypatch.setattr(borrow, "table", lambda: us)
+    monkeypatch.setattr(borrow, "abroad", lambda m: {"700": (.25, 10**6)} if m == "HK" else {})
+    assert feed.export_borrow() == 0                                   # the market is still open
+    clock[0] = dt.datetime(2026, 12, 28, 21, 40)
+    assert feed.export_borrow() == 0 and not sent                      # no list: asked again later
+    us.update({"AAA": (.25, 5_000_000), "ZZZ": (.3, 10**7), "FEW": (.5, 900), "WILD": (212.5, 40_000)})
+    assert feed.export_borrow() == 4 and sent[0][1:] == ("desk-raw", "raw")
+    (name, data), = sent[0][0].items()
+    assert name == "borrow/2026-12-28.txt.gz"
+    assert gzip.decompress(data).decode().split("\n") == ["US CHEAP AAA ZZZ", "US FEW 0.5 900", "US WILD 212.5 40000", "HK CHEAP 700"]
+    assert feed.export_borrow() == 0 and len(sent) == 1                # once an evening
+    clock[0] = dt.datetime(2027, 1, 2, 22, 0)
+    assert feed.export_borrow() == 0                                   # Saturday
+
+
 def test_status_counts_every_stage_and_never_repeats_an_error_text(tmp_path, monkeypatch):
     import logging
     from tradebot import db

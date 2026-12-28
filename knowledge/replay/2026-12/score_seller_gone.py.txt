@@ -1,0 +1,54 @@
+import sys; sys.path.insert(0,"/tmp/claude-0/s/995571481561/scratchpad/tests")
+import json,zipfile,datetime as dt,bisect,collections as C
+from zoneinfo import ZoneInfo
+from bt import *
+NY=ZoneInfo("America/New_York"); S=""
+F=json.load(open(S+"gone/filings.json")); tk={}
+for v in json.load(open(S+"usforms/tickers.json")).values(): tk.setdefault(int(v["cik_str"]),[]).append(v["ticker"].replace(".","-"))
+K={k[5]:k for k in json.load(open(S+"items8k/k8.json"))}; z=zipfile.ZipFile(S+"items8k/submissions.zip"); subs={}
+import re
+def acc(cik,an):
+    if cik not in subs:
+        try: subs[cik]=json.loads(z.read(f"CIK{cik:010d}.json"))
+        except KeyError: subs[cik]=None
+    s=subs[cik]
+    if not s: return None
+    r=s["filings"]["recent"]; L=[r]+[json.loads(z.read(f["name"])) for f in s["filings"]["files"] if f["name"] in names]
+    for r in L:
+        if an in r["accessionNumber"]: return r["acceptanceDateTime"][r["accessionNumber"].index(an)]
+names=set(z.namelist())
+e=np.load(S+"usforms/ev.npz"); A=e["A"]; FO=[str(x) for x in e["F"]]; pro={}
+SALE={"424B1","424B2","424B3","424B4","424B5","424B7","S-1","F-1","FWP"}
+UT=[str(x) for x in np.load(S+"usforms/ev.npz")["T"]] if "T" in e else T
+for a,b,c in A:
+    if FO[c] in SALE: pro.setdefault(UT[a],set()).add(int(b))
+out=[]; why=C.Counter()
+for an,f in F.items():
+    k=K.get(an); t=None
+    if k: t,ac=T[k[0]],k[3]
+    else:
+        for c in f["ciks"]:
+            for x in tk.get(int(c),[]):
+                if x in TI: t=x; break
+            if t: break
+        if not t: why["not in the price table"]+=1; continue
+        ac=acc(int(c),an)
+        if not ac: why["no time"]+=1; continue
+    ny=dt.datetime.fromisoformat(ac.replace("Z","+00:00")).astimezone(NY); day=ny.date() if (ny.hour,ny.minute)>=(9,25) else ny.date()-dt.timedelta(1)
+    if ny.date().isoformat()<"2018-01-01": continue
+    j=first_after(day.isoformat()); i=TI[t]
+    if j>=ND or j<62: why["edge"]+=1; continue
+    s=j-1; ok=P[i,s]>=1 and TO[i,s]>=2e6
+    if not ok: why["too small"]+=1; continue
+    q=pro.get(t,set()); new=any(j-1<=b<=j+2 for b in q)
+    out.append(dict(t=t,day=day.isoformat(),side=1,g="x",an=an,labs=f["labs"],items=f["items"],docs=f["docs"],qs=f["qs"],form=f["form"],sw=float(np.nanmean(np.abs(RET[i,s-59:s+1]))),px=float(P[i,s]),new=bool(new),j=j))
+print(why); print("liquid:",len(out),"swing5+:",sum(o["sw"]>=.05 for o in out),"of these without prospectus and 3.02:",sum(o["sw"]>=.05 and not o["new"] and "3.02" not in o["items"] for o in out),"and without 1.01:",sum(o["sw"]>=.05 and not o["new"] and "3.02" not in o["items"] and "1.01" not in o["items"] for o in out))
+json.dump(out,open(S+"gone/cases.json","w"))
+import sys; sys.path.insert(0,"/tmp/claude-0/s/995571481561/scratchpad/tests")
+import json,warnings; warnings.simplefilter("ignore")
+from bt import *
+X=[o for o in json.load(open("gone/cases.json")) if o["sw"]==o["sw"]]
+ok=lambda o:not o["new"] and "3.02" not in o["items"] and "1.01" not in o["items"]
+for nm,E in (("swing 5+, clean",[o for o in X if o["sw"]>=.05 and ok(o)]),("  DONE",[o for o in X if o["sw"]>=.05 and ok(o) and "done" in o["labs"]]),("  STOPPED",[o for o in X if o["sw"]>=.05 and ok(o) and "done" not in o["labs"]]),
+             ("swing 5+, new sale too",[o for o in X if o["sw"]>=.05 and not ok(o)]),("calm, clean",[o for o in X if o["sw"]<.05 and ok(o)])):
+    R=score(E,(5,10,20),1,2e6); show(R,nm,split="2022-01-01")

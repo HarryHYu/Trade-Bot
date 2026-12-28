@@ -327,3 +327,17 @@ Marks first: t 3.3 (about 25 forms), four points better than equally wild shares
 So the fall comes with the filing, not with the wildness: the three papers of the live rule stand alone and nothing else passes. Whoever is short such a share without one of these papers earns nothing. My guess about 424B5 was
 right in size but not proven; 424B3 has too few cases. Foreign companies' 6-Ks come close: they hold sales of shares among much else, and picking those out by their words failed yesterday's mark.
 Script: `score_wild_shares_all_forms.py.txt`.
+
+## Does the cash filter throw good shorts away? (28 December 2026, 15:20 UTC)
+The rule leaves out companies that make a profit or have cash for four quarters. That was found over all ranges. Mark fixed first for dropping it from 40% range on: 25 cases, +6%, t 2, both halves. Only numbers filed before the entry count.
+
+| range 40%+ | shorts | average | t | won | to 2021 / 2022-24 / 2025-26 |
+|---|---|---|---|---|---|
+| cash under 2 quarters | 88 | **+18.0%** | 5.5 | 82% | +5.5 / +13.9 / +22.9% |
+| 2 to 4 quarters | 26 | +5.7% | 1.3 | 65% | +3.0 / -4.4 / +12.9% |
+| 4 quarters and more, or a profit | 25 | +6.3% | 1.4 | 64% | +12.3 / -7.3 / -3.0% |
+| no usable numbers (foreign, new) | 40 | +13.2% | 2.7 | 78% | +13.8 / +16.9 / +9.1% |
+
+Not passed (t 1.4, minus since 2022): **the filter stays.** I had guessed that the cash would make no difference. It does: the company that needs the money most sinks most, because it has to sell at any price and will come again.
+Not used for the size of the trades: that split was seen only now, on the same cases. It is written down as a guess for the live ones: under two quarters of cash will do better than the rest.
+Script: `score_wide_cash.py.txt`.

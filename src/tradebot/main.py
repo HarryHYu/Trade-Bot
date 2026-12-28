@@ -174,6 +174,7 @@ def run() -> None:
     from . import feed as _feed
     # Catches up after a start (12 days per run), then sends one finished day a day
     sch.add_job(_safe(_feed.export_raw), "interval", minutes=10, max_instances=1, next_run_time=now + dt.timedelta(minutes=3))
+    sch.add_job(_safe(_feed.export_borrow), "interval", minutes=30, max_instances=1, next_run_time=now + dt.timedelta(minutes=5))
     logging.getLogger("tradebot").addHandler(_feed.TALLY)
     logging.getLogger("apscheduler").addHandler(_feed.TALLY)
     sch.add_job(_safe(_feed.export_status), "interval", minutes=30, max_instances=1, next_run_time=now + dt.timedelta(minutes=2))
