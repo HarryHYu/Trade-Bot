@@ -1,0 +1,89 @@
+
+# ===== asx escrow: RULE.md
+# # Australia: does a share fall when escrow ends? Fixed 28 December 2026 before any price was loaded by me
+# Idea from Hong Kong (12-month lock-up of the old holders, -7.8% against young shares in 20 sessions). Here the same question for the ASX. Nothing of Australia has been looked at except headlines.
+# 
+# SOURCE: every headline the exchange published from 1 January 2015 to 28 December 2026 (public search of ASX, all companies, also the dead ones). Text of the notice from the exchange's own file.
+# CASE: a notice that ordinary shares (or CDIs) come out of escrow, mandatory (ASX restricted securities) or voluntary, published 1 January 2017 to 30 November 2026 (Sydney day). Headline has "escrow", "restricted securities/shares" or "lock-up"
+# together with release / expiry / end / coming out; not directors' notices, not new escrow agreements, not options only. From the text: release day, number of ordinary shares released that day, kind (mandatory / voluntary / both).
+# If the notice names no day (only "after the results"), the day comes from the company's results headline of that season if the notice was before it, and the case is marked "conditional". No day found = missed, counted.
+# Several notices for the same release = one case (first notice). Two releases of one company within 20 sessions = one case (the first that passes the filters).
+# SIZE: released shares >= 10% of the ordinary shares on issue, OR >= 25% of the tradable ones (issue minus everything still in escrow before that day). Shares on issue from the notice, otherwise from the last Appendix 2A / 3B / 3G / 3H before the release.
+# TURNOVER: mean of close x volume over the 20 sessions before entry >= A$0.5 million. (To save reading, a script may use volume and price ONLY to say pass / fail before notices are read; it prints no returns.)
+# TRADE: short at the open two sessions before the release session if the notice was public before 09:30 Sydney of that day, otherwise at the first open after the notice; no case if that is later than the first session after the release session.
+# Release session = the release day, or the next session if it is no trading day. Exit: close of the 20th session, entry session counted as the 1st. Beside it: 5 and 10.
+# MEASURE: x = average return of the peers minus return of the share, same open to same close. Peers = other ASX companies listed 63 to 504 sessions before the entry (first session in the price table, and an admission headline since 2015),
+# with 20-session turnover between 1/3 and 3 times that of the case; at least 10, otherwise 1/10 to 10 times; if still under 10, the small-ordinaries fund/index. A single peer's return is capped at +200%. Cases are not capped.
+# If a share stops trading in the window, its last close counts. Yahoo prices; unadjusted consolidations / splits (one-day factor with a matching headline) are repaired before scoring.
+# t: cases of the same entry month count as one group.
+# HALVES: entry to 31 December 2021 / from 1 January 2022. FALSE DATES: same shares, everything 60 sessions earlier (turnover filter not asked again, the share must have 20 sessions of trading before).
+# PASS MARK (all of them): mean x of 20 sessions >= +2%, t >= 2.7, >= 40 cases, both halves above zero, false dates between -1.5% and +1.5%.
+# REPORTED SEPARATELY, not judged: the desk's shorting limit: turnover >= US$20 million a day and price >= US$5 at entry.
+# RUN ONCE. Then these attacks, fixed now: without the five best; one session later; larger companies only (market value >= A$300 million at entry); mandatory against voluntary; after 1% costs and 10% a year borrowing (20 sessions = 28 days = 0.77%).
+# Everything else is "seen afterwards".
+# KNOWN BENDS, said now: companies that were taken over or failed are missing at Yahoo (counted); unknown borrow; releases that nobody announced under such a headline are missed.
+
+# ===== asx escrow: RULE_ADD.md
+# # Details fixed after the notices were read and BEFORE any return was computed (prices so far used only for turnover pass / fail)
+# - 120 releases of >= 10% were read by hand (scripts/mkcases.py). Nobody qualified only by the ">= 25% of the tradable shares" door.
+# - Return = (close at exit + cash dividends with ex-day after the entry session up to exit) / open at entry - 1: a short pays the dividend. Same for peers and index.
+# - Entry needs a real trade (volume above zero and an open). If the share did not trade that session, the next one with a trade, not later than the first session after the release session.
+# - Peers: first session in the price table at most 60 days after an admission headline of the exchange; names with fund, trust, ETF, income, investment(s) in them are left out. A peer whose one-day factor in the window is above 4 or below 1/4 is a data fault and left out.
+# - Index fallback: SSO.AX (small ordinaries fund).
+# - Cases with a one-day factor above 2 or below 1/2 between entry and exit are looked at by hand against the headlines before the averages are printed.
+# - Kogan, Netwealth etc. can appear more than once (different releases): the month groups in t take care of neighbours, not of the same name in other years.
+# - False date: planned entry minus 60 sessions, same trade; needs 20 earlier sessions with prices.
+
+# ===== asx escrow: scripts/main.py
+import sys; sys.path.insert(0,"scripts")
+from score import *
+cs=json.load(open("data/cases.json")); R,why=run(cs); print(why)
+json.dump([{k:v for k,v in r.items() if k!="i"} for r in R],open("data/result.json","w"),default=float)
+print("== MAIN (rule)"); 
+for h in (20,10,5): show(f"all, {h} sessions",R,h)
+show("first half (to 31 Dec 2021)",[r for r in R if r["entry"]<"2022"]); show("second half (from 2022)",[r for r in R if r["entry"]>="2022"])
+F,_=run(cs,shift=60,needto=False); show("false dates, all 116 names",F); K={(r["sym"],r["day"]) for r in R}; F2=[r for r in F if (r["sym"],r["day"]) in K]; show("false dates, same 74 cases",F2)
+print("== ATTACKS (rule)")
+S=sorted(R,key=lambda r:-r["h"].get(20,(-9,))[0]); show("without the five best",S[5:]); print("   five best",[(r["sym"],r["day"],round(100*r["h"][20][0],1)) for r in S[:5]]); print("   five worst",[(r["sym"],r["day"],round(100*r["h"][20][0],1)) for r in S if 20 in r["h"]][-5:])
+L,_=run(cs,late=1); show("one session later",L)
+show("market value >= A$300M",[r for r in R if r["mv"]>=3e8]); show("market value < A$300M",[r for r in R if r["mv"]<3e8])
+show("mandatory",[r for r in R if r["kind"]=="M"]); show("voluntary",[r for r in R if r["kind"]=="V"])
+show("after 1% costs and 10% a year",R,20,lambda r,h:r["h"][h][0]-.01-.0077)
+D=[r for r in R if r["to"]*r["usd"]>=20e6 and r["px"]*r["usd"]>=5]; print("== DESK LIMIT",len(D)); show("desk limit US$20M, US$5",D); 
+for r in D: print("   ",r["sym"],r["day"],f"to US${r['to']*r['usd']/1e6:.0f}M px US${r['px']*r['usd']:.2f}",{h:round(100*v[0],1) for h,v in r["h"].items()})
+print("== all cases"); 
+for r in R: print(f"{r['sym']:4s} {r['day']} entry {r['entry']} {100*r['m']/r['tot']:3.0f}% {r['kind']} to {r['to']/1e6:6.1f}M mv {r['mv']/1e6:7.0f}M px {r['px']:.3f} peers {r['np']}/{r['band']} x20 {100*r['h'].get(20,(np.nan,))[0]:+6.1f} own {-100*r['h'].get(20,(0,np.nan))[1]:+6.1f} x5 {100*r['h'][5][0]:+5.1f}")
+
+# ===== asx escrow: scripts/after.py
+import sys; sys.path.insert(0,"scripts")
+from score import *
+cs=json.load(open("data/cases.json")); R,why=run(cs)
+def raw(r):   # price as it was quoted that day (undo later splits / consolidations)
+    f=1.0
+    for d,n,m in meta[r["y"]]["spl"]:
+        if d>r["entry"]: f*=n/m
+    return r["px"]*f
+for r in R: r["rpx"]=raw(r); r["mv2"]=r["rpx"]*r["tot"]*1e6
+ch=[(r["sym"],r["day"],round(r["px"],3),round(r["rpx"],4),round(r["mv2"]/1e6)) for r in R if abs(r["rpx"]/r["px"]-1)>.02]; print("true prices",ch)
+print("== rule attack 'larger only', repaired for later splits")
+show("market value >= A$300M",[r for r in R if r["mv2"]>=3e8]); show("market value < A$300M",[r for r in R if r["mv2"]<3e8])
+big=[r for r in R if r["mv2"]>=3e8]; show("  >=300M first half",[r for r in big if r["entry"]<"2022"]); show("  >=300M second half",[r for r in big if r["entry"]>="2022"])
+D=[r for r in R if r["to"]*r["usd"]>=20e6 or r["rpx"]*r["usd"]>=5]; print("near desk limit:",[(r["sym"],r["day"],round(r["to"]*r["usd"]/1e6,1),round(r["rpx"]*r["usd"],2)) for r in D])
+print("== SEEN AFTERWARDS")
+A,w=run(cs,needto=False); show("no turnover filter (all names)",A); show("  mandatory, no turnover filter",[r for r in A if r["kind"]=="M"]); show("  voluntary, no turnover filter",[r for r in A if r["kind"]=="V"])
+show("  mandatory no filter, first half",[r for r in A if r["kind"]=="M" and r["entry"]<"2022"]); show("  mandatory no filter, second half",[r for r in A if r["kind"]=="M" and r["entry"]>="2022"])
+Fm,_=run([c for c in cs if c["kind"]=="M"],shift=60,needto=False); show("  mandatory false dates",Fm)
+for k in (2,3,5): 
+    L,_=run(cs,late=k); show(f"{k} sessions later",L)
+show("against small-ords fund instead of peers",R,20,lambda r,h:r["h"][h][3]+r["h"][h][1])
+show("turnover >= A$2M",[r for r in R if r["to"]>=2e6]); show("released >= 30% of issue",[r for r in R if r["m"]/r["tot"]>=.3]); show("released < 30%",[r for r in R if r["m"]/r["tot"]<.3])
+# run-up: from first open after the notice to close of the release session
+x=[]
+for r in R:
+    i=r["i"]; rr,e,pub=plan(r); a=pub
+    if a>=rr or rr>=ND or not np.isfinite(O[i,a]): continue
+    p,k=peers(i,a,[rr],to20(i,a)); b=np.mean([min(ret(q,a,rr),2) for q in p]) if p is not None else iret(a,rr)
+    x.append(dict(r,h={20:(b-ret(i,a,rr),-ret(i,a,rr),b,0)},month=days[a][:7]))
+show("notice to release day (mean days %.0f)"%np.mean([plan(r)[0]-plan(r)[2] for r in x]),x)
+t=sorted(r["h"][20][0] for r in R); k=len(t)//20; print("trimmed 5% each side mean",round(100*np.mean(t[k:-k]),2)); 
+sd=np.std([r["h"][20][0] for r in R]); print("spread of one case",round(100*sd,1),"-> smallest effect visible at t 2.7 about",round(270*sd/len(R)**.5,1),"%")

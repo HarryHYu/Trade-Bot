@@ -1,0 +1,351 @@
+
+# ===== RULE.md
+# # RULE — TOPIX weight cuts (written before any price was loaded)
+# Written 2026-12-28. No price file existed when this file was fixed; its sha256 is in RULE.sha256.
+# 
+# ## 1. Facts from jpx.co.jp the rule rests on
+# - First stage: 493 "phased weighting reduction constituents" (list of 7 Oct 2022). Ten steps, index revision dates = last
+#   business day of Jan/Apr/Jul/Oct, Oct 2022 .. Jan 2025. After re-evaluation (6 Oct 2023): 43 names released (factor goes UP 0.1 a
+#   quarter from Oct 2023: 0.7, 0.8, 0.9, 1.0 = Oct 2023, Jan, Apr, Jul 2024); 439 names go on being cut.
+# - Second stage: first periodic review, list of 7 Oct 2026: 683 names "subject to transitional measures"; eight equal steps, last
+#   business day of Oct 2026 (factor 0.875) .. Jul 2028 (0). Next: last business day of January 2027 (0.750).
+# - Index Calculation Guidebook: the base market value is adjusted after the end of trading on the business day BEFORE the
+#   adjustment date, at that day's closing price. So an index fund that wants to match the index sells at the close of the business
+#   day BEFORE the last business day. That close is the "cut close" here.
+# 
+# ## 2. Dates
+# - L = last TSE session of the month. E = the TSE session just before L (the cut close). E+n / E-n = n sessions later/earlier.
+#   TSE sessions = days on which 1306.T has a price at Yahoo.
+# - True dates (11): months 2022-10, 2023-01, -04, -07, -10, 2024-01, -04, -07, -10, 2025-01 (first stage) and 2026-10 (second stage).
+# - False dates (19): the same E in the months in between: 2022-11, -12, 2023-02, -03, -05, -06, -08, -09, -11, -12, 2024-02, -03, -05,
+#   -06, -08, -09, -11, -12, and 2026-11.
+# 
+# ## 3. Names being cut ("treated")
+# - Months 2022-10 .. 2023-09: all 493 names of the 2022 list. Months 2023-10 .. 2025-01: part (ii) of the 2023 list (439).
+# - Months 2026-10, 2026-11: the 683 names of 7 Oct 2026.
+# - Mirror, only for understanding: the 43 released names at 2023-10, 2024-01, 2024-04, 2024-07 (funds buy).
+# 
+# ## 4. Comparison pool
+# - Domestic common stocks (Prime, Standard, Growth, "Domestic") in the JPX list of listed issues effective 30 Nov 2026 (data_e.xlsx).
+# - For months up to 2025-01: minus every name in the 2022 list and the 2023 list (both parts).
+# - For months 2026-10, 2026-11: minus the 683 names and minus the 35 added names.
+# 
+# ## 5. Measures, all taken before E-5
+# - Daily value traded = Yahoo close x volume (both split-adjusted, so the product is right).
+# - T = median daily value over the 40 sessions E-45 .. E-6 (days without a price count as 0; at least 30 days with a price needed).
+# - P = unadjusted price at E-6 (last price at or before E-6, not older than 5 sessions) = Yahoo close x product of the split ratios
+#   with a date after that session.
+# - S = size = Yahoo close at E-6 x newest number of shares reported at Yahoo (fundamentals time series: newest quarterly
+#   OrdinarySharesNumber, else newest annual OrdinarySharesNumber, else newest annual ShareIssued), corrected for splits after that report.
+# - Eligible: P > 150 yen (about $1); T >= floor; price and volume > 0 on session E.
+# 
+# ## 6. Comparison per trade
+# - Candidates: pool names, eligible with P > 150, volume > 0 on E, |ln(S/S_i)| <= ln 2 and |ln(T/T_i)| <= ln 2.
+# - Take the 10 nearest by (ln S/S_i)^2 + (ln T/T_i)^2; ties: lower code first. At least 3 needed, else the case is dropped and counted.
+# - If the treated name has prices but no share number: match on T alone (counted).
+# - Comparison return = plain average of those names, same entry and exit, no costs charged to it.
+# 
+# ## 7. Trades (returns from adjusted close = splits and dividends)
+# - MAIN: buy at the close of E, sell at the close of E+5. Beside it: E+10 and E+20.
+# - SHORT, understanding only: sell short at close E-5, buy back at close E (borrow fee not included).
+# - Exit price: first session from E+h to E+h+5 with a price and volume > 0; else the last price known at or before E+h.
+#   E-5 price: last price at or before E-5, not older than 5 sessions.
+# - Side line: the literal reading "last business day": the same with L in place of E (measures unchanged).
+# - Data errors: a name (treated or comparison) with a one-day adjusted change above +60% or below -45% between E-5 and E+20 is
+#   taken out for that date and counted (Tokyo's daily price limits make such moves next to impossible above 150 yen).
+# - Excess = return of the name minus comparison return (short: with the sign turned).
+# 
+# ## 8. Costs, there and back, by the name's own T
+# - T >= 300M yen: 0.3%. 100M to 300M: 0.6%. 20M to 100M: 1.2%. Below 20M: not looked at.
+# 
+# ## 9. Floors: T >= 20M, >= 100M, >= 300M yen a day (each includes the higher ones).
+# 
+# ## 10. Numbers and pass mark (main trade, T >= 300M)
+# - Mean per trade of (excess - cost); t with dates as clusters: se = sqrt( G/(G-1) * sum_g (sum_i (x_ig - mean))^2 ) / N.
+# - Beside it: every date one vote: mean of the date averages and its plain t.
+# - Share of dates with a positive average, counting dates with at least 3 trades.
+# - PASS only if all hold: mean >= +1.5%; clustered t >= 2.7; at least 80% of dates positive; false dates: mean after costs below +0.5% and
+#   t below 2. If the one-vote-per-date mean is below +1.5% or its t below 2.7 while the rest passes, it is called "not robust" = no pass.
+# - Everything else (other floors, other holding times, short, mirror, L instead of E, stage one alone, stage two alone) is
+#   for understanding and cannot turn a fail into a pass.
+# - Dead names (no price file at Yahoo) are counted per list.
+
+# ===== prog/fetch.py
+import sys,os,csv,time,gzip,json,threading,queue,random
+import requests, openpyxl
+B='/tmp/claude-0/s/995571481561/scratchpad/tests/topix/'
+mode=sys.argv[1]; budget=float(sys.argv[2])
+def codes():
+    s=[]
+    for f in ('list2022','list2026'):
+        for r in csv.DictReader(open(B+f'lists/{f}.csv')):
+            if f=='list2022' or r['group'] in('transitional','added'): s.append(r['code'])
+    s+=['7374','5535','1306']
+    ws=openpyxl.load_workbook(B+'jpx/data_e.xlsx',read_only=True).worksheets[0]
+    it=ws.iter_rows(values_only=True); h=[str(x).strip() for x in next(it)]
+    ic,isec,iname=h.index('Local Code'),h.index('Section/Products'),h.index('Name (English)')
+    pool=[]
+    for r in it:
+        if r[isec] and 'omestic' in str(r[isec]) and 'Market' in str(r[isec]):
+            pool.append((str(r[ic]),str(r[iname]),str(r[isec])))
+    with open(B+'lists/pool_now.csv','w') as f:
+        w=csv.writer(f); w.writerow(['code','name','section']); w.writerows(pool)
+    return list(dict.fromkeys(s+[p[0] for p in pool]))
+allc=codes()
+def done(c):
+    d='prices' if mode=='p' else 'shares'
+    return os.path.exists(B+f'{d}/{c}.json.gz') or os.path.exists(B+f'{d}/{c}.missing')
+todo=[c for c in allc if not done(c)]
+print(len(allc),'codes',len(todo),'to do',flush=True)
+q=queue.Queue(); [q.put(c) for c in todo]
+t0=time.time(); stat={}; lk=threading.Lock()
+def work():
+    S=requests.Session(); S.headers['User-Agent']='Mozilla/5.0'
+    while time.time()-t0<budget:
+        try: c=q.get_nowait()
+        except queue.Empty: return
+        if mode=='p':
+            u=f'https://query1.finance.yahoo.com/v8/finance/chart/{c}.T?period1=1654041600&period2=1798450000&interval=1d&events=div%2Csplits'; d='prices'
+        else:
+            u=f'https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/{c}.T?symbol={c}.T&type=annualOrdinarySharesNumber,quarterlyOrdinarySharesNumber,annualShareIssued&period1=1500000000&period2=1798000000'; d='shares'
+        res='fail'
+        for k in range(6):
+            try:
+                r=S.get(u,timeout=25)
+                if r.status_code==200:
+                    j=r.json()
+                    with gzip.open(B+f'{d}/{c}.json.gz.tmp','wb') as f: f.write(r.content)
+                    os.replace(B+f'{d}/{c}.json.gz.tmp',B+f'{d}/{c}.json.gz'); res='ok'; break
+                if r.status_code in(404,400,422):
+                    open(B+f'{d}/{c}.missing','w').write(f'{r.status_code} {r.text[:300]}'); res='missing'; break
+                res=f'http{r.status_code}'
+                if r.status_code==429: time.sleep(10+10*random.random())
+            except Exception as e:
+                res='err '+type(e).__name__; S=requests.Session(); S.headers['User-Agent']='Mozilla/5.0'
+            time.sleep(0.5*(k+1))
+        with lk: stat[res]=stat.get(res,0)+1
+T=[threading.Thread(target=work) for _ in range(4)]
+[t.start() for t in T]; [t.join() for t in T]
+print(stat,'left',q.qsize(),round(time.time()-t0),'s',flush=True)
+
+# ===== prog/lists.py
+import re,csv,sys
+B='/tmp/claude-0/s/995571481561/scratchpad/tests/topix/'
+def rows(path):
+    out=[];sec=None
+    import unicodedata
+    for l in open(path,encoding='utf8'):
+        l=unicodedata.normalize('NFKC',l)
+        m=re.match(r'^\s*[（(]([123]|i{1,3})[）)]',l)
+        if m: sec=m.group(1); continue
+        m=re.match(r'^\s*(\d{1,4})\s+(\d{3}[0-9A-Z])\s+(\S.*?)\s*$',l)
+        if m: out.append((sec,int(m.group(1)),m.group(2),m.group(3)))
+    return out
+a=rows(B+'jpx/list2022_e.txt'); print('2022',len(a),a[-1],[i for i in range(1,494) if i not in {r[1] for r in a}])
+b=rows(B+'jpx/reeval2023_E.txt'); 
+from collections import Counter
+print('2023',Counter(r[0] for r in b))
+rel={r[2] for r in b if r[0]=='i'}; con={r[2] for r in b if r[0]=='ii'}
+s22={r[2] for r in a}; print('gone before Oct23',len(s22-rel-con),sorted(s22-rel-con),'new',(rel|con)-s22)
+c=rows(B+'jpx/topix_e.txt'); print('2026',Counter(r[0] for r in c), {k:max(r[1] for r in c if r[0]==k) for k in '123'})
+with open(B+'lists/list2022.csv','w') as f:
+    w=csv.writer(f); w.writerow(['code','name','status2023'])
+    for r in a: w.writerow([r[2],r[3],'released' if r[2] in rel else 'continue' if r[2] in con else 'gone_before_oct2023'])
+with open(B+'lists/list2026.csv','w') as f:
+    w=csv.writer(f); w.writerow(['code','name','group','market'])
+    n={'1':'added','2':'transitional','3':'constituent'}
+    for r in c:
+        m=re.match(r'^(.*?)\s+(Prime|Standard|Growth)$',r[3]); 
+        w.writerow([r[2],m.group(1) if m else r[3],n[r[0]],m.group(2) if m else ''])
+t26={r[2] for r in c if r[0]=='2'}; print('overlap 2022 released in 2026 transitional',len(rel&t26), 'cont',len(con&t26))
+
+# ===== prog/count1.py
+# first count, from RULE.md
+import csv,gzip,json,os,math,sys,pickle
+import numpy as np, datetime as dt
+from collections import defaultdict,Counter
+B='/tmp/claude-0/s/995571481561/scratchpad/tests/topix/'
+LIM=60
+def day(ts): return (dt.datetime(1970,1,1)+dt.timedelta(seconds=ts+9*3600)).strftime('%Y-%m-%d')
+def load(c):
+    p=B+f'prices/{c}.json.gz'
+    if not os.path.exists(p): return None
+    r=json.loads(gzip.open(p).read())['chart']['result'][0]
+    if 'timestamp' not in r: return None
+    q=r['indicators']['quote'][0]; a=r['indicators'].get('adjclose',[{}])[0].get('adjclose') or q['close']
+    d={}
+    for t,cl,v,ad in zip(r['timestamp'],q['close'],q['volume'],a):
+        if cl is None or ad is None: continue
+        d[day(t)]=(cl,v or 0,ad)
+    sp=[(day(x['date']),x['numerator']/x['denominator']) for x in r.get('events',{}).get('splits',{}).values()]
+    return d,sp
+def shares(c):
+    p=B+f'shares/{c}.json.gz'
+    if not os.path.exists(p): return None
+    best={}
+    for r in json.loads(gzip.open(p).read())['timeseries']['result']:
+        ty=r['meta']['type'][0]
+        v=[(x['asOfDate'],x['reportedValue']['raw']) for x in r.get(ty,[]) if x]
+        if v: best[ty]=max(v)
+    for ty in('quarterlyOrdinarySharesNumber','annualOrdinarySharesNumber','annualShareIssued'):
+        if ty in best and best[ty][1]>0: return best[ty]
+    return None
+print('loading',flush=True)
+cal=sorted(d for d,v in load('1306')[0].items()); ix={d:i for i,d in enumerate(cal)}; n=len(cal)
+L22=[r for r in csv.DictReader(open(B+'lists/list2022.csv'))]
+L26=[r for r in csv.DictReader(open(B+'lists/list2026.csv'))]
+s22=[r['code'] for r in L22]; rel=[r['code'] for r in L22 if r['status2023']=='released']
+con=[r['code'] for r in L22 if r['status2023']=='continue']+['7374','5535']
+tr=[r['code'] for r in L26 if r['group']=='transitional']; add=[r['code'] for r in L26 if r['group']=='added']
+pool=[r['code'] for r in csv.DictReader(open(B+'lists/pool_now.csv'))]
+D={}
+for c in dict.fromkeys(s22+con+tr+add+pool):
+    x=load(c)
+    if x is None: continue
+    d,sp=x
+    A=np.full((3,n),np.nan)
+    for k,(cl,v,ad) in d.items():
+        if k in ix: A[:,ix[k]]=(cl,v,ad)
+    sh=shares(c)
+    if sh:
+        f=1
+        for sd,r in sp:
+            if sd>sh[0]: f*=r
+        sh=sh[1]*f
+    D[c]=(A,[(ix.get(sd) if sd in ix else next((i for i,z in enumerate(cal) if z>=sd),n),r) for sd,r in sp],sh)
+dead={'2022':[c for c in s22 if c not in D],'cont':[c for c in con if c not in D],'2026':[c for c in tr if c not in D],'pool':[c for c in pool if c not in D]}
+print('sessions',n,cal[0],cal[-1],{k:len(v) for k,v in dead.items()},'no share number (treated)',sum(1 for c in set(s22+con+tr) if c in D and not D[c][2]),flush=True)
+months=lambda ms:ms
+TRUE=['2022-10','2023-01','2023-04','2023-07','2023-10','2024-01','2024-04','2024-07','2024-10','2025-01','2026-10']
+FALSE=['2022-11','2022-12','2023-02','2023-03','2023-05','2023-06','2023-08','2023-09','2023-11','2023-12','2024-02','2024-03','2024-05','2024-06','2024-08','2024-09','2024-11','2024-12','2026-11']
+MIRROR=['2023-10','2024-01','2024-04','2024-07']
+def last(m): return max(i for i,z in enumerate(cal) if z[:7]==m)
+def treated(m):
+    if m<='2023-09': return s22
+    if m<='2025-01': return con
+    return tr
+ban1=set(s22)|set(con); ban2=set(tr)|set(add)
+def lastpx(row,i,back):
+    for j in range(i,max(i-back,-1)-1,-1):
+        if j>=0 and not math.isnan(row[j]): return j
+    return None
+def meas(c,E):
+    A,sp,sh=D[c]
+    cl,v=A[0,E-45:E-5],A[1,E-45:E-5]
+    ok=~np.isnan(cl)
+    if ok.sum()<30: return None
+    T=float(np.median(np.where(ok,np.nan_to_num(cl*v),0)))
+    j=lastpx(A[0],E-6,5)
+    if j is None: return None
+    P=A[0,j]
+    raw=P
+    for si,r in sp:
+        if si>E-6: raw*=r
+    return T,raw,(P*sh if sh else None)
+def rets(c,E,X):  # E measured cut close; X entry index
+    A=D[c][0]; ad=A[2]; vol=A[1]
+    seg=[ad[i] for i in range(E-6,min(E+21,n)) if not math.isnan(ad[i])]
+    for a,b in zip(seg,seg[1:]):
+        if b/a-1>0.60 or b/a-1<-0.45: return 'bad'
+    if math.isnan(ad[X]) or not vol[X]>0: return None
+    out={}
+    for h in(5,10,20):
+        px=None
+        if X+h<n:
+            for i in range(X+h,min(X+h+6,n)):
+                if not math.isnan(ad[i]) and vol[i]>0: px=ad[i];break
+            if px is None:
+                j=lastpx(ad,X+h,h); px=ad[j]
+            out[h]=px/ad[X]-1
+        else: out[h]=float('nan')
+    j=lastpx(ad,X-5,5)
+    out['s']=ad[X]/ad[j]-1 if j is not None else float('nan')
+    return out
+cost=lambda T:0.003 if T>=3e8 else 0.006 if T>=1e8 else 0.012
+def run(m,names,label,shift=0):
+    E=last(m)-1; X=E+shift; cnt=Counter(); out=[]
+    ban=ban1 if m<='2025-01' else ban2
+    pm=[];
+    for c in pool:
+        if c in ban or c not in D: continue
+        z=meas(c,E)
+        if z is None or z[1]<=150 or z[2] is None or z[0]<=0: continue
+        A=D[c][0]
+        if math.isnan(A[2,X]) or not A[1,X]>0: continue
+        r=rets(c,E,X)
+        if r=='bad': cnt['pool_bad']+=1; continue
+        if r is None: continue
+        pm.append((c,math.log(z[0]),math.log(z[2]),r))
+    LT=np.array([p[1] for p in pm]);LS=np.array([p[2] for p in pm])
+    for c in names:
+        if c not in D: cnt['dead']+=1; continue
+        z=meas(c,E)
+        if z is None: cnt['no_measure']+=1; continue
+        T,P,S=z
+        if T<2e7: cnt['below20M']+=1; continue
+        if P<=150: cnt['price']+=1; continue
+        r=rets(c,E,X)
+        if r=='bad': cnt['bad']+=1; continue
+        if r is None: cnt['notrade_E']+=1; continue
+        dT=LT-math.log(T); 
+        if S is None: dS=np.zeros(len(pm)); cnt['T_only']+=1
+        else: dS=LS-math.log(S)
+        k=np.where((abs(dT)<=math.log(2))&(abs(dS)<=math.log(2)))[0]
+        if len(k)<3: cnt['few_ctrl']+=1; continue
+        k=sorted(k,key=lambda i:(dT[i]**2+dS[i]**2,pm[i][0]))[:10]
+        rec=dict(month=m,E=cal[E],entry=cal[X],code=c,T=T,P=P,S=S,nc=len(k),ctrl=[pm[i][0] for i in k],cost=cost(T),label=label)
+        for h in(5,10,20,'s'):
+            cr=float(np.mean([pm[i][3][h] for i in k])); rec[f'r{h}']=r[h]; rec[f'c{h}']=cr; rec[f'x{h}']=(cr-r[h]) if h=='s' else r[h]-cr
+        out.append(rec); cnt['ok']+=1
+    print(label,m,cal[E],dict(cnt),flush=True)
+    return out
+if __name__=='__main__':
+    R=[]
+    for m in TRUE: R+=run(m,treated(m),'true')
+    for m in FALSE: R+=run(m,treated(m),'false')
+    for m in MIRROR: R+=run(m,rel,'mirror')
+    for m in TRUE: R+=run(m,treated(m),'trueL',1)
+    pickle.dump((R,dead,cal),open(B+'tmp/count1.pkl','wb'))
+    with open(B+'cases1.csv','w') as f:
+        w=csv.writer(f); k=[x for x in R[0]]; w.writerow(k)
+        for r in R: w.writerow([' '.join(r[x]) if x=='ctrl' else r[x] for x in k])
+    print(len(R),'cases')
+
+# ===== prog/stats1.py
+import pickle,numpy as np,sys
+B='/tmp/claude-0/s/995571481561/scratchpad/tests/topix/'
+R,dead,cal=pickle.load(open(B+'tmp/count1.pkl','rb'))
+def st(rs,h,net=True):
+    g={}
+    for r in rs:
+        x=r[f'x{h}']
+        if np.isnan(x): continue
+        g.setdefault(r['month'],[]).append(x-(r['cost'] if net else 0))
+    if not g: return None
+    al=np.concatenate([np.array(v) for v in g.values()]); N=len(al); m=al.mean(); G=len(g)
+    se=np.sqrt(G/(G-1)*sum((np.array(v)-m).sum()**2 for v in g.values()))/N if G>1 else np.nan
+    dm=np.array([np.mean(v) for v in g.values()]); t2=dm.mean()/(dm.std(ddof=1)/np.sqrt(G)) if G>1 else np.nan
+    big=[np.mean(v) for v in g.values() if len(v)>=3]
+    return N,G,m*100,m/se if G>1 else np.nan,dm.mean()*100,t2,sum(b>0 for b in big),len(big),np.median(al)*100,g
+def line(name,rs,h,net=True):
+    s=st(rs,h,net)
+    if s is None: print(name,'none');return
+    print(f'{name:34s} N={s[0]:5d} G={s[1]:2d} mean={s[2]:6.2f} t={s[3]:5.2f} | datemean={s[4]:6.2f} t={s[5]:5.2f} | pos {s[6]}/{s[7]} | median {s[8]:6.2f}')
+S1=lambda r:r['month']<='2025-01'
+for net in(True,False):
+    print('AFTER COSTS' if net else 'BEFORE COSTS')
+    for lab in('true','false','trueL','mirror'):
+        for fl in(2e7,1e8,3e8):
+            for h in(5,10,20,'s'):
+                line(f'{lab} >={fl/1e6:.0f}M h={h}',[r for r in R if r['label']==lab and r['T']>=fl],h,net)
+    for nm,f in(('stage1',S1),('stage2',lambda r:not S1(r))):
+        for lab in('true','false'):
+            for fl in(2e7,1e8,3e8):
+                for h in(5,10,20,'s'): line(f'{nm} {lab} >={fl/1e6:.0f}M h={h}',[r for r in R if r['label']==lab and r['T']>=fl and f(r)],h,net)
+print('PER DATE, after costs: n, main5, 10, 20, short; floors 300,100,20')
+for lab in('true','false'):
+  for fl in(3e8,1e8,2e7):
+    ms=sorted({r['month'] for r in R if r['label']==lab})
+    for m in ms:
+        rs=[r for r in R if r['label']==lab and r['month']==m and r['T']>=fl]
+        if rs: print(lab,int(fl/1e6),m,rs[0]['E'],len(rs),*[f"{100*np.nanmean([r[f'x{h}']-r['cost'] for r in rs]):6.2f}" for h in(5,10,20,'s')])

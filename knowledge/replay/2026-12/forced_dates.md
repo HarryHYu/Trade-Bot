@@ -1,0 +1,32 @@
+# Somebody has to trade by a known day: which of these pay, and why?
+
+Written 28 December 2026, 12:55 UTC, after the first ten tests below and before the results of the last five.
+
+| Who has to or may trade, and when | Could he protect himself before the day? | Could others step in front? | On and after the day | Before the day |
+|---|---|---|---|---|
+| Mainland founders and funds, Hong Kong, 12 months after listing | no: frozen by Chinese law, shares cannot be lent | hardly: few shares to borrow | **-13.3%** in 5 sessions (42, t 4.3), -9.5% on the day itself | -11% in five weeks, spread out |
+| Private holders of city-bond funds, end of December | no reason to: they sell for the tax | hardly: small funds, no shares to borrow | **+3 to +4%** in 20 sessions | they fall |
+| Private holders of small shares in Canada, last tax day | the same | hardly: too small for professionals | **+4.4%** as an index (25 years, t 5.1); single shares still open | they lag |
+| Insiders after 180 days, America | yes, often | yes: anybody can sell short | +2.7 and +3.4%: it RISES (117 and 72 cases) | falls a little |
+| Early holders of crypto tokens | yes: futures | yes: futures | nothing | -5% in the week before, for large blocks |
+| Holders of escrowed shares, Australia | partly | yes: 64 of 74 had been sold short before | nothing (74) | nothing |
+| Holders whose Hong Kong shares are converted later | partly | yes: old, larger companies | nothing (22) | - |
+| Index funds, Tokyo's TOPIX, eleven dates | no | yes: list and day published years ahead | funds really sell (2 to 5 times the usual volume), but no recovery one can buy (3 of 6 dates) | about -2% on one date |
+| Index funds, America, index days | no | yes | nothing | - |
+| Private holders of large Korean shares, year end | no | yes: funds and foreigners buy | +0.4% in the last ten years, +5.9% before | - |
+
+**What separates them (our guess, made after seeing the table):** a day everybody knows only pays where two things hold: the one who trades cannot protect himself earlier, AND nobody else can or wants to take the other side ahead of him (no shares to borrow, too small, a closed market).
+Where others can step in front, the move comes before the day, and on the day there is nothing left or it turns around. So "it is known" is not the question. The question is "who could have done something about it, and why has he not?"
+
+## Said beforehand, to see whether the guess is worth anything
+
+| Test still running | What the guess says |
+|---|---|
+| Canada, single shares after the last tax day | works in the small ones, clearly less in the larger ones |
+| Japan, new listings after 90 and 180 days: funds are frozen, most of these shares cannot be sold short | falls on the day, not before |
+| Taiwan, short sellers must buy back before shareholder meetings: everybody can buy ahead | nothing in the last sessions; any gain comes earlier |
+| Japan, households buy ahead of shareholder presents: everybody can buy ahead | little or nothing in the last weeks, a fall afterwards |
+| Hong Kong, mainland buyers get access on a set day: everybody can buy ahead | nothing from the day on; any gain comes between the notice and the day |
+
+Three right out of five would be chance. Results are filled in below as they come.
+

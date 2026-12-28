@@ -83,7 +83,27 @@ Rule written before the first price: buy the index of small companies at the clo
 Korea misses its mark: asked for were +1.5% against the big companies in the last ten years. What can really be bought, the KOSDAQ 150 fund, made +1.5 to +2.4% in ten sessions since 2016 (7 of 10 years): not enough. No trade.
 Canada passes as an index, but no fund holds it, and penny shares that close at the lower price in December and at the higher one in January can fake such a gain. Being checked in single shares.
 
-Scripts: `score_year_end_abroad.py.txt`, `score_own_tender.py.txt`, `score_index_days.py.txt`, `score_spinoffs.py.txt`, `score_year_end.py.txt`, `score_broken_deals.py.txt`, `score_quiet_dump.py.txt`, `score_closed_end_funds.py.txt`.
+**Is it really the tax? Mostly yes.** The same trade where the tax year ends on another day (ten sessions from the last day, against the big companies; rule written first):
+
+| | tax day | years | against the big ones | last ten years | on its own |
+|---|---|---|---|---|---|
+| Australia, smallest companies | 30 June | 17 | +1.6% (t 2.6) | +1.2% | +2.9% (t 3.9) |
+| Australia, small companies | 30 June | 23 | +0.5% (t 1.3) | +0.1% | +1.1% |
+| Britain, AIM | 5 April | 31 | +1.1% (t 1.8) | +2.8% | +2.2% (t 3.0) |
+| Britain, small companies | 5 April | 31 | +0.9% (t 1.9) | +1.4% | +2.0% (t 3.8) |
+| Canada in June: no tax day | - | 25 | -0.8% (t -1.2) | -0.6% | -0.4% |
+
+In the ten sessions before the day they lag in all four (-0.8 to -1.7%). So the direction is right everywhere, but only Canada is large enough to trade, and nothing here passes the mark.
+
+**A surprise that did not hold up.** Australia's smallest companies also gain at New Year, which is no tax day there: +2.9% (t 7.1, 15 of 17 years). In 136 single shares a year that one can really buy: **0.0%**. Only miners and explorers rose (+2.2%, t 3.0).
+And the American funds of small miners: GDXJ +4.4% on its own (t 2.5), +3.6% against SPY (t 1.8), +0.7% in the last eight years. Asked for was t 3.0. No trade. An index of tiny shares is not something one can buy: always repeat it with single shares.
+
+Scripts: `score_topix_cuts.py.txt`, `score_year_end_abroad.py.txt`, `score_own_tender.py.txt`, `score_index_days.py.txt`, `score_spinoffs.py.txt`, `score_year_end.py.txt`, `score_broken_deals.py.txt`, `score_quiet_dump.py.txt`, `score_closed_end_funds.py.txt`.
+
+## Tokyo: shares whose weight in the TOPIX index is cut in steps, 28 December 2026
+
+Funds that copy the index must sell on a day published long before: at the close of the session before the last business day of January, April, July and October (the next one: 28 January 2027). Rule fixed first; eleven cuts since October 2022.
+On every one of these days 2.2 to 5.3 times the usual volume was traded, so the selling is real. Bought at that close and sold five sessions later: +2.6% on average (133 trades, t 2.6; asked for 2.7), but only 3 of 6 dates positive, 87 of the 133 trades from one date, and with one vote per date +0.4%. **Failed, no trade.**
 
 ## Beside it: a signed deal and a higher rival
 

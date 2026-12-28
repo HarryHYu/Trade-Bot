@@ -30,3 +30,172 @@ def run(small,big,nth,label):
         print(f" {h:2d} sessions n={len(e)} against big {100*e.mean():+.2f}% t {e.mean()/e.std(ddof=1)*len(e)**.5:+.1f} positive {100*(e>0).mean():.0f}% | last ten {100*la.mean():+.2f}% ({(la>0).sum()} of {len(la)}) | alone {100*s.mean():+.2f}% t {s.mean()/s.std(ddof=1)*len(s)**.5:+.1f} pos {100*(s>0).mean():.0f}% | other months {100*f.mean():+.2f}% / {100*fs.mean():+.2f}%")
         if h==10: print("   ",[(y,round(100*q[0],1)) for y,q in r])
 run("^KQ11","^KS11",lambda y:3,"KOSDAQ against KOSPI"); run("^SPCDNX","^GSPTSE",lambda y:2 if y>=2024 else 3 if y>=2017 else 4,"TSX Venture against TSX")
+
+# ===== taxyear/RULE.md
+# # Tax years that end on other days: Australia (30 June) and Britain (5 April). Written 12:50:44 UTC 28 December 2026 before any price
+# Why: Canada's small shares rise after their last tax day (+4.4% in ten sessions, 25 years). If tax selling is the reason and not just "January", the same must happen in countries whose tax year ends in June and April. A clean cross-check.
+# TRADE: buy the index of the smallest companies at the close of the last session on which a sale still counts (both countries count the day of the trade: last session up to 30 June; last session up to 5 April), sell ten sessions later. Beside it 5 and 20.
+# Australia: S&P/ASX Small Ordinaries (2004 on) and Emerging Companies (2009 on) against ASX 200. Britain: FTSE AIM All-Share (1996 on) and FTSE SmallCap against FTSE 100.
+# MEASURE and PASS as in Canada and Korea: ten sessions at least +2.0% against the big ones, t at least 2.7 (one year one vote), 7 of 10 years positive, last ten years at least +1.5%, on its own at least +2.5%, other months clearly less.
+# For the reason alone (not for a trade): +1% with t 2 in both countries would count as support; about zero in both counts against tax selling as the reason.
+# Beside it: the last ten sessions BEFORE the day (falls if they sell).
+
+# ===== taxyear/t.py
+import json,ssl,time,urllib.request,datetime as dt,numpy as np,concurrent.futures as cf
+ctx=ssl.create_default_context(cafile="/root/.ccr/ca-bundle.crt")
+def px(s):
+    for k in range(8):
+        try:
+            d=json.loads(urllib.request.urlopen(urllib.request.Request(f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.request.quote(s)}?period1=820000000&period2=1798502400&interval=1d",headers={"User-Agent":"Mozilla/5.0"}),timeout=30,context=ctx).read())["chart"]["result"][0]
+            off=d["meta"]["gmtoffset"]; return {dt.date.fromtimestamp(t+off):c for t,c in zip(d["timestamp"],d["indicators"]["quote"][0]["close"]) if c}
+        except Exception as e: err=e; time.sleep(1+k)
+    print("lost",s,err); return {}
+def run(a,b,mo,day,label,last):
+    D=sorted(set(a)&set(b)); 
+    def at(y,m,d):
+        t=dt.date(y,m,min(d,28) if m==2 else d); L=[i for i,x in enumerate(D) if x<=t]; return L[-1] if L and (t-D[L[-1]]).days<8 else None
+    def res(i,h):
+        j=i+h
+        if i is None or j>=len(D) or j<0 or min(i,j)<0: return None
+        p,q=min(i,j),max(i,j); x=a[D[q]]/a[D[p]]-1; z=b[D[q]]/b[D[p]]-1; return x-z,x
+    ys=range(D[0].year,last+1); print(f"--- {label}: {D[0]} to {D[-1]}, {len(D)} days")
+    for h in (-10,5,10,20):
+        r=[(y,q) for y in ys if (i:=at(y,mo,day)) is not None and (q:=res(i,h))]; e=np.array([q[0] for _,q in r]); s=np.array([q[1] for _,q in r]); la=np.array([q[0] for y,q in r if y>last-10])
+        f=np.array([q for y in ys for m in range(1,13) if m!=mo and (i:=at(y,m,day)) is not None and (q:=res(i,h))])
+        t=lambda v:v.mean()/v.std(ddof=1)*len(v)**.5
+        print(f" {h:+3d} sessions n={len(e)} against big {100*e.mean():+.2f}% (t {t(e):+.1f}) positive {100*(e>0).mean():.0f}% | last ten {100*la.mean():+.2f}% ({(la>0).sum()} of {len(la)}) | alone {100*s.mean():+.2f}% (t {t(s):+.1f}) positive {100*(s>0).mean():.0f}% | other months {100*f[:,0].mean():+.2f}% / {100*f[:,1].mean():+.2f}%")
+        if h==10: print("    ",[(y,round(100*q[0],1)) for y,q in r])
+S=["^AXSO","^AXEC","^AXJO","^FTAI","^FTSC","^FTSE","^SPCDNX","^GSPTSE"]
+with cf.ThreadPoolExecutor(4) as ex: P=dict(zip(S,ex.map(px,S)))
+run(P["^AXSO"],P["^AXJO"],6,30,"Australia small",2026); run(P["^AXEC"],P["^AXJO"],6,30,"Australia smallest",2026); run(P["^FTAI"],P["^FTSE"],4,5,"Britain AIM",2026); run(P["^FTSC"],P["^FTSE"],4,5,"Britain small",2026)
+run(P["^SPCDNX"],P["^GSPTSE"],6,30,"Canada in June (no tax day there)",2026); run(P["^AXSO"],P["^AXJO"],12,29,"Australia small at New Year (no tax day there)",2025); run(P["^AXEC"],P["^AXJO"],12,29,"Australia smallest at New Year",2025); run(P["^FTAI"],P["^FTSE"],12,29,"Britain AIM at New Year (no tax day there)",2025)
+
+# ===== auny/RULE.md
+# # Small Australian shares over New Year, in single shares. Written 12:51:11 UTC 28 December 2026, before any single share's price
+# Seen before (as a control, so found by chance): S&P/ASX Emerging Companies index from the close of 29 December, ten sessions: +2.9% against the ASX 200, t 7.1, 17 years.
+# Question: is it there in shares one can really buy, at prices one really gets?
+# UNIVERSE each year: all companies on the exchange's list today that Yahoo has prices for (dead ones are missing: therefore the comparison with the same shares in other months). On the decision day (last session up to 29 December): price at least A$0.50 (one tick at most 1%), average daily turnover of 60 sessions between A$0.5M and A$10M, at least 120 sessions of prices.
+# TRADE: buy at the OPENING of the next session, sell at the CLOSE of the tenth session after the decision day. Equal weights. Costs: one tick + 0.2%.
+# MEASURE: per year the average of all shares, minus ASX 200 (opening to close the same way), and alone. One year one vote. Years 2005 to 2025.
+# PASS: after costs at least +1.5% against the ASX 200 and at least +1.5% alone, t at least 2.7, 70% of years positive, last ten years at least +1.5% against the ASX 200; the same trade in the other eleven months (same rule, same shares) at least 1.5 points lower.
+# Beside it, only described: miners and explorers against the rest; the thirty with most turnover; those down 40% or more in the year; five sessions; close instead of opening.
+
+# ===== auny/pull.py
+import json,ssl,time,urllib.request,urllib.error,csv,os,sys,concurrent.futures as cf,datetime as dt
+ctx=ssl.create_default_context(cafile="/root/.ccr/ca-bundle.crt")
+L=[(r[1].strip(),r[0],r[2]) for r in csv.reader(open("list.csv",encoding="utf8",errors="replace")) if len(r)==3 and r[1].strip() not in("ASX code","")]
+json.dump(L,open("list.json","w")); T0=1072915200
+def px(code):
+    f=f"px/{code}.json"
+    if os.path.exists(f): return 0
+    s="^AXJO" if code=="AXJO" else code+".AX"
+    for k in range(7):
+        try:
+            d=json.loads(urllib.request.urlopen(urllib.request.Request(f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.request.quote(s)}?period1={T0}&period2=1798502400&interval=1d&events=split%2Cdiv",headers={"User-Agent":"Mozilla/5.0"}),timeout=30,context=ctx).read())["chart"]["result"][0]
+            off=d["meta"]["gmtoffset"]; q=d["indicators"]["quote"][0]; t=d.get("timestamp") or []
+            rows=[[str(dt.date.fromtimestamp(a+off)),o,c,v] for a,o,c,v in zip(t,q.get("open",[]),q.get("close",[]),q.get("volume",[])) if c]
+            ev=d.get("events") or {}; json.dump({"r":rows,"split":[[x["date"],x["numerator"],x["denominator"]] for x in (ev.get("splits") or {}).values()],"div":[[x["date"],x["amount"]] for x in (ev.get("dividends") or {}).values()]},open(f,"w")); return 1
+        except urllib.error.HTTPError as e:
+            if e.code in (404,400): json.dump({"r":[]},open(f,"w")); return 2
+            time.sleep(3+3*k)
+        except Exception: time.sleep(1+k)
+    return -1
+if __name__=="__main__":
+    t=time.time(); todo=["AXJO"]+[x[0] for x in L]
+    with cf.ThreadPoolExecutor(7) as ex: r=list(ex.map(px,todo))
+    print({k:r.count(k) for k in set(r)},round(time.time()-t),"s")
+
+# ===== auny/score.py
+import json,os,sys,datetime as dt,numpy as np,collections as C,time
+L=json.load(open("list.json")); IND={c:(n,i) for c,n,i in L}
+I=json.load(open("px/AXJO.json"))["r"]; cal=[r[0] for r in I if r[3] is not None]; ix={d:i for i,d in enumerate(cal)}; N=len(cal)
+IO=np.array([r[1] or np.nan for r in I if r[3] is not None],float); IC=np.array([r[2] for r in I if r[3] is not None],float)
+codes=[]; O=[];Cl=[];V=[];RAW=[]; bad=C.Counter()
+for c,n,i in L:
+    f=f"px/{c}.json"
+    if not os.path.exists(f): bad["not loaded"]+=1; continue
+    d=json.load(open(f))
+    if len(d["r"])<120: bad["no or short history"]+=1; continue
+    o=np.full(N,np.nan); k=np.full(N,np.nan); v=np.zeros(N); fac=np.ones(N)
+    for a,x,y,z in d["r"]:
+        j=ix.get(a)
+        if j is not None: o[j]=x or np.nan; k[j]=y; v[j]=z or 0
+    for t,num,den in d["split"]:
+        day=str(dt.datetime.fromtimestamp(t,dt.UTC).date()); j=next((q for q in range(N) if cal[q]>=day),N); fac[:j]*=num/den if den else 1
+    codes.append(c); O.append(o); Cl.append(k); V.append(v); RAW.append(fac)
+O=np.array(O); K=np.array(Cl); V=np.array(V); F=np.array(RAW); print(len(codes),"shares",N,"sessions",cal[0],cal[-1],dict(bad))
+KF=K.copy()
+for j in range(1,N): m=np.isnan(KF[:,j]); KF[m,j]=KF[m,j-1]
+TV=np.nan_to_num(K)*V
+def tick(p): return np.where(p<.1,.001,np.where(p<2,.005,.01))
+M=np.array([IND[c][1]=="Materials" or IND[c][1]=="Energy" for c in codes])
+def dec(y,m,day=29):
+    t=str(dt.date(y,m,min(day,28) if m==2 else day)); j=[q for q in range(N) if cal[q]<=t]; return j[-1] if j else None
+def pick(j,lo=.5e6,hi=10e6,minp=.5):
+    raw=K[:,j]*F[:,j]; tv=TV[:,j-59:j+1].mean(axis=1); n=np.isfinite(K[:,max(0,j-250):j+1]).sum(axis=1)
+    return (raw>=minp)&(tv>=lo)&(tv<=hi)&(n>=120)&np.isfinite(K[:,j]), raw, tv
+def trade(j,h=10,how="open",sel=None,**kw):
+    if j<60 or j+h>=N: return None
+    ok,raw,tv=pick(j,**kw)
+    if sel is not None: ok=ok&sel(j,tv,ok)
+    p0=O[:,j+1] if how=="open" else K[:,j]; p1=KF[:,j+h]; ok=ok&np.isfinite(p0)&(p0>0)
+    if ok.sum()<8: return None
+    r=p1[ok]/p0[ok]-1-tick(raw[ok])/raw[ok]-.002; z=np.abs(r)<3; r=r[z]
+    b=IC[j+h]/(IO[j+1] if how=="open" and np.isfinite(IO[j+1]) else IC[j])-1
+    return r.mean()-b, r.mean(), np.median(r)-b, len(r)
+def show(t,years=range(2005,2026),mo=12,**kw):
+    rs=[(y,x) for y in years if (x:=trade(dec(y,mo),**kw))]; a=np.array([x[:3] for _,x in rs]); la=np.array([x[0] for y,x in rs if y>=2016])
+    fm=np.array([x[:3] for y in years for m in range(1,12) if (x:=trade(dec(y,m),**kw))]); T=lambda v:v.mean()/v.std(ddof=1)*len(v)**.5
+    print(f"{t:44s} years {len(a)} shares/yr {np.mean([x[3] for _,x in rs]):.0f} | vs ASX200 {100*a[:,0].mean():+.2f}% (t {T(a[:,0]):+.1f}) pos {100*(a[:,0]>0).mean():.0f}% | last ten {100*la.mean():+.2f}% | alone {100*a[:,1].mean():+.2f}% (t {T(a[:,1]):+.1f}) pos {100*(a[:,1]>0).mean():.0f}% | middle share {100*a[:,2].mean():+.2f}% | other months {100*fm[:,0].mean():+.2f} / {100*fm[:,1].mean():+.2f}%")
+    return rs
+if __name__=="__main__":
+    r=show("MAIN open, ten sessions"); print("    ",[(y,round(100*x[0],1),round(100*x[1],1),x[3]) for y,x in r])
+    show("bought at the close of the 29th",how="close"); show("five sessions",h=5); show("twenty sessions",h=20)
+    show("miners, oil and gas",sel=lambda j,tv,ok:M); show("all others",sel=lambda j,tv,ok:~M)
+    show("thirty with most turnover",sel=lambda j,tv,ok:tv>=np.sort(tv[ok])[-min(30,ok.sum())])
+    show("down 40% or more in the year",sel=lambda j,tv,ok:K[:,j]/KF[:,max(0,j-250)]<.6); show("up 40% or more in the year",sel=lambda j,tv,ok:K[:,j]/KF[:,max(0,j-250)]>1.4)
+    show("turnover A$0.1M to 0.5M",lo=.1e6,hi=.5e6); show("turnover A$10M+",lo=10e6,hi=1e12); show("price A$0.10 to 0.50",minp=.1,sel=lambda j,tv,ok:K[:,j]*F[:,j]<.5)
+    ok=[y for y in range(2005,2026)]
+    print("day by day, average share minus ASX 200, sessions from the last one up to 29 December:")
+    P=[]
+    for y in ok:
+        j=dec(y,12); s,_,_=pick(j); P.append([np.nanmean(np.clip(KF[s,j+k]/KF[s,j+k-1]-1,-.9,3))-(IC[j+k]/IC[j+k-1]-1) if j+k<N else np.nan for k in range(-10,21)])
+    P=np.array(P); print(" ".join(f"{k:+d}:{100*a:+.2f}({a/(s/len(ok)**.5):+.1f})" for k,a,s in zip(range(-10,21),np.nanmean(P,axis=0),np.nanstd(P,axis=0))))
+
+# ===== juniors/RULE.md
+# # Funds of small miners around New Year. Written 12:53:10 UTC 28 December 2026, before the price history of any of these funds
+# Seen: TSX Venture +4.4% against the big ones (25 years), Australia's smallest companies +2.9% (17 years), inside them only miners and explorers. Third look at the same thing, so it needs a higher mark.
+# FUNDS that can be bought in New York: GDXJ (small gold miners, 2009), SILJ (small silver miners, 2012), URA (uranium, 2010), SIL, GDX, XME, COPX, REMX, LIT for comparison.
+# TRADE: buy GDXJ at the opening after the last session up to 29 December, sell at the close of the tenth session after that session.
+# MEASURE: against SPY; against GDX (big gold miners: does "small" matter?); against gold (GLD) and in dollars alone. Other months, same day of the month.
+# PASS: GDXJ alone at least +2.5%, against SPY at least +2.5%, t at least 3.0 for both, 70% of years positive, last eight years at least +2%, against GDX at least +1.0% with t 2 (else it is just the gold price in January), other months at least 1.5 points lower.
+# SILJ the same as second case. The others are described only.
+
+# ===== juniors/t.py
+import json,ssl,time,urllib.request,datetime as dt,numpy as np,concurrent.futures as cf
+ctx=ssl.create_default_context(cafile="/root/.ccr/ca-bundle.crt")
+def px(s):
+    for k in range(8):
+        try:
+            d=json.loads(urllib.request.urlopen(urllib.request.Request(f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.request.quote(s)}?period1=1000000000&period2=1798502400&interval=1d",headers={"User-Agent":"Mozilla/5.0"}),timeout=30,context=ctx).read())["chart"]["result"][0]
+            off=d["meta"]["gmtoffset"]; q=d["indicators"]["quote"][0]; a=d["indicators"]["adjclose"][0]["adjclose"]
+            return {dt.date.fromtimestamp(t+off):(o*(z/c),z) for t,o,c,z in zip(d["timestamp"],q["open"],q["close"],a) if c and o and z}
+        except Exception as e: err=e; time.sleep(1+k)
+    print("lost",s,err); return {}
+S=["GDXJ","SILJ","SIL","GDX","GLD","SLV","URA","COPX","REMX","LIT","XME","SPY","IWM","IWC"]
+with cf.ThreadPoolExecutor(5) as ex: P=dict(zip(S,ex.map(px,S)))
+D=sorted(P["SPY"]); 
+def at(y,m,day=29):
+    t=dt.date(y,m,min(day,28) if m==2 else day); L=[i for i,x in enumerate(D) if x<=t]; return L[-1]
+def r(s,i,h=10,how="open"):
+    if i+h>=len(D): return None
+    a=P[s].get(D[i+1] if how=="open" else D[i]); b=P[s].get(D[i+h]); return b[1]/(a[0] if how=="open" else a[1])-1 if a and b else None
+T=lambda v:v.mean()/v.std(ddof=1)*len(v)**.5
+def show(s,b,h=10,how="open",lst=False):
+    f=lambda i:(lambda x,z:None if x is None or z is None else x-z)(r(s,i,h,how),r(b,i,h,how) if b else 0)
+    v=[(y,x) for y in range(2004,2026) if (x:=f(at(y,12))) is not None]; a=np.array([x for _,x in v]); la=np.array([x for y,x in v if y>=2018]); o=np.array([x for y in range(2004,2027) for m in range(1,12) if (x:=f(at(y,m))) is not None])
+    print(f"{s:5s} {'minus '+b if b else 'alone':10s} {h:2d} {how:5s} n={len(a)} {100*a.mean():+.2f}% (t {T(a):+.1f}) positive {100*(a>0).mean():3.0f}% last eight {100*la.mean():+.2f}% | other months {100*o.mean():+.2f}% (t {T(o):+.1f})"+("  "+str([(y,round(100*x,1)) for y,x in v]) if lst else ""))
+for b in (None,"SPY","GDX","GLD"): show("GDXJ",b,lst=b in(None,"GDX"))
+for b in (None,"SPY","SIL","SLV"): show("SILJ",b)
+for s in ("GDX","SIL","GLD","SLV","URA","COPX","REMX","LIT","XME","IWM","IWC"): show(s,"SPY")
+show("GDXJ",None,5); show("GDXJ",None,20); show("GDXJ",None,10,"close")
