@@ -1,0 +1,76 @@
+"""Every evening: why did the biggest movers move, could it have been known, and what did the desk have?"""
+import datetime as dt
+import json
+
+import pytest
+
+from tradebot import db, explore, feed, lookback
+from tradebot.db import Decision, Item, Lead, Mission, kv_set, select, session, utcnow
+
+
+@pytest.fixture(autouse=True)
+def fresh(tmp_path):
+    db.init_db(f"sqlite:///{tmp_path}/l.db")
+
+
+def _movers(day, *rows):
+    with session() as s:
+        kv_set(s, "scan_movers", json.dumps({"day": day, "movers": [{"symbol": a, "name": a + " Inc.", "day_pct": p, "five_day_pct": p} for a, p in rows]}))
+
+
+def test_one_look_a_session_at_the_biggest_moves_only():
+    assert lookback.run() == 0                                                 # no scan yet
+    day = (utcnow().date() - dt.timedelta(days=1)).isoformat()
+    _movers(day, *[(f"AA{chr(65 + i)}", 30 - i) for i in range(14)], ("CALM", 3.0))
+    assert lookback.run() == 3 and lookback.run() == 0
+    with session() as s:
+        ms = list(s.scalars(select(Mission)))
+    assert [len(m.seeds) for m in ms] == [4, 4, 4] and "CALM" not in str([m.seeds for m in ms]) and all(m.kind == "lookback" for m in ms)
+    _movers("2020-01-02", ("OLDY", 40.0))
+    assert lookback.run() == 0                                                 # a list from before a long outage is not worked through
+
+
+def test_the_answers_stand_beside_what_the_desk_had_and_reach_the_director(monkeypatch):
+    day = utcnow().date() - dt.timedelta(days=1)
+    before, after = (dt.datetime.combine(day, dt.time(h, 0)) for h in (9, 20))
+    with session() as s:
+        for t, at in (("KNEW", before), ("LATE", after)):
+            i = Item(source="x", external_id=t, title=f"{t} story", observed_at=at)
+            s.add(i)
+            s.flush()
+            s.add(Lead(item_id=i.id, theme=f"{t} theme", tickers=[t], created_at=at))
+        s.add(Item(source="sec/8-K", external_id="p", title="Paper of PAPR", meta={"ticker": "PAPR"}, observed_at=before))
+        m = Mission(kind="lookback", angle=f"Looking back at {day}: KNEW, LATE, PAPR", brief="b", seeds=["KNEW", "LATE", "PAPR"])
+        s.add(m)
+        s.flush()
+        mid = m.id
+    look = lambda sym, known, proof="": dict(symbol=sym, reason="won a contract", first_public="26 Dec, https://a", known=known, proof=proof, kind="big contract")
+    seen = {}
+
+    class Fake:
+        def agent(self, purpose, model, system, task, *a, **k):
+            seen.update(system=system, task=task, purpose=purpose)
+            return "notes"
+
+        def parse(self, purpose, model, system, notes, form, max_tokens=0):
+            return form(shares=[look("KNEW", "EARLIER", "the ministry's list of 22 December"), look("LATE", "NO"), look("$PAPR", "DATED", "short"), look("ELSE", "EARLIER", "somebody it met on the way")])
+    monkeypatch.setattr(explore, "claude", lambda: Fake())
+    monkeypatch.setattr(explore.cards, "take", lambda mid: pytest.fail("a look back brings no card"))
+    explore.run_mission(mid)
+    assert seen["system"] == lookback.SYSTEM and "MISSION" not in seen["task"] and seen["purpose"] == "explore"
+    with session() as s:
+        got = {d.ref: d.payload for d in s.scalars(select(Decision).where(Decision.kind == "looked_back"))}
+    assert set(got) == {"KNEW", "LATE", "PAPR"}
+    assert got["KNEW"]["had"].startswith("lead of") and got["LATE"]["had"] == "nothing" and got["PAPR"]["had"].startswith("only a paper")
+    assert [x.split(",")[0] for x in lookback.lines()] == ["- KNEW"]           # only what could have been known, with a place
+    monkeypatch.setattr(explore.depends, "alarms", lambda titles: [])
+    text = explore._context()
+    assert "WHAT WE SAW TOO LATE" in text and "ministry's list" in text
+    assert len(lookback.table()) == 3 and "Looking back" not in explore.recent_dossiers(utcnow() - dt.timedelta(days=1)) and not explore._stories()
+
+
+def test_the_export_carries_the_table(monkeypatch):
+    for n in ("merge_judgements", "auto_resolve"):
+        monkeypatch.setattr(feed.ledger, n, lambda: None)
+    monkeypatch.setattr(feed.ledger, "report", lambda: "r")
+    assert json.loads(feed.bundle()["lookback.json"]) == []

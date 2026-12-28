@@ -1,0 +1,170 @@
+# ---- cases.py ----
+"""US public date | list | kind (M money list / T trade list) | [symbol, name as added, reason of mapping]. Written before any price was loaded."""
+import json
+G=[
+("2019-06-21","EL","T","FR 2019-13245 filed 21 Jun 2019 8:45",[("603019.SS","Sugon","itself")]),
+("2019-08-13","EL","T","FR 2019-17409 filed 13 Aug 2019 8:45",[("1816.HK","China General Nuclear Power Corp/Group","CGN Power = its main operating company")]),
+("2019-10-07","EL","T","FR 2019-22210 filed 7 Oct 2019 16:15",[("002415.SZ","Hikvision","itself"),("002236.SZ","Dahua Technology","itself"),("002230.SZ","iFlytek","itself"),("300188.SZ","Xiamen Meiya Pico","itself")]),
+("2020-05-22","EL","T","Commerce press release 22 May 2020 (FR only 3 June)",[("601360.SS","Qihoo 360 Technology","360 Security = same company"),("600498.SS","FiberHome Technologies Group","parent; listed FiberHome Telecom is main operating company"),("300367.SZ","NetPosa","itself")]),
+("2020-07-20","EL","T","FR 2020-15827 filed 20 Jul 2020 11:15",[("002456.SZ","Nanchang O-Film Tech","main operating company of O-Film"),("000521.SZ","Hefei Meiling","former name of Changhong Meiling itself"),("603680.SS","KTK Group","Jinchuang Group itself")]),
+("2020-08-26","EL","T","FR 2020-18909 filed 26 Aug 2020 8:45",[("002465.SZ","Guangzhou Haige Communication Group","itself")]),
+("2020-12-18","EL","T","FR 2020-28031 filed 18 Dec 2020 11:15",[("0981.HK","SMIC","itself"),("1800.HK","China Communications Construction Co","itself"),("0317.HK","CSSC Huangpu Wenchong","main operating company of COMEC"),("002625.SZ","Kuang-Chi Group","parent; listed Kuang-Chi Technologies is main operating company")]),
+("2021-01-14","EL","T","FR 2021-00995 filed 14 Jan 2021 8:45",[("0883.HK","China National Offshore Oil Corp","CNOOC Ltd = main operating company")]),
+("2021-06-23","EL","T","FR 2021-13395 filed 23 Jun 2021 8:45",[("603260.SS","Hoshine Silicon (Shanshan)","main plant company of Hoshine"),("DQ","Xinjiang Daqo New Energy","only operating company of Daqo")]),
+("2021-07-09","EL","T","FR 2021-14656 filed 9 Jul 2021 8:45",[("603660.SS","Suzhou Keda","itself"),("300603.SZ","Leon Technology","itself"),("300353.SZ","Kyland Technology","itself"),("300747.SZ","Wuhan Raycus Fiber Laser","itself")]),
+("2021-11-24","EL","T","FR 2021-25808 filed 24 Nov 2021 8:45",[("300672.SZ","Hunan Goke Microelectronics","itself"),("688027.SS","QuantumCTek","itself")]),
+("2021-12-16","EL","T","FR 2021-27406 filed 16 Dec 2021 8:45",[("600501.SS","Aerosun","itself"),("300474.SZ","Changsha Jingjia","itself"),("603678.SS","Fujian Torch","itself"),("600487.SS","Jiangsu Hengtong Optic-Electric","itself"),("600967.SS","Inner Mongolia First Machinery Group","itself/parent")]),
+("2022-06-28","EL","T","FR 2022-14069 filed 28 Jun 2022 11:15",[("300065.SZ","Beijing Highlander","itself")]),
+("2022-08-23","EL","T","FR 2022-18268 filed 23 Aug 2022 8:45",[("300053.SZ","Zhuhai Orbita Control Systems","old name of the listed company")]),
+("2022-12-15","EL","T","FR 2022-27151 filed 15 Dec 2022 8:45",[("688256.SS","Cambricon","itself"),("002383.SZ","Beijing UniStrong","itself")]),
+("2023-03-02","EL","T","FR 2023-04558 filed 2 Mar 2023 16:15",[("000977.SZ","Inspur Group","parent; Inspur Electronic Information is main operating company"),("688047.SS","Loongson","itself")]),
+("2023-06-09","UFLPA","T","FR 2023-12481 filed 9 Jun 2023 8:45",[("002180.SZ","Ninestar","itself"),("002092.SZ","Xinjiang Zhongtai Chemical","itself")]),
+("2023-06-12","EL","T","FR 2023-12726 filed 12 Jun 2023 11:15",[("0500.HK","Frontier Services Group","itself")]),
+("2023-08-01","UFLPA","T","FR 2023-16361 filed 1 Aug 2023 8:45",[("601311.SS","Camel Group","itself"),("300138.SZ","Chenguang Biotech","itself")]),
+("2023-12-08","UFLPA","T","FR 2023-26984 filed 8 Dec 2023 8:45",[("600737.SS","COFCO Sugar","itself")]),
+("2024-05-09","EL","T","FR 2024-10485 filed 9 May 2024 11:15",[("002151.SZ","Beijing BDStar","itself"),("002413.SZ","Beijing Leike Defense","itself"),("688568.SS","GEOVIS","itself"),("688070.SS","Chengdu Zongheng (JOUAV)","itself")]),
+("2024-08-08","UFLPA","T","FR 2024-17509 filed 8 Aug 2024 8:45",[("0509.HK","Century Sunshine","itself"),("0601.HK","Rare Earth Magnesium Technology","itself")]),
+("2024-10-02","UFLPA","T","FR 2024-22539 filed 2 Oct 2024 8:45",[("600019.SS","Baowu Group","parent; Baosteel is main operating company"),("600581.SS","Xinjiang Bayi Iron and Steel","itself")]),
+("2024-11-22","UFLPA","T","FR 2024-27337 filed 22 Nov 2024 8:45",[("601069.SS","Western Gold","itself"),("600888.SS","Xinjiang Zhonghe (Joinworld)","itself")]),
+("2024-12-02","EL","T","FR 2024-28267 filed 2 Dec 2024 8:45",[("002371.SZ","Naura","itself"),("688072.SS","Piotech","itself"),("688361.SS","Skyverse","itself"),("688082.SS","ACM Research (Shanghai)","itself"),("688120.SS","Hwatsing","itself"),("301269.SZ","Empyrean (Huada Jiutian)","itself"),("300346.SZ","Jiangsu Nata","itself"),("603690.SS","Zhichun (PNC)","itself"),("600745.SS","Wingtech","itself"),("688200.SS","Huafeng Test (AccoTest)","itself"),("688126.SS","Shanghai Xinsheng","main operating company of National Silicon")]),
+("2025-01-14","UFLPA","T","FR 2025-00901 filed 14 Jan 2025 8:45",[("002042.SZ","Huafu Fashion","itself"),("2899.HK","Zijin Mining","itself"),("603185.SS","Hongyuan Green Energy","itself")]),
+("2025-03-25","EL","T","FR 2025-05427/05426 filed 25 Mar 2025 16:30",[("000977.SZ","Inspur Electronic Information","itself"),("600756.SS","Inspur Software","itself"),("600316.SS","Jiangxi Hongdu Aviation Group","parent; listed Hongdu is main operating company")]),
+("2025-09-12","EL","T","FR 2025-17893 filed 12 Sep 2025 16:15",[("1385.HK","Shanghai Fudan Microelectronics","itself")]),
+("2026-07-31","UFLPA","T","FR 2026-15628 filed 31 Jul 2026 8:45",[("603989.SS","Hunan Aihua Group","itself"),("002557.SZ","Chacha Food","itself"),("601212.SS","Baiyin Nonferrous","itself"),("1378.HK","Weiqiao Group","parent; China Hongqiao is main operating company"),("1787.HK","Shandong Gold Mining","itself"),("600089.SS","TBEA","itself"),("002532.SZ","Tianshan Aluminum","itself"),("301301.SZ","Yili Chuanning","itself"),("002029.SZ","Septwolves","itself"),("002941.SZ","Xinjiang Communications Construction","itself"),("000972.SZ","Chalkis Health","itself")]),
+("2026-10-28","UFLPA","T","FR 2026-22094 filed 28 Oct 2026 8:45",[("300676.SZ","BGI Genomics","itself"),("688114.SS","MGI Tech","itself")]),
+# money lists
+("2020-06-24","1237","M","Pentagon letter, reported by Reuters 24 Jun 2020",[("0941.HK","China Mobile Comm. Group","parent, main operating company"),("0728.HK","China Telecommunications Corp","parent, main operating company"),("1186.HK","China Railway Construction","itself"),("1766.HK","CRRC","itself"),("002415.SZ","Hikvision","itself"),("603019.SS","Sugon","itself"),("1816.HK","CGN","parent, main operating company"),("0553.HK","Panda Electronics","parent, main operating company"),("000977.SZ","Inspur Group","parent, main operating company")]),
+("2020-08-28","1237","M","Pentagon press release 28 Aug 2020",[("1800.HK","CCCC","itself"),("600118.SS","China Spacesat","itself"),("0762.HK","China Unicom group","parent, main operating company"),("601117.SS","CNCEC","parent, main operating company"),("601611.SS","CNECC","parent, main operating company"),("601668.SS","China State Construction","parent, main operating company"),("600900.SS","China Three Gorges","parent, main operating company")]),
+("2020-12-03","1237","M","Pentagon press release 3 Dec 2020",[("0981.HK","SMIC","itself"),("0883.HK","CNOOC","parent, main operating company")]),
+("2021-01-14","1237","M","Pentagon press release 14 Jan 2021",[("1810.HK","Xiaomi","itself"),("688012.SS","AMEC","itself"),("LKCO","Luokung","itself"),("0753.HK","China National Aviation Holding","parent, Air China main operating company")]),
+("2021-06-03","CMIC","M","Executive Order 14032 annex, 3 Jun 2021 (59 names; names checked against the White House fact sheet of the day; same day 1260H list in FR 2021-13753)",
+ [(s,n,"itself") for s,n in [("0941.HK","China Mobile"),("0728.HK","China Telecom"),("0762.HK","China Unicom HK"),("0883.HK","CNOOC Ltd"),("0981.HK","SMIC"),("1800.HK","CCCC"),("1186.HK","CRCC"),("0317.HK","CSSC Offshore"),("0553.HK","Nanjing Panda"),("002389.SZ","Aerospace CH UAV"),("600677.SS","Aerospace Communications"),("600501.SS","Aerosun"),("601606.SS","Anhui Greatwall"),("600862.SS","AVIC Hi-Tech"),("600765.SS","AVIC Heavy Machinery"),("002179.SZ","AVIC Jonhon"),("600760.SS","AVIC Shenyang"),("000768.SZ","AVIC Xi'an"),("300474.SZ","Jingjia"),("600764.SS","China Marine Information"),("601611.SS","China Nuclear Engineering"),("601698.SS","China Satcom"),("601989.SS","China Shipbuilding Industry"),("600482.SS","CSIC Power"),("600118.SS","China Spacesat"),("002189.SZ","Costar"),("603678.SS","Torch"),("002025.SZ","Guizhou Space Appliance"),("002415.SZ","Hikvision"),("600967.SS","Inner Mongolia First Machinery"),("600316.SS","Hongdu"),("600435.SS","North Navigation"),("003009.SZ","Shaanxi Zhongtian Rocket"),("302132.SZ","Zhonghang Measuring (old ticker 300114)"),("600879.SS","China Aerospace Times Electronics"),("600372.SS","China Avionics Systems")]]+[("1816.HK","CGN","parent"),("000977.SZ","Inspur Group","parent")]),
+("2021-12-16","CMIC","M","Treasury press release jy0538, 16 Dec 2021",[("603019.SS","Dawning (Sugon)","itself"),("300603.SZ","Leon","itself"),("300367.SZ","NetPosa","itself"),("300188.SZ","Meiya Pico","itself")]),
+("2022-10-05","1260H","M","Pentagon press release 5 Oct 2022; all 13 names in defensescoop.com 6 Oct 2022",[("300676.SZ","BGI Genomics","itself"),("002236.SZ","Dahua","itself"),("1766.HK","CRRC","itself"),("601668.SS","China State Construction Group","parent"),("601360.SS","360 Security","itself"),("603019.SS","Sugon","itself"),("688327.SS","CloudWalk","itself"),("601117.SS","CNCEC","parent")]),
+("2024-01-31","1260H","M","Pentagon press release 31 Jan 2024",[("688012.SS","AMEC","itself"),("HSAI","Hesai","itself"),("688070.SS","JOUAV","itself"),("300367.SZ","NetPosa","itself"),("688239.SS","Guizhou Aviation Technical","itself"),("688311.SS","Chengdu M&S Electronics","itself"),("600900.SS","China Three Gorges","parent")]),
+("2025-01-06","1260H","M","FR 2025-00070 filed 6 Jan 2025 8:45",[("0700.HK","Tencent","itself"),("300750.SZ","CATL","itself"),("0020.HK","SenseTime","itself"),("1919.HK","COSCO SHIPPING Corp","parent, main operating company"),("2039.HK","CIMC","itself"),("603236.SS","Quectel","itself"),("688114.SS","MGI Tech","itself"),("0598.HK","Sinotrans & CSC","parent, main operating company"),("0317.HK","COMEC","itself"),("300188.SZ","SDIC Intelligence (Meiya Pico)","itself"),("600271.SS","Aisino","itself"),("000547.SZ","Addsino","itself"),("600071.SS","Phoenix Optics","itself"),("002544.SZ","Guangzhou GCI","itself"),("002268.SZ","Westone","itself"),("600850.SS","Shanghai East China Computer","itself"),("002368.SZ","Taiji Computer","itself"),("600562.SS","Glarun","itself"),("600990.SS","Sun Create","itself"),("600372.SS","AVIC Airborne","itself")]),
+("2026-06-08","1260H","M","Pentagon press release 8 Jun 2026 (FR 2026-11571, 10 June)",[("9988.HK","Alibaba","itself"),("688208.SS","Autel Technology","itself"),("9888.HK","Baidu","itself"),("000725.SZ","BOE","itself"),("1211.HK","BYD","itself"),("3931.HK","CALB","itself"),("300014.SZ","EVE Energy","itself"),("002459.SZ","JA Solar","itself"),("9866.HK","NIO","itself"),("688315.SS","Novogene","itself"),("2498.HK","RoboSense","itself"),("000050.SZ","Tianma","itself"),("688599.SS","Trina Solar","itself"),("2359.HK","WuXi AppTec","itself"),("300308.SZ","Innolight","itself"),("600038.SS","Avicopter","itself"),("3983.HK","China BlueChemical","itself"),("600550.SS","Baoding Tianwei Baobian","itself"),("600640.SS","New Guomai","itself"),("600720.SS","CCCC Design","itself")]),
+]
+cases=[dict(day=d,list=l,kind=k,src=s,sym=a,name=b,why=c) for d,l,k,s,v in G for a,b,c in v]
+F=[("2021-01-11","purchases banned (EO 13959), June+Aug 2020 names",["2020-06-24","2020-08-28"],[]),
+("2021-02-01","purchases banned 60 days after 3 Dec 2020",["2020-12-03"],[]),
+("2021-03-15","purchases banned 60 days after 14 Jan 2021 (Xiaomi left out: court stopped it 12 March)",["2021-01-14"],["1810.HK","0883.HK"]),
+("2021-08-02","purchases banned (EO 14032)",["2021-06-03"],[]),
+("2022-06-03","last day to sell (EO 14032)",["2021-06-03"],[]),
+("2022-02-14","purchases banned 60 days after 16 Dec 2021",["2021-12-16"],[]),
+("2022-12-16","last day to sell, 365 days after 16 Dec 2021",["2021-12-16"],[])]
+forced=[dict(day=d,what=w,sym=c["sym"],name=c["name"]) for d,w,src,ex in F for c in cases if c["day"] in src and c["kind"]=="M" and c["sym"] not in ex]
+R=[("2021-05-11","1237 Xiaomi, court filing agreed removal",["1810.HK"]),("2021-06-03","on the 1237 lists, left out of the new Treasury list",["1766.HK","603019.SS","601668.SS","601117.SS","600900.SS","0753.HK","688012.SS","LKCO"]),
+("2024-12-17","1260H, FR 2024-30018",["688012.SS"]),("2025-01-06","1260H, FR 2025-00070",["1186.HK","600764.SS"]),("2026-06-08","1260H, WilmerHale/FR 2026-11571",["600990.SS","601117.SS","002189.SZ","600562.SS","002368.SZ"]),("2026-11-09","1260H WuXi AppTec, FR 2026-22840 (10 Nov)",["2359.HK"])]
+removals=[dict(day=d,what=w,sym=s) for d,w,v in R for s in v]
+if __name__=="__main__":
+    import collections
+    json.dump(dict(cases=cases,forced=forced,removals=removals),open("/tmp/claude-0/s/995571481561/scratchpad/tests/blacklist/cases.json","w"),indent=1,ensure_ascii=False)
+    print(len(cases),len(set(c["day"] for c in cases)),collections.Counter(c["list"] for c in cases),len(set(c["sym"] for c in cases)),len(forced),len(removals))
+
+# ---- main.py ----
+from score import *
+R,drop,lost=run(); print(len(R),dict(drop)); print([l for l in lost if l[0]!="same week twice"])
+print("groups",len({r["week"] for r in R}),"market",C.Counter(r["m"] for r in R))
+show(R,"1 MAIN",(20,)); show(R,"2",(5,))
+for k,n in(("M","3 money"),("T","3 trade")): show([r for r in R if r["kind"]==k],n,(20,))
+for l in("1237","CMIC","1260H","EL","UFLPA"): line("   list "+l,stat([r for r in R if r["list"]==l],20)); 
+for m in("HK","CN"): line("   market "+m,stat([r for r in R if r["m"]==m],20))
+def ln(n,a): 
+    a=np.array(a); print(f"{n}: mean {100*a.mean():+.2f} median {100*np.median(a):+.2f} down {100*(a<0).mean():.0f}% n={len(a)}")
+print("FIRST DAY, never a trade")
+for n,q in(("all",R),("money",[r for r in R if r["kind"]=="M"]),("trade",[r for r in R if r["kind"]=="T"]),("HK",[r for r in R if r["m"]=="HK"]),("CN",[r for r in R if r["m"]=="CN"])):
+    ln(n+" gap to first open vs index",[r["gapx"] for r in q]); ln(n+" to first close vs index",[r["day1x"] for r in q])
+print("BY GROUP"); g=C.defaultdict(list)
+for r in R: g[r["week"]].append(r)
+for k in sorted(g):
+    q=g[k]; f=lambda h:100*np.mean([r["h"][h][0] for r in q if h in r["h"]]) if any(h in r["h"] for r in q) else float("nan")
+    print(q[0]["entry"],q[0]["list"],len(q),"day1 %+.1f | 5d %+.1f | 20d %+.1f"%(100*np.mean([r["day1x"] for r in q]),f(5),f(20)))
+json.dump([dict(r,week=list(r["week"])) for r in R],open(D+"scored.json","w"),indent=0)
+
+# ---- score.py ----
+import json,numpy as np,datetime as dt,collections as C,sys,bisect
+D="/tmp/claude-0/s/995571481561/scratchpad/tests/blacklist/"
+J=json.load(open(D+"cases.json")); OFF={"HK":8,"SS":8,"SZ":8}
+P={}
+def load(s):
+    if s in P: return P[s]
+    try: r=json.load(open(D+"px/"+s+".json"))["chart"]["result"][0]
+    except Exception: P[s]=None; return None
+    q=r["indicators"]["quote"][0]; off=r["meta"].get("gmtoffset",0)
+    if "timestamp" not in r: P[s]=None; return None
+    rows={}
+    for t,o,c,v in zip(r["timestamp"],q["open"],q["close"],q["volume"]):
+        if o and c: rows[str((dt.datetime(1970,1,1)+dt.timedelta(seconds=t+off)).date())]=(o,c,v or 0)
+    d=sorted(rows); P[s]=dict(d=d,o=np.array([rows[x][0] for x in d]),c=np.array([rows[x][1] for x in d]),v=np.array([rows[x][2] for x in d]))
+    return P[s]
+def mkt(s): return "HK" if s.endswith(".HK") else "CN" if s[-3:] in(".SS",".SZ") else "US"
+IDX={"HK":"^HSI","CN":"510300.SS","US":"FXI"}; FX={"HK":7.8,"CN":7.0,"US":1.0}
+cap=lambda x:float(np.clip(x,-.6,.6))
+def win(p,d0,d1,a="o"):          # price return from open (or close) of first day>=d0 to close of last day<=d1
+    i=bisect.bisect_left(p["d"],d0); j=bisect.bisect_right(p["d"],d1)-1
+    if i>j or i>=len(p["d"]): return None
+    return p["c"][j]/p["o" if a=="o" else "c"][i]-1
+def one(sym,day,holds=(5,20),shift=0,delay=0,min_usd=2e6):
+    p=load(sym); m=mkt(sym); x=load(IDX[m])
+    if not p: return "no prices"
+    k=bisect.bisect_right(p["d"],day)+shift; kx=bisect.bisect_right(x["d"],day)
+    if k>=len(p["d"]) or k<21: return "no prices then"
+    if shift==0 and kx<len(x["d"]) and (dt.date.fromisoformat(p["d"][k])-dt.date.fromisoformat(x["d"][kx])).days>5: return "suspended"
+    to=float(np.mean((p["c"]*p["v"])[k-20:k]))/FX[m]
+    if to<min_usd: return "thin"
+    e=k+delay; r=dict(sym=sym,m=m,entry=p["d"][k],to=to,h={},week=dt.date.fromisoformat(p["d"][k]).isocalendar()[:2])
+    gx=win(x,p["d"][k-1],p["d"][k],"c")
+    r["gap"]=p["o"][k]/p["c"][k-1]-1; r["day1"]=p["c"][k]/p["c"][k-1]-1; r["day1x"]=r["day1"]-(gx or 0); 
+    i0=bisect.bisect_left(x["d"],p["d"][k]); r["gapx"]=r["gap"]-((x["o"][i0]/x["c"][i0-1]-1) if 0<i0<len(x["d"]) else 0)
+    for h in holds:
+        q=e+h-1
+        if q>=len(p["d"]): continue
+        a=cap(p["c"][q]/p["o"][e]-1); b=win(x,p["d"][e],p["d"][q])
+        if b is None: continue
+        r["h"][h]=[a-cap(b),a,(p["d"][e],p["d"][q])]
+    return r
+ALL=C.defaultdict(list)
+for c in J["cases"]: ALL[c["sym"]].append(c["day"])
+def peers(sym,d0,d1,day):
+    m=mkt(sym); out=[]
+    for s,ds in ALL.items():
+        if s==sym or mkt(s)!=m: continue
+        p=load(s)
+        if not p: continue
+        if any(abs((dt.date.fromisoformat(z)-dt.date.fromisoformat(day)).days)<58 for z in ds): continue
+        i=bisect.bisect_left(p["d"],d0)
+        if i<20 or i>=len(p["d"]) or p["d"][i]!=d0 or np.mean((p["c"]*p["v"])[i-20:i])/FX[m]<2e6: continue
+        w=win(p,d0,d1)
+        if w is not None: out.append(cap(w))
+    return np.mean(out) if len(out)>=8 else None
+def run(shift=0,delay=0,min_usd=2e6,holds=(5,20)):
+    R=[];drop=C.Counter();seen={};lost=[]
+    for c in sorted(J["cases"],key=lambda c:c["day"]):
+        r=one(c["sym"],c["day"],holds,shift,delay,min_usd)
+        if isinstance(r,str): drop[r]+=1; lost.append((r,c["day"],c["sym"],c["name"])); continue
+        k=(c["sym"],r["week"])
+        if k in seen:
+            drop["same week twice"]+=1
+            if c["kind"]=="M": seen[k]["kind"]="M"
+            continue
+        r.update(day=c["day"],kind=c["kind"],list=c["list"],name=c["name"]); seen[k]=r; R.append(r)
+        for h in list(r["h"]):
+            b=peers(c["sym"],*r["h"][h][2],c["day"]); r["h"][h].append(None if b is None else r["h"][h][1]-b)
+    return R,drop,lost
+def stat(R,h,f=0):
+    x=[(r["week"],r["h"][h][f]) for r in R if h in r["h"] and r["h"][h][f] is not None]
+    if len(x)<5: return None
+    a=np.array([v for _,v in x]); mu=a.mean(); w=C.defaultdict(float)
+    for k,v in x: w[k]+=v-mu
+    se=sum(v*v for v in w.values())**.5/len(a); g=C.defaultdict(list)
+    for k,v in x: g[k].append(v)
+    gm=np.array([np.mean(v) for v in g.values()])
+    return dict(n=len(a),wk=len(w),mean=100*mu,med=100*np.median(a),up=100*(a>0).mean(),t=mu/se if se else 0,gmean=100*gm.mean(),gt=gm.mean()/(gm.std(ddof=1)/len(gm)**.5) if len(gm)>2 else 0)
+def line(l,s): print(f"{l:52s}",("n=%d weeks=%d mean %+.2f%% med %+.2f%% up %.0f%% t %.1f | each week one vote %+.2f%% t %.1f"%tuple(s[k] for k in("n","wk","mean","med","up","t","gmean","gt"))) if s else "too few")
+SP="2024-07-01"
+def show(R,l,holds=(20,)):
+    for h in holds:
+        for f,y in((0,"index"),(3,"peers")):
+            for nm,q in(("all",R),("before",[r for r in R if r["entry"]<SP]),("after",[r for r in R if r["entry"]>=SP])): line(f"{l} {h}d vs {y} {nm}",stat(q,h,f))
+

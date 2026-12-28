@@ -1,0 +1,248 @@
+# ---- after.py ----
+# seen afterwards, description only
+import sys; sys.path.insert(0,sys.path[0]); from test import *
+A=[r for r in F if r["mv"] is not None and r["ok1"]]
+pre=[r for r in A if r["hm"] and r["hm"]<"09:25" and r["day"] in DAYS]
+def oc(r): i=TI[r["tt"]]; j=r["f"]; s=TI["SPY"]; return CL[i,j]/O[i,j]-1-(CL[s,j]/O[s,j]-1)
+v=np.array([oc(r) for r in pre]); w=C.defaultdict(float)
+for r,x in zip(pre,v): w[d.date.fromisoformat(r["day"]).isocalendar()[:2]]+=x-v.mean()
+print("out before 09:25: n",len(v),"weeks",len(w),"open to close vs SPY mean %.2f median %.2f t %.1f"%(100*v.mean(),100*np.median(v),v.mean()/(sum(q*q for q in w.values())**.5/len(v))),"gap at open mean %.2f"%(100*np.mean([r["op"] for r in pre])),"whole day %.2f"%(100*np.mean([r["mv"]-r["m1"] for r in pre])))
+for a,b in(("","2024-07-01"),("2024-07-01","2099")): x=[oc(r) for r in pre if a<=r["day"]<b]; print("  ",a,b,len(x),"%.2f"%(100*np.mean(x)))
+show(score(ev(pre),(20,),MP,MU),"out before 09:25"); show(score(ev([r for r in F if r not in pre]),(20,),MP,MU),"the rest")
+show(score(ev(F,lambda r:r["day"]),(20,),MP,MU),"all, always next day"); show(score(main,(20,),MP,2e7),"$20M+"); show(score(main,(20,),5,MU),"price 5+")
+
+# ---- arch.py ----
+# publishers' own archives -> arch.json: list of [publisher, ticker as on the day, day, hh:mm New York or None]
+import json,re,html,datetime as d
+from zoneinfo import ZoneInfo
+NY=ZoneInfo("America/New_York"); UTC=ZoneInfo("UTC"); A=[]
+def add(p,t,day,hm=None): A.append([p,t,day,hm])
+# WordPress archives with exact time: ticker : piece of the title  (first reports on a US-listed company only)
+H={"CVNA":"Carvana: A Father","SEZL":"Sezzle: A Failing","PACS":"PACS Group","RBLX":"Roblox: Inflated","AILE":"iLearningEngines","SMCI":"Super Micro: Fresh","AX":"Axos: Glaring","EQIX":"Equinix Exposed","RENB":"Renovaro Bio","LFST":"LifeStance",
+"EH":"EHang: Hollow","FRHC":"Freedom Holding","TIO":"Tingo Group: Fake","IEP":"Icahn Enterprises: The Corporate","SQ":"Block: How Inflated","WELL":"Welltower: Exposing","ESTA":"Establishment Labs","EBIX":"Ebix: This House","ENOB":"Miracle Cures","TWTR":"Musk Holds",
+"SGLY":"Singularity Future","MULN":"Mullen Automotive","NTRA":"Natera: Pion","SLI":"Standard Lithium: All","TGLS":"Tecnoglass","DKNG":"DraftKings: A","PCT":"PureCycle: The","EBON":"Ebang","RIDE":"The Lordstown","ORA":"Ormat","CLOV":"Clover Health: How","KNDI":"Kandi","LOOP":"Loop Industries","NKLA":"Nikola: How","GRWG":"GrowGeneration",
+"JCOM":"J2 Global","IDEX":"Ideanomics Walks","WINS":"Losing With WINS","GNUS":"A Bagholder","SRNE":"Sorrento","NEWP":"New Pacific Metals","WORX":"SCWorx","PRED":"Predictive Technology: 95","HFFG":"HF Foods","OPRA":"Opera: Phantom","SDC":"SmileDirectClub","BE":"Bloom Energy: A","DVA":"DaVita","EROS":"Eros International: On-The","SKYS":"Sky Solar",
+"APHA":"Aphria: A Shell","YRIV":"Yangtze River","GNW":"Genworth: We","LTS":"Ladenburg","OPK":"OPKO Health: A House","AMEH":"Apollo Medical","GNPX":"We Believe Genprex","INPX":"Inpixon","PLSE":"Pulse Biosciences: Failed","CSSE":"Chicken Soup","RIOT":"Riot Blockchain: Sudden","MARA":"Marathon Patent","PGLC":"Pershing Gold","COOL":"PolarityTE"}
+G={"XP":"XP’s","WGS":"Insiders Attest","ACHR":"We Believe Archer Aviation","PONY":"Falsifying Data","MVST":"MVST’s House","NXST":"Nexstar","KULR":"KULR","SN":"We Believe SharkNinja","HSY":"High Levels","QFIN":"We Believe Qifu","WULF":"Beware of Tera","PINS":"We Believe Pinterest","GCT":"GigaCloud Technology Inc –","PDD":"We believe PDD","BLUE":"BlueBird Bio, Inc., Former","SGML":"Sigma Lithium","ZTO":"ZTO Express Inc.","GWH":"Caught Red-Handed: We Present","NIO":"We Believe NIO","PLTK":"We Believe Playtika","SOL":"We believe ReneSola","MP":"MP Materials","TNT":"Peak Fintech Group Inc (NASDAQ","TSP":"L4 Autonomous","FIZZ":"We Still Call","DOYU":"DOYU","SPI":"SPI Energy Co.","CELH":"Why We Don","LX":"We Believe LexinFintech","HEBT":"We Believe Hebron","IIPR":"Is Innovative","GSX":"Brushed Student","NBEV":"NBEV","INS":"Intelligent Systems Corp: Mat","EOS#":"EOS Behind the Hype"}
+FB={"RILY":"Bebe","PX":"(PPP)X","LMND":"How Lemonade"}
+for pub,fs,M in(("Hindenburg",["wp_hindenburgresearch.com","wp2_hindenburg"],H),("Grizzly",["wp_grizzlyreports.com","wp2_grizzly"],G),("Friendly Bear",["wp_friendlybearresearch.com"],FB)):
+    L=[p for f in fs for p in json.load(open("raw/"+f))]
+    for t,k in M.items():
+        if t.endswith("#"): continue
+        q=[p for p in L if k in html.unescape(re.sub("<[^>]+>","",p["title"]["rendered"]))]
+        if not q: print("not found",pub,t,k); continue
+        p=min(q,key=lambda p:p["date_gmt"]); x=d.datetime.fromisoformat(p["date_gmt"]).replace(tzinfo=UTC).astimezone(NY); add(pub,t,x.strftime("%Y-%m-%d"),x.strftime("%H:%M"))
+# Archer: Grizzly 2023 and again 2025 (more than 12 months later)
+x=[p for p in json.load(open("raw/wp_grizzlyreports.com")) if "Nikola of the Skies" in p["title"]["rendered"]][0]; add("Grizzly","ACHR","2025-08-27","09:45")
+# Spruce Point: list with position
+for l in open("sp.txt",encoding="utf8"):
+    a=l.strip().split("|")
+    if a[-1]=="Short" and a[2] in("NYSE:","NASDAQ:"): add("Spruce Point",a[3].upper(),d.datetime.strptime(a[0],"%b %d, %Y").strftime("%Y-%m-%d"))
+S="""Muddy Waters|NVDA 2026-11-17,EIX 2026-10-13,ENSG 2026-06-11,SRAD 2026-04-22,SOFI 2026-03-17,APP 2025-03-27,FTAI 2025-01-15,ELF 2024-11-20,BXMT 2023-12-06,RUN 2022-07-28,RUN 2023-10-25,KDNY 2023-05-16,DLO 2022-11-16,HASI 2022-07-12,BEKE 2021-12-16,DNMR 2021-09-15,LMND 2021-05-13,XL 2021-03-03,YY 2020-11-18,MPLN 2020-11-11,NNOX 2020-09-22,GSX 2020-05-18,EHTH 2020-04-08,INGN 2019-02-08,MFC 2018-10-04,TAL 2018-06-13,CIFS 2017-12-20,OSIS 2017-12-06
+J Capital|SUPX 2025-09-04,MQ 2025-05-22,INOD 2024-09-20,NNE 2024-10-03,AAN 2024-09-03,BTMD 2024-05-15,AXTI 2024-04-04,HUT 2024-01-18,ISPR 2023-11-30,MVST 2023-11-21,AMLI 2023-06-27,MARA 2023-03-03,YMM 2023-01-24,FFIE 2021-10-07,CDXC 2021-06-24,BTCM 2021-05-27,BTBT 2021-01-11,CBAT 2020-12-18,TPIC 2020-12-03,ACMR 2020-10-08,NAK 2020-09-09,STAA 2020-08-11,IDEX 2020-06-24,NG 2020-05-28,GDS 2020-03-26,LK 2020-02-12,ENPH 2019-10-25,BGNE 2019-09-05,AOS 2019-05-16,UXIN 2019-04-16,FANH 2019-01-17,CCRC 2018-11-14,SRNE 2018-03-27,YRIV 2018-03-12,MARK 2018-02-06
+Kerrisdale|EVER# x,MRAM 2026-05-19,AFRM 2026-01-21,BMNR 2025-10-08,CRWV 2025-09-15,PSTG 2025-09-04,AUR 2025-08-19,QBTS 2025-04-29,IONQ 2025-03-13,RCAT 2025-01-16,OKLO 2024-11-20,LUMN 2024-08-27,RIOT 2024-06-05,MSTR 2024-03-28,ALT 2024-02-13,JOBY 2023-10-10,TLRY 2023-09-18,CVNA 2023-06-12,UEC 2023-03-23,AI 2023-03-06,ASTS 2022-09-15,PAYC 2022-07-28,LWLG 2022-06-02,ASTR 2021-12-29,HUBS 2021-12-22,MMAT 2021-12-14,CEI 2021-10-05,SPCE 2021-06-04,PLUG 2021-01-20,FUBO 2020-12-30,TTCF 2020-11-19,ATRC 2020-09-30,MRTX 2020-04-21,MTCH 2020-02-13,PRNB 2020-01-27,CDNA 2019-07-16,TCX 2019-06-26,IRTC 2019-03-13,QCOM 2019-01-23,JOE 2018-04-24,QNST 2018-04-11,PTI 2018-03-20,KODK 2018-02-07,PRTA 2017-11-08
+Wolfpack|FTK 2026-08-17,XMAX 2026-05-21,YSS 2026-05-11,POET 2026-04-14,BW 2026-03-12,HIFS 2026-02-25,IONQ 2026-02-04,SES 2025-12-09,DVLT 2025-10-31,METC 2025-10-23,FFAI 2025-09-11,CTO 2025-06-25,UFPT 2025-05-05,MCY 2025-01-29,GTT 2019-06-06,SGH 2019-09-25,QTT 2019-12-10,IQ 2020-04-07,INSP 2020-04-22,EH 2021-02-16,SKLZ 2021-03-08,MOXC 2021-07-27,PMVP 2022-05-26,RILY 2023-02-08,METC 2023-12-11,APLD 2023-07-06,GSHD 2023-02-16
+Fuzzy Panda|BLLN 2026-11-18,TE 2026-05-19,FRMI 2026-04-20,NUAI 2025-12-12,EOSE 2025-10-30,RZLV 2025-09-29,RCAT 2025-08-15,THC 2025-06-11,APP 2025-02-26,ASPI 2024-11-26,LRN 2024-10-16,NSSC 2024-09-05,GL 2024-04-11,AIRS 2024-02-23,DCGO 2024-01-10,XPOF 2023-06-27,LCID 2023-01-30,FSR 2022-12-01,EVGO 2022-06-29,ELMS 2022-02-02,FRSX 2021-04-28,WKHS 2020-10-08,BDSI 2019-03-08,SSTI 2018-11-16,XXII 2018-10-25,ZN 2018-06-11
+Bleecker Street|RBLX 2026-10-27,LYFT 2026-07-23,SHAZ 2026-04-30,VIA 2025-12-16,PRDO 2025-11-17,UTHR 2025-07-29,AUR 2025-05-14,RKLB 2025-02-25,GEVO 2024-11-07,FTEL 2024-09-05,GOGO 2024-08-06,DAVE 2024-07-25,LAC 2024-05-23,SEE 2024-04-03,LUXH 2024-01-17,NN 2023-12-06,PCT 2023-11-03,LL 2023-10-17,UPST 2023-09-28,ARCB 2023-05-18,ATLX 2023-05-04,CACC 2023-01-13,NRGV 2022-12-02,JOBY 2022-09-29,DQ 2022-01-24,ALF 2021-09-02,ASXC 2021-08-04,HOFV 2021-06-30,RVP 2021-04-23
+Night Market|POET 2026-05-15,NN 2025-09-04,USAR 2025-08-19,DAVE 2024-07-25,VRSSF# x,MOND 2023-11-30,SMRT 2023-06-27,ONDS 2022-08-04,ZYXI 2020-06-11,ZYXI 2021-12-10,BYSI 2021-09-07,VERI 2021-03-01,FCEL 2020-10-05,KERN 2020-02-21,NYMX 2020-02-20,ACB 2019-11-19,CRMD 2019-04-25
+Scorpion|ABVX 2026-11-20,SLNO 2025-08-15,TMDX 2025-01-10,HRMY 2023-03-28,TWST 2022-11-15,IONQ 2022-05-03,DNA 2021-10-06,BLI 2021-09-15,QS 2021-04-15,NVRO 2021-01-07
+Seligman (Scorpion's founder)|ALLK 2019-12-18,AXGN 2018-12-18,FANH 2018-08-27
+GlassHouse|ASTH 2026-09-17,AVNW 2026-04-01,DCO 2025-10-28,SHCO 2024-02-07,GVA 2023-09-27,CTLT 2022-12-08,MRCY 2022-07-26,COLM 2020-10-22,CUB 2020-04-02,OMCL 2019-07-11,BABY 2019-02-06,JCOM 2018-12-12,AJRD 2018-07-19
+Gotham City|BETA 2026-11-18,CVNA 2026-01-29,IRM 2025-11-19,LB 2025-07-24,KD 2025-03-27,GRFS 2024-01-10,MED 2018-09-20
+Snowcap|ARLO 2026-10-21,STRL 2026-02-19,PAX 2026-01-26,FTAI 2025-01-29,FIP 2025-07-30,DEC 2024-01-23
+Viceroy|ARR# x,ABR 2023-11-16,ATNX 2019-10-22,EBIX 2018-12-03,GL 2024-04-30,MPW 2023-01-26,PAGS 2021-10-27,STNE 2021-10-27,TEUM 2019-06-26,PVG 2018-09-06,SRNE 2020-05-20,AMD 2018-03-13"""
+for l in S.split("\n"):
+    p,r=l.split("|")
+    for c in r.split(","):
+        t,day=c.split()
+        if day!="x": add(p,t,day)
+for t,day,hm in(("SUPX#",0,0),("RR","2025-09-30",None),("EMAT","2026-11-16","09:50"),("NUTX","2025-11-25","10:00"),("VVPR","2025-04-11","10:00"),("QUBT","2025-01-16","10:30"),("LASE","2024-10-01","09:41"),("SOUN","2024-03-19","10:30"),("SHOT","2023-11-22","10:00"),("FNGR","2023-10-03","10:00"),("KSCP","2023-07-16","10:00")):
+    if day: add("Capybara",t,day,hm)
+M={"FRVO":("2026-10-06","13:02"),"VELO":("2026-06-25","11:48"),"INV":("2026-05-28","09:15"),"FIGR":("2026-04-16","13:43"),"MMYT":("2026-03-30","09:58"),"CNL":("2025-08-06","10:35"),"ABL":("2025-06-04","10:57"),"MFH":("2025-05-08","13:35"),"BLZE":("2025-04-24","10:05"),"SEI":("2025-03-17","13:03")}
+for t,(a,b) in M.items(): add("Morpheus",t,a,b)
+for t,day,hm in(("TELO","2024-12-13","07:00"),("ZJK","2025-03-20","07:10"),("PLSE","2025-05-06","07:27"),("BZAI","2026-04-30","01:41"),("MBOT","2026-05-14","09:35"),("SEGG","2026-06-10","09:40"),("QUCY","2026-06-29","10:13"),("RTB","2026-07-14","10:05")): add("White Diamond",t,day,None if hm<"09:25" else hm)   # time zone of these page times is not stated: early ones are treated as hour unknown
+json.dump(A,open("arch.json","w")); import collections; print(len(A),collections.Counter(a[0] for a in A))
+
+# ---- bcparse.py ----
+import re,glob,html,json,datetime as d
+from zoneinfo import ZoneInfo
+NY=ZoneInfo("America/New_York"); out=[]; nosec=[]
+for f in sorted(glob.glob("raw/bc_the-*")):
+    t=open(f,encoding="utf8").read()
+    m=re.search(r'"post_date\\?":\\?"([0-9T:\-\.]+)|"datePublished":"([^"]+)"',t); pd=(m.group(1) or m.group(2))[:10] if m else None
+    hs=[h for h in re.finditer(r"<h[1-6][^>]*>(.*?)</h[1-6]>",t,re.S)]
+    st=[k for k,h in enumerate(hs) if re.search(r"Activist (Short )?Reports?",re.sub("<[^>]+>","",h.group(1))) and "Bear Cave" not in h.group(1) and "What to Read" not in h.group(1)]
+    if not st: nosec.append((f,pd)); continue
+    k=st[-1]; a=hs[k].end(); b=hs[k+1].start() if k+1<len(hs) else a+30000
+    for p in re.findall(r"<(?:p|li)[^>]*>(.*?)</(?:p|li)>",t[a:b],re.S):
+        tx=html.unescape(re.sub("<[^>]+>","",p)).strip()
+        mm=re.search(r"\((?:[^()]*?)(NASDAQ|Nasdaq|NYSE|NYSEAMERICAN|NYSE American|NYSEARCA|AMEX|NYSE MKT|OTC[A-Z]*|OTCMKTS|CBOE|BATS|TSX[A-Z]*|TSE|CVE|CSE|ASX|LON|LSE|[A-Z]{2,6}): ?([A-Z\.\-0-9]+)",tx)
+        links=[(html.unescape(u),html.unescape(re.sub("<[^>]+>","",x))) for u,x in re.findall(r'<a[^>]*href="([^"]+)"[^>]*>(.*?)</a>',p,re.S)]
+        if not mm and not re.search(r"publish|report|short",tx): continue
+        tw=[]
+        for u,x in links:
+            q=re.search(r"(?:twitter|x)\.com/([^/]+)/status/(\d+)",u)
+            if q: tw.append((q.group(1),d.datetime.fromtimestamp(((int(q.group(2))>>22)+1288834974657)/1000,NY).strftime("%Y-%m-%d %H:%M"),x))
+        out.append(dict(issue=f[12:],pd=pd,ex=mm.group(1) if mm else None,t=mm.group(2) if mm else None,text=tx,links=links,tw=tw))
+json.dump(out,open("bc_items.json","w"),indent=0)
+print(len(out),sum(1 for o in out if o["t"]),"no section:",len(nosec),nosec[:40])
+
+# ---- bear.py ----
+import httpx,json,time,os
+R="raw/bear_arch.json"
+if os.path.exists(R): A=json.load(open(R))
+else:
+    A=[];off=0
+    while True:
+        r=httpx.get("https://thebearcave.substack.com/api/v1/archive",params=dict(sort="new",limit=25,**({"offset":off} if off else {})),headers={"User-Agent":"tradebot research"},timeout=30)
+        if r.status_code!=200: print(r.status_code,r.text[:200]); break
+        b=r.json()
+        if not b: break
+        A+=[{k:p.get(k) for k in("post_date","audience","title","slug","canonical_url")} for p in b]; off+=len(b); time.sleep(.5)
+    json.dump(A,open(R,"w"))
+print(len(A),A[-1]["post_date"] if A else ""); import collections; print(collections.Counter(p["audience"] for p in A))
+for p in A[:15]+A[-5:]: print(p["post_date"][:16],p["audience"],p["title"][:70])
+
+# ---- build.py ----
+import json,re,datetime as d,collections as C
+A=json.load(open("arch.json")); B=json.load(open("bc_items.json")); US={"NASDAQ","Nasdaq","NYSE","NYSEAMERICAN","NYSE American","AMEX","NYSE MKT","CBOE","NASDA"}
+KEY=[("Hindenburg","Hindenburg"),("Muddy","Muddy Waters"),("Citron","Citron"),("Spr[uo]+[ce]* Point","Spruce Point"),("Culper","Culper"),("Kerrisdale","Kerrisdale"),("Grizzly","Grizzly"),("Fuzzy","Fuzzy Panda"),("Blue Orca","Blue Orca"),("Iceberg","Iceberg"),("Scorpion","Scorpion"),("J ?Cap","J Capital"),("Wolfpack","Wolfpack"),("White Diamond","White Diamond"),("Bonitas","Bonitas"),("Viceroy","Viceroy"),("Night Market","Night Market"),("Ble+c?ker","Bleecker Street"),("Gotham","Gotham City"),("NINGI","NINGI"),("Morpheus","Morpheus"),("Capybara","Capybara"),("Jehoshaphat","Jehoshaphat"),("Friendly Bear","Friendly Bear"),("Glass ?House","GlassHouse"),("Snow ?[Cc]ap","Snowcap"),("Hunterbrook","Hunterbrook"),("Fugazi","Fugazi"),("Prescience","Prescience Point"),("Quintessential","Quintessential"),("Aurelius","Marcus Aurelius"),("Akram","Akram's Razor"),("Balik","Lauren Balik"),("Dalrymple","Dalrymple"),("Pelican","Pelican Way"),("BMF","BMF Reports"),("Mariner","Mariner")]
+NOTSHORT=re.compile(r"Bear Cave|CNBC|Land (and|&) Buildings|HoldCo|Fiat Lux|Auren Hoffman|Alta Fox|Behind The Balance|Foundation for Fin|Koneko|Doomberg|Yet Another Value|Travis Wiedower|Judd Arnold|Dubra|Value Investors",re.I)
+OUTWORDS=re.compile(r"\b(update[sd]?|follow|again|another|second|third|twice|more|bullish\w*|positive\w*|long|response|rebuttal|letter|case stud|brief\w*|mini|multiple|list of|separately|also separately|additional|part (two|three|2|3))\b",re.I)
+LONG={("BLBD","White Diamond"),("TME","Kerrisdale"),("KFY","Kerrisdale"),("STX","Kerrisdale"),("ACMR","Kerrisdale"),("TDS","Kerrisdale"),("MAXR","Kerrisdale"),("AFIB","Kerrisdale"),("UMAC","White Diamond"),("XTIA","White Diamond"),("ZM","Spruce Point"),("RRX","Kerrisdale")}
+cen=[];drop=C.Counter(); amb=[]
+for o in B:
+    if not(o["t"] and o["ex"] in US): continue
+    tx=o["text"].replace("\xa0"," "); m=re.search(r"\((?:[^()]*?)(NASDAQ|Nasdaq|NASDA|NYSE)",tx); head=tx[:m.start()] if m else tx[:200]
+    mm=re.match(r"(.{0,140}?)\b(published|released|issued|announced it was short|said it was short)\b(.*)",head)
+    if not mm: drop["no 'published'"]+=1; continue
+    who,mid=mm.group(1),mm.group(3); mid=re.split(r"\bon\b|\binto\b|\babout\b|\bconcerning\b",mid)[0]
+    if NOTSHORT.search(who): drop["not a short seller"]+=1; continue
+    if OUTWORDS.search(mid) or re.search(r"no new activist|This past|preparing",head[:60]): drop["update/long/brief"]+=1; continue
+    p=next((n for k,n in KEY if re.search(k,who)),who.strip()[:40])
+    if (o["t"],p) in LONG: drop["long"]+=1; continue
+    # time: the post linked behind the word published/released etc, else first post of the publisher in the paragraph
+    tw=[x for x in o["tw"] if re.search(r"publi|releas|issue|short|report|said|announc",x[2])] or o["tw"][:1]
+    day=hm=None
+    if tw:
+        dd=(d.date.fromisoformat(o["pd"])-d.date.fromisoformat(tw[0][1][:10])).days
+        if -1<=dd<=9: day,hm=tw[0][1][:10],tw[0][1][11:]
+        else: amb.append((o["pd"],o["t"],p,tw[0]))
+    cen.append(dict(p=p,t=o["t"].strip("."),day=day,hm=hm,pd=o["pd"],text=tx[:160],links=[l[0] for l in o["links"][:2]]))
+print("census kept",len(cen),"with exact time",sum(1 for c in cen if c["day"]),drop); print("odd times",amb[:20])
+# merge
+out=[];used=set()
+for p,t,day,hm in A:
+    c=[(k,x) for k,x in enumerate(cen) if x["p"]==p and x["t"].upper()==t and -2<=(d.date.fromisoformat(x["pd"])-d.date.fromisoformat(day)).days<=12]
+    r=dict(p=p,t=t,day=day,hm=hm,src="archive",text="")
+    for k,x in c:
+        used.add(k); r["src"]="both"; r["text"]=x["text"]
+        if x["day"]:
+            if x["day"]==day: r["hm"]=max(hm,x["hm"]) if hm else x["hm"]
+            elif x["day"]<day: r["day"],r["hm"]=x["day"],x["hm"]; print("post before page:",p,t,"page",day,hm,"post",x["day"],x["hm"])
+            else: print("post after page:",p,t,"page",day,hm,"post",x["day"],x["hm"])
+    out.append(r)
+lost=[]
+for k,x in enumerate(cen):
+    if k in used: continue
+    if x["day"]: out.append(dict(p=x["p"],t=x["t"].upper(),day=x["day"],hm=x["hm"],src="census",text=x["text"]))
+    else: lost.append(x)
+# first report of one publisher on one company in 12 months
+out.sort(key=lambda r:(r["day"],r["hm"] or "99")); last={}; fin=[]
+for r in out:
+    k=(r["p"],r["t"])
+    if k in last and (d.date.fromisoformat(r["day"])-last[k]).days<365: continue
+    last[k]=d.date.fromisoformat(r["day"])
+    if "2017-10-01"<=r["day"]<="2026-11-30": fin.append(r)
+json.dump(fin,open("cases0.json","w"),indent=0); json.dump(lost,open("lost.json","w"),indent=0)
+print("cases",len(fin),"without a day (lost)",len(lost),C.Counter(x["p"] for x in lost).most_common(25)); print(C.Counter(r["src"] for r in fin),C.Counter(r["day"][:4] for r in fin))
+
+# ---- final.py ----
+# names of today, reused tickers out, wrong readings out -> cases.json  (no price used)
+import json,numpy as np
+z=np.load("/tmp/claude-0/s/995571481561/scratchpad/px/px.npz",allow_pickle=True); T={str(x) for x in z["T"]}
+REN=dict(AAXN="AXON",AMEH="ASTH",BGNE="ONC",BRP="BWIN",CDXC="NAGE",FANH="AIFU",FFIE="FFAI",GNUS="TOON",GSX="GOTU",INPX="XTIA",JCOM="ZD",MPLN="CTEV",MPW="MPT",PX="RPC",PSTG="P",SGH="PENG",SQ="XYZ",YY="JOYY",XL="SPRU",CIFS="FRGT",ABL="ABX",VVPR="VIVO",ATGE="CVSA",FREY="TE",SHOT="BNKK",MOXC="ABTS",DWAC="DJT")
+OUT={("HG","2025-08-19"):"wrong company",("FPI","2021-06-20"):"a retraction",("CUB","2020-04-02"):"ticker now another company",("ALF","2021-09-02"):"ticker now another company",("SI","2022-12-12"):"ticker now another company",("MTCH","2020-02-13"):"report on two companies, share later rebuilt"}
+F=json.load(open("cases0.json")); fin=[];gone=[]
+for r in F:
+    if (r["t"],r["day"]) in OUT: gone.append((r["t"],OUT[(r["t"],r["day"])])); continue
+    if r["t"]=="SLDE": r["p"]="Manatee"
+    r["tt"]=REN.get(r["t"],r["t"])
+    r["in"]=r["tt"] in T; fin.append(r)
+json.dump(fin,open("cases.json","w"),indent=0); import collections as C
+print(len(fin),"cases, in the price table",sum(r["in"] for r in fin),"missing",sum(not r["in"] for r in fin),gone)
+print("hour known",sum(bool(r["hm"]) for r in fin),"before 09:25",sum(bool(r["hm"]) and r["hm"]<"09:25" for r in fin))
+print(C.Counter(r["p"] for r in fin).most_common(60))
+
+# ---- get.py ----
+import httpx,sys,os,hashlib,json,concurrent.futures as F
+RAW="/tmp/claude-0/s/995571481561/scratchpad/tests/shortreports/raw"
+def get(u,name=None):
+    n=os.path.join(RAW,(name or hashlib.md5(u.encode()).hexdigest()[:12]))
+    if os.path.exists(n): return open(n,encoding="utf8").read()
+    try:
+        r=httpx.get(u,headers={"User-Agent":"tradebot research"},timeout=25,follow_redirects=True)
+        print(r.status_code,len(r.text),u,"->",str(r.url)[:90] if str(r.url)!=u else "",flush=True)
+        if r.status_code==200: open(n,"w",encoding="utf8").write(r.text); return r.text
+    except Exception as e: print("ERR",u,repr(e)[:120],flush=True)
+if __name__=="__main__":
+    L=[l.split() for l in sys.stdin if l.strip()]
+    with F.ThreadPoolExecutor(4) as ex: list(ex.map(lambda a:get(*a),L))
+
+# ---- kd.py ----
+import sys,re; sys.path.insert(0,sys.path[0]); from txt import txt
+seen=set()
+for f in ["kd_blog"]+["kd_p%d"%i for i in range(2,10)]:
+    t=txt("raw/"+f).replace("\n","|")
+    for m in re.finditer(r"([^|]+)\|([^|]*)\|(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\|(\d+)\|(20\d\d)\|(.*?)Read More",t):
+        k=m.group(1,3,4,5)
+        if k in seen: continue
+        seen.add(k); b=m.group(6); p=re.search(r"\b(short|long)\b",b); 
+        if int(m.group(5))>=2017: print(m.group(5),m.group(3),m.group(4),"|",m.group(1)[:50],"|",m.group(2)[:40],"|",p.group(1).upper() if p else "?",("| "+b[:140]) if not p else "")
+
+# ---- look.py ----
+import sys; sys.path.insert(0,sys.path[0]); from test import *; import random
+R=score(main,(5,20),MP,MU); X=[r for r in R if 20 in r["h"]]; random.seed(1); 
+for r in random.sample(X,10): print(r["t"],"|",r["p"],"| published",r["pubday"],r["hm"],"| entry",r["entry"],"| first day %+.1f%%"%(100*(r["mv"] or 0)),"| 20d share %+.1f%%, against alike (short) %+.1f"%(-100*r["h"][20][1],100*r["h"][20][0]))
+print("extremes"); 
+for r in sorted(X,key=lambda r:r["h"][20][0])[:8]+sorted(X,key=lambda r:r["h"][20][0])[-8:]: print(r["t"],r["p"],r["pubday"],"%+.0f"%(100*r["h"][20][0]))
+v=np.array([r["h"][20][0] for r in X]); print("without best5 %.2f without worst5 %.2f"%(100*np.sort(v)[:-5].mean(),100*np.sort(v)[5:].mean()))
+wk=C.defaultdict(float); m=v.mean()
+for r in X: wk[r["week"]]+=r["h"][20][0]-m
+se=sum(q*q for q in wk.values())**.5/len(v); n=len(v); k=round(150*len(X)/528)
+print("n",n,"mean",100*m,"se",100*se,"missing that would pass the filter ~",k,"needed average of the missing for 1%%: %.1f%%, for t 2.7 (same se): %.1f%%"%((0.01*(n+k)-m*n)/k*100,(2.7*se*(n+k)-m*n)/k*100))
+
+# ---- test.py ----
+import sys,json,bisect,datetime as d,collections as C; sys.path.insert(0,"/tmp/claude-0/s/995571481561/scratchpad/tests"); from bt import *
+S="/tmp/claude-0/s/995571481561/scratchpad/tests/shortreports/"; F=[r for r in json.load(open(S+"cases.json")) if r["in"]]; MP,MU=2,5e6
+dm=lambda x,k:(d.date.fromisoformat(x)+d.timedelta(k)).isoformat()
+for r in F:
+    i=TI[r["tt"]]; same=bool(r["hm"]) and r["hm"]<"09:25" and r["day"] in DAYS
+    r["pub"]=dm(r["day"],-1) if same else r["day"]                       # bt enters at the first session AFTER this day
+    x=r["day"]; f=bisect.bisect_left(DAYS,x)
+    if f<ND and DAYS[f]==x and r["hm"] and r["hm"]>="16:00": f+=1
+    r["f"]=f if f<ND else None; r["mv"]=r["sw"]=None
+    if f and f<ND and f>21 and np.isfinite(CL[i,f]) and np.isfinite(CL[i,f-1]):
+        r["mv"]=float(CL[i,f]/CL[i,f-1]-1); r["sw"]=float(SW[i,f-1]); r["op"]=float(O[i,f]/CL[i,f-1]-1); r["m1"]=float(CL[TI["SPY"],f]/CL[TI["SPY"],f-1]-1); r["ok1"]=bool(P[i,f-1]>=MP and TO[i,f-1]>=MU)
+def ev(L,day=lambda r:r["pub"]): return [dict(t=r["tt"],day=day(r),side=-1,g="s",p=r["p"],pubday=r["day"],hm=r["hm"],mv=r["mv"]) for r in L]
+main=ev(F); big=ev([r for r in F if r["mv"] is not None and r["mv"]<=-.10],lambda r:DAYS[r["f"]]); wild=ev([r for r in F if r["sw"] is not None and r["sw"]>=.06])
+if __name__=="__main__":
+    print("cases with prices",len(F),"with first day",sum(r["mv"] is not None for r in F))
+    R=score(main,(5,20),MP,MU); show(R,"1+2 all")
+    show(score(big,(20,),MP,MU),"3 first day -10%"); show(score(wild,(20,),MP,MU),"4 wild 6%+")
+    a=np.array([r["mv"]-r["m1"] for r in F if r["mv"] is not None and r["ok1"]]); o=np.array([r["op"] for r in F if r["mv"] is not None and r["ok1"]])
+    print("first day (never a trade): n",len(a),"mean against SPY %.2f%% median %.2f%%"%(100*a.mean(),100*np.median(a)),"down in %.0f%%"%(100*(a<0).mean()),"-10%% or worse: %d"%(a<=-.1).sum(),"| gap at opening mean %.2f%%"%(100*o.mean()))
+    G=C.defaultdict(list)
+    for r in R:
+        if 20 in r["h"]: G[r["p"]].append(100*r["h"][20][0])
+    print("by publisher (20 d, + = fell on):"," ; ".join("%s %d %+.1f"%(k,len(v),np.mean(v)) for k,v in sorted(G.items(),key=lambda x:-len(x[1])) if len(v)>=4),"; others",sum(len(v) for v in G.values() if len(v)<4),"%+.1f"%np.mean([x for v in G.values() if len(v)<4 for x in v]))
+
+# ---- txt.py ----
+import sys,re,html
+def txt(f):
+    t=open(f,encoding="utf8").read()
+    t=re.sub(r"(?is)<(script|style|noscript|svg|head)\b.*?</\1>","\n",t); t=re.sub(r"(?s)<!--.*?-->","",t)
+    t=html.unescape(re.sub(r"<[^>]+>","\n",t)); return re.sub(r"\s*\n\s*","\n",t)
+if __name__=="__main__":
+    for f in sys.argv[1:]: print("=====",f); print(txt(f))
+

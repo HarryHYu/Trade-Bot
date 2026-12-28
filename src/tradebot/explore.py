@@ -18,7 +18,7 @@ import httpx
 from pydantic import BaseModel, Field, create_model
 from sqlalchemy import func
 
-from . import cards, company, datatools, depends, notices, papers, pulse
+from . import cards, company, datatools, depends, lookback, notices, papers, pulse
 from .config import get_settings, load_yaml
 from .db import Card, Item, Lead, Mission, select, session, utcnow
 from .llm import CutShort, claude
@@ -49,7 +49,7 @@ def news_search(q: str, country: str = "US", days: int = 0, n: int = 15) -> str:
     at = {"UK": "GB"}.get(country.upper().strip(), country.upper().strip()) if country else "US"
     if at not in EDITIONS:
         return f"no edition for {country}. There are: {', '.join(EDITIONS)}"
-    days, words = max(int(days or 0), 0), q.split()
+    days, words, down = max(int(days or 0), 0), q.split(), []
     for some in dict.fromkeys((len(words), 3, 2)):           # a paper must hold every word: six in a row find nothing even where the story is on every front page
         if some > len(words) or (some < len(words) and re.search(r'["():]|\bOR\b', q)):
             continue
@@ -57,8 +57,9 @@ def news_search(q: str, country: str = "US", days: int = 0, n: int = 15) -> str:
         out = _news(ask, at, days, n)
         if any(x.startswith("-") for x in out):
             return "\n".join(([] if some == len(words) else [f"(nothing holds all {len(words)} words; this is what '{ask}' brings)"]) + out)
-        if out:                                 # only "(bing failed" or "(google failed"
-            return "\n".join(out) + "\nNot every search engine answered: that is no sign that nothing happened. Ask again later."
+        down += out                             # only "(bing failed" or "(google failed": fewer words may still bring something out of the other one
+    if down:
+        return "\n".join(dict.fromkeys(down)) + "\nNot every search engine answered: that is no sign that nothing happened. Ask again later."
     own = "" if EDITIONS[at].startswith("en") else ", and in this country in its own language"
     return f"no results in {at}{f' in {days} days' if days else ''}. That does not say that nothing happened: a paper must hold every word you give, so give two or three{own}."
 
@@ -68,16 +69,16 @@ def _news(q: str, at: str, days: int, n: int) -> list[str]:
     lang, out = EDITIONS[at], []
     try:
         r = httpx.get("https://www.bing.com/news/search", params={"q": q, "format": "rss"} | ({"cc": at, "setmkt": f"{lang[:2]}-{at}"} if at != "US" else {}) | ({"qft": f'interval="{7 if days == 1 else 8 if days <= 7 else 9}"'} if days else {}),
-                      headers=UA, timeout=20)
+                      headers=UA, timeout=20, follow_redirects=True)          # now and then it sends a visitor once round the corner (307 to the same page)
         r.raise_for_status()
         for e in feedparser.parse(r.text).entries[:n]:
             link = urllib.parse.parse_qs(urllib.parse.urlparse(e.get("link", "")).query).get("url", [e.get("link", "")])[0]
             out.append(f"- {e.get('published', '')[:16]} | {e.get('title', '')} | {link}")
     except Exception as ex:
-        out.append(f"(bing failed: {ex})")
+        out.append(f"(bing failed: {type(ex).__name__})")
     url = "https://news.google.com/rss/search?" + urllib.parse.urlencode({"q": q + (f" when:{days}d" if days else ""), "hl": lang, "gl": at, "ceid": f"{at}:{_CEID.get(lang, lang.split('-')[0])}"})
     try:
-        g = httpx.get(url, headers=UA, timeout=20)
+        g = httpx.get(url, headers=UA, timeout=20, follow_redirects=True)
         g.raise_for_status()
         for e in feedparser.parse(g.text).entries[:n]:
             out.append(f"- {e.get('published', '')[:16]} | {e.get('title', '')} | (google redirect, search the title to open)")
@@ -268,7 +269,7 @@ def _flow() -> dict[str, Any]:
 def _stories(days: int = 3, limit: int = 400) -> list[Mission]:
     """What has been looked into or is about to be. A mission that failed or expired has told nobody anything, and where a free one begins is no story."""
     with session() as db:
-        return list(db.scalars(select(Mission).where(Mission.created_at >= utcnow() - dt.timedelta(days=days), Mission.kind != "lookup", Mission.status.in_(["queued", "running", "done"]),
+        return list(db.scalars(select(Mission).where(Mission.created_at >= utcnow() - dt.timedelta(days=days), Mission.kind.not_in(("lookup", lookback.KIND)), Mission.status.in_(["queued", "running", "done"]),
                                                      ~Mission.angle.startswith("Free: ")).order_by(Mission.id.desc()).limit(limit)))
 
 
@@ -291,6 +292,9 @@ def _context() -> str:
         parts.append("\nHEADLINES ABOUT SOMEBODY ON WHOM A LISTED COMPANY HANGS (code found the name; most of them mean nothing for that company. Where the event could change what the customer buys from it, that is a good 'link' mission: read the "
                      "original in its own language first, a headline often says the opposite. That the customer's share jumped or fell is no reason: in 445 cases the supplier had moved with it by the evening and did nothing more):")
         parts += hangs
+    if late := lookback.lines():
+        parts.append("\nWHAT WE SAW TOO LATE (shares that jumped or fell, and where it could have been read before. The share itself is over: send a scout to the same KIND of place, for the next one of its kind):")
+        parts += late
     if found:
         parts.append("\nWHAT THE SCOUTS FOUND LATELY (surprise 1 to 5; on their way to the readers, so do not research them again: use them for links):")
         parts += [f"- [{c.surprise}] {c.ticker or 'nothing listed yet'}: {c.boxes.get('what', '')[:220]}" for c in found]
@@ -349,7 +353,7 @@ def direct() -> int:
     if allowance_left() <= 0:
         return 0
     with session() as db:
-        queued = db.scalar(select(func.count()).select_from(Mission).where(Mission.status == "queued", Mission.kind != "lookup")) or 0
+        queued = db.scalar(select(func.count()).select_from(Mission).where(Mission.status == "queued", Mission.kind.not_in(("lookup", lookback.KIND)))) or 0
     if queued >= s.missions_per_direction * 2:
         return 0   # explorers are behind; don't pile up
     total = s.missions_per_direction
@@ -417,7 +421,7 @@ def run_mission(mid: int) -> None:
         m = db.get(Mission, mid)
         m.status, m.started_at = "running", utcnow()
         kind, angle, keys = m.kind, m.angle, list(m.seeds)
-        task = (f"{m.brief}\n\nToday is {utcnow():%Y-%m-%d}." if kind in ("lookup", "free") else
+        task = (f"{m.brief}\n\nToday is {utcnow():%Y-%m-%d}." if kind in ("lookup", "free", lookback.KIND) else
                 f"MISSION ({m.kind}): {m.angle}\n\nBRIEF: {m.brief}\n\nSEEDS: {json.dumps(m.seeds)}\n\nToday is {utcnow():%Y-%m-%d}.")
     try:
         if kind == "lookup":
@@ -425,6 +429,10 @@ def run_mission(mid: int) -> None:
                                    max_searches=min(s.explorer_web_searches, 3), max_fetches=0)
             got = _parse(notes, "Fill in the form from these notes. Take over only what they say, with the web address and the date.", cards.lookup_form(keys))
             dossier = {"summary": angle, "boxes": got.model_dump()}
+        elif kind == lookback.KIND:
+            notes = claude().agent("explore", s.explorer_model, lookback.SYSTEM, task, EXPLORER_TOOLS, run_tool, effort="medium", max_turns=s.explorer_max_turns, max_searches=s.explorer_web_searches, max_fetches=0)
+            got = _parse(notes, "Fill in the form from these notes, one entry for each share. Take over only what they say, with the web address and the date.", lookback.LookBack)
+            dossier = {"summary": angle, **got.model_dump()}
         else:
             if kind == "free":
                 known = "\n".join(f"- {x.angle[:110]}" for x in _stories()[:120] if x.id != mid and x.status != "queued")
@@ -447,7 +455,9 @@ def run_mission(mid: int) -> None:
             m = db.get(Mission, mid)
             m.status, m.finished_at, m.notes = "failed", utcnow(), str(e)[:2000]
         return
-    if kind != "lookup":
+    if kind == lookback.KIND:
+        lookback.take(mid)
+    elif kind != "lookup":
         cards.take(mid)
 
 
@@ -485,7 +495,7 @@ def recover() -> None:
 
 def recent_dossiers(since: dt.datetime, limit: int = 40) -> str:
     with session() as db:
-        ms = db.scalars(select(Mission).where(Mission.status == "done", Mission.finished_at >= since, Mission.kind != "lookup")
+        ms = db.scalars(select(Mission).where(Mission.status == "done", Mission.finished_at >= since, Mission.kind.not_in(("lookup", lookback.KIND)))
                         .order_by(Mission.id.desc()).limit(limit)).all()
     out = []
     for m in ms:

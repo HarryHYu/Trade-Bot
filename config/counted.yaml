@@ -965,6 +965,20 @@ counted:
   sure: nothing
   years: "2018-2026"
   report: linked.md
+- id: short_seller_report
+  event: "A known short seller publishes a report against a US-listed company"
+  then: "Nothing to be had from the next opening: the share did 0.7% BETTER than similar ones in 20 sessions (t -0.7), a coin toss. The day itself costs 5.8%; when the report is out before 09:25 the whole fall is in the opening price."
+  n: 439
+  sure: nothing
+  years: "2017-2026"
+  report: kinds_of_news.md
+- id: put_on_us_blacklist
+  event: "Washington puts a listed Asian company on the Entity List, the Pentagon's 1260H list or the list of forbidden investments"
+  then: "No trade in it: 1.0% ahead of the home index after 20 sessions (t 0.6), 1.3% behind similar shares (t -1.2). Hong Kong names lose 1.6% on day one (Hesai -31%, Tencent -6%); neither a rebound nor a further fall is reliable."
+  n: 189
+  sure: nothing
+  years: "2019-2026"
+  report: kinds_of_news.md
 - id: rival_goes_bankrupt
   event: "A listed competitor of a US company files for Chapter 11 or is wound up"
   then: "The rivals left over gain nothing: +0.1% against similar shares in 20 sessions (middle -0.7%, t 0.1), +0.5% in 60. Named competitors +0.7% (53 cases, t 0.5). Half of the firms had already reported a default or delisting."

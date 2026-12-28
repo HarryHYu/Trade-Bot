@@ -97,7 +97,7 @@ def _context(since: dt.datetime) -> tuple[str, list[int]]:
         leads = db.execute(select(Lead, Item).join(Item, Item.id == Lead.item_id)
                            .where(Lead.created_at >= min(since, utcnow() - dt.timedelta(hours=48)), Lead.status == "new", Lead.signal_kind.not_in(QUEUED))
                            .order_by(Lead.priority.desc()).limit(80)).all()
-        missions = db.scalars(select(Mission).where(Mission.status == "done", Mission.finished_at >= since, Mission.kind != "lookup")
+        missions = db.scalars(select(Mission).where(Mission.status == "done", Mission.finished_at >= since, Mission.kind.not_in(("lookup", "lookback")))
                               .order_by(Mission.id.desc()).limit(40)).all()
         recent = db.scalars(select(Thesis).where(Thesis.opened_at >= utcnow() - dt.timedelta(days=7))).all()
         waiting = db.scalars(select(Lead).where(Lead.status == "new", Lead.signal_kind.in_(QUEUED)).order_by(Lead.created_at.desc()).limit(40)).all()

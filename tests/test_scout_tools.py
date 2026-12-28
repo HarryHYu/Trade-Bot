@@ -325,3 +325,23 @@ def test_nothing_lately_is_not_nothing_ever(monkeypatch):
     asked.clear()
     depends.who_depends_on("Yamal", days=30)
     assert asked and all(dt.date.fromisoformat(a) <= datatools.utcnow().date() - dt.timedelta(days=400) for a in asked)
+
+
+def test_half_a_search_engine_down_does_not_end_the_search(monkeypatch):
+    """28 December: Bing sent some requests round the corner (307), the search stopped at the first try and the scout wrote "reason not found"."""
+    asked = []
+
+    def get(url, **k):
+        asked.append((url[:20], k.get("follow_redirects")))
+        if "bing" in url:
+            raise httpx.HTTPStatusError("Redirect response '307' for url 'https://www.bing.com/news/search?q=a+very+long+address'", request=None, response=None)
+        words = url.split("q=")[1].split("+when")[0].split("&")[0].count("+") + 1
+        item = "<item><title>Generac rises on grid rules</title><pubDate>Thu, 24 Dec 2026 10:00:00 GMT</pubDate></item>" if words <= 2 else ""
+        return httpx.Response(200, text=f"<rss version='2.0'><channel>{item}</channel></rss>", request=httpx.Request("GET", url))
+    monkeypatch.setattr(explore.httpx, "get", get)
+    said = explore.news_search("Generac grid equipment rule jump")
+    assert "Generac rises on grid rules" in said and "nothing holds all 5 words" in said and all(f for _, f in asked)
+    said = explore.news_search("one two three")
+    assert "no sign that nothing happened" not in said or "HTTPStatusError" in said
+    monkeypatch.setattr(explore.httpx, "get", lambda url, **k: (_ for _ in ()).throw(httpx.ConnectError("x")))
+    assert explore.news_search("Generac").count("failed") == 2 and "no sign that nothing happened" in explore.news_search("Generac")

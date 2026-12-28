@@ -16,7 +16,7 @@ from typing import Any
 import httpx
 from sqlalchemy import func
 
-from . import ledger, scoreboard
+from . import ledger, lookback, scoreboard
 from .config import get_settings
 from .db import ApiUsage, ArmedOrder, Card, Decision, Lead, Mission, Proposal, Thesis, kv_get, rules_todo, select, session, utcnow
 
@@ -118,6 +118,7 @@ def bundle(days: int = 30) -> dict[str, str | bytes]:
                                              affected=(m.dossier or {}).get("affected"), surprises=(m.dossier or {}).get("surprises"))
                                         for m in missions])
         files["cards.json"] = _cards(db, since)
+        files["lookback.json"] = _j(lookback.table())            # why the biggest movers moved, whether it could have been known, and what the desk had
         funnel = {k: db.scalar(select(func.count()).select_from(Lead).where(Lead.created_at >= since, *w)) or 0
                   for k, w in (("haiku_flags", [Lead.signal_kind != "evaluated"]),
                                ("sonnet_shortlist", [Lead.signal_kind == "evaluated"]))}

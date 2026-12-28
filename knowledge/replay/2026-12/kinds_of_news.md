@@ -16,3 +16,36 @@
 Weak spots: only companies that still trade; at most the hits the search gives per phrase and year, so the lists are samples. "With the news" runs from the close two sessions before the entry to the entry.
 
 Script: `score_kinds_of_news.py.txt`.
+
+## A short seller publishes a report (28 December 2026)
+
+Rule and guess (it falls on) were written first. 678 dated reports of 2017 to 2026 from the publishers' own archives and one weekly list, 439 of them on shares with a price of $2 and $5 million a day or more. Sold short at the first opening after the report, against similar shares; plus means it fell on.
+
+| | Cases | Average | Middle | t | before July 2024 | after |
+|---|---|---|---|---|---|---|
+| 20 sessions (the rule) | 439 | -0.7% | +0.4 | -0.7 | -0.7 | -0.8 |
+| 5 sessions | 439 | -0.6% | +0.1 | -0.8 | -0.1 | -1.3 |
+| Fell 10% or more on the first day | 103 | -0.3% | -1.4 | -0.1 | -2.9 | +5.4 (33) |
+| Shares that swing 6% a day or more | 78 | +2.6% | +4.7 | 0.8 | -0.9 | +7.8 (31) |
+
+**Failed.** The day itself costs 5.8% (74% fall), and where the report came out before 09:25 New York the whole fall was already in the opening price (gap -7.2%, day -6.8%). No publisher has enough cases to be judged alone. 150 reports are on shares missing from the price table, many of them dead: that makes the short look worse than it was, but they would need +15% each to turn the verdict. Script: `score_short_reports.py.txt`.
+
+## A company is put on an American blacklist (28 December 2026)
+
+189 listings since 2019 on 38 days (Entity List, the Pentagon's 1260H list, the list of forbidden investments), bought at the first opening at home and held 20 sessions. Guess and rule first.
+
+| | Cases / weeks | against the home index | against similar shares |
+|---|---|---|---|
+| All, 20 sessions | 189 / 38 | +1.0% (t 0.6) | -1.3% (t -1.2) |
+| Lists that forbid investing | 110 / 12 | +1.2% (t 0.6) | -2.5% (t -1.9) |
+| Lists that forbid trade | 79 / 28 | +0.7% (t 0.3) | +0.4% (t 0.2) |
+| The ten sessions before Americans had to be out | 93 / 7 | +3.8% (t 1.8) | |
+
+**Failed.** With 38 weeks only an effect of 4 to 5% could have been proven. No steady selling before a forced day. Usable all the same:
+
+- The public moment is the filing stamp of the Federal Register (8:45 or 16:15 New York), one to several days before the printed date.
+- "The Pentagon's list comes out in the first days of January" is wrong: June 2021, October 2022, January 2024, January 2025, June 2026. No date is announced for the next.
+- After a court ruled in August 2026 that Hesai had not been heard, the Pentagon took a company off its list (Novogene). New names may get a warning first.
+- Asked for by Congress in December 2025 and not on the June 2026 list: Xiaomi, WuXi Biologics, WuXi XDC, GenScript, Hua Hong, Shennan Circuit, Kingsemi, Gotion.
+
+Scripts: `score_blacklists.py.txt`.
