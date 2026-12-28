@@ -1,0 +1,163 @@
+# ---- prep.py
+# excess return (USD, against the same turnover tenth) for every name and entry day; no headline read here
+import numpy as np,re,warnings,json; warnings.simplefilter("ignore")
+P="/tmp/claude-0/s/995571481561/scratchpad/tests/nordfactory/"
+z=np.load(P+"mat.npz"); O,C,V,DV=[z[k].astype(float) for k in("O","C","V","DIV")]; O[~(O>0)]=np.nan; C[~(C>0)]=np.nan; V=np.nan_to_num(V); N,ND=C.shape; names=[str(s) for s in z["names"]]
+use=set(json.load(open(P+"map/chosen.json"))["use"]); good=np.array([s in use for s in names]); print("names",N,"in use",good.sum())
+CF=C.copy()
+for j in range(1,ND): m=np.isnan(CF[:,j]); CF[m,j]=CF[m,j-1]
+T=np.isfinite(C)&(V>0); first=np.argmax(T,1); last=ND-1-np.argmax(T[:,::-1],1)
+CT=np.cumsum(np.nan_to_num(C*V),1); CD=np.cumsum(DV,1); f=np.ones_like(CF); f[:,1:]=CF[:,1:]/CF[:,:-1]; f=np.nan_to_num(f,nan=1.); badd=(f>4)|(f<.25); bad=np.cumsum(badd,1); print("one-day jumps thrown out",badd[good].sum(),"in",badd[good].any(1).sum(),"names")
+to=np.full((N,ND),np.nan); to[:,21:]=(CT[:,20:-1]-CT[:,:-21])/20; TD=np.arange(ND)[None]
+ok=np.isfinite(O)&(V>0)&(TD-first[:,None]>=60)&(to>=1e6)&good[:,None]; ok[:,1:]&=CF[:,:-1]>=.1
+out={}
+for h in(5,20):
+    R=np.full((N,ND),np.nan); R[:,:ND-h+1]=(CF[:,h-1:]+CD[:,h-1:]-CD[:,:ND-h+1])/O[:,:ND-h+1]-1; b=np.zeros((N,ND)); b[:,:ND-h+1]=bad[:,h-1:]-bad[:,:ND-h+1]; o1=np.zeros((N,ND),bool); o1[:,1:]=(O[:,1:]/CF[:,:-1]>4)|(O[:,1:]/CF[:,:-1]<.25); R[(b>0)|o1|~ok]=np.nan
+    X=np.full((N,ND),np.nan); k=[]
+    for e in range(80,ND-h+1):
+        g=np.where(np.isfinite(R[:,e]))[0]
+        if len(g)<60: continue
+        k.append(len(g)); o=g[np.argsort(to[g,e])]
+        for q in np.array_split(o,10): r=np.minimum(R[q,e],2.); X[q,e]=R[q,e]-(r.sum()-r)/(len(q)-1)
+    out[h]=np.minimum(X,2.).astype(np.float32); print(h,np.isfinite(X).sum(),"names a day",np.percentile(k,[0,10,50,90,100]),"mean",np.nanmean(X))
+np.savez(P+"ar.npz",x5=out[5],x20=out[20],to=to.astype(np.float32),last=last)
+# ---- ev.py
+# headlines -> events (name, entry session, phrases); no returns read here
+import json,os,re,sys,numpy as np,datetime as D,collections as C
+from zoneinfo import ZoneInfo
+P="/tmp/claude-0/s/995571481561/scratchpad/tests/nordfactory/"; Z=ZoneInfo("Europe/Stockholm"); z=np.load(P+"mat.npz"); NM={str(s):i for i,s in enumerate(z["names"])}; days=np.array([str(d) for d in z["days"]]); ti=[str(t) for t in z["title"]]; ND=len(days); MK=("ST","CO","HE","OL"); ses=z["ses"]
+nxt={}                                              # first session of that market on or after day index j
+for m,s in zip(MK,ses):
+    a=np.full(ND+1,ND); 
+    for j in range(ND-1,-1,-1): a[j]=j if s[j] else a[j+1]
+    nxt[m]=a
+M=json.load(open(P+"map/chosen.json"))              # Nasdaq company name -> symbol ; Oslo sign -> symbol
+STOP=set("""the of and to for in on at a an by from with its is as s re ab asa oyj abp plc ltd limited inc corp corporation publ aktiebolag
+och i av till för på en ett den det med om vid från som att har är de sin sitt sina
+og af til på et den det med om ved fra som at har er de sin sit sine der
+ja on sekä että""".split())
+tok=lambda s: re.findall(r"[^\W\d_]+",s.lower().replace("’","'").replace("'s","").replace("-"," ").replace("a/s"," "))
+GEN=set("bank energy oil shipping property properties fastigheter group gruppen gold mining health medical pharma power gas invest technologies technology systems solutions capital finance industries international holding holdings seafood salmon drilling offshore".split())
+MERGE={"[[inside information]]":("INSIDE INFORMATION","Inside information"),"[[managers trade]]":("MANAGERS’ TRANSACTION","Managers' Transactions","Managers’ Transactions"),"[[major holding]]":("MAJOR SHAREHOLDINGS NOTIFICATION","Major shareholder announcements","Information about majority shareholder"),"[[own shares]]":("ACQUISITION OR DISPOSAL OF AN ISSUER'S OWN SHARES","Changes in company's own shares")}
+E=[];T=[];SRC=[];cnt=C.Counter();n0=C.Counter()
+def add(i,t,head,cats,own,src):
+    k=int(np.searchsorted(days,t.date().isoformat())); same=k<ND and days[k]==t.date().isoformat()
+    if same and t.strftime("%H:%M")>="08:45": k+=1
+    m=str(z["names"][i]).rsplit(".",1)[1]; e=nxt[m][min(k,ND)]
+    if e>=ND: n0["too late"]+=1; return
+    w=["#" if x in own else x for x in tok(head) if x not in STOP]; g=set()
+    for n in(1,2,3):
+        for a in range(len(w)-n+1):
+            q=w[a:a+n]
+            if "#" not in q and all(len(x)>1 for x in q): g.add(" ".join(q))
+    for c in cats:
+        g.add("["+c+"]")
+        for b,l in MERGE.items():
+            if c in l: g.add(b)
+    E.append((i,e)); T.append(g); SRC.append(src); cnt.update(g)
+seen=set()
+for f in sorted(os.listdir(P+"nq")):
+    for r in json.load(open(P+"nq/"+f)):
+        n0["nasdaq read"]+=1
+        if "Iceland" in r[6]: n0["iceland"]+=1; continue
+        s=M["nq"].get(r[5]); i=NM.get(s) if s else None
+        if i is None: n0["nasdaq no price"]+=1; continue
+        if (r[0],r[2],i) in seen: n0["nasdaq double"]+=1; continue
+        seen.add((r[0],r[2],i)); n0["nasdaq used"]+=1
+        t=D.datetime.fromisoformat(r[8]); own={x for x in tok(r[5])+tok(ti[i]) if x not in GEN}; add(i,t,r[1] or "",[r[4]] if r[4] else [],own,(r[8],r[5],r[1],r[4],r[7]))
+for f in sorted(os.listdir(P+"os")):
+    for r in json.load(open(P+"os/"+f)):
+        n0["oslo read"]+=1; s=M["os"].get(r[1]); i=NM.get(s) if s else None
+        if i is None: n0["oslo no price"]+=1; continue
+        if ("o",r[0]) in seen: n0["oslo double"]+=1; continue
+        seen.add(("o",r[0])); n0["oslo used"]+=1
+        t=D.datetime.fromisoformat(r[6].replace("Z","+00:00")).astimezone(Z); own={x for x in tok(r[2])+tok(ti[i]) if x not in GEN}; add(i,t,r[3] or "",r[4],own,(t.strftime("%Y-%m-%d %H:%M"),r[2],r[3],"; ".join(r[4]),f"https://newsweb.oslobors.no/message/{r[0]}"))
+E=np.array(E,np.int32); half=int(np.searchsorted(days,"2021-01-01")); fst=E[:,1]<half; c1=C.Counter(); co={}
+for a in np.where(fst)[0]:
+    c1.update(T[a])
+cand={p for p,n in c1.items() if n>=80}
+for a in np.where(fst)[0]:
+    for p in T[a]:
+        if p in cand: co.setdefault(p,set()).add(E[a,0])
+keep=sorted(p for p in cand if len(co[p])>=25); idx={p:j for j,p in enumerate(keep)}; rows=np.array([(a,idx[p]) for a,g in enumerate(T) for p in g if p in idx],np.int32)
+np.savez(P+"ev.npz",E=E,rows=rows,phr=np.array(keep)); json.dump(SRC,open(P+"src.json","w")); print(dict(n0)); print(len(E),"headlines with a price,",len({int(x) for x in E[:,0]}),"names,",len(cnt),"different phrases,",len(keep),"with 80+ headlines of 25+ companies in 2015-2020")
+# ---- search.py
+import numpy as np,sys,collections as C,warnings; warnings.simplefilter("ignore")
+P="/tmp/claude-0/s/995571481561/scratchpad/tests/nordfactory/"
+z=np.load(P+"mat.npz"); days=np.array([str(d) for d in z["days"]]); mon=np.array([int(d[:4])*12+int(d[5:7]) for d in days]); a=np.load(P+"ar.npz"); X=a["x20"]; X5=a["x5"]; v=np.load(P+"ev.npz"); E,rows,phr=v["E"],v["rows"],v["phr"]
+half=int(np.searchsorted(days,"2021-01-01")); o=np.argsort(rows[:,1],kind="stable"); R=rows[o]; cut=np.searchsorted(R[:,1],np.arange(len(phr)+1))
+def events(p,lo,hi):
+    ix=R[cut[p]:cut[p+1],0]; e=E[ix]; e=e[(e[:,1]>=lo)&(e[:,1]<hi)]; e=np.unique(e,axis=0); 
+    if not len(e): return e
+    keep=[];l=(-1,-99)
+    for i,d in e:
+        if i!=l[0] or d-l[1]>=20: keep.append((i,d)); l=(i,d)
+    return np.array(keep)
+def stat(e,M=X,sh=0):
+    d=e[:,1]+sh; g=(d>=0)&(d<M.shape[1]); e=e[g]; d=d[g]; x=M[e[:,0],d]; g=np.isfinite(x); x=x[g].astype(float); m=mon[d[g]]
+    if len(x)<30: return len(x),0,np.nan,np.nan,np.nan,0
+    mu=x.mean(); u,inv=np.unique(m,return_inverse=True); s=np.bincount(inv,x-mu); return len(x),len(u),mu*100,mu/(np.sqrt((s**2).sum())/len(x)),100*np.median(x),100*(x>0).mean()
+if __name__=="__main__":
+    res=[]; tried=0
+    for p in range(len(phr)):
+        e=events(p,80,half)
+        if len(e)<80: continue
+        s=stat(e)
+        if s[0]<80 or s[1]<30: continue
+        tried+=1; res.append((p,s))
+    t=np.array([r[1][3] for r in res]); print("phrases tried",tried,"| t spread",t.std().round(2),"| |t|>=3:",(abs(t)>=3).sum(),"| and 2.0%:",sum(abs(r[1][3])>=3 and abs(r[1][2])>=2.0 for r in res))
+    K=sorted([r for r in res if abs(r[1][3])>=3 and abs(r[1][2])>=2.0],key=lambda r:-abs(r[1][3])); kept=[];sets=[]
+    for p,s in K:
+        ev={tuple(q) for q in events(p,80,half)}
+        if any(len(ev&q)>.7*min(len(ev),len(q)) for q in sets): continue
+        kept.append((p,s)); sets.append(ev)
+    print("kept",len(kept)); 
+    for p,s in kept: print(f"{phr[p]:46s} n {s[0]:4d} {s[2]:+5.1f}% t {s[3]:+4.1f} middle {s[4]:+5.1f} up {s[5]:.0f}%")
+    import json; json.dump([int(p) for p,_ in kept],open(P+"kept.json","w"))
+# ---- check.py
+from search import *; import json
+to=a["to"]; rep=[]
+def line(e,tag):
+    o={}
+    for t,M,sh in(("20 sessions",X,0),("5 sessions",X5,0),("same names 60 earlier",X,-60),("same names 60 later",X,60)):
+        s=o[t]=stat(e,M,sh); print(f"  {tag} {t:22s} n {s[0]:4d} months {s[1]:2d} {s[2]:+5.1f}% t {s[3]:+4.1f} middle {s[4]:+5.1f} up {s[5]:.0f}%")
+    return o
+for p in json.load(open(P+"kept.json")):
+    print("==",phr[p]); s1=line(events(p,80,half),"search"); e=events(p,half,len(days)); s=line(e,"CHECK "); g=np.sign(s1["20 sessions"][2]); m=g*s["20 sessions"][2]
+    ok=dict(net=m-.8>=1.5,t=g*s["20 sessions"][3]>=2.5,n=s["20 sessions"][0]>=60,earlier=m-g*s["same names 60 earlier"][2]>=1.5,later=m-g*s["same names 60 later"][2]>=1.5); print("  ",("PASS" if all(ok.values()) else "fails: "+", ".join(k for k,v in ok.items() if not v)))
+    for b in (2e6,5e6,20e6):
+        big=e[to[e[:,0],e[:,1]]>=b]
+        if len(big): q=stat(big); print(f"   US${b/1e6:.0f}M a day: n {q[0]} {q[2]:+.1f}% t {q[3]:+.1f}")
+    rep.append((str(phr[p]),s1["20 sessions"],s["20 sessions"],ok))
+r=[]
+for p in range(len(phr)):
+    s1=stat(events(p,80,half)); s2=stat(events(p,half,len(days)))
+    if s1[0]>=80 and s2[0]>=80 and s1[1]>=30: r.append((s1[2],s2[2],s1[3],s2[3],p))
+r=np.array(r); print("phrases in both",len(r),"correlation of the averages",np.corrcoef(r[:,0],r[:,1])[0,1].round(2),"of t",np.corrcoef(r[:,2],r[:,3])[0,1].round(2)); np.save(P+"both.npy",r)
+for x in r[np.argsort(-r[:,2]*r[:,3])][:40]: print(f"   {phr[int(x[4])]:44s} first {x[0]:+.1f}% t {x[2]:+.1f} | second {x[1]:+.1f}% t {x[3]:+.1f}")
+# ---- chance.py
+# the same search with each event's result swapped for that of a random other name of the same turnover tenth that day
+from search import *; import sys
+to=a["to"]; rng=np.random.default_rng(int(sys.argv[1])); ND=X.shape[1]; ev=[events(p,80,ND) for p in range(len(phr))]
+def tenth_shuffle():
+    Y=np.full_like(X,np.nan)
+    for d in range(80,ND):
+        g=np.where(np.isfinite(X[:,d]))[0]
+        if len(g)<60: continue
+        g=g[np.argsort(to[g,d])]
+        for q in np.array_split(g,10): Y[q,d]=X[rng.permutation(q),d]
+    return Y
+for k in range(int(sys.argv[2])):
+    Y=tenth_shuffle(); K=[]
+    for p,e in enumerate(ev):
+        s=stat(e[e[:,1]<half],Y)
+        if s[0]>=80 and s[1]>=30 and abs(s[3])>=3 and abs(s[2])>=2: K.append((p,s))
+    K.sort(key=lambda r:-abs(r[1][3])); kept=[];sets=[]
+    for p,s in K:
+        q0={tuple(q) for q in ev[p] if q[1]<half}
+        if any(len(q0&q)>.7*min(len(q0),len(q)) for q in sets): continue
+        kept.append((p,s)); sets.append(q0)
+    ps=0
+    for p,s in kept:
+        c=stat(ev[p][ev[p][:,1]>=half],Y); ps+=c[0]>=60 and c[2]*np.sign(s[2])>=2.3 and abs(c[3])>=2.5
+    print("round",k,"over the bar",len(K),"kept after overlap",len(kept),"pass the check half",ps,flush=True)

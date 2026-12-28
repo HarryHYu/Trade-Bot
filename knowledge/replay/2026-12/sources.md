@@ -127,4 +127,17 @@ At a size we could short none of it is certain (t -1.0 to -1.4).
 
 Weak: companies that have left the exchange have no prices at Yahoo (about 13% of the notices, probably the worst falls).
 
-**So far four exchanges' worth of headlines and forms have been searched this way (Australia, United States twice, Hong Kong). One kind of news came through every time: somebody sells new shares of a jumpy company.** Script: `score_hk_headlines.py.txt`.
+Script: `score_hk_headlines.py.txt`.
+
+## Every headline of the Nordic exchanges since 2015, searched by machine
+
+28 December 2026. Rule fixed before headlines and prices were joined. 828,000 headlines of Nasdaq Stockholm, Copenhagen and Helsinki and of Oslo, 1,272 shares with prices, 666 phrases with enough cases in shares of $1M+ a day.
+
+**Nothing.** Two phrases stood out in 2015 to 2020 (chance alone gives 1.4), neither held afterwards. The halves have little to do with each other (correlation 0.16). Managers' trades, own purchases, big holders and "inside information" all fail. 32 subjects put together across the languages: none.
+Seen afterwards: shares open about 1% up after news of a drug study and lose it within three sessions (-1.7% and -2.2% in twenty sessions). No trade.
+Weak: bankrupt and bought-up companies have no prices at Yahoo.
+
+## What the five searches say together
+
+Australia, the United States (forms, and items of the 8-K), Hong Kong, the Nordics: about 3.5 million notices, thousands of kinds. **A headline as such never told what a share does after the next opening.** The only kind that did, wherever share sales are frequent, is "a jumpy company sells new shares". What the machine cannot find this way: what a notice means for ANOTHER company, and what is written inside it. That is what the scouts and readers are for.
+Script: `score_nordic_headlines.py.txt`.
