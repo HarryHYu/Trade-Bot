@@ -15,14 +15,11 @@ COUNT = itertools.count()
 def desk(world, monkeypatch):  # noqa: F811
     world.update(PAYS=series(2, price=20, vol=1e6), CHEAP=series(2, price=3), THIN=series(2, vol=1e4))
     specials._no.clear()
-    paid = {}
     monkeypatch.setattr(specials, "utcnow", lambda: NOW)
     monkeypatch.setattr(scan, "last_session", lambda: dt.date(2026, 12, 23))
     monkeypatch.setattr(scan, "_now", lambda: dt.datetime(2026, 12, 23, 20, 0, tzinfo=scan.NY))
-    monkeypatch.setattr(market, "chart", lambda s, **k: {"events": {"dividends": {str(i): {"amount": a} for i, a in enumerate(paid.get(s, []))}}})
     monkeypatch.setattr(facts, "no_buy", lambda tk: [])
-    monkeypatch.setattr(specials, "_cfg", lambda: dict(enabled=True, min_pct=3, max_pct=25, min_price=5, min_dollar_volume_usd=2e6, max_sessions=30, dedupe_days=365, max_open=4, exits={"stop_pct": 20}))
-    world["paid"] = paid
+    monkeypatch.setattr(specials, "_cfg", lambda: dict(enabled=True, min_pct=3, max_pct=25, min_price=5, min_dollar_volume_usd=2e6, max_sessions=30, dedupe_days=45, max_open=4, exits={"stop_pct": 20}))
     return world
 
 
@@ -64,15 +61,14 @@ def test_too_small_too_large_too_late_or_too_far(desk, a, r):
     assert specials.run() == []
 
 
-def test_a_yearly_habit_an_old_paper_and_a_warning(desk, monkeypatch):
-    desk["paid"]["PAYS"] = [.9]
+def test_one_told_again_an_old_paper_and_a_warning(desk, monkeypatch):
+    paper("PAYS", at=dt.datetime(2026, 12, 14, 22, 0))
     paper("PAYS")
-    assert specials.run() == []
-    desk["paid"].clear()
-    paper("PAYS", at=dt.datetime(2026, 12, 23, 14, 0))           # out before the opening: that opening was its entry
+    assert specials.run() == []                                  # the same record day stood in a paper nine days ago
+    paper("PAYS", r="January 8, 2027", at=dt.datetime(2026, 12, 23, 14, 0))           # out before the opening: that opening was its entry
     assert specials.run() == []
     monkeypatch.setattr(facts, "no_buy", lambda tk: ["it files for new shares"])
-    paper("PAYS")
+    paper("PAYS", r="January 11, 2027")
     assert specials.run() == [] and world_rejects[-1][:3] == ("PAYS", "long", "special_dividend")
 
 

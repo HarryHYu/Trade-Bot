@@ -96,13 +96,14 @@ Scripts: `score_exits.py.txt`.
 | 3. October 2017 to 2026, up to that close (rule first, asked for +1.5% and t 2; the first five days had been seen in step 1) | 58 | +2.7%, t 3.2, both halves | **passed** |
 | 4. Both spans, read and chosen by the bot's own program: 2009 to June 2017 | 48 | +1.8%, t 2.4 | |
 | The same, October 2017 to 2026 | 43 | +3.4%, t 5.8, 84% better than the market | |
+| 5. Companies that paid or declared as much within the last year (left out above; rule first, asked for +1.5% and t 2, guess: fails) | 56 | +2.3%, t 3.0; +2.7% (19) and +2.1% (37) | **passed**, taken in |
 
-Steps 2 to 4 are measured against the average of SPY and IWM, the dividend counted as money received, bought at the first opening after the paper. Attack on the result: a buyer who comes a whole day late (close of the first day) still had +1.7% and +1.9%, so it does not hang on the opening price. The jump before anybody can buy is +1.2% and +1.9%. The worst of the 91 cases was -10%. After the day without the dividend nothing more comes.
+Steps 2 to 4 are measured against the average of SPY and IWM, the dividend counted as money received, bought at the first opening after the paper. Attack on the result: a buyer who comes a whole day late (close of the first day) still had +1.7% and +1.9%, so it does not hang on the opening price. The jump before anybody can buy is +1.2% and +1.9%. The worst of all 147 cases was -10%. In step 5 one share (SCNX, +28%) makes +0.5% of the average, and of the last eight cases four lost. After the day without the dividend nothing more comes.
 
 Why it should be so: the payment has a day everybody can see, and people who want it must buy before that day. It is the reverse of what our shorts live on (many new shares with a day everybody can see): here money goes out instead of shares.
 
-What is weak: the way out was chosen after step 2 had been seen, and step 3 shared its first days with step 1, so this is one clean pass and not two. Only companies that still trade were counted. About five cases a year of 3 to 25% of the price; from 25% on the exchanges cut the dividend off the price only after it is paid, so the last day is another one. At 2.5% of the account each that is about +0.3% a year: right, but small.
+What is weak: the way out was chosen after step 2 had been seen, and step 3 shared its first days with step 1, so this is one clean pass and not two. Only companies that still trade were counted. About nine cases a year of 3 to 25% of the price; from 25% on the exchanges cut the dividend off the price only after it is paid, so the last day is another one. At 2.5% of the account each that is about +0.5% a year: right, but small.
 
-The bot does it by rule now (`src/tradebot/specials.py`). Judged at 20 closed trades or on 31 December 2028: it stays with +1% or more against the market after costs.
+The bot does it by rule now (`src/tradebot/specials.py`). Two limits of the bot itself: it stores company reports only from $5 million of trading a day (the count began at $2 million), and it understood 26 of 32 real papers; the other six it misses. Judged at 20 closed trades or on 31 December 2028: it stays with +1% or more against the market after costs.
 
-Scripts: `score_exits.py.txt` (step 1), `score_dividends.py.txt` (steps 2 to 4).
+Scripts: `score_exits.py.txt` (step 1), `score_dividends.py.txt` (steps 2 to 5).

@@ -1,4 +1,4 @@
-"""Special dividends, steps 2 to 4 of kinds_of_news.md. The rules and guesses stand first, as they were written before each look."""
+"""special dividends, steps 2 to 5 of kinds_of_news.md. The rules and guesses stand first, as they were written before each look."""
 RULES = '''
 # Money that comes back to the holders on a known day, and court verdicts. Written 28 December 2026, 18:25 UTC, before any price was loaded
 Why these: what has passed here so far is always many new shares against little trading. The mirror image is money that is handed back (a company winds itself up and names what each share will get; a special dividend). A jury's verdict is a hard, dated fact that lands outside the calendar.
@@ -14,6 +14,8 @@ SECOND, INDEPENDENT LOOK, written 18:39 before any of its prices is loaded: year
 PASS: +1.0% or more in five sessions, t 2.0 (weeks as one group), 40 cases, both halves (to 2012, from 2013) above zero. Beside it: 20 sessions, and up to the last close before the share trades without the dividend. MY GUESS: +0.9%, t 1.7.
 RESULT of the second look (18:43): 87 cases, +0.4% in five sessions (t 0.8; to 2012 0.0, from 2013 +0.9): FAILED. Beside it: from the first opening to the last close before the share trades without the dividend: +1.65% (56 cases, t 3.2; +0.7 and +3.0).
 THIRD LOOK, on the cases since October 2017, written 18:44 before it is computed: 3% to 60% of the price, hold to the last close before the ex-day (found in Yahoo's dividends, at least 70% of the announced amount, within 60 sessions), against SPY and IWM. PASS: +1.5%, t 2.0, 40 cases, both halves (July 2024) above zero. The first five sessions were already seen there (+2.0%), so a pass is weaker than it looks. MY GUESS: +2.0%, t 2: passes just.
+
+FOURTH LOOK, written 18:53 before it is computed: the papers the rule leaves out because the company paid as much (70% or more) within the last year or declared one within the year (yearly habits like Old Republic). Same reader, same way in and out, 3 to 25% of the price. PASS (then the rule takes them too): +1.5%, t 2.0, 40 cases, both spans above zero. MY GUESS: +0.9%, t 1.5: fails, because it is no surprise.
 
 '''
 
@@ -137,3 +139,55 @@ for n,R in ALL.items():
     f=lambda x:f"{np.mean(x):+.2f} (median {np.median(x):+.2f}, {100*(np.array(x)>0).mean():.0f}% up, n {len(x)}, t {np.mean(x)/np.std(x,ddof=1)*len(x)**.5:.1f})"
     print(n,"| jump before we can buy",f(gap),"| first day open to close",f(first),"| bought only at the first close",f(late))
 print([(r["t"],r["day"],round(r["pct"],1),r["n"],round(r["x"],1)) for r in ALL["October 2017 to 2026"]])
+
+# ===== again.py =====
+"""The rule exactly as the bot will run it (its own reader), on both spans. First paper in a year that the reader understands; in at the first opening after it, out at the last close with the dividend."""
+import sys,os,json,datetime as dt,bisect,numpy as np,collections as C
+sys.path.insert(0,"/home/user/trade-bot/src"); os.chdir("/home/user/trade-bot")
+from tradebot import specials
+P="/tmp/claude-0/s/995571481561/scratchpad/tests/"; os.chdir(P+"spdiv")
+src=open("score3.py").read().split("R=[];why")[0]; exec(src)
+from zoneinfo import ZoneInfo
+ALL={}
+for name,f in (("2009 to June 2017","spdiv"),("October 2017 to 2026","exits2")):
+    R=[];why=C.Counter();last={};seen_rec={}
+    files={x.replace("-",""):x for x in os.listdir(P+f+"/txt")}
+    for e in sorted((e for e in json.load(open(P+f+"/cases.json")) if e["g"]=="S"),key=lambda e:(e["at"] or e["day"])):
+        fn=next((v for k,v in files.items() if e["acc"].replace("-","") in k),None)
+        if not fn: why["no text"]+=1; continue
+        d=dt.date.fromisoformat(e["day"]); got=specials.parse(open(P+f+"/txt/"+fn,errors="replace").read(),d)
+        if not got: why["not read"]+=1; continue
+        t=e["t"]
+        again=t in last and (d-last[t]).days<365
+        if again and (d-last[t]).days<45: why["the same one told again"]+=1; continue
+        if t in seen_rec and got["record"]==seen_rec[t]: why["the same one told again"]+=1; continue
+        seen_rec[t]=got["record"]
+        p=px(t)
+        if not p: why["no prices"]+=1; continue
+        day=e["day"]
+        if e["at"]:
+            loc=dt.datetime.fromisoformat(e["at"].replace("Z","+00:00")).astimezone(ZoneInfo("America/New_York")); day=(loc.date() if (loc.hour,loc.minute)<(9,25) and False else loc.date()).isoformat()
+            if (loc.hour,loc.minute)<(9,25): day=(loc.date()-dt.timedelta(days=1)).isoformat()
+        j=bisect.bisect_right(p["D"],day)
+        if j<25 or j+3>=len(p["D"]): why["no history yet"]+=1; continue
+        fs=np.prod([s for x,s in p["sp"] if x>p["D"][j-1]]) if p["sp"] else 1.0
+        true=p["C"][j-1]*fs; usd=float(np.nanmean(p["C"][j-20:j]*p["V"][j-20:j])); pct=100*got["amount"]/true
+        if not (true>=5 and usd>=2e6 and 3<=pct<25): why["size, price or trading"]+=1; continue
+        again=again or any(a*fs>=.7*got["amount"] for x,a in p["dv"] if (dt.date.fromisoformat(p["D"][j])-dt.timedelta(days=365)).isoformat()<=x<p["D"][j])
+        # out: two sessions before the record day until 4 Sept 2017 (settlement took three days), one until 27 May 2024, then the record day itself is the first without
+        rec=got["record"].isoformat(); k=bisect.bisect_right(p["D"],rec)-1; back=2 if rec<"2017-09-07" else 1 if rec<"2024-05-29" else 0
+        k-=back+1
+        if k<j or k-j+1>30: why["no session left, or too many"]+=1; continue
+        last[t]=d
+        if not again: why['belongs to the rule already']+=1; continue
+        r=dict(t=t,day=p["D"][j],pct=pct,n=k-j+1,x=100*(tr(p,j,k)-market(p["D"][j],p["D"][k])),raw=100*tr(p,j,k))
+        if np.isfinite(r["x"]): R.append(r)
+    ALL[name]=R; print(name,dict(why))
+json.dump(ALL,open("again.json","w"))
+def show(X,name):
+    x=[(dt.date.fromisoformat(r["day"]).isocalendar()[:2],max(-60,min(60,r["x"]))) for r in X]
+    if len(x)<8: print(name,"too few",len(x)); return
+    a=np.array([v for _,v in x]); m=a.mean(); w=C.defaultdict(float)
+    for k,v in x: w[k]+=v-m
+    se=sum(v*v for v in w.values())**.5/len(a); print(f"{name}: n={len(a)} {m:+.2f}% median {np.median(a):+.2f} better {100*(a>0).mean():.0f}% t {m/se:.1f}; against nothing {np.mean([r['raw'] for r in X]):+.2f}; sessions {np.median([r['n'] for r in X]):.0f}; worst {min(a):.0f}")
+a,b=ALL.values(); show(a,"2009 to June 2017"); show(b,"October 2017 to 2026"); show([r for r in b if r["day"]<"2024-07"],"  before July 2024"); show([r for r in b if r["day"]>="2024-07"],"  after"); show(a+b,"together")

@@ -99,7 +99,8 @@ insiders:
 
 # Buy a share whose company declares a one-time dividend of 3% to 25% of the price, sell at the opening of the first day without it (specials.py), without any model. Against SPY and IWM +3.4%
 # since October 2017 (43 cases read by the bot's own reader, t 5.8; pass mark of 1.5% written before), +1.8% in 2009 to June 2017 (48, t 2.4), where the way out was found; a plain five
-# sessions failed there. Bought a day later: still +1.7 and +1.9%. About five cases a year. Judged at 20 closed trades or on 31 December 2028: stays with +1% or more against the market, after costs.
+# sessions failed there. Bought a day later: still +1.7 and +1.9%. Companies that
+# do it every year: +2.3% (56, t 3.0). About nine cases a year, most in November and December. Judged at 20 closed trades or on 31 December 2028: stays with +1% or more against the market, after costs.
 special_dividend:
   enabled: true
   min_pct: 3
@@ -107,9 +108,9 @@ special_dividend:
   min_price: 5
   min_dollar_volume_usd: 2000000
   max_sessions: 30
-  dedupe_days: 365
+  dedupe_days: 45
   max_open: 4
-  exits: {stop_pct: 20, breakeven_at_r: 99, trail_activate_r: 99, target_r_min: 10, risk_multiplier: 1.0}   # about 2.5% of the account; the worst of 91 cases was -10%
+  exits: {stop_pct: 20, breakeven_at_r: 99, trail_activate_r: 99, target_r_min: 10, risk_multiplier: 1.0}   # about 2.5% of the account; the worst of 147 cases was -10%
 
 # Short a Hong Kong share when its first year ends and the frozen shares of the old holders come free (hkunlock.py), without any model. 63 H shares since 2019: +8.7% against other young listings in five
 # sessions (t 4.5; a second program +9.2%, t 4.1). All of it from companies that trade only in Hong Kong (42: +13.3%, t 4.3); that split was seen afterwards, the others are written down as comparison.

@@ -105,7 +105,7 @@ counted:
 - id: news_then_registration
   event: "A large, liquid US company reports news in an 8-K and registers new shares (S-1) within ten sessions"
   then: "Fell 10.5% behind stocks that swing as much, in 20 sessions from the next opening (2022 to 2026, t -3.1); 9.9% in 2018 to 2021."
-  n: 91
+  n: 147
   sure: solid
   years: "2018-2026"
   report: "sources.md"
@@ -1009,7 +1009,7 @@ counted:
   report: kinds_of_news.md
 - id: special_dividend
   event: "A company declares a large one-time (special) dividend: 3% to 25% of the share price"
-  then: "+2.5% against the market from the next opening to the last day with the dividend, 3 in 4 did better. After that nothing. Under 3% of the price: nothing. The bot buys these by rule"
+  then: "+2.4% against the market from the next opening to the last day with the dividend, 7 in 10 did better, also at companies that do it every year. After that nothing. Under 3% of the price: nothing. The bot buys these by rule"
   n: 91
   sure: leaning
   years: "2009-2026"

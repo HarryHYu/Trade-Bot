@@ -1,7 +1,7 @@
 """Buy a share whose company has just declared a large one-time dividend, 3% to 25% of the price, and hold it to the last day on which a buyer still gets the money.
 No model. Read by this very file from the old papers: +1.8% against SPY and IWM in 2009 to June 2017 (48 cases), +3.4% since October 2017 (43); bought only at the close of the first day still
-+1.7% and +1.9%. Weak points: the way out was chosen after the older years were seen, a plain five sessions failed there, and only companies that still trade were counted:
-knowledge/replay/2026-12/kinds_of_news.md."""
++1.7% and +1.9%. Companies that do it every year pay as well: +2.3% (56 more cases, t 3.0, pass mark written before). Weak points: the way out
+was chosen after the older years were seen, a plain five sessions failed there, and only companies that still trade were counted: knowledge/replay/2026-12/kinds_of_news.md."""
 from __future__ import annotations
 
 import datetime as dt
@@ -23,7 +23,7 @@ _no: dict[int, None] = {}      # papers already looked at: they do not change
 
 
 def _cfg() -> dict[str, Any]:
-    return {"enabled": False, "min_pct": 3.0, "max_pct": 25.0, "min_price": 5.0, "min_dollar_volume_usd": 2e6, "max_sessions": 30, "dedupe_days": 365, "max_open": 4,
+    return {"enabled": False, "min_pct": 3.0, "max_pct": 25.0, "min_price": 5.0, "min_dollar_volume_usd": 2e6, "max_sessions": 30, "dedupe_days": 45, "max_open": 4,
             "exits": {}} | (load_yaml("strategy.yaml").get(SOURCE) or {})
 
 
@@ -76,10 +76,6 @@ def check(ticker: str, said: dict[str, Any], entry: dt.date) -> tuple[dict[str, 
         return k, "no session left before the share trades without the dividend, or too many"
     if market.is_fund(ticker):
         return k, "a fund"
-    res = market.chart(ticker, range="1y", interval="1d", events="div")
-    paid = [e["amount"] for e in ((res.get("events") or {}).get("dividends") or {}).values() if e.get("amount")]
-    if any(a >= .7 * said["amount"] for a in paid):
-        return k, "it paid as much within the last year: not a surprise"
     return k, ""
 
 
@@ -93,15 +89,17 @@ def run() -> list[int]:
     entry = sessions_later(last, 1)
     since = dt.datetime.combine(last, dt.time(9, 25), scan.NY).astimezone(dt.UTC).replace(tzinfo=None)
     with session() as db:
-        papers = [(i.id, i.meta["ticker"].upper(), i.text or "", i.url, i.published_at or i.observed_at) for i in db.scalars(
-            select(Item).where(Item.source.in_(("sec/8-K", "sec/6-K")), Item.observed_at >= utcnow() - dt.timedelta(days=7))) if (i.meta or {}).get("ticker")]
+        rows = select(Item).where(Item.source.in_(("sec/8-K", "sec/6-K")), Item.text.ilike("%special%dividend%"))
+        read = lambda i: (i.id, ((i.meta or {}).get("ticker") or "").upper(), i.text, i.url, i.published_at or i.observed_at)
+        papers = [x for i in db.scalars(rows.where(Item.observed_at >= utcnow() - dt.timedelta(days=7))) if (x := read(i))[1]]
+        before = [x for i in db.scalars(rows.where(Item.observed_at >= utcnow() - dt.timedelta(days=75))) if (x := read(i))[1]] if any(p[0] not in _no and p[4] >= since for p in papers) else []
         old = set(db.scalars(select(Thesis.ticker).where(Thesis.security_type == SOURCE, Thesis.opened_at >= utcnow() - dt.timedelta(days=c["dedupe_days"]))))
     made: list[int] = []
     for iid, tk, text, url, at in papers:
         if iid in _no or tk in old or at < since:
             continue
         said = parse(text, now.date())
-        if not said:
+        if not said or any(t == tk and a < since and (x := parse(w, a.date())) and x["record"] == said["record"] for _, t, w, _, a in before):      # no such dividend, or the same one told again
             _no[iid] = None
             continue
         try:
@@ -121,9 +119,9 @@ def run() -> list[int]:
         with session() as db:
             th = Thesis(ticker=tk, security_type=SOURCE, direction="long", tier="small", probability=.6, expected_move_pct=4, horizon_days=(leaves(said["record"]) - now.date()).days + 1,
                         checks=[], catalysts=[], driver=driver,
-                        mechanism="Buyers who want the payment have until a day everybody can see. Rule counted on 91 cases since 2009; no model opinion.",
+                        mechanism="Buyers who want the payment have until a day everybody can see. Rule counted on 147 cases since 2009; no model opinion.",
                         kill_criteria=["The dividend is withdrawn or the record day moved", "The company sells new shares"],
-                        summary=f"{tk}: {driver}. Such shares then did 2.5% better than the market up to the last day with the dividend; three in four did better.",
+                        summary=f"{tk}: {driver}. Such shares then did 2.4% better than the market up to the last day with the dividend; seven in ten did better.",
                         evidence=[{"url": url, "note": driver}, {"note": f"${k['dv'] / 1e6:.0f}M traded a day, sold at the opening of {k['out']}, when the desk has the dividend"}],
                         meta={"source": SOURCE, "full_diligence_done": True, "enter": "next_open", "no_prediction": True, "time_stop_days": k["sessions"], "exits": c["exits"]})
             db.add(th)
