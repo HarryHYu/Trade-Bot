@@ -263,7 +263,7 @@ def test_the_first_filter_is_told_what_a_notice_is_and_nothing_else_changes_for_
     monkeypatch.setattr(brain, "claude", lambda: types.SimpleNamespace(parse=lambda purpose, model, system, body, out, **k: asked.append(body) or out(
         kind="official", tickers=["010620.KS"], driver="yard stopped", novelty=.9, materiality=.9, urgency="now", reason="r")))
     brain.triage_pending()
-    assert len(asked) == 5 and sum("who ELSE it hits" in b for b in asked) == 4 and "한빛조선" in asked[0] and "who ELSE" not in asked[-1]
+    assert len(asked) == 5 and sum("who ELSE it hits" in b for b in asked) == 4 and any("한빛조선" in b for b in asked) and not any("who ELSE" in b for b in asked if "news/x" in b)      # asked side by side, in any order
 
 
 def test_empty_placeholders_and_calendar_entries_are_routine_but_events_are_not():

@@ -1,0 +1,64 @@
+# # Funds that multiply one share's daily move (written 28 Dec 2026, 16:03 UTC, before any size or price was looked at)
+# Why it could work: a fund that promises twice the daily move of ONE share must, at the end of every day, buy after a rise and sell after a fall: L x (L-1) x fund's size x day's move (2x: 2; -1x: 2; -2x: 6). It cannot wait
+# and cannot choose its price: a forced trader, with a known end (16:00 New York), and everybody can see it. That is what our few passed tests have in common.
+# Case: a US share (price $5+, 20-day turnover $20M+), day X with a move r of at least 5% up or down against the evening before. Need = sum over all its funds, size = last month-end net assets before X (N-PORT) x the fund's own move since.
+# Share = need / the share's own turnover on day X. Main group: 5% or more. Shown beside: 2-5%, 10%+.
+# Trades, always AGAINST the day's move unless said:
+#  A (main, the bot can do it today): from the opening of X+1 to its close.
+#  B: from the close of X to the opening of X+1 (would need an order in the closing auction).
+#  C: WITH the move, from 15:30 to the close of X (60-minute bars, last 730 days only).
+#  D: from the opening of X+1, five sessions.
+# Yardstick: shares WITHOUT such funds on the same day, with a move in the same direction of between 0.6 and 1.6 times r and a usual swing between 0.6 and 1.6 times: the average of up to 20 nearest. Costs: 0.3% for a round trip.
+# PASS: 300+ cases, 0.5% or more after costs against the yardstick, t 3 or more with each trading day as one group, both halves of the sample above zero, and more in 10%+ than in 2-5%.
+# My guess before looking: A nothing (0.0), B +0.3% before costs, C +0.2% before costs, D nothing. So: fails.
+import sys; sys.argv=["a.py"]; exec(open("a.py").read())
+import os,time,httpx
+from concurrent.futures import ThreadPoolExecutor
+warnings.simplefilter("ignore")
+isf=np.array(["ETF" in n.upper() or " FUND" in n.upper() for n in NAMES]); j0=DAYS.index("2025-01-02")
+big=(np.abs(RET)>=.05)&(P>=5)&(TO>=2e7)&np.isfinite(RET); cnt=big[:,j0:].sum(1); fund=(NEED>0).any(1)
+f1=[i for i in np.argsort(-cnt) if fund[i]][:130]; c1=[i for i in np.argsort(-cnt) if not fund[i] and not isf[i]][:230]
+C0=httpx.Client(headers={"User-Agent":"Mozilla/5.0"},timeout=30)
+def get(i):
+    p=f"h/{T[i]}.json"
+    if os.path.exists(p): return
+    for k in range(3):
+        try:
+            r=C0.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{T[i]}?interval=60m&range=730d")
+            if r.status_code==200: open(p,"w").write(r.text); return
+        except Exception: pass
+        time.sleep(2+3*k)
+with ThreadPoolExecutor(5) as e: list(e.map(get,f1+c1))
+rows=[]
+for i in f1+c1:
+    try: q=json.load(open(f"h/{T[i]}.json"))["chart"]["result"][0]; o=q["indicators"]["quote"][0]; ts=q["timestamp"]
+    except Exception: continue
+    D={}
+    for k,t in enumerate(ts):
+        z=d.datetime.fromtimestamp(t+q["meta"]["gmtoffset"],d.UTC); D.setdefault(z.date().isoformat(),{})[z.strftime("%H:%M")]=(o["open"][k],o["close"][k])
+    ds=sorted(D)
+    for a,b in zip(ds,ds[1:]):
+        if b not in DAYS_I: continue
+        j=DAYS_I[b]; x=D[b].get("15:30"); pc=D[a].get("15:30")
+        if not x or not pc or None in x or None in pc or not P[i,j-1]>=5 or not TO[i,j-1]>=2e7: continue
+        r=x[0]/pc[1]-1
+        if abs(r)<.05 or abs(r)>.6: continue
+        rows.append((T[i],b,r,NEED[i,j]*abs(r)/TO[i,j-1],x[1]/x[0]-1,SW[i,j-1],bool(NEED[i,j]>0)))
+json.dump(rows,open("last.json","w"),default=float); print(len(rows))
+# --- c2.py
+import json,numpy as np,collections as C
+R=json.load(open("last.json")); N=[r for r in R if not r[6]]; by=C.defaultdict(list)
+for r in N: by[r[1]].append(r)
+def st(x):
+    a=np.array([v for v,_ in x]); 
+    if len(a)<10: return "too few"
+    m=a.mean(); w=C.defaultdict(float)
+    for v,k in x: w[k]+=v-m
+    return f"n={len(a)} days={len(w)} {100*m:+.3f}% (middle {100*np.median(a):+.3f}, t {m/(sum(v*v for v in w.values())**.5/len(a)):.1f})"
+print("no fund",st([(np.sign(r[2])*r[4],r[1]) for r in N]))
+for nm,lo,hi in (("0-2%",1e-9,.02),("2-5%",.02,.05),("5%+",.05,9),("10%+",.1,9)):
+    Q=[r for r in R if r[6] and lo<=r[3]<hi]; al=[]
+    for r in Q:
+        c=[k for k in by[r[1]] if np.sign(k[2])==np.sign(r[2]) and .6<=k[2]/r[2]<=1.6 and .6<=k[5]/r[5]<=1.6]
+        if len(c)>=2: al.append((np.sign(r[2])*(r[4]-np.mean([k[4] for k in c])),r[1]))
+    print(nm,"raw",st([(np.sign(r[2])*r[4],r[1]) for r in Q]),"| vs alike",st(al)); mid=sorted(r[1] for r in Q)[len(Q)//2]; print("   to/after",mid,st([a for a in al if a[1]<mid]),"/",st([a for a in al if a[1]>=mid]))

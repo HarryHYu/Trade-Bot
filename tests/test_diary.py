@@ -53,6 +53,20 @@ def test_an_outage_on_the_day_does_not_lose_it(book, monkeypatch):
     assert diary.run() == 0
 
 
+def test_a_standing_search_goes_out_every_week(book, tmp_path, monkeypatch):
+    (tmp_path / "diary.yaml").write_text('diary:\n  - {id: supply, day: 2026-12-29, every: 7, title: New shares, ask: "Who?", rule: Fifteen days}\n')
+    assert [e["id"] for e in diary.entries()] == ["supply-2027-01-05", "supply-2027-01-12"]
+    assert diary.run() == 1 and diary.run() == 0
+    assert missions()[0].brief.startswith("STANDING SEARCH. Who?") and diary.rule_of(missions()[0].id).endswith("Fifteen days")
+    ahead, past = diary.shown()
+    assert [e["id"] for e in ahead] == ["supply-2027-01-12"] and [e["id"] for e, _ in past] == ["supply-2027-01-05"]
+    for days, sent in ((3, 0), (7, 1), (11, 0), (14, 1)):         # nothing in between, nor late; the next one on its day
+        monkeypatch.setattr(diary, "utcnow", lambda days=days: NOW + dt.timedelta(days=days))
+        assert diary.run() == sent
+    monkeypatch.setattr(diary, "utcnow", lambda: dt.datetime(2026, 12, 20))
+    assert [e["id"] for e in diary.entries()] == ["supply-2026-12-29", "supply-2027-01-05"] and diary.run() == 0
+
+
 def test_it_is_dispatched_first_and_its_find_brings_our_rule_to_the_readers(book, monkeypatch):
     diary.run()
     with db.session() as s:
@@ -107,5 +121,5 @@ def test_the_real_list_is_complete():
     assert len(ids) == len(set(ids)) and all(len(i) <= 50 for i in ids) and len(raw) >= 20
     for e in raw:
         assert isinstance(e["day"], dt.date) and e["title"] and e["rule"] and e.get("who", "bot") in ("bot", "hand") and (e.get("ask") or e.get("who") == "hand"), e["id"]
-        assert set(e) <= {"id", "day", "at", "days", "who", "title", "tickers", "ask", "rule", "known"}, e["id"]
+        assert set(e) <= {"id", "day", "at", "days", "who", "title", "tickers", "ask", "rule", "known", "every"}, e["id"]
     assert len(json.dumps(raw, default=str)) < 60000

@@ -1,0 +1,85 @@
+# RULE2 on offers of 2004-2017: fixed before looking
+import json,os,re,datetime as dt,collections as C,numpy as np,warnings; warnings.simplefilter("ignore")
+good=[o for o in json.load(open("cases_old.json")) if o["exp"] and o["n"]>=2]; by=C.defaultdict(list)
+for o in good: by[o["t"]].append(o)
+OFF=[]
+for t,L in by.items():
+    L.sort(key=lambda o:(o["exp"][0],o["day"])); g=[]
+    for o in L:
+        if g and (dt.date.fromisoformat(o["exp"][0])-dt.date.fromisoformat(g[-1][-1]["exp"][0])).days<=45: g[-1].append(o)
+        else: g.append([o])
+    for q in g:
+        first=min(x["day"] for x in q); ex=C.Counter(e for x in q for e in x["exp"]); rec=C.Counter(y for x in q for y in x["rec"])
+        lim=lambda a,b:(dt.date.fromisoformat(b)-dt.date.fromisoformat(a)).days
+        r=next((k for k,_ in rec.most_common() if -20<=lim(first,k)<=45),""); e=[k for k,_ in ex.most_common() if not r or lim(r,k)>=7]
+        OFF.append(dict(t=t,first=first,rec=r,exp=e[0] if e else "",name=q[0]["name"][:26],ratio=[x for y in q for x in y["ratio"]][:1]))
+# prices
+F=[f[:-5] for f in sorted(os.listdir("py"))]; D={}
+for t in F:
+    try: q=json.load(open(f"py/{t}.json"))["chart"]["result"][0]; o=q["indicators"]["quote"][0]; ts=q["timestamp"]
+    except Exception: continue
+    D[t]={dt.datetime.fromtimestamp(x+q["meta"].get("gmtoffset",-18000),dt.UTC).date().isoformat():(o["open"][k],o["close"][k],o["volume"][k]) for k,x in enumerate(ts) if o["close"][k] and o["open"][k]}
+DAYS=sorted(D["SPY"]); J={x:j for j,x in enumerate(DAYS)}; T=[t for t in F if t in D]; TI={t:i for i,t in enumerate(T)}
+O,CL,V=(np.full((len(T),len(DAYS)),np.nan) for _ in range(3))
+for t,r in D.items():
+    for x,(a,b,v) in r.items():
+        if x in J: O[TI[t],J[x]],CL[TI[t],J[x]],V[TI[t],J[x]]=a,b,v or 0
+RET=np.full_like(CL,np.nan); RET[:,1:]=CL[:,1:]/CL[:,:-1]-1
+def roll(X):
+    out=np.full_like(X,np.nan)
+    for j in range(20,X.shape[1]): out[:,j]=np.nanmean(X[:,j-19:j+1],axis=1)
+    return out
+SW,TO=roll(np.abs(RET)),roll(CL*V); isf=np.array([t!="SPY" for t in T]); import bisect
+fa=lambda d:bisect.bisect_right(DAYS,d)
+def near(i,s,a,k=20):
+    ok=isf&(CL[:,s]>=3)&(TO[:,s]>=1e6)&(O[:,a]>0)&np.isfinite(SW[:,s]); ok[i]=False; n=np.where(ok)[0]
+    x=np.abs(np.log(SW[n,s]/SW[i,s]))/.4+np.abs(np.log(TO[n,s]/TO[i,s]))/1.2; return n[np.argsort(x)[:k]]
+def st(R):
+    if len(R)<6: return f"n={len(R)}"
+    x=np.array([r[0] for r in R]); m=x.mean(); w=C.defaultdict(float)
+    for r in R: w[r[1][:7]]+=r[0]-m
+    return f"n={len(x)} months={len(w)} {100*m:+.2f}% (middle {100*np.median(x):+.2f}, better {100*(x>0).mean():.0f}%, t {m/(sum(v*v for v in w.values())**.5/len(x)):.1f}) raw {100*np.mean([r[3] for r in R]):+.2f}"
+def run(shift=0,usd=1e6):
+    R=[]; why=C.Counter()
+    for e in OFF:
+        if e["t"] not in TI: why["no prices"]+=1; continue
+        if not e["rec"] or not e["exp"]: why["no dates"]+=1; continue
+        i=TI[e["t"]]; q=fa(e["rec"])-1; x=fa(e["exp"])-1; a=max(fa(e["first"]),q+2); 
+        if x-a<4: why["short"]+=1; continue
+        a-=shift; x-=shift; s=a-1
+        if a<25 or x>=len(DAYS): why["outside"]+=1; continue
+        if not(CL[i,s]>=3 and TO[i,s]>=usd and O[i,a]>0 and np.isfinite(CL[i,x]) and np.isfinite(SW[i,s])): why["small or missing"]+=1; continue
+        n=near(i,s,a)
+        if len(n)<8: why["no alike"]+=1; continue
+        r=CL[i,x]/O[i,a]-1; R.append((-(r-np.nanmean(CL[n,x]/O[n,a]-1)),DAYS[a],e["t"],-r,x-a+1,e["exp"]))
+    return R,why
+if __name__=="__main__":
+    print(len(OFF),"offers"); R,why=run(); print(dict(why)); print("ALL",st(R)); h=sorted(r[1] for r in R)[len(R)//2]
+    print("to",h,st([r for r in R if r[1]<h]),"| since",st([r for r in R if r[1]>=h])); print("$2M+",st(run(usd=2e6)[0])); print("false dates",st(run(shift=60)[0])); print("without best 5%",st(sorted(R)[:-max(1,len(R)//20)])); print("days held",np.median([r[4] for r in R]))
+    for r in sorted(R): print(f"{100*r[0]:+.1f} {r[2]} {r[1]} -> {r[5]}",end="; ")
+
+# --- with distributions (div_old.py)
+import sys; sys.path.insert(0,".")
+from check_old import *
+A=np.full((len(T),len(DAYS)),np.nan); have=0
+for t in T:
+    q=json.load(open(f"py/{t}.json"))["chart"]["result"][0]; a=q["indicators"].get("adjclose")
+    if not a: continue
+    have+=1
+    for k,x in enumerate(q["timestamp"]):
+        d=dt.datetime.fromtimestamp(x+q["meta"].get("gmtoffset",-18000),dt.UTC).date().isoformat()
+        if d in J and a[0]["adjclose"][k]: A[TI[t],J[d]]=a[0]["adjclose"][k]
+print("with adjusted closes",have,"of",len(T))
+R=[];D0=[]
+for e in OFF:
+    if e["t"] not in TI or not e["rec"] or not e["exp"]: continue
+    i=TI[e["t"]]; q=fa(e["rec"])-1; x=fa(e["exp"])-1; a=max(fa(e["first"]),q+2); s=a-1
+    if x-a<4 or a<25 or x>=len(DAYS): continue
+    if not(CL[i,s]>=3 and TO[i,s]>=1e6 and O[i,a]>0 and np.isfinite(CL[i,x]) and np.isfinite(SW[i,s])): continue
+    n=near(i,s,a)
+    if len(n)<8: continue
+    tr=lambda j:(A[j,x]/A[j,a])*(CL[j,a]/O[j,a])-1      # with distributions from the entry on
+    r=tr(i); m=np.nanmean([tr(j) for j in n]); pr=CL[i,x]/O[i,a]-1
+    D0.append(100*(r-pr)); R.append((-(r-m),DAYS[a],e["t"],-r))
+print("with distributions",st(R)); h=sorted(r[1] for r in R)[len(R)//2]
+print("to",h,st([r for r in R if r[1]<h]),"| since",st([r for r in R if r[1]>=h])); print("own distributions in the time, average %",round(np.nanmean(D0),2),"max",round(np.nanmax(D0),2))

@@ -1,0 +1,219 @@
+# # RULE: measured days (written before any price was loaded)
+# Question: a contract fixes that an average price over set sessions decides who gets how many shares. Does the share recover from the first opening after the last measuring day?
+# 
+# ## TEST A (main test): mandatory convertible preferred shares and equity units ("instalments paid in shares")
+# WHY THIS ONE: listed companies sell preferred shares or units that turn into ordinary shares on a day fixed three years ahead. The number of new shares = $50 or $100 / average price of 20 (30, 40) set sessions,
+# between a largest number (share below the lower price L) and a smallest number (share above the upper price H). Between L and H every measuring day fixes 1/20 of the count, so holders who hedge sell 1/20 of
+# all coming shares short on each of these days; below L and above H the count is fixed anyway and nobody has a reason.
+# CASES: every issue found by SEC full-text search (forms 8-A12B, 424B1-5, 8-K, SUPPL, 10-Q; phrases "mandatory convertible", "tangible equity units", "equity units", "corporate units", "mandatory conversion date"
+# with "average VWAP" or "applicable market value") with a mandatory date from October 2015 to December 2026: 97 issues, list in scripts/a_events.py (sha below), terms read from the final prospectus.
+# Left out because the measuring days never came: Great Plains Energy (bought back 2017), Parker Drilling, SunEdison, Molycorp (bankrupt), South Jersey units 2021 (company sold 2023), Intelsat (share under $1-5).
+# DATES: first and last measuring day come from the prospectus ("20 consecutive trading days beginning on the 21st scheduled trading day before [date]"), counted on the New York calendar. Public since the
+# prospectus, three years earlier.
+# TRADE A1 (main): BUY at the opening of the first session after the last measuring day; sell at the close of the 10th session held. Beside it: 5th and 20th session.
+# TRADE A2 (second): SHORT at the opening of the first measuring day, buy back at the close of the last measuring day.
+# FILTER: known before entry: true share price at least $5; average turnover of the last 20 sessions at least $5M a day for A1, $20M for A2. No agreed cash takeover of the company pending at entry.
+# SPLIT WRITTEN DOWN BEFORE: "count open" (average close of the measuring days between L and H; for A2: close before the first measuring day) against "count fixed" (below L or above H). L and H adjusted for splits only.
+# If the idea is right, A1 is clearly better in "count open" than in "count fixed". "Count fixed" is the control group = the same deals without a reason.
+# 
+# ## TEST B: mergers paid in shares whose number floats with the buyer's average price
+# CASES: a US-listed buyer pays a listed or private target (wholly or partly) with its own shares; by the merger agreement the number of buyer shares per target share is an amount in dollars divided by the average
+# (closing or VWAP) of the buyer's share over at least 5 set sessions ending before the closing, the vote or the end of the offer, also when that holds only inside a collar. Not counted: fixed ratios with only a
+# walk-away clause, blank-cheque companies, sellers who only get cash. Found by SEC full-text search (424B3, S-4, DEFM14A, 8-K), closed January 2016 to December 2026.
+# DATES: last measuring day counted from the agreement and the closing date in the 8-K. Entry: first opening after the last measuring day, but never before the closing date or the final ratio was public.
+# TRADE B1 = as A1, long the buyer, same filter ($5, $5M a day). Split: ratio really floating at the end (average inside the collar, or no collar) against ratio at the edge of the collar.
+# 
+# ## YARDSTICK, both tests
+# Result = own return - average of the TEN shares most similar at the close before entry (distance in log 60-day swing and log 20-day turnover, each divided by its spread), same hours, same filter, not the company itself.
+# Returns from split-adjusted opens and closes without dividends (case and peers alike). Single returns cut at +-60%. Costs: long 0.3% a round trip; short 0.6% plus 50% a year for the days held.
+# t value: months of entry are the groups.
+# MARKS (all needed, on the 10-session number of A1, and separately of B1): average +2.5% after costs; t 2.5; 60+ cases; first and second half (by time order) both above zero; median above zero.
+# ATTACK afterwards: halves, without the best 5% of the cases, false dates 20 sessions earlier and later, "count fixed" group, turnover $20M+ only.
+# 
+# ## MY GUESS (before prices)
+# A1: +0.2% before and -0.1% after costs in ten sessions, t under 1; "count open" about +0.7% better than "count fixed". Reason: the date is known for three years, the shares are large and liquid (new shares are 2 to 6% of the
+# company, one twentieth of that per day is 2 to 6% of a day's trading), and on the day after, new shares arrive that some holders sell. A2: -0.5% for the share during the measuring days, short after costs about -4%.
+# B1: +0.5% before costs, fewer than 60 usable cases. Chance that anything passes: 4%.
+# Mon Dec 28 15:07:26 UTC 2026
+# 0e59ea182d99030787c182a47489217d43a428ec77ac136c5fbede345ccd11f9  scripts/a_events.py
+# --- engine.py
+import numpy as np,datetime as d,collections as C,bisect,json,os,warnings
+warnings.simplefilter("ignore")
+ROOT="/tmp/claude-0/s/995571481561/scratchpad/tests"
+z=np.load(ROOT+"/converts/raw/base.npz"); T=[str(x) for x in z["T"]]; DAYS=[str(x) for x in z["days"]]; TI={t:i for i,t in enumerate(T)}
+O,CL,V,P=(z[k] for k in "OCVP"); ND=len(DAYS)
+X=ROOT+"/measured/data/extra.json"
+if os.path.exists(X):   # shares that are not in the table, fetched one by one
+    for t,r in json.load(open(X)).items():
+        if not r or t in TI: continue
+        ix={k:i for i,k in enumerate(DAYS)}; row={k:np.full(ND,np.nan,np.float32) for k in "OCVP"}
+        for k,o,c,v in zip(*r[:4]):
+            if k in ix and c and o: row["O"][ix[k]]=o; row["C"][ix[k]]=c; row["V"][ix[k]]=v or 0; row["P"][ix[k]]=c*np.prod([s for sd,s in r[4] if sd>k] or [1])
+        TI[t]=len(T); T.append(t); O=np.vstack([O,row["O"]]); CL=np.vstack([CL,row["C"]]); V=np.vstack([V,row["V"]]); P=np.vstack([P,row["P"]])
+cache=ROOT+f"/measured/data/roll_{len(T)}.npz"
+if os.path.exists(cache): q=np.load(cache); SW,TO=q["SW"],q["TO"]
+else:
+    R=np.full_like(CL,np.nan); R[:,1:]=np.abs(CL[:,1:]/CL[:,:-1]-1); U=CL*V
+    def roll(A,n):
+        m=np.isfinite(A); s=np.cumsum(np.where(m,A,0).astype(np.float64),1); c=np.cumsum(m,1); o=np.full(A.shape,np.nan,np.float32)
+        a=s[:,n:]-s[:,:-n]; k=c[:,n:]-c[:,:-n]; o[:,n:]=np.where(k>=.8*n,a/np.maximum(k,1),np.nan); return o
+    SW,TO=roll(R,60),roll(U,20); np.savez(cache,SW=SW,TO=TO)
+LS,LT=np.log(SW+1e-4),np.log(TO+1)
+def before(x,k): return bisect.bisect_left(DAYS,x)-k          # index of the k-th session before date x
+def run(t,j,h,minpx=5,mintu=5e6,peers=10,why=None,skip=()):
+    """own and peer return from the opening of session j to the close of the h-th session held (session j = 1)"""
+    i=TI.get(t); s=j-1; q=j+h-1
+    if i is None: return "not in the table"
+    if q>=ND: return "not over yet"
+    if not np.isfinite(CL[i,s]) or not np.isfinite(O[i,j]): return "no price then"
+    if not P[i,s]>=minpx: return f"price {P[i,s]:.2f}"
+    if not TO[i,s]>=mintu: return f"turnover {TO[i,s]/1e6:.1f}M"
+    if not np.isfinite(CL[i,q]) or not np.isfinite(SW[i,s]): return "no price at the end"
+    ok=(P[:,s]>=minpx)&(TO[:,s]>=mintu)&np.isfinite(O[:,j])&np.isfinite(CL[:,q])&np.isfinite(SW[:,s]); ok[i]=False
+    for t2 in skip:
+        if t2 in TI: ok[TI[t2]]=False
+    ix=np.where(ok)[0]; dist=((LS[ix,s]-LS[i,s])/LS[ix,s].std())**2+((LT[ix,s]-LT[i,s])/LT[ix,s].std())**2
+    near=ix[np.argsort(dist)[:peers]]; cap=lambda a:np.clip(a,-.6,.6)
+    return dict(t=t,j=j,entry=DAYS[j],exit=DAYS[q],own=float(cap(CL[i,q]/O[i,j]-1)),peer=float(np.mean(cap(CL[near,q]/O[near,j]-1))),to=float(TO[i,s]/1e6),sw=float(SW[i,s]),near=[T[k] for k in near])
+def stat(x,ent):
+    x=np.array(x); n=len(x)
+    if n<4: return dict(n=n,mean=100*x.mean() if n else float("nan"),med=float("nan"),t=float("nan"),up=float("nan"),months=0)
+    g=C.defaultdict(float)
+    for v,e in zip(x,ent): g[e[:7]]+=v-x.mean()
+    se=np.sqrt(sum(v*v for v in g.values()))/n; return dict(n=n,mean=100*x.mean(),med=100*np.median(x),t=x.mean()/se,up=100*(x>0).mean(),months=len(g))
+def line(lab,x,ent):
+    s=stat(x,ent); return f"{lab:<46} n={s['n']:>3} months={s['months']:>3} mean {s['mean']:+.2f}% median {s['med']:+.2f}% t {s['t']:+.1f} above zero {s['up']:.0f}%"
+# --- a1.py
+import sys; sys.path.insert(0,sys.argv[1])
+from engine import *
+from a_events import EV
+def cases():
+    out=[]
+    for l in EV.split("\n"):
+        t,nm,x,n,k,L,H,iss,note=l.split("|"); n=int(n);k=int(k)
+        if t=="FCAU": t="STLA"
+        f=before(x,k); la=f+n-1; z=None; i=TI.get(t)
+        if i is not None:
+            a=bisect.bisect_left(DAYS,iss); a=a if a<ND else 0
+            w=np.where(np.isfinite(CL[i,a:]))[0]
+            if len(w):
+                a+=w[0]; r=CL[i,a]/P[i,a]*(1/3 if False else 1); l_,h_=float(L)*r,float(H)*r
+                if t=="HWM": l_,h_=l_*3,h_*3
+                if "x15" in note or "x50" in note or "0.652" in note: l_,h_=float(L)*CL[i,-1]/P[i,-1],float(H)*CL[i,-1]/P[i,-1]
+                if la<ND:
+                    m=np.nanmean(CL[i,f:la+1]); z="open" if l_<m<h_ else "low" if m<=l_ else "high"; b=CL[i,f-1]; zb="open" if l_<b<h_ else "low" if b<=l_ else "high"
+                else: z=zb=None
+            else: z=zb=None; l_=h_=m=None
+        else: zb=None; l_=h_=m=None
+        out.append(dict(t=t,nm=nm,x=x,f=f,la=la,z=z,zb=zb,deal="takeover" in note,L=l_,H=h_))
+    return out
+if __name__=="__main__":
+    C_=cases(); import json
+    rows=[]
+    for c in C_:
+        if c["deal"]: print("LEFT OUT takeover",c["nm"]); continue
+        r={h:run(c["t"],c["la"]+1,h) for h in(5,10,20)}
+        s=run(c["t"],c["f"],c["la"]-c["f"]+1,mintu=20e6); c.update(r=r,s=s); rows.append(c)
+        if isinstance(r[10],str): print("OUT",c["t"],c["nm"],c["x"],r[10])
+    json.dump(rows,open(ROOT+"/measured/data/a_rows.json","w"),default=float)
+    ok=[c for c in rows if isinstance(c["r"][10],dict)]; print("usable",len(ok))
+    print("\nA1 buy after the last measuring day, minus peers, after 0.3% costs")
+    for h in(5,10,20):
+        q=[c for c in ok if isinstance(c["r"][h],dict)]; f=lambda S:([c["r"][h]["own"]-c["r"][h]["peer"]-.003 for c in S],[c["r"][h]["entry"] for c in S])
+        print(line(f"{h}d all",*f(q))); n=len(q)//2; q.sort(key=lambda c:c["r"][h]["entry"]); print(line("   first half",*f(q[:n])),"to",q[n-1]["r"][h]["entry"]); print(line("   second half",*f(q[n:])))
+        print(line("   count open",*f([c for c in q if c["z"]=="open"]))); print(line("   count fixed",*f([c for c in q if c["z"]!="open"])))
+        print(line("     below L",*f([c for c in q if c["z"]=="low"]))); print(line("     above H",*f([c for c in q if c["z"]=="high"]))); print(line("   turnover 20M+",*f([c for c in q if c["r"][h]["to"]>=20])))
+        s=sorted(q,key=lambda c:-(c["r"][h]["own"]-c["r"][h]["peer"])); k=max(1,round(.05*len(s))); print(line(f"   without the best {k}",*f(s[k:])))
+    q=[c for c in rows if isinstance(c["s"],dict)]
+    print("\nA2 the share during the measuring days minus peers (before costs, as LONG)")
+    f=lambda S:([c["s"]["own"]-c["s"]["peer"] for c in S],[c["s"]["entry"] for c in S])
+    print(line("all",*f(q))); print(line("   count open before",*f([c for c in q if c["zb"]=="open"]))); print(line("   count fixed",*f([c for c in q if c["zb"]!="open"])))
+    g=lambda S:([-(c["s"]["own"]-c["s"]["peer"])-.006-.5*(d.date.fromisoformat(c["s"]["exit"])-d.date.fromisoformat(c["s"]["entry"])).days/365 for c in S],[c["s"]["entry"] for c in S])
+    print(line("short after costs, all",*g(q))); print(line("short after costs, count open",*g([c for c in q if c["zb"]=="open"])))
+    print("\ncases:"); 
+    for c in sorted(ok,key=lambda c:c["x"]): print(c["t"],c["x"],DAYS[c["f"]],DAYS[c["la"]],c["z"],f'{100*(c["r"][10]["own"]-c["r"][10]["peer"]):+.1f}',f'win {100*(c["s"]["own"]-c["s"]["peer"]):+.1f}' if isinstance(c["s"],dict) else c["s"],end="; ")
+# --- a2.py
+import sys; sys.path.insert(0,sys.argv[1])
+from engine import *
+from a1 import cases
+C_=[c for c in cases() if not c["deal"]]
+def go(shift,h,mint=5e6,minpx=5):
+    x=[];e=[]
+    for c in C_:
+        r=run(c["t"],c["la"]+1+shift,h,mintu=mint,minpx=minpx)
+        if isinstance(r,dict): x.append(r["own"]-r["peer"]-.003); e.append(r["entry"])
+    return x,e
+for s in(-40,-20,-10,0,1,2,3,5,10,20,40): print(line(f"A1 10d, entry shifted {s:+d}",*go(s,10)))
+# whole path against the peers, from 25 before to 25 after the last measuring day (description only)
+for nm,sel in (("open",lambda c:c["zb"]=="open"),("fixed",lambda c:c["zb"] in("low","high"))):
+    out=[]
+    for a,b in((-60,-41),(-40,-21),(-20,-11),(-10,-1),(0,4),(5,9),(10,19),(20,39)):
+        x=[];e=[]
+        for c in C_:
+            if not sel(c): continue
+            r=run(c["t"],c["la"]+1+a,b-a+1)
+            if isinstance(r,dict): x.append(r["own"]-r["peer"]); e.append(r["entry"])
+        s=stat(x,e); out.append(f"[{a},{b}] {s['mean']:+.2f} (n{s['n']},t{s['t']:+.1f})")
+    print("path count",nm,"before the window:"," ".join(out))
+# --- b1.py
+import sys; sys.path.insert(0,sys.argv[1])
+from engine import *
+from b_events import EV
+OUT2={"SNX|Convergys":(94.42,127.74),"BFST|Progressive":(19.56,29.98),"CZWI|Wells Financial":(9.0,1e9),"CZWI|F&M Merger":(8.89,1e9)}
+def cases():
+    o=[]
+    for l in EV.split("\n"):
+        t,nm,cl,pub,n,k,lo,hi,sh,kd,src=l.split("|"); n,k=int(n),int(k); la=before(cl,k); f=la-n+1; j=bisect.bisect_right(DAYS,max(pub,cl) if nm!="EQRx" else pub); lo=float(lo) if lo else -1; hi=float(hi) if hi else 1e9; z=None;m=None
+        i=TI.get(t)
+        if i is not None and la<ND and np.isfinite(P[i,f:la+1]).any():
+            m=float(np.nanmean(P[i,f:la+1]))
+            z=True if sh=="free" else lo<m<hi if sh=="in" else (lo<m<hi or m>345.4496) if sh=="in2" else (m<lo or m>hi)
+            q=OUT2.get(t+"|"+nm)
+            if q and z: z=q[0]<m<q[1]
+        o.append(dict(t=t,nm=nm,cl=cl,la=la,f=f,j=max(j,la+1),z=z,m=m,kd=kd,sh=sh))
+    return o
+if __name__=="__main__":
+    A=cases(); why=C.defaultdict(list); rows=[]
+    for c in A:
+        c["r"]={h:run(c["t"],c["j"],h) for h in(5,10,20)}; c["r0"]={h:run(c["t"],c["la"]+1,h) for h in(5,10,20)}; c["s"]=run(c["t"],c["f"],c["la"]-c["f"]+1,mintu=20e6)
+        rows.append(c)
+        if isinstance(c["r"][10],str): why[re.sub(r"[\d.]+M?","",c["r"][10]) if False else c["r"][10].split(" ")[0]].append(c["t"]+" "+c["nm"]+" ("+c["r"][10]+")")
+    for k,v in why.items(): print("OUT",k,len(v),"; ".join(v))
+    ok=[c for c in rows if isinstance(c["r"][10],dict)]; print("listed",len(A),"usable",len(ok))
+    cost=.003; val=lambda c,h,key="r":c[key][h]["own"]-c[key][h]["peer"]-cost
+    def pr(lab,S,h,key="r"):
+        S=[c for c in S if isinstance(c[key][h],dict)]; print(line(lab,[val(c,h,key) for c in S],[c[key][h]["entry"] for c in S]))
+    for h in(5,10,20):
+        q=sorted([c for c in ok if isinstance(c["r"][h],dict)],key=lambda c:c["r"][h]["entry"]); n=len(q)//2; print(); pr(f"B1 {h}d all, after 0.3%",q,h); pr("  first half",q[:n],h); print("     to",q[n-1]["r"][h]["entry"]); pr("  second half",q[n:],h)
+        pr("  floating",[c for c in q if c["z"]],h); pr("  at the edge (fixed)",[c for c in q if not c["z"]],h); pr("  mergers",[c for c in q if c["kd"]=="M"],h); pr("  private sellers",[c for c in q if c["kd"]=="P"],h); pr("  turnover 20M+",[c for c in q if c["r"][h]["to"]>=20],h)
+        s=sorted(q,key=lambda c:-val(c,h)); b=max(1,round(.05*len(s))); pr(f"  without the best {b}",s[b:],h); pr("  first opening after last day, public or not",ok,h,"r0")
+    print("\nfalse dates, 10 sessions")
+    for sft in(-40,-20,-10,10,20,40):
+        x=[];e=[]
+        for c in ok:
+            if c["j"]+sft+10>=ND: continue
+            r=run(c["t"],c["j"]+sft,10)
+            if isinstance(r,dict): x.append(r["own"]-r["peer"]-cost); e.append(r["entry"])
+        print(line(f"  shifted {sft:+d}",x,e))
+    print("\nshare during the measuring days against peers (no costs), turnover 20M+")
+    for lab,S in(("all",rows),("floating",[c for c in rows if c["z"]]),("fixed",[c for c in rows if c["z"] is False])):
+        S=[c for c in S if isinstance(c["s"],dict)]; print(line("  "+lab,[c["s"]["own"]-c["s"]["peer"] for c in S],[c["s"]["entry"] for c in S]))
+    print()
+    for c in sorted(ok,key=lambda c:val(c,10)): print(c["t"],c["nm"],c["r"][10]["entry"],"float" if c["z"] else "edge",f"{c['m']:.2f}",f"{100*val(c,10):+.1f}%",end=" | ")
+    json.dump(rows,open(ROOT+"/measured/data/b_rows.json","w"),default=float)
+# --- pool.py
+import sys; sys.path.insert(0,sys.argv[1])
+from engine import *
+A=json.load(open(ROOT+"/measured/data/a_rows.json")); B=json.load(open(ROOT+"/measured/data/b_rows.json"))
+def g(S,k,h=None):
+    x=[];e=[]
+    for c in S:
+        r=c["s"] if k=="s" else c["r"][str(h)]
+        if isinstance(r,dict): x.append(r["own"]-r["peer"]); e.append(r["entry"])
+    return x,e
+op=[c for c in A if c["z"]=="open"]+[c for c in B if c["z"]]; fx=[c for c in A if c["z"] in("low","high")]+[c for c in B if c["z"] is False]
+print("both tests together, BEFORE costs (looked at afterwards)")
+for h in(5,10,20): print(line(f"after the last day {h}d, a reason existed",*g(op,"r",h))); print(line(f"after the last day {h}d, count was fixed",*g(fx,"r",h)))
+print(line("during the days, reason",*g(op,"s"))); print(line("during the days, fixed",*g(fx,"s")))
+ln=[(c["la"]-c["f"]+1) for c in op if isinstance(c["s"],dict)]; print("avg days",np.mean(ln))
+x,e=g(op,"s"); L=[(c["la"]-c["f"]+1) for c in op if isinstance(c["s"],dict)]; print(line("short during, after 0.6% + 50%/yr",[-a-.006-.5*n*1.45/365 for a,n in zip(x,L)],e))

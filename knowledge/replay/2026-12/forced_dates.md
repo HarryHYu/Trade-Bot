@@ -155,3 +155,14 @@ What the share did in the ten sessions AFTER the day:
 - **Hardly a trade any more:** on 18 December 2026 not one share reached three days and five reached two; most are small drug companies below our limit for shorts ($20M a day).
 - **New cases, names written down before any price after 18 December was looked at** (from the funds' lists of 24 December): Opus Genetics (IRD) 2.8 days, Alkermes (ALKS) 2.6, Worthington Steel (WS) 2.3, FRNM 2.1, DMRA 2.0. Prediction: together 2% or more behind similar shares from the close of 18 December to the close of 5 January.
 - Weak spots: a third of the shares ever held has no price any more; money that flowed in or out during the quarter is only estimated.
+
+## Funds that double one share's daily move (28 December, 16:03 UTC)
+
+Rule first (`score_doubling_funds.py.txt`). Such a fund must buy at the close after a rise and sell after a fall. Sizes from the funds' own monthly reports to the SEC, 471 funds, 2022 to 2026; 365 days on which the forced trade was 5% or more of all trading in the share.
+- Against the move from the next opening to the close: +0.23% (t 0.8). Overnight: +0.35% (t 2.1). Five days: -0.11%. In the last half hour with the move: -0.09%. Asked for: +0.5% after 0.3% costs. **Fails, as guessed.** The amount is known, but a few percent of ONE day's trading is not a large amount.
+
+## America: days on which an average price decides (28 December, 16:16 UTC)
+
+Rule first (`score_measured_us.py.txt`). Mandatory convertibles that turn into shares (75 usable) and purchases paid in shares at an average price (55 usable, 60 were asked for). Bought at the first opening after the last measured day, ten sessions, against ten similar shares, after costs.
+- Convertibles **-0.3%** (t -0.5), purchases **-1.0%** (t -1.0). **Fails:** there is no rebound. During the days shares whose NUMBER was still open lagged by 2.2% (51 cases, t -1.9), those with a fixed number by 0.1%; a short in that time loses after its costs.
+- Coming on paper: Allient (24 to 31 December), BrightSpring (30 December to 28 January), F&G (to 13 January), Albemarle (28 January to 25 February), BridgeBio (29 December to 11 March).

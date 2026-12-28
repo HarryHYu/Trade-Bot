@@ -1,4 +1,5 @@
 import datetime as dt
+import json
 
 from tradebot import budget, db, explore
 from tradebot.config import Settings
@@ -81,3 +82,25 @@ def test_a_page_that_leads_into_our_own_network_is_an_error_for_the_explorer(mon
     monkeypatch.setattr(sources, "_addresses", lambda host, port: ["169.254.169.254"])
     with pytest.raises(ValueError, match="not a public address"):
         explore.run_tool("fetch_url", {"url": "http://innocent.example/latest/meta-data"})
+
+
+def test_the_word_search_of_the_sec_names_company_paper_and_address(monkeypatch):
+    from tradebot import datatools
+    hit = lambda i, day, who, form, kind: {"_id": f"0001-26-{i}:a{i}.htm", "_source": {"display_names": [f"{who}  (CIK 0000000007)"], "form": form, "file_type": kind, "file_date": day, "ciks": ["0000000007"]}}
+    pages, asked = [OSError("500"), json.dumps({"hits": {"total": {"value": 340, "relation": "eq"}, "hits": [
+        hit(1, "2026-12-20", "Glue Co  (GLUE)", "8-K", "EX-99.1"), hit(2, "2026-12-24", "Glue Co  (GLUE)", "8-K", "8-K"), hit(3, "2026-12-22", "Ink Inc", "10-Q", "10-Q")]}}), json.dumps({"hits": {"total": {"value": 0}, "hits": []}})], []
+
+    def get(url):
+        asked.append(url)
+        if isinstance(p := pages.pop(0), Exception):
+            raise p
+        return p
+    monkeypatch.setattr(datatools.filings, "_get", get)
+    monkeypatch.setattr(datatools.time, "sleep", lambda s: None)
+    out = explore.run_tool("sec_search", {"q": '"sole supplier"', "days": 10, "forms": ["8-K", "10-Q"]}).split("\n")
+    assert out[0] == "340 papers in 10 days, 2 companies on this page" and out[-1] == "[more: call again with start=3]"
+    assert out[1] == "- 2026-12-24 | Glue Co  (GLUE) | 8-K | https://www.sec.gov/Archives/edgar/data/7/0001262/a2.htm (and 1 more of its papers)" and "Ink Inc" in out[2]
+    assert len(asked) == 2 and "forms=8-K%2C10-Q" in asked[1] and "%22sole+supplier%22" in asked[1]
+    assert "No paper" in datatools.sec_search('"nothing at all"')
+    monkeypatch.setattr(datatools.filings, "_get", lambda url: 1 / 0)
+    assert "no sign that there is nothing" in datatools.sec_search("x")

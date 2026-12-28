@@ -4,13 +4,16 @@ from __future__ import annotations
 import datetime as dt
 import json
 import re
+import time
+import urllib.parse
 from functools import lru_cache
 from typing import Any
 
 import httpx
 
 from .config import get_settings
-from . import market
+from .db import utcnow
+from . import filings, market
 
 UA_BROWSER = {"User-Agent": "Mozilla/5.0"}
 
@@ -129,10 +132,38 @@ def options_implied_move(symbol: str, event_date: str) -> str:
     return json.dumps(implied_move(symbol, dt.date.fromisoformat(event_date)) or {"error": "no usable option quotes could be fetched. That says nothing about the stock"}, default=str)
 
 
+def sec_search(q: str, days: int = 14, forms: list[str] | None = None, start: int = 0) -> str:
+    """Every paper filed with the SEC that holds these exact words, newest first, one line a company."""
+    today = utcnow().date()
+    ask = {"q": q, "dateRange": "custom", "startdt": (today - dt.timedelta(days=max(1, min(int(days), 3650)))).isoformat(), "enddt": today.isoformat(), "from": max(0, int(start))} | ({"forms": ",".join(forms)} if forms else {})
+    for turn in range(3):                                    # it answers every fifth question or so with an error page
+        try:
+            d = json.loads(filings._get("https://efts.sec.gov/LATEST/search-index?" + urllib.parse.urlencode(ask)))["hits"]
+            break
+        except Exception:
+            if turn == 2:
+                return "The SEC's word search did not answer. That is no sign that there is nothing: ask again later or in other words."
+            time.sleep(2 + 3 * turn)
+    by: dict[str, list[dict[str, Any]]] = {}
+    for h in d["hits"]:
+        s, (acc, _, doc) = h["_source"], h["_id"].partition(":")
+        who = " / ".join(re.sub(r"\s*\(CIK \d+\)", "", n) for n in s.get("display_names", [])[:2])
+        by.setdefault(who, []).append({"day": s.get("file_date", ""), "what": s.get("form", "") + (f" {s['file_type']}" if s.get("file_type") not in (None, s.get("form")) else ""),
+                                       "url": f"https://www.sec.gov/Archives/edgar/data/{int(s['ciks'][-1])}/{acc.replace('-', '')}/{doc}"})
+    rows = sorted(by.items(), key=lambda x: max(r["day"] for r in x[1]), reverse=True)
+    out = [f"- {(r := max(v, key=lambda r: r['day']))['day']} | {who} | {r['what']} | {r['url']}" + (f" (and {len(v) - 1} more of its papers)" if len(v) > 1 else "") for who, v in rows]
+    total, upto = d["total"]["value"], ask["from"] + len(d["hits"])
+    return "\n".join([f"{total}{' or more' if d['total'].get('relation') == 'gte' else ''} papers in {days} days, {len(out)} companies on this page"] + out + ([f"[more: call again with start={upto}]"] if total > upto else [])) if out else \
+        f"No paper of the last {days} days holds these words. Every group in quotation marks must stand in the paper exactly so: fewer or other words may help."
+
+
 TOOL_DEFS: list[dict[str, Any]] = [
     {"name": "sec_filings", "description": "List every SEC filing for a US ticker since a date (YYYY-MM-DD), optionally filtered by form types, with document URLs.",
      "input_schema": {"type": "object", "properties": {"ticker": {"type": "string"}, "since": {"type": "string"},
                                                        "forms": {"type": "array", "items": {"type": "string"}}}, "required": ["ticker"]}},
+    {"name": "sec_search", "description": "Word search through the full text of every paper American-listed companies filed with the SEC, contracts and annexes included. q: exact phrases in quotation marks, "
+     "all of them must be in the paper, e.g. '\"sole supplier\" \"force majeure\"'. days: how far back (default 14). forms, e.g. [\"8-K\", \"6-K\", \"10-Q\", \"424B3\"]. Open a hit with sec_document.",
+     "input_schema": {"type": "object", "properties": {"q": {"type": "string"}, "days": {"type": "integer"}, "forms": {"type": "array", "items": {"type": "string"}}, "start": {"type": "integer"}}, "required": ["q"]}},
     {"name": "sec_document", "description": "Read the plain text of an SEC document by URL. Use start to page.",
      "input_schema": {"type": "object", "properties": {"url": {"type": "string"}, "start": {"type": "integer"}}, "required": ["url"]}},
     {"name": "sec_financials", "description": "Reported XBRL financials (revenue, profit, cash, debt, cash flow, shares) by period.",
@@ -147,7 +178,7 @@ TOOL_DEFS: list[dict[str, Any]] = [
      "input_schema": {"type": "object", "properties": {"symbol": {"type": "string"}, "event_date": {"type": "string"}},
                       "required": ["symbol", "event_date"]}},
 ]
-FUNCS = {"sec_filings": sec_filings, "sec_document": sec_document, "sec_financials": sec_financials,
+FUNCS = {"sec_filings": sec_filings, "sec_search": sec_search, "sec_document": sec_document, "sec_financials": sec_financials,
          "federal_awards": federal_awards, "price_action": price_action, "options_implied_move": options_implied_move}
 
 

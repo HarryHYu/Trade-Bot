@@ -22,6 +22,8 @@ SYSTEM = """You are sent on an appointment. Weeks ago this desk settled what it 
 - Never bend the rule. A condition that is nearly met is not met. A condition you could not check is not met either; say where you looked.
 - If all of them are met, hand over exactly one find: this company, in the direction the rule gives. In "what" say what is so today, with the number the rule turns on.
 - If one is not met, hand over NO find about it. The answer "not met, because ..." is as good a result as the other one. Write it as the first sentence of your notes.
+- A STANDING SEARCH asks for new cases and names no company. There, look first in the places the question names, one after the other, then wherever they lead you. Every case that meets all conditions is a
+  find of its own, three at most, the one with the largest number first. Name in your notes the cases that came close, each with the condition it failed. A week without a case is normal; never fill it up.
 - Something else that is new, dated and surprising about this company may be handed over as a find of its own; say that it is not what you were sent for."""
 
 
@@ -34,12 +36,22 @@ def entries() -> list[dict[str, Any]]:
     for e in (yaml.safe_load(path.read_text()) or {}).get("diary") or []:
         try:
             day = e["day"] if isinstance(e["day"], dt.date) else dt.date.fromisoformat(str(e["day"]))
-            h, m = str(e.get("at") or "12:00").split(":")
-            out.append(dict(e, id=str(e["id"])[:50], due=dt.datetime.combine(day, dt.time(int(h), int(m))), title=str(e["title"]), ask=str(e.get("ask") or ""), rule=str(e.get("rule") or ""),
-                            known=str(e.get("known") or ""), who=e.get("who") or "bot", days=int(e.get("days") or 2), tickers=[str(t) for t in e.get("tickers") or []]))
+            every, eid = int(e.get("every") or 0), str(e["id"])[:50]
+            if every:                                        # a standing search: the last time it was due, and the next one
+                n = max(0, (utcnow().date() - day).days // every)
+                for d in (day + dt.timedelta(days=every * k) for k in (n, n + 1)):
+                    out.append(_entry(e, f"{eid[:38]}-{d.isoformat()}", d))
+                continue
+            out.append(_entry(e, eid, day))
         except Exception:
             log.exception("diary: a line cannot be read: %s", str(e)[:120])
     return sorted(out, key=lambda e: e["due"])
+
+
+def _entry(e: dict[str, Any], eid: str, day: dt.date) -> dict[str, Any]:
+    h, m = str(e.get("at") or "12:00").split(":")
+    return dict(e, id=eid, due=dt.datetime.combine(day, dt.time(int(h), int(m))), title=str(e["title"]), ask=str(e.get("ask") or ""), rule=str(e.get("rule") or ""),
+                known=str(e.get("known") or ""), who=e.get("who") or "bot", days=int(e.get("days") or 2), tickers=[str(x) for x in e.get("tickers") or []])
 
 
 def _state(db: Any, eid: str) -> dict[str, Any]:
@@ -47,7 +59,7 @@ def _state(db: Any, eid: str) -> dict[str, Any]:
 
 
 def brief(e: dict[str, Any]) -> str:
-    return (f"{e['ask']}\n\nOUR RULE, written beforehand: {e['rule']}" + (f"\n\nWHAT WE KNEW WHEN WE WROTE IT: {e['known']}" if e["known"] else "")
+    return (("STANDING SEARCH. " if e.get("every") else "") + f"{e['ask']}\n\nOUR RULE, written beforehand: {e['rule']}" + (f"\n\nWHAT WE KNEW WHEN WE WROTE IT: {e['known']}" if e["known"] else "")
             + (f"\n\nSHARES: {', '.join(e['tickers'])}" if e["tickers"] else ""))
 
 

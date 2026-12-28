@@ -1,0 +1,114 @@
+# # Listed funds that sell new shares to their own holders ("rights offering") (written 15:54 UTC before any price or filing)
+# Why it could work: a closed-end fund gives every holder the right to buy new shares, usually one for three, below the market. The day the right runs out is printed on the first page. Until then holders and dealers sell old shares to buy the new ones cheaper,
+# and the price of the new ones is itself often an average of the last days. After that day the reason to sell is gone. This is the pattern of everything that has worked here: somebody has to sell, much against a normal day, and the END is known.
+# Cases: every prospectus of a US-listed closed-end fund for a rights offering, 2018 to December 2026 (SEC full text; forms 424B*, 497, N-2 and amendments; "rights offering" + "expiration date"); one case per fund and offer. Dates (record day, last day) from the text.
+# Yardstick: average return of all other closed-end funds in the table with the nearest swing and turnover (20 nearest), same hours; dividends ignored for all alike (funds pay similar monthly amounts; offers that skip a payment are noted).
+# Trade A (main): BUY at the opening of the 2nd session after the last day, hold 20 sessions. Beside it: 5, 10, 40.
+# Trade B: SHORT (only for the record) from the opening after the first public prospectus/press release with dates to the close of the last day.
+# Filters: $3+, $1M+ a day (main number also at $2M+, the bot's floor for longs).
+# Mark for A: 40+ cases, +2.5% after 0.6% costs, t 2.5 (months as groups), both halves positive (to 2021 / since). Then false dates (60 sessions earlier), without the best 5%, and a second look at big offers (one for three or more) against small ones.
+# Guess: B about +5% before costs (known from studies: funds fall during the offer), A: +1%, fails, because the new shares arrive a week after the last day and are sold then; best entry would be ten sessions after.
+# # Second rule, written 28 Dec 2026 16:08 UTC after seeing 2018-2026, before any offer or price of 2004-2017
+# Seen (2018-2026): the main trade (buying after the last day) fails: +0.08%. The short that was "only for the record" does +4.45% better than alike funds, but part of it is not real: on the record day the share loses the right (-1.5% and -0.5%),
+# and a short seller owes that right to the lender. Counted WITHOUT that: from the opening of the 2nd session after the record day to the close of the last day +3.35% (75 cases, middle +2.87, 83% better, t 6.1; to 2021 +4.1, since +2.9; about 18 sessions).
+# RULE: US-listed closed-end fund (business development companies included), offer of new shares to holders, first paper public. SHORT at the opening of the 2nd session after the record day (or of the first session after the first paper, if that is later),
+# out at the close of the last day printed on the paper. $3+, $1M+ a day. Yardstick: the 20 nearest other funds. Cases with fewer than 5 sessions between record day and last day do not count.
+# CHECK on offers of 2004-2017 (nobody has looked): 40+ cases, at least +2.0% before costs, t 2.5 with months as groups, 65% or more better than alike, both halves of those years above zero. Prices: Yahoo, funds that still exist (gone ones are missing; say so).
+# Then: what does the loan cost (the bot stores the fees every evening)? The trade is only built if +1.5% is left after 0.6% costs and the real fee. My guess: the check gives +2.5%; the fees decide.
+import sys,json,re; sys.path.insert(0,".."); from bt import *; import warnings; warnings.simplefilter("ignore")
+OFF=json.load(open("offers.json")); NO={"GYRO","LFT","SEG","SEVN","NODK","VATE","VNCE","GDL"}
+FT={o[0] for o in OFF}-NO
+isf=np.array([(t in FT) or bool(re.search(r"(?i)\b(fund|trust|income|municipal|term|credit|nuveen|blackrock|pimco|eaton vance|gabelli|abrdn|aberdeen|cohen|calamos|rivernorth|nuveen|invesco|john hancock|virtus|western asset)\b",n)) and not re.search(r"(?i)ishares|spdr|vanguard|etf|realty|properties|REIT|bank|hospitality|financial trust|real estate investment|royalty|bitcoin|grayscale|proshares|direxion|invesco qqq|gold|silver|oil",n) for t,n in zip(T,NAMES)])
+E=[]
+for t,f,ex,rec,ra,nm,k in OFF:
+    if t in NO or t not in TI: continue
+    c=[x for x in sorted(ex) if x!=rec]; full=json.load(open("cases.json")) if False else None
+    if t=="OPP" and f=="2019-11-08": e="2019-12-10"
+    elif t=="OPP" and f.startswith("2022-08"): e="2022-09-23"
+    elif t=="OPP" and f=="2024-10-31": e="2024-11-25"
+    elif t=="GLU" and f=="2022-05-02": e="2022-06-29"
+    elif not c: print("no date",t,f,ex,rec); continue
+    else: e=c[0]
+    txt=" ".join(ra); m=re.search(r"(?:every|each) (?:\w+ )?\(?(two|three|four|five|six|seven|ten|\d+)\)? rights|1[- ]for[- ](\d+)|1 for (\d+)",txt); W=dict(two=2,three=3,four=4,five=5,six=6,seven=7,ten=10)
+    g=next((x for x in (m.groups() if m else ()) if x),None); E.append(dict(t=t,first=f,exp=e,rec=rec,ratio=W.get(g) or (int(g) if g else None)))
+json.dump(E,open("events.json","w"))
+def near(i,s,j,k=20):
+    ok=isf&(P[:,s]>=3)&(TO[:,s]>=1e6)&(O[:,j]>0)&np.isfinite(SW[:,s]); ok[i]=False; n=np.where(ok)[0]
+    if len(n)<8: return n[:0]
+    x=np.abs(np.log(SW[n,s]/SW[i,s]))/.4+np.abs(np.log(TO[n,s]/TO[i,s]))/1.2; return n[np.argsort(x)[:k]]
+def run(shift=0,kind="A",hold=20,usd=1e6,filt=lambda e:True):
+    R=[]
+    for e in E:
+        if not filt(e): continue
+        i=TI[e["t"]]
+        if kind=="A": a=first_after(e["exp"])+1-shift; b=a+hold-1
+        else: a=first_after(e["first"])-shift; b=first_after(e["exp"])-1-shift
+        if a<25 or b>=ND or b<=a: continue
+        s=a-1
+        if not(P[i,s]>=3 and TO[i,s]>=usd and O[i,a]>0 and np.isfinite(CL[i,b]) and np.isfinite(SW[i,s])): continue
+        n=near(i,s,a); 
+        if len(n)<8: continue
+        r=CL[i,b]/O[i,a]-1; y=np.nanmean(CL[n,b]/O[n,a]-1); sg=1 if kind=="A" else -1; R.append((sg*(r-y),DAYS[a],e["t"],sg*r))
+    return R
+def st(R):
+    if len(R)<6: return f"n={len(R)}"
+    x=np.array([r[0] for r in R]); m=x.mean(); w=C.defaultdict(float)
+    for r in R: w[r[1][:7]]+=r[0]-m
+    return f"n={len(x)} months={len(w)} {100*m:+.2f}% (middle {100*np.median(x):+.2f}, better {100*(x>0).mean():.0f}%, t {m/(sum(v*v for v in w.values())**.5/len(x)):.1f}) raw {100*np.mean([r[3] for r in R]):+.2f}"
+if __name__=="__main__":
+    print("funds in table",isf.sum(),"events",len(E),C.Counter(e["ratio"] for e in E))
+    for h in (5,10,20,40): print("A",h,st(run(hold=h)))
+    R=run(); print("A20 to 2021",st([r for r in R if r[1]<"2022"]),"| since",st([r for r in R if r[1]>="2022"])); print("A20 $2M+",st(run(usd=2e6)))
+    print("A20 without best 5%",st(sorted(R)[:-max(1,len(R)//20)])); print("A20 60 sessions earlier",st(run(shift=60)))
+    print("A20 big (1 for 3 or more)",st(run(filt=lambda e:(e["ratio"] or 9)<=3)),"| small",st(run(filt=lambda e:(e["ratio"] or 0)>3)))
+    B=run(kind="B"); print("B short during the offer",st(B)); print("B to 2021",st([r for r in B if r[1]<"2022"]),"| since",st([r for r in B if r[1]>="2022"]),"| $2M+",st(run(kind="B",usd=2e6))); print("B false dates",st(run(kind="B",shift=60)))
+    print("best/worst B",sorted((round(100*r[0],1),r[2],r[1]) for r in B)[:5],sorted((round(100*r[0],1),r[2],r[1]) for r in B)[-5:])
+
+# --- legs around the record day (parts.py)
+from score import *
+def leg(a,b,e):
+    i=TI[e["t"]]; s=a-1
+    if a<25 or b>=ND or b<a: return None
+    if not(P[i,s]>=3 and TO[i,s]>=1e6 and O[i,a]>0 and np.isfinite(CL[i,b])): return None
+    n=near(i,s,a)
+    if len(n)<8: return None
+    r=CL[i,b]/O[i,a]-1; return (-(r-np.nanmean(CL[n,b]/O[n,a]-1)),DAYS[a],e["t"],-r)
+G=[]
+for e in E:
+    f=first_after(e["first"]); x=first_after(e["exp"])-1; q=first_after(e["rec"])-1 if e["rec"] else None   # q = last session <= record day
+    if q is None or q>=x-4 or q<f-3: continue
+    G.append((e,f,q,x))
+print("with a usable record day",len(G))
+# day by day around the record day
+for k in range(-4,6):
+    R=[]
+    for e,f,q,x in G:
+        i=TI[e["t"]]; j=q+k
+        if j<25 or not(TO[i,j-1]>=1e6 and P[i,j-1]>=3) : continue
+        n=near(i,j-1,j)
+        if len(n)>=8: R.append((-(CL[i,j]/CL[i,j-1]-1-np.nanmean(CL[n,j]/CL[n,j-1]-1)),DAYS[j],e["t"],0))
+    print("day",k,"against the record day",st(R))
+L=lambda f_: [r for r in (f_(*g) for g in G) if r]
+print("1 first paper -> evening before the record day -1",st(L(lambda e,f,q,x: leg(f,q-2,e) if q-2>=f else None)))
+A=L(lambda e,f,q,x: leg(max(f,q+2),x,e)); print("2 two sessions after the record day -> last day",st(A)); print("   to 2021",st([r for r in A if r[1]<"2022"]),"| since",st([r for r in A if r[1]>="2022"]))
+print("3 last 5 sessions to the last day",st(L(lambda e,f,q,x: leg(x-4,x,e)))); print("4 last 10",st(L(lambda e,f,q,x: leg(max(f,q+2,x-9),x,e))))
+print("sessions in leg 2",np.median([x-q-1 for e,f,q,x in G]))
+for r in sorted(A)[:5]+sorted(A)[-6:]: print(round(100*r[0],1),r[1],r[2])
+
+# --- with distributions (parts2.py)
+import sys; sys.path.insert(0,".")
+import io,contextlib
+with contextlib.redirect_stdout(io.StringIO()):
+    from parts import *
+import json
+R=[];D0=[]
+for e,f,q,x in G:
+    a=max(f,q+2); r=leg(a,x,e)
+    if not r: continue
+    try: dv=json.load(open(f"dv/{e['t']}.json"))
+    except Exception: continue
+    i=TI[e["t"]]; own=sum(v for d,v in dv.items() if DAYS[a]<d<=DAYS[x])/P[i,a]; n=x-a+1; fair=.08*n/252
+    D0.append(own); R.append((r[0]-own+fair,r[1],r[2],r[3]-own,own))
+print("with own distributions, yardstick at 8% a year",st(R)); print("to 2021",st([r for r in R if r[1]<"2022"]),"| since",st([r for r in R if r[1]>="2022"])); print("own average %",100*np.mean(D0),"max",100*max(D0))
+u=C.Counter(r[2] for r in R); print(u.most_common(12)); y=C.Counter(r[1][:4] for r in R); print(sorted(y.items()))
+print("one case a fund counted once (mean of fund means)",round(100*np.mean([np.mean([r[0] for r in R if r[2]==t]) for t in u]),2),len(u))

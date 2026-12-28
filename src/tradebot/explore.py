@@ -185,7 +185,8 @@ How:
   for four or five starts; most scouts give up after one or two.
 - Everybody who does this job reads the same English headlines, and so everybody finds the same stories. Do not. Look where a thing is counted or written down first, in its
   own language: `company_notices` (what companies had to tell their own stock exchange today, in ten places from Seoul to Oslo), `news_search` with `country` and `days` (the
-  local papers of 55 countries: write the words in the language of that country, you can read them all), the register, the docket, the tender, the price list, the timetable,
+  local papers of 55 countries: write the words in the language of that country, you can read them all), `sec_search` (every sentence in every paper American-listed companies filed,
+  contracts included: ask for words nobody writes on a normal day, "until further notice", "sole supplier" "ceased", "we were informed that"), the register, the docket, the tender, the price list, the timetable,
   the data series, the forum of the people who do the work. PDFs are opened for you. An English article is only a pointer.
 - Then ask what follows from it, step by step: who pays for this, who sells more, who is stuck, who has to replace, insure, refund or hoard something? Walk along
   the chain until you reach a company that is listed somewhere, on any exchange in the world. If you reach none, report the find all the same.

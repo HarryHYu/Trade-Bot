@@ -1006,6 +1006,27 @@ counted:
   sure: leaning
   years: "2018-2026"
   report: "opening.md"
+- id: fund_rights_offer
+  event: "A listed closed-end fund (or a listed lender like it) lets its holders buy new shares below the market price until a set last day"
+  then: "It fell 2.9% behind similar funds between record day and last day (75 cases since 2018), 5.0% in 41 older ones; nothing to gain afterwards. Do not buy or hold it before the last day; a short only if borrowing costs under 10% a year."
+  n: 116
+  sure: solid
+  years: "2004-2026"
+  report: "fund_rights.md"
+- id: doubling_funds
+  event: "Funds that double ONE share's daily move had to buy or sell 5% or more of its trading at the close, after a day of 5% or more"
+  then: "The next day went 0.2% against the move, the night 0.35%, five days nothing (365 cases): less than it costs to trade."
+  n: 365
+  sure: nothing
+  years: "2022-2026"
+  report: "forced_dates.md"
+- id: measured_price_days_us
+  event: "The days end on which an average price is measured: a US mandatory convertible turns into shares, or a purchase is paid in shares"
+  then: "No rebound: -0.3% and -1.0% in the ten sessions after the last day (75 and 55 cases). During the days a share lags by 2% if the NUMBER of new shares is still open, not at all if it is fixed."
+  n: 130
+  sure: nothing
+  years: "2010-2026"
+  report: "forced_dates.md"
 - id: nordic_notice
   event: "A company in Sweden, Denmark, Finland or Norway publishes a notice (manager's trade, own purchases, big holder, order, inside information)"
   then: "Nothing after the next opening: none of 666 kinds of headline since 2015 held in both halves (828,000 notices). What it means for another company is not tested."
