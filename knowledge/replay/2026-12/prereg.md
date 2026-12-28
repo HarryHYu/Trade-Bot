@@ -338,3 +338,25 @@ have finished** (about the middle of February). **Pass:** the average is above z
 **Shown next to it, decides nothing (added 24 Dec, 04:39 UTC, before the first case exists).** The same measure for the shorts that Sonnet or Opus threw away in the same weeks. In the four weeks to 23 December, one case per stock over ten sessions against the
 S&P 500, the shorts we picked were 68% right with a typical +3.6% (62 stocks), and the ones we had thrown away were 64% right with a typical +5.0% (153 stocks). So most of what looks like skill in our shorts may be that small wild stocks fell. If this test is passed
 and the thrown-away shorts did as well, the trade may still be made, but the credit goes to the kind of stock and not to Opus, and choosing is not worth paying for.
+
+## Tenth test: shares that already fell 10% in a week (28 Dec, rule sealed 22:53 UTC before any case was built) - not passed, and spoiled
+
+**Why.** On used cases the shorts both readers wanted in jumpy shares that were down 10%+ in five sessions made +8.6% (22 cases), while the same kind of share, not wanted, rose. If that were real, the readers should be sent such shares every morning, not only when one files a paper.
+
+**Test.** 450 fresh cases (354 US companies, 28 October to 18 December), headlines and prices only, two blind readers, the live instructions word for word. Asked for: at least 30 shorts both want, +3% against the day, t 2.0, +1.5% uncut with the live stop and the index as hedge, above zero in both halves.
+
+**Result.** Both wanted a short in only 12 of 450: +0.4% against the day (t 0.1), -2.4% uncut. **Not passed, nothing built.** Even if it had worked, four such shares a day would give one short in two weeks.
+
+**Spoiled as well.** For headlines older than a few days Google keeps only the date and stamps them 07:00 or 08:00 UTC. "Published before 12:00" therefore let headlines of the coming evening in ("Why Gogo stock skyrocketed 68.7% on Friday"); all ten readers reported it. 313 of 450 cases had headlines stamped
+that way on the day itself. The buys both wanted show what it does: +5.0% with such a headline in the file (59), -0.5% without (14). None of these numbers may be used for anything.
+
+**Do the older tests have the same hole?** Their builder is gone, so the results were asked instead. A decision taken the evening before cannot contain a headline of the entry day. Shorts both wanted, after costs, against the day:
+
+| | decided the evening before | decided on the morning itself |
+|---|---|---|
+| jumpy, $20M+ a day, $5+ | +5.0% (9) | +3.0% (41) |
+| cheaper or thinner, lent at 20% or less | +3.8% (21) | +3.3% (24) |
+
+How well the readers' order fits the first day: 0.024 for evening decisions, 0.057 for morning ones (one standard error 0.022): a trace at most. In the days after the first it is 0.056 and 0.076. **The rules that are live do not rest on it.**
+
+**From now on:** a headline without a clock time counts as published at the END of its day; one file holds cases of one day only (a later case in the same file showed what the market did after an earlier one).
