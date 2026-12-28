@@ -105,9 +105,10 @@ def _not_worth_its_costs(th: Thesis, src: str | None, notional: float, price: fl
     """An opinion has to bring more than the broker takes: $124 in Hong Kong pay 3.7% in fees alone. The rules were tested with their costs, they decide for themselves."""
     if src in RULES or (th.meta or {}).get("rule") in RULES or not th.probability or not th.expected_move_pct:
         return []
-    gain = th.expected_move_pct * (1.5 * th.probability - .5)          # the move if we are right, half of it back if we are wrong
+    gain = abs(th.expected_move_pct) * (1.5 * th.probability - .5)          # the move if we are right, half of it back if we are wrong
     cost, least = 100 * simbroker.round_trip(th.ticker, notional, price), load_yaml("risk.yaml").get("min_gain_after_costs_pct", 1.5)
-    if (th.meta or {}).get("armed_fired"):              # its chance was given for the time before the trigger, when it was no trade yet
+    # A trigger's chance was given for the time before it fired, when it was no trade yet. The readers are in a live test whose terms were fixed on 24 December: only what nobody can trade sensibly stays out of it.
+    if (th.meta or {}).get("armed_fired") or src == "readers":
         return [f"not worth its costs: they take {cost:.1f}% of ${notional:,.0f}"] if cost > 2 * least else []
     return [f"not worth its costs: they take {cost:.1f}% of ${notional:,.0f}, and the idea is good for {gain:.1f}%"] if gain - cost < least else []
 

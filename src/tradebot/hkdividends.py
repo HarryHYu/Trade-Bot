@@ -132,7 +132,7 @@ def run() -> list[int]:
         seen[key] = {"ex": day.isoformat(), "pct": pct, "turnover_hkd": round(turn), "why": why, "cash": x["cash"]}
         driver = f"{x['name']} pays HK${hkd:.3g} a share, {pct:g}% of the price; from {day:%d %B %Y} a buyer no longer gets it"
         if why == "we hold it" or not why and not c["trade"]:
-            if ledger.reject(tk, "long", SOURCE, why or "only written down: at our size the fees take more than it brings", driver) is None:       # no price just now: on the next pass
+            if ledger.reject(tk, "long", SOURCE, why or "only written down: at our size the fees take more than it brings", driver, ex_day=day.isoformat(), dividend=hkd) is None:       # no price just now: on the next pass
                 seen.pop(key)
                 continue
             seen[key]["why"] = why or "only written down"

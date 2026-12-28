@@ -8,6 +8,7 @@ import datetime as dt
 import json
 import re
 import time
+import unicodedata
 from typing import Any
 
 import httpx
@@ -24,7 +25,7 @@ _SYMBOL = re.compile(r"\^?[A-Z0-9]{1,10}(?:[.\-][A-Z0-9]{1,4})?")
 
 # What says nothing about which company it is.
 _FORM = set("""inc incorporated ltd limited plc corp corporation co company group groupe holding holdings the sa ag nv se spa ab asa oyj as kgaa gmbh llc lp trust and of public bhd tbk pt pjsc qpsc
-kk class ordinary shares adr ads stock listed aktiengesellschaft aktiebolag koninklijke publ international""".split())
+kk class ordinary shares adr ads stock listed aktiengesellschaft aktiebolag koninklijke publ international de del di da do des du la le el""".split())
 _kept: dict[str, tuple[float, Any]] = {}
 
 
@@ -66,12 +67,15 @@ def find(name: str) -> list[dict[str, str]]:
 
 
 def _key(name: str) -> set[str]:
-    return {w for w in re.findall(r"[^\W_]+", name.lower().replace("'s", "")) if w not in _FORM and (len(w) > 1 or w.isdigit())}
+    plain = "".join(c for c in unicodedata.normalize("NFKD", name) if not unicodedata.combining(c))        # "Nestle" is Nestlé
+    return {w for w in re.findall(r"[^\W_]+", plain.lower().replace("'s", "")) if w not in _FORM and (len(w) > 1 or w.isdigit())}
 
 
 def symbol_for(text: str) -> str:
     """The Yahoo symbol of a company that somebody named in words, or of a bare foreign code. Rather none than another company's: every word of the name has to be in the name Yahoo has for it."""
     said = " ".join(re.sub(r"\([^)]*\)|\[[^\]]*\]", " ", text or "").split())[:80]
+    said = {"aramco": "Saudi Arabian Oil", "saudi aramco": "Saudi Arabian Oil"}.get(said.lower(), said)
+    said = re.sub(r"^(\d{4,6})\.[A-Z]{1,3}$", r"\1", said)                 # 243070.KS is in the other half of Seoul, 243070.KQ
     key, want = _key, _key(said)
     if not want:
         return ""
@@ -84,8 +88,10 @@ def symbol_for(text: str) -> str:
         return same.pop() if len(same) == 1 else ""
     if len(max(want, key=len)) < 4:
         return ""
-    more = [(len(key(x["name"]) - want), x["symbol"]) for x in rows if want <= key(x["name"])]        # "Vopak" is Koninklijke Vopak, not Aegis Vopak Terminals
-    return min(more, key=lambda x: x[0])[1] if more and min(more)[0] <= 1 else ""
+    brand = lambda x: any(want == key(b) for b in re.findall(r"\(([^)]+)\)", x["name"]))                 # "Nakilat" is Qatar Gas Transport Company Limited (Nakilat)
+    more = [(0 if brand(x) else len(key(x["name"]) - want), x["symbol"]) for x in rows if want <= key(x["name"])]        # "Vopak" is Koninklijke Vopak, not Aegis Vopak Terminals
+    more = [x for x in more if x[0] <= 1]
+    return min(more, key=lambda x: x[0] + 2 * bool(_SIDE.search(x[1])))[1] if more else ""             # Société Générale in Paris, not in Hanover
 
 
 def reported(symbol: str) -> dict[str, dict[str, Any]]:

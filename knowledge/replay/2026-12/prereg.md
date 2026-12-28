@@ -267,6 +267,9 @@ take. The fifth test had 14 a day. The live test would have needed most of a yea
 The daily review shows both live tests on lines of their own.
 **Made exact on 24 Dec, before the first live read:** "live" means that the order was filled; an idea both readers agreed on but that was not traded (no shares to borrow, places full, chasing) does not count, nor does a second trade in a stock
 within the five sessions of the first, because the test is about trades we can really make, and the code had counted every agreed idea. Nothing else changes; such ideas are still scored with all the others and shown as a number beside the test.
+**28 Dec, 20:50 UTC: a new check on costs, and why it leaves this test alone.** From 20:50 on an opinion had to bring 1.5% more than its costs before it became an order. A reviewer ran it over the used sets: it would have stopped 239 of 393 longs and 19 of 59 shorts in jumpy
+stocks, so the test would have judged another group of trades than the one fixed above. Taken back for the readers about ten minutes later, before any run of theirs (17:10 and 21:50 UTC). Only an order whose costs alone pass 3% (a very small one in Hong Kong or Sydney) is not made, and like a share
+nobody lends it does not count. Everything else that is an opinion keeps the check.
 
 
 ## Eighth test: the readers' longs in calm stocks (24 Dec, 02:24 UTC, written before any case was built or read)

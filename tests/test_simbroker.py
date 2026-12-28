@@ -39,19 +39,22 @@ def test_buy_sell_cash_commission_and_pnl(sim):
 def test_the_state_takes_its_share_where_it_does(sim, monkeypatch):
     b, prices = sim
     fees = {}
-    for i, (sym, side) in enumerate((("XYZ", "sell"), ("2451.TW", "sell"), ("2451.TW", "buy"), ("ABC.L", "buy"), ("ABC.L", "sell"))):
+    for i, (sym, side) in enumerate((("XYZ", "sell"), ("L", "buy"), ("2451.TW", "sell"), ("2451.TW", "buy"), ("ABC.L", "buy"), ("ABC.L", "sell"))):
         prices[sym] = 100.0
         monkeypatch.setattr(simbroker, "tradable_now", lambda s: True)
         b.submit_bracket(sym, side, 10, None, None, f"t{i}")
         fees[sym, side] = b.order_by_client_id(f"t{i}")["commission"]
     assert (fees["XYZ", "sell"], fees["2451.TW", "buy"], fees["ABC.L", "sell"]) == (pytest.approx(.38), pytest.approx(2.42), pytest.approx(1.28))
+    assert fees["L", "buy"] == fees["XYZ", "sell"]
     assert fees["2451.TW", "sell"] == pytest.approx(2.42 + 3, abs=.01) and fees["ABC.L", "buy"] == pytest.approx(1.28 + 5, abs=.01)
 
 
 def test_a_small_trade_pays_the_least_amount_twice(monkeypatch):
     monkeypatch.setattr(simbroker, "_slippage", lambda s: .001)
     assert simbroker.fee("XYZ", 1000, 20) == pytest.approx(3.5 + 3) and simbroker.fee("XYZ", 3, 5) == pytest.approx(.15 + .009) and simbroker.fee("BTC-USD", .01, 90000) == 1
-    assert simbroker.fee("1234.HK", 100, 1.24) == 2.3 and simbroker.fee("1234.HK", 1e4, 10) == pytest.approx(60) and simbroker.fee("X.SR", 10, 10) == 2
+    assert simbroker.fee("1234.HK", 100, 1.24) == 2.3 and simbroker.fee("1234.HK", 1e4, 10) == pytest.approx(60) and simbroker.fee("X.SR", 10, 10) == simbroker.fee("X.TA", 10, 10) == 2
+    monkeypatch.setattr(simbroker, "_slippage", lambda s: .001)
+    assert {simbroker.round_trip(s, 124, 50) for s in ("XYZ", "DE", "V", "L", "IR", "TW", "T", "HK")} == {simbroker.round_trip("XYZ", 124, 50)}          # Deere is no share in Frankfurt
     assert simbroker.round_trip("1234.HK", 124, 1.24) == pytest.approx(4.6 / 124 + .002 + .002) and simbroker.round_trip("XYZ", 0, 5) == 0
     assert all(s in simbroker.EXCHANGES for s in simbroker.FEES)
 

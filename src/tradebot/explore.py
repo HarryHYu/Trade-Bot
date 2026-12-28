@@ -249,8 +249,8 @@ Rules: record facts with their source URL and date; mark anything second-hand or
 tickers or URLs. Do not decide trades. When you have covered the ground and followed the best threads, stop and write
 your notes: what you found, the surprises, who is affected, what you could not verify, and angles worth a follow-up.
 
-HANDING OVER. End your notes with your best finds, three at most and none if there is none, each with the listed company it touches most, or none, and these facts. They are
-the same for every find, so look them up while you are at it; "not found" is a fine answer, a guess is not.
+HANDING OVER. End your notes with your best finds, three at most and none if there is none, each with the listed company it touches most (its full name will do, code
+finds the symbol), or none, and these facts. They are the same for every find, so look them up while you are at it; "not found" is a fine answer, a guess is not.
 What decides is whether it is true and how surprising it is. You found no listed company, it is private, you do not know how big it is, it looks too small to trade: hand it over all
 the same and say so. The desk looks up what is missing; what you leave out nobody ever sees.
 """

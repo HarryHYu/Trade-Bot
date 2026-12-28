@@ -367,6 +367,29 @@ def test_the_hours_look_ups_go_to_finds_that_lack_little(desk, monkeypatch):
     assert get(bare).status == "looking"
 
 
+def test_a_find_that_touches_nothing_listed_is_last_in_line_for_a_look_up(desk, monkeypatch):
+    share = {"n": 1}
+    monkeypatch.setattr(cards, "_by_now", lambda most: share["n"])
+    none = cards.add("none", "unclear", FULL(what="Glue is short in Bavaria", link="The plant is private; no listed company was found."), "free", 5)
+    some = cards.add("", "unclear", FULL(what="Every printer in Bremen runs out of ink", link="Its maker, whoever that is, sells less."), "free", 2)
+    cards.advance()
+    assert (get(none).status, get(some).status) == ("new", "looking")
+    share["n"] = 0
+    with db.session() as s:
+        s.get(db.Card, none).created_at -= dt.timedelta(hours=25)
+    cards.advance()
+    assert get(none).status == "out" and "nothing listed" in get(none).result
+
+
+@pytest.mark.parametrize("link,hopeless", [
+    ("not found", True), ("Vivo is Vitol-owned. No listed company is touched.", True), ("Private company; no listed company identified.", True), ("Cargo feeds the corridor; no listed importer or trucker identified.", True),
+    ("Owner is Sinokor. Listed company: none identified.", True), ("Nestle is the direct victim. No supplier is named.", False), ("own event", False),
+    ("Bank of Maharashtra (NSE/BSE listed) directly; the loss is its own.", False), ("KWS is the listed company most touched; peers' shares not found.", False), ("", False)])
+def test_which_finds_say_themselves_that_nothing_listed_is_touched(link, hopeless):
+    assert cards._nobody(db.Card(ticker="", via="free", boxes={"link": link})) is hopeless
+    assert not cards._nobody(db.Card(ticker="ABC", via="free", boxes={"link": link}))
+
+
 def test_an_old_story_without_a_day_ahead_is_not_read(desk, monkeypatch):
     old = lambda tk, what, days=40, via="free", **k: cards.add(tk, "short", FULL(what=what) | {"seen": DAY(-days)} | k, via)
     a = old("CART.DE", "Glue is short in Bavaria since the plant burned", settles="none known", size="")       # and no look-up is spent on it
@@ -901,7 +924,11 @@ def test_cards_are_scored_apart_from_the_readers(monkeypatch):
     ("Siemens", [("ENR.DE", "Siemens Energy AG"), ("SIE.DE", "Siemens Aktiengesellschaft")], "SIE.DE"),
     ("AJ Lucas", [("AJL.XA", "AJ Lucas Group Limited"), ("AJL.AX", "AJ Lucas Group Limited")], "AJL.AX"),
     ("Mapp Biopharmaceutical (private)", [("MAPP", "Mapp Digital Inc.")], ""), ("243070", [("243070.KQ", "HUONS CO.,LTD.")], "243070.KQ"),
-    ("Air", [("AIR", "AAR Corp."), ("AIR.PA", "Airbus SE")], ""), ("Dangote Cement", [], "")])
+    ("Air", [("AIR", "AAR Corp."), ("AIR.PA", "Airbus SE")], ""), ("Dangote Cement", [], ""),
+    ("Nestle", [("NESTLEIND.NS", "Nestlé India Limited"), ("NESN.SW", "Nestlé S.A."), ("NESR.HM", "Nestle SA")], "NESN.SW"),
+    ("Société Générale", [("GLE.PA", "Société Générale Société anonyme"), ("SGE.HA", "Societe Generale")], "GLE.PA"),
+    ("243070.KS", [("243070.KQ", "Huons Co., Ltd.")], "243070.KQ"), ("Aramco", [("2222.SR", "Saudi Arabian Oil Company"), ("2223.SR", "Saudi Aramco Base Oil Company - Luberef")], "2222.SR"),
+    ("Nakilat", [("QGTS.QA", "Qatar Gas Transport Company Limited (Nakilat) (QPSC)")], "QGTS.QA"), ("Sabadell", [("SAB.MC", "Banco de Sabadell, S.A.")], "SAB.MC")])
 def test_a_company_named_in_words_gets_its_symbol_or_none(monkeypatch, said, rows, symbol):
     from tradebot import company
     monkeypatch.setattr(company, "_get", lambda path, **k: {"quotes": [{"symbol": s, "longname": n, "quoteType": "EQUITY", "exchDisp": "X"} for s, n in rows]})

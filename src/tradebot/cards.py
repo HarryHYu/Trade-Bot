@@ -136,12 +136,15 @@ def gaps(card: Card) -> list[str]:
     return ([] if card.ticker else ["ticker"]) + [b["key"] for b in boxes() if not filled(b, card.boxes.get(b["key"], ""))]
 
 
-TICKER_ASK = "The one listed company or fund this touches most: its Yahoo symbol with the exchange suffix (RYA.IR, 7203.T, AAPL), on any exchange."
+# Until 28 December 2026 it asked for the symbol alone. The form is filled in from the notes and may take over only what they say, so 99 of 300 finds came without a company although about half of
+# them named one. Tried on 15 of those with the small model: 1 came through with the old words, all 15 with these.
+TICKER_ASK = ("The one listed company or fund this touches most: its Yahoo symbol with the exchange suffix (RYA.IR, 7203.T, AAPL), on any exchange. No symbol in the notes: the company's full "
+              "name as they write it, code finds the symbol. A listed company that the notes name as the one it happens to, or as the one that pays or is paid, belongs here, symbol or not.")
 
 
 def find_form() -> type[BaseModel]:
     """What an explorer hands over for each find: one field for every box in flow.yaml."""
-    return create_model("Find", ticker=(str, Field(description=TICKER_ASK + " Empty if you found none: the find still counts.")),
+    return create_model("Find", ticker=(str, Field(description=TICKER_ASK + " 'none' only if nothing listed is touched: the find still counts.")),
                         direction=(Literal["long", "short", "unclear"], Field(description="which way the stock should go if this is right")),
                         **{b["key"]: (str, Field(description=b["ask"] + " 'not found' if you looked and could not find it; never guess.")) for b in boxes()},
                         surprise=(int, Field(description="1 it is on every front page, 2 well known, 3 known in its trade but not linked to this company, 4 hardly noticed anywhere, "
@@ -372,7 +375,7 @@ def advance() -> None:
         return
     try:
         with session() as db:
-            ids = [x.id for x in sorted(db.scalars(select(Card).where(Card.status.in_(OPEN))), key=lambda x: (_bare(x, gaps(x)), _rank(x)))]      # the hour's few look-ups go to finds that lack little
+            ids = [x.id for x in sorted(db.scalars(select(Card).where(Card.status.in_(OPEN))), key=lambda x: (_nobody(x), _bare(x, gaps(x)), _rank(x)))]      # the hour's few look-ups go to finds that lack little
         gone, end = [], time.monotonic() + 240      # slow pages must not keep the readers waiting: the rest is done in three minutes
         for i in ids:
             if time.monotonic() > end:
@@ -400,6 +403,15 @@ def _by_now(most: int) -> int:
 def _bare(card: Card, need: list[str]) -> bool:
     """A headline and a name: 34 of the 98 finds that waited on 28 December 2026 were that, and none was an idea."""
     return card.via != "diary" and {"link", "size"} <= set(need)
+
+
+_NOBODY = re.compile(r"^\W*(?:not found|none|not established|no (?:named )?(?:listed|public))\b|\b(?:no|nor|without an?y?)\s+(?:\w+[\s-]+){0,3}(?:listed|public(?:ly traded)?)\s+(?:\w+\s+){0,2}"
+                     r"(?:company|companies|parent|link|firm|name|importer|supplier|refiner|owner)|\blisted company[^.;]{0,25}(?:none|not found|not identified)", re.I)
+
+
+def _nobody(card: Card) -> bool:
+    """Its finder looked and says that nothing listed is touched. Of the 82 look-ups up to 28 December 2026 27 went to such finds, and not one of them came back with a company."""
+    return not card.ticker and card.via != "diary" and "symbol" not in card.boxes and bool(_NOBODY.search(card.boxes.get("link") or ""))
 
 
 def _stale(card: Card) -> str:
@@ -482,6 +494,9 @@ def _step(cid: int, c: dict[str, Any]) -> dict[str, Any] | None:
         waits = now - max(card.created_at, (m.finished_at or m.created_at) if m else card.created_at)        # for a price: from when the stock was known
         need, (pot, most) = gaps(card), _pot(card, c)
         if need and not looked and _today(db, pot) >= _by_now(most) and ("ticker" in need or "settles" in need or not _stale(card)):      # no look-up left this hour: it waits, and no page and no price is fetched for that
+            if _nobody(card) and age > dt.timedelta(hours=c["bare_hours"]):
+                _close(card, "out", "its finder looked and found nothing listed that it touches")
+                return None
             if "ticker" in need:                   # a find is not thrown away for that
                 if late:
                     _close(card, "unread", "nobody got to look which company it touches")

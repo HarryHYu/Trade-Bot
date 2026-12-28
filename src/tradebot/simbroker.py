@@ -202,13 +202,18 @@ def _slippage(symbol: str) -> float:
     return s
 
 
+def _suffix(symbol: str) -> str:
+    """".HK" of 0700.HK and nothing of a New York symbol: Deere is DE, and no share in Frankfurt."""
+    return "." + symbol.upper().rpartition(".")[2] if "." in symbol else ""
+
+
 def fee(symbol: str, qty: float, px: float) -> float:
     """What the broker and the exchange take for one order, in dollars, without the state's share (TAXES)."""
     n, value = abs(qty), abs(qty) * px
     if _exchange(symbol) is None:                      # coins
         return min(max(1.0, .005 * n), .01 * value)
-    suffix = "." + symbol.upper().rpartition(".")[2]
-    if suffix not in EXCHANGES:                        # New York: 0.35 cents a share, at least 35 cents, at most 1% of the value; 0.3 cents a share to the exchange
+    suffix = _suffix(symbol)
+    if not suffix:                                     # New York: 0.35 cents a share, at least 35 cents, at most 1% of the value; 0.3 cents a share to the exchange
         return min(max(.35, .0035 * n), .01 * value) + .003 * n
     part, least = FEES.get(suffix, ELSEWHERE)
     return max(part * value, least)
@@ -218,7 +223,7 @@ def round_trip(symbol: str, notional: float, px: float) -> float:
     """What getting in and out again costs, as a part of the money in the trade: fees, taxes and the spread. A small trade pays the least amount twice, and that is often more than the idea can bring."""
     if not notional or not px:
         return 0.0
-    return 2 * fee(symbol, notional / px, px) / abs(notional) + sum(TAXES.get("." + symbol.upper().rpartition(".")[2], (0, 0))) + 2 * _slippage(symbol)
+    return 2 * fee(symbol, notional / px, px) / abs(notional) + sum(TAXES.get(_suffix(symbol), (0, 0))) + 2 * _slippage(symbol)
 
 
 def _terms(symbol: str) -> tuple[float, float] | None:
@@ -317,7 +322,7 @@ class SimBroker:
     def _fill(self, db, o: SimOrder, px: float, slip: float) -> None:
         px = px * (1 + slip) if o.side == "buy" else px * (1 - slip)
         cost = fee(o.symbol, o.qty, px)
-        cost += abs(o.qty) * px * TAXES.get("." + o.symbol.upper().rpartition(".")[2], (0, 0))[o.side != "buy"]
+        cost += abs(o.qty) * px * TAXES.get(_suffix(o.symbol), (0, 0))[o.side != "buy"]
         signed = o.qty if o.side == "buy" else -o.qty
         pos = db.get(SimPosition, o.symbol)
         if pos is None:

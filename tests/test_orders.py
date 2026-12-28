@@ -613,8 +613,15 @@ def test_an_opinion_must_be_worth_its_costs(world, monkeypatch):
     th = db.Thesis(ticker="1234.HK", direction="long", tier="small", probability=.56, expected_move_pct=9, meta={"source": "readers"})
     monkeypatch.setattr(simbroker, "_slippage", lambda s: .002)
     said = execution._not_worth_its_costs(th, "readers", 124.0, 1.24)
+    assert len(said) == 1 and "4.3% of $124" in said[0]
+    said = execution._not_worth_its_costs(th, "cards", 124.0, 1.24)
     assert len(said) == 1 and "4.3% of $124" in said[0] and "good for 3.1%" in said[0]
-    assert execution._not_worth_its_costs(th, "readers", 1500.0, 1.24) == []                 # large enough
+    assert execution._not_worth_its_costs(th, "cards", 1500.0, 1.24) == []                   # large enough
+    th.expected_move_pct = -9                                                                # a short written with its sign
+    assert execution._not_worth_its_costs(th, "cards", 1500.0, 1.24) == []
+    th.expected_move_pct = 3
+    assert execution._not_worth_its_costs(th, "cards", 1500.0, 1.24) and execution._not_worth_its_costs(th, "readers", 1500.0, 1.24) == []         # the readers' live test keeps its terms
+    th.expected_move_pct = 9
     assert execution._not_worth_its_costs(th, "hk_unlock", 124.0, 1.24) == []                # a tested rule decides for itself
     th.ticker = "XYZ"
     assert execution._not_worth_its_costs(th, "readers", 124.0, 20.0) == []                  # New York is cheap
