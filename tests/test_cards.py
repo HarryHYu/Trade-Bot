@@ -84,7 +84,7 @@ def test_a_complete_find_is_ready_at_once_and_a_gap_is_sent_back(desk):
     c = get(i)
     with db.session() as s:
         m = s.get(db.Mission, c.lookup_id)
-        assert c.status == "looking" and m.kind == "lookup" and m.seeds == ["link", "size"] and "share of its sales" in m.brief
+        assert c.status == "looking" and m.kind == "lookup" and m.seeds == ["link", "size"] and "money at stake" in m.brief
         m.status, m.dossier = "done", {"boxes": {"link": "Sells the same glue to the same mills", "size": "not found", "looked_in": "annual report 2025, exchange notices"}}
     cards.advance()
     c = get(i)
@@ -778,3 +778,49 @@ def test_cards_are_scored_apart_from_the_readers(monkeypatch):
     monkeypatch.setattr(ledger, "load", lambda name: rows + mine)
     text = scoreboard.summary()
     assert "8 ideas scored so far" in text and "Finds read on cards: 3" in text and "found without an assignment: 1, 100% right" in text
+
+
+@pytest.mark.parametrize("said,rows,symbol", [
+    ("Vopak", [("AEGISVOPAK.NS", "Aegis Vopak Terminals Limited"), ("VPK.AS", "Koninklijke Vopak N.V.")], "VPK.AS"),
+    ("Siemens", [("ENR.DE", "Siemens Energy AG"), ("SIE.DE", "Siemens Aktiengesellschaft")], "SIE.DE"),
+    ("AJ Lucas", [("AJL.XA", "AJ Lucas Group Limited"), ("AJL.AX", "AJ Lucas Group Limited")], "AJL.AX"),
+    ("Mapp Biopharmaceutical (private)", [("MAPP", "Mapp Digital Inc.")], ""), ("243070", [("243070.KQ", "HUONS CO.,LTD.")], "243070.KQ"),
+    ("Air", [("AIR", "AAR Corp."), ("AIR.PA", "Airbus SE")], ""), ("Dangote Cement", [], "")])
+def test_a_company_named_in_words_gets_its_symbol_or_none(monkeypatch, said, rows, symbol):
+    from tradebot import company
+    monkeypatch.setattr(company, "_get", lambda path, **k: {"quotes": [{"symbol": s, "longname": n, "quoteType": "EQUITY", "exchDisp": "X"} for s, n in rows]})
+    assert company.symbol_for(said) == symbol
+
+
+def test_the_ruler_sets_the_money_against_the_company(monkeypatch):
+    from tradebot import company, market, simbroker
+    day = db.utcnow() - dt.timedelta(days=1)
+    b = [{"t": day - dt.timedelta(days=90 - n), "o": 10, "h": 10, "l": 10, "c": 10.0 + n / 10, "v": 1e6} for n in range(90)]
+    monkeypatch.setattr(market, "bars", lambda s, r="3mo", i="1d": b)
+    monkeypatch.setattr(market, "name", lambda s: "Glue AG")
+    monkeypatch.setattr(market, "chart", lambda s, **k: {"meta": {"regularMarketPrice": 1.25}})
+    monkeypatch.setattr(simbroker, "fx_to_usd", lambda s: 1.25)
+    monkeypatch.setattr(readers, "_done", lambda b, s: b)
+    row = lambda kind, v, cur="EUR": {"meta": {"type": [kind]}, kind: [None, {"asOfDate": "2026-09-30", "currencyCode": cur, "reportedValue": {"raw": v}}]}
+    monkeypatch.setattr(company, "_get", lambda path, **k: {"timeseries": {"result": [row("trailingOperatingRevenue", 80e6), row("annualOperatingRevenue", 70e6), row("quarterlyOrdinarySharesNumber", 1e7),
+                                                                                         {"meta": {"type": ["quarterlyTotalDebt"]}}]}})
+    said = company.company("GLUE.DE", (day - dt.timedelta(days=4)).strftime("%Y-%m-%d"), 5e6)
+    assert "sales of twelve months $100 million" in said and "5% of its yearly sales" in said and "market value $236 million" in said and "since the last close before" in said
+    assert "sales of the year" not in said and "yearly sales $100 million" in company.short("GLUE.DE")
+
+
+def test_no_market_value_where_a_us_share_stands_for_several(monkeypatch):
+    from tradebot import company, market, simbroker
+    monkeypatch.setattr(market, "bars", lambda s, r="3mo", i="1d": [{"t": db.utcnow(), "c": 85.0, "v": 1}] * 30)
+    monkeypatch.setattr(market, "chart", lambda s, **k: {"meta": {"regularMarketPrice": .14}})
+    monkeypatch.setattr(simbroker, "fx_to_usd", lambda s: 1.0)
+    monkeypatch.setattr(company, "reported", lambda s: {"quarterlyOrdinarySharesNumber": {"value": 2e10, "day": "2026-09-30", "cur": "CNY"}})
+    assert "value" not in company.size("BABA") and company.size("BABA")["home_shares"] == 2e10
+
+
+def test_a_refusal_by_yahoo_is_said_and_not_taken_for_an_unknown_company(monkeypatch):
+    from tradebot import company
+    monkeypatch.setattr(company.time, "sleep", lambda s: None)
+    monkeypatch.setattr(company, "_kept", {})
+    monkeypatch.setattr(company.httpx, "get", lambda *a, **k: type("R", (), {"status_code": 429})())
+    assert "says nothing about" in company.company("Capstone Copper") and company.symbol_for("Capstone Copper") == ""

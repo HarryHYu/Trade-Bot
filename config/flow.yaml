@@ -35,8 +35,8 @@ boxes:
   - {key: what, must: text, ask: "What is happening, in one sentence with its key number or name. The thing itself, not what it might mean. If the story is older than two weeks: what is new about it now, that is the find."}
   - {key: source, must: url, ask: "The web address of the first-hand source: the filing, the agency, the data series, the company, the person who was there. A news article only if there is nothing closer."}
   - {key: seen, must: date, ask: "The day it first became public anywhere, as YYYY-MM-DD. Not the day of the article you read. In an older story: the day of the new part."}
-  - {key: link, must: text, ask: "How it reaches this company's money, step by step: who pays whom less or more. If it runs through another company, name that company and the contract, product or loan."}
-  - {key: size, must: sourced, ask: "How big it is for this company: the share of its sales, profit, loans, assets or shares that is touched, in percent or money, with the web address of the source. Only the part this event touches: the 92 cancelled flights, not the whole airline."}
+  - {key: link, must: text, ask: "How it reaches this company's money, step by step: who pays whom less or more. Begin with 'own event' if it happens to this company itself. If it happens to another company or place: the very plant, port, part, contract or loan that ties the two, with the web address of a paper that shows THIS tie. 'Is a customer' or 'same trade' is not enough: the force majeure at South Africa's container ports never touched Exxaro, whose coal leaves through another port."}
+  - {key: size, must: sourced, ask: "How big it is for this company: the money at stake as an amount, with the web address it comes from, from which day it is paid, and what share of its yearly sales or its market value that is (tool: company, with amount_usd). Only the part this event touches: the 92 cancelled flights, not the whole airline. No amount anywhere: the share of its business that hangs on it, with the address."}
   - {key: against, must: text, ask: "The strongest fact that speaks against it: already paid for, insured, hedged, guaranteed, announced before, or denied by somebody who knows."}
   - {key: settles, must: date, none_ok: true, ask: "The next dated event that will show whether it is so, as YYYY-MM-DD and what it is. 'none known' if you looked and there is none."}
 
@@ -46,14 +46,14 @@ questions:
     ask: "What exactly happened, and does the first-hand source on the card say so? Give its number or sentence. If it is only second-hand, say so."
     because: "23 of 268 ideas rested on wrong or old facts"
   - key: company
-    ask: "Is it really this company and this ticker? Name what ties them together."
-    because: "Immunome (IMNM) was marked down for the failed trial of Immunic (IMUX)"
+    ask: "Is it really this company and this ticker? If the event happened to somebody else: which plant, port, part, contract or loan ties the two, and does a paper show it for this very event?"
+    because: "Immunome (IMNM) was marked down for the failed trial of Immunic (IMUX). 27 of 74 reasons that ran through a second company came true, against half of the others: a hint, it missed the pass mark (p 0.035, asked for 0.02)"
   - key: new
     ask: "When did it become public, how many full sessions have traded since, and who could already have known?"
     because: "74 of 154 right reasons were already in the price"
   - key: money
-    ask: "Follow the money to this company: who pays whom less or more, and what share of its sales, profit, loans, assets or shares is that?"
-    because: "51 ideas had a real event and the wrong link: a lender with 1% of its assets in the bankruptcy, a parent that did not owe the debt"
+    ask: "Follow the money to this company: who pays whom less or more, from which day on, and what share of its sales, profit, loans, assets or shares is that?"
+    because: "51 ideas had a real event and the wrong link: a lender with 1% of its assets in the bankruptcy, a parent that did not owe the debt. Digi Power X was bought for $74M a year 'from January', of which $34M only starts in June 2027"
   - key: worth
     ask: "From that share: by how much should the stock move, how much has it moved since the last close before the news, and what is left? Write the sum."
     because: "'priced in' was the least reliable reason for a rejection: 12 of 32 wrong ones, mostly without a look at the price"

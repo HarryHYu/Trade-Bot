@@ -18,7 +18,7 @@ import httpx
 from pydantic import BaseModel, Field, create_model
 from sqlalchemy import func
 
-from . import cards, datatools, pulse
+from . import cards, company, datatools, notices, papers, pulse
 from .config import get_settings, load_yaml
 from .db import Card, Item, Lead, Mission, select, session, utcnow
 from .llm import CutShort, claude
@@ -36,21 +36,34 @@ def allowance_left() -> float:
 
 # ---------- free tools for explorers ----------
 
-def news_search(q: str, n: int = 15) -> str:
-    """Bing News (direct article URLs) plus Google News headlines."""
+# Google News has an edition for each of these, in its own language: the local paper where the plant stands, not the wire story a day later.
+EDITIONS = {"US": "en-US", "GB": "en-GB", "AU": "en-AU", "CA": "en-CA", "IN": "en-IN", "IE": "en-IE", "NZ": "en-NZ", "ZA": "en-ZA", "NG": "en-NG", "KE": "en-KE", "SG": "en-SG", "PH": "en-PH", "PK": "en-PK", "MY": "ms-MY",
+            "DE": "de", "AT": "de", "CH": "de", "FR": "fr", "BE": "nl", "NL": "nl", "IT": "it", "ES": "es", "PT": "pt-PT", "BR": "pt-BR", "MX": "es-419", "AR": "es-419", "CL": "es-419", "CO": "es-419", "PE": "es-419",
+            "PL": "pl", "CZ": "cs", "SK": "sk", "HU": "hu", "RO": "ro", "BG": "bg", "GR": "el", "TR": "tr", "RS": "sr", "SE": "sv", "NO": "no", "DK": "da", "FI": "fi-FI", "UA": "uk", "RU": "ru",
+            "JP": "ja", "KR": "ko", "TW": "zh-TW", "HK": "zh-HK", "CN": "zh-CN", "ID": "id", "VN": "vi", "TH": "th", "IL": "he", "EG": "ar", "SA": "ar", "AE": "ar"}
+_CEID = {"zh-TW": "zh-Hant", "zh-HK": "zh-Hant", "zh-CN": "zh-Hans", "pt-BR": "pt-419", "pt-PT": "pt-150", "es-419": "es-419"}
+
+
+def news_search(q: str, country: str = "US", days: int = 0, n: int = 15) -> str:
+    """Bing News (direct article URLs) plus Google News headlines, in the edition of a country, of the last days only if asked."""
     import feedparser
+    at = {"UK": "GB"}.get(country.upper().strip(), country.upper().strip()) if country else "US"
+    if at not in EDITIONS:
+        return f"no edition for {country}. There are: {', '.join(EDITIONS)}"
+    lang, days = EDITIONS[at], max(int(days or 0), 0)
     out = []
     try:
-        r = httpx.get("https://www.bing.com/news/search", params={"q": q, "format": "rss"}, headers=UA, timeout=20)
+        r = httpx.get("https://www.bing.com/news/search", params={"q": q, "format": "rss"} | ({"cc": at, "setmkt": f"{lang[:2]}-{at}"} if at != "US" else {}) | ({"qft": f'interval="{7 if days == 1 else 8 if days <= 7 else 9}"'} if days else {}),
+                      headers=UA, timeout=20)
         for e in feedparser.parse(r.text).entries[:n]:
             link = urllib.parse.parse_qs(urllib.parse.urlparse(e.get("link", "")).query).get("url", [e.get("link", "")])[0]
             out.append(f"- {e.get('published', '')[:16]} | {e.get('title', '')} | {link}")
     except Exception as ex:
         out.append(f"(bing failed: {ex})")
-    url = "https://news.google.com/rss/search?" + urllib.parse.urlencode({"q": q, "hl": "en-US", "gl": "US", "ceid": "US:en"})
+    url = "https://news.google.com/rss/search?" + urllib.parse.urlencode({"q": q + (f" when:{days}d" if days else ""), "hl": lang, "gl": at, "ceid": f"{at}:{_CEID.get(lang, lang.split('-')[0])}"})
     for e in feedparser.parse(httpx.get(url, headers=UA, timeout=20).text).entries[:n]:
         out.append(f"- {e.get('published', '')[:16]} | {e.get('title', '')} | (google redirect, search the title to open)")
-    return "\n".join(out) or "no results"
+    return "\n".join(out) or f"no results in {at}. " + ("In this country the words have to be in its own language." if not lang.startswith("en") else "Other words may help.")
 
 
 def gdelt_search(q: str, timespan: str = "3d", n: int = 25) -> str:
@@ -58,7 +71,9 @@ def gdelt_search(q: str, timespan: str = "3d", n: int = 25) -> str:
     r = httpx.get("https://api.gdeltproject.org/api/v2/doc/doc",
                   params={"query": q, "mode": "artlist", "format": "json", "maxrecords": n, "timespan": timespan,
                           "sort": "datedesc"}, headers=UA, timeout=25)
-    arts = (r.json() if r.text.strip().startswith("{") else {}).get("articles", [])
+    if not r.text.strip().startswith("{"):                  # it answers a visitor who asks too fast with a sentence; until 28 December 2026 that was handed on as "no results"
+        return f"GDELT did not answer the question ({r.text.strip()[:120] or r.status_code}). That is no sign that there is nothing. Use news_search with country."
+    arts = r.json().get("articles", [])
     return "\n".join(f"- {a.get('seendate', '')[:8]} | {a.get('domain', '')} | {a.get('title', '')} | {a.get('url', '')}"
                      for a in arts) or "no results"
 
@@ -67,8 +82,10 @@ def fetch_url(url: str, start: int = 0) -> str:
     """Readable text of a page plus its outbound links, so the explorer can follow them."""
     import trafilatura
     from lxml import html as lh
-    from .sources import safe_get
-    r = safe_get(url, UA)
+    r = papers.fetch(url)
+    if r.content[:1024].lstrip()[:5] == b"%PDF-":
+        text = papers.pdf_text(r.content)
+        return f"URL: {r.url}\n\n{text[start:start + 8000]}" + (f"\n[more text: call again with start={start + 8000}]" if len(text) > start + 8000 else "")
     data = r.text.lstrip()[:1] in ("{", "[")                # a data service: its numbers are what was asked for
     text = r.text[:60000] if data else trafilatura.extract(r.text) or r.text[:3000]
     links = []
@@ -87,7 +104,8 @@ def fetch_url(url: str, start: int = 0) -> str:
         pass
     chunk = text[start:start + 8000]
     more = f"\n[more text: call again with start={start + 8000}]" if len(text) > start + 8000 else ""
-    return f"URL: {r.url}\n\n{chunk}{more}\n\nLINKS:\n" + "\n".join(links)
+    shut = "" if len(text or "") > 400 or start else "\n(This page shows a program little or nothing. Other papers have the same story: search for its headline.)"
+    return f"URL: {r.url}\n\n{chunk}{more}{shut}\n\nLINKS:\n" + "\n".join(links)
 
 
 def steam_players(appid: int) -> str:
@@ -97,18 +115,22 @@ def steam_players(appid: int) -> str:
 
 
 EXPLORER_TOOLS: list[dict[str, Any]] = [
-    {"name": "news_search", "description": "Google News search. Fast, free: use it a lot, with many different phrasings.",
-     "input_schema": {"type": "object", "properties": {"q": {"type": "string"}}, "required": ["q"]}},
-    {"name": "gdelt_search", "description": "GDELT worldwide news search (all languages, local outlets). timespan like 1d, 3d, 2w.",
+    {"name": "news_search", "description": "News search, fast and free: use it a lot, with many different phrasings. country (two letters, default US) takes the papers of that country, and then the words have to be in its language: "
+     f"{', '.join(EDITIONS)}. days: only the last so many days.",
+     "input_schema": {"type": "object", "properties": {"q": {"type": "string"}, "country": {"type": "string"}, "days": {"type": "integer"}}, "required": ["q"]}},
+    {"name": "gdelt_search", "description": "GDELT worldwide news search (all languages, local outlets). Slow and often out of order: news_search with country is better. timespan like 1d, 3d, 2w.",
      "input_schema": {"type": "object", "properties": {"q": {"type": "string"}, "timespan": {"type": "string"}}, "required": ["q"]}},
     {"name": "fetch_url", "description": "Read any web page: returns its text and its outbound links. Follow links that look like primary sources or new leads. Use start to page long pages.",
      "input_schema": {"type": "object", "properties": {"url": {"type": "string"}, "start": {"type": "integer"}}, "required": ["url"]}},
     {"name": "steam_players", "description": "Current concurrent players for a Steam app id.",
      "input_schema": {"type": "object", "properties": {"appid": {"type": "integer"}}, "required": ["appid"]}},
     pulse.TOOL,
+    notices.TOOL,
+    company.TOOL,
     *datatools.TOOL_DEFS,
 ]
-_FUNCS = {"news_search": news_search, "gdelt_search": gdelt_search, "fetch_url": fetch_url, "steam_players": steam_players, "whats_moving": pulse.whats_moving}
+_FUNCS = {"news_search": news_search, "gdelt_search": gdelt_search, "fetch_url": fetch_url, "steam_players": steam_players, "whats_moving": pulse.whats_moving,
+          "company_notices": notices.company_notices, "company": company.company}
 
 
 def run_tool(name: str, inp: dict[str, Any]) -> str:
@@ -133,8 +155,6 @@ You are free to send them anywhere, with three habits:
 - Do not go back to a story that is on the list of the last three days, unless something NEW and dated has happened to it since; then say in whats_new what
   and when. In December 2026 four missions in five went back to a story of the three days before and found what was known already. Missions that go back
   without such a fact are struck out by code.
-- Make links: look at what the scouts found lately and at the strange things below, and put two of them together that nobody has put together (kind 'link').
-  Say what would have to be true if they belong together, and let the explorer find out.
 
 Kinds: 'event' (a happening), 'theme' (a trend or area), 'security' (one company deep-dive), 'chain' (map who gains/loses around a driver), 'sweep' (broad scan
 of an area: small caps moving on no news, a country's business press, a niche community), 'link' (two facts that may belong together). Another half of the
@@ -161,13 +181,18 @@ you look. If ten newspapers have it, it is not what you are looking for.
 
 How:
 - You get a place to begin and a way of looking. They are only there so that not everybody starts in the same spot: drop them the moment something better turns up.
-- Follow what surprises you, link by link, for as long as it stays interesting. When it turns out to be ordinary, leave it and start somewhere else. Go as far as
-  you like.
-- Go to where it is counted or written down first: the register, the docket, the tender, the notice, the price list, the timetable, the data series, the forum of the
-  people who do the work, in the local language. An article about it is only a pointer.
+- Follow what surprises you, link by link, for as long as it stays interesting. When it turns out to be ordinary, leave it and start somewhere else, at once. You have time
+  for four or five starts; most scouts give up after one or two.
+- Everybody who does this job reads the same English headlines, and so everybody finds the same stories. Do not. Look where a thing is counted or written down first, in its
+  own language: `company_notices` (what companies had to tell their own stock exchange today, in ten places from Seoul to Oslo), `news_search` with `country` and `days` (the
+  local papers of 55 countries: write the words in the language of that country, you can read them all), the register, the docket, the tender, the price list, the timetable,
+  the data series, the forum of the people who do the work. PDFs are opened for you. An English article is only a pointer.
 - Then ask what follows from it, step by step: who pays for this, who sells more, who is stuck, who has to replace, insure, refund or hoard something? Walk along
-  the chain until you reach a company that is listed somewhere, on any exchange in the world, and find out how much it matters to that company. If you reach none,
-  report the find all the same.
+  the chain until you reach a company that is listed somewhere, on any exchange in the world. If you reach none, report the find all the same.
+- Then ask who it is BIG for. The first name that comes to mind is nearly always a giant to whom it is nothing: of the first finds the desk read, nearly half were true and failed
+  on that alone. Put the companies along the chain through `company`, with the money at stake, and walk on to the small one: the only supplier, the customer who has no other, the
+  landlord, the lender, the maker of the one part, the rival next door, in whatever country it is listed. What happens in one country is often bigger for a company in another,
+  and nobody has written that down.
 - Try to break it before you report it: is it really new, is it really this company, has somebody already paid for it?
 
 One real find is worth more than five so-so ones, and an honest "nothing today" is worth more than an ordinary story dressed up."""
@@ -176,11 +201,12 @@ EXPLORER_SYSTEM = """You are a research explorer for a trading desk. You get a m
 NOT limited to it: dig very deep. Cover the main ground first (the key facts, numbers, dates, who is involved), then
 follow the rabbit holes: open the links in what you read, chase primary sources (company announcements, filings,
 government and regulator pages, official data, trackers, local press, niche communities), and pull on anything
-surprising even if it leads somewhere new. Search many different phrasings and languages; use fetch_url on the best
-results and follow their links. Note every listed company that is touched, on any exchange, and how. If it is touched
+surprising even if it leads somewhere new. Search many different phrasings, and in the language of the place where it happens (`news_search` with
+`country` and `days`, `company_notices`); use fetch_url on the best results and follow their links, PDFs too. Note every listed company that is touched, on any exchange, and how. If it is touched
 through another company as its supplier, customer, lender, landlord or owner, look up how much: which share of its own
 sales, loans or profit hangs on that company, with the source. If you cannot find it, write "size not found"; never
-estimate it. For a rival, name the product or market where the two compete."""
+estimate it. For a rival, name the product or market where the two compete. Do not stop at the big name: put the companies along the chain through
+`company`, with the money at stake, and look for the one it is big for, however small and wherever it is listed."""
 
 RULES = """
 Rules: record facts with their source URL and date; mark anything second-hand or unverified; never invent numbers,

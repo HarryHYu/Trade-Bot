@@ -1,0 +1,209 @@
+"""The ruler: how big is this company, what is one percent of it, and what has the price done. For any stock in the world, by name or symbol.
+
+Scouts had nothing of the kind until 28 December 2026. Of their first 313 finds 118 named no stock and 63 of 141 in one day had no size, and 43 of the 96 answers the
+readers gave said "too small for this company": true, odd facts, handed over for the first big name on the way, where they come to a tenth of a percent of a year's sales."""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import re
+import time
+from typing import Any
+
+import httpx
+
+from . import market
+
+UA = {"User-Agent": "Mozilla/5.0"}
+FACTS = {"trailingOperatingRevenue": "sales of twelve months", "annualOperatingRevenue": "sales of the year", "trailingNetIncome": "net profit of twelve months", "annualNetIncome": "net profit of the year",
+         "quarterlyCashCashEquivalentsAndShortTermInvestments": "cash", "quarterlyTotalDebt": "debt", "quarterlyOrdinarySharesNumber": "shares", "annualOrdinarySharesNumber": "shares"}
+# Second listings of the same share, where hardly anything trades.
+_SIDE = re.compile(r"\.(?:F|SG|DU|HM|MU|BE|HA|VI|XC|XD|XA|IL|NE|BA|MX|SA|TI|PR)$")
+_SYMBOL = re.compile(r"\^?[A-Z0-9]{1,10}(?:[.\-][A-Z0-9]{1,4})?")
+
+
+# What says nothing about which company it is.
+_FORM = set("""inc incorporated ltd limited plc corp corporation co company group groupe holding holdings the sa ag nv se spa ab asa oyj as kgaa gmbh llc lp trust and of public bhd tbk pt pjsc qpsc
+kk class ordinary shares adr ads stock listed aktiengesellschaft aktiebolag koninklijke publ international""".split())
+_kept: dict[str, tuple[float, Any]] = {}
+
+
+def _get(path: str, **params: Any) -> Any:
+    """Remembered for half a day: a dozen scouts measure the same companies, and Yahoo refuses whoever asks too fast."""
+    key = path + json.dumps(params if "period1" not in params else {"type": params["type"]}, sort_keys=True)
+    hit = _kept.get(key)
+    if hit and time.time() - hit[0] < 43200:
+        return hit[1]
+    why = ""
+    for n in range(4):
+        if n:
+            time.sleep(1.5 * n)
+        try:
+            r = httpx.get(f"https://{market.HOSTS[n % 2]}.finance.yahoo.com{path}", params=params, headers=UA, timeout=15)
+            if r.status_code == 200:
+                if len(_kept) > 3000:
+                    _kept.clear()
+                _kept[key] = (time.time(), r.json())
+                return _kept[key][1]
+            why = f"answer {r.status_code}"
+            if r.status_code == 404:
+                break
+        except Exception as e:
+            why = type(e).__name__
+    raise LookupError(f"Yahoo gave no answer ({why})")
+
+
+def find(name: str) -> list[dict[str, str]]:
+    """Listed companies and funds of that name, the main listing first."""
+    q = _get("/v1/finance/search", q=" ".join(name.split())[:80], quotesCount=8, newsCount=0).get("quotes") or []
+    out = [{"symbol": x["symbol"], "name": x.get("longname") or x.get("shortname") or "", "where": x.get("exchDisp") or x.get("exchange") or ""}
+           for x in q if x.get("symbol") and x.get("quoteType") in ("EQUITY", "ETF")]
+    return sorted(out, key=lambda x: bool(_SIDE.search(x["symbol"])) + ("OTC" in x["where"].upper()))
+
+
+def symbol_for(text: str) -> str:
+    """The Yahoo symbol of a company that somebody named in words, or of a bare foreign code. Rather none than another company's: every word of the name has to be in the name Yahoo has for it."""
+    said = " ".join(re.sub(r"\([^)]*\)|\[[^\]]*\]", " ", text or "").split())[:80]
+    key = lambda x: {w for w in re.findall(r"[^\W_]+", x.lower().replace("'s", "")) if w not in _FORM and (len(w) > 1 or w.isdigit())}
+    want = key(said)
+    if not want:
+        return ""
+    try:
+        rows = find(said)
+    except LookupError:
+        return ""
+    if re.fullmatch(r"\d{4,6}", said):
+        same = {x["symbol"] for x in rows if x["symbol"].split(".")[0] == said}
+        return same.pop() if len(same) == 1 else ""
+    if len(max(want, key=len)) < 4:
+        return ""
+    more = [(len(key(x["name"]) - want), x["symbol"]) for x in rows if want <= key(x["name"])]        # "Vopak" is Koninklijke Vopak, not Aegis Vopak Terminals
+    return min(more, key=lambda x: x[0])[1] if more and min(more)[0] <= 1 else ""
+
+
+def reported(symbol: str) -> dict[str, dict[str, Any]]:
+    """The latest reported figure of each kind, with its day and its currency. Empty for a fund, and for what Yahoo does not have."""
+    now = int(time.time())
+    out: dict[str, dict[str, Any]] = {}
+    for x in (_get(f"/ws/fundamentals-timeseries/v1/finance/timeseries/{symbol}", type=",".join(FACTS), period1=now - 3 * 365 * 86400, period2=now)
+              .get("timeseries") or {}).get("result") or []:
+        kind = (x.get("meta") or {}).get("type", [""])[0]
+        rows = [y for y in x.get(kind) or [] if y and (y.get("reportedValue") or {}).get("raw") is not None]
+        if kind in FACTS and rows:
+            y = max(rows, key=lambda y: y["asOfDate"])
+            out[kind] = {"value": float(y["reportedValue"]["raw"]), "day": y["asOfDate"], "cur": y.get("currencyCode") or ""}
+    for new, old in (("trailingOperatingRevenue", "annualOperatingRevenue"), ("trailingNetIncome", "annualNetIncome"), ("quarterlyOrdinarySharesNumber", "annualOrdinarySharesNumber")):
+        if new in out and old in out:
+            out.pop(old if out[new]["day"] >= out[old]["day"] else new)
+    return out
+
+
+_rates: dict[str, tuple[float, float]] = {}
+
+
+def rate(cur: str) -> float:
+    """Dollars for one unit of a currency."""
+    if cur == "USD":
+        return 1.0
+    hit = _rates.get(cur)
+    if not hit or time.time() - hit[0] > 3600:
+        r = float(market.chart(f"{cur}USD=X", range="1d")["meta"]["regularMarketPrice"])
+        if not r > 0:
+            raise LookupError(f"no exchange rate for {cur}")
+        hit = _rates[cur] = (time.time(), r)
+    return hit[1]
+
+
+def money(x: float) -> str:
+    for n, unit in ((1e9, "billion"), (1e6, "million")):
+        if abs(x) >= n:
+            return f"${x / n:,.{2 if abs(x) < 10 * n else 1 if abs(x) < 100 * n else 0}f} {unit}"
+    return f"${x:,.0f}"
+
+
+def size(symbol: str) -> dict[str, Any]:
+    """In dollars: value, sales, profit, cash, debt, with their days. `value` is left out where the count of shares and the price do not belong together."""
+    from .simbroker import fx_to_usd
+    b = market.bars(symbol, "3mo")
+    try:
+        got = reported(symbol)
+    except LookupError:                       # the price alone is still worth having
+        got = {}
+    out: dict[str, Any] = {"price": b[-1]["c"] * fx_to_usd(symbol), "bars": b}
+    for kind, x in got.items():
+        if "Shares" in kind:
+            abroad = "." not in symbol and x["cur"] not in ("", "USD")         # one US share of a foreign company often stands for several of its own, or for a part of one
+            out["shares" if not abroad else "home_shares"] = x["value"]
+            if not abroad:
+                out["value"] = x["value"] * out["price"]
+        else:
+            key = "sales" if "Revenue" in kind else "profit" if "Income" in kind else "debt" if "Debt" in kind else "cash"
+            out[key], out[key + "_day"], out[key + "_kind"] = x["value"] * rate(x["cur"] or "USD"), x["day"], FACTS[kind]
+    return out
+
+
+def short(symbol: str, since: dt.date | None = None) -> str:
+    """The same in one line, for whoever compares many."""
+    s = size(symbol)
+    c, L = [x["c"] for x in s["bars"]], [f"worth {money(s['value'])}" if s.get("value") else "value not known"]
+    L += [f"yearly sales {money(s['sales'])}"] if s.get("sales") else []
+    L += [f"net profit {money(s['profit'])}"] if "profit" in s else []
+    L += [f"price {(c[-1] / c[-6] - 1) * 100:+.0f}% in 5 sessions"] if len(c) > 5 else []
+    before = [x["c"] for x in s["bars"] if since and x["t"].date() < since]
+    L += [f"{(c[-1] / before[-1] - 1) * 100:+.1f}% since the news"] if before else []
+    return ", ".join(L)
+
+
+def company(name_or_symbol: str, since: str = "", amount_usd: float | None = None) -> str:
+    """What the tool answers. `amount_usd`: the money at stake, set against sales and value."""
+    from .readers import quote
+    asked, found = " ".join((name_or_symbol or "").split()), []
+    symbol = asked.upper() if _SYMBOL.fullmatch(asked.upper()) and (asked.isupper() or "." in asked or any(ch.isdigit() for ch in asked)) else ""
+    if symbol:
+        try:
+            market.bars(symbol, "5d")
+        except market.Unknown:
+            symbol = ""
+    if not symbol:
+        try:
+            found = find(asked)
+        except LookupError as e:
+            return f"{e}. That says nothing about {asked}: ask again later, or give its Yahoo symbol"
+        if not found:
+            return json.dumps({"asked": asked, "answer": "no listed company or fund of that name. It may be private, or listed under its parent's name: look up who owns it"})
+        symbol = found[0]["symbol"]
+    s = size(symbol)
+    b, L = s["bars"], [f"{symbol}: {market.name(symbol)}"]
+    say = [f"market value {money(s['value'])}" if s.get("value") else "market value not known" + (": a US share of a foreign company, ask for the listing at home" if s.get("home_shares") else "")]
+    say += [f"{s[k + '_kind']} {money(s[k])} (to {s[k + '_day']})" for k in ("sales", "profit", "cash", "debt") if k in s]
+    L.append("; ".join(say))
+    one = [f"1% of its {w} is {money(s[k] / 100)}" for k, w in (("sales", "yearly sales"), ("value", "market value")) if s.get(k, 0) > 0]
+    if one:
+        L.append("; ".join(one))
+    if amount_usd:
+        part = [f"{100 * amount_usd / s[k]:.2g}% of its {w}" for k, w in (("sales", "yearly sales"), ("value", "market value")) if s.get(k, 0) > 0]
+        if part:
+            L.append(f"{money(float(amount_usd))} is " + " and ".join(part))
+    c = [x["c"] for x in b]
+    back = lambda n: f"{(c[-1] / c[-1 - n] - 1) * 100:+.1f}% in {n} session{'s' if n > 1 else ''}" if len(c) > n else ""
+    L.append(f"price {c[-1]:.4g} on {b[-1]['t']:%Y-%m-%d}: " + ", ".join(x for x in map(back, (1, 5, 20, 60)) if x))
+    if since:
+        try:
+            before = [x for x in b if x["t"].date() < dt.date.fromisoformat(since[:10])]
+            L.append(f"since the last close before {since[:10]}: {(c[-1] / before[-1]['c'] - 1) * 100:+.1f}%" if before else f"{since[:10]} is further back than the prices looked at")
+        except ValueError:
+            L.append("since: give a day as YYYY-MM-DD")
+    try:
+        q = quote(symbol)
+        L.append(f"trades {money(q[1]['dv'])} a day, an ordinary day moves it {q[1]['swing']:.1f}%" if q else "too little trading, too low a price or too short a history for the desk to buy it: name it all the same")
+    except Exception:
+        pass
+    if len(found) > 1:
+        L.append("others of that name: " + "; ".join(f"{x['symbol']} {x['name']} ({x['where']})" for x in found[1:5]))
+    return "\n".join(L)
+
+
+TOOL = {"name": "company", "description": "The ruler. For any listed company in the world, by name or Yahoo symbol: its symbol, market value, yearly sales, profit, cash and debt in dollars, what 1% of it is, what the "
+        "price has done, and whether the desk can trade it. Give amount_usd to have the money at stake set against its sales and value, and since (YYYY-MM-DD) for the move since the news. Costs nothing: use it "
+        "for every company on the way, to find the one that is hit hardest for its size.",
+        "input_schema": {"type": "object", "properties": {"name_or_symbol": {"type": "string"}, "since": {"type": "string"}, "amount_usd": {"type": "number"}}, "required": ["name_or_symbol"]}}

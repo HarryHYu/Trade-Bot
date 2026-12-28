@@ -21,7 +21,11 @@ def _get(url: str, **params: Any) -> Any:
     """With an end to it: a source that drips would otherwise hold an explorer for ever."""
     from .sources import safe_get
     at = str(httpx.URL(url, params=params)) if params else url
-    r = safe_get(at, UA, seconds=30)
+    try:
+        r = safe_get(at, UA, seconds=30)
+    except httpx.TransportError:                # hung up on: once more. A name that leads into our own network is a ValueError and ends here
+        time.sleep(1)
+        r = safe_get(at, UA, seconds=30)
     if r.status_code == 429:                    # asked too fast: once more, slowly
         time.sleep(PAUSE)
         r = safe_get(at, UA, seconds=30)

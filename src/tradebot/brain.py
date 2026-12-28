@@ -41,6 +41,12 @@ For each item decide:
 Be harsh. Most items are noise; noise gets materiality near 0. Never invent tickers. Prefer drivers measurable in first-hand data."""
 
 
+NOTICE = """
+
+This is a company's own notice to its stock exchange, first-hand, and seldom written about in English. Answer in English. The company's own holders have read it; so ask who ELSE it hits: a customer, supplier, rival,
+lender or insurer, above all one listed in another country, and name it in tickers next to the company if you are sure of it. A form, a routine step or a small sum: materiality 0."""
+
+
 class TriageOut(BaseModel):
     kind: Literal["witness", "analysis", "recap_or_promo", "rumour", "official", "data"]
     tickers: list[str]
@@ -66,7 +72,7 @@ def triage_pending(limit: int = 200) -> int:
     for it in items:
         out = f"{it.published_at:%d %b %Y}" if it.published_at else "date unknown"
         body = (f"PUBLISHED: {out}, TODAY: {utcnow():%d %b %Y}\nSOURCE: {it.source} (tier {it.source_tier})\nTITLE: {it.title}\n"
-                f"META: {json.dumps(it.meta)[:500]}\n\n{it.text[:6000 if it.source.startswith('sec/') else 3000]}")
+                f"META: {json.dumps(it.meta, ensure_ascii=False)[:500]}\n\n{it.text[:6000 if it.source.startswith('sec/') else 3000]}" + NOTICE * it.source.startswith("notices/"))
         try:
             t = claude().parse("triage", s.triage_model, TRIAGE_SYSTEM, body, TriageOut, max_tokens=2000)
         except Exception as e:

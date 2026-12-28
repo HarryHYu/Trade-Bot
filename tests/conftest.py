@@ -9,7 +9,7 @@ import pytest
 
 os.environ.setdefault("NOTES_DIR", tempfile.mkdtemp())        # what the bot writes down must not land in the checkout
 
-from tradebot import borrow, cash, ledger, market, simbroker, telegram
+from tradebot import borrow, cash, company, ledger, market, simbroker, telegram
 
 REAL_SPLITS = market.splits
 REAL_CASH = cash.look
@@ -30,7 +30,9 @@ def no_network():
         raise httpcore.ConnectError(f"no network in tests: {host}")
     with pytest.MonkeyPatch.context() as m:
         m.setattr(httpcore.SyncBackend, "connect_tcp", refuse)
-        m.setattr(market, "time", types.SimpleNamespace(time=time.time, sleep=lambda s: None))           # its pauses between tries took a minute of every run
+        for x in (market, company):
+            m.setattr(x, "time", types.SimpleNamespace(time=time.time, sleep=lambda s: None))           # their pauses between tries took a minute of every run
+        m.setattr(company, "_kept", {})
         yield
 
 
