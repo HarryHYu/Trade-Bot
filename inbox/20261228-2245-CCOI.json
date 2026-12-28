@@ -1,0 +1,86 @@
+{
+ "ticker": "CCOI",
+ "security_type": "telecom",
+ "direction": "short",
+ "driver": "Cogent (CCOI) told the SEC on 28 December that it has a new finance committee, two new directors paid $50,000 a month each to look after its financing, and has hired Evercore and Latham & Watkins to go through possible financial transactions.",
+ "mechanism": "Directors and advisers of this kind are hired when a company wants to talk to its lenders. New shares, a swap of debt into shares or a costly new loan all leave less for today's holders. The share is up 70% from its low of 15 December ($2.46 to $4.18). Both of the bot's readers wanted this short on 28 December, each by itself; it was dropped only because the bot assumed that a share under $5 cannot be borrowed. The real list has 3.7 million shares at 1.5% a year. Since tonight the list decides: 45 earlier shorts of this kind made 3.5% each against the other cases of the day in five sessions, after costs.",
+ "probability": 0.61,
+ "expected_move_pct": 13,
+ "horizon_days": 7,
+ "tier": "small",
+ "entry_limit": 3.8,
+ "time_stop_days": 5,
+ "max_borrow_fee_pct": 20,
+ "exits": {
+  "stop_atr_mult": 3.5,
+  "breakeven_at_r": 99,
+  "trail_activate_r": 99,
+  "max_position_pct": 0.8
+ },
+ "not_before": "2026-12-28T22:45Z",
+ "enter_by": "2026-12-29T16:00Z",
+ "checks": [
+  {
+   "name": "real_and_size",
+   "verdict": "pass",
+   "reasoning": "It is in the company's own 8-K of 28 December: finance committee of three, two 'independent financing directors', Evercore and Latham hired."
+  },
+  {
+   "name": "noticed",
+   "verdict": "concern",
+   "reasoning": "Everybody knows that Cogent has a lot of debt: the share stood near $4.40 in mid-November and at $2.46 on 15 December. New is that the board now prepares for it."
+  },
+  {
+   "name": "transmission",
+   "verdict": "concern",
+   "reasoning": "The filing does not say what is being looked at. A sale of parts of the company without new shares would help holders."
+  },
+  {
+   "name": "reversal",
+   "verdict": "concern",
+   "reasoning": "The share moves 9% on an ordinary day and rose 37% on 16 December. A short can be caught by such a day."
+  },
+  {
+   "name": "override",
+   "verdict": "concern",
+   "reasoning": "An asset sale, a new loan without new shares or a buyer would end the idea. Many are short already."
+  },
+  {
+   "name": "reaction",
+   "verdict": "pass",
+   "reasoning": "Closed at $4.18 on 28 December, unchanged from the days before: the filing has not moved it yet."
+  }
+ ],
+ "catalysts": [
+  "29 December: first full session with the filing known",
+  "5 January: planned exit after five sessions"
+ ],
+ "kill_criteria": [
+  "An asset sale, refinancing or offer for the company without new shares",
+  "The loan of the shares costs more than 20% a year at the opening"
+ ],
+ "monitor": [
+  "Cogent Communications CCOI refinancing",
+  "Cogent Communications lenders restructuring",
+  "Cogent Communications asset sale"
+ ],
+ "diligence": {
+  "filings_reviewed": "The 8-K of 28 December in the words of two services that copy filings; both readers of the bot read the filing itself.",
+  "earnings_quality": "Not looked at again.",
+  "product_scope": "Internet lines and data centres, with the former Sprint network.",
+  "buyer_channel": "Not looked at.",
+  "materiality": "The whole value of the share depends on how the debt is dealt with.",
+  "competition": "Not looked at.",
+  "consensus_and_guidance": "Not looked at.",
+  "unverified": [
+   "What the committee is really looking at",
+   "How many shares are sold short already"
+  ]
+ },
+ "sources": [
+  "https://www.sec.gov/Archives/edgar/data/1158324/000110465926141021/tm2632785d1_8k.htm",
+  "https://www.tipranks.com/news/company-announcements/cogent-comms-appoints-independent-directors-forms-finance-committee",
+  "knowledge/replay/2026-12/cheap_shorts.md"
+ ],
+ "summary": "Cogent has hired advisers and two well-paid directors just for its financing. That is what companies do before they talk to their lenders, and holders of the share usually pay for it. The share is up 70% in two weeks. Small short (0.8% of the account) from tomorrow's US opening, out after five sessions. Right if news of new shares, a debt swap or talks with lenders pushes it down; if it only falls with the market, that is luck."
+}
