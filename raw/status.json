@@ -1,27 +1,27 @@
 {
- "at": "2026-12-28T15:52:33",
- "started": "2026-12-28T15:50:33",
- "code": "9637e4e9b6",
+ "at": "2026-12-28T16:02:40",
+ "started": "2026-12-28T16:00:40",
+ "code": "8dcd3a9ebc",
  "items_24h": {
   "notices/HK": 270,
   "notices/AU": 166,
-  "notices/NORDIC": 120,
+  "notices/NORDIC": 121,
   "notices/JP": 113,
-  "news/consumer-heat": 101,
-  "news/cyber": 72,
+  "news/consumer-heat": 100,
   "news/strikes": 70,
-  "news/supply-shocks": 64,
+  "news/cyber": 68,
+  "news/supply-shocks": 62,
   "notices/FR": 58,
   "news/Hong Kong AI shares lock-up January 2027": 56,
   "gnews-oil": 53,
   "news/oil-supply": 49,
-  "news/trade-rules": 42,
+  "news/trade-rules": 43,
   "news/chips": 40,
-  "news/box-office": 39,
+  "news/box-office": 38,
   "reuters-business": 36,
   "notices/NO": 34,
   "notices/KR": 30,
-  "news/recalls": 25,
+  "news/recalls": 26,
   "sec/6-K": 25,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
@@ -45,7 +45,7 @@
   "witness/reviewed": 2
  },
  "decisions_24h": {
-  "armed": 1,
+  "armed": 2,
   "card_joined": 83,
   "card_made": 160,
   "card_read": 24,
@@ -54,15 +54,15 @@
   "evaluated": 37,
   "fast_lane": 3,
   "hedge": 2,
-  "inbox_imported": 9,
+  "inbox_imported": 11,
   "lead_dismissed": 8,
   "proposal_blocked": 1,
   "proposed": 4,
   "read_twice": 12,
-  "source_added": 6,
+  "source_added": 9,
   "submitted": 8,
   "thesis_killed": 1,
-  "thesis_opened": 5,
+  "thesis_opened": 6,
   "watch_rechecked": 1
  },
  "spend_24h": {
@@ -131,70 +131,68 @@
    0.017
   ],
   "triage": [
-   1828,
+   1826,
    0.503
   ]
  },
  "items_1h": {
   "notices/FR": 58,
-  "notices/HK": 17,
-  "gnews-oil": 10,
-  "news/strikes": 7,
+  "news/SBS paperboard price increase": 12,
   "news/supply-shocks": 7,
-  "news/consumer-heat": 6,
+  "notices/HK": 6,
+  "gnews-oil": 5,
+  "news/consumer-heat": 5,
+  "news/strikes": 5,
+  "news/Evadale mill restart": 4,
+  "news/Hormuz reopen agreement Iran US": 3,
   "news/collapses": 3,
-  "news/cyber": 3,
   "news/datacenters": 3,
-  "news/Hormuz reopen agreement Iran US": 2,
-  "news/Imperial Brands due diligence": 2,
-  "news/Japan Tobacco Imperial": 2,
+  "news/trade-rules": 3,
   "news/Nvidia receives Nasdaq notice": 2,
-  "news/Strategy 8-K preferred repurchase": 2,
-  "news/municipal bond tax exemption bill": 2,
-  "news/trade-rules": 2,
-  "sec/6-K": 2,
+  "news/cyber": 2,
+  "news/recalls": 2,
+  "notices/NORDIC": 2,
   "gnews-roblox": 1,
-  "news/Bloom Energy 8-K": 1,
-  "news/Bloom Energy 8-K order": 1,
-  "news/CoreWeave equity offering": 1,
   "news/CoreWeave missed payment": 1,
+  "news/Entity List Malaysia Singapore AI server": 1,
   "news/Hafnia TORM distribution payment": 1,
   "news/Hormuz LNG tanker": 1,
-  "news/IREN Mackenzie": 1
+  "news/IREN Mackenzie": 1,
+  "news/IREN financing": 1,
+  "news/Icahn Enterprises exchange offer": 1,
+  "news/Imperial Brands Altria extension": 1
  },
  "leads_1h": {
-  "official/new": 4,
-  "rumour/new": 2,
-  "witness/new": 1
+  "official/new": 3,
+  "rumour/new": 1
  },
  "decisions_1h": {
-  "armed": 1,
+  "armed": 2,
   "card_joined": 3,
-  "card_made": 19,
-  "card_repeat": 1,
-  "inbox_imported": 2,
-  "source_added": 3,
-  "thesis_opened": 1
+  "card_made": 15,
+  "inbox_imported": 4,
+  "source_added": 6,
+  "thesis_opened": 2
  },
  "spend_1h": {
   "direct": [
-   2,
-   0.254
+   1,
+   0.128
   ],
   "dossier": [
-   19,
-   0.038
+   10,
+   0.025
   ],
   "explore": [
-   228,
-   0.664
+   87,
+   0.204
   ],
   "triage": [
-   149,
-   0.039
+   134,
+   0.035
   ]
  },
- "untriaged": 1,
+ "untriaged": 0,
  "missions_24h": {
   "done": 174
  },
@@ -268,6 +266,15 @@
    "dir": "long",
    "tier": "watch",
    "p": 0.3,
+   "move": 15.0,
+   "source": "claude_code"
+  },
+  {
+   "id": 116,
+   "ticker": "APX.AX",
+   "dir": "long",
+   "tier": "watch",
+   "p": 0.45,
    "move": 15.0,
    "source": "claude_code"
   }
@@ -364,7 +371,7 @@
  ],
  "allowance_usd": {
   "day": 25.69,
-  "left": 13.1,
+  "left": 13.09,
   "readers": 3.25,
   "explore": 1.57,
   "evaluate": 0.87,
@@ -397,7 +404,7 @@
   },
   "waiting": 98
  },
- "borrow_list": 18925,
+ "borrow_list": 18921,
  "borrow_lists_abroad": {
   "HK": 705,
   "T": 748,
