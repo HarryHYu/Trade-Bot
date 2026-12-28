@@ -17,7 +17,7 @@ NO_SHORTS = ("TW", "TWO", "KS", "KQ", "NS", "BO")     # Taiwan, Korea, India: In
 #                                 and Taiwan allows no short sale below the last close since 23 November 2026, with the daily quota of borrowed shares used up
 # Other countries whose symbols are plain enough to be sure that a missing one is really missing: Yahoo's ending -> file, and a share that must be in it.
 # If that one is not there, the file is not what we take it for and nothing is concluded from it.
-ABROAD = {"HK": ("hongkong.txt", "700"), "T": ("japan.txt", "7203"), "AX": ("australia.txt", "BHP")}
+ABROAD = {"HK": ("hongkong.txt", ("700",)), "T": ("japan.txt", ("7203",)), "AX": ("australia.txt", ("BHP", "CBA", "CSL", "WBC", "NAB", "RIO", "WES"))}     # one of these must be on it: written as we expect
 ELIGIBLE = "https://www.hkex.com.hk/eng/services/trading/securities/securitieslists/ListOfSecurities.xlsx"
 _cache: dict[str, Any] = {"at": 0.0, "tried": 0.0, "rows": {}}
 _abroad: dict[str, dict[str, Any]] = {}
@@ -104,11 +104,12 @@ def abroad(market: str, max_age: float = 3600) -> dict[str, tuple[float, int]]:
         try:
             text = _download(file)
             rows = parse(text)
-            if sure in rows and "#EOF" in text:
+            there = [x for x in sure if x in rows]
+            if there and "#EOF" in text:
                 c.update(at=time.time(), rows=rows, why="")
             else:
-                c["why"] = f"{len(rows)} rows, {'whole' if '#EOF' in text else 'cut off'}, {sure} {'there' if sure in rows else 'missing'}"
-                log.warning("borrow list %s breaks off or is written differently: %s rows, %s missing", file, len(rows), sure)
+                c["why"] = f"{len(rows)} rows, {'whole' if '#EOF' in text else 'cut off'}, {'/'.join(sure)} {'there' if there else 'missing'}"
+                log.warning("borrow list %s breaks off or is written differently: %s rows, %s", file, len(rows), "looked for " + "/".join(sure))
         except Exception as e:
             c["why"] = type(e).__name__
             log.warning("borrow list %s unavailable: %s", file, type(e).__name__)

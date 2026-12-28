@@ -159,3 +159,12 @@ def test_the_status_says_why_a_list_is_missing(lists, monkeypatch):
     monkeypatch.setattr(borrow, "_download", load)
     st = borrow.state_abroad()
     assert st["HK"] > 0 and st["T"] == "ConnectionResetError" and "rows, cut off, BHP" in st["AX"]
+
+
+def test_one_big_name_is_enough_for_the_australian_list(monkeypatch):
+    """28 December 2026: the list came whole with 199 shares, but BHP was not among them, so every Australian short counted as 'nothing known'."""
+    au = ABROAD.replace("700|HKD|TENCENT", "CBA|AUD|COMMBANK")
+    monkeypatch.setattr(borrow, "_abroad", {})
+    monkeypatch.setattr(borrow, "_loading", {})
+    monkeypatch.setattr(borrow, "_download", lambda f="usa.txt": au)
+    assert borrow.look("CBA.AX") == (0.25, 10000000) and borrow.look("BHP.AX") == (0.0, 0) and borrow.look("700.HK") is None
