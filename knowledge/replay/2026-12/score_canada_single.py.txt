@@ -1,0 +1,98 @@
+
+# ===== RULE.md
+# # RULE: Canadian tax-loss sellers, single shares (fixed before any price was loaded)
+# 
+# ## Universe
+# - Official TMX December lists of listed companies, 2008 to 2025 (one list per year end, dead companies included).
+# - V = every company on the TSX Venture list, without capital pool companies (sector CPC / Capital Pool Company).
+# - T = TSX companies with a market value on that list under C$1,000 million, without the sectors ETP, SP / Structured Products, Closed-End Funds, CDR, SPAC.
+# - A December date of year Y uses the list of December Y. A false date in year Y uses the list of December Y-1.
+# 
+# ## Prices
+# - Yahoo daily chart data. Close = Yahoo "close" (corrected for splits, not for dividends). A company is looked up by its root ticker of that list with .V and .TO (also -A, -B, -UN), and by the later tickers of the same company number (Co_ID) or, without a number, the same name.
+# - Identity check: price of the time on 31 December = market value / shares of the TMX list. Yahoo close on that last session x all later split factors must be within 5% of it. If not, k = TMX price / that Yahoo figure may be used as a correction factor when the same k (within 5%) appears for the same Yahoo symbol in the list of the year before or after. Otherwise the case is "not verified": left out, counted, and shown beside.
+# - Price of the time on any day = Yahoo close x later split factors x k.
+# - Turnover on a day = Yahoo close x Yahoo volume (splits cancel). Average over the 20 sessions up to and including the entry day; sessions without a print count as zero. If the Yahoo turnover of the whole year is more than 3 times the official TMX value traded of that year (where given), the case is left out as wrong volume.
+# - Sessions = dates of ^GSPTSE.
+# 
+# ## Dates
+# - Entry day = last session whose trade still settles in the year: 2nd last session of December from 2024 on (T+1), 3rd last 2017 to 2023 (T+2), 4th last 2008 to 2016 (T+3).
+# - Exit = close 10 sessions later (last known close if there is no print that day).
+# - False dates: same count from the end of the month in January to November of 2009 to 2026, everything else the same.
+# 
+# ## Main trade
+# Buy at the close of the entry day every V share with
+# - volume above 0 that day and at least 200 sessions with a close in the last 250 (for the 12-month price; younger shares: at least 60 sessions, only the high counts),
+# - price of the time at least C$1.00,
+# - 20-session average turnover at least C$2.5 million,
+# - close at most 70% of the close 250 sessions before, OR at most 70% of the highest close of the last 250 sessions.
+# Equal money in every share. One year end = mean of its trades = one vote.
+# 
+# ## Costs
+# Each way the larger of one tick (C$0.01; C$0.005 under C$0.50) and 0.3%; plus 0.2% once for the round trip.
+# 
+# ## Comparison
+# V and T shares with the same price, turnover and date rules that are NOT down (neither condition). Difference = net result of the down shares minus net result of these, year by year.
+# 
+# ## Pass mark (all of it needed)
+# 1. Mean of the year votes, net, at least +4.0%.
+# 2. Mean yearly difference to the comparison, net, at least +2.5%.
+# 3. t by years at least 2.7, for 1 and for 2.
+# 4. At least 70% of the years positive (net, own result).
+# 5. Mean of 2018 to 2025 at least +2.0% net.
+# 6. False dates clearly lower: their mean (each month one vote) at most half of the December figure and at least 2.0 points under it.
+# 7. At least 60 cases.
+# 
+# ## Beside it (cannot rescue a failed main trade)
+# turnover from C$0.5 million; T shares alone; V and T together; V shares not down; entry at the next opening; exits after 5 and 20 sessions; comparison V only; mean over all trades; without the best year; median.
+# 
+# ## If passed: list for 30 December 2026
+# Same rule as of the last close; ranking: the furthest below its 250-session high first, among those with turnover of at least US$2 million; own news that forbids it (financing, halt, merger) removes a name.
+# 
+# ## Funds (second-hand evidence only)
+# GDXJ-GDX, SILJ-SIL, URNJ-URNM, COPJ-COPX, same entry days (nearest US session), 10 sessions, against the other months.
+
+# ===== rule1.py
+import pickle,numpy as np,pandas as pd,sys
+S,P,M=pickle.load(open("px.pkl","rb")); L=pd.read_pickle("matched.pkl"); L["o_"]=L.state.map({"ok":0,"ok with k":1}).fillna(2); L=L.sort_values("o_",kind="stable")  # verified match first: a wrong match must not take the slot of the right one
+G={}
+for i,d in enumerate(S): G.setdefault((d.year,d.month),[]).append(i)
+def nth(y): return 2 if y>=2024 else 3 if y>=2017 else 4
+FF={s:pd.Series(p[1]).ffill(limit=10).values for s,p in P.items()}; FA={s:pd.Series(p[1]).ffill().values for s,p in P.items()}
+YV={}
+def yv(s,y):
+    if (s,y) not in YV: w=S.year==y; YV[s,y]=np.nansum(P[s][1][w]*P[s][2][w])
+    return YV[s,y]
+def cost(p): return 2*max((.01 if p>=.5 else .005)/p,.003)+.002
+def cases(i,ly,states=("ok","ok with k")):
+    out=[]; seen=set()
+    for r in L[(L.y==ly)&L.state.isin(states)].itertuples():
+        s=r.s; o,c,v,F=P[s]
+        if s in seen or i<60 or not c[i]>0 or not v[i]>0: continue
+        k=r.k if r.state!="not verified" else 1.0
+        p=c[i]*F[i]*k
+        if p<1-1e-9: continue
+        to=np.nansum(c[i-19:i+1]*v[i-19:i+1])/20
+        if to<5e5: continue
+        if r.val>0 and yv(s,ly)>3*r.val: continue
+        a=max(0,i-249); w=c[a:i+1]; n=np.isfinite(w).sum()
+        if n<60: continue
+        hi=c[i]/np.nanmax(w)-1; ya=np.nan
+        if n>=200 and i>=250 and FF[s][i-250]>0: ya=c[i]/FF[s][i-250]-1
+        down=hi<=-.3+1e-12 or ya<=-.3+1e-12
+        seen.add(s); d=dict(i=i,date=S[i].date(),ly=ly,ex=r.ex,s=s,name=r.name,p=p,to=to,hi=hi,ya=ya,down=down,state=r.state,cost=cost(p))
+        for h in(5,10,20):
+            if i+h<len(S): d[f"g{h}"]=FA[s][i+h]/c[i]-1; 
+            else: d[f"g{h}"]=np.nan
+        d["alive"]=bool(i+10<len(S) and np.isfinite(c[i+10:]).any())
+        d["go"]=FA[s][i+10]/o[i+1]-1 if i+10<len(S) and o[i+1]>0 else np.nan
+        out.append(d)
+    return out
+if __name__=="__main__":
+    st=("ok","ok with k","not verified"); A=[]
+    for y in range(2008,2026):
+        i=G[y,12][-nth(y)]; [A.append(dict(x,real=1,y=y,m=12)) for x in cases(i,y,st)]
+    for y in range(2009,2027):
+        for m in range(1,12):
+            if (y,m) in G: i=G[y,m][-nth(y)]; [A.append(dict(x,real=0,y=y,m=m)) for x in cases(i,y-1,st)]
+    A=pd.DataFrame(A); A.to_pickle("cases.pkl"); print(len(A)); print(A[(A.real==1)].groupby("y").date.first().astype(str).tolist())

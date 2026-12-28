@@ -1,0 +1,109 @@
+
+# ===== RULE.md
+# # RULE, written 2026-12-28 12:53:55 UTC, before any share price was downloaded
+# Lists: ipokiso.com company pages 2015-2026 (listing date, segment, offer price, up to ten largest holders with share and lock-up term: 90日間, 180日間, "1.5倍" = ends early once the share trades at 1.5x the offer). Cross-check of dates and offer prices against jpx.co.jp (2022-2026).
+# ## Cases
+# - Listings on the Tokyo exchange (any segment; not REITs, funds, TOKYO PRO; not only Nagoya/Fukuoka/Sapporo), listing date 2016-01-01 to 2026-12. Listings of 2015 only serve as comparison shares.
+# - Day count the Japanese way: listing day = day 1. Last frozen day = listing date + (n-1) calendar days, n = 90 or 180. FIRST FREE SESSION F = first Tokyo session after that day.
+# - Frozen share at day n = sum of the listed holders' stakes whose term is exactly n days, leaving out holders with a price clause (k times) if the highest price from the listing to the session before entry reached k times the offer price. 継続保有 (exchange's own six-month rule) is not counted.
+# - TEST 90 (main): frozen share at day 90 >= 5% of the company. TEST 180 (main): frozen share at day 180 >= 5%.
+# - Average turnover (close x volume) of the 20 sessions before entry >= 200 million yen.
+# ## Trade
+# - Short at the OPENING two sessions before F (F-2); cover at the OPENING five sessions later (F+3). Prices adjusted for splits and dividends.
+# - Result = -(return of the share - plain average return, same opening to same opening, of all other listings in the list aged 3 to 24 months on the entry day (91 to 730 calendar days) with the same turnover test, leaving out shares whose own day 90 or 180 falls within 7 calendar days of the window). At least 10 comparison shares, otherwise no case.
+# - Costs 1.5% per case (0.5% both ways + 1% borrowing).
+# ## Pass marks (all needed, each test by itself)
+# 1. average after costs >= +3.0% (= at least 4.5% before costs); 2. t >= 3.0, entry months as groups (two tests); 3. at least 100 cases; 4. both halves positive after costs (entry before / from 2021-07-01);
+# 5. false dates: same trade moved 20 sessions earlier and 20 sessions later (same filters at the moved entry), each at least 2 points lower than the true result.
+# Fewer than 100 cases = cannot pass.
+# ## Shown beside, cannot pass anything by themselves
+# a) day 90, price clause already met (90-day holders >= 5% on paper, < 5% still frozen): should be smaller if the reason is right; b) frozen stake of funds (投資事業, ファンド, Fund, L.P., キャピタル, ベンチャー, Partners) >= 10%, day 90 and day 180; c) all listings, whatever their terms, standard days 90 and 180, split at price 1.5x the offer; d) path day by day F-25 to F+25 against the same comparison group; e) median, and average with single results cut at +-30%.
+# ## Known limits written beforehand
+# Yahoo drops delisted companies: missing ones are counted. Loanability of new Growth shares is not known historically; checked only if a test passes.
+
+# ===== test.py
+import json,re,os,bisect,sys,numpy as np,collections as C
+from datetime import date,timedelta as TD
+D=date.fromisoformat; FUND=re.compile(r'投資事業|ファンド|[Ff]und|FUND|L\.? ?P\.?|キャピタル|ベンチャー|Partners|Capital|パートナーズ')
+L=[]; seen=set()
+for x in json.load(open('list.json')):
+    m=x.get('mkt') or ''
+    if not(x.get('code') and x.get('date') and x.get('offer')) or 'REIT' in m or 'インフラ' in m or '投資法人' in x['name']: continue
+    if not re.search(r'東証|マザーズ|JQ|ＪＱ|JASDAQ|ＪＡＳＤＡＱ|ジャスダック',m): continue
+    if x['code'] in seen: continue
+    seen.add(x['code']); L.append(x)
+PX={}
+for x in L:
+    p=f"px/{x['code']}.json"; x['px']=False
+    if not os.path.exists(p): continue
+    d=json.load(open(p)); r=[z for z in d['rows'] if z[0]>=x['date']]
+    if len(r)<30: continue
+    x['px']=True; x['first']=r[0][0]
+    c=np.array([z[4] for z in r]); a=np.array([z[6] or z[4] for z in r])/c
+    fac=np.ones(len(r))
+    for s,k in d['splits']: fac*=np.array([k if z[0]<s else 1 for z in r])     # back to the yen price of the day
+    PX[x['code']]=dict(d=[z[0] for z in r],o=np.array([z[1] for z in r])*a,c=c*a,hi=np.array([z[2] or z[4] for z in r])*fac,usd=c*np.array([z[5] for z in r]))
+cal=C.Counter(z for p in PX.values() for z in p['d']); liv=C.Counter(z for p in PX.values() for z,u in zip(p['d'],p['usd']) if u>0)
+CAL=sorted(z for z,n in cal.items() if n>=5 and liv[z]>=n/2)   # Yahoo carries empty bars on some holidays: not sessions
+CI={z:i for i,z in enumerate(CAL)}
+N=len(CAL); K=[x['code'] for x in L if x['px']]; IX={k:i for i,k in enumerate(K)}
+O=np.full((len(K),N),np.nan); CL=O.copy(); U=np.zeros_like(O)
+for k in K:
+    p=PX[k]
+    for z,o,c,u in zip(p['d'],p['o'],p['c'],p['usd']):
+        if z in CI: O[IX[k],CI[z]]=o; CL[IX[k],CI[z]]=c; U[IX[k],CI[z]]=u
+LD=np.array([D(x['date']).toordinal() for x in L if x['px']]); COL=np.array([D(z).toordinal() for z in CAL])
+CS=np.concatenate([np.zeros((len(K),1)),np.cumsum(U,1)],1)
+def turn(j): return (CS[:,j]-CS[:,max(j-20,0)])/20          # 20 sessions before session j
+def term(s):
+    m=re.search(r'(\d+) ?日',s); q=re.search(r'([\d.]+) ?倍',s); return (int(m[1]) if m else None, float(q[1]) if q else None)
+def F(x,n): return bisect.bisect_right(CAL,(D(x['date'])+TD(n-1)).isoformat())
+def frozen(x,n,j):                                            # known before the opening of session j
+    p=PX[x['code']]; q=bisect.bisect_left(p['d'],CAL[j]); hi=np.max(p['hi'][:q])/x['offer'] if q else 0
+    fr=pa=fu=0
+    for h,s,t in x['H'] or []:
+        n1,k=term(t)
+        if n1!=n: continue
+        pa+=s; ok=not(k and hi>=k); fr+=s*ok; fu+=s*ok*bool(FUND.search(h))
+    return fr,pa,fu,hi
+def ret(j,j2,px=O): return px[:,j2]/O[:,j]-1
+def case(x,n,shift=0,a=-2,b=3,minu=2e8):
+    f=F(x,n)+shift; j,j2=f+a,f+b; i=IX[x['code']]
+    if j<21 or j2>=N or D(x['date']).toordinal()+(n-1)>=COL[-1]: return None
+    T=turn(j)
+    if CAL[max(j-20,0)]<x['date'] or T[i]<minu or not np.isfinite(O[i,j]) or not np.isfinite(O[i,j2]): return None
+    age=COL[j]-LD; ok=(age>=91)&(age<=730)&(T>=minu)&np.isfinite(O[:,j])&np.isfinite(O[:,j2]); ok[i]=False
+    for m in (90,180):
+        q=LD+m-1; ok&=~((q>=COL[j]-7)&(q<=COL[j2]+7))
+    if ok.sum()<10: return None
+    r=ret(j,j2); fr,pa,fu,hi=frozen(x,n,j)
+    return dict(code=x['code'],name=x['name'],F=CAL[f],entry=CAL[j],g=CAL[j][:7],x=100*-(r[i]-r[ok].mean()),raw=100*-r[i],np=int(ok.sum()),fr=fr,pa=pa,fu=fu,hi=hi,T=T[i]/1e8,i=i,f=f,ok=ok)
+def st(R,cost=1.5):
+    if len(R)<5: return f'n={len(R)} too few'
+    a=np.array([r['x'] for r in R]); m=a.mean(); w=C.defaultdict(float)
+    for r in R: w[r['g']]+=r['x']-m
+    G=len(w); se=(sum(v*v for v in w.values())*G/(G-1))**.5/len(a); h=[a[[ (r['entry']<'2021-07-01')==q for r in R]] for q in (True,False)]
+    f=lambda z: f'{z.mean()-cost:+.2f} (n={len(z)})' if len(z) else '-'
+    return f"n={len(a)} months={G} before costs {m:+.2f} after {m-cost:+.2f} t(gross) {m/se:.2f} t(net) {(m-cost)/se:.2f} right(gross) {100*(a>0).mean():.0f}% median {np.median(a):+.2f} cut30 {np.clip(a,-30,30).mean():+.2f} | halves net {f(h[0])} / {f(h[1])} | own fall {np.mean([r['raw'] for r in R]):+.2f}"
+EV=[x for x in L if x['px'] and x['date']>='2016-01-01']
+def run(n,sel,shift=0): return [r for x in EV if (r:=case(x,n,shift)) and sel(r)]
+if __name__=='__main__':
+    print('listings on Tokyo',len(L),'from 2016',sum(x['date']>='2016-01-01' for x in L),'with prices',len(EV),'last session',CAL[-1])
+    miss=C.Counter(x['date'][:4] for x in L if not x['px']); print('missing at Yahoo by year',sorted(miss.items()))
+    for n in (90,180):
+        main=lambda r:r['fr']>=5
+        print(f'\n== TEST {n}'); R=run(n,main); print('MAIN     ',st(R))
+        for s in (-20,20): print(f'false {s:+d}',st(run(n,main,s)))
+        print('a) paper>=5, frozen<5',st(run(n,lambda r:r['pa']>=5 and r['fr']<5)))
+        print('b) funds frozen>=10  ',st(run(n,lambda r:r['fu']>=10)))
+        print('c) all               ',st(run(n,lambda r:True))); print('   all, below 1.5x   ',st(run(n,lambda r:r['hi']<1.5))); print('   all, above 1.5x   ',st(run(n,lambda r:r['hi']>=1.5)))
+        P=[]                                                  # path of closes against group, day by day
+        for k in range(-25,26):
+            v=[]
+            for r in R:
+                q=r['f']+k
+                if q<1 or q>=N: continue
+                d=CL[:,q]/CL[:,q-1]-1
+                if np.isfinite(d[r['i']]): v.append(100*(d[r['i']]-np.nanmean(d[r['ok']])))
+            P.append((k,np.mean(v),np.std(v)/len(v)**.5))
+        print('path (share minus group, % that day): '+' '.join(f'{k:+d}:{m:+.2f}' for k,m,_ in P)); print('cumulative F-25..F+25:',' '.join(f'{z:+.1f}' for z in np.cumsum([m for _,m,_ in P])),'| typical error of one day %.2f'%np.mean([s for *_,s in P]))

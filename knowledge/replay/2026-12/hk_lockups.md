@@ -59,6 +59,8 @@ H shares traded only in Hong Kong, HK$20 million a day, five sessions. Written d
 
 - **Australia, end of escrow** (rule fixed first, 74 cases with shares worth something and A$0.5M traded a day): the short lost 0.5% in 20 sessions (t -0.2), false dates the same. In 64 of the 74 cases the share had already been sold short before the day, so whoever wanted to protect himself could.
 
+- **Japan, 90 and 180 days** (rule fixed first; only listings where the big holders still had 5% or more frozen): day 180 +2.4% for the short before costs, +0.9% after (178 cases, t 1.3); day 90 nothing (98). Most of the lag comes in the two weeks before, not on the day.
+
 ## What we do with it
 
 - Xunce (3317.HK) short on paper from 29 December, 1% of the account.
@@ -67,4 +69,4 @@ H shares traded only in Hong Kong, HK$20 million a day, five sessions. Written d
   (`score_hk_lockups.py.txt`), not with the desk's ledger, which looks at ten sessions against the Hang Seng.
 - First cases: 51World 6651 and OneRobotics 6600 (30 December, taken one session late), Biren 6082 (4 January), Zhipu 2513 and Iluvatar 9903 (8 January), Ribo 6938 (11 January), Busy Ming 1768 (28 January). Three of them are Chinese AI names: one bet, not three.
 
-Scripts: `score_hk_lockups.py.txt`, `score_hk_conversions.py.txt`, `score_asx_escrow.py.txt`.
+Scripts: `score_hk_lockups.py.txt`, `score_hk_conversions.py.txt`, `score_asx_escrow.py.txt`, `score_japan_lockups.py.txt`.

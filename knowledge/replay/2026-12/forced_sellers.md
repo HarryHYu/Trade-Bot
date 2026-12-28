@@ -81,7 +81,8 @@ Rule written before the first price: buy the index of small companies at the clo
 | Canada, TSX Venture | 25 | +4.4% (t 5.1), 88% | +3.5% | +5.5% (t 4.4), 80% | +0.2% |
 
 Korea misses its mark: asked for were +1.5% against the big companies in the last ten years. What can really be bought, the KOSDAQ 150 fund, made +1.5 to +2.4% in ten sessions since 2016 (7 of 10 years): not enough. No trade.
-Canada passes as an index, but no fund holds it, and penny shares that close at the lower price in December and at the higher one in January can fake such a gain. Being checked in single shares.
+Canada passes as an index, but no fund holds it. **In single shares it fails** (rule written first; official lists of every December since 2008, so dead companies count): Venture shares of C$1 or more, C$2.5M traded a day, down 30% or more, ten sessions from the last tax day:
+9 cases in 18 years instead of the 60 asked for, +9.2% on average (t 1.0), of which one share in 2018 made most. With C$500,000 a day, Venture and small Toronto shares together: 446 cases, +4.3% (t 2.0), +2.8% better than shares that had not fallen (t 1.7). So there is something, but too little of it can be bought, and most dead companies have no prices. No trade on 30 December.
 
 **Is it really the tax? Mostly yes.** The same trade where the tax year ends on another day (ten sessions from the last day, against the big companies; rule written first):
 
@@ -98,7 +99,7 @@ In the ten sessions before the day they lag in all four (-0.8 to -1.7%). So the 
 **A surprise that did not hold up.** Australia's smallest companies also gain at New Year, which is no tax day there: +2.9% (t 7.1, 15 of 17 years). In 136 single shares a year that one can really buy: **0.0%**. Only miners and explorers rose (+2.2%, t 3.0).
 And the American funds of small miners: GDXJ +4.4% on its own (t 2.5), +3.6% against SPY (t 1.8), +0.7% in the last eight years. Asked for was t 3.0. No trade. An index of tiny shares is not something one can buy: always repeat it with single shares.
 
-Scripts: `score_preferreds.py.txt`, `score_topix_cuts.py.txt`, `score_year_end_abroad.py.txt`, `score_own_tender.py.txt`, `score_index_days.py.txt`, `score_spinoffs.py.txt`, `score_year_end.py.txt`, `score_broken_deals.py.txt`, `score_quiet_dump.py.txt`, `score_closed_end_funds.py.txt`.
+Scripts: `score_canada_single.py.txt`, `score_preferreds.py.txt`, `score_topix_cuts.py.txt`, `score_year_end_abroad.py.txt`, `score_own_tender.py.txt`, `score_index_days.py.txt`, `score_spinoffs.py.txt`, `score_year_end.py.txt`, `score_broken_deals.py.txt`, `score_quiet_dump.py.txt`, `score_closed_end_funds.py.txt`.
 
 ## Preferred shares and exchange-traded notes at year end, 28 December 2026
 
