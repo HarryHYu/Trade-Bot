@@ -1,0 +1,23 @@
+# What brings the account money, rule by rule (28 December 2026, 16:46 UTC)
+
+Trades of the past counted with today's rules and today's sizes, after costs and borrowing. "A year" is in percent of the whole account.
+
+| rule | trades a year | earned a trade | money in one trade | adds a year, 2021 to 2026 | in 2026 | proven? |
+|---|---|---|---|---|---|---|
+| New shares, very wild (two days' range 40%+) | 28 (2025 and 2026: 40) | +9.1% | 1.2% | **+3.1%** (from -1.1 to +7.1) | +7.1% | two independent checks |
+| New shares, wild (26 to 40%) | 34 | +3.2% | 0.8% | +0.8% | +0.5% | weak, half size |
+| Hong Kong, end of the first year | 6 (2026: 18; **2027: about 37**) | +13% | 1.5% | +1.3% | +4.2% | one test, a second program |
+| Halted for moving too fast | 94 | +0.8 to +6% | 1% | +4.3% | +1.3% | passed, much weaker since October 2025 |
+| Fund rights offers (**not live**, waits for real borrowing fees) | 15 | about +1.5% | up to 8% | about +1.5% | about +1.5% | passed on older years |
+| Closed-end funds over the turn of the year | 1 or 2 | +2.8% | 8% | +0.3% | open | passed |
+| Everything the scouts and readers think up | - | - | 1 to 8% | not known | not known | **no: 53% of kept ideas right, 59% of the ones thrown away** |
+
+If everything could be borrowed: about +11% a year. If only a quarter could, as an earlier look at undelivered shares suggests may be nearer the truth: +3 to +4%.
+
+**What follows**
+1. **Money is not what is missing.** The very wild shorts tie up 1 to 2% of the account on an average day. Nine tenths of the account does nothing.
+2. **Three things decide:** can the shares be borrowed and at what price (first real list tonight), how soon we may bet more (plan of 28 December: after 30 closed trades), and how many such days we find.
+3. **Hong Kong will be the busiest rule of 2027.** 120 mainland companies listed there in 2026, 68 trade HK$20M a day or more, about 37 of them only in Hong Kong: five in January, seven at the end of March, nine at the end of June. With at most five at a time three would be left out; the limit goes to eight (12% of the account short at most, the stop at 25% makes that 3% lost if all go wrong at once).
+4. **All of it is the same thing:** many new shares, large against the daily trading, on a day everybody can see. The ideas of scouts and readers have not shown that they earn anything. So the scouts get weekly searches for exactly this, and free hunting stays free, but small.
+
+Counted with `score_new_shares_account.py.txt` (sizes of today), `hk_lockups.md`, `portfolio.md`, `fund_rights.md`. The past flatters: rules were partly chosen after seeing it.

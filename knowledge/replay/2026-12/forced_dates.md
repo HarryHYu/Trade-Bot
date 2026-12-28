@@ -30,7 +30,7 @@ Where others can step in front, the move comes before the day, and on the day th
 | America, preferred shares that fell, end of December: private holders, no shares to borrow (tested at 13:00 UTC, an hour after the guess was made) | works. Result: right direction (+2.1%, 8 of 9 years) but far from proven (t 0.8): **not confirmed** |
 | Australia, private holders get cheap new shares in a share purchase plan and many sell at once: the dates are public, anybody may buy (written 13:06 UTC, before any return) | under +1% afterwards. **Right:** 0.0% after costs in 20 sessions (226 cases) |
 | America, night of a new convertible bond: the buyers of the bond sell the share short at once, whatever it costs; afterwards anybody can buy (written 13:01 UTC, before the test began) | nothing left from the next opening on. **Right:** the fall is on the pricing day (-4.1% against ten similar shares); bought in the second session and held ten, +1.0% after costs (513 cases since 2016, t 1.9, half of them right, days 30 sessions earlier gave +3.1%): no trade in either direction |
-| America, a private-equity owner sells his last shares: nobody can know the day before, everybody knows it after (written 13:01 UTC, before the test began) | the share does better afterwards than where the owner still holds a large part, but only by a little |
+| America, a private-equity owner sells his last shares: nobody can know the day before, everybody knows it after (written 13:01 UTC, before the test began) | the share does better afterwards than where the owner still holds a large part, but only by a little (came out: +1.1% after the last sale, +1.1% where the owner keeps 15%: the same; false dates +2.1%. Right that it is little, wrong that it is better) |
 | America, a company calls in its warrants: holders must pay for the new shares within 30 days; they can sell short, and everybody reads the notice (written 13:24 UTC, before any price) | most of the fall on the day of the notice, less than 3% afterwards, a small recovery after the last day. **About right:** -2.8% on the day (39 cases, t -2.7), -3.8% in the next 20 sessions (t -1.5, not proven, half of them below -3.3%), +1.4% afterwards |
 | Hong Kong, a share may be sold short for the first time: until that day nobody was allowed to take the other side, and holders had no reason to hurry (written 13:27 UTC, before any price) | works: -3% or lower in the 20 sessions from that day; shares taken off the short-selling list: nothing. **Wrong:** +0.1% (106 cases, t 0.0; half of them below -1.8%), and only three of them were large enough for us. Taken off the short-selling list: -1.6% (62, t -0.6). All 646 lists since May 2016. So permission to SELL short changes little; what changed the price was that a whole group of holders lost the right to BUY (row above) |
 | Shares thrown out of MSCI, Nikkei, KOSPI 200, ASX and the like: funds must sell at one known close, everybody can sell ahead (written 28 December, 15:01 UTC, before the test began) | the fall comes before the day; afterwards a small recovery, under 2% in 20 sessions: no trade **Right:** -1.1% in the 20 sessions before, -0.8% on the day (t -3.9), then +0.2 to -0.3%; bought at the close of the day and held 20 sessions -0.8% after costs (1,436 cases on 122 days) |
@@ -182,3 +182,26 @@ Rule first (`score_trapped_funds.py.txt`; case list fixed before any price). Len
 - **Release days do bring one, and nobody trades ahead of them.** Same funds 10 to 30 sessions earlier or later: nothing. Halves -3.9 and -2.3%; funds trading $5M a day and more -2.9% (20). But it is fragile over 20 sessions (one day later -1.1%), the five-session number was picked afterwards, and what borrowing costs is unknown. The next release days are to be counted before anything is traded.
 - The more free shares for each share traded a day, the worse (said beforehand, 37 cases, rank correlation -0.42). It fits the rest: size against daily trading decides.
 - No release day is known from now to April 2027. Listings to come: Pilothouse (PHNL, 2027, no lock-up), Priority Income Fund, ARK Venture; none has a date.
+
+## The last sale of a big owner, and shares handed out for nothing (28 December, 16:35 UTC)
+
+**Last sale** (`score_last_sale.py.txt`, rule 13:17 UTC, before any price). A private-equity owner sells his last shares through banks: buy the next morning, 20 sessions, against small and middle-sized shares of the same swing, after costs.
+
+| | cases | 20 sessions | t | right |
+|---|---|---|---|---|
+| owner is out | 55 | +1.1% | 1.1 | 55% |
+| owner keeps 15% or more | 109 | +1.1% | 1.3 | 59% |
+| the same shares 40 sessions earlier | 55 | +2.1% | 1.8 | 62% |
+
+Fails. That the pressure is gone for good is worth nothing extra: everybody read the same paper the evening before.
+
+**Handed out** (`score_handed_out.py.txt`, rule 16:36 UTC). A venture fund gives its shares to its own investors, who never chose them and may sell at once; public two days later through Form 4 (2018 to September 2026, 1,549 hand-outs with prices). Short from the next morning, against the 40 most alike:
+
+| shares given out, in days of usual trading | cases | 5 sessions | 10 sessions (the rule) | 20 sessions |
+|---|---|---|---|---|
+| under 1 | 500 | +0.1% | +0.7% | -0.1% |
+| 1 to 3 | 266 | -0.3% | +0.2% | -0.6% |
+| **3 or more** | 192 | +1.2% (t 2.6; since July 2022 +0.4%) | **+0.1%** (t 0.1) | +1.3% (t 1.3) |
+
+Fails (asked: +2.0%, t 2.7). My guess was -1% for the share; it was nothing. New supply alone is not enough: it is spread over an unknown time, and nobody is waiting for a last day.
+Both fit the comparison above: what pays has size AND a last day that everybody can see.

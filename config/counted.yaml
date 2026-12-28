@@ -1048,6 +1048,20 @@ counted:
   sure: nothing
   years: "2015-2026"
   report: "fund_rights.md"
+- id: owner_last_sale
+  event: "A private-equity or venture owner sells his LAST shares through banks: the overhang is gone"
+  then: "+1.1% in 20 sessions after costs, the same as where the owner keeps 15% (+1.1%, 109). 'The overhang is gone' is no reason to buy."
+  n: 55
+  sure: nothing
+  years: "2012-2026"
+  report: "forced_dates.md"
+- id: handed_to_partners
+  event: "A fund hands its shares out to its own investors for nothing (Form 4, code J, pro rata distribution)"
+  then: "Nothing: under one day of trading 0%, three days or more -0.1% in ten sessions (192). About -1.2% in the first five, but hardly any since 2022."
+  n: 958
+  sure: nothing
+  years: "2018-2026"
+  report: "forced_dates.md"
 - id: nordic_notice
   event: "A company in Sweden, Denmark, Finland or Norway publishes a notice (manager's trade, own purchases, big holder, order, inside information)"
   then: "Nothing after the next opening: none of 666 kinds of headline since 2015 held in both halves (828,000 notices). What it means for another company is not tested."

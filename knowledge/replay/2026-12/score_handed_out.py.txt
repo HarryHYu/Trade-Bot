@@ -1,0 +1,40 @@
+# # A venture or private-equity fund hands its shares out to its own investors (written 28 Dec 2026, 16:36 UTC, before any data or price)
+# Why: the investors (pension funds, foundations, families) get listed shares they never chose, free of charge and free to sell; many sell at once. New supply, size known, public within two days through Form 4 (code J, footnote "pro rata distribution"). Nobody has to buy.
+# It ends within days, but no day is printed: by our own comparison (size against daily trading, an end everybody sees) this is the weak point.
+# Case: Form 4 (SEC insider data sets, 2018q1 to 2026q3), code J, disposed, price 0 or empty, a footnote of that form speaks of a distribution to partners, members, investors or shareholders "pro rata", "in kind" or "for no consideration".
+# Size = the largest single form of that company and filing day, shares given out / average number of shares traded a day over the 20 sessions before. One case per company in 20 sessions (the first).
+# Trade: SHORT at the opening of the first session after the filing day, ten sessions (5 and 20 beside it), against the 40 most alike shares (bt.py: swing, turnover, last 20 sessions). $5+, $5M+ a day.
+# MAIN GROUP: 3 days of trading or more. Beside it: under 1, 1 to 3, 3 to 10, 10 and more; $20M+ a day; from the day of the handing-out to the filing (what was gone before anybody could know).
+# PASS: 60+ cases in the main group, 2.0% or more before costs, t 2.7 with weeks as groups, both halves above zero, and more in 3+ than in under 1.
+# My guess: -1% in ten sessions for 3+ (fails); most of the fall lies between the handing-out and the Form 4 (-2%).
+# --- ev.py
+import json,glob,re,sys,collections as C; sys.path.insert(0,".."); from bt import *
+yes=re.compile(r"(?i)distribut"); how=re.compile(r"(?i)pro[- ]?rata|in[- ]kind|(no|without)( additional| any)? consideration"); who=re.compile(r"(?i)partner|member|investor|shareholder|stockholder|equity ?holder|unit ?holder"); no=re.compile(r"(?i)stock split|spouse|estate of|family|divorce|gift|beneficiar(y|ies) of the trust|dividend")
+E={}; n=0
+for f in sorted(glob.glob("q/*.json")):
+    for day,tk,cik,name,J,F in json.load(open(f)):
+        t=" ".join(F)
+        if not(yes.search(t) and how.search(t) and who.search(t)) or no.search(t): continue
+        n+=1; tk=re.split(r"[,;/ ]",tk)[0].replace(".","-")
+        sh=sum(j[1] for j in J if j[2]==0); d0=min(j[0] for j in J)
+        k=(tk,day)
+        if sh>0 and (k not in E or E[k]["sh"]<sh): E[k]=dict(t=tk,day=day,gave=d0,sh=sh,left=J[-1][3],name=name,note=t[:260])
+E=list(E.values()); json.dump(E,open("events.json","w")); print(n,"forms;",len(E),"company days;",sum(e["t"] in TI for e in E),"with a price table")
+# --- score.py
+import json,sys; sys.path.insert(0,".."); from bt import *
+E=json.load(open("events.json")); X=[]
+VS=V                                           # shares, split adjusted
+ADJ=np.where((P>0)&(CL>0),P/CL,np.nan)         # true price / adjusted price: adjusted shares = true shares x this
+for e in E:
+    i=TI.get(e["t"]); j=first_after(e["day"])
+    if i is None or j>=ND or j<25: continue
+    v=np.nanmean(V[i,j-20:j]); a=ADJ[i,j-1]
+    if not v>0 or not np.isfinite(a): continue
+    X.append(dict(t=e["t"],day=e["day"],side=-1,size=e["sh"]*a/v,gave=e["gave"],name=e["name"],sh=e["sh"]))
+G=[("under 1 day",0,1),("1 to 3",1,3),("3 days or more (MAIN)",3,1e9),("3 to 10",3,10),("10 or more",10,1e9)]
+print(len(X),"with size;",[ (g[0],sum(g[1]<=x["size"]<g[2] for x in X)) for g in G])
+for l,a,b in G:
+    ev=[x for x in X if a<=x["size"]<b]
+    show(score(ev,holds=(5,10,20),min_px=5,min_usd=5e6),l,split="2022-07-01")
+    if a==3 and b>10: show(score(ev,holds=(5,10,20),min_px=5,min_usd=2e7),l+" $20M+",split="2022-07-01"); show(score(ev,holds=(5,10,20),min_px=2,min_usd=1e6),l+" from $2, $1M",split="2022-07-01")
+json.dump(X,open("sized.json","w"))

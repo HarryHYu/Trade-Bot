@@ -1,0 +1,59 @@
+# # RULE "last block" - written 2026-12-28 13:17 UTC, before any price was loaded
+# ## Source
+# Final prospectuses (424B7/B3/B4/B5, SEC full-text search, 1 Jan 2012 to 31 Oct 2026) of sales by "selling stockholders" through underwriters in companies ALREADY listed (no IPOs). The table "Selling Stockholders"
+# (shares before, sold, after) decides. Rows count only if before - sold = after.
+# ## Groups
+# Common to both: the lead seller (the fund group that sells most shares) is an investment firm or its holding vehicle (private equity, venture, credit or hedge fund), not a founder, manager, family, state or industrial parent;
+# sellers deliver at least half of the shares offered; offer at least 50M dollars (shares x offer price; if no price printed, last price on the cover); price at least 5 dollars; average turnover of the 20 sessions before the pricing day at least 5M dollars.
+# - LAST: lead seller held at least 3% before and holds nothing after the offer (0, either in the base case or with the additional shares sold; or the prospectus says so in words), and no other selling fund group keeps 5% or more. One per company: the FIRST offer that meets this (no look into the future).
+# - KEEPS (contrast): lead seller keeps 15% or more after the offer (base case). At most two per company: the earliest and the latest.
+# Same company may be in both groups at different dates.
+# ## Trade
+# Buy at the opening of the first session after the date printed on the final prospectus (pricing is told that evening; if no date is found: first session after the filing date). Hold 20 sessions, sell at the close of the 20th. Second look: 40.
+# Result x = return of the share (dividends included) - beta x return of the index over the same hours - 0.3% costs. Index = half IWM (small) + half MDY (mid). Beta = daily returns of the 120 sessions that end on the session before the pricing day, at least 60 needed, held between 0.2 and 2.5. Single share returns capped at +-60%.
+# The Yahoo price of the pricing days must fit the price printed in the prospectus (within 12%, splits considered), otherwise the ticker is wrong and the case drops out. Companies no longer listed are missing at Yahoo: number is reported.
+# ## Marks (all must hold, 20 sessions)
+# 1. LAST average at least +2.0% after costs  2. t at least 2.7, cases of one month are one group  3. at least 60 cases  4. both halves (split at the middle case by date) positive  5. entries from 1 Nov 2021 on positive
+# 6. at least 1.5 points better than KEEPS, t of the difference (months as groups) at least 2  7. false dates (same shares, 40 sessions earlier) at least 1.5 points lower.
+# ## Shown only as description, never as a result
+# 40 sessions; path week 1 to 12; entry after the FILING date instead; comparison with the 40 most alike shares (shared table bt.py, only from 2018 on); median and share right.
+# No other window, filter or subgroup will be used to rescue the rule.
+# --- run1.py
+import sys,os; sys.path.insert(0,"/tmp/claude-0/s/995571481561/scratchpad/tests/lastblock/s"); from test1 import *
+E=json.load(open(B+"/d/events.json")); why=C.Counter(); used=[]; drop=[]
+def first(d,strict): return bisect.bisect_right(CAL,d) if strict else bisect.bisect_left(CAL,d)
+for e in E:
+    g=e["grp"]; S=None; near=[]
+    pi=first(e["pday"],False)                                   # first session on or after the pricing day
+    for s in e["sym"]:
+        z=load(s)
+        if z is None: continue
+        for k in range(max(0,pi-3),min(len(CAL),pi+1)):
+            if CAL[k] in z["I"]:
+                p=raw(z,CAL[k]); near.append((s,CAL[k],round(p,2)))
+                if any(q and abs(p/q-1)<=.12 for q in(e["last"],e["px"])): S=(s,z); break
+        if S: break
+    if not S: r="no prices at Yahoo" if not near else "price does not fit"; why[g,r]+=1; drop.append((g,r,e["co"],e["pday"],e["px"],near[:2],e["sym"])); continue
+    s,z=S; en=first(e["pday"],True); r=trade(z,CAL[en],CAL[pi],path=False) if en<len(CAL) and pi>0 else None
+    if r is None: why[g,"too short a history"]+=1; drop.append((g,"short",e["co"],e["pday"])); continue
+    val=(e["sold"] or 0)*e["px"]
+    if val<5e7: why[g,"offer under 50M"]+=1; continue
+    if e["px"]<5: why[g,"price under 5"]+=1; continue
+    if r["to"]<5e6: why[g,"turnover under 5M"]+=1; drop.append((g,"turnover",e["co"],e["pday"],round(r["to"]/1e6,1))); continue
+    fe=first(e["fday"],True); f=trade(z,CAL[fe],CAL[pi]) if fe<len(CAL) else None
+    pl=trade(z,CAL[en-40],CAL[pi-40]); pa=trade(z,CAL[en],CAL[pi],path=True)
+    used.append(dict(e,use=s,entry=CAL[en],pds=CAL[pi],val=val,res={str(k):v for k,v in r.items()},fil=f and {str(k):v for k,v in f.items()},pla=pl and {str(k):v for k,v in pl.items()},path={str(k):v for k,v in pa.items()}))
+json.dump(used,open(B+"/d/used.json","w"),indent=0); print(dict(why)); json.dump(drop,open(B+"/d/drop.json","w"),indent=0)
+def grp(g,h="20",key="res"): return [(u[key][h],u["entry"][:7],u) for u in used if u["grp"]==g and u.get(key) and h in u[key]]
+def line(t,P):
+    if len(P)<6: print(t,"too few",len(P)); return
+    x=[p[0] for p in P]; a,s,G=tmon(x,[p[1] for p in P]); print(f"{t:44s} n {len(x):3d} months {G:3d} avg {100*a:+.2f}% median {100*np.median(x):+.2f}% t {s:+.2f} right {100*np.mean(np.array(x)>0):.0f}%")
+if __name__=="__main__":
+    print("\n".join(str(d) for d in drop if d[1]=="price does not fit"))
+    for h in("20","40"):
+        for g in("LAST","KEEPS"):
+            P=sorted(grp(g,h),key=lambda p:p[2]["entry"]); line(f"{g} {h} sessions",P); n=len(P)//2; line("   first half",P[:n]); line("   second half",P[n:]); line("   from Nov 2021",[p for p in P if p[2]["entry"]>="2021-11-01"]); line("   false dates (40 earlier)",grp(g,h,"pla")); line("   entry after filing",grp(g,h,"fil"))
+        L,K=grp("LAST",h),grp("KEEPS",h); d,t=tdiff([p[0] for p in L],[p[1] for p in L],[p[0] for p in K],[p[1] for p in K]); print(f"LAST minus KEEPS {h}: {100*d:+.2f} points, t {t:.2f}")
+        Q=grp("LAST",h,"pla"); d,t=tdiff([p[0] for p in L],[p[1] for p in L],[p[0] for p in Q],[p[1] for p in Q]); print(f"LAST minus false dates {h}: {100*d:+.2f} points, t {t:.2f}")
+    print("path, weeks 1-12, average after costs"); 
+    for g in("LAST","KEEPS"): print(g," ".join(f"{100*np.mean([u['path'][str(h)] for u in used if u['grp']==g and str(h) in u['path']]):+.1f}" for h in range(5,61,5)))

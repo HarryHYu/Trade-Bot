@@ -105,7 +105,7 @@ hk_unlock:
   min_turnover_hkd: 20000000     # a day, average of 20 sessions
   sessions: 5                    # out at the opening after the fifth
   max_borrow_fee_pct: 100
-  max_open: 5                    # in January 2027 they are all Chinese AI names: one bet, so few and small
+  max_open: 8                    # 5 until 28 December 2026. About 37 cases in 2027, up to seven at once in March and June (what_brings_money.md); in January they are all Chinese AI names: one bet, so small
   exits: {stop_pct: 25, breakeven_at_r: 99, trail_activate_r: 99, target_r_min: 3, risk_multiplier: 1.0, max_position_pct: 1.5}
 
 # Nobody buys a wild stock whose company has cash for less than two quarters (cash.py): -3.8% against similar stocks over 20 sessions in 2022 to 2025, -4.8% since;
