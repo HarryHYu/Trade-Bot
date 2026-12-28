@@ -1,31 +1,31 @@
 {
- "at": "2026-12-28T17:52:29",
- "started": "2026-12-28T17:50:29",
- "code": "a5d27a1421",
+ "at": "2026-12-28T18:02:34",
+ "started": "2026-12-28T18:00:34",
+ "code": "bd317494ee",
  "items_24h": {
   "notices/HK": 270,
   "notices/AU": 166,
   "notices/NORDIC": 126,
-  "news/consumer-heat": 114,
+  "notices/FR": 120,
+  "news/consumer-heat": 115,
   "notices/JP": 113,
   "news/strikes": 84,
-  "news/supply-shocks": 69,
-  "news/cyber": 62,
-  "notices/FR": 60,
+  "news/supply-shocks": 70,
+  "news/cyber": 63,
   "news/Hong Kong AI shares lock-up January 2027": 58,
   "gnews-oil": 56,
   "news/Turing AI data Chinese labs": 51,
   "news/oil-supply": 50,
   "news/chips": 46,
   "news/trade-rules": 46,
-  "reuters-business": 37,
+  "reuters-business": 38,
   "notices/NO": 36,
-  "news/recalls": 33,
   "news/AfterQuery China sales": 32,
+  "news/recalls": 32,
   "news/box-office": 31,
   "notices/KR": 30,
-  "news/datacenters": 28,
-  "gnews-roblox": 26,
+  "gnews-roblox": 27,
+  "news/datacenters": 27,
   "sec/6-K": 26,
   "roblox/top-earning": 24
  },
@@ -38,7 +38,7 @@
   "evaluated/filtered": 6,
   "filing/reviewed": 3,
   "official/new": 4,
-  "official/reviewed": 92,
+  "official/reviewed": 91,
   "recap_or_promo/reviewed": 1,
   "rumour/new": 5,
   "rumour/reviewed": 15,
@@ -55,15 +55,15 @@
   "evaluated": 36,
   "fast_lane": 3,
   "hedge": 2,
-  "inbox_imported": 15,
+  "inbox_imported": 17,
   "lead_dismissed": 10,
   "proposal_blocked": 1,
-  "proposed": 4,
+  "proposed": 5,
   "read_twice": 19,
   "source_added": 9,
   "submitted": 8,
-  "thesis_killed": 1,
-  "thesis_opened": 6,
+  "thesis_killed": 2,
+  "thesis_opened": 7,
   "watch_rechecked": 1
  },
  "spend_24h": {
@@ -136,36 +136,36 @@
    0.022
   ],
   "triage": [
-   1912,
-   0.524
+   1973,
+   0.538
   ]
  },
  "items_1h": {
+  "notices/FR": 60,
   "news/strikes": 16,
-  "news/consumer-heat": 13,
+  "news/consumer-heat": 12,
+  "news/SBS paperboard price increase": 11,
+  "news/chips": 6,
+  "news/supply-shocks": 6,
   "news/Evadale mill restart": 5,
-  "news/chips": 5,
-  "news/cyber": 5,
-  "news/recalls": 5,
-  "news/supply-shocks": 5,
   "evaluator": 4,
-  "gnews-roblox": 3,
-  "news/IREN financing": 2,
+  "news/cyber": 4,
+  "news/UKMTO tanker struck": 3,
+  "news/UKMTO tanker struck Hormuz": 3,
+  "news/recalls": 3,
+  "reuters-business": 3,
+  "gnews-roblox": 2,
   "news/Nvidia receives Nasdaq notice": 2,
   "news/UKMTO tanker Hormuz": 2,
-  "news/UKMTO tanker struck": 2,
-  "news/UKMTO tanker struck Hormuz": 2,
   "news/animal-disease": 2,
   "news/datacenters": 2,
   "news/fda": 2,
+  "news/oil-supply": 2,
   "news/trade-rules": 2,
   "notices/NORDIC": 2,
-  "reuters-business": 2,
   "gnews-oil": 1,
   "news/Baltic TD3C": 1,
-  "news/Blaize private placement": 1,
-  "news/Core Scientific 8-K": 1,
-  "news/Gigabyte Entity List": 1
+  "news/Blaize private placement": 1
  },
  "leads_1h": {
   "analysis/new": 3,
@@ -177,21 +177,22 @@
   "witness/new": 1
  },
  "decisions_1h": {
-  "card_joined": 2,
+  "card_joined": 1,
   "card_made": 8,
   "card_read": 8,
   "card_repeat": 3,
   "evaluated": 2,
-  "inbox_imported": 2,
+  "inbox_imported": 4,
   "lead_dismissed": 2,
-  "proposed": 1,
+  "proposed": 2,
   "read_twice": 7,
-  "thesis_opened": 1
+  "thesis_killed": 1,
+  "thesis_opened": 2
  },
  "spend_1h": {
   "dossier": [
-   35,
-   0.021
+   23,
+   0.017
   ],
   "evaluate": [
    2,
@@ -202,8 +203,8 @@
    0.122
   ],
   "explore_lookup": [
-   127,
-   0.556
+   85,
+   0.345
   ],
   "reader_a": [
    2,
@@ -238,11 +239,11 @@
    0.005
   ],
   "triage": [
-   86,
-   0.023
+   142,
+   0.037
   ]
  },
- "untriaged": 2,
+ "untriaged": 10,
  "missions_24h": {
   "done": 195
  },
@@ -327,23 +328,32 @@
    "p": 0.56,
    "move": 12.5,
    "source": "readers"
+  },
+  {
+   "id": 118,
+   "ticker": "3317.HK",
+   "dir": "short",
+   "tier": "small",
+   "p": 0.56,
+   "move": 14.0,
+   "source": "claude_code"
   }
  ],
  "proposals_open": [
-  {
-   "id": 11,
-   "symbol": "3317.HK",
-   "side": "sell",
-   "state": "approved",
-   "notional": 49.93555876950378,
-   "fill": null
-  },
   {
    "id": 14,
    "symbol": "2513.HK",
    "side": "sell",
    "state": "approved",
    "notional": 113.94680000000001,
+   "fill": null
+  },
+  {
+   "id": 15,
+   "symbol": "3317.HK",
+   "side": "sell",
+   "state": "approved",
+   "notional": 149.1866039955117,
    "fill": null
   },
   {
@@ -429,7 +439,7 @@
  ],
  "allowance_usd": {
   "day": 25.69,
-  "left": 9.85,
+  "left": 9.83,
   "readers": 1.88,
   "explore": 0.87,
   "evaluate": 0.74,
@@ -470,7 +480,5 @@
   "AX": 199
  },
  "disk_free_gb": 91.1,
- "errors_since_start": {
-  "tradebot.telegram.listen_forever:459 ConnectError": 1
- }
+ "errors_since_start": {}
 }
