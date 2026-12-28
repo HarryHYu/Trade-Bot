@@ -1,0 +1,139 @@
+"""Special dividends, steps 2 to 4 of kinds_of_news.md. The rules and guesses stand first, as they were written before each look."""
+RULES = '''
+# Money that comes back to the holders on a known day, and court verdicts. Written 28 December 2026, 18:25 UTC, before any price was loaded
+Why these: what has passed here so far is always many new shares against little trading. The mirror image is money that is handed back (a company winds itself up and names what each share will get; a special dividend). A jury's verdict is a hard, dated fact that lands outside the calendar.
+CASES L (winding up): 8-K without 2.02 in which "plan of dissolution", "plan of liquidation" or "plan of complete liquidation" stands within 400 letters of a word for a decision (approved, adopted, determined, recommend). No 1.01-only merger papers ("Agreement and Plan of Merger" within 400 letters does not count), no funds, trusts of loans or SPACs (names with Acquisition, Trust, Fund, ETF, Capital Corp I..). First in 365 days.
+CASES S (special dividend): 8-K without 2.02 in which "special dividend" or "special cash dividend" stands within 300 letters of "declared" and of "$x per share". First in 365 days. Beside it: only those of 3% of the price or more.
+CASES V (jury): 8-K without 2.02 in which "jury" stands within 300 letters of "verdict" and of "returned", "found", "awarded" or "rendered". Sorted by the text: WON if "in favor of the Company/its own name" or "found ... infringed" by others; LOST if "against the Company"; the rest is left out. I sort by hand if there are fewer than 120.
+MEASURE: bt.py, $1 and $1 million a day for L, $5 and $2 million for S and V; entry at the first opening after the paper; 20 sessions (5 beside it) against the 40 most alike.
+PASS: long L +2%, long S +1%, V 1% in the direction of the verdict; t 2.7, 40 cases, same sign before and after 2024-07-01.
+MY GUESS: L +1.5% (t 1.2), S +0.3%, V +0.5%: all fail.
+18:32: L cannot be counted: our price table holds only shares that still trade, and a company that wound itself up does not; the 32 papers left are almost all contract wording.
+RESULT S (18:37): all 181 cases +0.7% in 20 sessions (t 0.9): failed as written. Beside it, as announced: dividends of 3% of the price or more: +2.3% in 20 (75 cases, t 1.8), +2.0% in 5 (78, t 3.2, before +2.1, after +1.9).
+SECOND, INDEPENDENT LOOK, written 18:39 before any of its prices is loaded: years 2009 to September 2017, same search words, same reading rule, dividend 3% to 60% of the last close, first in 365 days, $5 and $2 million a day, entry at the first opening after the paper, exit at the close of the 5th session, the dividend counted as received. Measured against the average of SPY and IWM (the table of similar shares starts in October 2017). Shares that still trade today only.
+PASS: +1.0% or more in five sessions, t 2.0 (weeks as one group), 40 cases, both halves (to 2012, from 2013) above zero. Beside it: 20 sessions, and up to the last close before the share trades without the dividend. MY GUESS: +0.9%, t 1.7.
+RESULT of the second look (18:43): 87 cases, +0.4% in five sessions (t 0.8; to 2012 0.0, from 2013 +0.9): FAILED. Beside it: from the first opening to the last close before the share trades without the dividend: +1.65% (56 cases, t 3.2; +0.7 and +3.0).
+THIRD LOOK, on the cases since October 2017, written 18:44 before it is computed: 3% to 60% of the price, hold to the last close before the ex-day (found in Yahoo's dividends, at least 70% of the announced amount, within 60 sessions), against SPY and IWM. PASS: +1.5%, t 2.0, 40 cases, both halves (July 2024) above zero. The first five sessions were already seen there (+2.0%), so a pass is weaker than it looks. MY GUESS: +2.0%, t 2: passes just.
+
+'''
+
+# ===== score.py =====
+import json,re,os,time,datetime as dt,bisect,httpx,collections as C,numpy as np
+os.makedirs("px",exist_ok=True); c=httpx.Client(headers={"User-Agent":"Mozilla/5.0"},timeout=40)
+def px(t):
+    f=f"px/{t}.json"
+    if not os.path.exists(f):
+        for a in range(3):
+            try:
+                r=c.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{t}",params={"period1":1199145600,"period2":1798400000,"interval":"1d","events":"div,split"})
+                if r.status_code==200: open(f,"w").write(r.text); break
+                if r.status_code==404: open(f,"w").write("{}"); break
+            except Exception: pass
+            time.sleep(3)
+        time.sleep(.4)
+    try: x=json.load(open(f))["chart"]["result"][0]
+    except Exception: return None
+    if not x.get("timestamp"): return None
+    q=x["indicators"]["quote"][0]; D=[dt.datetime.fromtimestamp(s,dt.timezone.utc).date().isoformat() for s in x["timestamp"]]
+    arr=lambda k:np.array([np.nan if v is None else v for v in q[k]],float)
+    adj=np.array([np.nan if v is None else v for v in x["indicators"]["adjclose"][0]["adjclose"]],float)
+    sp=sorted((dt.datetime.fromtimestamp(s["date"],dt.timezone.utc).date().isoformat(),s["numerator"]/s["denominator"]) for s in (x.get("events",{}).get("splits") or {}).values())
+    dv=sorted((dt.datetime.fromtimestamp(s["date"],dt.timezone.utc).date().isoformat(),s["amount"]) for s in (x.get("events",{}).get("dividends") or {}).values())
+    return dict(D=D,O=arr("open"),C=arr("close"),V=arr("volume"),A=adj,sp=sp,dv=dv)
+def tr(p,j,q): return float(p["A"][q]/p["A"][j]*p["C"][j]/p["O"][j]-1)
+M=[px("SPY"),px("IWM")]
+def market(day,out):
+    r=[]
+    for m in M:
+        a,b=bisect.bisect_left(m["D"],day),bisect.bisect_left(m["D"],out); r.append(tr(m,a,b))
+    return sum(r)/2
+R=[];why=C.Counter();last={}
+for e in sorted((e for e in json.load(open("cases.json")) if e["g"]=="S"),key=lambda e:(e["at"] or e["day"])):
+    d=dt.date.fromisoformat(e["day"]); t=e["t"]
+    if t in last and (d-last[t]).days<365: why["again within a year"]+=1; continue
+    last[t]=d; p=px(t)
+    if not p: why["no prices"]+=1; continue
+    # no minute of acceptance for these years in our list: the paper's day counts as public after the close
+    j=bisect.bisect_right(p["D"],e["day"])
+    if j<25 or j+20>=len(p["D"]): why["no history yet"]+=1; continue
+    f=np.prod([s for x,s in p["sp"] if x>p["D"][j-1]]) if p["sp"] else 1.0
+    true=p["C"][j-1]*f; usd=float(np.nanmean(p["C"][j-20:j]*p["V"][j-20:j])); pct=100*max(e["per"] or [0])/true
+    if not (true>=5 and usd>=2e6): why["too cheap or too little trading"]+=1; continue
+    ex=next((x for x,a in p["dv"] if x>p["D"][j] and x<=p["D"][min(j+60,len(p["D"])-1)] and a*f>=.7*max(e["per"] or [0])),None)
+    k=bisect.bisect_left(p["D"],ex)-1 if ex else None
+    r=dict(t=t,day=p["D"][j],pct=pct,**{str(h):100*(tr(p,j,j+h-1)-market(p["D"][j],p["D"][j+h-1])) for h in (5,20)})
+    if k and k>=j: r["ex"]=100*(tr(p,j,k)-market(p["D"][j],p["D"][k])); r["n_ex"]=k-j+1
+    if all(np.isfinite(r[h]) for h in ("5","20")): R.append(r)
+print(len(R),dict(why)); json.dump(R,open("R.json","w"))
+def show(X,h,name):
+    x=[(dt.date.fromisoformat(r["day"]).isocalendar()[:2],max(-60,min(60,r[h]))) for r in X if h in r]
+    if len(x)<8: print(name,h,"too few",len(x)); return
+    a=np.array([v for _,v in x]); m=a.mean(); w=C.defaultdict(float)
+    for k,v in x: w[k]+=v-m
+    se=sum(v*v for v in w.values())**.5/len(a); print(f"{name} {h}: n={len(a)} weeks={len(w)} {m:+.2f}% median {np.median(a):+.2f} better {100*(a>0).mean():.0f}% t {m/se:.1f}")
+big=[r for r in R if 3<=r["pct"]<60]
+for h in ("5","20","ex"):
+    show(big,h,"3%+"); show([r for r in big if r["day"]<"2013"],h,"  to 2012"); show([r for r in big if r["day"]>="2013"],h,"  from 2013"); show([r for r in R if r["pct"]<3],h,"under 3%")
+
+# ===== exact.py =====
+"""The rule exactly as the bot will run it (its own reader), on both spans. First paper in a year that the reader understands; in at the first opening after it, out at the last close with the dividend."""
+import sys,os,json,datetime as dt,bisect,numpy as np,collections as C
+sys.path.insert(0,"/home/user/trade-bot/src"); os.chdir("/home/user/trade-bot")
+from tradebot import specials
+P="/tmp/claude-0/s/995571481561/scratchpad/tests/"; os.chdir(P+"spdiv")
+src=open("score3.py").read().split("R=[];why")[0]; exec(src)
+from zoneinfo import ZoneInfo
+ALL={}
+for name,f in (("2009 to June 2017","spdiv"),("October 2017 to 2026","exits2")):
+    R=[];why=C.Counter();last={}
+    files={x.replace("-",""):x for x in os.listdir(P+f+"/txt")}
+    for e in sorted((e for e in json.load(open(P+f+"/cases.json")) if e["g"]=="S"),key=lambda e:(e["at"] or e["day"])):
+        fn=next((v for k,v in files.items() if e["acc"].replace("-","") in k),None)
+        if not fn: why["no text"]+=1; continue
+        d=dt.date.fromisoformat(e["day"]); got=specials.parse(open(P+f+"/txt/"+fn,errors="replace").read(),d)
+        if not got: why["not read"]+=1; continue
+        t=e["t"]
+        if t in last and (d-last[t]).days<365: why["again within a year"]+=1; continue
+        p=px(t)
+        if not p: why["no prices"]+=1; continue
+        day=e["day"]
+        if e["at"]:
+            loc=dt.datetime.fromisoformat(e["at"].replace("Z","+00:00")).astimezone(ZoneInfo("America/New_York")); day=(loc.date() if (loc.hour,loc.minute)<(9,25) and False else loc.date()).isoformat()
+            if (loc.hour,loc.minute)<(9,25): day=(loc.date()-dt.timedelta(days=1)).isoformat()
+        j=bisect.bisect_right(p["D"],day)
+        if j<25 or j+3>=len(p["D"]): why["no history yet"]+=1; continue
+        fs=np.prod([s for x,s in p["sp"] if x>p["D"][j-1]]) if p["sp"] else 1.0
+        true=p["C"][j-1]*fs; usd=float(np.nanmean(p["C"][j-20:j]*p["V"][j-20:j])); pct=100*got["amount"]/true
+        if not (true>=5 and usd>=2e6 and 3<=pct<25): why["size, price or trading"]+=1; continue
+        if any(a*fs>=.7*got["amount"] for x,a in p["dv"] if (dt.date.fromisoformat(p["D"][j])-dt.timedelta(days=365)).isoformat()<=x<p["D"][j]): why["paid as much within the year"]+=1; continue
+        # out: two sessions before the record day until 4 Sept 2017 (settlement took three days), one until 27 May 2024, then the record day itself is the first without
+        rec=got["record"].isoformat(); k=bisect.bisect_right(p["D"],rec)-1; back=2 if rec<"2017-09-07" else 1 if rec<"2024-05-29" else 0
+        k-=back+1
+        if k<j or k-j+1>30: why["no session left, or too many"]+=1; continue
+        last[t]=d
+        r=dict(t=t,day=p["D"][j],pct=pct,n=k-j+1,x=100*(tr(p,j,k)-market(p["D"][j],p["D"][k])),raw=100*tr(p,j,k))
+        if np.isfinite(r["x"]): R.append(r)
+    ALL[name]=R; print(name,dict(why))
+json.dump(ALL,open("exact.json","w"))
+def show(X,name):
+    x=[(dt.date.fromisoformat(r["day"]).isocalendar()[:2],max(-60,min(60,r["x"]))) for r in X]
+    if len(x)<8: print(name,"too few",len(x)); return
+    a=np.array([v for _,v in x]); m=a.mean(); w=C.defaultdict(float)
+    for k,v in x: w[k]+=v-m
+    se=sum(v*v for v in w.values())**.5/len(a); print(f"{name}: n={len(a)} {m:+.2f}% median {np.median(a):+.2f} better {100*(a>0).mean():.0f}% t {m/se:.1f}; against nothing {np.mean([r['raw'] for r in X]):+.2f}; sessions {np.median([r['n'] for r in X]):.0f}; worst {min(a):.0f}")
+a,b=ALL.values(); show(a,"2009 to June 2017"); show(b,"October 2017 to 2026"); show([r for r in b if r["day"]<"2024-07"],"  before July 2024"); show([r for r in b if r["day"]>="2024-07"],"  after"); show(a+b,"together")
+
+# ===== late.py =====
+import json,numpy as np,bisect
+exec(open("score3.py").read().split("R=[];why")[0])
+ALL=json.load(open("exact.json"))
+for n,R in ALL.items():
+    late=[];opn=[];gap=[];first=[]
+    for r in R:
+        p=px(r["t"]); j=bisect.bisect_left(p["D"],r["day"]); k=j+r["n"]-1
+        m=lambda a,b:np.mean([x["A"][bisect.bisect_left(x["D"],p["D"][b])]/x["A"][bisect.bisect_left(x["D"],p["D"][a])]-1 for x in M])
+        if k>j: late.append(100*(p["A"][k]/p["A"][j]-1-m(j,k)))
+        first.append(100*(p["C"][j]/p["O"][j]-1)); gap.append(100*(p["O"][j]/p["C"][j-1]*(p["A"][j]/p["C"][j])/(p["A"][j-1]/p["C"][j-1])-1))
+    f=lambda x:f"{np.mean(x):+.2f} (median {np.median(x):+.2f}, {100*(np.array(x)>0).mean():.0f}% up, n {len(x)}, t {np.mean(x)/np.std(x,ddof=1)*len(x)**.5:.1f})"
+    print(n,"| jump before we can buy",f(gap),"| first day open to close",f(first),"| bought only at the first close",f(late))
+print([(r["t"],r["day"],round(r["pct"],1),r["n"],round(r["x"],1)) for r in ALL["October 2017 to 2026"]])

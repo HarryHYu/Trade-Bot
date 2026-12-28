@@ -19,8 +19,9 @@ from .llm import spend_by_key
 log = logging.getLogger(__name__)
 
 
-WHO = {"claude_code": "Claude Code", "readers": "two readers", "cards": "the card readers", "new_shares": "rule: new shares", "doubled": "rule: doubled", "halted": "rule: halted", "insiders": "rule: insiders", "hk_unlock": "rule: Hong Kong, first year over"}
-RULES = ("doubled", "halted", "new_shares", "insiders", "hk_unlock")
+WHO = {"claude_code": "Claude Code", "readers": "two readers", "cards": "the card readers", "new_shares": "rule: new shares", "doubled": "rule: doubled", "halted": "rule: halted", "insiders": "rule: insiders", "hk_unlock": "rule: Hong Kong, first year over",
+       "special_dividend": "rule: special dividend"}
+RULES = ("doubled", "halted", "new_shares", "insiders", "hk_unlock", "special_dividend")
 
 
 def _who(t: Thesis | None) -> str:

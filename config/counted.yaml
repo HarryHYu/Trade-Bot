@@ -1007,6 +1007,20 @@ counted:
   sure: nothing
   years: "2017-2026"
   report: kinds_of_news.md
+- id: special_dividend
+  event: "A company declares a large one-time (special) dividend: 3% to 25% of the share price"
+  then: "+2.5% against the market from the next opening to the last day with the dividend, 3 in 4 did better. After that nothing. Under 3% of the price: nothing. The bot buys these by rule"
+  n: 91
+  sure: leaning
+  years: "2009-2026"
+  report: kinds_of_news.md
+- id: jury_verdict
+  event: "A jury decides a large lawsuit for or against a listed company"
+  then: "+0.2% in 20 sessions: no trade. The 20 that lost fell 2.8% more than others in the first five sessions (too few cases to lean on)"
+  n: 27
+  sure: nothing
+  years: "2017-2026"
+  report: kinds_of_news.md
 - id: rival_goes_bankrupt
   event: "A listed competitor of a US company files for Chapter 11 or is wound up"
   then: "The rivals left over gain nothing: +0.1% against similar shares in 20 sessions (middle -0.7%, t 0.1), +0.5% in 60. Named competitors +0.7% (53 cases, t 0.5). Half of the firms had already reported a default or delisting."
