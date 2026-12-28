@@ -1,0 +1,36 @@
+src=open("wideforms/t.py").read().split("def pr(nm")[0]
+exec(src)
+tk={v["ticker"].replace(".","-"):int(v["cik_str"]) for v in json.load(open("usforms/tickers.json")).values()}
+fw=near(sup,0,10); out=[]
+for k,s,l,t in pl: out.append([days[k],float(s),float(l),t,float(RG[TI[t],k]),tk.get(t),bool(sup[TI[t],k:k+11].any())])
+json.dump(out,open("broke_and_wild/cases.json","w")); print(len(out),sum(o[5] is not None for o in out),len({o[5] for o in out}),"paper follows in",round(100*np.mean([o[6] for o in out])),"%")
+import sys,json,os,datetime as dt,numpy as np,functools
+sys.path.insert(0,"src")
+from tradebot import cash
+D=""; C=json.load(open(D+"broke_and_wild/cases.json"))
+@functools.lru_cache(None)
+def raw(cik):
+    for x in("broke_and_wild","widecash"):
+        f=f"{D}{x}/cf/{cik}.json"
+        if os.path.exists(f): return json.load(open(f))
+    return None
+def left(cik,day):
+    g=raw(cik)
+    if g is None: return "?"
+    g={t:{"units":{"USD":[e for e in v if e["filed"]<day]}} for t,v in g.items()}
+    try: r=cash.read({"us-gaap":g},dt.date.fromisoformat(day))
+    except Exception: return None
+    if not r or (dt.date.fromisoformat(day)-dt.date.fromisoformat(r["end"])).days>200: return None
+    return r["left"]
+X=[z+[left(z[5],z[0])] for z in C]
+def st(X,i=1):
+    r=np.array([z[i] for z in X])
+    if len(r)<5: return f"n {len(r)}"
+    G={}; [G.setdefault(z[0][:7],[]).append(z[i]-r.mean()) for z in X]; se=np.sqrt(sum(sum(v)**2 for v in G.values()))/len(r)
+    h=[100*np.mean([z[i] for z in X if a<=z[0]<b] or [np.nan]) for a,b in (("2018","2023"),("2023","2027"))]
+    return f"n {len(r):3d} {100*r.mean():+6.1f}%  t {r.mean()/se:+4.1f}  won {100*np.mean(r>0):3.0f}%  mid {100*np.median(r):+5.1f}  {h[0]:+5.1f} / {h[1]:+5.1f}"
+num=lambda q:isinstance(q,(int,float))
+for g,ff in (("all",lambda q:True),("under 2 quarters",lambda q:num(q) and q<2),("   under 1",lambda q:num(q) and q<1),("2 to 4",lambda q:num(q) and 2<=q<4),("4 and more or profit",lambda q:num(q) and q>=4),("no numbers",lambda q:q is None),("not fetched",lambda q:q=="?")):
+    Y=[z for z in X if ff(z[-1])]; print(g.ljust(24),st(Y),f"| paper follows in {100*np.mean([z[6] for z in Y] or [0]):.0f}%"); 
+    if g in("under 2 quarters","4 and more or profit"):
+        for a,b in((True,"paper followed"),(False,"no paper followed")): print("      ",b.ljust(18),st([z for z in Y if z[6]==a]))

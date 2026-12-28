@@ -136,6 +136,19 @@ def test_no_buying_right_after_a_huge_jump():
     assert "sessions: not chasing" in risk.chasing("long", run, 15.6, 25) and risk.chasing("long", run, 14.5, 25) is None
 
 
+def test_a_wild_share_that_opens_far_higher_is_not_bought():
+    import datetime as dt
+    now = dt.datetime(2026, 12, 28, 14, 40)
+    days = lambda move, n=70: [dict(t=(dt.datetime(2026, 12, 25, 14, 30) - dt.timedelta(days=n - i)).isoformat(), c=20 * (1 + move) ** (i % 2)) for i in range(n)]
+    wild, calm = days(.08), days(.02)
+    last = wild[-1]["c"]
+    assert "not chasing" in risk.wild_gap(wild, last * 1.09, 8, now) and risk.wild_gap(wild, last * 1.07, 8, now) is None
+    assert risk.wild_gap(calm, calm[-1]["c"] * 1.12, 8, now) is None                       # in a calm share the opening is no worse than the close
+    today = wild + [dict(t=dt.datetime(2026, 12, 28, 14, 30).isoformat(), c=last * 1.09)]      # Yahoo already shows today's unfinished day
+    assert "opens 9% higher" in risk.wild_gap(today, last * 1.09, 8, now)
+    assert risk.wild_gap(wild[-10:], last * 1.5, 8, now) is None                           # too young to say how wild it is
+
+
 def test_same_theme_is_about_the_bet_not_the_label():
     assert risk.same_theme("AI credit stress", "ai credit stress shorts") and risk.same_theme("biotech-binary", "biotech-binary")
     assert not risk.same_theme("single company", "single company") and not risk.same_theme("AI credit stress", "freight upcycle margins")

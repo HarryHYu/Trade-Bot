@@ -1,0 +1,260 @@
+# ---- lib.py
+import json,glob,os,datetime as d,numpy as np,bisect
+B='taiwan_cover/raw/'
+def common(k): return len(k)==4 and k.isdigit() and k[:2] not in('00','91')
+def roc(s):
+    try: y,m,x=s.replace('/','.').split('.'); return f'{int(y)+1911}-{int(m):02d}-{int(x):02d}'
+    except ValueError: return None
+def events():
+    out=[]                                  # (code, C, reason, exchange)
+    for f in sorted(glob.glob(B+'dates/t[wp]20*.json')):
+        j=json.load(open(f)); t=j.get('data') or j['tables'][0]['data']
+        for r in t:
+            k=r[0].strip(); c=roc(r[2])
+            if common(k) and c: out.append((k,c,r[4].strip(),os.path.basename(f)[:2],r[1].strip()))
+    return out
+def build():                                # Yahoo -> matrices
+    F=sorted(glob.glob(B+'yh/*.json')); K=[os.path.basename(f)[:4] for f in F]; X=[json.load(open(f)) for f in F]
+    cnt={}
+    for x in X:
+        for t,v in zip(x['t'],x['v']):
+            if v: q=d.datetime.fromtimestamp(t+28800,d.timezone.utc).date().isoformat(); cnt[q]=cnt.get(q,0)+1
+    D=sorted(q for q,n in cnt.items() if n>300); I={q:i for i,q in enumerate(D)}
+    O,C,A,V,U=(np.full((len(K),len(D)),np.nan) for _ in range(5))
+    for a,x in enumerate(X):
+        sp=sorted((s['date'],s['numerator']/s['denominator']) for s in x['split'] if s['denominator'])
+        for t,o,c,ad,v in zip(x['t'],x['o'],x['c'],x['a'],x['v']):
+            i=I.get(d.datetime.fromtimestamp(t+28800,d.timezone.utc).date().isoformat())
+            if i is None or not c or not v or not ad: continue
+            f=1.
+            for s,r in sp:
+                if s>t: f*=r
+            C[a,i]=c; A[a,i]=ad; O[a,i]=(o or np.nan)*ad/c; V[a,i]=v; U[a,i]=f    # U: later splits
+    n=0                                     # Yahoo has fake rows (no volume, old price) on some days for TPEx shares: fill from the exchange's own file
+    for q in json.load(open(B+'listbad.json')) if os.path.exists(B+'listbad.json') else []:
+        f=B+'day/tp'+q.replace('-','')+'.json'
+        if q not in I or not os.path.exists(f): continue
+        r=json.load(open(f)); i=I[q]
+        for a,k in enumerate(K):
+            if np.isfinite(C[a,i]) or k not in r or not r[k][3] or not r[k][4]: continue
+            g=[x for x in (i+1,i-1,i+2,i-2) if np.isfinite(C[a,x])]
+            if not g: continue
+            g=g[0]; u=U[a,g]; c=r[k][3]/u
+            if abs(c/C[a,g]-1)>.21: continue
+            C[a,i]=c; U[a,i]=u; V[a,i]=r[k][4]*u; A[a,i]=c*A[a,g]/C[a,g]; O[a,i]=(r[k][0] or np.nan)/u*A[a,g]/C[a,g]; n+=1
+    print('filled from exchange files',n)
+    np.savez(B+'px.npz',K=K,D=D,O=O,C=C,A=A,V=V,U=U)
+if __name__=='__main__': build(); z=np.load(B+'px.npz'); print(z['C'].shape,z['D'][[0,-1]])
+# ---- main.py
+# main calculation (Yahoo prices). RULE.md. usage: main.py  -> prints tables, saves ../raw/cases.json
+import sys; sys.path.insert(0,'taiwan_cover/code')
+import numpy as np,json,os,datetime as d,collections as Co,warnings; warnings.simplefilter('ignore')
+from lib import *
+z=np.load(B+'px.npz'); K=[str(k) for k in z['K']]; D=[str(x) for x in z['D']]; KI={k:i for i,k in enumerate(K)}; O,C,A,V,U=(z[x] for x in 'OCAVU'); N=len(D)
+RET=np.full_like(A,np.nan); RET[:,1:]=A[:,1:]/A[:,:-1]-1                      # adjusted close to close
+CO=0.6; H=12
+def bal(day,_c={}):                                                          # code -> (long,short) lots, both exchanges; None if a file is missing
+    if day not in _c:
+        o={}
+        for e in('tw','tp'):
+            f=B+f'margin/{e}{day.replace("-","")}.json'
+            if not os.path.exists(f): o=None; break
+            j=json.load(open(f))
+            if not j: o=None; break
+            o.update({k:v[1:] for k,v in j.items() if common(k)})
+        _c[day]=o
+    return _c[day]
+def sess(c): return bisect.bisect_left(D,c)                                  # c itself or the next session
+def pr(x): r=np.full(len(x),np.nan); ok=np.isfinite(x); r[ok]=np.argsort(np.argsort(x[ok]))/max(1,ok.sum()-1)*100; return r
+def state(m):                                                                # everything known at the end of session m
+    w=slice(m-19,m+1); usd=np.nanmean(C[:,w]*V[:,w],1); full=np.isfinite(C[:,w]).sum(1)>=18; sv=np.nanmean(V[:,w]/U[:,w],1)
+    return dict(liq=(usd>=60e6)&full,sv=sv,r20=pr(A[:,m]/A[:,m-20]-1),sw=pr(np.nanmean(np.abs(RET[:,w]),1)),raw20=A[:,m]/A[:,m-20]-1,usd=usd)
+def ranks(m,S,b):
+    s=np.array([b[k][1]*1000. if k in b else np.nan for k in K]); l=np.array([b[k][0]*1000. if k in b else np.nan for k in K])
+    q=np.where(S['liq'],s/S['sv'],np.nan); g=np.where(S['liq']&(l>0),s/l,np.nan); return q,g
+def top(x,p): n=int(round(np.isfinite(x).sum()*p)); o=np.argsort(-np.nan_to_num(x,nan=-1)); return set(int(i) for i in o[:n] if x[i]>0)
+def clean(i,a,b): return np.nanmax(np.abs(RET[i,a:b+1]))<=.11 and np.isfinite(C[i,b]) 
+def trade(i,m,x):                                                            # buy open m+1 (limit-up: next), sell close x
+    e=m+1; lim=.065 if D[e]<'2015-06-01' else .095
+    if not np.isfinite(O[i,e]): return None
+    if O[i,e]/A[i,m]-1>=lim: e+=1
+    if not np.isfinite(O[i,e]) or not np.isfinite(A[i,x]): return None
+    return e,A[i,x]/O[i,e]-1
+def match(i,cand,S,n=30):
+    dd=[((S['r20'][j]-S['r20'][i])**2+(S['sw'][j]-S['sw'][i])**2,j) for j in cand if j!=i and np.isfinite(S['r20'][j]+S['sw'][j])]; dd.sort(); return [j for _,j in dd[:n]]
+def excess(i,m,x,cand,S):                                                    # percent against the matched shares, same hours
+    if x>=N or m<21 or not clean(i,m-20,x): return None
+    t=trade(i,m,x)
+    if t is None or not np.isfinite(S['r20'][i]): return None
+    J=match(i,[j for j in cand if clean(j,m-20,x) and np.isfinite(O[j,t[0]]) and np.isfinite(A[j,x])],S)
+    if len(J)<15: return None
+    return 100*t[1],100*(t[1]-np.mean([A[j,x]/O[j,t[0]]-1 for j in J])),J,t[0]
+def tval(x,g):                                                               # average and t with groups g
+    x=np.array(x,float); m=x.mean(); G=Co.defaultdict(float)
+    for a,b in zip(x,g): G[b]+=a-m
+    k=len(G); return m,(m/(np.sqrt(k/(k-1)*sum(v*v for v in G.values()))/len(x)) if k>1 else np.nan),k
+def line(name,R,key='net'):
+    R=[r for r in R if r.get(key) is not None]
+    if len(R)<5: print(f'{name:34s} cases {len(R)}'); return
+    x=[r[key] for r in R]; y=[r['C'][:4] for r in R]; w=['%d-%02d'%d.date.fromisoformat(r['C']).isocalendar()[:2] for r in R]
+    m,ty,_=tval(x,y); _,tw,k=tval(x,w); Y=Co.defaultdict(list)
+    for a,b in zip(x,y): Y[b].append(a)
+    l5=[a for a,b in zip(x,y) if b>='2022']
+    print(f"{name:34s} n {len(x):4d} avg {m:6.2f} med {np.median(x):6.2f} t(yr) {ty:5.2f} t(wk) {tw:5.2f} right {100*np.mean(np.array(x)>0):3.0f}% yrs+ {sum(np.mean(v)>0 for v in Y.values())}/{len(Y)} 2022-26 {np.mean(l5) if l5 else np.nan:6.2f} raw {np.mean([r['raw'] for r in R]):6.2f}")
+def agm():
+    E={}
+    for k,c,why,ex,nm in events():
+        if '股東常會' in why and '03-01'<=c[5:]<='04-30' and c>='2015': E[(k,c[:4])]=(c,ex,nm)
+    return E
+# ---- fresh.py
+# false dates b): fresh top tenth on Wednesdays outside the season, no covering day in the window. Then: ex-dividend covering days (described only)
+exec(open('taiwan_cover/code/main.py').read())
+ALLC=Co.defaultdict(set); X=Co.defaultdict(dict)
+for k,c,w,ex,nm in events():
+    if k in KI:
+        s=sess(c); ALLC[KI[k]].add(s)
+        if w in('除息','除權','除權息','除權、息') and c>='2015' and s<N: X[s-H].setdefault(KI[k],s)
+def aft(i,s,J): 
+    if s+10>=N or not clean(i,s,s+10): return None
+    return 100*(A[i,s+10]/A[i,s]-1-np.mean([A[j,s+10]/A[j,s]-1 for j in J if clean(j,s,s+10)]))
+R=[]; nd=0
+for q in json.load(open(B+'list2.json')):
+    b=bal(q)
+    if b is None or q not in D: continue
+    m=D.index(q); nd+=1
+    if m+H>=N: continue
+    S=state(m); r,g=ranks(m,S,b); t10,t3,t20=top(r,.1),top(r,.03),top(r,.2); free=lambda i:not any(m<s<=m+H for s in ALLC[i])
+    cand=[j for j in range(len(K)) if np.isfinite(r[j]) and j not in t20 and free(j)]
+    for i in t10:
+        if free(i):
+            e=excess(i,m,m+H,cand,S)
+            if e: R.append(dict(k=K[i],C=D[m+H],raw=e[0],x=e[1],net=e[1]-CO,t3=i in t3,aft=aft(i,m+H,e[2])))
+print('fresh days',nd); line('FRESH top tenth, no covering',R); line('  top 3%',[r for r in R if r['t3']]); line('  spring',[r for r in R if '04'<=r['C'][5:7]<='07']); line('  Nov-Jan',[r for r in R if r['C'][5:7]>'07' or r['C'][5:7]=='01']); line('  after +10',R,'aft')
+R2=[]; dd=0; ALLX={}
+for q in json.load(open(B+'listx.json')):
+    b=bal(q)
+    if b is None: continue
+    m=D.index(q); dd+=1; S=state(m); r,g=ranks(m,S,b); t10,t3,t20=top(r,.1),top(r,.03),top(r,.2)
+    cand=[j for a in range(m-10,m+11) for j in X.get(a,{}) if S['liq'][j] and j not in t20]; cand=list(set(cand))
+    for i,s in X[m].items():
+        if i in t10:
+            e=excess(i,m,s,cand,S)
+            if e: R2.append(dict(k=K[i],C=D[s],raw=e[0],x=e[1],net=e[1]-CO,t3=i in t3,aft=aft(i,s,e[2])))
+print('ex-dividend measure days',dd); line('EX-DIVIDEND top tenth',R2); line('  top 3%',[r for r in R2 if r['t3']]); line('  after +10',R2,'aft')
+# ---- run.py
+exec(open('taiwan_cover/code/main.py').read())
+import re
+EV=agm(); byM=Co.defaultdict(list); Cs=Co.defaultdict(dict); ALLC=Co.defaultdict(list)
+for (k,y),(c,ex,nm) in EV.items():
+    s=sess(c)
+    if k in KI: byM[s-H].append((KI[k],k,D[s],s,ex,nm)); Cs[y][KI[k]]=s
+    else: byM[s-H].append((None,k,D[s],s,ex,nm))
+for k,c,w,ex,nm in events():
+    if k in KI: ALLC[KI[k]].append(sess(c))
+def announced(k,C):                                                          # first own AGM announcement in the year (MOPS); '' = file but nothing found; None = not looked up
+    f=B+f'mops/{k}_{C[:4]}.json'
+    if not os.path.exists(f): return None
+    q=[]
+    for dt,tm,ti in json.load(open(f)):
+        ti=re.sub(r'\s','',ti)
+        if re.search('股東(常)?會',ti) and re.search('召開|召集|開會|日期',ti) and not re.search('子公司|代(重要|子)|臨時|股東(常)?會(之)?(重要)?決議|重要決議|除息|除權|取消',ti): q.append(roc(dt))
+    q=[x for x in q if x]; return min(q) if q else ''
+_st={}
+def ST(m):
+    if m not in _st: _st[m]=state(m)
+    return _st[m]
+R=[]; miss=Co.Counter(); dose=Co.defaultdict(list)
+for m in sorted(byM):
+    b=bal(D[m]); 
+    if b is None: miss['no balance file']+=len(byM[m]); continue
+    S=ST(m); r,g=ranks(m,S,b); t10,t3,g10,t20=top(r,.10),top(r,.03),top(g,.10),top(r,.20); q=pr(r)
+    y=D[m][:4]
+    for i,k,c,s,ex,nm in byM[m]:
+        miss['events']+=1
+        if i is None: miss['not in Yahoo']+=1; continue
+        if not S['liq'][i]: continue
+        miss['liquid events']+=1
+        if not np.isfinite(r[i]): continue
+        cand=[j for j,sj in Cs[y].items() if abs(sj-s)<=10 and S['liq'][j] and j not in t20]
+        e=excess(i,m,s,cand,S)
+        if e is None: miss['dropped: data fault or no fill']+= i in t10; continue
+        dose[min(9,int(q[i]//10))].append(dict(C=c,raw=e[0],x=e[1],net=e[1]-CO))
+        if i not in t10 and i not in g10: continue
+        row=dict(k=k,nm=nm,ex=ex,C=c,M=D[m],dtc=float(r[i]),sl=float(g[i]),t10=i in t10,t3=i in t3,g10=i in g10,usd=float(S['usd'][i]/1e6),r20=float(S['raw20'][i]*100),raw=e[0],x=e[1],net=e[1]-CO,ann=announced(k,c),r20c=float(100*np.mean([S['raw20'][j] for j in e[2]])))
+        J=e[2]
+        if s+10<N and clean(i,s,s+10):
+            z_=[A[j,s+10]/A[j,s]-1 for j in J if clean(j,s,s+10)]; row['aft']=100*(A[i,s+10]/A[i,s]-1-np.mean(z_)); row['aftraw']=100*(A[i,s+10]/A[i,s]-1)
+            p=[100*(A[i,m+h]/A[i,m]-1-np.mean([A[j,m+h]/A[j,m]-1 for j in J if clean(j,s,s+10)])) for h in range(-5,23)]; row['path']=[float(v) for v in p]
+        for sh in(-60,-30,30,60):
+            mm=m+sh
+            if mm<21 or mm+H>=N: continue
+            S2=ST(mm); c2=[j for j in cand if np.isfinite(S2['r20'][j])]
+            f=excess(i,mm,mm+H,c2,S2)
+            if f: row[f'f{sh}']=f[1]-CO
+        bc=bal(c); 
+        if bc and k in bc and b[k][1]>0: row['left']=bc[k][1]/b[k][1]
+        R.append(row)
+json.dump(dict(R=R,miss=miss,dose=dose),open(B+'cases.json','w'),ensure_ascii=False)
+# ---- check.py
+# SECOND CALCULATION, written differently: only the exchanges' raw daily files (delisted companies included), plain dictionaries, no Yahoo.
+# volume = average of whichever raw days exist among the 20 sessions up to M (at least 4); comparison = plain average of all liquid non-top-fifth event shares with the same C (no matching) and, beside it, those within +-15 points of earlier-return rank
+import json,os,glob,sys,statistics as st,collections as Co
+B='taiwan_cover/raw/'
+MD=[m for m,_ in json.load(open(B+'mdays.json'))]
+cal=json.load(open(B+'cal.json'))                                   # list of sessions (dates only)
+pos={d:i for i,d in enumerate(cal)}
+_d={}
+def day(q):
+    if q not in _d:
+        o={}
+        for e in('tw','tp'):
+            f=f"{B}day/{e}{q.replace('-','')}.json"
+            if not os.path.exists(f): o=None; break
+            o.update({k:v for k,v in json.load(open(f)).items() if v[3]})
+        _d[q]=o or None
+    return _d[q]
+ev={}
+for f in glob.glob(B+'dates/t?20*.json'):
+    j=json.load(open(f)); 
+    for r in j.get('data') or j['tables'][0]['data']:
+        if '股東常會' in r[4] and r[2].strip() and len(r[0].strip())==4 and r[0][:2] not in('00','91'):
+            a=r[2].replace('/','.').split('.'); q=f'{int(a[0])+1911}-{a[1]}-{a[2]}'
+            if '03-01'<=q[5:]<='04-30' and q>='2015':
+                while q not in pos: import datetime as d; q=(d.date.fromisoformat(q)+d.timedelta(1)).isoformat()
+                ev[r[0].strip(),q[:4]]=q
+bm=Co.defaultdict(list)
+for (k,y),q in ev.items(): bm[cal[pos[q]-12]].append((k,q))
+rows=[]; used=0
+yh=set(os.path.basename(f)[:4] for f in glob.glob(B+'yh/*.json'))
+for m in sorted(bm):
+    i=pos[m]; sh={}
+    fs=[f"{B}margin/{e}{m.replace('-','')}.json" for e in('tw','tp')]
+    if not all(map(os.path.exists,fs)): continue
+    for f in fs: sh.update({k:v[2]*1000 for k,v in json.load(open(f)).items()})
+    past=[day(q) for q in cal[i-19:i+1]]; past=[p for p in past if p]
+    if len(past)<4 or not day(m) or not day(cal[i+1]) or not day(cal[i+12]): continue
+    used+=1; now,buy,sell=day(m),day(cal[i+1]),day(cal[i+12]); ratio={}
+    for k in now:
+        if len(k)!=4 or k[:2] in('00','91') or k not in sh: continue
+        p=[x[k] for x in past if k in x]
+        if len(p)<4 or st.fmean(x[5] for x in p)<60e6: continue
+        ratio[k]=sh[k]/st.fmean(x[4] for x in p)
+    o=sorted(ratio,key=ratio.get,reverse=True); n=len(o); hot=set(o[:round(n/10)]); warm=set(o[:round(n/5)]); first=past[0]
+    def ret(k):
+        if not(k in buy and k in sell and buy[k][0]): return None
+        if buy[k][0]/now[k][3]>=(1.095 if m>='2015-06' else 1.065): return None          # limit-up open: left out here
+        x=sell[k][3]/buy[k][0]-1; return x if abs(x)<1.5 else None
+    mom={k:now[k][3]/first[k][3]-1 for k in o if k in first}
+    w={k:ret(k) for k,q in bm[m] if k in ratio}; w={k:v for k,v in w.items() if v is not None}; calm=[k for k in w if k not in warm]
+    if len(calm)<10: continue
+    ms=sorted(mom.values()); import bisect; rk={k:bisect.bisect(ms,v)/len(ms) for k,v in mom.items()}
+    for k in w:
+        if k in hot:
+            near=[w[j] for j in calm if j in rk and k in rk and abs(rk[j]-rk[k])<=.15]
+            rows.append((m[:4],k,100*w[k],100*(w[k]-st.fmean(w[j] for j in calm)),100*(w[k]-st.fmean(near)) if len(near)>=5 else None,k in yh,m))
+def say(t,x):
+    if len(x)<5: return print(t,len(x))
+    y=Co.defaultdict(list); [y[a].append(b) for a,b in x]; ym=[st.fmean(v) for v in y.values()]
+    print(f'{t:44s} n {len(x)} average {st.fmean(b for _,b in x):.2f} median {st.median(b for _,b in x):.2f}; average of the year averages {st.fmean(ym):.2f}, t over years {st.fmean(ym)/(st.stdev(ym)/len(ym)**.5):.2f}, years above zero {sum(v>0 for v in ym)}/{len(ym)}')
+print('measure days used',used); say('against all calm event shares, before costs',[(r[0],r[3]) for r in rows]); say('against similar earlier return',[(r[0],r[4]) for r in rows if r[4] is not None]); say('raw',[(r[0],r[2]) for r in rows]); say('companies Yahoo no longer has',[(r[0],r[3]) for r in rows if not r[5]])
+json.dump(rows,open(B+'check_rows.json','w'))

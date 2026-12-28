@@ -243,9 +243,10 @@ def _just_split(symbol: str) -> str | None:
 def _chasing_now(br, p: Proposal) -> str | None:
     if p.side != "buy":
         return None
-    from .risk import chasing
+    from .risk import chasing, wild_gap
     try:
-        return chasing("long", br.daily_bars(p.symbol), br.last_price(p.symbol), load_yaml("strategy.yaml").get("no_long_after_jump_pct", 25))
+        cfg, bars, px = load_yaml("strategy.yaml"), br.daily_bars(p.symbol), br.last_price(p.symbol)
+        return chasing("long", bars, px, cfg.get("no_long_after_jump_pct", 25)) or wild_gap(bars, px, cfg.get("no_long_after_gap_pct", 8), utcnow())
     except Exception:
         log.exception("could not re-check %s before buying", p.symbol)
         return None

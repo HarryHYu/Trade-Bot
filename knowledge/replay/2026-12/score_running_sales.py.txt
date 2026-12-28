@@ -1,0 +1,21 @@
+exec(open("smallwide/t.py").read().split('def cases2')[0])
+D=""; C_=json.load(open(D+"runningsale/cand.json")); KD=json.load(open(D+"runningsale/kind.json"))
+live=CC.defaultdict(set); LIVE=set(RULE)
+for a,b,c in EV:
+    if FO[c] in LIVE: live[int(a)].add(int(b))
+for i,D_ in ev.items(): live[i]|=set(D_)
+for i,fo,it,ac,fd,an in json.load(open(D+"items8k/k8.json")):
+    if fo=="8-K" and "3.02" in it:
+        t=dt.datetime.fromisoformat(ac.replace("Z","+00:00")).astimezone(NY); d0=t.date().isoformat(); live[i].add(bisect.bisect_left(days,d0) if (t.hour,t.minute)<(9,25) else bisect.bisect_right(days,d0))
+RES=[]
+for t,d,b,r in C_:
+    k=KD.get(f"{t}_{b}"); i=TI[t]
+    if not k: continue
+    cov=any(b-10<=x<=b for x in live[i]); s=sum(a+m for _,a,m in path(i,b,10,2,1.0,.006)); RES.append((b,s,t,k,r,cov))
+def show(nm,X):
+    if len(X)<5: print(nm.ljust(44),"n",len(X)); return
+    v=np.array([z[1] for z in X]); m,t,G=tstat(v,[mo(z[0]) for z in X]); h=[100*np.mean([z[1] for z in X if a<=days[z[0]]<b] or [np.nan]) for a,b in (("2018","2023"),("2023","2027"))]
+    print(nm.ljust(44),f"n {len(X):3d}  {100*m:+6.1f}%  t {t:+4.1f}  mid {100*np.median(v):+5.1f}  won {100*np.mean(v>0):3.0f}%  {h[0]:+5.1f} / {h[1]:+5.1f}")
+print("sorted",len(RES),"of",len(C_))
+for k in("RUNNING","ONE-OFF","BONDS"):
+    X=[z for z in RES if z[3]==k]; show(k+" not covered by the live rule",[z for z in X if not z[5]]); show("   of these range 40%+",[z for z in X if not z[5] and z[4]>=.4]); show("   covered by a live paper",[z for z in X if z[5]]); show("   all",X)

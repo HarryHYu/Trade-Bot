@@ -1,0 +1,23 @@
+exec(open("smallwide/t.py").read().split('def cases2')[0])
+import warnings; warnings.simplefilter("ignore")
+h0=bisect.bisect_left(days,"2018-01-01"); sp=TI["SPY"]
+gap=np.full_like(Cl,np.nan); gap[:,1:]=O[:,1:]/Cl[:,:-1]-1; gap-=gap[sp]
+oc=np.clip(Cl/O-1,-.6,.6); c10=np.full_like(Cl,np.nan); c10[:,:-10]=np.clip(Cl[:,10:]/Cl[:,:-10]-1,-.8,1.5)
+s=np.full_like(Cl,np.nan); s[:,1:]=SW[:,:-1]; to=np.full_like(Cl,np.nan); to[:,1:]=TO[:,:-1]; pp=np.full_like(Cl,np.nan); pp[:,1:]=P[:,:-1]
+news=np.zeros(Cl.shape,bool); NF={"8-K","6-K","SC 13D","SCHEDULE 13D"}
+for a,b,c in EV:
+    if b<ND and FO[c] in NF: news[a,b]=True
+wk=np.array([dt.date.fromisoformat(x).isocalendar()[:2] for x in days]); wk=wk[:,0]*100+wk[:,1]
+B=[(-9,-.08),(-.08,-.03),(-.03,-.01),(-.01,.01),(.01,.03),(.03,.08),(.08,9)]
+def line(v,k):
+    m=v.mean(); d=v-m; u,ix=np.unique(wk[k],return_inverse=True); g=np.bincount(ix,d); return m,m/(np.sqrt((g*g).sum())/len(v))
+for lo,hi in((0,.03),(.03,.06),(.06,9)):
+    U=(s>=lo)&(s<hi)&(to>=2e6)&(pp>=5)&np.isfinite(oc)&np.isfinite(gap); U[:,:h0]=False; U[:,ND-10:]=False
+    base=U&(abs(gap)<=.01); b1=np.nansum(np.where(base,oc,0),0)/np.maximum(base.sum(0),1); b10=np.nansum(np.where(base,np.nan_to_num(c10),0),0)/np.maximum(base.sum(0),1)
+    for nm,W in(("all",U),("news",U&news)):
+        print(f"--- swing {100*lo:.0f} to {100*min(hi,1):.0f}%, {nm}")
+        for a,b in B:
+            i,k=np.where(W&(gap>=a)&(gap<b)&(base.sum(0)>=20)[None])
+            if len(i)<50: continue
+            v=oc[i,k]-b1[k]; w=c10[i,k]-b10[k]; w=np.where(np.isfinite(w),w,0); m,t=line(v,k); m2,t2=line(w,k); e=k<bisect.bisect_left(days,"2023-01-01")
+            print(f"gap {100*max(a,-1):+5.0f} to {100*min(b,1):+4.0f}%  n {len(i):7d}  open to close {100*m:+5.2f}% (t {t:+5.1f}, mid {100*np.median(v):+5.2f})  {100*v[e].mean():+5.2f} / {100*v[~e].mean():+5.2f}   next ten sessions from the close {100*m2:+5.2f}% (t {t2:+4.1f})")

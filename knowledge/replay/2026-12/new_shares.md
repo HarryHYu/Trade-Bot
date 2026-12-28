@@ -341,3 +341,34 @@ The rule leaves out companies that make a profit or have cash for four quarters.
 Not passed (t 1.4, minus since 2022): **the filter stays.** I had guessed that the cash would make no difference. It does: the company that needs the money most sinks most, because it has to sell at any price and will come again.
 Not used for the size of the trades: that split was seen only now, on the same cases. It is written down as a guess for the live ones: under two quarters of cash will do better than the rest.
 Script: `score_wide_cash.py.txt`.
+
+## Broke and wild: can the short be there before the paper? (28 December 2026, 15:20 UTC)
+Reason, written first: a company without money whose share has just gone wild will sell shares into it, soon. Cases: the 888 openings of equally wild shares (range 40%+) from the table above that had no paper in the ten sessions before, split by the cash the
+company had last reported. Same short as the live rule. Mark: 60 cases, +6%, t 3, both halves, 5 points better than companies with cash. Guess: "+5%, just not passed; the paper follows in 40% against 15%".
+
+| cash for | shorts | average | t | to 2022 / since | a paper follows within ten sessions |
+|---|---|---|---|---|---|
+| **under 2 quarters** | 186 | **+5.8%** | 2.2 | +1.6 / +7.2% | **39%** (these +11.2%, the others +2.4%) |
+| 2 to 4 quarters | 73 | -9.3% | -2.1 | -8.5 / -10.3% | 33% |
+| 4 quarters and more, or a profit | 264 | -5.4% | -3.4 | -5.8 / -4.6% | 17% |
+| no usable numbers | 365 | +4.4% | 2.2 | -1.0 / +8.4% | 20% |
+
+**Not passed, by a hair, and the guess was right in every number.** The reason holds: who needs money sells shares, more than twice as often, and the fall comes with the sale. But without the paper six in ten times nothing comes, and then the short earns little.
+No rule. Two uses: a line in the counted table, and a warning the other way round: **shorting a wild share of a company that has money loses 5 to 9%** (337 cases, both halves).
+Look again in July 2027 with the cases since 28 December 2026 only (about 30 a year; prices and SEC figures are enough, nothing has to be collected live).
+Script: `score_broke_and_wild.py.txt`.
+
+## The seller who stays against the seller who is done in one night (28 December 2026, 15:21 UTC)
+A prospectus 424B5 can open a running sale (from now on a broker sells new shares at the market price, for days or weeks) or report a deal priced last night. If "somebody HAS to sell from now on" is what sinks a share, the first kind should fall further.
+266 prospectuses since 2018 (range 26%+, $5+, $20M+ a day), sorted by machine from their first pages. Mark for the running kind without a paper of the live rule: 60 cases, +4%, t 2.7, both halves, 4 points better than the other kind. Guess: +6% against 0%.
+
+| short, ten sessions | cases | average | t | to 2022 / since |
+|---|---|---|---|---|
+| running sale | 57 | +3.1% | 0.7 | +0.6 / +4.8% |
+| priced in one night | 112 | +2.5% | 1.0 | -3.4 / +7.9% |
+| priced in one night, range 40%+ | 31 | +12.1% | 2.0 | +6.1 / +19.3% |
+| either kind, with a paper of the live rule in the ten sessions before | 72 | +13.9% | | |
+
+**Not passed, and the guess was wrong: it makes no difference whether the seller stays.** What counts is once more how wild the share is and whether one of the three papers of the live rule is there. So the reason is less "somebody sells every day" than "new shares meet a
+price nobody can explain". Nothing changes in the rule. The 31 one-night deals in the wildest shares are the best candidate for a fourth paper; found afterwards, so only new cases may decide (look again July 2027).
+Script: `score_running_sales.py.txt`.

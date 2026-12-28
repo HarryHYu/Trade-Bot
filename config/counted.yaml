@@ -5,7 +5,7 @@
 in_short:      # what all lines together say; stands above the table
   - "In a calm share (under 4 to 6% a day) no kind of ordinary filing moved the price further after the next opening."
   - "In a wild one a single kind did: the company sells new shares. With those cases taken out, a short after 26 other kinds of filing lost 1.5 to 3.4% on average."
-  - "What still paid although everybody could know it: somebody HAS to sell, or may no longer buy, from a set day on, and nobody had a reason to act before."
+  - "What still paid although everybody could know it: somebody HAS to sell, or may no longer buy, from a set day on, nobody had a reason to act before, and the amount is many days of the share's ordinary trading (17 days worked, a third of a day did nothing)."
 
 counted:
 
@@ -873,6 +873,27 @@ counted:
   sure: nothing
   years: "2018-2026"
   report: who_may_not_trade.md
+- id: us_broke_and_wild
+  event: "US share whose range over two normal days is 40%+ of its price; the company has cash for less than two quarters and has not filed to sell shares yet"
+  then: "Fell 5.8% in 10 sessions (186, t 2.2), a filing that brings new shares follows within 10 sessions in 39%. With cash for longer the same short LOST 5 to 9% (337), a filing follows in 17%."
+  n: 186
+  sure: leaning
+  years: "2018-2026"
+  report: new_shares.md
+- id: us_gap_up_wild
+  event: "A wild US share (6%+ a day) opens more than 8% above its last close"
+  then: "-1.7% by the close of that day and -6.6% more in ten sessions, against shares of the same class (4,390). Do not buy such an opening. In calmer shares, or after a jump of 3 to 8%, the opening is no worse than the close."
+  n: 4390
+  sure: solid
+  years: "2018-2026"
+  report: opening.md
+- id: taiwan_forced_cover
+  event: "Taiwan: short sellers must buy back all shares before a shareholder meeting"
+  then: "-0.5% after costs from 12 sessions before the last day (522 shares with the most sold short); the forced buying is a third of one day's trading. Ten sessions after the day -2.1%: do not hold past it."
+  n: 522
+  sure: nothing
+  years: "2015-2026"
+  report: forced_dates.md
 - id: nordic_notice
   event: "A company in Sweden, Denmark, Finland or Norway publishes a notice (manager's trade, own purchases, big holder, order, inside information)"
   then: "Nothing after the next opening: none of 666 kinds of headline since 2015 held in both halves (828,000 notices). What it means for another company is not tested."

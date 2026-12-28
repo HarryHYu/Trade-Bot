@@ -1,6 +1,7 @@
 """Sizing and hard limits. Pure code: no model involved."""
 from __future__ import annotations
 
+import datetime as dt
 import math
 import re
 import statistics
@@ -104,6 +105,17 @@ def chasing(direction: str, bars: list[dict[str, Any]], price: float, limit_pct:
         return f"jumped {best:.0f}% in a day within the last {sessions} sessions: not chasing"
     run = (price / c[0] - 1) * 100
     return f"up {run:.0f}% in {len(c) - 1} sessions: not chasing" if run > 2 * limit_pct else None
+
+
+def wild_gap(bars: list[dict[str, Any]], price: float, limit_pct: float, now: dt.datetime) -> str | None:
+    """A wild share that opens far above its last close goes on losing: -1.7% by that evening, -6.6% more in ten sessions (4,390 cases since 2018, both halves). In calmer shares, and after
+    smaller jumps, the opening is as good as the close (knowledge/replay/2026-12/opening.md). `now` in UTC: a bar that began less than ten hours ago is today's and not finished."""
+    from .newshares import swing
+    c = [b["c"] for b in bars if now - dt.datetime.fromisoformat(b["t"]) > dt.timedelta(hours=10)]
+    if not limit_pct or len(c) < 21:
+        return None
+    gap, wild = (price / c[-1] - 1) * 100, swing(c, min(60, len(c) - 1))
+    return f"a wild share (moves {wild:.0f}% a day) that opens {gap:.0f}% higher: not chasing" if gap > limit_pct and wild >= 6 else None
 
 
 def exit_decision(side: str, entry: float, stop: float, target: float | None, peak: float, px: float,

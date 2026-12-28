@@ -24,7 +24,7 @@ Where others can step in front, the move comes before the day, and on the day th
 |---|---|
 | Canada, single shares after the last tax day | works in the small ones, clearly less in the larger ones. **Not confirmed:** very small ones (C$20,000 to 100,000 a day) +1.6% against the market (t 2.4), larger ones (from C$500,000) +4.1% (t 1.7); nothing proven at any size, and not larger where the shares are smaller |
 | Japan, new listings after 90 and 180 days: funds are frozen, most of these shares cannot be sold short | falls on the day, not before. **Mostly wrong:** day 180 costs 1.0% on the day itself (the largest single day, 178 cases), but most of a 5% lag comes in the two weeks before; short after costs +0.9%, t 1.3. Day 90: nothing |
-| Taiwan, short sellers must buy back before shareholder meetings: everybody can buy ahead | nothing in the last sessions; any gain comes earlier |
+| Taiwan, short sellers must buy back before shareholder meetings: everybody can buy ahead | nothing in the last sessions; any gain comes earlier **Right on what counts:** no trade, -0.5% after costs (522 cases, 5 of 12 years); the earlier sessions bring nothing either, the last five bring +1.0% before costs in every year, less than the trading costs |
 | Japan, households buy ahead of shareholder presents: everybody can buy ahead | little or nothing in the last weeks, a fall afterwards. **Half right:** -0.7% in the last 30 sessions after costs (5,646 cases), so nothing to gain; but no fall afterwards either (-0.1%) |
 | Hong Kong, mainland buyers get access on a set day: everybody can buy ahead | nothing from the day on; any gain comes between the notice and the day . **Right:** +1.1% from the day on (376 cases, t 1.0); +2.7% between the notice and the day (318, t 2.5), hardly more than on false dates. **But the reverse, which nobody had guessed, is the strongest number of the day:** shares taken OFF the list fell 13.0% in the ten sessions from that day (94 cases on 20 dates, 19 of them positive; one value per date t 4.6). Mainland holders may then only sell, nobody on their side may buy. **Checked by a second hand:** real, but smaller (+9.1%, t 2.497 where 2.5 was asked) and over by 10:30 on the first day; the entry has to be the close before (`hk_removed.md`) |
 | America, preferred shares that fell, end of December: private holders, no shares to borrow (tested at 13:00 UTC, an hour after the guess was made) | works. Result: right direction (+2.1%, 8 of 9 years) but far from proven (t 0.8): **not confirmed** |
@@ -91,3 +91,19 @@ Rule first (`score_uk_deadlines.py.txt`). All 355 first deadlines from January 2
 - Why: everybody knows the day, anybody may buy or sell, nobody has to. The chance is in the price already.
 - Weak spots: 103 of the 267 cases that were still open five sessions before have no price, and 24 boards were sorted again after the results were known (this moves the table above a little, not the trade).
 - On paper today: Melrose (691p against 700p, recommended), Imperial Brands (3,835p against 4,000p, more time given), Kenmare (267p against 351p, more time given, but 24% below: the warning group), Andrada (7.5p against 9.28p).
+
+## Taiwan: short sellers must buy back before a shareholder meeting (28 December, 15:22 UTC)
+
+Rule first (`score_taiwan_cover.py.txt`). All annual meetings from 2015 to 2026 of shares that trade 60 million Taiwan dollars a day; the tenth with the most shares sold short against its daily volume, bought 12 sessions before the last day for buying back.
+
+| after costs, against 30 similar shares with a meeting | cases | average | t (years) | years above zero |
+|---|---|---|---|---|
+| most sold short (main) | 522 | **-0.5%** | -1.0 | 5 of 12 |
+| the top 3% | 155 | -0.4% | -0.4 | 5 of 12 |
+| ten sessions after the last day (no costs) | 521 | -2.1% | -2.9 | 1 of 12 |
+
+- **Fails.** The short positions do go to zero by the day, but in the middle case that is a third of one day's trading (a tenth in 2026). Being forced is not enough: the forced amount has to be large against what is traded every day.
+- Seen afterwards: +1.0% before costs in the last five sessions, every year; costs are 0.6 to 0.8%. And do not hold such a share past the day.
+- A second count from the exchange's raw files, dead companies included, gives the same.
+
+**What this adds to the comparison above:** ask not only whether somebody is forced, but how many days of ordinary trading the forced amount is. In Hong Kong's removals mainland holders own about 19 days of trading in the middle case (40 shares removed in March, September and December 2026, from the exchange's own holdings page; 17 days in the 28 larger ones; `score_hk_holdings.py.txt`), Taiwan's covering is a third of one. Two groups are no proof; the next tests should carry this number.
