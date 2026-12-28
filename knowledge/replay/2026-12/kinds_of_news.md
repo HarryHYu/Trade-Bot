@@ -49,3 +49,19 @@ Rule and guess (it falls on) were written first. 678 dated reports of 2017 to 20
 - Asked for by Congress in December 2025 and not on the June 2026 list: Xiaomi, WuXi Biologics, WuXi XDC, GenScript, Hua Hong, Shennan Circuit, Kingsemi, Gotion.
 
 Scripts: `score_blacklists.py.txt`.
+
+## Hacker attacks, and fires at a plant (28 December 2026)
+
+Rule and guess (nothing) first. The papers were found with the SEC's word search and all items 1.05; 2,430 were read by code. A random look showed that most were merger contracts and warnings, so the filter was tightened before any price was loaded: 145 papers of 131 companies are left, 108 of them on shares with a price of $5 and $2 million a day or more. Bought at the first opening after the paper, against similar shares.
+
+| | Cases | Average | Middle | t | before July 2024 | after |
+|---|---|---|---|---|---|---|
+| 20 sessions (the rule) | 104 | -1.4% | -1.9 | -1.5 | -1.8 | -1.0 |
+| 5 sessions | 108 | -1.2% | -1.0 | -2.6 | -0.4 | -2.2 |
+| Item 1.05 only, 5 sessions | 19 | -1.9% | -2.4 | -1.4 | | |
+
+**Failed as a trade** (asked for: t 2.7 over 20 sessions). It is a warning all the same: in both halves the share went on lagging, so the dip is no bargain.
+
+**Fires and explosions: not counted.** The SEC's papers of nine years hold about 14 fresh ones at companies of some size. Most plants that burn never lead to a paper of their own; the news stands in local papers.
+
+Scripts: `score_hacks.py.txt`.

@@ -1,0 +1,112 @@
+# ---- get.py ----
+import httpx,json,time,sys
+H={"User-Agent":"tradebot research"}; C=httpx.Client(headers=H,timeout=40)
+Q={"A":['"cybersecurity incident"','"ransomware"','"unauthorized access" "information technology systems"'],"B":['"a fire occurred"','"fire at its"','"fire at our"','"fire at the Company\'s"','"explosion at"','"an explosion occurred"']}
+out={}
+try: out=json.load(open("hits.json"))
+except Exception: pass
+for g,qs in Q.items():
+    for q in qs:
+        for y in range(2017,2027):
+            for half in (("01-01","06-30"),("07-01","12-31")):
+                key=f"{g}|{q}|{y}|{half[0]}"
+                if key in out or f"{y}-{half[1]}"<"2017-10-01": continue
+                rows=[]; st=0
+                while True:
+                    for a in range(4):
+                        try:
+                            r=C.get("https://efts.sec.gov/LATEST/search-index",params={"q":q,"forms":"8-K","dateRange":"custom","startdt":f"{y}-{half[0]}","enddt":f"{y}-{half[1]}","from":st}); time.sleep(.7)
+                            if r.status_code==200: j=r.json(); break
+                        except Exception as e: pass
+                        time.sleep(3)
+                    else: print("gave up",key,st); j={"hits":{"hits":[],"total":{"value":0}}}
+                    h=j["hits"]["hits"]; rows+=[(x["_id"],x["_source"].get("ciks"),x["_source"].get("display_names"),x["_source"].get("file_date"),x["_source"].get("items"),x["_source"].get("form"),x["_source"].get("file_type")) for x in h]
+                    st+=len(h)
+                    if not h or st>=min(j["hits"]["total"]["value"],900): break
+                out[key]=rows; json.dump(out,open("hits.json","w"))
+                print(key,len(rows),j["hits"]["total"]["value"],flush=True)
+
+# ---- read2.py ----
+# which hits are real cases? text only, no price (the price table is asked for its ticker names only)
+import json,re,time,httpx,os,html,collections as C,numpy as np,datetime as dt
+S="/tmp/claude-0/s/995571481561/scratchpad/"
+T=set(str(x) for x in np.load(S+"px/px.npz",allow_pickle=True)["T"]); tk={}
+for v in json.load(open(S+"tests/usforms/tickers.json")).values():
+    if v["ticker"] in T: tk.setdefault(int(v["cik_str"]),v["ticker"])
+K={r[5]:r for r in json.load(open(S+"tests/items8k/k8.json"))}
+H=json.load(open("hits.json")); W=C.Counter(); by={}
+for key,rows in H.items():
+    g=key[0]
+    for _id,ciks,names,day,items,form,ft in rows:
+        acc,doc=_id.split(":",1); W[g+" hits"]+=1
+        if form!="8-K" or "2.02" in (items or []): continue
+        if not {"1.05","7.01","8.01"}&set(items or []): continue
+        t=next((tk[int(c)] for c in ciks if int(c) in tk),None)
+        if not t: W[g+" not in the price table"]+=1; continue
+        by.setdefault((g,acc),dict(g=g,acc=acc,cik=int(next(c for c in ciks if int(c) in tk)),t=t,day=day,items=items,docs=set()))["docs"].add(doc)
+for a,r in K.items():                                        # every item 1.05, found by the word search or not
+    if "1.05" in r[2] and r[1]=="8-K" and r[0] in tk: by.setdefault(("A",a),dict(g="A",acc=a,cik=r[0],t=tk[r[0]],day=r[4],items=r[2].split(","),docs=set()))
+print(dict(W),len(by))
+HACK=re.compile(r"(?:identif|detect|discover|bec[ao]me aware|experienc|learned|determin|respond|subject (?:to|of)|victim|impacted by|disclos|occurr)\w*[^.]{0,260}(?:cyber\w*[- ]?(?:security )?(?:incident|attack|event)|ransomware|unauthorized (?:access|activity|third|actor|part))|(?:cyber\w*[- ]?(?:security )?(?:incident|attack|event)|ransomware|unauthorized (?:access|activity|third|actor|part))[^.]{0,200}(?:occurred|identified|detected|discovered|impacted|affected|disrupted)",re.I)
+FIRE=re.compile(r"(?:\ba fire (?:occurred|broke out|started)|\bfire (?:at|in|that occurred)|explosion (?:at|occurred|in)|an explosion)[^.]{0,240}",re.I)
+PLACE=re.compile(r"\b(?:plant|facility|facilities|mill|refinery|factory|mine|warehouse|unit|site|smelter|terminal|distribution center)\b",re.I)
+CORE=re.compile(r"cyber|ransomware|unauthorized (?:access|activity|third|actor|part)",re.I)
+os.makedirs("txt",exist_ok=True); c=httpx.Client(headers={"User-Agent":"tradebot research"},timeout=40); out=[]
+n=0
+for (g,acc),e in sorted(by.items(),key=lambda x:x[1]["day"]):
+    good=None
+    for doc in sorted(e["docs"])[:2]:
+        f=f"txt/{acc}_{re.sub('[^A-Za-z0-9.]','_',doc)[:80]}"
+        if os.path.exists(f): x=open(f,errors="replace").read()
+        else:
+            try: r=c.get(f"https://www.sec.gov/Archives/edgar/data/{e['cik']}/{acc.replace('-','')}/{doc}"); x=r.text if r.status_code==200 else ""; time.sleep(.65)
+            except Exception: x=""
+            x=re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]{0,3000}>"," ",x)))[:400000]; open(f,"w").write(x); n+=1
+            if n%50==0: print(n,"read",flush=True)
+        x=re.split(r"(?i)forward[- ]looking statements",x)[0] if len(re.split(r"(?i)forward[- ]looking statements",x)[0])>1500 else x
+        if g=="A":
+            m=None; end=-1
+            for w in CORE.finditer(x):
+                if w.start()<end: continue
+                a=max(0,w.start()-330); end=w.end()+250
+                m=HACK.search(x[a:end])
+                if m: good=x[max(0,a+m.start()-150):a+m.end()+150]; break
+            if m: break
+            continue
+        m= next((m for m in FIRE.finditer(x) if PLACE.search(x[max(0,m.start()-200):m.end()+200])),None)
+        if m: good=x[max(0,m.start()-150):m.end()+150]; break
+    if good or "1.05" in e["items"]:
+        r=K.get(acc); out.append(dict(g=g,acc=acc,cik=e["cik"],t=e["t"],day=e["day"],items=e["items"],at=r[3] if r else None,said=good or "item 1.05"))
+json.dump(out,open("cases.json","w"),indent=0); print(len(out),C.Counter(e["g"] for e in out))
+
+# ---- score.py ----
+import sys,json,datetime as dt,collections as C
+sys.path.insert(0,"/tmp/claude-0/s/995571481561/scratchpad/tests")
+from bt import score,show
+E=json.load(open("casesA.json"))
+from zoneinfo import ZoneInfo
+NY=ZoneInfo("America/New_York")
+rows=[];last={}
+for e in sorted(E,key=lambda e:(e["at"] or e["day"])):
+    k=(e["g"],e["t"]); d=dt.date.fromisoformat(e["day"][:10])
+    if k in last and (d-last[k]).days<365: last[k]=max(last[k],d) if False else last[k]; continue
+    last[k]=d
+    day=d
+    if e["at"]:
+        a=e["at"]; t=dt.datetime.fromisoformat(a.replace("Z","+00:00")) if "T" in a else None
+        if t:
+            loc=t.astimezone(NY) if t.tzinfo else t
+            day=loc.date() if (loc.hour,loc.minute)>=(9,25) else loc.date()-dt.timedelta(days=1)
+    rows.append(dict(t=e["t"],day=day.isoformat(),side=1,g=e["g"],n105="1.05" in e["items"],said=e["said"]))
+print(C.Counter(r["g"] for r in rows))
+json.dump(rows,open("rows.json","w"))
+def go(name,ev):
+    for h in (5,20):
+        pass
+    R=score(ev,(5,20),5,2e6); show(R,name)
+go("A hacker, all",[r for r in rows if r["g"]=="A"])
+go("A item 1.05",[r for r in rows if r["g"]=="A" and r["n105"]])
+
+for g in "A":
+    go(g+" before 2024-07",[r for r in rows if r["g"]==g and r["day"]<"2024-07-01"]); go(g+" after",[r for r in rows if r["g"]==g and r["day"]>="2024-07-01"])
+

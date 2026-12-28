@@ -152,7 +152,7 @@ def alarms(titles: list[tuple[str, str]], least: float = 20.0) -> list[str]:
     small = {n: v for n, v in small.items() if v and len(n) > 1}
     if not small:
         return []
-    find = re.compile(r"(?<![\w-])(?<!Portland )(" + "|".join(sorted((r"[\s-]?".join(re.escape(w) for w in re.split(r"[\s-]+", n)) for n in small), key=len, reverse=True)) + r")(?![\w-])(?! (?:sauce|pie|cider|eggs?|company|companies|national)\b)", re.I)          # Portland General Electric, apple sauce, shell eggs, a shell company
+    find = re.compile(r"(?<![\w-])(?<!Portland )(?<!GeForce )(" + "|".join(sorted((r"[\s-]?".join(re.escape(w) for w in re.split(r"[\s-]+", n)) for n in small), key=len, reverse=True)) + r")(?![\w-])(?! \d{4}\b)(?! (?:sauce|pie|cider|eggs?|company|companies|national)\b)", re.I)          # Portland General Electric, apple sauce, shell eggs, a shell company
     same = lambda s: re.sub(r"[\s-]+", "", s).lower()
     names, got, seen = {same(n): n for n in small}, {}, {}
     for title, url in titles:
