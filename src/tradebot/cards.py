@@ -32,6 +32,7 @@ from .readers import Clamped, Read, agreed
 
 log = logging.getLogger(__name__)
 OPEN = ("new", "looking", "ready")
+STALE = "public since"
 NOT_FOUND = "NOT FOUND"
 AGAIN, FAILED = "one look-up failed", "the readers failed on it once"
 COST_READ, COST_CARD = 0.05, 0.13           # dollars for both readers together, a case of the tested readers and a card
@@ -260,9 +261,11 @@ def _same(what: str, lean: str, card: Card, sure: bool = False) -> bool:
 
 def _read_before(new: dict[str, Any], lean: str, via: str, card: Card, sure: bool = False) -> bool:
     """The desk has judged this story, and nothing dated has happened in it since. The date Sonnet and Opus pass on is that of an article, not of the event."""
-    if card.status in OPEN or card.status == "unread" or not _same(new["what"], lean, card, sure):
+    if card.status in OPEN or card.status == "unread" and not card.result.startswith(STALE) or not _same(new["what"], lean, card, sure):
         return False
     d, was = date_in(new.get("seen", "")), date_in(card.boxes.get("seen", ""))
+    if card.status == "unread":                    # thrown away as old: whatever has a younger date is another matter
+        return d is None or was is None or d <= was
     return via in ("sonnet", "opus") or d is None or d <= max(was or card.created_at.date(), card.created_at.date())
 
 
@@ -363,7 +366,7 @@ def advance() -> None:
         return
     try:
         with session() as db:
-            ids = [x.id for x in sorted(db.scalars(select(Card).where(Card.status.in_(OPEN))), key=_rank)]
+            ids = [x.id for x in sorted(db.scalars(select(Card).where(Card.status.in_(OPEN))), key=lambda x: (_bare(x, gaps(x)), _rank(x)))]      # the hour's few look-ups go to finds that lack little
         gone, end = [], time.monotonic() + 240      # slow pages must not keep the readers waiting: the rest is done in three minutes
         for i in ids:
             if time.monotonic() > end:
@@ -388,12 +391,17 @@ def _by_now(most: int) -> int:
     return math.ceil(most * min((utcnow().hour + 5) / 24, 1))
 
 
+def _bare(card: Card, need: list[str]) -> bool:
+    """A headline and a name: 34 of the 98 finds that waited on 28 December 2026 were that, and none was an idea."""
+    return card.via != "diary" and {"link", "size"} <= set(need)
+
+
 def _stale(card: Card) -> str:
     """Public for more than three weeks, and no day within reach that will show whether it is so: 74 of 154 right reasons were in the price already."""
     seen, ahead, today = date_in(card.boxes.get("seen", "")), date_in(card.boxes.get("settles", "")), utcnow().date()
     if card.via == "diary" or card.boxes.get("also") or seen is None or (today - seen).days <= 21 or ahead and today <= ahead <= today + dt.timedelta(days=_cfg()["max_days"]):
         return ""
-    return f"public since {seen} and no day ahead that settles it"
+    return f"{STALE} {seen} and no day ahead that settles it"
 
 
 def _dead(text: str) -> bool:
@@ -466,6 +474,18 @@ def _step(cid: int, c: dict[str, Any]) -> dict[str, Any] | None:
         tk, looked, has = card.ticker, card.lookup_id is not None, dict(card.boxes)
         m = db.get(Mission, card.lookup_id) if looked else None
         waits = now - max(card.created_at, (m.finished_at or m.created_at) if m else card.created_at)        # for a price: from when the stock was known
+        need, (pot, most) = gaps(card), _pot(card, c)
+        if need and not looked and _today(db, pot) >= _by_now(most) and ("settles" in need or not _stale(card)):      # no look-up left this hour: it waits, and no page and no price is fetched for that
+            if "ticker" in need:                   # a find is not thrown away for that
+                if late:
+                    _close(card, "unread", "nobody got to look which company it touches")
+                return None
+            if _bare(card, need):
+                if age > dt.timedelta(hours=c["bare_hours"]):
+                    _close(card, "unread", "it came without a way to the company's money and without an amount, and nobody got to look")
+                return None
+            if age < dt.timedelta(hours=c["look_hours"]):
+                return None
     known = tradable = True
     if tk:
         try:
@@ -481,6 +501,8 @@ def _step(cid: int, c: dict[str, Any]) -> dict[str, Any] | None:
     gone = [b["key"] for b in boxes() if b["must"] in ("url", "sourced") and filled(b, has.get(b["key"], "")) and _dead(has[b["key"]])] if known and tradable and not looked else []
     with session() as db:
         card = db.get(Card, cid)
+        if card.status not in OPEN:                # read by hand while its price was being asked for
+            return None
         if not known:
             if looked:
                 _close(card, "out", f"there is no such symbol: {tk}")
@@ -495,22 +517,20 @@ def _step(cid: int, c: dict[str, Any]) -> dict[str, Any] | None:
         if gone:
             card.boxes = dict(card.boxes) | {k: f"not found: the address given does not exist ({card.boxes[k][:300]})" for k in gone}
         need = gaps(card)
-        pot, most = _pot(card, c)
+        if "ticker" not in need and (looked or "settles" not in need) and (why := _stale(card)):      # no look-up is spent on it either
+            _close(card, "unread", why)
+            return _note(card, why)
         if need and not looked and _today(db, pot) < _by_now(most):
             m = Mission(angle=f"Fill the card: {card.ticker or card.boxes['what'][:60]}", kind="lookup", brief=_brief(card, need), seeds=need)
             db.add(m)
             db.flush()
             card.lookup_id, card.status = m.id, "looking"
             _count(db, pot, 1)
-        elif "ticker" in need:                     # today's look-ups are used up; a find is not thrown away for that
-            if late:
-                _close(card, "unread", "nobody got to look which company it touches")
+        elif need and not looked and ("ticker" in need or _bare(card, need) or age < dt.timedelta(hours=c["look_hours"])):
+            return None                            # its symbol or its page has just turned out not to exist: from the next round on it waits like the others
         elif why := _stale(card):
             _close(card, "unread", why)
             return _note(card, why)
-        elif {"link", "size"} <= set(need) and not looked:      # a headline and a name: 34 of the 98 finds that waited on 28 December 2026 were that, and none was an idea
-            if age > dt.timedelta(hours=c["bare_hours"]):
-                _close(card, "unread", "it came without a way to the company's money and without an amount, and nobody got to look")
         else:
             if need:
                 _give_up(card, "nobody got to look")
@@ -858,6 +878,8 @@ def _read(c: dict[str, Any]) -> list[int]:
                 ok, why = False, "an answer kept its holes: " + "; ".join(f[0] for f in holes.values())
             with session() as db:
                 card = db.get(Card, x.id)
+                if card.status != "ready":            # a session has read it by hand meanwhile, and that is final
+                    continue
                 tid = _thesis(db, card, a, b, info[i], c) if ok else None
                 card.reads, card.thesis_id = [a.model_dump(), b.model_dump()], tid
                 since = [t for t in card.boxes.get("also", []) if t not in x.boxes.get("also", [])]

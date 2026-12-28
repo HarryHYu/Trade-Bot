@@ -88,7 +88,23 @@ def test_a_short_names_the_most_a_loan_may_cost(box):
         assert s.get(db.Thesis, tid).meta["max_borrow_fee_pct"] == 10
 
 
-@pytest.mark.parametrize("wrong", [{"entry_limit": -1}, {"entry_limit": "cheap"}, {"time_stop_days": 90}, {"exits": {"stop_pct": 0}}, {"exits": {"risk_multiplier": 3}}, {"max_borrow_fee_pct": 10}, {"max_borrow_fee_pct": 0, "direction": "short"},
+def test_a_case_the_bot_missed_gets_the_size_of_its_rule(box, monkeypatch):
+    import pathlib
+
+    import yaml
+    from tradebot import config
+    real = yaml.safe_load((pathlib.Path(__file__).parent.parent / "config" / "strategy.yaml").read_text())
+    monkeypatch.setattr(config, "load_yaml", lambda name: real)
+    put, _ = box
+    rule = real["hk_unlock"]
+    [tid] = put("a", _good(direction="short", tier="small", rule="hk_unlock", exits={"target_r_min": 2}))
+    with db.session() as s:
+        m = s.get(db.Thesis, tid).meta
+    assert m["rule"] == "hk_unlock" and m["max_borrow_fee_pct"] == rule["max_borrow_fee_pct"] and m["exits"] == rule["exits"] | {"target_r_min": 2.0}
+    assert put("b", _good(ticker="AAPL", direction="short", rule="doubled")) == []          # that rule only watches
+
+
+@pytest.mark.parametrize("wrong", [{"entry_limit": -1}, {"entry_limit": "cheap"}, {"time_stop_days": 90}, {"exits": {"stop_pct": 0}}, {"exits": {"risk_multiplier": 3}}, {"max_borrow_fee_pct": 10}, {"max_borrow_fee_pct": 0, "direction": "short"}, {"rule": "a hunch"}, {"rule": "doubled", "direction": "short"}, {"rule": ["hk_unlock"]},
                                    {"triggers": [{"kind": "price"}]}, {"close": "NVDA", "reason": "never held"}, {"close": "OSUR"}])
 def test_a_mistake_in_the_plan_opens_nothing_and_is_said(box, wrong):
     put, said = box
@@ -102,6 +118,17 @@ def test_a_close_file_drops_every_open_idea_on_that_stock(box):
     with db.session() as s:
         assert [s.get(db.Thesis, i).status for i in ids] == ["killed", "open"]
     assert said == ["DROPPED OSUR: the order went to a rival"] and put("c", {}) == []
+
+
+def test_a_better_idea_takes_the_place_of_a_waiting_order(box):
+    put, _ = box
+    [old] = put("a", _good())
+    with db.session() as s:
+        for n, state in enumerate(("approved", "filled")):
+            s.add(db.Proposal(thesis_id=old, symbol="OSUR", side="buy", qty=1, entry_ref_price=10, notional=10, client_order_id=f"t{n}", state=state))
+    put("b", {"close": "OSUR", "reason": "handed over again with the size of its rule"})
+    with db.session() as s:
+        assert [p.state for p in s.scalars(db.select(db.Proposal).order_by(db.Proposal.id))] == ["canceled", "filled"]       # what is bought is sold by the next pass
 
 
 def test_what_was_thrown_away_is_followed_on_paper(box, monkeypatch):

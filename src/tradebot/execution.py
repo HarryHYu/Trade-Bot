@@ -131,7 +131,7 @@ def _propose(thesis_id: int) -> list[int]:
     src = (th.meta or {}).get("source")
     try:
         rcfg = load_yaml("risk.yaml")
-        mult, why = (1.0, "") if src in RULES else regime_multiplier(   # tested in rising and falling markets alike
+        mult, why = (1.0, "") if src in RULES or (th.meta or {}).get("rule") in RULES else regime_multiplier(   # tested in rising and falling markets alike
             th.direction, br.daily_bars(rcfg.get("regime", {}).get("index", "SPY")), rcfg)
     except Exception:
         mult, why = 1.0, ""

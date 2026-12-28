@@ -9,7 +9,7 @@ import logging
 from pathlib import Path
 
 from .brain import ThesisOut, Trigger, tier_for
-from .db import Decision, Thesis, log_decision, select, session, utcnow
+from .db import Decision, Proposal, Thesis, log_decision, select, session, utcnow
 from .knowledge import append_lesson, profile_context
 
 log = logging.getLogger(__name__)
@@ -54,6 +54,15 @@ def _plan(raw: dict) -> dict:
         out["max_borrow_fee_pct"] = float(raw["max_borrow_fee_pct"])
         if raw["direction"] != "short" or not 0 < out["max_borrow_fee_pct"] <= 200:
             raise ValueError("max_borrow_fee_pct is for shorts, above 0 and up to 200")
+    if raw.get("rule") is not None:                          # one more case of a rule with its own test: the rule's stop, size and fee limit, not those of an opinion
+        from .config import load_yaml
+        from .execution import RULES
+        ours = (load_yaml("strategy.yaml").get(raw["rule"]) or {}) if raw["rule"] in RULES else {}
+        if not ours.get("exits") or ours.get("trade") is False:
+            raise ValueError(f"no rule {raw['rule']!r} that trades")
+        out |= {"rule": raw["rule"], "exits": dict(ours["exits"])}
+        if raw["direction"] == "short" and ours.get("max_borrow_fee_pct"):
+            out.setdefault("max_borrow_fee_pct", ours["max_borrow_fee_pct"])
     for k, v in (raw.get("exits") or {}).items():
         lo, hi = EXITS[k]
         if not lo <= float(v) <= hi:
@@ -72,6 +81,9 @@ def _end(name: str, raw: dict) -> None:
         for th in rows:
             th.status, th.closed_at = "killed", utcnow()
             log_decision(db, "thesis_killed", th.id, reason=why[:500], by=SOURCE)
+        # An order that has not been sent goes with it, now and not at the next opening: until then it would keep a better idea on the same stock out.
+        for p in db.scalars(select(Proposal).where(Proposal.thesis_id.in_([th.id for th in rows]), Proposal.state.in_(("proposed", "approved")))):
+            p.state, p.note = "canceled", "its idea was dropped"
         log_decision(db, "inbox_imported", name, closed=[th.id for th in rows])
     from .telegram import send_later
     send_later(f"DROPPED {ticker}: {why[:600]}", topic="Research")

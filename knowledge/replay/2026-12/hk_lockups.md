@@ -92,3 +92,6 @@ Question and guess written first (`score_hk_promise.py.txt`): with a promise +5%
 
 **The guess was wrong: a promise by one holder does not hold the share up.** Six cases are few, all from 2026, but not one of them went the other way. The promise takes one seller away; the many others have the same day. It is rather a sign that the company is afraid of the day.
 So a promise ends the trade only if it covers most of the shares that come free. Xunce (3317), whose founder's group promised on 28 December, stays as planned.
+
+**And if it has already fallen before the day?** (16:50 UTC, guess first: half as much is left.) Wrong again: after a fall of 20% or more in the five sessions before, the short earned +24% in the next five, 6 of 6 right (entered one session before the day, as Xunce will be; the 36 others +11%). So Xunce's -20% on 28 December is no reason to bet less.
+Entered one session before the day instead of two, all 42 earned +13% before costs, 64% right.

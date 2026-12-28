@@ -98,9 +98,13 @@ def test_the_word_search_of_the_sec_names_company_paper_and_address(monkeypatch)
     monkeypatch.setattr(datatools.filings, "_get", get)
     monkeypatch.setattr(datatools.time, "sleep", lambda s: None)
     out = explore.run_tool("sec_search", {"q": '"sole supplier"', "days": 10, "forms": ["8-K", "10-Q"]}).split("\n")
-    assert out[0] == "340 papers in 10 days, 2 companies on this page" and out[-1] == "[more: call again with start=3]"
-    assert out[1] == "- 2026-12-24 | Glue Co  (GLUE) | 8-K | https://www.sec.gov/Archives/edgar/data/7/0001262/a2.htm (and 1 more of its papers)" and "Ink Inc" in out[2]
+    assert out[0] == "340 papers in 10 days, 2 companies on this page" and out[1] == "[more: call again with start=3]"
+    assert out[2] == "- 2026-12-24 | Glue Co  (GLUE) | 8-K | https://www.sec.gov/Archives/edgar/data/7/0001262/a2.htm (and 1 more of its papers)" and "Ink Inc" in out[3]
     assert len(asked) == 2 and "forms=8-K%2C10-Q" in asked[1] and "%22sole+supplier%22" in asked[1]
     assert "No paper" in datatools.sec_search('"nothing at all"')
+    many = [hit(i, "2026-12-20", f"A company with a rather long name, number {i} of many, Incorporated", "8-K", "8-K") for i in range(100)]
+    monkeypatch.setattr(datatools.filings, "_get", lambda url: json.dumps({"hits": {"total": {"value": 100}, "hits": many}}))
+    out = explore.run_tool("sec_search", {"q": "x"}).split("\n")                 # more than an explorer is given: the rest is the next page
+    assert out[1] == f"[more: call again with start={len(out) - 2}]" and 40 < len(out) < 100 and out[-1].endswith(".htm")
     monkeypatch.setattr(datatools.filings, "_get", lambda url: 1 / 0)
     assert "no sign that there is nothing" in datatools.sec_search("x")

@@ -166,11 +166,12 @@ def test_a_find_without_a_company_waits_for_the_next_days_look_ups(desk, monkeyp
     monkeypatch.setattr(cards, "_cfg", lambda f=cards._cfg: f() | {"max_lookups_per_day": 0})
     i, j = cards.add("", "unclear", FULL(), "free"), cards.add("CART.DE", "short", FULL(what="Workers strike at both Polish mills", size=""), "free")
     cards.advance()
-    assert get(i).status == "new" and get(j).status == "ready" and get(j).boxes["size"].startswith("NOT FOUND")
+    assert get(i).status == get(j).status == "new"
     with db.session() as s:
-        s.get(db.Card, i).created_at -= dt.timedelta(hours=25)
+        for k in (i, j):
+            s.get(db.Card, k).created_at -= dt.timedelta(hours=25)
     cards.advance()
-    assert get(i).status == "new"
+    assert get(i).status == "new" and get(j).status == "ready" and get(j).boxes["size"].startswith("NOT FOUND")
     with db.session() as s:
         s.get(db.Card, i).created_at -= dt.timedelta(hours=25)
     cards.advance()
@@ -337,24 +338,70 @@ def test_what_is_passed_on_does_not_use_up_the_scouts_look_ups(desk):
 
 def test_a_bare_headline_waits_for_a_look_up_and_never_reaches_the_readers(desk, monkeypatch):
     monkeypatch.setattr(cards, "_cfg", lambda c=cards._cfg(): c | {"max_lookups_passed_on": 0, "max_lookups_per_day": 0})
+    monkeypatch.setattr(readers, "quote", lambda tk: 1 / 0)                     # nothing is fetched for a card that stays where it is
     bare = cards.add("CART.DE", "short", {"what": "Glue is short in Bavaria"}, "sonnet")
     half = cards.add("BOX.DE", "short", FULL(what="Every printer in Bremen runs out of ink", size=""), "free")
     cards.advance()
-    assert (get(bare).status, get(half).status) == ("new", "ready")
+    assert (get(bare).status, get(half).status) == ("new", "new")               # both wait: the hour's look-ups are used up
+    monkeypatch.setattr(readers, "quote", lambda tk: ([], dict(BIG, ticker=tk)))
     with db.session() as s:
+        s.get(db.Card, half).created_at -= dt.timedelta(hours=9)
         s.get(db.Card, bare).created_at -= dt.timedelta(hours=25)
     cards.advance()
+    assert get(half).status == "ready" and "nobody got to look" in get(half).boxes["size"]
     assert get(bare).status == "unread" and "without an amount" in get(bare).result
 
 
-def test_an_old_story_without_a_day_ahead_is_not_read(desk):
-    old = lambda tk, what, **k: cards.add(tk, "short", FULL(what=what) | {"seen": DAY(-40)} | k, "free")
-    a = old("CART.DE", "Glue is short in Bavaria since the plant burned", settles="none known")
+def test_the_hours_look_ups_go_to_finds_that_lack_little(desk, monkeypatch):
+    share = {"n": 0}
+    monkeypatch.setattr(cards, "_by_now", lambda most: share["n"])
+    bare = cards.add("CART.DE", "short", {"what": "Glue is short in Bavaria"}, "free", 5)
+    half = cards.add("BOX.DE", "short", FULL(what="Every printer in Bremen runs out of ink", size=""), "free", 2)
+    cards.advance()
+    assert (get(bare).status, get(half).status) == ("new", "new")
+    share["n"] = 1
+    cards.advance()
+    assert (get(bare).status, get(half).status) == ("new", "looking")
+    share["n"] = 2
+    cards.advance()
+    assert get(bare).status == "looking"
+
+
+def test_an_old_story_without_a_day_ahead_is_not_read(desk, monkeypatch):
+    old = lambda tk, what, days=40, via="free", **k: cards.add(tk, "short", FULL(what=what) | {"seen": DAY(-days)} | k, via)
+    a = old("CART.DE", "Glue is short in Bavaria since the plant burned", settles="none known", size="")       # and no look-up is spent on it
     b = old("BOX.DE", "Every printer in Bremen runs out of ink", settles=f"{DAY(10)} the court decides")
     c = old("INK.DE", "Harbour cranes in Lagos stand still", settles=f"{DAY(90)} the yearly report")
+    d = old("SHIP.DE", "Two ferries collide outside Rostock harbour", days=20, settles="none known")
+    e = old("RAIL.DE", "Railway sleepers crack in Polish frost", via="diary", settles="none known")
+    f = old("MILK.DE", "Dairies stop collecting milk around Kiel", settles="")
     cards.advance()
-    assert [get(i).status for i in (a, b, c)] == ["unread", "ready", "unread"] and "no day ahead" in get(a).result
+    assert [get(i).status for i in (a, b, c, d, e, f)] == ["unread", "ready", "unread", "ready", "ready", "looking"] and "no day ahead" in get(a).result
     assert sorted(r[0] for r in desk["rejects"]) == ["CART.DE", "INK.DE"]
+    assert old("CART.DE", "Glue is short in Bavaria since the plant burned", settles="none known") is None       # told again: the same old story
+    g = cards.add("CART.DE", "short", FULL(what="Glue is short in Bavaria since the plant burned") | {"seen": DAY(0)}, "free")       # dated anew: something has happened
+    assert g and g != a
+
+
+def test_what_was_read_by_hand_meanwhile_stays_read(desk, monkeypatch):
+    def hand(i):
+        with db.session() as s:
+            assert cards.read_by_hand(s, i, "a rival already sells it")
+    a = cards.add("CART.DE", "short", FULL(), "free")
+    monkeypatch.setattr(readers, "quote", lambda tk: hand(a) or ([], dict(BIG, ticker=tk)))
+    cards.advance()
+    assert get(a).status == "read"
+    monkeypatch.setattr(readers, "quote", lambda tk: ([], dict(BIG, ticker=tk)))
+    b = cards.add("BOX.DE", "short", FULL(what="Every printer in Bremen runs out of ink"), "free")
+    cards.advance()
+
+    class Slow(Reader):
+        def parse(self, purpose, *x, **k):
+            if purpose.endswith("_b"):
+                hand(b)
+            return super().parse(purpose, *x, **k)
+    monkeypatch.setattr(cards, "claude", lambda: Slow(desk))
+    assert cards.read() == [] and get(b).status == "read" and "rival" in get(b).result and get(b).thesis_id is None
 
 
 def test_look_ups_are_spread_over_the_day(monkeypatch):

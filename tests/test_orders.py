@@ -63,6 +63,18 @@ def test_a_gap_up_buys_fewer_shares(world):
     assert p.qty == pytest.approx(before.qty / 1.8, rel=1e-3) and p.qty * (p.stop_price - p.fill_price) == pytest.approx(p.risk_usd, rel=2e-3)
 
 
+def test_a_case_of_a_tested_rule_is_not_halved_by_the_index(world, monkeypatch):
+    from tradebot import risk
+    monkeypatch.setattr(risk, "regime_multiplier", lambda *a, **k: (0.5, "index above its average: size cut"))
+    _, prices = world
+    size = {}
+    for tk, extra in (("AAA", {}), ("BBB", {"rule": "hk_unlock"}), ("CCC", {"rule": "a hunch"})):
+        prices[tk] = 100.0
+        execution.propose_for_thesis(_thesis(tk, direction="short", source="claude_code", **extra))
+        size[tk] = _one(tk).qty
+    assert size["AAA"] == size["CCC"] == pytest.approx(size["BBB"] / 2, rel=1e-2)
+
+
 def test_an_idea_dropped_overnight_is_not_bought(world):
     tid = _thesis("XYZ")
     execution.propose_for_thesis(tid)

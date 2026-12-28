@@ -144,17 +144,27 @@ def sec_search(q: str, days: int = 14, forms: list[str] | None = None, start: in
             if turn == 2:
                 return "The SEC's word search did not answer. That is no sign that there is nothing: ask again later or in other words."
             time.sleep(2 + 3 * turn)
+    hits, total, some = d["hits"], d["total"]["value"], " or more" if d["total"].get("relation") == "gte" else ""
+    if not hits:
+        return f"No paper of the last {days} days holds these words. Every group in quotation marks must stand in the paper exactly so: fewer or other words may help."
+    while True:
+        out = _by_company(hits)
+        upto = ask["from"] + len(hits)
+        text = "\n".join([f"{total}{some} papers in {days} days, {len(out)} companies on this page"] + ([f"[more: call again with start={upto}]"] if total > upto else []) + out)
+        if len(text) <= 11500 or len(hits) < 2:              # an explorer gets 12,000 characters: what does not fit is the next page, not lost
+            return text
+        hits = hits[:len(hits) * 4 // 5]
+
+
+def _by_company(hits: list[dict[str, Any]]) -> list[str]:
     by: dict[str, list[dict[str, Any]]] = {}
-    for h in d["hits"]:
+    for h in hits:
         s, (acc, _, doc) = h["_source"], h["_id"].partition(":")
         who = " / ".join(re.sub(r"\s*\(CIK \d+\)", "", n) for n in s.get("display_names", [])[:2])
         by.setdefault(who, []).append({"day": s.get("file_date", ""), "what": s.get("form", "") + (f" {s['file_type']}" if s.get("file_type") not in (None, s.get("form")) else ""),
                                        "url": f"https://www.sec.gov/Archives/edgar/data/{int(s['ciks'][-1])}/{acc.replace('-', '')}/{doc}"})
     rows = sorted(by.items(), key=lambda x: max(r["day"] for r in x[1]), reverse=True)
-    out = [f"- {(r := max(v, key=lambda r: r['day']))['day']} | {who} | {r['what']} | {r['url']}" + (f" (and {len(v) - 1} more of its papers)" if len(v) > 1 else "") for who, v in rows]
-    total, upto = d["total"]["value"], ask["from"] + len(d["hits"])
-    return "\n".join([f"{total}{' or more' if d['total'].get('relation') == 'gte' else ''} papers in {days} days, {len(out)} companies on this page"] + out + ([f"[more: call again with start={upto}]"] if total > upto else [])) if out else \
-        f"No paper of the last {days} days holds these words. Every group in quotation marks must stand in the paper exactly so: fewer or other words may help."
+    return [f"- {(r := max(v, key=lambda r: r['day']))['day']} | {who} | {r['what']} | {r['url']}" + (f" (and {len(v) - 1} more of its papers)" if len(v) > 1 else "") for who, v in rows]
 
 
 TOOL_DEFS: list[dict[str, Any]] = [
