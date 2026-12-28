@@ -49,6 +49,8 @@ def no_borrow_download(monkeypatch):
     monkeypatch.setattr(simbroker, "_unsure", set())
     monkeypatch.setattr(simbroker, "_slippage", lambda symbol: simbroker.SLIPPAGE)      # no price look-ups either
     monkeypatch.setattr(simbroker, "_no_price", set())
+    monkeypatch.setattr(simbroker, "_banned", {})
+    monkeypatch.setattr(simbroker, "_uptick", {})
     monkeypatch.setattr(ledger, "_hist_failed", {})
     monkeypatch.setattr(market, "_down", [0, 0.0])
     monkeypatch.setattr(telegram, "send_later", lambda text, topic="Alerts": telegram.send(text, topic=topic))

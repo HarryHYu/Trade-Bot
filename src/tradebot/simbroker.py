@@ -197,6 +197,56 @@ def us_market_open(now: dt.datetime | None = None) -> bool:
     return market_open("SPY", now)
 
 
+_banned: dict[str, dt.date] = {}                     # shares that may not be sold short at the bid, and the day for which that was found
+_uptick: dict[str, list[float]] = {}                 # a short waiting for a higher price: first look, last look, price at the last look
+
+
+def bid_ban(symbol: str) -> bool:
+    """May this share not be sold short at the best bid today? In New York that holds when it has fallen 10% below the last close, for the rest of the day and all of the next (SEC rule 201),
+    in Tokyo in the same way; in Hong Kong always (no short below the best offer). Half of the very wild shares that sell new shares open under it, and the paper account did not know."""
+    where = _suffix(symbol)
+    if where == ".HK":
+        return True
+    if where not in ("", ".T") or _exchange(symbol) is None:
+        return False
+    from . import ledger, market
+    today = ledger.session_day(symbol, utcnow())
+    if _banned.get(symbol) == today:
+        return True
+    try:
+        rows = [(ledger.session_day(symbol, b["t"]), b["l"], b["c"]) for b in market.bars(symbol, "1mo")]
+    except Exception:
+        return False                    # nothing known: the order goes as before
+    before = [r for r in rows if r[0] < today]
+    fell = lambda low, close: bool(low and close and low <= .9 * close)
+    if before and (any(fell(r[1], before[-1][2]) for r in rows if r[0] == today) or len(before) > 1 and fell(before[-1][1], before[-2][2])):
+        _banned[symbol] = today
+        return True
+    return False
+
+
+def short_may_fill(symbol: str) -> bool:
+    """Under such a ban a short can only be offered above the bid: it is filled when somebody comes up to it. Here that is when the price is higher than at the last look, a minute or so ago."""
+    if not bid_ban(symbol):
+        _uptick.pop(symbol, None)
+        return True
+    now, px = time.time(), quote(symbol)
+    seen = _uptick.get(symbol)
+    if seen is None or now - seen[1] > 1800:        # looked at for the first time, or on another day
+        _uptick[symbol] = [now, now, px]
+        return False
+    if px > seen[2]:
+        return True
+    _uptick[symbol] = [seen[0], now, px]
+    return False
+
+
+def waited_for_uptick(symbol: str) -> float | None:
+    """Minutes a short had to wait for its price, once; None when it was free to go."""
+    seen = _uptick.pop(symbol, None)
+    return round((time.time() - seen[0]) / 60, 1) if seen else None
+
+
 _slip_cache: dict[str, tuple[float, float]] = {}
 
 

@@ -1,0 +1,54 @@
+src=open("/tmp/claude-0/s/995571481561/scratchpad/tests/acct/a.py").read(); exec(src[:src.index('if __name__')])
+C=cases_(); h0=bisect.bisect_left(days,"2018-01-01"); C=[c for c in C if c[0]>=h0]; print("cases since 2018",len(C))
+def flag(i,k):
+    p,pp=k-1,k-2
+    a=np.isfinite(L[i,p]) and np.isfinite(CF[i,pp]) and L[i,p]<=.9*CF[i,pp]          # fell 10% during the session before: the ban on hitting the bid holds all of the entry day
+    b=O[i,k]<=.9*CF[i,p]                                                              # opens 10% down: the ban begins with the first trade
+    c=np.isfinite(L[i,k]) and L[i,k]<=.9*CF[i,p]
+    return "before" if a else "at open" if b else "later that day" if c else "never"
+def res(i,k,h,st,late=None):
+    """late None: in at the opening. 'close': in at the close of the first day. 'low': the worst price of the first day (never better than that)."""
+    r=rng(i,k); e=O[i,k] if late is None else CF[i,k] if late=="close" else L[i,k] if late=="low" else (O[i,k]+L[i,k])/2
+    s=e*(1+max(st*r/2,.02)); last=e; il=(O[IW,k] if np.isfinite(O[IW,k]) else CF[IW,k-1]) if late in(None,"mid") else CF[IW,k]; q=min(k+h-1,ND-1); tot=0; 
+    for j in range(k if late in (None,"mid") else k+1,q+1):
+        c=CF[i,j]; end=j==q
+        if np.isfinite(Cl[i,j]):
+            if j>k and O[i,j]>=s: c=O[i,j]; end=True
+            elif H[i,j]>=s and not(late=="mid" and j==k): c=s; end=True
+        if end or j==q: return -(c-e)/e-.006-1.0*(ORD[j]-ORD[k])/365+CF[IW,j]/il-1
+    return 0.0
+def show(n,G):
+    if len(G)<8: print(f"  {n}: {len(G)}"); return
+    f=lambda late:np.array([res(i,k,HD[q],2,late) for k,i,r,p,q in G]); a=f(None); m=f("mid"); b=f("close"); w=np.array([days[c[0]][:7] for c in G])
+    t=lambda x:x.mean()/(np.sqrt(sum((x[w==u]-x.mean()).sum()**2 for u in set(w)))/len(x))
+    d1=np.array([CF[i,k]/O[i,k]-1 for k,i,*_ in G]); up=np.array([H[i,k]>=O[i,k]*1.005 for k,i,*_ in G])
+    print(f"  {n}: n={len(G)} | in at open {100*a.mean():+.1f}% (t {t(a):.1f}) | halfway between open and low {100*m.mean():+.1f}% (t {t(m):.1f}) | at first close {100*b.mean():+.1f}% (t {t(b):.1f}) | first day {100*d1.mean():+.1f}% | traded 0.5%+ above the open {100*up.mean():.0f}%")
+for nm,lo,hi in (("very wild, 40%+",.4,99),("wild, 26 to 40%",.26,.4)):
+    G=[c for c in C if lo<=c[2]<hi]; print(nm); show("all",G)
+    for f in ("before","at open","later that day","never"): show(f"10% down: {f}",[c for c in G if flag(c[1],c[0])==f])
+    for f in ("302","forms"):
+        g=[c for c in G if c[4]==f]; print("   ",f,len(g),"restricted from before:",sum(flag(c[1],c[0])=="before" for c in g),"at open:",sum(flag(c[1],c[0])=="at open" for c in g))
+    for y in ("2018","2021","2023","2025"): 
+        e={"2018":"2021","2021":"2023","2023":"2025","2025":"2027"}[y]; g=[c for c in G if y<=days[c[0]][:4]<e]; show(f"{y} to {int(e)-1}",g)
+# account: size as live; restricted cases go in halfway between open and low
+def repl(c,late):
+    k,i,r,p,q=c; x=res(i,k,HD[q],2,late); a=p[-1][0]; return (k,i,r,[(j,0,0) for j,_,_ in p[:-1]]+[(a,x,0)],q)
+live=lambda r:min(.015,.005/r*(1.5 if r>=.4 else 1))
+print("account, all at the opening      ",acct([repl(c,None) for c in C],live,hedge=False)[:75])
+print("account, restricted ones halfway ",acct([repl(c,"mid" if flag(c[1],c[0]) in("before","at open") else None) for c in C],live,hedge=False)[:75])
+print("account, restricted ones at close",acct([repl(c,"close" if flag(c[1],c[0]) in("before","at open") else None) for c in C],live,hedge=False)[:75])
+print("account, restricted ones left out",acct([repl(c,None) for c in C if flag(c[1],c[0]) not in("before",)],live,hedge=False)[:75])
+print("\n=== a limit order at the opening price, under the ban: filled when the share trades 0.5% above it")
+def lim(G,n,x=.005):
+    if len(G)<8: return
+    up=[c for c in G if H[c[1],c[0]]>=O[c[1],c[0]]*(1+x)]; no=[c for c in G if c not in up]
+    a=np.array([res(c[1],c[0],HD[c[4]],2) for c in up]); b=np.array([res(c[1],c[0],HD[c[4]],2) for c in no]); cl=np.array([res(c[1],c[0],HD[c[4]],2,"close") for c in no])
+    allv=np.r_[a,cl]; print(f"  {n} (+{100*x:.1f}%): filled {len(up)} of {len(G)}: {100*a.mean():+.1f}% each (t {a.mean()/a.std()*len(a)**.5:.1f}); not filled {len(no)}, would have made {100*b.mean() if len(b) else 0:+.1f}%, sold at the close instead {100*cl.mean() if len(cl) else 0:+.1f}%; together {100*allv.mean():+.1f}%")
+for nm,lo,hi in (("very wild",.4,99),("wild",.26,.4)):
+    G=[c for c in C if lo<=c[2]<hi and flag(c[1],c[0]) in ("before","at open")]
+    for x in (.005,.01,.02): lim(G,nm+" under the ban",x)
+def one(c):
+    if flag(c[1],c[0]) not in("before","at open"): return repl(c,None)
+    return repl(c,None if H[c[1],c[0]]>=O[c[1],c[0]]*1.01 else "close")
+print("account, limit at the opening price, else at the close",acct([one(c) for c in C],live,hedge=False)[:75])
+print("account, limit at the opening price, else nothing     ",acct([one(c) for c in C if flag(c[1],c[0]) not in("before","at open") or H[c[1],c[0]]>=O[c[1],c[0]]*1.01],live,hedge=False)[:75])

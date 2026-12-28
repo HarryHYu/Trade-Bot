@@ -50,3 +50,33 @@ The two orders waiting tonight: one lot of Z.AI (2513.HK) costs about $11,400, o
 **What follows.** The trades stay, because on paper they still answer the question whether the reason is right. But they are now marked as "only on paper" on the page and in the daily message, and Hong Kong counts as nothing in what an account of this size could earn. Taking one lot anyway would mean 7% of the account in half of the cases, five times what the rule allows itself.
 
 Program: `hk_lots.py.txt` (lot sizes of today from the exchange's own list; a company can have changed its lot since).
+
+## When a share may not be sold short at the bid (28 December 2026, 23:20 UTC)
+
+Also missed until now. In the US a share that has fallen 10% below its last close may, for the rest of that day and all of the next, only be sold short **above** the best bid (SEC rule 201). Tokyo has the same with its own wording, and in Hong Kong a short is never allowed below the best offer. The paper account simply sold at the opening price. A company with wild shares that sells new ones has very often just fallen 10%, so this hits our best rule more than any other.
+
+New-share shorts since 2018, 420 cases of the second program, borrowing at 100% a year, costs and hedge inside:
+
+| range 40%+ | cases | sold at the opening price (as counted so far) | sold halfway between the opening price and the day's low | sold at the first close |
+|---|---|---|---|---|
+| all | 177 | +14.4% | +7.1% | +9.0% |
+| banned before the day began | 68 | +13.8% | +6.2% | +7.0% |
+| opened 10% lower (banned from the first trade) | 26 | +18.3% | +6.1% | +9.5% |
+
+So **94 of 177 (53%)** start under the ban, and in the calmer group (26 to 40%) 72 of 243 (30%).
+
+Under the ban one would leave an offer at the opening price. In 87 of the 94 the share traded at least 0.5% above its opening price that day, so somebody would have come up to it:
+
+| offer counted as filled when the share trades ... above the opening price | filled | each | the others, sold at the close | together |
+|---|---|---|---|---|
+| 0.5% | 87 of 94 | +14.0% | +0.6% | **+13.0%** |
+| 1% | 84 of 94 | +14.4% | -8.3% | **+11.9%** |
+| 2% | 71 of 94 | +12.5% | +2.6% | +10.1% |
+
+For the account, at the sizes in use: +4.2% a year as counted so far, **+3.5%** with such offers, +2.7% if every banned one were left out.
+
+**What follows.** The rule survives, about a sixth smaller. The table above and the yearly table were too kind by about that much for this rule. From this version on the paper account does it the hard way: under a ban (New York, Tokyo; Hong Kong always) a short is filled only when the price is higher than at the look a minute before, and how long it had to wait is written down with the order. If orders wait for days or run away, the real trades will show it.
+
+**What this does not show.** Daily prices only. Whether the share traded above the opening price before it fell, and how many shares would have been sold up there, is not known.
+
+Program: `bid_ban.py.txt`.

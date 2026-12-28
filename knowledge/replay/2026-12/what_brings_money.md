@@ -16,7 +16,7 @@ Trades of the past counted with today's rules and today's sizes, after borrowing
 | US shares after a large dividend, short (**only written down**) | about 70 | -1.25% before costs | - | - | - | **failed**: hangs on a few cases, half a per cent since 2022 |
 | Everything the scouts and readers think up | - | - | 1 to 8% | not known | not known | **no: 53% of kept ideas right, 59% of the ones thrown away** |
 
-If everything could be borrowed: about +10% a year on paper (about +9% without Hong Kong, whose lots are too large for a real account of this size). If only a quarter could, as an earlier look at undelivered shares suggests may be nearer the truth: about +3%.
+If everything could be borrowed: about +10% a year on paper (about +9% without Hong Kong, whose lots are too large for a real account of this size). About half of a point less since 23:20 UTC: half of the very wild shares may not be sold short at the bid on the day we want in, and an offer above it is not always taken (`fees.md`, last section). If only a quarter could, as an earlier look at undelivered shares suggests may be nearer the truth: about +3%.
 
 **What follows**
 1. **Money is not what is missing.** The very wild shorts tie up 1 to 2% of the account on an average day. Nine tenths of the account does nothing.

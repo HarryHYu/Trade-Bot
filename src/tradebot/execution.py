@@ -403,6 +403,12 @@ def execute_approved() -> int:
                 continue
         elif _parent_gone(p):
             continue
+        try:
+            if p.role == "main" and p.side == "sell" and getattr(br, "name", "") == "sim" and not simbroker.short_may_fill(p.symbol):
+                continue                # the exchange lets it be offered only above the bid: again on the next pass
+        except Exception:
+            log.exception("could not see whether %s may be sold short now, again on the next pass", p.symbol)
+            continue
         with ACTING:                    # /flatten waits for the order that is on its way, and sees it
             with session() as db:
                 if is_halted(db):       # /halt or /flatten came while this pass was running
@@ -417,7 +423,8 @@ def execute_approved() -> int:
                 with session() as db:
                     row = db.get(Proposal, p.id)
                     row.state, row.broker_order_id = "submitted", o["id"]
-                    log_decision(db, "submitted", p.id, order=o["id"], borrow=borrow.look(p.symbol) if p.side == "sell" and p.role == "main" else None)
+                    log_decision(db, "submitted", p.id, order=o["id"], borrow=borrow.look(p.symbol) if p.side == "sell" and p.role == "main" else None,
+                                 waited_for_uptick_min=simbroker.waited_for_uptick(p.symbol))
                 n += 1
             except Exception as e:
                 log.exception("submit failed for %s", p.id)
