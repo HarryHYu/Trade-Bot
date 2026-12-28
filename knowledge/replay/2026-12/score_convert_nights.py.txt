@@ -1,0 +1,86 @@
+# main calculation. cases: list of dict(t, s1=index of hedging day, ...)
+import numpy as np,json,os,glob,bisect,warnings,collections as Cc
+warnings.simplefilter("ignore"); D=os.path.dirname(os.path.abspath(__file__))
+_z=np.load(D+"/raw/base.npz",allow_pickle=True); T=[str(x) for x in _z["T"]]; DAYS=[str(x) for x in _z["days"]]; TI={t:i for i,t in enumerate(T)}
+O,CL,V,PX=(_z[k].astype(np.float64) for k in"OCVP"); NT,ND=CL.shape
+PX[TI["SKIN"]]=CL[TI["SKIN"]]   # Yahoo lists a split its prices do not contain (see RULE_ADDENDUM)
+RET=np.full_like(CL,np.nan); RET[:,1:]=CL[:,1:]/CL[:,:-1]-1; USD=CL*V; FAC=PX/CL
+tk=json.load(open(D+"/raw/tickers.json")); T2C={v["ticker"]:v["cik_str"] for v in tk.values()}; C2T=Cc.defaultdict(list)
+for v in tk.values(): C2T[v["cik_str"]].append(v["ticker"])
+CIK=np.array([T2C.get(t,-1-i) for i,t in enumerate(T)])
+def di(day): return bisect.bisect_left(DAYS,day)          # first session on or after day
+def _shares():
+    S=Cc.defaultdict(list); rows=Cc.defaultdict(list)
+    for i,c in enumerate(CIK): rows[int(c)].append(i)
+    for f in glob.glob(D+"/raw/fr/*.json"):
+        k=os.path.basename(f)[:2]
+        for c,end,v in json.load(open(f)):
+            if c in rows and v and v>1e4: S[c].append((end,k,v))
+    M=np.full((NT,ND),np.nan)
+    fill=Cc.defaultdict(list)
+    for c,L in S.items():
+        # cover-page count is public at once; quarterly average counts as known 50 days after quarter end
+        E=[]
+        for end,k,v in L:
+            j=di(end) if k=="de" else min(di(end)+35,ND)
+            E.append((j,di(end),k,v))
+        for i in rows[c]:
+            for kind in("wa","de"):          # cover page overwrites the average where both exist
+                e2=sorted((j,e,v) for j,e,k,v in E if k==kind)
+                w=np.where(np.isfinite(FAC[i]))[0]
+                if len(w)==0: continue
+                fac=lambda e:FAC[i,w[np.argmin(abs(w-min(max(e,0),ND-1)))]]
+                nxt=None
+                for j,e,v in reversed(e2):       # averages are restated after splits: take the scale that joins on to the next quarter
+                    a=v*fac(e)
+                    if nxt:
+                        cand=[v*fac(e+k) for k in(0,63,126,189,252)]; a=min(cand,key=lambda q:abs(np.log(q/nxt)))
+                    nxt=a
+                    if j<ND: 
+                        hi=min(j+130,ND); fill[(i,kind)].append((j,hi,a))
+        for i in rows[c]:
+            for kind in("wa","de"):
+                for j,hi,a in sorted(fill[(i,kind)]): M[i,j:hi]=a
+    return M*CL
+_f=D+"/raw/mcap.npy"
+if os.path.exists(_f): MC=np.load(_f)
+else: MC=_shares(); np.save(_f,MC)
+def run(cases,hold=10,cost=.003,kpeer=10,pre=5,post=25):
+    own=Cc.defaultdict(list)
+    for e in cases:
+        if e["t"] in TI: own[TI[e["t"]]].append(e["s1"])
+    out=[]; drop=Cc.Counter(); last={}
+    for e in sorted(cases,key=lambda e:e["s1"]):
+        i=TI.get(e["t"]); s=e["s1"]; p=s-1; b=s+1
+        if i is None: drop["no price"]+=1; continue
+        if s<62 or b>=ND: drop["edge"]+=1; continue
+        if i in last and s-last[i]<=20: drop["again within 20"]+=1; continue
+        TO=np.nanmean(USD[:,p-19:p+1],1); V60=np.nanstd(RET[:,s-59:s+1],1); n60=np.isfinite(RET[:,s-59:s+1]).sum(1); R20=CL[:,s]/CL[:,s-20]-1
+        if not(np.isfinite(CL[i,s]) and np.isfinite(O[i,b])): drop["not trading"]+=1; continue
+        if not PX[i,s]>=5: drop["under $5"]+=1; continue
+        if not TO[i]>=20e6: drop["turnover"]+=1; continue
+        if n60[i]<55: drop["short history"]+=1; continue
+        last[i]=s
+        if b+hold-1>=ND or not np.isfinite(CL[i,b+hold-1]): drop["10 sessions not over / stopped"]+=1; continue
+        useM=np.isfinite(MC[i,s]) and MC[i,s]>0; size=MC[:,s] if useM else TO
+        ok=(PX[:,s]>=5)&(TO>=20e6)&(n60>=55)&np.isfinite(O[:,b])&np.isfinite(R20)&np.isfinite(size)&(size>0)&(V60>0)&(CIK!=CIK[i])
+        for q,L in own.items():
+            if any(0<=s-x<=20 for x in L): ok[q]=False
+        for q in("SPY","QQQ","IWM","XBI"):
+            if q in TI: ok[TI[q]]=False
+        ix=np.where(ok)[0]; F=[np.log(size),np.log(V60),R20]
+        dist=sum(((f[ix]-f[i])/np.std(f[ix]))**2 for f in F); near=ix[np.argsort(dist)[:kpeer]]
+        r=CL[i,b+hold-1]/O[i,b]-1; q=CL[near,b+hold-1]/O[near,b]-1; cap=lambda a:np.clip(a,-.6,.6)
+        rec=dict(e,i=i,entry=DAYS[b],month=DAYS[b][:7],r=r,peer=float(np.nanmean(cap(q))),x=float(cap(r)-np.nanmean(cap(q))-cost),xu=float(r-np.nanmean(q)-cost),near=[T[a] for a in near],
+          d1=float(CL[i,s]/CL[i,p]-1),mc=float(MC[i,p]) if useM else None,to=float(TO[i]),dist=float(np.sort(dist)[:kpeer].mean()))
+        lo,hi=s-pre,min(s+post,ND-1); a=np.full(pre+post+1,np.nan)
+        dd=cap(RET[i,lo:hi+1])-np.nanmean(cap(RET[near,lo:hi+1]),0); a[:len(dd)]=dd; rec["path"]=a
+        for h in(5,20):
+            j=b+h-1
+            if j<ND and np.isfinite(CL[i,j]): rec[f"x{h}"]=float(cap(CL[i,j]/O[i,b]-1)-np.nanmean(cap(CL[near,j]/O[near,b]-1))-cost)
+        rec["gap_open"]=float(O[i,b]/CL[i,s]-1); out.append(rec)
+    return out,drop
+def tm(x,g):
+    x=np.asarray(x,float); m=x.mean(); s=Cc.defaultdict(float)
+    for a,b in zip(x,g): s[b]+=a-m
+    G=len(s); se=(sum(v*v for v in s.values())*G/(G-1))**.5/len(x) if G>1 else np.nan; return m,m/se,G

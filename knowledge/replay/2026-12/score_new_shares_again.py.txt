@@ -1,0 +1,47 @@
+import sys,os,io,contextlib; os.chdir("/tmp/claude-0/s/995571481561/scratchpad/tests/hold_check"); sys.path.insert(0,".")
+with contextlib.redirect_stdout(io.StringIO()): from clean import *
+import numpy as np, collections as CC
+ev=CC.defaultdict(dict)
+for i,k,f in E1+E2:
+    if (T[i],days[k]) in OUT: continue
+    q="302" if f=="302" else "forms"; ev[i][k]="forms" if "forms" in (q,ev[i].get(k)) else q
+def rng(i,k):
+    j=slice(max(k-20,1),k); a=np.fmax(H[i,j]-L[i,j],np.fmax(abs(H[i,j]-Cl[i,max(k-20,1)-1:k-1]),abs(L[i,j]-Cl[i,max(k-20,1)-1:k-1])))/Cl[i,j]; return 2*np.nanmean(a) if np.isfinite(a).any() else 0
+HD={"302":5,"forms":10}
+def run(i,k,q,stop):          # price at which the short is closed when planned to end at session q; and session
+    for j in range(k,q+1):
+        if not np.isfinite(Cl[i,j]): continue
+        if j>k and O[i,j]>=stop: return O[i,j],j,1
+        if H[i,j]>=stop: return stop,j,1
+    return CF[i,q],q,0
+A,B,PL,base=[],[],[],[]
+for i,E in ev.items():
+    last=-99; end=-1
+    for k in sorted(E):
+        g=ok(i,k) and rng(i,k)>=.26
+        if not g: continue
+        if k-last<10:
+            if k>end and k+HD[E[k]]<=ND:      # B: closed already
+                t=trade(i,k,HD[E[k]],bor=1.); B.append((k,t[0],T[i])); end=t[1]; last=k
+            continue
+        if k+HD[E[k]]>ND: continue
+        s=O[i,k]*(1+max(2*ATR[i,k-1],.02)); q=k+HD[E[k]]-1; x,j,h=run(i,k,q,s); last=k; end=j; base.append((k,trade(i,k,HD[E[k]],bor=1.)[0],T[i]))
+        if h: continue
+        q2=q; m=[]
+        for z in sorted(E):
+            if k<z<=q2 and z+HD[E[z]]-1>q2 and z+HD[E[z]]<=ND: q2=z+HD[E[z]]-1; m.append(z)
+        n=q2 if q2>q else min(q+5,ND-1)
+        if n<=q: continue
+        x2,j2,h2=run(i,q+1,n,s); r=-(x2-x)/O[i,k]+(CF[IW,j2]/CF[IW,q]-1)-1.0*(ORD[j2]-ORD[q])/365
+        (A if q2>q else PL).append((k,r,T[i])); 
+        if q2>q: end=j2
+def show(n,X):
+    if len(X)<5: return print(n,len(X))
+    v=np.array([z[1] for z in X]); ks=[z[0] for z in X]; line(n,v,ks)
+    for a,b,c in (("to 2021","2017","2022"),("since 2022","2022","2027")):
+        s=[z for z in X if b<=days[z[0]]<c]; 
+        if len(s)>4: line("   "+a,[z[1] for z in s],[z[0] for z in s])
+show("base (new live rule, fee 100)",base); show("A extra sessions",A); show("placebo: 5 more, no filing",PL); show("B new short inside ten sessions",B)
+print(sorted([(round(100*r),t,days[k]) for k,r,t in A])[:6],sorted([(round(100*r),t,days[k]) for k,r,t in A])[-6:])
+print("B cases", [(t,days[k],ev[TI[t]][k],round(100*r)) for k,r,t in sorted(B)])
+v=[r for *_,r in [(0,b[1]) for b in B]]; print("without best 3", round(100*np.mean(sorted(v)[:-3]),1), "per share once", round(100*np.mean([np.mean([b[1] for b in B if b[2]==t]) for t in {b[2] for b in B}]),1), len({b[2] for b in B}))

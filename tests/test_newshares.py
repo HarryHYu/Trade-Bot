@@ -82,6 +82,26 @@ def test_only_wide_stocks_are_shorted_and_the_widest_may_cost_more_to_borrow(wor
             {"WIDEST": (10, 1.5, 14), "MIDDLE": (10, 1.0, 14), "PRIVATE": (5, 1.5, 7)}
 
 
+def test_the_next_filing_counts_once_the_short_is_closed_but_not_while_it_is_open(world, monkeypatch):
+    item("WILD", "8-K", ["3.02"])
+    first, = newshares.run()
+    with db.session() as s:
+        s.add(db.Proposal(thesis_id=first, symbol="WILD", side="sell", qty=1, entry_ref_price=20, notional=20, state="filled", client_order_id="x"))
+    later = lambda days, form: (monkeypatch.setattr(newshares, "utcnow", lambda: NOW + dt.timedelta(days=days)), item("WILD", form, at=NOW + dt.timedelta(days=days)))
+    monkeypatch.setattr(newshares, "check", lambda tk, *a, **k: {"wild": True, "swing": 9.4, "range": 45, "dv": 9e7, "price": 20})
+    def seen_now(days):
+        with db.session() as s:
+            i = s.scalars(db.select(db.Item).order_by(db.Item.id.desc())).first(); i.observed_at = NOW + dt.timedelta(days=days)
+    later(3, "S-1"); seen_now(3)
+    assert newshares.run() == []                                                   # still open
+    with db.session() as s:
+        p = s.scalars(db.select(db.Proposal)).one(); p.state, p.closed_at = "closed", NOW + dt.timedelta(days=7)
+    later(8, "S-1/A"); seen_now(8)
+    second, = newshares.run()
+    later(9, "EFFECT"); seen_now(9)
+    assert newshares.run() == [] and second != first                               # the second short is on its way: the old closing does not count twice
+
+
 def test_the_config_file_has_every_number_the_rule_asks_for():
     c = newshares._cfg()
     assert c["enabled"] and c["min_range_pct"] == 26 < c["widest"]["from_range_pct"] == 40 and c["exits"]["max_position_pct"] == 1.5 and (c["time_stop_days"], c["time_stop_days_registration"]) == (5, 10)

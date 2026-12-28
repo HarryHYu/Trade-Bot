@@ -158,7 +158,7 @@ Seen afterwards, so hints only:
 
 * **A SPAC merger closes and its shares are handed out: -15.9% in five, -27.2% in twenty sessions** (43 cases, t -5.5; -16% and -37% in the halves). Such shares are often hard to borrow, so perhaps no short, but certainly nothing to buy.
 * Holders use old warrants or preferred shares: -21.6% in twenty sessions (24).
-* No fall at all: **convertible bonds sold to big funds under Rule 144A** (+0.4%, 36 cases, both halves zero), and shares bought by **insiders** or a parent (+1.7%, 45). A test of all convertible-bond nights is running. If it says the same, the live rule stops shorting them.
+* No fall at all: **convertible bonds sold to big funds under Rule 144A** (+0.4%, 36 cases, both halves zero), and shares bought by **insiders** or a parent (+1.7%, 45). The test of all convertible-bond nights is in (513, `forced_dates.md`): after the pricing day the share goes nowhere (+1.0% in ten sessions). So such a filing is no reason for a short. The live rule needs no extra line for it: since it asks for a range of 26%+, 69 of the 79 bond deals drop out by themselves (they had cost a short 1.3% each), and the ten that stay made +2.8%.
 
 Weak: the price was hardly ever stated in a comparable way (463 of 524 "not said"), so "below or above the market" could not be tested.
 
@@ -237,6 +237,19 @@ Six in ten shorts were in shares too calm to earn anything.
 
 **Live from today:** range under 26%: written down, not shorted. From 40%: up to 150% a year for borrowing and up to 1.5% of the account (before: about 1%). Ten sessions after a registration, five after a private sale. The desk's own limits (0.75% of the account at the stop, 1.5% in one share, eight at a time) stay.
 **Honest:** the lines at 26 and 40% were drawn after seeing 2018 to 2026; expect half of it. Judged after 30 closed trades.
+
+## A further filing in the same company (28 December 2026)
+
+Marks written first (sha256 668eccf5...). Base: the rule as sharpened above, borrowing at 100% a year: **377 shorts since 2018, +5.8% each, median +8.6%, t 3.9** (+2.1% to 2021, +7.8% since).
+
+| | cases | extra result | to 2021 / since | t (months) | verdict |
+|---|---|---|---|---|---|
+| A. The short is open, another filing comes: hold on from there | 85 | +1.0% | +0.1 / +1.5% | 0.5 | no |
+| (without another filing, five sessions longer) | 229 | -0.3% | -0.5 / -0.2% | -0.2 | |
+| **B. The short is closed, another filing comes within ten sessions: short again** | 38 (33 companies) | **+14.7%** | +11.6 / +16.9% | 6.5 | yes, mark was +3% |
+
+Without its three best cases B still makes +11.5%. Typical order of events: shares sold privately, a week later the registration that lets their buyers sell. Until today the bot looked away for two weeks after the first filing. Now the company's next filing counts as soon as the short is closed; while it is open nothing changes. Few cases, and borrowing gets dearer the second time: the fee limit applies as always.
+Script: `score_new_shares_again.py.txt`.
 
 ## Shares that sellers did not deliver: a warning, no trade (28 December 2026)
 

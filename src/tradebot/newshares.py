@@ -15,9 +15,11 @@ import logging
 import math
 from typing import Any
 
+from sqlalchemy import func
+
 from . import borrow, cash, ledger
 from .config import load_yaml
-from .db import Item, Thesis, kv_get, kv_set, log_decision, rules_todo, select, session, utcnow
+from .db import Item, Proposal, Thesis, kv_get, kv_set, log_decision, rules_todo, select, session, utcnow
 
 log = logging.getLogger(__name__)
 SHORT = {"S-1": "registration of new shares", "S-1/A": "amended registration of new shares", "F-1": "registration of new shares",
@@ -115,6 +117,10 @@ def run() -> list[int]:
         rows = [(i.id, i.meta["ticker"].upper(), i.meta["form"], i.meta.get("items") or [], i.published_at or i.observed_at, i.url) for i in
                 db.scalars(select(Item).where(Item.source.startswith("sec/"), Item.observed_at >= now - dt.timedelta(days=4)).order_by(Item.id))
                 if (i.meta or {}).get("ticker") and what((i.meta or {}).get("form", ""), (i.meta or {}).get("items") or [])]
+        # A short that is closed again leaves room for the next filing inside the two weeks: 38 such second shorts since 2018 made +14.7% each (t 6.5, both halves), often the
+        # registration of shares that were sold privately a week before. A filing while the short is still open changes nothing (85 cases, +1.0%, chance).
+        free = {tk for tk, at in db.execute(select(Proposal.symbol, func.max(Proposal.closed_at)).join(Thesis, Proposal.thesis_id == Thesis.id).where(
+            Thesis.security_type == "new shares", Proposal.role == "main", Proposal.state == "closed").group_by(Proposal.symbol)) if at and tk in seen and at.isoformat() > seen[tk]["at"]}
     failed: set[str] = set()
     for iid, tk, form, items, filed, url in rows:
         if tk in failed:           # after a failed look the stock's later filings wait too, or this one would be passed over
@@ -122,7 +128,7 @@ def run() -> list[int]:
         words = what(form, items)
         form = "8-K 3.01" if words == WARN["8-K 3.01"] else form
         short, old = form not in WARN, seen.get(tk)
-        if old and (iid <= old.get("id", 0) or (old["at"] >= fresh and _done_with(old) if short else _banned(tk, old))):      # a warning does not use up the stock's turn
+        if old and (iid <= old.get("id", 0) or (old["at"] >= fresh and _done_with(old) and tk not in free if short else _banned(tk, old))):      # a warning does not use up the stock's turn
             continue
         try:
             k = check(tk, filed, LOOSER.get(form), late_too=True)

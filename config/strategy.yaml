@@ -36,7 +36,7 @@ new_shares:
   min_daily_swing_pct: 6         # below this the effect is zero
   min_dollar_volume_usd: 20000000
   min_price: 5
-  dedupe_days: 14
+  dedupe_days: 14                # but once the short is closed, the company's next filing counts again
   max_borrow_fee_pct: 100        # at 150% a year nothing was left in 2015 to 2025
   max_quarters_of_cash: 4        # companies that do not need the money: -0.7% a short in 2022 to 2025 (129), 0.0% since (116); the others +2.3% and +7.4% (cash.md)
   ban_days: 28                   # nobody buys the stock for this long after the filing, and the readers are told (sessions 6 to 20: another -4 to -8%)
