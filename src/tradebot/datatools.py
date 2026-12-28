@@ -158,6 +158,11 @@ def sec_search(q: str, days: int = 14, forms: list[str] | None = None, start: in
     if d is None:
         return "The SEC's word search did not answer. That is no sign that there is nothing: ask again later or in other words."
     hits, total, some = d["hits"], d["total"]["value"], " or more" if d["total"].get("relation") == "gte" else ""
+    if not hits and 0 < int(days) < 300 and not ask["from"]:            # "nothing in 30 days" was taken for "nothing": the yearly report with the contract stood ten months back
+        old = _efts(ask | {"startdt": (today - dt.timedelta(days=400)).isoformat()}, turns=2)
+        if old and old["hits"]:
+            n = f"{old['total']['value']}{' or more' if old['total'].get('relation') == 'gte' else ''}"
+            return "\n".join([f"Nothing in the last {days} days. OLDER ones, {n} in the last 400 days:"] + _by_company(old["hits"], _sentences(old["hits"], q)))[:11500]
     if not hits:
         alone = []
         for x in (re.findall(r'"[^"]+"|\S+', q) if q.count('"') > 1 else [])[:4]:        # which of them is the one that nobody wrote?

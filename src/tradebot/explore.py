@@ -289,7 +289,7 @@ def _context() -> str:
         parts += [f"- {theme} | {(title or '')[:150]} | {url or ''}" for theme, title, url in odd]
     if hangs := depends.alarms([(t, u) for t, u in heads]):
         parts.append("\nHEADLINES ABOUT SOMEBODY ON WHOM A LISTED COMPANY HANGS (code found the name; most of them mean nothing for that company. Where the event could change what the customer buys from it, that is a good 'link' mission: read the "
-                     "original in its own language first, a headline often says the opposite):")
+                     "original in its own language first, a headline often says the opposite. That the customer's share jumped or fell is no reason: in 445 cases the supplier had moved with it by the evening and did nothing more):")
         parts += hangs
     if found:
         parts.append("\nWHAT THE SCOUTS FOUND LATELY (surprise 1 to 5; on their way to the readers, so do not research them again: use them for links):")

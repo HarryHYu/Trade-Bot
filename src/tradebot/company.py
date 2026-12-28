@@ -244,6 +244,6 @@ def company(name_or_symbol: str, since: str = "", amount_usd: float | None = Non
 
 
 TOOL = {"name": "company", "description": "The ruler. For any listed company in the world, by name or Yahoo symbol: its symbol, market value, yearly sales, profit, cash and debt in dollars, what 1% of it is, what the "
-        "price has done, and whether the desk can trade it. Give amount_usd to have the money at stake set against its sales, its value and a day of its trading (an amount in another money: add currency, e.g. EUR), and since (YYYY-MM-DD) for the move since the news. Costs nothing: use it "
+        "price has done, and whether the desk can trade it. Give amount_usd (the money of ONE year: divide a contract over ten years by ten) to have it set against its sales, its value and a day of its trading (an amount in another money: add currency, e.g. EUR), and since (YYYY-MM-DD) for the move since the news. Costs nothing: use it "
         "for every company on the way, to find the one that is hit hardest for its size.",
         "input_schema": {"type": "object", "properties": {"name_or_symbol": {"type": "string"}, "since": {"type": "string"}, "amount_usd": {"type": "number"}, "currency": {"type": "string"}}, "required": ["name_or_symbol"]}}

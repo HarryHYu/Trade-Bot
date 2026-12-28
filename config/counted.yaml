@@ -958,6 +958,13 @@ counted:
   sure: against
   years: "2010-2026"
   report: forced_dates.md
+- id: customer_moves_supplier_later
+  event: "A listed customer that brings a US company 20% or more of its sales moves 8% or more in a day; does the supplier follow later?"
+  then: "Next to nothing after the evening: +0.65% the same way in 20 sessions against similar shares (t 0.9), links of 10-20% +0.7%. By that evening the supplier has already moved 2.1% with it (t 6.8). A link explains a move, it is no reason to enter."
+  n: 445
+  sure: nothing
+  years: "2018-2026"
+  report: linked.md
 - id: rival_goes_bankrupt
   event: "A listed competitor of a US company files for Chapter 11 or is wound up"
   then: "The rivals left over gain nothing: +0.1% against similar shares in 20 sessions (middle -0.7%, t 0.1), +0.5% in 60. Named competitors +0.7% (53 cases, t 0.5). Half of the firms had already reported a default or delisting."

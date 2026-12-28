@@ -1,0 +1,125 @@
+# step 3: cases and scores, following RULE.md
+import sys,json,collections as C,datetime as dt,numpy as np,warnings; warnings.simplefilter("ignore")
+sys.path.insert(0,"/tmp/claude-0/s/995571481561/scratchpad/tests")
+from bt import *
+SPLIT="2022-01-01"; LIM=.08
+MKT=np.array([0]+[np.nanmean(np.clip(RET[(P[:,j-1]>=3)&(TO[:,j-1]>=1e6),j],-.6,.6)) if j>20 else 0 for j in range(1,ND)])
+def near(i,s,j,k=40,min_px=3,min_usd=1e6):      # 40 most alike stocks as of evening s that trade on j (same recipe as bt.score)
+    ok=(P[:,s]>=min_px)&(TO[:,s]>=min_usd)&np.isfinite(CL[:,j])&(CL[:,s]>0)&np.isfinite(SW[:,s])&np.isfinite(M20[:,s]); ok[i]=False
+    idx=np.where(ok)[0]
+    f=[np.log(SW[idx,s]+1e-4),np.log(TO[idx,s]),np.clip(M20[idx,s],-.6,1)]; g=[np.log(SW[i,s]+1e-4),np.log(TO[i,s]),np.clip(M20[i,s],-.6,1)]
+    dist=sum(((a-b)/(a.std()+1e-9))**2 for a,b in zip(f,g)); return idx[np.argsort(dist)[:k]]
+def abn(i,j):                                   # close-to-close move of day j minus the average of the 40 alike (chosen the evening before)
+    s=j-1
+    if j<26 or not(np.isfinite(CL[i,j]) and np.isfinite(CL[i,s]) and CL[i,s]>0 and np.isfinite(SW[i,s]) and np.isfinite(M20[i,s])): return None
+    n=near(i,s,j); r=np.clip(CL[n,j]/CL[n,s]-1,-.6,.6); return CL[i,j]/CL[i,s]-1-np.nanmean(r)
+def custdays(ts,lim=LIM):
+    out=[]
+    for t in ts:
+        i=TI[t]
+        for j in range(26,ND):
+            s=j-1; r=RET[i,j]
+            if not np.isfinite(r) or not(P[i,s]>=3 and TO[i,s]>=1e6): continue
+            if abs(r)<.03 and abs(MKT[j])<.025: continue   # speed only: 40 alike would have to move 5% the other way on a quiet day
+            a=abn(i,j)
+            if a is not None and abs(a)>=lim: out.append((t,j,a,r))
+    return out
+def load_links():
+    L=json.load(open("links1.json")); by=C.defaultdict(list)
+    for o in L: by[(o["sup"],o["ct"])].append(o)
+    for v in by.values(): v.sort(key=lambda o:(o["filed"],o["v"]))      # two spellings in one report: the larger share counts
+    return by
+def active(by,ct_index,ct,day):                 # links of customer ct in force at the close of `day`
+    out=[]; D=dt.date.fromisoformat(day)
+    for sup in ct_index[ct]:
+        h=[o for o in by[(sup,ct)] if o["filed"]<day]
+        if not h: continue
+        o=h[-1]
+        if not o["f"]<=day<o["u"]: continue
+        if (D-dt.date.fromisoformat(o["filed"])).days<=400 and o["v"]>=.10: out.append(o)
+    return out
+def group(R):                                   # suppliers of one customer on one day = one case
+    g=C.defaultdict(list)
+    for r in R: g[(r["g"],r["cday"],r["side"])].append(r)
+    out=[]
+    for k,v in g.items():
+        h={}
+        for n in (5,20):
+            a=[r["h"][n] for r in v if n in r["h"]]
+            if a: h[n]=tuple(np.mean(a,axis=0))
+        out.append(dict(g=k[0],cday=k[1],side=k[2],entry=v[0]["entry"],week=v[0]["week"],h=h,sup=[r["t"] for r in v],own=np.mean([r["own"] for r in v])))
+    return out
+
+def main():
+    import pickle,zipfile,time
+    by=load_links(); ci=C.defaultdict(set); [ci[ct].add(sup) for sup,ct in by]
+    t0=time.time(); days=[]
+    for ct in sorted(ci):
+        span=[o["filed"] for sup in ci[ct] for o in by[(sup,ct)]]; a,b=min(span),max(span)
+        for t,j,x,r in custdays([ct]):
+            if a<DAYS[j]: days.append((t,j,x,r))
+    print("customer days",len(days),round(time.time()-t0),"s",flush=True)
+    ev=[]; nl=0
+    for t,j,x,r in days:
+        L=active(by,ci,t,DAYS[j]); nl+=bool(L)
+        for o in L:
+            i=TI[o["sup"]]; own=abn(i,j)
+            ev.append(dict(t=o["sup"],day=DAYS[j],side=1 if x>0 else -1,g=t,cday=DAYS[j],cmove=x,craw=r,v=o["v"],filed=o["filed"],adsh=o["adsh"],cik=o["cik"],own=None if own is None else own*(1 if x>0 else -1),cust=o["cust"]))
+    print("customer days with a living link",nl,"events",len(ev))
+    # own results: 8-K item 2.02 between the close before the customer's day and the opening at which we buy
+    z=zipfile.ZipFile("../items8k/submissions.zip"); names=set(z.namelist()); ear={}
+    for cik in sorted({e["cik"] for e in ev}):
+        n=f"CIK{cik:010d}.json"; acc=[]
+        if n not in names: ear[cik]=None; continue
+        q=json.loads(z.read(n)); blocks=[q["filings"]["recent"]]+[json.loads(z.read(f["name"])) for f in q["filings"].get("files",[]) if f["name"] in names]
+        for b in blocks:
+            for fo,it,ac in zip(b["form"],b["items"],b["acceptanceDateTime"]):
+                if fo.startswith("8-K") and "2.02" in (it or ""): acc.append(ac[:19])
+        ear[cik]=sorted(acc)
+    json.dump(ear,open("earn8k.json","w"))
+    pickle.dump(ev,open("events.pkl","wb"))
+if __name__=="__main__": main()
+
+
+# ---- final.py: the checks (placebo, a day later, without the best five) ----
+# step 4: the numbers of RULE.md
+import pickle,json
+from run import *
+import collections as C
+from zoneinfo import ZoneInfo
+ev=pickle.load(open("events.pkl","rb")); ear=json.load(open("earn8k.json"))
+UTC=ZoneInfo("UTC"); NY=ZoneInfo("America/New_York")
+def ownres(e):                                  # own results between the close before the customer's day and the opening after it
+    a=ear.get(str(e["cik"]))
+    if a is None: return None
+    j=DAYS.index(e["cday"]); lo=DAYS[j-1]+"T16:00:00"; hi=(DAYS[j+1] if j+1<ND else "2099-01-01")+"T09:30:00"
+    for x in a:
+        t=dt.datetime.fromisoformat(x).replace(tzinfo=UTC).astimezone(NY).strftime("%Y-%m-%dT%H:%M:%S")
+        if lo<=t<hi: return True
+    return False
+for e in ev: e["res"]=ownres(e)
+def line(G,h,lab):
+    q=lambda R:stat(R,h)
+    f=lambda s:"too few" if not s else f"n={s['n']} weeks={s['weeks']} avg {s['mean']:+.2f}% med {s['med']:+.2f}% t {s['t']:+.1f} right {s['up']:.0f}% own {s['raw']:+.2f}%"
+    print(f"{lab:34s}{h:>3}d all: {f(q(G))}\n{'':38s}before {SPLIT[:4]}: {f(q([r for r in G if r['entry']<SPLIT]))}\n{'':38s}after: {f(q([r for r in G if r['entry']>=SPLIT]))}")
+def sc(E,**k): 
+    p=dict(holds=(5,20),min_px=3,min_usd=1e6); p.update(k); return score(E,**p)
+if __name__=="__main__":
+    h=C.Counter(int(x[11:13]) for a in ear.values() if a for x in a); print("hours of 2.02 filings",sorted(h.items()))
+    print("events",len(ev),"own results that day",sum(e["res"] is True for e in ev),"no filing list",sum(e["res"] is None for e in ev))
+    ev=[e for e in ev if not e["res"]]
+    big=[e for e in ev if e["v"]>=.2]; small=[e for e in ev if e["v"]<.2]
+    R=sc(big); G=group(R); pickle.dump((R,G),open("main.pkl","wb"))
+    print("supplier cases",len(R),"cases",len(G),"customers",len({g['g'] for g in G}),"suppliers",len({r['t'] for r in R}))
+    for h in(20,5): line(G,h,"MAIN >=20%")
+    A=group(sc(small)); 
+    for h in(20,5): line(A,h,"A links 10-20%")
+    B=group(sc([e for e in big if e["own"] is not None and abs(e["own"])<.02]))
+    for h in(20,5): line(B,h,"B nobody had noticed")
+    Cc=[g for g in G if g["side"]<0]
+    for h in(20,5): line(Cc,h,"C only falls")
+    for lab,X in(("MAIN",G),("falls",Cc),("A",A)):
+        o=np.array([g["own"] for g in X if np.isfinite(g["own"])]); w=C.defaultdict(float); m=o.mean()
+        for g in X:
+            if np.isfinite(g["own"]): w[g["week"]]+=g["own"]-m
+        print(f"same day, {lab}: supplier avg {100*m:+.2f}% median {100*np.median(o):+.2f}% t {m/((sum(v*v for v in w.values()))**.5/len(o)):.1f} same direction {100*(o>0).mean():.0f}%")

@@ -308,3 +308,20 @@ def test_search_engines_that_are_down_are_no_empty_result(monkeypatch):
     monkeypatch.setattr(explore.httpx, "get", lambda *a, **k: httpx.Response(503, text="busy", request=httpx.Request("GET", "https://x")))
     out = explore.news_search("two words")
     assert "Not every search engine answered" in out and "no results" not in out
+
+
+def test_nothing_lately_is_not_nothing_ever(monkeypatch):
+    """28 December: a gas scout asked for 30 and 60 days and was told that nobody hangs on Yamal; two shipowners say so in their yearly reports."""
+    old, asked = {"_id": "0001-26-1:a.htm", "_source": {"ciks": ["0001578453"], "display_names": ["Dynagas LNG Partners LP  (DLNG)  (CIK 0001578453)"], "file_date": "2026-04-08", "form": "20-F", "file_type": "20-F"}}, []
+
+    def efts(ask, turns=3):
+        asked.append(ask["startdt"])
+        far = dt.date.fromisoformat(ask["startdt"]) < datatools.utcnow().date() - dt.timedelta(days=300)
+        return {"hits": [old] if far else [], "total": {"value": int(far)}}
+    monkeypatch.setattr(datatools, "_efts", efts)
+    monkeypatch.setattr(datatools, "_sec_text", lambda url, hour: "Yamal accounted for 35% of our total revenues.")
+    said = datatools.sec_search('"Yamal"', days=30)
+    assert said.startswith("Nothing in the last 30 days. OLDER ones, 1 in") and "Dynagas" in said
+    asked.clear()
+    depends.who_depends_on("Yamal", days=30)
+    assert asked and all(dt.date.fromisoformat(a) <= datatools.utcnow().date() - dt.timedelta(days=400) for a in asked)

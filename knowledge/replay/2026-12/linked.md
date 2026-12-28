@@ -87,3 +87,18 @@ Asked because a scout found the Korean tractor maker TYM, whose rival Daedong is
 - TYM stays on paper.
 
 Script: `score_rival_court.py.txt`.
+
+## Does the supplier follow when its big customer jumps or falls? (28 December 2026)
+
+The new list of who hangs on whom (`knowledge/who_hangs_on_whom.json`) made this countable: every US company that names a listed customer with its share of sales in a yearly report, 2018 to 2026. Rule and guess were written first. Case: the customer moves 8% or more in one day, measured from that evening, in the direction of the customer, against similar shares.
+
+| Links | Cases | 20 sessions | t |
+|---|---|---|---|
+| 20% of sales or more | 445 (241 weeks) | +0.65% (middle +0.43) | 0.9 |
+| 10 to 20% | 620 | +0.73% | 1.2 |
+| 20% or more, supplier had moved less than 2% that day | 233 | +0.44% (middle -0.68) | 0.5 |
+| 20% or more, customer fell | 219 | +2.35% | 2.2 |
+
+**Failed.** The last line is not to be trusted: the same measure sixty sessions before the event gives +1.7%, one day later +0.9% is left, without the best five cases +1.4%. On the day itself the supplier moves 2.1% with its customer (t 6.8): the link is real, the market knows it by the evening.
+
+What it means for the desk: a link tells us why something moves, or warns us about something we hold. It is a reason to trade only when the news about the customer is new, is about the orders themselves, and the supplier's share has not moved while the news was readable. Script: `score_customer_moves.py.txt`.

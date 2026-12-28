@@ -46,9 +46,9 @@ def who_depends_on(name: str, days: int = 400) -> str:
     name = " ".join(re.sub(r"[\"“”]", " ", name or "").split())
     if len(re.sub(r"\W", "", name)) < 3:
         return "name: the company, brand, plant or programme that something has happened to, as a report would write it (\"Nscale\", not \"Nscale Global Holdings Limited\")"
-    today, by, failed = utcnow().date(), {}, 0
+    today, by, failed, days = utcnow().date(), {}, 0, max(400, min(int(days or 400), 1500))         # a customer is named once a year: a scout who asked for 60 days found nobody
     for extra in ASKED:
-        d = datatools._efts({"q": f'"{name}" {extra}', "dateRange": "custom", "startdt": str(today - dt.timedelta(days=max(30, min(int(days), 1500)))), "enddt": str(today), "from": 0, "forms": FORMS}, turns=2)
+        d = datatools._efts({"q": f'"{name}" {extra}', "dateRange": "custom", "startdt": str(today - dt.timedelta(days=days)), "enddt": str(today), "from": 0, "forms": FORMS}, turns=2)
         failed += d is None
         for place, h in enumerate((d or {}).get("hits", [])):
             s = h["_source"]
@@ -142,5 +142,5 @@ def alarms(titles: list[tuple[str, str]], least: float = 20.0) -> list[str]:
 
 TOOL = {"name": "who_depends_on", "description": "The shortest way from a thing that has happened to the small company it is BIG for. Give the name of the company, brand, plant, programme or agency that is in trouble, in a boom, on strike, "
         "banned or bankrupt: you get the American-listed companies that name it in their own reports as customer, supplier, tenant or lender, with the share of their business, the sentence and their size. "
-        "Short names find more (\"Nscale\", \"Stellantis\"). Ask it as soon as you know whom the thing happened to, before you think of a company yourself.",
-        "input_schema": {"type": "object", "properties": {"name": {"type": "string"}, "days": {"type": "integer"}}, "required": ["name"]}}
+        "Short names find more (\"Nscale\", \"Stellantis\", \"Yamal\"); a raw material is no name. Ask it as soon as you know whom the thing happened to, before you think of a company yourself.",
+        "input_schema": {"type": "object", "properties": {"name": {"type": "string"}}, "required": ["name"]}}
