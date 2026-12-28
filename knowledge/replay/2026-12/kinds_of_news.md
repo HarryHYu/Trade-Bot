@@ -65,3 +65,22 @@ Rule and guess (nothing) first. The papers were found with the SEC's word search
 **Fires and explosions: not counted.** The SEC's papers of nine years hold about 14 fresh ones at companies of some size. Most plants that burn never lead to a paper of their own; the news stands in local papers.
 
 Scripts: `score_hacks.py.txt`.
+
+## The finance chief gone at once, the auditor gone, a big block bought back, a jury's verdict (28 December 2026)
+
+Rules and guesses first (all were expected to fail). Papers found with the SEC's word search, October 2017 to November 2026, read by code, a random look at each kind before any price was loaded. Bought or sold short at the first opening after the paper, 20 sessions, against the 40 most similar shares, $5 and $2 million a day (auditors $2 and $1 million).
+
+| Kind | Cases | 20 sessions | t | 5 sessions | Verdict |
+|---|---|---|---|---|---|
+| Finance chief leaves from one day to the next, first set | 32 | -5.4% | -2.8 | -2.8% | too few |
+| The same, second set (other search words, written down before) | 27 | -4.1% | -1.4 | +3.3% | not passed |
+| Both together | 59 | -4.8% | -2.8 | 0.0% | "do not buy", no short |
+| Auditor resigns or will not stand again | 84 | +1.3% | 0.6 | 0.0% | nothing; most only merged with another firm |
+| Big block bought back at once through a bank | 173 | +0.6% | 0.9 | +1.1% (t 3.1) | nothing for a month, a mild tail wind for a week |
+| Jury's verdict, in the direction of the verdict | 27 | +0.2% | 0.1 | +2.2% (t 1.6) | too few; 20 of them lost: -2.8% in five sessions (t -2.0) |
+
+Why the finance chief matters: nobody knows the books better, and nobody leaves such a job overnight for a nicer office. It is still only 59 cases in nine years with shares one could trade, about seven a year, and of the newest 18 half went the other way. The bot keeps reading these papers (8-K item 5.02) and now knows the number.
+
+A company that winds itself up could not be counted: our price table holds only shares that still trade, and such a company does not.
+
+Scripts: `score_exits.py.txt`.

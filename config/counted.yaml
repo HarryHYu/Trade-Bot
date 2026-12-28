@@ -986,6 +986,27 @@ counted:
   sure: leaning
   years: "2018-2026"
   report: kinds_of_news.md
+- id: finance_chief_gone_at_once
+  event: "A US company's finance chief (CFO) leaves from one day to the next (8-K item 5.02, 'effective immediately'), $5+ and $2M+ a day"
+  then: "Do not buy: 4.8% behind similar shares in twenty sessions (t 2.8, 63% behind), nothing in the first five. A short is not proven: the second, separate set of 27 cases gave 4.1% (t 1.4)."
+  n: 59
+  sure: leaning
+  years: "2017-2026"
+  report: kinds_of_news.md
+- id: auditor_walks_away
+  event: "A US company's auditor resigns or will not stand again (8-K item 4.01)"
+  then: "Nothing for a trade (20 sessions: 1.3% better than similar shares, t 0.6). Most only merged with another firm; of real walk-outs only 13 could be counted."
+  n: 84
+  sure: nothing
+  years: "2017-2026"
+  report: kinds_of_news.md
+- id: big_block_bought_back
+  event: "A US company buys back a big block of its shares at once through a bank (accelerated share repurchase)"
+  then: "Nothing in twenty sessions (+0.6%, t 0.9); +1.1% in the first five (t 3.1, asked for afterwards, half of it gone when costs are paid). A mild tail wind, no reason of its own."
+  n: 173
+  sure: nothing
+  years: "2017-2026"
+  report: kinds_of_news.md
 - id: rival_goes_bankrupt
   event: "A listed competitor of a US company files for Chapter 11 or is wound up"
   then: "The rivals left over gain nothing: +0.1% against similar shares in 20 sessions (middle -0.7%, t 0.1), +0.5% in 60. Named competitors +0.7% (53 cases, t 0.5). Half of the firms had already reported a default or delisting."

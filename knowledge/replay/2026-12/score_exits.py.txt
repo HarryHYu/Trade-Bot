@@ -1,0 +1,252 @@
+
+# ---- exits/RULE.md ----
+# Three more kinds of news nobody here has counted: the finance chief leaves at once, the auditor walks away, the company buys back a big block at once. Written 28 December 2026, 18:15 UTC, before any price was loaded
+CASES C (finance chief gone at once): 8-K with item 5.02 and without 2.02, October 2017 to 30 November 2026, in which "Chief Financial Officer" and "effective immediately" stand, and in one stretch of 500 letters: Chief Financial Officer (or CFO), a word for leaving (resign, terminat, separat, step down, depart, remov, ceas, leave of absence) and "effective immediately". Appointments only ("appointed ... effective immediately" without a word for leaving) do not count. First paper of a company in 365 days.
+CASES D (auditor walks away): 8-K with item 4.01 in which "resigned" or "declined to stand for re-election" or "resignation" stands within 300 letters of "independent registered public accounting firm" (dismissals do not count). First in 365 days.
+CASES E (big block bought back at once): 8-K without 2.02 that says "accelerated share repurchase" together with "entered into" within 400 letters. First in 365 days.
+PUBLIC: minute of acceptance; before 09:25 New York = that day's opening, else the next one.
+MEASURE: bt.py, $5 and $2 million a day (D: $2 and $1 million, because auditors leave small companies), entry at the opening, against the 40 most alike, 20 sessions (5 beside it).
+PASS: C and D as shorts -1%, E as a long +1%; t 2.7, 40 cases, same sign before and after 2024-07-01.
+MY GUESS: C -1.0% (t -1.2), D -2% (t -1.3), E +0.4% (t 1): all fail.
+CHANGE 18:25, before any price: E only from the 8-K itself (not from exhibits) with item 1.01 or 8.01, because there are 1,235 papers and little time.
+RESULT C (18:27): as written 32 cases (40 asked for), short +5.4% in 20 sessions (t 2.8), 24 before +3.0, 8 after +12.7. Not passed (too few). SECOND, INDEPENDENT LOOK, written 18:28 before any of its prices is loaded:
+ New cases only (no company-date within 365 days of a case of the first look), found with other words: "ceased to serve as Chief Financial Officer", "no longer serve as Chief Financial Officer", "terminated the employment of" + Chief Financial Officer, "leave of absence" + Chief Financial Officer, "interim Chief Financial Officer" + "effective immediately", "departure of" + "Chief Financial Officer" + "effective immediately" + "interim".
+ Same reading rule (leaves + finance chief in one sentence, at once), except that "effective immediately" may also stand with the appointment of an interim successor within 500 letters. Same measure ($5, $2 million, 20 sessions against the 40 most alike, short).
+ PASS: average +2.5% or more for the short, t 2.0, at least 40 new cases, both halves above zero. MY GUESS: +1.5%, t 1.3: fails; half of the first result was luck.
+18:31, before any price: the search word 'leave of absence' was dropped (hundreds of papers about other things).
+
+# ---- exits/get.py ----
+import httpx,json,time,sys
+H={"User-Agent":"tradebot research"}; C=httpx.Client(headers=H,timeout=40)
+Q={"C":['"Chief Financial Officer" "effective immediately" "resigned"','"resignation as Chief Financial Officer" "effective immediately"','"Chief Financial Officer" "effective immediately" "was terminated"','"stepped down as Chief Financial Officer" "effective immediately"'],"D":['"resigned as" "independent registered public accounting firm"','"declined to stand for re-election" "accounting firm"'],"E":['"accelerated share repurchase" "entered into"']}
+out={}
+try: out=json.load(open("hits.json"))
+except Exception: pass
+for g,qs in Q.items():
+    for q in qs:
+        for y in range(2017,2027):
+            for half in (("01-01","06-30"),("07-01","12-31")):
+                key=f"{g}|{q}|{y}|{half[0]}"
+                if key in out or f"{y}-{half[1]}"<"2017-10-01": continue
+                rows=[]; st=0
+                while True:
+                    for a in range(4):
+                        try:
+                            r=C.get("https://efts.sec.gov/LATEST/search-index",params={"q":q,"forms":"8-K","dateRange":"custom","startdt":f"{y}-{half[0]}","enddt":f"{y}-{half[1]}","from":st}); time.sleep(.7)
+                            if r.status_code==200: j=r.json(); break
+                        except Exception as e: pass
+                        time.sleep(3)
+                    else: print("gave up",key,st); j={"hits":{"hits":[],"total":{"value":0}}}
+                    h=j["hits"]["hits"]; rows+=[(x["_id"],x["_source"].get("ciks"),x["_source"].get("display_names"),x["_source"].get("file_date"),x["_source"].get("items"),x["_source"].get("form"),x["_source"].get("file_type")) for x in h]
+                    st+=len(h)
+                    if not h or st>=min(j["hits"]["total"]["value"],900): break
+                out[key]=rows; json.dump(out,open("hits.json","w"))
+                print(key,len(rows),j["hits"]["total"]["value"],flush=True)
+
+# ---- exits/fetch.py ----
+import json,re,time,httpx,os,html,sys,numpy as np
+S="/tmp/claude-0/s/995571481561/scratchpad/"
+T=set(str(x) for x in np.load(S+"px/px.npz",allow_pickle=True)["T"]); tk={}
+for v in json.load(open(S+"tests/usforms/tickers.json")).values():
+    if v["ticker"] in T: tk.setdefault(int(v["cik_str"]),v["ticker"])
+WANT={"C":{"5.02"},"D":{"4.01"},"E":{"1.01","7.01","8.01"}}
+def docs():
+    by={}
+    for k,rows in json.load(open("hits.json")).items():
+        g=k[0]
+        for _id,ciks,names,day,items,form,ft in rows:
+            items=items or []
+            if form!="8-K" or "2.02" in items or not WANT[g]&set(items) or g=="E" and (ft!="8-K" or not {"1.01","8.01"}&set(items)): continue
+            c=next((int(c) for c in ciks if int(c) in tk),None)
+            if c is None: continue
+            acc,doc=_id.split(":",1); by[(g,acc,doc)]=dict(g=g,acc=acc,doc=doc,cik=c,t=tk[c],day=day,items=items)
+    return sorted(by.values(),key=lambda e:(e["g"]!="C",e["day"],e["acc"],e["doc"]))
+name=lambda e:f"txt/{e['acc']}_{re.sub('[^A-Za-z0-9.]','_',e['doc'])[:80]}"
+if __name__=="__main__":
+    part,of=int(sys.argv[1]),int(sys.argv[2]); os.makedirs("txt",exist_ok=True); c=httpx.Client(headers={"User-Agent":"tradebot research"},timeout=40)
+    L=docs(); print(len(L),flush=True)
+    for i,e in enumerate(L):
+        if i%of!=part or os.path.exists(name(e)): continue
+        try: r=c.get(f"https://www.sec.gov/Archives/edgar/data/{e['cik']}/{e['acc'].replace('-','')}/{e['doc']}"); x=r.text if r.status_code==200 else ""
+        except Exception: x=""
+        if not x: time.sleep(5); continue
+        open(name(e),"w").write(re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]{0,3000}>"," ",x)))[:200000]); time.sleep(.7)
+    print("done",part)
+
+# ---- exits/read.py ----
+"""Which of the papers really are what the rule asks for? Text only, no price is loaded here."""
+import json,re,os,collections as C,random
+from fetch import docs,name
+at={r[5]:r[3] for r in json.load(open("/tmp/claude-0/s/995571481561/scratchpad/tests/items8k/k8.json"))}
+LEAVE=re.compile(r"\b(?:resign\w*|terminat\w*|separat\w*|step(?:ped|ping|s)? down|depart\w*|remov(?:ed|al)|ceas\w*|leave of absence)\b",re.I)
+CFO=re.compile(r"Chief Financial Officer|\bCFO\b",re.I); NOW=re.compile(r"effective immediately(?! (?:prior|upon|following|after|before))|immediately effective|effective as of (?:the same date|that date)",re.I)
+FIRM=re.compile(r"independent registered (?:public )?account\w*(?: firm)?|independent auditor|principal accountant",re.I)
+WALK=re.compile(r"\bresigned\b|declined to stand|\bresignation\b",re.I)
+def near(x,first,others,within):
+    for m in first.finditer(x):
+        a,b=max(0,m.start()-within),m.end()+within; w=x[a:b]
+        if all(o.search(w) for o in others): return a,b
+    return None
+out=[];c=C.Counter()
+for e in docs():
+    f=name(e)
+    if not os.path.exists(f): c[e["g"]+" not fetched"]+=1; continue
+    x=open(f,errors="replace").read(); g=e["g"]; c[g]+=1
+    if g=="C":
+        w=near(x,NOW,(CFO,LEAVE),250)
+        if w:       # one sentence must hold both the finance chief and the word for leaving, and must not say that he stays
+            s=x[w[0]:w[1]]; S=[q for q in re.split(r"(?<!Mr)(?<!Ms)(?<!Mrs)(?<!Dr)(?<!Inc)(?<!Corp)(?<!Co)(?<!Ltd)(?<! [A-Z])\.\s+",s) if CFO.search(q) and LEAVE.search(q) and not re.search(r"\bremains?\b|will continue|continues to serve",q)]
+            if not S or not NOW.search(" ".join(S)+s[max(0,s.find(S[0][:40])-200):s.find(S[0][:40])+len(S[0])+200]): w=None
+    elif g=="D": w=near(x,WALK,(FIRM,),300)
+    else:
+        w=near(x,re.compile("accelerated share repurchase",re.I),(re.compile(r"entered into|enter into",re.I),),400)
+    if w: c[g+" kept"]+=1; out.append(dict(e,at=at.get(e["acc"]),said=x[max(0,w[0]-60):w[1]+60]))
+print(dict(c)); json.dump(out,open("cases.json","w"))
+
+# ---- exits/score.py ----
+import sys,json,datetime as dt,collections as C
+sys.path.insert(0,"/tmp/claude-0/s/995571481561/scratchpad/tests")
+from bt import score,show
+from zoneinfo import ZoneInfo
+NY=ZoneInfo("America/New_York")
+SIDE={"C":-1,"D":-1,"E":1,"L":1,"S":1,"V":1}; MIN={"D":(2,1e6),"L":(1,1e6)}
+rows=[];last={}
+for e in sorted(json.load(open("cases.json")),key=lambda e:(e["at"] or e["day"])):
+    k=(e["g"],e["t"]); d=dt.date.fromisoformat(e["day"][:10])
+    if k in last and (d-last[k]).days<365: continue
+    last[k]=d; day=d
+    if e["at"]:
+        loc=dt.datetime.fromisoformat(e["at"].replace("Z","+00:00")).astimezone(NY)
+        day=loc.date() if (loc.hour,loc.minute)>=(9,25) else loc.date()-dt.timedelta(days=1)
+    rows.append(dict(t=e["t"],day=day.isoformat(),side=e.get("side") or SIDE[e["g"]],g=e["g"]))
+print(C.Counter(r["g"] for r in rows)); json.dump(rows,open("rows.json","w"))
+for g in sys.argv[1]:
+    ev=[r for r in rows if r["g"]==g]
+    if not ev: continue
+    px,usd=MIN.get(g,(5,2e6))
+    for name,x in (("all",ev),("before",[r for r in ev if r["day"]<"2024-07-01"]),("after",[r for r in ev if r["day"]>="2024-07-01"])):
+        try: show(score(x,(5,20),px,usd),f"{g} {name}")
+        except Exception as ex: print(g,name,type(ex).__name__,ex)
+
+# ---- cfo/read.py ----
+"""New finance chief cases for the second look. Text only."""
+import json,re,os,collections as C
+from fetch import docs,name
+at={r[5]:r[3] for r in json.load(open("/tmp/claude-0/s/995571481561/scratchpad/tests/items8k/k8.json"))}
+LEAVE=re.compile(r"\b(?:resign(?:ed|ation|s)|terminat(?:ed|ion|es)|separat(?:ed|ion)|step(?:ped|ping|s)? down|depart(?:ed|ure|ing)|remov(?:ed|al)|ceased|no longer (?:serv\w+|employed|with)|leave of absence)\b",re.I)
+CFO=re.compile(r"Chief Financial Officer|\bCFO\b",re.I)
+NOW=re.compile(r"effective immediately(?! (?:prior|upon|following|after|before))|immediately effective|with immediate effect",re.I)
+HEAD=re.compile(r"Departure of (?:Certain )?(?:Directors|Principal)[^.]{0,160}?Officers?[.;]|Compensatory Arrangements of Certain Officers|Principal Financial Officer\)?",re.I)
+STAY=re.compile(r"\bremains?\b|will continue|continues to serve|until (?:his|her|a|the) successor|retire",re.I)
+SPLIT=re.compile(r"(?<!Mr)(?<!Ms)(?<!Mrs)(?<!Dr)(?<!Inc)(?<!Corp)(?<!Co)(?<!Ltd)(?<!No)(?<! [A-Z])\.\s+")
+def said(x):
+    x=HEAD.sub(" ",x)
+    pos=0
+    for q in SPLIT.split(x):
+        a=x.find(q[:60],pos) if q else -1; pos=max(pos,a)
+        if CFO.search(q) and LEAVE.search(q) and not STAY.search(q) and a>=0:
+            w=x[max(0,a-500):a+len(q)+500]
+            if NOW.search(w) or re.search("leave of absence",q,re.I): return w
+    return None
+if __name__=="__main__":
+    out=[];c=C.Counter();seen=set()
+    for e in docs():
+        if not os.path.exists(name(e)): c["not fetched"]+=1; continue
+        c["read"]+=1; w=said(open(name(e),errors="replace").read())
+        if w: c["kept"]+=1; out.append(dict(e,at=at.get(e["acc"]),said=w))
+    print(dict(c)); json.dump(out,open("cases.json","w"))
+
+# ---- cfo/score.py ----
+import sys,json,datetime as dt
+sys.path.insert(0,"/tmp/claude-0/s/995571481561/scratchpad/tests")
+from bt import score,show
+from zoneinfo import ZoneInfo
+NY=ZoneInfo("America/New_York")
+first=[(r["t"],dt.date.fromisoformat(r["day"])) for r in json.load(open("../exits/rows.json")) if r["g"]=="C"]
+old=[r for r in json.load(open("../exits/rows.json")) if r["g"]=="C"]
+rows=[];last={}
+for e in sorted(json.load(open("cases.json")),key=lambda e:(e["at"] or e["day"])):
+    d=dt.date.fromisoformat(e["day"]); t=e["t"]
+    if any(a==t and abs((b-d).days)<365 for a,b in first) or t in last and (d-last[t]).days<365: continue
+    last[t]=d; day=d
+    if e["at"]:
+        loc=dt.datetime.fromisoformat(e["at"].replace("Z","+00:00")).astimezone(NY); day=loc.date() if (loc.hour,loc.minute)>=(9,25) else loc.date()-dt.timedelta(days=1)
+    rows.append(dict(t=t,day=day.isoformat(),side=-1,g="C2"))
+print(len(rows)); json.dump(rows,open("rows.json","w"))
+R=score(rows,(5,20),5,2e6); show(R,"SECOND LOOK")
+R1=score(old,(5,20),5,2e6); 
+print("--- both together, for the record"); show(R1+R,"both")
+for r in sorted(R1+R,key=lambda r:-(r["h"].get(20) or (0,))[0]): print(r["t"],r["entry"],r["g"],*(f"{100*r['h'][h][0]:+.0f}" for h in r["h"]),end=" | ")
+
+# ---- exits2/read.py ----
+"""Winding up (L), special dividend (S), jury verdict (V): what the papers say. Text only."""
+import json,re,os,collections as C
+from fetch import docs,name
+at={r[5]:r[3] for r in json.load(open("/tmp/claude-0/s/995571481561/scratchpad/tests/items8k/k8.json"))}
+PLAN=re.compile(r"plan of (?:complete )?(?:dissolution|liquidation)",re.I); DEC=re.compile(r"\b(?:approved|adopted|determined|recommend\w*|unanimously)\b",re.I)
+SP=re.compile(r"special (?:one-time )?(?:cash )?dividend",re.I); PER=re.compile(r"\$\s?(\d{1,3}(?:\.\d+)?)\s+per\s+(?:common |ordinary )?(?:share|unit|ads)",re.I)
+JU=re.compile(r"jury",re.I); VE=re.compile(r"verdict",re.I); DO=re.compile(r"returned|found|awarded|rendered|reached",re.I)
+def around(x,first,others,n):
+    for m in first.finditer(x):
+        w=x[max(0,m.start()-n):m.end()+n]
+        if all(o.search(w) for o in others): return w
+out=[];c=C.Counter()
+for e in docs():
+    if not os.path.exists(name(e)): c[e["g"]+" not fetched"]+=1; continue
+    x=open(name(e),errors="replace").read(); g=e["g"]; c[g]+=1; extra={}
+    if g=="L":
+        w=around(x,PLAN,(DEC,),400)
+        if w and re.search(r"Agreement and Plan of Merger|blank check|business combination|tax-free|within the meaning of Section 3(?:55|68)|\"plan of (?:reorganization|liquidation)\"",w,re.I): w=None
+    elif g=="S":
+        w=around(x,SP,(re.compile("declared",re.I),PER),300)
+        if w: m=SP.search(w); extra=dict(per=[float(p[1]) for p in PER.finditer(w)][:3])
+    else: w=around(x,JU,(VE,DO),300)
+    if w: c[g+" kept"]+=1; out.append(dict(e,at=at.get(e["acc"]),said=w,**extra))
+print(dict(c)); json.dump(out,open("cases.json","w"))
+
+# ---- exits2/scorev.py ----
+import sys,json,datetime as dt
+sys.path.insert(0,"/tmp/claude-0/s/995571481561/scratchpad/tests")
+from bt import score,show
+from zoneinfo import ZoneInfo
+NY=ZoneInfo("America/New_York")
+WON="VHC 2018-04-12,AR 2019-06-21,INVX 2021-05-05,METC 2021-07-19,NAGE 2021-09-30,APPN 2022-05-10,FKWL 2023-10-25,BCHT 2024-03-05,PBYI 2024-05-17,IPM 2024-08-30,PODD 2024-12-04,LDI 2025-02-10,CME 2025-07-25,GPRO 2025-10-16,CTKB 2026-08-24,NKTR 2026-09-25,SKYE 2026-11-12"
+LOST="ULH 2017-10-19,WERN 2018-05-18,GRPN 2018-08-02,JACK 2019-06-13,TPC 2019-12-20,TISI 2021-06-22,NGVT 2021-09-16,GEN 2022-05-03,ANGO 2022-10-06,CELH 2023-01-19,GH 2023-11-15,CALM 2023-12-01,FTFT 2024-04-18,SVCO 2024-07-24,TTWO 2024-09-16,UHS 2024-09-30,RPM 2024-09-30,PSX 2024-10-17,CMC 2024-11-06,ANIP 2025-07-29,BYND 2025-11-26,OLN 2026-02-12,INVX 2026-03-11,ABCB 2026-06-12,HBNC 2026-06-30"
+at={(e["t"],e["day"]):e["at"] for e in json.load(open("cases.json")) if e["g"]=="V"}
+def rows(s,side):
+    out=[]
+    for x in s.split(","):
+        t,d=x.split(); day=dt.date.fromisoformat(d); a=at.get((t,d))
+        if a:
+            loc=dt.datetime.fromisoformat(a.replace("Z","+00:00")).astimezone(NY); day=loc.date() if (loc.hour,loc.minute)>=(9,25) else loc.date()-dt.timedelta(days=1)
+        out.append(dict(t=t,day=day.isoformat(),side=side,g="V"))
+    return out
+W,L=score(rows(WON,1),(5,20),5,2e6),score(rows(LOST,-1),(5,20),5,2e6)
+show(W+L,"V both"); show(W,"won"); show(L,"lost")
+print([(r["t"],r["entry"],*(round(100*v[0]) for v in r["h"].values())) for r in W+L])
+
+# ---- exits2/scores.py ----
+import sys,json,datetime as dt,bisect
+sys.path.insert(0,"/tmp/claude-0/s/995571481561/scratchpad/tests")
+import bt; from bt import score,show
+from zoneinfo import ZoneInfo
+NY=ZoneInfo("America/New_York"); rows=[]; last={}
+for e in sorted((e for e in json.load(open("cases.json")) if e["g"]=="S"),key=lambda e:(e["at"] or e["day"])):
+    d=dt.date.fromisoformat(e["day"]); t=e["t"]
+    if t in last and (d-last[t]).days<365: continue
+    last[t]=d; day=d
+    if e["at"]:
+        loc=dt.datetime.fromisoformat(e["at"].replace("Z","+00:00")).astimezone(NY); day=loc.date() if (loc.hour,loc.minute)>=(9,25) else loc.date()-dt.timedelta(days=1)
+    i=bt.TI.get(t); j=bt.first_after(day.isoformat()); 
+    if i is None or j<1 or j>=bt.ND: continue
+    px=bt.P[i,j-1]; big=max(e["per"] or [0]); rows.append(dict(t=t,day=day.isoformat(),side=1,g="S",pct=float(100*big/px) if px>0 else 0))
+print(len(rows)); json.dump(rows,open("rows_s.json","w"))
+A=bt._z["A"]
+def total(R):       # the dividend itself belongs to the holder: the close alone would count its payment as a loss
+    for r in R:
+        i=bt.TI[r["t"]]; j=r["j"]
+        for h,(x,raw,m) in list(r["h"].items()):
+            q=j+h-1; tr=float(A[i,q]/A[i,j]*bt.CL[i,j]/bt.O[i,j]-1); r["h"][h]=(x+tr-raw,tr,m)
+    return R
+score_=score; score=lambda *a:total(score_(*a))
+show(score(rows,(5,20),5,2e6),"S all"); show(score([r for r in rows if 3<=r["pct"]<60],(5,20),5,2e6),"S 3%+ of the price"); show(score([r for r in rows if r["pct"]<3],(5,20),5,2e6),"S under 3%")
