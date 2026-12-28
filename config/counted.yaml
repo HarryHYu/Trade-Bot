@@ -144,6 +144,20 @@ counted:
   sure: nothing
   years: "2022-2026"
   report: "bank_tests.md"
+- id: taiwan_new_shares_listed
+  event: "A Taiwanese company sells new shares or a convertible bond (現金增資, 可轉換公司債): bought after the last day for paying in, after the price is set, or after the listing"
+  then: "Nothing to earn in ten sessions: -0.7% after paying in, +0.9% after the new shares are listed (typical case -0.5%), -0.7% after a bond's price is set, -1.7% after the bond is listed (692 cases, t -5.7)."
+  n: 662
+  sure: nothing
+  years: "2014-2026"
+  report: "forced_dates.md"
+- id: taiwan_convertible_book
+  event: "Taiwan: the days on which a convertible bond's price is being set by a book of orders (dates printed beforehand)"
+  then: "The share climbs into the day: +1.3% after costs from the first book day to three sessions after the last (527 cases, t 4.8), +0.65% in 2009 to 2013. A few cases carry it; hardly more than it costs to trade."
+  n: 527
+  sure: leaning
+  years: "2009-2026"
+  report: "forced_dates.md"
 - id: korea_rights_issue
   event: "A Korean company sells new shares to its holders (유상증자, rights issue); the price of the new shares is measured over set days, then holders pay in"
   then: "Do not buy: -3.5% against similar shares from the last measured day to the last day for paying in (t -11.6; -3.9% above $2 million a day), another -5.7% in the two sessions before the new shares are listed. The typical share does not recover afterwards."

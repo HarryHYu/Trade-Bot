@@ -1,0 +1,301 @@
+# # RULE - Taiwan, cash capital increase (現金增資): does the share pay after the reason to sell is gone?
+# Written 28 Dec 2026, BEFORE any share price was loaded (time: RULE.sha256). Seen so far: only lists, notices and announcement texts (dates, issue prices).
+# 
+# ## Cases and where every date comes from
+# SOURCE: underwriting notices of the Taiwan Securities Association (web.twsa.org.tw, list by year, one PDF per case). All rows 發行性質 = 現金增資 AND 發行種類 = 普通股, state 正常, list years 2014-2026
+# (1,070 rows). First listings (初次上市/上櫃), preferred shares and bonds are other rows and stay out. An increase without a public part (private placement, offer only to holders) has no notice: not covered.
+# From the PDF text:
+# - B = day of the board decision (經..年..月..日董事會決議). Public the same evening (duty to announce).
+# - F = price-setting day (訂價基準日). Public the same evening (補充公告 發行價格).
+# - P = last payment day. The PDF prints the day the public buyers' money is taken (扣款日); it does NOT print the deadline of the old holders. Checked without prices on 36 texts of 2025-26: the holders' deadline is the SAME
+#   day in 17, the next session in 9-10, up to 2 days before in 3, further off in 5. So P = 扣款日. Known in advance: notice filed 9-13 days earlier.
+# - L = day the new shares start trading (於..年..月..日上市/上櫃) as printed in the notice, i.e. as known about 10 days before L. A later delay is not seen (bends little: L is the 'planned' day).
+# Issue price and ratio: PDF, and TPEx table exDailyQ (ex-rights day, price before, ratio) for TPEx shares.
+# UNIVERSE: 4-digit common shares on TWSE and TPEx with Yahoo prices; average turnover of the last 20 sessions known at entry >= 10 million TWD. One case per share in 40 sessions.
+# 
+# ## Trades (LONG only), two main tests
+# T1 "payment over": buy at the OPEN of the 2nd session after P (= the first opening after the holders' deadline in ~9 of 10 cases). Beside it, described only: open of the 1st session after P; for 2025-26 the exact deadline.
+# T2 "new shares out": buy at the OPEN of the 1st session after L (L itself is the day the cheap new shares can first be sold).
+# HOLD: 10 sessions = main (sell at the CLOSE of the 10th session held); 5 and 20 shown beside it.
+# Opening at the upper limit (>= +9.5% against the previous close): next session's opening instead; counted.
+# COMPARISON x = share minus average of the 30 shares of the SAME market (TWSE or TPEx) nearest on the day before entry in log(20-session average absolute daily move) and log(20-session average turnover), same hours,
+#  without shares that have an issue of their own (any of B..L+20 sessions) on that day. Total return: Yahoo adjusted close; open scaled by the same day's factor. Single returns capped at +-60%.
+# COSTS taken off x: 0.3% tax + 2 x 0.1425% fee + 2 x 0.2% spread = 0.985% there and back.
+# DATA FAULTS: case or comparison share with a daily close-to-close move over 11% (limit is 10%) between entry-20 and exit: dropped, counted. Missing at Yahoo (delisted): counted.
+# EX-RIGHTS GAP (除權): lies before P in all normal cases, so T1 and T2 hold no such day. For the look-backs (question 1) the value of the right is added on the ex-rights day:
+#  v = ratio x (previous close - issue price) / (1 + ratio), ratio = new shares per old share the holder may buy. By hand on five cases: does Yahoo's series already contain it? (compare with TPEx's 除權息前收盤價 and 參考價)
+# 
+# ## Marks (all, on x after costs, for T1 or T2 at 10 sessions; the other holds cannot rescue a failed main)
+# 1 average >= +2.5%   2 t >= 2.5, months of entry as groups   3 at least 80 cases   4 before 2021-01-01 and from then on both above zero   5 median above zero
+# 6 the same five signs (average, median, both halves above zero) among shares with >= 2 million USD (62 million TWD) a day
+# Two main tests, so a pass between t 2.5 and 2.8 is to be called 'weak'.
+# ATTACK afterwards: without the best 5%; entry dates 20 sessions earlier and 20 later (true dates must be at least 1.0 point better than each); comparison shares chosen ALSO by the return of the last 20 sessions (fell as much, no issue).
+# 
+# ## Described, not a trade
+# Q1 lag: x from the open after B to the close of P; from the open after F to the close of P (with the right's value).
+# Q3 holding up: x of the last 5 sessions up to the close of P, then the 5 sessions after it; day-by-day path P-15..P+20 and L-10..L+20. Also split by discount of the issue price to the close on P (small / large).
+# Second table if time allows: convertible bonds (same source), same trades around the day the bond is listed.
+# 
+# ## My guess, in numbers, before looking
+# - Q1: board decision to P: -3% against similar shares (new shares at 80-85% of the price are 8-12% more shares; holders sell old and take new). From price-setting to P: -1.5%, most of it on the first day or two.
+# - Q3: last 5 sessions before P about +0.5% (company and underwriter want it), the 5 after P -0.5%.
+# - T1: 10 sessions: -0.5% before costs, -1.5% after, because the public buyers, 'specific persons' and hedgers get their 15-20% cheaper shares only on L, inside that window: the selling is not over on P.
+# - T2: 10 sessions: +0.5% before costs, -0.5% after: on L and the days after the last cheap shares are sold; the dates are printed for everybody, anybody with cash may buy. No limit on who can take the other side -> no pay.
+# - So: neither passes (I give it 8 in 10).
+
+# # RULE2 - a lead SEEN AFTERWARDS, tested on cases nobody has looked at
+# Written after RULE.md's tests failed (T1 -0.68%, T2 +0.92% after costs at 10 sessions) and BEFORE any return of the hold-out was computed.
+# 
+# WHAT WAS SEEN (on 386 cases of 2014-2026 whose notice also gave the issue price as % of the reference price): T2 pays only where the share stands HIGHER on the evening of L than before the price was set:
+# +3.91% after costs (151 cases, t 3.5, median +1.5, both halves above 0), against -0.25% where it stands lower (235). One of about 25 splits looked at, so it proves nothing by itself.
+# WHY it could be true: the higher the share above the issue price, the more all receivers of cheap shares sell around L, whatever the price; that selling ends within days. Where the share fell there is little gain to take.
+# 
+# RULE (nothing else may change)
+# - Case, dates, comparison, costs, faults, floor of 10 million TWD a day: as in RULE.md, T2.
+# - UP = adjusted close of day L > adjusted close of the last session before the price-setting day F. (Yahoo's series already contains the right's value on the ex-rights day; checked by hand, RULE.md.)
+# - Buy at the opening after L, sell at the close of the 10th session. DOWN cases (the rest): shown beside it.
+# HOLD-OUT
+# - H1: cases of 2014-2026 with a price-setting day but without that percentage (never split so far), plus cases whose price-setting day is read only with the better reading written now.
+# - H2: all cases of the association's lists 2009-2013 (373 rows, not downloaded before), prices from 2008. Upper limit then 7%: opening >= +6.5% counts as 'cannot buy'.
+# MARKS on H1 + H2 together: average >= +2.5% after costs, t >= 2.5 (months as groups), 80+ cases, H1 and H2 each above zero, median above zero, same signs among shares >= 62 million TWD a day;
+# and UP better than DOWN by at least 2 points. Also shown: comparison shares with the same 20-session rise.
+# GUESS: +1.3% (a third of what was seen), not enough. I give it 1 in 5.
+
+# # RULE3 - second table: convertible bonds (可轉債) of listed Taiwan companies
+# Written before any return around a bond was computed. Source: the same association lists 2014-2026, rows whose 發行種類 contains 轉換公司債 (1,255; overseas and exchangeable bonds included only if a Taiwan code is printed).
+# Dates from the PDF: F = day the conversion price is based on (轉換價格/訂價基準日), public that evening; L = first trading day of the bond (上櫃), printed in the notice about a week or more before.
+# T3: buy the SHARE at the opening after F. T4: buy the share at the opening after L. Hold 10 sessions (main), 5 and 20 beside it. Comparison shares, costs (0.985%), faults, floor 10 million TWD a day, one case per share in 40 sessions,
+# marks (+2.5% after costs, t 2.5, 80 cases, both halves (2021-01-01), median, also >= 62 million TWD): as in RULE.md. False dates 20 sessions before and after.
+# GUESS: T3 -0.5% before costs, T4 0.0% before costs, so about -1.5% and -1.0% after costs. Nobody has to sell here until a set day: hedgers may sell at once.
+
+# # RULE4 - lead SEEN AFTERWARDS in the bond table: the share climbs INTO the day the conversion price is fixed
+# Seen on 755 bonds of 2014-2026: +4.3% against similar shares in the 15 sessions up to that day (F), +0.85% on F itself (t 7.5), +0.5% the day after, and no giving back in the 13 sessions after it.
+# But F is only published in the evening. What IS public before: for bonds sold by book-building (詢價圈購) the association's list 詢圈公告 prints the book period (first day K0 .. last day K1). In three notices F was 2 sessions after K1.
+# No return measured from K0 or K1 has been computed when this is written.
+# 
+# RULE
+# - Case: every row of the 詢圈公告 lists 2009-2026 with 轉換公司債 in 發行性質; share found by the company's name (as of today's lists and the other notices; not found: counted).
+# - Public: at the latest on K0. BUY at the opening of the first session after K0. SELL at the close of the 3rd session after K1 (about F+1). Mostly 4-6 sessions.
+# - Comparison shares, costs 0.985%, floor 10 million TWD a day, faults, limit-up opening (then the next session), one case per share in 40 sessions: as in RULE.md.
+# HOLD-OUT, decides: 2009-2013 (prices from 2008; limit 7%). 2014-2026 is shown beside it as 'partly seen'.
+# MARKS: those of RULE.md on the hold-out AND on 2014-2026: average >= +2.5% after costs, t >= 2.5, 80+ cases, both halves, median, >= 62 million TWD. Weaker line, reported as 'real but too small': >= +0.5% after costs with t >= 2.5 in both periods.
+# Also: false dates 20 sessions earlier/later; comparison with the same 20-session rise; without the best 5%.
+# GUESS: before costs +2.0% in 2014-2026, +1.3% in the hold-out; after costs +1.0% and +0.3%. So 'real but too small', 1 in 10 that it passes.
+
+# ===== lib.py
+import json,numpy as np,datetime as D,bisect,collections,warnings
+warnings.simplefilter('ignore')
+B='/tmp/claude-0/s/995571481561/scratchpad/tests/twrights/data/'
+import sys; OLDRUN='old' in sys.argv; LIM=.065 if OLDRUN else .095; z=np.load(B+('px_old.npz' if OLDRUN else 'px.npz')); T=[str(x) for x in z['T']]; DAYS=[str(x) for x in z['days']]; TI={t:i for i,t in enumerate(T)}; O,C,A,V,H,L=(z[k].astype(float) for k in'OCAVHL'); ND=len(DAYS)
+O=np.where((V>0)&(O>0),O,np.nan); OA=O*A/C; MK=np.array([t.endswith('.TWO') for t in T]); C0=C.copy(); 
+# carry last close over days without trading
+def ff(X):
+    X=X.copy()
+    for j in range(1,X.shape[1]): m=np.isnan(X[:,j])&np.isfinite(X[:,j-1])&np.isfinite(X[:,min(j+5,X.shape[1]-1)]); X[m,j]=X[m,j-1]
+    return X
+A=ff(A); RET=np.full_like(A,np.nan); RET[:,1:]=A[:,1:]/A[:,:-1]-1; USD=np.nan_to_num(C*V)
+def roll(X,n): 
+    c=np.cumsum(np.nan_to_num(X),1); o=np.full_like(X,np.nan); o[:,n-1:]=c[:,n-1:]; o[:,n:]-=c[:,:-n]; return o/n
+TO=roll(USD,20); SW=roll(np.abs(RET),20); OKN=roll(np.isfinite(RET).astype(float),20)>=.95; TO[~OKN]=np.nan; SW[~OKN]=np.nan
+M20=np.full_like(A,np.nan); M20[:,20:]=A[:,20:]/A[:,:-20]-1
+BIG=np.abs(RET)>.11
+after=lambda day:bisect.bisect_right(DAYS,day)      # first session after day
+at=lambda day:bisect.bisect_left(DAYS,day)          # that session, or the next one
+BUSY=np.zeros((len(T),ND),bool)                     # own issue under way
+def setbusy(P):
+    for r in P:
+        i=r.get('i'); 
+        if i is None: continue
+        a=at(r['board']) if r['board'] else at(r['deduct'])-90 if r['deduct'] else None; b=at(r['listed'] or r['deduct'])+20 if (r['listed'] or r['deduct']) else None
+        if a is not None and b is not None: BUSY[i,max(0,a):min(ND,b+1)]=True
+def peers(i,s,k=30,mom=False,floor=5e6,j0=None,j1=None):
+    ok=(MK==MK[i])&(TO[:,s]>=floor)&(SW[:,s]>0)&~BUSY[:,s]; ok[i]=False
+    if j0 is not None: ok&=np.isfinite(OA[:,j0])&np.isfinite(A[:,j1])&~BIG[:,max(0,j0-20):j1+1].any(1)
+    ix=np.where(ok)[0]
+    f=[np.log(SW[ix,s]),np.log(TO[ix,s])]; g=[np.log(SW[i,s]),np.log(TO[i,s])]
+    if mom: f.append(np.clip(M20[ix,s],-.6,1)); g.append(np.clip(M20[i,s],-.6,1))
+    d=sum(((a-b)/(np.nanstd(a)+1e-9))**2 for a,b in zip(f,g)); return ix[np.argsort(d)[:k]]
+COST=.985
+cap=lambda a:np.clip(a,-.6,.6)
+def trade(i,j,h,mom=False,floor=1e7,limit=True):
+    """buy open of session j, sell close of session j+h-1. returns dict or reason string"""
+    if j>=ND: return 'future'
+    n=0
+    if limit:
+        while j<ND and n<5 and not np.isfinite(OA[i,j]): j+=1; n+=1          # not traded that day
+        lim=0
+        while j<ND and lim<5 and O[i,j]/C[i,j-1]-1>=LIM: j+=1; lim+=1
+        if lim: n=100+lim
+    q=j+h-1; s=j-1
+    if q>=ND: return 'future'
+    if not(np.isfinite(OA[i,j]) and np.isfinite(A[i,q]) and np.isfinite(TO[i,s]) and SW[i,s]>0): return 'no price'
+    if TO[i,s]<floor: return 'too small'
+    if BIG[i,max(0,j-20):q+1].any(): return 'fault'
+    p=peers(i,s,mom=mom,j0=j,j1=q)
+    if len(p)<30: return 'no peers'
+    r=cap(A[i,q]/OA[i,j]-1); b=np.mean(cap(A[p,q]/OA[p,j]-1)); return dict(i=i,j=j,q=q,entry=DAYS[j],r=100*r,b=100*b,x=100*(r-b),to=TO[i,s],late=n)
+def stat(X,cost=COST):
+    """X list of (value, day). t with months as groups"""
+    a=np.array([v for v,_ in X])-cost
+    if len(a)<8: return dict(n=len(a))
+    m=a.mean(); g=collections.defaultdict(list)
+    for v,(_,d) in zip(a,X): g[d[:7]].append(v)
+    se=sum(sum(v-m for v in q)**2 for q in g.values())**.5/len(a); mm=np.array([np.mean(q) for q in g.values()])
+    return dict(n=len(a),months=len(g),mean=m,t=m/se,med=np.median(a),up=100*(a>0).mean(),tm=mm.mean()/(mm.std(ddof=1)/len(mm)**.5) if len(mm)>2 else np.nan)
+def line(lab,X,cost=COST):
+    s=stat(X,cost); print(f"{lab:46s} n={s['n']:4d}"+("" if 'mean' not in s else f" months={s['months']:3d} mean {s['mean']:+6.2f} median {s['med']:+6.2f} up {s['up']:3.0f}% t {s['t']:+5.2f} (monthly means t {s['tm']:+.2f})"))
+# ===== main.py
+import sys; sys.path.insert(0,'/tmp/claude-0/s/995571481561/scratchpad/tests/twrights/scripts')
+from cases import *
+cs,why=load(); print('cases',len(cs),dict(why),'with P',sum(bool(r['deduct']) for r in cs),'with L',sum(bool(r['listed']) for r in cs),'last day',DAYS[-1])
+E1=lambda r:after(r['deduct'])+1 if r['deduct'] else None
+E1b=lambda r:after(r['deduct']) if r['deduct'] else None
+E2=lambda r:after(r['listed']) if r['listed'] else None
+RES={}
+def run(lab,fj,h,shift=0,mom=False):
+    w=collections.Counter(); X=[]
+    for r,j in pick(cs,fj):
+        t=trade(r['i'],j+shift,h,mom=mom)
+        if isinstance(t,str): w[t]+=1; continue
+        t['no']=r['no']; t['code']=T[r['i']]; t['name']=r['name']; X.append(t)
+    return X,w
+S='2021-01-01'
+for lab,fj in(('T1 payment over',E1),('T1b first opening after P',E1b),('T2 new shares out',E2)):
+    print('=====',lab)
+    for h in(10,5,20):
+        X,w=run(lab,fj,h); v=lambda q:[(t['x'],t['entry']) for t in q]; RES[lab+str(h)]=X
+        print(f'-- hold {h}   left out {dict(w)}; limit-up openings moved {sum(t["late"]>=100 for t in X)}; own return before costs {np.mean([t["r"] for t in X]):+.2f}, comparison {np.mean([t["b"] for t in X]):+.2f}')
+        line('all',v(X)); line('before 2021',v([t for t in X if t['entry']<S])); line('from 2021',v([t for t in X if t['entry']>=S]))
+        big=[t for t in X if t['to']>=6.2e7]; line('>= $2M a day',v(big))
+        if h==10 or '-v' in sys.argv:
+            line('>= $2M, before 2021',v([t for t in big if t['entry']<S])); line('>= $2M, from 2021',v([t for t in big if t['entry']>=S]))
+            k=sorted(X,key=lambda t:-t['x'])[int(np.ceil(.05*len(X))):]; line('without best 5%',v(k))
+            for sh in(-20,20): line(f'false dates {sh:+d}',v(run(lab,fj,h,sh)[0]))
+            line('compared with shares that fell as much',v(run(lab,fj,h,0,True)[0]))
+json.dump(RES,open(B+'res.json','w'),default=lambda o:o.item() if hasattr(o,'item') else str(o),ensure_ascii=False)
+# ===== cb.py
+import sys; sys.path.insert(0,'/tmp/claude-0/s/995571481561/scratchpad/tests/twrights/scripts')
+import cases; from cases import *
+cash,_=load()                                   # marks busy windows of cash increases too
+P=[r for r in json.load(open(B+'pdf_cb.json')) if r['y']>=2014]; cs=[]; why=collections.Counter()
+g=lambda a,b:(D.date.fromisoformat(b)-D.date.fromisoformat(a)).days
+for r in sorted(P,key=lambda r:r['priced'] or r['filed'].replace('/','-')):
+    if r['state']!='正常': why['withdrawn']+=1; continue
+    c=r['code']
+    if not c or len(c)!=4: why['no code']+=1; continue
+    if r['priced'] and not -40<=g(r['priced'],r['filed'].replace('/','-'))<=40: r['priced']=None; why['F not credible']+=1
+    if r['priced'] and r['listed'] and not 3<=g(r['priced'],r['listed'])<=60: r['listed']=None; why['L not credible']+=1
+    i=TI.get(c+'.TW'); k=TI.get(c+'.TWO'); d=r['priced'] or r['filed'].replace('/','-')
+    if i is not None and k is not None: j=min(after(d),ND-1)-1; i=i if np.nan_to_num(TO[i,j])>=np.nan_to_num(TO[k,j]) else k
+    elif i is None: i=k
+    if i is None: why['not at Yahoo']+=1; continue
+    r['i']=i; cs.append(r)
+for r in cs:
+    a=at(r['priced']) if r['priced'] else None; b=at(r['listed']) if r['listed'] else None
+    if a is not None: BUSY[r['i'],max(0,a-5):min(ND,(b or a+15)+20)]=True
+print('cases',len(cs),dict(why),'F',sum(bool(r['priced']) for r in cs),'L',sum(bool(r['listed']) for r in cs)); S='2021-01-01'
+def run(fj,h,sh=0,mom=False):
+    w=collections.Counter(); X=[]
+    for r,j in pick(cs,fj):
+        t=trade(r['i'],j+sh,h,mom=mom)
+        if isinstance(t,str): w[t]+=1
+        else: X.append((t['x'],t['entry'],t['to']))
+    return X,w
+f=lambda q:[x[:2] for x in q]
+for lab,fj in(('T3 after the pricing day',lambda r:after(r['priced']) if r['priced'] else None),('T4 after the bond lists',lambda r:after(r['listed']) if r['listed'] else None)):
+    for h in(10,5,20):
+        X,w=run(fj,h); print('==',lab,'hold',h,dict(w)); line('all',f(X)); line('before 2021',f([x for x in X if x[1]<S])); line('from 2021',f([x for x in X if x[1]>=S])); line('>= $2M',f([x for x in X if x[2]>=6.2e7]))
+        if h==10: line('without best 5%',f(sorted(X,key=lambda x:-x[0])[int(np.ceil(.05*len(X))):])); line('same 20-session move',f(run(fj,h,0,True)[0])); line('false -20',f(run(fj,h,-20)[0])); line('false +20',f(run(fj,h,20)[0]))
+if 'path' in sys.argv:
+    def path(key,a,b,cond=lambda r:True,lab=''):
+        M=[]
+        for r in cs:
+            if not r[key] or not cond(r): continue
+            j=at(r[key]); s=j+a-1; i=r['i']
+            if s<25 or j+b>=ND or not np.isfinite(TO[i,s]) or TO[i,s]<1e7 or not SW[i,s]>0 or BIG[i,max(0,s-20):j+b+1].any(): continue
+            p=peers(i,s,j0=j+a,j1=j+b)
+            if len(p)<30: continue
+            M.append(cap(RET[i,j+a:j+b+1])-np.nanmean(cap(RET[p,j+a:j+b+1]),0))
+        M=100*np.array(M); m=np.nanmean(M,0); se=np.nanstd(M,0)/len(M)**.5; print(lab,key,len(M),'cases; day: excess (t) running sum'); c=0; o=[]
+        for k,(x,e) in enumerate(zip(m,se)): c+=x; o.append(f'{a+k:+d}: {x:+.2f} ({x/e:+.1f}) {c:+.2f}')
+        for k in range(0,len(o),7): print('   ','  | '.join(o[k:k+7]))
+    path('priced',-14,13); path('priced',-14,13,lambda r:r['d1']=='詢價圈購','book-building'); path('priced',-14,13,lambda r:r['d1']=='競價拍賣','auction'); path('listed',-10,10)
+# ===== bb.py
+import sys; sys.path.insert(0,'/tmp/claude-0/s/995571481561/scratchpad/tests/twrights/scripts')
+import cases; from cases import *
+import re,html,unicodedata
+def key(n): return re.sub(r'[(（].*?[)）]|\s|股份有限公司|有限公司|公司|-?KY|-','',unicodedata.normalize('NFKC',n))
+NK={}
+for r in json.load(open(B+'lists/L.json')): NK[key(r['公司名稱'])]=r['公司代號']
+for r in json.load(open(B+'lists/O.json')): NK[key(r['CompanyName'])]=r['SecuritiesCompanyCode']
+for f in('pdf.json','pdf_cb.json'):
+    for r in json.load(open(B+f)):
+        if r['code'] and len(r['code'])==4: NK.setdefault(key(r['name']),r['code'])
+cash,_=load(); w0=collections.Counter(); cs=[]
+for y in range(2009,2027):
+    s=open(B+f'twsa/bb{y}.html').read()
+    for tr in re.findall(r'<tr style="color:.*?</tr>',s,re.S):
+        td=[html.unescape(re.sub('<[^>]+>','',x)).strip() for x in re.findall(r'<td.*?</td>',tr,re.S)]
+        if len(td)<8 or '轉換公司債' not in td[3]: continue
+        d=re.findall(r'(\d{4})/(\d\d)/(\d\d)',td[6])
+        if len(d)<2: w0['no book period']+=1; continue
+        k0,k1=('-'.join(x) for x in d[:2]); 
+        if (k1<='2013-12-31')!=OLDRUN: continue
+        c=NK.get(key(td[1])); 
+        if not c: w0['name not found']+=1; continue
+        i=TI.get(c+'.TW'); k=TI.get(c+'.TWO')
+        if i is not None and k is not None: j=min(after(k0),ND-1)-1; i=i if np.nan_to_num(TO[i,j])>=np.nan_to_num(TO[k,j]) else k
+        elif i is None: i=k
+        if i is None: w0['not at Yahoo']+=1; continue
+        cs.append(dict(i=i,k0=k0,k1=k1,no=td[0],code=c,name=td[1]))
+cs.sort(key=lambda r:r['k0'])
+for r in cs: a=at(r['k0']); BUSY[r['i'],max(0,a-15):min(ND,a+25)]=True
+S='2011-07-01' if OLDRUN else '2021-01-01'
+print('book-built convertibles',len(cs),dict(w0),cs[0]['k0'],cs[-1]['k0'],'book days',collections.Counter(at(r['k1'])-at(r['k0'])+1 for r in cs).most_common(5))
+def run(sh=0,mom=False,ex=3,en=0):
+    w=collections.Counter(); X=[]
+    for r,j in pick(cs,lambda r:after(r['k0'])+en):
+        q=at(r['k1'])+ex; h=q-j+1
+        if h<1 or h>25: w['odd period']+=1; continue
+        t=trade(r['i'],j+sh,h,mom=mom)
+        if isinstance(t,str): w[t]+=1; continue
+        X.append((t['x'],t['entry'],t['to'],h,t['r'],r['code'],r['no']))
+    return X,w
+f=lambda q:[x[:2] for x in q]
+X,w=run(); print('left out',dict(w),'sessions held',collections.Counter(x[3] for x in X).most_common(5),'own return before costs %.2f'%np.mean([x[4] for x in X]))
+line('all',f(X)); line('first half (to '+S+')',f([x for x in X if x[1]<S])); line('second half',f([x for x in X if x[1]>=S])); line('>= 62m TWD',f([x for x in X if x[2]>=6.2e7])); line('  first half',f([x for x in X if x[2]>=6.2e7 and x[1]<S])); line('  second half',f([x for x in X if x[2]>=6.2e7 and x[1]>=S]))
+line('without best 5%',f(sorted(X,key=lambda x:-x[0])[int(np.ceil(.05*len(X))):])); line('same 20-session rise',f(run(mom=True)[0])); line('false -20',f(run(-20)[0])); line('false +20',f(run(20)[0]))
+yr=collections.defaultdict(list)
+for x in X: yr[x[1][:4]].append(x[0]-COST)
+print('years:',' '.join(f'{y}:{np.mean(q):+.1f}({len(q)})' for y,q in sorted(yr.items())))
+json.dump(X,open(B+('bb_old.json' if OLDRUN else 'bb_new.json'),'w'),default=float)
+# ===== second.py
+# second calculation, other code: straight from the saved Yahoo files, no shared functions; comparison = plain average of 60 random shares of the same market
+import json,random,datetime as D,glob,os,statistics as st
+B='/tmp/claude-0/s/995571481561/scratchpad/tests/twrights/data/'; random.seed(7); cache={}
+def get(s):
+    if s in cache: return cache[s]
+    try:
+        q=json.load(open(B+f'yh/{s}.json'))['chart']['result'][0]; i=q['indicators']['quote'][0]; a=q['indicators']['adjclose'][0]['adjclose']; o={}
+        for t,x,c,v,ad in zip(q['timestamp'],i['open'],i['close'],i['volume'],a):
+            if None in(x,c,v,ad) or v==0 or c==0: continue
+            o[D.datetime.fromtimestamp(t+28800,D.UTC).date().isoformat()]=(x*ad/c,ad,c*v)
+        cache[s]=o if len(o)>50 else None
+    except Exception: cache[s]=None
+    return cache[s]
+al={m:[os.path.basename(f)[:-5] for f in glob.glob(B+'yh/*.'+m+'.json')] for m in('TW','TWO')}
+pool={m:random.sample(al[m],260) for m in al}; X=[]; seen={}
+for r in sorted(json.load(open(B+'pdf.json')),key=lambda r:r['listed'] or ''):
+    if r['y']<2014 or not r['listed'] or not r['code'] or r['state']!='正常': continue
+    for m in('TW','TWO'):
+        p=get(r['code']+'.'+m)
+        if not p: continue
+        d=sorted(p); n=[x for x in d if x>r['listed']][:10]; b=[x for x in d if x<=r['listed']][-20:]
+        if len(n)<10 or len(b)<20 or (D.date.fromisoformat(n[0])-D.date.fromisoformat(r['listed'])).days>12 or sum(p[x][2] for x in b)/20<1e7: continue
+        if r['code'] in seen and (D.date.fromisoformat(r['listed'])-seen[r['code']]).days<58: continue
+        seen[r['code']]=D.date.fromisoformat(r['listed']); own=p[n[9]][1]/p[n[0]][0]-1; c=[]
+        for s in pool[m]:
+            q=get(s)
+            if q and n[0] in q and n[9] in q and b[-1] in q and q[b[-1]][2]>5e6: c.append(q[n[9]][1]/q[n[0]][0]-1)
+        if len(c)>=20: X.append((100*(own-sum(c)/len(c)),n[0],100*own)); break
+v=[x[0]-.985 for x in X]; print('T2, second calculation: cases',len(v),'mean after costs %.2f median %.2f own %.2f'%(st.mean(v),st.median(v),st.mean(x[2] for x in X)),'before 2021 %.2f from 2021 %.2f'%(st.mean(a-.985 for a,d,_ in X if d<'2021'),st.mean(a-.985 for a,d,_ in X if d>='2021')))

@@ -219,3 +219,19 @@ Rule first (`score_korea_rights.py.txt`, all papers from the regulator's registe
 day for paying in, nor in the two sessions before the new shares are listed (-5.7%)**. My guess of half a percent for the recovery was right in size and worthless as a trade. 105 issues have no prices any more, mostly dead companies, so the truth is rather worse.
 Seen on the way and tested on fresh cases straight away: issues with free shares on top seemed to gain 14%; 431 pure free-share issues gave +1.1% (t 2.0): nothing.
 
+## Taiwan: 1,070 sales of new shares and 1,100 convertible bonds, 2014 to 2026 (28 December 2026, 17:10 UTC)
+Rule first (`score_taiwan_rights.py.txt`, notices of the securities association). Ten sessions, against 30 similar shares, after 0.985% costs. Asked for: +2.5%.
+
+| bought at the first opening after | cases | average | typical case |
+|---|---|---|---|
+| the last day for paying in | 632 | -0.7% (t -2.2) | -2.0% |
+| the listing of the new shares | 662 (189 older ones: -0.6%) | +0.9% (t 2.3) | -0.5% |
+| the day on which a convertible bond's price is set | 715 | -0.7% (t -2.1) | -1.8% |
+| the listing of the bond | 692 | -1.7% (t -5.7) | -2.7% |
+
+**No trade in any.** The new shares press on the day they arrive, not on the day they are paid for (-0.9% on that day and the one before); the way back barely pays the costs.
+**Seen on the way, then fixed and tested on 2009 to 2013:** shares climb INTO the day a convertible's price is set (a higher price means fewer new shares for the owners). The book days are printed beforehand. Bought after the first book day, sold three sessions after the last (4 to 5 sessions): +1.3% after costs (527 cases, t 4.8),
+older years +0.65% (244, t 2.6), without the best 5% +0.4% and 0.0%. Real, but too small and carried by a few cases: not built. If costs in Taiwan ever turn out lower than 0.985%, look at this one first.
+
+**The five tests of "a price is being measured" together (Korea, Taiwan, America twice, Hong Kong's conversions):** none paid. A measured price matters only while it is being measured, and only a little; what moves a share for longer is the number of new shares and who has to pay for them.
+
