@@ -388,3 +388,15 @@ they are no losers of the year (Ionis is, -66%, and Flowers, -52%). Counted at o
 readers' live record and nobody may pick from that by hand; the readers now get this count.
 
 **Judged** on 26 January, all in one go.
+
+## Reasons our own counts call worthless, in the filing readers' buys (written 28 Dec 2026, 23:47 UTC)
+
+**Why.** Tonight's counts say that five favourite reasons to buy are worth nothing: the end of tax selling (for shares that are not down on the year), momentum, "it held its low", the 52-week low, and a new holder above 5%. The readers of finds see these counts. The readers of filings do not, on purpose: they are in a live test (80 and 160 buys) with the prompt that was tested, and a new prompt would spoil it.
+
+**So the test itself is split, not changed.** When the readers' buys are looked at (80 closed, or 30 June 2027 if that comes first), those in which at least one of the two readers names such a reason (driver or why) are compared with the rest. The words, fixed now:
+
+`tax[- ]?(?:loss|sell)|year[- ]end sell|momentum|relative strength|oversold|52-week low|near its low|yearly low|held (?:above )?its (?:low|gain)|based (?:at|near)|dip (?:buy|demand)|(?:new|fresh|disclosed) (?:\d+(?:\.\d+)?% )?(?:stake|13D|activist)|13D|activist`
+
+**Guess:** the named ones do about 0.5% worse in five sessions. **What follows:** worse by 1% or more with at least 25 on each side: such reasons no longer count as a reason (both readers are asked again without them, tried on old cases first). Anything else: nothing changes. Nothing is closed or left out by hand until then.
+
+**Seen right after the words were fixed:** of the eight buys both readers have agreed on since 24 December, seven name such a reason (all but Surgery Partners). So the rest may stay too small. If it has fewer than 25 cases, only the named ones are looked at, against zero, and nothing follows from it beyond the main plan for the readers' buys above.

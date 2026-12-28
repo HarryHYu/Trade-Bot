@@ -251,6 +251,20 @@ counted:
   sure: nothing
   years: "2018-2026"
   report: "held_its_low.md"
+- id: steady_run_up
+  event: "A US share is up 10 to 25% in five sessions without one huge day ('it has momentum', 'strong relative strength')"
+  then: "Nothing: -0.05% against similar shares in five sessions for calm ones, -0.1% for wild ones; the same after twenty. Momentum alone is no reason to buy."
+  n: 26668
+  sure: nothing
+  years: "2018-2026"
+  report: "held_its_low.md"
+- id: steady_slide
+  event: "A US share is down 10 to 25% in five sessions without one crash day ('oversold', 'due a bounce')"
+  then: "Nothing: -0.1% against similar shares in five sessions for calm ones, 0.0% for wild ones; no bounce after twenty either."
+  n: 27921
+  sure: nothing
+  years: "2018-2026"
+  report: "held_its_low.md"
 - id: at_its_52_week_low
   event: "A US share closes at its lowest of the last 52 weeks ('cheap enough now')"
   then: "Nothing to buy: -0.2% against similar shares in five sessions, -0.4% in twenty; -0.9% in twenty since July 2024."
