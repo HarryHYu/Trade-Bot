@@ -1,0 +1,46 @@
+import sys,os
+src=open("../items8k/se.py").read().split("res=[];S={}")[0]
+os.chdir("../items8k"); sys.argv=["x","small"]; exec(src); os.chdir("../trialfail")
+z=np.load("../../px/px.npz"); O,CL,AD,V,P=[z[k].astype(float) for k in "OCAVP"]; T=[str(t) for t in z["T"]]
+SW,TO=[np.load("../../px/roll.npz")[k].astype(float) for k in("SW","TO")]
+O[~(O>0)]=np.nan; CL[~(CL>0)]=np.nan; Oa=O*AD/CL; Af=AD.copy()
+for j in range(1,ND): m=np.isnan(Af[:,j]); Af[m,j]=Af[m,j-1]
+xb=T.index("XBI") if "XBI" in T else None; print("XBI in table",xb is not None)
+R=json.load(open("hits.json")); acc={}
+for i,fo,it,ac,fd,an in json.load(open("../items8k/k8.json")):
+    if an in R: acc[an]=(i,it,ac)
+print("hits joined",len(acc),"of",len(R))
+E=C.defaultdict(list)
+for an,(i,it,ac) in acc.items():
+    ks=set(R[an]["k"]); t=dt.datetime.strptime(ac[:19],"%Y-%m-%dT%H:%M:%S").replace(tzinfo=UT).astimezone(NY); d=t.date().isoformat()
+    e=bisect.bisect_left(days,d) if t.time()<dt.time(16,0) else bisect.bisect_right(days,d)   # session that could react first
+    for kd in ("fail","hold"):
+        if kd in ks and not(kd=="hold" and "lifted" in ks): E[kd].append((i,e,"2.02" in it))
+def rel(i,k,h):
+    if k+h>ND or not Oa[i,k]>0: return np.nan,np.nan,np.nan
+    r=Af[i,k+h-1]/Oa[i,k]-1; b=Af[xb,k+h-1]/Oa[xb,k]-1 if xb is not None else np.nan
+    S=SW[:,k-1]; g=np.where(np.isfinite(S)&(P[:,k-1]>=1)&(TO[:,k-1]>=2e6)&(Oa[:,k]>0)&np.isfinite(Af[:,k+h-1]))[0]; o=g[np.argsort(abs(np.log(S[g]/base_sw[i,k])))[:200]]; o=o[o!=i]
+    return r,r-np.mean(np.minimum(Af[o,k+h-1]/Oa[o,k]-1,1.)),r-b
+base_sw=np.full_like(SW,np.nan); base_sw[:,2:]=SW[:,:-2]    # swing before the fall, so that the peers are the shares it resembled before
+def line(n,L,h):
+    a=[(k,)+rel(i,k,h) for i,k in L]; a=[x for x in a if all(np.isfinite(x[1:]))]
+    if len(a)<15: print(f"{n:34s}{h:3d}: only {len(a)}"); return
+    m=mon[[x[0] for x in a]]
+    def f(v):
+        v=np.array(v); mu=v.mean(); u,inv=np.unique(m,return_inverse=True); q=np.bincount(inv,v-mu); return f"{100*mu:+6.1f}% t {mu/(np.sqrt((q**2).sum())/len(v)):+4.1f} med {100*np.median(v):+5.1f}"
+    h1=[x[2] for x in a if x[0]<half]; h2=[x[2] for x in a if x[0]>=half]
+    print(f"{n:34s}{h:3d}: n {len(a):3d} raw {f([x[1] for x in a])} | peers {f([x[2] for x in a])} | XBI {f([x[3] for x in a])} | halves {100*np.mean(h1 or [np.nan]):+.1f} {100*np.mean(h2 or [np.nan]):+.1f}")
+for kd in E:
+    last={}; big=[];small=[];huge=[];calm=[]
+    for i,e,res in sorted(set(E[kd])):
+        if e-last.get(i,-999)<120: last[i]=e; continue
+        last[i]=e
+        if res or e<max(s0,62) or e+1>=ND or not(CL[i,e]>0 and CL[i,e-1]>0): continue
+        mv=AD[i,e]/AD[i,e-1]-1
+        if not(P[i,e]>=1 and TO[i,e]>=2e6): continue
+        (big if mv<=-.15 else small).append((i,e+1))
+        if mv<=-.6: huge.append((i,e+1))
+        elif mv<=-.15: calm.append((i,e+1))
+    for h in (5,10,20,60): line(kd+" fell 15%+",big,h)
+    for h in (20,60): line(kd+" fell 60%+",huge,h); line(kd+" fell 15 to 60%",calm,h)
+    line(kd+" fell less, or rose",small,20)
