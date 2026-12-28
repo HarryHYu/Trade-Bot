@@ -1,0 +1,40 @@
+import sys,os
+src=open("../items8k/se.py").read().split("res=[];S={}")[0]; os.chdir("../items8k"); sys.argv=["x","small"]; exec(src); os.chdir("../despac")
+O,CL,AD,H_,P=[z[k].astype(float) for k in ("O","C","A","H","P")] if "H" in z.files else [None]*5
+T=[str(t) for t in z["T"]]; r=np.load("../../px/roll.npz"); SW=r["SW"].astype(float); TO=r["TO"].astype(float)
+O[~(O>0)]=np.nan; CL[~(CL>0)]=np.nan; fac=AD/CL; Oa=O*fac; Ha=H_*fac; iw=T.index("IWM"); known={(c["i"]) for c,k in ((c,None) for c in json.load(open("../psale/cases.json")))}
+key=json.load(open("../psale/key.json")); cs=json.load(open("../psale/cases.json")); import glob
+sp=set()
+for f in glob.glob("../psale/ans/r1_*.jsonl"):
+    for l in open(f):
+        a=json.loads(l)
+        if a["kind"]=="spac_merger": sp.add(cs[key[a["id"]]]["i"])
+E=[]; seen=set()
+for i,DD in by.items():
+    for k in sorted(DD):
+        if any("5.06" in p for p in DD[k]) and i not in seen: seen.add(i); E.append((i,k))
+print("5.06 first reports",len(E),C.Counter(days[k][:4] for _,k in E))
+def trade(i,k,h,st=.5,cost=.006,fee=1.5):
+    if k+h>ND or not Oa[i,k]>0: return np.nan
+    o=Oa[i,k]; last=o; out=None
+    for j in range(k,k+h):
+        if Ha[i,j]>=o*(1+st): out=max(o*(1+st),Oa[i,j]); break
+        if AD[i,j]>0: last=AD[i,j]
+    n=j-k+1; x=out or last; return -(x/o-1)+(AD[iw,j]/Oa[iw,k]-1)-cost-fee*n/252
+def rel(i,k,h):
+    if k+h>ND or not Oa[i,k]>0: return np.nan
+    e=k+h-1; g=np.where((P[:,k-1]>=5)&(TO[:,k-1]>=2e6)&(Oa[:,k]>0)&np.isfinite(AD[:,e])&(SW[:,k-1]>=.05))[0]; return AD[i,e]/Oa[i,k]-1-np.mean(np.minimum(AD[g,e]/Oa[g,k]-1,1.))
+def st(v,m):
+    v=np.array(v);m=np.array(m)
+    if len(v)<8: return f"n {len(v)}"
+    mu=v.mean(); u,inv=np.unique(m,return_inverse=True); q=np.bincount(inv,v-mu); return f"n {len(v):3d} {100*mu:+6.1f}% t {mu/(np.sqrt((q**2).sum())/len(v)):+4.1f} med {100*np.median(v):+5.1f}"
+def show(nm,L,f):
+    x=[(k,f(i,k)) for i,k in L]; x=[(k,v) for k,v in x if np.isfinite(v)]
+    if not x: print(nm,"none"); return
+    b=np.sort([v for _,v in x]); c=max(1,round(.05*len(b)))
+    print(nm.ljust(34),st([v for _,v in x],[mon[k] for k,_ in x]),"| to 2021",st([v for k,v in x if k<half],[mon[k] for k,_ in x if k<half]),"| from 2022",st([v for k,v in x if k>=half],[mon[k] for k,_ in x if k>=half]),"| without best 5%",round(100*b[:-c].mean(),1),"worst",round(100*b[0]))
+A=[(i,k) for i,k in E if s0<=k<ND-1 and P[i,k-1]>=5 and TO[i,k-1]>=2e6]; B=[(i,k) for i,k in A if TO[i,k-1]>=2e7]
+for nm,L in (("2M+",A),("20M+",B)):
+    for h in (5,20,60): show(f"{nm} against wild shares {h}",L,lambda i,k:rel(i,k,h))
+    for h in (10,20): show(f"{nm} SHORT {h}",L,lambda i,k:trade(i,k,h))
+    show(f"{nm} SHORT 20, not among the 43",[x for x in L if x[0] not in sp],lambda i,k:trade(i,k,20)); show(f"{nm} SHORT 20, swing under 6%",[x for x in L if SW[x[0],x[1]-1]<.06],lambda i,k:trade(i,k,20)); show(f"{nm} SHORT 20, swing 6%+",[x for x in L if SW[x[0],x[1]-1]>=.06],lambda i,k:trade(i,k,20))

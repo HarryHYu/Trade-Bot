@@ -161,3 +161,8 @@ Seen afterwards, so hints only:
 * No fall at all: **convertible bonds sold to big funds under Rule 144A** (+0.4%, 36 cases, both halves zero), and shares bought by **insiders** or a parent (+1.7%, 45). A test of all convertible-bond nights is running. If it says the same, the live rule stops shorting them.
 
 Weak: the price was hardly ever stated in a comparable way (463 of 524 "not said"), so "below or above the market" could not be tested.
+
+### Checked at once: every closed SPAC merger (item 5.06)
+
+Rule fixed at 14:14 UTC. 329 first reports of item 5.06 ("no longer a shell") since 2018; short at the next opening, twenty sessions, stop at +50%, borrowing at 150% a year. **Not passed:** larger shares ($20M+ a day) +6.9% (38 trades, t 1.4), to 2021 +1.2%; all from $2M a day **-4.5%** (153).
+It is not the SPAC, it is the wildness again: shares that already swung 6% or more a day before the closing **+13.7% (44, t 2.5)**, those that lay still at $10 **-11.9% (108, t -4.4)**: some of them shoot up. The live rule asks for a swing of 6% and gets only the first kind. It stays as it is.
