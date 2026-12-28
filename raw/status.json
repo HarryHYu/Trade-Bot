@@ -1,25 +1,25 @@
 {
- "at": "2026-12-28T00:53:11",
+ "at": "2026-12-28T01:23:11",
  "started": "2026-12-25T23:21:11",
  "code": "7ffd3c4c6d",
  "items_24h": {
-  "news/consumer-heat": 87,
+  "news/consumer-heat": 85,
   "news/MidCap Financial Investment Ares Capital": 63,
   "news/MidCap Financial special dividend Ares": 61,
   "news/municipal bond fund flows January 2027": 61,
   "news/municipal bond tax exemption bill": 60,
-  "news/cyber": 57,
+  "news/cyber": 56,
   "news/Strategy 8-K preferred repurchase": 55,
   "news/Strategy repurchases STRD stock": 55,
   "news/Affle Perion acquisition closing": 53,
   "news/Bass Pro Sportsman's Warehouse FTC": 50,
-  "news/supply-shocks": 39,
   "news/Strategy digital credit repurchase STRD ": 38,
-  "news/chips": 36,
+  "news/supply-shocks": 38,
   "news/closed-end fund discounts municipal Janu": 36,
-  "news/box-office": 35,
-  "news/oil-supply": 35,
-  "news/trade-rules": 35,
+  "news/oil-supply": 36,
+  "news/trade-rules": 36,
+  "news/box-office": 34,
+  "news/chips": 33,
   "news/strikes": 30,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
@@ -27,7 +27,7 @@
   "reuters-business": 23,
   "news/Perion Network Affle merger shareholder ": 22,
   "news/fda": 20,
-  "news/plant-outages": 19
+  "gnews-oil": 19
  },
  "leads_24h": {
   "data/reviewed": 4,
@@ -105,44 +105,41 @@
    0.006
   ],
   "triage": [
-   695,
+   692,
    0.213
   ]
  },
  "items_1h": {
-  "news/consumer-heat": 5,
   "news/trade-rules": 5,
+  "news/consumer-heat": 4,
   "gnews-oil": 3,
-  "gnews-roblox": 2,
-  "news/chips": 2,
-  "news/cyber": 2,
-  "news/recalls": 2,
+  "news/UKMTO tanker struck Hormuz": 3,
   "news/supply-shocks": 2,
-  "news/Affle Perion acquisition closing": 1,
-  "news/Core Scientific 8-K": 1,
+  "gnews-roblox": 1,
+  "news/Bloom Energy order cancel": 1,
   "news/CoreWeave missed payment": 1,
-  "news/David Jones preferred bidder": 1,
-  "news/Entity List Malaysia Singapore AI server": 1,
-  "news/Raylan Finance notes": 1,
+  "news/Iran Oman Hormuz talks": 1,
+  "news/Nebius prepayment financing": 1,
   "news/TeraWulf prices senior secured notes": 1,
   "news/Trump Media offering": 1,
-  "news/box-office": 1,
-  "news/critical-minerals": 1,
+  "news/chips": 1,
+  "news/cyber": 1,
   "news/datacenters": 1,
-  "news/neocloud financing": 1,
+  "news/ebola": 1,
   "news/oil-supply": 1,
-  "news/plant-outages": 1,
-  "news/strikes": 1,
+  "news/recalls": 1,
   "roblox/top-earning": 1,
-  "roblox/top-playing-now": 1
+  "roblox/top-playing-now": 1,
+  "steam/players": 1,
+  "watch_recheck": 1
  },
  "leads_1h": {
   "evaluated/dismissed": 1
  },
  "decisions_1h": {
-  "card_joined": 16,
-  "card_made": 12,
-  "evaluated": 2,
+  "card_joined": 7,
+  "card_made": 10,
+  "evaluated": 1,
   "lead_dismissed": 1,
   "watch_rechecked": 1
  },
@@ -152,20 +149,16 @@
    0.086
   ],
   "dossier": [
-   42,
-   0.035
+   8,
+   0.016
   ],
   "evaluate": [
-   2,
-   0.07
+   1,
+   0.043
   ],
   "explore": [
-   103,
-   0.289
-  ],
-  "explore_lookup": [
-   159,
-   0.726
+   94,
+   0.23
   ],
   "research": [
    1,
@@ -176,8 +169,8 @@
    0.002
   ],
   "triage": [
-   33,
-   0.009
+   25,
+   0.007
   ]
  },
  "untriaged": 0,
@@ -337,7 +330,7 @@
  ],
  "allowance_usd": {
   "day": 25.69,
-  "left": 23.96,
+  "left": 23.95,
   "readers": 5.14,
   "explore": 5.29,
   "evaluate": 1.73,
@@ -370,7 +363,7 @@
    "link": 27,
    "against": 1
   },
-  "waiting": 109
+  "waiting": 108
  },
  "borrow_list": 18640,
  "disk_free_gb": 92.2,
@@ -379,9 +372,9 @@
   "tradebot.telegram.listen_forever:484 ConnectError": 31,
   "tradebot.collectors.run_all:230 WARNING": 17,
   "tradebot.earnings.implied_move:62 WARNING": 4,
+  "tradebot.telegram.listen_forever:470 WARNING": 3,
+  "tradebot.telegram.listen_forever:484 ReadTimeout": 3,
   "tradebot.explore.run_mission:377 RuntimeError": 3,
-  "tradebot.telegram.listen_forever:470 WARNING": 2,
-  "tradebot.telegram.listen_forever:484 ReadTimeout": 2,
   "tradebot.collectors.rss:59 WARNING": 2,
   "tradebot.cash.flag:149 WARNING": 1
  }
