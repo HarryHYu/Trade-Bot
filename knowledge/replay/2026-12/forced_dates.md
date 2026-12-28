@@ -71,3 +71,19 @@ Only 17 cases traded HK$20M a day (-15.6% in the week), and such shares can hard
 - Weak spots: misses before 2024 were often never reported, ten cases have no prices, only seven finished cases since 2025.
 
 Scripts and cases: `score_fda_missed.py.txt`, `fda_missed_cases.csv`.
+
+## Britain: a bidder must make a firm offer or walk away by a set day (28 Dec, 14:57 UTC)
+
+Rule first (`score_uk_deadlines.py.txt`). All 355 first deadlines from January 2015 to November 2026 found in the regulator's archive, which keeps companies that no longer exist.
+
+| the board of the target | cases | firm by the first day | gets more time | walks away | firm in the end |
+|---|---|---|---|---|---|
+| would recommend the price | 73 | 66% | 30% | 4% | **93%** |
+| is talking | 174 | 23% | 59% | 18% | 61% |
+| has refused | 92 | 11% | 30% | 59% | **29%** |
+
+- **The trade** (buy five sessions before the day, sell two after): +0.2% after costs, 164 cases with prices, t 0.3; the worst tenth lost 20% on average. Asked for: +2% and t 2.7. **Fails**, in every group.
+- **A share far below the offer price is a warning:** up to 10% below, 70% became firm; more than 10% below, 47%; more than 20% below, 1 of 9.
+- Why: everybody knows the day, anybody may buy or sell, nobody has to. The chance is in the price already.
+- Weak spots: 103 of the 267 cases that were still open five sessions before have no price, and 24 boards were sorted again after the results were known (this moves the table above a little, not the trade).
+- On paper today: Melrose (691p against 700p, recommended), Imperial Brands (3,835p against 4,000p, more time given), Kenmare (267p against 351p, more time given, but 24% below: the warning group), Andrada (7.5p against 9.28p).

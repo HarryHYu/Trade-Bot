@@ -1,0 +1,49 @@
+# tables A and B, pass marks
+import json,numpy as np
+from collections import Counter,defaultdict
+R=[r for r in json.load(open('cases.json')) if r.get('inset')]; O=json.load(open('ret.json')); TR=json.load(open('notrade.json')) if __import__('os').path.exists('notrade.json') else {}
+def clus(x,g):
+    x=np.array(x); n=len(x); m=x.mean(); e=x-m; G=defaultdict(float)
+    for a,b in zip(e,g): G[b]+=a
+    k=len(G); 
+    if k<2: return m,float('nan'),k
+    se=np.sqrt(k/(k-1)*sum(v*v for v in G.values()))/n; return m,m/se,k
+def stat(x,g):
+    x=np.array(x); n=len(x)
+    if n==0: return 'n=0'
+    m,t,k=clus(x,g); w=np.sort(x)[:max(1,int(np.ceil(n*.1)))]
+    return f"n={n:3d} avg={m*100:6.2f} med={np.median(x)*100:6.2f} p10={np.percentile(x,10)*100:6.1f} worst10={w.mean()*100:6.1f} up={np.mean(x>0)*100:4.0f}% t={t:5.2f} ({k} months)"
+def tabA(title,f):
+    print('\nA by',title)
+    G=defaultdict(list)
+    for r in R: G[f(r)].append(r)
+    for k in sorted(G,key=str):
+        x=G[k]; n=len(x); c=Counter(r['o1'] for r in x); e=[r for r in x if r['o1']=='E']; ef=sum(r['fin']=='F' for r in e); tot=c['F']+ef
+        print(f"  {str(k):12} n={n:3d} firm {c['F']:3d} ({c['F']/n:4.0%}) ext {c['E']:3d} ({c['E']/n:4.0%}) walk {c['W']:3d} ({c['W']/n:4.0%}) | ext: med no. {np.median([r['nx'] for r in e]) if e else 0:.0f} -> firm {ef/len(e) if e else 0:4.0%} | firm in the end {tot/n:4.0%}")
+S={'all':lambda r:'all','board':lambda r:r['board'],'pay':lambda r:r['pay'],'buyer':lambda r:r['buyer'],'two bidders':lambda r:r['two'],'above 1bn':lambda r:r['big'],'era':lambda r:'15-6/18' if r['D']<'2018-07' else '7/18-26'}
+def sel(key='main'): return [(r,O[str(r['k'])][key]) for r in R if O[str(r['k'])].get(key) is not None and str(r['k']) not in TR]
+if __name__=="__main__":
+    for t,f in S.items(): tabA(t,f)
+    E=[r for r in R if r['o1']=='E']; print('extensions',Counter(min(r['nx'],8) for r in E))
+    opn=[r for r in R if r['open']]; print('\nopen at D-5',len(opn),Counter(r['o1'] for r in opn)); 
+    M=sel(); print('with price',len(M),Counter(r['o1'] for r,_ in M),Counter(O[str(r['k'])]['src'] for r,_ in M))
+    mon=lambda r:r['D'][:7]
+    print('\nB main  ',stat([x for _,x in M],[mon(r) for r,_ in M]))
+    for lab,f in [('D<2021',lambda r:r['D']<'2021'),('D>=2021',lambda r:r['D']>='2021'),('firm',lambda r:r['o1']=='F'),('ext',lambda r:r['o1']=='E'),('walk',lambda r:r['o1']=='W'),('Yahoo only',lambda r:O[str(r['k'])]['src']=='Yahoo'),('D<7/2018',lambda r:r['D']<'2018-07')]:
+        z=[(r,x) for r,x in M if f(r)]; print(f'  {lab:10}',stat([x for _,x in z],[mon(r) for r,_ in z]))
+    w=Counter(r['o1'] for r in opn); mm={o:np.mean([x for r,x in M if r['o1']==o]) for o in 'FEW'}
+    print('outcome-weighted average',round(100*sum(w[o]*mm[o] for o in 'FEW')/len(opn),2),{o:round(100*v,2) for o,v in mm.items()})
+    for t,f in S.items():
+        if t in('all','era'): continue
+        for k in sorted({f(r) for r,_ in M},key=str): z=[(r,x) for r,x in M if f(r)==k]; print(f'  {t:11} {k}',stat([x for _,x in z],[mon(r) for r,_ in z]))
+    print('\ndiscount to price talked about')
+    def disc(r):
+        p=O[str(r['k'])].get('pb'); return None if not(p and r['talk']) else 1-p/r['talk']
+    Z=[(r,x,disc(r)) for r,x in M if disc(r) is not None]
+    for lab,a,b in [('at/above',-9,0),('0-5%',0,.05),('5-10%',.05,.1),('10-20%',.1,.2),('>20%',.2,9),('<=10%',-9,.1),('>10%',.1,9)]:
+        z=[(r,x) for r,x,d in Z if a<d<=b]; print(f'  {lab:9}',stat([x for _,x in z],[mon(r) for r,_ in z]),dict(Counter(r['o1'] for r,_ in z)),'firm in the end',f"{np.mean([r['fin']=='F' for r,_ in z]) if z else 0:.0%}")
+    for key in('f20','f60','sec'):
+        z=sel(key); z=[(r,x) for r,x in z if key=='sec' or r['open']]; print('\n',key,stat([x for _,x in z],[mon(r) for r,_ in z]))
+        if key=='sec':
+            for o in 'FW': y=[(r,x) for r,x in z if r['fin']==o]; print('   end',o,stat([x for _,x in y],[mon(r) for r,_ in y]))
+    z=[(r,x) for r,x in M if O[str(r['k'])]['src']=='Yahoo' and O[str(r['k'])].get('f60') is not None]; d=[x-O[str(r['k'])]['f60'] for r,x in z]; print('main minus f60 same cases',stat(d,[mon(r) for r,_ in z]))
