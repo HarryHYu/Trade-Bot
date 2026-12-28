@@ -121,14 +121,13 @@ def fx_to_usd(symbol: str) -> float:
 
 
 def _fx(symbol: str) -> float:
+    from . import market
     cur = _chart(symbol)["meta"].get("currency")
     if not cur:                             # never "then dollars": a Korean price taken for dollars once made $10,000 into $700,000 in a test
         raise LookupError(f"no currency for {symbol}")
     minor = {"GBp": ("GBP", 0.01), "GBX": ("GBP", 0.01), "ZAc": ("ZAR", 0.01), "ILA": ("ILS", 0.01)}
     base, mult = minor.get(cur, (cur.upper(), 1.0))
-    rate = 1.0 if base == "USD" else float(_chart(f"{base}USD=X")["meta"]["regularMarketPrice"])
-    if not rate > 0:
-        raise LookupError(f"no exchange rate for {symbol}")
+    rate = 1.0 if base == "USD" else market.dollars_for(base, _chart)
     return rate * mult
 
 

@@ -6,7 +6,9 @@ import html
 import re
 import subprocess
 import sys
+import threading
 import time
+import unicodedata
 
 import httpx
 
@@ -57,7 +59,18 @@ def _get(url: str) -> httpx.Response:
             time.sleep(1 + n)
     if r.status_code >= 400:
         raise Refused("there is no such page" if r.status_code in (404, 410) else f"the site does not let a program read this page (error {r.status_code})")
+    head = r.content[:2000]
+    if head[:4] == b"PK\x03\x04" or b"\0" in head and b"%PDF-" not in head[:1024] and head[:2] not in (b"\xff\xfe", b"\xfe\xff"):
+        raise Refused("it is a table, a picture or an archive, not a page of text")
     return r
+
+
+_KOREAN = re.compile(r"""node1\['text'\]\s*=\s*"([^"]*)";.{0,200}?node1\['rcpNo'\]\s*=\s*"(\d+)";.{0,200}?node1\['dcmNo'\]\s*=\s*"(\d+)";.{0,200}?node1\['eleId'\]\s*=\s*"(\d+)";.{0,200}?node1\['offset'\]\s*=\s*"(\d+)";.{0,200}?node1\['length'\]\s*=\s*"(\d+)";.{0,200}?node1\['dtd'\]\s*=\s*"([^"]*)";""", re.S)
+
+
+def _korean_parts(page: str) -> list[tuple[str, str]]:
+    """Name and address of every chapter of a long Korean paper. Its first page shows the cover alone."""
+    return [(" ".join(html.unescape(n).split()), "https://dart.fss.or.kr/report/viewer.do?rcpNo={}&dcmNo={}&eleId={}&offset={}&length={}&dtd={}".format(*rest)) for n, *rest in _KOREAN.findall(page)]
 
 
 def fetch(url: str) -> httpx.Response:
@@ -67,7 +80,11 @@ def fetch(url: str) -> httpx.Response:
     if host == "dart.fss.or.kr" and "/dsaf001/" in str(r.url):              # Korea
         m = re.search(r'viewDoc\("(\d+)", "(\d+)", "(\d+)", "(\d+)", "(\d+)", "([^"]*)"', r.text)
         if m:
-            return _get("https://dart.fss.or.kr/report/viewer.do?rcpNo={}&dcmNo={}&eleId={}&offset={}&length={}&dtd={}".format(*m.groups()))
+            first, parts = _get("https://dart.fss.or.kr/report/viewer.do?rcpNo={}&dcmNo={}&eleId={}&offset={}&length={}&dtd={}".format(*m.groups())), _korean_parts(r.text)
+            if len(parts) < 2:
+                return first
+            more = "".join(f'<p><a href="{html.escape(a)}">chapter of this paper: {html.escape(n)}</a></p>' for n, a in parts[1:20])
+            return httpx.Response(200, headers={"content-type": "text/html; charset=utf-8"}, content=(first.text + more).encode(), request=first.request)
     if host == "www.asx.com.au" and "displayAnnouncement" in str(r.url):   # Australia
         m = re.search(r'name="pdfURL"[^>]*value="(https://announcements\.asx\.com\.au/[^"]+)"', r.text)
         if m:
@@ -83,6 +100,33 @@ def fetch(url: str) -> httpx.Response:
 
 
 _kept: dict[str, tuple[float, str, str, str | None]] = {}
+_lock = threading.Lock()
+
+
+def clean(text: str) -> str:
+    """One way of writing for one word: joined letters (\ufb01), full-width figures and Korean in pieces are the same words to whoever looks for them."""
+    return re.sub("[\u00ad\u200b-\u200d\ufeff]", "", unicodedata.normalize("NFKC", text))
+
+
+def _chapters(url: str, seconds: float = 40) -> tuple[str, str] | None:
+    """A long Korean paper, chapter by chapter: address and words. None if it is a short one."""
+    if "dart.fss.or.kr/dsaf001/" not in url:
+        return None
+    r = _get(url)
+    parts, end, out, unread = _korean_parts(r.text), time.monotonic() + seconds, [], []
+    if len(parts) < 2:
+        return None
+    for name, address in parts:
+        if len(out) >= 25 or time.monotonic() > end:
+            unread.append(name)
+            continue
+        try:
+            out.append(_bare(_get(address).text))
+        except Exception:
+            unread.append(name)
+        time.sleep(.5)
+    note = f"[Korean paper in {len(parts)} chapters, not read: {', '.join(unread)[:400]}]\n" if unread else ""
+    return str(r.url), note + "\n".join(out)
 
 
 def whole(url: str) -> tuple[str, str, str | None]:
@@ -90,8 +134,11 @@ def whole(url: str) -> tuple[str, str, str | None]:
     now = time.time()
     hit = _kept.get(url)
     if not hit or now - hit[0] > 1800:
-        r, article = fetch(url), None
-        if r.content[:1024].lstrip()[:5] == b"%PDF-":
+        long, article = _chapters(url), None
+        r = None if long else fetch(url)
+        if long:
+            at, words = long
+        elif r.content[:1024].lstrip()[:5] == b"%PDF-":
             words = pdf_text(r.content, seconds=60, pages=ALL_PAGES)
         elif r.text.lstrip()[:1] in ("{", "["):
             words = r.text
@@ -101,16 +148,18 @@ def whole(url: str) -> tuple[str, str, str | None]:
                 import trafilatura
                 article = trafilatura.extract(r.text) or ""
                 article = article if len(article) >= 250 else ""
-        for old in sorted(_kept, key=lambda u: _kept[u][0])[:-2]:
-            _kept.pop(old, None)
-        hit = _kept[url] = (now, str(r.url), words[:6_000_000], article)
+        hit = (now, at if long else str(r.url), clean(words)[:6_000_000], clean(article) if article else article)
+        with _lock:                             # several scouts read at the same time
+            for old in sorted(_kept, key=lambda u: _kept[u][0])[:-2]:
+                del _kept[old]
+            _kept[url] = hit
     return hit[1], hit[2], hit[3]
 
 
 def _bare(page: str) -> str:
     """Every word on the page: what a reader for articles leaves out (tables, notes) is what is looked for here."""
-    page = re.sub(r"(?is)<(script|style|noscript)\b.*?</\1\s*>", " ", page)
-    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", page)).split())
+    page = re.sub(r"(?is)<(script|style|noscript)\b.*?(?:</\1\s*>|\Z)", " ", page)
+    return " ".join(html.unescape(re.sub(r"<[^<>]+>", " ", page)).split())
 
 
 def text(url: str) -> str:
@@ -129,24 +178,38 @@ _CURLY = str.maketrans({"\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '
 
 def _places(plain: str, w: str) -> tuple[list[int], bool]:
     """Where these words stand, and whether not word for word but all of them close together."""
-    parts = [re.escape(x) for x in w.split()]
+    # A piece without a letter or figure in it says nothing, and a row of dots took this search minutes, with the whole bot standing still meanwhile.
+    pieces = [x for x in w.split()[:30] if re.search(r"\w", x)]
+    parts = [re.escape(x) for x in pieces]
+    if not parts:
+        return [], False
     at = [m.start() for m in re.finditer(r"\W{1,3}".join(parts), plain, re.I)]
+    if not at:                                  # broken by the end of a line ("agree-" "ment"), or written with a space ("$ 5", "10 %", Chinese)
+        at = [m.start() for m in re.finditer(r"\W{1,3}".join(_torn(x) for x in pieces), plain, re.I)]
     if at or len(parts) < 2:
         return at, False
     first = max(parts, key=len)
     return [m.start() for m in re.finditer(first, plain, re.I) if all(re.search(x, plain[max(m.start() - 300, 0):m.start() + 300], re.I) for x in parts)], True
 
 
+def _torn(word: str) -> str:
+    gap = lambda a, b: r"\s{0,2}" if _EAST.match(a) or _EAST.match(b) or not (a + b).isalnum() else r"(?:-?\n ?)?"
+    return re.escape(word[0]) + "".join(gap(a, b) + re.escape(b) for a, b in zip(word, word[1:]))
+
+
+_EAST = re.compile("[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]")
+
+
 def passages(text: str, find: str, start: int = 0, room: int = 9000, around: int = 450, article: str | None = None) -> str:
     """The places in a long paper where these words stand, with what is written around them. Until 28 December 2026 a scout could only turn pages: one looked for a paragraph in 1.2 million characters.
     On a page of news the article comes first, and the menus around it only for words that are not in it."""
-    wanted = [" ".join(w.translate(_CURLY).split()) for w in re.split(r"[|;\n]", find)]
-    wanted = [w.strip("\"' ") for w in wanted if len(w.strip("\"' ")) > 1][:8]
+    wanted = [" ".join(w.translate(_CURLY).split()).strip("\"' ")[:200] for w in re.split(r"[|;\n]", clean(find))]
+    wanted = [w for w in wanted if len(w) > 1 or _EAST.match(w)][:8]
     if not wanted:
         return "find: give the words you are looking for, several separated by |"
     around_it = ""
     if article and any(_places(article.translate(_CURLY), w)[0] for w in wanted):
-        rest = [f"'{w}'" for w in wanted if not _places(article.translate(_CURLY), w)[0] and _places(text.translate(_CURLY), w)[0]]
+        rest = [f"'{w[:80]}'" for w in wanted if not _places(article.translate(_CURLY), w)[0] and _places(text.translate(_CURLY), w)[0]]
         around_it = f" Not in the article but on the page around it: {', '.join(rest)} (ask for it alone)." if rest else ""
         text = article
     plain = text.translate(_CURLY)
@@ -155,12 +218,15 @@ def passages(text: str, find: str, start: int = 0, room: int = 9000, around: int
     for w in wanted:
         at, loose = _places(plain, w)
         how = " (not word for word, but all of its words close together)" if loose else ""
-        told.append(f"'{w}': {len(at)} time{'s' if len(at) != 1 else ''}{how if at else ''}")
+        told.append(f"'{w[:80]}': {len(at)} time{'s' if len(at) != 1 else ''}{how if at else ''}")
         hits += at
-    head = f"{len(text):,} characters. " + "; ".join(told) + (f".{around_it}" if around_it else "")
+    if text.startswith("(a PDF that could not be read"):
+        return text
+    part = m[0] + " What is in the rest is not known.\n" if (m := re.match(r"\[PDF, [^\]]*first \d+ read\]|\[Korean paper in [^\]]*not read: [^\]]*\]", text)) else ""
+    head = part + f"{len(text):,} characters. " + "; ".join(told) + (f".{around_it}" if around_it else "")
     todo = sorted(h for h in set(hits) if h >= start)
     if not hits and len(text) < 600:
-        return (f"Only {len(text)} characters came: this page shows a program little or nothing. That does not say that these words are not in it. "
+        return part + (f"Only {len(text)} characters came: this page shows a program little or nothing. That does not say that these words are not in it. "
                 "Other papers have the same story: search for its headline.")
     if not todo:
         return head + (". Try a shorter or another word for the same thing." if not hits else f". None from {start} on.")

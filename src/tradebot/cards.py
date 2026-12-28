@@ -481,7 +481,7 @@ def _step(cid: int, c: dict[str, Any]) -> dict[str, Any] | None:
         m = db.get(Mission, card.lookup_id) if looked else None
         waits = now - max(card.created_at, (m.finished_at or m.created_at) if m else card.created_at)        # for a price: from when the stock was known
         need, (pot, most) = gaps(card), _pot(card, c)
-        if need and not looked and _today(db, pot) >= _by_now(most) and ("settles" in need or not _stale(card)):      # no look-up left this hour: it waits, and no page and no price is fetched for that
+        if need and not looked and _today(db, pot) >= _by_now(most) and ("ticker" in need or "settles" in need or not _stale(card)):      # no look-up left this hour: it waits, and no page and no price is fetched for that
             if "ticker" in need:                   # a find is not thrown away for that
                 if late:
                     _close(card, "unread", "nobody got to look which company it touches")

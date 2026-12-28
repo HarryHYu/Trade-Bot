@@ -329,7 +329,7 @@ def test_turning_the_pages_of_a_filing_skips_nothing(monkeypatch):
     from tradebot import datatools
     datatools._sec_text.cache_clear()
     words = " ".join(f"w{n}" for n in range(6000)) + ' "quoted" caf\u00e9'
-    monkeypatch.setattr(datatools.httpx, "get", lambda *a, **k: reply(words, a[0]))
+    monkeypatch.setattr(sources, "safe_get", lambda url, *a, **k: reply(words, url))
     got, start = "", 0
     while True:
         page = json.loads(explore.run_tool("sec_document", {"url": "https://www.sec.gov/x.htm", "start": start}))

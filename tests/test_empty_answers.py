@@ -31,12 +31,12 @@ def test_a_chart_without_days_says_nothing_about_the_stock(monkeypatch):
 
 
 def test_a_price_needs_its_currency_and_must_not_be_zero(monkeypatch):
-    says = {"005930.KS": {"regularMarketPrice": 71000.0, "currency": "KRW"}, "KRWUSD=X": {"regularMarketPrice": .0007}}
+    says = {"005930.KS": {"regularMarketPrice": 71000.0, "currency": "KRW"}, "KRW=X": {"regularMarketPrice": 1337.87}}
     monkeypatch.setattr(simbroker, "_chart", lambda s: {"meta": says[s]})
     clear = lambda: (simbroker._px_cache.clear(), simbroker._fx_cache.clear())
     clear()
-    assert simbroker.quote("005930.KS") == pytest.approx(49.7)
-    for sym, key, wrong in (("005930.KS", "currency", None), ("005930.KS", "regularMarketPrice", 0.0), ("KRWUSD=X", "regularMarketPrice", 0.0)):
+    assert simbroker.quote("005930.KS") == pytest.approx(53.07, abs=.01)          # not 49.7, which Yahoo's rounded 0.0007 makes of it
+    for sym, key, wrong in (("005930.KS", "currency", None), ("005930.KS", "regularMarketPrice", 0.0), ("KRW=X", "regularMarketPrice", 0.0)):
         clear()
         right = says[sym][key]
         says[sym][key] = wrong

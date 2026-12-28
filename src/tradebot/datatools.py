@@ -35,7 +35,8 @@ def _ticker_map(day: dt.date | None = None) -> dict[str, int]:
 
 
 def cik_for(ticker: str) -> int:
-    cik = _ticker_map(dt.date.today()).get(ticker.upper())
+    known, t = _ticker_map(dt.date.today()), ticker.upper().strip()
+    cik = known.get(t) or known.get(re.sub(r"[./](?=[A-Z]$)", "-", t))                  # BRK.B is BRK-B in the SEC's list
     if not cik:
         raise ValueError(f"No SEC CIK for {ticker} (not an SEC filer?)")
     return cik
@@ -57,12 +58,16 @@ def sec_filings(ticker: str, since: str | None = None, forms: list[str] | None =
     return json.dumps({"company": r.get("name"), "cik": cik, "filings": out})
 
 
-@lru_cache(maxsize=3)
+@lru_cache(maxsize=8)
 def _sec_text(url: str, hour: int) -> str:
     """The words of one SEC paper, kept for an hour: whoever looks for a word in it looks for a second one."""
-    r = httpx.get(url, headers=_sec_headers(), timeout=60)
+    from .sources import safe_get
+    url = re.sub(r"/ix(?:viewer)?\?doc=/", "/", url)                     # the SEC's own viewer is an empty page around the paper
+    r = safe_get(url, _sec_headers(), cap=60_000_000, seconds=60)
     r.raise_for_status()
-    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", r.text))).strip()
+    if r.content[:1024].lstrip()[:5] == b"%PDF-":
+        return papers.clean(papers.pdf_text(r.content, seconds=60, pages=papers.ALL_PAGES))
+    return papers.clean(papers._bare(re.sub(r"(?is)<ix:header\b.*?</ix:header\s*>", " ", r.text)))[:6_000_000]          # its head is a list of labels for machines, 40 pages of it in a yearly report
 
 
 def sec_document(url: str, start: int = 0, find: str = "", length: int = 15000) -> str:
@@ -115,11 +120,15 @@ def federal_awards(recipient: str, keyword: str | None = None, since: str = "202
                          "time_period": [{"start_date": since, "end_date": dt.date.today().isoformat()}]}
     if keyword:
         f["keywords"] = [keyword]
-    r = httpx.post("https://api.usaspending.gov/api/v2/search/spending_by_award/", timeout=60, json={
+    a = httpx.post("https://api.usaspending.gov/api/v2/search/spending_by_award/", timeout=60, json={
         "filters": f, "limit": 15, "sort": "Last Modified Date", "order": "desc",
         "fields": ["Award ID", "Award Amount", "Description", "Start Date", "End Date", "Awarding Sub Agency",
-                   "Last Modified Date", "generated_internal_id"]}).json()
-    awards = []
+                   "Last Modified Date", "generated_internal_id"]})
+    r, awards = a.json() if a.status_code == 200 else {}, []
+    if not r.get("results"):                    # "[]" was read as "it has no contracts"
+        return (f"USAspending did not answer the question (error {a.status_code}). That says nothing about {recipient}." if a.status_code != 200 else
+                f"No contract of '{recipient}'{f' with {keyword}' if keyword else ''} dated {since} or later is listed. The list runs behind (the military's contracts by three months) and knows a company only by its registered name: "
+                "take an earlier day, or the name of the subsidiary that signs.")
     for a in r.get("results", [])[:8]:
         tx = httpx.post("https://api.usaspending.gov/api/v2/transactions/", timeout=60, json={
             "award_id": a["generated_internal_id"], "limit": 8, "sort": "action_date", "order": "desc"}).json()
@@ -156,8 +165,9 @@ def sec_search(q: str, days: int = 14, forms: list[str] | None = None, start: in
             alone.append(f"{x}: " + ("no answer" if n is None else f"{n['total']['value']}{' or more' if n['total'].get('relation') == 'gte' else ''}"))
         return (f"No paper of the last {days} days{' of the kinds ' + ', '.join(forms) if forms else ''} holds {'all of these words together' if len(alone) > 1 else 'these words'}. "
                 + (f"Papers with each of them alone: {'; '.join(alone)}. " if len(alone) > 1 else "") + "Every group in quotation marks must stand in the paper exactly so: fewer or other words, or more days, may help.")
+    said = _sentences(hits, q) if not ask["from"] else {}
     while True:
-        out = _by_company(hits)
+        out = _by_company(hits, said)
         upto = ask["from"] + len(hits)
         text = "\n".join([f"{total}{some} papers in {days} days, {len(out)} companies on this page"] + ([f"[more: call again with start={upto}]"] if total > upto else []) + out)
         if len(text) <= 11500 or len(hits) < 2:              # an explorer gets 12,000 characters: what does not fit is the next page, not lost
@@ -175,15 +185,48 @@ def _efts(ask: dict[str, Any], turns: int = 3) -> dict[str, Any] | None:
     return None
 
 
-def _by_company(hits: list[dict[str, Any]]) -> list[str]:
+def _sentences(hits: list[dict[str, Any]], q: str, papers_read: int = 5, seconds: float = 20) -> dict[str, str]:
+    """What stands around the words in the first papers of the list: the search gives addresses only, and a scout opened one after the other to see which of 121 meant what it looked for."""
+    words = [w for w in re.findall(r'"([^"]{3,120})"', q)] or [q[:120]]
+    out: dict[str, str] = {}
+    end, seen = time.monotonic() + seconds, set()
+    for h in hits:
+        who = tuple(h["_source"].get("ciks") or [])
+        if who in seen or not h["_id"].lower().endswith((".htm", ".html", ".txt")):
+            continue
+        if len(seen) >= papers_read or time.monotonic() > end:
+            break
+        seen.add(who)
+        url = _address(h)
+        try:
+            t = _sec_text(url, int(time.time() // 3600))
+            plain = t.translate(papers._CURLY)
+            at = next((x for w in words if (x := papers._places(plain, w)[0])), [])
+            if at:
+                out[url] = "   ..." + t[max(at[0] - 160, 0):at[0] + 240].strip() + "..."
+        except Exception:
+            continue
+    return out
+
+
+def _address(hit: dict[str, Any]) -> str:
+    acc, _, doc = hit["_id"].partition(":")
+    return f"https://www.sec.gov/Archives/edgar/data/{int(hit['_source']['ciks'][-1])}/{acc.replace('-', '')}/{doc}"
+
+
+def _by_company(hits: list[dict[str, Any]], said: dict[str, str] | None = None) -> list[str]:
     by: dict[str, list[dict[str, Any]]] = {}
     for h in hits:
-        s, (acc, _, doc) = h["_source"], h["_id"].partition(":")
+        s = h["_source"]
         who = " / ".join(re.sub(r"\s*\(CIK \d+\)", "", n) for n in s.get("display_names", [])[:2])
         by.setdefault(who, []).append({"day": s.get("file_date", ""), "what": s.get("form", "") + (f" {s['file_type']}" if s.get("file_type") not in (None, s.get("form")) else ""),
-                                       "url": f"https://www.sec.gov/Archives/edgar/data/{int(s['ciks'][-1])}/{acc.replace('-', '')}/{doc}"})
+                                       "url": _address(h)})
     rows = sorted(by.items(), key=lambda x: max(r["day"] for r in x[1]), reverse=True)
-    return [f"- {(r := max(v, key=lambda r: r['day']))['day']} | {who} | {r['what']} | {r['url']}" + (f" (and {len(v) - 1} more of its papers)" if len(v) > 1 else "") for who, v in rows]
+    out = []
+    for who, v in sorted(rows, key=lambda x: not any(r["url"] in (said or {}) for r in x[1])):         # those whose sentence was looked up come first
+        r = max(v, key=lambda r: r["day"])
+        out.append(f"- {r['day']} | {who} | {r['what']} | {r['url']}" + (f" (and {len(v) - 1} more of its papers)" if len(v) > 1 else "") + next(("\n" + said[x["url"]] for x in v if said and x["url"] in said), ""))
+    return out
 
 
 FIND = ("find: words that must stand in the passage you need, several separated by | (e.g. 'Customer A|10% or more of revenue'); you get only those passages, from the whole paper however long it is. "
@@ -193,7 +236,7 @@ TOOL_DEFS: list[dict[str, Any]] = [
      "input_schema": {"type": "object", "properties": {"ticker": {"type": "string"}, "since": {"type": "string"},
                                                        "forms": {"type": "array", "items": {"type": "string"}}}, "required": ["ticker"]}},
     {"name": "sec_search", "description": "Word search through the full text of every paper American-listed companies filed with the SEC, contracts and annexes included. q: exact phrases in quotation marks, "
-     "all of them must be in the paper: one or two short ones find more than three. days: how far back (default 14; a yearly or quarterly report: 100). forms, e.g. [\"8-K\", \"6-K\", \"10-Q\", \"424B3\"]. Open a hit with sec_document.",
+     "all of them must be in the paper: one or two short ones find more than three. days: how far back (default 14; a yearly or quarterly report: 100). forms, e.g. [\"8-K\", \"6-K\", \"10-Q\", \"424B3\"]. The best five hits come first, with the sentence. Open a hit with sec_document.",
      "input_schema": {"type": "object", "properties": {"q": {"type": "string"}, "days": {"type": "integer"}, "forms": {"type": "array", "items": {"type": "string"}}, "start": {"type": "integer"}}, "required": ["q"]}},
     {"name": "sec_document", "description": "Read the plain text of an SEC document by URL. " + FIND + " Without find: page by page with start.",
      "input_schema": {"type": "object", "properties": {"url": {"type": "string"}, "find": {"type": "string"}, "start": {"type": "integer"}}, "required": ["url"]}},

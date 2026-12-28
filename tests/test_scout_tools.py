@@ -128,3 +128,86 @@ def test_a_price_that_is_not_there_yet_is_no_standstill(monkeypatch):
     monkeypatch.setattr(company, "_get", lambda path, **k: {"timeseries": {"result": []}, "quotes": []})
     assert "no price yet from 2026-12-26 or later: the last one is of 2026-12-24" in company.company("AAPL", since="2026-12-26")
     assert "(close of 22 Dec to 24 Dec)" in company.company("AAPL", since="2026-12-23")
+
+
+def test_a_row_of_dots_does_not_stop_the_whole_bot():
+    import time
+    t0 = time.time()
+    said = papers.passages("Total revenue " + ". " * 40 + "1,234 and so on. " * 50, "Total revenue " + ". " * 40 + "1,235|. . . .|Company ... sell the plant")
+    assert time.time() - t0 < 1 and "0 times" in said
+
+
+@pytest.mark.parametrize("there, asked", [("the credit agree-\nment ends", "credit agreement ends"), ("a net pro\ufb01t of", "net profit"), ("\u4e3b\u8981\u5ba2\n\u6236\u7532", "\u4e3b\u8981\u5ba2\u6236"), ("\uff11\uff10\u5104\u5186", "10\u5104\u5186"),
+                                          ("paid $ 1.5 million", "$1.5 million"), ("made 10 % of", "10% of"), ("\u6cd5\u4eba\u7a0e\u7b49", "\u7a0e")])
+def test_the_same_words_written_another_way_are_found(there, asked):
+    assert "': 1 time" in papers.passages(papers.clean("Nothing here. " * 60 + there + " and more."), asked)
+    assert "0 times" in papers.passages("The therapist met the pair often. " * 30, "the rapist|thepair")
+
+
+def test_what_was_read_in_part_or_not_at_all_is_said(monkeypatch):
+    assert papers.passages("[PDF, 450 pages, the first 400 read]\n" + "word " * 900, "Customer A").startswith("[PDF, 450 pages, the first 400 read] What is in the rest is not known.")
+    monkeypatch.setattr(sources, "safe_get", lambda url, *a, **k: httpx.Response(200, content=b"PK\x03\x04" + b"\0" * 900, request=httpx.Request("GET", url)))
+    papers._kept.clear()
+    for more in ({}, {"find": "Customer A"}):
+        out = explore.run_tool("fetch_url", {"url": "https://a.example/t.xlsx"} | more)
+        assert out.startswith("NOTHING WAS READ") and "not a page of text" in out
+
+
+def test_the_secs_own_viewer_is_not_the_paper(monkeypatch):
+    from tradebot import datatools
+    datatools._sec_text.cache_clear()
+    asked = []
+    monkeypatch.setattr(sources, "safe_get", lambda url, *a, **k: asked.append(url) or httpx.Response(200, headers={"content-type": "text/html"}, content=("<p>The iPhone</p>" * 90).encode(), request=httpx.Request("GET", url)))
+    out = explore.run_tool("sec_document", {"url": "https://www.sec.gov/ix?doc=/Archives/edgar/data/320193/a.htm", "find": "iPhone"})
+    assert asked == ["https://www.sec.gov/Archives/edgar/data/320193/a.htm"] and "'iPhone': 90 times" in out
+
+
+def test_a_long_korean_paper_is_read_chapter_by_chapter(monkeypatch):
+    node = lambda n, name: "".join(f"node1['{k}'] = \"{v}\";\n" for k, v in (("text", name), ("id", n), ("rcpNo", 2026), ("dcmNo", 7), ("eleId", n), ("offset", n * 10), ("length", 10), ("dtd", "dart4.xsd")))
+    front = 'viewDoc("2026", "7", "1", "10", "10", "dart4.xsd")' + node(1, "Cover") + node(2, "II. Business") + node(3, "III. Money")
+    pages = {"eleId=1": "the cover", "eleId=2": "stock of glue", "eleId=3": "customer A is late"}
+    monkeypatch.setattr(papers.time, "sleep", lambda s: None)
+    monkeypatch.setattr(sources, "safe_get", lambda url, *a, **k: httpx.Response(200, headers={"content-type": "text/html; charset=utf-8"}, request=httpx.Request("GET", url),
+                                                                                content=(front if "/dsaf001/" in url else "<p>" + next(v for x, v in pages.items() if x in url) + " in words</p>" * 9).encode()))
+    papers._kept.clear()
+    url = "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=2026"
+    assert "customer A is late" in explore.fetch_url(url, find="customer A") and "chapter of this paper: III. Money" in explore.fetch_url(url)
+    monkeypatch.setitem(pages, "eleId=3", "")
+    papers._kept.clear()
+    real = sources.safe_get
+    monkeypatch.setattr(sources, "safe_get", lambda url, *a, **k: real(url) if "eleId=3" not in url else httpx.Response(503, request=httpx.Request("GET", url)))
+    assert "not read: III. Money] What is in the rest is not known." in explore.fetch_url(url, find="customer A")
+
+
+def test_an_old_story_without_a_company_is_closed_and_not_read_again(tmp_path, monkeypatch):
+    import datetime as dt
+
+    from tradebot import cards, db, readers
+    db.init_db(f"sqlite:///{tmp_path}/t.db")
+    fetched = []
+    monkeypatch.setattr(readers, "quote", lambda tk: ([], {}))
+    monkeypatch.setattr(cards, "_today", lambda d, p: 99)
+    monkeypatch.setattr(cards, "_dead", lambda text: fetched.append(text) or False)
+    monkeypatch.setattr(cards, "_by_name", lambda t: "")
+    day = lambda n: (db.utcnow().date() - dt.timedelta(days=n)).isoformat()
+    cid = cards.add("", "short", dict(what="A glue plant that makes 30% of Europe's cartons' glue burned down in Lemgo", source="https://fire.example/lemgo", link="CartonCo buys its glue there and has two weeks of stock",
+                                      size="22% of its sales, https://cartonco.example/ar.pdf p. 41", against="It may have a second supplier in Italy", settles="none known", seen=day(40)), "free")
+    for hours in (1, 400):
+        with db.session() as s:
+            s.get(cards.Card, cid).created_at = db.utcnow() - dt.timedelta(hours=hours)
+        cards.advance()
+    with db.session() as s:
+        assert s.get(cards.Card, cid).status == "unread" and not fetched
+
+
+def test_the_word_search_shows_the_sentence_of_the_best_hits(monkeypatch):
+    import json
+    datatools._sec_text.cache_clear()
+    hit = lambda n, day: {"_id": f"000-26-{n}:q.htm", "_source": {"ciks": [str(n)], "display_names": [f"Firm {n}  (F{n})  (CIK 000{n})"], "file_date": day, "form": "10-Q"}}
+    monkeypatch.setattr(datatools.filings, "_get", lambda url: json.dumps({"hits": {"total": {"value": 7}, "hits": [hit(n, f"2026-12-{10 + n}") for n in range(1, 8)]}}))
+    asked = page(monkeypatch, "<html>" + "x " * 400 + "our <b>sole supplier</b> of glue ceased to deliver on Monday" + " y" * 400 + "</html>", seen=(seen := [])) or seen
+    out = datatools.sec_search('"sole supplier" "ceased"')
+    assert out.count("our sole supplier of glue ceased to deliver") == 5 == len(asked) and "Firm 5" in out.splitlines()[1] and "Firm 7" in out.splitlines()[-2]
+    monkeypatch.setattr(sources, "safe_get", lambda *a, **k: 1 / 0)
+    datatools._sec_text.cache_clear()
+    assert datatools.sec_search('"sole supplier"').count("Firm") == 7

@@ -914,7 +914,8 @@ def test_the_ruler_sets_the_money_against_the_company(monkeypatch):
     b = [{"t": day - dt.timedelta(days=90 - n), "o": 10, "h": 10, "l": 10, "c": 10.0 + n / 10, "v": 1e6} for n in range(90)]
     monkeypatch.setattr(market, "bars", lambda s, r="3mo", i="1d": b)
     monkeypatch.setattr(market, "name", lambda s: "Glue AG")
-    monkeypatch.setattr(market, "chart", lambda s, **k: {"meta": {"regularMarketPrice": 1.25}})
+    monkeypatch.setattr(company, "_rates", {})
+    monkeypatch.setattr(market, "chart", lambda s, **k: {"meta": {"regularMarketPrice": .8}} if s in ("EUR=X", "GBP=X") else 1 / 0)
     monkeypatch.setattr(simbroker, "fx_to_usd", lambda s: 1.25)
     monkeypatch.setattr(readers, "_done", lambda b, s: b)
     row = lambda kind, v, cur="EUR": {"meta": {"type": [kind]}, kind: [None, {"asOfDate": "2026-09-30", "currencyCode": cur, "reportedValue": {"raw": v}}]}
@@ -925,7 +926,9 @@ def test_the_ruler_sets_the_money_against_the_company(monkeypatch):
     assert "sales of the year" not in said and "yearly sales $100 million" in company.short("GLUE.DE")
     said = company.company("GLUE.DE", amount_usd=4e8, currency="eur")
     assert "400,000,000 EUR = $500 million is " in said and "days of its ordinary trading" in said and "5e+02% of its yearly sales" not in said
-    assert "no exchange rate for POUNDS" in company.company("GLUE.DE", amount_usd=4e8, currency="pounds")
+    assert "no exchange rate for PESOS" in company.company("GLUE.DE", amount_usd=4e8, currency="pesos")
+    assert "4,000,000 GBP = $5.00 million is 5% of its yearly sales" in company.company("GLUE.DE", amount_usd=4e8, currency="GBp")          # pence: not a hundred times as much
+    assert "4,000,000 EUR = $5.00 million is 5%" in company.company("GLUE.DE", amount_usd=-4e6, currency="euro")
 
 
 def test_no_market_value_where_a_us_share_stands_for_several(monkeypatch):

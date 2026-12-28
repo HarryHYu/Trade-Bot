@@ -50,6 +50,21 @@ def chart(symbol: str, timeout: float = 15, **params: str) -> dict[str, Any]:
     raise LookupError(f"no prices for {symbol}: {why}")
 
 
+def dollars_for(cur: str, ask: Any) -> float:
+    """Dollars for one unit of a currency. Asked the other way round (won for a dollar): Yahoo rounds its answer to four places, 0.0007 for a won that is worth 0.000747,
+    so that a Korean position was worth 6% too little, a Jakarta one 85% too much, and either would have jumped with the last figure."""
+    try:
+        per = float(ask(f"{cur}=X")["meta"]["regularMarketPrice"])
+        if per > 0:
+            return 1 / per
+    except Exception:
+        pass
+    r = float(ask(f"{cur}USD=X")["meta"]["regularMarketPrice"])
+    if not r >= .01:                            # nothing, or a figure that rounding has spoiled
+        raise LookupError(f"no exchange rate for {cur}")
+    return r
+
+
 def fill_gaps(symbol: str, res: dict[str, Any], look: int = 15) -> None:
     """Yahoo sometimes leaves the latest finished day empty for a while. Rebuild such days from hourly bars, in place;
     a skipped day would hide a move and shift every 1-day and 5-day return."""

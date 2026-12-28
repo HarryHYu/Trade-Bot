@@ -101,7 +101,12 @@ def test_a_case_the_bot_missed_gets_the_size_of_its_rule(box, monkeypatch):
     with db.session() as s:
         m = s.get(db.Thesis, tid).meta
     assert m["rule"] == "hk_unlock" and m["max_borrow_fee_pct"] == rule["max_borrow_fee_pct"] and m["exits"] == rule["exits"] | {"target_r_min": 2.0}
+    assert m["time_stop_days"] == rule["sessions"]                                          # and it is held as long as the rule was tested
+    [tid] = put("c", _good(ticker="MSFT", direction="short", tier="small", rule="hk_unlock", time_stop_days=6))
+    with db.session() as s:
+        assert s.get(db.Thesis, tid).meta["time_stop_days"] == 6
     assert put("b", _good(ticker="AAPL", direction="short", rule="doubled")) == []          # that rule only watches
+    assert put("d", _good(ticker="AAPL", rule="hk_unlock")) == [] and put("e", _good(ticker="AAPL", direction="short", rule="insiders")) == []          # the other way round it was never tested
 
 
 @pytest.mark.parametrize("wrong", [{"entry_limit": -1}, {"entry_limit": "cheap"}, {"time_stop_days": 90}, {"exits": {"stop_pct": 0}}, {"exits": {"risk_multiplier": 3}}, {"max_borrow_fee_pct": 10}, {"max_borrow_fee_pct": 0, "direction": "short"}, {"rule": "a hunch"}, {"rule": "doubled", "direction": "short"}, {"rule": ["hk_unlock"]},

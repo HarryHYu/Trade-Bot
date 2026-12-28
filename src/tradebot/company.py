@@ -58,14 +58,21 @@ def find(name: str) -> list[dict[str, str]]:
     q = _get("/v1/finance/search", q=" ".join(name.split())[:80], quotesCount=8, newsCount=0).get("quotes") or []
     out = [{"symbol": x["symbol"], "name": x.get("longname") or x.get("shortname") or "", "where": x.get("exchDisp") or x.get("exchange") or ""}
            for x in q if x.get("symbol") and x.get("quoteType") in ("EQUITY", "ETF")]
-    return sorted(out, key=lambda x: bool(_SIDE.search(x["symbol"])) + ("OTC" in x["where"].upper()))
+    funds = {x["symbol"] for x in q if x.get("quoteType") == "ETF"} if not re.search(r"(?i)\b(etf|fund|trust|index)\b", name) else set()
+    want = _key(name)
+    # A share before a fund, then the name with the fewest words that nobody said ("BASE" is BASE, Inc., not the Invesco DB Base Metals Fund), then the main listing.
+    odd = lambda x: 0 if x["symbol"].split(".")[0] == name.strip().upper() else min(len(_key(x["name"]) - want), 3) if want and want <= _key(x["name"]) else 4
+    return sorted(out, key=lambda x: (x["symbol"] in funds, bool(_SIDE.search(x["symbol"])) + ("OTC" in x["where"].upper()), odd(x)))
+
+
+def _key(name: str) -> set[str]:
+    return {w for w in re.findall(r"[^\W_]+", name.lower().replace("'s", "")) if w not in _FORM and (len(w) > 1 or w.isdigit())}
 
 
 def symbol_for(text: str) -> str:
     """The Yahoo symbol of a company that somebody named in words, or of a bare foreign code. Rather none than another company's: every word of the name has to be in the name Yahoo has for it."""
     said = " ".join(re.sub(r"\([^)]*\)|\[[^\]]*\]", " ", text or "").split())[:80]
-    key = lambda x: {w for w in re.findall(r"[^\W_]+", x.lower().replace("'s", "")) if w not in _FORM and (len(w) > 1 or w.isdigit())}
-    want = key(said)
+    key, want = _key, _key(said)
     if not want:
         return ""
     try:
@@ -99,6 +106,9 @@ def reported(symbol: str) -> dict[str, dict[str, Any]]:
 
 
 _rates: dict[str, tuple[float, float]] = {}
+_MINOR = {"GBp": ("GBP", .01), "GBX": ("GBP", .01), "pence": ("GBP", .01), "ZAc": ("ZAR", .01), "ILA": ("ILS", .01)}
+_MONEY = {"$": "USD", "us$": "USD", "dollar": "USD", "dollars": "USD", "€": "EUR", "euro": "EUR", "euros": "EUR", "£": "GBP", "pound": "GBP", "pounds": "GBP", "yen": "JPY", "rmb": "CNY", "yuan": "CNY",
+          "renminbi": "CNY", "won": "KRW", "₩": "KRW", "hk$": "HKD", "nt$": "TWD", "a$": "AUD", "c$": "CAD", "s$": "SGD", "r$": "BRL", "₹": "INR", "rupee": "INR", "rupees": "INR", "rupiah": "IDR", "zloty": "PLN"}
 
 
 def rate(cur: str) -> float:
@@ -107,10 +117,7 @@ def rate(cur: str) -> float:
         return 1.0
     hit = _rates.get(cur)
     if not hit or time.time() - hit[0] > 3600:
-        r = float(market.chart(f"{cur}USD=X", range="1d")["meta"]["regularMarketPrice"])
-        if not r > 0:
-            raise LookupError(f"no exchange rate for {cur}")
-        hit = _rates[cur] = (time.time(), r)
+        hit = _rates[cur] = (time.time(), market.dollars_for(cur, lambda s: market.chart(s, range="1d")))
     return hit[1]
 
 
@@ -162,13 +169,15 @@ def company(name_or_symbol: str, since: str = "", amount_usd: float | None = Non
     if symbol:
         try:
             market.bars(symbol, "5d")
-        except market.Unknown:
+        except LookupError:                      # no such symbol, or nothing trades under it ("BMW" is BMW.DE): then it is a name
             symbol = ""
     if not symbol:
         try:
             found = find(asked)
         except LookupError as e:
             return f"{e}. That says nothing about {asked}: ask again later, or give its Yahoo symbol"
+        if not found and _SYMBOL.fullmatch(asked):
+            return json.dumps({"asked": asked, "answer": "no prices under this symbol now and no company of that name. That may be a fault of the source: ask again later, or give the full name"})
         if not found:
             return json.dumps({"asked": asked, "answer": "no listed company or fund of that name. It may be private, or listed under its parent's name: look up who owns it"})
         symbol = found[0]["symbol"]
@@ -185,16 +194,17 @@ def company(name_or_symbol: str, since: str = "", amount_usd: float | None = Non
     except Exception:
         q = False                                # not asked, which is not the same as "too little trading"
     if amount_usd:
-        cur, usd = (currency or "USD").strip().upper(), float(amount_usd)
+        cur, usd = (currency or "USD").strip(), abs(float(amount_usd))
+        cur, per = _MINOR.get(cur) or (_MONEY.get(cur.lower().rstrip("."), cur.upper()), 1.0)
         try:
-            usd *= rate(cur) if re.fullmatch(r"[A-Z]{3}", cur) else 1 / 0
+            usd *= per * (rate(cur) if re.fullmatch(r"[A-Z]{3}", cur) else 1 / 0)
         except Exception:
             L.append(f"no exchange rate for {cur}: give the amount in dollars, or the currency as three letters (EUR, JPY, GBP)")
         else:
             part = [f"{x:.0f}% of its {w}" if (x := 100 * usd / s[k]) >= 10 else f"{x:.2g}% of its {w}" for k, w in (("sales", "yearly sales"), ("value", "market value")) if s.get(k, 0) > 0]
-            part += [f"{d:.0f} days of its ordinary trading" if (d := usd / q[1]["dv"]) >= 10 else f"{d:.1g} days of its ordinary trading"] if q else []
+            part += [f"{d:.0f} days of its ordinary trading" if (d := usd / q[1]["dv"]) >= 10 else f"{d:.2g} days of its ordinary trading"] if q else []
             if part:
-                L.append((f"{float(amount_usd):,.0f} {cur} = " if cur != "USD" else "") + f"{money(usd)} is " + ", ".join(part))
+                L.append((f"{abs(float(amount_usd)) * per:,.0f} {cur} = " if cur != "USD" else "") + f"{money(usd)} is " + ", ".join(part))
     c = [x["c"] for x in b]
     back = lambda n: f"{(c[-1] / c[-1 - n] - 1) * 100:+.1f}% in {n} session{'s' if n > 1 else ''}" if len(c) > n else ""
     L.append(f"price {c[-1]:.4g} on {b[-1]['t']:%Y-%m-%d}: " + ", ".join(x for x in map(back, (1, 5, 20, 60)) if x))
