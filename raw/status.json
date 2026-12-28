@@ -1,33 +1,33 @@
 {
- "at": "2026-12-28T16:02:40",
- "started": "2026-12-28T16:00:40",
- "code": "8dcd3a9ebc",
+ "at": "2026-12-28T16:22:36",
+ "started": "2026-12-28T16:20:37",
+ "code": "18e4df5d10",
  "items_24h": {
   "notices/HK": 270,
   "notices/AU": 166,
   "notices/NORDIC": 121,
   "notices/JP": 113,
-  "news/consumer-heat": 100,
+  "news/consumer-heat": 99,
   "news/strikes": 70,
-  "news/cyber": 68,
-  "news/supply-shocks": 62,
-  "notices/FR": 58,
-  "news/Hong Kong AI shares lock-up January 2027": 56,
+  "news/cyber": 69,
+  "news/supply-shocks": 65,
+  "notices/FR": 60,
+  "news/Hong Kong AI shares lock-up January 2027": 57,
   "gnews-oil": 53,
+  "news/Turing AI data Chinese labs": 50,
   "news/oil-supply": 49,
   "news/trade-rules": 43,
-  "news/chips": 40,
-  "news/box-office": 38,
-  "reuters-business": 36,
-  "notices/NO": 34,
+  "news/chips": 41,
+  "reuters-business": 38,
+  "news/box-office": 37,
+  "notices/NO": 35,
   "notices/KR": 30,
-  "news/recalls": 26,
+  "news/recalls": 27,
+  "news/AfterQuery China sales": 26,
+  "news/plant-outages": 25,
   "sec/6-K": 25,
-  "roblox/top-earning": 24,
-  "roblox/top-playing-now": 24,
-  "steam/players": 24,
-  "news/IREN financing": 23,
-  "news/datacenters": 23
+  "news/IREN financing": 24,
+  "roblox/top-earning": 24
  },
  "leads_24h": {
   "analysis/reviewed": 1,
@@ -54,7 +54,7 @@
   "evaluated": 37,
   "fast_lane": 3,
   "hedge": 2,
-  "inbox_imported": 11,
+  "inbox_imported": 12,
   "lead_dismissed": 8,
   "proposal_blocked": 1,
   "proposed": 4,
@@ -131,68 +131,53 @@
    0.017
   ],
   "triage": [
-   1826,
-   0.503
+   1852,
+   0.51
   ]
  },
  "items_1h": {
-  "notices/FR": 58,
+  "news/Turing AI data Chinese labs": 50,
+  "news/AfterQuery China sales": 26,
+  "news/Appen China data labelling": 23,
   "news/SBS paperboard price increase": 12,
+  "news/plant-outages": 8,
   "news/supply-shocks": 7,
-  "notices/HK": 6,
-  "gnews-oil": 5,
-  "news/consumer-heat": 5,
-  "news/strikes": 5,
   "news/Evadale mill restart": 4,
+  "news/collapses": 4,
+  "gnews-oil": 3,
   "news/Hormuz reopen agreement Iran US": 3,
-  "news/collapses": 3,
-  "news/datacenters": 3,
+  "news/consumer-heat": 3,
+  "news/cyber": 3,
+  "news/recalls": 3,
+  "news/strikes": 3,
   "news/trade-rules": 3,
-  "news/Nvidia receives Nasdaq notice": 2,
-  "news/cyber": 2,
-  "news/recalls": 2,
-  "notices/NORDIC": 2,
-  "gnews-roblox": 1,
-  "news/CoreWeave missed payment": 1,
+  "gnews-roblox": 2,
+  "news/Bass Pro Sportsman's Warehouse FTC": 2,
+  "news/IREN financing": 2,
+  "news/Micron guidance fiscal second quarter": 2,
+  "news/STRC dividend rate January": 2,
+  "news/datacenters": 2,
+  "notices/FR": 2,
+  "reuters-business": 2,
   "news/Entity List Malaysia Singapore AI server": 1,
-  "news/Hafnia TORM distribution payment": 1,
-  "news/Hormuz LNG tanker": 1,
-  "news/IREN Mackenzie": 1,
-  "news/IREN financing": 1,
-  "news/Icahn Enterprises exchange offer": 1,
-  "news/Imperial Brands Altria extension": 1
+  "news/Hafnia TORM distribution payment": 1
  },
  "leads_1h": {
-  "official/new": 3,
   "rumour/new": 1
  },
  "decisions_1h": {
   "armed": 2,
-  "card_joined": 3,
-  "card_made": 15,
-  "inbox_imported": 4,
+  "inbox_imported": 5,
   "source_added": 6,
   "thesis_opened": 2
  },
  "spend_1h": {
-  "direct": [
-   1,
-   0.128
-  ],
-  "dossier": [
-   10,
-   0.025
-  ],
-  "explore": [
-   87,
-   0.204
-  ],
   "triage": [
-   134,
-   0.035
+   74,
+   0.022
   ]
  },
- "untriaged": 0,
+ "untriaged": 4,
  "missions_24h": {
   "done": 174
  },
@@ -371,7 +356,7 @@
  ],
  "allowance_usd": {
   "day": 25.69,
-  "left": 13.09,
+  "left": 13.08,
   "readers": 3.25,
   "explore": 1.57,
   "evaluate": 0.87,
@@ -390,10 +375,10 @@
    "security": 9
   },
   "now": {
-   "ready": 48,
+   "read": 58,
    "new": 63,
    "out": 34,
-   "read": 15
+   "ready": 5
   },
   "empty": {
    "link": 20,
@@ -402,14 +387,14 @@
    "source": 15,
    "seen": 13
   },
-  "waiting": 98
+  "waiting": 9
  },
- "borrow_list": 18921,
+ "borrow_list": 18924,
  "borrow_lists_abroad": {
   "HK": 705,
   "T": 748,
   "AX": 199
  },
- "disk_free_gb": 91.2,
+ "disk_free_gb": 91.1,
  "errors_since_start": {}
 }
