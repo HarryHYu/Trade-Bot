@@ -77,9 +77,18 @@ the exchange: what did the share do in the 20 sessions from the next opening, ag
 | 5 sessions | -1.3% (356, t -3.2) | **-2.0% (547, t -5.2)** | - |
 | 20 sessions | -2.8% (t -4.1) | -2.2% (t -2.7) | +1.5 / -1.1% |
 
-The halt is nearly always for a sale of new shares at a discount; those who got them sell in the days after. After costs 1.4% is left for a short, the bar was 1.5%, and among shares large enough for our shorts (38 cases) there is nothing. So: no trade, but **do not buy an Australian share
-in the week after its trading halt is lifted.**
-Over all phrases the first half says next to nothing about the second (correlation 0.16 to 0.18). What kind of notice it is, is known to everybody on the same morning. The same search runs for Hong Kong and the Nordic exchanges.
+The halt is nearly always for a sale of new shares at a discount; those who got them sell in the days after. After costs 1.4% is left for a short, the bar was 1.5%, and among shares large enough for our shorts (38 cases) there is nothing. So: no trade, but **do not buy a small Australian share
+in the week after its trading halt is lifted.** Not built into the bot: in the form it could see (title "Trading Halt", then the first opening), shares with A$3M a day and more, the only ones it may buy, lose 0.4 to 0.7% in the week (t -0.8 and -1.2).
+Over all phrases the first half says next to nothing about the second (correlation 0.16 to 0.18). What kind of notice it is, is known to everybody on the same morning. The same search was done for American filings (next section) and runs for Hong Kong and the Nordic exchanges.
+
+## Every kind of American filing since 2018, alone and in pairs, searched by machine
+
+1.9 million filings of 353 kinds from the SEC's own quarterly lists. Rule fixed first (`score_us_forms.py.txt`): each kind alone, for the first time in two years, for the third time in 60 sessions, and every pair within ten sessions; 20 sessions from the next opening against shares that swing
+as much; search in 2018 to 2021, one look at 2022 to November 2026. 510 combinations had enough cases among large, liquid shares and 739 among all from $2M a day.
+**One held among the large ones: new shares registered within ten sessions of a company report (8-K, then S-1): -9.9% (81 cases, t -3.9), then -10.5% (91, t -3.1).** The bot already shorts these, but gets out after five sessions, when only 4 points of the 10 are in. Whether ten sessions are better is being checked by somebody else before anything changes.
+Eight were kept in the two groups together. The rest did not come back (reports of officers with large holdings, prospectuses, quarterly report then prospectus: between -0.6% and +1.9% in the second period).
+**A trap for the next search:** the draft registration (DRS: -6.3%, then -8.7%, t -5.3) looks like the best find of all, and cannot be traded. It is listed under the day it was handed in secretly; the public sees it weeks later. The same goes for the SEC's letters (UPLOAD, CORRESP).
+Over all kinds the first half says little about the second (correlation 0.20 among large shares, 0.35 among all).
 
 ## Drug decisions that hang on a factory with open faults
 

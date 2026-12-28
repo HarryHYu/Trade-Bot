@@ -1,0 +1,115 @@
+# # Which SEC forms, or two forms in a row, are followed by a move? Written 13:13:38 UTC 28 December 2026 before any return was joined for this search
+# Known from before (Oct 2025 to Dec 2026 every form; seven forms and the new-share forms also in older years): new-share forms fall in wild stocks. New here: all forms in 2018-2021, two forms in a row, first time in two years, third time in 60 sessions.
+# DATA: quarterly form lists of the SEC (day, not hour), prices of 5,806 stocks still listed today (dead ones missing).
+# EVENT kinds: F = a form; A>B = form B within 10 sessions after form A (different forms); new:F = first F of the company in 504 sessions (company at least 504 sessions in the price table); 3x:F = third F within 60 sessions. One event per company and kind in 20 sessions.
+# ENTRY: opening of the session after the filing day. Price at least $5, at least $20 million a day over 20 sessions.
+# RESULT: 20 sessions, minus the average of the stocks in the same tenth of daily swing (60 days) that day; single peer gains capped at +100%.
+# SEARCH: entries 2018 to 2021; kept: 80 events, 24 months, average at least 2.0% either way, t (months) at least 3.5 (many thousands are tried). Overlaps above 70% removed.
+# CHECK: entries 2022 to November 2026, once: same direction, at least 1.5% after 0.4% costs, t at least 2.5, 60 events, and at least 1 point better than the same companies 60 sessions earlier and later.
+
+# ---- get.py
+import subprocess,os,time
+for y in range(2017,2027):
+    for q in range(1,5):
+        f=f"idx/{y}Q{q}.gz"
+        if (y==2017 and q<4) or (os.path.exists(f) and os.path.getsize(f)>1e6): continue
+        for k in range(5):
+            subprocess.run(["curl","-sS","-m","60","-A","tradebot research","-o",f,f"https://www.sec.gov/Archives/edgar/full-index/{y}/QTR{q}/form.gz"]); time.sleep(1.5)
+            if os.path.exists(f) and os.path.getsize(f)>1e6: break
+print("done",len(os.listdir("idx")))
+
+# ---- prep.py
+import numpy as np,warnings; warnings.simplefilter("ignore")
+z=np.load("../../px/px.npz"); O,C,A,V,P=[z[k].astype(float) for k in "OCAVP"]; r=np.load("../../px/roll.npz"); SW=r["SW"].astype(float); T=r["TO"].astype(float); print("SW",np.nanmedian(SW),"TO",np.nanmedian(T)); N,ND=C.shape
+O[~(O>0)]=np.nan; C[~(C>0)]=np.nan; Oa=O*A/C; Af=A.copy()
+for j in range(1,ND): m=np.isnan(Af[:,j]); Af[m,j]=Af[m,j-1]
+out={}
+for h in(5,20):
+    R=np.full((N,ND),np.nan); R[:,:ND-h+1]=Af[:,h-1:]/Oa[:,:ND-h+1]-1; out[h]=R
+Pp=np.full_like(P,np.nan); Pp[:,1:]=P[:,:-1]; To=np.full_like(T,np.nan); To[:,1:]=T[:,:-1]; S=np.full_like(SW,np.nan); S[:,1:]=SW[:,:-1]
+for nm,pmin,tmin in(("big",5,20e6),("small",1,2e6)):
+    ok=(Pp>=pmin)&(To>=tmin)&np.isfinite(S)&np.isfinite(O); res={}
+    for h in(5,20):
+        X=np.full((N,ND),np.nan); R=np.where(ok,out[h],np.nan)
+        for e in range(62,ND-h+1):
+            g=np.where(np.isfinite(R[:,e]))[0]
+            if len(g)<200: continue
+            for q in np.array_split(g[np.argsort(S[g,e])],10): y=np.minimum(R[q,e],1.); X[q,e]=R[q,e]-(y.sum()-y)/(len(q)-1)
+        res[h]=X.astype(np.float32)
+    np.savez(f"ar_{nm}.npz",x5=res[5],x20=res[20]); print(nm,np.isfinite(res[20]).sum(),np.nanmean(res[20]))
+
+# ---- ev.py
+import gzip,json,re,os,numpy as np,collections as C,bisect
+z=np.load("../../px/px.npz"); tk=[str(t) for t in z["T"]]; days=[str(d) for d in z["days"]]; IX={t:i for i,t in enumerate(tk)}; ND=len(days)
+cik=C.defaultdict(list)
+for v in json.load(open("tickers.json")).values():
+    i=IX.get(v["ticker"])
+    if i is not None: cik[int(v["cik_str"])].append(i)
+vol=np.nansum(np.nan_to_num(z["V"][:,-250:])*np.nan_to_num(z["C"][:,-250:]),1); main={c:max(L,key=lambda i:vol[i]) for c,L in cik.items()}   # one share class per company
+E=set(); n=0
+for f in sorted(os.listdir("idx")):
+    s=gzip.open("idx/"+f,"rt",encoding="latin1").read().splitlines()
+    for l in s:
+        m=re.match(r"(.{12,20}?)\s{2,}.*?\s(\d{1,10})\s+(\d{4}-?\d\d-?\d\d)\s+edgar/",l)
+        if not m: continue
+        n+=1; i=main.get(int(m[2]))
+        if i is None: continue
+        d=m[3] if "-" in m[3] else f"{m[3][:4]}-{m[3][4:6]}-{m[3][6:]}"; fo=l[:17].strip()
+        E.add((i,bisect.bisect_right(days,d),fo))
+E=[e for e in E if e[1]<ND]; c=C.Counter(e[2] for e in E); print(n,"filings,",len(E),"of ours,",len(c),"forms;",c.most_common(45))
+F=sorted(c); fi={f:i for i,f in enumerate(F)}; A=np.array(sorted((i,k,fi[f]) for i,k,f in E),np.int32); np.savez("ev.npz",A=A,F=np.array(F))
+
+# ---- search.py
+import numpy as np,sys,json,collections as C,warnings; warnings.simplefilter("ignore")
+z=np.load("../../px/px.npz"); days=np.array([str(d) for d in z["days"]]); ND=len(days); mon=np.array([int(d[:4])*12+int(d[5:7]) for d in days]); first=np.array([np.where(np.isfinite(r))[0][0] if np.isfinite(r).any() else 10**6 for r in z["C"]])
+grp=sys.argv[1] if len(sys.argv)>1 else "big"; a=np.load(f"ar_{grp}.npz"); X=a["x20"]; X5=a["x5"]; v=np.load("ev.npz"); A,F=v["A"],[str(f) for f in v["F"]]; half=int(np.searchsorted(days,"2022-01-01")); s0=int(np.searchsorted(days,"2018-01-02"))
+tot=np.bincount(A[:,2],minlength=len(F)); use=[f for f in range(len(F)) if tot[f]>=150]; us=set(use)
+by=C.defaultdict(lambda:C.defaultdict(list))
+for i,k,f in A:
+    if f in us: by[i][k].append(f)
+ev=C.defaultdict(list)                 # kind -> (i,k)
+for i,D in by.items():
+    last={}; hist=C.defaultdict(list)
+    for k in sorted(D):
+        fs=sorted(set(D[k])); 
+        for f in fs:
+            ev[(f,)].append((i,k))
+            if (f not in last or k-last[f]>504) and k-504>=max(first[i],0): ev[("new",f)].append((i,k))
+            h=hist[f]; h.append(k)
+            if len(h)>=3 and k-h[-3]<=60: ev[("3x",f)].append((i,k))
+            for g,l in last.items():
+                if g!=f and 0<k-l<=10: ev[(g,f)].append((i,k))
+        for f in fs: last[f]=k
+def thin(L):
+    keep=[];l=(-1,-99)
+    for i,d in L:
+        if i!=l[0] or d-l[1]>=20: keep.append((i,d)); l=(i,d)
+    return np.array(keep)
+def nm(k): return F[k[0]] if len(k)==1 else f"{k[0]}:{F[k[1]]}" if isinstance(k[0],str) else f"{F[k[0]]} > {F[k[1]]}"
+def stat(e,M=X,sh=0):
+    if len(e)==0: return 0,0,np.nan,np.nan,np.nan,0
+    d=e[:,1]+sh; g=(d>=0)&(d<ND); e=e[g]; d=d[g]; x=M[e[:,0],d]; g=np.isfinite(x); x=x[g].astype(float); m=mon[d[g]]
+    if len(x)<30: return len(x),0,np.nan,np.nan,np.nan,0
+    mu=x.mean(); u,inv=np.unique(m,return_inverse=True); s=np.bincount(inv,x-mu); return len(x),len(u),mu*100,mu/(np.sqrt((s**2).sum())/len(x)),100*np.median(x),100*(x>0).mean()
+res=[];S={}
+for k,L in ev.items():
+    if len(L)<150: continue
+    e=thin(sorted(L)); S[k]=e; h=e[(e[:,1]>=s0)&(e[:,1]<half)]
+    if len(h)<80: continue
+    s=stat(h)
+    if s[0]>=80 and s[1]>=24: res.append((k,s))
+t=np.array([r[1][3] for r in res]); print(grp,"kinds tried",len(res),"t spread",t.std().round(2),"|t|>=3.5:",(abs(t)>=3.5).sum())
+K=sorted([r for r in res if abs(r[1][3])>=3.5 and abs(r[1][2])>=2.0],key=lambda r:-abs(r[1][3])); kept=[];sets=[]
+for k,s in K:
+    q={tuple(x) for x in S[k] if s0<=x[1]<half}
+    if any(len(q&o)>.7*min(len(q),len(o)) for o in sets): continue
+    kept.append((k,s)); sets.append(q)
+print("kept",len(kept),"of",len(K))
+for k,s in kept:
+    c=S[k][S[k][:,1]>=half]; b=stat(c); e5=stat(c,X5); p=stat(c,X,-60); q=stat(c,X,60)
+    print(f"{nm(k):34s} SEARCH n {s[0]:4d} {s[2]:+5.1f}% t {s[3]:+4.1f} | CHECK n {b[0]:4d} {b[2]:+5.1f}% t {b[3]:+4.1f} middle {b[4]:+5.1f} | 5 sessions {e5[2]:+4.1f}% t {e5[3]:+4.1f} | same names 60 earlier {p[2]:+4.1f} later {q[2]:+4.1f}")
+r=[];
+for k,s in res:
+    b=stat(S[k][S[k][:,1]>=half])
+    if b[0]>=80: r.append((s[2],b[2],s[3],b[3]))
+r=np.array(r); print("both halves",len(r),"correlation averages",np.corrcoef(r[:,0],r[:,1])[0,1].round(2),"t",np.corrcoef(r[:,2],r[:,3])[0,1].round(2))

@@ -34,3 +34,12 @@ Where others can step in front, the move comes before the day, and on the day th
 
 Three right out of five would be chance. Results are filled in below as they come.
 
+## Where being small should help: company offers that take small holders first (28 Dec, 13:20 UTC)
+
+Rule written before the prices: buy up to 99 shares (at most $800) of a company that offers to buy its own shares back and takes holders of fewer than 100 first, hand them all in. Needed: +2% on average, 40 cases, 80% carried out,
+and +1% still without the five best. **166 offers since 2016, 114 with prices: +3.9% on average, half of them above +2.9%, 98% carried out, but only +0.4% without the five best: failed, narrowly** (one odd case decides it: with an offer paid in
+preferred shares left out it is +1.2%). That is $11 a time, and minus $24 with a $35 broker fee.
+- **The gain sits where the share trades 2% or more below the LOWEST offer price: 18 cases, all 18 paid** (half above +6.0%); the other 96 averaged 0.0%. Not proven: too few, three tiny companies carry the average, and at least one case without a price failed.
+- **Split-offs** (a parent swaps its own shares for a daughter's at a discount, small holders first): +9.8% on average, 12 cases with prices since 2009, below the 40 needed. The best lead of the three: act on paper when the next one is filed.
+- Small holders paid out before a reverse split: 8 cases, half above +3.8%, one -64% (Anebulo dropped its plan because small holders crowded in).
+- Buying and simply holding over the end of the offer earns nothing (-0.2%, 112 cases), so our simulator, which can only buy and sell, cannot earn this. On paper today: SEER ($1.95 against at least $2.05, ends 29 Dec), about $9 on 99 shares.
