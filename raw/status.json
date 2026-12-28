@@ -1,38 +1,38 @@
 {
- "at": "2026-12-28T06:23:11",
+ "at": "2026-12-28T06:53:11",
  "started": "2026-12-25T23:21:11",
  "code": "7ffd3c4c6d",
  "items_24h": {
-  "news/consumer-heat": 76,
-  "news/cyber": 56,
-  "news/oil-supply": 47,
-  "news/supply-shocks": 45,
-  "news/trade-rules": 37,
+  "news/consumer-heat": 78,
+  "news/cyber": 69,
+  "news/oil-supply": 48,
+  "news/supply-shocks": 44,
   "news/box-office": 36,
-  "news/chips": 32,
-  "news/strikes": 30,
-  "reuters-business": 28,
+  "news/trade-rules": 36,
+  "news/chips": 33,
+  "news/strikes": 29,
+  "reuters-business": 29,
   "gnews-oil": 25,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
   "news/fda": 22,
   "news/recalls": 22,
+  "news/UKMTO tanker struck": 19,
   "news/Bass Pro Sportsman's Warehouse FTC": 18,
   "gnews-roblox": 17,
-  "news/UKMTO tanker struck": 17,
   "news/ebola": 17,
-  "news/IREN financing": 16,
   "news/plant-outages": 16,
+  "news/IREN financing": 15,
   "news/MidCap Financial Investment Ares Capital": 14,
+  "news/UKMTO tanker struck Hormuz": 13,
   "news/outbreaks": 13,
-  "news/UKMTO tanker struck Hormuz": 12,
-  "news/MidCap Financial special dividend Ares": 11
+  "news/UKMTO tanker Hormuz": 11
  },
  "leads_24h": {
   "data/reviewed": 4,
   "evaluated/dismissed": 3,
-  "official/reviewed": 23,
+  "official/reviewed": 24,
   "rumour/reviewed": 1,
   "witness/reviewed": 1
  },
@@ -41,7 +41,7 @@
   "card_made": 140,
   "card_read": 24,
   "card_repeat": 13,
-  "evaluated": 31,
+  "evaluated": 32,
   "lead_dismissed": 3,
   "proposed": 1,
   "read_twice": 3,
@@ -58,8 +58,8 @@
    0.272
   ],
   "evaluate": [
-   31,
-   1.064
+   32,
+   1.088
   ],
   "explore": [
    1339,
@@ -98,51 +98,51 @@
    0.006
   ],
   "triage": [
-   714,
-   0.22
+   734,
+   0.227
   ]
  },
  "items_1h": {
+  "news/cyber": 14,
   "news/chips": 5,
-  "news/cyber": 3,
+  "news/collapses": 4,
+  "news/datacenters": 3,
   "news/oil-supply": 3,
   "gnews-roblox": 2,
   "news/Bass Pro Sportsman's Warehouse FTC": 2,
   "news/Megaspeed indictment": 2,
-  "news/UKMTO tanker Hormuz": 2,
-  "news/supply-shocks": 2,
-  "news/warnings": 2,
-  "reuters-business": 2,
+  "news/UKMTO tanker struck": 2,
+  "news/consumer-heat": 2,
   "gnews-oil": 1,
-  "news/CoreWeave missed payment": 1,
-  "news/Gigabyte Nvidia export review": 1,
-  "news/Imperial Brands Altria extension": 1,
-  "news/Japan Tobacco Imperial": 1,
+  "news/ByteDance data centre loans Johor": 1,
+  "news/CoreWeave loan pricing": 1,
+  "news/Hormuz LNG tanker": 1,
+  "news/IREN at-the-market increase": 1,
   "news/Myer AGM trading update": 1,
-  "news/Nscale financing": 1,
-  "news/Nvidia Nasdaq deficiency": 1,
-  "news/Nvidia Nasdaq deficiency notice": 1,
+  "news/Search: Nscale financing Nvidia guarante": 1,
+  "news/TD3C VLCC rate": 1,
   "news/TeraWulf equity offering": 1,
-  "news/UKMTO tanker struck": 1,
+  "news/UKMTO tanker Hormuz": 1,
   "news/UKMTO tanker struck Hormuz": 1,
-  "news/animal-disease": 1,
-  "news/biotech": 1,
-  "news/box-office": 1
+  "news/box-office": 1,
+  "news/critical-minerals": 1,
+  "news/diesel crack spread": 1,
+  "news/outbreaks": 1
  },
  "leads_1h": {
   "official/reviewed": 1
  },
  "decisions_1h": {
-  "evaluated": 1
+  "evaluated": 2
  },
  "spend_1h": {
   "evaluate": [
-   1,
-   0.025
+   2,
+   0.049
   ],
   "triage": [
-   37,
-   0.011
+   48,
+   0.015
   ]
  },
  "untriaged": 1,
@@ -257,10 +257,10 @@
  ],
  "allowance_usd": {
   "day": 25.69,
-  "left": 23.19,
+  "left": 23.16,
   "readers": 5.14,
   "explore": 4.72,
-  "evaluate": 1.57,
+  "evaluate": 1.55,
   "research": 9.24,
   "review": 1.28
  },
@@ -292,11 +292,11 @@
   },
   "waiting": 109
  },
- "borrow_list": 18724,
+ "borrow_list": 18754,
  "disk_free_gb": 92.2,
  "errors_since_start": {
-  "tradebot.collectors._safe_page:250 WARNING": 35,
-  "tradebot.telegram.listen_forever:484 ConnectError": 33,
+  "tradebot.collectors._safe_page:250 WARNING": 38,
+  "tradebot.telegram.listen_forever:484 ConnectError": 34,
   "tradebot.collectors.run_all:230 WARNING": 17,
   "tradebot.earnings.implied_move:62 WARNING": 4,
   "tradebot.telegram.listen_forever:470 WARNING": 3,
