@@ -18,7 +18,7 @@ import httpx
 from pydantic import BaseModel, Field, create_model
 from sqlalchemy import func
 
-from . import cards, company, datatools, notices, papers, pulse
+from . import cards, company, datatools, depends, notices, papers, pulse
 from .config import get_settings, load_yaml
 from .db import Card, Item, Lead, Mission, select, session, utcnow
 from .llm import CutShort, claude
@@ -144,11 +144,12 @@ EXPLORER_TOOLS: list[dict[str, Any]] = [
      "input_schema": {"type": "object", "properties": {"appid": {"type": "integer"}}, "required": ["appid"]}},
     pulse.TOOL,
     notices.TOOL,
+    depends.TOOL,
     company.TOOL,
     *datatools.TOOL_DEFS,
 ]
 _FUNCS = {"news_search": news_search, "gdelt_search": gdelt_search, "fetch_url": fetch_url, "steam_players": steam_players, "whats_moving": pulse.whats_moving,
-          "company_notices": notices.company_notices, "company": company.company}
+          "company_notices": notices.company_notices, "company": company.company, "who_depends_on": depends.who_depends_on}
 
 
 def run_tool(name: str, inp: dict[str, Any]) -> str:
@@ -213,7 +214,9 @@ How:
 - Then ask what follows from it, step by step: who pays for this, who sells more, who is stuck, who has to replace, insure, refund or hoard something? Walk along
   the chain until you reach a company that is listed somewhere, on any exchange in the world. If you reach none, report the find all the same.
 - Then ask who it is BIG for. The first name that comes to mind is nearly always a giant to whom it is nothing: of the first finds the desk read, nearly half were true and failed
-  on that alone. Put the companies along the chain through `company`, with the money at stake, and walk on to the small one: the only supplier, the customer who has no other, the
+  on that alone. So before you think of a company yourself, give the name of whoever it happened to to `who_depends_on`: it finds the listed companies that wrote in their own reports how much of
+  their business hangs on that name. The trouble at one data centre firm was pinned on Dell and Caterpillar by our scouts, while a landlord nobody named had 90% of its sales from it. As a rule of thumb one
+  plant, one customer, one recall matters only to a company worth less than twenty times the money at stake. Then put the companies along the chain through `company`, with that money, and walk on to the small one: the only supplier, the customer who has no other, the
   landlord, the lender, the maker of the one part, the rival next door, in whatever country it is listed. What happens in one country is often bigger for a company in another,
   and nobody has written that down.
 - Try to break it before you report it: is it really new, is it really this company, has somebody already paid for it?
@@ -228,7 +231,7 @@ surprising even if it leads somewhere new. Search many different phrasings, and 
 `country` and `days`, `company_notices`); use fetch_url on the best results and follow their links, PDFs too. In a long report never turn pages: `find` takes you to the passage. Note every listed company that is touched, on any exchange, and how. If it is touched
 through another company as its supplier, customer, lender, landlord or owner, look up how much: which share of its own
 sales, loans or profit hangs on that company, with the source. If you cannot find it, write "size not found"; never
-estimate it. For a rival, name the product or market where the two compete. Do not stop at the big name: put the companies along the chain through
+estimate it. For a rival, name the product or market where the two compete. Do not stop at the big name: ask `who_depends_on` with the name of whoever it happened to, then put the companies along the chain through
 `company`, with the money at stake, and look for the one it is big for, however small and wherever it is listed."""
 
 RULES = """

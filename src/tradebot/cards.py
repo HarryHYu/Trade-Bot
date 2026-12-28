@@ -313,7 +313,7 @@ separated by |. Try other words for the same thing before you call it missing, a
 
 The size, in this order: (1) the amount of money this very event moves, and which paper says so; (2) if shares are to be sold, issued or come free: how many there
 are, times the price; (3) no amount anywhere: the share of its sales, loans or profit that hangs on it (its sales in that country, with that product, to that
-customer). (3) is an answer too, not a "not found". Then give the amount to `company` (add `currency` if it is not in dollars) for its share of sales and of
+customer): `who_depends_on` with that customer's name finds the companies that say it themselves. (3) is an answer too, not a "not found". Then give the amount to `company` (add `currency` if it is not in dollars) for its share of sales and of
 market value and the days of trading it equals. Never use an exchange rate out of an article, and never the size of something else because you found that instead.
 
 Never guess and never work a number out of nothing. If you cannot find it, write "not found" and name the places you opened. Give the web address and the date with

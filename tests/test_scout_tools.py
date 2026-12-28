@@ -4,7 +4,7 @@ import datetime as dt
 import httpx
 import pytest
 
-from tradebot import company, datatools, db, explore, market, notices, papers, simbroker, sources
+from tradebot import company, datatools, db, depends, explore, market, notices, papers, simbroker, sources
 from tradebot.db import Item, session, utcnow
 
 
@@ -221,3 +221,30 @@ def test_a_name_with_its_symbol_and_a_day_long_ago(monkeypatch):
     monkeypatch.setattr(market, "name", lambda s: "TYM")
     out = company.company("TYM 002900.KS", since=(day - dt.timedelta(days=300)).strftime("%Y-%m-%d"))
     assert out.startswith("002900.KS: TYM") and "since the last close before" in out and "+25.0%" in out and "further back" not in out
+
+
+def _hit(who, cik, form="10-K", day="2026-02-20", doc="a.htm", kind=None):
+    return {"_id": f"0000000000-26-00000{cik}:{doc}", "_source": {"ciks": [str(cik)], "display_names": [f"{who} (CIK 000000000{cik})"], "form": form, "file_type": kind or form, "file_date": day}}
+
+
+def test_who_depends_on(monkeypatch):
+    hits = [_hit("BIG SHOP CORP  (BIG)", 1), _hit("SMALL SITES INC  (SML)", 2), _hit("OLD HAND PLC  (OLD)", 3), _hit("Nscale Ltd", 4), _hit("PRIVATE LANDLORD LLC", 5), _hit("SHUT CO  (SHT)", 6)]
+    text = {"/1/": "We compete with Nscale and others for 40% of customers.", "/3/": "Before that she served as director of Nscale. Nothing else.",
+            "/2/": "The land is large. One customer (Nscale Ward LLC (\u201cNscale\u201d)) accounted for 89.6 % and 88.4 % of total revenues. In 2024 it was 100%. " + "Nscale is a customer. " * 900,
+            "/5/": "Nscale is our tenant under a lease of ten years"}
+
+    def paper(url, hour):
+        if "/6/" in url:
+            raise OSError
+        return next(v for k, v in text.items() if k in url)
+    monkeypatch.setattr(depends.datatools, "_efts", lambda ask, turns=3: {"hits": hits, "total": {"value": 6}} if "customers" not in ask["q"] else None)
+    monkeypatch.setattr(depends.datatools, "_sec_text", paper)
+    monkeypatch.setattr(company, "short", lambda s, since=None: f"worth of {s}")
+    lines = depends.who_depends_on(' "Nscale" ').splitlines()
+    assert lines[0].startswith("5 companies name") and lines[1].startswith("- 89.6% | SMALL SITES INC  (SML) | worth of SML") and "accounted for 89.6 %" in lines[2]
+    assert lines[3].startswith("- no per cent | PRIVATE LANDLORD") and "BIG SHOP" in lines[5] and "OLD HAND" in lines[5] and "SHUT CO" in lines[6] and "did not answer" in lines[7]
+    monkeypatch.setattr(depends.datatools, "_efts", lambda ask, turns=3: None)
+    assert "did not answer" in depends.who_depends_on("Nscale")
+    monkeypatch.setattr(depends.datatools, "_efts", lambda ask, turns=3: {"hits": [], "total": {"value": 0}})
+    assert "Only companies listed in America" in depends.who_depends_on("Kioti") and depends.who_depends_on(None).startswith("name:")
+    assert "who_depends_on" in explore.FREE_SYSTEM and "who_depends_on" in explore._FUNCS and any(t["name"] == "who_depends_on" for t in explore.EXPLORER_TOOLS)
