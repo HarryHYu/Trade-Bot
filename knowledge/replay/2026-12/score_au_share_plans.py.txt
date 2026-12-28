@@ -1,0 +1,68 @@
+
+# ===== RULE.md
+# # Australian share purchase plans. Written 13:06:58 UTC 28 December 2026 before any return was computed for these cases
+# Companies let every small holder buy up to A$30,000 of new shares, usually at a discount. Many sell the shares at once. Question: is the share cheap once they are done?
+# DATA: all ASX headlines since 2015 (cached), price table of the escrow test (1,527 names, dead ones partly missing).
+# CASE: headline with "share purchase plan" or "SPP" and one of: result, complet, clos(e/es/ed/ure) + (not "closing date", not extension, reminder, "opens", "early close" notices before the end), oversubscribed, outcome. First such headline per company, then 60 sessions of rest.
+# ISSUE DAY: first headline with "Appendix 2A", "Appendix 3B", "quotation of securities" of that company from the day of the headline to 10 sessions later; none = 4 sessions after the headline.
+# MAIN TRADE: buy at the opening of the 3rd session after the issue day, sell at the close of the 20th session. Turnover (20 sessions before) at least A$1 million a day.
+# AGAINST: average of all other names of the table with 1/3 to 3 times its turnover, no funds, one name's gain capped at +200%. Costs 0.8%.
+# t: cases of one month count as one group.
+# PASS (all): +2.0% after costs, t 2.7, 150 cases, both halves positive, entries since 1 January 2024 positive, false dates (60 sessions earlier) at least 1 point lower, and the group we could trade (A$3M a day, A$1.50) at least +1.5% after costs.
+# SECOND LOOK (needs t 3.0): buy at the opening after the headline. Path by day -20 to +30 around the issue day: description only.
+# GUESS: under +1%. The private holder cannot hedge, but the dates are public and anybody may buy.
+
+# ===== t_all.py
+import json,os,re,sys,collections as C,numpy as np,datetime as D,bisect,warnings; warnings.simplefilter("ignore")
+A="../asxescrow/data/"; z=np.load("../aufactory/mat.npz"); NM=[str(s) for s in z["names"]]; IX={s:i for i,s in enumerate(NM)}; days=[str(d) for d in z["days"]]; ND=len(days)
+O,Cl,V,DV=z["O"].copy(),z["C"].copy(),z["V"].copy(),np.nan_to_num(z["DIV"].copy()); O[~(O>0)]=np.nan; Cl[~(Cl>0)]=np.nan; V=np.nan_to_num(V)
+ti=[str(x) for x in z["title"]]; kd=[str(x) for x in z["kind"]]; FUND=re.compile(r"\b(fund|trust|etf|income|investment|investments|funds|index|bond|credit)\b",re.I); fund=np.array([bool(FUND.search(a)) or b!="EQUITY" for a,b in zip(ti,kd)])
+T=np.nan_to_num(Cl*V); CT=np.cumsum(T,1); CF=Cl.copy()
+for j in range(1,ND): m=np.isnan(CF[:,j]); CF[m,j]=CF[m,j-1]
+first=np.array([np.where(np.isfinite(Cl[i]))[0][0] if np.isfinite(Cl[i]).any() else 10**6 for i in range(len(NM))]); fac=np.ones_like(CF); fac[:,1:]=CF[:,1:]/CF[:,:-1]; fac=np.nan_to_num(fac,nan=1.)
+nc=json.load(open(A+"newcode.json"))
+rows=[]
+for f in sorted(os.listdir(A+"ann")): rows+=[(r[1],r[0],r[2]) for r in json.load(open(A+"ann/"+f))["rows"]]
+rows.sort(); print(len(rows),"headlines",rows[0][0],rows[-1][0])
+def cur(s):
+    v=nc.get(s) if isinstance(nc,dict) else None; return s if s in IX else (v if isinstance(v,str) else (v[0] if v and isinstance(v,list) and isinstance(v[0],str) else s))
+P=re.compile(r"share purchase plan|\bSPP\b",re.I); Y=re.compile(r"result|complet|clos(e|es|ed|ure)\b|oversubscri|outcome",re.I); N=re.compile(r"closing date|exten|reminder|opens?\b|early|cleans|booklet|letter|prospectus|offer document|withdraw|update to|to close",re.I); I2=re.compile(r"appendix 2a|appendix 3b|quotation of securities",re.I)
+def syd(t): d=D.datetime.fromisoformat(t[:19])+D.timedelta(hours=10.5); return str(d.date()),d.strftime("%H:%M")
+iss=C.defaultdict(list); ev=C.defaultdict(list)
+for t,s,h in rows:
+    if I2.search(h): iss[s].append(syd(t)[0])
+    if P.search(h) and Y.search(h) and not N.search(h): ev[s].append((syd(t),h))
+cases=[];nop=0
+for s,L in ev.items():
+    last=-99
+    i=IX.get(cur(s))
+    for (d,hm),h in L:
+        k=bisect.bisect_left(days,d)
+        if k-last<60: continue
+        last=k
+        if i is None: nop+=1; continue
+        q=[x for x in iss[s] if d<=x and bisect.bisect_left(days,x)-k<=10]; j=bisect.bisect_left(days,q[0]) if q else k+4
+        cases.append(dict(s=s,i=i,k=k,after=hm>"10:00",issue=j,found=bool(q),h=h))
+print("cases",len(cases),"without prices",nop,"issue day found",np.mean([c["found"] for c in cases]).round(2))
+def one(c,e,x,mn):
+    i=c["i"]
+    if e<80 or x>=ND or not np.isfinite(O[i,e]) or V[i,e]<=0 or e-first[i]<60: return None
+    to=(CT[i,e-1]-CT[i,e-21])/20
+    if to<mn: return None
+    t=(CT[:,e-1]-CT[:,e-21])/20; ok=~fund&(t>=to/3)&(t<=to*3)&np.isfinite(O[:,e])&(V[:,e]>0)&(e-first>=60); ok[i]=False; f=fac[:,e+1:x+1]; ok&=(f.max(1)<4)&(f.min(1)>.25) if x>e else ok
+    if not ok[[]].size and ok.sum()<10: return None
+    if x>e and (fac[i,e+1:x+1].max()>4 or fac[i,e+1:x+1].min()<.25): return None
+    r=(CF[:,x]+DV[:,e+1:x+1].sum(1))/O[:,e]-1; return dict(m=days[e][:7],d=days[e],s=c["s"],x=r[i]-np.minimum(r[ok],2).mean(),own=r[i],to=to,px=CF[i,e-1])
+def show(n,L,cost=.008):
+    if len(L)<5: return print(n,len(L))
+    v=np.array([a["x"] for a in L])-cost; g=C.defaultdict(float)
+    for a,b in zip(L,v): g[a["m"]]+=b-v.mean()
+    print(f"{n:44s} n {len(v):4d} net {100*v.mean():+.2f}% t {v.mean()/(sum(q*q for q in g.values())**.5/len(v)):+.1f} middle {100*np.median(v):+.2f}% right {100*(v>0).mean():.0f}% | share alone {100*np.mean([a['own'] for a in L]):+.1f}%")
+def go(off,shift=0,h=20,mn=1e6): return [r for c in cases if (r:=one(c,(c["issue"]+3 if off=="issue" else c["k"]+(1 if c["after"] else 0))-shift,(c["issue"]+3 if off=="issue" else c["k"]+(1 if c["after"] else 0))-shift+h-1,mn))]
+M=go("issue"); show("MAIN",M); show("  first half to 2020",[a for a in M if a["d"]<"2021"]); show("  from 2021",[a for a in M if a["d"]>="2021"]); show("  since 2024",[a for a in M if a["d"]>="2024"]); show("  ours A$3M, A$1.50",[a for a in M if a["to"]>=3e6 and a["px"]>=1.5]); show("  false dates -60",go("issue",60)); show("second look: opening after the headline",go("k")); show("  false dates",go("k",60))
+for h in (5,10,40): show(f"  main, {h} sessions",go("issue",0,h))
+# path
+c1=[c for c in cases if c["issue"]-21>=80 and c["issue"]+31<ND and (CT[c["i"],c["issue"]-1]-CT[c["i"],c["issue"]-21])/20>=1e6]; W=np.full((len(c1),51),np.nan); lf=np.log(np.clip(fac,.25,4))
+for a,c in enumerate(c1):
+    e=c["issue"]; to=(CT[c["i"],e-1]-CT[c["i"],e-21])/20; t=(CT[:,e-1]-CT[:,e-21])/20; ok=~fund&(t>=to/3)&(t<=to*3); ok[c["i"]]=False; W[a]=lf[c["i"],e-20:e+31]-lf[ok][:,e-20:e+31].mean(0)
+cum=np.cumsum(np.nanmean(W,0))*100; print("path, sum % from day -20, n",len(c1),{d-20:round(float(cum[d]),1) for d in range(0,51,3)}); import json as J; J.dump(M,open("main_all.json","w"),default=float)

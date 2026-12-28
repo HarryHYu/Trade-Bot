@@ -1,0 +1,129 @@
+# ===== RULE.md
+# # RULE: Japanese shareholder perks (written 2026-12-28 13:04 UTC, before any price file was downloaded; sha256 in RULE.sha256)
+# Honest note: the pages of the 2015 list print closing prices of mid-March to early April 2014 next to each name. About ten such lines were on my
+# screen while I looked at how the page is built (they showed the fall on the first day without rights). They are not stored or used; the dates and numbers below come from the task, not from them.
+# 
+# ## 1. Lists (no prices)
+# - K15 = full list of perk companies by record month, kabutore.biz, "data of 25 June 2015", 1,210 companies, still contains companies that were delisted later.
+# - NOW = full list by record day, 96ut.com, 28 Dec 2026. Only month-end record days are used (15th/20th are left out).
+# - SEN = the 96ut.com owner's own record of every perk he took, by record date, 2010 to 2026 (2,583 lines): what a practical perk hunter really wanted, year by year.
+# - web.archive.org could not be reached, minkabu.jp answers 403: older popularity rankings are therefore not used.
+# ## 2. Record dates
+# - Months M = Feb, Mar, Jun, Aug, Sep, Dec, record day = month end, years Y = 2012 to 2026.
+# - Sessions = days on which 1306.T has a price and volume at Yahoo. B = last session of the month. L (last day with rights) = B-3 sessions up to June 2019 (settlement in 3 days),
+#   B-2 sessions from August 2019 (settlement in 2 days). Checked against the calendar of 96ut.com for 2016 to 2026.
+# ## 3. Two tests, no others
+# - TEST 1 "all": share is in for (M,Y) if a) it is on K15 for M, and (for Y >= 2017) also still on NOW for M; or b) it is in SEN for month M in Y-1 or Y-2.
+#   Companies that are only on NOW are left out: the start date of their perk is unknown and the jump on the day of its announcement would be smuggled in.
+#   Known weakness: "still on NOW" uses later knowledge. Check beside it: K15 alone, without that condition.
+# - TEST 2 "popular": share is in for (M,Y) if it is in SEN for month M in Y-1 or Y-2. Only knowledge from before the period.
+# ## 4. Trade
+# - Buy at the opening of session L-30, sell at the close of L. The right goes to who holds overnight after L, so NO dividend and NO present of that date is earned.
+# - Return = split-adjusted, dividends with an ex-day inside the holding time counted (own and comparison alike).
+# - Costs 0.3% there and back, taken off the perk share only.
+# - Turnover: median of close x volume over sessions L-70 to L-31 at least 100 million yen, at least 35 of the 40 days with a price; price and volume present on L-30 and L.
+# ## 5. Comparison
+# - Pool = domestic common shares (Prime, Standard, Growth) on the JPX list of 30 Nov 2026 that are on NONE of the lists (K15, NOW, SEN, ended in the last year).
+# - Same turnover rule. Size = close of L-31 x newest share count (both split-adjusted). |ln size ratio| <= ln 3 and |ln turnover ratio| <= ln 3; the 10 nearest by the sum of squares; at least 5, else the case is dropped and counted.
+#   No share count: turnover alone. Comparison = plain average of the 10, same opening, same close, no costs.
+# - Beside it: against 1306.T (TOPIX fund).
+# - Data errors: a share with a one-day change above +60% or below -45% between L-30 and L+20 is left out for that date and counted.
+# ## 6. Number that decides
+# - Excess = perk share - comparison - 0.3%. Average per record date (at least 5 cases), then the plain average over the record dates; t = that average / (standard deviation / root of number of record dates).
+# - Beside it: average over all cases with record dates as groups; t with neighbouring dates allowed to be related (one lag).
+# ## 7. False dates
+# - Same shares, same rule, with L moved 60 and 90 sessions earlier (turnover, size, comparison measured anew). A false case is dropped if another own record date (month end, its months on K15/NOW/SEN) has its L between the false buying day and 20 sessions after the false L.
+# ## 8. PASS, each test alone, ALL needed
+# average at least +2.0%; t at least 3.0 (two tests); at least 70% of record dates above zero; record dates 2022 to 2026 at least +1.5%; both false dates at least 1.5 points lower.
+# ## 9. Afterwards (second half of the pattern, cannot rescue the first)
+# - From the opening of L+1 (first day without rights) to the close of L+10 and L+20, against the same comparison, no costs. Holds if L+20 is at most -1.0% with t at most -3.0.
+# - "More than the dividend": close of L to opening of L+1 and close of L to close of L+20 with the dividend added back, against the comparison.
+# ## 10. Afterwards only described, never used to choose: day-by-day path L-60 to L+20; months; years; size.
+# ===== code/main.py
+import numpy as np,json,collections as C,sys,warnings; warnings.simplefilter("ignore")
+B="/tmp/claude-0/s/995571481561/scratchpad/tests/japan_perks/"; Z=np.load(B+"px.npz"); T=[str(x) for x in Z["T"]]; TI={c:i for i,c in enumerate(T)}; DAYS=[str(x) for x in Z["DAYS"]]; N=len(DAYS)
+O,CL,V,A,S=(Z[k].astype("f8") for k in("O","C","V","A","S")); F=A/CL; TV=np.where(np.isfinite(CL),CL*V,np.nan)
+L0=json.load(open(B+"lists.json")); U=json.load(open(B+"universe.json")); MS=(2,3,6,8,9,12)
+K15={int(m):set(v) for m,v in L0["k15"].items()}; NOW=C.defaultdict(set)
+for t,v in L0["now"].items():
+    if t.endswith("月末"): NOW[int(t[:-2])]=set(v)
+import calendar
+SEN=C.defaultdict(set)
+for c,nm,d,_ in L0["sen"]:
+    y,m,dd=int(d[:4]),int(d[5:7]),int(d[8:])
+    if dd>=calendar.monthrange(y,m)[1]-3: SEN[(m,y)].add(c)     # month-end record days
+OWN=C.defaultdict(set)
+for m in range(1,13):
+    for c in K15.get(m,set())|NOW[m]|set().union(*[SEN[(m,y)] for y in range(2010,2027)]): OWN[c].add(m)
+def Lidx(y,m):
+    b=[i for i,d in enumerate(DAYS) if d[:7]==f"{y}-{m:02d}"]
+    if not b: return None
+    if (y,m)==(2026,12): return IX.get("2026-12-28")
+    return b[-1]-(3 if (y,m)<=(2019,6) else 2)
+IX={d:i for i,d in enumerate(DAYS)}; LL={(y,m):Lidx(y,m) for y in range(2011,2027) for m in range(1,13)}
+POOL=np.array([TI[c] for c in U["pool"] if c in TI]); M=TI["1306"]
+def turn(e): W=TV[:,e-40:e]; t=np.nanmedian(W,axis=1); t[np.isfinite(W).sum(1)<35]=np.nan; return t   # e = entry index; 40 sessions before the day before... see TO()
+def panel(l,main=True):
+    """everything measured for a (true or false) last day l"""
+    e=l-30; W=TV[:,e-40:e]; to=np.nanmedian(W,axis=1); to[np.isfinite(W).sum(1)<35]=np.nan; sz=CL[:,e-1]*S
+    hi=min(l+20,N-1); r=CL[:,e-1:hi+1]; r=r[:,1:]/r[:,:-1]-1; bad=(np.nanmax(r,axis=1)>.6)|(np.nanmin(r,axis=1)<-.45)
+    ok=(to>=1e8)&~bad&np.isfinite(O[:,e])&np.isfinite(CL[:,l])&(V[:,e]>0)&(V[:,l]>0)
+    ret=lambda a,oa,b: CL[:,b]*F[:,b]/((O if oa else CL)[:,a]*F[:,a])-1 if b<N else np.full(len(T),np.nan)
+    R=dict(run=ret(e,1,l),gap=O[:,l+1]*F[:,l+1]/(CL[:,l]*F[:,l])-1 if l+1<N else np.full(len(T),np.nan),a10=ret(l+1,1,l+10) if l+10<N else np.full(len(T),np.nan),a20=ret(l+1,1,l+20) if l+20<N else np.full(len(T),np.nan),d20=ret(l,0,l+20) if l+20<N else np.full(len(T),np.nan))
+    pre=(to>=1e8)&np.isfinite(CL[:,e-1]); return dict(l=l,e=e,to=to,sz=sz,ok=ok,bad=bad&pre,pre=pre,R=R)
+def peers(P,i):
+    p=POOL[P["ok"][POOL]]; dt=np.log(P["to"][p]/P["to"][i]); q=np.abs(dt)<=np.log(3); d=dt**2
+    if np.isfinite(P["sz"][i]):
+        ds=np.log(P["sz"][p]/P["sz"][i]); q&=np.abs(ds)<=np.log(3); d=d+ds**2
+    p=p[q]; return p[np.argsort(d[q],kind="stable")[:10]] if len(p)>=5 else None
+def member(test,y,m):
+    s=SEN[(m,y-1)]|SEN[(m,y-2)]
+    if test=="popular": return s
+    k=K15.get(m,set())
+    return k if test=="k15" else (k if y<=2016 else k&NOW[m])|s
+def cases(test,shift=0):
+    out=[]; cnt=C.Counter()
+    for y in range(2012,2027):
+        for m in MS:
+            l=LL[(y,m)]
+            if l is None or l>=N: continue
+            P=panel(l-shift)
+            for c in sorted(member(test,y,m)):
+                cnt["listed"]+=1
+                if c not in TI: cnt["no price file"]+=1; continue
+                i=TI[c]
+                if shift and any(P["e"]<=LL[(yy,mm)]<=P["l"]+20 for mm in OWN[c] for yy in (y-1,y) if LL[(yy,mm)] is not None): cnt["own other date"]+=1; continue
+                if P["bad"][i]: cnt["data error/jump"]+=1; continue
+                if not P["ok"][i]: cnt["turnover or no price"]+=1; continue
+                p=peers(P,i)
+                if p is None: cnt["no peers"]+=1; continue
+                cnt["used"]+=1; rec=dict(c=c,y=y,m=m,to=P["to"][i],sz=P["sz"][i],np=len(p))
+                for k,R in P["R"].items(): rec[k]=R[i]-np.nanmean(R[p]); rec["raw_"+k]=R[i]; rec["tpx_"+k]=R[i]-R[M]
+                out.append(rec)
+    return out,cnt
+COST=.003
+def bydate(X,k,cost=COST,mn=5):
+    g=C.defaultdict(list)
+    for r in X:
+        if np.isfinite(r[k]): g[(r["y"],r["m"])].append(r[k]-cost)
+    return {d:np.mean(v) for d,v in sorted(g.items()) if len(v)>=mn}
+def summ(X,k,cost=COST,f=lambda d:True):
+    g=bydate(X,k,cost); v=np.array([x for d,x in g.items() if f(d)]); G=len(v)
+    if G<3: return None
+    m=v.mean(); u=v-m; t=m/(v.std(ddof=1)/G**.5); nw=(u@u+2*.5*(u[1:]@u[:-1]))/G; tn=m/(nw/G)**.5
+    a=[(r["y"],r["m"],r[k]-cost) for r in X if np.isfinite(r[k]) and f((r["y"],r["m"]))]; z=np.array([q[2] for q in a]); pm=z.mean(); w=C.defaultdict(float)
+    for y,mm,q in a: w[(y,mm)]+=q-pm
+    tc=pm/(sum(q*q for q in w.values())**.5/len(z))
+    return dict(n=len(z),G=G,mean=100*m,t=t,tnw=tn,pos=100*(v>0).mean(),pooled=100*pm,tpool=tc,med=100*np.median(z),up=100*(z>0).mean())
+def line(l,s): print(f"{l:44s}"+("too few" if not s else " n={n:5d} dates={G:3d} avg={mean:+.2f}% t={t:+.1f} (lag {tnw:+.1f}) dates>0 {pos:.0f}% | all cases {pooled:+.2f}% t={tpool:+.1f} median {med:+.2f}% share right {up:.0f}%".format(**s)))
+if __name__=="__main__":
+    json.dump({f"{y}-{m:02d}":DAYS[i] for (y,m),i in LL.items() if i is not None and i<N},open(B+"lastdays.json","w"))
+    for test in ("all","popular","k15"):
+        X,c=cases(test); json.dump(X,open(f"{B}cases_{test}.json","w")); print("\n#####",test,dict(c),"share counts missing",sum(not np.isfinite(r["sz"]) for r in X))
+        line("RUN-UP vs alike, after 0.3%",summ(X,"run")); line("   record dates 2022-2026",summ(X,"run",f=lambda d:d[0]>=2022)); line("   record dates 2012-2021",summ(X,"run",f=lambda d:d[0]<2022))
+        line("   vs TOPIX fund, after 0.3%",summ(X,"tpx_run")); line("   own return, no costs",summ(X,"raw_run",0))
+        for sh in (60,90):
+            Y,cc=cases(test,sh); json.dump(Y,open(f"{B}cases_{test}_false{sh}.json","w")); line(f"FALSE date {sh} earlier, after 0.3%",summ(Y,"run")); line("   2022-2026",summ(Y,"run",f=lambda d:d[0]>=2022)); print("     ",dict(cc))
+        for k,n in (("gap","AFTER close L -> open L+1, div. added back"),("a10","AFTER open L+1 -> close L+10"),("a20","AFTER open L+1 -> close L+20"),("d20","AFTER close L -> close L+20, div. added")): line(n,summ(X,k,0))
+        for m in MS: line(f"   month {m}",summ(X,"run",f=lambda d:d[1]==m))
+        g=bydate(X,"run"); print("   by year:"," ".join(f"{y}:{100*np.mean([v for d,v in g.items() if d[0]==y]):+.1f}" for y in range(2012,2027) if any(d[0]==y for d in g)))

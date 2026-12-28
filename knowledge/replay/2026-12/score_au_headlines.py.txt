@@ -1,0 +1,135 @@
+
+# ===== RULE.md
+# # Which Australian exchange headlines are followed by a move? Written 13:09:14 UTC 28 December 2026 before any return was looked at by headline
+# Seen before from this data: escrow ends (nothing), share purchase plans (nothing), small shares at New Year.
+# DATA: 1.56 million headlines 2015-2026 (all companies), prices of 1,899 names (Yahoo; many dead ones missing).
+# EVENT: a headline containing a phrase (1 to 3 words in a row, numbers and company names thrown out) or carrying one of the exchange's own report types. One event per company and phrase in 20 sessions (the first).
+# ENTRY: opening of the same day if published before 09:50 Sydney, else the next opening. Turnover of the 20 sessions before at least A$1 million a day, price at least A$0.20, 60 sessions of history, no funds.
+# RESULT: 20 sessions from the opening, dividends included, minus the average of the names of the same turnover tenth that day (single gains capped at +200%). 5 sessions beside it.
+# SEARCH HALF: entries 2015 to 2020. Kept: at least 80 events, at least 30 months, average at least 2.5% either way, t (months as groups) at least 3.0. Of phrases with more than 70% common events only the strongest is kept.
+# CHECK HALF: entries 2021 to November 2026, looked at once, only for the kept ones. PASS: same direction, at least 1.5% after 0.8% costs, t at least 2.5, 60 events, and at least 1.5 points better than the same names 60 sessions EARLIER... and LATER (company kind, not news).
+# I say how many phrases were tried and how many would pass by chance.
+
+# ===== build.py
+import json,os,numpy as np,datetime as D,concurrent.futures as cf
+from zoneinfo import ZoneInfo
+S=ZoneInfo("Australia/Sydney"); src={}
+for p in("../asxescrow/data/px/","../auplans/px/"):
+    for f in os.listdir(p):
+        if os.path.getsize(p+f)>3000 and len(f)==8: src.setdefault(f[:-5],p+f)
+ref=json.load(open(src["BHP"]))["chart"]["result"][0]; days=sorted({D.datetime.fromtimestamp(t,S).date().isoformat() for t in ref["timestamp"]}); ix={d:i for i,d in enumerate(days)}
+def one(s):
+    try: r=json.load(open(src[s]))["chart"]["result"][0]
+    except Exception: return None
+    m=r["meta"]
+    if not r.get("timestamp") or m.get("currency")!="AUD": return None
+    q=r["indicators"]["quote"][0]; a=np.full((4,len(days)),np.nan); a[3]=0
+    for t,o,c,v in zip(r["timestamp"],q["open"],q["close"],q["volume"]):
+        i=ix.get(D.datetime.fromtimestamp(t,S).date().isoformat())
+        if i is not None and c: a[0,i]=o or np.nan; a[1,i]=c; a[2,i]=v or 0
+    for x in ((r.get("events") or {}).get("dividends") or {}).values():
+        i=ix.get(D.datetime.fromtimestamp(x["date"],S).date().isoformat())
+        if i is not None: a[3,i]+=x["amount"]
+    return s,(m.get("longName") or m.get("shortName") or ""),m.get("instrumentType"),a
+with cf.ProcessPoolExecutor(3) as ex: R=[r for r in ex.map(one,sorted(src),chunksize=40) if r]
+A=np.stack([r[3] for r in R]).astype(np.float32); np.savez("mat.npz",names=np.array([r[0] for r in R]),title=np.array([r[1] for r in R]),kind=np.array([r[2] or "" for r in R]),days=np.array(days),O=A[:,0],C=A[:,1],V=A[:,2],DIV=A[:,3]); print(A.shape,days[0],days[-1])
+
+# ===== prep.py
+# abnormal return for every name and every day
+import numpy as np,re,warnings; warnings.simplefilter("ignore")
+z=np.load("mat.npz"); O,C,V,DV=[z[k].astype(float) for k in("O","C","V","DIV")]; O[~(O>0)]=np.nan; C[~(C>0)]=np.nan; V=np.nan_to_num(V); N,ND=C.shape
+FUND=re.compile(r"\b(fund|trust|etf|income|investment|investments|funds|index|bond|credit)\b",re.I); fund=np.array([bool(FUND.search(str(a))) or str(b)!="EQUITY" for a,b in zip(z["title"],z["kind"])])
+CF=C.copy()
+for j in range(1,ND): m=np.isnan(CF[:,j]); CF[m,j]=CF[m,j-1]
+first=np.array([np.where(np.isfinite(C[i]))[0][0] for i in range(N)]); last=np.array([np.where(np.isfinite(C[i]))[0][-1] for i in range(N)])
+CT=np.cumsum(np.nan_to_num(C*V),1); CD=np.cumsum(DV,1); f=np.ones_like(CF); f[:,1:]=CF[:,1:]/CF[:,:-1]; f=np.nan_to_num(f,nan=1.); bad=np.cumsum((f>4)|(f<.25),1)
+to=np.full((N,ND),np.nan); to[:,21:]=(CT[:,20:-1]-CT[:,:-21])/20
+out={}
+ok=np.isfinite(O)&(V>0)&(np.arange(ND)[None]-first[:,None]>=60)&(to>=1e6)&~fund[:,None]; ok[:,1:]&=CF[:,:-1]>=.2
+for h in(5,20):
+    R=np.full((N,ND),np.nan); R[:,:ND-h+1]=(CF[:,h-1:]+CD[:,h-1:]-CD[:,:ND-h+1])/O[:,:ND-h+1]-1; b=np.zeros((N,ND)); b[:,:ND-h+1]=bad[:,h-1:]-bad[:,:ND-h+1]; R[(b>0)|~ok]=np.nan
+    X=np.full((N,ND),np.nan)
+    for e in range(80,ND-h+1):
+        g=np.where(np.isfinite(R[:,e]))[0]
+        if len(g)<60: continue
+        o=g[np.argsort(to[g,e])]; 
+        for q in np.array_split(o,10): r=np.minimum(R[q,e],2.); X[q,e]=R[q,e]-(r.sum()-r)/(len(q)-1)
+    out[h]=X.astype(np.float32); print(h,np.isfinite(X).sum(),np.nanmean(X))
+np.savez("ar.npz",x5=out[5],x20=out[20],to=to.astype(np.float32))
+
+# ===== ev.py
+# headlines -> events (name, entry day, phrases); no returns
+import json,os,re,numpy as np,datetime as D,bisect,pickle,collections as C
+from zoneinfo import ZoneInfo
+S=ZoneInfo("Australia/Sydney"); z=np.load("mat.npz"); NM={str(s):i for i,s in enumerate(z["names"])}; days=[str(d) for d in z["days"]]; ti=[str(t).lower() for t in z["title"]]; ND=len(days); A="../asxescrow/data/ann/"
+own=[set(re.findall(r"[a-z]+",t)) for t in ti]; STOP={"the","of","and","to","for","in","on","at","a","an","by","from","with","limited","ltd","asx","re","pty"}
+ph={}; E=[]; T=[]; cnt=C.Counter()
+for f in sorted(os.listdir(A)):
+    for r in json.load(open(A+f))["rows"]:
+        i=NM.get(r[0])
+        if i is None: continue
+        t=D.datetime.fromisoformat(r[1].replace("Z","+00:00")).astimezone(S); d=t.date().isoformat(); k=bisect.bisect_left(days,d)
+        e=k if (k<ND and (days[k]!=d or t.strftime("%H:%M")<"09:50")) else k+1
+        if e>=ND-1: continue
+        w=[x for x in re.findall(r"[a-z]+",r[2].lower().replace("'s","").replace("-"," ")) if x not in STOP]; w=[("#" if x in own[i] and x not in("gold","resources","energy","capital","group","mining","minerals","metals","lithium","copper","health","bank") else x) for x in w]
+        g=set()
+        for n in(1,2,3):
+            for a in range(len(w)-n+1):
+                q=w[a:a+n]
+                if "#" not in q and all(len(x)>1 for x in q): g.add(" ".join(q))
+        g|={"["+c+"]" for c in r[4]}
+        if r[6] is True: g.add("[price sensitive]")
+        E.append((i,e)); T.append(g); cnt.update(g)
+keep={p for p,n in cnt.items() if n>=150}; idx={p:j for j,p in enumerate(sorted(keep))}; rows=[(a,idx[p]) for a,g in enumerate(T) for p in g if p in idx]
+rows=np.array(rows,np.int32); np.savez("ev.npz",E=np.array(E,np.int32),rows=rows,phr=np.array(sorted(keep))); print(len(E),"headlines with a name in the table,",len(keep),"phrases of 150+,",len(rows))
+
+# ===== search.py
+import numpy as np,sys,collections as C,warnings; warnings.simplefilter("ignore")
+z=np.load("mat.npz"); days=np.array([str(d) for d in z["days"]]); mon=np.array([int(d[:4])*12+int(d[5:7]) for d in days]); a=np.load("ar.npz"); X=a["x20"]; X5=a["x5"]; v=np.load("ev.npz"); E,rows,phr=v["E"],v["rows"],v["phr"]
+half=int(np.searchsorted(days,"2021-01-01")); o=np.argsort(rows[:,1],kind="stable"); R=rows[o]; cut=np.searchsorted(R[:,1],np.arange(len(phr)+1))
+def events(p,lo,hi):
+    ix=R[cut[p]:cut[p+1],0]; e=E[ix]; e=e[(e[:,1]>=lo)&(e[:,1]<hi)]; e=np.unique(e,axis=0); 
+    if not len(e): return e
+    keep=[];l=(-1,-99)
+    for i,d in e:
+        if i!=l[0] or d-l[1]>=20: keep.append((i,d)); l=(i,d)
+    return np.array(keep)
+def stat(e,M=X,sh=0):
+    d=e[:,1]+sh; g=(d>=0)&(d<M.shape[1]); e=e[g]; d=d[g]; x=M[e[:,0],d]; g=np.isfinite(x); x=x[g].astype(float); m=mon[d[g]]
+    if len(x)<30: return len(x),0,np.nan,np.nan,np.nan,0
+    mu=x.mean(); u,inv=np.unique(m,return_inverse=True); s=np.bincount(inv,x-mu); return len(x),len(u),mu*100,mu/(np.sqrt((s**2).sum())/len(x)),100*np.median(x),100*(x>0).mean()
+if __name__=="__main__":
+    res=[]; tried=0
+    for p in range(len(phr)):
+        e=events(p,80,half)
+        if len(e)<80: continue
+        s=stat(e)
+        if s[0]<80 or s[1]<30: continue
+        tried+=1; res.append((p,s))
+    t=np.array([r[1][3] for r in res]); print("phrases tried",tried,"| t spread",t.std().round(2),"| |t|>=3:",(abs(t)>=3).sum(),"| and 2.5%:",sum(abs(r[1][3])>=3 and abs(r[1][2])>=2.5 for r in res))
+    K=sorted([r for r in res if abs(r[1][3])>=3 and abs(r[1][2])>=2.5],key=lambda r:-abs(r[1][3])); kept=[];sets=[]
+    for p,s in K:
+        ev={tuple(q) for q in events(p,80,half)}
+        if any(len(ev&q)>.7*min(len(ev),len(q)) for q in sets): continue
+        kept.append((p,s)); sets.append(ev)
+    print("kept",len(kept)); 
+    for p,s in kept: print(f"{phr[p]:46s} n {s[0]:4d} {s[2]:+5.1f}% t {s[3]:+4.1f} middle {s[4]:+5.1f} up {s[5]:.0f}%")
+    import json; json.dump([int(p) for p,_ in kept],open("kept.json","w"))
+
+# ===== check.py
+from search import *; import json
+to=a["to"]
+for p in json.load(open("kept.json")):
+    print("==",phr[p])
+    for n,lo,hi in(("search half",80,half),("CHECK HALF",half,len(days))):
+        e=events(p,lo,hi)
+        for t,M,sh in(("20 sessions",X,0),("5 sessions",X5,0),("same names 60 earlier",X,-60),("same names 60 later",X,60)):
+            s=stat(e,M,sh); print(f"  {n} {t:24s} n {s[0]:4d} months {s[1]} {s[2]:+5.1f}% t {s[3]:+4.1f} middle {s[4]:+5.1f} up {s[5]:.0f}%")
+    e=events(p,half,len(days)); big=e[(to[e[:,0],e[:,1]]>=20e6/.65)]; s=stat(big); print("  check half, US$20M a day:",s)
+# the shape of the whole table in the check half: does the first half say anything about the second?
+r=[]
+for p in range(len(phr)):
+    s1=stat(events(p,80,half)); s2=stat(events(p,half,len(days)))
+    if s1[0]>=80 and s2[0]>=80: r.append((s1[2],s2[2],s1[3],s2[3],p))
+r=np.array(r); print("phrases in both",len(r),"correlation of the averages",np.corrcoef(r[:,0],r[:,1])[0,1].round(2),"of t",np.corrcoef(r[:,2],r[:,3])[0,1].round(2))
+for x in r[np.argsort(-r[:,2]*r[:,3])][:30]: print(f"   {phr[int(x[4])]:40s} first {x[0]:+.1f}% t {x[2]:+.1f} | second {x[1]:+.1f}% t {x[3]:+.1f}")

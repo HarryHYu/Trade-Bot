@@ -65,3 +65,25 @@ every scout the same first line. It is shuffled now. So the honest count is two 
 
 About 2,900 titles from Japan, Korea, Taiwan, Hong Kong, Australia, London, the Nordics, Brazil and France, some 300 opened. Not one trade for the same week scored above the desk's bar, and one pattern came out of it that
 passed a test of its own: the end of the twelve-month lock-up in Hong Kong (`hk_lockups.md`).
+
+## Every headline of the Australian exchange since 2015, searched by machine
+
+1.56 million headlines, 952,000 of them of companies with a price history (1,899 names). Rule fixed first (`score_au_headlines.py.txt`): search in 2015 to 2020, look once at 2021 to 2026. For every phrase of one to three words and every report type of
+the exchange: what did the share do in the 20 sessions from the next opening, against the shares of the same trading volume?
+477 phrases had enough cases. **Two were kept, one held:** a trading halt that was lifted.
+
+| after "trading halt lifted" | 2015-2020 | 2021-2026 | the same shares 60 sessions earlier / later |
+|---|---|---|---|
+| 5 sessions | -1.3% (356, t -3.2) | **-2.0% (547, t -5.2)** | - |
+| 20 sessions | -2.8% (t -4.1) | -2.2% (t -2.7) | +1.5 / -1.1% |
+
+The halt is nearly always for a sale of new shares at a discount; those who got them sell in the days after. After costs 1.4% is left for a short, the bar was 1.5%, and among shares large enough for our shorts (38 cases) there is nothing. So: no trade, but **do not buy an Australian share
+in the week after its trading halt is lifted.**
+Over all phrases the first half says next to nothing about the second (correlation 0.16 to 0.18). What kind of notice it is, is known to everybody on the same morning. The same search runs for Hong Kong and the Nordic exchanges.
+
+## Drug decisions that hang on a factory with open faults
+
+48 refusals by the American drug agency that named a factory: large, liquid shares hardly moved (19 cases, middle value -0.4%), small ones fell 22% in the middle (29), but those we cannot short. No decision between 29 December and 12 February fits, no trade.
+**Useful for the scouts:** the agency refuses NEW drugs from a factory with its worst mark (8 of 9 cases in which the trouble was public beforehand), but waves through new uses and texts of drugs already sold (13 of 14), even from the same factory in the same month.
+In the diary: Inhibrx (14 April, both makers have objections; $18M a day, just under our limit), HLB in Korea (9 April, factories cleared since July and October), Unicycive (25 March, new maker), United Therapeutics (24 June, only maker has the worst mark).
+Inspection marks were read from a copy of the agency's list (pharmatek.co.uk), because the original did not load.
