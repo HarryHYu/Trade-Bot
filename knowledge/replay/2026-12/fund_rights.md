@@ -35,8 +35,10 @@ Rule first (`score_rights_abroad.py.txt`): short from the second session after t
 | Australia | 136 | -0.2% | +0.4% | 54% | -0.2 | -0.2% |
 | Hong Kong | 35 | +2.9% | +4.0% | 69% | 1.7 | -0.7% |
 
-**None passes.** Buying after the last day earns nothing either (-2.7, -1.1, +1.6%). Hong Kong points the same way as the funds but with too few cases. What differs from the American funds: there the holders are private savers and nobody promises to take what is left;
-abroad banks or large holders usually guarantee the sale beforehand, and professionals sell on the day of the news. Companies that no longer exist are missing.
+**None passes.** Buying after the last day earns nothing either (-2.7, -1.1, +1.6%). Hong Kong points the same way as the funds but with too few cases. The big drops came on the day the right was split off, before our entry. Why abroad differs from the American funds is a guess, not counted: there the holders are
+private savers and nobody promises to take what is left, abroad banks or large holders often guarantee the sale beforehand. Companies that no longer exist are missing.
 Running now and large enough to follow on paper: China Resources Land (1109.HK, last day 22 January) and New World Development (0017.HK, from 8 January to 29 January, holders vote on 6 January).
 
 Five American fund offers whose record day the script had read wrongly were put right afterwards: with them 80 cases since 2018, +3.3% before distributions (t 6.4).
+
+**Ordinary American companies** (rule written first, 16:23 UTC; `score_rights_us.py.txt`): 35 such offers since October 2017, but only 9 traded $1M a day and have prices: short +7.7%, 7 of 9 right, t 1.4. Cannot be tested; the direction is the same. The largest: UWM (+10%), Eos Energy (+12%), Summit (+14%).

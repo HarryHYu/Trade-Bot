@@ -1,0 +1,40 @@
+# # US companies (not funds) that offer new shares to their own holders - written 28 Dec 2026, before any list or price
+# Why: the same thing worked for funds in 116 cases (-3 to -5% between record day and last day). Here the holders are partly professionals, the amounts are often larger, and one big holder often promises to take whatever is left (a backstop).
+# Case: US-listed company that is no fund and no business development company, rights to buy ORDINARY shares given to all holders, record day and last day printed in a paper filed with the SEC (424B, S-1, S-3, 8-K), 2015 to 2026. $1+ and $1M+ a day (20 sessions). At least 5 sessions between the two days.
+# MAIN: SHORT from the opening of the 2nd session after the record day (or the first session after the first paper with the dates, if later) to the close of the last day, against the 20 most alike ordinary shares (daily swing, turnover, last 20 sessions).
+# Beside it: first paper to record day; 10 and 20 sessions from the opening after the last day (long); price below $5 or above; size of the offer above or below 25% of the old shares.
+# PASS as a warning for the readers (one line): 30+ cases and t 2 either way. PASS as a trade: 50+ cases, +3% before costs, t 2.5 (months), both halves above zero, 65% better.
+# My guess: -5% during the offer (stronger than funds, because the sums are larger and the companies weaker), +1% in the 20 sessions after. Trade fails for lack of cases with $20M a day.
+import sys; sys.path.insert(0,".."); from bt import *; import warnings; warnings.simplefilter("ignore")
+# ticker, first paper with the dates, record day, last day (from cases.txt, one line an offer, put together by hand before any price)
+E="""AIM 2019-02-14 2019-02-14 2019-03-01;AIM 2026-02-17 2026-02-10 2026-02-27;AMPG 2025-10-30 2025-11-10 2025-12-10;AP 2020-08-17 2020-08-17 2020-09-16;APWC 2022-01-14 2022-01-07 2022-02-28;APWC 2025-12-18 2025-12-11 2026-02-23;ATNM 2018-02-01 2018-02-14 2018-03-02
+CETX 2018-11-21 2018-11-20 2018-12-19;CTSO 2024-12-09 2024-12-16 2025-01-10;DCTH 2018-08-06 2018-08-03 2018-08-27;EOSE 2026-07-02 2026-07-01 2026-07-21;EP 2024-03-08 2024-03-07 2024-04-03;EP 2024-10-01 2024-09-30 2024-10-16;EP 2025-07-10 2025-07-10 2025-07-25;EP 2026-02-02 2026-02-02 2026-02-27
+GNS 2025-01-21 2025-01-24 2025-02-14;GYRO 2024-02-06 2024-01-29 2024-03-07;HTZ 2019-06-13 2019-06-24 2019-07-12;KLXE 2026-08-24 2026-08-21 2026-09-16;LGVN 2023-08-14 2023-08-18 2023-09-14;PLSE 2024-06-04 2024-05-31 2024-06-26;REED 2017-12-06 2017-12-01 2017-12-15
+SEG 2024-09-23 2024-09-24 2024-10-10;SEVN 2025-10-30 2025-11-10 2025-12-04;SINT 2020-01-17 2020-01-17 2020-02-03;SINT 2022-09-23 2022-09-23 2022-10-12;SMMT 2023-01-30 2023-02-06 2023-03-01;SNDA 2021-09-10 2021-09-10 2021-10-27;UWMC 2026-09-29 2026-10-02 2026-11-12;VANI 2019-01-08 2019-01-15 2019-02-15
+VATE 2020-10-07 2020-10-02 2020-11-20;VATE 2024-03-08 2024-03-06 2024-03-25;XTNT 2018-04-27 2018-04-27 2018-06-18;XTNT 2020-11-05 2020-11-05 2020-12-04;TRC 2017-10-04 2017-10-04 2017-10-27"""
+E=[x.split() for l in E.split("\n") for x in l.split(";")]; import re
+fund=np.array([bool(re.search(r"(?i)\b(fund|etf|trust|income|municipal|nuveen|blackrock)\b",n)) for n in NAMES])
+def near(i,s,a,k=20):
+    ok=~fund&(P[:,s]>=1)&(TO[:,s]>=1e6)&(O[:,a]>0)&np.isfinite(SW[:,s])&np.isfinite(M20[:,s]); ok[i]=False; n=np.where(ok)[0]
+    x=np.abs(np.log(SW[n,s]/SW[i,s]))/.4+np.abs(np.log(TO[n,s]/TO[i,s]))/1.2+np.abs(M20[n,s]-M20[i,s])/.2; return n[np.argsort(x)[:k]]
+def st(R):
+    if len(R)<5: return f"n={len(R)}"
+    x=np.array([r[0] for r in R]); m=x.mean(); w=C.defaultdict(float)
+    for r in R: w[r[1][:7]]+=r[0]-m
+    return f"n={len(x)} {100*m:+.1f}% (middle {100*np.median(x):+.1f}, right {100*(x>0).mean():.0f}%, t {m/(sum(v*v for v in w.values())**.5/len(x)):.1f})"
+def leg(t,a,b,side=-1,usd=1e6):
+    i=TI.get(t); s=a-1
+    if i is None or a<21 or b>=ND or b<a or not(P[i,s]>=1 and TO[i,s]>=usd and O[i,a]>0 and np.isfinite(CL[i,b]) and np.isfinite(M20[i,s])): return None
+    n=near(i,s,a); r=CL[i,b]/O[i,a]-1; return (side*(r-np.nanmean(np.minimum(CL[n,b]/O[n,a]-1,2))),DAYS[a],t,b-a+1)
+R=[];A=[];B=[];D=[]
+for t,f,rec,ex in E:
+    q=first_after(rec)-1; x=first_after(ex)-1; a=max(first_after(f),q+2)
+    if x-a<4: print("too short",t,rec,ex); continue
+    r=leg(t,a,x); 
+    if not r: print("small or missing",t,f); continue
+    R.append(r)
+    for L,z in ((A,leg(t,a-60,x-60)),(B,leg(t,x+1,x+20,1)),(D,leg(t,a,x,-1,2e7))):
+        if z: L.append(z)
+print("short during the offer",st(R)); print("60 sessions earlier",st(A)); print("bought after it, 20 sessions",st(B)); print("$20M+ a day",st(D),D)
+h=sorted(r[1] for r in R)[len(R)//2]; print("halves",h,st([r for r in R if r[1]<h]),st([r for r in R if r[1]>=h]))
+for r in sorted(R): print(r[2],r[1],f"{100*r[0]:+.0f}%",end="; ")
