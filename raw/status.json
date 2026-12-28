@@ -1,25 +1,25 @@
 {
- "at": "2026-12-28T12:53:20",
+ "at": "2026-12-28T13:23:20",
  "started": "2026-12-28T12:51:20",
  "code": "a1881c9af7",
  "items_24h": {
-  "notices/HK": 220,
+  "notices/HK": 230,
   "notices/AU": 166,
-  "notices/NORDIC": 114,
+  "notices/NORDIC": 118,
   "notices/JP": 113,
-  "news/consumer-heat": 89,
-  "news/cyber": 70,
-  "news/strikes": 65,
-  "news/Hong Kong AI shares lock-up January 2027": 50,
+  "news/consumer-heat": 92,
+  "news/cyber": 71,
+  "news/strikes": 64,
+  "news/supply-shocks": 53,
+  "news/Hong Kong AI shares lock-up January 2027": 51,
   "news/oil-supply": 49,
-  "news/supply-shocks": 48,
-  "gnews-oil": 39,
+  "gnews-oil": 40,
   "news/box-office": 39,
+  "news/chips": 38,
   "news/trade-rules": 37,
-  "news/chips": 36,
-  "reuters-business": 32,
+  "reuters-business": 33,
   "notices/KR": 30,
-  "notices/NO": 26,
+  "notices/NO": 28,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
@@ -33,24 +33,25 @@
   "analysis/reviewed": 1,
   "data/reviewed": 6,
   "emergency/dismissed": 1,
-  "evaluated/dismissed": 5,
-  "evaluated/filtered": 1,
-  "evaluated/new": 3,
-  "official/new": 3,
-  "official/reviewed": 62,
-  "rumour/reviewed": 10,
+  "evaluated/dismissed": 6,
+  "evaluated/filtered": 3,
+  "evaluated/new": 2,
+  "official/new": 1,
+  "official/reviewed": 75,
+  "recap_or_promo/reviewed": 1,
+  "rumour/reviewed": 12,
   "witness/reviewed": 2
  },
  "decisions_24h": {
   "card_joined": 93,
-  "card_made": 163,
+  "card_made": 165,
   "card_read": 24,
   "card_repeat": 19,
-  "emergency_check": 1,
-  "evaluated": 38,
+  "emergency_check": 2,
+  "evaluated": 39,
   "fast_lane": 1,
-  "inbox_imported": 4,
-  "lead_dismissed": 6,
+  "inbox_imported": 6,
+  "lead_dismissed": 7,
   "proposed": 2,
   "read_twice": 2,
   "source_added": 3,
@@ -68,12 +69,16 @@
    0.306
   ],
   "evaluate": [
-   38,
-   1.351
+   39,
+   1.405
   ],
   "evaluate_emergency": [
+   2,
+   0.015
+  ],
+  "evaluate_trigger": [
    1,
-   0.009
+   0.0
   ],
   "explore": [
    1485,
@@ -104,8 +109,8 @@
    0.164
   ],
   "research": [
-   5,
-   2.461
+   6,
+   3.103
   ],
   "research_fast": [
    1,
@@ -116,55 +121,58 @@
    0.06
   ],
   "thesis_extract": [
-   6,
-   0.012
+   7,
+   0.014
   ],
   "triage": [
-   1339,
-   0.382
+   1614,
+   0.45
   ]
  },
  "items_1h": {
-  "notices/HK": 220,
+  "notices/HK": 230,
   "notices/AU": 166,
-  "notices/NORDIC": 114,
+  "notices/NORDIC": 118,
   "notices/JP": 113,
-  "news/Hong Kong AI shares lock-up January 2027": 50,
+  "news/Hong Kong AI shares lock-up January 2027": 51,
   "notices/KR": 30,
-  "notices/NO": 26,
-  "news/strikes": 7,
-  "news/consumer-heat": 6,
-  "sec/6-K": 5,
-  "evaluator": 4,
-  "news/Hormuz reopen agreement Iran US": 4,
-  "news/supply-shocks": 4,
+  "notices/NO": 28,
+  "news/consumer-heat": 7,
+  "news/supply-shocks": 7,
+  "sec/8-K": 7,
+  "evaluator": 5,
+  "news/chips": 4,
+  "news/strikes": 4,
   "notices/BR": 4,
-  "sec/8-K": 4,
-  "gnews-oil": 3,
-  "news/diesel crack spread": 3,
-  "news/municipal bond fund flows January 2027": 3,
   "notices/GB": 3,
-  "news/Blaize 8-K": 2,
+  "sec/6-K": 3,
   "news/IREN financing": 2,
-  "news/Raylan Finance notes": 2,
-  "news/activists": 2,
-  "news/biotech": 2,
-  "news/box-office": 2
+  "news/Strategy repurchases STRD stock": 2,
+  "news/trade-rules": 2,
+  "reuters-business": 2,
+  "gnews-oil": 1,
+  "news/Bass Pro Sportsman's Warehouse FTC": 1,
+  "news/DayOne licence": 1,
+  "news/FOMC December 9 hike": 1,
+  "news/Hormuz reopen agreement Iran US": 1
  },
  "leads_1h": {
   "evaluated/dismissed": 1,
-  "evaluated/new": 3,
-  "official/new": 3,
-  "official/reviewed": 22,
-  "rumour/reviewed": 1
+  "evaluated/filtered": 2,
+  "evaluated/new": 2,
+  "official/new": 1,
+  "official/reviewed": 33,
+  "recap_or_promo/reviewed": 1,
+  "rumour/reviewed": 2
  },
  "decisions_1h": {
   "card_joined": 6,
-  "card_made": 11,
+  "card_made": 13,
   "card_repeat": 3,
+  "emergency_check": 1,
   "evaluated": 2,
-  "inbox_imported": 2,
-  "lead_dismissed": 1,
+  "inbox_imported": 4,
+  "lead_dismissed": 2,
   "proposed": 1,
   "source_added": 3,
   "thesis_opened": 1
@@ -180,36 +188,40 @@
   ],
   "evaluate": [
    2,
-   0.123
+   0.146
+  ],
+  "evaluate_emergency": [
+   1,
+   0.006
+  ],
+  "evaluate_trigger": [
+   1,
+   0.0
   ],
   "explore": [
    149,
    0.376
   ],
   "research": [
-   1,
-   0.345
-  ],
-  "selftest": [
-   7,
-   0.06
+   2,
+   0.987
   ],
   "thesis_extract": [
-   1,
-   0.002
+   2,
+   0.005
   ],
   "triage": [
-   513,
-   0.129
+   757,
+   0.188
   ]
  },
- "untriaged": 242,
+ "untriaged": 2,
  "missions_24h": {
   "done": 188
  },
  "missions_waiting": 0,
  "opus_queue": {
-  "waiting": 3,
+  "waiting": 2,
   "oldest_hours": 0.1,
   "in_work": 0
  },
@@ -225,7 +237,7 @@
   "halted_last_month": 279,
   "doubled_last_month": 3,
   "filings_on_file": 48,
-  "hk_unlocks_seen": 0,
+  "hk_unlocks_seen": 5,
   "orders_to_make": {}
  },
  "theses_24h": [
@@ -332,39 +344,39 @@
  ],
  "allowance_usd": {
   "day": 25.69,
-  "left": 18.01,
+  "left": 17.23,
   "readers": 4.34,
   "explore": 2.52,
-  "evaluate": 1.03,
-  "research": 7.87,
+  "evaluate": 0.97,
+  "research": 7.23,
   "review": 1.28
  },
  "cards_24h": {
-  "made": 163,
+  "made": 165,
   "by": {
    "free": 32,
    "event": 28,
    "link": 37,
    "security": 10,
-   "sonnet": 38,
+   "sonnet": 40,
    "chain": 15,
    "theme": 3
   },
   "now": {
    "new": 60,
    "read": 15,
-   "out": 35,
-   "ready": 52,
+   "out": 36,
+   "ready": 53,
    "traded": 1
   },
   "empty": {
    "source": 18,
-   "settles": 28,
-   "size": 61,
+   "settles": 29,
+   "size": 62,
    "seen": 16,
-   "link": 22
+   "link": 23
   },
-  "waiting": 103
+  "waiting": 104
  },
  "borrow_list": 18648,
  "borrow_lists_abroad": {
@@ -374,6 +386,8 @@
  },
  "disk_free_gb": 91.2,
  "errors_since_start": {
-  "tradebot.borrow.load:110 WARNING": 1
+  "tradebot.collectors._safe_page:250 WARNING": 9,
+  "tradebot.borrow.load:110 WARNING": 2,
+  "apscheduler.scheduler._process_jobs:1199 WARNING": 1
  }
 }
