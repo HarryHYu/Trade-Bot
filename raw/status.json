@@ -1,38 +1,38 @@
 {
- "at": "2026-12-28T01:53:11",
+ "at": "2026-12-28T02:23:11",
  "started": "2026-12-25T23:21:11",
  "code": "7ffd3c4c6d",
  "items_24h": {
-  "news/consumer-heat": 81,
+  "news/consumer-heat": 78,
   "news/MidCap Financial Investment Ares Capital": 63,
   "news/MidCap Financial special dividend Ares": 61,
   "news/municipal bond fund flows January 2027": 61,
   "news/municipal bond tax exemption bill": 60,
-  "news/cyber": 56,
   "news/Strategy 8-K preferred repurchase": 55,
   "news/Strategy repurchases STRD stock": 55,
   "news/Affle Perion acquisition closing": 53,
+  "news/cyber": 53,
   "news/Bass Pro Sportsman's Warehouse FTC": 50,
+  "news/oil-supply": 40,
   "news/Strategy digital credit repurchase STRD ": 38,
-  "news/oil-supply": 38,
   "news/supply-shocks": 38,
-  "news/trade-rules": 37,
+  "news/box-office": 36,
   "news/closed-end fund discounts municipal Janu": 36,
-  "news/box-office": 34,
-  "news/chips": 31,
-  "news/strikes": 29,
+  "news/trade-rules": 36,
+  "news/chips": 33,
+  "news/strikes": 28,
+  "reuters-business": 25,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
-  "reuters-business": 23,
   "news/Perion Network Affle merger shareholder ": 22,
-  "news/fda": 20,
+  "news/fda": 22,
   "news/plant-outages": 19
  },
  "leads_24h": {
   "data/reviewed": 4,
   "evaluated/dismissed": 3,
-  "official/reviewed": 19,
+  "official/reviewed": 20,
   "rumour/reviewed": 2,
   "witness/reviewed": 1
  },
@@ -42,7 +42,7 @@
   "card_made": 150,
   "card_read": 24,
   "card_repeat": 12,
-  "evaluated": 30,
+  "evaluated": 31,
   "inbox_imported": 7,
   "lead_dismissed": 3,
   "proposed": 3,
@@ -65,8 +65,8 @@
    0.278
   ],
   "evaluate": [
-   30,
-   1.044
+   31,
+   1.064
   ],
   "explore": [
    1341,
@@ -105,43 +105,54 @@
    0.006
   ],
   "triage": [
-   691,
-   0.213
+   695,
+   0.215
   ]
  },
  "items_1h": {
-  "news/UKMTO tanker struck Hormuz": 3,
-  "news/oil-supply": 3,
+  "news/oil-supply": 4,
+  "news/chips": 3,
+  "reuters-business": 3,
   "news/Hormuz reopen": 2,
   "news/Strategy 8-K bitcoin sold": 2,
+  "news/biotech": 2,
+  "news/box-office": 2,
   "news/consumer-heat": 2,
-  "news/ebola": 2,
-  "news/trade-rules": 2,
-  "gnews-oil": 1,
-  "news/Bloom Energy order cancel": 1,
-  "news/Iran Oman Hormuz talks": 1,
-  "news/Nebius prepayment financing": 1,
+  "news/fda": 2,
+  "news/recalls": 2,
+  "news/Bloom Energy Oracle": 1,
+  "news/DayOne licence": 1,
+  "news/IREN financing": 1,
+  "news/Myer AGM trading update": 1,
+  "news/OpenAI CoreWeave contract": 1,
   "news/Project Jupiter air permit": 1,
-  "news/TeraWulf prices senior secured notes": 1,
+  "news/Sportsman's Warehouse tender offer comme": 1,
+  "news/UKMTO tanker Hormuz": 1,
   "news/UKMTO tanker struck": 1,
-  "news/biotech": 1,
   "news/cyber": 1,
   "news/datacenters": 1,
   "news/diesel crack spread": 1,
-  "reuters-business": 1,
-  "roblox/top-earning": 1,
-  "roblox/top-playing-now": 1,
-  "steam/players": 1
+  "news/ebola": 1,
+  "news/trade-rules": 1,
+  "roblox/top-earning": 1
  },
- "leads_1h": {},
- "decisions_1h": {},
+ "leads_1h": {
+  "official/reviewed": 1
+ },
+ "decisions_1h": {
+  "evaluated": 1
+ },
  "spend_1h": {
+  "evaluate": [
+   1,
+   0.021
+  ],
   "triage": [
-   19,
-   0.006
+   27,
+   0.009
   ]
  },
- "untriaged": 0,
+ "untriaged": 1,
  "missions_24h": {
   "done": 178,
   "failed: explore: model refused": 1
@@ -298,10 +309,10 @@
  ],
  "allowance_usd": {
   "day": 25.69,
-  "left": 23.95,
+  "left": 23.92,
   "readers": 5.14,
   "explore": 5.29,
-  "evaluate": 1.73,
+  "evaluate": 1.71,
   "research": 9.24,
   "review": 1.28
  },
