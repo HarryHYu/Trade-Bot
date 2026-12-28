@@ -16,6 +16,12 @@
 
 **The same picture as everywhere: in a calm share a form tells nothing that the price does not know. In a wild one every form that hangs on money or on new shares is followed by a fall.** A vote or a stock plan is not.
 
+## Is it the form, or the new shares that come with it?
+
+Rule fixed before any trade was simulated: wild shares ($5+, $20M+ a day, swing 6%+) after items 5.03 or 3.03, but **without** a filing for new shares (S-1, F-1, EFFECT, item 3.02) in the ten sessions before. Guess: nothing left.
+Short at the next opening, ten sessions, after costs: **-3.5% (124 trades, t -1.9), so the short loses.** With those filings in, the same shares had fallen by 4 to 5%. The whole fall belongs to the sale of new shares.
+So a reader who sees a changed charter should ask one thing only: are new shares being sold?
+
 ## A trap
 
 Letters between companies and the SEC (CORRESP, UPLOAD) had the strongest number of the whole table: wild shares -11.6% in twenty sessions, 927 cases, t -8.8, both halves. **Worthless.** The date in the SEC's list is the day the letter was sent; it is published weeks later, once the review is closed. Most of them ask the SEC to let a registration of new shares take effect, and that filing we trade already. Anybody who tests "all forms" from the quarterly lists should throw these two out first.
