@@ -126,3 +126,16 @@ What it is good for: against similar shares these smaller ones lose 4.6% in five
 (`smaller` in `newshares.py`); until now the ban covered only the larger ones. Prospectuses (424B4, 424B5) of such companies count as a warning for a week, as before for larger ones.
 
 Script: `score_new_shares_small.py.txt`.
+
+## The prospectus itself (424B5, 424B4) as a short: no (28 December 2026)
+
+Rule and mark written at 14:00 UTC, before any trade was simulated. Same trade as the live rule, held ten sessions, but only cases without an S-1 or a private sale of the same company in the ten sessions before, since those are traded already.
+
+| filing | trades | after costs | to 2021 | since 2022 |
+|---|---|---|---|---|
+| 424B5, 424B4 (final papers of a sale) | 378 | +0.6% (t 0.5) | -2.6% | +3.2% |
+| 424B3 (resale by earlier investors) | 108 | -3.8% (t -1.9) | -6.8% | -1.7% |
+| S-3, F-3 (permission for later) | 90 | +1.7% (t 0.6) | -1.7% | +3.8% |
+
+Asked for: +3.5%, t 3, both halves +2%. **Not passed; they stay a warning not to buy.** Why weaker: a prospectus comes when the sale is done and priced, often at the day's low; the S-1 says that a sale is still to come. What has not happened yet is what pays.
+Script: `score_prospectus_short.py.txt`.
