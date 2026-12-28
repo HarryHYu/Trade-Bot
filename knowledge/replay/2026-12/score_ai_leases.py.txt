@@ -1,0 +1,54 @@
+import csv,json,urllib.request,ssl,time,datetime as D,numpy as np,collections as C,os
+ctx=ssl.create_default_context(cafile="/root/.ccr/ca-bundle.crt"); R=[r for r in csv.DictReader(open("events.csv"))]
+print(C.Counter(r["count_flag"][:14] for r in R))
+PEER="CORZ WULF CIFR IREN HUT CLSK RIOT MARA KEEL HIVE BTDR APLD GLXY BTBT WYFI SLNH DGXX NBIS SHAZ CHRN AGPU FRMI GDS VNET NUAI GPUS".split()
+px={}
+for t in PEER+["IWM","CRWV"]:
+    f=f"score/{t}.json"
+    if not os.path.exists(f):
+        u=f"https://query1.finance.yahoo.com/v8/finance/chart/{t}?period1=1672531200&period2=1798329600&interval=1d&events=split%2Cdiv"
+        try: open(f,"wb").write(urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Mozilla/5.0"}),context=ctx,timeout=30).read())
+        except Exception as e: print(t,e); continue
+        time.sleep(.4)
+    j=json.load(open(f))["chart"]["result"][0]; q=j["indicators"]["quote"][0]
+    px[t]={D.datetime.fromtimestamp(s,D.timezone.utc).date().isoformat():(o,c,v) for s,o,c,v in zip(j["timestamp"],q["open"],q["close"],q["volume"]) if o and c}
+days=sorted(px["IWM"]); days=[d for d in days if d<="2026-12-24"]; ix={d:i for i,d in enumerate(days)}
+ev=[]
+for r in R:
+    if not r["count_flag"].startswith("event") or r["ticker"]=="CRWV" or r["ticker"] not in px: continue
+    d,_,w=r["first_public_utc"].partition(" "); k=next((i for i,x in enumerate(days) if x>=d),None)
+    if k is None: continue
+    if days[k]==d and w.strip().startswith("post"): k+=1
+    ev.append((r["ticker"],k,r["money_raised_within_30_days"],r["contract_value_usd_bn"],r["megawatts"]))
+ev.sort(key=lambda x:x[1]); last={}; E=[]
+for e in ev:
+    if e[1]-last.get(e[0],-99)<10: continue
+    last[e[0]]=e[1]; E.append(e)
+own=C.defaultdict(list)
+for t,k,*_ in ev: own[t].append(k)
+def ret(t,k,h):
+    p=px[t]; 
+    if k>=len(days) or days[k] not in p or k+h-1>=len(days): return None
+    c=[p[d][1] for d in days[k:k+h] if d in p]; return c[-1]/p[days[k]][0]-1
+def turn(t,k): 
+    v=[px[t][d][1]*px[t][d][2] for d in days[max(0,k-20):k] if d in px[t]]; return np.median(v) if len(v)>5 else 0
+out=C.defaultdict(list); rows=[]
+for t,k,m,v,mw in E:
+    if turn(t,k)<5e6: print("too little traded",t,days[k]); continue
+    pc=px[t].get(days[k-1]); react=px[t][days[k]][1]/pc[1]-1 if pc and days[k] in px[t] else np.nan; row=[t,days[k],round(100*react)]
+    for h in (5,10,20):
+        r=ret(t,k+1,h); P=[ret(q,k+1,h) for q in PEER if q!=t and not any(0<=k-j<10 for j in own[q]) and turn(q,k)>=5e6]; P=[x for x in P if x is not None]
+        if r is None or len(P)<3: row+=[None,None]; continue
+        a,b=r-np.mean(P),r-ret("IWM",k+1,h); out[h].append((k,a,b)); row+=[round(100*a),round(100*b)]
+    raised=bool(m) and not m.lower().startswith("none"); row.append("raised" if raised else "-"); rows.append(row)
+for r in rows: print(*r)
+def st(x):
+    x=np.array(x); u,i=np.unique([days[int(k)][:7] for k in range(0)]or [0]*len(x),return_inverse=True); return x.mean(),x.mean()/(x.std(ddof=1)/np.sqrt(len(x))),np.median(x)
+for h,L in out.items():
+    for n,j in (("against the other hosts",1),("against IWM",2)):
+        x=np.array([a[j] for a in L]); mo=np.array([days[a[0]][:7] for a in L]); mu,_,md=st(x); g=C.defaultdict(float)
+        for q,m in zip(x,mo): g[m]+=q-mu
+        t=mu/(np.sqrt(sum(v*v for v in g.values()))/len(x)); half=len(x)//2; s=np.sort(x)
+        print(f"{h:2d} sessions {n:24s} n {len(x)} {100*mu:+.1f}% t {t:+.1f} median {100*md:+.1f} | first half {100*x[:half].mean():+.1f}, second {100*x[half:].mean():+.1f} | without two best {100*s[:-2].mean():+.1f}, without two worst {100*s[2:].mean():+.1f} | below zero {100*(x<0).mean():.0f}%")
+rr=[r for r in rows if r[-1]=="raised" and r[7] is not None]; nr=[r for r in rows if r[-1]!="raised" and r[7] is not None]
+print("raised money within 30 days:",sum(r[-1]=="raised" for r in rows),"of",len(rows),"| 20 sessions vs hosts, raised",np.mean([r[7] for r in rr]),"not",np.mean([r[7] for r in nr]))

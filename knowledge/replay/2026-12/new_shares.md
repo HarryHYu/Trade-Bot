@@ -199,3 +199,17 @@ Rule, guess and mark written before the numbers (`score_wild_abroad.py.txt`). Fi
 Weak: half of the cases are from shares of $1 to 2M a day; above $2M a day -6.4% (27, t -2.5), but +0.3% in the nine cases to 2020. Borrowing small Australian shares is rarely possible.
 **Hong Kong fails, and points the other way before 2021** (small companies there place shares with friends of the house).
 Used for: a line in the readers' table (do not buy a wild Australian share in the ten sessions after a placing). No short rule.
+
+## Foreign companies that sell new shares through a 6-K (28 December 2026)
+
+They have no item 3.02, so the live rule never sees them. All 1,255 reports of form 6-K by wild shares ($5+, $20M+ a day, swing 6%+) since 2018 were read by machine for the words of a share sale. Rule and mark written first (`score_foreign_sales.py.txt`).
+
+| short, 10 sessions | all | to 2021 | since 2022 |
+|---|---|---|---|
+| words of a share sale | +5.7% (93, t 2.0) | **-2.5% (39)** | +11.6% (54) |
+| any other 6-K | +0.9% (425) | -2.2% | +3.6% |
+
+**Not passed:** both halves had to be above zero. No new rule. Worst single case -67%.
+
+**Does "it takes both, wildness and new shares" hold here too?** Asked before looking. Wildest shares (two daily ranges 40%+ of the price): with a share sale +3.9% in five sessions and +9.3% in ten (23 cases), without one +5.4% and +6.4% (81 cases). **No.** Among foreign companies the wildest shares fell after any report since 2022 (+9 to +11%), and before that they did not (-2%). One step lower (30 to 40%) it does hold (+10.0% against -2.7%, but 13 cases).
+So the clean American result (231 against 1,301 cases) has one small sample against it. It counts in the decision on size.
