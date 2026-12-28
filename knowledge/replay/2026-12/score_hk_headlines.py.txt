@@ -1,0 +1,111 @@
+# ---- prep.py
+# abnormal return (minus same turnover tenth) for every name and entry day
+import numpy as np,re,os,warnings; warnings.simplefilter("ignore")
+z=np.load("mat.npz"); O,C,V,DV,SF=[z[k].astype(float) for k in("O","C","V","DIV","SF")]; O[~(O>0)]=np.nan; C[~(C>0)]=np.nan; V=np.nan_to_num(V); N,ND=C.shape
+FUND=re.compile(r"\b(fund|funds|etf|reit|real estate investment trust|index|tracker|bond)\b",re.I); fund=np.array([bool(FUND.search(str(a))) for a in z["title"]]); print("funds out",fund.sum())
+CF=C.copy()
+for j in range(1,ND): m=np.isnan(CF[:,j]); CF[m,j]=CF[m,j-1]
+first=np.array([np.where(np.isfinite(C[i]))[0][0] for i in range(N)]); tr=(V>0)&np.isfinite(C); last=np.array([np.where(tr[i])[0][-1] if tr[i].any() else 0 for i in range(N)])
+RAW=CF*SF; CT=np.cumsum(np.nan_to_num(C*V),1); CD=np.cumsum(DV,1); f=np.ones_like(CF); f[:,1:]=CF[:,1:]/CF[:,:-1]; f=np.nan_to_num(f,nan=1.); badd=(f>4)|(f<.25); bad=np.cumsum(badd,1)
+to=np.full((N,ND),np.nan); to[:,21:]=(CT[:,20:-1]-CT[:,:-21])/20
+ok=np.isfinite(O)&(V>0)&(np.arange(ND)[None]-first[:,None]>=60)&(to>=8e6)&~fund[:,None]; ok[:,1:]&=RAW[:,:-1]>=.5
+out={}
+for h in(5,20):
+    R=np.full((N,ND),np.nan); R[:,:ND-h+1]=(CF[:,h-1:]+CD[:,h-1:]-CD[:,:ND-h+1])/O[:,:ND-h+1]-1; b=np.zeros((N,ND)); b[:,:ND-h+1]=bad[:,h-1:]-bad[:,:ND-h+1]; R[(b>0)|~ok]=np.nan
+    X=np.full((N,ND),np.nan)
+    for e in range(80,ND-h+1):
+        g=np.where(np.isfinite(R[:,e]))[0]
+        if len(g)<60: continue
+        o=g[np.argsort(to[g,e])]
+        for q in np.array_split(o,10): r=np.minimum(R[q,e],2.); X[q,e]=R[q,e]-(r.sum()-r)/(len(q)-1)
+    out[h]=X.astype(np.float32); print(h,np.isfinite(X).sum(),np.nanmean(X))
+RP=np.full((N,ND),np.nan); RP[:,1:]=RAW[:,:-1]
+np.savez("ar.npz",x5=out[5],x20=out[20],to=to.astype(np.float32),rawp=RP.astype(np.float32),trade=(np.isfinite(O)&(V>0)),ok=ok,badd=badd,last=last); print("names a day",np.isfinite(out[20]).sum(0)[[100,800,1500,2200,2900]])
+# ---- ev.py
+# headlines -> events (name, entry day, phrases); no returns read here
+import json,gzip,os,re,numpy as np,datetime as D,bisect,collections as C,itertools
+z=np.load("mat.npz"); NM={str(s):i for i,s in enumerate(z["names"])}; days=[str(d) for d in z["days"]]; ti=[str(t).lower() for t in z["title"]]; ND=len(days)
+tr=np.isfinite(z["O"])&(z["O"]>0)&(z["V"]>0); nxt=np.full((len(NM),ND+1),ND+9,np.int32)
+for j in range(ND-1,-1,-1): nxt[:,j]=np.where(tr[:,j],j,nxt[:,j+1])
+STOP={"the","of","and","to","for","in","on","at","a","an","by","from","with","limited","ltd","re","co","as","or","its","ii","iii","iv","vi","vii","viii","is","that","be","hk"}
+COMMON=set("gold resources energy capital group holdings holding international china chinese hong kong investment investments property properties land development technology technologies medical health healthcare pharmaceutical bank financial finance securities insurance power gas oil water environmental education media culture entertainment auto motor new first company industrial industries petroleum chemical electric electronics steel mining cement construction engineering services service management global asia pacific share shares interest interests capital trust credit results".split())
+SKIP=("Monthly Returns","Next Day Disclosure Returns","Trading Information of","Proxy Forms","Company Information Sheet"); PRE=re.compile(r"^(\((?:Cancelled|Headlines? Revised|Revised|Superseded)[^)]*\)\s*)+",re.I)
+own=[set(re.findall(r"[a-z]+",t))-COMMON for t in ti]; E=[];T=[];SRC=[]; cnt=C.Counter(); stat=C.Counter(); codes=set(); left=C.Counter()
+for f in sorted(os.listdir("ann")):
+    if not f.endswith(".gz"): continue
+    for n,r in enumerate(json.load(gzip.open("ann/"+f,"rt"))):
+        stat["all"]+=1; ty=PRE.sub("",r[3]).strip()
+        if ty.startswith("("): left[ty[:40]]+=1
+        if ty.startswith(SKIP) or "Trading Report" in ty: stat["routine"]+=1; continue
+        cs=[c for c in r[0].split() if c<"10000"]
+        if not cs: stat["no share code"]+=1; continue
+        t=D.datetime.strptime(r[2],"%d/%m/%Y %H:%M"); d=t.date().isoformat(); k=bisect.bisect_left(days,d); e=k if (k<ND and (days[k]!=d or t.hour<9)) else k+1
+        cat,_,sub=ty.partition(" - ["); subs=[s.strip() for s in sub.rstrip("]").split(" / ") if s.strip()]
+        w0=[x for x in re.findall(r"[a-z]+",r[4].lower().replace("'s","").replace("’s","").replace("-"," ")) if x not in STOP]
+        for c in cs:
+            codes.add(c); i=NM.get(c)
+            if i is None: stat["code without prices"]+=1; continue
+            if e>=ND-1: continue
+            e2=int(nxt[i,e])
+            if e2-e>5 or e2>=ND-1: stat["halted or not trading"]+=1; continue
+            nm=own[i]|(set(re.findall(r"[a-z]+",r[1].lower()))-COMMON); w=["#" if x in nm else x for x in w0]; g=set()
+            for m in(1,2,3):
+                for a in range(len(w)-m+1):
+                    q=w[a:a+m]
+                    if "#" not in q and all(len(x)>1 for x in q): g.add(" ".join(q))
+            g.add("{"+cat+"}"); g|={"["+s+"]" for s in subs}; g|={"["+a+"]+["+b+"]" for a,b in itertools.combinations(sorted(set(subs)),2)}
+            E.append((i,e2)); T.append(tuple(g)); SRC.append((int(f[:8]),n)); cnt.update(g); stat["used"]+=1
+keep=sorted(p for p,n in cnt.items() if n>=150); idx={p:j for j,p in enumerate(keep)}; L=[np.array([idx[p] for p in g if p in idx],np.int32) for g in T]; ln=np.array([len(x) for x in L])
+rows=np.stack([np.repeat(np.arange(len(L),dtype=np.int32),ln),np.concatenate(L)],1); np.savez("ev.npz",E=np.array(E,np.int32),rows=rows,phr=np.array(keep),src=np.array(SRC,np.int32))
+print(dict(stat)); print("share codes in headlines",len(codes),"with prices",len([c for c in codes if c in NM])); print(len(E),"headlines with a name in the table,",len(set(e[0] for e in E)),"names,",len(keep),"phrases of 150+,",len(rows)); print("left brackets",left.most_common(8))
+# ---- fast.py
+# all phrases at once: events (first per company and phrase in 20 sessions), averages, t with months as groups
+import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import numpy as np,warnings; warnings.simplefilter("ignore")
+z=np.load("mat.npz"); days=np.array([str(d) for d in z["days"]]); mon=np.array([int(d[:4])*12+int(d[5:7]) for d in days]); a=np.load("ar.npz"); X=a["x20"]; X5=a["x5"]; v=np.load("ev.npz"); E,rows,phr=v["E"].astype(np.int64),v["rows"].astype(np.int64),v["phr"]
+N,ND=X.shape; P=len(phr); half=int(np.searchsorted(days,"2021-01-01")); hi=int(np.searchsorted(days,"2026-12-01")); W=5000; mon0=mon-mon.min(); M0=mon0.max()+1
+def table(EE,lo,up):
+    """kept events of every phrase with entry day in [lo,up): arrays phrase, name, day"""
+    g=(EE[:,1]>=lo)&(EE[:,1]<up); r=rows[g[rows[:,0]]]; e=EE[r[:,0]]; K=np.unique((r[:,1]*N+e[:,0])*W+e[:,1]); grp=K//W; nx=np.searchsorted(K,K+20); inside=nx<len(K); inside[inside]&=grp[nx[inside]]==grp[inside]
+    keep=np.zeros(len(K),bool); h=np.flatnonzero(np.r_[True,grp[1:]!=grp[:-1]]) if len(K) else np.array([],int)
+    while len(h): keep[h]=True; h=nx[h[inside[h]]]
+    K=K[keep]; return K//W//N,K//W%N,K%W
+def stats(p,i,d,M,sh=0):
+    """n, months, mean %, t for every phrase"""
+    dd=d+sh; g=(dd>=0)&(dd<ND); p,i,dd=p[g],i[g],dd[g]; x=M[i,dd].astype(float); g=np.isfinite(x); p,dd,x=p[g],dd[g],x[g]; n=np.bincount(p,minlength=P); mu=np.bincount(p,x,minlength=P)/np.maximum(n,1)
+    k=p*M0+mon0[dd]; u,inv=np.unique(k,return_inverse=True); s=np.bincount(inv,x-mu[p]) if len(x) else np.array([]); up=u//M0; nm=np.bincount(up,minlength=P); se=np.sqrt(np.bincount(up,s**2,minlength=P))/np.maximum(n,1)
+    return n,nm,mu*100,mu/se
+def choose(tab,s,common=.7):
+    n,nm,mu,t=s; tried=(n>=80)&(nm>=30); c=np.flatnonzero(tried&(abs(t)>=3)&(abs(mu)>=2.5)); c=c[np.argsort(-abs(t[c]))]; p,i,d=tab; kept=[]; sets=[]
+    lo=np.searchsorted(p,c); up=np.searchsorted(p,c,side="right")
+    for q,l,u in zip(c,lo,up):
+        ev=set((i[l:u]*W+d[l:u]).tolist())
+        if any(len(ev&o)>common*min(len(ev),len(o)) for o in sets): continue
+        kept.append(int(q)); sets.append(ev)
+    return tried,c,kept
+def passes(kept,s1,EE):
+    tab=table(EE,half,hi); s=stats(*tab,X); e=stats(*tab,X,-60); l=stats(*tab,X,60); out=[]
+    for q in kept:
+        sg=np.sign(s1[2][q]); cost=.8 if sg>0 else 1.2; m=s[2][q]*sg
+        if m-cost>=1.5 and s[3][q]*sg>=2.5 and s[0][q]>=60 and m-e[2][q]*sg>=1.5 and m-l[2][q]*sg>=1.5: out.append(q)
+    return out,s,e,l
+# ---- run1.py
+# SEARCH HALF only
+import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from fast import *; import json
+T1=table(E,80,half); s=stats(*T1,X); s5=stats(*T1,X5); tried,c,kept=choose(T1,s); t=s[3][tried]
+print("phrases",P,"tried",tried.sum(),"| t spread",t.std().round(2),"| |t|>=3:",(abs(t)>=3).sum(),"| and 2.5%:",len(c),"| kept after overlaps",len(kept))
+for q in kept: print(f"{phr[q]:62s} n {s[0][q]:5d} months {s[1][q]:3d} {s[2][q]:+5.1f}% t {s[3][q]:+4.1f} | 5 sessions {s5[2][q]:+5.1f}%")
+json.dump(kept,open("kept.json","w"))
+# ---- check.py
+# CHECK HALF, looked at once, only for the kept phrases
+import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from fast import *; import json
+kept=json.load(open("kept.json")); T1=table(E,80,half); s1=stats(*T1,X); ps,s,e,l=passes(kept,s1,E); T2=table(E,half,hi); s5=stats(*T2,X5); e1=stats(*T1,X,-60); l1=stats(*T1,X,60)
+def cut(T,px,to):
+    p,i,d=T; g=(a["rawp"][i,d]>=px)&(a["to"][i,d]>=to); return p[g],i[g],d[g]
+sh=stats(*cut(T2,39,156e6),X); lg=stats(*cut(T2,7.8,15.6e6),X); sh1=stats(*cut(T1,39,156e6),X); lg1=stats(*cut(T1,7.8,15.6e6),X)
+for q in kept:
+    big=sh if s1[2][q]<0 else lg; big1=sh1 if s1[2][q]<0 else lg1
+    print(f"{'PASS' if q in ps else '    '} {phr[q]:58s} search n {s1[0][q]:4d} {s1[2][q]:+5.1f}% t {s1[3][q]:+4.1f} (60 earlier {e1[2][q]:+5.1f} later {l1[2][q]:+5.1f}) | CHECK n {s[0][q]:4d} {s[2][q]:+5.1f}% t {s[3][q]:+4.1f} 5s {s5[2][q]:+5.1f}% earlier {e[2][q]:+5.1f} later {l[2][q]:+5.1f} | our size: search n {big1[0][q]} {big1[2][q]:+5.1f}, check n {big[0][q]} {big[2][q]:+5.1f}% t {big[3][q]:+4.1f}")
+json.dump(ps,open("passed.json","w")); b=(s1[0]>=80)&(s1[1]>=30)&(s[0]>=80); print("passed",len(ps),"| phrases in both halves",b.sum(),"correlation of averages",np.corrcoef(s1[2][b],s[2][b])[0,1].round(2),"of t",np.corrcoef(s1[3][b],s[3][b])[0,1].round(2))

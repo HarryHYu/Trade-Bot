@@ -114,3 +114,17 @@ companies -0.6% (t -0.8), trusts +0.1% (t 0.2). **The fall is real (-9.3% from t
 **Useful for the scouts:** the agency refuses NEW drugs from a factory with its worst mark (8 of 9 cases in which the trouble was public beforehand), but waves through new uses and texts of drugs already sold (13 of 14), even from the same factory in the same month.
 In the diary: Inhibrx (14 April, both makers have objections; $18M a day, just under our limit), HLB in Korea (9 April, factories cleared since July and October), Unicycive (25 March, new maker), United Therapeutics (24 June, only maker has the worst mark).
 Inspection marks were read from a copy of the agency's list (pharmatek.co.uk), because the original did not load.
+
+## Every headline of the Hong Kong exchange since 2015, searched by machine
+
+28 December 2026. Rule fixed before headlines and prices were joined. 1.71 million headlines, without 756,000 routine ones; 2,736 names with prices; 1,940 phrases and types with enough cases. What stood out in 2015 to 2020 had to stand up again in 2021 to 2026.
+
+**Nothing did.** Seven phrases were kept from the first half (change of chairman, circulars, postponement and so on, all pointing down); the best had -5.7% in 20 sessions, then +0.1%. With the dates moved by chance, 3.5 to 3.8 are kept: seven is hardly more than luck.
+The two halves have nothing to do with each other (correlation 0.01). The method itself works: "profit warning" opens 2.1% lower, "positive profit alert" 2.8% higher, and then nothing more comes.
+
+Seen afterwards, picked by hand, so only a reason not to buy: a company that **sells new shares** ("placing": -4.3% in 20 sessions, 475 cases, t -4.0; "issue under the general mandate": -2.6%, 1,127 cases, t -4.8) lagged since 2021, as in the United States, but not before (+0.6 and +0.9%).
+At a size we could short none of it is certain (t -1.0 to -1.4).
+
+Weak: companies that have left the exchange have no prices at Yahoo (about 13% of the notices, probably the worst falls).
+
+**So far four exchanges' worth of headlines and forms have been searched this way (Australia, United States twice, Hong Kong). One kind of news came through every time: somebody sells new shares of a jumpy company.** Script: `score_hk_headlines.py.txt`.
