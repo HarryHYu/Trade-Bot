@@ -1,0 +1,83 @@
+{
+ "ticker": "3317.HK",
+ "security_type": "new listing",
+ "direction": "short",
+ "driver": "Xunce (3317.HK) listed on 30 December 2025. Chinese law and the listing papers froze every share that existed before the listing for twelve months. That ends on 29 December 2026: from 30 December about 174 million shares can be sold, against about 31 million that trade today.",
+ "mechanism": "Early investors who could not sell for a year suddenly can, into a market that is far too small for them. Test on every Hong Kong listing of Chinese companies since 2019, rule written before a price was loaded: in the 20 sessions around that day they lagged other young listings by 7.8% (63 cases, t 3.5 in our program; a second, independent program got 7.2%, t 2.9, and showed that the result depends on which young listings one compares with). Nearly all of it comes from companies like this one that trade only in Hong Kong: 42 cases, 5 sessions 13% (t 4.3), about 7 in 10 fell; 21 cases that also trade in mainland China: nothing. That split was seen afterwards. Entered one session late, 5 sessions still gave 7.8% over all 63.",
+ "probability": 0.56,
+ "expected_move_pct": 14,
+ "horizon_days": 12,
+ "tier": "small",
+ "entry_limit": 39.2,
+ "time_stop_days": 6,
+ "checks": [
+  {
+   "name": "real_and_size",
+   "verdict": "pass",
+   "reasoning": "First-hand: the company's own paper of 28 December gives the end of the original lock-up as 29 December 2026. November's monthly return: 275.3 million H shares. Without the founder's 70.1 million and those sold in the listing about 174 million come free."
+  },
+  {
+   "name": "noticed",
+   "verdict": "concern",
+   "reasoning": "The date is in the listing papers for anybody to read and the share fell 20% on 28 December together with other Chinese AI names (Zhipu -19%, Iluvatar -12%). In the test the fall came on the day itself although the date was public every time."
+  },
+  {
+   "name": "transmission",
+   "verdict": "pass",
+   "reasoning": "In 16 of the 42 Hong Kong only cases the share lost 10% or more on the very day the shares came free, in 10 of them 20% or more. The latest cases: Able Digital -83% and CiDi -36% within five sessions in December 2026, Shanghai Bao +2%."
+  },
+  {
+   "name": "reversal",
+   "verdict": "concern",
+   "reasoning": "It rose 42% in one day on 21 December. Such swings can go against a short: the worst close in the 63 cases was 42% above the entry, one in ten more than 25%."
+  },
+  {
+   "name": "override",
+   "verdict": "concern",
+   "reasoning": "The founder's group (26% of all shares) promised on the evening of 28 December not to sell until 29 December 2027. That takes away a seller we had not counted on for the first day, and may lift the opening price. The company may also buy back H shares and plans a listing in Shenzhen."
+  },
+  {
+   "name": "reaction",
+   "verdict": "pass",
+   "reasoning": "14 cases that had already fallen 2 to 17% on the day before a late entry went on to lose 11.6% more in five sessions than their peers."
+  }
+ ],
+ "catalysts": [
+  "29 December, 09:30 Hong Kong: entry",
+  "30 December: first day the old shares can be sold",
+  "First days of January: exchange statistics show how many shares moved to brokers",
+  "6 January: planned exit"
+ ],
+ "kill_criteria": [
+  "Holders of MOST of the freed shares promise to keep them (a promise by the founder or one investor changes nothing: 6 of 6 such cases fell, by 19%)",
+  "A takeover offer or trading halt",
+  "By the close of 4 January no fall against other young listings although the shares are free: the reason was wrong"
+ ],
+ "monitor": [
+  "Xunce 3317 lock-up expiry",
+  "Xunce 3317 share placement",
+  "Hong Kong AI shares lock-up January 2027"
+ ],
+ "diligence": {
+  "filings_reviewed": "Company paper of 28 December 2026 on the longer lock-up, monthly return for November 2026, notice list of the exchange since 20 November, the exchange's list of securities (short sale allowed: yes).",
+  "earnings_quality": "Not looked at: the reason is the supply of shares, not the business.",
+  "product_scope": "Software for real-time data at asset managers, sold as an AI name.",
+  "buyer_channel": "The sellers are investors from before the listing. Who they are and what they paid was not looked up one by one.",
+  "materiality": "About five and a half times today's tradable shares come free at once.",
+  "competition": "Same plan for Iluvatar CoreX, Zhipu and Biren in the first days of January: all Chinese AI names, so together they are one bet and each stays small.",
+  "consensus_and_guidance": "Joined the Hang Seng Tech index in December, so index funds hold it.",
+  "unverified": [
+   "What it costs to borrow this share: the exchange allows short sales, a lender's price list was not reachable",
+   "The exact number of shares coming free: worked out, not stated by the company",
+   "How many old holders want to sell"
+  ]
+ },
+ "hedge_idea": "The Hang Seng index or a basket of young listings would take out the market; not done, the position is 1.5% of the account.",
+ "sources": [
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1228/2026122801137.pdf",
+  "https://www.hkex.com.hk/eng/services/trading/securities/securitieslists/ListOfSecurities.xlsx",
+  "knowledge/replay/2026-12/hk_lockups.md"
+ ],
+ "summary": "From 30 December the early investors of Xunce may sell for the first time: about 174 million shares against 31 million that trade today. In 42 earlier cases of this kind about 7 in 10 fell within five sessions, on average by 13% more than other young listings; a bad one rises by 25% or more. Handed over again with the size of the tested rule (1.5% of the account instead of 0.5%), because two worries were counted today and did not hold: the founder's promise (6 of 6 such shares fell all the same) and the fall of 20% the day before (6 of 6 fell on). Sold short at tomorrow's opening in Hong Kong, out by 6 January. Right if it falls because the old shares come to market; if it falls only with all other AI shares, that is luck.",
+ "rule": "hk_unlock"
+}
