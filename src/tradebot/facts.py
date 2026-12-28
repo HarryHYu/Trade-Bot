@@ -136,9 +136,9 @@ def shares_outstanding(ticker: str) -> str | None:
 
 def no_buy(ticker: str) -> list[str]:
     """Every tested reason why nobody here buys this stock now. One look-up that fails does not hide the others."""
-    from . import cash, newshares, scan
+    from . import cash, hkunlock, newshares, scan
     out = []
-    for f in (newshares.flag, scan.flag, cash.flag):
+    for f in (newshares.flag, scan.flag, cash.flag, hkunlock.flag):
         try:
             if why := f(ticker):
                 out.append(why)

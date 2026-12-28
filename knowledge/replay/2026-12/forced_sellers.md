@@ -71,7 +71,19 @@ Weak points: about eight separate events; funds that no longer exist are missing
 - **Petrol at the pump against wholesale** says how much Murphy USA earns (r 0.70), not where its share goes (r 0.02 to 0.28 over 52 quarters).
 - **Diesel at the pump against wholesale** and truckers: five earlier jumps, -0.5% against the market. Nothing.
 
-Scripts: `score_own_tender.py.txt`, `score_index_days.py.txt`, `score_spinoffs.py.txt`, `score_year_end.py.txt`, `score_broken_deals.py.txt`, `score_quiet_dump.py.txt`, `score_closed_end_funds.py.txt`.
+## Year-end tax selling abroad, 28 December 2026
+
+Rule written before the first price: buy the index of small companies at the close of the last day on which a sale still counts for the tax year, sell ten sessions later, measured against the big companies.
+
+| | year ends | against the big ones | last ten years | on its own | other months |
+|---|---|---|---|---|---|
+| Korea, KOSDAQ (large private holders pay tax on what they hold at year end) | 26 | +3.8% (t 3.6), 77% | **+0.4%** | +5.7% (t 6.3), up in 25 of 26 | +0.7% |
+| Canada, TSX Venture | 25 | +4.4% (t 5.1), 88% | +3.5% | +5.5% (t 4.4), 80% | +0.2% |
+
+Korea misses its mark: asked for were +1.5% against the big companies in the last ten years. What can really be bought, the KOSDAQ 150 fund, made +1.5 to +2.4% in ten sessions since 2016 (7 of 10 years): not enough. No trade.
+Canada passes as an index, but no fund holds it, and penny shares that close at the lower price in December and at the higher one in January can fake such a gain. Being checked in single shares.
+
+Scripts: `score_year_end_abroad.py.txt`, `score_own_tender.py.txt`, `score_index_days.py.txt`, `score_spinoffs.py.txt`, `score_year_end.py.txt`, `score_broken_deals.py.txt`, `score_quiet_dump.py.txt`, `score_closed_end_funds.py.txt`.
 
 ## Beside it: a signed deal and a higher rival
 

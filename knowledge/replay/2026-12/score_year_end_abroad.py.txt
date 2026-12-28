@@ -1,0 +1,32 @@
+# Year-end tax selling in Korea and Canada, 28 December 2026.
+# # Year-end tax selling in Korea (and Canada beside it). Written 12:39:06 UTC 28 December 2026 before any price
+# Why: whoever holds more than a limit of one share on the last settled day of the year pays capital gains tax; private holders sell before, on KOSDAQ above all, and may buy back at once afterwards. Last day to sell = third last session of the year (settlement two days later).
+# TRADE: buy the KOSDAQ index (fund 229200.KS) at the close of the third last session, sell 10 sessions later. Beside it 5 and 20.
+# MEASURE: against KOSPI over the same days, and on its own. Year ends 2000 to 2025.
+# PASS: 10 sessions at least +2.0% against KOSPI, t at least 2.7 (one year one vote), 7 years in 10 positive, the ten latest years at least +1.5%; and on its own at least +2.5%. False dates: the same day of the other eleven months clearly less.
+# Canada, same form: TSX Venture index against TSX Composite, last day = second last session of the year since 2024 (one-day settlement), third last from 2017, fourth last before. There is no fund on it, so only for knowledge.
+import json,ssl,time,urllib.request,datetime as dt,numpy as np
+ctx=ssl.create_default_context(cafile="/root/.ccr/ca-bundle.crt")
+def px(s):
+    for k in range(7):
+        try:
+            d=json.loads(urllib.request.urlopen(urllib.request.Request(f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.request.quote(s)}?period1=900000000&period2=1798502400&interval=1d",headers={"User-Agent":"Mozilla/5.0"}),timeout=30,context=ctx).read())["chart"]["result"][0]
+            off=d["meta"]["gmtoffset"]; return {dt.date.fromtimestamp(t+off):c for t,c in zip(d["timestamp"],d["indicators"]["quote"][0]["close"]) if c}
+        except Exception as e: err=e; time.sleep(1+k)
+    print("lost",s,err); return {}
+def run(small,big,nth,label):
+    a,b=px(small),px(big); D=sorted(set(a)&set(b)); print(label,len(D),D[0],D[-1]); ym={}
+    for i,d in enumerate(D): ym.setdefault((d.year,d.month),[]).append(i)
+    def res(y,m,h):
+        L=ym.get((y,m)); 
+        if not L or len(L)<12: return None
+        i=L[-nth(y)]; j=i+h
+        if j>=len(D): return None
+        x=a[D[j]]/a[D[i]]-1; z=b[D[j]]/b[D[i]]-1; return x-z,x
+    ys=[y for y in range(D[0].year,2026)]
+    for h in (5,10,20):
+        r=[(y,res(y,12,h)) for y in ys]; r=[(y,q) for y,q in r if q]; e=np.array([q[0] for _,q in r]); s=np.array([q[1] for _,q in r]); la=np.array([q[0] for y,q in r if y>=2016])
+        f=np.array([q[0] for y in ys for m in range(1,12) if (q:=res(y,m,h))]); fs=np.array([q[1] for y in ys for m in range(1,12) if (q:=res(y,m,h))])
+        print(f" {h:2d} sessions n={len(e)} against big {100*e.mean():+.2f}% t {e.mean()/e.std(ddof=1)*len(e)**.5:+.1f} positive {100*(e>0).mean():.0f}% | last ten {100*la.mean():+.2f}% ({(la>0).sum()} of {len(la)}) | alone {100*s.mean():+.2f}% t {s.mean()/s.std(ddof=1)*len(s)**.5:+.1f} pos {100*(s>0).mean():.0f}% | other months {100*f.mean():+.2f}% / {100*fs.mean():+.2f}%")
+        if h==10: print("   ",[(y,round(100*q[0],1)) for y,q in r])
+run("^KQ11","^KS11",lambda y:3,"KOSDAQ against KOSPI"); run("^SPCDNX","^GSPTSE",lambda y:2 if y>=2024 else 3 if y>=2017 else 4,"TSX Venture against TSX")

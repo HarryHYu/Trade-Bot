@@ -23,7 +23,7 @@ WAIT_FOR_ROOM = dt.timedelta(minutes=30)                 # after the open: the t
 LIVE = ["proposed", "approved", "submitted", "filled"]   # proposal states that hold, or are about to hold, a position
 
 
-RULES = ("new_shares", "doubled", "halted", "insiders")       # trades from a tested rule, without a model
+RULES = ("new_shares", "doubled", "halted", "insiders", "hk_unlock")       # trades from a tested rule, without a model
 
 
 def propose(thesis_id: int) -> list[int]:
@@ -151,7 +151,9 @@ def _propose(thesis_id: int) -> list[int]:
             violations.append(f"already in {th.ticker}")   # one position per name: a second would double it or net against it
         if th.ticker == hedge.symbol():
             violations.append(f"{th.ticker} is the hedge")
-        n = sum((x.meta or {}).get("source") == src for x in live)
+        # A rule that sells at a fixed opening decides the evening before: what leaves at that same opening takes up no place (what should have left long ago, a halted share, does).
+        gone = set(db.scalars(select(Proposal.thesis_id).where(Proposal.state == "filled", Proposal.role == "main", Proposal.hold_until.between(utcnow(), utcnow() + dt.timedelta(hours=17))))) if src == "hk_unlock" else set()
+        n = sum((x.meta or {}).get("source") == src and x.id not in gone for x in live)
         room = {"readers": load_yaml("risk.yaml").get("max_reader_positions", 12), "cards": (load_yaml("flow.yaml").get("cards") or {}).get("max_open", 5)} | {k: (load_yaml("strategy.yaml").get(k) or {}).get("max_open", 5) for k in RULES}
         rest = load_yaml("risk.yaml").get("max_reader_untested", 99)
         untested = lambda x: (x.meta or {}).get("source") == "readers" and not (x.direction == "short" and ((x.meta or {}).get("swing") or 0) >= 4)

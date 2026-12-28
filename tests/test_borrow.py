@@ -2,6 +2,8 @@ import pytest
 
 from tradebot import borrow
 
+REAL_DOWNLOAD = borrow._download
+
 FILE = """#BOF|2026.12.23|18:45:03
 #SYM|CUR|NAME|CON|ISIN|REBATERATE|FEERATE|AVAILABLE|FIGI|
 A|USD|AGILENT|1|XX|3.4|0.25|>10000000|BBG1|
@@ -47,3 +49,103 @@ def test_without_a_list_nothing_is_claimed(monkeypatch):
     monkeypatch.setattr(borrow, "_cache", {"at": 0.0, "tried": 0.0, "rows": {}})
     monkeypatch.setattr(borrow, "_download", lambda: 1 / 0)
     assert borrow.look("A") is None
+
+
+ABROAD = "#BOF|x\n#SYM|CUR|NAME|CON|ISIN|REBATERATE|FEERATE|AVAILABLE|\n700|HKD|TENCENT|1|x|3.0|0.25|>10000000|\n3317|HKD|XUNCE|2|x|-20|22.5|4000|\n#EOF|2\n"
+
+
+@pytest.fixture
+def lists(monkeypatch):
+    monkeypatch.setattr(borrow, "_abroad", {})
+    monkeypatch.setattr(borrow, "_hk", {"at": 0.0, "tried": 0.0, "codes": {}})
+    monkeypatch.setattr(borrow, "table", lambda: {"A": (1.0, 5)})
+
+
+def test_hong_kong_has_a_list_of_its_own(lists, monkeypatch):
+    asked = []
+    monkeypatch.setattr(borrow, "_download", lambda f="usa.txt": asked.append(f) or ABROAD)
+    assert borrow.look("3317.HK") == (22.5, 4000) and borrow.look("0700.HK") == (.25, 10_000_000) and borrow.look("6651.HK") == (0.0, 0) and asked == ["hongkong.txt"]
+    assert borrow.refusal("3317.HK", 50) is None and "0 shares available" in borrow.refusal("6651.HK", 50) and "4,000" in borrow.refusal("3317.HK", 5000)
+
+
+def test_a_foreign_list_that_looks_wrong_proves_nothing(lists, monkeypatch):
+    for text in (ABROAD.replace("#EOF|2\n", ""), ABROAD.replace("700|HKD", "0700|HKD"), "", "<html>sorry</html>"):
+        monkeypatch.setattr(borrow, "_abroad", {})
+        monkeypatch.setattr(borrow, "_download", lambda f="usa.txt", t=text: t)
+        monkeypatch.setattr(borrow, "allowed_hk", lambda s: None)
+        assert borrow.look("3317.HK") is None and borrow.look("7203.T") is None and borrow.refusal("BHP.AX", 10) is None
+
+
+def test_the_exchange_says_which_shares_may_be_sold_short(lists, monkeypatch):
+    from test_hkunlock import book
+
+    from tradebot import pulse
+    rows = [["List of Securities"], ["Updated as at 28/12/2026"], ["Stock Code", "Name of Securities", "Category", "Shortsell Eligible"], ["00700", "TENCENT", "Equity", "Y"], ["03317", "XUNCE", "Equity", "Y"], ["02396", "B&amp;K", "Equity", None]]
+    many = [[f"{i:05d}", "X", "Equity", "N"] for i in range(10000, 12100)]
+    import types
+    monkeypatch.setattr(borrow, "_download", lambda f="usa.txt": 1 / 0)
+    monkeypatch.setattr(pulse, "_get", lambda url: types.SimpleNamespace(content=book(rows + many)))
+    assert borrow.allowed_hk("3317.HK") is True and borrow.allowed_hk("0700.HK") is True and borrow.allowed_hk("2396.HK") is False and borrow.allowed_hk("8888.HK") is False
+    assert borrow.refusal("3317.HK", 10) is None and "may be" in borrow.refusal("2396.HK", 10)
+    monkeypatch.setattr(borrow, "_hk", {"at": 0.0, "tried": 0.0, "codes": {}})
+    monkeypatch.setattr(pulse, "_get", lambda url: types.SimpleNamespace(content=book(rows)))        # cut off: nothing is concluded
+    assert borrow.allowed_hk("2396.HK") is None and borrow.refusal("2396.HK", 10) is None
+
+
+def test_a_list_that_does_not_come_holds_nobody_up_for_long(lists, monkeypatch):
+    import threading
+    import time
+    gate, asked = threading.Event(), []
+    monkeypatch.setattr(borrow, "WAIT", .3)
+    monkeypatch.setattr(borrow, "_download", lambda f="usa.txt": asked.append(f) or gate.wait(5) and ABROAD)
+    monkeypatch.setattr(borrow, "allowed_hk", lambda s: None)
+    t = time.monotonic()
+    assert [borrow.look("3317.HK") for _ in range(20)] == [None] * 20 and time.monotonic() - t < 1 and asked == ["hongkong.txt"]      # all of them together wait once
+    gate.set()
+    borrow._loading["HK"][0].join(5)
+    assert borrow.look("3317.HK") == (22.5, 4000) and asked == ["hongkong.txt"]
+
+
+def test_who_asks_while_it_is_being_fetched_waits_for_the_answer(lists, monkeypatch):
+    import threading
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+    monkeypatch.setattr(borrow, "_download", lambda f="usa.txt": time.sleep(.2) or ABROAD)
+    with ThreadPoolExecutor(8) as ex:
+        assert list(ex.map(borrow.look, ["3317.HK"] * 8)) == [(22.5, 4000)] * 8
+    assert threading.active_count() < 20
+
+
+def test_a_dripping_server_is_left(monkeypatch):
+    class Drip:
+        def __init__(self, *a, **k): ...
+        def __enter__(self): return self
+        def __exit__(self, *a): ...
+        def login(self, *a): ...
+        def retrbinary(self, what, take):
+            for _ in range(1000):
+                take(b"x")
+    monkeypatch.setattr(borrow.ftplib, "FTP", Drip)
+    monkeypatch.setattr(borrow, "LONGEST", -1.0)
+    with pytest.raises(TimeoutError):
+        REAL_DOWNLOAD()
+
+
+def test_a_short_waits_for_a_list_that_is_on_its_way(lists, monkeypatch):
+    import threading
+    gate = threading.Event()
+    monkeypatch.setattr(borrow, "WAIT", .1)
+    monkeypatch.setattr(borrow, "_download", lambda f="usa.txt": gate.wait(5) and ABROAD)
+    monkeypatch.setattr(borrow, "allowed_hk", lambda s: None)
+    with pytest.raises(TimeoutError):
+        borrow.refusal("6651.HK", 10)
+    assert borrow.refusal("AAPL", 10) == "cannot be borrowed: 0 shares available at Interactive Brokers"      # another country's list does not matter
+    t, begun = borrow._loading["HK"]
+    borrow._loading["HK"] = (t, begun - 200)                                    # it hangs: after two minutes the short goes ahead without a list, as before
+    assert borrow.refusal("6651.HK", 10) is None
+    borrow._loading["HK"], borrow._abroad["HK"]["tried"] = (t, begun - 700), 0.0      # after ten it is given up and asked for anew
+    borrow.look("6651.HK")
+    assert borrow._loading["HK"][0] is not t
+    gate.set()
+    borrow._loading["HK"][0].join(5)
+    assert "0 shares available" in borrow.refusal("6651.HK", 10)

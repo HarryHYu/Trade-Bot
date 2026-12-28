@@ -1,0 +1,140 @@
+# Lock-up test of 28 December 2026: rules, list of listings, prices, scoring (four files one after another). Run in an empty folder with the exchange's reports in nlr/.
+
+# ===== RULE.md
+# # Hong Kong: does a share fall when the twelve-month lock-up ends? Fixed 28 December 2026, 12:12 UTC, before any price was loaded by me
+# Where it comes from: a scout found Xunce (3317) and Iluvatar (9903), whose tradable shares grow six-fold on 30 December and 8 January. His own look at 33 listings of 2024/25 tried five entry days
+# and kept the best, so it proves nothing. This is the test.
+# CASES: every company in the exchange's New Listing Reports (main board) with "H shares" in its name, listed by an offer (no transfer from GEM, no introduction, no fund, no SPAC) from 1 January 2019 to 20 November 2025. For a company
+# incorporated in mainland China the law locks everything held before the listing for twelve months: unlock day = listing day + 12 months (next session). OTHERS: all other new listings of the same reports, where the pre-listing
+# holders are mostly free after six months: they serve as comparison and as a second, separate table at +6 months (looked at, not judged).
+# TRADE: short at the open two sessions before the unlock day, cover at the close 20 sessions after the entry. Beside it 5 and 10 sessions.
+# MEASURE: minus the return of the share, plus the average return over the same days of all other new listings that had been listed 3 to 24 months (at least 10 of them): young listings fall by themselves, that is not the find.
+# FILTER: average turnover of the 20 sessions before entry at least HK$20M a day. Moves above +300% count as they are.
+# PASS: mean at least +3% against the peers, t at least 2.7 (cases of one calendar month count as one), at least 40 cases, both halves of the time the same sign, and the same shares on two false dates (60 sessions before, 60 after) make
+# clearly less (difference at least 2 points). Whatever else is looked at (desk's own limits: $5 and $20M a day; 2023 and later only) is written down as "looked at".
+# Known bend: delisted shares are missing in Yahoo; those were mostly fallers, so the result is rather too low than too high. Borrow cost is not in it.
+# 
+# RESULT, first and only run of the main table (12:13 UTC): 63 cases in 30 months, 20 sessions +7.8% against the peers (t 3.5), median +4.9%, halves +9.7 / +6.0, false dates -1.1 and -1.5: PASSED on every point.
+# CHECKS written down before they are run: (a) only unlocks before 20 December 2025, which the scout's sample cannot contain; (b) without the five best cases; (c) after 1% costs and borrowing at 20% a year; (d) entry one session late; (e) an independent hand codes it again from this file.
+# SECOND RULE, FRESH DATA (fixed now, the lists of 2012 to 2018 are not loaded yet): companies that are NOT H shares, listed by an offer from 1 January 2012 to 31 December 2018, unlock = listing + 6 months, short at the open two sessions before,
+# cover at the close of the 5th session (main) and the 20th (must be above zero too), same peers, same filter. PASS: 5 sessions at least +2%, t at least 2.7, at least 60 cases, false date 60 sessions after at least 1.5 points lower.
+# (f) SEEN AFTERWARDS, before the split was computed but after reading the best and worst names: companies that ALSO trade in Shanghai or Shenzhen. Their old holders own mainland shares, which cannot be sold in Hong Kong: nothing unlocks there. Expected: no effect in them, all of it in the others.
+# 
+# CHECKS (12:14 UTC): (a) before 20 Dec 2025 +10.7% (28, t 2.7); (b) without the five best +4.2% (t 2.4), without five best and five worst +6.7% (t 4.3); (c) after 1% and 20% a year still +5.2% against peers; (d) one session late +5.5% (t 2.6), on the day itself +2.9% (t 1.3).
+# (f) also in Shanghai/Shenzhen -1.3% (21), Hong Kong only +12.4% (42, t 3.4), 5 sessions +13.3% (t 4.3). Tags from memory, idea came after seeing the names: a hint, not a test.
+# SECOND RULE on 2012-2018: 41 cases, 5 sessions +2.9% (t 2.4), 20 sessions +4.8% (t 2.6), false date +0.2%. FAILED (t 2.7 and 60 cases were asked for). Same direction, not proven, not traded.
+# AGAINST MY OWN STORY: H shares at +12 months in 2012-2018, where the old holders could not sell in Hong Kong, also fell: +5.2% for the short (25, t 2.8). So "the old holders sell" is not the whole reason, or fear of the date does part of it.
+# 
+# THIRD RULE, written 12:19:08 UTC (machine clock), before any of its cases was scored. Main board H-share listings by offer that do NOT also trade in Shanghai or Shenzhen, unlock = listing + 12 months, average turnover of the 20 sessions
+# before entry at least HK$20M, on the exchange's list of shares that may be sold short. Short at the open two sessions before the unlock day, cover at the close of the 5th session (entry day is the first). Peers exactly as in test.py: other new listings, listed 3 to
+# 24 months, turnover at least HK$5M, at least 10. Fresh cases: listed 21 November to 24 December 2025 (not in either test). Too few to pass or fail: it only counts how they went. From now on every case is written down before it happens.
+# 
+# # FOURTH RULE, 12:36:53 UTC: is it really the freed shares? (written before any count of shares was read)
+# The 42 cases that trade only in Hong Kong. FREED = H shares in issue in the last monthly return before the unlock, minus the shares sold in the offer (offer incl. overallotment; from the first monthly returns or the listing report), as a multiple of the shares sold in the offer.
+# Group A: FREED at least 1. Group B: FREED under 0.25 (the old shares are unlisted shares that cannot be sold in Hong Kong at all). Rest C.
+# If the story is right: A at least +8% in five sessions and at least 6 points more than B, with 8 or more cases in B. If B does as well as A, the story "old holders sell" is wrong and the rule rests only on fear of the date.
+
+# ===== pull.py
+import pandas as pd,re,json,time,urllib.request,urllib.error,datetime as dt,concurrent.futures as cf
+L=[]
+for y in range(2019,2027):
+    d=pd.read_excel(f"nlr/NLR{y}_Eng.xls"+("x" if y>2019 else ""),header=None,dtype=object)
+    sec="offer"
+    for _,r in d.iterrows():
+        a=[("" if pd.isna(v) else v) for v in r.tolist()]
+        code,name,day=str(a[1]).strip(),re.sub(r"\s+"," ",str(a[2])).strip(),a[4]
+        if re.fullmatch(r"\d{1,5}(\.0)?",code) and isinstance(day,(dt.datetime,pd.Timestamp)):
+            L.append(dict(year=y,code=f"{int(float(code)):04d}.HK",name=name,day=day.strftime("%Y-%m-%d"),raised=str(a[8])[:30],price=str(a[9])[:30],note=str(a[10])[:20]))
+        elif code not in("","\"") and not isinstance(day,(dt.datetime,pd.Timestamp)): print(y,[str(v)[:60] for v in a[:5]])
+print(len(L)); json.dump(L,open("list.json","w"),indent=0)
+import collections as C
+print(C.Counter(x["year"] for x in L),C.Counter("H" if re.search(r"H[ -]*shares?",x["name"],re.I) else "-" for x in L),C.Counter(x["note"] for x in L).most_common(12))
+print([x for x in L if x["raised"] in("","-","N/A","nil","Nil")][:5]); print(C.Counter(re.sub(r"[\d.,]+","9",x["raised"]) for x in L).most_common(8))
+
+# ===== prices.py
+import json,time,urllib.request,urllib.error,os,concurrent.futures as cf
+L=json.load(open("list.json")); codes=sorted({x["code"] for x in L})+["^HSI","3033.HK","2800.HK"]
+def get(s):
+    p=f"px/{s}.json"
+    if os.path.exists(p): return "old"
+    for k in range(5):
+        try:
+            q=urllib.request.Request(f"https://query1.finance.yahoo.com/v8/finance/chart/{s}?period1=1541000000&period2=1798500000&interval=1d",headers={"User-Agent":"Mozilla/5.0"})
+            d=json.load(urllib.request.urlopen(q,timeout=25))["chart"]["result"][0]; c=d["indicators"]["quote"][0]
+            rows=[(t,o,x,v or 0) for t,o,x,v in zip(d.get("timestamp",[]),c.get("open",[]),c.get("close",[]),c.get("volume",[])) if x and o]
+            json.dump(dict(first=d["meta"].get("firstTradeDate"),name=d["meta"].get("shortName"),rows=rows),open(p,"w")); return "ok"
+        except urllib.error.HTTPError as e:
+            if e.code==404: json.dump(dict(rows=[]),open(p,"w")); return "404"
+            time.sleep(3+3*k)
+        except Exception: time.sleep(1+k)
+    return "failed"
+import collections as C
+with cf.ThreadPoolExecutor(6) as ex: print(C.Counter(ex.map(get,codes)),len(codes))
+
+# ===== test.py
+import json,re,datetime as dt,numpy as np,collections as C,sys
+L=json.load(open("list.json")); seen=set(); U=[]
+for x in L:
+    if x["code"] in seen: continue
+    seen.add(x["code"]); x["H"]=bool(re.search(r"H[ -]*shares?",x["name"],re.I)); x["offer"]=not re.match(r"N/?A",x["raised"]) and not re.search(r"\bETF\b|fund|trust|acquisition corp|SPAC|warrant",x["name"],re.I); U.append(x)
+cal=[dt.date.fromtimestamp(r[0]+28800) for r in json.load(open("px/2800.HK.json"))["rows"]]; ix={d:i for i,d in enumerate(cal)}; N=len(cal)
+P={}
+for x in U:
+    r=json.load(open(f"px/{x['code']}.json"))["rows"]; o,c,v=np.full(N,np.nan),np.full(N,np.nan),np.zeros(N)
+    for t,a,b,w in r:
+        i=ix.get(dt.date.fromtimestamp(t+28800))
+        if i is not None: o[i],c[i],v[i]=a,b,w
+    if np.isfinite(c).sum()<30: continue
+    d=dt.date.fromisoformat(x["day"]); s=next((i for i,q in enumerate(cal) if q>=d),None); c[:s]=np.nan; o[:s]=np.nan           # an older share under the same number
+    P[x["code"]]=(o,c,v,s)
+def after(d,m):
+    y,mo=d.year+(d.month-1+m)//12,(d.month-1+m)%12+1
+    for day in range(d.day,27,-1):
+        try: return dt.date(y,mo,day)
+        except ValueError: pass
+    return dt.date(y,mo,d.day)
+def ret(code,i,h):
+    o,c,v,s=P[code]; j=i+h-1
+    if j>=N or not np.isfinite(o[i]): return None
+    q=j
+    while q>i and not np.isfinite(c[q]): q-=1                                   # not traded that day: last price
+    return c[q]/o[i]-1 if np.isfinite(c[q]) else None
+def turn(code,i): o,c,v,s=P[code]; w=slice(max(i-20,0),i); return float(np.nansum(np.nan_to_num(c[w])*v[w])/20/1e6)
+offers=[x["code"] for x in U if x["offer"] and x["code"] in P]
+_pe={}
+def peers(i,h):
+    if (i,h) not in _pe:
+        a=[(k,r) for k in offers if 63<=i-P[k][3]<=504 and turn(k,i)>=5 and (r:=ret(k,i,h)) is not None]; _pe[i,h]=a
+    return _pe[i,h]
+def case(x,months,shift=0,hs=(5,10,20)):
+    if x["code"] not in P: return None
+    d=after(dt.date.fromisoformat(x["day"]),months); u=next((i for i,q in enumerate(cal) if q>=d),None)
+    if u is None: return None
+    i=u-2+shift
+    if i<25 or i>=N or i-20<P[x["code"]][3]: return None
+    r={"code":x["code"],"name":x["name"][:26],"unlock":str(cal[u]),"entry":str(cal[i]),"turn":turn(x["code"],i),"px":float(P[x["code"]][0][i]) if np.isfinite(P[x["code"]][0][i]) else None}
+    for h in hs:
+        a=ret(x["code"],i,h); pe=[z for k,z in peers(i,h) if k!=x["code"]]
+        r[h]=None if a is None or len(pe)<10 else (-a+float(np.mean(pe)),-a)
+    return r
+def stat(v,mon):
+    g=C.defaultdict(list); [g[m].append(a) for a,m in zip(v,mon)]; w=np.array([np.mean(a) for a in g.values()]); v=np.array(v)
+    # cases of one month count as one: error of the mean from month sums
+    m=v.mean(); s=np.array([np.sum(np.array(a)-m) for a in g.values()]); se=np.sqrt((s**2).sum())/len(v); return m,m/se if se else 0,len(g)
+def show(t,R,hs=(5,10,20)):
+    for h in hs:
+        q=[r for r in R if r and r[h] is not None]
+        if len(q)<5: print(f"{t:44s} {h:2d} n={len(q)}"); continue
+        m,tt,g=stat([r[h][0] for r in q],[r["entry"][:7] for r in q]); raw=np.mean([r[h][1] for r in q]); med=np.median([r[h][0] for r in q]); win=np.mean([r[h][0]>0 for r in q])
+        print(f"{t:44s} {h:2d} n={len(q):3d} months={g:2d} short vs peers {100*m:+5.1f}% (t {tt:+.1f}) median {100*med:+5.1f}% right {100*win:3.0f}%  short alone {100*raw:+5.1f}%")
+if __name__=="__main__":
+    H=[x for x in U if x["H"] and x["offer"] and "2019-01-01"<=x["day"]<="2025-11-20"]; O=[x for x in U if not x["H"] and x["offer"] and x["day"]<="2025-11-20"]
+    print("H listings",len(H),"with prices",sum(x["code"] in P for x in H),"| others",len(O),"with prices",sum(x["code"] in P for x in O))
+    ok=lambda R,lo=20:[r for r in R if r and r["turn"]>=lo]
+    main=ok([case(x,12) for x in H]); show("MAIN H, +12 months, HK$20M+",main)
+    ds=sorted(r["entry"] for r in main); mid=ds[len(ds)//2]; print("half at",mid); show(" first half",[r for r in main if r["entry"]<mid],(20,)); show(" second half",[r for r in main if r["entry"]>=mid],(20,))
+    keep={r["code"] for r in main}
+    show(" false date, 60 sessions before",[case(x,12,-60) for x in H if x["code"] in keep]); show(" false date, 60 sessions after",[case(x,12,60) for x in H if x["code"] in keep])
+    print("--- looked at"); show("H, HK$156M+ and US$5+",[r for r in ok(main,156) if r["px"] and r["px"]>=39]); show("H, HK$156M+",ok(main,156)); show("H, unlock 2024 and later",[r for r in main if r["unlock"]>="2024"])
+    show("others, +12 months",ok([case(x,12) for x in O])); show("others, +6 months",ok([case(x,6) for x in O])); show("H, +6 months (cornerstones)",ok([case(x,6) for x in H]))
+    json.dump(main,open("main.json","w"),default=float)

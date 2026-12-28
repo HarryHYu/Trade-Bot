@@ -407,8 +407,8 @@ def add_lead(ticker: str, stance: str, flagged: str, idea: str, acted: bool = Fa
     with LOCK:
         rows = load("leads")
         src = extra.get("source")
-        if src in ("claude_code", "sonnet", "haiku", "filter", "sonnet_emergency", "doubled", "halted", "new_shares", "insiders"):
-            days = 13 if src in ("doubled", "halted", "new_shares", "insiders") else 3        # a fixed rule counts a stock again after ten sessions, as in its test
+        if src in ("claude_code", "sonnet", "haiku", "filter", "sonnet_emergency", "doubled", "halted", "new_shares", "insiders", "hk_unlock"):
+            days = 13 if src in ("doubled", "halted", "new_shares", "insiders", "hk_unlock") else 3        # a fixed rule counts a stock again after ten sessions, as in its test
             cutoff = (dt.date.fromisoformat(flagged) - dt.timedelta(days=days)).isoformat()
             dup = next((r for r in rows if r["ticker"] == ticker and r.get("source") == src and r["stance"] == stance
                         and r["flagged"] >= cutoff and (src != "claude_code" or r.get("implied") == extra.get("implied"))), None)
@@ -851,7 +851,7 @@ def rejection_summary(today: str | None = None, misses: int = 3) -> str:
         except Exception:
             lost += _gone(lead, today)
             continue
-        by.setdefault(lead.get("stage", "?"), []).append((lead, s))
+        by.setdefault(lead.get("stage", "?") + (f", {lead['group']}" if lead.get("group") else ""), []).append((lead, s))
     lines = []
     for stage, v in sorted(by.items()):
         lines.append(f"- {stage}: " + _tally(v, "rejections right, average"))

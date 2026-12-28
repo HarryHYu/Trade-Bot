@@ -1,0 +1,161 @@
+# Crypto tokens that come free on a known day, 28 December 2026: rule, loading, scoring.
+# # Frozen crypto tokens that come free on a known day. Written 12:45:05 UTC 28 December 2026, no price loaded
+# Why: same reason as in Hong Kong (first chance to sell for early holders, day known long before). If the reason is right it should show here too.
+# SOURCE: release schedules of DefiLlama as they stand today (weakness: rebuilt afterwards, dates may have been corrected); prices and turnover: Binance spot, daily candles in UTC, pair with USDT.
+# EVENT: one UTC day on which early holders (categories insiders and privateSale) get tokens in one block ("cliff"). SIZE = that block / everything released before that day (all categories except noncirculating). SIZE at least 5%.
+# At least 60 days after the first candle on Binance. Turnover on average of the 20 days before at least 5 million dollars a day. Events of one token less than 30 days apart count once (the first).
+# TRADE: short at the opening (00:00 UTC) two days before the day, cover at the close of the second day after it (five days). Beside it: opening to close of the day itself; 20 days; turnover from 20 million.
+# MEASURE: against the average of all other tokens in this set with 5 million dollars a day or more, same days. Costs 0.3% there and back; funding of perpetual futures not counted (say so).
+# TWO TESTS. A: the FIRST such event of each token. Pass: at least +3% after costs, t at least 2.7 (months as groups), 40 cases, both halves positive, false dates (30 days before, 30 after) at least 2 points lower. B: ALL events: the same with t at least 3.0.
+# Today's price on Binance must agree with DefiLlama's within 10% (same token) where both exist; pairs that no longer trade are kept if Binance still gives their candles.
+
+# ===== pull.py
+import json,os,time,ssl,urllib.request,urllib.error,concurrent.futures as cf,datetime as dt
+ctx=ssl.create_default_context(cafile="/root/.ccr/ca-bundle.crt"); os.makedirs("em",exist_ok=True); os.makedirs("px",exist_ok=True)
+def get(u,n=6):
+    for k in range(n):
+        try: return urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Mozilla/5.0"}),timeout=40,context=ctx).read()
+        except urllib.error.HTTPError as e:
+            if e.code in(400,404): return None
+            time.sleep(2+2*k)
+        except Exception: time.sleep(1+k)
+    return b""
+D=json.load(open("index.json"))["data"]; T=[]
+for a in D:
+    early=sum(sum(x for x in e["noOfTokens"] if x) for e in a.get("events") or [] if e["unlockType"]=="cliff" and e["category"] in("insiders","privateSale") and e["timestamp"]<1798000000)
+    sym=((a.get("tokenPrice") or [{}])[0] or {}).get("symbol")
+    if early>0 and sym and a.get("protocolSlug") and __import__("re").fullmatch(r"[A-Za-z0-9]+",sym): T.append((a["protocolSlug"],sym.upper(),(a["tokenPrice"][0]).get("price")))
+def px(t):
+    slug,sym,p=t; f=f"px/{sym}.json"
+    if os.path.exists(f): return sym,len(json.load(open(f)))
+    rows=[]; s=1483228800000
+    while True:
+        b=get(f"https://data-api.binance.vision/api/v3/klines?symbol={sym}USDT&interval=1d&limit=1000&startTime={s}")
+        if b is None: break
+        if b==b"": return sym,-1
+        r=json.loads(b); rows+=[[x[0]//1000,float(x[1]),float(x[4]),float(x[7])] for x in r]
+        if len(r)<1000: break
+        s=r[-1][0]+86400000
+    json.dump(rows,open(f,"w")); return sym,len(rows)
+def em(t):
+    f=f"em/{t[0]}.json"
+    if os.path.exists(f): return 1
+    b=get(f"https://defillama-datasets.llama.fi/emissions/{t[0]}")
+    if not b: return 0
+    d=json.loads(b).get("documentedData") or {}; out={"cat":json.loads(b).get("categories"),"s":[[x["label"],[[y["timestamp"],y["unlocked"]] for y in x["data"]]] for x in d.get("data",[])]}
+    json.dump(out,open(f,"w")); return 1
+if __name__=="__main__":
+    print(len(T),"tokens with early holders' cliffs")
+    with cf.ThreadPoolExecutor(5) as ex: R=list(ex.map(px,T))
+    ok=[t for t,r in zip(T,R) if r[1]>=90]; print("with prices",len(ok),"failed",[r[0] for r in R if r[1]<0]); json.dump(ok,open("tokens.json","w"))
+
+# ===== pull2.py
+from pull import *
+T=[tuple(t) for t in json.load(open("tokens.json"))]
+with cf.ThreadPoolExecutor(6) as ex: print(sum(ex.map(em,T)),"schedules of",len(T))
+
+# ===== score.py
+import json,datetime as dt,numpy as np,collections as C,os,sys
+D={a.get("protocolSlug"):a for a in json.load(open("index.json"))["data"]}; T=json.load(open("tokens.json")); DAY=86400
+t0=1483228800; N=(1798416000-t0)//DAY+1; P={}
+for slug,sym,p in T:
+    r=json.load(open(f"px/{sym}.json")); o,c,v=np.full(N,np.nan),np.full(N,np.nan),np.full(N,0.0)
+    for t,a,b,q in r:
+        i=(t-t0)//DAY
+        if 0<=i<N: o[i],c[i],v[i]=a,b,q
+    now=c[-1]
+    if np.isfinite(now) and p and abs(now/p-1)>.10: print("not the same token?",slug,sym,now,p); continue
+    P[slug]=(o,c,v,int(np.argmax(np.isfinite(c))))
+STABLE={"USDC","DAI","TUSD","FDUSD","USDE","PAXG","WBTC"}
+day=lambda i:dt.datetime.fromtimestamp(t0+i*DAY,dt.UTC).date()
+def turn(s,i): return np.mean(P[s][2][max(0,i-20):i])/1e6 if i>=20 else 0
+def ret(s,i,h):
+    o,c,v,f=P[s]; j=i+h-1
+    if i<f or j>=N or not np.isfinite(o[i]) or not np.isfinite(c[j]): return None
+    return c[j]/o[i]-1
+_m={}
+def mkt(i,h):
+    if (i,h) not in _m: _m[i,h]=[(s,r) for s in P if i-P[s][3]>=60 and turn(s,i)>=5 and (r:=ret(s,i,h)) is not None]
+    return _m[i,h]
+E=[]; skipped=C.Counter()
+for slug in P:
+    f=f"em/{slug}.json"
+    if not os.path.exists(f): skipped["no schedule"]+=1; continue
+    d=json.load(open(f)); cat={l:k for k,ls in (d["cat"] or {}).items() for l in ls}; ser=[(np.array([x[0] for x in s]),np.array([x[1] or 0 for x in s],float)) for l,s in d["s"] if cat.get(l)!="noncirculating" and s]
+    early=C.Counter()
+    for e in D[slug].get("events") or []:
+        if e["unlockType"]=="cliff" and e["category"] in("insiders","privateSale"): early[int((e["timestamp"]-t0)//DAY)]+=sum(x for x in e["noOfTokens"] if x)
+    last=-99
+    for i in sorted(int(k) for k in early if float(k).is_integer()):
+        if not 0<i<N or early[i]<=0: continue
+        at=t0+i*DAY; out=sum(float(y[x<at][-1]) if (x<at).any() else 0 for x,y in ser)
+        if out<=0: skipped["nothing out before"]+=1; continue
+        z=early[i]/out
+        if z<.05: continue
+        if i-P[slug][3]<60: skipped["under 60 days on Binance"]+=1; continue
+        if i-last<30: continue
+        last=i; E.append(dict(s=slug,i=i,size=z,turn=turn(slug,i-2)))
+first={}
+for e in sorted(E,key=lambda e:e["i"]): first.setdefault(e["s"],e)
+def val(e,off,a,h):
+    i=e["i"]+off+a; r=ret(e["s"],i,h); m=[x for s,x in mkt(i,h) if s!=e["s"]] if r is not None and i>=0 else []
+    return (np.mean(m)-r-.003,-r-.003) if len(m)>=5 else None
+def show(t,ev,off=0,a=-2,h=5):
+    q=[(e,x) for e in ev if (x:=val(e,off,a,h)) is not None]
+    if len(q)<8: print(f"{t:52s} n={len(q)}"); return
+    v=np.array([x[0] for _,x in q]); g=C.defaultdict(list); [g[str(day(e["i"]))[:7]].append(x[0]-v.mean()) for e,x in q]; se=np.sqrt(sum(sum(z)**2 for z in g.values()))/len(v)
+    print(f"{t:52s} n={len(v):3d} months={len(g):2d} short vs others {100*v.mean():+5.1f}% (t {v.mean()/se:+.1f}) median {100*np.median(v):+5.1f}% right {100*(v>0).mean():3.0f}% short alone {100*np.mean([x[1] for _,x in q]):+5.1f}%")
+if __name__=="__main__":
+    print(len(P),"tokens,",len(E),"events,",len(first),"first ones",dict(skipped))
+    for name,ev in (("A first",list(first.values())),("B all",E)):
+        ev=[e for e in ev if e["turn"]>=5]; ev.sort(key=lambda e:e["i"]); h=len(ev)//2
+        show(name+" MAIN",ev); show("   first half",ev[:h]); show("   second half",ev[h:]); show("   30 days before",ev,-30); show("   30 days after",ev,30); show("   the day itself",ev,0,0,1); show("   20 days",ev,0,-2,20); show("   turnover 20M+",[e for e in ev if e["turn"]>=20]); show("   size 15%+",[e for e in ev if e["size"]>=.15]); show("   every size, all turnover",[e for e in (first.values() if name[0]=="A" else E)])
+    json.dump([e|{"day":str(day(e["i"])),"r":val(e,0,-2,5)} for e in E],open("events.json","w"),default=float)
+
+# ===== before.py (the week before)
+import io,contextlib
+with contextlib.redirect_stdout(io.StringIO()): from score import *
+import score
+btc=json.load(open("px/BTC.json")) if os.path.exists("px/BTC.json") else None
+if not btc:
+    from pull import px; px(("bitcoin","BTC",0)); btc=json.load(open("px/BTC.json"))
+bo,bc=np.full(N,np.nan),np.full(N,np.nan)
+for t,a,b,q in btc:
+    i=(t-t0)//DAY
+    if 0<=i<N: bo[i],bc[i]=a,b
+def events(cats,lo,gap=14):
+    E=[]
+    for slug in P:
+        f=f"em/{slug}.json"
+        if not os.path.exists(f): continue
+        d=json.load(open(f)); cat={l:k for k,ls in (d["cat"] or {}).items() for l in ls}; ser=[(np.array([x[0] for x in s]),np.array([x[1] or 0 for x in s],float)) for l,s in d["s"] if cat.get(l)!="noncirculating" and s]
+        ea=C.Counter()
+        for e in D[slug].get("events") or []:
+            if e["unlockType"]=="cliff" and (cats is None and e["category"] not in("noncirculating","burned") or cats and e["category"] in cats): ea[int((e["timestamp"]-t0)//DAY)]+=sum(x for x in e["noOfTokens"] if x)
+        last=-99
+        for i in sorted(ea):
+            if not 0<i<N or ea[i]<=0: continue
+            out=sum(float(y[x<t0+i*DAY][-1]) if (x<t0+i*DAY).any() else 0 for x,y in ser)
+            if out<=0 or ea[i]/out<lo or i-P[slug][3]<60 or i-last<gap or turn(slug,i-7)<2: continue
+            last=i; E.append(dict(s=slug,i=i,size=ea[i]/out,turn=turn(slug,i-7)))
+    return E
+def line(t,E,a,h,off=0,since=None,until=None):
+    v=[]
+    for e in E:
+        i=e["i"]+off+a; y=str(day(e["i"]))[:4]
+        if since and y<since or until and y>until or i<0: continue
+        r=ret(e["s"],i,h); 
+        if r is None: continue
+        m=[x for s,x in mkt(i,h) if s!=e["s"]]
+        if len(m)<5: continue
+        v.append((bc[i+h-1]/bo[i]-1-r-.003,np.mean(m)-r-.003,str(day(e["i"]))[:7]))
+    if len(v)<8: print(f"{t:46s} n={len(v)}"); return
+    o=f"{t:46s} n={len(v):4d}"
+    for k,nm in ((0,"bitcoin"),(1,"other coins")):
+        x=np.array([q[k] for q in v]); g=C.defaultdict(float)
+        for q in v: g[q[2]]+=q[k]-x.mean()
+        se=np.sqrt(sum(z*z for z in g.values()))/len(x); o+=f" | vs {nm} {100*x.mean():+5.1f}% (t {x.mean()/se:+.1f}) right {100*(x>0).mean():3.0f}%"
+    print(o)
+for nm,cats,lo in (("all holders, 10%+",None,.10),("early holders, 10%+",("insiders","privateSale"),.10),("all holders, 5%+",None,.05),("all holders, 1%+",None,.01)):
+    E=events(cats,lo); print("---",nm,len(E))
+    line("7 days before the day",E,-7,7); line("   since 2023",E,-7,7,since="2023"); line("   2025",E,-7,7,since="2025",until="2025"); line("   2026",E,-7,7,since="2026"); line("   same week 30 days earlier",E,-7,7,-30); line("   same week 30 days later",E,-7,7,30); line("   the 7 days from the day on",E,0,7)

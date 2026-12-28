@@ -88,6 +88,17 @@ insiders:
   time_stop_days: 20
   exits: {stop_pct: 40, breakeven_at_r: 99, trail_activate_r: 99, target_r_min: 10, risk_multiplier: 0.8}   # about 1% of the account; closer stops lost money in the test
 
+# Short a Hong Kong share when its first year ends and the frozen shares of the old holders come free (hkunlock.py), without any model. 63 H shares since 2019: +8.7% against other young listings in five
+# sessions (t 4.5; a second program +9.2%, t 4.1). All of it from companies that trade only in Hong Kong (42: +13.3%, t 4.3); that split was seen afterwards, the others are written down as comparison.
+# No limit on the share price, as in the test. Weak points in hk_lockups.md. Judged at 30 cases or on 30 September 2027: stays with 4% or more against young listings, and clearly more than the comparison.
+hk_unlock:
+  enabled: true
+  min_turnover_hkd: 20000000     # a day, average of 20 sessions
+  sessions: 5                    # out at the opening after the fifth
+  max_borrow_fee_pct: 100
+  max_open: 5                    # in January 2027 they are all Chinese AI names: one bet, so few and small
+  exits: {stop_pct: 25, breakeven_at_r: 99, trail_activate_r: 99, target_r_min: 3, risk_multiplier: 1.0, max_position_pct: 1.5}
+
 # Nobody buys a wild stock whose company has cash for less than two quarters (cash.py): -3.8% against similar stocks over 20 sessions in 2022 to 2025, -4.8% since;
 # counted from the day each company filed: -3.6% and -4.1%.
 cash: {enabled: true, min_quarters: 2, min_daily_swing_pct: 4, min_dollar_volume_usd: 2000000, min_price: 1}

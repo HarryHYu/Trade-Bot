@@ -1,0 +1,132 @@
+# Converted shares, 28 December 2026: rule, titles, papers, cases, scoring.
+
+# ===== RULE.md
+# # Hong Kong: does a share fall when frozen (unlisted, domestic) shares are turned into tradable H shares? Written 12:32:09 UTC 28 December 2026, no price loaded, titles still coming in
+# Why: second test of the lock-up idea on other days. If "holders who could not sell now can" is the reason, it must show here as well.
+# CASES: every paper on the exchange's site from January 2018 to 15 November 2026 in which a company listed in Hong Kong says that converted H shares (from domestic or unlisted shares, "full circulation") begin trading on a named day.
+# Out: companies that also trade in Shanghai or Shenzhen; days within 10 sessions of listing + 12 months (already counted in the first test); converted shares under 25% of the H shares there were before (or, if the paper does not say, unknown: listed apart).
+# TRADE: short at the open two sessions before the first trading day, or at the first open after the paper came out if that is later; cover at the close of the 5th session (entry day is the first). Beside it 20.
+# MEASURE: against other listings 3 to 24 months old with HK$5M a day or more (exactly the peers of the first test, floor written down this time). Turnover of the share itself at least HK$20M a day over 20 sessions.
+# PASS: 5 sessions at least +2%, t at least 2.0 (months as groups; it is the second test of one idea), at least 40 cases, false date 60 sessions later at least 1.5 points lower.
+# If fewer than 40 cases: no verdict, only written down. Seen besides: turnover from HK$5M, share of new to old H shares.
+
+# ===== titles.py
+import json,urllib.request,urllib.parse,ssl,time,calendar,concurrent.futures as cf,sys,os
+ctx=ssl.create_default_context(cafile="/root/.ccr/ca-bundle.crt")
+def ask(j):
+    word,y,m=j; f=f"raw/{word.replace(' ','_')}_{y}{m:02d}.json"
+    if os.path.exists(f): return
+    u="https://www1.hkexnews.hk/search/titleSearchServlet.do?"+urllib.parse.urlencode(dict(sortDir=0,sortByOptions="DateTime",category=0,market="SEHK",stockId=-1,documentType=-1,fromDate=f"{y}{m:02d}01",toDate=f"{y}{m:02d}{calendar.monthrange(y,m)[1]}",title=word,searchType=0,t1code=-2,t2Gcode=-2,t2code=-2,rowRange=500,lang="E"))
+    for k in range(6):
+        try:
+            d=json.loads(urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Mozilla/5.0"}),timeout=30,context=ctx).read()); r=json.loads(d["result"] or "null")
+            if r is None: raise ValueError("null")
+            json.dump([dict(code=x["STOCK_CODE"],name=x["STOCK_NAME"],at=x["DATE_TIME"],title=x["TITLE"],url=x["FILE_LINK"]) for x in r],open(f,"w")); return
+        except Exception as e: time.sleep(1+k)
+    print("failed",j)
+os.makedirs("raw",exist_ok=True)
+jobs=[(w,y,m) for w in ("CIRCULATION","UNLISTED","DOMESTIC SHARES","CONVERTED H SHARES") for y in range(2018,2027) for m in range(1,13)]
+with cf.ThreadPoolExecutor(6) as ex: list(ex.map(ask,jobs))
+print("done",len(os.listdir("raw")))
+
+# ===== papers.py
+import json,glob,re,os,time,ssl,sys,urllib.request,subprocess,concurrent.futures as cf
+ctx=ssl.create_default_context(cafile="/root/.ccr/ca-bundle.crt")
+READ='''import io,sys,resource
+resource.setrlimit(resource.RLIMIT_AS,(1500*2**20,)*2)
+import pypdf
+r=pypdf.PdfReader(io.BytesIO(sys.stdin.buffer.read()))
+print("\\n".join((p.extract_text() or "") for p in r.pages[:6]))'''
+PY="/home/user/trade-bot/.venv/bin/python"
+def titles():
+    seen={}
+    for f in glob.glob("raw/*.json"):
+        for x in json.load(open(f)): seen[x["url"]]=x
+    return [x for x in seen.values() if re.search(r"full circulation|unlisted|domestic (?:unlisted )?shares|converted h shares|conversion of",x["title"],re.I) and re.search(r"convers|convert|circulation|listing",x["title"],re.I)
+            and not re.search(r"convertible|bond|proxy|notice of|circular\b|poll|reply slip|resolution",x["title"],re.I) and x["url"].lower().endswith(".pdf")]
+def one(x):
+    n=x["url"].strip("/").replace("/","_")[:-4]; t=f"txt/{n}.txt"
+    if os.path.exists(t): return
+    for k in range(6):
+        try: b=urllib.request.urlopen(urllib.request.Request("https://www1.hkexnews.hk"+x["url"],headers={"User-Agent":"Mozilla/5.0"}),timeout=40,context=ctx).read(6_000_000); break
+        except Exception as e: time.sleep(1+k)
+    else: print("lost",x["url"]); return
+    try: r=subprocess.run([PY,"-I","-c",READ],input=b,capture_output=True,timeout=40); s=r.stdout.decode("utf-8","replace")
+    except subprocess.TimeoutExpired: s=""
+    open(t,"w").write(s)
+if __name__=="__main__":
+    T=titles(); print(len(T),flush=True)
+    with cf.ThreadPoolExecutor(5) as ex: list(ex.map(one,T))
+    print("done",len(os.listdir("txt")))
+
+# ===== cases.py
+import json,re,datetime as dt,collections as C
+from papers import titles
+MON="January February March April May June July August September October November December".split()
+D=r"(\d{1,2})\s*(?:st|nd|rd|th)?\s+("+"|".join(MON)+r"),?\s+(20\d\d)|("+"|".join(MON)+r")\s+(\d{1,2}),?\s+(20\d\d)"
+def day(m): 
+    g=m.groups(); return dt.date(int(g[2]),MON.index(g[1])+1,int(g[0])) if g[0] else dt.date(int(g[5]),MON.index(g[3])+1,int(g[4]))
+out=[];none=0;why=C.Counter()
+for x in titles():
+    n=x["url"].strip("/").replace("/","_")[:-4]
+    try: s=re.sub(r"\b([ap])\.\s?m\.",r"\1m"," ".join(open(f"txt/{n}.txt").read().split()))
+    except FileNotFoundError: why["no text"]+=1; continue
+    at=dt.datetime.strptime(x["at"],"%d/%m/%Y %H:%M")
+    hit=None
+    for m in re.finditer(r"(?:commence|commencing|begin|start|be listed|listed and traded)[^.]{0,160}?(?:"+D+")",s,re.I):
+        t=m.group(0); d=next(re.finditer(D,t)); dd=day(d)
+        if re.search(r"H Shares?|dealing|trading",s[max(0,m.start()-250):m.end()],re.I) and re.search(r"convert|circulation|unlisted|domestic",s[max(0,m.start()-300):m.end()+150],re.I) and -3<=(dd-at.date()).days<=45 and re.search(r"commenc|begin|start|from|on ",t,re.I):
+            hit=(dd,s[max(0,m.start()-160):m.end()+40]); break
+    if not hit: why["no trading day in it"]+=1; continue
+    nums=[int(a.replace(",","")) for a in re.findall(r"\b(\d{1,3}(?:,\d{3}){2,3})\b",s)]
+    conv=re.search(r"(?:conversion of|convert(?:ing)?|in respect of|total of|aggregate of|involv\w+)[^.]{0,60}?(\d{1,3}(?:,\d{3}){2,3})",s,re.I)
+    out.append(dict(code=str(int(x["code"].split("<")[0][:5])).zfill(4)+".HK",name=x["name"].split("<")[0],paper=str(at),day=str(hit[0]),conv=int(conv[1].replace(",","")) if conv else None,nums=nums[:12],title=x["title"][:110],quote=hit[1],url=x["url"]))
+best={}
+for r in sorted(out,key=lambda r:r["paper"]): best.setdefault((r["code"],r["day"]),r)
+json.dump(list(best.values()),open("cases.json","w"),indent=0); print(len(out),len(best),why,sorted(C.Counter(r["day"][:4] for r in best.values()).items()))
+gap=C.Counter(min(20,(dt.date.fromisoformat(r["day"])-dt.date.fromisoformat(r["paper"][:10])).days) for r in best.values()); print("days between paper and trading",sorted(gap.items()))
+for r in list(best.values())[-14:]: print(r["code"],r["name"][:12],r["paper"][:10],r["day"],r["conv"],r["quote"][-150:])
+
+# ===== score.py
+import os,sys,json,re,datetime as dt
+here=os.getcwd(); os.chdir("../hklock"); sys.path.insert(0,"."); import test as T; from test import *; os.chdir(here)
+R=json.load(open("cases.json")); listed={x["code"]:dt.date.fromisoformat(x["day"]) for x in U}; out=[]; why=C.Counter()
+for r in R:
+    n=r["url"].strip("/").replace("/","_")[:-4]; s=" ".join(open(f"txt/{n}.txt").read().split())
+    if len(re.findall(r"\bA Shares?\b",s,re.I))>=2: why["also mainland"]+=1; r["ah"]=True
+    else: r["ah"]=False
+    conv=r["conv"]; al=sorted({int(a.replace(",","")) for a in re.findall(r"\b(\d{1,3}(?:,\d{3}){2,3})\b",s)}); r["ratio"]=None
+    for cv in ([conv] if conv else [])+al:
+        p=[a for a in al if a+cv in al and a!=cv]
+        if p and (conv is None or cv==conv): r["ratio"]=cv/min(p,key=lambda a:abs(a)) if len(p)==1 else cv/p[0]; break
+    rows=json.load(open(f"px/{r['code']}.json"))["rows"]
+    if len(rows)<60: why["no prices"]+=1; continue
+    o,c,v=np.full(N,np.nan),np.full(N,np.nan),np.zeros(N)
+    for t,a,b,w in rows:
+        i=ix.get(dt.date.fromtimestamp(t+28800))
+        if i is not None: o[i],c[i],v[i]=a,b,w or 0
+    s0=next((i for i in range(N) if np.isfinite(c[i])),0); key="X"+r["code"]; P[key]=(o,c,v,s0)
+    d=dt.date.fromisoformat(r["day"]); pa=dt.datetime.fromisoformat(r["paper"]); u=next((i for i,q in enumerate(cal) if q>=d),None)
+    if u is None: why["ahead"]+=1; continue
+    after_paper=next(i for i,q in enumerate(cal) if q>pa.date() or (q==pa.date() and (pa.hour,pa.minute)<(9,20)))
+    e=max(u-2,after_paper); 
+    if e>u+1: why["paper after the day"]+=1; continue
+    r["wait"]=u-e; r["key"]=key; r["e"]=e; r["turn"]=turn(key,e); L0=listed.get(r["code"])
+    r["near12"]=bool(L0 and abs(next((i for i,q in enumerate(cal) if q>=after(L0,12)),N)-u)<=10); r["months"]=round((d-L0).days/30.4,1) if L0 else None
+    def go(e,h):
+        a=ret(key,e,h); pe=[z for k,z in peers(e,h) if k!=r["code"]]
+        return None if a is None or len(pe)<10 else (-a+float(np.mean(pe)),-a)
+    for h in (1,5,20): r[h]=go(e,h); r[f"f{h}"]=go(e+60,h) if e+60<N else None
+    r["entry"]=str(cal[e]); out.append(r)
+print(len(R),dict(why)); json.dump(out,open("scored.json","w"),default=str)
+def show2(t,q,pre=""):
+    for h in (1,5,20):
+        k=f"f{h}" if pre else h; w=[r for r in q if r.get(k) is not None]
+        if len(w)<5: print(f"{t:46s}{h:3d} n={len(w)}"); continue
+        m,tt,g=stat([r[k][0] for r in w],[r["entry"][:7] for r in w]); print(f"{t:46s}{h:3d} n={len(w):3d} months={g:2d} short vs peers {100*m:+5.1f}% (t {tt:+.1f}) median {100*np.median([r[k][0] for r in w]):+5.1f}% right {100*np.mean([r[k][0]>0 for r in w]):3.0f}% short alone {100*np.mean([r[k][1] for r in w]):+5.1f}%")
+A=[r for r in out if not r["ah"] and not r["near12"]]; big=[r for r in A if r["ratio"] and r["ratio"]>=.25]; unk=[r for r in A if not r["ratio"]]
+print("usable",len(A),"ratio known",len(A)-len(unk))
+show2("MAIN: 20M+, new 25%+ of old",[r for r in big if r["turn"]>=20]); show2("  same, false date +60",[r for r in big if r["turn"]>=20],"f")
+show2("20M+, size unknown",[r for r in unk if r["turn"]>=20]); show2("20M+, all sizes",[r for r in A if r["turn"]>=20]); show2("5M+, new 25%+",[r for r in big if r["turn"]>=5]); show2("5M+, all sizes",[r for r in A if r["turn"]>=5]); show2("  5M+ all, false date",[r for r in A if r["turn"]>=5],"f")
+show2("near 12 months (left out)",[r for r in out if r["near12"] and r["turn"]>=5])
+for r in sorted([r for r in A if r["turn"]>=5],key=lambda r:r["entry"]): print(r["code"],r["name"][:12],r["entry"],"ratio",r["ratio"] and round(r["ratio"],2),"turn",round(r["turn"]),"months",r["months"],[round(100*r[h][0]) if r[h] else None for h in (1,5,20)])

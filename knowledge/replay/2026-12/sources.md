@@ -63,5 +63,5 @@ every scout the same first line. It is shuffled now. So the honest count is two 
 
 ## Five days of foreign notices, read in full
 
-About 3,000 titles from Japan, Korea, Taiwan, Hong Kong, Australia, London and the Nordics, some 250 opened. Not one trade for the same week scored above the desk's bar, and one pattern came out of it that
+About 2,900 titles from Japan, Korea, Taiwan, Hong Kong, Australia, London, the Nordics, Brazil and France, some 300 opened. Not one trade for the same week scored above the desk's bar, and one pattern came out of it that
 passed a test of its own: the end of the twelve-month lock-up in Hong Kong (`hk_lockups.md`).

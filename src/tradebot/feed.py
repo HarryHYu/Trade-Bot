@@ -295,7 +295,7 @@ def status() -> dict[str, Any]:
         out["health"] = json.loads(kv_get(db, "health", "{}"))
         size = lambda key: len(json.loads(kv_get(db, key, "null")) or [])
         out["scan"] = {"day": kv_get(db, "scan_day"), "tries": json.loads(kv_get(db, "scan_tries", "{}")), "stocks": (json.loads(kv_get(db, "scan_movers", "null")) or {}).get("stocks"),
-                       "halted_last_month": size("scan_halts"), "doubled_last_month": size("scan_doubled"), "filings_on_file": size("newshares_seen"), "orders_to_make": rules_todo(db)}
+                       "halted_last_month": size("scan_halts"), "doubled_last_month": size("scan_doubled"), "filings_on_file": size("newshares_seen"), "hk_unlocks_seen": size("hk_unlock_seen"), "orders_to_make": rules_todo(db)}
         out["theses_24h"] = [dict(id=t.id, ticker=t.ticker, dir=t.direction, tier=t.tier, p=t.probability, move=t.expected_move_pct,
                                   source=(t.meta or {}).get("source", "opus")) for t in
                              db.scalars(select(Thesis).where(Thesis.opened_at >= now - dt.timedelta(hours=24)))]
@@ -305,6 +305,7 @@ def status() -> dict[str, Any]:
     from . import borrow, cards
     out["cards_24h"] = cards.funnel()
     out["borrow_list"] = len(borrow.table())
+    out["borrow_lists_abroad"] = {m: len(borrow.abroad(m)) for m in borrow.ABROAD}
     out["disk_free_gb"] = health.disk_free_gb()
     out["errors_since_start"] = dict(sorted(TALLY.counts.items(), key=lambda x: -x[1])[:40])
     return out

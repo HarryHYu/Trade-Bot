@@ -27,12 +27,25 @@ Short at the opening two sessions before the day, covered at the close of the 20
 
 | | cases | 20 sessions | 5 sessions |
 |---|---|---|---|
-| also traded in Shanghai or Shenzhen: the old shares are mainland shares, nothing comes free in Hong Kong | 21 | -1.3% (second program -2.9%) | nothing |
+| also traded in Shanghai or Shenzhen: the old shares are mainland shares, nothing comes free in Hong Kong | 21 | -1.3% (second program -2.9%) | -0.4% (t -0.2) |
 | traded only in Hong Kong | 42 | **+12.4% (t 3.4)**, second program +12.3% (t 3.3) | +13.3% (t 4.3) |
 
 In the second group 16 of 42 lost 10% or more on the very day the shares came free, 10 of them 20% or more. Entering that morning still gave +4.6% (t 1.7), one session later nothing.
 
 Against our own story: from 2012 to 2018, when the old holders could not sell in Hong Kong at all, H shares fell around that day too (+5.2% for the short, 25 cases, t 2.8). So either fear of the date does part of the work, or it is luck.
+
+## Two more checks of the reason, the same day
+
+**Do old shares really come free in these cases? Yes, in all that could be read.** The last monthly share count before the day was opened for the 42 companies that trade only in Hong Kong. 38 could be read: in every one old shares had been
+turned into Hong Kong shares at the listing, far more than were sold. Those 38: +14.8% in five sessions (t 4.6). The companies with mainland shares, where nothing comes free: -0.4%.
+
+**On which day does it happen? On the day itself.** The 42 cases day by day against the other young listings: the five weeks before -11% together, spread out, no single day of weight; the two sessions before -1.1 and -1.8%; **the day the shares come
+free -9.5% (t 3.6)**; the day after -0.8%, the second -1.4%; then nothing for five weeks. Anything that only had to do with the kind of company would not know the day.
+
+**Does it also work when frozen shares are turned into Hong Kong shares later ("full circulation")? No.** Rule written before any price: every paper from January 2018 to 15 November 2026 that names the first trading day of such shares,
+short at the first opening after the paper, five sessions. 117 papers name a day; with HK$20 million a day and at least a quarter more shares, 22 cases are left (40 were asked for, so no verdict): -1.0% (t -0.5), after 20 sessions +3.6% (t 1.6),
+and at a false date 60 sessions later the short did better (+2.0% and +5.8%). All 53 cases from HK$5 million a day: -0.1%. New shares that may be sold are therefore not enough on their own. What is different at the end of the first year: all old
+holders come free on one day, and it is the first chance they have. That is a guess.
 
 ## Fresh cases, rule narrowed first
 
@@ -48,5 +61,8 @@ H shares traded only in Hong Kong, HK$20 million a day, five sessions. Written d
 
 - Xunce (3317.HK) short on paper from 29 December, 1% of the account.
 - A small rule in the bot (`hkunlock.py`) for the 131 H shares whose year ends by December 2027. It leaves out companies with mainland shares but writes them down as the comparison group.
-- Judged when 30 cases are in, or on 30 September 2027: it stays if the short made 4% or more against other young listings in five sessions and the comparison group made clearly less.
-- First cases: Biren 6082 (4 January), Zhipu 2513 and Iluvatar 9903 (8 January), Ribo 6938 (11 January), Busy Ming 1768 (28 January). Three of them are Chinese AI names: one bet, not three.
+- Judged when 30 cases are in, or on 30 September 2027: it stays if the short made 4% or more against other young listings in five sessions and the comparison group made clearly less. The count is made with the test program
+  (`score_hk_lockups.py.txt`), not with the desk's ledger, which looks at ten sessions against the Hang Seng.
+- First cases: 51World 6651 and OneRobotics 6600 (30 December, taken one session late), Biren 6082 (4 January), Zhipu 2513 and Iluvatar 9903 (8 January), Ribo 6938 (11 January), Busy Ming 1768 (28 January). Three of them are Chinese AI names: one bet, not three.
+
+Scripts: `score_hk_lockups.py.txt`, `score_hk_conversions.py.txt`.

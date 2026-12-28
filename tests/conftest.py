@@ -40,7 +40,10 @@ def no_network():
 def no_borrow_download(monkeypatch):
     """No test may reach out to Interactive Brokers; without a list, shorts go ahead at an assumed fee."""
     monkeypatch.setattr(borrow, "_cache", {"at": 0.0, "tried": 0.0, "rows": {}})
-    monkeypatch.setattr(borrow, "_download", lambda: (_ for _ in ()).throw(OSError("no network in tests")))
+    monkeypatch.setattr(borrow, "_download", lambda *a: (_ for _ in ()).throw(OSError("no network in tests")))
+    monkeypatch.setattr(borrow, "_abroad", {})
+    monkeypatch.setattr(borrow, "_loading", {})
+    monkeypatch.setattr(borrow, "_hk", {"at": 0.0, "tried": 0.0, "codes": {}})
     monkeypatch.setattr(market, "splits", lambda symbol: [])       # tests that need one put it there
     monkeypatch.setattr(cash, "look", lambda ticker: {})             # nothing known about any company
     monkeypatch.setattr(simbroker, "_unsure", set())
