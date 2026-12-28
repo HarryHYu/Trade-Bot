@@ -518,7 +518,8 @@ class SimBroker:
                         had = held.get(s, 0.0) - sum(f.qty if f.side == "buy" else -f.qty for f in fills if f.symbol == s and f.filled_at >= morning)
                         if abs(had) > 1e-6:
                             since[s] = morning
-                            new[s] = (day.isoformat(), new.get(s, ("", 0.0))[1] + had * amount * fx_to_usd(s))
+                            kept = .9 if had > 0 and s.endswith(".HK") else 1       # companies from mainland China keep back 10% for the state; most large payers are such, so all are taken for one
+                            new[s] = (day.isoformat(), new.get(s, ("", 0.0))[1] + had * amount * kept * fx_to_usd(s))
             except Exception as e:
                 log.info("no dividends looked up for %s: %s", s, type(e).__name__)
         with ACTING, session() as db:

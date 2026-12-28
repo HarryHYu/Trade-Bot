@@ -1,0 +1,16 @@
+import json,numpy as np,collections as C,datetime as d
+R=json.load(open("cases_old_how.json")); F={"right","wrong amount, still 2.5%+","habit"}
+def say(r,name):
+    r=[q for q in r if q.get("o5") is not None and np.isfinite(q["o5"])]
+    if len(r)<5: print(f"   {name}: {len(r)}"); return
+    a=np.array([q["o5"] for q in r]); w=C.defaultdict(float)
+    for q in r: w[d.date.fromisoformat(q["day"]).isocalendar()[:2]]+=q["o5"]-a.mean()
+    se=sum(v*v for v in w.values())**.5/len(a); h=[(round(float(np.mean(g)),2),len(g)) if (g:=[q["o5"] for q in r if (q["day"]<"2022")==y]) else None for y in(True,False)]
+    b=np.sort(a)[int(np.ceil(.05*len(a))):]
+    print(f"   {name}: n={len(a)} {a.mean():+.2f} mid {np.median(a):+.2f} behind {100*(a<0).mean():.0f}% t {a.mean()/se:.1f} before/from 2022 {h} without the 5% best for a short {b.mean():+.2f} worst for a short {a.max():+.0f}")
+G=[r for r in R if r["how"] in F]
+print("FOUND"); say(G,"all found"); [say([r for r in R if r["how"]==h],h) for h in sorted({r["how"] for r in R})]; say([r for r in R if r["how"] not in F],"not found")
+say(R,"every home case")
+y=C.defaultdict(list); [y[r["day"][:4]].append(r["o5"]) for r in G]; print({k:(len(v),round(float(np.mean(v)),2)) for k,v in sorted(y.items())})
+for lo,hi in((2.5,3.5),(3.5,5),(5,8),(8,25)): say([r for r in G if lo<=r["D"]<hi],f"found, {lo}-{hi}%")
+for lo,hi in((5,20),(20,100),(100,1e9)): say([r for r in G if lo<=r["to"]<hi],f"found, ${lo}-{hi}M a day")

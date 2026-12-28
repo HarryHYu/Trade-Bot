@@ -226,3 +226,15 @@ diary:
     who: hand
     title: "Judge the rule for Hong Kong lock-ups"
     rule: "Keep it only if the shorts made since December 2026 earned money after costs and fees."
+  - id: after-payout-2027-12-31
+    day: 2027-12-31
+    who: hand
+    title: "Look again at shares after a large dividend"
+    rule: "Short them only if the cases written down since December 2026 (60 or more) fell behind the market by 0.6% or more in five sessions after their real borrowing fees."
+    known: "Before: -1.1% on 2,577 cases since 2004, but -0.5% since 2022 on the cases the bot can find."
+  - id: hk-dividend-2027-07-15
+    day: 2027-07-15
+    who: hand
+    title: "Hong Kong shares before a large dividend: the first season is over"
+    rule: "Keep the rule only if the closed trades (40 or more) beat all Hong Kong shares by 0.5% or more after costs, and compare each sale with the opening price of that day: if we got 0.3% less than it on average, the rule is dead in any case."
+    known: "Half size since 28 December 2026. Since 2021 the old cases left +0.6% after costs, nothing after the shares' own usual lead."

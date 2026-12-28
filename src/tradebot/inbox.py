@@ -60,7 +60,7 @@ def _plan(raw: dict) -> dict:
         ours = (load_yaml("strategy.yaml").get(raw["rule"]) or {}) if raw["rule"] in RULES else {}
         if not ours.get("exits") or ours.get("trade") is False:
             raise ValueError(f"no rule {raw['rule']!r} that trades")
-        if raw["direction"] != (way := "long" if raw["rule"] in ("insiders", "special_dividend") else "short"):
+        if raw["direction"] != (way := "long" if raw["rule"] in ("insiders", "special_dividend", "hk_dividend") else "short"):
             raise ValueError(f"the rule {raw['rule']} is a {way}")
         out |= {"rule": raw["rule"], "exits": dict(ours["exits"])}
         out.setdefault("time_stop_days", ours.get("time_stop_days") or ours.get("sessions"))

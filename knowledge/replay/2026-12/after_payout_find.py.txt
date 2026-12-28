@@ -1,0 +1,52 @@
+import sys,json,os,datetime as dt,collections as C,bisect,numpy as np
+sys.path.insert(0,"/home/user/trade-bot/src"); os.chdir("/home/user/trade-bot")
+import importlib.util
+H="/tmp/claude-0/s/995571481561/scratchpad/tests/afterdiv/"
+from tradebot import filings
+sp=importlib.util.spec_from_file_location("tradebot.payouts_frozen",H+"payouts_frozen.py"); P=importlib.util.module_from_spec(sp); sp.loader.exec_module(P)
+z=np.load("/tmp/claude-0/s/995571481561/scratchpad/px/px.npz",allow_pickle=True); print({k:z[k].shape for k in z.files})
+K=[k for k in z.files if z[k].ndim==1 and len(z[k])>2000 and str(z[k][0])[:2] in("19","20")][0]; SES=[str(x)[:10] for x in z[K]]; T={str(t):i for i,t in enumerate(z["T"])}
+DK=[k for k in("D","DIV","dv") if k in z.files and z[k].ndim==2]; print(K,DK)
+R=[r for r in json.load(open(H+"cases_old.json")) if not r["adr"] and not(r["day"][5:]>="12-26" or r["day"][5:]<="01-03")]; print("home cases",len(R))
+def ex_of(rec):
+    i=bisect.bisect_right(SES,rec)-1; i-= rec<"2024-05-28"; return SES[i]
+def rec_of(ex):
+    i=SES.index(ex); return SES[i+1] if ex<"2024-05-28" else ex
+lastq=lambda s:SES[SES.index(s)+1][:7]!=s[:7]
+json.dump(SES,open(H+"ses.json","w"))
+C_,A_=z["C"].astype(float),z["A"].astype(float); f_=A_/C_
+def paid(i,lo,hi):
+    g=[j for j in range(max(0,lo),hi) if np.isfinite(f_[i,j])]; return [SES[b] for a,b in zip(g,g[1:]) if f_[i,b]/f_[i,a]-1>.003]
+DV=1
+def habit(t,ex):
+    if DV is None: return False
+    r=rec_of(ex)
+    if r[5:7] not in("03","06","09") or not lastq(r): return False
+    i=T[t]; e=SES.index(ex); pay=paid(i,e-280,e)[-3:]
+    if len(pay)<3: return False
+    recs=[rec_of(p) for p in pay]; m=[int(x[:4])*12+int(x[5:7]) for x in recs+[r]]
+    return all(b-a==3 for a,b in zip(m,m[1:])) and all(lastq(x) for x in recs)
+def got(k):
+    d=json.load(open(H+"full/"+k[5]+".json")); ex=[t for ty,t in d if ty.upper().startswith("EX-99")]; main=[t for ty,t in d if not ty.upper().startswith("EX-99")]; it=set(k[2].split(","))
+    return P.parse("\n".join(ex[:2]+(main if not ex or filings.TERMS&it else [])),dt.date.fromisoformat(k[4]))
+cache={}; how=C.Counter()
+for r in R:
+    a=None; amt=r["D"]*r["px"]/100; miss=False
+    for k in sorted(r["papers"],key=lambda k:k[4]):
+        if not os.path.exists(H+"full/"+k[5]+".json"): miss=True; continue
+        if k[5] not in cache: cache[k[5]]=got(k)
+        for rec,v in cache[k[5]].items():
+            if ex_of(str(rec))==r["day"]: a=v
+    pct=100*a/r["px"] if a else 0
+    r["how"]="right" if a and abs(a/amt-1)<.13 else "wrong amount, still 2.5%+" if pct>=2.5 and pct<25 else "wrong amount, left out" if a else "habit" if habit(r["t"],r["day"]) else "not loaded" if miss else "nothing"; how[r["how"]]+=1
+near=C.Counter(); ex_=[]
+for r in R:
+    if r["how"]!="nothing": continue
+    S_=set()
+    for k in r["papers"]:
+        S_|={ (bisect.bisect_left(SES,ex_of(str(q)))-SES.index(r["day"])) for q in cache.get(k[5],{})}
+    n=min(S_,key=abs,default=None); near["no day at all" if n is None else f"{n:+d}" if abs(n)<=3 else "another day"]+=1
+    if n is not None and abs(n)<=3: ex_.append((r["t"],r["day"],n))
+    elif n is None and len(ex_)<200: ex_.append((r["t"],r["day"],"no paper" if not r["papers"] else "no day",round(r["D"],1)))
+print(near); print(C.Counter(x[0] for x in ex_).most_common(70)); print(ex_[:60])
+print(how); json.dump(R,open(H+"cases_old_how.json","w"))

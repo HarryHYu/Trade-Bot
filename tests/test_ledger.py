@@ -413,3 +413,24 @@ def test_a_second_trade_of_a_rule_gets_its_own_line(tmp_path, monkeypatch):
     add = lambda day, tid: ledger.add_lead("XYZ", "avoid", day, "new shares", ref=22.0, source="new_shares", thesis_id=tid)["id"]
     first = add("2026-12-21", 1)
     assert add("2026-12-22", 1) == first and add("2026-12-29", 2) != first        # the first short is closed, the next filing opened another within two weeks
+
+
+def test_a_dividend_is_part_of_what_a_share_made(tmp_path, monkeypatch):
+    """It falls by the dividend on the day it pays: without it every payer looks like a loser, and a short like a winner."""
+    monkeypatch.chdir(tmp_path)
+    days = {"2026-12-22T01:30": 20, "2026-12-23T01:30": 20, "2026-12-24T01:30": 19, "2026-12-28T01:30": 19}
+    _yahoo(monkeypatch, "2026-12-23T12:00", days, 28800)
+    for tk, way in (("1234.HK", "long"), ("PAYS", "short")):
+        ledger.reject(tk, way, "rule", "written down", "idea")
+        ledger.open_trade(tk, way, entry=20, opened="2026-12-23")
+        ledger.open_trade(tk, way, entry=20, opened="2026-12-24")                # too late for it
+    _yahoo(monkeypatch, "2026-12-28T12:00", days, 28800)
+    paid = {"events": {"dividends": {"1": {"date": int(dt.datetime(2026, 12, 24, 1, 30, tzinfo=dt.UTC).timestamp()), "amount": 1.0}}}}
+    plain = market.chart
+    monkeypatch.setattr(market, "chart", lambda s, **k: plain(s, **k) | (paid if not s.startswith("^") and s != "SPY" else {}))
+    moves = [ledger._lead_score(r, "2026-12-28")["move"] for r in ledger.load("leads")]
+    assert moves == [pytest.approx(-.005), pytest.approx(0)]                       # a tenth of it stays with the state in Hong Kong
+    got = [ledger._ret(t, 19) for t in ledger.load("trades")]
+    assert got == [pytest.approx(-.005), pytest.approx(-.05), pytest.approx(0), pytest.approx(.05)]
+    t = ledger.close_trade("T1", 19, "time_stop", "2026-12-24")                   # sold on the morning it was cut off: still paid
+    assert ledger._ret(t, 19) == pytest.approx(-.005) and ledger._ret(t, 20, "2026-12-23") == 0

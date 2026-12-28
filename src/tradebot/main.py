@@ -64,10 +64,10 @@ def readers_cycle() -> None:
 
 
 def rules_cycle() -> None:
-    """The trades that need no model: new-share filings, stocks halted for moving too fast, insiders who pay up, special dividends, shares that have just lost a large dividend, and Hong Kong shares whose first year ends; doubled stocks are only watched."""
-    from . import hkunlock, insiders, newshares, payouts, recorder, scan, specials
+    """The trades that need no model: new-share filings, stocks halted for moving too fast, insiders who pay up, special dividends, shares that have just lost a large dividend, Hong Kong shares whose first year ends or that are about to pay a large dividend; doubled stocks are only watched."""
+    from . import hkdividends, hkunlock, insiders, newshares, payouts, recorder, scan, specials
     recorder.catch_up()
-    for rule in (newshares.run, scan.run, insiders.run, specials.run, payouts.run, hkunlock.run):
+    for rule in (newshares.run, scan.run, insiders.run, specials.run, payouts.run, hkunlock.run, hkdividends.run):
         try:
             rule()
         except Exception:

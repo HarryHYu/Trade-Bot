@@ -23,7 +23,7 @@ WAIT_FOR_ROOM = dt.timedelta(minutes=30)                 # after the open: the t
 LIVE = ["proposed", "approved", "submitted", "filled"]   # proposal states that hold, or are about to hold, a position
 
 
-RULES = ("new_shares", "doubled", "halted", "insiders", "hk_unlock", "special_dividend", "after_payout")       # trades from a tested rule, without a model
+RULES = ("new_shares", "doubled", "halted", "insiders", "hk_unlock", "special_dividend", "after_payout", "hk_dividend")       # trades from a tested rule, without a model
 
 
 def propose(thesis_id: int) -> list[int]:
@@ -152,7 +152,7 @@ def _propose(thesis_id: int) -> list[int]:
         if th.ticker == hedge.symbol():
             violations.append(f"{th.ticker} is the hedge")
         # A rule that sells at a fixed opening decides the evening before: what leaves at that same opening takes up no place (what should have left long ago, a halted share, does).
-        gone = set(db.scalars(select(Proposal.thesis_id).where(Proposal.state == "filled", Proposal.role == "main", Proposal.hold_until.between(utcnow(), utcnow() + dt.timedelta(hours=17))))) if src == "hk_unlock" else set()
+        gone = set(db.scalars(select(Proposal.thesis_id).where(Proposal.state == "filled", Proposal.role == "main", Proposal.hold_until.between(utcnow(), utcnow() + dt.timedelta(hours=17))))) if src in ("hk_unlock", "hk_dividend") else set()
         n = sum((x.meta or {}).get("source") == src and x.id not in gone for x in live)
         room = {"readers": load_yaml("risk.yaml").get("max_reader_positions", 12), "cards": (load_yaml("flow.yaml").get("cards") or {}).get("max_open", 5)} | {k: (load_yaml("strategy.yaml").get(k) or {}).get("max_open", 5) for k in RULES}
         rest = load_yaml("risk.yaml").get("max_reader_untested", 99)
@@ -366,7 +366,7 @@ def execute_approved() -> int:
                 log.exception("no price to compare with the limit of %s, again on the next pass", p.symbol)
                 continue
             try:
-                why = ("its idea was dropped meanwhile" if th and th.status != "open" else None) or _chasing_now(br, p) or _out_of_reach(br, p) or (_loan(p, th) if p.side == "sell" else next((f"not buying: {x}" for x in facts.no_buy(p.symbol)), None))
+                why = ("its idea was dropped meanwhile" if th and th.status != "open" else None) or _day_is_near(th) or _chasing_now(br, p) or _out_of_reach(br, p) or (_loan(p, th) if p.side == "sell" else next((f"not buying: {x}" for x in facts.no_buy(p.symbol)), None))
                 full = None if why else _no_room(br, p, th)
                 if full and utcnow() - (simbroker.session_start(p.symbol) or dt.datetime.min) < WAIT_FOR_ROOM:
                     continue            # what leaves at the open has not all traded yet
@@ -428,6 +428,19 @@ def _hold_until(symbol: str, filled: dt.datetime, days: float) -> dt.datetime:
     return dt.datetime.combine(sessions_later(at.date(), round(days), us=tz == NY), clock, tz).astimezone(dt.UTC).replace(tzinfo=None)
 
 
+def _day_is_near(th: Thesis | None) -> str | None:
+    """A trade that ends on a fixed date is not begun the day before it or later: what it was bought for has happened by then."""
+    out = (th.meta or {}).get("out") if th else None
+    return f"too late: it is to be sold on {out}" if out and utcnow() >= _opening(out, th.ticker) - dt.timedelta(hours=12) else None
+
+
+def _opening(day: str, symbol: str) -> dt.datetime:
+    """The opening of that day where the share trades: for a trade that ends on a fixed date, however late it was filled."""
+    from .simbroker import _exchange
+    ex = _exchange(symbol)
+    return dt.datetime.combine(dt.date.fromisoformat(day), ex[1] if ex else dt.time(0), ZoneInfo(ex[0] if ex else "UTC")).astimezone(dt.UTC).replace(tzinfo=None)
+
+
 def sync_fills() -> None:
     from . import recorder
     with ACTING:                        # not while another thread buys or closes: what it holds and what is on file would not match
@@ -458,7 +471,7 @@ def _book_fills(br: Any) -> tuple[list[int], list[int]]:
                     p.stop_price, p.take_profit, p.risk_usd = (x * k if x else x for x in (p.stop_price, p.take_profit, p.risk_usd))
                 th = db.get(Thesis, p.thesis_id) if p.thesis_id else None
                 days = ((th.meta or {}).get("time_stop_days") if th else None) or load_yaml("strategy.yaml").get("default_time_stop_days", 5)
-                p.hold_until = _hold_until(p.symbol, p.filled_at, days)
+                p.hold_until = _opening((th.meta or {})["out"], p.symbol) if th and (th.meta or {}).get("out") else _hold_until(p.symbol, p.filled_at, days)
                 filled.append(p.id)
             elif p.state == "submitted" and o["status"] in ("canceled", "expired", "rejected"):
                 p.state = "canceled"
@@ -609,7 +622,10 @@ def _close(br: Any, p: Proposal, reason: str, px: float, at: float | None = None
     from . import recorder
     recorder.on_close(p.id)
     from .telegram import send_later
-    send_later(f"EXIT {p.symbol} ({reason}) @ {px:.2f}  pnl ${net:,.0f}", topic="Alerts")
+    with session() as db:
+        th = db.get(Thesis, p.thesis_id) if p.thesis_id else None
+        waits = bool(th and (th.meta or {}).get("out")) and reason == "time_stop"
+    send_later(f"EXIT {p.symbol} ({reason}) @ {px:.2f}  pnl ${net:,.0f}" + (" (without the dividend it was held for: that is booked at noon in New York)" if waits else ""), topic="Alerts")
 
 
 manage_stops = manage_exits  # backwards-compatible name

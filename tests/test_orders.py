@@ -589,3 +589,21 @@ def test_a_card_that_no_longer_fits_at_the_open_is_dropped(world, monkeypatch):
     monkeypatch.setattr(execution, "load_yaml", lambda n: real(n) | ({"cards": {"max_share_pct": 1}} if n == "flow.yaml" else {}))
     execution.execute_approved()
     assert _state("CARD")[0][0] == "canceled" and "their share" in _state("CARD")[0][1]
+
+
+def test_a_trade_for_a_fixed_day_ends_on_it_however_late_it_was_filled(world, monkeypatch):
+    clock = {"now": dt.datetime(2026, 12, 29, 14, 31)}
+    monkeypatch.setattr(execution, "utcnow", lambda: clock["now"])
+    monkeypatch.setattr(db, "utcnow", lambda: clock["now"])
+    execution.propose_for_thesis(_thesis("XYZ", time_stop_days=5, out="2027-01-05"))
+    with db.session() as s:
+        s.scalars(db.select(db.Proposal)).one().created_at = dt.datetime(2026, 12, 28, 14, 30)
+    execution.execute_approved()
+    execution.sync_fills()
+    assert _one().hold_until == dt.datetime(2027, 1, 5, 14, 30)                  # five sessions from this fill would be the 6th
+    assert execution._opening("2027-01-14", "1234.HK") == dt.datetime(2027, 1, 14, 1, 30)
+    with db.session() as s:
+        th = s.scalars(db.select(db.Thesis)).one()
+        assert execution._day_is_near(th) is None
+        clock["now"] = dt.datetime(2027, 1, 5, 14, 31)
+        assert "too late" in execution._day_is_near(th)

@@ -1,7 +1,8 @@
 """Short a share on the first morning on which a buyer no longer gets a large dividend, for five sessions. No model.
 Who wanted the payment sells once it is safe, and for a week nobody new has a reason to come. Against SPY and IWM -1.1% in five sessions in 2004 to September 2017 (1,222 cases, t -6.4, pass mark written
 before a price was loaded) and -1.0% since (1,355, where it was seen first); Australia -0.85% (1,178, t -6.1); the same in lenders, property and ordinary companies. Not in foreign companies, not in Hong Kong or
-the Nordic countries, and not at the turn of the year (200 cases, +0.3%): knowledge/replay/2026-12/after_payout.md. Small and frequent: the gain after costs is under 1% a trade.
+the Nordic countries, and not at the turn of the year (200 cases, +0.3%): knowledge/replay/2026-12/after_payout.md. Small and frequent.
+It is only written down (`trade: false`), no order: with the days the bot can find by itself (503 of 863 cases, 2018 to June 2025) -1.25%, but only -0.25% without the 5% best cases, asked for -0.4%, and -0.5% since 2022.
 The day is known from the company's own paper, or from its habit: whoever paid three times running on the last session of a quarter does it again (90% right since June 2024)."""
 from __future__ import annotations
 
@@ -75,7 +76,7 @@ def parse(text: str, day: dt.date) -> dict[str, float]:
 
 # ---------- which share loses its dividend tomorrow ----------
 def _cfg() -> dict[str, Any]:
-    return {"enabled": False, "min_pct": 2.5, "max_pct": 25.0, "min_price": 5.0, "min_dollar_volume_usd": 5e6, "time_stop_days": 5, "max_borrow_fee_pct": 20, "max_open": 8,
+    return {"enabled": False, "trade": False, "min_pct": 2.5, "max_pct": 25.0, "min_price": 5.0, "min_dollar_volume_usd": 5e6, "time_stop_days": 5, "max_borrow_fee_pct": 20, "max_open": 8,
             "not_from": "12-26", "not_until": "01-03", "exits": {}} | (load_yaml("strategy.yaml").get(SOURCE) or {})
 
 
@@ -146,6 +147,11 @@ def check(ticker: str, amount: float) -> tuple[dict[str, Any], str]:
     return k, "a fund" if market.is_fund(ticker) else ""
 
 
+def _only_paper(tk: str) -> str:
+    fee = borrow.look(tk)
+    return "only written down: behind by 1.25% in the last test, but by no more than 0.25% without the few best cases" + (f"; lending costs {fee[0]:g}% a year" if fee else "")
+
+
 def run() -> list[int]:
     """Between two sessions: who trades without a large dividend at the next opening? Returns ids of new theses."""
     from . import recorder, scan
@@ -182,12 +188,13 @@ def run() -> list[int]:
             continue                                       # Interactive Brokers did not answer
         _seen["done"].add(tk)
         if why != "small":
-            found.append((tk, amount, url, by_habit, k, why or ("we hold it" if tk in ours else borrow.problem(tk, c["max_borrow_fee_pct"]))))
+            found.append((tk, amount, url, by_habit, k, why or ("we hold it" if tk in ours else borrow.problem(tk, c["max_borrow_fee_pct"])) or ("" if c["trade"] else _only_paper(tk))))
     made: list[int] = []
     for tk, amount, url, by_habit, k, why in sorted(found, key=lambda x: -x[4].get("pct", 0)):        # the largest first, for there are only so many places
         driver = f"From {entry:%d %B %Y} a buyer no longer gets the dividend of ${amount:g} a share" + (f", {k['pct']:g}% of the price" if k else "")
         if why:
-            ledger.reject(tk, "short", SOURCE, why, driver)       # still tracked
+            if ledger.reject(tk, "short", SOURCE, why, driver, ex_day=entry.isoformat(), dividend=amount) is None:       # still tracked
+                _seen["done"].discard(tk)                         # no price just now: on the next pass
             continue
         with session() as db:
             th = Thesis(ticker=tk, security_type=SOURCE, direction="short", tier="small", probability=.6, expected_move_pct=4, horizon_days=8, checks=[], catalysts=[], driver=driver,

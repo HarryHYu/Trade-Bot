@@ -1,0 +1,43 @@
+import numpy as np,gzip,json,os,collections as C,datetime as d,warnings,bisect; warnings.simplefilter("ignore")
+exec(open("go.py").read().split("def market")[0]); exec("def say"+open("go.py").read().split("def say")[1].split("for m,fl in((")[0].replace('"2021"','CUT')); CUT="2010"
+I=json.load(open("isin.json")); H="px/"; P={}
+for f in sorted(os.listdir(H)):
+    x=json.load(gzip.open(H+f))["chart"]["result"][0]; q=x["indicators"]["quote"][0]; dv={}
+    dd=[d.datetime.fromtimestamp(t+28800,d.UTC).date().isoformat() for t in x["timestamp"]]
+    for e in ((x.get("events") or {}).get("dividends") or {}).values():
+        k=d.datetime.fromtimestamp(e["date"]+28800,d.UTC).date().isoformat(); dv[k]=dv.get(k,0)+(e.get("amount") or 0)
+    P[f[:5]]=(dd,q,dv,x["meta"].get("currency"))
+cnt=C.Counter(x for p in P.values() for x in p[0]); days=sorted(x for x,n in cnt.items() if n>=100); ix={x:i for i,x in enumerate(days)}; nm=sorted(P); N,ND=len(nm),len(days)
+O,Cl,V,DV=(np.full((N,ND),np.nan) for _ in range(4)); DV[:]=0
+for i,t in enumerate(nm):
+    dd,q,dv,cur=P[t]
+    for x,o,c,v in zip(dd,q["open"],q["close"],q["volume"]):
+        j=ix.get(x)
+        if j is not None and c: O[i,j]=o or np.nan; Cl[i,j]=c; V[i,j]=v or 0
+    for x,a in dv.items():
+        j=bisect.bisect_left(days,x)
+        if j<ND: DV[i,j]+=a
+print(N,"shares",ND,"sessions",days[0],days[-1],"dividends",int((DV>0).sum()),C.Counter(p[3] for p in P.values()))
+O[(O<=0)]=np.nan; still=(V==0); O[still]=np.nan          # no trade that day
+TO=ro(Cl*V); fl=1e7; R=[]; W=10
+for i in range(N):
+    cne=(I.get(nm[i]) or ["?"])[0] or "?"
+    for x in np.where(DV[i]>0)[0]:
+        a=x-W
+        if a<45: continue
+        y=DV[i,x]/Cl[i,a-1]
+        if not .03<=y<.25 or not(TO[i,a-1]>=fl and np.isfinite(O[i,a]) and np.isfinite(O[i,x]) and np.isfinite(Cl[i,x-1])) or DV[i,a:x].sum()>0: continue
+        ok=(TO[:,a-1]>=fl)&np.isfinite(O[:,a])&np.isfinite(O[:,x]); ok[i]=False
+        if ok.sum()<30: continue
+        m=np.mean(cap((O[ok,x]+DV[ok,a+1:x+1].sum(1))/O[ok,a]-1)); net=.9 if cne[:3]=="CNE" else 1
+        b=a-W-20; pl=np.nan
+        if b>21 and np.isfinite(O[i,b]) and np.isfinite(O[i,b+W]) and DV[i,b:b+W+1].sum()==0:
+            ok2=(TO[:,b-1]>=fl)&np.isfinite(O[:,b])&np.isfinite(O[:,b+W]); ok2[i]=False; pl=100*(cap(O[i,b+W]/O[i,b]-1)-np.mean(cap((O[ok2,b+W]+DV[ok2,b+1:b+W+1].sum(1))/O[ok2,b]-1)))
+        R.append(dict(t=nm[i],day=days[a],D=100*y,n=W,x=100*(cap((O[i,x]+net*DV[i,x])/O[i,a]-1)-m),pl=pl,night=100*((O[i,x]+net*DV[i,x])/Cl[i,x-1]-1),early=100*(cap(Cl[i,x-1]/O[i,a]-1)-m),to=TO[i,a-1]/1e6,cne=cne[:2],drop=(Cl[i,x-1]-O[i,x])/DV[i,x]))
+print("fall over the night / dividend, middle:",{f"{lo}-{hi}":round(float(np.median([r["drop"] for r in R if lo<=r["D"]<hi])),2) for lo,hi in((3,5),(5,8),(8,25))})
+say(R,"RULE 3-25%, dividend after tax"); say(R,"own normal a month earlier","pl")
+for r in R: r["net"]=r["x"]-r["pl"]-.5
+say(R,"above normal, after 0.5% costs","net")
+for lo,hi in((3,5),(5,8),(8,25)): say([r for r in R if lo<=r["D"]<hi],f"{lo}-{hi}%"); say([r for r in R if lo<=r["D"]<hi],f"   sold at the last close","early"); say([r for r in R if lo<=r["D"]<hi],f"   the night","night")
+for lo,hi in((10,30),(30,100),(100,1e9)): say([r for r in R if lo<=r["to"]<hi],f"HK${lo}-{hi}M")
+y=C.defaultdict(list); [y[r["day"][:4]].append(r["x"]) for r in R]; print({k:(len(v),round(float(np.mean(v)),1)) for k,v in sorted(y.items())})

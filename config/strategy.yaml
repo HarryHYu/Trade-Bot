@@ -112,10 +112,27 @@ special_dividend:
   max_open: 4
   exits: {stop_pct: 20, breakeven_at_r: 99, trail_activate_r: 99, target_r_min: 10, risk_multiplier: 1.0}   # about 2.5% of the account; the worst of 147 cases was -10%
 
-# Short a share for five sessions from the first morning without a large dividend (payouts.py), without any model. Not switched on: first a check whether it also pays with the days the bot finds by itself.
-# Until then only the days are collected from the companies' papers.
+# Buy a Hong Kong share ten sessions before it goes without a dividend of 3% or more, sell at the opening of that day (hkdividends.py), without any model. The rule was written before the years 2003 to 2014 were
+# loaded: 609 cases, +3.0% against all shares of the same turnover (t 9), all 13 years above zero. 2015 to 2026: 1,804 cases, +1.4%, after costs +1.1% (t 5.7); since 2021 +0.7%. The largest dividends do best
+# (8% and more: +2.1% after costs, 13 a year). Two in three cases fall into May and June. An independent check (28 December 2026) found the same numbers, but since 2021 nothing is left once the costs and
+# the shares' own usual lead are taken off (-0.2% to +0.5%), and all of the gain hangs on selling at the OPENING of the day: an hour later it is 0.8% less. So half the usual size, as a trial that shows what the
+# opening really pays. Judged at 40 closed trades: stays with +0.5% or more against all Hong Kong shares, after costs.
+hk_dividend:
+  enabled: true
+  min_pct: 3
+  max_pct: 25
+  min_turnover_hkd: 10000000     # a day, average of 20 sessions
+  sessions: 10
+  at_least: 6                    # who named the day late is bought late: from the sixth session still +1.0% before costs
+  max_open: 8
+  exits: {stop_pct: 20, breakeven_at_r: 99, trail_activate_r: 99, target_r_min: 10, risk_multiplier: 0.5}   # about 1.25% of the account; a stop between 10 and 20% changes nothing
+
+# A share in the five sessions from the first morning without a large dividend (payouts.py), without any model: behind the market by 1.1% on 2,577 cases since 2004. Only written down. With the days the bot finds
+# by itself (2018 to June 2025, 503 cases) -1.25%, but without the 5% best cases only -0.25% (asked: -0.4%), and -0.46% since 2022: about what trading and borrowing cost. Looked at again on 31 December 2027
+# with the cases collected until then and their real fees: traded from -0.6% on, at 60 cases or more.
 after_payout:
-  enabled: false
+  enabled: true
+  trade: false                   # false: written down and scored like a rejected idea, no order
   min_pct: 2.5
   max_pct: 25
   min_price: 5

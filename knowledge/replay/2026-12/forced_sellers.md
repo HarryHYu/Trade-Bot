@@ -21,6 +21,9 @@ Companies that have vanished since are missing from the table (it holds today's 
 
 **While the offer runs** smaller stocks ($1 to 20M a day) gained 4.0% on the market from the fifth day to three sessions before the end (40 cases, t 2.7, 79% up). But where the price stood within 3% of the lowest price of the range, nothing (10 cases). That was Gran Tierra.
 
+**28 December: both failed on older years.** Every such offer from January 2005 to June 2014 was collected (4,576 papers, 231 offers by listed companies with a line for small holders, 154 with prices, 66 of them of companies that have vanished since). Pass marks were fixed before.
+While the offer ran: +0.9% (33 cases, t 1.2; asked: +2%), with the vanished companies +0.4% (70 cases, half of them up). After it ended: +0.1% in 20 sessions (84 cases; asked: -2%). So both lines above are withdrawn: no purchase because of an offer, no "do not buy" after one.
+
 ## 2. Index days: a stock that falls alone on huge volume does not come back
 
 988 cases, 2014 to 2026: down 2.5% or more against its peers on a day when index funds rearrange, on four times the usual volume. Afterwards -0.06% (1 session), -0.05% (5), -0.36% (10). "The funds had to sell, so it bounces" is not a reason to buy. Seen because of Brookfield Renewable, down 5% on 24 December.

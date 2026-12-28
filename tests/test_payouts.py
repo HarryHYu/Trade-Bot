@@ -10,7 +10,7 @@ from tradebot import borrow, db, filings, market, payouts, scan
 DAY = dt.date(2027, 2, 10)
 COUNT = itertools.count()
 YES = {"min_pct": 2.5, "max_pct": 25, "min_price": 5, "min_dollar_volume_usd": 5e6, "time_stop_days": 5, "max_borrow_fee_pct": 20, "max_open": 8, "not_from": "12-26", "not_until": "01-03",
-       "exits": {"stop_pct": 15}, "enabled": True}
+       "exits": {"stop_pct": 15}, "enabled": True, "trade": True}
 
 
 @pytest.mark.parametrize("text, said", [
@@ -118,3 +118,23 @@ def test_the_whole_paper_is_searched_not_only_the_part_the_models_read(monkeypat
     whole: list[str] = []
     text = filings.body("8-K", [("8-K", "a"), ("EX-99.1", "b")], ["2.02"], whole)
     assert "of record" not in text and payouts.parse("\n".join(whole), DAY) == {"2027-03-15": .48}
+
+
+def test_only_written_down_until_it_has_shown_more(desk, monkeypatch):
+    monkeypatch.setattr(payouts, "_cfg", lambda: YES | {"trade": False})
+    told("PAYS", .60), told("DEAR", .7)
+    assert payouts.run() == [] and theses() == []
+    why = {r[0]: r[3] for r in world_rejects}
+    assert why["PAYS"].startswith("only written down") and "lending costs 1% a year" in why["PAYS"] and why["DEAR"] == "borrowing costs 60% a year"
+
+
+def test_a_case_is_not_lost_when_the_price_does_not_come(desk, monkeypatch):
+    from tradebot import ledger
+    monkeypatch.setattr(payouts, "_cfg", lambda: YES | {"trade": False})
+    told("PAYS", .60)
+    got = []
+    monkeypatch.setattr(ledger, "reject", lambda *a, **k: got.append((a, k)) and None)
+    payouts.run()
+    monkeypatch.setattr(ledger, "reject", lambda *a, **k: got.append((a, k)) or {"id": 1})
+    payouts.run(), payouts.run()
+    assert len(got) == 2 and got[1][1]["dividend"] == .6

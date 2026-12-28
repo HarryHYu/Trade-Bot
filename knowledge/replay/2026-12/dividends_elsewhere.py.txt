@@ -1,0 +1,67 @@
+import sys; exec(open("go.py").read().split("def market")[0]); exec("def say"+open("go.py").read().split("def say")[1].split("for m,fl in((")[0])
+def cases(O,Cl,V,DV,days,nm,floor,Ws=(20,10,5)):
+    TO=ro(Cl*V); N,ND=O.shape; R=[]
+    for i in range(N):
+        for x in np.where(DV[i]>0)[0]:
+            for W in Ws:
+                a=x-W
+                if a<45 or x>=ND: continue
+                y=DV[i,x]/Cl[i,a-1]
+                if not .015<=y<.25 or not(TO[i,a-1]>=floor and np.isfinite(O[i,a]) and np.isfinite(O[i,x]) and np.isfinite(Cl[i,x-1])) or DV[i,a:x].sum()>0: continue
+                ok=(TO[:,a-1]>=floor)&np.isfinite(O[:,a])&np.isfinite(O[:,x]); ok[i]=False
+                # the others without those that pay in the same window, so that a common pay day does not hide it
+                no=ok&(DV[:,a:x+1].sum(1)==0)
+                if ok.sum()<30: continue
+                f=lambda g:np.mean(cap((O[g,x]+DV[g,a+1:x+1].sum(1))/O[g,a]-1))
+                own=cap((O[i,x]+DV[i,x])/O[i,a]-1); b=a-W-20; pl=np.nan
+                if b>21 and np.isfinite(O[i,b]) and np.isfinite(O[i,b+W]) and DV[i,b:b+W+1].sum()==0:
+                    o2=(TO[:,b-1]>=floor)&np.isfinite(O[:,b])&np.isfinite(O[:,b+W]); o2[i]=False; pl=100*(cap(O[i,b+W]/O[i,b]-1)-np.mean(cap((O[o2,b+W]+DV[o2,b+1:b+W+1].sum(1))/O[o2,b]-1)))
+                aft=np.nan
+                if x+5<ND and np.isfinite(O[i,x+5]):
+                    o3=(TO[:,x-1]>=floor)&np.isfinite(O[:,x])&np.isfinite(O[:,x+5]); o3[i]=False; aft=100*(cap(O[i,x+5]/O[i,x]-1)-np.mean(cap((O[o3,x+5]+DV[o3,x+1:x+6].sum(1))/O[o3,x]-1)))
+                R.append(dict(t=nm[i],day=days[a],D=100*y,n=W,W=W,x=100*(own-f(ok)),xn=100*(own-f(no)) if no.sum()>=30 else np.nan,pl=pl,night=100*((O[i,x]+DV[i,x])/Cl[i,x-1]-1),aft=aft,to=TO[i,a-1]/1e6,own=100*own,mon=days[x][5:7]))
+    return R
+def show(name,R,cost):
+    print("=====",name); Q=[r for r in R if r["W"]==10 and r["D"]>=3]
+    say(Q,"RULE: 3%+, ten sessions"); say(Q,"   against those that do not pay in that time","xn"); say(Q,"   same shares a month earlier","pl"); say(Q,"   the last night","night"); say(Q,"   the five sessions after","aft")
+    for r in Q: r["net"]=r["x"]-r["pl"]-cost
+    say(Q,"   above that and after costs","net")
+    for lo,hi in((1.5,2.2),(2.2,3),(3,4),(4,6),(6,8),(8,25)): say([r for r in R if r["W"]==10 and lo<=r["D"]<hi],f"   {lo}-{hi}%")
+    say([r for r in R if r["W"]==20 and r["D"]>=3],"   twenty sessions"); say([r for r in R if r["W"]==5 and r["D"]>=3],"   five sessions")
+    y=C.defaultdict(list); [y[r["day"][:4]].append(r["x"]) for r in Q]; print("   ",{k:(len(v),round(float(np.mean(v)),1)) for k,v in sorted(y.items())})
+if __name__=="__main__":
+    for m,fl,cost in(("aufactory",1e6,.3),("nordfactory",5e6,.3)):
+        z=np.load(S+m+"/mat.npz",allow_pickle=True); O,Cl,V,DV=(z[k].astype(float) for k in("O","C","V","DIV")); O[O<=0]=np.nan; DV=np.nan_to_num(DV)
+        show(m,cases(O,Cl,V,DV,[str(x) for x in z["days"]],[str(x) for x in z["names"]],fl),cost)
+exec(open("elsewhere.py").read().split('if __name__')[0])
+z=np.load(S+"aufactory/mat.npz",allow_pickle=True); O,Cl,V,DV=(z[k].astype(float) for k in("O","C","V","DIV")); O[O<=0]=np.nan; DV=np.nan_to_num(DV); days=[str(x) for x in z["days"]]; nm=[str(x) for x in z["names"]]
+e=np.load(S+"aufactory/ev.npz",allow_pickle=True); ph=[str(x) for x in e["phr"]]; EE=e["E"]; dv={i for i,p in enumerate(ph) if p.startswith("[Dividend") and "Reinvest" not in p or p in("dividend distribution","distribution announcement")}; D=C.defaultdict(set)
+for a,p in e["rows"].tolist():
+    if p in dv: D[int(EE[a][0])].add(int(EE[a][1]))
+R=cases(O,Cl,V,DV,days,nm,1e6,Ws=(10,8,6,4)); ix={d_:i for i,d_ in enumerate(days)}; ni={n:i for i,n in enumerate(nm)}
+for r in R:
+    a=ix[r["day"]]; x=a+r["W"]; r["first"]=min([k for k in D[ni[r["t"]]] if x-60<=k<=x],default=None); r["known"]=r["first"] is not None and r["first"]<=a
+for W in(10,8,6,4):
+    for lo,hi in((3,25),(3,4),(4,6),(6,25)):
+        for kn in(True,False): say([r for r in R if r["W"]==W and lo<=r["D"]<hi and r["known"]==kn],f"{W} sessions, {lo}-{hi}%, {'known' if kn else 'NOT known'} before")
+Q=[r for r in R if r["W"]==10 and r["D"]>=3 and r["known"]]; say(Q,"known: a month earlier","pl"); say(Q,"known: the last night","night"); say(Q,"known: five after","aft")
+n=[ix[r["day"]]+10-r["first"] for r in R if r["W"]==10 and r["D"]>=3 and r["first"] is not None]; print("sessions from notice to ex-day",np.percentile(n,[10,25,50,75,90]))
+exec(open("go.py").read().split("def market")[0]); exec("def say"+open("go.py").read().split("def say")[1].split("for m,fl in((")[0])
+for m,fl,cost in(("TW",3e7,.6),("UK",5e5,.8),("EU",1e6,.4)):
+    z=np.load(S+f"idxout/m_{m}.npz",allow_pickle=True); Cl,A,V=(z[k].astype(float) for k in("C","A","V")); days=[str(x)[:10] for x in z["D"]]; nm=[str(x) for x in z["S"]]; print("=====",m,Cl.shape,days[0],days[-1],nm[:3],[str(x) for x in z["K"][:3]])
+    Cl[Cl<=0]=np.nan; A[A<=0]=np.nan; TO=ro(Cl*V); N,ND=Cl.shape; f=A/Cl; R=[]
+    for i in range(N):
+        g=np.where(np.isfinite(f[i]))[0]
+        if len(g)<60: continue
+        q=f[i,g[1:]]/f[i,g[:-1]]; 
+        for j in np.where((q>1.015)&(q<1.34))[0]:
+            x=g[j+1]; D=100*(1-1/q[j]); a=x-11
+            if a<45 or x+5>=ND or not TO[i,a]>=fl or not all(np.isfinite(A[i,k]) for k in(a,x-1,x,x+5)): continue
+            r=dict(t=nm[i],day=days[a],D=D,n=10,to=TO[i,a]/1e6,mon=days[x][5:7])
+            for k,b,e in(("x",a,x-1),("xx",a,x),("night",x-1,x),("aft",x,x+5),("pl",a-20,a-10)):
+                ok=(TO[:,a]>=fl)&np.isfinite(A[:,b])&np.isfinite(A[:,e]); ok[i]=False
+                r[k]=100*(cap(A[i,e]/A[i,b]-1)-np.mean(cap(A[ok,e]/A[ok,b]-1))) if np.isfinite(A[i,b]) and ok.sum()>=20 else np.nan
+            R.append(r)
+    Q=[r for r in R if r["D"]>=3]; say(Q,"3%+: to the close before","x"); say(Q,"3%+: to the close of the day itself","xx"); say(Q,"   that one day","night"); say(Q,"   five after","aft"); say(Q,"   a month earlier","pl")
+    for lo,hi in((1.5,3),(3,5),(5,8),(8,25)): say([r for r in R if lo<=r["D"]<hi],f"   {lo}-{hi}%: to the close of the day","xx")
+    y=C.defaultdict(list); [y[r["day"][:4]].append(r["xx"]) for r in Q]; print("   ",{k:(len(v),round(float(np.mean(v)),1)) for k,v in sorted(y.items())}); print("    months",sorted(C.Counter(r["mon"] for r in Q).items()))

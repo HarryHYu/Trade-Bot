@@ -81,6 +81,7 @@ def _today() -> str:
 
 _hist_cache: dict[str, tuple[float, tuple]] = {}
 _hist_used: dict[str, float] = {}
+_dividends: dict[str, tuple[tuple[str, float], ...]] = {}          # (first day without it, amount a share), from the same answer as the prices
 _hist_failed: dict[str, float] = {}         # when prices last failed to come, by symbol; gone once they do
 
 
@@ -112,12 +113,19 @@ def history(symbol: str) -> tuple[tuple[str, float, float, float, float], ...]:
     for s in list(_hist_cache) if len(_hist_cache) > 300 else []:            # 100 KB each, and new names every day; one we hold is asked for daily
         if time.time() - _hist_used.get(s, 0) > 2 * 86400:
             _hist_cache.pop(s, None)
+            _dividends.pop(s, None)
     return rows
+
+
+def paid_out(symbol: str, after: str, until: str) -> float:
+    """Dividends a share that somebody got who held it from the close of `after` to `until`, in the same money as the prices. Without them every payer looks like a loser on the day it pays, and a rule
+    that holds a share for its dividend always. A tenth less in Hong Kong, as in the paper account."""
+    return sum(a for day, a in _dividends.get(symbol, ()) if after < day <= until) * (.9 if symbol.endswith(".HK") else 1)
 
 
 def _fetch_history(symbol: str) -> tuple[tuple[str, float, float, float, float], ...]:
     from .market import chart, fill_gaps, one_row_a_day
-    j = chart(symbol, timeout=30, range="2y", interval="1d")
+    j = chart(symbol, timeout=30, range="2y", interval="1d", events="div")
     fill_gaps(symbol, j)
     one_row_a_day(j)
     q = j["indicators"]["quote"][0]
@@ -126,6 +134,8 @@ def _fetch_history(symbol: str) -> tuple[tuple[str, float, float, float, float],
     for t, o, h, lo, c in zip(j["timestamp"], q["open"], q["high"], q["low"], q["close"]):
         if c is not None:
             out.append((dt.datetime.fromtimestamp(t + off, dt.UTC).date().isoformat(), o or c, h or c, lo or c, c))
+    _dividends[symbol] = tuple(sorted((dt.datetime.fromtimestamp(e["date"] + off, dt.UTC).date().isoformat(), e["amount"])
+                                      for e in ((j.get("events") or {}).get("dividends") or {}).values() if e.get("amount") and e.get("date")))
     return tuple(out)
 
 
@@ -228,8 +238,9 @@ def close_trade(tid: str, price: float | None = None, reason: str = "manual", wh
     return t
 
 
-def _ret(t: dict[str, Any], price: float) -> float:
-    r = price / t["entry"] - 1
+def _ret(t: dict[str, Any], price: float, day: str | None = None) -> float:
+    """What the trade made up to `day` (or its end, or today), dividends included: a holder gets them, a short pays them."""
+    r = (price + paid_out(t["ticker"], t["opened"], min(x for x in (day or _today(), t.get("closed")) if x))) / t["entry"] - 1
     return r if t["side"] == "long" else -r
 
 
@@ -407,8 +418,8 @@ def add_lead(ticker: str, stance: str, flagged: str, idea: str, acted: bool = Fa
     with LOCK:
         rows = load("leads")
         src = extra.get("source")
-        if src in ("claude_code", "sonnet", "haiku", "filter", "sonnet_emergency", "doubled", "halted", "new_shares", "insiders", "hk_unlock", "special_dividend", "after_payout"):
-            days = 13 if src in ("doubled", "halted", "new_shares", "insiders", "hk_unlock", "special_dividend", "after_payout") else 3        # a fixed rule counts a stock again after ten sessions, as in its test
+        if src in ("claude_code", "sonnet", "haiku", "filter", "sonnet_emergency", "doubled", "halted", "new_shares", "insiders", "hk_unlock", "special_dividend", "after_payout", "hk_dividend"):
+            days = 13 if src in ("doubled", "halted", "new_shares", "insiders", "hk_unlock", "special_dividend", "after_payout", "hk_dividend") else 3        # a fixed rule counts a stock again after ten sessions, as in its test
             cutoff = (dt.date.fromisoformat(flagged) - dt.timedelta(days=days)).isoformat()
             dup = next((r for r in rows if r["ticker"] == ticker and r.get("source") == src and r["stance"] == stance
                         and r["flagged"] >= cutoff and not (r.get("thesis_id") and extra.get("thesis_id") and r["thesis_id"] != extra["thesis_id"]) and (src != "claude_code" or r.get("implied") == extra.get("implied"))), None)
@@ -468,8 +479,8 @@ def _lead_score(lead: dict[str, Any], today: str) -> dict[str, Any]:
             ref = close_on(lead["ticker"], since)
         except Exception:
             ref = lead["ref"]
-    move = now / ref - 1
-    bmove = close_on(lead["benchmark"], today) / bref - 1
+    move = (now + paid_out(lead["ticker"], since, today)) / ref - 1                      # both prices as they stand today, and so are Yahoo's dividends
+    bmove = (close_on(lead["benchmark"], today) + paid_out(lead["benchmark"], since, today)) / bref - 1
     sign = sign_of(lead)
     days = max(len([r for r in history(lead["ticker"]) if since < r[0] <= today]), 1)
     vol = _daily_vol(lead["ticker"], since)
@@ -894,7 +905,7 @@ def _equity_curve(trades: list[dict[str, Any]], today: str, missing: set[str]) -
         return []
     start = min(t["opened"] for t in trades)
     days = [r[0] for r in _last_known("SPY", missing) if start <= r[0] <= today]
-    return [(d, START_EQUITY + sum(t["notional"] * _ret(t, _price(t, d, missing)) for t in trades if t["opened"] <= d)) for d in days]
+    return [(d, START_EQUITY + sum(t["notional"] * _ret(t, _price(t, d, missing), d) for t in trades if t["opened"] <= d)) for d in days]
 
 
 def note_equity(day: str, equity: float, start: tuple[str, float] | None = None) -> None:
@@ -921,7 +932,7 @@ def _report(today: str, chart: bool) -> str:
     for t in trades:
         px = _price(t, today, missing)
         end = t["closed"] if t["status"] == "closed" else today
-        r = _ret(t, px)
+        r = _ret(t, px, today)
         rm = _r_multiple(t, px)
         ix = _last_known(t["benchmark"], missing)
         b0, b1 = (next((x[4] for x in reversed(ix) if x[0] <= d), None) for d in (t["opened"], end))
@@ -936,7 +947,7 @@ def _report(today: str, chart: bool) -> str:
                                      days=(dt.date.fromisoformat(t["closed"]) - dt.date.fromisoformat(t["opened"])).days))
     official = [x for x in trades if "informal" not in (x.get("tags") or [])]
     informal = [x for x in trades if "informal" in (x.get("tags") or [])]
-    alone = START_EQUITY + sum(x["notional"] * _ret(x, _price(x, today, missing)) for x in official if x["opened"] <= today)
+    alone = START_EQUITY + sum(x["notional"] * _ret(x, _price(x, today, missing), today) for x in official if x["opened"] <= today)
     account = [(x["day"], x["equity"]) for x in load("equity") if x["day"] <= today]
     curve = account if len(account) > 1 else _equity_curve(official, today, missing) if chart else []      # the account's own curve as soon as there is one
     gone = missing - {t["benchmark"] for t in trades}
@@ -966,7 +977,7 @@ def _report(today: str, chart: bool) -> str:
         out += [f"**Paper equity from the trades alone (before costs and the hedge, informal trades excluded):** ${alone:,.0f} from ${START_EQUITY:,.0f} "
                 f"({_fmt(alone / START_EQUITY - 1)})", ""]
     if informal:
-        pnl = sum(x["notional"] * _ret(x, _price(x, today, missing)) for x in informal)
+        pnl = sum(x["notional"] * _ret(x, _price(x, today, missing), today) for x in informal)
         out += [f"**Informal / backdated trades** ({len(informal)}, tagged 'informal', rule-based, hindsight-prone): "
                 f"P&L ${pnl:+,.0f} on ${sum(x['notional'] for x in informal):,.0f} notional. Not part of the official record.", ""]
 

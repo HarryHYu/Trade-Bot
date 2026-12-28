@@ -152,11 +152,11 @@ def _late(days: int = 14) -> list[str]:
     rows = lookback.table(days)
     if not rows:
         return ["Nothing looked back at yet.", ""]
-    seen = [x for x in rows if x.get("known") in lookback.SEEN and len(x.get("proof") or "") > 15]
+    seen = [x for x in rows if lookback.could(x)]
     why = sum(x.get("known") != "UNKNOWN" for x in rows)
-    out = [f"Every evening the scouts ask why the day's biggest movers moved. {len(rows)} looked at in two weeks, a reason found for {why}, and {len(seen)} could have been seen beforehand.", ""]
+    out = [f"Every evening the scouts ask why the day's most unusual moves happened. {len(rows)} looked at in two weeks, a reason found for {why}, and {len(seen)} could have been seen beforehand.", ""]
     said = {"DATED": "the date was fixed", "EARLIER": "it stood somewhere before", "LINKED": "it followed from something else"}
-    return out + [_entry(f"**{_t(x['symbol'])}**, {_when(x['day'])}: {_t(x.get('event'), 100)}", f"Why: {_t(x.get('reason'), 200)}", f"Could have been known, {said.get(x['known'], x['known'])}: {_t(x.get('proof'), 220)}",
+    return out + [_entry(f"**{_t(x['symbol'])}**, {_when(x['day'])}: {_t(x.get('event'), 100)}", f"Why: {_t(x.get('reason'), 200)}", f"Could have been known, {said.get(x['known'], x['known'])} ({_when(x['stood_on'][:10])}): {_t(x.get('proof'), 260)}",
                          f"What we had: {_t(x.get('had'), 160)}") for x in seen[::-1][:8]] + [""]
 
 

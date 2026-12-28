@@ -123,7 +123,7 @@ def run() -> list[int]:
                         kill_criteria=["The dividend is withdrawn or the record day moved", "The company sells new shares"],
                         summary=f"{tk}: {driver}. Such shares then did 2.4% better than the market up to the last day with the dividend; seven in ten did better.",
                         evidence=[{"url": url, "note": driver}, {"note": f"${k['dv'] / 1e6:.0f}M traded a day, sold at the opening of {k['out']}, when the desk has the dividend"}],
-                        meta={"source": SOURCE, "full_diligence_done": True, "enter": "next_open", "no_prediction": True, "time_stop_days": k["sessions"], "exits": c["exits"]})
+                        meta={"source": SOURCE, "full_diligence_done": True, "enter": "next_open", "no_prediction": True, "time_stop_days": k["sessions"], "out": leaves(said["record"]).isoformat(), "exits": c["exits"]})
             db.add(th)
             db.flush()
             log_decision(db, "thesis_opened", th.id, tier="small", ticker=tk, summary=th.summary, source=SOURCE)

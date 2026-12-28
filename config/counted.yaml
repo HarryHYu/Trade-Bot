@@ -537,7 +537,7 @@ counted:
   report: "sources.md"
 - id: government_contract
   event: "A US company wins a government contract that is big for its size"
-  then: "Not proven: +1.57% against similar stocks in 20 sessions after the contract is public (t 1.0), and -0.56% without the best five."
+  then: "Not proven: +1.57% against similar stocks in 20 sessions after the contract is public (t 1.0), and -0.56% without the best five. Won under a subsidiary's other name: no better (55)."
   n: 109
   sure: nothing
   years: "2019-2026"
@@ -1009,7 +1009,7 @@ counted:
   report: kinds_of_news.md
 - id: special_dividend
   event: "A company declares a large one-time (special) dividend: 3% to 25% of the share price"
-  then: "+2.4% against the market from the next opening to the last day with the dividend, 7 in 10 did better, also at companies that do it every year. After that nothing. Under 3% of the price: nothing. The bot buys these by rule"
+  then: "+2.4% against the market from the next opening to the last day with the dividend, 7 in 10 did better, also at companies that do it every year. In the week after it they lag. Under 3% of the price: nothing. The bot buys these by rule"
   n: 91
   sure: leaning
   years: "2009-2026"
@@ -1021,6 +1021,27 @@ counted:
   sure: nothing
   years: "2017-2026"
   report: kinds_of_news.md
+- id: week_after_large_payout
+  event: "A US company's share has just gone without a dividend of 2.5% or more of its price (ex-day), regular or special"
+  then: "1.1% behind the market in the five sessions from that opening (t -6.4 on fresh years); six in ten lagged. Do not buy in that week. Not between 26 December and 3 January, not in foreign companies."
+  n: 2577
+  sure: solid
+  years: "2004-2026"
+  report: after_payout.md
+- id: before_a_usual_dividend
+  event: "A US company is about to pay its usual dividend, even a large one"
+  then: "Nothing before the ex-day (1,309 cases, 0.0%). Only a freshly declared one-time dividend helps."
+  n: 1309
+  sure: nothing
+  years: "2017-2026"
+  report: after_payout.md
+- id: hong_kong_before_large_dividend
+  event: "A Hong Kong share is about to go without a dividend of 3% or more of its price"
+  then: "In the ten sessions up to that morning 1.4% ahead of all others since 2015, 3.0% in 2003 to 2014, half of it in the last night and gone by that evening. 8% and more: +2.8%. Since 2021 nothing left after costs. Not in Australia, Japan, Taiwan, Europe."
+  n: 2413
+  sure: leaning
+  years: "2003-2026"
+  report: hk_dividends.md
 - id: rival_goes_bankrupt
   event: "A listed competitor of a US company files for Chapter 11 or is wound up"
   then: "The rivals left over gain nothing: +0.1% against similar shares in 20 sessions (middle -0.7%, t 0.1), +0.5% in 60. Named competitors +0.7% (53 cases, t 0.5). Half of the firms had already reported a default or delisting."
@@ -1198,17 +1219,17 @@ counted:
   report: "forced_dates.md"
 - id: own_tender_offer_ended
   event: "A US company's own offer to buy back its shares at a set price (tender offer, SC TO-I) has ended"
-  then: "Fell 3.5% behind the average share in 20 sessions from the opening after the last day (t -3.0); larger ones 4.6%, 67% of them lagged."
-  n: 135
-  sure: leaning
-  years: "2014-2026"
+  then: "Nothing: +0.1% in 20 sessions on 84 fresh cases of 2005 to 2014. The first count (135 cases since 2014: -3.5%) did not hold there."
+  n: 219
+  sure: nothing
+  years: "2005-2026"
   report: "forced_sellers.md"
 - id: own_tender_offer_running
   event: "A smaller US stock ($1 to 20M traded a day) while the company's own buy-back offer is still open"
-  then: "Gained 4.0% on the market from the fifth day to three sessions before the end (t 2.7), 79% up. Nothing where the price stood within 3% of the lowest offer price."
-  n: 40
-  sure: leaning
-  years: "2014-2026"
+  then: "Next to nothing: +0.4% on 70 fresh cases of 2005 to 2014, half of them up. The first count (40 cases since 2014: +4.0%) did not hold there."
+  n: 110
+  sure: nothing
+  years: "2005-2026"
   report: "forced_sellers.md"
 - id: small_holders_first_offer
   event: "A company offers to buy back shares and takes holders of fewer than 100 shares first (odd lots)"

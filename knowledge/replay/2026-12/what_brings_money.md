@@ -1,4 +1,4 @@
-# What brings the account money, rule by rule (28 December 2026, 16:46 UTC)
+# What brings the account money, rule by rule (28 December 2026, 20:30 UTC)
 
 Trades of the past counted with today's rules and today's sizes, after costs and borrowing. "A year" is in percent of the whole account.
 
@@ -10,6 +10,9 @@ Trades of the past counted with today's rules and today's sizes, after costs and
 | Halted for moving too fast | 94 | +0.8 to +6% | 1% | +4.3% | +1.3% | passed, much weaker since October 2025 |
 | Fund rights offers (**not live**, waits for real borrowing fees) | 15 | about +1.5% | up to 8% | about +1.5% | about +1.5% | passed on older years |
 | Closed-end funds over the turn of the year | 1 or 2 | +2.8% | 8% | +0.3% | open | passed |
+| Hong Kong shares before a large dividend | 76, two in three in May and June | +0.6% since 2021 | 1.25% (half size) | about +0.5%, perhaps nothing | open | passed on 13 older years, faded since 2021 |
+| One-time dividends in the US | 9 | +2.5% | 2.5% | +0.5% | open | passed on older years |
+| US shares after a large dividend, short (**only written down**) | about 70 | -1.25% before costs | - | - | - | **failed**: hangs on a few cases, half a per cent since 2022 |
 | Everything the scouts and readers think up | - | - | 1 to 8% | not known | not known | **no: 53% of kept ideas right, 59% of the ones thrown away** |
 
 If everything could be borrowed: about +11% a year. If only a quarter could, as an earlier look at undelivered shares suggests may be nearer the truth: +3 to +4%.
@@ -19,5 +22,7 @@ If everything could be borrowed: about +11% a year. If only a quarter could, as 
 2. **Three things decide:** can the shares be borrowed and at what price (first real list tonight), how soon we may bet more (plan of 28 December: after 30 closed trades), and how many such days we find.
 3. **Hong Kong will be the busiest rule of 2027.** 120 mainland companies listed there in 2026, 68 trade HK$20M a day or more, about 37 of them only in Hong Kong: five in January, seven at the end of March, nine at the end of June. With at most five at a time three would be left out; the limit goes to eight (12% of the account short at most, the stop at 25% makes that 3% lost if all go wrong at once).
 4. **All of it is the same thing:** many new shares, large against the daily trading, on a day everybody can see. The ideas of scouts and readers have not shown that they earn anything. So the scouts get weekly searches for exactly this, and free hunting stays free, but small.
+
+5. **Taxes are left out, except in Hong Kong** (10% of each dividend). An American one-time dividend would be cut by 15% for a holder abroad: with real money one sells at the last close before the day, which is what was measured.
 
 Counted with `score_new_shares_account.py.txt` (sizes of today), `hk_lockups.md`, `portfolio.md`, `fund_rights.md`. The past flatters: rules were partly chosen after seeing it.

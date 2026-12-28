@@ -302,11 +302,13 @@ def _movers(px: dict[str, list[float]], day: dt.date, n: int = 60, floor: float 
             b = market.bars(s, "3mo")
             dv = sum(x["c"] * x["v"] for x in b[-21:-1]) / max(len(b[-21:-1]), 1)
             if dv >= floor and len(b) >= 6 and _day_of(b[-1]) == day:
-                out.append({"symbol": s, "name": s, "day_pct": round((b[-1]["c"] / b[-2]["c"] - 1) * 100, 1), "five_day_pct": round((b[-1]["c"] / b[-6]["c"] - 1) * 100, 1),
+                usual = [abs(y["c"] / x["c"] - 1) for x, y in zip(b[-42:-2], b[-41:-1])] if len(b) > 42 else [abs(y["c"] / x["c"] - 1) for x, y in zip(b[:-2], b[1:-1])]
+                out.append({"symbol": s, "name": s, "day_pct": round((b[-1]["c"] / b[-2]["c"] - 1) * 100, 1), "usual_pct": round(100 * sum(usual) / len(usual), 1), "five_day_pct": round((b[-1]["c"] / b[-6]["c"] - 1) * 100, 1),
                             "usd_m_a_day": round(dv / 1e6), "had_lead": s in named, "had_filing": s in filed})
         except Exception:
             continue
-    out = sorted(out, key=lambda x: -abs(x["day_pct"]))[:n]
+    out.sort(key=lambda x: -abs(x["day_pct"]))
+    out = out[:n] + sorted(out[n:], key=lambda x: -abs(x["day_pct"]) / max(x["usual_pct"], .5))[:n // 4]       # and those that are smaller but rare for this share: the evening's look-back wants them
     for x in out:
         try:
             x["name"] = market.name(x["symbol"])

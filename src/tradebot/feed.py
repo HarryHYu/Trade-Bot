@@ -333,6 +333,7 @@ def status() -> dict[str, Any]:
         out["scan"] = {"day": kv_get(db, "scan_day"), "tries": json.loads(kv_get(db, "scan_tries", "{}")), "stocks": (json.loads(kv_get(db, "scan_movers", "null")) or {}).get("stocks"),
                        "halted_last_month": size("scan_halts"), "doubled_last_month": size("scan_doubled"), "filings_on_file": size("newshares_seen"),
                        "hk_unlocks_seen": {k: f"{v.get('entry', '')}: {v.get('why') or 'short'}"[:110] for k, v in json.loads(kv_get(db, "hk_unlock_seen", "{}")).items()},
+                       "hk_dividends_seen": {k: f"{v.get('pct')}%: {v.get('why') or 'chosen'}"[:110] for k, v in json.loads(kv_get(db, "hk_dividends_seen", "{}")).items()},
                        "orders_to_make": rules_todo(db)}
         out["theses_24h"] = [dict(id=t.id, ticker=t.ticker, dir=t.direction, tier=t.tier, p=t.probability, move=t.expected_move_pct,
                                   source=(t.meta or {}).get("source", "opus")) for t in
