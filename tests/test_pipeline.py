@@ -387,6 +387,19 @@ def _state(symbol):
         return [(p.state, p.note) for p in s.scalars(db.select(db.Proposal).where(db.Proposal.symbol == symbol))]
 
 
+def test_the_end_of_tax_selling_is_one_bet_whatever_the_label(world):
+    fake, prices = world
+    prices.update({f"TX{i}": 100.0 for i in range(6)})
+    ids = [_thesis(f"TX{i}", th, "short" if i == 4 else "long", source="readers") for i, th in enumerate(["activist turnaround", "AI data center financing", "refinery deal", "critical minerals", "fund flows", "gene therapy"])]
+    with db.session() as s:
+        for i, text in zip(ids, ["Year-end tax selling should fade", "Tax-loss pressure is ending", "tax selling ends within days", "tax loss sales are nearly over", "Year-end selling helps", "a new contract"]):
+            s.get(db.Thesis, i).mechanism = text
+    got = [bool(execution.propose_for_thesis(i)) for i in ids]
+    assert got == [True, True, True, False, True, True]             # the fourth buy is one too many; a short and another reason are not
+    with db.session() as s:
+        assert "end of tax selling" in str(s.scalars(db.select(db.Decision).where(db.Decision.kind == "proposal_blocked")).all()[-1].payload)
+
+
 def test_no_more_than_three_reader_positions_on_one_theme(world):
     fake, prices = world
     prices |= {f"TH{i}": 100.0 for i in range(9)}

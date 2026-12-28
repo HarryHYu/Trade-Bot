@@ -94,6 +94,12 @@ def same_theme(a: str, b: str) -> bool:
     return bool(x & y & cluster) or (bool(x and y) and len(x & y) / len(x | y) >= 0.5)
 
 
+def tax_selling(direction: str, text: str) -> bool:
+    """Does this buy wait for the end of the year's tax selling? In the last week of 2026, 18 of the readers' 31 votes to buy said so, under labels as different as "activist turnaround" and
+    "AI data center financing": one bet, five trades. Our count finds little in it, and nothing for shares that are not down for the year (config/counted.yaml, year_end_*)."""
+    return direction == "long" and bool(re.search(r"(?i)\btax[- ]?(loss|sell)|\byear[- ]end sell", text or ""))
+
+
 def chasing(direction: str, bars: list[dict[str, Any]], price: float, limit_pct: float, sessions: int = 5) -> str | None:
     """Buying right after a huge jump loses money. Over the next week, against similar stocks, June 2021 to December 2026: after +25 to 50% in a day
     -3%, after more -10%, after +50 to 100% in five days -3%, after more -12% (knowledge/replay/2026-12/doubled.md)."""

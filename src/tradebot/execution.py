@@ -158,7 +158,7 @@ def _propose(thesis_id: int) -> list[int]:
     violations += _not_worth_its_costs(th, src, sz.notional, price)
     flagged = facts.no_buy(th.ticker) if th.direction == "long" else []
     with session() as db:
-        from .risk import same_theme
+        from .risk import same_theme, tax_selling
         cap = load_yaml("risk.yaml").get("max_theme_positions", 3)
         live = db.execute(select(Thesis).join(Proposal, Proposal.thesis_id == Thesis.id)
                           .where(Proposal.state.in_(LIVE), Proposal.role != "hedge", Thesis.id != th.id)).scalars().unique().all()
@@ -186,6 +186,9 @@ def _propose(thesis_id: int) -> list[int]:
         by_reader = lambda x: (x.meta or {}).get("source") in ("readers", "cards")[:1 if src == "readers" else 2]
         if by_reader(th) and sum(by_reader(x) and x.direction == th.direction and same_theme(x.security_type, th.security_type) for x in live) >= cap:
             violations.append(f"already {cap} open {th.direction} positions on the theme '{th.security_type}'")
+        waits = lambda x: by_reader(x) and tax_selling(x.direction, f"{x.driver} {x.mechanism}")
+        if waits(th) and sum(map(waits, live)) >= cap:
+            violations.append(f"already {cap} open buys that wait for the end of tax selling")
         if violations:
             log_decision(db, "proposal_blocked", thesis_id, violations=violations)
             blocked = True
