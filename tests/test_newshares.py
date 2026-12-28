@@ -105,6 +105,7 @@ def test_the_next_filing_counts_once_the_short_is_closed_but_not_while_it_is_ope
 def test_the_config_file_has_every_number_the_rule_asks_for():
     c = newshares._cfg()
     assert c["enabled"] and c["min_range_pct"] == 26 < c["widest"]["from_range_pct"] == 40 and c["exits"]["max_position_pct"] == 1.5 and (c["time_stop_days"], c["time_stop_days_registration"]) == (5, 10)
+    assert (c["max_borrow_fee_pct"], c["exits"]["risk_multiplier"]) == (50, .5) and (c["widest"]["max_borrow_fee_pct"], c["widest"]["exits"]["risk_multiplier"]) == (150, 1.5)      # nearly all of the profit sits in the widest
 
 
 def test_one_trade_per_company_and_only_forms_that_bring_shares(world):

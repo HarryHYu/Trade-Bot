@@ -35,7 +35,7 @@ KEY = "newshares_seen"
 
 def _cfg() -> dict[str, Any]:
     return {"enabled": False, "min_daily_swing_pct": 6.0, "min_dollar_volume_usd": 2e7, "min_price": 5.0, "dedupe_days": 14, "flag_days": 7, "ban_days": 28,
-            "max_borrow_fee_pct": 100, "max_quarters_of_cash": 4, "max_open": 8, "time_stop_days": 5,
+            "max_borrow_fee_pct": 50, "max_quarters_of_cash": 4, "max_open": 8, "time_stop_days": 5,
             "time_stop_days_registration": 10, "min_range_pct": 26, "exits": {}, "widest": {"from_range_pct": 40, "max_borrow_fee_pct": 150, "exits": {"risk_multiplier": 1.5}}} | (load_yaml("strategy.yaml").get("new_shares") or {})
 
 

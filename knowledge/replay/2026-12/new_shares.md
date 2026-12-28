@@ -279,3 +279,32 @@ The rule as it runs now, day by day through the whole account since 2018 (419 sh
 1. After 30 closed trades: average above +3% -> 2.5% of the account in each. Below -3% -> written down only, no more orders. Between: nothing changes.
 2. After 60: average above +3% -> 3%, and never more than 25% of the account short through this rule. Below 0 -> written down only.
 3. The average counts every trade after costs and borrowing, also the ones closed early. No trade is taken out afterwards.
+
+(15:06 UTC, still before the first trade: steps 1 and 2 are counted on the shorts with a range of 40% and more only, see the next part. The calmer half gets no more money whatever happens.)
+
+## Two more looks: smaller shares, and where the profit sits (28 December 2026)
+
+**Smaller shares: no.** Marks first (+4% a trade, both halves, t 2.5): the bot now reads what the broker really lends, so turnover would no longer have to be the limit. Range of 26% and more, borrowing at 150% a year, wider costs:
+
+| | shorts | average | to 2021 / since | t (months) |
+|---|---|---|---|---|
+| $5M to 20M a day, price $5+ | 217 | +2.9% | +0.4 / +3.9% | 1.6 |
+| $2M to 5M a day, price $5+ | 145 | +0.7% | -4.6 / +2.2% | 0.3 |
+| $5M+ a day, price $2 to 5 | 555 | +2.2% (one lost 177%) | -2.9 / +3.8% | 1.6 |
+
+I had guessed that the first and third would pass. The limits of $20M and $5 stay.
+
+**Where the profit sits.** The live rule split by the range of two normal days, borrowing at 100% a year:
+
+| range | shorts | average | won | t (months) | to 2021 / 2022-24 / 2025-26 |
+|---|---|---|---|---|---|
+| 26 to 40% | 247 | +1.7% | 57% | 1.1 | +0.3 / -0.8 / +4.5% |
+| 40 to 50% | 79 | +8.3% | 66% | 2.7 | +6.5 / +6.5 / +10.3% |
+| 50 to 70% | 89 | +16.9% | 83% | 6.1 | +10.2 / +12.7 / +24.7% |
+| 70% and more | 21 | +22.8% | 90% | 6.2 | three cases / +26.0 / +22.6% |
+| **40% and more together** | **180** | **+13.6%** | 76% | 6.6 | +8.7 / +11.9 / +17.4% |
+
+The wilder the share, the more a sale of new shares costs it, step by step; the same wild shares without a filing do not fall. That fits the reason: such prices are held up by people who trade for a few days, not by owners who would take new shares.
+**Changed:** range of 26 to 40%: half the money, and only where borrowing costs at most 50% a year (it earned +4.2% before borrowing; if only half of that is real, a dear loan eats it). 40% and more: as before.
+**Honest:** seen on the same years as everything else here, so expect half. About 20 to 40 such shorts a year, fewer once the broker has none to lend.
+Scripts: `score_new_shares_smaller.py.txt`, `score_new_shares_by_range.py.txt`.

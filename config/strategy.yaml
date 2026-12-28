@@ -37,7 +37,7 @@ new_shares:
   min_dollar_volume_usd: 20000000
   min_price: 5
   dedupe_days: 14                # but once the short is closed, the company's next filing counts again
-  max_borrow_fee_pct: 100        # at 150% a year nothing was left in 2015 to 2025
+  max_borrow_fee_pct: 50         # for a range of 26 to 40%: +4.2% a short before borrowing, +2.9% at 50% a year, +1.7% at 100% (247 since 2018); half of it would not pay for more
   max_quarters_of_cash: 4        # companies that do not need the money: -0.7% a short in 2022 to 2025 (129), 0.0% since (116); the others +2.3% and +7.4% (cash.md)
   ban_days: 28                   # nobody buys the stock for this long after the filing, and the readers are told (sessions 6 to 20: another -4 to -8%)
   flag_days: 7                   # the same after filings that only warn (424B, listing notice), tested for a week
@@ -45,11 +45,13 @@ new_shares:
   min_range_pct: 26              # two normal days' range (2 ATR) in % of the price. Under it 490 of 823 shorts since 2018 made +0.1% and -0.2%: written down, not traded (28 December 2026)
   time_stop_days: 5              # after a private sale (8-K 3.02): sessions 6 to 10 add nothing to the account
   time_stop_days_registration: 10   # after S-1, F-1, EFFECT: another +3.1% against lookalikes (411 cases, t 4.0, +2.4 to 2021 and +3.5 since)
-  widest:                        # +9.3% a trade in five sessions (213 cases, t 5.0), +13.4% in 31 companies that no longer exist; the same stocks without a filing: -2 to -3%
+  # Nearly all of the profit: +13.6% a short after borrowing at 100% a year (180 since 2018, t 6.5; range of 40 to 50% +8, 50 to 70% +17, above 70% +23%).
+  # A checker with an own program: +9.3% in five sessions (213 cases, t 5.0), +13.4% in 31 companies that no longer exist; the same stocks without a filing: -2 to -3%
+  widest:
     from_range_pct: 40
     max_borrow_fee_pct: 150      # at 150% a year +3.5% (registrations) and +12.7% (private sales) are left
     exits: {risk_multiplier: 1.5}   # so that the wide stop does not make the best cases the smallest positions; never above 1.5% of the account
-  exits: {stop_atr_mult: 2.0, breakeven_at_r: 99, trail_activate_r: 99, target_r_min: 10, risk_multiplier: 1.0, max_position_pct: 1.5}   # tested without a target;
+  exits: {stop_atr_mult: 2.0, breakeven_at_r: 99, trail_activate_r: 99, target_r_min: 10, risk_multiplier: 0.5, max_position_pct: 1.5}   # 26 to 40% range: half the money (28 December 2026). Tested without a target;
                                  # the cap: a stock that was calm for two weeks got 2 to 4% of the account, and one of those doubled overnight (new_shares.md)
 
 # Stocks that at least doubled within five sessions (scan.py). Only watched since 24 December 2026: the short was found on 2021 to 2026 (+4.5% a trade, 644 cases, t 3.0) and had passed a fixed test on

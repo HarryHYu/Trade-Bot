@@ -1,0 +1,6 @@
+exec(open("/tmp/claude-0/s/995571481561/scratchpad/tests/smallwide/t.py").read().split('if __name__')[0])
+for lo,hi in ((.26,.33),(.33,.40),(.26,.40),(.40,.50),(.50,.70),(.70,9),(.40,9)):
+    for fee in (0,.5,1.0):
+        X=cases2(2e7,9e19,5,9e9,.006,fee,wide=(lo,hi)); show(f"range {100*lo:.0f}-{100*hi:.0f}% fee {100*fee:.0f}%",X)
+    for nm,b,c in (("     fee 100 to 2021","2017","2022"),("     fee 100 22-24","2022","2025"),("     fee 100 25-26","2025","2027")): show(nm,[z for z in X if b<=days[z[0]]<c])
+    for q in ("302","forms"): show("     fee 100 "+q,[z for z in X if z[3]==q])

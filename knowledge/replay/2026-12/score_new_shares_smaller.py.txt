@@ -1,0 +1,40 @@
+exec(open("/tmp/claude-0/s/995571481561/scratchpad/tests/acct/a.py").read().split('def acct(')[0])
+import json, datetime as dt, bisect
+from zoneinfo import ZoneInfo
+NY=ZoneInfo("America/New_York")
+# all companies, not only the large ones: forms from the index, 3.02 from the 8-K file with its real acceptance time
+ev=CC.defaultdict(dict)
+def put(i,k,q):
+    if k<ND and (T[i],days[k]) not in OUT: ev[i][k]="forms" if "forms" in (q,ev[i].get(k)) else q
+have=set(R)
+for i,k,f in E1: put(i,k,"forms")
+for i,k,f in E2: put(i,k,"302")
+for i,k,f in F:
+    if i not in have: put(i,k,"forms")
+n=0
+for i,fo,it,ac,fd,an in json.load(open("/tmp/claude-0/s/995571481561/scratchpad/tests/items8k/k8.json")):
+    if fo!="8-K" or "3.02" not in it or i in have: continue
+    t=dt.datetime.fromisoformat(ac.replace("Z","+00:00")).astimezone(NY); d0=t.date().isoformat()
+    k=bisect.bisect_left(days,d0) if (t.hour,t.minute)<(9,25) else bisect.bisect_right(days,d0); put(i,k,"302"); n+=1
+print("3.02 of companies outside the big list:",n)
+def cases2(lo,hi,p0,p1,cost,fee,st=2,wide=(.26,9)):
+    out=[]
+    for i,E in ev.items():
+        last=-99; end=-1
+        for k in sorted(E):
+            if k<62 or k+1>=ND or not(SW[i,k-1]>=.06 and lo<=TO[i,k-1]<hi and p0<=P[i,k-1]<p1 and np.isfinite(O[i,k])): continue
+            if not wide[0]<=rng(i,k)<wide[1] or (k-last<10 and k<=end) or k+HD[E[k]]>ND: continue
+            p=path(i,k,HD[E[k]],st,fee,cost); last=k; end=p[-1][0]; out.append((k,sum(a+m for _,a,m in p),T[i],E[k],rng(i,k)))
+    return sorted(out)
+def show(n,X):
+    if len(X)<6: return print(n,len(X))
+    line(n,[z[1] for z in X],[z[0] for z in X])
+G={"live $20M+ $5+":(2e7,9e19,5,9e9,.006,1.0),"G1 $5-20M, $5+":(5e6,2e7,5,9e9,.010,1.5),"G2 $2-5M, $5+":(2e6,5e6,5,9e9,.016,1.5),"G3 $5M+, $2-5":(5e6,9e19,2,5,.014,1.5)}
+if __name__=="__main__":
+    for g,a in G.items():
+        X=cases2(*a); show(g,X)
+        for nm,b,c in (("  to 2021","2017","2022"),("  since 2022","2022","2027")): show(nm,[z for z in X if b<=days[z[0]]<c])
+        for q in ("302","forms"): show("  "+q,[z for z in X if z[3]==q])
+        show("  range 40%+",[z for z in X if z[4]>=.4]); s=sorted(X,key=lambda z:z[1]); show("  without best 5",s[:-5])
+        show("  calm: range under 26%",cases2(*a,wide=(0,.26)))
+        print("  worst:",[(t,days[k],round(100*r)) for k,r,t,*_ in s[:4]])
