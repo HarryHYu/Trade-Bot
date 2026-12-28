@@ -211,3 +211,13 @@ def test_the_word_search_shows_the_sentence_of_the_best_hits(monkeypatch):
     monkeypatch.setattr(sources, "safe_get", lambda *a, **k: 1 / 0)
     datatools._sec_text.cache_clear()
     assert datatools.sec_search('"sole supplier"').count("Firm") == 7
+
+
+def test_a_name_with_its_symbol_and_a_day_long_ago(monkeypatch):
+    day = utcnow()
+    long = [{"t": day - dt.timedelta(days=500 - n), "c": 10.0 + n / 100, "v": 1} for n in range(500)]
+    monkeypatch.setattr(market, "bars", lambda s, r="3mo", i="1d": long if r == "2y" else long[-60:] if s == "002900.KS" else 1 / 0)
+    monkeypatch.setattr(company, "size", lambda s: {"bars": long[-60:]})
+    monkeypatch.setattr(market, "name", lambda s: "TYM")
+    out = company.company("TYM 002900.KS", since=(day - dt.timedelta(days=300)).strftime("%Y-%m-%d"))
+    assert out.startswith("002900.KS: TYM") and "since the last close before" in out and "+25.0%" in out and "further back" not in out

@@ -161,7 +161,7 @@ def sec_search(q: str, days: int = 14, forms: list[str] | None = None, start: in
     if not hits:
         alone = []
         for x in (re.findall(r'"[^"]+"|\S+', q) if q.count('"') > 1 else [])[:4]:        # which of them is the one that nobody wrote?
-            n = _efts(ask | {"q": x}, turns=1)
+            n = _efts(ask | {"q": x}, turns=2)
             alone.append(f"{x}: " + ("no answer" if n is None else f"{n['total']['value']}{' or more' if n['total'].get('relation') == 'gte' else ''}"))
         return (f"No paper of the last {days} days{' of the kinds ' + ', '.join(forms) if forms else ''} holds {'all of these words together' if len(alone) > 1 else 'these words'}. "
                 + (f"Papers with each of them alone: {'; '.join(alone)}. " if len(alone) > 1 else "") + "Every group in quotation marks must stand in the paper exactly so: fewer or other words, or more days, may help.")

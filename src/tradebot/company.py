@@ -146,6 +146,8 @@ def size(symbol: str) -> dict[str, Any]:
         else:
             key = "sales" if "Revenue" in kind else "profit" if "Income" in kind else "debt" if "Debt" in kind else "cash"
             out[key], out[key + "_day"], out[key + "_kind"] = x["value"] * rate(x["cur"] or "USD"), x["day"], FACTS[kind]
+    if out.get("sales", 0) > 100 * out.get("value", 1e18):        # Berkshire's count of shares is in shares of the dear kind: worth "$838 million" with sales of 370 billion
+        out.pop("value")
     return out
 
 
@@ -165,6 +167,8 @@ def company(name_or_symbol: str, since: str = "", amount_usd: float | None = Non
     """What the tool answers. `amount_usd`: the money at stake, set against sales, value and a day's trading; in another `currency` if one is named."""
     from .readers import quote
     asked, found = " ".join((name_or_symbol or "").split()), []
+    if " " in asked and len(m := re.findall(r"(?<![\w.])[A-Z0-9]{1,10}\.[A-Z]{1,3}(?![\w.])", asked)) == 1:        # "TYM 002900.KS"
+        asked = m[0]
     symbol = asked.upper() if _SYMBOL.fullmatch(asked.upper()) and (asked.isupper() or "." in asked or any(ch.isdigit() for ch in asked)) else ""
     if symbol:
         try:
@@ -210,9 +214,13 @@ def company(name_or_symbol: str, since: str = "", amount_usd: float | None = Non
     L.append(f"price {c[-1]:.4g} on {b[-1]['t']:%Y-%m-%d}: " + ", ".join(x for x in map(back, (1, 5, 20, 60)) if x))
     if since:
         try:
-            before = [x for x in b if x["t"].date() < dt.date.fromisoformat(since[:10])]
+            day = dt.date.fromisoformat(since[:10])
+            old = b if b[0]["t"].date() < day else market.bars(symbol, "2y")
+            before = [x for x in old if x["t"].date() < day]
             L.append(f"{since[:10]} is further back than the prices looked at" if not before else f"no price yet from {since[:10]} or later: the last one is of {b[-1]['t']:%Y-%m-%d}" if before[-1] is b[-1] else
-                     f"since the last close before {since[:10]}: {(c[-1] / before[-1]['c'] - 1) * 100:+.1f}% (close of {before[-1]['t']:%d %b} to {b[-1]['t']:%d %b})")
+                     f"since the last close before {since[:10]}: {(c[-1] / before[-1]['c'] - 1) * 100:+.1f}% (close of {before[-1]['t']:{'%d %b' if old is b else '%d %b %Y'}} to {b[-1]['t']:%d %b})")
+        except LookupError:
+            L.append(f"no older prices came: nothing is known about the move since {since[:10]}")
         except ValueError:
             L.append("since: give a day as YYYY-MM-DD")
     if q is not False:

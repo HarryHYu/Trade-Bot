@@ -141,7 +141,7 @@ def _france(days: int) -> list[Row]:
     rows = pulse._get("https://www.info-financiere.gouv.fr/api/explore/v2.1/catalog/datasets/flux-amf-new-prod/records", limit=100, order_by="uin_dat_amf desc",
                       where=f'uin_dat_amf >= "{_day(max(days, 6)):%Y-%m-%d}"').json()["results"]   # the ministry's copy runs days behind around holidays
     return [(x["uin_dat_amf"][:16], f"{x['identificationsociete_iso_nom_soc']} ({x.get('identificationsociete_iso_cd_isi') or ''})", x["informationdeposee_inf_tit_inf"] or "",
-             "https://www.info-financiere.gouv.fr/") for x in rows]
+             x.get("url_de_recuperation") or "https://www.info-financiere.gouv.fr/") for x in rows]
 
 
 BOARDS = {"JP": _japan, "KR": _korea, "TW": _taiwan, "HK": _hongkong, "AU": _australia, "NO": _norway, "NORDIC": _nordic, "GB": _britain, "BR": _brazil, "FR": _france}
@@ -244,7 +244,7 @@ def _board(board: str) -> int:
                 new.pop(old, None)
     for key, (at, who, title, url) in new.items():
         text = ""
-        if board not in ("TW", "FR") and LOUD.search(title):        # Taiwan's list has the text in it, the French one no paper of its own
+        if board != "TW" and LOUD.search(title):        # Taiwan's list has the text in it
             if opened >= OPENED or time.time() - began > PATIENCE:
                 continue
             opened += 1
