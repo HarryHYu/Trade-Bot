@@ -1,0 +1,67 @@
+# scoring exactly as RULE.md says. index = ^HSCE opening to close
+import json,re,numpy as np,datetime as D,collections as C,bisect,os,csv,io
+Z=np.load("px.npz"); NM=[str(x) for x in Z["names"]]; IX={c:i for i,c in enumerate(NM)}; DAYS=[str(d) for d in Z["days"]]; O,CL,V,DV=Z["O"].copy(),Z["C"].copy(),Z["V"].copy(),Z["DV"]; ND=len(DAYS)
+def load_idx(p):
+    r=json.load(open(p))["chart"]["result"][0]; q=r["indicators"]["quote"][0]; o,c=np.full(ND,np.nan),np.full(ND,np.nan); ix={d:i for i,d in enumerate(DAYS)}
+    for t,a,b in zip(r["timestamp"],q["open"],q["close"]):
+        i=ix.get((D.datetime(1970,1,1)+D.timedelta(seconds=t+28800)).date().isoformat())
+        if i is not None and a and b: o[i],c[i]=a,b
+    return o,c
+IO,IC=load_idx("../hkdivcheck/hsce.json"); SO,SC=load_idx("../hkdivcheck/idx2800.json")
+# first session of each listing, from the exchange's own list; older prices under the same code are blanked
+LST=json.load(open("lists.json")); START={}; NLR={}
+for i,c in enumerate(NM):
+    v=[x for x in LST.get(str(int(c)),[]) if not re.match(r"N/?A",str(x["raised"]))]
+    if v:
+        x=v[-1]; NLR[c]=x; s=bisect.bisect_left(DAYS,x["day"]); f=np.where(np.isfinite(CL[i,s:]))[0]
+        if len(f) and f[0]<=5: START[c]=s+int(f[0]); O[i,:s]=np.nan; CL[i,:s]=np.nan; V[i,:s]=0
+USD=np.nan_to_num(CL)*np.nan_to_num(V)
+def nine(day): return day+" 09:00"
+def entry_for(last,at):
+    j=bisect.bisect_right(DAYS,last)
+    while j<ND and at>=nine(DAYS[j]): j+=1
+    return j
+def turn(i,j,n=10):
+    s=START.get(NM[i]); a=max(j-n,(s+1) if s is not None else 0); return float(USD[i,a:j].mean()/1e6) if j>a else 0.
+def ret(i,j,h):                       # opening of j to close of j+h-1, dividends in, last price if not traded
+    q=j+h-1
+    if j>=ND or q>=ND or not np.isfinite(O[i,j]) or O[i,j]<=0: return None
+    k=q
+    while k>=j and not np.isfinite(CL[i,k]): k-=1
+    return None if k<j else float((CL[i,k]+np.nansum(DV[i,j+1:k+1]))/O[i,j]-1)
+def iret(j,h,o=IO,c=IC): return float(c[j+h-1]/o[j]-1) if j+h-1<ND and np.isfinite(o[j]) and np.isfinite(c[j+h-1]) else None
+ALL=[(IX[c],s) for c,s in START.items()]; _p={}
+def peers(j,h,skip):
+    if (j,h) not in _p:
+        a=[]
+        for i,s in ALL:
+            if 15<=j-s<=250 and turn(i,j,10)>=5:
+                r=ret(i,j,h)
+                if r is not None: a.append((i,r))
+        _p[j,h]=a
+    v=[r for i,r in _p[j,h] if i!=skip]; return float(np.mean(v)) if len(v)>=8 else None
+DS=[]
+for f in sorted(os.listdir("../hkshort/ds")):
+    t=open("../hkshort/ds/"+f,"rb").read().decode("utf-8-sig","replace"); m=re.search(r"Effective date\s*:?\s*(\d\d)/(\d\d)/(\d{4})",t,re.I); day=f"{m[3]}-{m[2]}-{m[1]}" if m else f"{f[:4]}-{f[4:6]}-{f[6:8]}"; S={int(r[1]) for r in csv.reader(io.StringIO(t)) if len(r)>=5 and r[0].strip().isdigit() and r[1].strip().isdigit()}
+    if len(S)>200: DS.append((day,S))
+DS.sort(key=lambda q:q[0])
+def shortable(code,day):
+    k=bisect.bisect_right([d for d,_ in DS],day)-1; return None if k<0 else int(code) in DS[k][1]
+def tstat(v,w):
+    v=np.array(v,float); g=C.defaultdict(float)
+    for a,b in zip(v,w): g[b]+=a-v.mean()
+    se=np.sqrt(sum(x*x for x in g.values()))/len(v); return v.mean()/se if se else 0,len(g)
+def line(lab,R,key="x"):
+    q=[r for r in R if r.get(key) is not None]
+    if len(q)<5: print(f"{lab:46s} n={len(q)} too few"); return
+    v=[100*r[key] for r in q]; t,w=tstat(v,[r["week"] for r in q]); a=[x for x,r in zip(v,q) if r["entry"]<"2024-07-01"]; b=[x for x,r in zip(v,q) if r["entry"]>="2024-07-01"]
+    print(f"{lab:46s} n={len(q):3d} weeks={w:3d} avg {np.mean(v):+6.2f}% median {np.median(v):+6.2f}% t {t:+5.2f} right {100*np.mean(np.array(v)>0):3.0f}% | before {np.mean(a) if a else float('nan'):+6.2f}% ({len(a)}) after {np.mean(b) if b else float('nan'):+6.2f}% ({len(b)})")
+def week(j): return D.date.fromisoformat(DAYS[j]).isocalendar()[:2]
+def trade(r,j,side=-1,hs=(5,10,20)):
+    i=IX.get(r["code"]); 
+    if i is None or r["code"] not in START or j>=ND or j<1: return None
+    e=dict(code=r["code"],name=r.get("name"),g=r["g"],pct=r["pct"],last=r["last"],at=r["at"],j=j,entry=DAYS[j],week=week(j),turn=turn(i,j),short=shortable(r["code"],DAYS[j]),age=j-START[r["code"]])
+    for h in hs:
+        a,b=ret(i,j,h),iret(j,h); p=peers(j,h,i) if a is not None else None
+        e[f"x{h}"]=None if a is None or b is None else side*(a-b); e[f"p{h}"]=None if a is None or p is None else side*(a-p); e[f"r{h}"]=None if a is None else side*a
+    return e

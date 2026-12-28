@@ -1049,6 +1049,20 @@ counted:
   sure: leaning
   years: "2010-2026"
   report: dividends_asia.md
+- id: new_share_support_ends
+  event: "The 30 days in which a bank supports the price of a newly listed share end (Hong Kong, US)"
+  then: "No trade: Hong Kong, bank had bought over 5%: 1.2% behind the index in 10 sessions (180 cases, t 0.9; after July 2024 ahead by 0.8%), level with other young shares. US, share near its offer price: 2.9% behind (70 cases, t 1.8)."
+  n: 476
+  sure: nothing
+  years: "2016-2026"
+  report: six_questions.md
+- id: japan_buyout_raised
+  event: "A Japanese company gets a tender offer for all its shares: will the price be raised?"
+  then: "Raised in 7% of cases (+19.6%), failed in 5%. Buying at or under 1% above the offer: +0.4% after costs (432 cases, t 1.9), +0.05% without the best five. Raised in 11% if the management buys, 14% below book, 1% if the parent buys."
+  n: 505
+  sure: nothing
+  years: "2018-2026"
+  report: six_questions.md
 - id: rival_goes_bankrupt
   event: "A listed competitor of a US company files for Chapter 11 or is wound up"
   then: "The rivals left over gain nothing: +0.1% against similar shares in 20 sessions (middle -0.7%, t 0.1), +0.5% in 60. Named competitors +0.7% (53 cases, t 0.5). Half of the firms had already reported a default or delisting."
