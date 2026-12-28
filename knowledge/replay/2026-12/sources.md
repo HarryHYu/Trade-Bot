@@ -90,6 +90,24 @@ Eight were kept in the two groups together. The rest did not come back (reports 
 **A trap for the next search:** the draft registration (DRS: -6.3%, then -8.7%, t -5.3) looks like the best find of all, and cannot be traded. It is listed under the day it was handed in secretly; the public sees it weeks later. The same goes for the SEC's letters (UPLOAD, CORRESP).
 Over all kinds the first half says little about the second (correlation 0.20 among large shares, 0.35 among all).
 
+**The same once more by what the report is about.** An American company report (8-K) carries a number for its subject and the minute it came in; the search above saw them all as one kind. 468,000 reports since 2015, every subject alone, two in one report, for the first time in two years, or one within ten
+sessions after another (`score_us_items.py.txt`, rule first; 20 sessions, against shares that swing as much; search 2018 to 2021, one look at 2022 to November 2026). 163 combinations among large shares, 211 from $2M a day, 46 among wild ones. Four were kept; three held and one just missed. Three of the four are the bot's own rule again:
+
+| | 2018-2021 | 2022-2026 |
+|---|---|---|
+| shares sold privately (3.02), then a press report within ten sessions, large shares | -6.9% (102, t -4.5) | -6.7% (221, t -3.2) |
+| shares sold privately, then an agreement, all from $2M a day | -4.8% (270, t -4.0) | -3.7% (499, t -2.0: just missed) |
+| agreement and private sale in one report, wild shares | -9.2% (90, t -3.5) | -15.0% (152, t -5.5) |
+| press report, then an agreement within ten sessions, wild shares | -6.1% (96, t -3.4) | -9.6% (161, t -4.4) |
+
+The last one is not about new shares, but it is no trade: short with a stop and after costs +0.7% in ten sessions (t 0.5), and a loss before 2022. **The private sale in a wild share is one: +4.3% a trade in five sessions after costs (289, t 3.2; +4.1 and +4.4% in the two halves), +5.1% in ten.** That report is already one of
+the triggers of the rule `new_shares`; until now only its last 14 months had been counted.
+
+## Buying after a Japanese share offering
+
+New shares are priced below the market about a week after the announcement and delivered a few days later; do they come back once everybody has them? 243 company offerings and 151 of property trusts since 2015, rule first (`score_japan_offerings.py.txt`). Bought at the opening after delivery, 20 sessions, against similar shares, after costs:
+companies -0.6% (t -0.8), trusts +0.1% (t 0.2). **The fall is real (-9.3% from the announcement to the delivery), the recovery is not.**
+
 ## Drug decisions that hang on a factory with open faults
 
 48 refusals by the American drug agency that named a factory: large, liquid shares hardly moved (19 cases, middle value -0.4%), small ones fell 22% in the middle (29), but those we cannot short. No decision between 29 December and 12 February fits, no trade.

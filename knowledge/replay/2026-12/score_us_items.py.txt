@@ -1,0 +1,126 @@
+# rule fixed 28 December 2026, 13:35 UTC:
+# # Company reports by kind of event (8-K item numbers): which are followed by a move? Written 13:35:01 UTC 28 December 2026, before any return
+# Why again: filings2.md looked at single items from October 2025 to December 2026 only; the search by form (usforms) saw all 8-Ks as one kind.
+# DATA: the SEC's own bulk file of all companies' filings (submissions.zip, 26 December 2026): 8-K and 8-K/A with item numbers and the minute of acceptance. Prices and yardstick as in usforms (shares of the same daily-swing tenth; 5 and 20 sessions).
+# ENTRY: the first opening after the minute of acceptance (accepted before 09:30 New York = same day). This is better than usforms, where the day alone was known.
+# KINDS: every item alone; every pair of items in one report; an item for the first time in 504 sessions; an item within 10 sessions after another item's report. One event per company and kind in 20 sessions.
+# Items 9.01 (attachments) is no kind. 2.02 (results) only in pairs.
+# GROUPS, three separate searches: BIG ($5+, $20M+ a day), SMALL ($1+, $2M+), WILD (swing 6%+, $5+, $20M+).
+# SEARCH: entries 2018 to 2021. BIG and SMALL: 80+ events, 24+ months, average 2.0% or more either way, t 3.5. WILD: 40+ events, 15+ months, 4.0%, t 3.0. Overlap over 70% with a stronger kind removed.
+# CHECK, once: 2022 to November 2026. Same direction, BIG and SMALL 1.5% (WILD 3%), t 2.5, 60 (40) events, at least 1 (2) points better than the same names 60 sessions earlier and later.
+# Known already and not new: item 3.02 in wild shares (traded by the bot), S-1 kinds.
+
+import zipfile,json,numpy as np,collections as C,bisect,sys
+from multiprocessing import Pool
+z=np.load("../../px/px.npz"); tk=[str(t) for t in z["T"]]; IX={t:i for i,t in enumerate(tk)}; cik=C.defaultdict(list)
+for v in json.load(open("../usforms/tickers.json")).values():
+    i=IX.get(v["ticker"])
+    if i is not None: cik[int(v["cik_str"])].append(i)
+vol=np.nansum(np.nan_to_num(z["V"][:,-250:])*np.nan_to_num(z["C"][:,-250:]),1); main={c:max(L,key=lambda i:vol[i]) for c,L in cik.items()}
+def work(cs):
+    names=NAMES; out=[]
+    for c in cs:
+        n=f"CIK{c:010d}.json"
+        if n not in names: continue
+        j=json.loads(f.read(n)); parts=[j["filings"]["recent"]]
+        for x in j["filings"].get("files",[]):
+            if x["filingTo"]>="2015-01-01" and x["name"] in names: parts.append(json.loads(f.read(x["name"])))
+        for p in parts:
+            for fo,it,ac,fd,an in zip(p["form"],p["items"],p["acceptanceDateTime"],p["filingDate"],p["accessionNumber"]):
+                if fo in("8-K","8-K/A") and fd>="2015-01-01": out.append((main[c],fo,it,ac,fd,an))
+    return out
+f=zipfile.ZipFile("submissions.zip"); NAMES=set(f.namelist()); print(len(NAMES),"files;",len(main),"companies of ours")
+def init(): f.fp=open("submissions.zip","rb")
+if __name__=="__main__":
+    L=sorted(main); 
+    with Pool(3,init) as p: R=[x for r in p.imap_unordered(work,[L[i::60] for i in range(60)]) for x in r]
+    json.dump(R,open("k8.json","w")); print(len(R)); print(R[:3]); print(sorted(C.Counter(int(x[3][11:13]) for x in R).items()))
+    i=IX["AAPL"]; print([x for x in R if x[0]==i and x[4]>"2025-06"][:6])
+
+# ---- search
+import numpy as np,sys,json,collections as C,warnings,datetime as dt,bisect,zoneinfo; warnings.simplefilter("ignore")
+NY=zoneinfo.ZoneInfo("America/New_York"); UT=dt.timezone.utc
+z=np.load("../../px/px.npz"); days=[str(d) for d in z["days"]]; ND=len(days); mon=np.array([int(d[:4])*12+int(d[5:7]) for d in days]); CC=z["C"]; fin=np.isfinite(CC)&(CC>0); first=np.where(fin.any(1),fin.argmax(1),10**6)
+grp=sys.argv[1]; a=np.load(f"../usforms/ar_{'small' if grp=='small' else 'big'}.npz"); X=a["x20"].copy(); X5=a["x5"].copy()
+if grp=="wild":
+    SW=np.load("../../px/roll.npz")["SW"].astype(float); S=np.full_like(SW,np.nan); S[:,1:]=SW[:,:-1]; w=S>=(0.06 if np.nanmedian(SW)<1 else 6); X[~w]=np.nan; X5[~w]=np.nan
+NMIN,MMIN,AMIN,TMIN=(40,15,4.0,3.0) if grp=="wild" else (80,24,2.0,3.5)
+s0=bisect.bisect_left(days,"2018-01-01"); half=bisect.bisect_left(days,"2022-01-01")
+by=C.defaultdict(lambda:C.defaultdict(set))
+for i,fo,it,ac,fd,an in json.load(open("k8.json")):
+    t=dt.datetime.strptime(ac[:19],"%Y-%m-%dT%H:%M:%S").replace(tzinfo=UT).astimezone(NY); d=t.date().isoformat()
+    k=bisect.bisect_left(days,d) if t.time()<dt.time(9,30) else bisect.bisect_right(days,d)
+    if k<ND: by[i][k].add(tuple(sorted({x.strip() for x in it.split(",") if x.strip() and x.strip()!="9.01"})))
+ev=C.defaultdict(list)
+for i,D in by.items():
+    last={}
+    for k in sorted(D):
+        its=set().union(*map(set,D[k]))
+        for f in its:
+            if f!="2.02": ev[(f,)].append((i,k))
+            if (f not in last or k-last[f]>504) and k-504>=first[i]: ev[("new",f)].append((i,k))
+            for g,l in last.items():
+                if 0<k-l<=10: ev[(g,"then",f)].append((i,k))
+        for p in D[k]:
+            for x in range(len(p)):
+                for y in range(x+1,len(p)): ev[(p[x],"+",p[y])].append((i,k))
+        for f in its: last[f]=k
+def thin(L):
+    keep=[];l=(-1,-99)
+    for i,d in sorted(set(L)):
+        if i!=l[0] or d-l[1]>=20: keep.append((i,d)); l=(i,d)
+    return np.array(keep)
+def stat(e,M=X,sh=0):
+    if len(e)==0: return 0,0,np.nan,np.nan,np.nan
+    d=e[:,1]+sh; g=(d>=0)&(d<ND); e=e[g]; d=d[g]; x=M[e[:,0],d]; g=np.isfinite(x); x=x[g].astype(float); m=mon[d[g]]
+    if len(x)<20: return len(x),0,np.nan,np.nan,np.nan
+    mu=x.mean(); u,inv=np.unique(m,return_inverse=True); s=np.bincount(inv,x-mu); return len(x),len(u),mu*100,mu/(np.sqrt((s**2).sum())/len(x)),100*np.median(x)
+res=[];S={}
+for k,L in ev.items():
+    if len(L)<NMIN: continue
+    e=thin(L); h=e[(e[:,1]>=s0)&(e[:,1]<half)]
+    if len(h)<NMIN: continue
+    s=stat(h)
+    if s[0]>=NMIN and s[1]>=MMIN: res.append((k,s)); S[k]=e
+t=np.array([r[1][3] for r in res]); print(grp,"kinds tried",len(res),"t mean",t.mean().round(2),"spread",t.std().round(2),"passing",sum(abs(s[3])>=TMIN and abs(s[2])>=AMIN for k,s in res))
+kept=[];sets=[]
+for k,s in sorted([r for r in res if abs(r[1][3])>=TMIN and abs(r[1][2])>=AMIN],key=lambda r:-abs(r[1][3])):
+    q={tuple(x) for x in S[k] if s0<=x[1]<half}
+    if any(len(q&o)>.7*min(len(q),len(o)) for o in sets): continue
+    kept.append((k,s)); sets.append(q)
+for k,s in kept:
+    c=S[k][S[k][:,1]>=half]; b=stat(c); e5=stat(c,X5); p=stat(c,X,-60); q=stat(c,X,60)
+    print(f"{' '.join(k):20s} SEARCH n {s[0]:4d} {s[2]:+5.1f}% t {s[3]:+4.1f} | CHECK n {b[0]:4d} {b[2]:+5.1f}% t {b[3]:+4.1f} middle {b[4]:+5.1f} | 5 sessions {e5[2]:+4.1f}% t {e5[3]:+4.1f} | names 60 earlier {p[2]:+4.1f} later {q[2]:+4.1f}")
+r=np.array([(s[2],b[2]) for k,s in res for b in [stat(S[k][S[k][:,1]>=half])] if b[0]>=NMIN]); print("both halves",len(r),"correlation of averages",np.corrcoef(r.T)[0,1].round(2))
+# ---- as a trade
+# "press release (7.01), then an agreement (1.01) within ten sessions" in wild shares: is it a trade?
+import sys
+src=open("se.py").read().split("res=[];S={}")[0]; sys.argv=["x","wild"]; exec(src)
+r=np.load("../../px/roll.npz"); Of,Cf,Hf,Lf,P=[z[k].astype(float) for k in "OCHLP"]; T=[str(t) for t in z["T"]]; iw=T.index("IWM"); SW,TO=r["SW"],r["TO"]; days=np.array(days)
+tr=np.nanmax(np.stack([Hf[:,1:]-Lf[:,1:],abs(Hf[:,1:]-Cf[:,:-1]),abs(Lf[:,1:]-Cf[:,:-1])]),0)
+v=np.load("../usforms/ev.npz"); A,F=v["A"],[str(f) for f in v["F"]]; core={i for i,f in enumerate(F) if f in {"S-1","F-1","S-1/A","F-1/A","EFFECT"}}; c2=C.defaultdict(list)
+for i,k,f in A:
+    if f in core: c2[i].append(k)
+for i,D in by.items():
+    for k,ps in D.items():
+        if any("3.02" in p for p in ps): c2[i].append(k)
+def trade(i,k,h,st):
+    if k+h>ND: return None
+    o=Of[i,k]; atr=np.nanmean(tr[i,k-15:k-1]); stop=o+st*atr
+    for j in range(k,k+h):
+        if Cf[i,j]>0 and Hf[i,j]>=stop: x=max(stop,Of[i,j]); e=j; break
+    else:
+        g=[j for j in range(k,k+h) if Cf[i,j]>0]
+        if not g: return None
+        e=g[-1]; x=Cf[i,e]
+    d=(np.datetime64(days[e])-np.datetime64(days[k])).astype(int)+1
+    return -(x/o-1)+Cf[iw,e]/Of[iw,k]-1-.006-.5*d/365
+def line(n,E,h):
+    x=[(mon[k],trade(i,k,h,2),k) for i,k in E if k>=62 and P[i,k-1]>=5 and TO[i,k-1]>=20e6 and SW[i,k-1]>=.06 and Of[i,k]>0]; x=[a for a in x if a[1] is not None and np.isfinite(a[1])]; a=np.array([q[1] for q in x]); g=C.defaultdict(float)
+    for m,t,_ in x: g[m]+=t-a.mean()
+    one=[t for _,t,k in x if k<half]; two=[t for _,t,k in x if k>=half]
+    print(f"{n:34s} {h:2d}: n {len(a):4d} {100*a.mean():+5.1f}% t {a.mean()/(np.sqrt(sum(q*q for q in g.values()))/len(a)):+.1f} | to 2021 {100*np.mean(one):+5.1f} ({len(one)}) from 2022 {100*np.mean(two):+5.1f} ({len(two)})")
+free=lambda E:[(i,k) for i,k in E if not any(-10<=q-k<=1 for q in c2[i])]
+for key in (("7.01","then","1.01"),("1.01",),("7.01",),("3.02",)):
+    E=[tuple(e) for e in thin(ev[key]) if e[1]>=s0]
+    for h in (5,10,20): line(" ".join(key),E,h); line(" ".join(key)+", no new shares",free(E),h) if key!=("3.02",) else None

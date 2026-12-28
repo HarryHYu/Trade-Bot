@@ -1,0 +1,139 @@
+# # RULE - Japan public offerings (PO), after the delivery day
+# Written 2026-12-28 13:09 UTC, before any price series was loaded.
+# Seen before writing: the task text; one web article's claim about Jan-Mar 2026 POs (open on delivery day v offer price, 25 up 7 down); the
+# 96ut.com list for 2026 and bits of 2015/2019, which print offer price, opening on the delivery day and today's price; the daily price tables
+# of two events on that site (5726 in Aug 2026, 3227 in Jan 2018) while finding out what the pages contain. No averages were computed.
+# 
+# ## Events
+# Source: 96ut.com yearly PO lists 2015-2026 + its page per offering (dates, new / treasury / old shares, over-allotment, shares before issue, discount).
+# IPOs and off-hours distributions are on other lists there and are not in. Announced 1 Jan 2015 - 30 Nov 2026.
+# - REIT group: name contains 投資法人, listed infrastructure funds (928x, 509A) left out of both groups. Company group: all others.
+# - A = announcement day; P = first day of the price-setting period (site says nearly all are fixed that day; if offer/(1-discount) equals, within
+#   0.1%, the raw close of a later day in the period and not that of the first day, that later day is P). D = delivery day.
+# - Left out: deals priced fewer than 3 sessions after A (overnight / block type, no retail book); D missing, not a session, not after P, or more than
+#   25 sessions after A; cancelled ones; a second offering of the same share whose D is within 40 sessions of an earlier kept one.
+# - Size of offer = (new + treasury + old + over-allotment shares) / shares before issue; where the site gives no share count (pure sales),
+#   offered shares x raw price on A / market value, market value = today's shares outstanding x split-adjusted close. Must be >= 3%.
+# - Turnover: average close x volume over the 60 sessions ending the day BEFORE A >= 300 million yen.
+# - New = new or treasury shares are at least half of the offer; otherwise old shares (description only).
+# 
+# ## Main trade (each group judged alone)
+# Buy at the open of the first session after D, sell at the close of the 20th session (the buying day is session 1). Returns with dividends
+# (open x adjclose/close). Result = share return - comparison return - 0.4% costs.
+# - Companies: average of the 10 nearest ordinary shares (Tokyo listed, not REIT/ETF/fund), nearest by squared distance in
+#   ln(market value) and ln(60-session standard deviation of daily returns), each divided by its cross-section spread, both measured the day before A;
+#   comparison shares need 60-session turnover >= 100 million yen, prices on all days of the window, and no offering of their own
+#   with A..D+20 touching the window.
+# - REITs: plain average of all other listed REITs with prices (infrastructure funds left out).
+# - Series with a one-day move beyond +60% / -45% inside the window are data errors: comparison dropped; event checked by hand.
+# - 10 sessions reported the same way (description).
+# Marks, all needed:
+# 1. average >= +1.5% (companies) / +1.0% (REITs) after costs
+# 2. t >= 2.7, standard error clustered by calendar month of the buying day (factor G/(G-1))
+# 3. at least 100 cases
+# 4. both halves (cases in date order, cut in the middle) above 0
+# 5. last three years (buying day 1 Jan 2024 or later, pooled) above 0
+# 6. false dates: same shares, everything moved 60 sessions earlier (comparison shares chosen anew); average at least 1.0 point lower.
+# ## One further look (each group)
+# Buy at the close of P, sell at the close of the 10th session after D. Same comparison (chosen the day before A), costs and marks, but t >= 3.0.
+# False dates: the same moved 60 sessions earlier.
+# ## Description only, never used to change the rule
+# Path day by day from A to D+25; new v old shares; each year; median and share right; result without the best 5 cases; January-February
+# announcements for REITs; shares since delisted (Yahoo has none) from the site's own tables, as far as they reach.
+# No other window will be tried.
+# main calculation as fixed in RULE.md
+import numpy as np,json,os,datetime as dt,collections,sys
+B=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+z=np.load(B+'/mat.npz'); codes=list(z['codes']); cal=z['cal']; O,C,A,V,SF=(z[x].astype(float) for x in ('O','C','A','V','SF'))
+ci={k:i for i,k in enumerate(codes)}; N,T=C.shape
+L=json.load(open(B+'/listing.json')); SH=json.load(open(B+'/shares_now.json')); ev=json.load(open(B+'/events_raw.json'))
+infra=lambda c:c[:3]=='928' or c in('509A',)
+listed_reit=np.array([('REIT' in L.get(k,{}).get('mkt','')) and not infra(k) and '投資法人' in L[k]['name'] for k in codes])
+isco=np.array(['内国株式' in L.get(k,{}).get('mkt','') for k in codes]); sh=np.array([SH.get(k,np.nan) for k in codes],float)
+LR=np.full((N,T),np.nan); LR[:,1:]=np.log(A[:,1:]/A[:,:-1]); TV=C*V
+day=lambda s:(dt.date.fromisoformat(s)-dt.date(1970,1,1)).days
+def ses(s): d=day(s); i=int(np.searchsorted(cal,d)); return i if i<T and cal[i]==d else None
+cnt=collections.Counter(); E=[]; allev=[]
+for e in ev:
+    if not e.get('ann'): cnt['no page/date']+=1; continue
+    if e['ann']<'2015-01-01' or e['ann']>'2026-11-30': cnt['outside 2015-Nov 2026']+=1; continue
+    g='REIT' if '投資法人' in e['name'] else 'CO'
+    if infra(e['code']): cnt['infrastructure fund']+=1; continue
+    a=int(np.searchsorted(cal,day(e['ann']),side='right'))-1; e['iA']=a; e['g']=g
+    d=ses(e['dlv']) if e['dlv'] and e['dlv'][:4]!='0000' else None
+    if e['code'] in ci: allev.append((ci[e['code']],a,(d if d else a+12)))
+    p=ses(e['p1']) if e.get('p1') and e['p1'][:4]!='0000' else None; q=ses(e['p2']) if e.get('p2') and e['p2'][:4]!='0000' else p
+    if p is None: cnt[g+' no pricing date']+=1; e['drop']='pricing date'; continue
+    if p-a<3: cnt[g+' overnight/block type']+=1; e['drop']='overnight'; continue
+    if d is None or e['offer'] is None: cnt[g+' no delivery day/price (cancelled or site gap)']+=1; e['drop']='delivery'; continue
+    if e['code'] in ci:
+        i=ci[e['code']]; raw=C[i]*SF[i]
+        if e['disc'] is not None:
+            imp=e['offer']/(1-e['disc']/100); hit=[t for t in range(p,(q or p)+1) if abs(raw[t]/imp-1)<1e-3]
+            e['pchk']='first' if p in hit else ('later' if hit else 'none')
+            if hit and p not in hit: p=hit[0]
+    e['iP']=p; e['iD']=d
+    if d<=p or d-a>25: cnt[g+' delivery day implausible']+=1; e['drop']='delivery odd'; continue
+    E.append(e)
+# overlap rule
+E.sort(key=lambda e:(e['iD'],e['id'])); last={}; K=[]
+for e in E:
+    if e['code'] in last and e['iD']-last[e['code']]<=40: cnt[e['g']+' repeat within 40 sessions']+=1; e['drop']='repeat'; continue
+    last[e['code']]=e['iD']; K.append(e)
+for e in K:
+    tot=(e['pub'] or 0)+(e['sec'] or 0); e['tot']=tot; e['newshare']=(e['pub'] or 0)/tot if tot else np.nan
+    if e['code'] not in ci: e['nopx']=1; e['size']=tot/e['pre'] if e['pre'] else np.nan; continue
+    i=ci[e['code']]; a=e['iA']; e['i']=i
+    w=TV[i,a-60:a]; e['tv']=np.nanmean(w) if np.isfinite(w).sum()>=40 else np.nan
+    rawA=e['ann_close'] or C[i,a]*SF[i,a]; mc=sh[i]*C[i,a]
+    e['size']=tot/e['pre'] if e['pre'] else tot*rawA/mc
+own=collections.defaultdict(list)
+for i,a,d in allev: own[i].append((a,d+20))
+def similar(i,m,b,x):
+    """10 nearest companies, state on day m, clean on [b..x]"""
+    W=LR[:,m-59:m+1]; n=np.isfinite(W).sum(1); sd=np.nanstd(np.where(np.isfinite(W),W,np.nan),axis=1); mc=np.log(sh*C[:,m]); ls=np.log(np.where(sd>0,sd,np.nan))
+    tv=np.nanmean(TV[:,m-59:m+1],axis=1); ok=isco&(n>=55)&(tv>=1e8)&np.isfinite(mc)&np.isfinite(ls)&np.isfinite(C[:,b:x+1]).all(1)&np.isfinite(O[:,b])
+    big=LR[:,b:x+1]; ok&=~((big>np.log(1.6))|(big<np.log(.55))).any(1); ok[i]=False
+    for j,l in own.items():
+        if any(s<=x and t>=b for s,t in l): ok[j]=False
+    if not(np.isfinite(mc[i]) and np.isfinite(ls[i])): return None
+    d=((mc-mc[i])/mc[ok].std())**2+((ls-ls[i])/ls[ok].std())**2; d[~ok]=np.inf
+    return np.argsort(d,kind='stable')[:10]
+def peers_reit(i,b,x):
+    ok=listed_reit&np.isfinite(C[:,b:x+1]).all(1)&np.isfinite(O[:,b]); big=LR[:,b:x+1]; ok&=~((big>np.log(1.6))|(big<np.log(.55))).any(1); ok[i]=False
+    return np.where(ok)[0]
+def ret(i,b,x,close=False):
+    s=A[i,b] if close else O[i,b]*A[i,b]/C[i,b]; return A[i,x]/s-1
+def trade(e,b,x,close,shift=0):
+    i=e['i']; b-=shift; x-=shift; m=e['iA']-1-shift
+    if x>=T or m<61 or not np.isfinite([C[i,b],C[i,x],O[i,b]]).all(): return None
+    c=peers_reit(i,b,x) if e['g']=='REIT' else similar(i,m,b,x)
+    if c is None or len(c)<5: return None
+    r=ret(i,b,x,close); k=np.mean([ret(j,b,x,close) for j in c]); return r,k,r-k-.004
+def cl(v,mon):
+    v=np.array(v);mon=np.array(mon); n=len(v); m=v.mean(); u=v-m; g=np.unique(mon); G=len(g)
+    se=np.sqrt(sum(u[mon==k].sum()**2 for k in g)*G/(G-1))/n; return m,m/se,G
+def show(name,rows,fr,mk):
+    if len(rows)<3: print(name,'n',len(rows)); return
+    v=np.array([r[1] for r in rows]); mon=[r[0]['monP' if 'LOOK' in name or ' look ' in name else 'mon'] for r in rows]; m,t,G=cl(v,mon); h=len(v)//2; yr=np.array([r[0]['y'] for r in rows])
+    f=np.array([x for x in fr if x is not None]); l3=v[yr>=2024]
+    print(f"{name}: n={len(v)} months={G} avg={m*100:+.2f}% t={t:.2f} median={np.median(v)*100:+.2f}% right={np.mean(v>0)*100:.0f}% raw(before cost,share)={np.mean([r[2] for r in rows])*100:+.2f}% halves {v[:h].mean()*100:+.2f}/{v[h:].mean()*100:+.2f} last3 {l3.mean()*100 if len(l3) else float('nan'):+.2f} (n={len(l3)}) false {f.mean()*100:+.2f} (n={len(f)}) wo best5 {np.sort(v)[:-5].mean()*100:+.2f}")
+    if mk: print('   marks:',{'avg':m>=mk[0],'t':t>=mk[1],'n':len(v)>=100,'halves':bool(v[:h].mean()>0 and v[h:].mean()>0),'last3':bool(len(l3) and l3.mean()>0),'false':bool(m-f.mean()>=.01)})
+if __name__=='__main__':
+    print(dict(cnt)); print('kept offerings',collections.Counter(e['g'] for e in K),'no Yahoo price',collections.Counter(e['g'] for e in K if e.get('nopx')))
+    print('pricing-day check',collections.Counter((e['g'],e.get('pchk')) for e in K if 'i' in e))
+    Q=[e for e in K if 'i' in e and e['tv']>=3e8 and e['size']>=.03]
+    print('after size+turnover',collections.Counter(e['g'] for e in Q)); out=[]
+    for e in Q:
+        d=e['iD']; mo=lambda t:str(cal[min(t,T-1)].astype('datetime64[D]').astype('datetime64[M]')); e['mon']=mo(d+1); e['monP']=mo(e['iP']); e['y']=int(e['mon'][:4])
+        e['main']=trade(e,d+1,d+20,False); e['m10']=trade(e,d+1,d+10,False); e['look']=trade(e,e['iP'],d+10,True)
+        e['main_f']=trade(e,d+1,d+20,False,60); e['m10_f']=trade(e,d+1,d+10,False,60); e['look_f']=trade(e,e['iP'],d+10,True,60)
+    for g,mk in (('CO',.015),('REIT',.010)):
+        for key,nm,tm in (('main','MAIN open D+1 -> close D+20',2.7),('m10','10 sessions (description)',None),('look','LOOK close P -> close D+10',3.0)):
+            R=[(e,e[key][2],e[key][0]) for e in Q if e['g']==g and e[key]]; show(g+' '+nm,R,[e[key+'_f'][2] if e[key+'_f'] else None for e in Q if e['g']==g and e[key]],(mk,tm) if tm else None)
+        for key in('main','look'):
+            R=[e for e in Q if e['g']==g and e[key]]
+            print('  ',key,'by year',' '.join(f"{y}:{np.mean([e[key][2] for e in R if e['y']==y])*100:+.1f}({sum(e['y']==y for e in R)})" for y in sorted({e['y'] for e in R})))
+            for nm,f in (('new',lambda e:e['newshare']>=.5),('old',lambda e:e['newshare']<.5),('ann Jan-Feb',lambda e:e['ann'][5:7] in('01','02'))):
+                show(f'   {key} {nm}',[(e,e[key][2],e[key][0]) for e in R if f(e)],[e[key+'_f'][2] if e[key+'_f'] else None for e in R if f(e)],None)
+    json.dump([{k:v for k,v in e.items()} for e in Q],open(B+'/cases.json','w'),ensure_ascii=False,default=lambda x:float(x) if isinstance(x,(np.floating,np.integer)) else x)
