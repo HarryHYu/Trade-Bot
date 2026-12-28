@@ -1,61 +1,58 @@
 {
- "at": "2026-12-28T18:02:34",
- "started": "2026-12-28T18:00:34",
- "code": "bd317494ee",
+ "at": "2026-12-28T18:32:36",
+ "started": "2026-12-28T18:30:36",
+ "code": "7a7c9097dd",
  "items_24h": {
   "notices/HK": 270,
   "notices/AU": 166,
   "notices/NORDIC": 126,
   "notices/FR": 120,
-  "news/consumer-heat": 115,
+  "news/consumer-heat": 119,
   "notices/JP": 113,
-  "news/strikes": 84,
-  "news/supply-shocks": 70,
-  "news/cyber": 63,
+  "news/strikes": 83,
+  "news/supply-shocks": 68,
+  "news/cyber": 62,
   "news/Hong Kong AI shares lock-up January 2027": 58,
-  "gnews-oil": 56,
+  "gnews-oil": 57,
   "news/Turing AI data Chinese labs": 51,
   "news/oil-supply": 50,
-  "news/chips": 46,
+  "news/chips": 47,
   "news/trade-rules": 46,
-  "reuters-business": 38,
+  "reuters-business": 37,
   "notices/NO": 36,
+  "news/recalls": 34,
   "news/AfterQuery China sales": 32,
-  "news/recalls": 32,
-  "news/box-office": 31,
+  "news/box-office": 32,
   "notices/KR": 30,
-  "gnews-roblox": 27,
-  "news/datacenters": 27,
+  "gnews-roblox": 29,
+  "news/datacenters": 28,
   "sec/6-K": 26,
-  "roblox/top-earning": 24
+  "news/UKMTO tanker struck": 25
  },
  "leads_24h": {
-  "analysis/new": 3,
-  "analysis/reviewed": 1,
+  "analysis/reviewed": 4,
   "data/reviewed": 4,
   "emergency/dismissed": 3,
   "evaluated/dismissed": 7,
   "evaluated/filtered": 6,
   "filing/reviewed": 3,
-  "official/new": 4,
-  "official/reviewed": 91,
+  "official/new": 1,
+  "official/reviewed": 94,
   "recap_or_promo/reviewed": 1,
-  "rumour/new": 5,
-  "rumour/reviewed": 15,
-  "witness/new": 1,
-  "witness/reviewed": 3
+  "rumour/reviewed": 20,
+  "witness/reviewed": 4
  },
  "decisions_24h": {
   "armed": 2,
   "card_joined": 76,
-  "card_made": 146,
+  "card_made": 148,
   "card_read": 24,
   "card_repeat": 18,
   "emergency_check": 4,
   "evaluated": 36,
   "fast_lane": 3,
   "hedge": 2,
-  "inbox_imported": 17,
+  "inbox_imported": 21,
   "lead_dismissed": 10,
   "proposal_blocked": 1,
   "proposed": 5,
@@ -77,7 +74,7 @@
   ],
   "evaluate": [
    36,
-   1.311
+   1.326
   ],
   "evaluate_emergency": [
    4,
@@ -136,8 +133,8 @@
    0.022
   ],
   "triage": [
-   1973,
-   0.538
+   2003,
+   0.547
   ]
  },
  "items_1h": {
@@ -145,109 +142,70 @@
   "news/strikes": 16,
   "news/consumer-heat": 12,
   "news/SBS paperboard price increase": 11,
-  "news/chips": 6,
+  "news/UKMTO tanker struck": 6,
   "news/supply-shocks": 6,
   "news/Evadale mill restart": 5,
-  "evaluator": 4,
+  "news/chips": 5,
+  "gnews-roblox": 4,
   "news/cyber": 4,
-  "news/UKMTO tanker struck": 3,
+  "news/recalls": 4,
+  "news/UKMTO tanker Hormuz": 3,
   "news/UKMTO tanker struck Hormuz": 3,
-  "news/recalls": 3,
-  "reuters-business": 3,
-  "gnews-roblox": 2,
-  "news/Nvidia receives Nasdaq notice": 2,
-  "news/UKMTO tanker Hormuz": 2,
-  "news/animal-disease": 2,
-  "news/datacenters": 2,
+  "news/box-office": 3,
+  "news/IREN financing": 2,
+  "news/Japan Tobacco Imperial": 2,
+  "news/Nscale financing": 2,
   "news/fda": 2,
   "news/oil-supply": 2,
+  "news/takeovers": 2,
   "news/trade-rules": 2,
-  "notices/NORDIC": 2,
+  "reuters-business": 2,
+  "evaluator": 1,
   "gnews-oil": 1,
-  "news/Baltic TD3C": 1,
-  "news/Blaize private placement": 1
+  "news/Core Scientific 8-K": 1
  },
  "leads_1h": {
-  "analysis/new": 3,
-  "evaluated/dismissed": 2,
-  "evaluated/filtered": 2,
-  "official/new": 4,
-  "official/reviewed": 1,
-  "rumour/new": 5,
-  "witness/new": 1
+  "analysis/reviewed": 3,
+  "evaluated/dismissed": 1,
+  "official/new": 1,
+  "official/reviewed": 4,
+  "rumour/reviewed": 5,
+  "witness/reviewed": 1
  },
  "decisions_1h": {
-  "card_joined": 1,
-  "card_made": 8,
-  "card_read": 8,
-  "card_repeat": 3,
+  "card_joined": 2,
+  "card_made": 2,
+  "card_repeat": 2,
   "evaluated": 2,
-  "inbox_imported": 4,
-  "lead_dismissed": 2,
-  "proposed": 2,
-  "read_twice": 7,
+  "inbox_imported": 8,
+  "lead_dismissed": 1,
+  "proposed": 1,
   "thesis_killed": 1,
-  "thesis_opened": 2
+  "thesis_opened": 1
  },
  "spend_1h": {
-  "dossier": [
-   23,
-   0.017
-  ],
   "evaluate": [
    2,
-   0.129
-  ],
-  "explore": [
-   33,
-   0.122
-  ],
-  "explore_lookup": [
-   85,
-   0.345
-  ],
-  "reader_a": [
-   2,
-   0.137
-  ],
-  "reader_b": [
-   2,
-   0.138
-  ],
-  "reader_card_a": [
-   3,
-   0.517
-  ],
-  "reader_card_b": [
-   3,
-   0.515
-  ],
-  "reader_card_b_again": [
-   1,
-   0.05
-  ],
-  "reader_choice": [
-   1,
-   0.022
+   0.08
   ],
   "research": [
-   2,
-   0.994
+   1,
+   0.61
   ],
   "thesis_extract": [
-   2,
-   0.005
+   1,
+   0.002
   ],
   "triage": [
-   142,
-   0.037
+   155,
+   0.043
   ]
  },
- "untriaged": 10,
+ "untriaged": 1,
  "missions_24h": {
   "done": 195
  },
- "missions_waiting": 1,
+ "missions_waiting": 4,
  "opus_queue": {
   "waiting": 0,
   "oldest_hours": 0,
@@ -439,17 +397,17 @@
  ],
  "allowance_usd": {
   "day": 25.69,
-  "left": 9.83,
+  "left": 9.78,
   "readers": 1.88,
   "explore": 0.87,
-  "evaluate": 0.74,
+  "evaluate": 0.7,
   "research": 4.31,
   "review": 1.28
  },
  "cards_24h": {
-  "made": 146,
+  "made": 148,
   "by": {
-   "sonnet": 33,
+   "sonnet": 35,
    "free": 27,
    "link": 27,
    "chain": 19,
@@ -459,9 +417,9 @@
   },
   "now": {
    "out": 49,
-   "read": 58,
-   "new": 36,
-   "ready": 1,
+   "read": 59,
+   "new": 35,
+   "looking": 3,
    "unread": 2
   },
   "empty": {
@@ -471,9 +429,9 @@
    "size": 56,
    "settles": 19
   },
-  "waiting": 2
+  "waiting": 0
  },
- "borrow_list": 19120,
+ "borrow_list": 19117,
  "borrow_lists_abroad": {
   "HK": 705,
   "T": 748,
