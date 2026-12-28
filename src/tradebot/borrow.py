@@ -150,7 +150,7 @@ LOTS = {"T": 100, "SS": 100, "SZ": 100, "SI": 100, "KL": 100, "JK": 100, "BK": 1
 
 
 def paper_only(symbol: str, qty: float, px: float) -> str:
-    """The paper account trades parts of a lot, a real one cannot: says so, or nothing. One lot of Z.AI cost $11,400 on 28 December 2026, more than the whole account."""
+    """The paper account trades parts of a lot, a real one cannot: says so, or nothing. One lot of Z.AI cost $4,850 on 28 December 2026, half of the whole account."""
     name, _, market = symbol.upper().rpartition(".")
     if market == "HK" and name:
         lot = (_hk.get("lots") or {}).get(name.zfill(5), 0) if allowed_hk(symbol) is not None else 0

@@ -45,7 +45,7 @@ One lot in the 63 past cases of the Hong Kong rule, at the price of the day we w
 | $50,000 | 34 | 58 |
 | $100,000 | 51 | 61 |
 
-The two orders waiting tonight: one lot of Z.AI (2513.HK) costs about $11,400, one lot of Xunce (3317.HK) about $14,900. Each is more than the whole account.
+The two orders waiting tonight: one lot of Z.AI (2513.HK, 100 shares at HK$380) costs about $4,850, one lot of Xunce (3317.HK, 100 shares at HK$43.14) about $550. The rule gives each about $150. (Corrected at 23:48 UTC: this said $11,400 and $14,900, which was wrong. The table above was checked again and is right.)
 
 **What follows.** The trades stay, because on paper they still answer the question whether the reason is right. But they are now marked as "only on paper" on the page and in the daily message, and Hong Kong counts as nothing in what an account of this size could earn. Taking one lot anyway would mean 7% of the account in half of the cases, five times what the rule allows itself.
 
