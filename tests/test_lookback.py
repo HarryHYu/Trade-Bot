@@ -76,3 +76,16 @@ def test_the_export_carries_the_table(monkeypatch):
         monkeypatch.setattr(feed.ledger, n, lambda: None)
     monkeypatch.setattr(feed.ledger, "report", lambda: "r")
     assert json.loads(feed.bundle()["lookback.json"]) == []
+
+
+def test_it_is_sent_before_newer_missions_and_after_what_is_due(monkeypatch):
+    """Made in the evening, when the day's money is gone. Behind everything newer it waited its 24 hours and expired: seen on 28 December 2026."""
+    sent = []
+    monkeypatch.setattr(explore, "allowance_left", lambda: 1.0)
+    monkeypatch.setattr(explore, "_pool", type("P", (), {"submit": lambda self, f, i: sent.append(i)})())
+    with session() as s:
+        s.add_all([Mission(kind=k, angle=k, brief="b", seeds=[]) for k in ("lookback", "event", "diary", "free", "lookup")])
+        s.flush()
+        kinds = {m.id: m.kind for m in s.scalars(select(Mission))}
+    monkeypatch.setattr(explore, "get_settings", lambda: type("S", (), {"explorer_concurrency": 4})())
+    assert explore.dispatch() == 4 and [kinds[i] for i in sent] == ["diary", "lookup", "lookback", "free"]

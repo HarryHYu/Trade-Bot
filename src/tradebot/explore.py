@@ -482,8 +482,9 @@ def dispatch() -> int:
             m.status, m.finished_at, m.notes = "expired", utcnow(), "waited a day"
         running = db.scalar(select(func.count()).select_from(Mission).where(Mission.status == "running")) or 0
         room = s.explorer_concurrency - running
-        # First what is due today, then the empty boxes of a card that waits, then the newest missions
-        ids = db.scalars(select(Mission.id).where(Mission.status == "queued").order_by((Mission.kind == "diary").desc(), (Mission.kind == "lookup").desc(), Mission.id.desc()).limit(max(room, 0))).all()
+        # First what is due today, then the empty boxes of a card that waits, then the look back (made in the evening, when the day's money is gone: behind the newest it was never
+        # sent and expired after a day), then the newest missions
+        ids = db.scalars(select(Mission.id).where(Mission.status == "queued").order_by((Mission.kind == "diary").desc(), (Mission.kind == "lookup").desc(), (Mission.kind == lookback.KIND).desc(), Mission.id.desc()).limit(max(room, 0))).all()
         for i in ids:
             db.get(Mission, i).status = "running"
     for i in ids:
