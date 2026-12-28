@@ -21,6 +21,19 @@ Next opening to the fifth close, single results capped at 20%, less 0.6% costs a
 **Built.** A US short under $5 or $20 million a day goes through when the list has 100,000 shares or more at 20% a year or less, from $2 and $3 million a day, at half size. It takes one of the eight places for untested kinds and does not count in the live test of 24 December, whose terms stay.
 **Judged at 30 closed ones:** under zero against the day's average, and the old limits come back.
 
+## Should the readers look at such shares first? No
+
+Filings of jumpy shares ($5 and $20 million a day or more) are read first, a few in every run. Question, with the mark fixed before looking: should jumpy cheap shares that can be borrowed go into that lane too? What each kind brought per read (shorts both want, after costs and fee):
+
+| kind of share | reads | shorts | average | per read |
+|---|---|---|---|---|
+| jumpy, inside the limits (read first today) | 807 | 50 | +3.3% | 0.20% |
+| jumpy, cheap, can be borrowed | 154 | 27 | +1.5% | 0.26%, at half size 0.13% |
+| calm | 3,068 | 131 | +0.6% | 0.03% |
+
+**Not passed** (asked: more than today's lane at half size), and one of the three sets was below zero. The lane stays as it is; such shares are read when their turn comes.
+Calm shares bring next to nothing, in shorts as in buys (688 buys, +0.2%), and fill about half of the places on quiet days because there are not enough filings of jumpy shares.
+
 ## Beside it: the readers' buys, all six sets once more (a look back, not a test)
 
 | after costs, against the average idea of the day | trades | average | 90% range |

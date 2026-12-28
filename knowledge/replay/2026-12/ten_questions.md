@@ -94,6 +94,9 @@ Payouts after a company stops reporting are often not documented, so the true av
 | *stake 20 to 40%* | | +0.9% | | | |
 
 **Failed, by 0.07 points, and it stays failed.** The first run said +3.03%; a wrong price line at Yahoo (Match and its old owner spliced together) had helped by that much. The list of cases came partly from memory, and 160 of the 236 stakes too. So the version seen afterwards (40% and more) gets a second check on an official list nobody chose from: Hong Kong, where a listed parent must publish every spin-off.
+**Second check, 28 December, Hong Kong: not passed.** Every listing since 2000 for which the parent had to publish a spin-off, stake 40% or more of the parent's value, short from the eve, ten sessions, against the Hang Seng: +4.8% in 28 cases (t 2.8; asked for: 30 cases), the 21 cases nobody had looked at before +4.2% (t 2.0),
+and only +1.2% without the best three. The same shares 60 sessions earlier: -0.9%. Same direction, not enough. From now on every such listing is written down on paper before its first day; a rule only when 12 new ones made +3% or more (diary, 31 December 2028).
+Next in Hong Kong: New World Development (0017.HK), whose shopping-centre fund is worth about half of the company, accepted by the exchange in September, expected early in 2027.
 Large ones that may come in 2027: Barrick's American mines (January possible), OpenAI (SoftBank), A.S. Watson (CK Hutchison), Nscale (Aker), DayOne (GDS), Kunlunxin (Baidu).
 
 ## 10. A small company becomes "AI" or "crypto" overnight: no short on the headline
