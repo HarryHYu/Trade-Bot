@@ -228,7 +228,7 @@ def run() -> list[int]:
             kv_set(db, KEY, json.dumps(seen))
             th = Thesis(ticker=tk, security_type="hk unlock", direction="short", tier="small", probability=.6, expected_move_pct=9, horizon_days=(out - opens).days + 1, checks=[], catalysts=[], driver=driver,
                         mechanism="Holders who could not sell for a year now can, into a market that is small for them. Rule tested on 63 cases since 2019; no model opinion.",
-                        kill_criteria=["The old holders promise to keep their shares for longer", "A takeover offer or a trading halt"],
+                        kill_criteria=["Holders of MOST of the frozen shares promise to keep them (a promise by the founder or one investor changes nothing: 6 of 6 such cases fell, by 19%)", "A takeover offer or a trading halt"],
                         summary=f"{tk}: {driver}. It trades only in Hong Kong. 42 such shares then did 13% worse than other young listings within five sessions, seven in ten fell, a few crashes made most of it.",
                         evidence=[{"url": REPORT.format(y=x["listed"].year), "note": f"listed {x['listed']}, turnover HK${turn / 1e6:.0f}M a day"}],
                         meta={"source": "hk_unlock", "full_diligence_done": True, "enter": "next_open", "no_prediction": True, "time_stop_days": days, "exits": c["exits"],

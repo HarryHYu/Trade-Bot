@@ -43,6 +43,7 @@ looked at, what was chosen, what was thrown away and why. No idea is a good resu
 - `not_before`, `enter_by` (optional, in every kind of file): the moment from which the file counts and the last one at which it does, with their time zone
   (`"2026-12-29T05:05Z"`). For ideas that start on a known day, and for an ending set in advance (`{"close": ..., "not_before": ...}`). The bot looks every five minutes.
 - `time_stop_days` (optional, sessions, 1 to 30; 10 if left out): when an idea that has not moved is closed.
+- `max_borrow_fee_pct` (optional, shorts): the most a loan of the shares may cost, in % a year. If it costs more when the order is about to go out, there is no trade. For ideas that only pay while borrowing is cheap (fund offers: 10).
 - `exits` (optional): any of stop_pct, stop_atr_mult, breakeven_at_r, trail_activate_r, trail_atr_mult, target_r_min, max_position_pct; otherwise config/strategy.yaml.
 - `triggers` (optional, up to six): for a watch idea. A price trigger opens the trade (small) by itself; an event trigger (`"kind": "event", "keywords": ["...", "..."]`)
   sends the idea to Opus for a quick check. New triggers replace all older ones on the same stock.

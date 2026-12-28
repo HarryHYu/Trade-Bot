@@ -1027,6 +1027,27 @@ counted:
   sure: nothing
   years: "2010-2026"
   report: "forced_dates.md"
+- id: fund_first_listing
+  event: "A private lending or property fund that was never traded gets listed on an exchange; its holders may sell for the first time"
+  then: "Nothing: -0.3% against funds of its kind in 20 sessions (57 cases), +2.0% in five."
+  n: 57
+  sure: nothing
+  years: "2010-2026"
+  report: "forced_dates.md"
+- id: fund_release_day
+  event: "A locked part of a newly listed fund's shares may be sold from today (release step, day known months ahead)"
+  then: "2.2% behind funds of its kind in 20 sessions (75 cases, t -2.8), all of it in the first five (-3.1%, 77% behind, seen afterwards); nothing before the day."
+  n: 75
+  sure: leaning
+  years: "2010-2026"
+  report: "forced_dates.md"
+- id: rights_issue_abroad
+  event: "A company in the Nordics, Australia or Hong Kong lets its holders buy new shares until a set last day (rights issue)"
+  then: "From the second day without the right to the last day: Nordics -1.3% (47), Australia +0.2% (136), Hong Kong -2.9% (35, t 1.7): no proof anywhere. Buying after the last day earns nothing. The fall comes on the day of the news."
+  n: 218
+  sure: nothing
+  years: "2015-2026"
+  report: "fund_rights.md"
 - id: nordic_notice
   event: "A company in Sweden, Denmark, Finland or Norway publishes a notice (manager's trade, own purchases, big holder, order, inside information)"
   then: "Nothing after the next opening: none of 666 kinds of headline since 2015 held in both halves (828,000 notices). What it means for another company is not tested."

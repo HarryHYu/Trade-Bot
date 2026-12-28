@@ -81,7 +81,14 @@ def test_an_idea_brings_its_worst_price_its_exits_and_its_triggers(box):
     assert (o.thesis_id, o.ticker, o.direction, o.level) == (tid, "OSUR", "short", 9.5)
 
 
-@pytest.mark.parametrize("wrong", [{"entry_limit": -1}, {"entry_limit": "cheap"}, {"time_stop_days": 90}, {"exits": {"stop_pct": 0}}, {"exits": {"risk_multiplier": 3}},
+def test_a_short_names_the_most_a_loan_may_cost(box):
+    put, _ = box
+    [tid] = put("a", _good(direction="short", max_borrow_fee_pct=10))
+    with db.session() as s:
+        assert s.get(db.Thesis, tid).meta["max_borrow_fee_pct"] == 10
+
+
+@pytest.mark.parametrize("wrong", [{"entry_limit": -1}, {"entry_limit": "cheap"}, {"time_stop_days": 90}, {"exits": {"stop_pct": 0}}, {"exits": {"risk_multiplier": 3}}, {"max_borrow_fee_pct": 10}, {"max_borrow_fee_pct": 0, "direction": "short"},
                                    {"triggers": [{"kind": "price"}]}, {"close": "NVDA", "reason": "never held"}, {"close": "OSUR"}])
 def test_a_mistake_in_the_plan_opens_nothing_and_is_said(box, wrong):
     put, said = box

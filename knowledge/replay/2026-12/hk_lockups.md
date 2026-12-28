@@ -80,3 +80,15 @@ Scripts: `score_hk_lockups.py.txt`, `score_hk_conversions.py.txt`, `score_asx_es
 - A fall of 8% or more the session before does not use it up: 3 cases, all three fell on (-17, -22, -45%). Before the usual entry: 5 cases, 4 fell on. Few cases, but nothing says "too late".
 
 The bot had looked at both shares and left them; probably nobody lent them that hour. From now on a share refused for want of shares to borrow is asked for again until the opening, and on the next evening too.
+
+## A holder promises beforehand to keep his shares: does it still fall? (28 December, 16:32 UTC)
+
+Question and guess written first (`score_hk_promise.py.txt`): with a promise +5% for the short in five sessions, without one +15%; under five cases nothing is decided. Promises were found in the companies' own headlines of the 45 days before entry.
+
+| the 42 companies that trade only in Hong Kong | cases | five sessions against others | right |
+|---|---|---|---|
+| a holder, the founder or the managers had promised not to sell | 6 | **+19.2%** | 6 of 6 |
+| no such notice | 36 | +12.3% | 69% |
+
+**The guess was wrong: a promise by one holder does not hold the share up.** Six cases are few, all from 2026, but not one of them went the other way. The promise takes one seller away; the many others have the same day. It is rather a sign that the company is afraid of the day.
+So a promise ends the trade only if it covers most of the shares that come free. Xunce (3317), whose founder's group promised on 28 December, stays as planned.

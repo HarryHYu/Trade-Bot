@@ -1,0 +1,122 @@
+# # RULE "trapped" - written 2026-12-28, 15:28 UTC, before any price was loaded
+# Known to the writer beforehand from general memory (not looked up): Destiny Tech100 rose several-fold after its listing in 2024; FSIC and NYRT listed together with a buy-back offer. No case is dropped or added for that.
+# ## Case
+# Common shares of a US fund, BDC, REIT or property/lending company that (1) had outside holders and filed reports with the SEC (Exchange Act or Investment Company Act) for at least 12 months BEFORE the listing without any exchange listing or quoted OTC market,
+# (2) whose shares start trading on NYSE, NYSE American or Nasdaq between 2010-01-01 and 2026-11-25. Not: open-end mutual funds turned closed-end (holders could always leave), 144A property companies without SEC reports, spin-offs from companies that were already listed.
+# A spin-off of a non-traded REIT that lists on its own counts (same trapped holders). A non-traded fund that lists at the moment it takes over a listed one counts as a listing (it is its own shares that begin to trade). SPAC route counts likewise if the non-traded holders own the majority afterwards.
+# MERGED INTO A LISTED ONE (holders of the unlisted fund get shares of a company already trading; new shares at least 15% of all shares afterwards): separate group M, never part of the main number.
+# ## Day 0
+# First day of regular trading on the exchange, from the company's 8-K/press release/prospectus, checked against the first price bar. Group M: first session after the closing of the merger.
+# ## Measures (x = return of the fund incl. dividends minus return of the comparison over the same hours; negative = guess right; single returns capped at +-60%)
+# (a) MAIN: close of day 1 to close of session 21 (20 sessions). Beside it: 5 and 60 sessions; and the same from the opening of session 2 to the closes of sessions 6, 21, 61.
+# (b) release days: first session on which a further part (at least 5% of all shares) of the old shares may be traded, by the schedule in force 10 sessions before (changes count if announced before that). b1 = close of session -11 to close of session -1 (day 0 = release day). b2 = close of session -1 to close of session +19 (20 sessions, release day included).
+# (c) close of session 120 to close of session 250, all listings that have the whole window (day 1 = session 1).
+# Comparison: lenders (BDC) = BIZD, before 2013-03 equal mix of ARCC, PSEC, AINV(MFIC); property = VNQ; mortgage lenders = REM; credit closed-end funds = PCEF; venture/private-equity funds = PSP; timber = WOOD. Nothing else is chosen later.
+# Prices: Yahoo, adjusted closes (open adjusted by the same factor). Where Yahoo has nothing: closing prices printed in the SEC's fails-to-deliver files (day before settlement date; nearest day at most 2 sessions away), plus dividends pro rata at the yearly rate announced at listing (rate x sessions/252). Such cases are marked; no opening price for them.
+# ## Groups shown apart
+# PURE (no public offering priced with the listing) / OFFER (an underwritten offering priced with it). STEPS (at least 25% of the old outside holders' shares could not be traded on day 1: later classes, lock-up or transfer limits on outside holders) / FREE (not so).
+# RETAIL (sold by brokers to private people) / PRIVATE (private placement, capital calls).
+# Size of the overhang: freely sellable shares on day 1 divided by average daily volume of sessions 2 to 20. Said beforehand: larger number = falls more (rank correlation with x below zero).
+# ## Marks (fixed by the desk)
+# (a) at least 25 cases, average x <= -4.0% after 20 sessions, t <= -2.7 with listings of one calendar month as one group, same sign in both halves (split at the middle case by date), median below zero.
+# (b1),(b2),(c): |t| >= 2.7 (months as groups) and at least 2% in the guessed direction (b: behind; c: ahead).
+# If (a) passes: without the best 5 cases, only turnover >= $5M a day, placebo (same funds, sessions 61-81), entry one day later.
+# Anything else seen later is "seen afterwards", not a result.
+# Mon Dec 28 15:28:39 UTC 2026
+import json,bisect,numpy as np,collections as C,sys
+from yh import ser
+T=[l.rstrip("\n").split("|") for l in open("cases.csv") if l[0]!="#"]
+FTD=json.load(open("ftd.json"))
+CAL=[r[0] for r in ser("VNQ")["rows"]]; CI={d:i for i,d in enumerate(CAL)}
+def tab(t):
+    s=ser(t)
+    if not s: return None
+    return {r[0]:(r[2],(r[4]*r[2]/r[1]) if r[4] and r[1] else None,r[1],r[3]) for r in s["rows"]}
+CP={k:tab(k) for k in["BIZD","ARCC","PSEC","MFIC","VNQ","REM","PCEF","PSP","WOOD"]}
+def ix(d): return bisect.bisect_left(CAL,d)          # first session >= d
+class S:
+    def __init__(s,t,y,rate,d0=0):
+        s.src=None; s.rate=rate
+        tb=tab(y) if y not in("-","HR") else None
+        if tb and len(tb)>20: s.src="Y"; s.t=tb; s.t0=min(tb)
+        elif t in FTD:
+            s.src="F"; s.p={}
+            for d,c,n,p,q in FTD[t]:
+                try: v=float(p)
+                except: continue
+                k=ix(d[:4]+"-"+d[4:6]+"-"+d[6:8])-1
+                if v>0 and k>=d0: s.p[k]=v
+    def at(s,i,f=0):   # adjusted close (f=0) or open (f=1) at session index i ; returns (value,session used)
+        if s.src=="Y":
+            for k in((0,) if f else (0,-1,1,-2,2)):
+                if 0<=i+k<len(CAL):
+                    r=s.t.get(CAL[i+k])
+                    if r and r[f] is not None: return r[f],i+k
+            return None
+        if s.src=="F" and not f:
+            for k in(0,-1,1,-2,2):
+                if i+k in s.p: return s.p[i+k],i+k
+        return None
+    def ret(s,i,j,f=0):
+        if j>=len(CAL): return None
+        a=s.at(i,f); b=s.at(j)
+        if not a or not b or b[1]<=a[1]: return None
+        r=b[0]/a[0]-1
+        if s.src=="F": r=(b[0]+s.rate*(j-i)/252)/a[0]-1
+        return r
+def comp(c,i,j,f=0):
+    L=[c] if c!="BDC" else (["ARCC","PSEC","MFIC"] if CAL[i]<"2013-03-01" else ["BIZD"])
+    return np.mean([CP[k][CAL[j]][0]/CP[k][CAL[i]][f]-1 for k in L])
+cap=lambda a:max(-.6,min(.6,a))
+def x(s,c,i,j,f=0):
+    if j>=len(CAL): return None
+    r=s.ret(i,j,f)
+    return None if r is None else cap(r)-cap(comp(c,i,j,f))
+def stat(L):   # L=[(month,x)]
+    L=[(m,v) for m,v in L if v is not None]
+    if len(L)<3: return None
+    a=np.array([v for _,v in L]); m=a.mean(); w=C.defaultdict(float)
+    for k,v in L: w[k]+=v-m
+    se=sum(v*v for v in w.values())**.5/len(a)
+    return dict(n=len(a),g=len(w),mean=100*m,med=100*np.median(a),behind=100*(a<0).mean(),t=m/se if se else 0)
+def line(n,L):
+    s=stat(L); print(f"{n:46s}","too few "+str(len([1 for _,v in L if v is not None])) if not s else f"n={s['n']:3d} months={s['g']:3d} avg {s['mean']:+6.2f}% middle {s['med']:+6.2f}% behind {s['behind']:3.0f}% t {s['t']:+.2f}",flush=True)
+R=[]
+for r in T:
+    t,y,d,c,po,sf,rp,fr,tot,rate,rel=r
+    i=ix(d); s=S(t,y,float(rate),i); e=dict(t=t,d=d,c=c,po=po,sf=sf,rp=rp,free=float(fr),tot=float(tot),src=s.src,s=s,i=i,m=d[:7])
+    if s.src=="Y":
+        fb=ix(s.t0); e["first_bar"]=s.t0
+        if t not in("IVT","PECO"):
+            if fb<i or fb-i in(1,2): e["i"]=i=fb       # price bar corrects the paper date by at most 2 sessions
+            elif fb>i+2: e["late"]=True
+    for h in(5,20,60): e[f"a{h}"]=None if e.get("late") else x(s,c,i,i+h)
+    for h in(5,20,60): e[f"o{h}"]=None if e.get("late") else x(s,c,i+1,i+h,1)
+    e["c3"]=x(s,c,i+119,i+249)
+    e["pl"]=x(s,c,i+60,i+80); e["late1"]=x(s,c,i+1,i+21)
+    e["raw20"]=s.ret(i,i+20)
+    if s.src=="Y":
+        v=[(s.t[CAL[k]][3],s.t[CAL[k]][3]*s.t[CAL[k]][2]) for k in range(i+1,i+20) if k<len(CAL) and CAL[k] in s.t]
+        e["vol"]=np.mean([a for a,_ in v]) if v else None; e["usd"]=np.mean([b for _,b in v]) if v else None
+    e["rel"]=[]
+    for q in [q for q in rel.split(",") if q]:
+        dd,sh=q.split(":"); k=ix(dd)
+        e["rel"].append(dict(t=t,d=dd,sh=float(sh),pct=float(sh)/float(tot),m=dd[:7],b1=x(s,c,k-11,k-1),b2=x(s,c,k-1,k+19),po=po))
+    R.append(e)
+if __name__=="__main__":
+    print("source:",C.Counter(e["src"] for e in R),"no price:",[e["t"] for e in R if not e["src"]],"late bar:",[e["t"] for e in R if e.get("late")])
+    f=lambda v:"   -  " if v is None else f"{100*v:+6.1f}"
+    for e in R: print(f"{e['t']:5s} {CAL[e['i']]} {e['c']:4s} {str(e["src"])[:1]} {e["po"]:5s} {e['sf']:5s} {e['rp']:7s} raw20 {f(e['raw20'])} a5 {f(e['a5'])} a20 {f(e['a20'])} a60 {f(e['a60'])} o20 {f(e['o20'])} c {f(e["c3"])} usd {(e.get('usd') or 0)/1e6:7.1f}M")
+    print()
+    A=lambda k,F=lambda e:True:[(e["m"],e[k]) for e in R if F(e)]
+    V=[e for e in R if e["a20"] is not None]; V.sort(key=lambda e:e["d"]); H=len(V)//2
+    line("(a) MAIN close day1 -> 20 sessions",A("a20")); 
+    line("   first half to "+V[H-1]["d"],[(e["m"],e["a20"]) for e in V[:H]]); line("   second half from "+V[H]["d"],[(e["m"],e["a20"]) for e in V[H:]])
+    line("   5 sessions",A("a5")); line("   60 sessions",A("a60"))
+    line("open day2 -> close 6",A("o5")); line("open day2 -> close 21",A("o20")); line("open day2 -> close 61",A("o60"))
+    line("(c) session 120 -> 250",A("c3"))
+    B=[(q["m"],q["b1"]) for e in R for q in e["rel"]]; line("(b1) 10 sessions before release",B)
+    B=[(q["m"],q["b2"]) for e in R for q in e["rel"]]; line("(b2) 20 sessions from release",B)
+    print("\ngroups, 20 sessions")
+    for n,F in [("PURE",lambda e:e["po"]=="PURE"),("OFFER",lambda e:e["po"]=="OFFER"),("STEPS",lambda e:e["sf"]=="STEPS"),("FREE",lambda e:e["sf"]=="FREE"),("PURE+FREE",lambda e:e["po"]=="PURE" and e["sf"]=="FREE"),("PURE+STEPS",lambda e:e["po"]=="PURE" and e["sf"]=="STEPS"),("RETAIL",lambda e:e["rp"]=="RETAIL"),("PRIVATE",lambda e:e["rp"]=="PRIVATE"),("lenders BDC",lambda e:e["c"]=="BDC"),("property VNQ",lambda e:e["c"]=="VNQ"),("closed-end funds",lambda e:e["c"]in("PCEF","PSP"))]:
+        line(n+" 5",A("a5",F)); line(n+" 20",A("a20",F)); line(n+" 60",A("a60",F))

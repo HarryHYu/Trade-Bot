@@ -1,0 +1,112 @@
+# # Companies abroad that sell new shares to their own holders with tradable or fixed-date rights (written 28 Dec 2026, 16:12 UTC, before any case was collected)
+# Seen in US listed funds (75 offers, 2018-2026): from the 2nd session after the share lost its right to the last day of the offer the share lagged alike funds by 3.35% (83% of cases, t 6.1). Why: holders and dealers sell old shares to pay for cheaper new ones, until a day printed in the paper.
+# Question: is it the same for companies in Sweden/Norway/Denmark/Finland, Australia and Hong Kong?
+# Case: a rights issue (Nordics: "foretradesemission / fortrinnsrettsemisjon / rights issue"; Australia: "entitlement offer", renounceable or not; Hong Kong: "rights issue", "open offer") with a known ex day and a known last day of subscription, at least 5 sessions apart. One case per company and offer.
+# Trade: SHORT at the opening of the 2nd session after the ex day, out at the close of the last day of subscription. Price at least the equivalent of 1 US dollar in the Nordics, 0.20 in Australia and Hong Kong; 20-day turnover at least 1 million US dollars a day.
+# Beside it: the last 5 sessions only; and BUYING at the opening of the 2nd session after the last day, 20 sessions.
+# Yardstick: the 20 shares of the same exchange nearest in usual daily swing and turnover, same hours. Costs 1% for a round trip (0.6% in the Nordics), borrowing not included, said apart.
+# PASS per region: 40+ cases, +3% after costs, t 2.5 with calendar months as groups, both halves of the years above zero. Then: false dates 60 sessions earlier, without the best 5%, and only shares that could be borrowed (Hong Kong: the exchange's list of shares allowed to be sold short).
+# Guess: Nordics +4% before costs, Australia +2%, Hong Kong +4%; only the Nordics pass.
+# --- choices
+# # What the rule leaves open, decided 16:14 UTC 28 December 2026. No return has been looked at (only price level and turnover, to choose which documents to open).
+# 1. Candidate offers: headlines of the three archives (nordfactory, aufactory/asxescrow, hkfactory) naming a rights issue / entitlement offer / open offer, gathered per company (gap over 75, 60, 120 days = new offer). Documents are opened only where turnover touched US$1M a day around the offer.
+# 2. Dates come from the company's or the exchange's own document. Ex day = first day the share trades WITHOUT the right. If only a record date is given: ex day = 1 session before the record date (2 sessions before it in Australia and Hong Kong until 7 March 2016 / always when the timetable says so). Accelerated Australian offers: ex day = first day of trading after the halt (retail holders' right is fixed by the record date; the timetable calls this "trading resumes on an ex-entitlement basis").
+# 3. Last day = last day of subscription / closing date of the retail or renounceable offer / latest day for acceptance, as printed in the newest document published BEFORE the entry day. Later extensions are not followed (nobody knew them).
+# 4. 5 sessions apart: session number of the last day minus that of the ex day is 5 or more. A last day that is no session: the session before it.
+# 5. Entry = opening of session ex+2. No opening price or no turnover that day (halt) = no case. Halted at the exit = last price before it.
+# 6. Price test: the closing price of the session before the entry as it was THEN (later splits undone). "1 US dollar / 0.20" are both read as US dollars. Shown beside for Australia and Hong Kong: 0.20 in local money.
+# 7. Turnover: average of the 20 sessions ending the day before the entry, in US dollars.
+# 8. Return of the share = close of the last day (plus cash dividends going ex inside) / opening of the entry day - 1. Result = average of the 20 alike minus that (the short side); before costs, costs taken off afterwards. No cap on the case; a like share's gain is capped at +200%.
+# 9. The 20 alike: same exchange (Stockholm, Oslo, Copenhagen, Helsinki, ASX, HKEX each for itself), passing the same price and turnover tests that day, nearest in the RANK of usual daily swing (mean absolute daily move of the 60 sessions ending the day before the ex day) and of 20-day turnover. Not taken: the share itself, shares with a one-day move of more than x4 or less than a quarter in the window, shares that are themselves between ex day and last day of an offer. Fewer than 20 there: all, at least 8, else no case.
+# 10. Price source: a split event of the source (or a one-day jump of more than x4 / under a quarter) between the entry day and the exit = dropped and counted. A split event on the ex day or before is harmless, the trade starts later.
+# 11. Months: the calendar month of the entry day; t = clustered by month (sum of deviations per month), as in the other tests.
+# 12. Halves: entries 2015-2020 and 2021-2026 (the rule's "halves of the years"); the split at 2024-07-01 of BRIEF.md is shown beside.
+# 13. Counted as a rights issue: shares or units (shares plus warrants) offered to all holders pro rata. Not counted: repair / "subsequent" offerings after a private placement, offers of warrants, options, bonds or convertible notes only, bonus issues, offers of another company's shares, offers called off before the ex day. Offers called off after it stay in.
+# 14. Side measure A (last 5 sessions): short from the opening of the 5th-last session to the close of the last day (5 sessions held), never before the entry day. Side measure B: buy at the opening of the 2nd session after the last day, 20 sessions, against the same kind of 20 alike.
+# 15. False dates: the same shares, both days moved 60 sessions earlier, same tests. Without the best 5%: the best 5% of cases taken out (rounded up).
+# 16. Borrowing: Hong Kong: on the exchange's list of designated shares on the entry day (hkshort/). Australia: short positions reported to ASIC in the share around that day if the reports are on this machine. Nordics: no free list exists; turnover of US$5M a day or more is shown as a rough stand-in.
+# 17. Pass mark after costs: +3% after 0.6% (Nordics) or 1% = +3.6% / +4.0% before costs.
+# 18. (added 16:22 UTC, still before any return) Australian listed loan and share funds (MXT, QRI, GCI, GLS) are not companies: left out. Property trusts are in. Offers of another company under a re-used ticker (SGH 2015 and 2019 = Slater & Gordon, HLS 2015/16) are left out.
+# 19. (added now) Australian accelerated offers: if the document's resumption day shows no trade, the first day with a trade after it is the ex day.
+# 20. (added now) Where the machine reading of a document was unclear the lines were read by hand; the tables are nord_man.json, hk_man.json, au_man.json.
+# 21. (added 16:24 UTC, still before any return) Like shares: common shares only (funds, listed investment companies, preference shares out by kind and name), at least 50 daily moves in the 60 sessions. Dividends count from the day after the entry day. The two halves are also shown on all cases including those under the price line in local money.
+# 22. (added now) No dates could be had for: VNV Global June 2020 (release only says "see attachment", attachment empty). Left out. Oslo's Dec 2020 Norwegian Air notice was replaced by the May 2021 offer: only the latter counts.
+# 23. (added 16:29 UTC, AFTER the first calculation) Correction of a date marked unverified before: SolTech 2019 (Nordic no. 26) last subscription day is 29 May 2019, not 27 May (27 May = last day of trading in the rights). That offer fails the turnover test, so it was not among the counted cases. First output kept as main.out, new one main2.out.
+# --- calc.py
+import numpy as np,json,re,collections as C,warnings,sys; warnings.simplefilter("ignore")
+T="/tmp/claude-0/s/995571481561/scratchpad/tests/"; W=T+"rightsabroad/"
+PMIN=dict(nord=1.0,au=.20,hk=.20); COST=dict(nord=.6,au=1.,hk=1.)
+FUND=re.compile(r"\b(fund|funds|etf|income|investment company|index|bond|credit|investors|tracker)\b",re.I)
+class Reg:
+    def __init__(s,reg):
+        s.reg=reg; z=np.load(W+f"px_{reg}.npz"); s.names=[str(x) for x in z["names"]]; s.NM={n:i for i,n in enumerate(s.names)}; s.title=[str(x) for x in z["title"]]; s.days=np.array([str(x) for x in z["days"]]); s.O,s.C,s.V,s.DIV,s.RAW,s.to=[z[k] for k in("O","C","V","DIV","RAW","to")]; s.V=np.nan_to_num(s.V); N,ND=s.C.shape; s.N,s.ND=N,ND
+        s.sp=z["sp"]; kind=[str(x) for x in z["kind"]]; s.mk=np.array([n[-2:] if reg=="nord" else reg for n in s.names]); ses=z["ses"]; s.S={m:np.where(ses[q])[0] for q,m in enumerate(("ST","CO","HE","OL"))} if reg=="nord" else {reg:np.arange(ND)}
+        s.com=np.array([k in("EQUITY","") and not FUND.search(t) for k,t in zip(kind,s.title)])
+        if reg=="nord": use=set(json.load(open(T+"nordfactory/map/chosen.json"))["use"]); s.com&=np.array([n in use for n in s.names])
+        s.CF=s.C.copy(); s.RF=s.RAW.copy()
+        for j in range(1,ND):
+            m=np.isnan(s.CF[:,j]); s.CF[m,j]=s.CF[m,j-1]; m=np.isnan(s.RF[:,j]); s.RF[m,j]=s.RF[m,j-1]
+        s.CD=np.cumsum(s.DIV,1); f=np.ones_like(s.CF); f[:,1:]=s.CF[:,1:]/s.CF[:,:-1]; s.f=np.nan_to_num(f,nan=1.); s.bad=np.cumsum((s.f>4)|(s.f<.25),1)
+        # own cases
+        K=json.load(open(W+f"cand_{reg}.json")); M=json.load(open(W+f"{reg}_man.json")); s.cases=[]
+        for n,v in M.items():
+            if n=="note": continue
+            k=K[int(re.match(r"\d+",n)[0])]; s.cases.append(dict(id=n,s=k[0],i=s.NM[k[0]],ex=v[0],last=v[1],name=s.title[s.NM[k[0]]]))
+        s.block=np.zeros((N,ND),bool)
+        for c in s.cases: s.block[c["i"],np.searchsorted(s.days,c["ex"]):np.searchsorted(s.days,c["last"],side="right")]=True
+        s.cache={}
+    def swing(s,m,p):                     # mean absolute daily move, 60 sessions ending at session position p
+        if (m,p) not in s.cache:
+            S=s.S[m][max(0,p-60):p+1]; X=s.C[:,S]; r=np.abs(X[:,1:]/X[:,:-1]-1); r[r>3]=np.nan; cnt=np.isfinite(r).sum(1); v=np.nanmean(r,1); v[cnt<50]=np.nan; s.cache[(m,p)]=v
+        return s.cache[(m,p)]
+    def run(s,i,m,pe,pl,pex,pmin,side=-1,k=20,why=None):   # positions: entry, exit, ex day
+        S=s.S[m]
+        if pe<62 or pl>=len(S): return "outside the table"
+        e,l,b=S[pe],S[pl],S[pe-1]
+        if not(np.isfinite(s.O[i,e]) and s.O[i,e]>0 and s.V[i,e]>0): return "no trade at entry"
+        if not s.RF[i,b]>=pmin: return "price too low"
+        if not s.to[i,b]>=1e6: return "turnover too low"
+        sw=s.swing(m,pex-1)
+        if not np.isfinite(sw[i]): return "too young"
+        if any(x[0]==i and e<=x[1]<=l for x in s.sp): return "split event inside"
+        if s.bad[i,l]-s.bad[i,b]>0: return "jump inside"
+        def ret(q): return (s.CF[q,l]+s.CD[q,l]-s.CD[q,e])/s.O[q,e]-1
+        ok=(s.mk==m)&s.com&np.isfinite(s.O[:,e])&(s.O[:,e]>0)&(s.V[:,e]>0)&(s.RF[:,b]>=pmin)&(s.to[:,b]>=1e6)&np.isfinite(sw)&(s.bad[:,l]-s.bad[:,b]==0)&~s.block[:,e:l+1].any(1); ok[i]=False; g=np.where(ok)[0]
+        if len(g)<8: return "too few alike"
+        def rk(a,x): return (a<x).mean()+.5*(a==x).mean()
+        A=np.array([rk(sw[g],x) for x in sw[g]]); B=np.array([rk(s.to[g,b],x) for x in s.to[g,b]]); d=(A-rk(sw[g],sw[i]))**2+(B-rk(s.to[g,b],s.to[i,b]))**2; near=g[np.argsort(d)[:k]]
+        r=float(ret(np.array([i]))[0]); y=np.minimum(ret(near),2.); bm=float(np.nanmean(y)); maxmove=float(np.nanmax(np.abs(s.f[i,S[pe]+1:l+1]-1))) if l>e else 0
+        return dict(x=side*(r-bm),r=r,b=bm,entry=str(s.days[e]),exit=str(s.days[l]),n=len(near),to=float(s.to[i,b]),pr=float(s.RF[i,b]),sess=int(pl-pe+1),maxmove=maxmove,near=[s.names[q] for q in near])
+    def pos(s,c):
+        m=s.mk[c["i"]]; S=s.S[m]; D=s.days[S]; return m,int(np.searchsorted(D,c["ex"])),int(np.searchsorted(D,c["last"],side="right"))-1
+    def main(s,pmin=None,shift=0,kind="main"):
+        out=[]; no=C.Counter(); pmin=PMIN[s.reg] if pmin is None else pmin
+        for c in s.cases:
+            m,px,pl=s.pos(c); px-=shift; pl-=shift
+            if c["last"]>s.days[-1] : no["still running"]+=1; continue
+            if pl-px<5: no["under 5 sessions"]+=1; continue
+            if kind=="main": q=s.run(c["i"],m,px+2,pl,px,pmin)
+            elif kind=="last5": q=s.run(c["i"],m,max(px+2,pl-4),pl,px,pmin)
+            elif kind=="after": q=s.run(c["i"],m,pl+2,pl+21,px,pmin,side=1)
+            if isinstance(q,str): no[q]+=1; c.setdefault("why",{})[kind+str(shift)]=q; continue
+            out.append(dict(c,**q))
+        return out,no
+def stat(R):
+    if len(R)<5: return f"n {len(R)} too few"
+    x=np.array([r["x"] for r in R])*100; mo=np.array([r["entry"][:7] for r in R]); mu=x.mean(); g=C.defaultdict(float)
+    for a,b in zip(mo,x): g[a]+=b-mu
+    se=np.sqrt(sum(v*v for v in g.values()))/len(x); return f"n {len(x):3d} months {len(g):3d} mean {mu:+6.2f}% middle {np.median(x):+6.2f} better {100*(x>0).mean():3.0f}% t {mu/se:+5.2f} | own move {100*np.mean([r['r'] for r in R]):+6.2f} alike {100*np.mean([r['b'] for r in R]):+6.2f}"
+def cut(R): x=sorted(R,key=lambda r:-r["x"]); return x[int(np.ceil(len(x)*.05)):]
+def report(s,R,lab): 
+    print(f"{lab:34s}",stat(R))
+def full(reg):
+    s=Reg(reg); R,no=s.main(); print("=====",reg,"offers with dates",len(s.cases),"used",len(R),"left out",dict(no)); report(s,R,"MAIN"); 
+    print("   after costs %+.2f%%"%(100*np.mean([r["x"] for r in R])-COST[reg]),"| sessions held, middle",np.median([r["sess"] for r in R]))
+    report(s,[r for r in R if r["entry"]<"2021"],"2015-2020"); report(s,[r for r in R if r["entry"]>="2021"],"2021-2026"); report(s,[r for r in R if r["entry"]<"2024-07-01"],"before 2024-07"); report(s,[r for r in R if r["entry"]>="2024-07-01"],"from 2024-07"); report(s,cut(R),"without best 5%")
+    for k,l in(("last5","side A last 5 sessions"),("after","side B buy after, 20 sessions")): Q,n2=s.main(kind=k); report(s,Q,l)
+    Q,n2=s.main(shift=60); report(s,Q,"FALSE dates 60 earlier"); ids={r["id"] for r in Q}; report(s,[r for r in R if r["id"] in ids],"  the same offers, true dates")
+    if reg!="nord": Q,n2=s.main(pmin={"au":.13,"hk":.2/7.8}[reg]); report(s,Q,"price line in local money"); print("     ",dict(n2)); report(s,[r for r in Q if r["entry"]<"2021"],"   2015-2020"); report(s,[r for r in Q if r["entry"]>="2021"],"   2021-2026")
+    report(s,[r for r in R if r["to"]>=5e6],"turnover 5M+"); report(s,[r for r in R if r["to"]>=20e6],"turnover 20M+")
+    json.dump(R,open(W+f"res_{reg}.json","w")); return s,R
+if __name__=="__main__":
+    for reg in sys.argv[1:] or ("nord","au","hk"): full(reg)

@@ -50,6 +50,10 @@ def _plan(raw: dict) -> dict:
         out["time_stop_days"] = int(raw["time_stop_days"])
         if not 1 <= out["time_stop_days"] <= 30:
             raise ValueError("time_stop_days must be between 1 and 30")
+    if raw.get("max_borrow_fee_pct") is not None:
+        out["max_borrow_fee_pct"] = float(raw["max_borrow_fee_pct"])
+        if raw["direction"] != "short" or not 0 < out["max_borrow_fee_pct"] <= 200:
+            raise ValueError("max_borrow_fee_pct is for shorts, above 0 and up to 200")
     for k, v in (raw.get("exits") or {}).items():
         lo, hi = EXITS[k]
         if not lo <= float(v) <= hi:

@@ -36,8 +36,8 @@ Where others can step in front, the move comes before the day, and on the day th
 | Shares thrown out of MSCI, Nikkei, KOSPI 200, ASX and the like: funds must sell at one known close, everybody can sell ahead (written 28 December, 15:01 UTC, before the test began) | the fall comes before the day; afterwards a small recovery, under 2% in 20 sessions: no trade **Right:** -1.1% in the 20 sessions before, -0.8% on the day (t -3.9), then +0.2 to -0.3%; bought at the close of the day and held 20 sessions -0.8% after costs (1,436 cases on 122 days) |
 | New shares after a bankruptcy: lenders get shares they never wanted, nobody could sell them short before, hardly anybody follows them (written 15:01 UTC) | works: the shares beat others in the first 30 sessions, by 4% or more **Wrong:** 5.8% WORSE than small companies after costs (57 cases, t -2.5), see below |
 | An American company is bought by a foreign one and paid in its shares: American funds may not keep them (written 15:01 UTC) | nothing after the day: deal funds have sold the buyer's shares short for months and hand over the new ones |
-| A coin is thrown off a large exchange: holders must sell or move it by a set day, anybody can sell it short (written 15:01 UTC) | most of the fall within the first hours; from the next day to the last day of trading under 5% more |
-| A fund that was never traded (private lending, property) gets listed on an exchange: its holders were locked in for years and may sell from that day; hardly any shares to borrow, nobody could sell short before (written 15:27 UTC, before the test began) | works: it falls 5% or more behind funds of the same kind in the first 20 sessions; on the later release days of the locked parts, which are announced, under 2%; after half a year part of it comes back |
+| A coin is thrown off a large exchange: holders must sell or move it by a set day, anybody can sell it short (written 15:01 UTC) | most of the fall within the first hours; from the next day to the last day of trading under 5% more **Wrong:** the coins still being traded fell another 36% behind others by the last day, but a short on them lost money because of what it costs to hold one (`coins_exchanges.md`) |
+| A fund that was never traded (private lending, property) gets listed on an exchange: its holders were locked in for years and may sell from that day; hardly any shares to borrow, nobody could sell short before (written 15:27 UTC, before the test began) | works: it falls 5% or more behind funds of the same kind in the first 20 sessions; on the later release days of the locked parts, which are announced, under 2%; after half a year part of it comes back **Wrong on the main point:** -0.3% in 20 sessions (57 cases, t -0.1), +2.0% in five; after half a year nothing. **The release days, where I had guessed under 2%, are the ones that count:** -2.2% in 20 sessions (75, t -2.8), see below |
 | America, the sector funds that set all their shares back to equal weights on the third Friday of March, June, September and December (XBI, XES, XRT and a dozen more): the amount they must trade is known in advance and can be put in days of ordinary trading, and everybody can step in front (written 15:27 UTC, before any number) | the size decides: under one day nothing; over five days the share moves 2% or more in the funds' direction in the five sessions up to the day and gives about half of it back in the ten after; bought or sold after the day it earns less than 1.5%: no trade **Could not be tested as written:** only 10 cases above five days. Seen afterwards: size does decide, but only where the funds had to BUY, see below |
 
 Three right out of five would be chance. Results are filled in below as they come.
@@ -166,3 +166,19 @@ Rule first (`score_doubling_funds.py.txt`). Such a fund must buy at the close af
 Rule first (`score_measured_us.py.txt`). Mandatory convertibles that turn into shares (75 usable) and purchases paid in shares at an average price (55 usable, 60 were asked for). Bought at the first opening after the last measured day, ten sessions, against ten similar shares, after costs.
 - Convertibles **-0.3%** (t -0.5), purchases **-1.0%** (t -1.0). **Fails:** there is no rebound. During the days shares whose NUMBER was still open lagged by 2.2% (51 cases, t -1.9), those with a fixed number by 0.1%; a short in that time loses after its costs.
 - Coming on paper: Allient (24 to 31 December), BrightSpring (30 December to 28 January), F&G (to 13 January), Albemarle (28 January to 25 February), BridgeBio (29 December to 11 March).
+
+## Funds that were never traded and get listed (28 December, 16:27 UTC)
+
+Rule first (`score_trapped_funds.py.txt`; case list fixed before any price). Lenders and property funds whose holders were locked in for years, against funds of the same kind.
+
+| | cases | average | middle | t |
+|---|---|---|---|---|
+| 20 sessions from the close of the first day | 57 | -0.3% | +0.4% | -0.1 |
+| 20 sessions from a RELEASE day (a locked part may be sold, day known months ahead) | 75 | **-2.2%** | -1.7% | -2.8 |
+| of this the first five sessions (seen afterwards) | 75 | **-3.1%** | - | -6.1, 77% behind |
+| ten sessions before a release day | 76 | -0.1% | -0.5% | -0.2 |
+
+- **Main guess wrong: a listing brings no fall.** Holders who wanted to leave had been able to hand part back before, and buyers wait for the first day.
+- **Release days do bring one, and nobody trades ahead of them.** Same funds 10 to 30 sessions earlier or later: nothing. Halves -3.9 and -2.3%; funds trading $5M a day and more -2.9% (20). But it is fragile over 20 sessions (one day later -1.1%), the five-session number was picked afterwards, and what borrowing costs is unknown. The next release days are to be counted before anything is traded.
+- The more free shares for each share traded a day, the worse (said beforehand, 37 cases, rank correlation -0.42). It fits the rest: size against daily trading decides.
+- No release day is known from now to April 2027. Listings to come: Pilothouse (PHNL, 2027, no lock-up), Priority Income Fund, ARK Venture; none has a date.

@@ -1,0 +1,20 @@
+# # Hong Kong, end of the first year: does the share still fall when a holder has promised beforehand to keep his shares? (28 Dec 2026, 16:31 UTC, before the split was computed)
+# Cases: the 42 companies that trade only in Hong Kong from the twelve-month test (main.json without the mainland-listed ones). PROMISE = a notice of the company in the 45 days before entry, out before the opening of the entry day, whose headline
+# speaks of a longer lock-up or of holders undertaking not to sell. Number: short, five sessions from the opening two sessions before the day, against the same peers as before.
+# Guess: with a promise +5%, without +15%. Use: if the cases with a promise earn less than +4% or fewer than half of them are right, tonight's order on Xunce (promise by the founder's group, 26% of all shares) is withdrawn. With under 5 such cases nothing is decided.
+import json,gzip,os,re,datetime as D,numpy as np
+AH={f"{c:04d}.HK" for c in (3347,6821,9696,1880,300,2465,6936,6693,2865,3750,1276,2603,3288,2050,2648,1304,6613,2631,6166,6031,9927)}
+M=[m for m in json.load(open("../hklock/main.json")) if m["code"] not in AH]; print(len(M))
+A={}
+for f in sorted(os.listdir("../hkfactory/ann")):
+    for r in json.load(gzip.open("../hkfactory/ann/"+f,"rt")): A.setdefault(r[0][-4:]+".HK",[]).append(r)
+pat=re.compile(r"(?i)lock-?\s?up|undertak|not to (sell|dispose|reduce)|moratorium|extension of")
+G=[];N=[]
+for m in M:
+    e=D.datetime.strptime(m["entry"],"%Y-%m-%d")+D.timedelta(hours=9); hit=[]; late=[]
+    for r in A.get(m["code"],[]):
+        t=D.datetime.strptime(r[2],"%d/%m/%Y %H:%M")
+        if pat.search(r[4]) and e-D.timedelta(days=45)<=t<=e+D.timedelta(days=4): (hit if t<=e else late).append((r[2],r[4][:170]))
+    s=m["5"]; print(m["code"],m["name"][:24],m["entry"],f"5 sessions {100*s[0]:+.1f}%", "BEFORE" if hit else "", hit[:2],"| later",late[:1]); (G if hit else N).append(s)
+for l,g in (("promise",G),("none",N)):
+    a=np.array(g)*100; print(l,len(a),"average",a.mean(0).round(1),"middle",np.median(a,0).round(1),"right",(a>0).mean(0).round(2))
