@@ -1,32 +1,32 @@
 {
- "at": "2026-12-28T14:23:20",
+ "at": "2026-12-28T14:53:20",
  "started": "2026-12-28T12:51:20",
  "code": "a1881c9af7",
  "items_24h": {
-  "notices/HK": 249,
+  "notices/HK": 253,
   "notices/AU": 166,
   "notices/NORDIC": 119,
   "notices/JP": 113,
-  "news/consumer-heat": 98,
-  "news/cyber": 70,
-  "news/strikes": 63,
-  "news/supply-shocks": 60,
+  "news/consumer-heat": 99,
+  "news/cyber": 74,
+  "news/strikes": 64,
+  "news/supply-shocks": 61,
   "news/Hong Kong AI shares lock-up January 2027": 56,
-  "news/oil-supply": 49,
-  "gnews-oil": 41,
-  "news/chips": 41,
+  "news/oil-supply": 50,
+  "gnews-oil": 43,
+  "news/box-office": 40,
+  "news/chips": 40,
   "news/trade-rules": 40,
-  "news/box-office": 39,
   "reuters-business": 35,
-  "notices/NO": 33,
+  "notices/NO": 34,
   "notices/KR": 30,
   "news/recalls": 25,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
   "sec/6-K": 23,
-  "news/IREN financing": 21,
-  "gnews-roblox": 20,
+  "news/IREN financing": 22,
+  "gnews-roblox": 21,
   "news/datacenters": 20
  },
  "leads_24h": {
@@ -36,40 +36,44 @@
   "evaluated/dismissed": 5,
   "evaluated/filtered": 4,
   "filing/reviewed": 3,
-  "official/reviewed": 82,
+  "official/new": 1,
+  "official/reviewed": 86,
   "recap_or_promo/reviewed": 1,
   "rumour/reviewed": 13,
   "witness/reviewed": 2
  },
  "decisions_24h": {
-  "card_joined": 89,
-  "card_made": 155,
+  "card_joined": 84,
+  "card_made": 144,
   "card_read": 24,
-  "card_repeat": 18,
+  "card_repeat": 17,
   "emergency_check": 4,
   "evaluated": 39,
   "fast_lane": 3,
+  "hedge": 2,
   "inbox_imported": 7,
   "lead_dismissed": 8,
+  "proposal_blocked": 1,
   "proposed": 4,
   "read_twice": 12,
   "source_added": 3,
+  "submitted": 8,
   "thesis_killed": 1,
   "thesis_opened": 4,
   "watch_rechecked": 1
  },
  "spend_24h": {
   "direct": [
-   12,
-   1.114
+   11,
+   1.039
   ],
   "dossier": [
-   177,
-   0.28
+   165,
+   0.258
   ],
   "evaluate": [
    39,
-   1.376
+   1.355
   ],
   "evaluate_emergency": [
    4,
@@ -80,8 +84,8 @@
    0.0
   ],
   "explore": [
-   1356,
-   3.932
+   1259,
+   3.544
   ],
   "explore_lookup": [
    159,
@@ -124,104 +128,78 @@
    0.017
   ],
   "triage": [
-   1672,
-   0.464
+   1704,
+   0.473
   ]
  },
  "items_1h": {
-  "notices/HK": 19,
-  "news/consumer-heat": 10,
-  "news/supply-shocks": 7,
-  "news/Hong Kong AI shares lock-up January 2027": 5,
-  "notices/NO": 5,
-  "gnews-roblox": 4,
-  "news/chips": 4,
+  "news/supply-shocks": 9,
+  "notices/HK": 9,
+  "news/consumer-heat": 7,
+  "notices/NO": 6,
+  "news/Icahn Enterprises exchange offer": 5,
+  "news/Icahn Enterprises tender results": 5,
+  "news/cyber": 5,
+  "news/Strategy 8-K preferred repurchase": 4,
   "news/trade-rules": 4,
-  "sec/8-K": 4,
+  "gnews-oil": 3,
+  "news/Strategy 8-K bitcoin sold": 3,
+  "news/chips": 3,
   "news/datacenters": 3,
-  "news/Strategy 8-K preferred repurchase": 2,
-  "news/animal-disease": 2,
+  "news/strikes": 3,
+  "news/takeovers": 3,
+  "news/Bass Pro Sportsman's Warehouse FTC": 2,
   "news/oil-supply": 2,
   "news/recalls": 2,
-  "news/strikes": 2,
-  "news/takeovers": 2,
+  "news/short-reports": 2,
   "reuters-business": 2,
-  "sec/6-K": 2,
-  "gnews-oil": 1,
-  "news/Applied Digital CoreWeave lease": 1,
-  "news/Bloom Energy 8-K order": 1,
+  "sec/8-K": 2,
+  "gnews-roblox": 1,
+  "news/Baltic Exchange tanker report TD3C": 1,
   "news/Bloom Energy Oracle": 1,
-  "news/Bloom Energy order cancel": 1,
-  "news/CoreWeave equity offering": 1,
-  "news/GRAIL Galleri coverage insurer": 1
+  "news/Bloom Energy order cancel": 1
  },
  "leads_1h": {
-  "emergency/dismissed": 2,
-  "filing/reviewed": 3,
-  "official/reviewed": 7,
-  "rumour/reviewed": 1
+  "emergency/dismissed": 1,
+  "official/new": 1,
+  "official/reviewed": 5
  },
  "decisions_1h": {
-  "card_made": 1,
-  "card_read": 8,
-  "emergency_check": 2,
+  "card_made": 2,
+  "emergency_check": 1,
   "evaluated": 2,
-  "fast_lane": 2,
+  "fast_lane": 1,
+  "hedge": 2,
   "inbox_imported": 1,
-  "lead_dismissed": 3,
-  "proposed": 2,
-  "read_twice": 10,
-  "thesis_opened": 2
+  "lead_dismissed": 1,
+  "proposal_blocked": 1,
+  "submitted": 8
  },
  "spend_1h": {
   "evaluate": [
    2,
-   0.056
+   0.059
   ],
   "evaluate_emergency": [
-   2,
-   0.015
-  ],
-  "reader_a": [
-   2,
-   0.212
-  ],
-  "reader_b": [
-   2,
-   0.205
-  ],
-  "reader_card_a": [
-   3,
-   0.278
-  ],
-  "reader_card_b": [
-   3,
-   0.308
-  ],
-  "reader_choice": [
    1,
-   0.08
-  ],
-  "research": [
-   1,
-   1.296
+   0.008
   ],
   "research_fast": [
-   2,
-   0.616
+   1,
+   0.377
   ],
   "thesis_extract": [
-   3,
-   0.007
+   1,
+   0.002
   ],
   "triage": [
-   86,
-   0.023
+   88,
+   0.024
   ]
  },
- "untriaged": 2,
+ "untriaged": 1,
  "missions_24h": {
-  "done": 176
+  "done": 164
  },
  "missions_waiting": 0,
  "opus_queue": {
@@ -284,83 +262,11 @@
  ],
  "proposals_open": [
   {
-   "id": 4,
-   "symbol": "CVI",
-   "side": "buy",
-   "state": "approved",
-   "notional": 261.1884038543701,
-   "fill": null
-  },
-  {
-   "id": 5,
-   "symbol": "IONS",
-   "side": "buy",
-   "state": "approved",
-   "notional": 364.57834413146975,
-   "fill": null
-  },
-  {
-   "id": 6,
-   "symbol": "WULF",
-   "side": "buy",
-   "state": "approved",
-   "notional": 145.18264448070525,
-   "fill": null
-  },
-  {
-   "id": 7,
-   "symbol": "ALM",
-   "side": "buy",
-   "state": "approved",
-   "notional": 179.70700733184813,
-   "fill": null
-  },
-  {
-   "id": 8,
-   "symbol": "PERI",
-   "side": "buy",
-   "state": "approved",
-   "notional": 249.68301170539857,
-   "fill": null
-  },
-  {
-   "id": 9,
-   "symbol": "XMPT",
-   "side": "buy",
-   "state": "approved",
-   "notional": 384.11690081596373,
-   "fill": null
-  },
-  {
-   "id": 10,
-   "symbol": "DGXX",
-   "side": "buy",
-   "state": "approved",
-   "notional": 69.4694015057087,
-   "fill": null
-  },
-  {
    "id": 11,
    "symbol": "3317.HK",
    "side": "sell",
    "state": "approved",
    "notional": 49.93555876950378,
-   "fill": null
-  },
-  {
-   "id": 12,
-   "symbol": "SGRY",
-   "side": "buy",
-   "state": "approved",
-   "notional": 798.9780000000001,
-   "fill": null
-  },
-  {
-   "id": 13,
-   "symbol": "USA",
-   "side": "buy",
-   "state": "approved",
-   "notional": 798.9917732639313,
    "fill": null
   },
   {
@@ -378,43 +284,106 @@
    "state": "filled",
    "notional": 192.63430734634397,
    "fill": 33.06240965962793
+  },
+  {
+   "id": 4,
+   "symbol": "CVI",
+   "side": "buy",
+   "state": "filled",
+   "notional": 261.1884038543701,
+   "fill": 26.089014661744194
+  },
+  {
+   "id": 5,
+   "symbol": "IONS",
+   "side": "buy",
+   "state": "filled",
+   "notional": 364.57834413146975,
+   "fill": 26.81269669780715
+  },
+  {
+   "id": 6,
+   "symbol": "WULF",
+   "side": "buy",
+   "state": "filled",
+   "notional": 145.18264448070525,
+   "fill": 10.351657927864572
+  },
+  {
+   "id": 7,
+   "symbol": "ALM",
+   "side": "buy",
+   "state": "filled",
+   "notional": 179.70700733184813,
+   "fill": 9.876967387322818
+  },
+  {
+   "id": 8,
+   "symbol": "PERI",
+   "side": "buy",
+   "state": "filled",
+   "notional": 249.68301170539857,
+   "fill": 11.223775111766829
+  },
+  {
+   "id": 9,
+   "symbol": "XMPT",
+   "side": "buy",
+   "state": "filled",
+   "notional": 384.11690081596373,
+   "fill": 18.67933507633209
+  },
+  {
+   "id": 12,
+   "symbol": "SGRY",
+   "side": "buy",
+   "state": "filled",
+   "notional": 798.9780000000001,
+   "fill": 27.890928545206084
+  },
+  {
+   "id": 13,
+   "symbol": "USA",
+   "side": "buy",
+   "state": "filled",
+   "notional": 798.9917732639313,
+   "fill": 5.719148777187051
   }
  ],
  "allowance_usd": {
   "day": 25.69,
-  "left": 14.13,
+  "left": 14.09,
   "readers": 3.25,
   "explore": 2.52,
-  "evaluate": 0.9,
+  "evaluate": 0.87,
   "research": 5.31,
   "review": 1.28
  },
  "cards_24h": {
-  "made": 155,
+  "made": 144,
   "by": {
-   "link": 31,
-   "free": 28,
-   "security": 10,
-   "sonnet": 41,
+   "free": 26,
+   "sonnet": 39,
    "event": 27,
    "chain": 15,
-   "theme": 3
+   "link": 26,
+   "theme": 3,
+   "security": 8
   },
   "now": {
-   "new": 58,
-   "read": 16,
-   "out": 35,
-   "traded": 1,
-   "ready": 45
+   "ready": 42,
+   "out": 32,
+   "new": 55,
+   "read": 15
   },
   "empty": {
-   "size": 58,
-   "source": 17,
-   "seen": 16,
-   "link": 23,
-   "settles": 28
+   "size": 54,
+   "source": 14,
+   "seen": 13,
+   "link": 21,
+   "settles": 26
   },
-  "waiting": 94
+  "waiting": 91
  },
  "borrow_list": 18843,
  "borrow_lists_abroad": {
@@ -425,8 +394,9 @@
  "disk_free_gb": 91.2,
  "errors_since_start": {
   "tradebot.collectors._safe_page:250 WARNING": 9,
-  "tradebot.borrow.load:110 WARNING": 4,
+  "tradebot.borrow.load:110 WARNING": 5,
   "apscheduler.scheduler._process_jobs:1199 WARNING": 1,
-  "tradebot.telegram.listen_forever:484 ConnectError": 1
+  "tradebot.telegram.listen_forever:484 ConnectError": 1,
+  "tradebot.telegram.go:98 ConnectError": 1
  }
 }
