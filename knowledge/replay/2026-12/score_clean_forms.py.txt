@@ -1,0 +1,55 @@
+import bisect
+import sys,os
+os.chdir("../items8k"); src=open("se.py").read().split("res=[];S={}")[0]; sys.argv=["x","small"]; exec(src)
+r=np.load("../../px/roll.npz"); SW,TO=r["SW"],r["TO"]; Of,Cf,Hf,Lf,P=[z[k].astype(float) for k in "OCHLP"]; T=[str(t) for t in z["T"]]; iw=T.index("IWM"); D=np.array(days,dtype="datetime64[D]")
+v=np.load("../usforms/ev.npz"); A,F=v["A"],[str(f) for f in v["F"]]; core={i for i,f in enumerate(F) if f in {"S-1","F-1","S-1/A","F-1/A","EFFECT","S-1MEF"}}
+SALE={"S-1","S-1/A","F-1","F-1/A","EFFECT","424B4","424B5","424B3","S-3","F-3","S-3ASR","F-3ASR"}; SKIP={"CORRESP","UPLOAD","DRS","DRS/A","DRSLTR","LETTER"}
+B=C.defaultdict(set)
+for i,k,f in A:
+    if F[f] in SALE: B[i].add(int(k))
+for i,DD in by.items():
+    for k,ps in DD.items():
+        if any("3.02" in p for p in ps): B[i].add(k)
+K=C.defaultdict(set)
+for i,k,f in A:
+    if F[f] not in SALE and F[f] not in SKIP: K[F[f]].add((int(i),int(k)))
+for i,DD in by.items():
+    for k,ps in DD.items():
+        for p in ps:
+            for it in p: K["item "+it].add((i,k))
+tr=np.nanmax(np.stack([Hf[:,1:]-Lf[:,1:],abs(Hf[:,1:]-Cf[:,:-1]),abs(Lf[:,1:]-Cf[:,:-1])]),0)
+def ok(i,k): return k>=max(62,s0) and k+20<=ND and P[i,k-1]>=5 and SW[i,k-1]>=.06 and TO[i,k-1]>=2e7 and Of[i,k]>0 and Cf[i,k-1]>0
+def pick(L,sh=0):
+    cases=[];last={}
+    for i,k in sorted(L):
+        k=k+sh
+        if not ok(i,k) or k-last.get(i,-99)<10 or any(b in B[i] for b in range(k-10,k+1)): continue
+        last[i]=k; cases.append((i,k,"x",TO[i,k-1],np.nanmean(tr[i,k-15:k-1])))
+    return cases
+def trade(c,h,st,cost,fee):
+    i,k,_,_,atr=c; o=Of[i,k]; stop=o+st*atr
+    for j in range(k,k+h):
+        if Cf[i,j]>0 and Hf[i,j]>=stop: x=max(stop,Of[i,j]); e=j; break
+    else:
+        g=[j for j in range(k,k+h) if Cf[i,j]>0]
+        if not g: return None
+        e=g[-1]; x=Cf[i,e]
+    return -(x/o-1)+Cf[iw,e]/Of[iw,k]-1-cost-fee*((D[e]-D[k]).astype(int)+1)/365
+H=bisect.bisect_left([str(d) for d in D],"2022-01-01")
+def st(Q):
+    r=[(c[1],trade(c,10,2,.006,.5)) for c in Q]; r=[(k,x) for k,x in r if x is not None and np.isfinite(x)]
+    def one(v):
+        x=np.array([b for _,b in v]); 
+        if len(x)<5: return len(x),0,0
+        m=np.array([int(str(D[k])[:4])*12+int(str(D[k])[5:7]) for k,_ in v]); mu=x.mean(); u,inv=np.unique(m,return_inverse=True); q=np.bincount(inv,x-mu); return len(x),100*mu,mu/(np.sqrt((q**2).sum())/len(x))
+    return one([v for v in r if v[0]<H]),one([v for v in r if v[0]>=H])
+out=[]
+for n,L in K.items():
+    Q=pick(L)
+    if len(Q)<60: continue
+    a,b=st(Q); out.append((n,a,b))
+print("kinds",len(out)); f=lambda a:f"{a[0]:4d} {a[1]:+5.1f}% t {a[2]:+4.1f}"
+for n,a,b in sorted(out,key=lambda x:-x[1][2]): 
+    keep=a[0]>=30 and a[1]>=3 and a[2]>=2.5
+    if keep or a[2]>1.2 or b[2]>1.5: c=st(pick(K[n],-60)); print("KEPT" if keep else "    ",f"{n:16s} to 2021 {f(a)} | from 2022 {f(b)} | control {f(c[0])} / {f(c[1])}")
+print("average over kinds",np.mean([a[1] for _,a,_ in out]).round(2),np.mean([b[1] for _,_,b in out]).round(2))

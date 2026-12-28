@@ -22,6 +22,14 @@ Rule fixed before any trade was simulated: wild shares ($5+, $20M+ a day, swing 
 Short at the next opening, ten sessions, after costs: **-3.5% (124 trades, t -1.9), so the short loses.** With those filings in, the same shares had fallen by 4 to 5%. The whole fall belongs to the sale of new shares.
 So a reader who sees a changed charter should ask one thing only: are new shares being sold?
 
+## The same question for every other filing
+
+Rule fixed at 14:06 UTC before any trade: every form and 8-K item of wild shares ($5+, $20M+ a day, swing 6%+) with 60 or more trades, **without** any paper for new shares (S-1, F-1, EFFECT, 424B, S-3, item 3.02) in the ten sessions before. Short at the next opening, ten sessions, after costs. Kept from 2018 to 2021: +3%, t 2.5. Guess: at most one survives by chance.
+
+**26 kinds, none kept.** On average the short lost 3.4% to 2021 and 1.5% since. The only one worth a look later: news of foreign companies (6-K) +4.3% since 2022 (251 trades, t 2.0), but -2.2% before (225). Foreign companies announce share sales in 6-Ks too, so that may be the same thing again.
+
+**So of all American filings one thing matters after the next opening: new shares are being sold.** That sentence now stands above the table the bot reads.
+
 ## A trap
 
 Letters between companies and the SEC (CORRESP, UPLOAD) had the strongest number of the whole table: wild shares -11.6% in twenty sessions, 927 cases, t -8.8, both halves. **Worthless.** The date in the SEC's list is the day the letter was sent; it is published weeks later, once the review is closed. Most of them ask the SEC to let a registration of new shares take effect, and that filing we trade already. Anybody who tests "all forms" from the quarterly lists should throw these two out first.
