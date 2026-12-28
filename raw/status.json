@@ -1,33 +1,33 @@
 {
- "at": "2026-12-28T23:32:37",
- "started": "2026-12-28T23:30:37",
- "code": "f331e6d87f",
+ "at": "2026-12-28T23:42:30",
+ "started": "2026-12-28T23:40:30",
+ "code": "bc09f380aa",
  "items_24h": {
-  "notices/AU": 301,
+  "notices/AU": 303,
   "notices/HK": 285,
-  "news/consumer-heat": 143,
+  "news/consumer-heat": 144,
   "notices/FR": 131,
   "notices/NORDIC": 130,
   "notices/JP": 113,
   "news/strikes": 91,
-  "news/supply-shocks": 83,
+  "news/supply-shocks": 85,
   "news/cyber": 62,
   "gnews-oil": 60,
   "news/Hong Kong AI shares lock-up January 2027": 58,
-  "news/oil-supply": 55,
+  "news/oil-supply": 56,
   "news/Turing AI data Chinese labs": 53,
   "news/trade-rules": 51,
+  "news/Cogent Communications asset sale": 50,
   "news/chips": 48,
-  "news/Cogent Communications asset sale": 46,
   "notices/TW": 45,
   "notices/NO": 42,
   "news/recalls": 41,
   "sec/8-K": 40,
   "gnews-roblox": 37,
+  "news/UKMTO tanker struck Hormuz": 35,
   "notices/KR": 34,
   "news/AfterQuery China sales": 33,
-  "news/datacenters": 33,
-  "reuters-business": 33
+  "news/UKMTO tanker struck": 33
  },
  "leads_24h": {
   "analysis/new": 1,
@@ -38,7 +38,7 @@
   "evaluated/filtered": 6,
   "evaluated/new": 1,
   "filing/reviewed": 4,
-  "official/new": 27,
+  "official/new": 28,
   "official/reviewed": 106,
   "recap_or_promo/reviewed": 1,
   "rumour/reviewed": 20,
@@ -141,44 +141,44 @@
    0.026
   ],
   "triage": [
-   2407,
-   0.637
+   2423,
+   0.642
   ]
  },
  "items_1h": {
-  "news/Cogent Communications asset sale": 46,
-  "notices/AU": 27,
-  "news/Cogent Communications CCOI refinancing": 17,
-  "notices/HK": 8,
-  "news/supply-shocks": 7,
-  "sec/4": 5,
+  "news/Cogent Communications asset sale": 50,
+  "news/Cogent Communications CCOI refinancing": 18,
+  "notices/AU": 15,
+  "news/UKMTO tanker struck Hormuz": 10,
+  "news/supply-shocks": 8,
+  "news/consumer-heat": 5,
+  "news/oil-supply": 5,
   "news/Cogent Communications lenders restructur": 4,
-  "news/UKMTO tanker struck Hormuz": 4,
-  "news/consumer-heat": 4,
-  "news/oil-supply": 4,
-  "notices/KR": 4,
-  "gnews-roblox": 3,
-  "news/Hormuz transits resume": 3,
-  "news/UKMTO tanker struck": 3,
+  "news/UKMTO tanker struck": 4,
   "news/chips": 3,
-  "gnews-oil": 2,
+  "gnews-roblox": 2,
   "news/Anthropic covered interest TeraWulf": 2,
   "news/FOMC December 9 hike": 2,
-  "news/Strategy repurchases STRD stock": 2,
+  "news/Nscale financing": 2,
   "news/TeraWulf notes pricing": 2,
+  "news/TeraWulf pricing senior secured notes": 2,
   "news/UKMTO tanker Hormuz": 2,
   "news/cyber": 2,
-  "news/outbreaks": 2,
+  "notices/HK": 2,
+  "sec/4": 2,
+  "gnews-oil": 1,
   "news/Blaize 8-K": 1,
+  "news/Core Scientific equity offering": 1,
+  "news/CoreWeave bonds / CoreWeave CDS": 1,
   "news/CoreWeave bonds yield": 1
  },
  "leads_1h": {
   "analysis/new": 1,
-  "official/new": 15
+  "official/new": 14
  },
  "decisions_1h": {
   "emergency_check": 1,
-  "inbox_imported": 5,
+  "inbox_imported": 4,
   "proposed": 1,
   "source_added": 3,
   "thesis_killed": 1,
@@ -190,7 +190,7 @@
    0.007
   ],
   "triage": [
-   100,
+   91,
    0.027
   ]
  },
@@ -201,7 +201,7 @@
  "missions_waiting": 3,
  "opus_queue": {
   "waiting": 1,
-  "oldest_hours": 3.1,
+  "oldest_hours": 3.2,
   "in_work": 0
  },
  "health": {},
@@ -403,7 +403,7 @@
  ],
  "allowance_usd": {
   "day": 25.69,
-  "left": 6.81,
+  "left": 6.8,
   "readers": 1.59,
   "explore": -0.09,
   "evaluate": 0.48,
@@ -436,7 +436,7 @@
   },
   "waiting": 1
  },
- "borrow_list": 19079,
+ "borrow_list": 19078,
  "borrow_lists_abroad": {
   "HK": 701,
   "T": 520,
