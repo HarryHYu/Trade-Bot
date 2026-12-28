@@ -53,4 +53,5 @@ def no_borrow_download(monkeypatch):
     monkeypatch.setattr(simbroker, "_uptick", {})
     monkeypatch.setattr(ledger, "_hist_failed", {})
     monkeypatch.setattr(market, "_down", [0, 0.0])
+    monkeypatch.setattr(market, "_called", {})
     monkeypatch.setattr(telegram, "send_later", lambda text, topic="Alerts": telegram.send(text, topic=topic))

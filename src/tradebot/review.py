@@ -10,7 +10,7 @@ from pathlib import Path
 
 from sqlalchemy import func
 
-from . import borrow, budget, hedge, ledger, scoreboard
+from . import borrow, budget, hedge, ledger, market, scoreboard
 from .broker import get_broker
 from .db import Decision, Item, Lead, Mission, Proposal, Thesis, select, session, utcnow
 from .llm import spend_by_key
@@ -165,7 +165,7 @@ def brief(hours: int = 24) -> str:
                for p in br.positions() if p["symbol"] != hedge.symbol()]
         if pos:
             pos.sort(key=lambda x: -x[2])
-            name = lambda x: f"{x[0]} {'long' if x[1] > 0 else 'short'} {_pct(x[2])}"
+            name = lambda x: f"{market.called(x[0])} {'long' if x[1] > 0 else 'short'} {_pct(x[2])}"
             longs = sum(x[1] > 0 for x in pos)
             L.append(f"\nHolding {len(pos)} ({longs} long, {len(pos) - longs} short), together {_usd(sum(x[3] for x in pos))}. "
                      + (f"Best {name(pos[0])}, worst {name(pos[-1])}." if len(pos) > 1 else name(pos[0]) + "."))
@@ -180,11 +180,11 @@ def brief(hours: int = 24) -> str:
         waiting = db.scalars(select(Proposal).where(Proposal.state == "approved", Proposal.role == "main").order_by(Proposal.id)).all()
         items = db.scalar(select(func.count()).select_from(Item).where(Item.observed_at >= since)) or 0
         read = db.scalar(select(func.count()).select_from(Decision).where(Decision.kind == "read_twice", Decision.ts >= since)) or 0
-        side = lambda p: "long" if p.side == "buy" else "short"
-        done = [f"  {p.symbol} {side(p)} {_usd(p.pnl_usd or 0)} ({WHY.get(p.exit_reason or '', p.exit_reason)})" for p in closed]
-        new = [f"  {p.symbol} {side(p)} ({_who(by.get(p.thesis_id))}): {textwrap.shorten(by[p.thesis_id].driver if p.thesis_id in by else p.rationale or '', 90, placeholder=' ...')}" for p in opened]
-        wait = [f"{p.symbol} {side(p)}" for p in waiting]
-        small = sorted({p.symbol for p in [*opened, *waiting] if borrow.paper_only(p.symbol, p.qty, p.entry_ref_price)})
+    side = lambda p: "long" if p.side == "buy" else "short"
+    done = [f"  {market.called(p.symbol)} {side(p)} {_usd(p.pnl_usd or 0)} ({WHY.get(p.exit_reason or '', p.exit_reason)})" for p in closed]
+    new = [f"  {market.called(p.symbol)} {side(p)} ({_who(by.get(p.thesis_id))}): {textwrap.shorten(by[p.thesis_id].driver if p.thesis_id in by else p.rationale or '', 90, placeholder=' ...')}" for p in opened]
+    wait = [f"{market.called(p.symbol)} {side(p)}" for p in waiting]
+    small = sorted({market.called(p.symbol) for p in [*opened, *waiting] if borrow.paper_only(p.symbol, p.qty, p.entry_ref_price)})
     for head, rows in (("Closed", done), ("Opened", new)):
         if rows:
             L.append(f"\n{head} {len(rows)}:\n" + "\n".join(rows[:6]) + (f"\n  and {len(rows) - 6} more" if len(rows) > 6 else ""))

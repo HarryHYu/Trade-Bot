@@ -3,6 +3,7 @@ Used for the 'already noticed?' check and the quant timing layer. Not used for o
 from __future__ import annotations
 
 import datetime as dt
+import re
 import statistics
 import time
 from collections.abc import Collection
@@ -178,6 +179,24 @@ def name(symbol: str) -> str:
 def _name(symbol: str) -> str:
     m = chart(symbol, range="1d")["meta"]
     return m.get("longName") or m["shortName"]
+
+
+_LEGAL = re.compile(r"(?i)[\s,]+(?:the|inc|incorporated|corp|corporation|co|company|companies|ltd|limited|plc|llc|lp|l\.p|n\.v|s\.a|s\.e|se|ag|holdings?|group|class [a-c]|common stock|joint stock)\.?$")
+
+
+_called: dict[str, str] = {}
+
+
+def called(symbol: str) -> str:
+    """For people: "TeraWulf (WULF)". A symbol alone, "2513.HK", says nothing to the owner. Without an answer from Yahoo it stays the symbol, until the next time."""
+    if symbol not in _called:
+        s = symbol if is_down() else " ".join(name(symbol).split())
+        if s == symbol:
+            return symbol
+        while (short := _LEGAL.sub("", s)) != s:
+            s = short
+        _called[symbol] = f"{s if len(s) <= 34 else s[:34].rsplit(' ', 1)[0]} ({symbol})"
+    return _called[symbol]
 
 
 def splits(symbol: str) -> list[tuple[dt.date, float]]:

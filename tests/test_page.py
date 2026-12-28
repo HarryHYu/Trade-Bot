@@ -4,7 +4,7 @@ import httpx
 import pytest
 import respx
 
-from tradebot import db, evaluate, execution, feed, brain, ledger, page
+from tradebot import db, evaluate, execution, feed, brain, ledger, market, page
 from test_pipeline import world  # noqa: F401
 
 API = "https://api.github.com/repos/HarryHYu/Trade-Bot"
@@ -118,3 +118,20 @@ def test_a_trade_no_real_account_of_this_size_could_place_says_so(world, monkeyp
 def test_the_daily_message_knows_a_closed_market():
     from tradebot import review
     assert not review._us_day(db.dt.date(2027, 1, 1)) and not review._us_day(db.dt.date(2027, 1, 2)) and review._us_day(db.dt.date(2027, 1, 4)) and review._us_day(db.dt.date(2026, 12, 31))
+
+
+@pytest.mark.parametrize("name, shown", [
+    ("TeraWulf Inc.", "TeraWulf (X)"), ("Knowledge Atlas Technology Joint Stock Company Limited", "Knowledge Atlas Technology (X)"), ("The Walt Disney Company", "The Walt Disney (X)"),
+    ("CVR Energy, Inc.", "CVR Energy (X)"), ("Company", "Company (X)"), ("X", "X"), ("Liberty All-Star Equity Fund", "Liberty All-Star Equity Fund (X)")])
+def test_people_read_names_not_symbols(monkeypatch, name, shown):
+    monkeypatch.setattr(market, "name", lambda s: name)
+    assert market.called("X") == shown
+
+
+def test_no_answer_about_a_name_is_not_remembered(monkeypatch):
+    monkeypatch.setattr(market, "_down", [9, __import__("time").time()])
+    monkeypatch.setattr(market, "name", lambda s: 1 / 0)
+    assert market.called("WULF") == "WULF"
+    monkeypatch.setattr(market, "_down", [0, 0.0])
+    monkeypatch.setattr(market, "name", lambda s: "TeraWulf Inc.")
+    assert market.called("WULF") == "TeraWulf (WULF)"

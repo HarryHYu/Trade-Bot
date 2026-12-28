@@ -80,3 +80,5 @@ For the account, at the sizes in use: +4.2% a year as counted so far, **+3.5%** 
 **What this does not show.** Daily prices only. Whether the share traded above the opening price before it fell, and how many shares would have been sold up there, is not known.
 
 Program: `bid_ban.py.txt`.
+
+**Whole shares.** A short must be a whole number of shares, too. That costs little here: with $10,000 the very wild ones have a middle price of $11 against about $140 a trade, 176 of 177 could be placed, and rounding down leaves 94% of the money at work (+12.4% on the money meant for them instead of +13.3%). In the calmer group ($79 a trade) 237 of 243 and 88%.
