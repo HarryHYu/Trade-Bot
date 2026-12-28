@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from tradebot import db, explore, feed, lookback
+from tradebot import db, explore, feed, lookback, page
 from tradebot.db import Decision, Item, Lead, Mission, kv_set, select, session, utcnow
 
 
@@ -66,6 +66,8 @@ def test_the_answers_stand_beside_what_the_desk_had_and_reach_the_director(monke
     monkeypatch.setattr(explore.depends, "alarms", lambda titles: [])
     text = explore._context()
     assert "WHAT WE SAW TOO LATE" in text and "ministry's list" in text
+    late = "\n".join(page._late())
+    assert "3 looked at in two weeks, a reason found for 3, and 1 could have been seen beforehand" in late and "**KNEW**" in late and "ministry's list" in late and "LATE" not in late and "None" not in late
     assert len(lookback.table()) == 3 and "Looking back" not in explore.recent_dossiers(utcnow() - dt.timedelta(days=1)) and not explore._stories()
 
 

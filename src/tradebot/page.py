@@ -11,7 +11,7 @@ from typing import Any
 
 from sqlalchemy import func
 
-from . import budget, cards, hedge, ledger, review, scoreboard
+from . import budget, cards, hedge, ledger, lookback, review, scoreboard
 from .broker import get_broker
 from .db import ApiUsage, Card, Decision, Item, Proposal, Thesis, select, session, utcnow
 
@@ -143,6 +143,19 @@ def _reasons() -> list[str]:
                          f"What happened: {_t(x['judgement'].get('actual_driver') or x['judgement'].get('notes'), 260)}") for x, ok in list(last.values())[:8]] + [""]
 
 
+def _late(days: int = 14) -> list[str]:
+    """Big moves of the last days that could have been seen before: what the evening's look-back found."""
+    rows = lookback.table(days)
+    if not rows:
+        return ["Nothing looked back at yet.", ""]
+    seen = [x for x in rows if x.get("known") in lookback.SEEN and len(x.get("proof") or "") > 15]
+    why = sum(x.get("known") != "UNKNOWN" for x in rows)
+    out = [f"Every evening the scouts ask why the day's biggest movers moved. {len(rows)} looked at in two weeks, a reason found for {why}, and {len(seen)} could have been seen beforehand.", ""]
+    said = {"DATED": "the date was fixed", "EARLIER": "it stood somewhere before", "LINKED": "it followed from something else"}
+    return out + [_entry(f"**{_t(x['symbol'])}**, {_when(x['day'])}: {_t(x.get('event'), 100)}", f"Why: {_t(x.get('reason'), 200)}", f"Could have been known, {said.get(x['known'], x['known'])}: {_t(x.get('proof'), 220)}",
+                         f"What we had: {_t(x.get('had'), 160)}") for x in seen[::-1][:8]] + [""]
+
+
 def _working() -> list[str]:
     L = [x.strip() for x in scoreboard.summary().splitlines() if "LIVE TEST" in x or "scored so far" in x] + [x.strip() for x in review.rule_record().splitlines()]
     L += [x.removeprefix("- ").capitalize() for x in ledger.picked_or_not(ledger._today(), settled=True)]
@@ -164,7 +177,7 @@ def _money() -> list[str]:
 
 PARTS: tuple[tuple[str, Callable[[], list[str]]], ...] = (
     ("", _account), ("What we hold", _holding), ("Closed in the last two weeks", _closed), ("Were our reasons right?", _reasons), ("Dates we are waiting for", _diary), ("What the scouts found lately", _found), ("Ideas of this week", _ideas),
-    ("Thrown away lately, and why", _thrown), ("Is any of it working?", _working), ("What it costs", _money))
+    ("Thrown away lately, and why", _thrown), ("Seen too late", _late), ("Is any of it working?", _working), ("What it costs", _money))
 
 
 def build() -> dict[str, str | bytes]:
