@@ -1,50 +1,51 @@
 {
- "at": "2026-12-28T07:23:11",
+ "at": "2026-12-28T07:53:11",
  "started": "2026-12-25T23:21:11",
  "code": "7ffd3c4c6d",
  "items_24h": {
-  "news/consumer-heat": 77,
+  "news/consumer-heat": 76,
   "news/cyber": 69,
-  "news/oil-supply": 49,
-  "news/supply-shocks": 46,
+  "news/oil-supply": 51,
+  "news/supply-shocks": 45,
   "news/box-office": 37,
+  "news/strikes": 37,
+  "news/trade-rules": 37,
   "news/chips": 36,
-  "news/trade-rules": 36,
-  "news/strikes": 31,
+  "gnews-oil": 33,
   "reuters-business": 29,
-  "gnews-oil": 26,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
   "news/recalls": 23,
-  "news/fda": 22,
-  "news/UKMTO tanker struck": 20,
-  "gnews-roblox": 19,
+  "gnews-roblox": 21,
+  "news/fda": 21,
+  "news/UKMTO tanker struck": 19,
   "news/Bass Pro Sportsman's Warehouse FTC": 18,
-  "news/ebola": 17,
-  "news/plant-outages": 16,
-  "news/IREN financing": 15,
+  "news/IREN financing": 18,
+  "news/ebola": 18,
+  "news/plant-outages": 17,
   "news/UKMTO tanker struck Hormuz": 14,
-  "news/MidCap Financial Investment Ares Capital": 13,
   "news/outbreaks": 13,
+  "news/MidCap Financial Investment Ares Capital": 12,
   "news/UKMTO tanker Hormuz": 12
  },
  "leads_24h": {
   "data/reviewed": 4,
   "evaluated/dismissed": 3,
-  "official/reviewed": 23,
+  "official/new": 3,
+  "official/reviewed": 24,
   "rumour/reviewed": 2,
   "witness/reviewed": 1
  },
  "decisions_24h": {
   "card_joined": 86,
-  "card_made": 140,
+  "card_made": 141,
   "card_read": 24,
   "card_repeat": 13,
-  "evaluated": 32,
+  "evaluated": 33,
   "lead_dismissed": 3,
   "proposed": 1,
-  "read_twice": 3,
+  "read_twice": 2,
   "thesis_opened": 1,
   "watch_rechecked": 1
  },
@@ -58,8 +59,8 @@
    0.272
   ],
   "evaluate": [
-   32,
-   1.091
+   33,
+   1.118
   ],
   "explore": [
    1339,
@@ -71,23 +72,23 @@
   ],
   "reader_a": [
    2,
-   0.068
+   0.056
   ],
   "reader_b": [
    2,
-   0.078
+   0.055
   ],
   "reader_card_a": [
    9,
-   1.017
+   1.048
   ],
   "reader_card_b": [
    9,
-   0.978
+   0.992
   ],
   "reader_choice": [
    3,
-   0.15
+   0.164
   ],
   "research": [
    3,
@@ -98,56 +99,80 @@
    0.006
   ],
   "triage": [
-   752,
-   0.232
+   778,
+   0.239
   ]
  },
  "items_1h": {
-  "news/cyber": 14,
-  "news/oil-supply": 5,
-  "news/short-reports": 5,
-  "news/chips": 4,
-  "news/collapses": 4,
-  "news/UKMTO tanker struck": 3,
-  "news/box-office": 3,
-  "gnews-oil": 2,
-  "gnews-roblox": 2,
+  "gnews-oil": 10,
+  "news/strikes": 8,
+  "news/oil-supply": 7,
+  "gnews-roblox": 4,
+  "news/short-reports": 4,
+  "news/IREN financing": 3,
+  "news/chips": 3,
+  "news/Avio golden power": 2,
+  "news/IREN Mackenzie financing": 2,
   "news/Megaspeed indictment": 2,
-  "news/UKMTO tanker struck Hormuz": 2,
+  "news/box-office": 2,
   "news/consumer-heat": 2,
-  "news/datacenters": 2,
-  "news/strikes": 2,
   "news/supply-shocks": 2,
-  "news/ByteDance data centre loans Johor": 1,
+  "news/Blaize reverse split ratio effective": 1,
   "news/Core Scientific 8-K": 1,
   "news/CoreWeave grace period": 1,
-  "news/CoreWeave loan pricing": 1,
   "news/Frontline fourth quarter results date": 1,
-  "news/Hormuz LNG tanker": 1,
+  "news/GRAIL Galleri coverage insurer": 1,
   "news/IREN Mackenzie": 1,
-  "news/IREN Mackenzie financing": 1,
-  "news/IREN at-the-market increase": 1,
-  "news/Nscale financing close": 1
+  "news/IREN convertible": 1,
+  "news/Icahn CVR Energy block": 1,
+  "news/JKM spot LNG weekly": 1,
+  "news/Nebius convertible notes offering": 1,
+  "news/Nscale financing close": 1,
+  "news/UKMTO tanker Hormuz": 1
  },
  "leads_1h": {
-  "official/reviewed": 1,
+  "official/new": 3,
+  "official/reviewed": 2,
   "rumour/reviewed": 1
  },
  "decisions_1h": {
   "card_joined": 1,
-  "evaluated": 2
+  "card_made": 1,
+  "card_read": 8,
+  "evaluated": 2,
+  "read_twice": 1
  },
  "spend_1h": {
   "evaluate": [
    2,
-   0.052
+   0.054
+  ],
+  "reader_a": [
+   1,
+   0.026
+  ],
+  "reader_b": [
+   1,
+   0.025
+  ],
+  "reader_card_a": [
+   3,
+   0.352
+  ],
+  "reader_card_b": [
+   3,
+   0.332
+  ],
+  "reader_choice": [
+   1,
+   0.065
   ],
   "triage": [
-   57,
+   61,
    0.018
   ]
  },
- "untriaged": 2,
+ "untriaged": 0,
  "missions_24h": {
   "done": 175,
   "failed: explore: model refused": 1
@@ -259,42 +284,42 @@
  ],
  "allowance_usd": {
   "day": 25.69,
-  "left": 23.12,
-  "readers": 5.14,
+  "left": 22.28,
+  "readers": 4.34,
   "explore": 4.72,
-  "evaluate": 1.52,
+  "evaluate": 1.5,
   "research": 9.24,
   "review": 1.28
  },
  "cards_24h": {
-  "made": 140,
+  "made": 141,
   "by": {
    "link": 41,
    "event": 13,
    "free": 26,
    "chain": 13,
    "theme": 6,
-   "sonnet": 36,
+   "sonnet": 37,
    "security": 5
   },
   "now": {
    "new": 35,
    "out": 35,
-   "ready": 56,
-   "read": 13,
+   "ready": 49,
+   "read": 21,
    "traded": 1
   },
   "empty": {
    "against": 1,
-   "settles": 35,
-   "size": 63,
-   "link": 28,
+   "settles": 36,
+   "size": 64,
+   "link": 29,
    "source": 25,
    "seen": 21
   },
-  "waiting": 109
+  "waiting": 102
  },
- "borrow_list": 18754,
+ "borrow_list": 18755,
  "disk_free_gb": 92.2,
  "errors_since_start": {
   "tradebot.collectors._safe_page:250 WARNING": 38,
