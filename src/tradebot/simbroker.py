@@ -222,6 +222,11 @@ def bid_ban(symbol: str) -> bool:
         return False                    # nothing known: the order goes as before
     before = [r for r in rows if r[0] < today]
     fell = lambda low, close: bool(low and close and low <= .9 * close)
+    try:                                # in the first minute today's row may still be missing: then the price itself shows the gap
+        quote(symbol)
+        rows.append((today, _own_px.get(symbol), None))
+    except Exception:
+        log.warning("no price of %s to see whether it may be sold short", symbol)
     if before and (any(fell(r[1], before[-1][2]) for r in rows if r[0] == today) or len(before) > 1 and fell(before[-1][1], before[-2][2])):
         _banned[symbol] = today
         return True

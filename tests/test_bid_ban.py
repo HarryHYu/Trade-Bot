@@ -29,6 +29,16 @@ def test_a_fall_of_ten_per_cent_bans_shorts_at_the_bid_until_the_next_evening(mo
     assert simbroker.bid_ban("BP.L") is False and simbroker.bid_ban("BTC-USD") is False and simbroker.bid_ban("2513.HK") is True
 
 
+def test_a_gap_is_seen_before_the_day_has_its_row(monkeypatch):
+    now = db.utcnow().replace(hour=16, minute=0)
+    monkeypatch.setattr(simbroker, "utcnow", lambda: now)
+    monkeypatch.setattr(market, "bars", lambda *a, **k: bars((2, 98, 100), (1, 97, 100)))
+    monkeypatch.setattr(simbroker, "quote", lambda s: simbroker._own_px.update({s: 89.0}) or 89.0)
+    assert simbroker.bid_ban("XYZ") is True and simbroker.bid_ban("XYZ") is True
+    monkeypatch.setattr(simbroker, "quote", lambda s: simbroker._own_px.update({s: 91.0}) or 91.0)
+    assert simbroker.bid_ban("ABC") is False
+
+
 def test_nothing_known_about_the_last_days_bans_nothing(monkeypatch):
     monkeypatch.setattr(market, "bars", lambda *a, **k: 1 / 0)
     assert simbroker.bid_ban("XYZ") is False and simbroker.short_may_fill("XYZ")
