@@ -551,5 +551,129 @@
    }
   },
   "thesis_id": 110
+ },
+ {
+  "id": "P20",
+  "subject": "3317.HK",
+  "question": "Falls 14% within 12 days (thesis #112, small)",
+  "kind": "probability",
+  "made": "2026-12-28",
+  "resolve_by": "2027-01-09",
+  "low": null,
+  "high": null,
+  "point": null,
+  "consensus": null,
+  "direction": null,
+  "probability": 0.56,
+  "notes": "",
+  "status": "open",
+  "actual": null,
+  "outcome": null,
+  "score": null,
+  "auto": {
+   "symbol": "3317.HK",
+   "op": "move_pct_le",
+   "level": 14.0,
+   "ref": 43.13999938964844,
+   "mode": "any",
+   "base": {
+    "day": "2026-12-28",
+    "close": 43.13999938964844
+   }
+  },
+  "thesis_id": 112
+ },
+ {
+  "id": "P21",
+  "subject": "CLW",
+  "question": "Rises 15% within 35 days (thesis #115, watch)",
+  "kind": "probability",
+  "made": "2026-12-28",
+  "resolve_by": "2027-02-01",
+  "low": null,
+  "high": null,
+  "point": null,
+  "consensus": null,
+  "direction": null,
+  "probability": 0.3,
+  "notes": "",
+  "status": "open",
+  "actual": null,
+  "outcome": null,
+  "score": null,
+  "auto": {
+   "symbol": "CLW",
+   "op": "move_pct_ge",
+   "level": 15.0,
+   "ref": 18.72800064086914,
+   "mode": "any",
+   "base": {
+    "day": "2026-12-24",
+    "close": 18.81999969482422
+   }
+  },
+  "thesis_id": 115
+ },
+ {
+  "id": "P22",
+  "subject": "APX.AX",
+  "question": "Rises 15% within 35 days (thesis #116, watch)",
+  "kind": "probability",
+  "made": "2026-12-28",
+  "resolve_by": "2027-02-01",
+  "low": null,
+  "high": null,
+  "point": null,
+  "consensus": null,
+  "direction": null,
+  "probability": 0.45,
+  "notes": "",
+  "status": "open",
+  "actual": null,
+  "outcome": null,
+  "score": null,
+  "auto": {
+   "symbol": "APX.AX",
+   "op": "move_pct_ge",
+   "level": 15.0,
+   "ref": 1.7949999570846558,
+   "mode": "any",
+   "base": {
+    "day": "2026-12-24",
+    "close": 1.7949999570846558
+   }
+  },
+  "thesis_id": 116
+ },
+ {
+  "id": "P23",
+  "subject": "3317.HK",
+  "question": "Falls 14% within 12 days (thesis #118, small)",
+  "kind": "probability",
+  "made": "2026-12-28",
+  "resolve_by": "2027-01-09",
+  "low": null,
+  "high": null,
+  "point": null,
+  "consensus": null,
+  "direction": null,
+  "probability": 0.56,
+  "notes": "",
+  "status": "open",
+  "actual": null,
+  "outcome": null,
+  "score": null,
+  "auto": {
+   "symbol": "3317.HK",
+   "op": "move_pct_le",
+   "level": 14.0,
+   "ref": 43.13999938964844,
+   "mode": "any",
+   "base": {
+    "day": "2026-12-28",
+    "close": 43.13999938964844
+   }
+  },
+  "thesis_id": 118
  }
 ]

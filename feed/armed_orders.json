@@ -3429,10 +3429,10 @@
   "level": 318.0,
   "keywords": [],
   "description": "Close below \u20b9318 (under the post-cut low of \u20b9326 and the November base of about \u20b9322) \u2192 short",
-  "status": "armed",
+  "status": "cancelled",
   "created": "2026-12-23 00:03:42.453343",
   "fired": null,
-  "note": ""
+  "note": "re-check: idea dropped"
  },
  {
   "id": 192,
@@ -3448,10 +3448,10 @@
    "falls"
   ],
   "description": "Headline containing Petronet + profit + falls \u2192 short; send back for a fast check of the efficiency-gain line",
-  "status": "armed",
+  "status": "cancelled",
   "created": "2026-12-23 00:03:42.453349",
   "fired": null,
-  "note": ""
+  "note": "re-check: idea dropped"
  },
  {
   "id": 193,
@@ -3467,10 +3467,10 @@
    "results"
   ],
   "description": "Headline containing Petronet + board meeting + results \u2192 re-check spot-price levels and set the entry before the print",
-  "status": "armed",
+  "status": "cancelled",
   "created": "2026-12-23 00:03:42.453351",
   "fired": null,
-  "note": ""
+  "note": "re-check: idea dropped"
  },
  {
   "id": 194,
@@ -3576,6 +3576,114 @@
   "description": "Strategy Inc reports that it has BOUGHT BACK STRD shares (a number above zero in the STRD row of its weekly 8-K), or says it will buy STRD next. Not enough: a table that shows a dash for STRD, buying of STRC only, dividends, or commentary. No buy if STRD is already up more than 12% on the news.",
   "status": "armed",
   "created": "2026-12-27 05:02:26.528326",
+  "fired": null,
+  "note": "134958"
+ },
+ {
+  "id": 200,
+  "thesis": 115,
+  "ticker": "CLW",
+  "direction": "long",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "evadale",
+   "force majeure"
+  ],
+  "description": "Smurfit Westrock tells customers it cannot deliver from Evadale. Buy Clearwater only if it is not already up more than 12% from $18.7 and the text speaks of weeks, not days.",
+  "status": "armed",
+  "created": "2026-12-28 15:41:32.409046",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 201,
+  "thesis": 115,
+  "ticker": "CLW",
+  "direction": "long",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "evadale",
+   "restart"
+  ],
+  "description": "News on the restart. Buy only if the restart is put off beyond the end of January or one of the two paper machines is damaged. A restart in the first half of January ends the idea.",
+  "status": "armed",
+  "created": "2026-12-28 15:41:32.409054",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 202,
+  "thesis": 115,
+  "ticker": "CLW",
+  "direction": "long",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "evadale",
+   "clearwater"
+  ],
+  "description": "Trade press or the company links the outage to Clearwater. Check whether tons or prices are named; not enough: a mere comment.",
+  "status": "armed",
+  "created": "2026-12-28 15:41:32.409055",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 203,
+  "thesis": 116,
+  "ticker": "APX.AX",
+  "direction": "long",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "afterquery",
+   "china"
+  ],
+  "description": "AfterQuery (at least $50 million a year from Chinese labs, by a press estimate) says it stops selling to China. Buy Appen only if it is not already up more than 12% from A$1.80. A mere repetition of the letters of December does not count.",
+  "status": "armed",
+  "created": "2026-12-28 16:01:41.798670",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 204,
+  "thesis": 116,
+  "ticker": "APX.AX",
+  "direction": "long",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "turing",
+   "chinese labs"
+  ],
+  "description": "Turing says it stops selling to Chinese labs. Same condition. A mere repetition of the letters of December does not count.",
+  "status": "armed",
+  "created": "2026-12-28 16:01:41.798683",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 205,
+  "thesis": 116,
+  "ticker": "APX.AX",
+  "direction": "long",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "appen",
+   "congress"
+  ],
+  "description": "Somebody names Appen together with the House committee. If the committee turns on Appen itself, the idea is dead; if a paper names it as the winner, check whether the price has moved already.",
+  "status": "armed",
+  "created": "2026-12-28 16:01:41.798686",
   "fired": null,
   "note": ""
  }
