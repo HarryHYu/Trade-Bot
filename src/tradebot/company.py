@@ -61,7 +61,7 @@ def find(name: str) -> list[dict[str, str]]:
     funds = {x["symbol"] for x in q if x.get("quoteType") == "ETF"} if not re.search(r"(?i)\b(etf|fund|trust|index)\b", name) else set()
     want = _key(name)
     # A share before a fund, then the name with the fewest words that nobody said ("BASE" is BASE, Inc., not the Invesco DB Base Metals Fund), then the main listing.
-    odd = lambda x: 0 if x["symbol"].split(".")[0] == name.strip().upper() else min(len(_key(x["name"]) - want), 3) if want and want <= _key(x["name"]) else 4
+    odd = lambda x: 0 if x["symbol"].split(".")[0] == name.strip() else min(len(_key(x["name"]) - want), 3) if want and want <= _key(x["name"]) else 1 if x is out[0] else 4
     return sorted(out, key=lambda x: (x["symbol"] in funds, bool(_SIDE.search(x["symbol"])) + ("OTC" in x["where"].upper()), odd(x)))
 
 
@@ -128,10 +128,19 @@ def money(x: float) -> str:
     return f"${x:,.0f}"
 
 
+def _days(symbol: str, back: str) -> list[dict[str, Any]]:
+    """Daily prices under the day of their own exchange: Sydney opens at 23:00 UTC of the day before."""
+    from zoneinfo import ZoneInfo
+
+    from .simbroker import _exchange
+    tz = ZoneInfo((_exchange(symbol) or ("UTC",))[0])
+    return [x | {"t": max(x["t"], x["t"].replace(tzinfo=dt.UTC).astimezone(tz).replace(tzinfo=None))} for x in market.bars(symbol, back)]
+
+
 def size(symbol: str) -> dict[str, Any]:
     """In dollars: value, sales, profit, cash, debt, with their days. `value` is left out where the count of shares and the price do not belong together."""
     from .simbroker import fx_to_usd
-    b = market.bars(symbol, "3mo")
+    b = _days(symbol, "3mo")
     try:
         got = reported(symbol)
     except LookupError:                       # the price alone is still worth having
@@ -167,13 +176,17 @@ def company(name_or_symbol: str, since: str = "", amount_usd: float | None = Non
     """What the tool answers. `amount_usd`: the money at stake, set against sales, value and a day's trading; in another `currency` if one is named."""
     from .readers import quote
     asked, found = " ".join((name_or_symbol or "").split()), []
-    if " " in asked and len(m := re.findall(r"(?<![\w.])[A-Z0-9]{1,10}\.[A-Z]{1,3}(?![\w.])", asked)) == 1:        # "TYM 002900.KS"
+    if " " in asked and len(m := re.findall(r"(?<![\w.])[A-Z0-9]{2,10}\.[A-Z]{1,3}(?![\w.])", asked)) == 1:        # "TYM 002900.KS"
         asked = m[0]
     symbol = asked.upper() if _SYMBOL.fullmatch(asked.upper()) and (asked.isupper() or "." in asked or any(ch.isdigit() for ch in asked)) else ""
     if symbol:
-        try:
-            market.bars(symbol, "5d")
-        except LookupError:                      # no such symbol, or nothing trades under it ("BMW" is BMW.DE): then it is a name
+        for symbol in dict.fromkeys((symbol, re.sub(r"\.([A-Z])$", r"-\1", symbol))):      # BRK.B is BRK-B at Yahoo
+            try:
+                market.bars(symbol, "5d")
+                break
+            except LookupError:                  # no such symbol, or nothing trades under it ("BMW" is BMW.DE): then it is a name
+                pass
+        else:
             symbol = ""
     if not symbol:
         try:
@@ -215,7 +228,7 @@ def company(name_or_symbol: str, since: str = "", amount_usd: float | None = Non
     if since:
         try:
             day = dt.date.fromisoformat(since[:10])
-            old = b if b[0]["t"].date() < day else market.bars(symbol, "2y")
+            old = b if b[0]["t"].date() < day else _days(symbol, "2y")
             before = [x for x in old if x["t"].date() < day]
             L.append(f"{since[:10]} is further back than the prices looked at" if not before else f"no price yet from {since[:10]} or later: the last one is of {b[-1]['t']:%Y-%m-%d}" if before[-1] is b[-1] else
                      f"since the last close before {since[:10]}: {(c[-1] / before[-1]['c'] - 1) * 100:+.1f}% (close of {before[-1]['t']:{'%d %b' if old is b else '%d %b %Y'}} to {b[-1]['t']:%d %b})")

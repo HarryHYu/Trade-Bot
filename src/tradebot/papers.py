@@ -105,7 +105,8 @@ _lock = threading.Lock()
 
 def clean(text: str) -> str:
     """One way of writing for one word: joined letters (\ufb01), full-width figures and Korean in pieces are the same words to whoever looks for them."""
-    return re.sub("[\u00ad\u200b-\u200d\ufeff]", "", unicodedata.normalize("NFKC", text))
+    text = re.sub(r"(?<=\d)(?=[\u00b2\u00b3\u00b9\u00bc-\u00be\u2070-\u209c\u2150-\u215f\u2460-\u24ff\u2776-\u2793])", " ", text)     # 5½ is not 51/2, and a footnote sign is no figure of the number before it
+    return re.sub("[\u00ad\u200b-\u200d\ufeff]", "", "".join(unicodedata.normalize("NFKC", text[i:i + 100_000])[:400_000] for i in range(0, len(text), 100_000))).replace("\u2044", "/")
 
 
 def _chapters(url: str, seconds: float = 40) -> tuple[str, str] | None:
@@ -211,7 +212,9 @@ def passages(text: str, find: str, start: int = 0, room: int = 9000, around: int
     if article and any(_places(article.translate(_CURLY), w)[0] for w in wanted):
         rest = [f"'{w[:80]}'" for w in wanted if not _places(article.translate(_CURLY), w)[0] and _places(text.translate(_CURLY), w)[0]]
         around_it = f" Not in the article but on the page around it: {', '.join(rest)} (ask for it alone)." if rest else ""
-        text = article
+        more = [f"'{w[:80]}' {n} times" for w in wanted if (n := len(_places(text.translate(_CURLY), w)[0])) > 2 * len(_places(article.translate(_CURLY), w)[0]) > 0]
+        around_it += f" The whole page has {', '.join(more)}: it follows after the article." if more else ""
+        text = f"{article}\n[the whole page:]\n{text}" if more else article
     plain = text.translate(_CURLY)
     hits: list[int] = []
     told = []

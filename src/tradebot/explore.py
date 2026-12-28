@@ -54,8 +54,11 @@ def news_search(q: str, country: str = "US", days: int = 0, n: int = 15) -> str:
         if some > len(words) or (some < len(words) and re.search(r'["():]|\bOR\b', q)):
             continue
         ask = " ".join(words[:some])
-        if out := _news(ask, at, days, n):
+        out = _news(ask, at, days, n)
+        if any(x.startswith("-") for x in out):
             return "\n".join(([] if some == len(words) else [f"(nothing holds all {len(words)} words; this is what '{ask}' brings)"]) + out)
+        if out:                                 # only "(bing failed" or "(google failed"
+            return "\n".join(out) + "\nNot every search engine answered: that is no sign that nothing happened. Ask again later."
     own = "" if EDITIONS[at].startswith("en") else ", and in this country in its own language"
     return f"no results in {at}{f' in {days} days' if days else ''}. That does not say that nothing happened: a paper must hold every word you give, so give two or three{own}."
 
@@ -66,14 +69,20 @@ def _news(q: str, at: str, days: int, n: int) -> list[str]:
     try:
         r = httpx.get("https://www.bing.com/news/search", params={"q": q, "format": "rss"} | ({"cc": at, "setmkt": f"{lang[:2]}-{at}"} if at != "US" else {}) | ({"qft": f'interval="{7 if days == 1 else 8 if days <= 7 else 9}"'} if days else {}),
                       headers=UA, timeout=20)
+        r.raise_for_status()
         for e in feedparser.parse(r.text).entries[:n]:
             link = urllib.parse.parse_qs(urllib.parse.urlparse(e.get("link", "")).query).get("url", [e.get("link", "")])[0]
             out.append(f"- {e.get('published', '')[:16]} | {e.get('title', '')} | {link}")
     except Exception as ex:
         out.append(f"(bing failed: {ex})")
     url = "https://news.google.com/rss/search?" + urllib.parse.urlencode({"q": q + (f" when:{days}d" if days else ""), "hl": lang, "gl": at, "ceid": f"{at}:{_CEID.get(lang, lang.split('-')[0])}"})
-    for e in feedparser.parse(httpx.get(url, headers=UA, timeout=20).text).entries[:n]:
-        out.append(f"- {e.get('published', '')[:16]} | {e.get('title', '')} | (google redirect, search the title to open)")
+    try:
+        g = httpx.get(url, headers=UA, timeout=20)
+        g.raise_for_status()
+        for e in feedparser.parse(g.text).entries[:n]:
+            out.append(f"- {e.get('published', '')[:16]} | {e.get('title', '')} | (google redirect, search the title to open)")
+    except Exception as ex:
+        out.append(f"(google failed: {type(ex).__name__})")
     return out
 
 

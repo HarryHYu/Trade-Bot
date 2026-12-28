@@ -1,5 +1,6 @@
 """What four scouts were told wrongly on 28 December 2026: a refused page counted as a paper without the word, a list that had begun anew as a holiday, too many words as no news."""
 import datetime as dt
+import time
 
 import httpx
 import pytest
@@ -214,7 +215,7 @@ def test_the_word_search_shows_the_sentence_of_the_best_hits(monkeypatch):
 
 
 def test_a_name_with_its_symbol_and_a_day_long_ago(monkeypatch):
-    day = utcnow()
+    day = utcnow().replace(hour=0)
     long = [{"t": day - dt.timedelta(days=500 - n), "c": 10.0 + n / 100, "v": 1} for n in range(500)]
     monkeypatch.setattr(market, "bars", lambda s, r="3mo", i="1d": long if r == "2y" else long[-60:] if s == "002900.KS" else 1 / 0)
     monkeypatch.setattr(company, "size", lambda s: {"bars": long[-60:]})
@@ -264,3 +265,46 @@ def test_headlines_about_a_customer(monkeypatch):
 def test_the_table_of_customers_is_there():
     t = depends.table()
     assert t["SK Hynix"]["FORM"][0] > 20 and len(t) > 150 and all(0 < v[0] <= 100 for who in t.values() for v in who.values())
+
+
+def test_fractions_and_footnote_signs_keep_their_numbers():
+    assert papers.clean("5\u00bd% Notes, $5.2\u00b9 billion, 1,234\u00b2, 100\u2460, 25 m\u00b2") == "5 1/2% Notes, $5.2 1 billion, 1,234 2, 100 1, 25 m2"
+    t0 = time.time()
+    papers.clean("\ufdfa" * 1_000_000)
+    assert time.time() - t0 < 5
+
+
+def test_a_legal_form_is_no_symbol_and_class_shares_are_found(monkeypatch):
+    asked = []
+    monkeypatch.setattr(company, "find", lambda n, *a, **k: asked.append(n) or [])
+    monkeypatch.setattr(market, "bars", lambda s, *a, **k: [{"t": dt.datetime(2026, 12, 23), "c": 1.0, "v": 1}] if s == "BRK-B" else (_ for _ in ()).throw(LookupError(s)))
+    company.company("Banco Santander S.A")
+    assert asked == ["Banco Santander S.A"]
+    monkeypatch.setattr(company, "size", lambda s: {"bars": [{"t": dt.datetime(2026, 12, 23), "c": 1.0, "v": 1}] * 3})
+    monkeypatch.setattr(market, "name", lambda s: s)
+    assert company.company("BRK.B").startswith("BRK-B")
+
+
+def test_sydney_trades_under_its_own_day(monkeypatch):
+    monkeypatch.setattr(market, "bars", lambda s, *a, **k: [{"t": dt.datetime(2026, 12, 23, 23), "c": 1.0, "v": 1}, {"t": dt.datetime(2026, 12, 24, 14, 30), "c": 1.0, "v": 1}])
+    assert [x["t"].day for x in company._days("BHP.AX", "3mo")][0] == 24 and [x["t"].day for x in company._days("IBM", "3mo")] == [23, 24]
+
+
+def test_kinds_of_paper_may_come_as_one_word(monkeypatch):
+    seen = []
+    monkeypatch.setattr(datatools, "_efts", lambda ask, turns=3: seen.append(ask.get("forms")) or {"hits": [], "total": {"value": 0}})
+    datatools.sec_search('"x y"', forms="8-K, 10-Q")
+    assert seen[0] == "8-K,10-Q"
+
+
+def test_a_swedish_word_is_found_in_capitals(tmp_path, monkeypatch):
+    db.init_db(f"sqlite:///{tmp_path}/n.db")
+    with session() as s:
+        s.add(Item(source="notices/NORDIC", external_id="1", title="Bolaget AB: \u00c5TERKALLELSE AV PROGNOS", url="https://x", text="", meta={"company": "Bolaget"}, published_at=utcnow(), observed_at=utcnow()))
+    assert len(notices._filed("NORDIC", ["\u00e5terkallelse"], 3)) == 1
+
+
+def test_search_engines_that_are_down_are_no_empty_result(monkeypatch):
+    monkeypatch.setattr(explore.httpx, "get", lambda *a, **k: httpx.Response(503, text="busy", request=httpx.Request("GET", "https://x")))
+    out = explore.news_search("two words")
+    assert "Not every search engine answered" in out and "no results" not in out

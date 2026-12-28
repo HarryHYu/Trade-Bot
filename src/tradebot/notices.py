@@ -165,8 +165,9 @@ def _filed(board: str, want: list[str], days: int) -> list[Row]:
 
     from .db import Item, select, session, utcnow
     ask = select(Item.title, Item.url, Item.published_at, Item.observed_at, Item.meta, Item.text).where(Item.source == f"notices/{board}", Item.observed_at >= utcnow() - dt.timedelta(days=days))
-    if want:
-        ask = ask.where(or_(*(x.icontains(w, autoescape=True) for w in want for x in (Item.title, Item.text))))
+    if want:                                    # the database knows small and capital letters of English only
+        forms = {f for w in want for f in (w, w.lower(), w.upper(), w.capitalize())}
+        ask = ask.where(or_(*(x.icontains(w, autoescape=True) for w in forms for x in (Item.title, Item.text))))
     with session() as db:
         found = db.execute(ask.order_by(Item.id.desc()).limit(600)).all()
     out = []
@@ -176,7 +177,7 @@ def _filed(board: str, want: list[str], days: int) -> list[Row]:
         inside = next((m for w in want if w.lower() not in f"{who} {title}".lower() and (m := re.search(re.escape(w), text or "", re.I))), None)
         if inside and board != "TW":                     # the word stands in the paper, not in its headline: show where
             title += f" [in the paper: ...{' '.join(text[max(inside.start() - 80, 0):inside.end() + 120].split())}...]"
-        out.append((f"{published or observed:%Y-%m-%d}", who, title, url or ""))
+        out.append((f"{(published or observed).replace(tzinfo=dt.UTC).astimezone(ZoneInfo(HOME.get(board) or ZONES[board])):%Y-%m-%d}", who, title, url or ""))
     return out
 
 
@@ -197,7 +198,7 @@ def company_notices(country: str, words: str = "", days: int = 2) -> str:
         filed = [r for r in _filed(at, want, days) if (r[1], " ".join(r[2].split(" [in the paper: ")[0].split())[:80]) not in seen]
     except Exception as e:
         log.warning("notices on file for %s: %s", at, e)
-        filed = []
+        filed, shut = [], shut + "The desk's own file could not be read now, so older days are missing. "
     if not live and not filed:
         return shut + (f"Nothing on file with {' or '.join(want)} either. " if want and shut else "") + ("" if shut else f"{at}: the list is empty at this hour (some begin anew every morning) and nothing "
                        f"{'with ' + ' or '.join(want) + ' ' if want else ''}is on file from the last {days} day(s). That is no sign that nothing happened.") + " Try another country, or news_search with country."
@@ -214,6 +215,7 @@ def company_notices(country: str, words: str = "", days: int = 2) -> str:
 # ---------- every notice comes in by itself ----------
 # Until 28 December 2026 a notice was seen only if a scout happened to ask for that country on that day, and the Korean list holds the last fifty only.
 ZONES = {"JP": "Asia/Tokyo", "KR": "UTC", "TW": "Asia/Taipei", "HK": "Asia/Hong_Kong", "AU": "Australia/Sydney", "NO": "UTC", "NORDIC": "Europe/Stockholm", "GB": "Europe/London", "BR": "America/Sao_Paulo", "FR": "UTC"}
+HOME = {"KR": "Asia/Seoul", "NO": "Europe/Oslo", "FR": "Europe/Paris"}      # these lists are written in UTC, but a day is a day of their own exchange
 _FORMATS = ("%Y-%m-%d %H:%M", "%Y-%m-%dT%H:%M", "%d %b %Y %H:%M", "%d %b %Y %I:%M %p", "%d/%m/%Y %H:%M", "%d/%m/%Y %I:%M %p", "%Y-%m-%d")
 OPENED, PATIENCE = 30, 240                       # papers opened per board and turn, and seconds given to them; what is left over is still on the list a quarter of an hour later
 

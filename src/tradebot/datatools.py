@@ -152,7 +152,7 @@ def options_implied_move(symbol: str, event_date: str) -> str:
 
 def sec_search(q: str, days: int = 14, forms: list[str] | None = None, start: int = 0) -> str:
     """Every paper filed with the SEC that holds these exact words, newest first, one line a company."""
-    today = utcnow().date()
+    today, forms = utcnow().date(), re.split(r"[,;]\s*", forms) if isinstance(forms, str) else forms
     ask = {"q": q, "dateRange": "custom", "startdt": (today - dt.timedelta(days=max(1, min(int(days), 3650)))).isoformat(), "enddt": today.isoformat(), "from": max(0, int(start))} | ({"forms": ",".join(forms)} if forms else {})
     d = _efts(ask)
     if d is None:
@@ -224,7 +224,7 @@ def _by_company(hits: list[dict[str, Any]], said: dict[str, str] | None = None) 
     rows = sorted(by.items(), key=lambda x: max(r["day"] for r in x[1]), reverse=True)
     out = []
     for who, v in sorted(rows, key=lambda x: not any(r["url"] in (said or {}) for r in x[1])):         # those whose sentence was looked up come first
-        r = max(v, key=lambda r: r["day"])
+        r = max(v, key=lambda r: (r["url"] in (said or {}), r["day"]))         # the address of the paper that the sentence is from
         out.append(f"- {r['day']} | {who} | {r['what']} | {r['url']}" + (f" (and {len(v) - 1} more of its papers)" if len(v) > 1 else "") + next(("\n" + said[x["url"]] for x in v if said and x["url"] in said), ""))
     return out
 
