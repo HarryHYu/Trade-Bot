@@ -78,10 +78,13 @@ def gdelt_search(q: str, timespan: str = "3d", n: int = 25) -> str:
                      for a in arts) or "no results"
 
 
-def fetch_url(url: str, start: int = 0) -> str:
-    """Readable text of a page plus its outbound links, so the explorer can follow them."""
+def fetch_url(url: str, start: int = 0, find: str = "") -> str:
+    """Readable text of a page plus its outbound links, so the explorer can follow them. With `find` only the places where those words stand."""
     import trafilatura
     from lxml import html as lh
+    if find:
+        r, text = papers.whole(url)
+        return f"URL: {r}\n\n{papers.passages(text, find, start)}"
     r = papers.fetch(url)
     if r.content[:1024].lstrip()[:5] == b"%PDF-":
         text = papers.pdf_text(r.content)
@@ -120,8 +123,8 @@ EXPLORER_TOOLS: list[dict[str, Any]] = [
      "input_schema": {"type": "object", "properties": {"q": {"type": "string"}, "country": {"type": "string"}, "days": {"type": "integer"}}, "required": ["q"]}},
     {"name": "gdelt_search", "description": "GDELT worldwide news search (all languages, local outlets). Slow and often out of order: news_search with country is better. timespan like 1d, 3d, 2w.",
      "input_schema": {"type": "object", "properties": {"q": {"type": "string"}, "timespan": {"type": "string"}}, "required": ["q"]}},
-    {"name": "fetch_url", "description": "Read any web page: returns its text and its outbound links. Follow links that look like primary sources or new leads. Use start to page long pages.",
-     "input_schema": {"type": "object", "properties": {"url": {"type": "string"}, "start": {"type": "integer"}}, "required": ["url"]}},
+    {"name": "fetch_url", "description": "Read any web page or PDF: returns its text and its outbound links. Follow links that look like primary sources or new leads. " + datatools.FIND + " Without find: page by page with start.",
+     "input_schema": {"type": "object", "properties": {"url": {"type": "string"}, "find": {"type": "string"}, "start": {"type": "integer"}}, "required": ["url"]}},
     {"name": "steam_players", "description": "Current concurrent players for a Steam app id.",
      "input_schema": {"type": "object", "properties": {"appid": {"type": "integer"}}, "required": ["appid"]}},
     pulse.TOOL,
@@ -134,6 +137,8 @@ _FUNCS = {"news_search": news_search, "gdelt_search": gdelt_search, "fetch_url":
 
 
 def run_tool(name: str, inp: dict[str, Any]) -> str:
+    if name == "sec_document":
+        inp = {"length": 11000} | inp            # what is cut off below would be missed for good: the next page begins after it
     out = _FUNCS[name](**inp) if name in _FUNCS else datatools.run(name, inp)
     return out[:12000]   # keeps Haiku under its 100k-token price step
 
@@ -203,7 +208,7 @@ NOT limited to it: dig very deep. Cover the main ground first (the key facts, nu
 follow the rabbit holes: open the links in what you read, chase primary sources (company announcements, filings,
 government and regulator pages, official data, trackers, local press, niche communities), and pull on anything
 surprising even if it leads somewhere new. Search many different phrasings, and in the language of the place where it happens (`news_search` with
-`country` and `days`, `company_notices`); use fetch_url on the best results and follow their links, PDFs too. Note every listed company that is touched, on any exchange, and how. If it is touched
+`country` and `days`, `company_notices`); use fetch_url on the best results and follow their links, PDFs too. In a long report never turn pages: `find` takes you to the passage. Note every listed company that is touched, on any exchange, and how. If it is touched
 through another company as its supplier, customer, lender, landlord or owner, look up how much: which share of its own
 sales, loans or profit hangs on that company, with the source. If you cannot find it, write "size not found"; never
 estimate it. For a rival, name the product or market where the two compete. Do not stop at the big name: put the companies along the chain through

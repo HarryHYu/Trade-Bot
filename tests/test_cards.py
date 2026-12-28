@@ -923,6 +923,9 @@ def test_the_ruler_sets_the_money_against_the_company(monkeypatch):
     said = company.company("GLUE.DE", (day - dt.timedelta(days=4)).strftime("%Y-%m-%d"), 5e6)
     assert "sales of twelve months $100 million" in said and "5% of its yearly sales" in said and "market value $236 million" in said and "since the last close before" in said
     assert "sales of the year" not in said and "yearly sales $100 million" in company.short("GLUE.DE")
+    said = company.company("GLUE.DE", amount_usd=4e8, currency="eur")
+    assert "400,000,000 EUR = $500 million is " in said and "days of its ordinary trading" in said and "5e+02% of its yearly sales" not in said
+    assert "no exchange rate for POUNDS" in company.company("GLUE.DE", amount_usd=4e8, currency="pounds")
 
 
 def test_no_market_value_where_a_us_share_stands_for_several(monkeypatch):

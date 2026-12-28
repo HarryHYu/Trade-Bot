@@ -154,8 +154,8 @@ def short(symbol: str, since: dt.date | None = None) -> str:
     return ", ".join(L)
 
 
-def company(name_or_symbol: str, since: str = "", amount_usd: float | None = None) -> str:
-    """What the tool answers. `amount_usd`: the money at stake, set against sales and value."""
+def company(name_or_symbol: str, since: str = "", amount_usd: float | None = None, currency: str = "") -> str:
+    """What the tool answers. `amount_usd`: the money at stake, set against sales, value and a day's trading; in another `currency` if one is named."""
     from .readers import quote
     asked, found = " ".join((name_or_symbol or "").split()), []
     symbol = asked.upper() if _SYMBOL.fullmatch(asked.upper()) and (asked.isupper() or "." in asked or any(ch.isdigit() for ch in asked)) else ""
@@ -180,10 +180,21 @@ def company(name_or_symbol: str, since: str = "", amount_usd: float | None = Non
     one = [f"1% of its {w} is {money(s[k] / 100)}" for k, w in (("sales", "yearly sales"), ("value", "market value")) if s.get(k, 0) > 0]
     if one:
         L.append("; ".join(one))
+    try:
+        q = quote(symbol)
+    except Exception:
+        q = False                                # not asked, which is not the same as "too little trading"
     if amount_usd:
-        part = [f"{100 * amount_usd / s[k]:.2g}% of its {w}" for k, w in (("sales", "yearly sales"), ("value", "market value")) if s.get(k, 0) > 0]
-        if part:
-            L.append(f"{money(float(amount_usd))} is " + " and ".join(part))
+        cur, usd = (currency or "USD").strip().upper(), float(amount_usd)
+        try:
+            usd *= rate(cur) if re.fullmatch(r"[A-Z]{3}", cur) else 1 / 0
+        except Exception:
+            L.append(f"no exchange rate for {cur}: give the amount in dollars, or the currency as three letters (EUR, JPY, GBP)")
+        else:
+            part = [f"{x:.0f}% of its {w}" if (x := 100 * usd / s[k]) >= 10 else f"{x:.2g}% of its {w}" for k, w in (("sales", "yearly sales"), ("value", "market value")) if s.get(k, 0) > 0]
+            part += [f"{d:.0f} days of its ordinary trading" if (d := usd / q[1]["dv"]) >= 10 else f"{d:.1g} days of its ordinary trading"] if q else []
+            if part:
+                L.append((f"{float(amount_usd):,.0f} {cur} = " if cur != "USD" else "") + f"{money(usd)} is " + ", ".join(part))
     c = [x["c"] for x in b]
     back = lambda n: f"{(c[-1] / c[-1 - n] - 1) * 100:+.1f}% in {n} session{'s' if n > 1 else ''}" if len(c) > n else ""
     L.append(f"price {c[-1]:.4g} on {b[-1]['t']:%Y-%m-%d}: " + ", ".join(x for x in map(back, (1, 5, 20, 60)) if x))
@@ -193,17 +204,14 @@ def company(name_or_symbol: str, since: str = "", amount_usd: float | None = Non
             L.append(f"since the last close before {since[:10]}: {(c[-1] / before[-1]['c'] - 1) * 100:+.1f}%" if before else f"{since[:10]} is further back than the prices looked at")
         except ValueError:
             L.append("since: give a day as YYYY-MM-DD")
-    try:
-        q = quote(symbol)
+    if q is not False:
         L.append(f"trades {money(q[1]['dv'])} a day, an ordinary day moves it {q[1]['swing']:.1f}%" if q else "too little trading, too low a price or too short a history for the desk to buy it: name it all the same")
-    except Exception:
-        pass
     if len(found) > 1:
         L.append("others of that name: " + "; ".join(f"{x['symbol']} {x['name']} ({x['where']})" for x in found[1:5]))
     return "\n".join(L)
 
 
 TOOL = {"name": "company", "description": "The ruler. For any listed company in the world, by name or Yahoo symbol: its symbol, market value, yearly sales, profit, cash and debt in dollars, what 1% of it is, what the "
-        "price has done, and whether the desk can trade it. Give amount_usd to have the money at stake set against its sales and value, and since (YYYY-MM-DD) for the move since the news. Costs nothing: use it "
+        "price has done, and whether the desk can trade it. Give amount_usd to have the money at stake set against its sales, its value and a day of its trading (an amount in another money: add currency, e.g. EUR), and since (YYYY-MM-DD) for the move since the news. Costs nothing: use it "
         "for every company on the way, to find the one that is hit hardest for its size.",
-        "input_schema": {"type": "object", "properties": {"name_or_symbol": {"type": "string"}, "since": {"type": "string"}, "amount_usd": {"type": "number"}}, "required": ["name_or_symbol"]}}
+        "input_schema": {"type": "object", "properties": {"name_or_symbol": {"type": "string"}, "since": {"type": "string"}, "amount_usd": {"type": "number"}, "currency": {"type": "string"}}, "required": ["name_or_symbol"]}}

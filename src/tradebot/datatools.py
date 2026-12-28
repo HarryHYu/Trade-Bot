@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import html
 import json
 import re
 import time
@@ -13,7 +14,7 @@ import httpx
 
 from .config import get_settings
 from .db import utcnow
-from . import filings, market
+from . import filings, market, papers
 
 UA_BROWSER = {"User-Agent": "Mozilla/5.0"}
 
@@ -56,15 +57,23 @@ def sec_filings(ticker: str, since: str | None = None, forms: list[str] | None =
     return json.dumps({"company": r.get("name"), "cik": cik, "filings": out})
 
 
-def sec_document(url: str, start: int = 0, length: int = 15000) -> str:
-    """Plain text of an SEC document (8-K, 10-Q, 13D...). Page through with start."""
+@lru_cache(maxsize=3)
+def _sec_text(url: str, hour: int) -> str:
+    """The words of one SEC paper, kept for an hour: whoever looks for a word in it looks for a second one."""
+    r = httpx.get(url, headers=_sec_headers(), timeout=60)
+    r.raise_for_status()
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", r.text))).strip()
+
+
+def sec_document(url: str, start: int = 0, find: str = "", length: int = 15000) -> str:
+    """Plain text of an SEC document (8-K, 10-Q, 13D...). Page through with start, or have only the places with certain words."""
     if not url.startswith("https://www.sec.gov/"):
         return "Only sec.gov URLs are allowed here; use web_fetch for others."
-    t = httpx.get(url, headers=_sec_headers(), timeout=60).text
-    t = re.sub(r"<[^>]+>", " ", t)
-    t = re.sub(r"&[a-z#0-9]+;", " ", t)
-    t = re.sub(r"\s+", " ", t)
-    return json.dumps({"total_chars": len(t), "start": start, "text": t[start:start + length]})
+    t = _sec_text(url, int(time.time() // 3600))
+    if find:
+        return papers.passages(t, find, start)
+    end = start + length
+    return json.dumps({"total_chars": len(t), "start": start} | ({"more": f"call again with start={end}, or use find"} if end < len(t) else {}) | {"text": t[start:end]}, ensure_ascii=False)
 
 
 def sec_financials(ticker: str, concepts: list[str] | None = None, periods: int = 6) -> str:
@@ -167,6 +176,8 @@ def _by_company(hits: list[dict[str, Any]]) -> list[str]:
     return [f"- {(r := max(v, key=lambda r: r['day']))['day']} | {who} | {r['what']} | {r['url']}" + (f" (and {len(v) - 1} more of its papers)" if len(v) > 1 else "") for who, v in rows]
 
 
+FIND = ("find: words that must stand in the passage you need, several separated by | (e.g. 'Customer A|10% or more of revenue'); you get only those passages, from the whole paper however long it is. "
+        "The quickest way to a customer, a loan, a date or a number in a long report.")
 TOOL_DEFS: list[dict[str, Any]] = [
     {"name": "sec_filings", "description": "List every SEC filing for a US ticker since a date (YYYY-MM-DD), optionally filtered by form types, with document URLs.",
      "input_schema": {"type": "object", "properties": {"ticker": {"type": "string"}, "since": {"type": "string"},
@@ -174,8 +185,8 @@ TOOL_DEFS: list[dict[str, Any]] = [
     {"name": "sec_search", "description": "Word search through the full text of every paper American-listed companies filed with the SEC, contracts and annexes included. q: exact phrases in quotation marks, "
      "all of them must be in the paper, e.g. '\"sole supplier\" \"force majeure\"'. days: how far back (default 14). forms, e.g. [\"8-K\", \"6-K\", \"10-Q\", \"424B3\"]. Open a hit with sec_document.",
      "input_schema": {"type": "object", "properties": {"q": {"type": "string"}, "days": {"type": "integer"}, "forms": {"type": "array", "items": {"type": "string"}}, "start": {"type": "integer"}}, "required": ["q"]}},
-    {"name": "sec_document", "description": "Read the plain text of an SEC document by URL. Use start to page.",
-     "input_schema": {"type": "object", "properties": {"url": {"type": "string"}, "start": {"type": "integer"}}, "required": ["url"]}},
+    {"name": "sec_document", "description": "Read the plain text of an SEC document by URL. " + FIND + " Without find: page by page with start.",
+     "input_schema": {"type": "object", "properties": {"url": {"type": "string"}, "find": {"type": "string"}, "start": {"type": "integer"}}, "required": ["url"]}},
     {"name": "sec_financials", "description": "Reported XBRL financials (revenue, profit, cash, debt, cash flow, shares) by period.",
      "input_schema": {"type": "object", "properties": {"ticker": {"type": "string"},
                                                        "concepts": {"type": "array", "items": {"type": "string"}}}, "required": ["ticker"]}},

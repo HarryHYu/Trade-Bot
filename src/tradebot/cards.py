@@ -307,8 +307,14 @@ def take(mid: int) -> list[int]:
 
 LOOKUP_SYSTEM = """You are sent back to fill the empty boxes on one card. Find exactly what is asked, nothing else. Go to where it is written down first: the
 company's latest annual or quarterly report and the notes in it (SEC tools for US companies, the investor pages or the exchange's notices for others), the
-regulator, the agency, the court, the data series. A share of sales, loans or profit is hardly ever in the news and often in the report: open it and search for
-the name of the customer, supplier, product or country. Try at least two first-hand places before you give up on a box.
+regulator, the agency, the court, the data series. A share of sales, loans or profit is hardly ever in the news and often in the report. Do not turn its pages:
+sec_document and fetch_url take `find`, words to look for in the whole paper: the name of the customer, supplier, product, lender, contract or country, several
+separated by |. Try other words for the same thing before you call it missing, and at least two first-hand places before you give up on a box.
+
+The size, in this order: (1) the amount of money this very event moves, and which paper says so; (2) if shares are to be sold, issued or come free: how many there
+are, times the price; (3) no amount anywhere: the share of its sales, loans or profit that hangs on it (its sales in that country, with that product, to that
+customer). (3) is an answer too, not a "not found". Then give the amount to `company` (add `currency` if it is not in dollars) for its share of sales and of
+market value and the days of trading it equals. Never use an exchange rate out of an article, and never the size of something else because you found that instead.
 
 Never guess and never work a number out of nothing. If you cannot find it, write "not found" and name the places you opened. Give the web address and the date with
 every answer. Then stop."""

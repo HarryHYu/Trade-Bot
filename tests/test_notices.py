@@ -1,6 +1,8 @@
 """The scouts' first-hand sources: company notices of ten exchanges, papers in their own language, PDFs."""
 import io
 import json
+import re
+import time
 import types
 
 import httpx
@@ -13,7 +15,7 @@ from tradebot import explore, notices, papers, pulse, sources
 def fresh(monkeypatch):
     monkeypatch.setattr(notices, "_kept", {})
     monkeypatch.setattr(notices, "_shut", {})
-    monkeypatch.setattr(papers, "time", types.SimpleNamespace(sleep=lambda s: None))
+    monkeypatch.setattr(papers, "time", types.SimpleNamespace(sleep=lambda s: None, time=time.time))
     monkeypatch.setattr(pulse, "time", types.SimpleNamespace(sleep=lambda s: None))
 
 
@@ -273,3 +275,67 @@ def test_empty_placeholders_and_calendar_entries_are_routine_but_events_are_not(
     event = ["Fire at the distribution centre in Lyon", "price sensitive: Exclusive distribution agreement terminated", "ADVANCE PAYMENT FOR EQUIPMENT PROCUREMENT AND NON-COMPLIANCE WITH THE LISTING RULES",
              "부도발생(종속회사의주요경영사항)", "당社グループの業務システムへの不正アクセス", "UPDATE ON THE GLOBAL OFFERING POSTPONEMENT"]
     assert all(notices.DULL.search(t) for t in dull) and not any(notices.DULL.search(t) for t in event)
+
+
+LONG = "Nothing of note. " * 4000 + "Sales to Customer\u00a0A were 31% of revenue. " + "Boilerplate. " * 5000 + "The loan from Harbour Bank falls due on 14 March 2027. " + "More of it. " * 3000
+
+
+def test_a_word_is_found_in_a_paper_however_long_it_is():
+    said = papers.passages(LONG, "customer a|harbour bank")
+    assert "31% of revenue" in said and "14 March 2027" in said and len(said) < 3000 and "'customer a': 1 time;" in said
+    at = int(said.split("[at ")[1].split("]")[0])
+    assert "Customer" in LONG[at:at + 900]                                  # the place it names is the place in the paper
+
+
+def test_words_that_do_not_stand_together_are_found_when_they_stand_close():
+    said = papers.passages(LONG, "Harbour Bank loan due")
+    assert "all of its words close together" in said and "14 March 2027" in said
+    assert "0 times" in papers.passages(LONG, "Zebra") and "another word" in papers.passages(LONG, "Zebra")
+    assert "give the words" in papers.passages(LONG, " | ")
+
+
+def test_many_places_are_shown_a_page_at_a_time_and_none_is_lost():
+    text, seen, start = "".join(f"{'filler ' * 200}the pump number {n:03d} broke. " for n in range(60)), set(), 0
+    for _ in range(20):
+        said = papers.passages(text, "pump number", start, room=4000)
+        assert len(said) < 5000
+        seen |= {int(x) for x in re.findall(r"pump number (\d{3})", said)}
+        if "start=" not in said:
+            break
+        start = int(said.rsplit("start=", 1)[1].rstrip("]"))
+    assert seen == set(range(60))
+
+
+def test_a_scout_searches_a_web_page_and_it_is_loaded_once(monkeypatch):
+    papers._kept.clear()
+    asked = []
+    page = "<html><script>var customer = 1</script><table><tr><td>Largest customer&#8217;s share</td><td>44%</td></tr></table>" + "<p>word</p>" * 3000 + "</html>"
+    monkeypatch.setattr(sources, "safe_get", lambda url, *a, **k: asked.append(url) or reply(page, url))
+    for find in ("largest customer's share", "44%"):
+        said = explore.run_tool("fetch_url", {"url": "https://x.example/report", "find": find})
+        assert "44%" in said and "var customer" not in said
+    assert len(asked) == 1
+
+
+def test_a_long_pdf_is_searched_to_its_last_page(monkeypatch):
+    papers._kept.clear()
+    monkeypatch.setattr(papers, "PAGES", 0)
+    monkeypatch.setattr(sources, "safe_get", lambda url, *a, **k: reply(_pdf(), url))
+    assert "stops on 4 January 2027" not in explore.fetch_url("https://x.example/notice.pdf")
+    assert "4 January 2027" in explore.run_tool("fetch_url", {"url": "https://x.example/notice.pdf", "find": "4 January"})
+
+
+def test_turning_the_pages_of_a_filing_skips_nothing(monkeypatch):
+    from tradebot import datatools
+    datatools._sec_text.cache_clear()
+    words = " ".join(f"w{n}" for n in range(6000)) + ' "quoted" caf\u00e9'
+    monkeypatch.setattr(datatools.httpx, "get", lambda *a, **k: reply(words, a[0]))
+    got, start = "", 0
+    while True:
+        page = json.loads(explore.run_tool("sec_document", {"url": "https://www.sec.gov/x.htm", "start": start}))
+        got += page["text"]
+        if "more" not in page:
+            break
+        start = int(re.search(r"start=(\d+)", page["more"])[1])
+    assert got == words
+    assert "w5999" in explore.run_tool("sec_document", {"url": "https://www.sec.gov/x.htm", "find": "w5999"})
