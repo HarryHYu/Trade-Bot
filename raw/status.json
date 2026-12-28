@@ -1,18 +1,18 @@
 {
- "at": "2026-12-28T08:23:11",
+ "at": "2026-12-28T08:53:11",
  "started": "2026-12-25T23:21:11",
  "code": "7ffd3c4c6d",
  "items_24h": {
   "news/consumer-heat": 78,
-  "news/cyber": 68,
-  "news/oil-supply": 52,
-  "news/supply-shocks": 46,
+  "news/cyber": 69,
+  "news/oil-supply": 53,
+  "news/supply-shocks": 45,
+  "news/strikes": 42,
   "news/trade-rules": 38,
   "news/chips": 37,
-  "news/strikes": 37,
   "news/box-office": 36,
-  "gnews-oil": 32,
   "reuters-business": 30,
+  "gnews-oil": 29,
   "roblox/top-earning": 24,
   "roblox/top-playing-now": 24,
   "steam/players": 24,
@@ -20,27 +20,29 @@
   "news/fda": 21,
   "news/recalls": 21,
   "news/IREN financing": 19,
-  "news/UKMTO tanker struck": 19,
-  "news/ebola": 18,
+  "news/ebola": 19,
+  "news/UKMTO tanker struck": 18,
+  "news/datacenters": 17,
   "news/plant-outages": 17,
   "news/Bass Pro Sportsman's Warehouse FTC": 16,
   "news/UKMTO tanker struck Hormuz": 14,
-  "news/outbreaks": 13,
-  "news/MidCap Financial Investment Ares Capital": 12,
-  "news/UKMTO tanker Hormuz": 12
+  "news/UKMTO tanker Hormuz": 13,
+  "news/outbreaks": 13
  },
  "leads_24h": {
+  "data/new": 1,
   "data/reviewed": 4,
   "evaluated/dismissed": 3,
+  "official/new": 2,
   "official/reviewed": 27,
-  "rumour/reviewed": 2,
+  "rumour/reviewed": 3,
   "witness/reviewed": 1
  },
  "decisions_24h": {
-  "card_joined": 80,
+  "card_joined": 74,
   "card_made": 132,
   "card_read": 24,
-  "card_repeat": 11,
+  "card_repeat": 10,
   "evaluated": 33,
   "lead_dismissed": 3,
   "proposed": 1,
@@ -51,19 +53,19 @@
  "spend_24h": {
   "direct": [
    11,
-   0.869
+   0.886
   ],
   "dossier": [
    165,
-   0.254
+   0.25
   ],
   "evaluate": [
    33,
-   1.096
+   1.093
   ],
   "explore": [
-   1210,
-   3.596
+   1203,
+   3.666
   ],
   "explore_lookup": [
    159,
@@ -98,75 +100,68 @@
    0.006
   ],
   "triage": [
-   777,
-   0.239
+   786,
+   0.242
   ]
  },
  "items_1h": {
-  "gnews-oil": 9,
-  "news/strikes": 7,
+  "news/datacenters": 8,
+  "news/strikes": 6,
   "news/Blaize 8-K": 5,
-  "news/consumer-heat": 5,
   "news/oil-supply": 5,
-  "news/IREN financing": 4,
-  "gnews-roblox": 2,
-  "news/Avio golden power": 2,
+  "news/consumer-heat": 4,
+  "news/MidCap Financial special dividend Ares": 2,
+  "news/Strategy 8-K preferred repurchase": 2,
   "news/biotech": 2,
   "news/critical-minerals": 2,
-  "news/trade-rules": 2,
   "news/Affle Perion acquisition closing": 1,
-  "news/Blaize reverse split ratio effective": 1,
-  "news/GRAIL Galleri coverage insurer": 1,
-  "news/IREN Mackenzie financing": 1,
-  "news/IREN convertible": 1,
+  "news/Core Scientific project bond": 1,
+  "news/IREN financing": 1,
   "news/IREN registered direct offering": 1,
-  "news/Icahn CVR Energy block": 1,
-  "news/JKM spot LNG weekly": 1,
-  "news/MidCap Financial special dividend Ares": 1,
-  "news/Nebius convertible notes offering": 1,
+  "news/Nebius convertible notes": 1,
+  "news/Project Jupiter air permit": 1,
   "news/TeraWulf prices senior secured notes": 1,
+  "news/UKMTO tanker Hormuz": 1,
+  "news/box-office": 1,
   "news/chips": 1,
   "news/closed-end fund discounts municipal Janu": 1,
-  "news/closures": 1
+  "news/cyber": 1,
+  "news/ebola": 1,
+  "news/municipal bond tax exemption bill": 1,
+  "news/supply-shocks": 1,
+  "news/trade-rules": 1
  },
  "leads_1h": {
-  "official/reviewed": 5
+  "data/new": 1,
+  "official/new": 2,
+  "official/reviewed": 1,
+  "rumour/reviewed": 1
  },
  "decisions_1h": {
-  "card_joined": 1,
-  "card_made": 1,
-  "card_read": 8,
-  "evaluated": 2,
-  "read_twice": 1
+  "card_joined": 3,
+  "card_made": 11,
+  "evaluated": 2
  },
  "spend_1h": {
+  "direct": [
+   1,
+   0.092
+  ],
+  "dossier": [
+   12,
+   0.017
+  ],
   "evaluate": [
    2,
-   0.056
+   0.076
   ],
-  "reader_a": [
-   1,
-   0.026
-  ],
-  "reader_b": [
-   1,
-   0.025
-  ],
-  "reader_card_a": [
-   3,
-   0.352
-  ],
-  "reader_card_b": [
-   3,
-   0.332
-  ],
-  "reader_choice": [
-   1,
-   0.065
+  "explore": [
+   100,
+   0.315
   ],
   "triage": [
-   45,
-   0.013
+   33,
+   0.011
   ]
  },
  "untriaged": 0,
@@ -280,10 +275,10 @@
  ],
  "allowance_usd": {
   "day": 25.69,
-  "left": 22.25,
+  "left": 21.77,
   "readers": 4.34,
-  "explore": 4.72,
-  "evaluate": 1.47,
+  "explore": 4.3,
+  "evaluate": 1.42,
   "research": 9.24,
   "review": 1.28
  },
@@ -291,28 +286,28 @@
   "made": 132,
   "by": {
    "free": 25,
-   "chain": 13,
-   "theme": 6,
-   "sonnet": 37,
    "link": 35,
-   "event": 11,
-   "security": 5
+   "event": 17,
+   "sonnet": 36,
+   "security": 5,
+   "chain": 11,
+   "theme": 3
   },
   "now": {
-   "ready": 48,
+   "ready": 50,
    "new": 32,
-   "out": 33,
    "read": 18,
+   "out": 31,
    "traded": 1
   },
   "empty": {
    "size": 61,
    "settles": 35,
-   "link": 29,
    "source": 25,
-   "seen": 21
+   "seen": 21,
+   "link": 28
   },
-  "waiting": 102
+  "waiting": 101
  },
  "borrow_list": 18755,
  "disk_free_gb": 92.2,
