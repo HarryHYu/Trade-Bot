@@ -1,0 +1,88 @@
+# # Debt falling due above the cash (written before any price was loaded, 28 December 2026)
+# Question: a listed company's own report shows that more debt falls due within a year than it has cash. Does the share fall behind in the weeks after the report?
+# Data: SEC XBRL frames, every quarter end 2017Q4 to 2026Q3. Debt due = the larger of DebtCurrent and the sum of LongTermDebtCurrent, ConvertibleNotesPayableCurrent (or ConvertibleDebtCurrent), ShortTermBorrowings, LinesOfCreditCurrent (or LineOfCreditFacility... not used).
+# Cash = CashCashEquivalentsAndShortTermInvestments if given, else CashAndCashEquivalentsAtCarryingValue + ShortTermInvestments (or MarketableSecuritiesCurrent).
+# Market value = shares outstanding on the balance sheet (dei cover or us-gaap) x price of the day before entry.
+# Public on the filing day of the 10-Q or 10-K (from the SEC's form index). Entry: opening of the next session.
+# MAIN: debt due >= 1.5 x cash AND debt due >= 25% of market value, first such report of a company in 300 days. Short, 20 sessions (60 beside). $1+, $2M+ a day. Against 40 similar shares (bt.py), 0.3% costs one way each.
+# Groups: (a) wild shares, average daily swing >= 4%; (b) calm ones; (c) debt due >= 50% of market value; (d) shares $5+ and $20M+ a day (what we could trade).
+# Comparison: debt due >= 1.5 x cash but under 5% of market value (they can pay it with new shares or a loan): should do nothing. False date: same shares 40 sessions earlier.
+# PASS: 100+ cases, +2.0% after 0.6% costs, t 2.7, both halves (before and after 2022-07-01) positive, more than the comparison group.
+# My guess: +1% in 20 sessions, +3% in 60, only in wild shares; fails.
+# ===== get.py
+import subprocess,os,time
+G="us-gaap"
+C=[(G,"DebtCurrent"),(G,"LongTermDebtCurrent"),(G,"ConvertibleNotesPayableCurrent"),(G,"ConvertibleDebtCurrent"),(G,"ShortTermBorrowings"),(G,"NotesPayableCurrent"),(G,"LongTermDebtAndCapitalLeaseObligationsCurrent"),
+   (G,"CashCashEquivalentsAndShortTermInvestments"),(G,"CashAndCashEquivalentsAtCarryingValue"),(G,"ShortTermInvestments"),(G,"MarketableSecuritiesCurrent"),(G,"AvailableForSaleSecuritiesDebtSecuritiesCurrent"),
+   (G,"CommonStockSharesOutstanding"),("dei","EntityCommonStockSharesOutstanding")]
+Q=[(y,q) for y in range(2017,2027) for q in range(1,5) if (2017,4)<=(y,q)<=(2026,3)]
+bad=0
+import sys
+for t,c in C:
+    for y,q in Q:
+        f=f"fr/{c}_{y}Q{q}.json"
+        if os.path.exists(f) and os.path.getsize(f)>200: continue
+        u="shares" if "Shares" in c else "USD"
+        for k in range(3):
+            subprocess.run(["curl","-sS","-m","60","--compressed","-A","tradebot research","-o",f,f"https://data.sec.gov/api/xbrl/frames/{t}/{c}/{u}/CY{y}Q{q}I.json"]); time.sleep(.55)
+            if os.path.exists(f) and open(f,"rb").read(20).startswith(b'{"taxonomy"'): break
+        else: bad+=1; print("missing",c,y,q,flush=True)
+print("done",bad,flush=True)
+# ===== build.py
+import json,os,gzip,re,sys,collections as C,datetime as d; sys.path.insert(0,".."); from bt import *
+Q=[(y,q) for y in range(2017,2027) for q in range(1,5) if (2017,4)<=(y,q)<=(2026,3)]
+tick=C.defaultdict(list)
+for v in json.load(open("../usforms/tickers.json")).values():
+    if v["ticker"] in TI: tick[int(v["cik_str"])].append(TI[v["ticker"]])
+usd=np.nansum(USD[:,-250:],1); main={c:max(L,key=lambda i:usd[i]) for c,L in tick.items()}
+acc={}
+for f in sorted(os.listdir("../usforms/idx")):
+    for l in gzip.open("../usforms/idx/"+f,"rt",encoding="latin1"):
+        if not l.startswith(("10-Q","10-K","20-F","6-K")): continue
+        m=re.search(r"\s(\d{4}-\d\d-\d\d)\s+edgar/data/(\d+)/(\S+?)\.txt",l)
+        if m: acc[m[3]]=(m[1],l[:12].strip())
+print(len(acc),"reports")
+def fr(c,y,q):
+    p=f"fr/{c}_{y}Q{q}.json"
+    try: return {r["cik"]:(r["val"],r["accn"]) for r in json.load(open(p))["data"]}
+    except Exception: return {}
+R=[]; miss=0
+for y,q in Q:
+    F={c:fr(c,y,q) for c in ("DebtCurrent","LongTermDebtCurrent","ConvertibleNotesPayableCurrent","ConvertibleDebtCurrent","ShortTermBorrowings","NotesPayableCurrent","LongTermDebtAndCapitalLeaseObligationsCurrent","CashCashEquivalentsAndShortTermInvestments","CashAndCashEquivalentsAtCarryingValue","ShortTermInvestments","MarketableSecuritiesCurrent","AvailableForSaleSecuritiesDebtSecuritiesCurrent","CommonStockSharesOutstanding","EntityCommonStockSharesOutstanding")}
+    g=lambda c,k:F[c].get(k,(0,None))[0] or 0
+    for k,(cash0,a) in F["CashAndCashEquivalentsAtCarryingValue"].items():
+        if k not in main: continue
+        parts=max(g("LongTermDebtCurrent",k),g("LongTermDebtAndCapitalLeaseObligationsCurrent",k))+max(g("ConvertibleNotesPayableCurrent",k),g("ConvertibleDebtCurrent",k))+max(g("ShortTermBorrowings",k),g("NotesPayableCurrent",k))
+        due=max(g("DebtCurrent",k),parts); cash=max(g("CashCashEquivalentsAndShortTermInvestments",k),cash0+max(g("ShortTermInvestments",k),g("MarketableSecuritiesCurrent",k),g("AvailableForSaleSecuritiesDebtSecuritiesCurrent",k)))
+        if a not in acc: miss+=1; continue
+        day,form=acc[a]; end=d.date(y,3*q,28)
+        if not 0<(d.date.fromisoformat(day)-end).days<200: miss+=1; continue           # a later report carries the old figure: not the first time it was public
+        i=main[k]; sh=max(g("CommonStockSharesOutstanding",k),g("EntityCommonStockSharesOutstanding",k)); s=first_after(day)-1
+        if s<25 or sh<=0: continue
+        R.append(dict(i=int(i),t=T[i],day=day,form=form,due=due,cash=cash,cap=float(sh*P[i,s]) if np.isfinite(P[i,s]) else None))
+json.dump(R,open("reports.json","w")); print(len(R),"reports with a price;",miss,"left out: figure from a later paper or no index line")
+# ===== score.py
+import json,sys,datetime as d; sys.path.insert(0,".."); from bt import *; import warnings; warnings.simplefilter("ignore")
+R=sorted((r for r in json.load(open("reports.json")) if r["cap"]),key=lambda r:r["day"])
+def first(cond,days=300):
+    last={}; out=[]
+    for r in R:
+        if not cond(r): continue
+        k=r["i"]; x=d.date.fromisoformat(r["day"]); new=k not in last or (x-last[k]).days>days; last[k]=x
+        if new: out.append(r)
+    return out
+def run(name,L,px=1,usd=2e6,shift=0,holds=(20,60)):
+    E=[]
+    for r in L:
+        j=first_after(r["day"])+shift
+        if 60<=j<ND: E.append(dict(t=r["t"],side=-1,day=DAYS[j-1]))
+    S=score(E,holds=holds,min_px=px,min_usd=usd); show(S,name,split="2022-07-01"); return S
+W=first(lambda r:r["due"]>=1.5*r["cash"] and r["due"]>=.25*r["cap"])
+print(len(W),"first reports, companies",len({r['i'] for r in W}))
+sw=lambda r:SW[r["i"],first_after(r["day"])-1]
+run("MAIN",W)
+run("wild 4%+",[r for r in W if sw(r)>=.04]); run("calm",[r for r in W if sw(r)<.04])
+run("due 50%+ of value",[r for r in W if r["due"]>=.5*r["cap"]]); run("$5+ $20M+",W,5,2e7)
+run("COMPARISON due <5% of value",first(lambda r:r["due"]>=1.5*r["cash"] and 0<r["due"]<.05*r["cap"]))
+run("false date -40",W,shift=-40)
+json.dump([(r["t"],r["day"],r["form"],r["due"],r["cash"],r["cap"]) for r in W],open("main_cases.json","w"))

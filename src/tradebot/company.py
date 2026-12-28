@@ -201,7 +201,8 @@ def company(name_or_symbol: str, since: str = "", amount_usd: float | None = Non
     if since:
         try:
             before = [x for x in b if x["t"].date() < dt.date.fromisoformat(since[:10])]
-            L.append(f"since the last close before {since[:10]}: {(c[-1] / before[-1]['c'] - 1) * 100:+.1f}%" if before else f"{since[:10]} is further back than the prices looked at")
+            L.append(f"{since[:10]} is further back than the prices looked at" if not before else f"no price yet from {since[:10]} or later: the last one is of {b[-1]['t']:%Y-%m-%d}" if before[-1] is b[-1] else
+                     f"since the last close before {since[:10]}: {(c[-1] / before[-1]['c'] - 1) * 100:+.1f}% (close of {before[-1]['t']:%d %b} to {b[-1]['t']:%d %b})")
         except ValueError:
             L.append("since: give a day as YYYY-MM-DD")
     if q is not False:

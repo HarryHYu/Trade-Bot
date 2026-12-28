@@ -58,7 +58,7 @@ def test_a_board_that_does_not_answer_says_so_and_is_asked_again(monkeypatch):
     said = notices.company_notices("JP")
     assert "does not answer now" in said and "no sign that nothing happened" in said
     answers(monkeypatch, {"items": []})
-    assert "nothing at all" in notices.company_notices("JP")
+    assert "the list is empty at this hour" in notices.company_notices("JP")
 
 
 def test_a_country_without_a_list_and_the_ones_that_share_one(monkeypatch):

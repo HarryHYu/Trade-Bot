@@ -76,3 +76,16 @@ a rounding fault, now fixed.
 An independent review found that companies with unusual labels in their accounts were read as "no US numbers" (15 of about 1,050 wild stocks). Four of them had cash for less than one quarter and would have escaped the ban. Fixed. B was then counted again without such companies: +9.4% a short
 in 2022 to September 2025 (181, t 2.6, all four years up; +10.4% before the price table was corrected), +9.9% since (127). It stands. When the SEC does not answer, a short waits for the next pass and a purchase goes ahead with a note in the log.
 
+## More debt due within a year than cash (28 December 2026, 17:21 UTC)
+Rule first (`score_debt_due.py.txt`; balance sheets of all US companies, end of 2017 to September 2026). First report in 300 days in which debt due within a year is 1.5 times the cash or more and at least a quarter of the company's market value. Short from the next opening, against 40 similar shares, before costs of 0.6%.
+
+| | cases | 20 sessions | 60 sessions |
+|---|---|---|---|
+| all | 150 | +1.5% (t 1.1) | +4.5% (t 2.3) |
+| wild shares (4% a day and more) | 43 | +2.0% (t 0.6) | +6.2% (t 1.1) |
+| shares we could sell short ($5, $20 million a day) | 52 | +0.2% (t 0.1) | +1.5% (t 0.6) |
+| the same debt, but small against the company's value | 432 | +1.3% (t 2.7) | +1.8% (t 2.2) |
+| the same shares two months BEFORE the report | 157 | +6.2% (t 4.2) | +10.8% (t 4.3) |
+
+**Fails, as guessed (guess: +1% and +3%).** The fall comes before the report, not after it: the debt is large against the company's value because the share has already dropped. For the readers: no reason to sell on the day of the report, and no reason to buy the "cheap" share either. Half of the reports are missing (the SEC's table names only the last paper that carries a figure).
+

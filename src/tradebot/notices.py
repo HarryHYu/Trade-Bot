@@ -158,24 +158,56 @@ def rows(country: str, days: int = 2) -> list[Row]:
         return hit[1]
 
 
+def _filed(board: str, want: list[str], days: int) -> list[Row]:
+    """What the desk has kept of this list since it brings every notice in by itself: the lists begin anew every morning (Korea, Taiwan) or end after some hundred lines (Hong Kong, the Nordics).
+    With words the papers that were opened are searched as well, not only the headlines."""
+    from sqlalchemy import or_
+
+    from .db import Item, select, session, utcnow
+    ask = select(Item.title, Item.url, Item.published_at, Item.observed_at, Item.meta, Item.text).where(Item.source == f"notices/{board}", Item.observed_at >= utcnow() - dt.timedelta(days=days))
+    if want:
+        ask = ask.where(or_(*(x.icontains(w, autoescape=True) for w in want for x in (Item.title, Item.text))))
+    with session() as db:
+        found = db.execute(ask.order_by(Item.id.desc()).limit(600)).all()
+    out = []
+    for title, url, published, observed, meta, text in found:
+        who = (meta or {}).get("company") or ""
+        title = (title or "").removeprefix(f"{who}: ")
+        inside = next((m for w in want if w.lower() not in f"{who} {title}".lower() and (m := re.search(re.escape(w), text or "", re.I))), None)
+        if inside and board != "TW":                     # the word stands in the paper, not in its headline: show where
+            title += f" [in the paper: ...{' '.join(text[max(inside.start() - 80, 0):inside.end() + 120].split())}...]"
+        out.append((f"{published or observed:%Y-%m-%d}", who, title, url or ""))
+    return out
+
+
 def company_notices(country: str, words: str = "", days: int = 2) -> str:
     at = _ALSO.get(country.upper().strip(), country.upper().strip())
     if at not in BOARDS:
         return f"No list for {country}. There are: {', '.join(BOARDS)} (NORDIC: Sweden, Denmark, Finland, Iceland). For other countries: news_search with country."
+    days, shut = min(max(int(days or 2), 1), 30), ""
     try:
-        days = min(max(int(days or 2), 1), 5)
-        got = rows(at, days)
+        live = rows(at, min(days, 5))
     except Exception as e:
         log.info("notices of %s failed: %s", at, e)
-        return f"the list of {at} does not answer now ({type(e).__name__}): that is no sign that nothing happened. Try another country, or news_search with country."
-    if not got:
-        return f"{at}: nothing at all in {days} day(s): a holiday there, or ask for more days."
+        live, shut = [], f"the list of {at} does not answer now ({type(e).__name__}): that is no sign that nothing happened. "
     want = [w for w in re.split(r"[,;]\s*|\s+OR\s+", words.strip()) if w]
-    kept = [r for r in got if any(w.lower() in f"{r[1]} {r[2]}".lower() for w in want)] if want else [r for r in got if not DULL.search(r[2])]
+    kept = [r for r in live if any(w.lower() in f"{r[1]} {r[2]}".lower() for w in want)] if want else [r for r in live if not DULL.search(r[2])]
+    seen = {(r[1], " ".join(r[2].split())[:80]) for r in kept}
+    try:
+        filed = [r for r in _filed(at, want, days) if (r[1], " ".join(r[2].split(" [in the paper: ")[0].split())[:80]) not in seen]
+    except Exception as e:
+        log.warning("notices on file for %s: %s", at, e)
+        filed = []
+    if not live and not filed:
+        return shut + (f"Nothing on file with {' or '.join(want)} either. " if want and shut else "") + ("" if shut else f"{at}: the list is empty at this hour (some begin anew every morning) and nothing "
+                       f"{'with ' + ' or '.join(want) + ' ' if want else ''}is on file from the last {days} day(s). That is no sign that nothing happened.") + " Try another country, or news_search with country."
+    ages = [w for r in live if (w := when(at, r[0]))]
+    reach = f" (back to {min(ages):%d %b %H:%M} UTC)" if ages else ""
+    head = shut + (f"{at}: {len(live)} notices on the list{reach}, {len(kept)} " + (f"with {' or '.join(want)}" if want else "left after the daily routine (share counts, buy-backs, fund prices); those with something in them first")
+                   + (f"; {len(filed)} older ones on the desk's file" if filed else ""))
     # Six scouts who are shown the same list from the top all come back with its first line (4 of 12 on 28 December): each gets it in an order of its own.
-    kept = sorted(random.sample(kept, len(kept)), key=lambda r: not LOUD.search(r[2]))
-    head = f"{at}: {len(got)} notices in {days} day(s), {len(kept)} " + (f"with {' or '.join(want)}" if want else "left after the daily routine (share counts, buy-backs, fund prices); those with something in them first, otherwise in no order")
-    lines = [f"- {t} | {who} | {' '.join(title.split())[:420 if at == 'TW' else 170]} | {url}" for t, who, title, url in kept[:70]]
+    kept = sorted(random.sample(kept, len(kept)), key=lambda r: not LOUD.search(r[2])) + (filed if want else sorted(random.sample(filed, len(filed)), key=lambda r: not LOUD.search(r[2])))
+    lines = [f"- {t} | {who} | {' '.join(title.split())[:420 if at == 'TW' or ' [in the paper: ' in title else 170]} | {url}" for t, who, title, url in kept[:70]]
     return "\n".join([head, *lines, *([f"({len(kept) - 70} more: ask with words)"] if len(kept) > 70 else [])])
 
 
@@ -244,6 +276,6 @@ TOOL: dict[str, Any] = {
     "name": "company_notices",
     "description": "What listed companies told their own stock exchange in the last days, first hand and mostly in the local language: plant stopped, contract cancelled, subsidiary insolvent, break-in, court ruling, big order. "
                    "Hardly any of it is ever written about in English, and what it means for a customer, supplier or rival in ANOTHER country is written down nowhere. "
-                   f"country: {', '.join(BOARDS)} (NORDIC = Sweden, Denmark, Finland, Iceland; HK has most Chinese companies). words (optional): only notices with one of these words, in the language of the list, separated by commas. Open the address with fetch_url.",
+                   f"country: {', '.join(BOARDS)} (NORDIC = Sweden, Denmark, Finland, Iceland; HK has most Chinese companies). words (optional): only notices with one of these words, in the language of the list, separated by commas; they are looked for in the papers themselves too. days: up to 30, from the desk's own file. Open the address with fetch_url.",
     "input_schema": {"type": "object", "properties": {"country": {"type": "string"}, "words": {"type": "string"}, "days": {"type": "integer"}}, "required": ["country"]},
 }

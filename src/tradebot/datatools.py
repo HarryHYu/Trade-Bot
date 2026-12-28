@@ -145,17 +145,17 @@ def sec_search(q: str, days: int = 14, forms: list[str] | None = None, start: in
     """Every paper filed with the SEC that holds these exact words, newest first, one line a company."""
     today = utcnow().date()
     ask = {"q": q, "dateRange": "custom", "startdt": (today - dt.timedelta(days=max(1, min(int(days), 3650)))).isoformat(), "enddt": today.isoformat(), "from": max(0, int(start))} | ({"forms": ",".join(forms)} if forms else {})
-    for turn in range(3):                                    # it answers every fifth question or so with an error page
-        try:
-            d = json.loads(filings._get("https://efts.sec.gov/LATEST/search-index?" + urllib.parse.urlencode(ask)))["hits"]
-            break
-        except Exception:
-            if turn == 2:
-                return "The SEC's word search did not answer. That is no sign that there is nothing: ask again later or in other words."
-            time.sleep(2 + 3 * turn)
+    d = _efts(ask)
+    if d is None:
+        return "The SEC's word search did not answer. That is no sign that there is nothing: ask again later or in other words."
     hits, total, some = d["hits"], d["total"]["value"], " or more" if d["total"].get("relation") == "gte" else ""
     if not hits:
-        return f"No paper of the last {days} days holds these words. Every group in quotation marks must stand in the paper exactly so: fewer or other words may help."
+        alone = []
+        for x in (re.findall(r'"[^"]+"|\S+', q) if q.count('"') > 1 else [])[:4]:        # which of them is the one that nobody wrote?
+            n = _efts(ask | {"q": x}, turns=1)
+            alone.append(f"{x}: " + ("no answer" if n is None else f"{n['total']['value']}{' or more' if n['total'].get('relation') == 'gte' else ''}"))
+        return (f"No paper of the last {days} days{' of the kinds ' + ', '.join(forms) if forms else ''} holds {'all of these words together' if len(alone) > 1 else 'these words'}. "
+                + (f"Papers with each of them alone: {'; '.join(alone)}. " if len(alone) > 1 else "") + "Every group in quotation marks must stand in the paper exactly so: fewer or other words, or more days, may help.")
     while True:
         out = _by_company(hits)
         upto = ask["from"] + len(hits)
@@ -163,6 +163,16 @@ def sec_search(q: str, days: int = 14, forms: list[str] | None = None, start: in
         if len(text) <= 11500 or len(hits) < 2:              # an explorer gets 12,000 characters: what does not fit is the next page, not lost
             return text
         hits = hits[:len(hits) * 4 // 5]
+
+
+def _efts(ask: dict[str, Any], turns: int = 3) -> dict[str, Any] | None:
+    for turn in range(turns):                                # it answers every fifth question or so with an error page
+        try:
+            return json.loads(filings._get("https://efts.sec.gov/LATEST/search-index?" + urllib.parse.urlencode(ask)))["hits"]
+        except Exception:
+            if turn < turns - 1:
+                time.sleep(2 + 3 * turn)
+    return None
 
 
 def _by_company(hits: list[dict[str, Any]]) -> list[str]:
@@ -183,7 +193,7 @@ TOOL_DEFS: list[dict[str, Any]] = [
      "input_schema": {"type": "object", "properties": {"ticker": {"type": "string"}, "since": {"type": "string"},
                                                        "forms": {"type": "array", "items": {"type": "string"}}}, "required": ["ticker"]}},
     {"name": "sec_search", "description": "Word search through the full text of every paper American-listed companies filed with the SEC, contracts and annexes included. q: exact phrases in quotation marks, "
-     "all of them must be in the paper, e.g. '\"sole supplier\" \"force majeure\"'. days: how far back (default 14). forms, e.g. [\"8-K\", \"6-K\", \"10-Q\", \"424B3\"]. Open a hit with sec_document.",
+     "all of them must be in the paper: one or two short ones find more than three. days: how far back (default 14; a yearly or quarterly report: 100). forms, e.g. [\"8-K\", \"6-K\", \"10-Q\", \"424B3\"]. Open a hit with sec_document.",
      "input_schema": {"type": "object", "properties": {"q": {"type": "string"}, "days": {"type": "integer"}, "forms": {"type": "array", "items": {"type": "string"}}, "start": {"type": "integer"}}, "required": ["q"]}},
     {"name": "sec_document", "description": "Read the plain text of an SEC document by URL. " + FIND + " Without find: page by page with start.",
      "input_schema": {"type": "object", "properties": {"url": {"type": "string"}, "find": {"type": "string"}, "start": {"type": "integer"}}, "required": ["url"]}},

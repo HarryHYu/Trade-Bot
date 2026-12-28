@@ -46,12 +46,23 @@ _CEID = {"zh-TW": "zh-Hant", "zh-HK": "zh-Hant", "zh-CN": "zh-Hans", "pt-BR": "p
 
 def news_search(q: str, country: str = "US", days: int = 0, n: int = 15) -> str:
     """Bing News (direct article URLs) plus Google News headlines, in the edition of a country, of the last days only if asked."""
-    import feedparser
     at = {"UK": "GB"}.get(country.upper().strip(), country.upper().strip()) if country else "US"
     if at not in EDITIONS:
         return f"no edition for {country}. There are: {', '.join(EDITIONS)}"
-    lang, days = EDITIONS[at], max(int(days or 0), 0)
-    out = []
+    days, words = max(int(days or 0), 0), q.split()
+    for some in dict.fromkeys((len(words), 3, 2)):           # a paper must hold every word: six in a row find nothing even where the story is on every front page
+        if some > len(words) or (some < len(words) and re.search(r'["():]|\bOR\b', q)):
+            continue
+        ask = " ".join(words[:some])
+        if out := _news(ask, at, days, n):
+            return "\n".join(([] if some == len(words) else [f"(nothing holds all {len(words)} words; this is what '{ask}' brings)"]) + out)
+    own = "" if EDITIONS[at].startswith("en") else ", and in this country in its own language"
+    return f"no results in {at}{f' in {days} days' if days else ''}. That does not say that nothing happened: a paper must hold every word you give, so give two or three{own}."
+
+
+def _news(q: str, at: str, days: int, n: int) -> list[str]:
+    import feedparser
+    lang, out = EDITIONS[at], []
     try:
         r = httpx.get("https://www.bing.com/news/search", params={"q": q, "format": "rss"} | ({"cc": at, "setmkt": f"{lang[:2]}-{at}"} if at != "US" else {}) | ({"qft": f'interval="{7 if days == 1 else 8 if days <= 7 else 9}"'} if days else {}),
                       headers=UA, timeout=20)
@@ -63,7 +74,7 @@ def news_search(q: str, country: str = "US", days: int = 0, n: int = 15) -> str:
     url = "https://news.google.com/rss/search?" + urllib.parse.urlencode({"q": q + (f" when:{days}d" if days else ""), "hl": lang, "gl": at, "ceid": f"{at}:{_CEID.get(lang, lang.split('-')[0])}"})
     for e in feedparser.parse(httpx.get(url, headers=UA, timeout=20).text).entries[:n]:
         out.append(f"- {e.get('published', '')[:16]} | {e.get('title', '')} | (google redirect, search the title to open)")
-    return "\n".join(out) or f"no results in {at}. " + ("In this country the words have to be in its own language." if not lang.startswith("en") else "Other words may help.")
+    return out
 
 
 def gdelt_search(q: str, timespan: str = "3d", n: int = 25) -> str:
@@ -82,10 +93,14 @@ def fetch_url(url: str, start: int = 0, find: str = "") -> str:
     """Readable text of a page plus its outbound links, so the explorer can follow them. With `find` only the places where those words stand."""
     import trafilatura
     from lxml import html as lh
-    if find:
-        r, text = papers.whole(url)
-        return f"URL: {r}\n\n{papers.passages(text, find, start)}"
-    r = papers.fetch(url)
+    try:
+        if find:
+            r, text, article = papers.whole(url)
+            said = papers.passages(text, find, start, article=article)
+            return f"URL: {r}\n\n{said}" + ("\n(Of this page a program gets little more than its menus: what is not found here may well be in the article. Other papers have the same story: search for its headline.)" if article == "" else "")
+        r = papers.fetch(url)
+    except papers.Refused as e:
+        return f"NOTHING WAS READ of {url}: {e}. That says nothing about what is in it. Other papers have the same story: search for its headline."
     if r.content[:1024].lstrip()[:5] == b"%PDF-":
         text = papers.pdf_text(r.content)
         return f"URL: {r.url}\n\n{text[start:start + 8000]}" + (f"\n[more text: call again with start={start + 8000}]" if len(text) > start + 8000 else "")
@@ -185,14 +200,16 @@ a price list, a rumour among people who do the work. Nothing is too odd, too sma
 you look. If ten newspapers have it, it is not what you are looking for.
 
 How:
-- You get a place to begin and a way of looking. They are only there so that not everybody starts in the same spot: drop them the moment something better turns up.
+- You get a place to begin and a way of looking, so that not everybody starts in the same spot. Begin there: your first five calls go to that place, looked at in that way. Drop it when
+  something better turns up, not before you have been there. On 28 December four scouts got four places, and all four typed the same searches: they found the same nothing.
 - Follow what surprises you, link by link, for as long as it stays interesting. When it turns out to be ordinary, leave it and start somewhere else, at once. You have time
   for four or five starts; most scouts give up after one or two.
 - Everybody who does this job reads the same English headlines, and so everybody finds the same stories. Do not. Look where a thing is counted or written down first, in its
   own language: `company_notices` (what companies had to tell their own stock exchange today, in ten places from Seoul to Oslo), `news_search` with `country` and `days` (the
   local papers of 55 countries: write the words in the language of that country, you can read them all), `sec_search` (every sentence in every paper American-listed companies filed,
-  contracts included: ask for words nobody writes on a normal day, "until further notice", "sole supplier" "ceased", "we were informed that"), the register, the docket, the tender, the price list, the timetable,
+  contracts included: ask for the words a lawyer would have had to write if the thing you are after had happened, one or two short phrases, in the kind of paper where they would stand), the register, the docket, the tender, the price list, the timetable,
   the data series, the forum of the people who do the work. PDFs are opened for you. An English article is only a pointer.
+- Nothing found is no fact. A list that is empty, a page that does not open, a search without a hit: say it in other words or go round it, two or three times, before you believe it.
 - Then ask what follows from it, step by step: who pays for this, who sells more, who is stuck, who has to replace, insure, refund or hoard something? Walk along
   the chain until you reach a company that is listed somewhere, on any exchange in the world. If you reach none, report the find all the same.
 - Then ask who it is BIG for. The first name that comes to mind is nearly always a giant to whom it is nothing: of the first finds the desk read, nearly half were true and failed
