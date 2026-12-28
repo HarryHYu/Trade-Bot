@@ -4,6 +4,8 @@ go effective or sells unregistered shares then fell 2.6% more in five sessions i
 In stocks that swing less there is nothing. Share sale prospectuses (424B) were weaker (-0.9, -4.6, -4.0) and only stop the desk from buying. Shelf
 registrations (S-3, F-3) and POS AM were flat or worse in the older years and are ignored. That cut was made after seeing all three periods, so the numbers flatter it;
 with every form in, 2015 to 2021 gave only -0.6% (t -0.7) and lost money as a trade. About four in ten trades lose, some badly, so positions are small and have a stop.
+Since 28 December 2026 only the wide ones are shorted (two checkers, their own programs, one with companies that no longer exist): where two normal days' range is under 26% of the price
+490 shorts since 2018 earned nothing; from 40% on they made 5 to 14% each, dead companies 13% (31), and equally wide stocks without such a filing lose money as shorts.
 Two more only warn (filings2.md, rule fixed before 2022 to 2025 was opened): a resale prospectus (424B3) in a stock that swings 5%+, and a notice that the company breaks a listing rule (8-K 3.01)."""
 from __future__ import annotations
 
@@ -22,7 +24,7 @@ SHORT = {"S-1": "registration of new shares", "S-1/A": "amended registration of 
          "F-1/A": "amended registration of new shares", "S-1MEF": "larger registration of new shares", "EFFECT": "registration now effective"}
 WARN = {"424B5": "share sale prospectus", "424B4": "share sale prospectus", "424B3": "resale prospectus", "8-K 3.01": "notice that it breaks a listing rule"}
 LOOSER = {"424B3": (5.0, 2e6, 1.0), "8-K 3.01": (0.0, 2e6, 1.0)}      # daily swing, dollar volume and price from which these were tested
-SMALLER = (6.0, 2e6, 1.0)      # as wild, but too small or cheap to short: 1,456 filings since 2018, -4.6% in five sessions and -12% in twenty; a short earned nothing after costs
+SMALLER = (6.0, 2e6, 1.0)      # as wild, but too small or cheap to short: 2,574 filings since 2018, -3.4% in five sessions and -9% in twenty; a short earned nothing after costs
 KNOWN = {"424B3": "1,324 such cases since 2022 the stock then lagged its lookalikes by 2 to 3%", "8-K 3.01": "505 such cases since 2022 the stock then lagged its lookalikes by 2 to 4%",
          "424B": "692 such cases since 2015 the stock then lagged its lookalikes by 1 to 5%"}
 FORMS = SHORT | WARN
@@ -31,7 +33,8 @@ KEY = "newshares_seen"
 
 def _cfg() -> dict[str, Any]:
     return {"enabled": False, "min_daily_swing_pct": 6.0, "min_dollar_volume_usd": 2e7, "min_price": 5.0, "dedupe_days": 14, "flag_days": 7, "ban_days": 28,
-            "max_borrow_fee_pct": 100, "max_quarters_of_cash": 4, "max_open": 8, "time_stop_days": 5, "exits": {}} | (load_yaml("strategy.yaml").get("new_shares") or {})
+            "max_borrow_fee_pct": 100, "max_quarters_of_cash": 4, "max_open": 8, "time_stop_days": 5,
+            "time_stop_days_registration": 10, "min_range_pct": 26, "exits": {}, "widest": {"from_range_pct": 40, "max_borrow_fee_pct": 150, "exits": {"risk_multiplier": 1.5}}} | (load_yaml("strategy.yaml").get("new_shares") or {})
 
 
 def what(form: str, items: list[str]) -> str | None:
@@ -60,7 +63,7 @@ def flag(ticker: str) -> str | None:
     known = next((v for k, v in KNOWN.items() if s["what"].startswith(k)), None)
     if s["at"] < (utcnow() - dt.timedelta(days=_cfg()["flag_days" if known else "ban_days"])).isoformat():
         return None
-    known = known or ("1,456 such cases of smaller companies since 2018 the stock then lagged its lookalikes by 4 to 5% (12% in twenty sessions)" if s.get("smaller") else
+    known = known or ("2,574 such cases of smaller companies since 2018 the stock then lagged its lookalikes by 3 to 4% (9% in twenty sessions)" if s.get("smaller") else
                       "718 such cases since 2015 the stock then lagged its lookalikes by 3 to 6%")
     return f"{s['what']} filed {s['filed'][:10]}, in a stock that moves {s['swing']:.0f}% on a normal day: in {known} within five sessions (two times in three)"
 
@@ -70,6 +73,7 @@ def check(ticker: str, filed: dt.datetime, floors: tuple[float, float, float] | 
     come anyway, marked late: too late to short, but nobody should be buying the stock either. The same for a stock marked smaller."""
     from . import market
     from .readers import _done
+    from .risk import atr_pct
     from .simbroker import fx_to_usd, session_start
     b = market.bars(ticker, "6mo")
     if len(b) < 62:
@@ -87,7 +91,7 @@ def check(ticker: str, filed: dt.datetime, floors: tuple[float, float, float] | 
     ok = less or over(lo)
     if ok and market.is_fund(ticker):
         return {"wild": False, "why": "a fund, not a company"}
-    return ({"late": True} if late else {}) | ({"smaller": True} if less else {}) | {"wild": ok, "swing": round(s, 1), "dv": round(dv), "price": round(cl[-1] * fx, 2), "why": "" if ok else "too calm, small or cheap"}
+    return ({"late": True} if late else {}) | ({"smaller": True} if less else {}) | {"wild": ok, "swing": round(s, 1), "range": round(200 * atr_pct(b)), "dv": round(dv), "price": round(cl[-1] * fx, 2), "why": "" if ok else "too calm, small or cheap"}
 
 
 def _banned(tk: str, row: dict[str, Any]) -> bool:
@@ -145,18 +149,21 @@ def run() -> list[int]:
             kv_set(db, KEY, json.dumps(seen))
         if not k["wild"] or not short or no_list:
             continue
-        why = borrow.problem(tk, c["max_borrow_fee_pct"]) or rich
+        wide = c["widest"] if k["range"] >= c["widest"]["from_range_pct"] else {}
+        days = c["time_stop_days"] if form == "8-K" else c["time_stop_days_registration"]      # after a private sale the second week added nothing (467 cases), after a registration +3.1% (411)
+        why = (f"two normal days' range is {k['range']}% of the price: 490 shorts under {c['min_range_pct']}% earned nothing since 2018" if k["range"] < c["min_range_pct"] else "") \
+            or borrow.problem(tk, wide.get("max_borrow_fee_pct", c["max_borrow_fee_pct"])) or rich
         if why:
             ledger.reject(tk, "short", "new_shares", why, f"{form}, {words}")      # still tracked, to see what the unborrowable ones do
             continue
         with session() as db:
             th = Thesis(ticker=tk, security_type="new shares", direction="short", tier="small", probability=.62, expected_move_pct=4,
-                        horizon_days=7, checks=[], catalysts=[], driver=f"Files to issue new shares: {form}, {words}",
-                        mechanism=f"New supply in a stock that swings {k['swing']:.0f}% a day. Rule tested on 718 cases since 2015; no model opinion.",
+                        horizon_days=14 if days > 5 else 7, checks=[], catalysts=[], driver=f"Files to issue new shares: {form}, {words}",
+                        mechanism=f"New supply in a stock whose range over two normal days is {k['range']}% of its price. Rule tested on more than 800 cases since 2015; no model opinion.",
                         kill_criteria=["The offering is withdrawn"], summary=f"{tk} filed {form} on {filed:%Y-%m-%d}. Stocks this wild then fell 3 to 6% more than "
-                        "their lookalikes over five sessions.", evidence=[{"url": url, "note": json.dumps(k)}],
+                        "their lookalikes over five sessions, the widest most of all.", evidence=[{"url": url, "note": json.dumps(k)}],
                         meta={"source": "new_shares", "item_id": iid, "full_diligence_done": True, "enter": "next_open", "no_prediction": True,
-                              "time_stop_days": c["time_stop_days"], "exits": c["exits"]})
+                              "time_stop_days": days, "exits": c["exits"] | wide.get("exits", {})})
             db.add(th)
             db.flush()
             log_decision(db, "thesis_opened", th.id, tier="small", ticker=tk, summary=th.summary, source="new_shares")

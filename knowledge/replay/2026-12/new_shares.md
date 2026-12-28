@@ -213,3 +213,34 @@ They have no item 3.02, so the live rule never sees them. All 1,255 reports of f
 
 **Does "it takes both, wildness and new shares" hold here too?** Asked before looking. Wildest shares (two daily ranges 40%+ of the price): with a share sale +3.9% in five sessions and +9.3% in ten (23 cases), without one +5.4% and +6.4% (81 cases). **No.** Among foreign companies the wildest shares fell after any report since 2022 (+9 to +11%), and before that they did not (-2%). One step lower (30 to 40%) it does hold (+10.0% against -2.7%, but 13 cases).
 So the clean American result (231 against 1,301 cases) has one small sample against it. It counts in the decision on size.
+
+## Two independent checks, a mistake of mine, and a sharper rule (28 December 2026)
+
+**The mistake.** The tests of today took "swing" from a table that holds the average move of the last 20 sessions. The live rule uses the 60-day figure, which lets in far more, calmer shares (at 6%: 2.6 times as many share-days). So the numbers above that start with "swing 6%+" are those of a wilder group than the rule trades. With the right figure and after throwing out eight impossible cases (a share halted all day, prices of another company, a dividend left out) the live rule made **+2.0% a trade in five sessions (823 cases), not +3.7%**.
+Counted again with the right figure: the ban on buying smaller companies stands (-3.4% in five sessions, -9.4% in twenty, 2,574 filings, t -6.5 and -10.9); prospectuses, shelf registrations and charter changes stay without a trade (424B4/5 -0.3%, 424B3 -2.8%, S-3 +0.4%, charter -4.1% as a short in ten sessions).
+
+**What carries the rule** (short, cleaned cases, right figure, 0.6% costs; to 2021 / since 2022 in brackets). Range = two average daily ranges in % of the price, which is also where the stop stands.
+
+| range | paper | trades | 5 sessions, borrowing at 50% a year | 10 sessions | 5 sessions at 150% |
+|---|---|---|---|---|---|
+| under 26% | registration | 212 | +0.1% (-0.5 / +0.5) | +0.5% | -1.6% |
+| under 26% | private sale | 278 | -0.2% (-0.7 / 0.0) | -0.6% | -1.9% |
+| 26 to 40% | registration | 97 | +2.2% (-1.5 / +4.5) | +4.5% | +0.5% |
+| 26 to 40% | private sale | 112 | +3.2% (+1.8 / +3.9) | +2.5% | +1.5% |
+| **40%+** | registration | 71 | +5.3% (+4.7 / +5.7) | +8.5% | +3.5% |
+| **40%+** | private sale | 51 | **+14.4% (+8.1 / +17.3)** | +11.9% | +12.7% |
+
+Six in ten shorts were in shares too calm to earn anything.
+
+**First checker (own program, own list of cases, also companies that no longer exist):** 40%+ group +9.3% in five sessions (213, t 5.0; +5.6 to 2021, +11.0 since), **31 dead companies nobody had looked at: +13.4% (t 4.3)**, equally wide shares without a paper -2.1%. 2010 to 2017 only 12 trades (+10.8%), too few for the mark of 30 set before: by the marks not passed, but not refuted. A step at 40%, no slope above it. One share rose 323% within the five sessions; worst trade -106%.
+**Second checker (holding time):** sessions 6 to 10 add +3.1% after registrations (411, t 4.0, +2.4 / +3.5) and nothing to the account after private sales (467). Same money in each short beats money by the stop in every year since 2018.
+
+**Live from today:** range under 26%: written down, not shorted. From 40%: up to 150% a year for borrowing and up to 1.5% of the account (before: about 1%). Ten sessions after a registration, five after a private sale. The desk's own limits (0.75% of the account at the stop, 1.5% in one share, eight at a time) stay.
+**Honest:** the lines at 26 and 40% were drawn after seeing 2018 to 2026; expect half of it. Judged after 30 closed trades.
+
+## Shares that sellers did not deliver: a warning, no trade (28 December 2026)
+
+Rule and guess written first. A share comes on the exchanges' list after five sessions with 10,000+ undelivered shares and 0.5%+ of all shares; after 13 sessions the sellers must buy in. Rebuilt from the SEC's files, 2017 to November 2026 (the exchange's own list agrees on the first day in 5 of 5 cases that could be compared).
+Guess: forced buying lifts them. **Wrong way round:** from the next opening $5+ and $20M+ shares fell 6.5% behind shares that swing alike in five sessions and 13.2% in thirteen (278 cases, t -6.1; -3.0% in the first half, -23.4% in the second). Smaller ones -8.8% (910).
+**No short:** with a stop +5.1% in ten sessions at 50% a year (+0.1% to 2021), +1.8% at 150%, -3.1% at 300%, and a share on this list is one that nobody can lend; that is why it is on the list. The live rule's shorts did better on listed shares (+7.2 against +1.5% in five sessions, 88 cases), so the rule does not avoid them: the broker's list decides.
+Script: `score_undelivered.py.txt`.

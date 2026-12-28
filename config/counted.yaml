@@ -17,6 +17,20 @@ counted:
   sure: solid
   years: "2015-2026"
   report: "new_shares.md"
+- id: new_shares_widest
+  event: "A US stock ($5+, $20M+ a day) files to sell new shares or sold them privately, and its range over two normal days is 40% or more of its price"
+  then: "As a short from the next opening +9.3% in five sessions after costs (t 5.0; dead companies +13.4%). Range under 26%: 0.0% (490 cases); 26 to 40%: +2 to +4%. As wide WITHOUT such a paper: the short loses 2 to 3%. Worst case -106%."
+  n: 213
+  sure: solid
+  years: "2018-2026"
+  report: "new_shares.md"
+- id: undelivered_shares
+  event: "A US stock ($5+, $20M+ a day) comes on the exchanges' list of shares that sellers failed to deliver (Reg SHO threshold list)"
+  then: "No squeeze: fell 13% behind shares that swing alike in 13 sessions (t -6; -23% in the later half, -3% before), although sellers must buy in after 13 days. Do not buy. A short earns little: such shares can hardly be borrowed."
+  n: 278
+  sure: leaning
+  years: "2018-2026"
+  report: "new_shares.md"
 - id: new_shares_calm
   event: "A US company whose stock swings under 4% a day files to sell new shares"
   then: "Nothing: 0.0% against lookalikes in five sessions from the next opening. In stocks swinging 4 to 6% a day it was -0.8%, which could be chance."
@@ -40,7 +54,7 @@ counted:
   report: "forced_dates.md"
 - id: private_sale_wild
   event: "A US stock that swings 6%+ a day reports that it sold shares privately (8-K item 3.02)"
-  then: "Fell 5.1% behind shares that swing as much in five sessions from the next opening, 9.9% in twenty; smaller ones ($1+, $2M+ a day) 4.6 and 12.2% (614 cases). Large ones as a short +4.3% after costs in five sessions."
+  then: "Fell 5.1% behind shares that swing as much in five sessions from the next opening, 9.9% in twenty; smaller ones ($1+, $2M+ a day) 4.6 and 12.2% (614 cases). As a short only the widest pay (see the line on two days' range)."
   n: 288
   sure: solid
   years: "2018-2026"

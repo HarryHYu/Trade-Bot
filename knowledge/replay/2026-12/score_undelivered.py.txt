@@ -1,0 +1,172 @@
+import bisect
+import sys,os
+os.chdir("../items8k"); src=open("se.py").read().split("res=[];S={}")[0]; sys.argv=["x","small"]; exec(src.replace('px/roll.npz','px2/roll.npz'))
+r=np.load("../../px2/roll.npz"); SW,TO=r["SW"],r["TO"]; Of,Cf,Hf,Lf,P=[z[k].astype(float) for k in "OCHLP"]; T=[str(t) for t in z["T"]]; iw=T.index("IWM"); D=np.array(days,dtype="datetime64[D]")
+v=np.load("../usforms/ev.npz"); A,F=v["A"],[str(f) for f in v["F"]]; core={i for i,f in enumerate(F) if f in {"S-1","F-1","S-1/A","F-1/A","EFFECT","S-1MEF"}}
+SALE={"S-1","S-1/A","F-1","F-1/A","EFFECT","424B4","424B5","424B3","S-3","F-3","S-3ASR","F-3ASR"}; SKIP={"CORRESP","UPLOAD","DRS","DRS/A","DRSLTR","LETTER"}
+B=C.defaultdict(set)
+for i,k,f in A:
+    if F[f] in SALE: B[i].add(int(k))
+for i,DD in by.items():
+    for k,ps in DD.items():
+        if any("3.02" in p for p in ps): B[i].add(k)
+tr=np.nanmax(np.stack([Hf[:,1:]-Lf[:,1:],abs(Hf[:,1:]-Cf[:,:-1]),abs(Lf[:,1:]-Cf[:,:-1])]),0)
+def trade(c,h,st,cost,fee):
+    i,k,_,_,atr=c; o=Of[i,k]; stop=o+st*atr
+    for j in range(k,k+h):
+        if Cf[i,j]>0 and Hf[i,j]>=stop: x=max(stop,Of[i,j]); e=j; break
+    else:
+        g=[j for j in range(k,k+h) if Cf[i,j]>0]
+        if not g: return None
+        e=g[-1]; x=Cf[i,e]
+    return -(x/o-1)+Cf[iw,e]/Of[iw,k]-1-cost-fee*((D[e]-D[k]).astype(int)+1)/365
+H=bisect.bisect_left([str(d) for d in D],"2022-01-01")
+
+sale0=C.defaultdict(list)
+import numpy as _n
+CF=np.where(Cf>0,Cf,np.nan)
+# mean true range over the 15 sessions before k, as in the trade itself
+
+atr=np.full(Of.shape,np.nan)
+for k in range(62,ND): atr[:,k]=np.nanmean(tr[:,k-15:k-1],1)
+R2=2*atr/np.where(Of>0,Of,np.nan)
+
+import glob
+IXD={str(d):i for i,d in enumerate(D)}
+HERE="/tmp/claude-0/s/995571481561/scratchpad/tests/threshold/"; ds=[str(d) for d in D]; IX={t:i for i,t in enumerate(T)}
+import zipfile,json
+NM={}
+FD=np.zeros((len(T),ND),np.float32); have=np.zeros(ND,bool)
+for f in sorted(glob.glob(HERE+"ftd/*.zip")):
+    try: z0=zipfile.ZipFile(f); tx=z0.read(z0.namelist()[0]).decode("latin-1").splitlines()
+    except Exception as e: print("bad file",f,e); continue
+    for r in tx[1:]:
+        c=r.split("|")
+        if len(c)<4 or len(c[0])!=8: continue
+        d=f"{c[0][:4]}-{c[0][4:6]}-{c[0][6:]}"; k=IXD.get(d)
+        if k is None: continue
+        have[k]=True; i=IX.get(c[2].strip().replace(".","-"))
+        if i is not None and c[3].isdigit(): FD[i,k]=max(FD[i,k],float(c[3]))
+tk=json.load(open("../usforms/tickers.json")); cik={}
+for r in (tk.values() if isinstance(tk,dict) else tk):
+    if isinstance(r,dict): cik.setdefault(int(r["cik_str"]),[]).append(r["ticker"])
+if not cik: cik={int(v if not isinstance(v,(list,tuple)) else v[0]):[k] for k,v in tk.items()}
+SO=np.full((len(T),ND),np.nan,np.float32)
+for f in sorted(glob.glob(HERE+"so/*.json")):
+    for r in json.load(open(f))["data"]:
+        k=int(np.searchsorted(ds,r["end"]))
+        for t in cik.get(r["cik"],[]):
+            if t in IX and k<ND and r["val"]>1e5: SO[IX[t],k]=max(r["val"],0 if np.isnan(SO[IX[t],k]) else SO[IX[t],k])
+nso=np.isfinite(SO).any(1).sum()
+for j in range(1,ND): m=np.isnan(SO[:,j]); SO[m,j]=SO[m,j-1]
+for j in range(ND-2,-1,-1): m=np.isnan(SO[:,j]); SO[m,j]=SO[m,j+1]
+fac=np.where((P>0)&(Cf>0),1.0,1.0)
+big=(FD>=1e4)&(FD>=.005*SO)
+L=np.zeros((len(T),ND),bool)
+for i in np.where(big.any(1))[0]:
+    hot=cold=0; on=False
+    for k in range(ND):
+        if have[k]:
+            hot=hot+1 if big[i,k] else 0; cold=0 if big[i,k] else cold+1
+            if hot>=5: on=True
+            if on and cold>=5: on=False
+        L[i,k]=on
+print("names with share counts",nso,"| sessions with data",have.sum(),"from",ds[np.argmax(have)],"to",ds[ND-1-np.argmax(have[::-1])],"| names ever on",L.any(1).sum(),"share-days",L.sum())
+for d in ("2026-11-30","2026-11-16"):
+    if d in IXD: print(d,[T[i] for i in np.where(L[:,IXD[d]])[0]][:60])
+f0=np.argmax(have)
+CFf=np.where(Cf>0,Cf,np.nan)
+for j in range(1,ND): m=np.isnan(CFf[:,j]); CFf[m,j]=CFf[m,j-1]
+PB=np.full(P.shape,np.nan); PB[:,1:]=np.where(P[:,:-1]>0,P[:,:-1],np.nan); TB=np.full(P.shape,np.nan); TB[:,1:]=TO[:,:-1]; SB=np.full(P.shape,np.nan); SB[:,1:]=SW[:,:-1]
+def ab(ev,h,lo,shift=0):
+    out=[]
+    for k in np.unique([b for _,b in ev]):
+        if k+h>ND or k<62: continue
+        R=CFf[:,k+h-1]/np.where(Of[:,k]>0,Of[:,k],np.nan)-1; ok=np.isfinite(R)&(PB[:,k]>=lo[0])&(TB[:,k]>=lo[1])&np.isfinite(SB[:,k])
+        q=np.quantile(SB[ok,k],[.2,.4,.6,.8]); g=np.digitize(SB[:,k],q)
+        for i in {a for a,b in ev if b==k}:
+            if not ok[i]: continue
+            p=ok&(g==g[i])&~L[:,max(0,k-20):k].any(1); 
+            if p.sum()<8: continue
+            out.append((k,min(R[i],2)-np.minimum(R[p],2).mean()))
+    return out
+def say(lab,x):
+    if len(x)<10: print(lab,"n",len(x)); return
+    k=np.array([a for a,_ in x]); v=np.array([b for _,b in x]); mid=np.median(k); u,inv=np.unique([ym(a) for a in k],return_inverse=True); q=np.bincount(inv,v-v.mean()); s=np.sort(v); c=max(1,round(.05*len(s)))
+    print(f"{lab:46s} n {len(v):4d} {100*v.mean():+5.1f}% t {v.mean()/(np.sqrt((q**2).sum())/len(v)):+4.1f} median {100*np.median(v):+.1f} up {100*(v>0).mean():.0f}% | halves {100*v[k<=mid].mean():+.1f} / {100*v[k>mid].mean():+.1f} | without best 5% {100*s[:-c].mean():+.1f}, without worst 5% {100*s[c:].mean():+.1f}")
+ym=lambda k:int(ds[k][:4])*12+int(ds[k][5:7])
+first=[];tenth=[]
+for i in np.where(L.any(1))[0]:
+    on=np.where(L[i])[0]; run=0; prev=-99
+    for k in on:
+        run=run+1 if (k-prev==1 or not have[prev+1:k].any()) else 1
+        if k-prev>20 and k>=f0+20 and k+1<ND: first.append((i,k+1))
+        if run==10 and k+1<ND: tenth.append((i,k+1))
+        prev=k
+
+# 1. does the rebuilt list agree with the exchange's own (NYSE)?
+import re
+own=set();okd=set()
+for f in glob.glob(HERE+"ny/*N.txt"):
+    d=os.path.basename(f)[:8]; d=f"{d[:4]}-{d[4:6]}-{d[6:]}"
+    if d not in IXD or not have[IXD[d]]: continue
+    okd.add(IXD[d])
+    for r in open(f,encoding="latin-1").read().splitlines()[1:]:
+        c=r.split("|")
+        if len(c)>3 and c[3]=="Y" and c[0].replace(".","-").replace(" ","-") in IX: own.add((IX[c[0].replace(".","-").replace(" ","-")],IXD[d]))
+nyn={i for i,_ in own}; mine={(i,k) for i in nyn for k in np.where(L[i])[0] if k in okd}
+print("NYSE lists read",len(okd),"| share-days there",len(own),"| also in the rebuilt list",len(own&mine),"| rebuilt but not there (same names)",len(mine-own)); 
+sh=[]
+for i in nyn:
+    a=sorted(k for j,k in own if j==i); b=[k for k in np.where(L[i])[0]]
+    if a and b:
+        for k in a:
+            if k-1 not in a and k-2 not in a:
+                n=[q for q in b if q-1 not in b and abs(q-k)<=4]
+                if n: sh.append(n[0]-k)
+print("first day: rebuilt minus exchange, sessions",C.Counter(sh))
+# 2. as a real short
+core={(int(i),int(k)) for i,k,f in A if F[f] in {"S-1","S-1/A","F-1","F-1/A","EFFECT","S-1MEF","424B4","424B5","424B3"}}|{(i,k) for i,DD in by.items() for k,ps in DD.items() if any("3.02" in p for p in ps)}
+cr=C.defaultdict(set)
+for i,k in core: cr[i].add(k)
+def mk(ev,lo=(5,2e7)):
+    last={};o=[]
+    for i,k in sorted(ev):
+        if k<max(62,s0) or k>ND-22 or k-last.get(i,-99)<20 or not(P[i,k-1]>=lo[0] and TO[i,k-1]>=lo[1] and Cf[i,k-1]>0 and np.isfinite(Of[i,k])): continue
+        last[i]=k; o.append((i,k,any(b in cr[i] for b in range(k-20,k+1)),2*atr[i,k]/Cf[i,k-1],atr[i,k]))
+    return o
+half=bisect.bisect_left(ds,"2022-01-01")
+def sh_(lab,Q,h,fee,st=2):
+    x=[(c[1],trade(c,h,st,.006,fee)) for c in Q]; x=[a for a in x if a[1] is not None and np.isfinite(a[1])]
+    if len(x)<8: print(f"  {lab:46s} n {len(x)}"); return
+    k=np.array([a for a,_ in x]); v=np.array([b for _,b in x]); u,inv=np.unique([ym(a) for a in k],return_inverse=True); q=np.bincount(inv,v-v.mean()); s1=np.sort(v); c=max(1,round(.05*len(v))); y=k<half
+    print(f"  {lab:46s} n {len(v):3d} {100*v.mean():+5.1f}% t {v.mean()/(np.sqrt((q**2).sum())/len(v)):+4.1f} median {100*np.median(v):+.1f} won {100*(v>0).mean():.0f}% | to 2021 {100*v[y].mean():+.1f} ({y.sum()}) since {100*v[~y].mean():+.1f} ({(~y).sum()}) | without best 5% {100*s1[:-c].mean():+.1f} worst {100*s1[0]:.0f}")
+J=mk(first)
+for h in (5,10,13,20):
+    for fee in (.5,1.5,3.0): sh_(f"joined, {h} sessions, fee {100*fee:.0f}%",J,h,fee)
+for h in (5,13):
+    print("split, fee 150%, sessions",h)
+    sh_("paper for new shares in the 20 sessions before",[c for c in J if c[2]],h,1.5); sh_("no such paper",[c for c in J if not c[2]],h,1.5)
+    for a,b in ((0,.26),(.26,.4),(.4,9)): sh_(f"two ranges {100*a:.0f} to {100*b:.0f}% of price",[c for c in J if a<=c[3]<b],h,1.5); sh_("   of these no paper",[c for c in J if a<=c[3]<b and not c[2]],h,1.5)
+# equally wild, not on the list, no paper: control
+lc=[]
+R2=2*atr/np.where(CFf>0,CFf,np.nan)
+for i in range(len(T)):
+    last=-99
+    for k in range(max(62,s0),ND-22):
+        if k-last<20 or not(P[i,k-1]>=5 and TO[i,k-1]>=2e7 and Cf[i,k-1]>0 and 2*atr[i,k]/Cf[i,k-1]>=.26): continue
+        if L[i,max(0,k-20):k+1].any() or not have[k-1]: continue
+        last=k; lc.append((i,k,any(b in cr[i] for b in range(k-20,k+1)),2*atr[i,k]/Cf[i,k-1],atr[i,k]))
+print("never on the list, equally wild")
+for h in (5,13):
+    for a,b in ((.26,.4),(.4,9)):
+        sh_(f"{h} s, ranges {100*a:.0f} to {100*b:.0f}%, no paper",[c for c in lc if a<=c[3]<b and not c[2]],h,1.5); sh_(f"{h} s, ranges {100*a:.0f} to {100*b:.0f}%, paper",[c for c in lc if a<=c[3]<b and c[2]],h,1.5)
+S=set((int(i),int(k)) for i,k,f in A if F[f] in {"S-1","S-1/A","F-1","F-1/A","EFFECT"})|{(i,k) for i,DD in by.items() for k,ps in DD.items() if any("3.02" in p for p in ps)}
+last={}; Q=[]
+for i,k in sorted(S):
+    if k<max(62,s0) or k>ND-10 or k-last.get(i,-99)<10 or not(P[i,k-1]>=5 and TO[i,k-1]>=2e7 and SW[i,k-1]>=.06 and Cf[i,k-1]>0) or not have[k-1]: continue
+    last[i]=k; Q.append((i,k,bool(L[i,max(0,k-10):k].any()),0,atr[i,k]))
+print("C. the live rule's shorts (right swing)")
+for h in (5,10):
+    for fee in (.5,1.5): sh_(f"{h} s, fee {100*fee:.0f}%, on the list lately",[c for c in Q if c[2]],h,fee); sh_(f"{h} s, fee {100*fee:.0f}%, not on it",[c for c in Q if not c[2]],h,fee)
+import pickle; pickle.dump(J,open(HERE+"joined.pkl","wb")); print([(T[c[0]],ds[c[1]],round(100*(CFf[c[0],c[1]+12]/Of[c[0],c[1]]-1))) for c in J[-0:]][::12][:40])

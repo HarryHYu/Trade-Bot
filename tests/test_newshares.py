@@ -7,18 +7,18 @@ from tradebot import borrow, db, execution, filings, ledger, market, newshares, 
 
 NOW = dt.datetime(2026, 12, 24, 1, 0)                     # evening of 23 December in New York
 CFG = dict(enabled=True, min_daily_swing_pct=6, min_dollar_volume_usd=2e7, min_price=5, dedupe_days=14, flag_days=7, ban_days=28, max_borrow_fee_pct=100, max_quarters_of_cash=4, max_open=8, time_stop_days=5,
-           exits={"stop_atr_mult": 2.0})
+           time_stop_days_registration=10, min_range_pct=26, exits={"stop_atr_mult": 2.0, "risk_multiplier": 1.0}, widest={"from_range_pct": 40, "max_borrow_fee_pct": 150, "exits": {"risk_multiplier": 1.5}})
 
 
 world_rejects = []
 
 
-def series(swing, price=20.0, vol=5e6, n=100):
+def series(swing, price=20.0, vol=5e6, n=100, wide=3.0):
     days = [d for i in range(200) if (d := dt.datetime(2026, 12, 23, 14, 30) - dt.timedelta(days=i)).weekday() < 5][:n][::-1]
     out, c = [], price
     for i, d in enumerate(days):
         o, c = c, c * (1 + swing / 100) if i % 2 else c / (1 + swing / 100)
-        out.append(dict(t=d, o=o, h=max(o, c), l=min(o, c), c=c, v=vol))
+        out.append(dict(t=d, o=o, h=max(o, c) * (1 + wide / 100), l=min(o, c) * (1 - wide / 100), c=c, v=vol))
     return out
 
 
@@ -56,6 +56,35 @@ def test_only_wild_liquid_companies_are_shorted(world):
         item(tk, "S-1")
     assert len(newshares.run()) == 1 and theses() == [("WILD", "short", "new_shares", "next_open")]
     assert "moves 9% on a normal day" in newshares.flag("WILD") and newshares.flag("CALM") is None and newshares.flag("OTHER") is None
+
+
+def test_only_wide_stocks_are_shorted_and_the_widest_may_cost_more_to_borrow(world, monkeypatch):
+    """Swing says how far it closes from one day to the next, range how far it travels on the way. Under a two-day range of 26% of the price 490 shorts earned nothing."""
+    world |= {"NARROW": series(9, wide=1), "MIDDLE": series(9, wide=3), "WIDEST": series(9, wide=8), "PRIVATE": series(9, wide=8)}
+    monkeypatch.setattr(borrow, "table", lambda: {"NARROW": (5.0, 50000), "MIDDLE": (140.0, 50000), "WIDEST": (140.0, 50000), "PRIVATE": (160.0, 50000)})
+    for tk in ("NARROW", "MIDDLE", "WIDEST"):
+        item(tk, "S-1")
+    item("PRIVATE", "8-K", ["3.02"])
+    newshares.run()
+    assert [t[0] for t in theses()] == ["WIDEST"] and [(r[0], r[3][:26].strip()) for r in world_rejects] == [("NARROW", "two normal days' range is"), ("MIDDLE", "borrowing costs 140% a yea"), ("PRIVATE", "borrowing costs 160% a yea")]
+    assert all(newshares.flag(tk) for tk in ("NARROW", "MIDDLE", "WIDEST", "PRIVATE"))      # nobody buys any of them
+    monkeypatch.setattr(borrow, "table", lambda: {"MIDDLE": (40.0, 50000), "PRIVATE": (90.0, 50000)})
+    monkeypatch.setattr(newshares, "utcnow", lambda: NOW + dt.timedelta(days=15))
+    monkeypatch.setattr(newshares, "check", lambda tk, *a, **k: {"wild": True, "swing": 9.4, "range": {"MIDDLE": 30, "PRIVATE": 50}[tk], "dv": 9e7, "price": 20})
+    for tk, form, items in (("MIDDLE", "S-1", ()), ("PRIVATE", "8-K", ["3.02"])):
+        item(tk, form, items, at=NOW + dt.timedelta(days=15))
+    with db.session() as s:
+        for i in s.scalars(db.select(db.Item)):
+            i.observed_at = NOW + dt.timedelta(days=15 if i.published_at >= NOW else 0)
+    newshares.run()
+    with db.session() as s:
+        assert {t.ticker: (t.meta["time_stop_days"], t.meta["exits"]["risk_multiplier"], t.horizon_days) for t in s.scalars(db.select(db.Thesis))} == \
+            {"WIDEST": (10, 1.5, 14), "MIDDLE": (10, 1.0, 14), "PRIVATE": (5, 1.5, 7)}
+
+
+def test_the_config_file_has_every_number_the_rule_asks_for():
+    c = newshares._cfg()
+    assert c["enabled"] and c["min_range_pct"] == 26 < c["widest"]["from_range_pct"] == 40 and c["exits"]["max_position_pct"] == 1.5 and (c["time_stop_days"], c["time_stop_days_registration"]) == (5, 10)
 
 
 def test_one_trade_per_company_and_only_forms_that_bring_shares(world):
@@ -225,7 +254,7 @@ def test_a_filing_for_new_shares_bans_buying_for_a_month_but_a_second_short_is_p
     later = NOW + dt.timedelta(days=20)
     monkeypatch.setattr(newshares, "utcnow", lambda: later)
     assert "718" in newshares.flag("WILD") and newshares.run() == []
-    monkeypatch.setattr(newshares, "check", lambda *a, **k: {"wild": True, "swing": 9.0, "dv": 1e8, "price": 20.0, "why": ""})
+    monkeypatch.setattr(newshares, "check", lambda *a, **k: {"wild": True, "range": 30, "swing": 9.0, "dv": 1e8, "price": 20.0, "why": ""})
     with db.session() as s:
         s.add(db.Item(source="sec/S-1", source_tier=1, external_id="late", title="S-1", text="t", published_at=later, observed_at=later, triaged=True,
                       meta={"ticker": "WILD", "form": "S-1", "items": []}))
@@ -297,7 +326,7 @@ def test_a_smaller_wild_stock_is_never_shorted_but_nobody_buys_it_for_a_month(wo
     item("SMALL", "424B3")                                   # a warning for a week does not take the place of the ban for a month
     asked = _counting(monkeypatch)
     assert newshares.run() == newshares.run() == [] and theses() == [] and asked.count("CHEAP") == 1
-    assert all("1,456 such cases of smaller" in newshares.flag(tk) for tk in ("SMALL", "CHEAP")) and newshares.flag("PENNY") is None and newshares.flag("TINY") is None
+    assert all("2,574 such cases of smaller" in newshares.flag(tk) for tk in ("SMALL", "CHEAP")) and newshares.flag("PENNY") is None and newshares.flag("TINY") is None
     monkeypatch.setattr(newshares, "utcnow", lambda: NOW + dt.timedelta(days=20))
     assert newshares.flag("SMALL")
     monkeypatch.setattr(newshares, "utcnow", lambda: NOW + dt.timedelta(days=29))

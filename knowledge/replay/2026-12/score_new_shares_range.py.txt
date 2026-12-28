@@ -1,0 +1,22 @@
+import sys,os; os.chdir("/tmp/claude-0/s/995571481561/scratchpad/tests/hold_check"); sys.path.insert(0,".")
+import io,contextlib
+with contextlib.redirect_stdout(io.StringIO()): from clean import *
+import numpy as np
+X=[(i,k,kind((i,k,*r))) for i,k,*r in XA]; print("cases",len(X))
+def rng(i,k):
+    a=[max(H[i,j]-L[i,j],abs(H[i,j]-Cl[i,j-1]),abs(L[i,j]-Cl[i,j-1])) for j in range(k-14,k)]; a=[z for z in a if np.isfinite(z)]; return 2*np.mean(a)/CF[i,k-1] if a else np.nan
+W=np.array([rng(i,k) for i,k,_ in X])
+def cell(sel,h,fee):
+    o=[]
+    for z in np.where(sel)[0]:
+        i,k,_=X[z]
+        if k+h>ND: continue
+        t=trade(i,k,h,bor=fee); t=t[0] if isinstance(t,tuple) else t
+        if t is not None and np.isfinite(t): o.append((k,t))
+    if len(o)<8: return f"n {len(o)}"
+    v=np.array([b for _,b in o]); y=np.array([days[a]<"2022" for a,_ in o]); m=[days[a][:7] for a,_ in o]; u,q=np.unique(m,return_inverse=True); g=np.bincount(q,v-v.mean())
+    return f"{100*v.mean():+5.1f} t{v.mean()/(np.sqrt((g**2).sum())/len(v)):+4.1f} ({100*v[y].mean():+5.1f}/{100*v[~y].mean():+5.1f}) n{len(v)}"
+K=np.array([k for *_,k in X])
+for lab,s in (("under 26%",W<.26),("26-40%",(W>=.26)&(W<.4)),("40%+",W>=.4),("all",W>0)):
+    for kn,q in (("forms",K=="forms"),("3.02",K=="302")):
+        for h in (5,10): print(f"{lab:9s} {kn:5s} {h:2d}s | fee 50 {cell(s&q,h,.5)} | fee 100 {cell(s&q,h,1.)} | fee 150 {cell(s&q,h,1.5)}")
