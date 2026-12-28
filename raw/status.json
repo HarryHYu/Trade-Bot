@@ -1,26 +1,26 @@
 {
- "at": "2026-12-28T20:32:37",
- "started": "2026-12-28T20:00:37",
- "code": "8961513eaa",
+ "at": "2026-12-28T20:42:30",
+ "started": "2026-12-28T20:40:30",
+ "code": "d3d8955477",
  "items_24h": {
   "notices/HK": 270,
   "notices/AU": 166,
   "notices/FR": 131,
-  "news/consumer-heat": 128,
+  "news/consumer-heat": 129,
   "notices/NORDIC": 127,
   "notices/JP": 113,
-  "news/strikes": 84,
-  "news/supply-shocks": 74,
-  "news/cyber": 61,
+  "news/strikes": 83,
+  "news/supply-shocks": 75,
+  "news/cyber": 62,
   "gnews-oil": 59,
   "news/Hong Kong AI shares lock-up January 2027": 58,
-  "news/oil-supply": 54,
+  "news/trade-rules": 54,
   "news/Turing AI data Chinese labs": 53,
-  "news/trade-rules": 52,
+  "news/oil-supply": 53,
   "news/chips": 46,
   "reuters-business": 40,
+  "notices/NO": 38,
   "news/recalls": 36,
-  "notices/NO": 36,
   "gnews-roblox": 34,
   "news/box-office": 34,
   "news/AfterQuery China sales": 33,
@@ -31,12 +31,13 @@
  },
  "leads_24h": {
   "analysis/reviewed": 4,
-  "data/reviewed": 4,
+  "data/reviewed": 2,
   "emergency/dismissed": 3,
   "evaluated/dismissed": 8,
   "evaluated/filtered": 6,
   "evaluated/new": 1,
   "filing/reviewed": 3,
+  "official/new": 1,
   "official/reviewed": 98,
   "recap_or_promo/reviewed": 1,
   "rumour/reviewed": 21,
@@ -44,8 +45,8 @@
  },
  "decisions_24h": {
   "armed": 2,
-  "card_joined": 78,
-  "card_made": 145,
+  "card_joined": 79,
+  "card_made": 147,
   "card_read": 24,
   "card_repeat": 17,
   "emergency_check": 4,
@@ -71,8 +72,8 @@
    1.174
   ],
   "dossier": [
-   203,
-   0.281
+   204,
+   0.285
   ],
   "evaluate": [
    35,
@@ -87,8 +88,8 @@
    0.0
   ],
   "explore": [
-   1364,
-   3.59
+   1371,
+   3.606
   ],
   "explore_lookup": [
    310,
@@ -135,32 +136,32 @@
    0.024
   ],
   "triage": [
-   2084,
+   2089,
    0.569
   ]
  },
  "items_1h": {
-  "news/consumer-heat": 15,
+  "news/consumer-heat": 14,
   "news/Strategy 8-K bitcoin sold": 8,
+  "news/trade-rules": 5,
   "news/Oracle Jupiter terminate lease": 4,
   "news/recalls": 4,
+  "news/supply-shocks": 4,
   "gnews-roblox": 3,
   "news/CoreWeave bonds yield": 3,
   "news/Micron guidance fiscal second quarter": 3,
   "news/UKMTO tanker Hormuz": 3,
-  "news/supply-shocks": 3,
-  "news/trade-rules": 3,
   "news/Hormuz reopening agreement": 2,
+  "news/Megaspeed indictment": 2,
   "news/Strategy repurchases STRD stock": 2,
   "news/collapses": 2,
+  "news/cyber": 2,
   "news/datacenters": 2,
-  "news/oil-supply": 2,
+  "notices/NO": 2,
   "reuters-business": 2,
   "evaluator": 1,
-  "news/Applied Digital Delta Forge notes priced": 1,
   "news/Baltic Exchange tanker report TD3C": 1,
   "news/Bloom Energy order cancel": 1,
-  "news/CoreWeave missed payment": 1,
   "news/FOMC December 9 hike": 1,
   "news/Gigabyte December revenue": 1,
   "news/Hafnia TORM shares distribution payment ": 1,
@@ -168,13 +169,14 @@
  },
  "leads_1h": {
   "evaluated/new": 1,
+  "official/new": 1,
   "official/reviewed": 2,
   "rumour/reviewed": 1
  },
  "decisions_1h": {
-  "card_joined": 5,
-  "card_made": 12,
-  "evaluated": 2,
+  "card_joined": 6,
+  "card_made": 13,
+  "evaluated": 1,
   "looked_back": 12
  },
  "spend_1h": {
@@ -183,34 +185,34 @@
    0.121
   ],
   "dossier": [
-   20,
-   0.027
+   21,
+   0.031
   ],
   "evaluate": [
-   2,
-   0.084
+   1,
+   0.062
   ],
   "explore": [
-   159,
-   0.32
+   166,
+   0.336
   ],
   "explore_lookup": [
    24,
    0.032
   ],
   "triage": [
-   62,
-   0.017
+   65,
+   0.018
   ]
  },
  "untriaged": 0,
  "missions_24h": {
-  "done": 202
+  "done": 203
  },
  "missions_waiting": 0,
  "opus_queue": {
   "waiting": 1,
-  "oldest_hours": 0.1,
+  "oldest_hours": 0.2,
   "in_work": 0
  },
  "health": {},
@@ -232,6 +234,7 @@
    "3317.HK": "2026-12-29: already short on another idea",
    "2671.HK": "2026-12-29: too little traded"
   },
+  "hk_dividends_seen": {},
   "orders_to_make": {}
  },
  "theses_24h": [
@@ -399,27 +402,27 @@
  ],
  "allowance_usd": {
   "day": 25.69,
-  "left": 8.32,
+  "left": 8.3,
   "readers": 1.88,
-  "explore": 0.37,
+  "explore": 0.35,
   "evaluate": 0.59,
   "research": 3.51,
   "review": 1.28
  },
  "cards_24h": {
-  "made": 145,
+  "made": 147,
   "by": {
    "sonnet": 37,
    "link": 25,
    "free": 27,
    "chain": 18,
    "event": 29,
-   "security": 9
+   "security": 11
   },
   "now": {
    "out": 48,
    "read": 53,
-   "new": 41,
+   "new": 43,
    "unread": 2,
    "ready": 1
   },
@@ -432,14 +435,12 @@
   },
   "waiting": 1
  },
- "borrow_list": 19118,
+ "borrow_list": 19114,
  "borrow_lists_abroad": {
-  "HK": 705,
-  "T": 748,
+  "HK": 702,
+  "T": 523,
   "AX": 199
  },
  "disk_free_gb": 91.1,
- "errors_since_start": {
-  "tradebot.collectors._safe_page:250 WARNING": 9
- }
+ "errors_since_start": {}
 }
