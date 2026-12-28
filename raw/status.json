@@ -1,25 +1,25 @@
 {
- "at": "2026-12-28T21:02:32",
- "started": "2026-12-28T21:00:32",
- "code": "42e7289243",
+ "at": "2026-12-28T21:12:29",
+ "started": "2026-12-28T21:10:29",
+ "code": "59c85b3f76",
  "items_24h": {
   "notices/HK": 270,
   "notices/AU": 167,
   "notices/FR": 131,
-  "news/consumer-heat": 130,
+  "news/consumer-heat": 129,
   "notices/NORDIC": 127,
   "notices/JP": 113,
-  "news/strikes": 83,
+  "news/strikes": 85,
   "news/supply-shocks": 75,
   "news/cyber": 63,
   "gnews-oil": 59,
   "news/Hong Kong AI shares lock-up January 2027": 58,
   "news/Turing AI data Chinese labs": 53,
   "news/oil-supply": 53,
-  "news/trade-rules": 53,
+  "news/trade-rules": 52,
   "news/chips": 46,
-  "notices/NO": 41,
-  "reuters-business": 40,
+  "notices/NO": 42,
+  "reuters-business": 41,
   "news/recalls": 36,
   "news/box-office": 35,
   "gnews-roblox": 34,
@@ -136,82 +136,77 @@
    0.024
   ],
   "triage": [
-   2094,
-   0.569
+   2098,
+   0.57
   ]
  },
  "items_1h": {
-  "news/consumer-heat": 12,
-  "news/Strategy 8-K bitcoin sold": 8,
-  "news/trade-rules": 5,
-  "notices/NO": 5,
-  "news/Oracle Jupiter terminate lease": 4,
+  "news/consumer-heat": 10,
+  "notices/NO": 6,
   "news/cyber": 4,
-  "news/recalls": 4,
-  "news/Micron guidance fiscal second quarter": 3,
-  "news/supply-shocks": 3,
+  "sec/8-K": 4,
+  "news/trade-rules": 3,
   "gnews-roblox": 2,
   "news/Hormuz reopening agreement": 2,
   "news/Megaspeed indictment": 2,
-  "news/UKMTO tanker Hormuz": 2,
+  "news/Strategy repurchases STRD stock": 2,
   "news/box-office": 2,
   "news/datacenters": 2,
   "news/oil-supply": 2,
+  "news/strikes": 2,
+  "news/supply-shocks": 2,
+  "sec/424B3": 2,
   "evaluator": 1,
   "news/Baltic Exchange tanker report TD3C": 1,
   "news/Bloom Energy order cancel": 1,
   "news/CleanSpark collateral": 1,
-  "news/IREN sales agreement increase": 1,
+  "news/Hormuz agreement Iran": 1,
   "news/Nebius prepayment financing": 1,
   "news/Nvidia receives Nasdaq notice": 1,
   "news/Search: Nscale financing Nvidia guarante": 1,
+  "news/Strategy 8-K bitcoin sold": 1,
   "news/Strategy 8-K preferred repurchase": 1
  },
  "leads_1h": {
   "evaluated/new": 1,
   "official/new": 1,
-  "official/reviewed": 2
+  "official/reviewed": 1
  },
  "decisions_1h": {
-  "card_joined": 6,
-  "card_made": 20,
-  "evaluated": 1,
-  "looked_back": 12
+  "card_joined": 2,
+  "card_made": 12,
+  "evaluated": 1
  },
  "spend_1h": {
   "direct": [
-   2,
-   0.238
+   1,
+   0.117
   ],
   "dossier": [
-   28,
-   0.044
+   11,
+   0.018
   ],
   "evaluate": [
    1,
    0.062
   ],
   "explore": [
-   326,
-   0.64
-  ],
-  "explore_lookup": [
-   6,
-   0.004
+   176,
+   0.335
   ],
   "triage": [
-   66,
-   0.018
+   55,
+   0.014
   ]
  },
- "untriaged": 1,
+ "untriaged": 3,
  "missions_24h": {
   "done": 213
  },
  "missions_waiting": 2,
  "opus_queue": {
   "waiting": 1,
-  "oldest_hours": 0.6,
+  "oldest_hours": 0.7,
   "in_work": 0
  },
  "health": {},
@@ -225,7 +220,7 @@
   "stocks": 5301,
   "halted_last_month": 279,
   "doubled_last_month": 3,
-  "filings_on_file": 49,
+  "filings_on_file": 50,
   "hk_unlocks_seen": {
    "6651.HK": "2026-12-29: only 0 shares to borrow",
    "6600.HK": "2026-12-29: only 0 shares to borrow",
@@ -437,7 +432,7 @@
   },
   "waiting": 1
  },
- "borrow_list": 19115,
+ "borrow_list": 19112,
  "borrow_lists_abroad": {
   "HK": 702,
   "T": 523,
