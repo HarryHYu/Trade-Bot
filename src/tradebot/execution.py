@@ -23,7 +23,7 @@ WAIT_FOR_ROOM = dt.timedelta(minutes=30)                 # after the open: the t
 LIVE = ["proposed", "approved", "submitted", "filled"]   # proposal states that hold, or are about to hold, a position
 
 
-RULES = ("new_shares", "doubled", "halted", "insiders", "hk_unlock", "special_dividend")       # trades from a tested rule, without a model
+RULES = ("new_shares", "doubled", "halted", "insiders", "hk_unlock", "special_dividend", "after_payout")       # trades from a tested rule, without a model
 
 
 def propose(thesis_id: int) -> list[int]:

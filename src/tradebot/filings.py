@@ -111,16 +111,21 @@ def documents(index_url: str) -> list[tuple[str, str]]:
 TERMS = {"1.01", "1.02", "2.01", "2.03", "2.04", "2.05", "2.06", "3.01", "3.02", "3.03", "4.01", "4.02", "5.01"}      # events whose terms stand in the report itself: the press release praises, the report says at what price
 
 
-def body(form: str, docs: list[tuple[str, str]], items: Collection[str] = ()) -> str:
+def body(form: str, docs: list[tuple[str, str]], items: Collection[str] = (), whole: list[str] | None = None) -> str:
+    """What the models read of a filing: the first part of it. `whole` collects the full text for rules that look for one sentence."""
     main = next((u for t, u in docs if t.upper().startswith(form.upper())), None)
     exhibits = [u for t, u in docs if t.upper().startswith("EX-99")][:2]
     parts = []
     for u in exhibits:
         t = re.sub(r"^EX-99\S*\s+\d+\s+\S+\s+(EX-99\S*\s+)?", "", _plain(_get(u)))
+        if whole is not None:
+            whole.append(t)
         g = _guidance(t)
         parts.append(f"RELEASE: {t[:2600]}" + (f"\nGUIDANCE PART: {g}" if g else ""))
     if main and (not parts or form != "8-K" or TERMS & set(items)):
         t = _plain(_get(main))
+        if whole is not None:
+            whole.append(t)
         i = re.search(r"Item\s+\d\.\d\d", t)
         cover = t[:3000].rfind("40-F")        # a 6-K opens with a page of boilerplate that ends at "Form 40-F"
         said = t[i.start() if i else cover + 4 if cover > 0 else 0:]
@@ -188,12 +193,20 @@ def _one(form: str, e: Any, name: str, cik: str, cfg: dict[str, Any]) -> tuple[s
             return "read", dict(source="sec/4", source_tier=1, external_id=e["id"], url=e["link"], title=f"4 - {name} ({tk})", text=text, published_at=_ts(e.get("updated_parsed")),
                                 meta={"ticker": tk, "form": "4", "items": items, "trade": trade})
     else:
-        text = body(form, docs, items)
+        whole: list[str] = []
+        text = body(form, docs, items, whole)
     if not text:
         return "nothing to read", None
+    at, more = _ts(e.get("updated_parsed")), {}
+    if form == "8-K" and at:
+        from .payouts import parse as payouts
+        try:
+            more = {"payouts": p} if (p := payouts("\n".join(whole), at.date())) else {}
+        except Exception:
+            log.exception("dividends in %s", e["link"])
     return "read", dict(source=f"sec/{form}", source_tier=1, external_id=e["id"], url=e["link"],
                         title=f"{form} - {name} ({tk})" + (f" items {', '.join(items)}" if items else ""),
-                        text=text, published_at=_ts(e.get("updated_parsed")), meta={"ticker": tk, "form": form, "items": items})
+                        text=text, published_at=at, meta={"ticker": tk, "form": form, "items": items} | more)
 
 
 _done: dict[str, None] = {}      # filings already looked at and skipped, so the next pass does not reopen them

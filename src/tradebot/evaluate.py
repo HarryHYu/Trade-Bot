@@ -61,6 +61,8 @@ class Candidate(BaseModel):
     why_now: str
     angle: str = Field(description="how the analyst should attack it: what to verify first, what would kill it")
     measurable_by: str = Field(description="the first-hand data series or document that tracks the driver")
+    should_happen: str = Field(default="", description="what must be SEEN if this is right, so that somebody can check it later: who does what, with a number, by which date (year-month-day), in which filing, report or statistic. "
+                             "A price move is not it, and neither is news that is already out")
     sources: list[str]
     urgency: Literal["now", "soon", "slow"]
     priority: int = Field(ge=1, le=5)
@@ -76,12 +78,20 @@ class Passed(BaseModel):
         default="odds", description="what stops it: already moved by what it is worth; too small for this company; known for long; not this company or no link; insured, hedged or paid for; the fact is "
         "wrong; something bigger decides the price; real but the odds are poor; cannot be traded; nobody close to it confirms it; the desk holds it or has judged this very story in the last days; its size for the company is not given; good or strange but no room")
     reason: str = Field(description="the fact behind it, with a number, a date or a name")
+    should_happen: str = Field(default="", description="what must be SEEN if this is right, so that somebody can check it later: who does what, with a number, by which date (year-month-day), in which filing, report or statistic. "
+                             "A price move is not it, and neither is news that is already out; empty if nothing more would follow")
     from_lead: int = Field(default=0, description="the lead# it came from, 0 if from a dossier")
 
 
 class Shortlist(BaseModel):
     candidates: list[Candidate]
     passed_on: list[Passed] = Field(description="the notable ideas you rejected, each with the direction it implied and why")
+
+
+def _should(said: str) -> dict[str, str]:
+    """What can be checked later, kept with the idea as the cards do it. Of the 383 ideas judged until December 2026 none had it, and nobody could say of 252 what should happen."""
+    from .cards import date_in
+    return {"should": said.strip()[:300], "by": str(date_in(said) or "")} if len(said.strip()) >= 20 else {}
 
 
 QUEUED = ("evaluated", "emergency")         # already chosen, waiting for Opus
@@ -195,7 +205,7 @@ def run(max_candidates: int = 4) -> int:
                 continue
             before = queue.get(c.tickers[0].upper())
             text = (f"EVALUATOR SHORTLIST (Sonnet). Direction lean: {c.direction_lean}\nDRIVER: {c.driver}\nWHY NOW: {c.why_now}\n"
-                    f"ANGLE: {c.angle}\nMEASURABLE BY: {c.measurable_by}\nSOURCES: {' '.join(c.sources)}\n")
+                    f"ANGLE: {c.angle}\nMEASURABLE BY: {c.measurable_by}\nWHAT MUST BE SEEN: {c.should_happen or 'not said'}\nSOURCES: {' '.join(c.sources)}\n")
             for mid in c.from_missions[:3]:
                 m = db.get(Mission, mid)
                 if m and m.dossier:
@@ -256,7 +266,7 @@ def run(max_candidates: int = 4) -> int:
                 log.exception("%s did not get on a card", x.ticker or x.idea[:60])
         if not x.ticker:
             continue
-        ledger.reject(x.ticker.upper(), x.lean if x.lean != "unclear" else None, "sonnet", f"{x.kind}: {x.reason}", x.idea)
+        ledger.reject(x.ticker.upper(), x.lean if x.lean != "unclear" else None, "sonnet", f"{x.kind}: {x.reason}", x.idea, **_should(x.should_happen))
     for tk, implied, theme, lid in quiet_rejects:
         ledger.reject(tk, implied, "sonnet", "not shortlisted (no reason given)", theme, lead_id=lid)
     for c in out.candidates[:max_candidates]:
@@ -266,7 +276,7 @@ def run(max_candidates: int = 4) -> int:
         try:
             ledger.add_lead(c.tickers[0].upper(), stance, ledger._today(), c.driver[:240], source="sonnet",
                             ref=ledger.last_close(c.tickers[0].upper())[1], confidence=c.priority / 5,
-                            via="explorers and feed" if c.from_missions and c.from_leads else "explorers" if c.from_missions else "feed")      # what do the explorers' picks earn?
+                            via="explorers and feed" if c.from_missions and c.from_leads else "explorers" if c.from_missions else "feed", **_should(c.should_happen))      # what do the explorers' picks earn?
         except Exception:
             log.exception("could not record shortlist pick %s", c.tickers)
     return made

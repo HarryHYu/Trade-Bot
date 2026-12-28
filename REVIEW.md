@@ -38,7 +38,9 @@ REPORT's "Thesis accuracy"; price statistics are evidence for judging, never the
   The list is ranked by surprise: the market-adjusted move in units of the stock's own normal volatility (sigma), so a 6%
   move in a utility can outrank a 40% move in a crypto miner. For each one, find out what actually happened and judge the
   call on its signal and reasoning, not the price:
-  - did the driver itself happen? (`signal`: played_out / failed / unclear)
+  - did the driver itself happen? (`signal`: played_out / failed / unclear). Before looking anything up, write in the notes WHAT should happen, to WHOM and by WHEN (no date given: ten sessions).
+    Only what happened after the idea's day and by that date counts; give source and date. If the idea only repeats news that was out, or names nothing that could happen, write unclear and begin the
+    notes with `[no real reason]`. A price move is never proof. Do not look at whether we kept the idea: 383 verdicts were given that way, and they could not be used to compare the two (verdicts.md).
   - what really moved the price? (`cause`: driver / market / other_news / unknown)
   - given what we knew then, was the reasoning (or the reason for rejecting) sound? (`verdict`: reasoning_error,
     signal_missed, right_reason, lucky, unlucky, unrelated)
@@ -48,7 +50,7 @@ REPORT's "Thesis accuracy"; price statistics are evidence for judging, never the
   Record it: `uv run tradebot ledger judge L12 signal_missed played_out driver "Rejected as priced in; the Nov 17 report
   confirmed cost relief and the stock re-rated" --confidence 0.6 --actual-driver "Q4 FY26 call guided FY27 protein costs down mid-teens" --driver-type input_cost_shift
   --early-signs "USDA whey prices down 25% from June; peer Simply Good Foods flagged easing in October" --look-for "input cost
-  index turning down while the stock still prices peak costs" --source https://...`. Ranking afterwards = surprise x verdict weight x confidence
+  index turning down while the stock still prices peak costs" --by "<model>, REVIEW.md" --source https://...`. Ranking afterwards = surprise x verdict weight x confidence
   ("Calls that teach the most"): a confident call that was wrong for a reason we could have seen ranks highest; a move caused
   by something unrelated ranks near zero. To judge server ideas, first copy the export into a local ledger
   (`mkdir -p /tmp/l && git show origin/desk-feed:feed/ledger/leads.json > /tmp/l/leads.json` etc., then

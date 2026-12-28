@@ -149,6 +149,13 @@ def test_thesis_accuracy_counts_reasons_not_prices(tmp_path, monkeypatch):
     assert "positioning: already priced" in (tmp_path / "knowledge" / "external_factors.md").read_text()
 
 
+def test_old_news_is_not_a_reason_of_ours_that_came_true():
+    j = lambda signal, notes: dict(verdict="right_reason", signal=signal, notes=notes)
+    assert ledger.came_true(j("played_out", "[right] the order came on 3 December")) and ledger.came_true(j("failed", "")) is False
+    old = j("played_out", "[right but already priced] the filing said so the day before")
+    assert ledger.came_true(old) is None and ledger.said_nothing(old) and ledger.said_nothing(j("unclear", "[no real reason] repeats the headline")) and not ledger.said_nothing(j("unclear", "due in March"))
+
+
 def _yahoo(monkeypatch, at, days, offset=0, live=None):
     """Yahoo's daily chart as fetched at that moment: `days` maps an opening time (UTC) to a close; the last close is `live` while the session runs."""
     now = dt.datetime.fromisoformat(at).replace(tzinfo=dt.UTC)

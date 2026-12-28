@@ -64,11 +64,22 @@ def test_what_was_judged_here_shows_without_asking_for_prices(world, monkeypatch
     row = lambda i, t, stance, j=None, **k: dict(id=i, ticker=t, flagged="2026-12-20", stance=stance, idea="ships wait", source="sonnet", benchmark="SPY", ref=1.0) | ({"judgement": j} if j else {}) | k
     ledger.save("leads", [row("L1", "AAA", "watch_long"), row("L2", "BBB", "watch_short", J("failed", "lucky")), row("L3", "CCC", "rejected", J("played_out", "right_reason")),
                           row("L4", "DDD", "watch_short", J("unclear", "unrelated")), row("L5", "EEE", "short", J("played_out", "signal_missed")),
-                          row("L6", "FFF", "rejected", J("unclear", "unrelated", notes="[no real reason] only repeats the filing"))])
-    ledger._judgements_file().write_text(json.dumps({"L1|AAA|2026-12-20": J("played_out", "right_reason") | {"ticker": "AAA", "flagged": "2026-12-20"}}))
+                          row("L6", "FFF", "rejected", J("unclear", "unrelated", notes="[no real reason] only repeats the filing")),
+                          row("L7", "GGG", "rejected", J("played_out", "right_reason", notes="[right but already priced] it was in the paper the day before"))])
+    ledger._judgements_file().write_text(json.dumps({"L1|AAA|2026-12-20": J("played_out", "right_reason", notes="[right] the port reopened | for real", actual_driver="rose with the market") | {"ticker": "AAA", "flagged": "2026-12-20"}}))
     text = page.build()["README.md"]
-    assert "**1 of 3 (33%)** of the ideas we kept" in text and "threw away, 1 of 1 (100%) came true all the same" in text and "Another 1 cannot be told yet, and 1 never said what should happen" in text
+    assert "**1 of 3 (33%)** of the ideas we kept" in text and "threw away, 1 of 1 (100%) came true. That is too close to say whether our choosing helps." in text and "Another 1 cannot be told yet, and 2 named nothing that could still happen" in text
     assert "- **AAA: right**, 20 Dec  \n  We said: ships wait  \n  What happened: the port reopened \\| for real\n" in text and "BBB: wrong" in text and "**CCC:" not in text and not asked
+
+
+def test_the_page_says_that_choosing_helps_only_when_the_numbers_do(world):  # noqa: F811
+    def says(kept, thrown):
+        j = lambda ok: dict(verdict="right_reason" if ok else "reasoning_error", signal="played_out", cause="driver", notes="n", judged="2026-12-24", actual_driver="")
+        ledger.save("leads", [dict(id=f"L{i}", ticker=f"T{i}", flagged="2026-12-20", stance=st, idea="x", source="sonnet", benchmark="SPY", ref=1.0, judgement=j(k < right))
+                              for i, (st, k, right) in enumerate([("long", k, kept[0]) for k in range(kept[1])] + [("rejected", k, thrown[0]) for k in range(thrown[1])])])
+        return page._reasons()[0].split(". ")[-1]
+    assert says((28, 65), (52, 132)) == says((3, 4), (0, 9)) == "That is too close to say whether our choosing helps."
+    assert says((60, 80), (40, 120)) == "So our choosing helps." and says((20, 80), (80, 120)) == "So our choosing does harm."
 
 
 def test_a_broken_part_leaves_the_rest(world, monkeypatch):  # noqa: F811

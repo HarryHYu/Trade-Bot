@@ -224,7 +224,7 @@ def test_rejections_are_paper_tracked_at_every_stage(world, monkeypatch):
                                    urgency="slow", reason="minor", direction="up")
         if purpose == "evaluate":
             return evaluate.Shortlist(candidates=[], passed_on=[evaluate.Passed(ticker="ABC", lean="short",
-                                                                                reason="down 12% in the two sessions since 3 December", kind="moved", idea="ABC loses share")])
+                                                                                reason="down 12% in the two sessions since 3 December", kind="moved", idea="ABC loses share", should_happen="ABC reports sales down 5% or more on 2027-02-03 in its quarterly report")])
         return FakeClaude.parse(fake, purpose, model, system, user, schema, **kw)
     monkeypatch.setattr(fake, "parse", parse)
     with db.session() as s:
@@ -236,6 +236,8 @@ def test_rejections_are_paper_tracked_at_every_stage(world, monkeypatch):
     evaluate.run()                          # Sonnet passes on ABC and quietly drops XYZ
     stages = sorted((l["stage"], l["ticker"], l.get("implied")) for l in ledger.load("leads") if l["stance"] == "rejected")
     assert ("haiku", "XYZ", "long") in stages and ("sonnet", "ABC", "short") in stages and ("sonnet", "XYZ", "long") in stages
+    abc = next(x for x in ledger.load("leads") if x["ticker"] == "ABC")
+    assert abc["by"] == "2027-02-03" and "sales down 5%" in abc["should"]          # somebody can check it later
     assert "still running" in ledger.rejection_summary() or "without a direction" in ledger.rejection_summary()
 
 

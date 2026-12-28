@@ -407,8 +407,8 @@ def add_lead(ticker: str, stance: str, flagged: str, idea: str, acted: bool = Fa
     with LOCK:
         rows = load("leads")
         src = extra.get("source")
-        if src in ("claude_code", "sonnet", "haiku", "filter", "sonnet_emergency", "doubled", "halted", "new_shares", "insiders", "hk_unlock", "special_dividend"):
-            days = 13 if src in ("doubled", "halted", "new_shares", "insiders", "hk_unlock", "special_dividend") else 3        # a fixed rule counts a stock again after ten sessions, as in its test
+        if src in ("claude_code", "sonnet", "haiku", "filter", "sonnet_emergency", "doubled", "halted", "new_shares", "insiders", "hk_unlock", "special_dividend", "after_payout"):
+            days = 13 if src in ("doubled", "halted", "new_shares", "insiders", "hk_unlock", "special_dividend", "after_payout") else 3        # a fixed rule counts a stock again after ten sessions, as in its test
             cutoff = (dt.date.fromisoformat(flagged) - dt.timedelta(days=days)).isoformat()
             dup = next((r for r in rows if r["ticker"] == ticker and r.get("source") == src and r["stance"] == stance
                         and r["flagged"] >= cutoff and not (r.get("thesis_id") and extra.get("thesis_id") and r["thesis_id"] != extra["thesis_id"]) and (src != "claude_code" or r.get("implied") == extra.get("implied"))), None)
@@ -553,22 +553,26 @@ DRIVER_TYPES = ["earnings_beat_or_miss", "guidance_change", "input_cost_shift", 
 
 def judge(lead_id: str, verdict: str, signal: str, cause: str, notes: str, confidence_at_call: float | None = None,
           when: str | None = None, actual_driver: str = "", driver_type: str = "", early_signs: str = "",
-          look_for: str = "", sources: list[str] | None = None, external_factor: str = "") -> dict[str, Any]:
+          look_for: str = "", sources: list[str] | None = None, external_factor: str = "", by: str = "") -> dict[str, Any]:
     """Record a review shift's judgement of an idea (kept or rejected).
     verdict: reasoning_error (our reasoning was wrong given what we knew), signal_missed (the evidence was there, we did not
              weigh it), right_reason (right, and for the reason we gave), lucky (right for the wrong reason),
              unlucky (sound call, an unforeseeable event decided it), unrelated (the move had nothing to do with the idea).
-    signal: played_out | failed | unclear  (did the driver itself happen: the players, the order, the report...)
+    signal: played_out | failed | unclear. Before looking anything up, write in the notes WHAT should happen, to WHOM and by WHEN (no date given: ten sessions). Only what happened after the
+            idea's day and by that date counts. played_out: it happened, with source and date. failed: it did not happen by then, or the idea's facts were false. unclear: the date has not
+            come, or no source says. Did the idea only repeat news that was out, or name nothing that could happen? Then unclear, and the notes begin with "[no real reason]". A price move is
+            never proof, and whether we kept the idea is not to be looked at.
     cause: driver | market | other_news | unknown  (what actually moved the price)
     The learning part, needed whatever the verdict: actual_driver (what really moved it), driver_type (one of DRIVER_TYPES),
     early_signs (what was observable beforehand, and where), look_for (what the desk should watch for next time), sources.
-    Judgements with an actual_driver are also filed in the movers bank, knowledge/movers/<driver_type>.md."""
+    Judgements with an actual_driver are also filed in the movers bank, knowledge/movers/<driver_type>.md.
+    by: which model judged, and with which instructions. Nobody could say that any more of the first 383 (knowledge/replay/2026-12/verdicts.md)."""
     size = _move_size(next(r for r in load("leads") if r["id"] == lead_id)) if actual_driver else ""
     with LOCK:
         return _judge(lead_id, size, dict(verdict=verdict, signal=signal, cause=cause, notes=notes[:600],
                       confidence_at_call=confidence_at_call, judged=when or _today(), actual_driver=actual_driver[:600],
                       driver_type=driver_type, early_signs=early_signs[:600], look_for=look_for[:400],
-                      sources=(sources or [])[:8], external_factor=external_factor[:500]))
+                      sources=(sources or [])[:8], external_factor=external_factor[:500], by=by[:200]))
 
 
 def _judge(lead_id: str, size: str, judgement: dict[str, Any]) -> dict[str, Any]:
@@ -651,16 +655,22 @@ def _file_external(lead: dict[str, Any]) -> None:
                  f"- Look for next time: {j.get('look_for') or '-'}\n")
 
 
+def old_news(judgement: dict[str, Any]) -> bool:
+    """The idea was "right" only because what it said had already happened. Of 11 such verdicts judged again blind on 28 December 2026, seven were nothing but news that was out: true, but no
+    reason of ours, and most of them stood among the ideas we threw away."""
+    return str(judgement.get("notes", "")).startswith("[right but already priced]")
+
+
 def came_true(judgement: dict[str, Any]) -> bool | None:
-    """Our stated driver happened and our reasoning held. None: nobody can say yet."""
-    if judgement["signal"] not in ("played_out", "failed"):
+    """Our stated driver happened and our reasoning held. None: nobody can say yet, or there was nothing left to come true."""
+    if judgement["signal"] not in ("played_out", "failed") or old_news(judgement):
         return None
     return judgement["signal"] == "played_out" and judgement["verdict"] not in ("reasoning_error", "signal_missed")
 
 
 def said_nothing(judgement: dict[str, Any]) -> bool:
-    """The idea never named what should happen, so no later day can tell whether it was right (the look-back marks its notes that way)."""
-    return came_true(judgement) is None and str(judgement.get("notes", "")).startswith("[no real reason]")
+    """The idea named nothing that could still happen, so no later day can tell whether it was right (the look-back marks its notes that way)."""
+    return came_true(judgement) is None and str(judgement.get("notes", "")).startswith(("[no real reason]", "[right but already priced]"))
 
 
 def thesis_summary(today: str | None = None) -> str:
@@ -687,7 +697,7 @@ def thesis_summary(today: str | None = None) -> str:
         by_src.setdefault(l.get("stage") or l.get("source", "manual"), []).append(bool(came_true(j)))
     kept, thrown = ([bool(came_true(j)) for l, j, _ in testable if (l["stance"] == "rejected") == out] for out in (False, True))
     lines = [f"Thesis right (our stated reason happened and our reasoning held): {sum(kept)}/{len(kept)} of the ideas we kept"
-             + (f"; {sum(thrown)}/{len(thrown)} of those we threw away came true all the same" if thrown else "") + f" ({len(rows) - len(testable) - (mute := sum(said_nothing(r[1]) for r in rows))} too early to tell, {mute} never said what should happen)",
+             + (f"; {sum(thrown)}/{len(thrown)} of those we threw away came true all the same" if thrown else "") + f" ({len(rows) - len(testable) - (mute := sum(said_nothing(r[1]) for r in rows))} too early to tell, {mute} named nothing that could still happen)",
              f"- right thesis, price went against us (external factor): {len(swamped)}",
              f"- price went our way for the wrong reason (lucky, not counted as right): {len(lucky)}"]
     lines += [f"- {src}: {sum(v)}/{len(v)} theses right" for src, v in sorted(by_src.items())]

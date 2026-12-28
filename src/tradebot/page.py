@@ -131,16 +131,20 @@ def _reasons() -> list[str]:
     kept, thrown = ([ok for x, ok in said if (x["stance"] == "rejected") == out] for out in (False, True))
     mute = sum(ledger.said_nothing(x["judgement"]) for x, _ in known)
     share = lambda v: f"{sum(v)} of {len(v)} ({sum(v) / len(v):.0%})" if v else "none yet"
-    out = [f"**{share(kept)}** of the ideas we kept and could check. Of the ideas we threw away, {share(thrown)} came true all the same: no sign so far that our choosing helps. "
-           if thrown and kept and sum(thrown) / len(thrown) >= sum(kept) / len(kept) else f"**{share(kept)}** of the ideas we kept and could check. Of the ideas we threw away, {share(thrown)} came true. ",
-           f"Another {len(known) - len(said) - mute} cannot be told yet" + (f", and {mute} never said what should happen, so nobody can check them" if mute else "") + ". Right does not mean money made: often the price had moved before us.", ""]
+    sure = lambda v: 1.64 * (sum(v) / len(v) * (1 - sum(v) / len(v)) / len(v)) ** .5
+    far = kept and thrown and sum(kept) / len(kept) - sum(thrown) / len(thrown)
+    says = "" if not kept or not thrown else " That is too close to say whether our choosing helps." if min(len(kept), len(thrown)) < 10 or abs(far) < sure(kept) + sure(thrown) else \
+        " So our choosing helps." if far > 0 else " So our choosing does harm."
+    out = [f"**{share(kept)}** of the ideas we kept and could check. Of the ideas we threw away, {share(thrown)} came true.{says}",
+           f"Another {len(known) - len(said) - mute} cannot be told yet" + (f", and {mute} named nothing that could still happen (many only repeated news that was out), so nobody can check them" if mute else "")
+           + ". Right does not mean money made: often the price had moved before us.", ""]
     last: dict[str, tuple[dict[str, Any], bool]] = {}
     for x, ok in sorted(said, key=lambda y: y[0]["flagged"], reverse=True):
         if x["stance"] != "rejected":
             last.setdefault(x["ticker"], (x, ok))
     price = lambda x: f", price {review._pct(x['final']['edge'])} our way in ten sessions" if (x.get("final") or {}).get("edge") is not None else ""
     return out + [_entry(f"**{_t(x['ticker'])}: {'right' if ok else 'wrong'}**, {_when(x['flagged'])}{price(x)}", f"We said: {_t(x['idea'], 180)}",
-                         f"What happened: {_t(x['judgement'].get('actual_driver') or x['judgement'].get('notes'), 260)}") for x, ok in list(last.values())[:8]] + [""]
+                         f"What happened: {_t(re.sub(r'^\[[^\]]*\] *', '', x['judgement'].get('notes') or '') or x['judgement'].get('actual_driver'), 260)}") for x, ok in list(last.values())[:8]] + [""]
 
 
 def _late(days: int = 14) -> list[str]:
