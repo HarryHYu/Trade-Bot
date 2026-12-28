@@ -34,6 +34,41 @@ Filings of jumpy shares ($5 and $20 million a day or more) are read first, a few
 **Not passed** (asked: more than today's lane at half size), and one of the three sets was below zero. The lane stays as it is; such shares are read when their turn comes.
 Calm shares bring next to nothing, in shorts as in buys (688 buys, +0.2%), and fill about half of the places on quiet days because there are not enough filings of jumpy shares.
 
+**But behind the liquid ones, in places that stay empty, they do go in** (decided at 22:50 UTC, after the result above was known, so this is no test and claims nothing). On 28 December the readers used 25 of their 40 places, half of them for calm shares.
+Only 6 to 9 filings a day come from jumpy liquid shares. A cheap jumpy share that is really lent takes nothing away from them there, and the 30 closed trades this rule is judged on come together in months instead of a year.
+
+## Without the cap, in real dollars (22:52 UTC)
+
+All these tables cut every move at 20%, so that one wild share cannot carry a result. For a short the danger lies above that. So the same shorts once more, uncut, after costs and fee, with the live stop:
+
+| both readers wanted the short | trades | against the day's average | plain, with the stop | worst |
+|---|---|---|---|---|
+| jumpy and liquid | 50 | +6.0% (margin 1.6) | +7.3% | -18% |
+| cheap or little traded, lent | 44 | +5.2% (margin 2.2) | +5.8% | -35% |
+| calm and liquid | 112 | -0.4% (margin 0.8) | +1.0% | -19% |
+| jumpy, readers did not want it | 693 | -0.9% (margin 0.5) | +0.1% | -75% |
+
+The worst one cost 35%, about 0.5% of the account at our size. The last line is the control: jumpy shares do not fall by themselves, the readers' choice does it.
+
+**Size.** The bot halved every short while the index stood above its 50-day line. Together with the half size for cheap shares and our broker's least fee, an order came to $29 to $49 and paid 2 to 3% in costs. The rule written before looking: the halving goes if the uncut result is +2% or more and shorts opened above that line did no worse. They did not (8 cases, +10%; few, but the halving had never been tested at all).
+It is gone for these two kinds. The size of the test itself (0.5% of the account at the wide stop, half of it for cheap ones) stays until 40 live trades are judged (prereg.md).
+
+## A flaw in this change, found the same evening
+
+Cheap shorts were counted among the readers' eight "untested" places, together with the buys. On 28 December eight buys were open, so not one cheap short would have been let in. They now have four places of their own (`max_reader_thin_shorts`), and the readers may hold 16 positions instead of 14.
+
+## Must both readers want it? Yes
+
+Mark fixed before looking (60 cases, +2%, t 2.7): is a short in a jumpy share worth it when only one reader wants it and the other merely leans that way?
+
+| jumpy shares, five sessions, after costs and fee | cases | against the day's average | t |
+|---|---|---|---|
+| both would trade the short | 77 | **+2.7%** | 3.4 |
+| one would, the other leans short | 43 | -0.8% | -0.4 |
+| both only lean short | 207 | -0.6% | -0.7 |
+
+**Not passed, nothing changes.** All of it sits where two readers, each alone, are sure enough to trade. In calm shares even that brings nothing (112 cases, -0.2%).
+
 ## Beside it: the readers' buys, all six sets once more (a look back, not a test)
 
 | after costs, against the average idea of the day | trades | average | 90% range |

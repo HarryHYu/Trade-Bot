@@ -6,9 +6,10 @@ max_position_pct: 8                # max notional in one name, % of equity
 min_gain_after_costs_pct: 1.5      # an opinion (not a tested rule) must still be good for this much after fees, taxes and spread at the size it would get
 max_gross_exposure_pct: 120
 max_open_positions: 30             # the rule trades are 1 to 1.5% of the account each; the exposure limits above and dry powder below are the real brake
-max_reader_positions: 14           # of those; the readers' edge is not proven, so they may not fill every slot
+max_reader_positions: 16           # of those; the readers' edge is not proven, so they may not fill every slot
 max_reader_untested: 8             # of these: longs, and shorts in stocks swinging under 4% a day. The rest is kept for shorts in volatile stocks, the only kind that did well
                                    # on unseen cases (+3.0%, 77; longs -0.1%, 246). Without it the first run's longs took every place and blocked 163 later ideas
+max_reader_thin_shorts: 4          # own places for shorts in cheap or little traded shares (readers.thin_shorts), half the size: they must not wait behind the longs
 max_theme_positions: 3             # correlated cluster cap
 daily_loss_halt_pct: 3.0           # halt new trades for the day past this drawdown
 dry_powder_pct: 15                 # cash kept back for big-tier opportunities

@@ -108,12 +108,18 @@ def read(text: str, day: dt.date, running: bool = False) -> dict[str, str] | Non
 
 def _symbol(names: list[str]) -> str | None:
     """'GABELLI EQUITY TRUST INC  (GAB, GAB-PG, GAB-RI)  (CIK 0000794685)' -> GAB"""
-    for n in names[:1]:
-        for g in re.findall(r"\(([A-Z][A-Z0-9, \-]*)\)", n):
-            for t in g.split(","):
-                if re.fullmatch(r"[A-Z]{1,5}", t.strip()):
-                    return t.strip()
-    return None
+    found = [m[1] for n in names if (m := re.search(r"\s{2,}\(([A-Z][A-Z0-9, \-]*)\)\s+\(CIK", n))]          # the last bracket before the number: "(USA)" in a name is no symbol
+    return next((t.strip() for t in found[0].split(",") if re.fullmatch(r"[A-Z]{1,5}", t.strip())), None) if len(found) == 1 else None      # filed for two funds: nobody knows whose offer it is
+
+
+def _drop(tk: str, why: str) -> None:
+    """The short has lost its reason: an order that waits lapses, a position is closed by the next pass while its market is open."""
+    with session() as db:
+        for th in db.scalars(select(Thesis).where(Thesis.ticker == tk, Thesis.security_type == SOURCE, Thesis.status == "open")):
+            th.status, th.closed_at = "killed", utcnow()
+            log_decision(db, "thesis_killed", th.id, reason=why, by=SOURCE)
+            for p in db.scalars(select(Proposal).where(Proposal.thesis_id == th.id, Proposal.state.in_(("proposed", "approved")))):
+                p.state, p.note = "canceled", why
 
 
 def offers() -> dict[str, dict[str, str]]:
@@ -122,6 +128,7 @@ def offers() -> dict[str, dict[str, str]]:
     with session() as db:
         kept = json.loads(kv_get(db, KEY) or "{}")
     known, seen, tries = kept.get("known", {}), kept.get("read", {}), kept.get("tries", {})
+    off, failed = kept.get("off", {}), set()               # {ticker: day on which its offer was called off}; funds with a paper that did not come this time
     if time.monotonic() - _asked["at"] < 3 * 3600 and _asked["at"]:
         return known
     today, whole = utcnow().date(), True
@@ -137,15 +144,18 @@ def offers() -> dict[str, dict[str, str]]:
             start += len(d["hits"])
             if not d["hits"] or start >= d["total"]["value"]:
                 break
+    if not whole:                                          # half a list may lack the first paper of an offer, and the one that calls it off would then mean nothing
+        return known
     for pid, h in sorted(papers.items(), key=lambda x: x[1]["_source"].get("file_date", "")):
         tk, day = _symbol(h["_source"].get("display_names") or []), h["_source"].get("file_date", "")
         if pid in seen or not tk:
             continue
         url = datatools._address(h)
         try:
-            got = read(datatools._sec_text(url, int(time.time() // 3600))[:400_000], dt.date.fromisoformat(day), tk in known)
+            got = read(datatools._sec_text(url, int(time.time() // 3600))[:400_000], dt.date.fromisoformat(day), tk in known or tk in failed)
         except Exception as e:
             log.info("paper of an offer not read, %s: %s", tk, type(e).__name__)
+            failed.add(tk)
             tries[pid] = tries.get(pid, 0) + isinstance(e, (CutShort, ValueError))      # an answer that was no use; an outage or an empty account is not the paper's fault
             if tries[pid] >= 4:                            # it would be paid for every three hours
                 seen[pid] = day
@@ -154,10 +164,14 @@ def offers() -> dict[str, dict[str, str]]:
         seen[pid] = day
         if got == {}:
             known.pop(tk, None)
-        elif got:
+            off[tk] = day
+            _drop(tk, f"the offer is called off or put off: {url}")
+        elif got and day > off.get(tk, "") and day >= known.get(tk, {}).get("day", ""):      # one that came late does not undo what a later paper said
+            if tk in known and got["record"] != known[tk]["record"] and got["record"] >= today.isoformat():       # the share will lose the right while we owe it to the lender
+                _drop(tk, f"the record day was moved to {got['record']}: {url}")
             known[tk] = got | {"url": url, "day": day}      # the later paper is right
     old = (today - dt.timedelta(days=80)).isoformat()
-    kept = {"known": {t: x for t, x in known.items() if x["last"] >= (today - dt.timedelta(days=5)).isoformat()}, "read": {p: d for p, d in seen.items() if d >= old}, "tries": {p: n for p, n in tries.items() if p not in seen}}
+    kept = {"known": {t: x for t, x in known.items() if x["last"] >= (today - dt.timedelta(days=5)).isoformat()}, "read": {p: d for p, d in seen.items() if d >= old}, "off": {t: d for t, d in off.items() if d >= old}, "tries": {p: n for p, n in tries.items() if p not in seen}}
     with session() as db:
         kv_set(db, KEY, json.dumps(kept))
     _asked["at"] = time.monotonic() if whole else 0.0

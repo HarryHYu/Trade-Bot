@@ -10,6 +10,7 @@ def rd(cid="R1", **k):
                                 trade=True, conviction=2, horizon_sessions=8, already_priced="partly", why="w") | k))
 
 
+THIN = dict(min_price=2, min_dollar_volume_usd=3e6, max_borrow_fee_pct=20, min_available=100_000, size=.5)
 BIG, TINY = dict(ticker="X", price_usd=50, dv=1e8), dict(ticker="X", price_usd=2, dv=3e6)
 
 
@@ -197,7 +198,7 @@ def test_filings_of_volatile_stocks_go_first_a_few_a_run(desk, monkeypatch):
             s.add(db.Item(source=src, source_tier=1, external_id=f"w{i}", title=f"w{i}", text="" if tk == "BODY" else "body", triaged=True, meta={"ticker": tk, "items": ["1.01"]},
                           triage={"novelty": nov, "materiality": 1, "driver": "a contract", "reason": "r"}))
     asked = []
-    monkeypatch.setattr(newshares, "check", lambda tk, at, floors: asked.append(tk) or (None if tk == "LATE" else {"wild": tk != "CALM"}))
+    monkeypatch.setattr(newshares, "check", lambda tk, at, floors: asked.append(tk) or (None if tk == "LATE" else {"wild": tk != "CALM", "price": 20.0, "dv": 9e7}))
     monkeypatch.setattr(scan, "flag", lambda tk, shorted=False: "halted" if tk == "RULE" else None)
     monkeypatch.setattr(newshares, "flag", lambda tk: None)
     cfg = readers._cfg() | {"max_per_day": 10, "wild_per_run": 2}
@@ -210,6 +211,26 @@ def test_filings_of_volatile_stocks_go_first_a_few_a_run(desk, monkeypatch):
     readers._pool(5)
     assert asked.count("CALM") == 1                                                       # a calm stock is looked up once a day
     assert [t for _, t in readers._pool(1)][0] == "WILD" and [t for _, t in readers._pool(5)].count("WILD") == 1
+
+
+def test_cheap_shares_that_are_lent_fill_the_places_the_liquid_ones_leave(desk, monkeypatch):
+    from tradebot import newshares, scan
+    readers._calm.clear()
+    with db.session() as s:
+        for i, (tk, nov) in enumerate((("LENT", .9), ("DEAR", .8), ("NONE", .8), ("PENN", .8), ("WILD", .1))):
+            s.add(db.Item(source="sec/8-K", source_tier=1, external_id=f"w{i}", title=f"w{i}", text="body", triaged=True, meta={"ticker": tk, "items": ["8.01"]}, triage={"novelty": nov, "materiality": 1}))
+    floors = []
+    monkeypatch.setattr(newshares, "check", lambda tk, at, low: floors.append(low) or {"wild": True, "price": {"WILD": 30.0, "PENN": 1.2}.get(tk, 4.0), "dv": 9e7 if tk == "WILD" else 6e6})
+    monkeypatch.setattr(scan, "flag", lambda tk, shorted=False: None)
+    monkeypatch.setattr(newshares, "flag", lambda tk: None)
+    monkeypatch.setattr(borrow, "look", lambda tk: {"LENT": (2.0, 500_000), "DEAR": (80.0, 500_000), "PENN": (2.0, 500_000)}.get(tk, (0.0, 0)))
+    cfg = readers._cfg() | {"max_per_day": 10, "wild_per_run": 2, "thin_shorts": THIN}
+    monkeypatch.setattr(readers, "_cfg", lambda: cfg)
+    assert [t for _, t in readers._pool(5)][:3] == ["WILD", "LENT", "AAA"] and set(floors) == {(4.0, 3e6, 2)}
+    lane = lambda room: [t for _, t in readers._wild(readers.utcnow() - dt.timedelta(hours=26), set(), room)]
+    assert lane(1) == ["WILD"] and lane(6) == ["WILD", "LENT"]                              # the liquid ones come first, the unlent ones not at all
+    cfg["thin_shorts"] = {}
+    assert lane(6) == ["WILD"]
 
 
 def _on_file():

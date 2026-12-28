@@ -644,3 +644,30 @@ def test_a_readers_short_in_a_cheap_share_is_half_as_large_and_not_sent_once_the
     assert qty["AAA"] == qty["BBB"] == pytest.approx(qty["BIG"] / 2, rel=1e-2)
     lent["BBB"] = (45.0, 200_000)
     assert execution.execute_approved() == 2 and _one("BBB").state != "submitted" and "borrowing costs 45%" in _one("BBB").note
+
+
+def test_cheap_shorts_of_the_readers_do_not_wait_behind_the_buys(world, monkeypatch):
+    from tradebot import borrow
+    _, prices = world
+    monkeypatch.setattr(borrow, "table", lambda *a, **k: {})
+    risk = execution.load_yaml("risk.yaml") | {"max_reader_untested": 2, "max_reader_thin_shorts": 1, "max_theme_positions": 9}
+    monkeypatch.setattr(execution, "load_yaml", lambda f, _was=execution.load_yaml: risk if f == "risk.yaml" else _was(f))
+    got = {}
+    for tk, way, more in (("LA", "long", {}), ("LB", "long", {}), ("LC", "long", {}), ("SC", "short", {"swing": 2.0}), ("TA", "short", {"swing": 9.0, "thin_short": True}),
+                          ("TB", "short", {"swing": 9.0, "thin_short": True}), ("WA", "short", {"swing": 9.0})):
+        prices[tk] = 100.0
+        got[tk] = bool(execution.propose_for_thesis(_thesis(tk, direction=way, source="readers", **({"swing": 5.0} | more))))
+    assert got == {"LA": True, "LB": True, "LC": False, "SC": False, "TA": True, "TB": False, "WA": True}
+
+
+def test_the_tested_shorts_of_the_readers_are_not_halved_because_the_index_rises(world, monkeypatch):
+    from tradebot import borrow, risk
+    _, prices = world
+    monkeypatch.setattr(borrow, "table", lambda *a, **k: {})
+    monkeypatch.setattr(risk, "regime_multiplier", lambda way, bars, cfg=None: (.5, "index above") if way == "short" else (1.0, ""))
+    qty = {}
+    for tk, src, meta in (("WILD", "readers", {"swing": 5.0}), ("THIN", "readers", {"swing": 2.0, "thin_short": True}), ("CALM", "readers", {"swing": 2.0}), ("CARD", "cards", {"swing": 5.0})):
+        prices[tk] = 100.0
+        execution.propose_for_thesis(_thesis(tk, direction="short", source=src, exits={"stop_atr_mult": 3.5}, **meta))
+        qty[tk] = _one(tk).qty
+    assert qty["WILD"] == qty["THIN"] == pytest.approx(2 * qty["CALM"], rel=1e-2) and qty["CARD"] < qty["WILD"]

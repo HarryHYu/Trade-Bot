@@ -1140,6 +1140,13 @@ counted:
   sure: nothing
   years: "2019-2026"
   report: "ten_questions.md"
+- id: unsigned_tariff_threat
+  event: "A US tariff is announced for a set day, but three days before nothing is signed: buy the shares it would hurt?"
+  then: "Only 2 of 18 such threats started on their day in full, 7 started late or narrower, 9 were put off or dropped. Buying the victims: +1.3% before costs (28 cases, t 1.0), -4.8% where it did start on time."
+  n: 28
+  sure: nothing
+  years: "2025-2026"
+  report: "ten_questions.md"
 - id: rival_goes_bankrupt
   event: "A listed competitor of a US company files for Chapter 11 or is wound up"
   then: "The rivals left over gain nothing: +0.1% against similar shares in 20 sessions (middle -0.7%, t 0.1), +0.5% in 60. Named competitors +0.7% (53 cases, t 0.5). Half of the firms had already reported a default or delisting."

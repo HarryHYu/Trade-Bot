@@ -143,7 +143,9 @@ def _propose(thesis_id: int) -> list[int]:
     src = (th.meta or {}).get("source")
     try:
         rcfg = load_yaml("risk.yaml")
-        mult, why = (1.0, "") if src in RULES or (th.meta or {}).get("rule") in RULES else regime_multiplier(   # tested in rising and falling markets alike
+        meta = th.meta or {}           # the readers' shorts of the two tested kinds paid whatever the index did, and halved once more they would only pay fees (cheap_shorts.md)
+        by_test = src in RULES or meta.get("rule") in RULES or (src == "readers" and th.direction == "short" and ((meta.get("swing") or 0) >= 4 or meta.get("thin_short")))
+        mult, why = (1.0, "") if by_test else regime_multiplier(   # tested in rising and falling markets alike
             th.direction, br.daily_bars(rcfg.get("regime", {}).get("index", "SPY")), rcfg)
     except Exception:
         mult, why = 1.0, ""
@@ -168,12 +170,16 @@ def _propose(thesis_id: int) -> list[int]:
         gone = set(db.scalars(select(Proposal.thesis_id).where(Proposal.state == "filled", Proposal.role == "main", Proposal.hold_until.between(utcnow(), utcnow() + dt.timedelta(hours=17))))) if src in ("hk_unlock", "hk_dividend") else set()
         n = sum((x.meta or {}).get("source") == src and x.id not in gone for x in live)
         room = {"readers": load_yaml("risk.yaml").get("max_reader_positions", 12), "cards": (load_yaml("flow.yaml").get("cards") or {}).get("max_open", 5)} | {k: (load_yaml("strategy.yaml").get(k) or {}).get("max_open", 5) for k in RULES}
-        rest = load_yaml("risk.yaml").get("max_reader_untested", 99)
-        untested = lambda x: (x.meta or {}).get("source") == "readers" and not (x.direction == "short" and ((x.meta or {}).get("swing") or 0) >= 4 and not (x.meta or {}).get("thin_short"))
+        risk = load_yaml("risk.yaml")
+        # Shorts of the readers in cheap or little traded shares have places of their own: behind eight open buys, which never showed an edge, not one would have got in.
+        thin = lambda x: (x.meta or {}).get("source") == "readers" and x.direction == "short" and bool((x.meta or {}).get("thin_short"))
+        untested = lambda x: (x.meta or {}).get("source") == "readers" and not thin(x) and not (x.direction == "short" and ((x.meta or {}).get("swing") or 0) >= 4)
         if src in room and n >= room[src]:
             violations.append(f"already {n} open positions from {src}")
-        elif untested(th) and sum(map(untested, live)) >= rest:
-            violations.append(f"already {rest} open longs and calm or cheap shorts from readers, the rest of their places are for shorts in volatile stocks")
+        elif thin(th) and sum(map(thin, live)) >= (most := risk.get("max_reader_thin_shorts", 4)):
+            violations.append(f"already {most} open shorts in cheap or little traded shares from readers")
+        elif untested(th) and sum(map(untested, live)) >= (rest := risk.get("max_reader_untested", 99)):
+            violations.append(f"already {rest} open longs and calm shorts from readers, the rest of their places are for shorts in volatile stocks")
         if flagged:
             violations.append(f"not buying: {flagged[0]}")
         # Only the readers label the theme; elsewhere security_type is a kind of stock ("biotech"), which is not one bet. The tested readers do not give up a place to a card.
@@ -422,9 +428,15 @@ def execute_approved() -> int:
 
 def _loan(p: Proposal, th: Thesis | None) -> str | None:
     """Why the shares for a short cannot be borrowed as the order is about to go out. A rule decides in the evening: by the open the fee may be past its limit, and then the trade is no longer the tested one."""
-    limit = (th.meta or {}).get("max_borrow_fee_pct") if th else None
+    meta = (th.meta or {}) if th else {}
+    limit = meta.get("max_borrow_fee_pct")
     lent = borrow.look(p.symbol) if limit else None
-    return f"borrowing costs {lent[0]:.0f}% a year by now, the rule allows {limit:g}%" if lent and lent[0] > limit else borrow.refusal(p.symbol, p.qty)
+    if no := f"borrowing costs {lent[0]:.0f}% a year by now, the rule allows {limit:g}%" if lent and lent[0] > limit else borrow.refusal(p.symbol, p.qty):
+        return no
+    if meta.get("thin_short") or meta.get("source") == "fund_rights":            # trades only because the real list has the share: without the list there is no such trade
+        least = meta.get("min_available") or 0
+        return "no list of shares to borrow at the opening" if lent is None else f"only {lent[1]:,} shares to borrow by now, the rule asks for {least:,}" if lent[1] < least else None
+    return None
 
 
 def _hold_until(symbol: str, filled: dt.datetime, days: float) -> dt.datetime:

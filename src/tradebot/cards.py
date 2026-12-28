@@ -908,7 +908,7 @@ def _read(c: dict[str, Any]) -> list[int]:
                     card.boxes = {k: v for k, v in card.boxes.items() if k != "also"} | ({"also": x.boxes["also"]} if x.boxes.get("also") else {})
                     more += [(x, t) for t in since]
                 _close(card, "traded" if ok else "read", why)
-                log_decision(db, "card_read", x.id, ticker=x.ticker, via=x.via, surprise=x.surprise, agreed=ok, reason=why, swing=info[i].get("swing"), holes=holes,
+                log_decision(db, "card_read", x.id, ticker=x.ticker, via=x.via, surprise=x.surprise, agreed=ok, reason=why, swing=info[i].get("swing"), thin=ok and "thin_short" in terms(a.direction, info[i], {}), holes=holes,
                              empty=[b_["key"] for b_ in boxes() if str(x.boxes.get(b_["key"], "")).startswith(NOT_FOUND)], what=x.boxes.get("what", "")[:300],
                              a=a.model_dump(), b=b.model_dump(), thesis=tid)
         except Exception:

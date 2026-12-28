@@ -11,7 +11,7 @@ import statistics as st
 from collections import defaultdict
 from typing import Any
 
-from . import ledger
+from . import ledger, simbroker
 from .db import Decision, Item, Lead, Proposal, select, session, utcnow
 
 log = logging.getLogger(__name__)
@@ -77,6 +77,7 @@ def update(max_new: int = 150) -> int:
             src[ref] = "results" if it and "2.02" in ((it.meta or {}).get("items") or []) else (it.source if it else "")
         filled = {t: ledger.session_day(s, at).isoformat() for t, s, at in db.execute(select(Proposal.thesis_id, Proposal.symbol, Proposal.filled_at).where(
             Proposal.role == "main", Proposal.fill_price.is_not(None), Proposal.filled_at.is_not(None)))}
+        money = {t: (q * px, px) for t, q, px in db.execute(select(Proposal.thesis_id, Proposal.qty, Proposal.fill_price).where(Proposal.role == "main", Proposal.fill_price.is_not(None)))}
     for did, ts, ref, p in ds:
         if did in have or not (p.get("a") and p.get("b")) or len(new) >= max_new:
             continue
@@ -91,6 +92,8 @@ def update(max_new: int = 150) -> int:
             new.append(dict(id=did, ticker=p["ticker"], **({"lane": p["lane"]} if p.get("lane") else {}), unscored=True, agreed=bool(p.get("agreed")), traded=p.get("thesis") in filled))
         elif o:
             sign = lambda r: 1 if r["direction"] == "long" else -1
+            if p.get("thin") and p.get("thesis") in money:          # orders of $40 to $100: the least fee makes them two or three times as dear as the 0.6% of the tests
+                o = o | dict(cost=round(max(o["cost"], 100 * simbroker.round_trip(p["ticker"], *money[p["thesis"]])), 2))
             new.append(dict(id=did, ticker=p["ticker"], source="" if p.get("lane") else src.get(ref, ""), **({"lane": p["lane"], "via": p.get("via")} if p.get("lane") else {}), **({"thin": True} if p.get("thin") else {}), side=sign(p["a"]) if p.get("agreed") else 0, swing=p.get("swing"),
                             traded=filled.get(p.get("thesis")) == o["day"],         # one that was bought a day late is not the trade that is scored here
                             p=round((p["a"]["p_beat_5d"] + p["b"]["p_beat_5d"]) / 2, 4),
@@ -188,7 +191,7 @@ def summary() -> str:
     for name, sub in (("both agree", rows), ("  news", [x for x in rows if x["source"] != "results"]), ("  results", [x for x in rows if x["source"] == "results"]),
                       ("  THE LIVE TEST: shorts in stocks swinging 4%+ (judge at 40, then 80: prereg.md)", [x for x in rows if wild(x)]),
                       ("  THE LIVE TEST: longs (judge at 80, then 160)", [x for x in rows if x["side"] > 0]), ("  shorts under $5 or $20M a day (judge at 30: cheap_shorts.md)", [x for x in rows if x["side"] < 0 and x.get("thin")]), ("  chance said 55%+", [x for x in rows if x["p"] >= .55]), ("  chance said under 55%", [x for x in rows if x["p"] < .55])):
-        test = [x for x in sub if x["id"] in real] if "LIVE TEST" in name else sub
+        test = [x for x in sub if x["id"] in real] if "judge at" in name else sub
         t = trades(test)
         if t:
             out.append(f"  {name}: {t['n']} on {t['days']} days, {t['right']:.0%} right, {t['mean']:+.1f}% each (90% range {t['low']:+.1f} to {t['high']:+.1f})"

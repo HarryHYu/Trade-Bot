@@ -197,34 +197,42 @@ def _pool(room: int) -> list[tuple[int, str]]:
 
 def _wild(since: dt.datetime, skip: set[str], room: int) -> list[tuple[int, str]]:
     """Filings since the last opening bell by stocks that swing 4%+ a day, trade $20M+ and cost $5+: the best ideas the readers were ever tested on (all agreed trades +1.8%,
-    shorts +4.3%, 487 cases), but by triage's priority only one a day got through. They go first, a few a run. Not those a fixed rule already shorts."""
+    shorts +4.3%, 487 cases), but by triage's priority only one a day got through. They go first, a few a run. Not those a fixed rule already shorts.
+    Behind them, in what is left of these places: the same filings by cheaper or less traded shares that can really be borrowed (thin_shorts)."""
     from . import newshares, scan
+    c = _cfg()
+    t = c.get("thin_shorts") or {}
     day, best = f"{utcnow():%Y-%m-%d}", {}
+    low = (4.0, min(c["short_min_dollar_volume_usd"], t.get("min_dollar_volume_usd", 2e7)), min(c["short_min_price"], t.get("min_price", 5.0)))
     with session() as db:
         for it in db.scalars(select(Item).where(Item.source.in_(["sec/8-K", "sec/6-K"]), Item.observed_at >= since, Item.triaged.is_(True)).order_by(Item.id.desc())):
             tk = ((it.meta or {}).get("ticker") or "").upper()
             if tk and it.text and tk not in skip and (tk, day) not in _calm and (tk not in best or _worth(it) > best[tk][0]):
                 best[tk] = (_worth(it), it.id, it.published_at or it.observed_at)
 
-    def look(tk: str) -> bool:                       # prices are looked up outside the database session
+    def look(tk: str) -> int:                       # 2 liquid, 1 thin but lent, 0 no; prices are looked up outside the database session
         try:
-            k = newshares.check(tk, best[tk][2], (4.0, 2e7, 5.0))
+            k = newshares.check(tk, best[tk][2], low)
+            if k and not k["wild"]:
+                _calm.add((tk, day))
+            if not (k and k["wild"]) or scan.flag(tk, shorted=True) or newshares.flag(tk):
+                return 0
+            info = {"ticker": tk, "price_usd": k["price"], "dv": k["dv"]}
+            return 2 if not _thin(info, c) else 0 if _no_thin_short(info, t) else 1
         except Exception as e:
             log.info("no swing for %s: %s", tk, type(e).__name__)
-            return False
-        if k and not k["wild"]:
-            _calm.add((tk, day))
-        return bool(k and k["wild"]) and not scan.flag(tk, shorted=True) and not newshares.flag(tk)
+            return 0
     if len(_calm) > 5000:
         _calm.clear()
     tks = sorted(best, key=lambda tk: -best[tk][0])
     with ThreadPoolExecutor(4) as ex:
-        good = [tk for tk, ok in zip(tks, ex.map(look, tks)) if ok][:max(room, 0)]
+        kind = dict(zip(tks, ex.map(look, tks)))
+    good = sorted((tk for tk in tks if kind[tk]), key=lambda tk: -kind[tk])[:max(room, 0)]
     with session() as db:
         return [(_lead_for(db, db.get(Item, best[tk][1])).id, tk) for tk in good]
 
 
-_calm: set[tuple[str, str]] = set()      # looked up today and not wild, liquid or dear enough
+_calm: set[tuple[str, str]] = set()      # looked up today and not wild, traded or dear enough
 _worth = lambda it: ((it.triage or {}).get("novelty") or 0) * ((it.triage or {}).get("materiality") or 0)
 
 
@@ -284,7 +292,7 @@ def terms(direction: str, info: dict[str, Any], exits: dict[str, Any]) -> dict[s
     if direction != "short" or not _thin(info, c):
         return {"exits": exits}
     t = c["thin_shorts"]
-    return {"exits": exits | {"risk_multiplier": exits.get("risk_multiplier", 1.0) * t["size"]}, "thin_short": True, "max_borrow_fee_pct": t["max_borrow_fee_pct"]}
+    return {"exits": exits | {"risk_multiplier": exits.get("risk_multiplier", 1.0) * t["size"]}, "thin_short": True, "max_borrow_fee_pct": t["max_borrow_fee_pct"], "min_available": t["min_available"]}
 
 
 def agreed(a: Read | None, b: Read | None, info: dict[str, Any]) -> tuple[bool, str]:

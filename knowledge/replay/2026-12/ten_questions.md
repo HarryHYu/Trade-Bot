@@ -1,4 +1,4 @@
-# Twelve questions we had never asked (28 December 2026)
+# Thirteen questions we had never asked (28 December 2026)
 
 Each has a rule that was written down before any price was loaded (`RULE.md` in the test folder; the rule is repeated here in short). Shares that were delisted are often missing from the price source; where that matters it says so.
 
@@ -126,4 +126,18 @@ Funds for silver, copper, uranium, lithium, hydrogen, batteries, solar and gold 
 
 **Failed**, and what there was is gone since 2022. Costs are not taken off. The 49 cases with the printed weight show -0.8%; all of the gain comes from cases whose weight the helper had to guess. 602 changes have no price any more (mostly cannabis), and several index makers do not let robots read their lists.
 
-Rules and scripts of sections 4 to 12 stay in the test folders; every rule was written and sealed with a checksum before a price was loaded.
+## 13. A US tariff is announced with a date, but nobody has signed it: no trade
+
+The case: 50% on Canadian cars from 1 January 2027, still unsigned on 28 December. 18 such threats since 2025 were alive and unsigned three days before their day:
+
+| what happened | threats |
+|---|---|
+| started on the day, in full | 2 |
+| started on the day, narrower | 1 |
+| started 3 to 19 days late, half of them lower | 6 |
+| put off or dropped | 9 |
+
+Buying the shares that would suffer, three days before: +1.3% in 28 cases (t 1.0). **Failed.** Where the tariff did start on time they lost 4.8%. For Magna that makes about +1% for a real chance of -9%: no trade.
+A signature came only one or two days before, so a missing order three days before says little. (Steps already signed in advance are different: 13 of 20 started on time.) Outcomes come from headlines and one law firm's list, not from each order; seven of the 18 share one day, 1 August 2025.
+
+Rules and scripts of sections 4 to 13 stay in the test folders; every rule was written and sealed with a checksum before a price was loaded.
