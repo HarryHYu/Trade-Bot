@@ -39,4 +39,19 @@ All marks passed but one: 2000 to 2009 has 53 cases where I had asked for 100. S
 - **India, Brazil, Indonesia, Saudi Arabia** look up to twice as good, but the days of the notices are still missing. Without them it is not known how much of it is the news.
 - It goes into the readers' table as a fact: a share there has the wind behind it in the two weeks before a large dividend, and against it in the week after (Gulf -1.9%, India -1.7%, Saudi Arabia -1.4%, Singapore -1.2%, Thailand -0.9%; Turkey, Indonesia and Brazil nothing solid).
 
+## Looked for afterwards: where the days of the notices are written (28 December 2026, evening)
+| Country | Where a program can read them | Day of the notice | How far back |
+|---|---|---|---|
+| Turkey | kap.org.tr, the official notices | to the second | 2010 (each notice has to be opened) |
+| Saudi Arabia | english.mubasher.info, amounts from argaam.com | yes | 2015 |
+| Emirates, Kuwait, Qatar, Oman | the same pages; Oman's amounts from msx.om | yes, no amounts but in Oman | short |
+| India | groww.in, one page a share | yes | 2025 |
+| Thailand | aio.panphol.com | day of the board's decision | only the last dividend of each share |
+| Brazil | the state's list of filings (dados.cvm.gov.br) | roughly | 2003 |
+| Indonesia | nothing that lets programs in | | |
+
+In the few rows read, more than two weeks before the day: Thailand 60%, Emirates 75%, Kuwait and Oman 93%, Saudi Arabia 51%, India 29%. So in India and Saudi Arabia, the two best of the first look, most of the rise was probably the news.
+
+**Left there on purpose.** The broker's price list has none of these countries, and where it has one the smallest fee is $2 to $3 an order: +1.5% on a position of $125 is $1.90. A finer answer would change nothing we do. Worth another look with positions of $1,000 and more.
+
 Programs: `dividends_asia.py.txt`, `dividends_singapore.py.txt`.

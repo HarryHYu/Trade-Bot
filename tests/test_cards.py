@@ -908,6 +908,18 @@ def test_the_page_and_the_status_show_the_way_of_a_find(desk, monkeypatch):
     assert f["made"] == 1 and f["by"] == {"free": 1} and f["now"] == {"ready": 1}
     text = "\n".join(page._found())
     assert "1 of them by scouts without an assignment" in text and "waiting for the two readers" in text
+    with db.session() as s:                                                              # both readers said yes, then the costs said no
+        c = s.scalar(db.select(db.Card))
+        s.add(db.Thesis(id=70, ticker=c.ticker, driver="d", mechanism="", direction="long", probability=.55, expected_move_pct=5, horizon_days=10, tier="small"))
+        c.status, c.thesis_id, c.result = "traded", 70, "both would trade it"
+    assert "traded, found" in "\n".join(page._found()) and cards.funnel()["now"] == {"traded": 1}
+    with db.session() as s:
+        db.log_decision(s, "proposal_blocked", 70, violations=["not worth its costs: 1.1% left"])
+    text = "\n".join(page._found())
+    assert "both readers wanted it, but no order was made" in text and "Why not: not worth its costs: 1.1% left" in text and "0 traded, 1 read and not traded" in text
+    with db.session() as s:                                                              # an order's own number is no thesis: with an order on file it was a trade
+        s.add(db.Proposal(thesis_id=70, symbol="AAA", side="buy", qty=1, entry_ref_price=1, notional=1, state="filled", client_order_id="c1"))
+    assert cards.funnel()["now"] == {"traded": 1}
 
 
 def test_cards_are_scored_apart_from_the_readers(monkeypatch):

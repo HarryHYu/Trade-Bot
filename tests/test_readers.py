@@ -272,3 +272,23 @@ def test_with_the_api_down_the_run_stays_overdue(desk, monkeypatch):
     readers.run()
     with db.session() as s:
         assert db.kv_get(s, "readers_done") == ""
+
+
+def test_a_find_about_a_new_listing_is_read_but_stays_out_of_the_readers_test(monkeypatch):
+    from tradebot import market, simbroker
+    day = db.utcnow() - dt.timedelta(days=1)
+    b = lambda n: [{"t": day - dt.timedelta(days=n - k), "o": 50, "h": 51, "l": 49, "c": 50.0 + k % 3, "v": 1e6} for k in range(n)]
+    n = {"n": 40}
+    monkeypatch.setattr(market, "bars", lambda s, r="1y", i="1d": b(n["n"]))
+    monkeypatch.setattr(market, "name", lambda s: "Vylor Inc.")
+    monkeypatch.setattr(simbroker, "fx_to_usd", lambda s: 1.0)
+    monkeypatch.setattr(readers, "_done", lambda x, s: x)
+    monkeypatch.setattr(readers, "_headlines", lambda *a: [])
+    monkeypatch.setattr(readers, "_cfg", lambda: {"min_dollar_volume_usd": 2e6})
+    rows, info = readers.quote("VYLR")
+    assert info["sessions"] == 40 and "first traded 40 sessions ago at 50; range since 50-52" in "\n".join(readers.tape("VYLR", "Vylor Inc.", rows, info))
+    assert readers.packet("1", "VYLR", None, None) is None
+    n["n"] = 21
+    assert readers.quote("VYLR") is None
+    n["n"] = 90
+    assert "60d +0.0%; 1y range" in "\n".join(readers.tape("VYLR", "Vylor Inc.", *readers.quote("VYLR")))

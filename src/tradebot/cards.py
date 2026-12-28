@@ -958,13 +958,23 @@ def _thesis(db: Any, card: Card, a: Any, b: Any, info: dict[str, Any], c: dict[s
     return th.id
 
 
+def stopped(db: Any, rows: list[Card]) -> dict[int, str]:
+    """Both readers wanted it and the limits or its costs allowed no order: that is not a trade. By card, with the reason."""
+    from .db import Decision, Proposal
+    want = {x.thesis_id: x.id for x in rows if x.status == "traded" and x.thesis_id}
+    done = set(db.scalars(select(Proposal.thesis_id).where(Proposal.thesis_id.in_(want)))) if want else set()
+    want = {str(t): c for t, c in want.items() if t not in done}
+    return {want[d.ref]: "; ".join(map(str, (d.payload or {}).get("violations") or [])) for d in db.scalars(select(Decision).where(Decision.kind == "proposal_blocked", Decision.ref.in_(want)))} if want else {}
+
+
 def funnel(hours: int = 24) -> dict[str, Any]:
     """From find to trade, for the page and the status file."""
     from collections import Counter
     since = utcnow() - dt.timedelta(hours=hours)
     with session() as db:
         rows, keys = db.scalars(select(Card).where(Card.created_at >= since)).all(), [b["key"] for b in boxes()]
-        out = {"made": len(rows), "by": dict(Counter(x.via for x in rows)), "now": dict(Counter(x.status for x in rows)),
+        no = stopped(db, rows)
+        out = {"made": len(rows), "by": dict(Counter(x.via for x in rows)), "now": dict(Counter("no order" if x.id in no else x.status for x in rows)),
                "empty": dict(Counter(k for x in rows for k in keys if str(x.boxes.get(k, "")).startswith(NOT_FOUND))),
                "waiting": db.scalar(select(func.count()).select_from(Card).where(Card.status == "ready")) or 0}
     return out

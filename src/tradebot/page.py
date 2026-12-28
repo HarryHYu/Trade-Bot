@@ -104,12 +104,13 @@ def _found(days: int = 3) -> list[str]:
     f = cards.funnel()
     now = f["now"]
     said = {"new": "just in", "looking": "sent back: something is missing", "ready": "waiting for the two readers", "read": "read, not traded", "traded": "traded", "out": "not for us", "unread": "no room to read it"}
-    out = [f"In the last 24 hours {f['made']} finds, {f['by'].get('free', 0)} of them by scouts without an assignment. {now.get('traded', 0)} traded, {now.get('read', 0)} read and not traded, "
+    out = [f"In the last 24 hours {f['made']} finds, {f['by'].get('free', 0)} of them by scouts without an assignment. {now.get('traded', 0)} traded, {now.get('read', 0) + now.get('no order', 0)} read and not traded, "
            f"{f['waiting']} waiting to be read.", ""] if f["made"] else []
     with session() as db:
         rows = db.scalars(select(Card).where(Card.created_at >= utcnow() - dt.timedelta(days=days)).order_by((Card.status == "traded").desc(), Card.surprise.desc(), Card.id.desc()).limit(10)).all()
-        out += [_entry(f"**{_t(x.ticker) or 'nothing listed yet'}**: {said.get(x.status, x.status)}, {VIA.get(x.via, 'found on an assignment')}, {_day(x.created_at)}", _t(x.boxes.get("what"), 240),
-                       f"Why not: {_t(x.result, 200)}" if x.status in ("read", "out") else "") for x in rows]
+        no = cards.stopped(db, rows)
+        out += [_entry(f"**{_t(x.ticker) or 'nothing listed yet'}**: {'both readers wanted it, but no order was made' if x.id in no else said.get(x.status, x.status)}, {VIA.get(x.via, 'found on an assignment')}, {_day(x.created_at)}", _t(x.boxes.get("what"), 240),
+                       f"Why not: {_t(no.get(x.id) or x.result, 200)}" if x.id in no or x.status in ("read", "out") else "") for x in rows]
     return [*(out or ["Nothing yet."]), ""]
 
 

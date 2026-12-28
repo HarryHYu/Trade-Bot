@@ -102,21 +102,21 @@ def quote(ticker: str) -> tuple[list[dict[str, Any]], dict[str, Any]] | None:
     from . import market
     from .simbroker import fx_to_usd
     b = _done(market.bars(ticker, "1y"), ticker)
-    if len(b) < 61:
+    if len(b) < 22:
         return None
     cl, fx = [x["c"] for x in b], fx_to_usd(ticker)
     dv = st.mean(x["c"] * x["v"] for x in b[-20:]) * fx
     if dv < _cfg()["min_dollar_volume_usd"] or (cl[-1] * fx < 1 and not ticker.endswith((".AX", ".L"))):
         return None
     rets = [z / a - 1 for a, z in zip(cl, cl[1:])]
-    return b, dict(ticker=ticker, price_usd=cl[-1] * fx, dv=dv, swing=round(st.stdev(rets[-60:]) * 100, 1))
+    return b, dict(ticker=ticker, price_usd=cl[-1] * fx, dv=dv, sessions=len(b), swing=round(st.stdev(rets[-60:]) * 100, 1))
 
 
 def packet(cid: str, ticker: str, lead: Lead, item: Item) -> tuple[str, dict[str, Any]] | None:
     """The case text, or None when the security cannot be traded sensibly."""
     from . import market
     q = quote(ticker)
-    if q is None:
+    if q is None or q[1].get("sessions", 61) < 61:         # the readers' live test was fixed with three months of prices; finds on cards need one (Vylor, split off in October, $257M a day)
         return None
     name = market.name(ticker)
     lean = {"up": "long", "down": "short"}.get((item.triage or {}).get("direction") or "", "none")
@@ -141,7 +141,8 @@ def tape(ticker: str, name: str, b: list[dict[str, Any]], info: dict[str, Any]) 
         L.append("- none found")
     v = [x["v"] for x in b]
     L.append(f"\nPRICES (last completed session {b[-1]['t']:%Y-%m-%d}): close {cl[-1]:.4g}; 1d {pct(cl[-2], cl[-1])}, 5d {pct(cl[-6], cl[-1])}, "
-             f"20d {pct(cl[-21], cl[-1])}, 60d {pct(cl[-61], cl[-1])}; 1y range {min(cl):.4g}-{max(cl):.4g}")
+             f"20d {pct(cl[-21], cl[-1])}, " + (f"60d {pct(cl[-61], cl[-1])}; 1y range" if len(cl) > 60 else f"first traded {len(cl)} sessions ago at {cl[0]:.4g}; range since")
+             + f" {min(cl):.4g}-{max(cl):.4g}")
     L.append(f"Daily volatility {st.stdev(rets[-60:]) * 100:.1f}%, ATR {st.mean(tr[-14:]) / cl[-1] * 100:.1f}% of price, volume last/20d avg "
              f"{v[-1] / max(1, st.mean(v[-20:])):.1f}x, traded value ~${dv / 1e6:.1f}M/day")
     ix = ledger.benchmark_for(ticker)
