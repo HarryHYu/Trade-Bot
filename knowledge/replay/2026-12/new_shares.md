@@ -259,3 +259,23 @@ Rule and guess written first. A share comes on the exchanges' list after five se
 Guess: forced buying lifts them. **Wrong way round:** from the next opening $5+ and $20M+ shares fell 6.5% behind shares that swing alike in five sessions and 13.2% in thirteen (278 cases, t -6.1; -3.0% in the first half, -23.4% in the second). Smaller ones -8.8% (910).
 **No short:** with a stop +5.1% in ten sessions at 50% a year (+0.1% to 2021), +1.8% at 150%, -3.1% at 300%, and a share on this list is one that nobody can lend; that is why it is on the list. The live rule's shorts did better on listed shares (+7.2 against +1.5% in five sessions, 88 cases), so the rule does not avoid them: the broker's list decides.
 Script: `score_undelivered.py.txt`.
+
+## How big may it get? Written down before the first live trade of the new rule (28 December 2026, 15:02 UTC)
+
+The rule as it runs now, day by day through the whole account since 2018 (419 shorts, eight at most, borrowing at 100% a year, `score_new_shares_size.py.txt`):
+
+| money in each short | a year | deepest fall | worst day | worst trade |
+|---|---|---|---|---|
+| live today (about 0.6 to 1.5% of the account) | +4.0% | -3.7% | -1.4% | -0.8% |
+| 1.5% | +4.8% | -3.8% | -1.4% | -0.9% |
+| 3% | +9.7% | -7.6% | -2.8% | -1.9% |
+| 5% | +16.4% | -12.5% | -4.6% | -3.2% |
+
+- Most of it was made in 2025 and 2026 (+14 and +13% at 1.5%); 2018 and 2019 made nothing. Expect half.
+- Where the stop sits hardly matters (mean +6.0 to +7.4% from one normal day's range to no stop at all); it only cuts the worst trade from -145% to -61% of the money in it. It stays.
+- **What 30 trades can show:** one short swings by 26%, so the average of 30 is above +3% in 77% of cases if the edge is real, in 56% if it is half as good, and in 27% if there is none. Thirty good trades prove little, thirty bad ones say more: below -3% happens in 2% of cases if it is real, in 26% if there is nothing.
+
+**So, fixed now:**
+1. After 30 closed trades: average above +3% -> 2.5% of the account in each. Below -3% -> written down only, no more orders. Between: nothing changes.
+2. After 60: average above +3% -> 3%, and never more than 25% of the account short through this rule. Below 0 -> written down only.
+3. The average counts every trade after costs and borrowing, also the ones closed early. No trade is taken out afterwards.

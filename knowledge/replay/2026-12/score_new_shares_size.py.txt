@@ -1,0 +1,47 @@
+import sys,os,io,contextlib; os.chdir("/tmp/claude-0/s/995571481561/scratchpad/tests/hold_check"); sys.path.insert(0,".")
+with contextlib.redirect_stdout(io.StringIO()): from clean import *
+import numpy as np, collections as CC
+ev=CC.defaultdict(dict)
+for i,k,f in E1+E2:
+    if (T[i],days[k]) in OUT: continue
+    q="302" if f=="302" else "forms"; ev[i][k]="forms" if "forms" in (q,ev[i].get(k)) else q
+def rng(i,k):
+    j=slice(max(k-20,1),k); a=np.fmax(H[i,j]-L[i,j],np.fmax(abs(H[i,j]-Cl[i,max(k-20,1)-1:k-1]),abs(L[i,j]-Cl[i,max(k-20,1)-1:k-1])))/Cl[i,j]; return 2*np.nanmean(a) if np.isfinite(a).any() else 0
+HD={"302":5,"forms":10}
+def path(i,k,h,st,fee=1.0,cost=.006):      # daily result on the money shorted; list of (day, own, hedge)
+    s=O[i,k]*(1+max(st*rng(i,k)/2,.02)) if st else np.inf; last=O[i,k]; il=O[IW,k] if np.isfinite(O[IW,k]) else CF[IW,k-1]; out=[]; q=min(k+h-1,ND-1)
+    for j in range(k,q+1):
+        c=CF[i,j]; end=j==q
+        if np.isfinite(Cl[i,j]):
+            if j>k and O[i,j]>=s: c=O[i,j]; end=True
+            elif H[i,j]>=s: c=s; end=True
+        out.append((j,-(c-last)/O[i,k]-(cost if j==k else 0)-fee*((ORD[j]-ORD[j-1]) if j>k else 1)/365,CF[IW,j]/il-1)); last=c; il=CF[IW,j]
+        if end: break
+    return out
+def cases_(lo=.26,st=2):
+    out=[]
+    for i,E in ev.items():
+        last=-99; end=-1
+        for k in sorted(E):
+            if not(ok(i,k) and rng(i,k)>=lo) or k+1>=ND: continue
+            if k-last<10 and k<=end: continue
+            p=path(i,k,HD[E[k]],st); last=k; end=p[-1][0]; out.append((k,i,rng(i,k),p,E[k]))
+    return sorted(out)
+def acct(C,size,mx=8,hedge=True):
+    pnl=np.zeros(ND); use=np.zeros(ND); op=[]; n=skip=0; worst=0
+    for k,i,r,p,q in C:
+        op=[e for e in op if e>=k]
+        if len(op)>=mx: skip+=1; continue
+        w=size(r); n+=1; op.append(p[-1][0]); worst=min(worst,w*sum(a for _,a,_ in p))
+        for j,a,m in p: pnl[j]+=w*(a+(m if hedge else 0)); use[j]+=w
+    h0=bisect.bisect_left(days,"2018-01-01"); x=pnl[h0:]; eq=np.cumprod(1+x); dd=(eq/np.maximum.accumulate(eq)-1).min(); y=len(x)/252
+    yr=CC.OrderedDict()
+    for j in range(h0,ND): yr[days[j][:4]]=yr.get(days[j][:4],0)+pnl[j]
+    return f"{n:4d} trades, {skip} no room, {100*(eq[-1]**(1/y)-1):+5.1f}% a year, deepest {100*dd:5.1f}%, worst day {100*x.min():.1f}%, worst trade {100*worst:.1f}%, up to {100*use.max():.0f}% short, sharpe {x.mean()/x.std()*252**.5:.2f} "+" ".join(f"{a[2:]}:{100*b:+.0f}" for a,b in yr.items())
+if __name__=="__main__":
+    C=cases_()
+    live=lambda r:min(.015,.005/r*(1.5 if r>=.4 else 1))
+    print("live size   ",acct(C,live))
+    for s in (.015,.02,.03,.04,.05): print(f"same {100*s:.1f}%  ",acct(C,lambda r:s))
+    for st in (1,1.5,2,3,4,0):
+        X=cases_(st=st); v=np.array([sum(a+m for _,a,m in p) for *_,p,q in X]); g=np.array([r>=.4 for _,_,r,_,_ in X]); print("stop",st,"ATR: mean",round(100*v.mean(),1),"middle",round(100*np.median(v),1),"40%+",round(100*v[g].mean(),1),"worst",round(100*v.min()),"p5",round(100*np.percentile(v,5)),"| 2% each:",acct(X,lambda r:.02)[:140])
