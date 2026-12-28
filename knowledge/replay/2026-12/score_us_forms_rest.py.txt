@@ -1,0 +1,25 @@
+import sys
+src=open("se.py").read().split("res=[];S={}")[0]; sys.argv=["x","small"]; exec(src)
+r=np.load("../../px/roll.npz"); SW,TO,P=r["SW"],r["TO"],z["P"]
+def cut(e,f): return np.array([x for x in e if x[1]>=1 and f(P[x[0],x[1]-1],TO[x[0],x[1]-1],SW[x[0],x[1]-1])])
+G={"large $5+/$20M+":lambda p,t,s:p>=5 and t>=20e6,"smaller":lambda p,t,s:not(p>=5 and t>=20e6),"smaller, swing 6%+":lambda p,t,s:not(p>=5 and t>=20e6) and s>=.06,"large 6%+":lambda p,t,s:p>=5 and t>=20e6 and s>=.06,"large <6%":lambda p,t,s:p>=5 and t>=20e6 and s<.06}
+for k in ("3.03","1.03","5.03","5.07","5.08","1.04"):
+    L=ev[(k,)] if (k,) in ev else [(i,d) for i,D in by.items() for d,ps in D.items() if any(k in p for p in ps)]
+    e=thin(L); e=e[e[:,1]>=s0]
+    for n,f in G.items():
+        c=cut(e,f)
+        if len(c)<40: continue
+        a=stat(c,X5); b=stat(c); h=stat(c[c[:,1]<half],X5); g=stat(c[c[:,1]>=half],X5); print(f"{k} {n:20s} n {b[0]:5d} 5s {a[2]:+5.2f} t {a[3]:+4.1f} (to 2021 {h[2]:+5.2f}, from 2022 {g[2]:+5.2f}) 20s {b[2]:+5.2f} t {b[3]:+4.1f}")
+import sys
+src=open("search.py").read().split("res=[];S={}")[0]; sys.argv=["x","small"]; exec(src)
+r=np.load("../../px/roll.npz"); SW,TO,P=r["SW"].astype(float),r["TO"].astype(float),z["P"].astype(float)
+G={"large":lambda p,t,s:p>=5 and t>=20e6,"smaller":lambda p,t,s:not(p>=5 and t>=20e6),"wild 6%+":lambda p,t,s:s>=.06}
+for f in ("425","S-4","DEFM14A","SC TO-T","SC 14D9","DFAN14A","PREC14A","SC 13D","SC 13D/A","SCHEDULE 13D","SCHEDULE 13D/A","15-12B","25","25-NSE","NT 10-Q","NT 10-K","CORRESP","UPLOAD","T-3","10-12B","ARS","SD","11-K","S-8","PX14A6G","DEFA14A"):
+    if f not in F: continue
+    j=F.index(f); L=ev.get((j,))
+    if not L: continue
+    e=thin(sorted(L)); e=e[(e[:,1]>=max(s0,1))]
+    for n,g in G.items():
+        c=np.array([x for x in e if g(P[x[0],x[1]-1],TO[x[0],x[1]-1],SW[x[0],x[1]-1])])
+        if len(c)<40: continue
+        a=stat(c,X5); b=stat(c); h=stat(c[c[:,1]<half]); q=stat(c[c[:,1]>=half]); print(f"{f:14s} {n:9s} n {b[0]:5d} 5s {a[2]:+5.2f} t {a[3]:+4.1f} | 20s {b[2]:+5.2f} t {b[3]:+4.1f} (to 2021 {h[2]:+5.2f}, from 2022 {q[2]:+5.2f})")
