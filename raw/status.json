@@ -1,17 +1,17 @@
 {
- "at": "2026-12-28T23:22:32",
- "started": "2026-12-28T23:20:32",
- "code": "290f57d500",
+ "at": "2026-12-28T23:32:37",
+ "started": "2026-12-28T23:30:37",
+ "code": "f331e6d87f",
  "items_24h": {
-  "notices/AU": 300,
+  "notices/AU": 301,
   "notices/HK": 285,
-  "news/consumer-heat": 142,
+  "news/consumer-heat": 143,
   "notices/FR": 131,
-  "notices/NORDIC": 129,
+  "notices/NORDIC": 130,
   "notices/JP": 113,
-  "news/strikes": 92,
-  "news/supply-shocks": 81,
-  "news/cyber": 63,
+  "news/strikes": 91,
+  "news/supply-shocks": 83,
+  "news/cyber": 62,
   "gnews-oil": 60,
   "news/Hong Kong AI shares lock-up January 2027": 58,
   "news/oil-supply": 55,
@@ -21,7 +21,7 @@
   "news/Cogent Communications asset sale": 46,
   "notices/TW": 45,
   "notices/NO": 42,
-  "news/recalls": 40,
+  "news/recalls": 41,
   "sec/8-K": 40,
   "gnews-roblox": 37,
   "notices/KR": 34,
@@ -38,8 +38,8 @@
   "evaluated/filtered": 6,
   "evaluated/new": 1,
   "filing/reviewed": 4,
-  "official/new": 26,
-  "official/reviewed": 108,
+  "official/new": 27,
+  "official/reviewed": 106,
   "recap_or_promo/reviewed": 1,
   "rumour/reviewed": 20,
   "witness/reviewed": 4
@@ -54,7 +54,7 @@
   "evaluated": 33,
   "fast_lane": 4,
   "hedge": 2,
-  "inbox_imported": 26,
+  "inbox_imported": 27,
   "lead_dismissed": 12,
   "looked_back": 12,
   "proposal_blocked": 1,
@@ -141,48 +141,44 @@
    0.026
   ],
   "triage": [
-   2401,
-   0.635
+   2407,
+   0.637
   ]
  },
  "items_1h": {
   "news/Cogent Communications asset sale": 46,
-  "notices/AU": 28,
+  "notices/AU": 27,
   "news/Cogent Communications CCOI refinancing": 17,
-  "notices/HK": 15,
-  "news/strikes": 6,
-  "news/supply-shocks": 6,
-  "news/UKMTO tanker struck": 5,
-  "news/consumer-heat": 5,
+  "notices/HK": 8,
+  "news/supply-shocks": 7,
   "sec/4": 5,
   "news/Cogent Communications lenders restructur": 4,
+  "news/UKMTO tanker struck Hormuz": 4,
+  "news/consumer-heat": 4,
+  "news/oil-supply": 4,
   "notices/KR": 4,
   "gnews-roblox": 3,
   "news/Hormuz transits resume": 3,
-  "news/Raylan Finance notes": 3,
-  "news/TeraWulf notes pricing": 3,
-  "news/UKMTO tanker Hormuz": 3,
-  "news/UKMTO tanker struck Hormuz": 3,
+  "news/UKMTO tanker struck": 3,
   "news/chips": 3,
-  "news/oil-supply": 3,
-  "sec/424B3": 3,
   "gnews-oil": 2,
   "news/Anthropic covered interest TeraWulf": 2,
   "news/FOMC December 9 hike": 2,
-  "news/Nvidia receives Nasdaq notice": 2,
-  "news/Strategy repurchases STRD stock": 2
+  "news/Strategy repurchases STRD stock": 2,
+  "news/TeraWulf notes pricing": 2,
+  "news/UKMTO tanker Hormuz": 2,
+  "news/cyber": 2,
+  "news/outbreaks": 2,
+  "news/Blaize 8-K": 1,
+  "news/CoreWeave bonds yield": 1
  },
  "leads_1h": {
   "analysis/new": 1,
-  "emergency/dismissed": 1,
-  "official/new": 19,
-  "official/reviewed": 1
+  "official/new": 15
  },
  "decisions_1h": {
-  "emergency_check": 2,
-  "fast_lane": 1,
-  "inbox_imported": 4,
-  "lead_dismissed": 1,
+  "emergency_check": 1,
+  "inbox_imported": 5,
   "proposed": 1,
   "source_added": 3,
   "thesis_killed": 1,
@@ -190,34 +186,22 @@
  },
  "spend_1h": {
   "evaluate_emergency": [
-   2,
-   0.014
-  ],
-  "fund_rights": [
-   10,
-   0.003
-  ],
-  "research_fast": [
    1,
-   0.545
-  ],
-  "thesis_extract": [
-   1,
-   0.002
+   0.007
   ],
   "triage": [
-   124,
-   0.034
+   100,
+   0.027
   ]
  },
- "untriaged": 2,
+ "untriaged": 0,
  "missions_24h": {
   "done": 203
  },
  "missions_waiting": 3,
  "opus_queue": {
   "waiting": 1,
-  "oldest_hours": 2.9,
+  "oldest_hours": 3.1,
   "in_work": 0
  },
  "health": {},
