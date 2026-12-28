@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from tradebot import db, inbox
+from tradebot import db, execution, inbox, risk  # noqa: F401  (loaded before a test puts other settings in place, or they would keep those)
 
 
 def _good(**over):
