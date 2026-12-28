@@ -1,0 +1,281 @@
+# # Korean rights issues: buy when the issue price is fixed? Written 28 December 2026 before I looked at any price
+# Seen before writing: titles of DART notices for 2025, four price notices, two ex-rights notices and one decision paper (Xiilab, June 2025). No price table opened. Nothing about rights issues in counted.yaml for Korea;
+# the nearest is japan_share_offering (new shares delivered: no recovery, -0.6%).
+# 
+# ## Source
+# KIND refused my first request (403), so it is left alone. DART public search and viewer, no key, at most one request a second, filings 1 Jan 2012 to 28 Dec 2026:
+# - final price: titles with 발행가액 (KOSDAQ "유상증자최종발행가액확정", KOSPI "유상증자신주발행가액(안내공시)")
+# - ex-rights: titles with 권리락, reason 유상증자: gives share code, 기준가 (base price) and 권리락 실시일
+# - terms: 주요사항보고서(유상증자결정) with all corrections: item 5 kind of issue, 8 record day, 11 subscription days of holders, 16 planned listing day, 22 end of the short-sale span (= last measuring day)
+# ## Case
+# Listed common share of KOSPI or KOSDAQ, kind of issue (item 5) = 주주배정후 실권주 일반공모, 주주배정, 주주우선공모 (any of them with or without public offer of the rest): group R, the MAIN group.
+# 일반공모 (public offer at a price averaged over the third to fifth session before subscription, no ex-rights): group G, shown beside. 제3자배정 and first listings (under 60 sessions of prices) are out.
+# One case per issue. Terms are taken from the newest paper filed on or before the day the final price came out (for the listing day: the newest filed before the planned listing day).
+# ## Days (sessions = days KOSPI traded)
+# X = ex-rights day from the ex-rights notice. S0, S1 = first and last subscription day of the old holders. M = last measuring day = third session before S0.
+# P = filing day of the final-price notice (the last one with S0-10 days <= P <= S1). The hour is not known, so ENTRY = opening of the next session after P. Entry later than S1 or no notice: no case, counted.
+# L = planned listing day of the new shares.
+# Entry needs volume above zero and an opening that is not at the upper limit; otherwise next session, at most three later, else dropped and counted. Exit without volume: next session with volume.
+# ## Questions
+# Q1 (knowledge only, shorts are not allowed): opening of X to close of M, against peers. No gap in it.
+# Q2: buy at ENTRY, sell at the close of (a) S1, (b) MAIN: the 5th session, entry day = 1st, (c) the 10th session.
+# Q3: buy at the opening of the first session after L (MAIN: hold 20 sessions; beside: 10) or of the third session after L (10 and 20).
+# ## Benchmark
+# Same market (KOSPI or KOSDAQ), the 25 shares nearest on the evening before entry in swing (standard deviation of 60 daily moves, log) and turnover (median of 20 days, log), distances in units of the spread across shares; no share that is itself within 40 sessions of an issue.
+# Their average move from the same opening to the same close. RESULT of a case = own move - peers' average - costs. Costs 0.78% (0.18% tax on the sale, 0.3% each way). Shown beside: own move after costs.
+# ## Prices and gaps
+# Yahoo daily, opening and close as Yahoo gives them (already corrected for splits). On X the price before is multiplied by base price / close of the day before unless Yahoo has already done it; checked by hand on five cases.
+# Bonus issues (권리락 무상증자) are treated the same way when they fall into a window. A daily move beyond the price limit (30%, before 15 June 2015 15%; plus 1 point) inside a window that no notice explains: case dropped, counted.
+# Shares without a Yahoo table (delisted, renamed): counted, by year. The peers are survivors too.
+# ## Marks (all needed, for the MAIN exit of Q2 and of Q3 each)
+# average +2.5% after costs and peers; t 2.5 with months of entry as units (errors clustered by month); 80+ cases; both halves (split at the middle case by date) above zero; median above zero;
+# and among shares with $2M+ turnover a day (median of 20 days before entry): average +2.5%, median above zero, at least 40 cases.
+# There are 3 exits in Q2 and 4 in Q3: if only one that is not MAIN passes, it needs t 3.0 and is called "leaning", not "passed".
+# ## Attack (whatever comes out for the numbers near a pass)
+# halves, by year, without the best 5% of cases, same shares 20 sessions earlier and later, peers matched on the fall of the last 20 sessions as well (same market, same day, no issue).
+# One look that belongs to the reason: cases in which the last measuring counted (2nd price below the 1st) against those in which the 1st price was the lower one.
+# ## My guess
+# Q1: -4% against peers (t about -2): rights sold, short sellers, holders selling to pay for the subscription.
+# Q2: +1.0% before costs in 5 sessions, so about +0.2% after: fails. Q2 to S1: about zero after costs. Reason: the end of the measuring is known weeks ahead; and whoever gets new shares 25% below the price sells old ones against them until the listing day, so pressure does not end with the price but goes on.
+# Q3: about -0.5% after costs in 20 sessions, like Japan. Chance that anything passes: 10%.
+# 
+# ## Addendum, still before any price was looked at (15:02 UTC, after reading only lists of titles)
+# - Filings sent after 18:00 carry the next day's date, so P is mostly the day after M and ENTRY comes two sessions after M. The last measuring day M itself is announced weeks ahead, so "opening of M+1" is an honest second entry. It is shown BESIDE for Q2 (exits S1, 5th, 10th session); it counts as three more looks (t 3.0 needed). MAIN stays the opening after P.
+# - KOSPI has no ex-rights notices on DART: there X = the session before the record day (item 8), and the base price is worked out: (close before x old shares + first price x new shares) / all shares.
+# - "유무상증자결정" (rights and bonus issue together) counts as well; the bonus ex-day falls later and is treated as said above.
+# - Prices come from Yahoo tables another test of this desk fetched today (all shares listed now, 2010 to 24 December 2026); missing codes are asked for by me.
+# ===== lib.py
+import json,bisect,numpy as np,collections
+D="/tmp/claude-0/s/995571481561/scratchpad/tests/krights/data/"
+Z=np.load(D+"panel.npz"); days=[str(x) for x in Z["days"]]; T=[str(x) for x in Z["T"]]; O,H,L,C,V=(Z[k].astype("f8") for k in "OHLCV")
+row={t[:6]:i for i,t in enumerate(T)}; n,k=C.shape
+mkt=np.array([t[-2:] for t in T]); common=np.array([t[5]=="0" for t in T])
+INFO=json.load(open(D+"panel.json"))
+LIM=np.array([.31 if d>="2015-06-15" else .16 for d in days])
+x=json.load(open("/tmp/claude-0/s/995571481561/scratchpad/tests/lookcheap/px/KRW=X.json"))["chart"]["result"][0]
+import datetime as dt
+_g=sorted((str(dt.date.fromordinal(719163+(t+x["meta"]["gmtoffset"])//86400)),c) for t,c in zip(x["timestamp"],x["indicators"]["quote"][0]["close"]) if c)
+_gd=[a for a,b in _g]; FX=np.array([_g[max(0,bisect.bisect_right(_gd,d)-1)][1] for d in days])
+CF=C.copy()                                         # last known close, for halted days
+for j in range(1,k): m=np.isnan(CF[:,j]); CF[m,j]=CF[m,j-1]
+RET=np.full_like(C,np.nan); RET[:,1:]=CF[:,1:]/CF[:,:-1]-1
+DIRTY=np.abs(RET)>LIM; CD=np.cumsum(DIRTY,axis=1)
+TV=CF*np.nan_to_num(V)
+COST=.0078
+_f={}
+def feat(j):
+    """swing and turnover on the evening of session j, for all shares"""
+    if j not in _f:
+        w=RET[:,max(1,j-59):j+1]; ok=(~np.isnan(w)).sum(1)>=40
+        s=np.where(ok,np.nanstd(np.where(np.abs(w)>LIM[max(1,j-59):j+1],np.nan,w),axis=1),np.nan); t=np.median(TV[:,max(0,j-19):j+1],axis=1)/FX[j]
+        r=CF[:,j]/CF[:,max(0,j-20)]-1
+        with np.errstate(all="ignore"): _f[j]=(np.log(np.where(s>0,s,np.nan)),np.log(np.where(t>0,t,np.nan)),r,t,s)
+    return _f[j]
+near=np.zeros((n,k),bool)                             # filled with the spans of issues
+def peers(i,e,x,cnt=25,fell=False):
+    """average move from the opening of session e to the close of x of the cnt nearest shares"""
+    a,b,r,t,s=feat(e-1)
+    ok=(mkt==mkt[i])&common&~near[:,e]&(V[:,e]>0)&~np.isnan(O[:,e])&~np.isnan(a)&~np.isnan(b)&((CD[:,x]-CD[:,e-1])==0); ok[i]=False
+    if np.isnan(a[i]) or np.isnan(b[i]) or ok.sum()<60: return None
+    d=((a-a[i])/np.nanstd(a[ok]))**2+((b-b[i])/np.nanstd(b[ok]))**2
+    if fell: d=d+4*((r-r[i])/np.nanstd(np.clip(r[ok],-.6,1)))**2
+    d=np.where(ok,d,np.inf); w=np.argsort(d)[:cnt]
+    return float(np.mean(CF[w,x]/O[w,e]-1))
+def entry(i,e):
+    for q in range(e,min(e+4,k)):
+        if V[i,q]>0 and O[i,q]>0 and O[i,q]/CF[i,q-1]-1<LIM[q]-.015: return q
+    return None
+def leave(i,x):
+    while x<k and not V[i,x]>0: x+=1
+    return x if x<k else None
+def trade(i,e,x,**kw):
+    """returns (own move, peers' move) or the reason why not; x is worked out from the planned entry"""
+    if e<62 or x>=k: return "outside the table"
+    e2=entry(i,e)
+    if e2 is None: return "halted at entry"
+    x2=leave(i,max(x,e2))
+    if x2 is None or x2-x>20: return "halted at exit"
+    if CD[i,x2]-CD[i,e2-1]>0: return "gap beyond the limit"
+    p=peers(i,e2,x2,**kw)
+    if p is None: return "no peers"
+    return (CF[i,x2]/O[i,e2]-1,p,e2,x2)
+def cl(v,g):
+    v=np.asarray(v,float); g=np.asarray(g); m=v.mean(); s=collections.defaultdict(float)
+    for a,b in zip(v,g): s[b]+=a-m
+    G=len(s); 
+    return m,(m/np.sqrt(sum(q*q for q in s.values())*G/max(G-1,1))*len(v) if G>2 else float("nan")),G
+def line(R,label,cost=COST):
+    """R: list of (own, peers, date, turnover)"""
+    if len(R)<8: return f"{label:46s} n {len(R)}"
+    R=sorted(R,key=lambda r:r[2]); ex=np.array([r[0]-r[1]-cost for r in R]); own=np.array([r[0]-cost for r in R]); mo=[r[2][:7] for r in R]
+    m,t,G=cl(ex,mo); h=len(R)//2; big=np.array([r[3]>=2e6 for r in R]); q=np.sort(ex)[:len(ex)-max(1,int(round(.05*len(ex))))]
+    b=ex[big]; tb=cl(b,[a for a,z in zip(mo,big) if z])[1] if big.sum()>8 else float("nan")
+    return f"{label:46s} n {len(R):4d} mon {G:3d} | {100*m:+5.1f}% t {t:+4.1f} med {100*np.median(ex):+5.1f} up {100*(ex>0).mean():3.0f}% | halves {100*ex[:h].mean():+5.1f} {100*ex[h:].mean():+5.1f} | w/o best 5% {100*q.mean():+5.1f} | own {100*own.mean():+5.1f} med {100*np.median(own):+5.1f} | >$2M n {big.sum():3d} {100*b.mean() if len(b) else float('nan'):+5.1f} med {100*np.median(b) if len(b) else float('nan'):+5.1f} t {tb:+4.1f}"
+# ===== build.py
+"""One row per issue: codes and dates. No price is used here except the list of sessions."""
+import sys,os,glob; sys.path.insert(0,"/tmp/claude-0/s/995571481561/scratchpad/tests/krights/scripts")
+from terms import *
+import json,bisect,collections,numpy as np
+Z=np.load(D+"panel.npz"); days=[str(x) for x in Z["days"]]; T=[str(x) for x in Z["T"]]; row={t[:6]:i for i,t in enumerate(T)}
+def have(r):
+    p=D+f"raw/main/{r}.html"
+    if not os.path.exists(p): return None
+    g=glob.glob(D+f"raw/part/{r}_*"); return open(g[-1],encoding="utf8").read() if g else None
+parts=collections.defaultdict(list)
+for f in os.listdir(D+"raw/part"): parts[f.split("_")[0]].append(f)
+def text(r,key="증자방식"):
+    best=None
+    for f in parts.get(r,[]):
+        t=open(D+"raw/part/"+f,encoding="utf8").read()
+        if best is None or re.sub(r"\s","",t).count(key)>re.sub(r"\s","",best).count(key): best=t
+    return best
+def corpcode(c):
+    p=D+f"raw/corp/{c}.html"
+    if not os.path.exists(p): return None
+    t=plain(open(p,encoding="utf8").read()); m=re.search(r"종목코드\s*\|?\s*([0-9A-Z]{6})",t.replace("\n"," ")); return m[1] if m else None
+def six(s): return s.replace(".","-")
+def at(d): return bisect.bisect_left(days,d) if d else None     # first session on or after the day
+def main():
+    E=json.load(open(D+"events0.json")); out=[]; why=collections.Counter()
+    for e in E:
+        if not e["final"]: why["no final notice"]+=1; continue
+        r=dict(name=e["name"],corp=e["corp"],rcp=e["final"][3],P=six(e["final"][2]),title=e["final"][0],grp0="R" if e["ex"] or len(e["group"])>1 else "G")
+        dd=[x for x in e["dec"]]
+        t=text(dd[-1][3]) if dd else None
+        if not t: why["no decision paper read "+r["grp0"]]+=1; continue
+        r.update(decision(t)); r["dec"]=dd[-1][3]
+        x=None
+        if e["ex"]:
+            for q in reversed(e["ex"]):
+                b=text(q[3],"권리락")
+                if b: 
+                    y=exright(b)
+                    if y["code"]: x=y; break
+        r["code"]=(x and x["code"]) or corpcode(e["corp"]); r["base"]=x and x["base"]; r["X"]=x and x["ex"]
+        if not r["X"] and r["record"]:
+            k=at(r["record"]); r["X"]=days[k-1] if k and k<len(days)+1 and k-1<len(days) else None
+        f=text(e["final"][3],"발행가"); r["fin"]=final(f) if f else None
+        out.append(r)
+    json.dump(out,open(D+"cases.json","w"),ensure_ascii=False,indent=0)
+    print(len(out),why); print(collections.Counter((r["grp0"],re.sub(r"\s","",r["kind"] or "-")) for r in out).most_common(40))
+    print("no code",sum(1 for r in out if not r["code"]),"no price table",sum(1 for r in out if r["code"] and r["code"] not in row))
+if __name__=="__main__": main()
+# ===== run.py
+import sys; sys.path.insert(0,"/tmp/claude-0/s/995571481561/scratchpad/tests/krights/scripts")
+from lib import *; import pickle
+import test as _t                                     # fills lib.near
+S=_t.S
+if __name__=="__main__":
+    def many(W,ent,ext,shift=0,**kw):
+        out=[]; why=collections.Counter()
+        for c in W:
+            e=ent(c); x=ext(c,e) if e is not None else None
+            if e is None or x is None or x<e: why["entry after exit or no date"]+=1; continue
+            z=trade(c["i"],e+shift,x+shift,**kw)
+            if isinstance(z,str): why[z]+=1; continue
+            out.append((z[0],z[1],days[z[2]],feat(z[2]-1)[3][c["i"]],c,z[2],z[3]))
+        return out,why
+    P=lambda c:c["E"]; M1=lambda c:c["M"]+1; hold=lambda h:(lambda c,e:e+h-1); s1=lambda c,e:c["S1"]
+    L1=lambda c:c["L"]+1 if c["L"] else None; L3=lambda c:c["L"]+3 if c["L"] else None
+    X0=lambda c:c["Xj"]
+    looks=[("Q1 ex-rights opening to last measuring day",X0,lambda c,e:c["M"],0.),
+     ("Q2a after final price, to last subscr. day",P,s1,COST),("Q2b MAIN after final price, 5 sessions",P,hold(5),COST),("Q2c after final price, 10 sessions",P,hold(10),COST),
+     ("Q2d after last measuring day, to last subscr.",M1,s1,COST),("Q2e after last measuring day, 5 sessions",M1,hold(5),COST),("Q2f after last measuring day, 10 sessions",M1,hold(10),COST),
+     ("Q3a MAIN 1st session after listing, 20",L1,hold(20),COST),("Q3b 1st session after listing, 10",L1,hold(10),COST),("Q3c 3rd session after listing, 20",L3,hold(20),COST),("Q3d 3rd session after listing, 10",L3,hold(10),COST)]
+    keep={}
+    for g in "RG":
+        W=[c for c in S if c["g"]==g]; print("\n== group",g,len(W))
+        for nm,e,x,cost in looks:
+            if g=="G" and nm.startswith("Q1"): continue
+            r,why=many(W,e,x); keep[g,nm]=r; print(line(r,nm,cost)); print("     left out:",dict(why))
+    pickle.dump(keep,open(D+"res.pkl","wb"))
+    W=[c for c in S if c["g"]=="R"]
+    print("\n== attack (group R)")
+    for nm,e,x,cost in looks[1:]:
+        for sh in (-20,20): print(line(many(W,e,x,shift=sh)[0],f"{nm[:30]} moved {sh:+d}",cost))
+        print(line(many(W,e,x,fell=True)[0],f"{nm[:30]} fallen peers",cost))
+    print("\n== by year")
+    for nm in ("Q2b MAIN after final price, 5 sessions","Q2e after last measuring day, 5 sessions","Q3a MAIN 1st session after listing, 20"):
+        R=keep["R",nm]; print(nm); print("  ".join(f"{y}:{100*np.mean([r[0]-r[1]-COST for r in R if r[2][:4]==y]):+.1f}({sum(r[2][:4]==y for r in R)})" for y in sorted({r[2][:4] for r in R})))
+# ===== after.py
+import sys,warnings; warnings.filterwarnings("ignore"); sys.path.insert(0,"/tmp/claude-0/s/995571481561/scratchpad/tests/krights/scripts")
+from lib import *; import test as _t, re
+S=[c for c in _t.S if c["g"]=="R"]
+def many(W,ent,ext,shift=0,**kw):
+    out=[]
+    for c in W:
+        e,x=ent(c),ext(c)
+        if e is None or x is None or x<e: continue
+        z=trade(c["i"],e+shift,x+shift,**kw)
+        if not isinstance(z,str): out.append((z[0],z[1],days[z[2]],feat(z[2]-1)[3][c["i"]],c))
+    return out
+print("SEEN AFTERWARDS: buy opening after the last subscription day, sell three sessions before the listing day (before the sellers of new shares may sell)")
+e=lambda c:c["S1"]+1; x=lambda c:c["L"]-3 if c["L"] else None
+R=many(S,e,x); print(line(R,"all")); print(line([r for r in R if not r[4].get("bonus_record")],"no bonus issue")); print(line([r for r in R if r[4].get("bonus_record")],"with bonus issue"))
+print(line([r for r in R if mkt[r[4]["i"]]=="KS"],"KOSPI")); print(line([r for r in R if mkt[r[4]["i"]]=="KQ"],"KOSDAQ"))
+for sh in(-20,20): print(line(many(S,e,x,shift=sh),f"moved {sh}"))
+print("  ".join(f"{y}:{100*np.mean([r[0]-r[1]-COST for r in R if r[2][:4]==y]):+.1f}({sum(r[2][:4]==y for r in R)})" for y in sorted({r[2][:4] for r in R})))
+b=lambda c:c["E"]; hold=lambda h:(lambda c:c["E"]+h-1)
+for nm,W in (("no bonus issue",[c for c in S if not c.get("bonus_record")]),("with bonus issue",[c for c in S if c.get("bonus_record")]),("KOSPI",[c for c in S if mkt[c["i"]]=="KS"]),("KOSDAQ",[c for c in S if mkt[c["i"]]=="KQ"]),("offers to the public of the rest",[c for c in S if "일반공모" in c["kind"]])):
+    print(line(many(W,b,hold(5)),"Q2b main, "+nm)); print(line(many(W,b,hold(10)),"Q2c, "+nm)); print(line(many(W,lambda c:c["L"]+1 if c["L"] else None,lambda c:c["L"]+20 if c["L"] else None),"Q3a main, "+nm))
+print("\ncheck of dates and price scale: final price / Yahoo close on last measuring day (no later split)")
+q=[]
+for c in S:
+    try: p=float(re.sub(",","",c["price"] or ""))
+    except ValueError: continue
+    if any(s[0]>days[c["M"]] for s in INFO[T[c["i"]]]["splits"]): continue
+    q.append((p/CF[c["i"],c["M"]],c["name"],c["P"]))
+v=np.array([a[0] for a in q]); print(len(v),"quantiles 5 25 50 75 95:",np.round(np.quantile(v,[.05,.25,.5,.75,.95]),2)); print("over 1.0 or under .4:",[a for a in q if not .4<a[0]<1.02][:15])
+dec=json.load(open(D+"lists.json"))["dec"]; by=collections.defaultdict(list)
+for z in dec: by[z[5]].append(z[3].replace(".","-"))
+print("a later correction between final price and listing day:",sum(1 for c in S if c["L"] and any(c["P"]<d<days[c["L"]] for d in by[c["corp"]])),"of",len(S))
+# ===== bonus2.py
+import sys,warnings; warnings.filterwarnings("ignore"); sys.path.insert(0,"/tmp/claude-0/s/995571481561/scratchpad/tests/krights/scripts")
+from lib import *; import test as _t, os, pickle; from terms import exright; from tick import raw_ok
+A=json.load(open(D+"lists.json")); DEC=json.load(open(D+"bonusdec.json")); by=collections.defaultdict(list)
+for z in DEC: by[z[5]].append((z[3].replace(".","-"),z[1]))
+rights=collections.defaultdict(list)
+for x in A["price"]: rights[x[5]].append(dt.date.fromisoformat(x[3].replace(".","-")))
+parts=collections.defaultdict(list)
+for f in os.listdir(D+"raw/part"): parts[f.split("_")[0]].append(f)
+why=collections.Counter(); N=[]; seen=set(); lost=collections.Counter()
+for x in A["exr"]:
+    if "무상증자" not in x[1] or "우" in x[1]: continue
+    if "코넥스" in x[2]: why["KONEX"]+=1; continue
+    if x[4] not in parts: why["not read"]+=1; continue
+    e=exright(open(D+"raw/part/"+parts[x[4]][0],encoding="utf8").read()); 
+    if not e["code"] or not e["ex"]: why["unread"]+=1; continue
+    d=dt.date.fromisoformat(e["ex"])
+    if any(abs((d-r).days)<=120 for r in rights[x[5]]): why["rights issue near"]+=1; continue
+    if (e["code"],e["ex"]) in seen: why["twice"]+=1; continue
+    seen.add((e["code"],e["ex"]))
+    if e["code"] not in row: why["no Yahoo table"]+=1; lost[e["ex"][:4]]+=1; continue
+    b=bisect.bisect_left(days,e["ex"])
+    if b>=k or days[b]!=e["ex"]: why["ex-day outside the table"]+=1; continue
+    pub=[a for a,t in by[x[5]] if 0<(d-dt.date.fromisoformat(a)).days<=150]
+    if not pub: why["no plan found"]+=1; continue
+    N.append(dict(name=x[0],i=row[e["code"]],B=b,base=e["base"],pub=min(pub),code=e["code"]))
+for c in N: near[c["i"],max(0,c["B"]-40):min(k,c["B"]+40)]=True
+def many(W,en,ex,shift=0,need=True,**kw):
+    out=[]; w=collections.Counter()
+    for c in W:
+        a,b=c["B"]+en,c["B"]+ex
+        if need and not c["pub"]<days[a]: w["plan not public yet"]+=1; continue
+        z=trade(c["i"],a+shift,b+shift,**kw)
+        if isinstance(z,str): w[z]+=1; continue
+        out.append((z[0],z[1],days[z[2]],feat(z[2]-1)[3][c["i"]],c,z[2],z[3]))
+    return out,w
+if __name__=="__main__":
+    print(len(N),why,"lost by year",sorted(lost.items()))
+    print("price scale: close before B on a step",sum(raw_ok(c["i"],c["B"]-1)[0]==4 for c in N),"two sessions before",sum(raw_ok(c["i"],c["B"]-2)[0]==4 for c in N),"on B",sum(raw_ok(c["i"],c["B"])[0]==4 for c in N),"| base price = Yahoo close x later splits:",end=" ")
+    from tick import factor
+    q=np.array([CF[c["i"],c["B"]-1]*factor(c["i"],c["B"])/c["base"] for c in N if c["base"]]); print(np.round(np.nanquantile(q,[.05,.25,.5,.75,.95]),3))
+    for nm,a,b in (("MAIN open B-5, close B-1",-5,-1),("(b) open B-10, close B-1",-10,-1),("(c) open B, close B",0,0),("(d) open B, close B+4",0,4)):
+        R,w=many(N,a,b); print(line(R,nm)); print("     left out",dict(w))
+        if nm[0]=="M":
+            pickle.dump(R,open(D+"bonus.pkl","wb"))
+            print("  ".join(f"{y}:{100*np.mean([r[0]-r[1]-COST for r in R if r[2][:4]==y]):+.1f}({sum(r[2][:4]==y for r in R)})" for y in sorted({r[2][:4] for r in R})))
+            for sh in(-20,20): print(line(many(N,a,b,shift=sh)[0],f"moved {sh}"))
+            print(line(many(N,a,b,fell=True)[0],"peers with the same 20-session move"))
+    X=[dict(name=c["name"],i=c["i"],B=_t.at(c["bonus_record"])-1,pub="2000") for c in _t.S if c["g"]=="R" and c.get("bonus_record") and c["bonus_record"]<=days[-1]]
+    print("\nfor comparison the 108 with a rights issue (where it was seen)"); print(line(many(X,-5,-1)[0],"open B-5, close B-1"))

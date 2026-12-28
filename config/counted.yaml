@@ -144,6 +144,13 @@ counted:
   sure: nothing
   years: "2022-2026"
   report: "bank_tests.md"
+- id: korea_rights_issue
+  event: "A Korean company sells new shares to its holders (유상증자, rights issue); the price of the new shares is measured over set days, then holders pay in"
+  then: "Do not buy: -3.5% against similar shares from the last measured day to the last day for paying in (t -11.6; -3.9% above $2 million a day), another -5.7% in the two sessions before the new shares are listed. The typical share does not recover afterwards."
+  n: 772
+  sure: solid
+  years: "2012-2026"
+  report: "forced_dates.md"
 - id: warrants_called
   event: "A US company calls in its public warrants; holders must pay for new shares within about 30 days"
   then: "Fell 2.8% on the day of the notice (t -2.7). Afterwards another 3.8% in 20 sessions, not proven (t -1.5), then +1.4%."

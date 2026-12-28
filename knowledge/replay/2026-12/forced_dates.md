@@ -205,3 +205,17 @@ Fails. That the pressure is gone for good is worth nothing extra: everybody read
 
 Fails (asked: +2.0%, t 2.7). My guess was -1% for the share; it was nothing. New supply alone is not enough: it is spread over an unknown time, and nobody is waiting for a last day.
 Both fit the comparison above: what pays has size AND a last day that everybody can see.
+
+## Korea: 777 rights issues, the days on which the price of the new shares is measured (28 December 2026, 17:07 UTC)
+Rule first (`score_korea_rights.py.txt`, all papers from the regulator's register, 2012 to November 2026). The idea: while the average is being measured the share is pushed down, afterwards it recovers. Against 25 similar shares.
+
+| bought | cases | average after costs | typical case | $2 million a day and more |
+|---|---|---|---|---|
+| once the final price is known, 5 sessions | 772 | +0.5% (t 1.2) | -1.6% | -1.5% |
+| once the new shares trade, 20 sessions | 768 | +2.0% (t 2.2) | -2.2% | 0.0% |
+| after the last measured day until the last day for paying in | 772 | **-3.5% (t -11.6)** | -4.0%, three in four fell | -3.9% (t -8.4) |
+
+**No trade, and the idea is wrong:** the pressure does not end with the measuring. While holders pay for the new shares the share goes on falling, probably because they sell old ones to pay for cheaper new ones. For us only a warning (nobody lends Korean shares to us): **do not buy or hold a Korean share between the last measured day and the last
+day for paying in, nor in the two sessions before the new shares are listed (-5.7%)**. My guess of half a percent for the recovery was right in size and worthless as a trade. 105 issues have no prices any more, mostly dead companies, so the truth is rather worse.
+Seen on the way and tested on fresh cases straight away: issues with free shares on top seemed to gain 14%; 431 pure free-share issues gave +1.1% (t 2.0): nothing.
+
