@@ -675,5 +675,133 @@
    }
   },
   "thesis_id": 118
+ },
+ {
+  "id": "P24",
+  "subject": "CCOI",
+  "question": "Falls 13% within 7 days (thesis #119, small)",
+  "kind": "probability",
+  "made": "2026-12-28",
+  "resolve_by": "2027-01-04",
+  "low": null,
+  "high": null,
+  "point": null,
+  "consensus": null,
+  "direction": null,
+  "probability": 0.61,
+  "notes": "",
+  "status": "resolved",
+  "actual": 2.9049999713897705,
+  "outcome": "yes",
+  "score": {
+   "happened": true,
+   "brier": 0.1521
+  },
+  "auto": {
+   "symbol": "CCOI",
+   "op": "move_pct_le",
+   "level": 13.0,
+   "ref": 4.179999828338623,
+   "mode": "any",
+   "base": {
+    "day": "2026-12-28",
+    "close": 4.179999828338623
+   }
+  },
+  "thesis_id": 119,
+  "resolved": "2026-12-29"
+ },
+ {
+  "id": "P25",
+  "subject": "042660.KS",
+  "question": "Falls 6% within 14 days (thesis #126, watch)",
+  "kind": "probability",
+  "made": "2026-12-29",
+  "resolve_by": "2027-01-12",
+  "low": null,
+  "high": null,
+  "point": null,
+  "consensus": null,
+  "direction": null,
+  "probability": 0.2,
+  "notes": "",
+  "status": "open",
+  "actual": null,
+  "outcome": null,
+  "score": null,
+  "auto": {
+   "symbol": "042660.KS",
+   "op": "move_pct_le",
+   "level": 6.0,
+   "ref": 52600.0,
+   "mode": "any",
+   "base": {
+    "day": "2026-12-29",
+    "close": 52600.0
+   }
+  },
+  "thesis_id": 126
+ },
+ {
+  "id": "P26",
+  "subject": "2371.T",
+  "question": "Rises 1% within 25 days (thesis #127, watch)",
+  "kind": "probability",
+  "made": "2026-12-29",
+  "resolve_by": "2027-01-23",
+  "low": null,
+  "high": null,
+  "point": null,
+  "consensus": null,
+  "direction": null,
+  "probability": 0.5,
+  "notes": "",
+  "status": "open",
+  "actual": null,
+  "outcome": null,
+  "score": null,
+  "auto": {
+   "symbol": "2371.T",
+   "op": "move_pct_ge",
+   "level": 1.0,
+   "ref": 3830.0,
+   "mode": "any",
+   "base": {
+    "day": "2026-12-29",
+    "close": 3830.0
+   }
+  },
+  "thesis_id": 127
+ },
+ {
+  "id": "P27",
+  "subject": "SPWH",
+  "question": "Rises 10% within 45 days (thesis #131, watch)",
+  "kind": "probability",
+  "made": "2026-12-29",
+  "resolve_by": "2027-02-12",
+  "low": null,
+  "high": null,
+  "point": null,
+  "consensus": null,
+  "direction": null,
+  "probability": 0.8,
+  "notes": "",
+  "status": "open",
+  "actual": null,
+  "outcome": null,
+  "score": null,
+  "auto": {
+   "symbol": "SPWH",
+   "op": "move_pct_ge",
+   "level": 10.0,
+   "ref": 2.7699999809265137,
+   "mode": "any",
+   "base": {
+    "day": "2026-12-28",
+    "close": 2.7699999809265137
+   }
+  },
+  "thesis_id": 131
  }
 ]

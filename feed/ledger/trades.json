@@ -284,5 +284,57 @@
   "managed_by": "bot",
   "proposal_id": 8,
   "thesis_id": 107
+ },
+ {
+  "id": "T12",
+  "ticker": "2513.HK",
+  "side": "short",
+  "opened": "2026-12-29",
+  "entry": 393.070743948742,
+  "stop": 564.5143823150629,
+  "target": 7.861414878974841,
+  "time_stop_days": 0,
+  "exit_by": null,
+  "conviction": 2,
+  "notional": 113.95,
+  "thesis": "The long idea is stale: the stock has since fallen from 565 to 380. A discounted-looking block and approaching share supply favour more weakness, but a 19% one-day drop makes violent bounces likely, so size small.",
+  "tags": [
+   "small",
+   "bot"
+  ],
+  "benchmark": "^HSI",
+  "status": "open",
+  "closed": null,
+  "exit": null,
+  "exit_reason": null,
+  "managed_by": "bot",
+  "proposal_id": 14,
+  "thesis_id": 117
+ },
+ {
+  "id": "T13",
+  "ticker": "CCOI",
+  "side": "short",
+  "opened": "2026-12-29",
+  "entry": 3.9317628520913463,
+  "stop": 5.617042782978145,
+  "target": 0.07863525704182692,
+  "time_stop_days": 0,
+  "exit_by": null,
+  "conviction": 2,
+  "notional": 14.48,
+  "thesis": "The maturity and going-concern doubt are old, but the restructuring team is new and reportedly came after the close. The stock is up about 70% from its 15 December low. Opening gap, borrow cost, squeezes and data-centre sale news limit the odds.",
+  "tags": [
+   "small",
+   "bot"
+  ],
+  "benchmark": "SPY",
+  "status": "open",
+  "closed": null,
+  "exit": null,
+  "exit_reason": null,
+  "managed_by": "bot",
+  "proposal_id": 18,
+  "thesis_id": 125
  }
 ]
