@@ -230,6 +230,12 @@ def _score(sym: str, p: Prediction) -> None:
     moved, waits = reaction(sym, p.event_date, (p.consensus or {}).get("time")), (dt.date.today() - p.event_date).days < 9
     if moved is None and waits:         # once scored it is never looked at again: tomorrow the prices may answer. Asked before the model is, which costs money each time
         return
+    looked = (p.payload or {}).get("looked") or 0
+    if looked >= 8:                     # four days, twice a day: a report that never came was looked for, and paid, for ever
+        return
+    with session() as db:
+        row = db.get(Prediction, p.id)
+        row.payload = (row.payload or {}) | {"looked": looked + 1}
     note = claude().research("earnings_score", s.triage_model,
                              "Find the actual reported results, the day on which they came out (before the opening or after the close) and the next-session stock reaction. Facts only.",
                              f"Today is {utcnow():%d %B %Y}. {sym} reported around {p.event_date}. Find EPS, these KPIs: "
@@ -308,18 +314,23 @@ def _bet(prediction_id: int, c: dict[str, Any]) -> int | None:
 
 
 def _follow(db: Any, thesis_id: int, event: dt.date, time: str | None) -> bool:
-    """The report has another day or hour than when we bet on it. Shares we hold are kept for the new one (True); an order still waiting is withdrawn, and the bet is made again on its day."""
+    """The report has another day or hour than when we bet on it. Shares we hold are kept for the new one, and a bet that is over is not made twice (True); an order still waiting is withdrawn,
+    and the bet is made again on its day."""
+    from .db import rules_todo
     from .execution import _opening
     th = db.get(Thesis, thesis_id)
-    orders = db.scalars(select(Proposal).where(Proposal.thesis_id == thesis_id, Proposal.state.in_(["proposed", "approved", "submitted", "filled"]))).all() if th else []
-    if not any(o.state in ("submitted", "filled") for o in orders):
+    orders = db.scalars(select(Proposal).where(Proposal.thesis_id == thesis_id, Proposal.state.in_(["proposed", "approved", "submitted", "filled", "closed"]))).all() if th else []
+    if not any(o.state in ("submitted", "filled", "closed") for o in orders):
+        rules_todo(db, {thesis_id: None})                     # or the order is made from that list after all, for the old day
+        if th:
+            th.status, th.closed_at = "closed", utcnow()
         for o in orders:
             o.state, o.note = "canceled", "the report was put on another day or hour"
         return False
     first, out = trade_days(event, time)
     th.meta = (th.meta or {}) | {"first": first.isoformat(), "out": out.isoformat()}
     for o in orders:
-        if o.hold_until:
+        if o.hold_until and o.state != "closed":
             o.hold_until = _opening(out.isoformat(), th.ticker)
     return True
 
@@ -327,7 +338,8 @@ def _follow(db: Any, thesis_id: int, event: dt.date, time: str | None) -> bool:
 def _file(sym: str, event: dt.date, c: dict[str, Any], opens: bool) -> Prediction | None:
     """The file of this report. A company that puts its report on another day keeps its file, and the prediction in it: before, a new one was opened, and the prediction waited (and was paid) again.
     What the calendar says last counts, the hour too: the day on which the share is measured hangs on it."""
-    with session() as db:
+    from .simbroker import ACTING
+    with ACTING, session() as db:           # an order that is on its way is finished first
         mine = select(Prediction).where(Prediction.ticker == sym, Prediction.event == "earnings")
         p = db.scalars(mine.where(Prediction.event_date == event)).first()
         if p and p.stage == "scored":
@@ -339,6 +351,7 @@ def _file(sym: str, event: dt.date, c: dict[str, Any], opens: bool) -> Predictio
             if p.event_date != event:
                 log_decision(db, "earnings_moved", sym, before=p.event_date.isoformat(), event=event.isoformat())
                 p.stage = "predicted" if p.stage == "frozen" else p.stage
+                p.payload = {k: v for k, v in (p.payload or {}).items() if k != "looked" and (k != "note" or p.stage != "opened")}       # a note not used yet was written for the old day
             p.event_date, p.consensus = event, c
             tid = (p.payload or {}).get("thesis_id")
             if tid:

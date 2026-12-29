@@ -69,7 +69,7 @@ def test_the_page_and_the_reviewer_see_it(desk, monkeypatch):
     ledger.save("leads", [lead(1), lead(2, stance="rejected", outsider=.2)])
     assert happened.line() == ""
     happened.run()
-    assert "of 2 promises whose day has passed, 2 came true and 0 did not." in happened.line() and happened.line() in page._good()
+    assert "2 promises whose day has passed. By our own chances 1.5 should have come true, 2 did." in happened.line() and happened.line() in page._good()
     rows = ledger.load("leads")
     assert happened.told(rows[0]) == " | THE BOT FOUND: yes on 2026-12-30: it filed https://x.com/a" and happened.told(lead(9)) == ""
     ledger.save("leads", [r | {"judgement": {"signal": "played_out", "verdict": "right_reason", "notes": ""}} for r in rows])
@@ -77,11 +77,17 @@ def test_the_page_and_the_reviewer_see_it(desk, monkeypatch):
 
 
 @pytest.mark.parametrize("should, p, event", [
-    ("A complaint naming Abacus is filed by 8 Feb (p 0.70). Abacus files its report by 8 Feb (p 0.25).", .7, "A complaint naming Abacus is filed by 8 Feb"),
-    ("If the idea is right: Oasis reports 11.43% of Nichirei by 8 Feb (0.6); Oasis launches an offer (0.12).", .6, "Oasis reports 11.43% of Nichirei by 8 Feb"),
+    ("A complaint naming Abacus is filed by 8 Feb (p 0.70). Abacus files its report by 8 Feb (p 0.25).", .7, "A complaint naming Abacus is filed by 8 Feb."),
+    ("A complaint naming Abacus is filed by 8 Feb (p 0.70). Abacus files its report by 8 Feb (p 0.25).", .25, "Abacus files its report by 8 Feb."),
+    ("The company announces its data. The main goal of the trial is met with p<0.05", .4, "The company announces its data. The main goal of the trial is met with p<0.05"),
+    ("P&G reports sales growth above 3% for the quarter", .5, "P&G reports sales growth above 3% for the quarter"),
+    ("The company reports a loss per share of $(0.35) or better", .5, "The company reports a loss per share of $(0.35) or better"),
+    ("Loss per share comes in at (0.35) or better", .6, "Loss per share comes in at (0.35) or better"),
+    ("Futures show a probability of a March cut above 50% on 5 January", .3, "Futures show a probability of a March cut above 50% on 5 January"),
+    ("If the idea is right: Oasis reports 11.43% of Nichirei by 8 Feb (0.6); Oasis launches an offer (0.12).", .6, "Oasis reports 11.43% of Nichirei by 8 Feb."),
     ("The cap applies from 1 Jan and bars both from new users. Chance 0.2. The other outcome has a chance of about 0.75.", .2, "The cap applies from 1 Jan and bars both from new users."),
     ("Kamoa files its plan, and output stays at 300-350kt. Bearish version (a trim) has chance 0.15.", .75, "Kamoa files its plan, and output stays at 300-350kt."),
-    ("The bank opens its app again\nby 5 Feb, a 60% chance.", .6, "The bank opens its app again by 5 Feb, a"),
+    ("The bank opens its app again\nby 5 Feb, a 60% chance.", .6, "The bank opens its app again by 5 Feb, a."),
     ("Exports rise at least 60% on the year, led by chips.", .9, "Exports rise at least 60% on the year, led by chips."),
     ("Output falls below 22,000 t after 13,700 t (0.5 t a day less) in nine months.", .8, "Output falls below 22,000 t after 13,700 t (0.5 t a day less) in nine months."),
     ("Chance 0.4: it opens.", .4, ": it opens.")])

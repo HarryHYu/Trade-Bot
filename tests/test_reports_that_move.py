@@ -237,3 +237,71 @@ def test_an_order_nobody_fills_still_goes_after_five_days(life):
     assert not execution._stale("RBLX", T(2027, 2, 1, 6))
     life.now = T(2027, 2, 6, 7)
     assert execution._stale("RBLX", T(2027, 2, 1, 6))
+
+
+def test_a_bet_that_was_stopped_is_not_made_twice(life, monkeypatch, tmp_path):
+    monkeypatch.setattr(ledger, "_dir", lambda: tmp_path)
+    monkeypatch.setattr(execution, "_chasing_now", lambda br, p: None)
+    life.cal = {"RBLX": ROW | {"time": "time-not-supplied"}}
+    life.report(1, 28, 6)
+    life.report(2, 3, 6)
+    life.trade(2, 3, 14, 31)
+    life.prices["RBLX"] = 70.0
+    assert life.trade(2, 3, 16, 0)[0][1] == "closed"
+    ledger.save("leads", [dict(id="L1", ticker="RBLX", stance="long", flagged="2027-02-03", thesis_id=1, should="RBLX's report of 2027-02-04 shows bookings above 5", by="2027-02-04", p_happens=.6)])
+    life.cal = {"RBLX": ROW}                                                       # now they say at which hour
+    life.report(2, 4, 6)
+    assert len(life.trade(2, 4, 14, 31)) == 1 and [l["id"] for l in ledger.due("2027-02-04")] == ["L1"]
+    life.cal = {"RBLX": ROW | {"date": "2027-02-11"}}
+    life.report(2, 4, 19)
+    life.report(2, 11, 6)
+    assert len(life.trade(2, 11, 14, 31)) == 1 and ledger.load("leads")[0]["by"] == "2027-02-11"
+
+
+def test_a_withdrawn_bet_without_an_order_is_not_ordered_later(life, monkeypatch, tmp_path):
+    monkeypatch.setattr(ledger, "_dir", lambda: tmp_path)
+    monkeypatch.setattr(execution, "_chasing_now", lambda br, p: None)
+    real = execution._propose
+    life.cal = {"RBLX": ROW}
+    life.report(1, 28, 6)
+    monkeypatch.setattr(execution, "_propose", lambda t: 1 / 0)                     # no prices this morning
+    life.report(2, 4, 6)
+    ledger.save("predictions", [dict(id=n, thesis_id=n, status="open", question="?", resolve_by="2027-02-09") for n in (1, 2)])
+    with db.session() as x:
+        assert db.rules_todo(x) == {"1": 1}
+    life.cal = {"RBLX": ROW | {"date": "2027-02-18"}}
+    life.report(2, 4, 12)
+    monkeypatch.setattr(execution, "_propose", real)
+    execution.retry_orders()
+    assert life.trade(2, 4, 14, 31) == [] and [p["status"] for p in ledger.load("predictions")] == ["withdrawn", "open"]
+    life.report(2, 18, 6)
+    assert [p[1] for p in life.trade(2, 18, 14, 31)] == ["filled"]
+
+
+def test_a_note_for_the_old_day_is_not_used_for_the_new_one(desk, monkeypatch):
+    paid, broken = [], [True]
+    monkeypatch.setattr(earnings, "_predict", REAL_PREDICT)
+    monkeypatch.setattr(earnings, "implied_move", lambda *a: {"implied_move_pct": 18.0})
+    monkeypatch.setattr(earnings, "ensure_security", lambda *a: None)
+    monkeypatch.setattr(earnings.market, "snapshot", lambda s: {})
+    monkeypatch.setattr(earnings, "claude", lambda: SimpleNamespace(research=lambda *a, **k: paid.append(desk.now) or "note", parse=lambda *a, **k: 1 / 0 if broken[0] else call()))
+    days(desk, T(2027, 1, 14, 6), T(2027, 1, 29, 6), T(2027, 1, 29, 12))
+    assert len(paid) == 1
+    desk.cal, broken[0] = {"RBLX": ROW | {"date": "2027-03-10"}}, False
+    days(desk, T(2027, 1, 30, 6), T(2027, 3, 4, 6), T(2027, 3, 4, 12))
+    assert len(paid) == 2
+
+
+def test_a_report_that_never_came_is_not_looked_for_for_ever(desk, monkeypatch):
+    paid = []
+    days(desk, T(2027, 1, 29, 6), T(2027, 2, 4, 6))
+    monkeypatch.setattr(earnings, "_score", desk.score)
+    monkeypatch.setattr(earnings, "reaction", lambda *a: 1.0)
+    said = earnings.Actual(reported=False, eps=None, kpis={}, guidance="unknown", reaction_pct=None, notes="")
+    monkeypatch.setattr(earnings, "claude", lambda: SimpleNamespace(research=lambda *a, **k: paid.append(desk.now.day) or "n", parse=lambda *a, **k: said.model_copy()))
+    desk.cal = {}
+    days(desk, *(T(2027, 2, d, h) for d in range(5, 20) for h in (6, 12)))
+    assert paid == [8, 8, 9, 9, 10, 10, 11, 11]
+    desk.cal = {"RBLX": ROW | {"date": "2027-03-10"}}                              # it has a day again: looked for again
+    days(desk, T(2027, 2, 21, 6), T(2027, 3, 12, 6))
+    assert paid[8:] == [12]

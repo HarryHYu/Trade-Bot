@@ -89,9 +89,11 @@ def told(lead: dict[str, Any]) -> str:
 
 
 def line() -> str:
-    """For the page, in plain words."""
-    seen = [l["seen"]["happened"] for l in ledger.load("leads") if l.get("seen") and not l.get("judgement")]
-    if not seen:
+    """For the page, in plain words. With what our own chances would have given: most of these are ideas we threw away, and many we gave one chance in ten."""
+    from .outsider import _own
+    seen = [l for l in ledger.load("leads") if l.get("seen") and not l.get("judgement") and l.get("p_happens") and _own(l)]
+    told_ = [l for l in seen if l["seen"]["happened"] != "cannot say"]
+    if not told_:
         return ""
-    yes, no, open_ = (seen.count(k) for k in ("yes", "no", "cannot say"))
-    return f"- **Looked up by the robot itself, not double-checked yet:** of {len(seen)} promises whose day has passed, {yes} came true and {no} did not" + (f"; for {open_} it found no answer." if open_ else ".")
+    return (f"- **Looked up by the robot itself, not double-checked yet:** {len(told_)} promise{'s' * (len(told_) != 1)} whose day has passed. By our own chances {sum(l['p_happens'] for l in told_):.1f} should have come true, "
+            f"{sum(l['seen']['happened'] == 'yes' for l in told_)} did.")

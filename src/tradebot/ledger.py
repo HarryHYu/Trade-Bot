@@ -685,20 +685,29 @@ def said_nothing(judgement: dict[str, Any]) -> bool:
     return came_true(judgement) is None and str(judgement.get("notes", "")).startswith(("[no real reason]", "[right but already priced]"))
 
 
-_CHANCE = re.compile(r"\(?\b(?:chances?|probability|likelihood|odds|p)\b[^.;()]{0,60}?(?P<a>[01]?\.\d+|\d{1,3} ?%)|\((?P<b>[01]?\.\d+)\)|\(?(?P<c>\d{1,3}) ?% (?:chance|probability|likely)", re.I)
+_CHANCE = re.compile(r"(?:\(?\b(?:chances?|probability|likelihood|odds)\b|\(p\b)(?:(?!\b(?:above|below|over|under|least|than)\b)[^.;()]){0,60}?(?P<a>[01]?\.\d+|\d{1,3} ?%)"
+                     r"|(?<!\$)\((?P<b>0?\.\d+)\)|\(?(?P<c>\d{1,3}) ?% (?:chance|probability|likely)", re.I)
 
 
 def event(lead: dict[str, Any]) -> str:
     """What has to happen, without how likely we think it is. Of the first 97 promises eight said that in the text itself ("... (p 0.70). It files its report (p 0.25)"): whoever is asked for a view of
     his own had read ours, and nobody could say which of two events counts. The one to which our chance belongs does, and that stands before its number."""
     text = re.sub(r"^If (the idea|this) is right[:,]\s*| \(we say [^()]*\)", "", " ".join((lead.get("should") or "").split()))
-    if not (m := _CHANCE.search(text)):
+    begin = 0
+    found = list(_CHANCE.finditer(text))
+    if not any(m["b"] and abs(float(m["b"]) - (lead.get("p_happens") or 9)) <= .006 for m in found):
+        found = [m for m in found if not m["b"]]                    # a bare "(0.35)" is a chance only where one of them is ours; else it may be a loss per share
+    for m in found:
+        number = m["a"] or m["b"] or m["c"]
+        value = float(number.strip(" %")) / (100 if "%" in number or m["c"] else 1)
+        said = text[begin:m.start()].strip(" ,;:.)")
+        if abs(value - (lead.get("p_happens") or value)) <= .006 and len(said) >= 20:
+            return said + "."
+        begin = m.end()
+    if not found:
         return text
-    number = m["a"] or m["b"] or m["c"]
-    value = float(number.strip(" %")) / (100 if "%" in number or m["c"] else 1)
-    head = text[:m.start()].rstrip(" ,;:")
-    if abs(value - (lead.get("p_happens") or value)) > .006:        # another event's number: its sentence goes too
-        head = head[:max(head.rfind(". "), head.rfind("; ")) + 1]
+    head = text[:found[0].start()]                                  # only the number of another event: its sentence goes, ours stands before it
+    head = head[:max(head.rfind(". "), head.rfind("; ")) + 1].strip()
     return head if len(head) >= 20 else _CHANCE.sub("", text).strip()
 
 

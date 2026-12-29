@@ -80,6 +80,13 @@ def on_report_moved(thesis_id: int, before: dt.date, after: dt.date | None) -> N
             r.pop("seen", None)
         if mine:
             ledger.save("leads", rows)
+        if not after:
+            forecasts = ledger.load("predictions")
+            open_ = [p for p in forecasts if p.get("thesis_id") == thesis_id and p["status"] == "open"]
+            for p in open_:                                      # its forecast of the price too: the new bet writes its own
+                p["status"] = "withdrawn"
+            if open_:
+                ledger.save("predictions", forecasts)
 
 
 _tries: dict[int, int] = {}
