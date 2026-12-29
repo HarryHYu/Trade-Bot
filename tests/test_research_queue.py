@@ -188,6 +188,9 @@ def test_one_stock_without_prices_does_not_hold_up_the_others(asked, monkeypatch
 
 def test_a_full_diligence_needs_its_five_dollars(world, monkeypatch):
     monkeypatch.setattr(brain, "diligence_budget_left", REAL["diligence_budget_left"])
+    _money(monkeypatch, 50.0)
+    assert not brain.diligence_budget_left()                # switched off, however much money there is
+    monkeypatch.setattr("tradebot.config.load_yaml", lambda n: {"full_diligence": {"enabled": True}})
     _money(monkeypatch, 4.9)
     assert not brain.diligence_budget_left()
     _money(monkeypatch, 5.1)
@@ -202,6 +205,16 @@ def test_a_full_diligence_needs_its_five_dollars(world, monkeypatch):
     for i in range(2):
         brain._diligence("b", f"lead-{i}")
     assert not brain.diligence_budget_left()
+
+
+def test_one_wrong_number_stops_an_idea_only_if_the_idea_hangs_on_it():
+    D = diligence
+    claims = [D.Claim(statement=s, value="1", source_url="u", source_type="other", material=m) for s, m in (("a", True), ("b", True), ("c", False), ("d", True), ("e", True))]
+    ver = lambda *bad: D.Verification(checks=[D.ClaimCheck(index=i, status="wrong" if i in bad else "confirmed", correct_value="", note="") for i in range(5)])
+    v = lambda *b: D.Verdict(tier="big", probability=.6, expected_move_pct=9, horizon_days=9, direction="long", reasoning="", what_would_upgrade=[], what_would_kill=[], broken_by=list(b))
+    assert D.apply_caps(v(1), [], ver(1), claims) == ("watch", ["1 claim(s) wrong that the idea depends on"])
+    assert D.apply_caps(v(), [], ver(1, 3), claims) == ("small", ["2 material claim(s) wrong, but the idea stands without them"])
+    assert D.apply_caps(v(4, 77), [], ver(2), claims) == ("big", [])                       # what was found right breaks nothing, a side remark neither
 
 
 def test_without_a_full_diligence_an_idea_is_at_most_small(world, monkeypatch):

@@ -5,8 +5,9 @@ rules in code cap the tier, whatever the judge says.
 
 Rules (code-enforced in apply_caps):
 - A specialist 'fail' on product_scope, buyer_channel or materiality  -> watch (no trade).
-- Any claim the verifier marks 'wrong' that the thesis depends on       -> watch.
-- More than 20% of claims unverifiable, or red team 'fail'              -> capped at small.
+- A claim the verifier marks 'wrong' and without which, says the judge, the idea falls -> watch. Until 29 December 2026 any wrong one did it: 39 of 44 reviews
+  were ended by one of some twenty numbers, side remarks and points against the idea included, and all 44 said no.
+- Any other wrong claim, more than 20% of claims unverifiable, or red team 'fail'              -> capped at small.
 - Any specialist 'concern'                                              -> capped at standard.
 """
 from __future__ import annotations
@@ -122,6 +123,8 @@ class Verdict(BaseModel):
     reasoning: str
     what_would_upgrade: list[str]
     what_would_kill: list[str]
+    broken_by: list[int] = Field(default_factory=list, description="numbers (n) of the claims whose check says 'wrong' and without which the thesis no longer stands. "
+                                 "A wrong figure in a side remark, or one that spoke against the thesis, is none. Empty if the thesis stands without them")
 
 
 def _extract(text: str, schema: type[BaseModel], hint: str, purpose: str = "diligence") -> Any:
@@ -174,7 +177,7 @@ however good the story. Be specific in reasoning and cite the reports."""
 def judge(thesis_brief: str, reports: list[SpecialistReport], ver: Verification, claims: list[Claim], purpose: str = "diligence") -> Verdict:
     s = get_settings()
     packed = {"reports": [r.model_dump() for r in reports],
-              "claims": [c.model_dump() | {"check": next((x.model_dump() for x in ver.checks if x.index == i), None)}
+              "claims": [{"n": i} | c.model_dump() | {"check": next((x.model_dump() for x in ver.checks if x.index == i), None)}
                          for i, c in enumerate(claims)]}
     return claude().parse(f"{purpose}_judge", s.judge_model, JUDGE,
                           f"THESIS:\n{thesis_brief}\n\nDILIGENCE:\n{json.dumps(packed)[:180000]}", Verdict,
@@ -193,10 +196,13 @@ def apply_caps(v: Verdict, reports: list[SpecialistReport], ver: Verification, c
         if dim in by and by[dim].verdict == "fail":
             cap = "watch"
             reasons.append(f"{dim} failed")
-    wrong_material = [c for c in ver.checks if c.status == "wrong" and c.index < len(claims) and claims[c.index].material]
-    if wrong_material:
+    wrong = {c.index for c in ver.checks if c.status == "wrong" and c.index < len(claims)}
+    if fatal := wrong & set(v.broken_by):
         cap = "watch"
-        reasons.append(f"{len(wrong_material)} material claim(s) wrong")
+        reasons.append(f"{len(fatal)} claim(s) wrong that the idea depends on")
+    elif n := sum(claims[i].material for i in wrong):
+        cap = min(cap, "small", key=ORDER.index)
+        reasons.append(f"{n} material claim(s) wrong, but the idea stands without them")
     unver = sum(c.status == "unverifiable" for c in ver.checks)
     if claims and unver / len(claims) > 0.2:
         cap = min(cap, "small", key=ORDER.index)

@@ -51,7 +51,7 @@ Lots of trades on drivers that are visibly happening now. Buy as the move starts
 trend hold, cut dead money fast. No bets that need an event months away (`config/strategy.yaml`).
 
 - Fast lane: breaking, high-priority leads get a 3-agent check (news verification, priced-in, red team) within
-  minutes and enter at small size. The full 8-specialist review runs afterwards and can kill the trade.
+  minutes and enter at small size. (The full 8-specialist review is switched off, see below.)
 - Exits are bot-managed every minute: initial stop at 1.5 ATR, stop to breakeven at +0.75R, trailing stop from +1R,
   hard target at 3R or the expected move, a dead-money time stop after 10 trading days for trades not yet up 1R, and
   an immediate exit if the thesis is killed. Winners are never time-stopped.
@@ -59,6 +59,8 @@ trend hold, cut dead money fast. No bets that need an event months away (`config
 - Three short rules trade without a model: companies from mainland China two sessions before their first year in Hong Kong ends and the old shares may be sold (`hkunlock.py`, evidence `hk_lockups.md`), very volatile stocks that file to issue new shares (`newshares.py`), and stocks that were halted for rising too fast (`scan.py`). A fourth, stocks that doubled within five sessions, is only watched since 24 December 2026: with corrected prices it did not pass its test. Only where the shares can be borrowed. Evidence: `new_shares.md`, `doubled.md` and `halts.md` in `knowledge/replay/2026-12/`.
 
 ## Research quality: multi-agent diligence
+
+**Switched off since 29 December 2026** (`full_diligence` in `config/strategy.yaml`): $243 in a month and 44 times "only watch" out of 44. The emergency lane keeps its short check by three.
 
 Any thesis that clears the first pass goes to eight specialists in parallel, each with one narrow brief
 and primary-source data tools (SEC filings and XBRL financials, USAspending federal awards, prices,

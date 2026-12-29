@@ -31,7 +31,8 @@ def test_buyer_channel_fail_blocks_trade():
 def test_wrong_material_claim_blocks_trade():
     claims = [claim(True)]
     ver = d.Verification(checks=[d.ClaimCheck(index=0, status="wrong", correct_value="2", note="")])
-    assert d.apply_caps(verdict("big"), ALLPASS, ver, claims)[0] == "watch"
+    assert d.apply_caps(verdict("big").model_copy(update={"broken_by": [0]}), ALLPASS, ver, claims)[0] == "watch"
+    assert d.apply_caps(verdict("big"), ALLPASS, ver, claims)[0] == "small"          # the judge says the idea stands without it
 
 
 def test_many_unverifiable_claims_cap_at_small():

@@ -21,7 +21,10 @@ fast_lane:
   urgency: [now]                 # triage urgency levels that skip the queue
   min_priority: 0.25
   max_per_day: 4                 # emergency Opus runs a day, separate from the normal research cap
-  followup_full_diligence: true  # the 8-specialist review runs after entry and can cut the trade
+
+# The review by eight specialists, a fact checker and a judge (diligence.py), $5 to $10 a time. Off since 29 December 2026: in its first month it cost $243, more than half of all money,
+# and all 44 reviews ended with "only watch". Without it no idea of the research model gets more than the smallest size, which is what every untested idea gets anyway.
+full_diligence: {enabled: false}
 
 # Tradability floor before any Opus research (2026-11-28 review: 12/12 theses were untradable micro-caps; BZAI researched 6x).
 research_filter:

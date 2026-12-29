@@ -371,8 +371,12 @@ def _today() -> dt.datetime:
 
 def diligence_budget_left() -> bool:
     """Full runs only; a run counts when it starts, because a broken one costs as much. Opus's own share for a day hardly ever holds the price of
-    one, and only 2 of its first 99 calls were big enough to need it, so it may take what the day has left, except the readers' share."""
+    one, and only 2 of its first 99 calls were big enough to need it, so it may take what the day has left, except the readers' share. Switched off since 29 December 2026
+    (full_diligence in strategy.yaml); an idea without it is at most small."""
     from . import budget
+    from .config import load_yaml as _ly
+    if not (_ly("strategy.yaml").get("full_diligence") or {}).get("enabled", True):
+        return False
     with session() as db:
         n = len(db.scalars(select(Decision.id).where(Decision.kind == "diligence_started", Decision.ts >= _today())).all())
     return n < get_settings().max_diligence_per_day and budget.left() - max(budget.left("readers"), 0) >= DILIGENCE_USD
