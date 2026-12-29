@@ -86,6 +86,13 @@ def date_in(text: str) -> dt.date | None:
     return None
 
 
+def last_day(text: str) -> dt.date | None:
+    """By when a sentence says that something will be seen: the date after "by" or "before", else the last one in it. "The 10-K for the year ended 2026-12-31, filed by 2027-02-20" was taken for 31 December."""
+    found = sorted((m.start(), day) for rx in (_DATE, _WORDS) for m in rx.finditer(text or "") if (day := date_in(m[0])))
+    by = [day for i, day in found if re.search(r"\b(?:by|by about|until|before|no later than|on or before)\s*$", text[:i], re.I)]
+    return by[0] if by else found[-1][1] if found else None
+
+
 _NAMES = re.compile(r"\b(?:form\s+\d+|\d{1,2}-[KQF](?:/A)?|S-[1348]|F-[13]|424B\d|13[DFG]|S&P\s*\d+|(?:Russell|Nasdaq|FTSE|Stoxx|CAC|DAX|Nikkei|ASX|Hang Seng|Topix|KOSPI)[\s-]*\d+|Q[1-4]|24/7|"
                     r"(?:last|past|next)\s+\d+\s+\w+|(?:19|20)\d\d|one|two)\b", re.I)
 _UNIT = (r"%|percent|per cent|points?|bps?|x|times|fold|million|billion|trillion|thousand|[mbk]n?|shares?|sessions?|days?|weeks?|months?|years?|hours?|people|jobs|units?|tons?|tonnes?|barrels?|"
@@ -130,6 +137,8 @@ def filled(box: dict[str, Any], text: str) -> bool:
         return bool(re.search(r"\d", _URL.sub("", t)))
     if must == "sourced":
         return bool(re.search(r"\d", _URL.sub("", t)) and _URL.search(t))
+    if must == "tie":
+        return len(t) >= 15 and bool(re.match(r"\W*own event\b", t, re.I) or re.match(r"\W*paper\b", t, re.I) and _URL.search(t))
     return len(t) >= 15
 
 
@@ -279,6 +288,7 @@ def _join(db: Any, card: Card, new: dict[str, Any], lean: str, via: str, surpris
     if same:
         keep |= {b["key"]: new[b["key"]] for b in boxes() if (not filled(b, keep.get(b["key"], "")) or keep.get(b["key"], "").startswith(NOT_FOUND)) and filled(b, new.get(b["key"], ""))
                  and not new[b["key"]].startswith(NOT_FOUND)}
+        keep |= {b["key"]: new[b["key"]] for b in boxes() if new.get(b["key"]) and not str(keep.get(b["key"]) or "").strip()}
     more = [x for x in new.get("also", []) if x not in keep.get("also", [])]
     if not same or words(new["what"]) - _told(card):
         more = [f"{new['what'][:500]} {address(new.get('source', ''))} {date_in(new.get('seen', '')) or ''} (lean: {lean})", *more]
@@ -309,7 +319,8 @@ def take(mid: int) -> list[int]:
 
 # ---------- empty boxes are sent back ----------
 
-LOOKUP_SYSTEM = """You are sent back to fill the empty boxes on one card. Find exactly what is asked, nothing else. Go to where it is written down first: the
+LOOKUP_SYSTEM = """You are sent back to fill the empty boxes on one card. Find exactly what is asked, nothing else. Ask `own_store` first, with the company's name and then with the other one's: the missing piece may lie in our
+own papers. Then go to where it is written down first: the
 company's latest annual or quarterly report and the notes in it (SEC tools for US companies, the investor pages or the exchange's notices for others), the
 regulator, the agency, the court, the data series. A share of sales, loans or profit is hardly ever in the news and often in the report. Do not turn its pages:
 sec_document and fetch_url take `find`, words to look for in the whole paper: the name of the customer, supplier, product, lender, contract or country, several
@@ -319,6 +330,9 @@ The size, in this order: (1) the amount of money this very event moves, and whic
 are, times the price; (3) no amount anywhere: the share of its sales, loans or profit that hangs on it (its sales in that country, with that product, to that
 customer): `who_depends_on` with that customer's name finds the companies that say it themselves. (3) is an answer too, not a "not found". Then give the amount to `company` (add `currency` if it is not in dollars) for its share of sales and of
 market value and the days of trading it equals. Never use an exchange rate out of an article, and never the size of something else because you found that instead.
+
+The link, if somebody only assumed it: look for the other company's, plant's or place's name inside this company's own reports, and for this company's name in theirs. A paper that names both is the answer,
+with its address and the sentence. If no paper names both, say "not found" and where you looked: that too is worth knowing before anybody buys.
 
 Never guess and never work a number out of nothing. If you cannot find it, write "not found" and name the places you opened. Give the web address and the date with
 every answer. Then stop."""
@@ -346,10 +360,17 @@ def _close(card: Card, status: str, why: str) -> None:
     card.status, card.result = status, why
 
 
-def read_by_hand(db: Any, cid: int, why: str) -> bool:
-    """A session on the plan has read this find: the bot need not pay two readers for it. What they have read already stays as it is."""
+def read_by_hand(db: Any, cid: int, why: str, only_read: bool = False) -> bool:
+    """A session on the plan has read this find: the bot need not pay two readers for it. What they have read already stays as it is.
+    `only_read`: it is closed without an idea, for good or for bad. On 28 and 29 December 2026 28 of 136 finds were closed that way though neither the way to the money nor the amount had been looked up by
+    anybody, and one of them was wrong (Five Below: a toy that brought a tenth of its growth). Such a find goes back and is looked up first, unless the reason names a number or a date of its own."""
     card = db.get(Card, cid)
     if card is None or card.status not in OPEN:
+        return False
+    raw = lambda k: "nobody got to look" in str(card.boxes.get(k, "")) or k in gaps(card)
+    if only_read and card.ticker and not card.lookup_id and raw("link") and raw("size") and not a_fact(why) and not card.result.startswith("sent back"):
+        card.boxes = {k: x for k, v in card.boxes.items() if (x := v.partition("without a source that holds: ")[2] if "nobody got to look" in str(v) else v)}
+        card.status, card.result = "new", f"sent back: {why}"[:600]
         return False
     _close(card, "read", f"read by hand: {why}"[:600])
     return True
@@ -409,8 +430,8 @@ def _by_now(most: int) -> int:
 
 
 def _bare(card: Card, need: list[str]) -> bool:
-    """A headline and a name: 34 of the 98 finds that waited on 28 December 2026 were that, and none was an idea."""
-    return card.via != "diary" and {"link", "size"} <= set(need)
+    """A headline and a name: 34 of the 98 finds that waited on 28 December 2026 were that, and none was an idea. A tie that is only assumed is more than that: somebody has thought about it."""
+    return card.via != "diary" and {"link", "size"} <= set(need) and len(_URL.sub("", card.boxes.get("link") or "").strip()) < 15
 
 
 _NOBODY = re.compile(r"^\W*(?:not found|none|not established|no (?:named )?(?:listed|public))\b|\b(?:no|nor|without an?y?)\s+(?:\w+[\s-]+){0,3}(?:listed|public(?:ly traded)?)\s+(?:\w+\s+){0,2}"
@@ -473,6 +494,8 @@ def _step(cid: int, c: dict[str, Any]) -> dict[str, Any] | None:
             for b in boxes():
                 if not filled(b, new.get(b["key"], "")) and filled(b, got.get(b["key"], "")):
                     new[b["key"]] = " ".join(str(got[b["key"]]).split())[:900]
+                elif not str(new.get(b["key"], "")).strip() and got.get(b["key"]):       # an answer that holds only half is still shown, as such (_give_up)
+                    new[b["key"]] = " ".join(str(got[b["key"]]).split())[:300]
             card.boxes = new
             if not card.ticker:
                 raw = " ".join(str(got.get("ticker") or "").split())
@@ -527,7 +550,7 @@ def _step(cid: int, c: dict[str, Any]) -> dict[str, Any] | None:
                 return None
             tradable = False
     # After the look-up nobody goes back to the pages: what is still wrong then, the readers get to see.
-    gone = [b["key"] for b in boxes() if b["must"] in ("url", "sourced") and filled(b, has.get(b["key"], "")) and _dead(has[b["key"]])] if known and tradable and not looked else []
+    gone = [b["key"] for b in boxes() if b["must"] in ("url", "sourced", "tie") and filled(b, has.get(b["key"], "")) and _dead(has[b["key"]])] if known and tradable and not looked else []
     with session() as db:
         card = db.get(Card, cid)
         if card.status not in OPEN:                # read by hand while its price was being asked for

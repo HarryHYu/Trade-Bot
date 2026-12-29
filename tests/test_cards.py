@@ -8,7 +8,7 @@ from tradebot import brain, budget, cards, db, evaluate, explore, ledger, reader
 
 DAY = lambda n: (db.utcnow().date() + dt.timedelta(days=n)).isoformat()
 FULL = lambda **k: dict(what="A glue plant that makes 30% of Europe's cartons' glue burned down in Lemgo", source="https://fire.example/lemgo", seen=DAY(-1),
-                        link="CartonCo buys its glue there and has two weeks of stock", size="22% of its sales, https://cartonco.example/ar.pdf p. 41",
+                        link="PAPER: CartonCo buys its glue there and has two weeks of stock, https://cartonco.example/ar.pdf p. 12", size="22% of its sales, https://cartonco.example/ar.pdf p. 41",
                         against="It may have a second supplier in Italy", settles=f"{DAY(20)} trading update") | k
 BIG = dict(ticker="X", price_usd=50, dv=1e8, swing=3.0)
 
@@ -59,7 +59,7 @@ def get(i):
 
 
 def test_every_box_and_question_has_what_it_needs():
-    assert all(b["must"] in ("url", "date", "number", "sourced", "text") and b["ask"] for b in cards.boxes()) and len({b["key"] for b in cards.boxes()}) == len(cards.boxes())
+    assert all(b["must"] in ("url", "date", "number", "sourced", "tie", "text") and b["ask"] for b in cards.boxes()) and len({b["key"] for b in cards.boxes()}) == len(cards.boxes())
     assert all(q["key"].isidentifier() and q["ask"] and q["because"] for q in cards.questions())
     order = list(cards.read_form(form="short").model_fields["cases"].annotation.__args__[0].model_fields)
     tested = list(readers.Read.model_fields)
@@ -76,7 +76,8 @@ def test_every_box_and_question_has_what_it_needs():
     ("source", "a newspaper", False), ("source", "https://x.example/a", True), ("seen", "last week", False), ("seen", DAY(-2), True), ("seen", DAY(3), False), ("seen", "2026-13-40", False),
     ("size", "about 20% of sales", False), ("size", "20% of sales, https://x.example/ar", True), ("size", "https://x.example/2025/ar", False), ("size", "size not found", False),
     ("size", "NOT FOUND, looked in: the annual report", True), ("settles", "none known", True), ("settles", DAY(-3), False), ("settles", f"{DAY(9)} ruling", True),
-    ("link", "n/a", False), ("link", "not found", False), ("link", "It buys its glue there", True)])
+    ("link", "n/a", False), ("link", "not found", False), ("link", "It buys its glue there", False), ("link", "ASSUMED: it buys its glue there; its yearly report would show it", False),
+    ("link", "PAPER: it buys its glue there", False), ("link", "PAPER: it buys its glue there, https://x.example/ar", True), ("link", "Own event: its own plant burned", True), ("link", "**OWN EVENT**: its plant", True)])
 def test_a_box_is_filled_only_by_what_it_is_for(key, text, ok):
     assert cards.filled(next(b for b in cards.boxes() if b["key"] == key), text) is ok
 
@@ -89,10 +90,10 @@ def test_a_complete_find_is_ready_at_once_and_a_gap_is_sent_back(desk):
     with db.session() as s:
         m = s.get(db.Mission, c.lookup_id)
         assert c.status == "looking" and m.kind == "lookup" and m.seeds == ["link", "size"] and "money at stake" in m.brief
-        m.status, m.dossier = "done", {"boxes": {"link": "Sells the same glue to the same mills", "size": "not found", "looked_in": "annual report 2025, exchange notices"}}
+        m.status, m.dossier = "done", {"boxes": {"link": "PAPER: sells the same glue to the same mills, https://glue.example/ar", "size": "not found", "looked_in": "annual report 2025, exchange notices"}}
     cards.advance()
     c = get(i)
-    assert c.status == "ready" and c.boxes["link"].startswith("Sells") and c.boxes["size"] == "NOT FOUND, looked in: annual report 2025, exchange notices"      # goes on all the same
+    assert c.status == "ready" and c.boxes["link"].startswith("PAPER: sells") and c.boxes["size"] == "NOT FOUND, looked in: annual report 2025, exchange notices"      # goes on all the same
 
 
 def test_a_find_without_a_company_is_not_thrown_away(desk):
@@ -194,7 +195,7 @@ def test_an_address_that_does_not_exist_is_an_empty_box(desk, monkeypatch):
     i = cards.add("CART.DE", "short", FULL(), "free")
     cards.advance()
     with db.session() as s:
-        assert s.get(db.Mission, get(i).lookup_id).seeds == ["size"] and "https://cartonco.example/ar.pdf" in s.get(db.Mission, get(i).lookup_id).brief
+        assert s.get(db.Mission, get(i).lookup_id).seeds == ["link", "size"] and "https://cartonco.example/ar.pdf" in s.get(db.Mission, get(i).lookup_id).brief
 
 
 @pytest.mark.parametrize("answer,dead", [(404, True), (410, True), (200, False), (403, False), (OSError("no route"), False)])
@@ -753,7 +754,7 @@ def test_half_the_explorers_go_out_free_and_repeats_are_struck_out(tmp_path, mon
 def test_a_link_joins_two_known_stories_and_what_failed_blocks_nobody(tmp_path, desk):
     spec = lambda a, kind="chain": explore.MissionSpec(angle=a, kind=kind, brief="b", seeds=[])
     with db.session() as s:
-        s.add_all([db.Mission(angle="KLM cancels 92 long-haul flights for want of spare parts", kind="free", status="done"), db.Mission(angle="Titanium forge in Verdi closed after fire", kind="free", status="done"),
+        s.add_all([db.Mission(angle="KLM cancels 92 long-haul flights for want of spare parts", kind="free", status="done", dossier={"finds": [{}]}), db.Mission(angle="Titanium forge in Verdi closed after fire", kind="free", status="done", dossier={"finds": [{}]}),
                    db.Mission(angle="Swedish battery plant fire at Northvolt Skelleftea", kind="event", status="failed"), db.Mission(angle="Free: cocoa butter, used cars, hotel rooms", kind="free", status="queued"),
                    db.Mission(angle="Iran third tanker mine strike", kind="event", status="done")])
     was = [m.angle for m in explore._stories()]
@@ -813,7 +814,7 @@ def test_a_finished_mission_hands_over_and_a_look_up_comes_first(monkeypatch, de
 
 
 def test_what_is_odd_is_kept_whatever_it_seems_worth(monkeypatch, desk):
-    out = lambda odd: brain.TriageOut(kind="witness", tickers=[], driver="All pigeons left Leeds station", novelty=.9, materiality=.01, urgency="slow", reason="r", odd=odd)
+    out = lambda odd: brain.TriageOut(kind="witness", tickers=[], driver="All pigeons left Leeds station", novelty=.9, materiality=.01, urgency="slow", reason="r", odd=odd, odd_words="all pigeons left")
     for n, odd in enumerate((True, False)):
         with db.session() as s:
             s.add(db.Item(source="forum", source_tier=4, external_id=f"o{n}", title="t", text="x"))

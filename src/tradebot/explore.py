@@ -18,7 +18,7 @@ import httpx
 from pydantic import BaseModel, Field, create_model
 from sqlalchemy import func
 
-from . import cards, company, datatools, depends, lookback, notices, papers, pulse
+from . import cards, company, datatools, depends, lookback, notices, papers, pulse, store
 from .config import get_settings, load_yaml
 from .db import Card, Item, Lead, Mission, select, session, utcnow
 from .llm import CutShort, claude
@@ -152,13 +152,14 @@ EXPLORER_TOOLS: list[dict[str, Any]] = [
      "input_schema": {"type": "object", "properties": {"url": {"type": "string"}, "find": {"type": "string"}, "start": {"type": "integer"}}, "required": ["url"]}},
     {"name": "steam_players", "description": "Current concurrent players for a Steam app id.",
      "input_schema": {"type": "object", "properties": {"appid": {"type": "integer"}}, "required": ["appid"]}},
+    store.TOOL,
     pulse.TOOL,
     notices.TOOL,
     depends.TOOL,
     company.TOOL,
     *datatools.TOOL_DEFS,
 ]
-_FUNCS = {"news_search": news_search, "gdelt_search": gdelt_search, "fetch_url": fetch_url, "steam_players": steam_players, "whats_moving": pulse.whats_moving,
+_FUNCS = {"news_search": news_search, "gdelt_search": gdelt_search, "fetch_url": fetch_url, "steam_players": steam_players, "whats_moving": pulse.whats_moving, "own_store": store.own_store,
           "company_notices": notices.company_notices, "company": company.company, "who_depends_on": depends.who_depends_on}
 
 
@@ -220,6 +221,8 @@ How:
   local papers of 55 countries: write the words in the language of that country, you can read them all), `sec_search` (every sentence in every paper American-listed companies filed,
   contracts included: ask for the words a lawyer would have had to write if the thing you are after had happened, one or two short phrases, in the kind of paper where they would stand), the register, the docket, the tender, the price list, the timetable,
   the data series, the forum of the people who do the work. PDFs are opened for you. An English article is only a pointer.
+- As soon as you have a name, ask `own_store`: three thousand papers a day come in here, and nobody can remember them. It tells you when we first heard of the thing and what somebody else wrote about the same name without
+  seeing the connection. In one night four finds were dropped as "not proven" while the proof lay in our own papers.
 - Nothing found is no fact. A list that is empty, a page that does not open, a search without a hit: say it in other words or go round it, two or three times, before you believe it.
 - Then ask what follows from it, step by step: who pays for this, who sells more, who is stuck, who has to replace, insure, refund or hoard something? Walk along
   the chain until you reach a company that is listed somewhere, on any exchange in the world. If you reach none, report the find all the same.
@@ -237,7 +240,7 @@ EXPLORER_SYSTEM = """You are a research explorer for a trading desk. You get a m
 NOT limited to it: dig very deep. Cover the main ground first (the key facts, numbers, dates, who is involved), then
 follow the rabbit holes: open the links in what you read, chase primary sources (company announcements, filings,
 government and regulator pages, official data, trackers, local press, niche communities), and pull on anything
-surprising even if it leads somewhere new. Search many different phrasings, and in the language of the place where it happens (`news_search` with
+surprising even if it leads somewhere new. Ask `own_store` first, with a name: what we have on it already, and since when. Search many different phrasings, and in the language of the place where it happens (`news_search` with
 `country` and `days`, `company_notices`); use fetch_url on the best results and follow their links, PDFs too. In a long report never turn pages: `find` takes you to the passage. Note every listed company that is touched, on any exchange, and how. If it is touched
 through another company as its supplier, customer, lender, landlord or owner, look up how much: which share of its own
 sales, loans or profit hangs on that company, with the source. If you cannot find it, write "size not found"; never
@@ -263,7 +266,9 @@ the same and say so. The desk looks up what is missing; what you leave out nobod
 
 def explorer_system(kind: str) -> str:
     from . import diary
-    return {"free": FREE_SYSTEM, "diary": diary.SYSTEM}.get(kind, EXPLORER_SYSTEM) + "\n" + RULES + cards.boxes_text()
+    if kind == "diary":                         # its own prompt says when something is handed over and what counts as new; the scouts' rules say the opposite ("hand it over all the same")
+        return diary.SYSTEM + "\n" + RULES.split("\nWHEN COUNTS")[0] + "\nWith a find you hand over, give these facts; \"not found\" is a fine answer, a guess is not.\n" + cards.boxes_text().replace(" and the find is handed over all the same", "")
+    return {"free": FREE_SYSTEM}.get(kind, EXPLORER_SYSTEM) + "\n" + RULES + cards.boxes_text()
 
 
 def _flow() -> dict[str, Any]:
@@ -272,10 +277,53 @@ def _flow() -> dict[str, Any]:
 
 
 def _stories(days: int = 3, limit: int = 400) -> list[Mission]:
-    """What has been looked into or is about to be. A mission that failed or expired has told nobody anything, and where a free one begins is no story."""
+    """What has been looked into or is about to be. A mission that failed or expired has told nobody anything, and where a free one begins is no story. Nor is the report of a scout who came back
+    with nothing: until 29 December 2026 it stood here as something "the desk knows already", 48 of 120 lines at the end, and within two days the scouts who read them went from 6% empty to 60-70%."""
     with session() as db:
-        return list(db.scalars(select(Mission).where(Mission.created_at >= utcnow() - dt.timedelta(days=days), Mission.kind.not_in(("lookup", lookback.KIND)), Mission.status.in_(["queued", "running", "done"]),
+        rows = list(db.scalars(select(Mission).where(Mission.created_at >= utcnow() - dt.timedelta(days=days), Mission.kind.not_in(("lookup", lookback.KIND)), Mission.status.in_(["queued", "running", "done"]),
                                                      ~Mission.angle.startswith("Free: ")).order_by(Mission.id.desc()).limit(limit)))
+    return [m for m in rows if m.kind != "free" or m.status != "done" or (m.dossier or {}).get("finds")]
+
+
+def left_lying(days: int = 3, n: int = 25) -> list[str]:
+    """What scouts without an assignment saw and did not hand over because a piece was missing, newest first, each thing once. Whoever comes across the missing piece has a find."""
+    with session() as db:
+        rows = db.scalars(select(Mission.dossier).where(Mission.created_at >= utcnow() - dt.timedelta(days=days), Mission.kind == "free", Mission.status == "done").order_by(Mission.id.desc()).limit(200)).all()
+    out: list[str] = []
+    seen: list[set[str]] = [cards.words(m.angle) for m in _stories(days)]
+    for text in (str(x) for d in rows for x in (d or {}).get("left_lying") or []):
+        thing, *rest = " ".join(text.split()).split(" | ")
+        if rest and re.search(r"widely told|older than", rest[-1]):
+            continue
+        text, w = " | ".join([thing[:260], *(x[:300] for x in rest)]), cards.words(thing)
+        if len(text) < 40 or not w or any(len(w & t) >= max(3, len(w) * .5) for t in seen):
+            continue
+        seen.append(w)
+        out.append(text)
+    return out[:n]
+
+
+def watch_list(days: int = 14) -> str:
+    """What was written on the desk's watch list lately. Until 29 December 2026 the director and the evaluation read its last entries whatever their age: six weeks old by then."""
+    path = Path(get_settings().knowledge_dir) / "watch.md"
+    if not path.exists():
+        return ""
+    since = (utcnow() - dt.timedelta(days=days)).date().isoformat()
+    return "\n".join(e.strip() for e in re.split(r"\n(?=- \[\d{4}-\d\d-\d\d\])", path.read_text()) if (m := re.match(r"- \[(\d{4}-\d\d-\d\d)\]", e)) and m[1] >= since)
+
+
+_SAID = {cards.words(w).pop() for w in "confirm confirmed confirms reported claims claimed headline unverified disrupt raise possible announced regional operation reuters".split()}
+
+
+def _one_each(rows: list[Any]) -> list[Any]:
+    """The newest line of each story. On 27 December 2026 24 of the 25 strange things were the same strike on Havana."""
+    out, seen = [], []
+    for r in rows:
+        w = cards.words(f"{r[0]} {r[1]}") - _KIND - _SAID
+        if not any(len(w & t) >= max(2, min(len(w), len(t)) * .25) for t in seen):
+            out.append(r)
+        seen.append(w)
+    return out
 
 
 def _context() -> str:
@@ -284,15 +332,15 @@ def _context() -> str:
     with session() as db:
         leads = db.execute(select(Lead, Item).join(Item, Item.id == Lead.item_id).where(Lead.created_at >= since)
                            .order_by(Lead.priority.desc()).limit(80)).all()
-        odd = db.execute(select(Lead.theme, Item.title, Item.url).join(Item, Item.id == Lead.item_id).where(Lead.created_at >= now - dt.timedelta(hours=36), func.json_extract(Item.triage, "$.odd") == 1)
-                         .order_by(Lead.id.desc()).limit(25)).all()
+        odd = _one_each(db.execute(select(Lead.theme, Item.title, Item.url, Item.triage).join(Item, Item.id == Lead.item_id).where(Lead.created_at >= now - dt.timedelta(hours=36), func.json_extract(Item.triage, "$.odd") == 1)
+                                   .order_by(Lead.id.desc()).limit(200)).all())[:25]
         heads = db.execute(select(Item.title, Item.url).where(Item.observed_at >= now - dt.timedelta(hours=14)).order_by(Item.id.desc()).limit(8000)).all()
         found = db.scalars(select(Card).where(Card.created_at >= now - dt.timedelta(days=3)).order_by(Card.surprise.desc(), Card.id.desc()).limit(40)).all()
     recent = _stories()
     parts = [f"NOW: {now:%d %b %Y %H:%M} UTC"]
     if odd:
         parts.append("\nSTRANGE THINGS (seen in the feed in the last day and a half; nobody knows yet what they mean):")
-        parts += [f"- {theme} | {(title or '')[:150]} | {url or ''}" for theme, title, url in odd]
+        parts += [f"- {theme} | {(title or '')[:150]}" + (f" | does not fit: \"{w[:120]}\"" if (w := (triage or {}).get("odd_words")) else "") + f" | {url or ''}" for theme, title, url, triage in odd]
     try:                                        # a slip in here must not stop the director
         hangs = depends.alarms([(t, u) for t, u in heads])
     except Exception:
@@ -308,6 +356,9 @@ def _context() -> str:
     if found:
         parts.append("\nWHAT THE SCOUTS FOUND LATELY (surprise 1 to 5; on their way to the readers, so do not research them again: use them for links):")
         parts += [f"- [{c.surprise}] {c.ticker or 'nothing listed yet'}: {c.boxes.get('what', '')[:220]}" for c in found]
+    if lying := left_lying(n=15):
+        parts.append("\nSEEN BY SCOUTS AND LEFT LYING, because a piece was missing (nobody has these; a mission that goes for the missing piece of one of them is a good one):")
+        parts += [f"- {x}" for x in lying]
     parts.append("\nLEADS FLAGGED BY TRIAGE (last 6h, best first):")
     parts += [f"- [{l.urgency} p={l.priority:.2f}] {l.theme} | tickers {','.join(l.tickers) or '-'} | {(i.title or '')[:150]} | {i.url or ''}"
               + (f" | published {i.published_at:%d %b %Y}" if i.published_at else "")
@@ -316,9 +367,8 @@ def _context() -> str:
     for n, m in enumerate(recent[:160]):
         follow = "; ".join((m.dossier or {}).get("follow_up_angles", [])[:3]) if n < 30 else ""
         parts.append(f"- {m.angle[:120]}" + (f" -> follow-ups: {follow}" if follow else ""))
-    watch = Path(get_settings().knowledge_dir) / "watch.md"
-    if watch.exists():
-        parts.append("\nDESK WATCH LIST (latest entries):\n" + watch.read_text()[-6000:])
+    if watch := watch_list():
+        parts.append("\nDESK WATCH LIST (last two weeks):\n" + watch[-6000:])
     from .ledger import movers_digest
     md = movers_digest()
     if md:
@@ -411,10 +461,17 @@ class Dossier(BaseModel):
     finds: list[Any] = Field(default_factory=list)
 
 
-def dossier_form() -> type[BaseModel]:
-    """The dossier with one entry for each find, which has a field for every box in flow.yaml."""
-    return create_model("Dossier", __base__=Dossier, finds=(list[cards.find_form()], Field(description="the finds worth a closer look by the desk, best first, three at most, each with the listed "
-                                                                                         "company or fund it touches most or with none; an empty list if there is nothing but what everybody knows")))
+def dossier_form(kind: str = "") -> type[BaseModel]:
+    """The dossier with one entry for each find, which has a field for every box in flow.yaml. Scouts were told in December to hand over what has no company or no size, and in 22 of 60 empty reports
+    of 28 December that very reason stood for handing over nothing; so the form asks for it, and what is still held back is written down where the next scout and the director see it."""
+    more: dict[str, Any] = {} if kind != "free" else {"left_lying": (list[str], Field(default_factory=list, description=(
+        "Every true thing in the notes that is odd, or new in the last three days, and is NOT among the finds, five at most, one line each: the thing with its number and its date | its web address | "
+        "missing: one of 'no listed company', 'size', 'first-hand source', 'too small', 'older than three days', 'widely told'. Empty only if the notes hold no such thing.")))}
+    return create_model("Dossier", __base__=Dossier, finds=(list[cards.find_form()], Field(description=(
+        "the finds, best first, three at most, each with the listed company or fund it touches most or with none. A true, dated, surprising thing without a listed company, without a size or with a small "
+        "one IS a find, also if the notes say they do not hand it over for that reason. An empty list only if everything in the notes is widely told, old or not true."
+        if kind == "free" else
+        "the finds worth a closer look by the desk, best first, three at most, each with the listed company or fund it touches most or with none; an empty list if there is nothing but what everybody knows"))), **more)
 
 
 def _parse(notes: str, system: str, form: type[BaseModel]) -> Any:
@@ -435,7 +492,9 @@ def run_mission(mid: int) -> None:
                 f"MISSION ({m.kind}): {m.angle}\n\nBRIEF: {m.brief}\n\nSEEDS: {json.dumps(m.seeds)}\n\nToday is {utcnow():%Y-%m-%d}.")
     try:
         if kind == "lookup":
-            notes = claude().agent("explore_lookup", s.explorer_model, cards.LOOKUP_SYSTEM, task, EXPLORER_TOOLS, run_tool, effort="medium", max_turns=min(s.explorer_max_turns, 14),
+            notes = claude().agent("explore_lookup", s.explorer_model, cards.LOOKUP_SYSTEM, task, EXPLORER_TOOLS,
+                                   lambda name, inp: run_tool(name, inp | {"finds": False} if name == "own_store" else inp),       # its own card is no answer to the question on it
+                                   effort="medium", max_turns=min(s.explorer_max_turns, 14),
                                    max_searches=min(s.explorer_web_searches, 3), max_fetches=0)
             got = _parse(notes, "Fill in the form from these notes. Take over only what they say, with the web address and the date.", cards.lookup_form(keys))
             dossier = {"summary": angle, "boxes": got.model_dump()}
@@ -446,13 +505,16 @@ def run_mission(mid: int) -> None:
         else:
             if kind == "free":
                 known = "\n".join(f"- {x.angle[:110]}" for x in _stories()[:120] if x.id != mid and x.status != "queued")
-                task += f"\n\nTHE DESK KNOWS THESE ALREADY. Do not bring them back, unless something new has happened to one of them; then that is the find, with its date:\n{known or '- nothing yet'}"
+                task += f"\n\nTHE DESK HAS THESE STORIES. Do not bring them back, unless something new has happened to one of them; then that is the find, with its date:\n{known or '- nothing yet'}"
+                if lying := left_lying():
+                    task += ("\n\nSEEN BY OTHER SCOUTS AND LEFT LYING, because a piece was missing. Nobody has these. You need not look at them; but if you come across the missing piece, it is your find:\n"
+                             + "\n".join(f"- {x}" for x in lying))
             notes = claude().agent("explore", s.explorer_model, explorer_system(kind), task, EXPLORER_TOOLS, run_tool,
                                    effort="medium", max_turns=s.explorer_max_turns,
                                    max_searches=s.explorer_web_searches, max_fetches=0)
             d = _parse(notes, "Turn these research notes into a dossier. Keep every source URL exactly as written. Take over only what the notes say: where they do not give what a field asks for, "
                               "write 'not found'." + (" Begin the summary with whether our rule is met. Unless the notes say that every condition is met, there is no find about it." if kind == "diary" else ""),
-                       dossier_form())
+                       dossier_form(kind))
             dossier = d.model_dump()
             if kind == "free":                  # so that the next ones know what it was about
                 angle = " ".join(str((dossier["finds"] or [{}])[0].get("what") or dossier["summary"]).split())[:240]

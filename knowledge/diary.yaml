@@ -31,7 +31,7 @@ diary:
     title: "Fermi: may the university end the lease of its site?"
     tickers: [FRMI]
     ask: "Fermi America (FRMI) wrote in its quarterly report of 12 November 2026 that Texas Tech University has to give the go-ahead for building by 31 December 2026, or it may end the 99-year lease of the site; for that a tenant for 200 megawatts must have signed. What has the company, the university system or a filing said since 28 December: a longer deadline, a signed tenant, a notice that the lease ends, or nothing?"
-    rule: "Long FRMI only if a longer deadline of three months or more or a signed tenant of 200 megawatts or more is published in writing after 28 December 2026 and the share has risen less than 15% since the last close before it. No short: the share costs about $2.30. If nothing is published, say so: that is a find for the readers too."
+    rule: "Long FRMI only if a longer deadline of three months or more or a signed tenant of 200 megawatts or more is published in writing after 28 December 2026 and the share has risen less than 15% since the last close before it. No short: the share costs about $2.30. Nothing published is an answer, not a find."
     known: "On 28 December: $2.28, market value about $1.5 billion, debt about $1.0 billion, no signed tenant; one customer has paid $200 million in advance and the university speaks well of the project."
   - id: hubgroup-2027-01-02
     day: 2027-01-02
@@ -324,3 +324,21 @@ diary:
     title: "Big owners of a newly listed company: count the cases of 2027 and 2028"
     rule: "Every listing from January 2027 on in which a listed owner's stake is worth 40% or more of the owner: short the owner at the close before the first trading day, ten sessions, on paper only, written down BEFORE that day. A rule only with 12 or more cases and +3% or more against its index."
     known: "+5.5% in 81 cases worldwide, seen afterwards; second check in Hong Kong +4.8% in 28 cases, the 21 fresh ones +4.2% (t 2.0): not passed (ten_questions.md). Possible: Barrick's American mines, New World's shopping centres (0017.HK), OpenAI (SoftBank), A.S. Watson (CK Hutchison), Kunlunxin (Baidu)."
+  - id: dropped-leads-2027-02-01
+    day: 2027-02-01
+    who: hand
+    title: "Did we throw good leads away on 29 December?"
+    rule: "224 dropped leads from the close of 29 December over 20 sessions against their home index. Only the class 'already moved or known' (and perhaps 'too small') can get a verdict: 40 leads that count, +3% after costs, better than 12 false dates, middle one above zero, +1.5% without the two best. A pass is a suspicion; a rule changes only after a second night's list passes too."
+    known: "On false dates the class 'already moved' made between -2.3 and +5.6%. List and rule: knowledge/forecasts/dropped_2026-12-29.json and dropped_rule.md, written before the first price."
+  - id: second-step-2027-02-01
+    day: 2027-02-01
+    who: hand
+    title: "Somebody else's event whose harm must show at our own company: does it ever come true in time?"
+    rule: "Take every linked idea written in January (traded or not), mark it before looking at the outcome, one stranger's chance beside each. With 30 cases from 15 stories: 2 or fewer true = such ideas stay on paper; 7 or more = the suspicion was wrong. Fewer cases: ask again on 1 March."
+    known: "1 of 27 in December (a stranger expected 24%); where news about the other company was enough 4 of 14 (night_29.md, section 6)."
+  - id: forecasts-2027-01-21
+    day: 2027-01-21
+    who: hand
+    title: "Judge the dated predictions of 29 December"
+    rule: "knowledge/forecasts/2026-12-29.json: each with the hunter's chance, strangers' chances without notes and with the hunter's notes. Averages only, one vote for every story, events that were already decided or cannot be checked left out. Questions: does the hunter beat the stranger, does the stranger with notes beat the hunter, own event against somebody else's. Those due in February are judged on 16 February."
+    known: "Hunters give 46% on average, strangers 32 to 37%, strangers with the notes 35 to 42%."

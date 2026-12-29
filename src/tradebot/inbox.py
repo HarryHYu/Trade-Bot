@@ -151,7 +151,7 @@ def _seen(name: str, raw: dict) -> None:
     from . import cards
     rows = [(int(x["card"]), str(x["why"])) for x in raw["read"]]      # all or none
     with session() as db:
-        log_decision(db, "inbox_imported", name, cards=sum(cards.read_by_hand(db, cid, why) for cid, why in rows))
+        log_decision(db, "inbox_imported", name, cards=sum(cards.read_by_hand(db, cid, why, only_read=True) for cid, why in rows))
 
 
 def import_inbox() -> list[int]:

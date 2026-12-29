@@ -110,6 +110,10 @@ def _held() -> list[tuple[Any, ...]]:
     return sorted(rows, key=lambda r: (r[4].get("by") or "9999", r[0]["symbol"]))
 
 
+# Independent count of 29 December 2026 on 383 judged ideas (tuning_log.md); it does not change any more, new ideas carry a chance of their own.
+STRICT = "14 of 53 (26%) came true for the reason we gave, against 15 of 61 (25%) of the ideas we threw away. A stranger would have expected about the same. So there is no sign yet that we know more than others."
+
+
 def _good() -> list[str]:
     """Is the picking any good? Three answers: our reasons on old cases, our finished trades, our promises."""
     got = [plain.verdict(said)[0] for *_, said, _ in _held()]
@@ -131,7 +135,7 @@ def _good() -> list[str]:
         out.append("- **Our promises:** each bet says what must happen, and how likely we think it is." + (f" The first is checked on {_when(days[0])}." if days else ""))
     out += [said for said in (happened.line(), outsider.line()) if said]
     if kept := [ok for x, ok in known if x["stance"] != "rejected" and not x.get("p_happens")]:
-        out.append(f"- **Older ideas**, most of them only watched and not bought: {sum(kept)} of {len(kept)} came true ({sum(kept) / len(kept):.0%}). They had no stated chance, so nobody can say whether that is good.")
+        out.append(f"- **Older ideas**, most of them only watched and not bought: {sum(kept)} of {len(kept)} came true ({sum(kept) / len(kept):.0%}). Many of these only repeated news that was out. Counted strictly, {STRICT}")
     return [*out, ""]
 
 

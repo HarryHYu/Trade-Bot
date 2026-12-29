@@ -24,7 +24,7 @@ For every share, in this order:
    volume" is no reason. If a whole group moved together (coins, quantum, nuclear), that is one reason: say which group, and what set it off. An old story printed again is no reason either: weeks-old trial
    data in that day's headlines means that nobody found the reason.
 2. First public: where and when could the reason be read FIRST? The company's own paper, a court, an agency, a rival's paper, a newspaper abroad: date, hour if known, address. This is the most important line.
-   Look for something EARLIER than the big headline, with at most four searches a share.
+   Look for something EARLIER than the big headline, with at most four searches a share. `own_store` with the company's name shows what lay in our own papers, and since which hour.
 3. Could one have known? Exactly one of these words:
    DATED = the DAY of the decision or report was printed somewhere beforehand (a court date, an agency's calendar, a results date). Say where, and on which date.
    EARLIER = the fact itself stood in a public place at least one evening before the move, AND the share had not yet moved on it. Say where, and on which date. If it had been jumping about on this

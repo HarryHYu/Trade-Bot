@@ -37,8 +37,10 @@ For each item decide:
 - materiality 0-1: size of the effect relative to the affected company's business.
 - urgency: now (breaking, confirmed, tradable today), soon, slow.
 - direction: up or down for the first ticker if the driver clearly implies one, else unclear.
-- odd: true if a well-read person would say "wait, what?": something that does not fit, has stopped, is missing, is impossible or has never happened before. This has
-  nothing to do with what it may be worth: such items go to the scouts even if you see no company and no size. About one item in a hundred.
+- odd_words: the few words of the item that do not fit, copied, 15 at most; else empty. What does not fit: something that should be there and is missing; that stopped or fell and nobody says why; two
+  sides that say the opposite of each other; a number that cannot be right; a thing nobody would expect of this company, town or product.
+- odd: true only if odd_words holds such words. Big is not odd: a war, an attack, an outbreak, a death toll, a bid or a record goes its own way through driver and materiality, and is false here, however
+  unheard of. A small thing that does not fit INSIDE a big story is odd. This has nothing to do with worth: it goes to the scouts even if you see no company and no size. About one item in a hundred.
 Be harsh. Most items are noise; noise gets materiality near 0. Never invent tickers. Prefer drivers measurable in first-hand data."""
 
 
@@ -57,6 +59,7 @@ class TriageOut(BaseModel):
     urgency: Literal["now", "soon", "slow"]
     reason: str
     direction: Literal["up", "down", "unclear"] = "unclear"
+    odd_words: str = ""             # asked before `odd`, so that it quotes first and judges second: without the quote 86 of 100 "odd" items of 26 to 28 December were the war, the epidemic and the big AI news
     odd: bool = False
 
 
@@ -80,6 +83,7 @@ def triage_pending(limit: int = 200) -> int:
             log.warning("triage failed on item %s: %s", it.id, e)
             continue
         priority = t.novelty * t.materiality * TIER_WEIGHT.get(it.source_tier, 0.4) * KIND_WEIGHT[t.kind]
+        t.odd = t.odd and len(t.odd_words.strip()) >= 5
         with session() as db:
             row = db.get(Item, it.id)
             row.triaged, row.triage = True, t.model_dump()

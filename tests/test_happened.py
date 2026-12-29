@@ -13,7 +13,7 @@ def lead(n, **k):
 @pytest.fixture
 def desk(tmp_path, monkeypatch):
     db.init_db(f"sqlite:///{tmp_path}/h.db")
-    s = SimpleNamespace(today="2027-01-01", asked=[], told=[], notes="Its page https://x.com/a says so, 30 December.", got=dict(happened="yes", day="2026-12-30", url="https://x.com/a", why="it filed"))
+    s = SimpleNamespace(today="2027-01-02", asked=[], told=[], notes="Its page https://x.com/a says so, 30 December.", got=dict(happened="yes", day="2026-12-30", url="https://x.com/a", why="it filed"))
     monkeypatch.setattr(ledger, "_dir", lambda: tmp_path)
     monkeypatch.setattr(ledger, "_today", lambda: s.today)
     monkeypatch.setattr(budget, "left", lambda g=None: 1.0)
@@ -40,11 +40,13 @@ def test_only_what_can_teach_something_is_looked_up_and_the_model_does_not_know_
     assert "The event: Company 1 files its report" in desk.asked[0] and "Written down on: 2026-12-20" in desk.asked[0] and "Last day: 2026-12-31" in desk.asked[0]
     assert not any(x in " ".join(desk.asked) for x in ("SECRET", "long", "73", "rejected"))
     assert len(desk.told) == 1 and "It happened by 2026-12-31" in desk.told[0] and happened.run() == 0
-    assert ledger.load("leads")[0]["seen"] == dict(happened="yes", day="2026-12-30", url="https://x.com/a", why="it filed", asked="2027-01-01", n=1)
+    assert ledger.load("leads")[0]["seen"] == dict(happened="yes", day="2026-12-30", url="https://x.com/a", why="it filed", asked="2027-01-02", n=1)
 
 
 @pytest.mark.parametrize("got, said", [
-    (dict(url=""), "cannot say"), (dict(url="https://x.com/made-up"), "cannot say"), (dict(day="2027-01-01"), "cannot say"), (dict(day="2026-12-19"), "cannot say"), (dict(day=""), "yes"),
+    (dict(url=""), "cannot say"), (dict(url="https://x.com/made-up"), "cannot say"), (dict(day="2027-01-01"), "cannot say"), (dict(day=""), "yes"), (dict(day="2026-12-21"), "yes"),
+    (dict(day="2026-12-20"), "before"), (dict(day="2026-12-19"), "before"), (dict(happened="before", day="2026-11-09"), "before"), (dict(happened="before", day="2026-12-28"), "yes"), (dict(happened="before", day=""), "cannot say"),
+    (dict(happened="before", day="2027-01-05"), "cannot say"), (dict(day="2026-12-01", url=""), "cannot say"),
     (dict(happened="no", day=""), "no"), (dict(happened="no", day="2027-01-04"), "no"), (dict(happened="no", url="", day=""), "cannot say")])
 def test_an_answer_without_a_source_or_outside_the_time_does_not_count(desk, got, said):
     desk.got |= got
@@ -53,10 +55,24 @@ def test_an_answer_without_a_source_or_outside_the_time_does_not_count(desk, got
     assert desk.seen() == {"L1": said} and len(desk.told) == (said != "cannot say")
 
 
+def test_what_was_so_already_when_we_wrote_it_is_no_promise_kept(desk, monkeypatch):
+    """A bond sale of TeraWulf was over two hours before we promised that it would happen (28 December 2026)."""
+    ledger.save("leads", [lead(1), lead(2), lead(3)])
+    desk.got["day"] = "2026-12-20"
+    happened.run()
+    assert desk.seen() == {"L1": "before", "L2": "before", "L3": "before"} and "It was so already when we wrote it, so it does not count" in desk.told[0]
+    assert happened.line() == "" and "before on 2026-12-20" in happened.told(ledger.load("leads")[0])
+    asked = len(desk.asked)
+    desk.today = "2027-01-09"
+    assert happened.run() == 0 and len(desk.asked) == asked                       # it is an answer, nobody asks again
+    ledger.save("leads", [r | ({"seen": r["seen"] | {"happened": "yes"}} if r["id"] == "L1" else {}) for r in ledger.load("leads")])
+    assert "1 promise whose day has passed" in happened.line() and "2 more were true already on the day we wrote them and do not count." in happened.line()
+
+
 def test_no_answer_is_asked_again_twice_and_a_day_has_its_limit(desk):
     desk.notes = None
     ledger.save("leads", [lead(1)])
-    for day, asked in (("2027-01-01", 1), ("2027-01-03", 1), ("2027-01-04", 2), ("2027-01-07", 3), ("2027-01-20", 3)):
+    for day, asked in (("2027-01-01", 0), ("2027-01-02", 1), ("2027-01-04", 1), ("2027-01-05", 2), ("2027-01-08", 3), ("2027-01-20", 3)):
         desk.today = day
         happened.run()
         assert len(desk.asked) == asked, day

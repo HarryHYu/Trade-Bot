@@ -16,6 +16,7 @@ from pydantic import BaseModel, Field
 from . import budget
 from .config import get_settings
 from .db import Item, Lead, Mission, Thesis, kv_get, kv_set, log_decision, select, session, utcnow
+from .explore import watch_list
 from .llm import claude
 
 log = logging.getLogger(__name__)
@@ -90,8 +91,8 @@ class Shortlist(BaseModel):
 
 def _should(said: str) -> dict[str, str]:
     """What can be checked later, kept with the idea as the cards do it. Of the 383 ideas judged until December 2026 none had it, and nobody could say of 252 what should happen."""
-    from .cards import date_in
-    return {"should": said.strip()[:300], "by": str(date_in(said) or "")} if len(said.strip()) >= 20 else {}
+    from .cards import last_day
+    return {"should": said.strip()[:300], "by": str(last_day(said) or "")} if len(said.strip()) >= 20 else {}
 
 
 QUEUED = ("evaluated", "emergency")         # already chosen, waiting for Opus
@@ -150,9 +151,8 @@ def _context(since: dt.datetime) -> tuple[str, list[int]]:
     parts.append("REJECTED BY OPUS OR THE TRADABILITY FILTER (last 7 days, do not resubmit without new information): "
                  + (", ".join(f"{tk} ({day})" for tk, day in sorted({(l.tickers or ["?"])[0]: f"{l.resolved_at:%d %b}" for l in dismissed}.items())) or "none")
                  + ". Only shortlist securities that are tradable: share price above $1 and roughly $2M+ traded a day.")
-    watch = Path(get_settings().knowledge_dir) / "watch.md"
-    if watch.exists():
-        parts.append("\nDESK WATCH LIST (latest):\n" + watch.read_text()[-4000:])
+    if watch := watch_list():
+        parts.append("\nDESK WATCH LIST (last two weeks):\n" + watch[-4000:])
     parts.append("\nWHAT HAS AND HASN'T WORKED (scorecard by source, recent lessons):\n" + _track_record())
     return "\n".join(parts), [l.id for l, _ in leads]
 

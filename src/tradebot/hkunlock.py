@@ -221,7 +221,7 @@ def run() -> list[int]:
                     if lend is None and borrow.allowed_hk(tk) is None:
                         raise ValueError("no list of shares to borrow")
                     why = "already short on another idea" if tk in ours else borrow.problem(tk, c["max_borrow_fee_pct"]) if lend is not None else ""
-                    again = bool(why) and tk not in ours      # what nobody lends at noon may be lent in the evening, or a day later, when the trade still worked: asked until it is too late
+                    again = bool(why)      # what nobody lends at noon may be lent in the evening, or a day later, when the trade still worked; and the readers' short in the same share may be over by then: asked until it is too late
         except Exception as e:                               # looked at again on the next pass, until the market opens
             log.warning("Hong Kong unlock check failed for %s: %s %s", tk, type(e).__name__, str(e)[:120])
             continue
@@ -229,7 +229,7 @@ def run() -> list[int]:
         if why:
             with session() as db:
                 kv_set(db, KEY, json.dumps(seen))
-            if turn >= c["min_turnover_hkd"] and tk not in ours and not before:
+            if turn >= c["min_turnover_hkd"] and tk not in ours and (not before or before["why"].startswith("already short")):
                 ledger.reject(tk, "short", "hk_unlock", why, driver, group="other reasons" if row["free"] else "nothing comes free")        # still followed: mainland companies are the comparison
             continue
         out = session_from(opens, c["sessions"])

@@ -130,11 +130,19 @@ def _britain(days: int) -> list[Row]:
 
 
 def _brazil(days: int) -> list[Row]:
-    z = zipfile.ZipFile(io.BytesIO(pulse._get(f"https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_{_day():%Y}.zip").content))
-    since = f"{_day(days + 2):%Y-%m-%d}"             # it is put out once a night
-    with z.open(z.namelist()[0]) as f:
-        return [(x["Data_Entrega"], x["Nome_Companhia"], f"{x['Categoria']}: {x['Assunto']}", x["Link_Download"]) for x in csv.DictReader(io.TextIOWrapper(f, "latin-1"), delimiter=";")
-                if x["Data_Entrega"] >= since and x["Categoria"] in ("Fato Relevante", "Comunicado ao Mercado")]
+    start, out = _day(days + 2), []                  # it is put out once a night
+    for year in sorted({start.year, _day().year}):   # one file a year: in the first days of January the last ones of December are in the old file, and the new one may not exist yet
+        try:
+            z = zipfile.ZipFile(io.BytesIO(pulse._get(f"https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_{year}.zip").content))
+        except Exception:
+            if year == start.year:
+                raise
+            log.info("Brazil has no file for %s yet", year)
+            continue
+        with z.open(z.namelist()[0]) as f:
+            out += [(x["Data_Entrega"], x["Nome_Companhia"], f"{x['Categoria']}: {x['Assunto']}", x["Link_Download"]) for x in csv.DictReader(io.TextIOWrapper(f, "latin-1"), delimiter=";")
+                    if x["Data_Entrega"] >= f"{start:%Y-%m-%d}" and x["Categoria"] in ("Fato Relevante", "Comunicado ao Mercado")]
+    return out
 
 
 def _france(days: int) -> list[Row]:

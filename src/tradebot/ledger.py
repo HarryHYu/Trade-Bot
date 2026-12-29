@@ -689,10 +689,16 @@ _CHANCE = re.compile(r"(?:\(?\b(?:chances?|probability|likelihood|odds)\b|\(p\b)
                      r"|(?<!\$)\((?P<b>0?\.\d+)\)|\(?(?P<c>\d{1,3}) ?% (?:chance|probability|likely)", re.I)
 
 
+_MARKET_ODDS = re.compile(r"\b(?:futures|fedwatch|swaps?|polymarket|kalshi|bookmakers?|option prices)\b[^.;]{0,60}\b(?:chances?|probability|likelihood|odds)\b|"
+                          r"\b(?:chances?|probability|likelihood|odds) of \w[^.;]{0,60}\b(?:by|to) \d{1,3} ?%", re.I)
+
+
 def event(lead: dict[str, Any]) -> str:
     """What has to happen, without how likely we think it is. Of the first 97 promises eight said that in the text itself ("... (p 0.70). It files its report (p 0.25)"): whoever is asked for a view of
     his own had read ours, and nobody could say which of two events counts. The one to which our chance belongs does, and that stands before its number."""
     text = re.sub(r"^If (the idea|this) is right[:,]\s*| \(we say [^()]*\)", "", " ".join((lead.get("should") or "").split()))
+    if _MARKET_ODDS.search(text):                                   # here the chance is the event itself
+        return text
     begin = 0
     found = list(_CHANCE.finditer(text))
     if not any(m["b"] and abs(float(m["b"]) - (lead.get("p_happens") or 9)) <= .006 for m in found):

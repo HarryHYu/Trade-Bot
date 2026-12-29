@@ -721,6 +721,13 @@ counted:
   sure: nothing
   years: "2021-2026"
   report: "links.md"
+- id: taiwan_maker_sales_and_brand
+  event: "Monthly sales of a Taiwanese maker surprise clearly (shoes, clothes, network gear), and its American brand has not reported yet"
+  then: "+0.7% for the brand in 20 sessions in that direction, +0.1% after costs (668 cases, t 1.5). Over five sessions nothing. No trade."
+  n: 668
+  sure: nothing
+  years: "2018-2026"
+  report: "night_29.md"
 - id: trouble_at_a_customer_or_supplier
   event: "Trouble at one company; the idea is to short its supplier, customer, lender or landlord"
   then: "About 0% against the market on average: 24 of these shorts rose, 17 fell. High exposure alone did not help either."
@@ -1133,6 +1140,34 @@ counted:
   sure: nothing
   years: "2024-2026"
   report: ten_questions.md
+- id: report_a_week_late
+  event: "A US company brings its quarterly report 7 or more days later than the same report a year ago"
+  then: "0.8% behind similar shares in ten sessions (t 3.1, both halves), less than a short costs. In wild shares a second check found nothing (105 cases, 1.1% behind, as on false dates): no short, and no reason not to buy."
+  n: 2992
+  sure: leaning
+  years: "2018-2026"
+  report: "night_29.md"
+- id: first_year_over_in_profit
+  event: "A US listing that stands above its first close ends its first year (sellers then pay less tax on the gain)"
+  then: "2.1% behind similar shares in ten sessions, not proven (t 2.2, 1.0% without the best five). Below the first close: nothing."
+  n: 192
+  sure: leaning
+  years: "2018-2026"
+  report: "night_29.md"
+- id: laggard_before_yearly_meeting
+  event: "A US share that did badly for a year is bought 40 sessions before the yearly shareholder meeting ('they need good news before the vote')"
+  then: "Wrong: 1.5% behind similar shares (t -3.1), and laggards without a meeting did the same (-1.1%). No reason to buy."
+  n: 2910
+  sure: against
+  years: "2018-2026"
+  report: "night_29.md"
+- id: euro_moved_before_report
+  event: "The euro has moved 5%+ in 90 sessions and a US company that earns much abroad is about to report ('analysts have not caught up')"
+  then: "Nothing: -0.2% in 20 sessions from a week before the report (t -0.4, 14 quarters). Measured by how the share goes with the euro, a poor measure; sales by region were not tested."
+  n: 2292
+  sure: nothing
+  years: "2020-2026"
+  report: "night_29.md"
 - id: cash_takeover_gap
   event: "A US company has a signed cash takeover and trades 5%, 8% or 15% below the agreed price ('the gap is free money')"
   then: "A wide gap is no reason to buy: at 8%+ one deal in five was called off and the share then fell 43%, left +2.0% after costs (46 cases, t 0.5). Gap 2 to 5%: 6% called off, +0.6%. A price ABOVE the agreed one lost 2.2% (74 cases)."
@@ -1434,6 +1469,20 @@ counted:
   sure: nothing
   years: "2015-2026"
   report: "forced_sellers.md"
+- id: uk_watchdog_clock
+  event: "The British competition watchdog (CMA) has not decided on a takeover by its 25th working day"
+  then: "Since 2025 only 48% then pass without conditions (68% at the start; 214 cases). No short in it: five targets with a finding rose 6% on average, the big fall comes later, when a long inquiry begins. Do not buy the gap after day 25."
+  n: 214
+  sure: leaning
+  years: "2021-2026"
+  report: "night_29.md"
+- id: takeover_closing_overdue
+  event: "A US cash takeover has passed the closing time the company itself promised, and nobody says why"
+  then: "Next 20 sessions level with other open deals (0.1% behind, t 0.0, 34 cases; all overdue deals 0.9% behind, t 0.9, 63). 8 of 95 overdue ones fell through later. No trade either way."
+  n: 95
+  sure: leaning
+  years: "2015-2026"
+  report: "night_29.md"
 - id: rival_bid
   event: "A second bidder offers more for a company that already has a signed cash takeover"
   then: "Nothing left in the price: +0.7% on average in 28 sessions, bought two sessions after the rival's price; typical case -0.3%, 17 of 36 up."
@@ -1551,6 +1600,9 @@ habits:
 - text: "Ideas through a supplier, customer, lender, landlord or owner: the reason came true in 3 of 23, against 76 of 115 at the company in the news."
   n: 23
   report: "linked.md"
+- text: "Somebody else's event whose harm must show in OUR company's own numbers by a day came true once in 27 (a stranger expected 24%); where news about the other company is enough, 4 of 14. A paper that names both did not help."
+  n: 41
+  report: "night_29.md"
 - text: "Stopped production was over soon (battery plants after four days, ports within two weeks); no damage was found at the companies downstream."
   n: 2
   report: "linked.md"

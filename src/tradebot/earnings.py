@@ -27,14 +27,14 @@ RUNNING = threading.Lock()              # the run after a start and the daily on
 
 
 def calendar(days: int = 30) -> dict[str, dict[str, Any]]:
-    """Next report date per core ticker, from Nasdaq's free calendar. Cached once a day."""
+    """Next report date per core ticker, from Nasdaq's free calendar. Kept for three hours: the run at noon must see what was corrected since the one at six, or it buys after a report that is already out."""
     core = load_yaml("watchlist.yaml").get("core", {})
     today = dt.date.today()
     with session() as db:
         cached = kv_get(db, "earnings_cal")
     if cached:
         c = json.loads(cached)
-        if c.get("asof") == today.isoformat():
+        if utcnow() - dt.datetime.fromisoformat(c["asof"]) < dt.timedelta(hours=3):
             return c["rows"]
     rows: dict[str, dict[str, Any]] = {}
     answered, silent = 0, []
@@ -63,7 +63,7 @@ def calendar(days: int = 30) -> dict[str, dict[str, Any]]:
         log.error("the calendar of company reports did not answer for a single day; going on with the %s reports on file", len(rows))
     if not silent:                      # a day that did not answer is asked again at the next run: it may be the one with the report
         with session() as db:
-            kv_set(db, "earnings_cal", json.dumps({"asof": today.isoformat(), "rows": rows}))
+            kv_set(db, "earnings_cal", json.dumps({"asof": utcnow().isoformat(), "rows": rows}))
     return rows
 
 
@@ -160,7 +160,10 @@ Then compare: our numbers vs consensus, and our expected stock reaction vs the o
 A trade only has edge when we expect a move larger than options already price, in a direction we are
 confident about. Say 'no_view' when the evidence does not support a call; that is a valid and common answer.
 Interrogate the call with the checks (real_and_size, noticed, transmission, reversal, override, reaction).
-Write a concise note, then the structured fields."""
+Write a concise note. End it with these, one per line; another model copies them into a form and may add nothing:
+stance (beat, miss, inline, no_view); guidance (raise, maintain, cut, unknown); for each number you forecast: ours low, middle, high and the analysts' figure; earnings per share: ours and the
+analysts'; the share's move you expect the day after, in %, with its sign; your confidence that this direction is right, 0 to 1; for each check: pass, fail or unknown, and why.
+A number you do not have: write "none", never a guess."""
 
 
 class KPI(BaseModel):
@@ -222,7 +225,8 @@ def _tier(call: EarningsCall, implied_pct: float | None) -> str:
     """Small, or no trade. Until 29 December 2026 it also made "big" ones, three times the money, though no prediction of ours has been checked against a report yet."""
     if call.stance == "no_view" or not implied_pct or any(c.verdict == "fail" for c in call.checks):
         return "watch"
-    return "small" if call.confidence >= 0.6 and abs(call.expected_reaction_pct) >= 0.9 * max(implied_pct, 1.0) else "watch"
+    worth = abs(call.expected_reaction_pct) * (1.5 * call.confidence - .5)       # the order code asks for 1.5% after costs (execution._not_worth_its_costs): a calm share like Exxon was called a trade and then refused
+    return "small" if call.confidence >= 0.6 and abs(call.expected_reaction_pct) >= 0.9 * max(implied_pct, 1.0) and worth >= 1.8 else "watch"
 
 
 def _score(sym: str, p: Prediction) -> None:
@@ -245,7 +249,9 @@ def _score(sym: str, p: Prediction) -> None:
     if not act.reported:
         return
     came = date_in(act.report_date)
-    if came and 0 < abs((came - p.event_date).days) <= 10:                          # it came on another day than the last calendar we saw said
+    if came and abs((came - p.event_date).days) > 10:            # it found the report of the quarter before: no answer, tomorrow again
+        return
+    if came and came != p.event_date:                                               # it came on another day than the last calendar we saw said
         moved = reaction(sym, came, act.report_time)
     act.reaction_pct = act.reaction_pct if moved is None else moved                 # prices before what a model read somewhere
     if act.reaction_pct is None and waits:

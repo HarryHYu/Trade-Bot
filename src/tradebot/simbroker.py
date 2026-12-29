@@ -100,14 +100,18 @@ for _days, _at, _suffixes in (((_EVE,), None, ".T .KS .KQ .BK .JK .DE .MI .VI .S
     for _s in _suffixes.split():
         OFF.setdefault(_s, {}).update(dict.fromkeys(_days, _at))
 # February to December 2027 from the exchanges' own lists, read on 29 December 2026 (Hong Kong: circular CT/077/26; Taiwan with the two days on which it only settles; Sydney, London, Toronto, Euronext),
-# for Singapore, Tokyo and Korea from the public holidays, Frankfurt second hand. Missing: the early closes of December in most of Europe, the Nordic eves, and every market not named here: there an order
-# on a holiday finds no fresh price and waits (tradable_now), but a time stop may come a day early.
+# for Singapore, Tokyo, Korea, New Zealand, Malaysia, Indonesia and Helsinki from the public holidays; Shanghai, Frankfurt and Madrid from the exchange; Euronext's hour on the half days is last year's.
+# Missing: Switzerland, the eves in Stockholm and Copenhagen, India, Thailand, Brazil and every market not named here: there an order on a holiday finds no fresh price and waits (tradable_now), but a time stop
+# may come a day early.
 OFF_2027 = {
     ".HK": "0208 0209 0326 0329 0405 0513 0609 0701 0916 1001 1008 1227", ".TW .TWO": "0202 0203 0204 0205 0208 0209 0210 0301 0405 0406 0430 0609 0915 0928 1011 1025 1224 1231",
     ".KS .KQ": "0208 0209 0301 0503 0505 0513 0719 0816 0914 0915 0916 1004 1011 1227 1231", ".T": "0211 0223 0322 0429 0503 0504 0505 0719 0811 0920 0923 1011 1103 1123 1231",
     ".SI": "0208 0310 0326 0517 0520 0809 1028", ".AX": "0326 0329 0614 1227 1228", ".L .IL": "0326 0329 0503 0531 0830 1227 1228", ".IR": "0326 0329 0503 1227 1228",
-    ".PA .AS .BR .LS .MI": "0326 0329", ".OL": "0325 0326 0329 0506 0517", ".ST .CO .HE": "0326 0329 0506", ".DE": "0326 0329 1224 1231", ".TO .V .NE .CN": "0215 0326 0524 0701 0802 0906 1011 1227 1228"}
-EARLY_2027 = {".HK": ("0205 1224 1231", dt.time(12, 0)), ".AX": ("1224 1231", dt.time(14, 10)), ".L .IL": ("1224 1231", dt.time(12, 30)), ".TO .V .NE .CN": ("1224", dt.time(13, 0)), ".OL": ("0324", dt.time(13, 10))}
+    ".PA .AS .BR .LS .MI .MC": "0326 0329", ".OL": "0325 0326 0329 0506 0517 1224", ".ST .CO": "0326 0329 0506", ".HE": "0326 0329 0506 0625 1206 1224 1231",
+    ".SS .SZ": "0205 0208 0209 0210 0211 0212 0405 0503 0504 0505 0609 0915 1001 1004 1005 1006 1007", ".NZ": "0208 0326 0329 0426 0607 0625 1025 1227 1228",
+    ".KL": "0122 0201 0208 0224 0310 0311 0517 0520 0607 0608 0816 0831 0916 1028", ".JK": "0105 0205 0308 0309 0310 0311 0312 0315 0325 0326 0506 0517 0518 0519 0520 0601 0817 1224", ".DE": "0326 0329 1224 1231", ".TO .V .NE .CN": "0215 0326 0524 0701 0802 0906 1011 1227 1228"}
+EARLY_2027 = {".HK": ("0205 1224 1231", dt.time(12, 0)), ".AX": ("1224 1231", dt.time(14, 10)), ".L .IL": ("1224 1231", dt.time(12, 30)),
+              ".IR": ("1224 1231", dt.time(12, 35)), ".PA .AS .BR": ("1224 1231", dt.time(14, 5)), ".MC": ("1224 1231", dt.time(14, 0)), ".LS": ("1224 1231", dt.time(13, 5)), ".TO .V .NE .CN": ("1224", dt.time(13, 0)), ".OL": ("0324", dt.time(13, 10))}
 for _suffixes, _list, _at in [(k, v, None) for k, v in OFF_2027.items()] + [(k, v, at) for k, (v, at) in EARLY_2027.items()]:
     for _s in _suffixes.split():
         OFF.setdefault(_s, {}).update({dt.date(2027, int(x[:2]), int(x[2:])): _at for x in _list.split()})
