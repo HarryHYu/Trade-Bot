@@ -161,3 +161,23 @@ def test_a_bet_called_off_at_the_opening_does_not_vanish_without_a_word(world, m
         assert "Called off: **Name of 3317.HK**, that it falls. Why: borrowing costs 140% a year by now, the rule allows 100%" in text and "OLD" not in text
     assert "called off at the opening" in got[page.MORE]
 
+
+def test_one_line_for_each_company_and_the_real_reason_in_plain_words(world, monkeypatch):  # noqa: F811
+    """On 29 December 2026 the page said "Why: its idea was dropped" three times, and one company stood there twice."""
+    monkeypatch.setattr(market, "called", lambda s: f"Name of {s}")
+    with db.session() as s:
+        put = lambda i, tk, note, side="sell", state="canceled": s.add(db.Proposal(thesis_id=i, symbol=tk, side=side, qty=1, entry_ref_price=1, notional=100, state=state, client_order_id=f"c{i}", note=note))
+        for i, tk in ((90, "3317.HK"), (91, "3317.HK"), (92, "DGXX"), (93, "CCOI"), (94, "NEW"), (95, "NEW")):
+            s.add(db.Thesis(id=i, ticker=tk, driver="d", mechanism="", direction="short", probability=.5, expected_move_pct=5, horizon_days=10, tier="small"))
+        put(90, "3317.HK", "its idea was dropped")
+        put(91, "3317.HK", "cannot be borrowed: 0 shares available at Interactive Brokers")
+        put(92, "DGXX", "its idea was dropped meanwhile", "buy")
+        put(93, "CCOI", "its idea was dropped")
+        put(94, "NEW", "price moved")
+        put(95, "NEW", "", state="filled")
+        for i, why in ((90, "replaced"), (92, "The contracts start in June, not in January.")):
+            db.log_decision(s, "thesis_killed", i, reason=why)
+    text = page.build()["README.md"]
+    lines = [x for x in text.splitlines() if x.startswith(("- Called off", "- Dropped by us"))]
+    assert lines == ["- Dropped by us: **Name of DGXX**, that it rises. Why: the contracts start in June, not in January.",
+                     "- Called off: **Name of 3317.HK**, that it falls. Why: nobody lent its shares that day, and only borrowed shares can be bet on a fall"]

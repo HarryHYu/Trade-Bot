@@ -34,6 +34,7 @@ def calendar(days: int = 30) -> dict[str, dict[str, Any]]:
         if c.get("asof") == today.isoformat():
             return c["rows"]
     rows: dict[str, dict[str, Any]] = {}
+    answered = 0
     for i in range(days):
         d = today + dt.timedelta(days=i)
         if d.weekday() >= 5:
@@ -41,16 +42,61 @@ def calendar(days: int = 30) -> dict[str, dict[str, Any]]:
         try:
             r = httpx.get("https://api.nasdaq.com/api/calendar/earnings", params={"date": d.isoformat()},
                           headers=UA, timeout=20).json()
+            listed = (r.get("data") or {}).get("rows") or []
         except Exception:
             continue
-        for row in (r.get("data") or {}).get("rows") or []:
+        answered += 1
+        for row in listed:
             if row["symbol"] in core and row["symbol"] not in rows:
                 rows[row["symbol"]] = {"date": d.isoformat(), "time": row.get("time"),
                                        "eps_forecast": row.get("epsForecast"), "n_estimates": row.get("noOfEsts"),
                                        "quarter": row.get("fiscalQuarterEnding"), "last_year_eps": row.get("lastYearEPS")}
+    if not answered:                    # an empty calendar would look like a quiet month: said aloud, and asked again at the next run
+        raise RuntimeError("the calendar of company reports did not answer for a single day")
     with session() as db:
         kv_set(db, "earnings_cal", json.dumps({"asof": today.isoformat(), "rows": rows}))
     return rows
+
+
+def usual_move(symbol: str) -> dict[str, Any] | None:
+    """Stand-in when nobody shows us option prices: the largest one-day move of each of the last four quarters, averaged. That day is mostly the day of the report. On 23,809
+    reports since 2023 it was about a third above the real average move, so it asks for a little more edge, not less. Until 29 December 2026 the stand-in was 8% for everybody:
+    Roblox moves 18% on its reports, AppLovin 19%, Exxon under 2%."""
+    try:
+        c = [b["c"] for b in market.bars(symbol, "1y")]
+    except Exception as e:
+        log.warning("no prices for the usual move of %s: %s", symbol, type(e).__name__)
+        return None
+    moves = [abs(b / a - 1) * 100 for a, b in zip(c, c[1:]) if a]
+    if len(moves) < 200:
+        return None
+    n = len(moves) // 4
+    return {"implied_move_pct": round(sum(max(moves[i * n:(i + 1) * n]) for i in range(4)) / 4, 1),
+            "how": "no option quotes: the largest one-day move of each of the last four quarters, averaged"}
+
+
+def trade_days(event: dt.date, time: str | None) -> tuple[dt.date, dt.date]:
+    """The opening at which a bet on the report begins, and the one at which it ends: the last one before the report, and the first after a full day of trading on it. When the hour is
+    not known, both ways are covered. Before, the order went in as soon as the prediction was made, up to a week early, and the time stop could sell it before the report."""
+    from .market import _holidays, sessions_later
+    before = event - dt.timedelta(days=1)
+    while before.weekday() > 4 or before in _holidays(before.year):
+        before -= dt.timedelta(days=1)
+    after_close = "after" in (time or "")
+    return event if after_close else before, sessions_later(event, 1 if "pre" in (time or "") else 2)
+
+
+def _promise(sym: str, call: EarningsCall, event: dt.date) -> dict[str, Any]:
+    """What the report has to show if we are right, in the number on which we differ most from the others. The share price is not it."""
+    up = call.expected_reaction_pct > 0
+    ours = [(k.ours_mid / k.consensus - 1, k.name, k.ours_mid, k.consensus) for k in call.kpis if k.consensus and (k.ours_mid > k.consensus) == up and k.ours_mid != k.consensus]
+    if call.eps_mid is not None and call.eps_consensus and call.eps_mid != call.eps_consensus and (call.eps_mid > call.eps_consensus) == up:
+        ours.append(((call.eps_mid - call.eps_consensus) / abs(call.eps_consensus), "earnings per share", call.eps_mid, call.eps_consensus))
+    if not ours:
+        return {}
+    _, name, mid, others = max(ours, key=lambda x: abs(x[0]))
+    return {"should": f"{sym}'s report of {event} shows {name} {'above' if up else 'below'} {others:g}, which is what others expect (we say {mid:g})", "by": event.isoformat(),
+            "p_happens": round(call.confidence, 2)}
 
 
 def implied_move(symbol: str, event: dt.date) -> dict[str, Any] | None:
@@ -125,7 +171,7 @@ class Actual(BaseModel):
 
 def _predict(sym: str, cfg: dict[str, Any], cal: dict[str, Any], event: dt.date) -> tuple[EarningsCall, str, Any]:
     s = get_settings()
-    im = implied_move(sym, event)
+    im = implied_move(sym, event) or usual_move(sym)
     ensure_security(sym, cfg.get("type", "_default"))
     user = (f"Today is {utcnow():%d %B %Y}. COMPANY {sym}, reports {event} ({cal.get('time')}), quarter {cal.get('quarter')}.\n"
             f"Consensus EPS {cal.get('eps_forecast')} from {cal.get('n_estimates')} estimates; last year {cal.get('last_year_eps')}.\n"
@@ -139,16 +185,10 @@ def _predict(sym: str, cfg: dict[str, Any], cal: dict[str, Any], event: dt.date)
 
 
 def _tier(call: EarningsCall, implied_pct: float | None) -> str:
-    if call.stance == "no_view" or any(c.verdict == "fail" for c in call.checks):
+    """Small, or no trade. Until 29 December 2026 it also made "big" ones, three times the money, though no prediction of ours has been checked against a report yet."""
+    if call.stance == "no_view" or not implied_pct or any(c.verdict == "fail" for c in call.checks):
         return "watch"
-    edge = abs(call.expected_reaction_pct) / max(implied_pct or 8.0, 1.0)
-    if call.confidence >= 0.75 and edge >= 1.5:
-        return "big"
-    if call.confidence >= 0.65 and edge >= 1.1:
-        return "standard"
-    if call.confidence >= 0.6 and edge >= 0.9:
-        return "small"
-    return "watch"
+    return "small" if call.confidence >= 0.6 and abs(call.expected_reaction_pct) >= 0.9 * max(implied_pct, 1.0) else "watch"
 
 
 def _score(sym: str, p: Prediction) -> None:
@@ -188,6 +228,35 @@ def _score(sym: str, p: Prediction) -> None:
          f"({'right' if score['direction_right'] else 'wrong'} direction)", topic="Research")
 
 
+def _bet(prediction_id: int, c: dict[str, Any]) -> int | None:
+    """The trade on a prediction, made in the hours before the last opening ahead of the report."""
+    from . import execution, recorder, simbroker
+    with session() as db:
+        p = db.get(Prediction, prediction_id)
+        sym, event, pay = p.ticker, p.event_date, dict(p.payload or {})
+    first, out = trade_days(event, c.get("time"))
+    start = simbroker.session_start(sym)
+    if pay.get("tier", "watch") == "watch" or pay.get("thesis_id") or start is None or start.date() != first or utcnow() >= start:
+        return None
+    call = EarningsCall.model_validate(pay)
+    implied = (pay.get("implied") or {}).get("implied_move_pct")
+    with session() as db:
+        th = Thesis(ticker=sym, security_type=load_yaml("watchlist.yaml").get("core", {}).get(sym, {}).get("type", "_default"),
+                    driver=f"Earnings {event}: we expect {call.stance}, {call.expected_reaction_pct:+.0f}% where {implied}% is usual or priced in", mechanism=call.summary,
+                    direction="long" if call.expected_reaction_pct > 0 else "short", probability=call.confidence, expected_move_pct=abs(call.expected_reaction_pct),
+                    horizon_days=(out - first).days + 1, tier=pay["tier"], checks=[x.model_dump() for x in call.checks], catalysts=[f"earnings {event} {c.get('time')}"],
+                    kill_criteria=["the report is put off"], summary=call.summary, situation_snapshot=profile_context(sym),
+                    meta={"source": "earnings", "hedge_idea": call.trade_idea, "earnings_prediction": prediction_id, "enter": "next_open", "out": out.isoformat(), "claim": _promise(sym, call, event)})
+        db.add(th)
+        db.flush()
+        db.get(Prediction, prediction_id).payload = pay | {"thesis_id": th.id}
+        log_decision(db, "thesis_opened", th.id, tier=pay["tier"], ticker=sym, summary=call.summary, source="earnings")
+        new = th.id
+    recorder.on_thesis(new)
+    execution.propose(new)
+    return new
+
+
 def run_protocol() -> None:
     from .telegram import send
     core = load_yaml("watchlist.yaml").get("core", {})
@@ -216,33 +285,18 @@ def run_protocol() -> None:
                 row = db.get(Prediction, p.id)
                 row.payload = call.model_dump() | {"implied": im, "tier": tier, "note": note[:20000]}
                 row.stage = "predicted"
-                if tier != "watch":
-                    th = Thesis(ticker=sym, security_type=core.get(sym, {}).get("type", "_default"),
-                                driver=f"Earnings {event}: we expect {call.stance}, {call.expected_reaction_pct:+.0f}% vs implied "
-                                       f"{(im or {}).get('implied_move_pct')}%", mechanism=call.summary,
-                                direction="long" if call.expected_reaction_pct > 0 else "short",
-                                probability=call.confidence, expected_move_pct=abs(call.expected_reaction_pct),
-                                horizon_days=max(days + 2, 3), tier=tier, checks=[x.model_dump() for x in call.checks],
-                                catalysts=[f"earnings {event} {c.get('time')}"], kill_criteria=["report passes"],
-                                summary=call.summary, situation_snapshot=profile_context(sym),
-                                meta={"hedge_idea": call.trade_idea, "earnings_prediction": p.id})
-                    db.add(th)
-                    db.flush()
-                    new_thesis = th.id
-                else:
-                    new_thesis = None
                 log_decision(db, "earnings_predicted", sym, tier=tier, stance=call.stance)
-            from . import execution, recorder
+            from . import recorder
             recorder.on_earnings_call(p.id)
-            if new_thesis:
-                recorder.on_thesis(new_thesis)
-                execution.propose(new_thesis)
             kp = "; ".join(f"{k.name} {k.ours_mid:g} vs {k.consensus}" for k in call.kpis)
             send(f"EARNINGS CALL {sym} ({event}, {days}d): {call.stance.upper()} guidance {call.guidance}\n"
                  f"Expect {call.expected_reaction_pct:+.1f}% vs implied {(im or {}).get('implied_move_pct')}%  "
                  f"conf {call.confidence:.0%}  tier {tier}\nKPIs: {kp}\nTrade: {call.trade_idea}\n\n{call.summary}",
                  topic="Research")
-        elif p is not None and p.stage == "predicted" and days <= 1:
+            _bet(p.id, c)                # the report may be tomorrow already
+        elif p is not None and p.stage in ("predicted", "frozen"):       # frozen the day before, and a report after the close is bet on that same day
+            _bet(p.id, c)
+        if p is not None and p.stage == "predicted" and days <= 1:
             with session() as db:
                 row = db.get(Prediction, p.id)
                 row.stage, row.frozen_at = "frozen", utcnow()

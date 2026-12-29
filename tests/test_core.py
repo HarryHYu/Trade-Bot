@@ -49,7 +49,7 @@ def test_earnings_tier_needs_edge_over_implied_move():
     mk = lambda conf, move, stance="beat": earnings.EarningsCall(
         stance=stance, guidance="raise", kpis=[], eps_mid=None, eps_consensus=None,
         expected_reaction_pct=move, confidence=conf, checks=checks, trade_idea="", summary="")
-    assert earnings._tier(mk(0.8, 25), 14) == "big"
+    assert earnings._tier(mk(0.8, 25), 14) == "small"      # until our predictions have been checked against reports
     assert earnings._tier(mk(0.8, 10), 14) == "watch"      # expecting less than options already price
     assert earnings._tier(mk(0.9, 30, "no_view"), 14) == "watch"
 

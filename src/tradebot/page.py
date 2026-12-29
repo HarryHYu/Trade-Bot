@@ -155,12 +155,29 @@ def _owns() -> list[str]:
     return [*out, ""]
 
 
+DROPPED = "its idea was dropped"
+CALLED_OFF = ((re.compile(r"cannot be borrowed: 0 shares.*|only [\d,]+ shares to borrow.*"), "nobody lent its shares that day, and only borrowed shares can be bet on a fall"),
+              (re.compile(r"no list of shares to borrow.*"), "the list of shares that can be borrowed did not come"),
+              (re.compile(r"cannot be sold short: .*"), "bets on a fall are not possible in this share"))
+
+
 def _fell_through(days: int = 4) -> list[str]:
-    """Orders called off at the opening. The first Hong Kong short of the year vanished from this page without a word on 29 December 2026."""
+    """Orders called off at the opening. The first Hong Kong short of the year vanished from this page without a word on 29 December 2026. One line for each company, and
+    what we dropped ourselves says why: "its idea was dropped" told nobody anything."""
     with session() as db:
         rows = db.scalars(select(Proposal).where(Proposal.state == "canceled", Proposal.role == "main", Proposal.note != "", Proposal.created_at >= utcnow() - dt.timedelta(days=days))
-                          .order_by(Proposal.id.desc()).limit(5)).all()
-        return [f"- Called off: **{_t(market.called(p.symbol))}**, that it {_bet(p.side == 'sell')}. Why: {_t(p.note, 220)}" for p in rows]
+                          .order_by(Proposal.id.desc()).limit(20)).all()
+        held = set(db.scalars(select(Proposal.symbol).where(Proposal.role == "main", Proposal.state.in_(("approved", "submitted", "filled")))))
+        said: dict[str, tuple[bool, str, str]] = {}
+        for p in rows:
+            why, ours = p.note, p.note.startswith(DROPPED)
+            if ours:
+                last = db.scalars(select(Decision).where(Decision.kind == "thesis_killed", Decision.ref == str(p.thesis_id)).order_by(Decision.id.desc()).limit(1)).first()
+                why = str((last.payload or {}).get("reason") or "") if last else ""
+            why = next((plain_ for bad, plain_ in CALLED_OFF if bad.fullmatch(why)), why)
+            if why and p.symbol not in held and (p.symbol not in said or said[p.symbol][0] and not ours):       # what stopped an order counts more than what we dropped before
+                said[p.symbol] = (ours, _bet(p.side == "sell"), why)
+    return [f"- {'Dropped by us' if ours else 'Called off'}: **{_t(market.called(tk))}**, that it {bet}. Why: {_half(why, 220) if ours else _t(why, 220)}" for tk, (ours, bet, why) in list(said.items())[:5]]
 
 
 def _soon() -> list[str]:
