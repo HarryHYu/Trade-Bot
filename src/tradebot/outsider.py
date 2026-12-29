@@ -77,10 +77,15 @@ def gap(lead: dict[str, Any]) -> float:
     return round(abs(lead["p_happens"] - lead["outsider"]), 3) if lead.get("p_happens") and lead.get("outsider") is not None else 0.0
 
 
+def _own(lead: dict[str, Any]) -> bool:
+    """Is the chance the one for this very event? What the readers threw away before 29 December 2026 carries the average of two chances for two different events (readers.claim)."""
+    return not (lead["stance"] == "rejected" and lead.get("source") in ("readers", "cards") and lead["flagged"] < "2026-12-29")
+
+
 def score(leads: list[dict[str, Any]] | None = None) -> dict[str, Any]:
     """The promises on which the two are apart. `edge`: how much more often than the outsider expected things went the way we said, up or down. 0: we know nothing more; as much as `gap`: we were
     right and the outsider was not."""
-    both = [l for l in (ledger.load("leads") if leads is None else leads) if l.get("p_happens") and l.get("outsider") is not None]
+    both = [l for l in (ledger.load("leads") if leads is None else leads) if l.get("p_happens") and l.get("outsider") is not None and _own(l)]
     apart = [l for l in both if gap(l) >= APART]
     done = [(l["p_happens"], l["outsider"], bool(ok)) for l in apart if l.get("judgement") and (ok := ledger.came_true(l["judgement"])) is not None]
     mean = lambda v: sum(v) / len(v) if v else None

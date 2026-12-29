@@ -72,6 +72,13 @@ def test_the_page_compares_only_what_was_checked(desk):
     assert outsider.score()["edge"] == pytest.approx(0) and "did not go our way more often" in outsider.line()
 
 
+def test_blurred_chances_do_not_count(desk):
+    """Until 29 December 2026 a card that was thrown away got the average of both readers' chances, although each had named an event of his own."""
+    rows = [lead(1, outsider=.4), lead(2, outsider=.4, stance="rejected", source="cards"), lead(3, outsider=.4, stance="rejected", source="opus"), lead(4, outsider=.4, stance="long", source="cards"),
+            lead(5, outsider=.4, stance="rejected", source="cards", flagged="2026-12-29"), lead(6, outsider=.4, stance="rejected", source="readers")]
+    assert outsider.score(rows)["n"] == 4 == outsider.score(rows)["apart"]
+
+
 def test_what_we_kept_is_checked_first_and_then_what_we_and_the_outsider_see_differently(desk):
     ledger.save("leads", [lead(1, stance="rejected", outsider=.69, by="2026-12-01"), lead(2, stance="rejected", outsider=.2, by="2026-12-20"), lead(3, stance="rejected", by="2026-12-02"), lead(4, by="2026-12-28"),
                           lead(5, stance="rejected", outsider=.6, by="2026-12-10"), lead(6, by="2026-12-30"), lead(7, by="2026-12-01", judgement={"signal": "failed"})])

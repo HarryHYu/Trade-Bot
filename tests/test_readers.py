@@ -371,7 +371,7 @@ def test_a_share_price_is_no_event(text, only):
 
 def test_what_we_promised_is_an_event_of_a_reader_on_the_same_side():
     price, event = dict(should_happen="The stock closes above $5.33 by mid-January", p_happens=.8), dict(should_happen="Hestia files an amended 13D naming directors", p_happens=.4)
-    assert readers.claim(rd(**event), rd(**price)) == dict(should=event["should_happen"], by="2027-01-15", p_happens=.6)
+    assert readers.claim(rd(**event), rd(**price)) == dict(should=event["should_happen"], by="2027-01-15", p_happens=.4)           # the .8 belongs to a share price
     assert readers.claim(rd(**price), rd(**event))["should"] == event["should_happen"]
     assert readers.claim(rd(**price), rd(direction="short", **event)) == {} == readers.claim(rd(**price), rd(**price))
     assert readers.claim(rd(**event), rd(direction="short", **event))["p_happens"] == .4 and rd(p_happens=62).p_happens == .62

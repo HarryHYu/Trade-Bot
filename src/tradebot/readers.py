@@ -73,12 +73,12 @@ def no_event(text: str) -> bool:
 
 
 def claim(a: Any, b: Any) -> dict[str, Any]:
-    """What we said would happen, whatever the price does: this is what an idea is judged by. The first reader's word, the second's if the first only named a price."""
+    """What we said would happen, whatever the price does: this is what an idea is judged by. The first reader's word and chance, the second's if the first only named a price."""
     from .cards import date_in
     both = [a, b] if a.direction == b.direction else [a]        # the other one's event would speak for the opposite trade
     for r in both:
         if len(r.should_happen.strip()) >= 20 and not price_only(r.should_happen) and not no_event(r.should_happen):
-            return dict(should=r.should_happen[:300], by=str(date_in(r.by_date) or ""), p_happens=round(sum(x.p_happens for x in both) / len(both), 3))
+            return dict(should=r.should_happen[:300], by=str(date_in(r.by_date) or ""), p_happens=round(r.p_happens, 3))       # until 29 December 2026 the average of both readers' chances, although each means an event of his own
     return {}
 
 

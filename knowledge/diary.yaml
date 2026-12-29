@@ -64,7 +64,7 @@ diary:
     who: hand
     title: "Who guesses better: our readers or somebody who never saw the idea?"
     rule: "For every line of knowledge/replay/2026-12/outsider.json that is due, fill in whether it happened. Count only the lines on which the two numbers are 10 points or more apart (36 of 81), and there how much more often than the outsider expected things went the way we said. 30 or more checked and 5 points or less: use the middle of the two numbers. 15 points or more: we know something. In between: count on. Since 29 December the bot asks a small model for every promise by itself (outsider.py, field `outsider` in leads.json): count that one too, it covers every promise made since."
-    known: "89 comparable promises: ours 67% on average, the outsider's 58%. Eight more are not blind and do not count: L2243, L2067, L2076, L2459, L2513, L2114, L2343, L2434."
+    known: "89 comparable promises: ours 67% on average, the outsider's 58%. Eight more are not blind and do not count: L2243, L2067, L2076, L2459, L2513, L2114, L2343, L2434. Found on 29 December: 71 of them (source cards, thrown away before that day) carry the average of two readers' chances for two different events, so our side is blurred. They are a side note; what counts are the promises made from 29 December on."
   - id: earnings-judged
     day: 2027-02-19
     who: hand
