@@ -1,62 +1,60 @@
 {
- "at": "2026-12-29T00:02:49",
- "started": "2026-12-29T00:00:50",
- "code": "d4bc56b3ee",
+ "at": "2026-12-29T00:32:36",
+ "started": "2026-12-29T00:30:36",
+ "code": "5f5923acae",
  "items_24h": {
-  "notices/AU": 304,
-  "notices/HK": 288,
-  "news/consumer-heat": 145,
+  "notices/AU": 306,
+  "notices/HK": 289,
+  "news/consumer-heat": 146,
   "notices/FR": 131,
   "notices/NORDIC": 130,
-  "notices/JP": 113,
-  "news/strikes": 91,
-  "news/supply-shocks": 86,
+  "notices/JP": 114,
+  "news/strikes": 92,
+  "news/supply-shocks": 84,
   "news/cyber": 63,
-  "gnews-oil": 60,
-  "news/Hong Kong AI shares lock-up January 2027": 58,
-  "news/oil-supply": 56,
+  "gnews-oil": 59,
+  "news/Hong Kong AI shares lock-up January 2027": 59,
+  "news/oil-supply": 55,
   "news/Turing AI data Chinese labs": 54,
-  "news/trade-rules": 51,
   "news/Cogent Communications asset sale": 50,
+  "news/trade-rules": 50,
   "news/chips": 49,
   "notices/TW": 45,
   "notices/NO": 42,
   "news/recalls": 41,
   "sec/8-K": 40,
-  "gnews-roblox": 37,
+  "gnews-roblox": 39,
   "news/UKMTO tanker struck Hormuz": 35,
   "notices/KR": 34,
   "news/AfterQuery China sales": 33,
   "news/UKMTO tanker struck": 33
  },
  "leads_24h": {
-  "analysis/new": 1,
-  "analysis/reviewed": 4,
+  "analysis/reviewed": 5,
   "data/reviewed": 2,
   "emergency/dismissed": 4,
   "evaluated/dismissed": 8,
-  "evaluated/filtered": 6,
-  "evaluated/new": 1,
+  "evaluated/filtered": 7,
+  "evaluated/new": 3,
   "filing/reviewed": 4,
-  "official/new": 29,
-  "official/reviewed": 106,
+  "official/reviewed": 135,
   "recap_or_promo/reviewed": 1,
   "rumour/reviewed": 20,
   "witness/reviewed": 4
  },
  "decisions_24h": {
   "armed": 2,
-  "card_joined": 72,
-  "card_made": 141,
+  "card_joined": 61,
+  "card_made": 146,
   "card_read": 24,
-  "card_repeat": 16,
+  "card_repeat": 23,
   "emergency_check": 7,
   "evaluated": 32,
   "fast_lane": 4,
   "hedge": 2,
   "inbox_imported": 31,
   "lead_dismissed": 12,
-  "looked_back": 12,
+  "looked_back": 15,
   "proposal_blocked": 1,
   "proposed": 6,
   "read_twice": 25,
@@ -70,15 +68,15 @@
  "spend_24h": {
   "direct": [
    11,
-   1.197
+   1.231
   ],
   "dossier": [
-   193,
-   0.272
+   190,
+   0.288
   ],
   "evaluate": [
    32,
-   1.272
+   1.349
   ],
   "evaluate_emergency": [
    7,
@@ -89,12 +87,12 @@
    0.0
   ],
   "explore": [
-   1447,
-   3.732
+   1517,
+   4.0
   ],
   "explore_lookup": [
-   258,
-   1.013
+   216,
+   0.711
   ],
   "fund_rights": [
    10,
@@ -126,7 +124,7 @@
   ],
   "research": [
    8,
-   5.295
+   5.406
   ],
   "research_fast": [
    4,
@@ -141,66 +139,98 @@
    0.026
   ],
   "triage": [
-   2432,
-   0.644
+   2440,
+   0.647
   ]
  },
  "items_1h": {
-  "notices/AU": 14,
-  "news/UKMTO tanker struck Hormuz": 8,
+  "news/UKMTO tanker struck Hormuz": 6,
   "news/consumer-heat": 6,
-  "news/supply-shocks": 6,
+  "notices/AU": 5,
+  "gnews-roblox": 4,
   "news/Cogent Communications asset sale": 4,
-  "news/oil-supply": 4,
   "notices/HK": 4,
-  "gnews-roblox": 3,
-  "news/Anthropic covered interest TeraWulf": 2,
-  "news/UKMTO tanker struck": 2,
+  "evaluator": 3,
+  "news/recalls": 3,
+  "news/supply-shocks": 3,
+  "news/IREN sales agreement increase": 2,
+  "news/Oracle 10-Q financing": 2,
+  "news/biotech": 2,
+  "news/chips": 2,
   "news/cyber": 2,
   "news/diesel crack spread": 2,
-  "news/recalls": 2,
+  "news/oil-supply": 2,
+  "news/strikes": 2,
   "gnews-oil": 1,
+  "news/Applied Digital Delta Forge notes priced": 1,
   "news/Cogent Communications CCOI refinancing": 1,
   "news/Core Scientific equity offering": 1,
   "news/Core Scientific project bond pricing": 1,
   "news/CoreWeave bonds / CoreWeave CDS": 1,
   "news/CoreWeave loan launch": 1,
-  "news/CoreWeave missed payment": 1,
-  "news/CoreWeave term loan priced": 1,
-  "news/David Jones preferred bidder": 1,
-  "news/FOMC December 9 hike": 1,
-  "news/Gigabyte Entity List": 1,
-  "news/Hormuz reopening agreement": 1
+  "news/CoreWeave missed payment": 1
  },
  "leads_1h": {
-  "official/new": 8
+  "evaluated/dismissed": 1,
+  "evaluated/new": 3,
+  "official/reviewed": 2
  },
  "decisions_1h": {
-  "inbox_imported": 7,
-  "thesis_killed": 1
+  "card_joined": 1,
+  "card_made": 14,
+  "card_repeat": 7,
+  "evaluated": 1,
+  "inbox_imported": 4,
+  "lead_dismissed": 1,
+  "looked_back": 3,
+  "watch_rechecked": 1
  },
  "spend_1h": {
+  "direct": [
+   1,
+   0.12
+  ],
+  "dossier": [
+   28,
+   0.043
+  ],
+  "evaluate": [
+   1,
+   0.103
+  ],
   "explore": [
-   15,
-   0.065
+   179,
+   0.563
+  ],
+  "explore_lookup": [
+   65,
+   0.124
+  ],
+  "research": [
+   1,
+   0.627
   ],
   "selftest": [
    7,
    0.057
   ],
+  "thesis_extract": [
+   1,
+   0.002
+  ],
   "triage": [
-   70,
-   0.02
+   58,
+   0.017
   ]
  },
- "untriaged": 0,
+ "untriaged": 1,
  "missions_24h": {
-  "done": 192
+  "done": 188
  },
  "missions_waiting": 0,
  "opus_queue": {
-  "waiting": 1,
-  "oldest_hours": 3.6,
+  "waiting": 3,
+  "oldest_hours": 0.1,
   "in_work": 0
  },
  "health": {},
@@ -224,7 +254,8 @@
   },
   "hk_dividends_seen": {
    "0398.HK 2027-01-07": "6.2%: too little traded",
-   "3316.HK 2027-01-12": "4.8%: too little traded"
+   "3316.HK 2027-01-12": "4.8%: too little traded",
+   "1373.HK 2027-01-08": "4.9%: too little traded"
   },
   "orders_to_make": {}
  },
@@ -402,40 +433,40 @@
  ],
  "allowance_usd": {
   "day": 27.95,
-  "left": 27.83,
+  "left": 26.31,
   "readers": 5.59,
-  "explore": 6.92,
-  "evaluate": 1.96,
-  "research": 10.62,
+  "explore": 6.14,
+  "evaluate": 1.85,
+  "research": 9.99,
   "review": 1.4
  },
  "cards_24h": {
-  "made": 141,
+  "made": 146,
   "by": {
    "sonnet": 33,
-   "free": 32,
-   "link": 21,
-   "security": 11,
    "event": 28,
-   "chain": 16
+   "free": 37,
+   "chain": 17,
+   "security": 10,
+   "link": 21
   },
   "now": {
-   "read": 86,
-   "out": 45,
-   "unread": 2,
-   "new": 7,
-   "ready": 1
+   "read": 79,
+   "out": 51,
+   "unread": 4,
+   "new": 3,
+   "ready": 9
   },
   "empty": {
-   "size": 44,
-   "link": 10,
-   "settles": 12,
    "source": 9,
-   "seen": 7
+   "size": 44,
+   "seen": 7,
+   "link": 10,
+   "settles": 12
   },
-  "waiting": 1
+  "waiting": 9
  },
- "borrow_list": 19079,
+ "borrow_list": 19069,
  "borrow_lists_abroad": {
   "HK": 701,
   "T": 516,
