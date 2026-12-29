@@ -1,29 +1,29 @@
 {
- "at": "2026-12-28T23:52:30",
- "started": "2026-12-28T23:50:30",
- "code": "b0d7ed18c4",
+ "at": "2026-12-29T00:02:49",
+ "started": "2026-12-29T00:00:50",
+ "code": "d4bc56b3ee",
  "items_24h": {
   "notices/AU": 304,
-  "notices/HK": 285,
-  "news/consumer-heat": 146,
+  "notices/HK": 288,
+  "news/consumer-heat": 145,
   "notices/FR": 131,
   "notices/NORDIC": 130,
   "notices/JP": 113,
   "news/strikes": 91,
   "news/supply-shocks": 86,
-  "news/cyber": 62,
+  "news/cyber": 63,
   "gnews-oil": 60,
   "news/Hong Kong AI shares lock-up January 2027": 58,
   "news/oil-supply": 56,
-  "news/Turing AI data Chinese labs": 53,
+  "news/Turing AI data Chinese labs": 54,
   "news/trade-rules": 51,
   "news/Cogent Communications asset sale": 50,
   "news/chips": 49,
   "notices/TW": 45,
   "notices/NO": 42,
-  "news/recalls": 40,
+  "news/recalls": 41,
   "sec/8-K": 40,
-  "gnews-roblox": 38,
+  "gnews-roblox": 37,
   "news/UKMTO tanker struck Hormuz": 35,
   "notices/KR": 34,
   "news/AfterQuery China sales": 33,
@@ -38,7 +38,7 @@
   "evaluated/filtered": 6,
   "evaluated/new": 1,
   "filing/reviewed": 4,
-  "official/new": 28,
+  "official/new": 29,
   "official/reviewed": 106,
   "recap_or_promo/reviewed": 1,
   "rumour/reviewed": 20,
@@ -46,15 +46,15 @@
  },
  "decisions_24h": {
   "armed": 2,
-  "card_joined": 73,
-  "card_made": 142,
+  "card_joined": 72,
+  "card_made": 141,
   "card_read": 24,
   "card_repeat": 16,
   "emergency_check": 7,
   "evaluated": 32,
   "fast_lane": 4,
   "hedge": 2,
-  "inbox_imported": 30,
+  "inbox_imported": 31,
   "lead_dismissed": 12,
   "looked_back": 12,
   "proposal_blocked": 1,
@@ -73,8 +73,8 @@
    1.197
   ],
   "dossier": [
-   204,
-   0.28
+   193,
+   0.272
   ],
   "evaluate": [
    32,
@@ -89,12 +89,12 @@
    0.0
   ],
   "explore": [
-   1441,
-   3.725
+   1447,
+   3.732
   ],
   "explore_lookup": [
-   310,
-   1.313
+   258,
+   1.013
   ],
   "fund_rights": [
    10,
@@ -133,71 +133,74 @@
    1.476
   ],
   "selftest": [
-   7,
-   0.06
+   14,
+   0.118
   ],
   "thesis_extract": [
    12,
    0.026
   ],
   "triage": [
-   2429,
-   0.643
+   2432,
+   0.644
   ]
  },
  "items_1h": {
-  "news/Cogent Communications asset sale": 50,
-  "news/Cogent Communications CCOI refinancing": 18,
   "notices/AU": 14,
   "news/UKMTO tanker struck Hormuz": 8,
-  "news/supply-shocks": 8,
-  "news/consumer-heat": 7,
-  "news/oil-supply": 5,
-  "news/Cogent Communications lenders restructur": 4,
+  "news/consumer-heat": 6,
+  "news/supply-shocks": 6,
+  "news/Cogent Communications asset sale": 4,
+  "news/oil-supply": 4,
+  "notices/HK": 4,
   "gnews-roblox": 3,
-  "news/chips": 3,
   "news/Anthropic covered interest TeraWulf": 2,
-  "news/Nscale financing": 2,
-  "news/TeraWulf notes pricing": 2,
-  "news/TeraWulf pricing senior secured notes": 2,
   "news/UKMTO tanker struck": 2,
+  "news/cyber": 2,
   "news/diesel crack spread": 2,
-  "sec/4": 2,
+  "news/recalls": 2,
   "gnews-oil": 1,
+  "news/Cogent Communications CCOI refinancing": 1,
   "news/Core Scientific equity offering": 1,
   "news/Core Scientific project bond pricing": 1,
   "news/CoreWeave bonds / CoreWeave CDS": 1,
   "news/CoreWeave loan launch": 1,
+  "news/CoreWeave missed payment": 1,
   "news/CoreWeave term loan priced": 1,
-  "news/DataOne Vineland": 1,
-  "news/David Jones preferred bidder": 1
+  "news/David Jones preferred bidder": 1,
+  "news/FOMC December 9 hike": 1,
+  "news/Gigabyte Entity List": 1,
+  "news/Hormuz reopening agreement": 1
  },
  "leads_1h": {
-  "official/new": 13
+  "official/new": 8
  },
  "decisions_1h": {
-  "emergency_check": 1,
-  "inbox_imported": 6,
+  "inbox_imported": 7,
   "thesis_killed": 1
  },
  "spend_1h": {
-  "evaluate_emergency": [
-   1,
-   0.007
+  "explore": [
+   15,
+   0.065
+  ],
+  "selftest": [
+   7,
+   0.057
   ],
   "triage": [
-   83,
-   0.024
+   70,
+   0.02
   ]
  },
- "untriaged": 1,
+ "untriaged": 0,
  "missions_24h": {
-  "done": 203
+  "done": 192
  },
- "missions_waiting": 3,
+ "missions_waiting": 0,
  "opus_queue": {
   "waiting": 1,
-  "oldest_hours": 3.4,
+  "oldest_hours": 3.6,
   "in_work": 0
  },
  "health": {},
@@ -398,35 +401,35 @@
   }
  ],
  "allowance_usd": {
-  "day": 25.69,
-  "left": 6.8,
-  "readers": 1.59,
-  "explore": -0.09,
-  "evaluate": 0.48,
-  "research": 2.96,
-  "review": 1.28
+  "day": 27.95,
+  "left": 27.83,
+  "readers": 5.59,
+  "explore": 6.92,
+  "evaluate": 1.96,
+  "research": 10.62,
+  "review": 1.4
  },
  "cards_24h": {
-  "made": 142,
+  "made": 141,
   "by": {
-   "event": 29,
    "sonnet": 33,
    "free": 32,
    "link": 21,
    "security": 11,
+   "event": 28,
    "chain": 16
   },
   "now": {
-   "read": 87,
+   "read": 86,
    "out": 45,
    "unread": 2,
    "new": 7,
    "ready": 1
   },
   "empty": {
-   "settles": 13,
    "size": 44,
    "link": 10,
+   "settles": 12,
    "source": 9,
    "seen": 7
   },
@@ -439,7 +442,5 @@
   "AX": 199
  },
  "disk_free_gb": 91.1,
- "errors_since_start": {
-  "tradebot.inbox.import_inbox:174 WARNING": 1
- }
+ "errors_since_start": {}
 }
