@@ -1,0 +1,2778 @@
+{
+ "written": "2026-12-29",
+ "what": "How each of the 231 predictions due by 21 January 2027 is judged, written before anything is known. The group words come from four helpers: the same company or the same report is always one group. A deadline counts in the time zone of the place; silence is no.",
+ "rules": [
+  {
+   "id": "w7_america3",
+   "yes": "The Chilton County Commission approves the data-centre tax abatement, on or before 31 Dec 2026 local time.",
+   "no": "Rejected, tabled, withdrawn, no vote, or no published report of approval by judging day.",
+   "edge": "The special meeting was set for Monday 28 Dec, so it may already have happened; its outcome was not found. Approval with changed terms counts.",
+   "where": [
+    "Chilton County Commission minutes",
+    "WBRC / Clanton Advertiser"
+   ],
+   "clear": 3,
+   "group": "chilton"
+  },
+  {
+   "id": "w7_hunter3",
+   "yes": "Hunter Group's extraordinary general meeting approves, by 31 Dec 2026 Oslo time, the dividend of NOK 1.50 per share.",
+   "no": "Rejected, meeting postponed past 31 Dec, or no approval published.",
+   "edge": "Minutes published later count if the meeting and approval were by 31 Dec. If the notice sets the meeting after 31 Dec, it did not happen.",
+   "where": [
+    "huntergroup.no press releases",
+    "Oslo Børs NewsWeb"
+   ],
+   "clear": 3,
+   "group": "hunter"
+  },
+  {
+   "id": "starts1",
+   "yes": "By 2 January 2027 (US Eastern) an official US act (proclamation, executive order or official notice) postpones, cancels or reduces the 1 January rise to 50% of the Section 232 tariff on kitchen cabinets and/or vanities.",
+   "no": "No signed act by 2 January: rise takes effect, only reports, social posts without a formal act, or requests.",
+   "edge": "A change to cabinets or vanities alone counts. An act signed by 2 January but printed later counts. Pre-existing country caps (UK, EU, Japan) do not count; a new exemption for only some countries does not count.",
+   "where": [
+    "whitehouse.gov presidential actions",
+    "federalregister.gov / CBP CSMS messages"
+   ],
+   "clear": 2,
+   "group": "sec232-furniture"
+  },
+  {
+   "id": "fixed_games4",
+   "yes": "SteamCharts' December 2026 monthly row for Transport Fever 3 shows average players below 5,000.",
+   "no": "Average 5,000 or more.",
+   "edge": "Use the 'December 2026' row, not 'Last 30 Days' or peak. If the row is not yet shown by judging day, or SteamCharts fails, use SteamDB monthly average; if neither, cannot be decided.",
+   "where": [
+    "steamcharts.com/app/3493540",
+    "steamdb.info charts"
+   ],
+   "clear": 3,
+   "group": "tf3"
+  },
+  {
+   "id": "fixed_games5",
+   "yes": "steamcharts.com/app/578080 shows the December 2026 monthly 'Avg. Players' above 318,000.",
+   "no": "318,000 or lower.",
+   "edge": "Read the December 2026 row (not 'Last 30 Days' or peak) as displayed on the judging day; SteamDB does not substitute unless steamcharts is unavailable, then cannot be decided.",
+   "where": [
+    "steamcharts.com/app/578080",
+    "web.archive.org copy of the same page"
+   ],
+   "clear": 3,
+   "group": "pubg_players"
+  },
+  {
+   "id": "january11",
+   "yes": "By 4 January 2027 (US Eastern) the White House publishes a proclamation or official notice postponing or reducing the 1 January 2027 increase in Section 232 duties on upholstered furniture, kitchen cabinets and vanities.",
+   "no": "No such formal act by then; reports, posts or requests only.",
+   "edge": "Delaying or reducing any one of the three product increases counts. Federal Register printing later does not matter. Country-specific caps already in place do not count.",
+   "where": [
+    "whitehouse.gov presidential actions",
+    "federalregister.gov / CBP CSMS"
+   ],
+   "clear": 2,
+   "group": "sec232-furniture"
+  },
+  {
+   "id": "oldpaper_live_23_255",
+   "yes": "On some date up to 4 January 2027 (US Eastern) a US tariff of 50% on cars built in Canada is legally in force under a signed proclamation or order.",
+   "no": "Not in force by 4 January: threat only, signed with later effective date, delayed, or a lower rate.",
+   "edge": "A 50% rate with US-content deductions or limited USMCA carve-outs still counts if Canadian-built cars are generally subject to a 50% rate; a 50% rate only on parts or some other goods does not.",
+   "where": [
+    "whitehouse.gov presidential actions / federalregister.gov",
+    "CBP CSMS messages"
+   ],
+   "clear": 2,
+   "group": "canada-car-tariff"
+  },
+  {
+   "id": "state1",
+   "yes": "No FY2027 National Defense Authorization Act has been signed into law by the end of 3 Jan 2027 (US Eastern).",
+   "no": "An FY2027 NDAA is signed (or otherwise becomes law) on or before 3 Jan.",
+   "edge": "Appropriations acts and stopgaps are not the NDAA. Passage by Congress without enactment = still happened. An NDAA attached as a division of another enacted law counts as enacted.",
+   "where": [
+    "congress.gov",
+    "whitehouse.gov signed legislation"
+   ],
+   "clear": 3,
+   "group": "ndaa"
+  },
+  {
+   "id": "state5",
+   "yes": "Division A of H.R. 2290, the Health Care Extenders and Improvement Act, becomes law by 4 Jan 2027 (signature, or without signature).",
+   "no": "Vetoed, pocket vetoed, or not law by 4 Jan.",
+   "edge": "Enactment by the ten-day rule counts if within the date. Same text enacted in another bill by 4 Jan counts.",
+   "where": [
+    "congress.gov H.R.2290",
+    "whitehouse.gov signed legislation"
+   ],
+   "clear": 3,
+   "group": "hr2290"
+  },
+  {
+   "id": "yearend4",
+   "yes": "E. Bon despatches (publishes on HKEXnews) the major acquisition circular dated on or before 4 January 2027 (Hong Kong).",
+   "no": "A further delay, or no circular by 4 January; silence counts as this.",
+   "edge": "A termination of the deal without a circular is 'did not happen'.",
+   "where": [
+    "hkexnews.hk (0599)",
+    "company website"
+   ],
+   "clear": 3,
+   "group": "ebon"
+  },
+  {
+   "id": "yearend5",
+   "yes": "Crocodile Garments despatches the delayed circular to shareholders on or before 4 January 2027 (Hong Kong), shown by HKEXnews.",
+   "no": "Despatch later, a further delay or waiver announcement, or no circular by then.",
+   "edge": "A circular dated and posted on HKEXnews by 4 January counts as despatched.",
+   "where": [
+    "www1.hkexnews.hk (0122)",
+    "company website announcements"
+   ],
+   "clear": 3,
+   "group": "crocodile-circular"
+  },
+  {
+   "id": "yearend6",
+   "yes": "Good Fellow Healthcare (8143) despatches its major transaction circular on or before 4 Jan 2027 HKT.",
+   "no": "Further postponement, or no circular by 4 Jan.",
+   "edge": "The circular dated and posted on HKEXnews by 4 Jan counts. A delay announcement does not.",
+   "where": [
+    "HKEXnews 8143",
+    "company website"
+   ],
+   "clear": 3,
+   "group": "goodfellow"
+  },
+  {
+   "id": "fixed_china1",
+   "yes": "Tesla's Q4 2026 production and deliveries release shows total deliveries of 479,600 vehicles or more.",
+   "no": "Fewer than 479,600, or no release by 20 January.",
+   "edge": "First published figure; revisions and a different consensus quoted by others are ignored; 479,600 exactly counts.",
+   "where": [
+    "ir.tesla.com press release",
+    "Reuters report"
+   ],
+   "clear": 3,
+   "group": "tesla-q4"
+  },
+  {
+   "id": "fixed_china2",
+   "yes": "Li Auto's published Q4 2026 deliveries (Oct+Nov+Dec) exceed 115,000 vehicles.",
+   "no": "Q4 total 115,000 or less.",
+   "edge": "Use the company's monthly delivery releases; 'December above 40,725' is the implied figure but the quarterly total decides.",
+   "where": [
+    "ir.lixiang.com delivery release",
+    "CnEVPost"
+   ],
+   "clear": 3,
+   "group": "li_auto"
+  },
+  {
+   "id": "fixed_china3",
+   "yes": "NIO's published delivery report shows Q4 2026 deliveries above 104,000 (equivalently December above 35,431).",
+   "no": "104,000 or fewer, or no December figure published by judging day.",
+   "edge": "Company total across NIO, ONVO and Firefly; company figure, not registration data.",
+   "where": [
+    "ir.nio.com delivery release",
+    "cnevpost.com"
+   ],
+   "clear": 3,
+   "group": "nio_deliveries"
+  },
+  {
+   "id": "fixed_china4",
+   "yes": "XPeng reports December 2026 deliveries of at least 58,722 vehicles.",
+   "no": "Fewer, or no figure published by 20 January.",
+   "edge": "The company's monthly figure decides; the Q4 arithmetic in brackets and later restatements do not.",
+   "where": [
+    "ir.xiaopeng.com",
+    "cnevpost.com"
+   ],
+   "clear": 3,
+   "group": "xpeng"
+  },
+  {
+   "id": "fixed_china5",
+   "yes": "Macau DICJ's gross gaming revenue for December 2026 is lower than its figure for December 2025.",
+   "no": "Equal or higher, or not published by 20 January.",
+   "edge": "Use the DICJ monthly figures as published with the December 2026 release.",
+   "where": [
+    "dicj.gov.mo monthly gross revenue table",
+    "GGRAsia / agbrief"
+   ],
+   "clear": 3,
+   "group": "macau-ggr"
+  },
+  {
+   "id": "fixed_japan2",
+   "yes": "Workman's monthly report shows December 2026 existing-store sales of 110.0% year on year or higher.",
+   "no": "Below 110.0, or not published by 20 January.",
+   "edge": "Use the headline existing-store sales of the whole chain (not all-store, customer count or a sub-format); first published figure.",
+   "where": [
+    "workman.co.jp IR monthly sales",
+    "TDnet release"
+   ],
+   "clear": 3,
+   "group": "workman-dec"
+  },
+  {
+   "id": "fixed_japan4",
+   "yes": "The company's monthly report shows Adastria existing-store sales for December 2026 (year on year) above 94.0%.",
+   "no": "94.0% or lower, or not published by judging day.",
+   "edge": "Use the same series and basis as the 94.0 November figure (existing stores incl. online as published), not all-store or group totals.",
+   "where": [
+    "andst-hd.co.jp IR monthly sales page",
+    "TDnet monthly release for 2685"
+   ],
+   "clear": 3,
+   "group": "adastria_monthly"
+  },
+  {
+   "id": "fixed_uk1",
+   "yes": "Next's early-January statement reports Q4 full price sales growth above 5.8% AND raises FY2026/27 profit before tax guidance to above GBP 1,255m.",
+   "no": "Either part fails: growth 5.8% or less, guidance not raised, or new guidance 1,255m or less.",
+   "edge": "Q4 as the company defines it (nine weeks to 26 Dec). Both conditions needed.",
+   "where": [
+    "nextplc.co.uk trading statement",
+    "LSE RNS"
+   ],
+   "clear": 3,
+   "group": "next_xmas"
+  },
+  {
+   "id": "oldpaper_live_23_254",
+   "yes": "By 6 January 2027 (London) an announcement extends the deadline for the Advent/Bain consortium to make a firm offer for Melrose.",
+   "no": "The deadline passes unextended: firm offer, walk-away or lapse; silence counts as this.",
+   "edge": "A firm offer or walk-away before the deadline is not an extension. If the consortium's actual deadline is a slightly different date, judge the extension of that deadline.",
+   "where": [
+    "LSE RNS (MRO)",
+    "Reuters"
+   ],
+   "clear": 2,
+   "group": "melrose"
+  },
+  {
+   "id": "people1",
+   "yes": "Next plc's 6 Jan 2027 trading statement (or one in early January if the date moves) reports full price sales for the nine weeks to 26 December up 7.0% or more year on year.",
+   "no": "Reported growth below 7.0%.",
+   "edge": "Use the company's headline total full price sales growth for that nine-week period, as rounded in the statement; not total sales, not quarter-to-date of another length, not UK or international only.",
+   "where": [
+    "nextplc.co.uk trading statement",
+    "LSE RNS"
+   ],
+   "clear": 3,
+   "group": "next_xmas"
+  },
+  {
+   "id": "asymchem2",
+   "yes": "Asymchem's buyback progress notice in early January 2027 shows cumulative A-share repurchases as of 31 December 2026 of at least RMB 400 million.",
+   "no": "Cumulative amount below RMB 400m, or no such notice by 20 January.",
+   "edge": "Use the stated total transaction amount (excluding fees if both shown). H-share purchases do not count. If a completion notice replaces the monthly one, use the amount bought by 31 December.",
+   "where": [
+    "cninfo.com.cn (002821)",
+    "szse.cn announcements"
+   ],
+   "clear": 3,
+   "group": "asymchem-buyback"
+  },
+  {
+   "id": "china1",
+   "yes": "A MOFCOM announcement of the final anti-dumping ruling on dichlorosilane from Japan, imposing anti-dumping duties, published by 8 January 2027 (Beijing), with no extension of the investigation announced.",
+   "no": "No final ruling by 8 January, an extension announced, or a final ruling or termination without duties; silence counts as this.",
+   "edge": "A ruling published by 8 Jan that applies duties from a later day counts. A further preliminary step or deposits alone do not. Duties at any rate, on any Japanese producer, count.",
+   "where": [
+    "mofcom.gov.cn announcements (公告)",
+    "Xinhua or Reuters"
+   ],
+   "clear": 3,
+   "group": "mofcom_dcs"
+  },
+  {
+   "id": "chiplaw1",
+   "yes": "China's MOFCOM publishes a statement or spokesperson answer dated 1-8 Jan 2027 that names the US Export Controls Modernization Act or the chip export control bill/law and objects to it.",
+   "no": "Silence; statement dated before 1 Jan; only Foreign Ministry comment; general criticism of US chip controls or the NDAA that does not identify this measure.",
+   "edge": "A reference unmistakably to that act (e.g. 'the newly enacted US chip export control act') counts as naming it. Expressing firm opposition or serious concern counts as objecting.",
+   "where": [
+    "mofcom.gov.cn spokesperson statements",
+    "Xinhua or Global Times"
+   ],
+   "clear": 2,
+   "group": "us_chip_act"
+  },
+  {
+   "id": "deals1",
+   "yes": "MMG or Anglo American announcement dated up to 8 Jan 2027 (HK/London) saying the long stop date for the Brazilian nickel sale has been agreed to be a date after 31 Dec 2026.",
+   "no": "No such announcement: silence, completion, termination, or only 'in discussions' about extending.",
+   "edge": "An extension announced in late December counts. Completion before the long stop is not an extension = no. An automatic extension under the contract counts only if a company announces that the date is now later than 31 Dec.",
+   "where": [
+    "HKEX news / mmg.com announcements for 1208",
+    "angloamerican.com press releases / London RNS"
+   ],
+   "clear": 3,
+   "group": "mmg_anglo_nickel"
+  },
+  {
+   "id": "deals4",
+   "yes": "Through 8 Jan 2027 (Toronto) Canaccord Genuity announces neither a superior proposal nor a higher price for the take-private.",
+   "no": "By 8 Jan the company announces that a rival proposal is a Superior Proposal, or that the Daviau group or anyone else has a higher price.",
+   "edge": "Silence or an announcement that the go-shop ended with nothing = happened. A rival approach merely disclosed, or one that 'could reasonably be expected to lead to' a superior proposal, is not a superior proposal. A higher-price amended agreement counts as 'no'.",
+   "where": [
+    "canaccordgenuity.com investor press releases",
+    "SEDAR+ / newswire"
+   ],
+   "clear": 3,
+   "group": "canaccord"
+  },
+  {
+   "id": "fixed_japan3",
+   "yes": "ABC-Mart's monthly report shows December 2026 existing-store sales up more than 2.5% year on year (e.g. 102.6% or higher).",
+   "no": "102.5% or lower.",
+   "edge": "Use the headline existing-store (既存店) sales figure for ABC-Mart in Japan as first published, not all-store sales, customer count or overseas. 'Grow more than 2.5%' is strict. Not published by judging day = did not happen.",
+   "where": [
+    "abc-mart.co.jp monthly report",
+    "TDnet / Japanese retail press"
+   ],
+   "clear": 3,
+   "group": "abcmart"
+  },
+  {
+   "id": "fixed_japan5",
+   "yes": "Zensho's monthly report shows Sukiya December 2026 existing-store sales (year-on-year index) above 106.5.",
+   "no": "106.5 or lower, or nothing published by 20 January.",
+   "edge": "Existing-store sales line only, not customers or all stores; compare with 106.5 even if November is later revised.",
+   "where": [
+    "zensho.co.jp/jp/ir/finance/monthly/sukiya/",
+    "Nikkei or ryutsuu.biz"
+   ],
+   "clear": 3,
+   "group": "sukiya"
+  },
+  {
+   "id": "free22",
+   "yes": "CMA statement on the FirstCash/Ramsdens case page, dated on or before 8 Jan 2027, that there are reasonable grounds for believing the undertakings offered, or a modified version, might be accepted.",
+   "no": "No such statement dated by 8 Jan; only that undertakings were offered; reference to phase 2.",
+   "edge": "The notice of consideration (extended period under section 73A) is this statement. The CMA's own date of decision/publication decides.",
+   "where": [
+    "gov.uk CMA cases page for FirstCash / Ramsdens",
+    "Ramsdens or FirstCash RNS announcement"
+   ],
+   "clear": 3,
+   "group": "firstcash_ramsdens"
+  },
+  {
+   "id": "inputs1",
+   "yes": "MOFCOM announcement of the final anti-dumping ruling on dichlorosilane from Japan, dated on or before 7 Jan 2027 Beijing time.",
+   "no": "An extension notice, silence, termination without a ruling, or a final ruling dated 8 Jan or later.",
+   "edge": "A final ruling dated 7 Jan counts even if duties start later.",
+   "where": [
+    "mofcom.gov.cn trade remedy announcements",
+    "Xinhua or Reuters"
+   ],
+   "clear": 3,
+   "group": "china_japan_dcs"
+  },
+  {
+   "id": "krcuts1",
+   "yes": "Between 29 Dec 2026 and 8 Jan 2027 (KST) a Korean battery materials, parts or equipment supplier files, or is reported to file, a supply contract correction or termination cutting that contract's value by 50% or more.",
+   "no": "No qualifying filing or report in the window; cuts under 50%; period-only changes.",
+   "edge": "Cut is measured against the contract value in the earlier filing; a termination counts if the cancelled unperformed part is at least 50% of it. Battery cell makers themselves are not 'suppliers' here.",
+   "where": [
+    "DART (dart.fss.or.kr) or KIND filings",
+    "g-enews.com, The Elec or Yonhap"
+   ],
+   "clear": 2,
+   "group": "kr_battery_cuts"
+  },
+  {
+   "id": "krcuts2",
+   "yes": "EcoPro BM files on DART/KIND by 8 January 2027 a correction or termination of its SK On cathode contract changing amount, end date or counterparty terms.",
+   "no": "No such filing by then; silence counts as this.",
+   "edge": "A filing changing only other items (e.g. a disclosure-deferral note) does not count. If no such contract filing exists at all, cannot be decided.",
+   "where": [
+    "dart.fss.or.kr / kind.krx.co.kr",
+    "fajournal.com or Korean press"
+   ],
+   "clear": 2,
+   "group": "ecopro"
+  },
+  {
+   "id": "movers1",
+   "yes": "Magazine Luiza publishes a comunicado ao mercado or fato relevante (investor site or CVM) dated 28 December 2026 to 8 January 2027 that names JD.com (or Jingdong).",
+   "no": "No filing naming it by then; press interviews only; silence counts as this.",
+   "edge": "A denial that names JD counts. A reply to a B3/CVM query that names JD counts; one referring only to 'a Chinese group' does not.",
+   "where": [
+    "ri.magazineluiza.com.br / CVM system",
+    "InfoMoney or Reuters"
+   ],
+   "clear": 3,
+   "group": "magalu"
+  },
+  {
+   "id": "second14",
+   "yes": "By 8 January 2027 Simpology, or trade press quoting it, reports that brokers can again lodge loans on its platform.",
+   "no": "No such report; still offline or only a planned date; silence counts as this.",
+   "edge": "Restoration for some lenders only counts; workarounds through other platforms or lender portals do not.",
+   "where": [
+    "simpology.com.au status/news",
+    "The Adviser or MPA (Australia)"
+   ],
+   "clear": 2,
+   "group": "simpology"
+  },
+  {
+   "id": "second24",
+   "yes": "AngioDynamics' fiscal Q2 2027 release raises the lower or upper end (either) of FY2027 revenue guidance versus the guidance in force before it.",
+   "no": "Guidance unchanged, narrowed without raising either end, lowered, or no release by 8 January.",
+   "edge": "Narrowing that lifts the lower end counts.",
+   "where": [
+    "investors.angiodynamics.com press release",
+    "BusinessWire"
+   ],
+   "clear": 3,
+   "group": "angio-q2"
+  },
+  {
+   "id": "southasia3",
+   "yes": "ESDM Minerba issues, by 8 Jan 2027 WIB, a circular or decree (dated in late 2026 or by 8 Jan) letting holders without an approved 2027 RKAB keep producing for a limited period.",
+   "no": "No such instrument issued; officials only discuss it; only individual RKAB approvals.",
+   "edge": "An instrument issued before 29 Dec counts if it covers 2027. A standing regulation clause that itself gives the same temporary allowance for 2027 counts only if Minerba or the ministry issues a circular or decree applying it. Coal-only or mineral-only counts.",
+   "where": [
+    "minerba.esdm.go.id circulars",
+    "Indonesian press (Kontan, Bisnis, nikel.co.id)"
+   ],
+   "clear": 2,
+   "group": "rkab"
+  },
+  {
+   "id": "w7_toronto1",
+   "yes": "Sherritt publishes a news release, dated 28 Dec 2026 to 8 Jan 2027, that mentions the 28 December US strike or a change in security conditions in Cuba.",
+   "no": "No release, or releases that say nothing on either.",
+   "edge": "Generic risk-factor boilerplate does not count. A statement that operations and staff are unaffected by the strike or events counts. Interviews without a release do not.",
+   "where": [
+    "sherritt.com news releases",
+    "newswire / SEDAR+"
+   ],
+   "clear": 2,
+   "group": "sherritt"
+  },
+  {
+   "id": "yearend3",
+   "yes": "Zhengtong Auto announces that the placing long stop date is extended to a date after 31 Dec 2026, or that the placing has lapsed or been terminated (announcement by 8 Jan 2027).",
+   "no": "Placing completed, or no such announcement by 8 Jan.",
+   "edge": "Completion by 31 Dec is no. Partial completion with the rest extended or lapsed counts as yes.",
+   "where": [
+    "hkexnews.hk announcements for 1728",
+    "Company website or AAStocks news"
+   ],
+   "clear": 3,
+   "group": "zhengtong_placing"
+  },
+  {
+   "id": "yearend8",
+   "yes": "Hub Group announces by 8 January 2027 that Nasdaq has issued a delisting determination or suspension notice for failure to file by the exception date.",
+   "no": "No such announcement; filings made in time, or a new extension; silence counts as this.",
+   "edge": "A staff determination counts even if Hub appeals and trading continues. An ordinary deficiency notice without determination does not.",
+   "where": [
+    "hubgroup.com investor releases",
+    "businesswire or Reuters"
+   ],
+   "clear": 3,
+   "group": "hubgroup"
+  },
+  {
+   "id": "oldpaper_live_17_181",
+   "yes": "H.R. 8730 becomes law (signature, or without it after ten days) by 9 January 2027 (US Eastern).",
+   "no": "Not law by then: unsigned and ten days not run, vetoed, or pocket veto.",
+   "edge": "The same text enacted inside another act does not count. A signature dated by 9 January counts even if announced later.",
+   "where": [
+    "whitehouse.gov briefings-statements (signed bills)",
+    "congress.gov / govinfo.gov public laws"
+   ],
+   "clear": 3,
+   "group": "hr8730"
+  },
+  {
+   "id": "chiplaw4",
+   "yes": "BIS or Commerce publishes (Federal Register, public inspection or official BIS notice), by 10 Jan 2027, a further suspension or postponement so the 50 percent Affiliates Rule does not return on 11 January 2027.",
+   "no": "No official publication by 10 Jan and the rule is due back; only a summit statement or press report.",
+   "edge": "A rescission of the rule also keeps it from coming back but is not a 'suspension': count it, since it is an equal or longer suspension. If official texts show the current suspension already runs beyond 10 Jan from a publication before 29 Dec, no 'further' publication = cannot be decided. Premise taken from a company report, not checked here.",
+   "where": [
+    "federalregister.gov / bis.gov",
+    "Reuters / trade-law firm alerts"
+   ],
+   "clear": 2,
+   "group": "bis_affiliates"
+  },
+  {
+   "id": "fixed_uk2",
+   "yes": "Wizz Air's traffic statistics give a December 2026 load factor below 85.9%.",
+   "no": "85.9% or higher, or no December 2026 figure published by judging day.",
+   "edge": "Compare with 85.9% as written, even if the new release restates December 2025.",
+   "where": [
+    "Wizz Air RNS December 2026 traffic statistics",
+    "investegate.co.uk"
+   ],
+   "clear": 3,
+   "group": "wizz_traffic"
+  },
+  {
+   "id": "southasia2",
+   "yes": "By 10 January 2027 (Indonesia time) the government (ministry, regulation or official statement, or DSI stating a government decision) announces a postponement or grace period letting coal, palm oil or ferroalloy exporters ship after 1 January without using the NADI portal.",
+   "no": "Mandatory start on 1 January stands, silence, fee waivers or reduced fees only, or association requests only.",
+   "edge": "One of the three commodities is enough. A transition allowing exports outside NADI (including for contracts signed earlier) or a temporary manual bypass announced officially counts; help with registration or a fee holiday that still requires NADI does not.",
+   "where": [
+    "Kemendag / Ministry of Trade releases, jdih.kemendag.go.id",
+    "CNBC Indonesia, Kontan, Reuters"
+   ],
+   "clear": 2,
+   "group": "indonesia-dsi"
+  },
+  {
+   "id": "starts5",
+   "yes": "By 10 January 2027 (China time) MOFCOM announces a further extension of the suspension set by its 2026 Announcement 58 of the October 2025 export controls (rare earths, batteries, graphite).",
+   "no": "No MOFCOM announcement or spokesperson statement of an extension; silence even if not enforced.",
+   "edge": "A MOFCOM spokesperson statement or a new announcement both count. Extension of only part (e.g. only rare earths) counts as a further extension only if it keeps suspended the rare-earth measures.",
+   "where": [
+    "mofcom.gov.cn announcements",
+    "Xinhua / Reuters"
+   ],
+   "clear": 2,
+   "group": "china-ree-suspension"
+  },
+  {
+   "id": "state3",
+   "yes": "A 2027 loi de finances (not a loi spéciale) is published in the Journal officiel dated by 10 January 2027.",
+   "no": "Not published by then; silence counts as this.",
+   "edge": "Publication counts even if the Constitutional Council struck some articles. Adoption or Council ruling without publication does not.",
+   "where": [
+    "legifrance.gouv.fr",
+    "vie-publique.fr or Le Monde"
+   ],
+   "clear": 3,
+   "group": "fr_budget"
+  },
+  {
+   "id": "deals3",
+   "yes": "The Virginia SCC issues an order dated by 11 January 2027 (US Eastern) approving the NextEra/Dominion merger, with or without conditions.",
+   "no": "Order denies, dismisses or is not issued by then, or applicants withdraw or the date is extended.",
+   "edge": "Approval with conditions the companies have not yet accepted still counts. A hearing examiner's recommendation or staff position does not count.",
+   "where": [
+    "scc.virginia.gov news releases and case docket",
+    "Dominion Energy / NextEra press releases"
+   ],
+   "clear": 3,
+   "group": "dominion-merger"
+  },
+  {
+   "id": "plants3",
+   "yes": "APEX International (4927) reports consolidated revenue for December 2026 of NT$1,600,000 thousand or more.",
+   "no": "Revenue below NT$1.60bn, or no December figure published by 20 January.",
+   "edge": "First filed monthly figure decides; later corrections ignored. Insurance income is not revenue.",
+   "where": [
+    "mops.twse.com.tw monthly revenue",
+    "money.udn.com report"
+   ],
+   "clear": 3,
+   "group": "apex-fire"
+  },
+  {
+   "id": "comex21",
+   "yes": "Embraer's own Q4 or full-year 2026 delivery report shows 80 or more commercial aviation jets delivered in 2026.",
+   "no": "79 or fewer, or no company figure published by judging day.",
+   "edge": "The sentence sets no date: the company's figure counts if published by the judging day, even after 12 Jan. Executive and defence aircraft excluded. Trade-data estimates do not count.",
+   "where": [
+    "ri.embraer.com.br results and deliveries releases",
+    "Embraer newsroom or Reuters"
+   ],
+   "clear": 2,
+   "group": "embraer_deliveries"
+  },
+  {
+   "id": "comex22",
+   "yes": "Embraer reports Q4 2026 deliveries of at least 91 aircraft, all divisions together (commercial, executive, defence).",
+   "no": "90 or fewer, or no Q4 figure published by 20 January.",
+   "edge": "Use the company's total; if defence is listed separately or elsewhere in the same release, add it. eVTOL and parts excluded. 'Will report' allows publication after 12 January up to the 20th.",
+   "where": [
+    "ri.embraer.com.br deliveries release",
+    "Reuters or InfoMoney"
+   ],
+   "clear": 2,
+   "group": "embraer"
+  },
+  {
+   "id": "fixed_goods5",
+   "yes": "Comex Stat shows December 2026 exports of HS 7108 from Mara Rosa (GO) of at least 150 kg net weight.",
+   "no": "Below 150 kg, including no record, once December data are out; or data not out by 20 January.",
+   "edge": "First published December data decide; net kilograms, not value or fine gold content.",
+   "where": [
+    "comexstat.mdic.gov.br (municipality, HS 7108)",
+    "api-comexstat.mdic.gov.br/cities"
+   ],
+   "clear": 3,
+   "group": "comexstat_dec"
+  },
+  {
+   "id": "inputs5",
+   "yes": "A Wanhua Chemical notice (exchange filing or company website) dated on or before 12 Jan 2027 saying the Ningbo MDI phase II unit has resumed production.",
+   "no": "No Wanhua notice by 12 Jan, or only trade-press or price-site reports of a restart not citing a Wanhua notice.",
+   "edge": "A Wanhua notice naming the Ningbo MDI phase II unit (or clearly that unit) counts; 'will restart' does not. If Wanhua never announced the stop and issues no restart notice, it is no.",
+   "where": [
+    "Shanghai Stock Exchange announcements for 600309 (sse.com.cn)",
+    "100ppi.com or Chinese financial press (Cailian, Securities Times)"
+   ],
+   "clear": 3,
+   "group": "wanhua_mdi"
+  },
+  {
+   "id": "japankorea1",
+   "yes": "Samsung's preliminary earnings guidance for Q4 2026 gives consolidated operating profit strictly below 125.0 trillion won.",
+   "no": "The figure is 125.0 trillion or higher, or no guidance is published by 20 January.",
+   "edge": "The headline figure of the first guidance decides, not the range Samsung may footnote nor the later final results.",
+   "where": [
+    "news.samsung.com / DART",
+    "Yonhap or Reuters"
+   ],
+   "clear": 3,
+   "group": "samsung_q4"
+  },
+  {
+   "id": "japankorea2",
+   "yes": "LG Energy Solution's preliminary (guidance) consolidated operating profit for Q4 2026, released in January 2027, is below KRW 500 billion (a loss counts).",
+   "no": "The figure is KRW 500 billion or more, or no preliminary or actual Q4 figure is published by 20 January.",
+   "edge": "Use the headline operating profit as reported (including US AMPC tax credits), not the figure excluding them. The first preliminary figure decides; later audited revisions are ignored.",
+   "where": [
+    "LGES fair disclosure on DART/KIND or news.lgensol.com",
+    "Yonhap / Hankyung earnings report"
+   ],
+   "clear": 3,
+   "group": "lges-q4"
+  },
+  {
+   "id": "japankorea5",
+   "yes": "Fast Retailing's monthly report shows Uniqlo Japan December 2026 same-store sales including e-commerce above 100.0% of the year before.",
+   "no": "100.0% or below, or nothing published by 20 January.",
+   "edge": "Same-store incl. e-commerce line only, not total sales or the store-only line; first published figure.",
+   "where": [
+    "fastretailing.com/jp/ir/monthly/",
+    "Nikkei or Reuters"
+   ],
+   "clear": 3,
+   "group": "uniqlo_dec"
+  },
+  {
+   "id": "mines1",
+   "yes": "Report or official text showing Guinea's National Assembly (or body acting as it) adopted the 2027 finance law, up to 12 Jan 2027, with the gold extraction tax at 5% up to US$2,000, 7% up to US$4,000 and 10% from US$4,000.",
+   "no": "Not adopted or adoption not published by 12 Jan; adopted with the measure removed or with other rates or thresholds; nothing that lets the tiers in the adopted law be established.",
+   "edge": "If adoption is reported without naming the article: counts as yes only if the report or assembly says the bill passed without amendment to it (the published bill, Art. 55, then shows the tiers) or the published adopted law contains them. Otherwise no.",
+   "where": [
+    "dgb.gov.gn or Guinea government/assembly sites",
+    "Guinéenews, Mosaiqueguinee or Reuters"
+   ],
+   "clear": 2,
+   "group": "guinea_budget"
+  },
+  {
+   "id": "movers2",
+   "yes": "By 12 January 2027 (China time) a Chinese government body or official spokesperson publicly states that the suspension of the October 2025 rare-earth export control measures continues beyond 10 January 2027.",
+   "no": "No such statement: silence (even if controls are not enforced), US-side or media statements only, or vague support for the truce without mention of the suspension or those measures.",
+   "edge": "A MOFCOM notice or spokesperson saying the measures of the truce, expressly including these controls, stay suspended (to any later date) counts. A general 'consensus extended' with no mention of export control suspension does not. Partial extension of only rare-earth items counts.",
+   "where": [
+    "mofcom.gov.cn announcements and spokesperson Q&A",
+    "Xinhua / Reuters"
+   ],
+   "clear": 2,
+   "group": "china-ree-suspension"
+  },
+  {
+   "id": "paper_a2",
+   "yes": "Kaori's December 2026 revenue on MOPS is lower than its November 2026 revenue, published by 12 Jan 2027.",
+   "no": "December equal to or higher than November.",
+   "edge": "Use consolidated monthly revenue as first filed. If filed after 12 Jan but before judging day, use it.",
+   "where": [
+    "mops.twse.com.tw monthly revenue 8996",
+    "company site / cnyes"
+   ],
+   "clear": 3,
+   "group": "kaori"
+  },
+  {
+   "id": "second12",
+   "yes": "CSG states publicly, by 12 Jan 2027 (its local date), that service has been restored to all customers affected by the incident.",
+   "no": "No all-clear; 'most' customers, core services only, or restoration still varying.",
+   "edge": "'All affected services/platforms restored' counts as all customers, even with minor backlog work noted. A statement by one customer or the press does not count.",
+   "where": [
+    "csgi.com/csg-service-update",
+    "CSG press releases / trade press"
+   ],
+   "clear": 2,
+   "group": "csg_incident"
+  },
+  {
+   "id": "cyber3",
+   "yes": "Microsoft releases an Exchange Server security update (or hotfix) listed as fixing CVE-2026-145693, by 13 January 2027 (US Pacific).",
+   "no": "No such update by then; a mitigation, script or advisory only; silence counts as this.",
+   "edge": "An update for any supported on-premises version (incl. SE or ESU-only) counts. A fix only in Exchange Online does not.",
+   "where": [
+    "msrc.microsoft.com Security Update Guide for the CVE / Exchange Team Blog",
+    "thehackernews.com or bleepingcomputer.com"
+   ],
+   "clear": 3,
+   "group": "msft_exchange"
+  },
+  {
+   "id": "southasia1",
+   "yes": "MPOB's January 2027 release puts total palm oil stocks at end-December 2026 below 3,500,000 tonnes.",
+   "no": "3,500,000 tonnes or more, or no release by 20 January.",
+   "edge": "The first published figure decides; later revisions are ignored.",
+   "where": [
+    "bepi.mpob.gov.my",
+    "The Star or Reuters"
+   ],
+   "clear": 3,
+   "group": "mpob_dec"
+  },
+  {
+   "id": "fixed_uk4",
+   "yes": "Dunelm's Q2 FY27 trading statement reports total sales growth of 2.0% or more year on year for the quarter.",
+   "no": "Below 2.0%, or nothing published by 20 January.",
+   "edge": "Quarter figure, not half-year; reported total sales growth as headlined (not like-for-like or adjusted for calendar).",
+   "where": [
+    "RNS / corporate.dunelm.com",
+    "investegate.co.uk"
+   ],
+   "clear": 3,
+   "group": "dunelm"
+  },
+  {
+   "id": "nature1",
+   "yes": "EIA's Weekly Natural Gas Storage Report for the week ending 8 January 2027 (due 14 January) shows a Lower 48 net withdrawal under 100 Bcf (a net injection also counts).",
+   "no": "Net withdrawal of 100 Bcf or more, or no report by 20 January.",
+   "edge": "Use the headline net change as first published; later revisions ignored; where EIA gives an implied flow differing from net change because of reclassification, use the implied flow.",
+   "where": [
+    "ir.eia.gov/ngs/ngs.html",
+    "EIA natural gas weekly update or Reuters report"
+   ],
+   "clear": 3,
+   "group": "warm-january-gas"
+  },
+  {
+   "id": "blasts1",
+   "yes": "A news report dated 29 December 2026 to 15 January 2027 (Korea time) says production or deliveries at a named KOSPI or KOSDAQ company are disrupted by the 29 December Godeok-myeon, Yesan blast.",
+   "no": "No such report: only share-price moves, concerns or possible disruption, or the blast company is unlisted and no listed customer is reported disrupted.",
+   "edge": "The blast company itself counts if it (or it as a named plant of a listed company) is KOSPI/KOSDAQ listed and reports halted production or delayed deliveries, including an authority-ordered work stop. KONEX or unlisted does not count.",
+   "where": [
+    "KIND (kind.krx.co.kr) disclosures of production suspension",
+    "yna.co.kr and Korean business press"
+   ],
+   "clear": 2,
+   "group": "yesan-blast"
+  },
+  {
+   "id": "blasts2",
+   "yes": "A published report dated by 15 Jan 2027 KST says at least two people have died from the 29 Dec Godeok-myeon, Yesan chemical plant blast.",
+   "no": "Fewer than two deaths reported by 15 Jan.",
+   "edge": "Total deaths of two or more from this blast, however timed. Deaths from another incident do not count. A death after 15 Jan does not count.",
+   "where": [
+    "Newsis / Yonhap follow-ups",
+    "Chungnam fire authority or MOEL statements"
+   ],
+   "clear": 3,
+   "group": "yesan_blast"
+  },
+  {
+   "id": "china2",
+   "yes": "A public report (price service, exchange filing, broker note or news article) dated after the 23 December 2026 blast and no later than 15 January 2027 (China time) states a Chinese 2,4-dinitrochlorobenzene (DNCB) market, transaction or offer price of CNY 15,000 per tonne or more.",
+   "no": "No such report, including when no DNCB price is published at all or all figures are below 15,000.",
+   "edge": "Sources disagree: one qualifying report is enough, offer quotes count, forecasts and rumours of expected prices do not; a range counts if its midpoint is at least 15,000; a price for a different product (sulphur black, reducer) does not count.",
+   "where": [
+    "SunSirs (100ppi) / Baiinfo DNCB price pages",
+    "Chinese financial news (cls.cn, stcn.com, 10jqka) reports quoting DNCB prices"
+   ],
+   "clear": 2,
+   "group": "dexin-blast"
+  },
+  {
+   "id": "comex23",
+   "yes": "Comex Stat data for December 2026 show at least 250,000 kg net of heading 2846 exports from the municipality of Minaçu (GO).",
+   "no": "Less than 250 t, none shown, or December data not released by 20 January.",
+   "edge": "Net weight, not gross or oxide content; month of December only; first release of the data. If published after 15 January but by 20 January, it still counts.",
+   "where": [
+    "api-comexstat.mdic.gov.br/cities",
+    "comexstat.mdic.gov.br web query"
+   ],
+   "clear": 3,
+   "group": "usar-serraverde"
+  },
+  {
+   "id": "comex24",
+   "yes": "Comex Stat data for December 2026 show at least 10,000 t (10,000,000 kg net) exported under heading 2825 from the municipality of Itinga (MG), seen by 15 Jan 2027.",
+   "no": "Less than 10,000 t, or none.",
+   "edge": "Heading and municipality as written; do not add heading 2530 or other towns. Use the first published December figure. If December data are not out by 15 Jan, use the first release if out before judging day; the event is about the count, not its date.",
+   "where": [
+    "api-comexstat.mdic.gov.br/cities",
+    "comexstat.mdic.gov.br web query"
+   ],
+   "clear": 2,
+   "group": "sigma_exports"
+  },
+  {
+   "id": "comexgold3",
+   "yes": "Aura Minerals' preliminary Q4 2026 production release shows more than 95,557 gold equivalent ounces.",
+   "no": "95,557 GEO or fewer, or no release by 15 January.",
+   "edge": "Use the headline GEO at actual (current) metal prices, not the constant-price figure; first published number; a company 'record' claim is irrelevant.",
+   "where": [
+    "auraminerals.com investor news / SEDAR+",
+    "GlobeNewswire"
+   ],
+   "clear": 2,
+   "group": "aura-q4"
+  },
+  {
+   "id": "courts3",
+   "yes": "Reliable report or court record that, on or before 15 Jan 2027 Virginia time, a jury was sworn or opening statements were given in the Appian v. Pegasystems retrial in Fairfax, and no settlement or postponement came first.",
+   "no": "Settlement or postponement announced before swearing/openings; only motions or jury selection without an oath by 15 Jan; no report or filing showing a start.",
+   "edge": "Jury selection begun but jury not sworn = no. A settlement or mistrial after the jury was sworn does not undo 'happened'.",
+   "where": [
+    "Pegasystems or Appian press releases / 8-K on their investor sites",
+    "Virginia Business, Law360 or Fairfax Circuit Court docket"
+   ],
+   "clear": 3,
+   "group": "appian_pega"
+  },
+  {
+   "id": "courts5",
+   "yes": "A bankruptcy court order confirming America's Car-Mart's prepackaged Chapter 11 plan is entered (or announced as ruled by the judge) by 15 January 2027, US Central time, the SEC having objected.",
+   "no": "No confirmation by then: hearing adjourned, confirmation denied, case dismissed, or nothing public.",
+   "edge": "SEC objection resolved by changes or withdrawn, or releases narrowed: still counts as happened, since the plan was confirmed over an objection filed by the SEC. An amended version of the same prepack counts. An oral ruling announced by the company counts; going effective is not needed.",
+   "where": [
+    "Court docket / claims agent page for the Car-Mart case",
+    "America's Car-Mart investor relations press releases"
+   ],
+   "clear": 2,
+   "group": "carmart"
+  },
+  {
+   "id": "cure4",
+   "yes": "By 15 January 2027 a court filing, company statement or news report shows that Outback/Bloomin' has completed (closed) the purchase of the Cerca Trova restaurants (61).",
+   "no": "No closing shown by the judging day; approval or a scheduled closing date only; silence counts as this.",
+   "edge": "Open: a small closing may not be announced before Bloomin's February results; here silence by 20 January is 'did not happen'. A closing with a few restaurants left out under the sale terms counts; one covering well under 61 (below 55) does not.",
+   "where": [
+    "bankruptcy court docket (notice of closing) / Bloomin' 8-K or newsroom",
+    "trade press (Restaurant Business, Nation's Restaurant News)"
+   ],
+   "clear": 1,
+   "group": "cerca_trova"
+  },
+  {
+   "id": "cyber1",
+   "yes": "An official notice (help.shopserve.jp or estore.jp) or a reliable report shows that by 15 Jan 2027 JST at least some ShopServe merchants' shops are again accepting orders.",
+   "no": "Order intake still stopped on 15 Jan; only admin screens, data download or a restart date announced; nothing published.",
+   "edge": "Restoration of order intake by any ShopServe channel for some merchants counts, including a limited or staged restart. Merchants moving to another provider's cart does not count. A restart announced for after 15 Jan does not count.",
+   "where": [
+    "help.shopserve.jp maintenance notices",
+    "estore.jp press/notice page"
+   ],
+   "clear": 3,
+   "group": "shopserve"
+  },
+  {
+   "id": "cyber2",
+   "yes": "Woolworths Group statement or reliable report that on or before 15 Jan 2027 (Sydney) at least some real customers can again place orders for delivery or pick up on Woolworths supermarkets' own website or app.",
+   "no": "No such restart by 15 Jan: only a promised date, browsing or lists without ordering, or orders only through third-party apps.",
+   "edge": "A limited pilot open to real customers counts; a staff-only test does not. Services that never stopped, Woolworths New Zealand, BIG W and other group brands do not count.",
+   "where": [
+    "woolworthsgroup.com.au announcements and woolworths.com.au",
+    "ABC News Australia or SBS"
+   ],
+   "clear": 2,
+   "group": "woolworths_cyber"
+  },
+  {
+   "id": "dated3",
+   "yes": "Five Below's holiday update published by 15 Jan 2027 gives Q4 FY2026 net sales guidance (or preliminary figure) whose low end is at least USD 1.96bn.",
+   "no": "Low end below 1.96bn; no holiday update or no Q4 sales figure by 15 Jan.",
+   "edge": "A single point figure of 1.96bn or more counts, including 'approximately'. Sales for the holiday period only do not count.",
+   "where": [
+    "investor.fivebelow.com releases",
+    "GlobeNewswire"
+   ],
+   "clear": 3,
+   "group": "five_below"
+  },
+  {
+   "id": "dated4",
+   "yes": "Five Below's holiday sales press release dated up to 15 Jan 2027 contains 'squishy', 'squishies' or 'squishy dumplings'.",
+   "no": "No release by 15 Jan, or a release without those words (brand names like NeeDoh alone do not count).",
+   "edge": "Mentions on calls, conference slides or in media do not count: the release text only.",
+   "where": [
+    "investor.fivebelow.com press release",
+    "GlobeNewswire copy"
+   ],
+   "clear": 3,
+   "group": "five_holiday"
+  },
+  {
+   "id": "deals2",
+   "yes": "By the end of 15 January 2027 (Japan) no tender offer for Kakaku.com by the Bain Capital / LY group has started.",
+   "no": "The group's tender offer period has begun on or before 15 January (commencement notice on TDnet / registration statement on EDINET).",
+   "edge": "Negative event: silence counts as happened. An improved proposal, or an announced intention to launch later, is not a start.",
+   "where": [
+    "TDnet / EDINET filings for 2371",
+    "Nikkei or Reuters"
+   ],
+   "clear": 3,
+   "group": "kakaku"
+  },
+  {
+   "id": "drugs312",
+   "yes": "REGENXBIO says publicly, by 15 Jan 2027 and without giving results at the same time, that ATMOSPHERE/ASCENT topline will come after Q4 2026.",
+   "no": "Results released with no earlier separate delay statement; silence; guidance that still allows Q4 2026.",
+   "edge": "A new timing in 2027 (e.g. 'Q1 2027' or 'early 2027') in a release, filing, slides or JPM talk counts.",
+   "where": [
+    "ir.regenxbio.com releases and JPM presentation",
+    "PR Newswire or Fierce Biotech"
+   ],
+   "clear": 3,
+   "group": "regenxbio_topline"
+  },
+  {
+   "id": "ends1",
+   "yes": "The Zimbabwean government or mines ministry (official document, gazette, or a named minister/official speaking for it) says publicly by 15 January 2027 (Harare) that at least some producers may export lithium concentrate after 1 January 2027 (postponement, quota or permit).",
+   "no": "The ban is reaffirmed, or only miners, the Chamber of Mines or unnamed sources speak of exceptions; silence counts as this.",
+   "edge": "Exports seen in trade data without a government statement do not count. Permission for existing stockpiles or contracted cargoes after 1 January counts. A statement that quotas are merely being considered does not.",
+   "where": [
+    "Zimbabwe Ministry of Mines / government gazette / The Herald",
+    "Reuters"
+   ],
+   "clear": 2,
+   "group": "zim_lithium"
+  },
+  {
+   "id": "ends3",
+   "yes": "MTN or IHS Holding announces, dated on or before 15 Jan 2027, that MTN's acquisition of IHS has completed (closed).",
+   "no": "No completion announcement by 15 Jan: approvals pending, end date extended, deal terminated, or only an expected closing date.",
+   "edge": "An announcement on 16 Jan or later, even of an earlier closing, does not count. 'All approvals received' is not completion.",
+   "where": [
+    "mtn.com SENS announcements",
+    "IHS Holding investor releases / 6-K via newswire"
+   ],
+   "clear": 3,
+   "group": "mtn_ihs"
+  },
+  {
+   "id": "fixed_uk5",
+   "yes": "Greggs' January 2027 trading update shows Q4 2026 company-managed shop like-for-like sales growth of 2.5% or more.",
+   "no": "Below 2.5%, or no Q4 figure published or derivable by 20 January.",
+   "edge": "Use the stated Q4 company-managed LFL (not franchise or total sales). If only H2 or a period is given without Q4, it can count only if the company states a figure for the final quarter or weeks labelled Q4.",
+   "where": [
+    "London Stock Exchange RNS (GRG)",
+    "corporate.greggs.co.uk investors"
+   ],
+   "clear": 2,
+   "group": "greggs-q4"
+  },
+  {
+   "id": "free21",
+   "yes": "BlueBird 14, 15 and 16 are all launched (lift-off) on or before 15 Jan 2027, launch-site local time.",
+   "no": "Not lifted off by 15 Jan; postponed or scrubbed.",
+   "edge": "Lift-off counts even if deployment later fails; a launch that fails before reaching space does not. All three must be aboard.",
+   "where": [
+    "ast-science.com / AST SpaceMobile releases",
+    "Spaceflight Now / NextSpaceflight"
+   ],
+   "clear": 3,
+   "group": "asts_launch"
+  },
+  {
+   "id": "free25",
+   "yes": "A Rule 2.7 announcement of a firm intention to offer for Yellow Cake plc by Sprott Physical Uranium Trust (or its bid vehicle) is released on or before 15 Jan 2027 London time.",
+   "no": "PUSU extended, talks ended, or only further possible-offer statements by 15 Jan.",
+   "edge": "A recommended scheme announced under Rule 2.7 counts. A Rule 2.4 or heads of terms does not.",
+   "where": [
+    "LSE RNS (Yellow Cake)",
+    "sprott.com press releases"
+   ],
+   "clear": 3,
+   "group": "yellowcake"
+  },
+  {
+   "id": "inputs2",
+   "yes": "At least one public Chinese price report or news article dated 29 December 2026 to 15 January 2027 says sulphur black (硫化黑) quotes have actually been raised since the 23 December Dexin explosion.",
+   "no": "No such report; only expectations, DNCB price rises or other dyes; silence counts as this.",
+   "edge": "'Expected to rise' does not count; a named quote increase or 'quotes raised' does. The article need not attribute it to the explosion, only date the rise after it.",
+   "where": [
+    "Chinese chemical price sites (100ppi.com, sci99)",
+    "cls.cn or Sina Finance"
+   ],
+   "clear": 2,
+   "group": "dexin"
+  },
+  {
+   "id": "january12",
+   "yes": "BridgeBio publishes by 15 Jan 2027 a preliminary Q4 2026 US Attruby net product revenue of at least USD 285m.",
+   "no": "Figure below 285m, or no Q4 Attruby revenue figure by 15 Jan.",
+   "edge": "'Approximately 285m' or more counts. A range counts only if its low end is at least 285m. Total revenue, worldwide or full-year figures do not count unless the US Q4 Attruby figure is stated.",
+   "where": [
+    "investor.bridgebio.com news",
+    "GlobeNewswire / J.P. Morgan presentation"
+   ],
+   "clear": 3,
+   "group": "bridgebio"
+  },
+  {
+   "id": "january13",
+   "yes": "DexCom publishes by 15 Jan 2027 a 2027 revenue outlook whose midpoint is 11.0% or less growth over 2026.",
+   "no": "Midpoint growth above 11.0%, or no 2027 revenue outlook published by 15 Jan.",
+   "edge": "If DexCom states a growth % range, its midpoint decides (10-12% = 11.0 = yes). Otherwise compute dollar midpoint over the 2026 revenue figure published with it (else 2026 guidance midpoint), rounded to one decimal. Reported, not organic, unless only organic is given.",
+   "where": [
+    "investors.dexcom.com press releases / JPM presentation",
+    "Business Wire or MedTech Dive"
+   ],
+   "clear": 2,
+   "group": "dexcom_outlook"
+  },
+  {
+   "id": "january14",
+   "yes": "The Express Scripts 2027 National Preferred exclusion PDF as posted on 15 January 2027 still lists ZORYVE 0.15% cream as excluded.",
+   "no": "The version current on 15 January no longer lists that strength as excluded.",
+   "edge": "Use the version live on 15 January (archived copy or its revision date). A later change does not count. If no copy of that version can be obtained, cannot be decided.",
+   "where": [
+    "express-scripts.com/2027drugs PDF",
+    "web.archive.org copy of the PDF"
+   ],
+   "clear": 2,
+   "group": "arqt_formulary"
+  },
+  {
+   "id": "meds5",
+   "yes": "FDA announces, on or before 15 Jan 2027, a postponement of or enforcement discretion for the 15 January 2027 end of authorisation of FD&C Red No. 3 in foods.",
+   "no": "No such FDA announcement by 15 Jan; date takes effect as set; only industry requests.",
+   "edge": "Discretion for some foods or for sell-through of existing stock counts if announced by FDA about this date. Ingested drugs only (date 2028) does not count. State laws are irrelevant.",
+   "where": [
+    "fda.gov FD&C Red No. 3 page / constituent updates",
+    "Federal Register"
+   ],
+   "clear": 3,
+   "group": "red3"
+  },
+  {
+   "id": "movers3",
+   "yes": "China's Commerce Ministry announces, 29 Dec 2026 to 15 Jan 2027, a new ban or new licensing requirement on rare-earth exports (materials, magnets or technology) aimed at the United States or applying to all destinations.",
+   "no": "No such announcement; measures aimed only at other countries (e.g. Japan); reports that curbs are being weighed; tighter processing of existing licences.",
+   "edge": "Must name or plainly cover rare earths. A ban on dual-use items to named US entities counts only if the announcement expressly includes rare earths. Reviving a suspended measure counts. Routine annual licence catalogue repeating existing requirements does not; newly added rare-earth items do.",
+   "where": [
+    "mofcom.gov.cn announcements",
+    "Reuters / Xinhua"
+   ],
+   "clear": 2,
+   "group": "china_ree"
+  },
+  {
+   "id": "movers5",
+   "yes": "Kingdee publishes an HKEXnews announcement about the attacks on customers' bank direct-connection payments, by 15 January 2027 (Hong Kong).",
+   "no": "No exchange announcement; product notices or press statements only; silence counts as this.",
+   "edge": "A voluntary or clarification announcement counts even if it denies any flaw.",
+   "where": [
+    "hkexnews.hk (0268)",
+    "21jingji.com or Reuters"
+   ],
+   "clear": 3,
+   "group": "kingdee"
+  },
+  {
+   "id": "nature4",
+   "yes": "SMA or the Environmental Court issues, by 15 January 2027 (Chile; made public by 20 January), an order or authorisation for the Los Bronces stoppage to continue past 15 January.",
+   "no": "The measure lapses or is lifted, or no extension is issued; silence counts as this.",
+   "edge": "A court authorisation of an SMA request counts; a request alone does not. A continued partial stoppage of the same measure counts. A voluntary halt by Anglo does not.",
+   "where": [
+    "sma.gob.cl / Second Environmental Court",
+    "biobiochile.cl or Reuters"
+   ],
+   "clear": 2,
+   "group": "losbronces"
+  },
+  {
+   "id": "oldpaper_live_15_163",
+   "yes": "Gladstone Investment declares by 15 January 2027 monthly distributions of at least USD 0.08 per common share for each of January, February and March 2027.",
+   "no": "Any of the three months below 0.08, or no declaration by then; silence counts as this.",
+   "edge": "Regular monthly amount; supplemental distributions are not needed and do not make up a shortfall.",
+   "where": [
+    "gladstoneinvestment.com press releases",
+    "prnewswire/globenewswire"
+   ],
+   "clear": 3,
+   "group": "gain"
+  },
+  {
+   "id": "oldpaper_live_23_253",
+   "yes": "It is announced that the deadline for Altria/Japan Tobacco to make a firm offer for Imperial Brands is moved to a date after 15 Jan 2027.",
+   "no": "No extension: firm offer announced, bidders walk away, or deadline passes at or before 15 Jan without a later one.",
+   "edge": "Any extension past 15 Jan counts, however short. A firm offer made instead of an extension is no. An extension announced on 15 Jan counts.",
+   "where": [
+    "London RNS announcements by Imperial Brands",
+    "Reuters or Financial Times"
+   ],
+   "clear": 3,
+   "group": "imperial_bid"
+  },
+  {
+   "id": "people2",
+   "yes": "Five Below release or filing dated up to 15 Jan 2027 reporting actual comparable sales for the holiday or quarter-to-date period up 8.0% or more.",
+   "no": "A figure below 8%, or no such update by 15 Jan.",
+   "edge": "Use the actual holiday-period comp, not the full-quarter outlook. If both holiday and quarter-to-date figures are given and differ across 8%, the headline holiday figure decides. 'Approximately 8%' counts.",
+   "where": [
+    "investor.fivebelow.com press releases",
+    "GlobeNewswire or CNBC"
+   ],
+   "clear": 3,
+   "group": "five_holiday"
+  },
+  {
+   "id": "second13",
+   "yes": "A carmaker selling in China announces, between 29 Dec 2026 and 15 Jan 2027, a change to its China list or wholesale prices and gives the shift of consumption tax to the retail stage as a reason.",
+   "no": "No such announcement; price changes with other reasons; analyst or dealer speculation.",
+   "edge": "A company letter or notice reported by named media and not denied by the company counts; anonymous dealer talk does not. Either a rise or a cut counts. A mere denial of price changes does not.",
+   "where": [
+    "Carmaker China websites / official social accounts",
+    "Cailian, Yicai or CnEVPost"
+   ],
+   "clear": 2,
+   "group": "china_cons_tax"
+  },
+  {
+   "id": "six_four1",
+   "yes": "KEO publishes, by 15 January 2027, a notice to attend the extraordinary general meeting requested by Starboard.",
+   "no": "No notice by then; only confirmation of the request or a promise of a notice; silence counts as this.",
+   "edge": "A notice published before 29 December would also count. The meeting itself may be later.",
+   "where": [
+    "view.news.eu.nasdaq.com (KEO)",
+    "keo.com / MFN"
+   ],
+   "clear": 3,
+   "group": "keo"
+  },
+  {
+   "id": "six_owners4",
+   "yes": "By 15 January 2027 (Thai time) Bangchak or a Thai ministry announces that at least one Phra Khanong refining unit that was stopped after the fire has been cleared to restart or has restarted.",
+   "no": "No such announcement: inspections ongoing, target dates only, or silence.",
+   "edge": "Units that never stopped do not count as restarted; utility restarts without a refining unit do not. An announcement made before 29 December of a restart would count and should be flagged.",
+   "where": [
+    "Bangchak SET filings (set.or.th, BCP)",
+    "Nation Thailand / Bangkok Post"
+   ],
+   "clear": 2,
+   "group": "bangchak-fire"
+  },
+  {
+   "id": "six_two1",
+   "yes": "E-Store or BASE announces by 15 Jan 2027 JST that ShopServe shop sites are open to buyers again, at least in part.",
+   "no": "No such announcement; only admin access, data download or a planned later date.",
+   "edge": "'Open to buyers' means public shop pages reachable by buyers again; a view-only page with no ordering still counts only if announced as shop sites reopened. Sites on other services do not count.",
+   "where": [
+    "estore.jp notices / help.shopserve.jp",
+    "BASE investor releases"
+   ],
+   "clear": 2,
+   "group": "shopserve"
+  },
+  {
+   "id": "starts2",
+   "yes": "The Zimbabwe government announces by 15 Jan 2027 that at least some lithium concentrate may still be exported after 1 January (extension, quota, permit or exemption).",
+   "no": "No such announcement by 15 Jan; ban reaffirmed; talks only.",
+   "edge": "Same tests as mines4, with the 15 Jan cut-off: official decision, not industry claims; sulphate does not count; conditional permits count.",
+   "where": [
+    "Zimbabwe Ministry of Mines / post-Cabinet briefings",
+    "Reuters / Herald / SMM"
+   ],
+   "clear": 2,
+   "group": "zimbabwe_li"
+  },
+  {
+   "id": "starts4",
+   "yes": "An Indonesian government body announces by 15 January 2027 (Jakarta) a postponement, grace period or waiver of the 1 January duty to file coal, palm oil or ferroalloy export documents through Danantara's NADI portal.",
+   "no": "Duty starts as written with no relief announced; silence counts as this.",
+   "edge": "Relief for only one commodity, or an official temporary manual/alternative filing that excuses NADI, counts. Delay of other Danantara export measures (not the filing duty) does not. Relief announced before 1 January counts.",
+   "where": [
+    "kemendag.go.id / Danantara statements",
+    "cnbcindonesia.com or Reuters"
+   ],
+   "clear": 2,
+   "group": "nadi"
+  },
+  {
+   "id": "ustowns1",
+   "yes": "Official (unofficial-night or certified) results of the 12 Jan 2027 Coweta County election show the measure repealing the Project Sail rezoning and banning data centres in the unincorporated county approved.",
+   "no": "Measure defeated; election cancelled, stopped or votes not counted/released by judging day.",
+   "edge": "Election-night majority counts even if certification or a court challenge is pending. If a court has voided the result before judging, it did not happen.",
+   "where": [
+    "Coweta County election results page (coweta.ga.us) / Georgia Secretary of State",
+    "AJC or Newnan Times-Herald"
+   ],
+   "clear": 3,
+   "group": "coweta_sail"
+  },
+  {
+   "id": "ustowns4",
+   "yes": "At the 14 Jan 2027 voting meeting the CPUC adopts Resolution E-5455 approving, with changes, PG&E's agreement for Google's 250 MW San Jose data centre.",
+   "no": "Item held, withdrawn or rejected; or the agreement approved without any change.",
+   "edge": "Adoption of a revised draft still counts if it approves with any modification of the agreement. A meeting moved to another date: adoption must be by 15 Jan.",
+   "where": [
+    "cpuc.ca.gov voting meeting results",
+    "Latitude Media / Utility Dive"
+   ],
+   "clear": 3,
+   "group": "cpuc_e5455"
+  },
+  {
+   "id": "w7_cuorips2",
+   "yes": "Cuorips posts its own IR or website notice, dated up to 15 Jan 2027, about the manufacturing deviation made public around 25 Dec 2026.",
+   "no": "No notice by the company; only press, regulator or partner notices.",
+   "edge": "A TDnet disclosure or website news item from Cuorips that addresses the deviation counts, even within a broader notice; a passing risk-factor line that does not refer to this incident does not.",
+   "where": [
+    "cuorips.co.jp IR news and website news",
+    "TDnet for 4894"
+   ],
+   "clear": 2,
+   "group": "cuorips_deviation"
+  },
+  {
+   "id": "w7_digital_garage1",
+   "yes": "Digital Garage publishes on its investor news page by 15 January 2027 a notice saying the Kakaku.com gain will not fall in the year to March 2027, or moves to the year to March 2028.",
+   "no": "No such notice; silence counts as this.",
+   "edge": "A notice saying timing or amount is uncertain or under review does not count; one saying it is expected from April 2027 or later does.",
+   "where": [
+    "ir.garage.co.jp/news/",
+    "TDnet (4819)"
+   ],
+   "clear": 3,
+   "group": "kakaku_dg"
+  },
+  {
+   "id": "w7_ispace1",
+   "yes": "fund.jaxa.jp shows the selection result (審査結果/採択結果) for the third-round theme 3_12 space resource technology, published by 15 Jan 2027 JST.",
+   "no": "No result for theme 3_12 published by 15 Jan.",
+   "edge": "The result counts whoever is selected, including none. Results for only one of parts A and B count. A press release by a winner before JAXA publishes does not.",
+   "where": [
+    "fund.jaxa.jp/techlist/theme3_12/ and the fund's news page",
+    "Selected company's release or web.archive.org"
+   ],
+   "clear": 3,
+   "group": "jaxa_fund"
+  },
+  {
+   "id": "w7_sgry1",
+   "yes": "Surgery Partners announces by 15 January 2027 that its board or special committee has determined a UnitedHealth proposal to be a 'Superior Proposal'.",
+   "no": "Only 'could reasonably be expected to lead to' language, or nothing; silence counts as this.",
+   "edge": "A revised UnitedHealth proposal counts. A determination disclosed with a notice of intent to change recommendation counts.",
+   "where": [
+    "Surgery Partners investor releases",
+    "businesswire or Reuters"
+   ],
+   "clear": 3,
+   "group": "sgry"
+  },
+  {
+   "id": "w7_sgry2",
+   "yes": "By 15 January 2027 (US time) Surgery Partners announces a signed merger agreement or amendment with a cash price above USD 25.00 per share.",
+   "no": "No signed agreement, price of USD 25.00 or less, or only proposals.",
+   "edge": "Cash component alone must exceed 25.00; contingent rights and stock are not counted. Signed with any buyer counts.",
+   "where": [
+    "Surgery Partners 8-K / investor relations",
+    "BusinessWire"
+   ],
+   "clear": 3,
+   "group": "sgry-deal"
+  },
+  {
+   "id": "yearend7",
+   "yes": "Persistence Gold announces, up to 15 Jan 2027, a further extension of the disposal long stop date beyond 31 Dec 2026 or termination/lapse of the disposal.",
+   "no": "Completion, or no announcement by 15 Jan.",
+   "edge": "Completion is no. A new supplemental agreement that moves the long stop counts.",
+   "where": [
+    "hkexnews.hk announcements for 2489",
+    "Company website or AAStocks news"
+   ],
+   "clear": 3,
+   "group": "persistence_disposal"
+  },
+  {
+   "id": "mines3",
+   "yes": "By 18 January 2027 (Chile time) Anglo American or a Chilean authority announces that mining or processing at Los Bronces has resumed.",
+   "no": "Stop extended, authorisation to restart without a statement that operations resumed, preparations only, or silence.",
+   "edge": "A partial resumption (mine only, one plant only) counts. Activity that was never halted and is merely described as continuing does not count. 'Cleared to restart' alone does not.",
+   "where": [
+    "angloamerican.com / chile.angloamerican.com news",
+    "Sernageomin releases; tvn.cl, biobiochile.cl, reuters"
+   ],
+   "clear": 2,
+   "group": "los-bronces"
+  },
+  {
+   "id": "paper_does_not_fit2",
+   "yes": "Kamgras 1 files a further change to its Kakaku.com offer altering price or offer period end date, filed 29 Dec 2026 to 18 Jan 2027 JST.",
+   "no": "No such filing in the window; corrections that change neither price nor end date.",
+   "edge": "The change filed or announced on 28 Dec does not count. An extension forced by law or by another filing still counts if the end date moves.",
+   "where": [
+    "TDnet / EDINET tender offer amendments",
+    "Nikkei or Reuters"
+   ],
+   "clear": 2,
+   "group": "kakaku_offer"
+  },
+  {
+   "id": "second21",
+   "yes": "By 18 Jan 2027 Ceribell publishes a press release or litigation-page update announcing the initial determination in ITC 337-TA-1458 against Natus.",
+   "no": "No Ceribell announcement by 18 Jan, including when the ID date slips again.",
+   "edge": "Any outcome of the initial determination counts. An update giving only a new date does not. An ITC notice without a Ceribell release or page update does not.",
+   "where": [
+    "ceribell.com litigation information page",
+    "Ceribell investor news releases"
+   ],
+   "clear": 3,
+   "group": "ceribell_itc"
+  },
+  {
+   "id": "mines5",
+   "yes": "Teck (or Anglo Teck) or USW Local 7619 announces, by 19 Jan 2027 Pacific time, that the two have reached a tentative agreement to end the Highland Valley Copper strike.",
+   "no": "Silence; talks resumed or mediator named only; an offer or mediator recommendation not accepted by both sides.",
+   "edge": "An announcement by either side confirming a tentative agreement counts, whether or not members later ratify it.",
+   "where": [
+    "teck.com news releases / USW District 3 statements",
+    "CFJC Today or Radio NL"
+   ],
+   "clear": 3,
+   "group": "teck_hvc_strike"
+  },
+  {
+   "id": "paper_has_to1",
+   "yes": "By 19 January 2027 (Japan) a notice reports a new EQT offer price, a new last day of the tender period, or failure/withdrawal of the offer.",
+   "no": "The offer ends on 18 January at 3,751 yen and succeeds, with no such notice; silence counts as this. (success at that price).",
+   "edge": "A raised price or extension announced any time from 29 December to 19 January counts, even if the offer later succeeds. Changes only to settlement date or other terms do not.",
+   "where": [
+    "release.tdnet.info (2371) / EDINET",
+    "Nikkei or Reuters"
+   ],
+   "clear": 3,
+   "group": "kakaku"
+  },
+  {
+   "id": "people3",
+   "yes": "Vail's January 2027 ski season metrics release reports North American season-to-date total skier visits up 10.0% or more on the year-earlier period.",
+   "no": "Up less than 10% or down, or no release by 20 January.",
+   "edge": "The stated percentage for total skier visits decides, not lift revenue or one region.",
+   "where": [
+    "investors.vailresorts.com",
+    "prnewswire or Vail Daily"
+   ],
+   "clear": 3,
+   "group": "vail"
+  },
+  {
+   "id": "people5",
+   "yes": "Cumulative North American (domestic) gross of Jumanji: Open World is at least USD 200m as reported for the weekend of 17-18 January 2027 (total through Sunday 17 Jan).",
+   "no": "Cumulative below USD 200m at that point.",
+   "edge": "Use The Numbers, second place Box Office Mojo; actuals through Sunday 17 Jan where published, else studio estimates. Monday 18 Jan holiday takings are not added. Worldwide gross does not count.",
+   "where": [
+    "the-numbers.com movie page",
+    "boxofficemojo.com"
+   ],
+   "clear": 2,
+   "group": "jumanji"
+  },
+  {
+   "id": "plants1",
+   "yes": "An extension, ruling or company statement shows that on 16 Jan 2027 (Chile time) Los Bronces is still barred from resuming operations by a court or regulator order.",
+   "no": "By 16 Jan resumption has been authorised, even partly, or the last stop order has lapsed with no extension in force.",
+   "edge": "If the order is extended on or before 16 Jan it is yes. Being permitted to restart but not yet ramped up = no (allowed). Allowed to run part of the mine or plant counts as allowed to resume.",
+   "where": [
+    "angloamerican.com / Tribunal Ambiental de Santiago (tribunalambiental.cl)",
+    "El Dinamo, BioBioChile or Reuters"
+   ],
+   "clear": 2,
+   "group": "los_bronces"
+  },
+  {
+   "id": "w7_aliving1",
+   "yes": "By 19 January 2027 Agile publishes a notice moving the Early Consent Fee Deadline to a time later than the 18 January 2027 deadline.",
+   "no": "No notice, or deadline left or allowed to lapse.",
+   "edge": "Any later time counts. Extension of other deadlines (voting, scheme) does not.",
+   "where": [
+    "hkexnews.hk (3383)",
+    "Agile company / information agent website"
+   ],
+   "clear": 3,
+   "group": "agile-consent"
+  },
+  {
+   "id": "asymchem1",
+   "yes": "Asymchem publishes on cninfo, 29 December 2026 to 20 January 2027, an announcement that lowers or withdraws its 19%-22% 2026 revenue growth guidance.",
+   "no": "No such announcement; rumours, verbal comments or press denials; silence counts as this.",
+   "edge": "A results forecast whose whole expected 2026 revenue growth lies below 19% counts even without the word 'guidance'; a range overlapping 19%-22% does not.",
+   "where": [
+    "cninfo.com.cn (002821)",
+    "eastmoney.com or cls.cn"
+   ],
+   "clear": 2,
+   "group": "asymchem_guide"
+  },
+  {
+   "id": "asymchem3",
+   "yes": "WuXi AppTec publishes, on or before 20 Jan 2027, a 2026 annual results pre-announcement showing profit growth year on year.",
+   "no": "No pre-announcement by 20 Jan, or one showing a fall in profit.",
+   "edge": "Growth in net profit attributable to shareholders decides (not adjusted profit or revenue). A preliminary earnings report (业绩快报) with the same figure counts.",
+   "where": [
+    "SSE / cninfo announcements 603259",
+    "HKEX 2359 announcements"
+   ],
+   "clear": 3,
+   "group": "wuxi"
+  },
+  {
+   "id": "asymchem4",
+   "yes": "Porton (300363) publishes its 2026 annual results forecast (业绩预告) with an announcement date on or before 20 Jan 2027.",
+   "no": "No forecast dated by 20 Jan.",
+   "edge": "A notice posted the evening before and dated 20 Jan counts. A preliminary results report (业绩快报) alone is not a forecast unless it is issued as the forecast.",
+   "where": [
+    "cninfo.com.cn announcements for 300363",
+    "Eastmoney announcement list"
+   ],
+   "clear": 3,
+   "group": "porton_forecast"
+  },
+  {
+   "id": "asymchem5",
+   "yes": "A new 投资者关系活动记录表 for a meeting held 28 December 2026 to 20 January 2027 is published on cninfo (or the exchange IR platform it feeds) by 20 January.",
+   "no": "None published by then; silence counts as this.",
+   "edge": "A record for an earlier meeting published in the window does not count.",
+   "where": [
+    "cninfo.com.cn (002821)",
+    "eastmoney announcement list"
+   ],
+   "clear": 3,
+   "group": "asymchem_ir"
+  },
+  {
+   "id": "blasts3",
+   "yes": "An official statement or news report published up to 20 Jan 2027 puts the number dead in the 23 Dec Dexin Chemical explosion at 5 or more.",
+   "no": "Highest published toll stays below 5; no later figure; only 'missing' counts.",
+   "edge": "Dead plus missing does not count: deaths only. A later official figure overrides an earlier press figure; social media posts do not count.",
+   "where": [
+    "Xinjiang county / Linfen / Shanxi emergency management notices",
+    "Caixin, Xinhua or caiwennews.com"
+   ],
+   "clear": 3,
+   "group": "dexin_blast"
+  },
+  {
+   "id": "blasts4",
+   "yes": "A report published by 20 January 2027 says at least one Chinese DNCB maker other than Dexin, named or located, has halted or cut output for safety checks after the Dexin explosion.",
+   "no": "No such report; only general talk of tighter supply or expected inspections; silence counts as this.",
+   "edge": "An unnamed maker counts only if its place is given. A stoppage for other reasons (maintenance, weak demand) does not.",
+   "where": [
+    "price sites (100ppi.com, sci99) / company filings",
+    "cls.cn or broker notes"
+   ],
+   "clear": 2,
+   "group": "dexin"
+  },
+  {
+   "id": "blasts5",
+   "yes": "A published report dated after 29 December 2026 and by 20 January 2027 says a Chinese dye maker has raised its quoted price for disperse dyes or reducer (3-amino-4-methoxyacetanilide), the rise taking place after 29 December.",
+   "no": "No such report: market index moves, broker forecasts, rises in other dyes (sulphur black, reactive) or in DNCB only.",
+   "edge": "An unnamed 'leading makers raised quotes' counts. A report after 29 December that only recounts a rise made on or before 29 December does not.",
+   "where": [
+    "cls.cn / stcn.com / caiwennews dye price reports",
+    "SunSirs disperse dye price pages"
+   ],
+   "clear": 2,
+   "group": "dexin-blast"
+  },
+  {
+   "id": "bonder1",
+   "yes": "VAT Group publishes, after 29 Dec 2026 and by 20 Jan 2027, a media release giving preliminary Q4 2026 orders or sales figures.",
+   "no": "No such release by 20 Jan; only the calendar or the March results.",
+   "edge": "A full-year 2026 preliminary release from which Q4 orders or sales are stated or directly given counts. A release with no figures does not.",
+   "where": [
+    "vatgroup.com media releases",
+    "SIX ad hoc releases"
+   ],
+   "clear": 3,
+   "group": "vat"
+  },
+  {
+   "id": "bonder2",
+   "yes": "Naura (002371) publishes a performance forecast or preliminary results announcement for full-year 2026, dated up to 20 Jan 2027.",
+   "no": "No such announcement by 20 Jan.",
+   "edge": "Monthly or segment data, subsidiary notices and broker estimates do not count. Announcement date as shown on the exchange is used.",
+   "where": [
+    "szse.cn / cninfo.com.cn announcements for 002371",
+    "Eastmoney announcement list"
+   ],
+   "clear": 3,
+   "group": "naura_forecast"
+  },
+  {
+   "id": "bonder3",
+   "yes": "Piotech publishes on the SSE an earnings forecast (业绩预告) for full-year 2026 by 20 January 2027.",
+   "no": "None by then; silence counts as this.",
+   "edge": "A 业绩快报 giving full-year 2026 figures in place of a forecast is not a forecast and does not count.",
+   "where": [
+    "sse.com.cn (688072)",
+    "cninfo or eastmoney"
+   ],
+   "clear": 2,
+   "group": "piotech"
+  },
+  {
+   "id": "bonder4",
+   "yes": "Between 29 December 2026 and 20 January 2027 SUSS MicroTec publishes preliminary full-year 2026 figures or changes its guidance.",
+   "no": "Nothing, a confirmation of existing guidance, or order/other news without figures or a guidance change.",
+   "edge": "Preliminary figures for any full-year 2026 key number (sales, order intake, margin) count. A first 2027 outlook alone is not a change of guidance.",
+   "where": [
+    "suss.com investor relations news",
+    "EQS News ad-hoc releases"
+   ],
+   "clear": 3,
+   "group": "suss"
+  },
+  {
+   "id": "bonder5",
+   "yes": "ASMPT (0522) files, by 20 Jan 2027 HKT, a profit warning or profit alert announcement concerning full-year 2026.",
+   "no": "No such announcement by 20 Jan.",
+   "edge": "Positive or negative alert counts, also if titled inside information, provided it forecasts FY2026 profit change. Quarterly results or alerts about another period do not.",
+   "where": [
+    "HKEXnews 00522",
+    "asmpt.com investor relations"
+   ],
+   "clear": 3,
+   "group": "asmpt"
+  },
+  {
+   "id": "china3",
+   "yes": "A public report (company statement, or trade or financial press such as SMM, STCN, Reuters), published by 20 Jan 2027, saying Antofagasta and at least one Chinese smelter AGREED a fixed 2027 annual concentrate TC of -100 USD/t or lower (e.g. -100, -150).",
+   "no": "No such report by 20 Jan; talks continuing; only offers or counter-offers; a deal above -100 (e.g. -80); an index-linked or floating formula with no fixed number.",
+   "edge": "A floor or collar formula is not a fixed charge. A mixed deal counts only if a fixed annual TC of -100 or lower applies to a stated share of the tonnage. 'Said to be close' does not count. Unnamed-source reports of a done deal count unless denied by either side before judging. TC is read, not RC.",
+   "where": [
+    "Antofagasta news releases (antofagasta.co.uk)",
+    "SMM / STCN copper concentrate reports"
+   ],
+   "clear": 2,
+   "group": "antofagasta_tc"
+  },
+  {
+   "id": "china4",
+   "yes": "China's MOFCOM publishes a preliminary or final anti-dumping ruling announcement on analog chips originating in the US, dated up to 20 Jan 2027 Beijing time.",
+   "no": "No ruling announcement by then: silence, an extension of the investigation, or a termination notice without a ruling.",
+   "edge": "An extension, consultation or leaked report is not a ruling. A termination counts only if the document is itself titled a preliminary or final ruling.",
+   "where": [
+    "mofcom.gov.cn trade remedy announcements",
+    "Reuters or Xinhua/Global Times"
+   ],
+   "clear": 3,
+   "group": "china_chips_ad"
+  },
+  {
+   "id": "china5",
+   "yes": "MOFCOM publishes the final conclusions of BOTH trade barrier investigations into the US (supply chains; green products) by 20 January 2027 (Beijing).",
+   "no": "Neither or only one published, or only statements that conclusions are reached or will come; silence counts as this.",
+   "edge": "The 27 December statement that conclusions are reached does not count. A single announcement covering both counts.",
+   "where": [
+    "mofcom.gov.cn announcements",
+    "Xinhua or Reuters"
+   ],
+   "clear": 3,
+   "group": "mofcom_tbi"
+  },
+  {
+   "id": "chiplaw2",
+   "yes": "MOFCOM publishes, by 20 January 2027 (Beijing), a numbered announcement imposing an export ban, licence rule or listing that cites the US Export Controls Modernization Act as a reason.",
+   "no": "No such announcement; spokesperson criticism only, or measures not citing the Act; silence counts as this.",
+   "edge": "The Act must be named in the announcement (or its official accompanying statement); it may be one of several reasons. Citing only 'US measures' does not count.",
+   "where": [
+    "mofcom.gov.cn announcements",
+    "Xinhua or Reuters"
+   ],
+   "clear": 3,
+   "group": "mofcom_usact"
+  },
+  {
+   "id": "chiplaw3",
+   "yes": "By 20 January 2027 (US Eastern) BIS publishes a rule, proposed rule, guidance or request for comment that expressly cites the Export Controls Modernization Act.",
+   "no": "Nothing from BIS citing it, including if the bill has not become law; BIS actions on the same subject without citing the Act.",
+   "edge": "A web page, FAQ or Federal Register notice from BIS opening a comment or input channel that names the Act counts; a speech or news release with no request or guidance does not.",
+   "where": [
+    "federalregister.gov (Bureau of Industry and Security)",
+    "bis.gov news and guidance"
+   ],
+   "clear": 2,
+   "group": "ecma-act"
+  },
+  {
+   "id": "chiplaw5",
+   "yes": "Datasection announces, up to 20 Jan 2027 JST, that it has signed a loan agreement financing GPU servers for the 139.9 billion yen contract.",
+   "no": "Silence; term sheet or credit approval only; financing by shares, bonds or lease with no loan agreement.",
+   "edge": "A loan covering only part of the servers counts. If the announcement does not say it is for this contract's servers but the amounts and purpose clearly match, it counts.",
+   "where": [
+    "datasection.co.jp/com IR releases / TDnet for 3905",
+    "Nikkei or Data Center Dynamics"
+   ],
+   "clear": 3,
+   "group": "datasection_loan"
+  },
+  {
+   "id": "comex25",
+   "yes": "Largo announces, up to 20 Jan 2027, any one of: a move to the Nasdaq Capital Market with a second 180-day compliance period, receipt of a Nasdaq delisting determination, or a share consolidation.",
+   "no": "None of the three announced; silence; only 'considering options'.",
+   "edge": "An approved transfer with extension counts; an application alone does not. A consolidation counts if the board announces it will carry it out or puts it to shareholders.",
+   "where": [
+    "Largo news releases / largoinc.com investor site",
+    "GlobeNewswire or CNW"
+   ],
+   "clear": 2,
+   "group": "largo_nasdaq"
+  },
+  {
+   "id": "comexgold5",
+   "yes": "Jaguar Mining reports, by 20 Jan 2027, 2026 full-year gold production of at least 50,000 ounces.",
+   "no": "Below 50,000 oz, or no full-year or Q4 production figure published by 20 Jan.",
+   "edge": "Use consolidated production as reported (preliminary counts). If only quarters are given, sum Q1-Q4. Sales or export data do not count.",
+   "where": [
+    "jaguarmining.com news releases",
+    "SEDAR+ / newswire"
+   ],
+   "clear": 3,
+   "group": "jaguar"
+  },
+  {
+   "id": "courts1",
+   "yes": "By 20 January 2027 (US Eastern) a public ITC notice, docket entry or party statement shows the ALJ in 337-TA-1458 issued an initial determination finding a violation of section 337 as to at least one patent.",
+   "no": "An initial determination of no violation, a further postponement, settlement or termination without a violation finding, or nothing public.",
+   "edge": "A summary determination on one issue is not a finding of violation; only the final initial determination (or a summary/default determination expressly finding violation) counts. Later Commission review does not change it. The confidential ID need not be public if the notice or a party states the result.",
+   "where": [
+    "edis.usitc.gov, investigation 337-TA-1458",
+    "ceribell.com investor / litigation information page"
+   ],
+   "clear": 3,
+   "group": "ceribell-itc"
+  },
+  {
+   "id": "courts2",
+   "yes": "A US ITC Commission final determination in 337-TA-1454, issued by 20 Jan 2027 (US Eastern), finds a violation and issues a limited exclusion order that covers ASUS Wi-Fi routers.",
+   "no": "Finding of no violation; no LEO reaching ASUS; target date moved past 20 Jan; case settled, terminated or ASUS dropped; nothing issued.",
+   "edge": "An LEO during the Presidential review period counts; bond or delayed effect does not matter. An order against other respondents only, or only non-router ASUS products, does not count. A cease-and-desist order alone does not count.",
+   "where": [
+    "USITC EDIS / usitc.gov notices, Inv. 337-TA-1454",
+    "Federal Register"
+   ],
+   "clear": 3,
+   "group": "itc1454"
+  },
+  {
+   "id": "courts4",
+   "yes": "Neither Maxell nor Samsung announces, up to and including 20 January 2027, a settlement or patent licence that ends their ITC dispute over the camera patent.",
+   "no": "Either company announces (or both jointly file at the ITC to terminate on) a settlement or licence ending that dispute by 20 January.",
+   "edge": "Negative event: silence counts as happened. A press rumour without company or ITC filing does not break it. A settlement only of the other Maxell case, not ending this dispute, does not break it. An ITC ruling is not a settlement.",
+   "where": [
+    "Maxell news releases / ITC EDIS docket",
+    "Samsung newsroom or Reuters"
+   ],
+   "clear": 3,
+   "group": "maxell_itc"
+  },
+  {
+   "id": "cyber4",
+   "yes": "By 20 January 2027 (Germany time) Springer Nature itself states that personal data of customers, authors or staff was accessed or taken in the incident found on 24 December 2026.",
+   "no": "Silence, 'no evidence so far', 'cannot rule out', 'still investigating', or claims only by attackers or third parties.",
+   "edge": "'May have been accessed' is not a yes. Confirmed access to any personal data of one of those groups (including login data or e-mail addresses) is a yes. A company statement quoted by a news outlet counts.",
+   "where": [
+    "springernature.com press releases / incident page",
+    "The Next Web, BleepingComputer, Heise reporting of company statements"
+   ],
+   "clear": 2,
+   "group": "springer-incident"
+  },
+  {
+   "id": "cyber5",
+   "yes": "Origin Energy itself (ASX release, website or attributed spokesperson statement) states by 20 Jan 2027 that customer data held by 1Bill was accessed or copied (taken, downloaded, exfiltrated).",
+   "no": "No such statement; only unauthorised access to systems; data 'may have been' accessed; investigation continuing; finding that no data was accessed.",
+   "edge": "'May', 'potentially' or a hacker's claim does not count. Confirmation that any customer data, even of few people, was accessed counts. The 16 Dec portal incident does not count. A statement made before 29 Dec that says this plainly also counts.",
+   "where": [
+    "originenergy.com.au newsroom / ASX:ORG announcements",
+    "Australian press (iTnews, ABC)"
+   ],
+   "clear": 2,
+   "group": "origin_1bill"
+  },
+  {
+   "id": "dated1",
+   "yes": "GoPro announces by 20 January 2027 that the merger with Starman Optical has been completed.",
+   "no": "Not completed or not announced by then; silence counts as this.",
+   "edge": "Shareholder approval or an expected closing date is not completion.",
+   "where": [
+    "investor.gopro.com press releases",
+    "businesswire or Reuters"
+   ],
+   "clear": 3,
+   "group": "gopro"
+  },
+  {
+   "id": "dated2",
+   "yes": "By 20 January 2027 (US time) GoPro announces the exact reverse stock split ratio.",
+   "no": "No ratio announced: approval of the range only, postponed vote, or silence.",
+   "edge": "The ratio in a press release or 8-K counts even if not yet effective.",
+   "where": [
+    "GoPro 8-K / investor.gopro.com",
+    "Nasdaq corporate actions notices"
+   ],
+   "clear": 3,
+   "group": "gopro-split"
+  },
+  {
+   "id": "dated5",
+   "yes": "Currys' January 2027 trading update (by 20 January) guides full-year profit above £202m: a figure above £202m, or says ahead of the consensus/expectations of at least that level.",
+   "no": "'In line' or unchanged guidance, or no update by 20 January.",
+   "edge": "'At least £202m' or 'comfortable with consensus' is not above. A stated range counts only if its midpoint exceeds £202m.",
+   "where": [
+    "currysplc.com / RNS",
+    "retailgazette or Reuters"
+   ],
+   "clear": 2,
+   "group": "currys"
+  },
+  {
+   "id": "deals5",
+   "yes": "Happened if, up to and including 20 Jan 2027, neither a European Commission decision prohibiting the UPM/Sappi graphic paper JV nor an announcement by UPM or Sappi that it is abandoned has been published.",
+   "no": "A prohibition decision, or either party announcing that it drops the deal, dated on or before 20 Jan 2027.",
+   "edge": "This is a negative event: silence means happened. Conditional clearance, deadline extension, or withdrawing and refiling the notification is not abandonment. Draft-decision leaks do not count.",
+   "where": [
+    "European Commission competition case page and press corner",
+    "UPM stock exchange releases / Sappi SENS announcements"
+   ],
+   "clear": 3,
+   "group": "upm_sappi"
+  },
+  {
+   "id": "drugs311",
+   "yes": "REGENXBIO or AbbVie publishes, by 20 Jan 2027, topline results of both the ATMOSPHERE and ASCENT wet AMD trials.",
+   "no": "Neither or only one trial's topline by 20 Jan; new timing guidance only.",
+   "edge": "Both trials are needed. A release giving the primary endpoint result (met or not) counts even without full data. A bare statement of success or failure for both counts.",
+   "where": [
+    "regenxbio.com news releases",
+    "AbbVie newsroom / PR Newswire"
+   ],
+   "clear": 3,
+   "group": "regenxbio"
+  },
+  {
+   "id": "drugs313",
+   "yes": "Scholar Rock publishes topline results of the SRK-439 Phase 1 healthy-volunteer study by 20 January 2027.",
+   "no": "No results by then; only that it has or will share them; silence counts as this.",
+   "edge": "A press release or investor presentation (e.g. at JPM) giving safety/PK/PD topline findings counts.",
+   "where": [
+    "investors.scholarrock.com",
+    "globenewswire/businesswire"
+   ],
+   "clear": 3,
+   "group": "scholarrock"
+  },
+  {
+   "id": "drugs314",
+   "yes": "By 20 January 2027 Xencor publishes an efficacy result (remission, response or endoscopic figures) from XENITH-UC.",
+   "no": "Nothing, or only that the blinded interim analysis happened, enrolment, safety, PK, or XmAb942 healthy-volunteer data.",
+   "edge": "Any numeric efficacy rate from XENITH-UC patients counts, even pooled, blinded or open-label; a qualitative 'trial continues as planned / passed futility' does not.",
+   "where": [
+    "xencor.com press releases",
+    "SEC 8-K as republished on BusinessWire"
+   ],
+   "clear": 2,
+   "group": "xencor-uc"
+  },
+  {
+   "id": "drugs315",
+   "yes": "Seaport Therapeutics publishes by 20 Jan 2027 topline results of the Phase 2b BUOY-1 trial of GlyphAllo in major depression.",
+   "no": "No BUOY-1 topline by 20 Jan.",
+   "edge": "Results of other studies of the same drug (the September 2026 data) do not count.",
+   "where": [
+    "seaporttx.com news releases",
+    "GlobeNewswire / BusinessWire"
+   ],
+   "clear": 3,
+   "group": "seaport"
+  },
+  {
+   "id": "drugs316",
+   "yes": "The NMPRC evidentiary hearing on Blackstone's takeover of TXNM opens on 19 Jan 2027 (New Mexico time).",
+   "no": "Postponed, stayed, cancelled or application withdrawn so that no hearing opens that day.",
+   "edge": "Opening and then recessing the same day counts. A later start of any length = no.",
+   "where": [
+    "NM Public Regulation Commission docket and hearing calendar/webcast",
+    "Albuquerque Journal or Source NM"
+   ],
+   "clear": 3,
+   "group": "txnm_hearing"
+  },
+  {
+   "id": "ends2",
+   "yes": "By 20 January 2027 (US Eastern) Hain Celestial announces or files a signed amendment to, or a signed replacement of, the agreement to sell its international business to Aurelius.",
+   "no": "No signed document announced: talks continuing, agreement in principle, termination alone, or only lender standstill amendments.",
+   "edge": "A newly signed sale of that business to a different buyer replaces the agreement and counts. An amendment changing only dates (outside date) still counts as an amendment. A bankruptcy filing with a signed stalking-horse agreement for the business counts.",
+   "where": [
+    "Hain Celestial 8-K / ir.hain.com press releases",
+    "just-food.com or GlobeNewswire"
+   ],
+   "clear": 2,
+   "group": "hain-debt"
+  },
+  {
+   "id": "ends4",
+   "yes": "Atlantic Lithium announcement dated up to 20 Jan 2027 that Ghana's Lands Minister has given no-objection (consent or approval) to Huayou taking control of its Ghanaian companies.",
+   "no": "Silence; consent still pending or refused; only other approvals; only a press or ministry report with no company announcement.",
+   "edge": "A no-objection subject to conditions counts if the company states it has been given. 'Expected' or 'recommended' by officials does not count.",
+   "where": [
+    "Atlantic Lithium RNS / ASX announcements",
+    "ghanamma.com or Ghana Business News"
+   ],
+   "clear": 3,
+   "group": "atlantic_lithium"
+  },
+  {
+   "id": "ends5",
+   "yes": "Crest Nicholson announces, up to 20 January 2027 (London), a share issue, a new financing, or a further covenant waiver running beyond 31 January 2027.",
+   "no": "No such announcement by then; talks or expectations only; silence counts as this.",
+   "edge": "A heads of terms or 'in discussions' is not a financing or waiver. A signed or launched one counts, even if conditional.",
+   "where": [
+    "London Stock Exchange RNS (CRST)",
+    "building.co.uk or investegate"
+   ],
+   "clear": 3,
+   "group": "crest"
+  },
+  {
+   "id": "europe1",
+   "yes": "By 20 January 2027 (Netherlands time) Pharming announces that RUCONEST manufacturing has restarted (resumed).",
+   "no": "Silence, a planned or expected restart, or an update saying investigation or requalification continues.",
+   "edge": "Restart of manufacturing runs, including 'production has resumed' before product release or regulatory sign-off, counts. Media fills or requalification runs alone do not count unless Pharming calls it a restart. Resumed shipment from stock does not count.",
+   "where": [
+    "pharming.com press releases",
+    "mfn.se or AFM inside-information register"
+   ],
+   "clear": 2,
+   "group": "pharming-restart"
+  },
+  {
+   "id": "europe2",
+   "yes": "Centiel announces by 20 Jan 2027 that the voided CHF 35.5m AI data-centre order is in force again, the prepayment having been received.",
+   "no": "No such announcement; talks continuing; a promise of payment; a different or new order.",
+   "edge": "A revived order with a changed sum counts only if Centiel identifies it as the same customer's voided order and says it is in force with prepayment received. Reinstated without any prepayment also counts if stated in force.",
+   "where": [
+    "centiel.com news / SIX ad hoc releases",
+    "moneycab.com or other Swiss financial press"
+   ],
+   "clear": 2,
+   "group": "centiel"
+  },
+  {
+   "id": "europe3",
+   "yes": "Victoria PLC announcement dated up to 20 Jan 2027 of agreed terms (binding or agreed in principle, with terms) for a recapitalisation or revised refinancing that includes both Koch and holders of the 2028 notes.",
+   "no": "Silence; talks continuing; a standstill or amended support agreement only; a deal with another party that does not include Koch and the 2028 noteholders.",
+   "edge": "Agreement in principle with stated terms counts even if completion or other holders' accession is pending. Agreement by a majority or ad hoc group of 2028 noteholders counts as 'its 2028 noteholders'.",
+   "where": [
+    "Victoria PLC RNS (investegate.co.uk or LSE)",
+    "Financial Times or Reuters"
+   ],
+   "clear": 2,
+   "group": "victoria_refi"
+  },
+  {
+   "id": "europe4",
+   "yes": "Euroapi announces by 20 January 2027 that the sale of Euroapi Italy to Huvepharma has completed.",
+   "no": "No completion announcement by then; a new expected date or 'conditions outstanding'; silence counts as this.",
+   "edge": "An announcement by Huvepharma alone would not meet the wording (Euroapi must announce).",
+   "where": [
+    "euroapi.com press releases",
+    "mfn.se or Reuters"
+   ],
+   "clear": 3,
+   "group": "euroapi"
+  },
+  {
+   "id": "europe5",
+   "yes": "By 20 January 2027 (Irish time) an announcement under Rule 2.7 of the Irish Takeover Rules states IRH's firm intention to acquire Kenmare Resources.",
+   "no": "Deadline extended, possible offer only, IRH walks away, or nothing.",
+   "edge": "An offer by an IRH vehicle or a consortium led by IRH counts; price or structure (offer or scheme) does not matter. A 2.7 announcement by a different bidder does not count.",
+   "where": [
+    "Kenmare RNS / Euronext Dublin announcements (investegate.co.uk)",
+    "irishtakeoverpanel.ie"
+   ],
+   "clear": 3,
+   "group": "kenmare-bid"
+  },
+  {
+   "id": "free11",
+   "yes": "By 20 January 2027 (Netherlands time) Pharming announces that manufacturing of Ruconest has restarted.",
+   "no": "Silence, planned or expected restart, or ongoing investigation or requalification.",
+   "edge": "'Production has resumed' counts even before release of batches; requalification runs alone do not. Same rule as europe1.",
+   "where": [
+    "pharming.com press releases",
+    "mfn.se or AFM register"
+   ],
+   "clear": 2,
+   "group": "pharming-restart"
+  },
+  {
+   "id": "free12",
+   "yes": "Weiye Construction (300621) publishes a further announcement on accumulated litigation and arbitration dated after 22 Dec 2026 and by 20 Jan 2027.",
+   "no": "No such notice by 20 Jan; only single-case notices or progress notices on one case.",
+   "edge": "A title about accumulated (累计) lawsuits or arbitration, including progress on accumulated cases, counts.",
+   "where": [
+    "cninfo announcements 300621",
+    "Sina Finance bulletin list"
+   ],
+   "clear": 3,
+   "group": "weiye"
+  },
+  {
+   "id": "free13",
+   "yes": "By 20 Jan 2027 the FDA page on the Plum Duo / Plum Solo early alert of 28 Dec 2026 (or the page that replaces it) presents the action as a recall and no longer as an Early Alert.",
+   "no": "Page still labelled Early Alert, or removed with nothing confirming a recall.",
+   "edge": "A recall database entry alone, with the page unchanged, is not the page changing. Use the page's content date or a web archive copy to show the change was made by 20 Jan.",
+   "where": [
+    "fda.gov early alert page for ICU Medical Plum pumps",
+    "web.archive.org copy or FDA medical device recall database"
+   ],
+   "clear": 2,
+   "group": "icu_plum"
+  },
+  {
+   "id": "free14",
+   "yes": "It is public by 20 January 2027 that the Second Environmental Court has authorised extending the provisional measure on Los Bronces beyond 15 January.",
+   "no": "No court authorisation; SMA request only, or measure ends; silence counts as this.",
+   "edge": "A partial continuation of the stoppage authorised by the court counts; monitoring-only measures that let the mine operate do not.",
+   "where": [
+    "tribunalambiental.cl / sma.gob.cl",
+    "reporteminero.cl or Reuters"
+   ],
+   "clear": 2,
+   "group": "losbronces"
+  },
+  {
+   "id": "free15",
+   "yes": "By 20 January 2027 (Norway time) Mattilsynet publishes (or reports via BarentsWatch) that ILA is confirmed at site 12357 Aursøysva.",
+   "no": "Still suspected, ruled out, or nothing published.",
+   "edge": "'Påvist' or 'bekreftet' counts; positive PCR or suspicion does not. Confirmation by the Veterinary Institute reported by Mattilsynet counts; detection of only non-virulent HPR0 does not.",
+   "where": [
+    "mattilsynet.no news on ILA",
+    "barentswatch.no fish health map / vetinst.no"
+   ],
+   "clear": 3,
+   "group": "ila-froya"
+  },
+  {
+   "id": "free23",
+   "yes": "The CMA announces by 20 January 2027 that it will not refer OCS / Mitie at phase 1, with no undertakings sought.",
+   "no": "A finding of possible substantial lessening of competition, a referral, or no decision by then; silence counts as this.",
+   "edge": "A clearance announced by the CMA counts even before the full text is published.",
+   "where": [
+    "gov.uk/cma-cases OCS/Mitie page",
+    "RNS (MTO)"
+   ],
+   "clear": 3,
+   "group": "mitie"
+  },
+  {
+   "id": "free24",
+   "yes": "An uncrewed Starliner-1 lifts off from Cape Canaveral on or before 20 January 2027 (US Eastern).",
+   "no": "No liftoff by end of 20 January: slip, scrub or no date.",
+   "edge": "Liftoff is what counts, whatever happens afterwards.",
+   "where": [
+    "nasa.gov commercial crew blog",
+    "spaceflightnow.com"
+   ],
+   "clear": 3,
+   "group": "starliner"
+  },
+  {
+   "id": "gulf1",
+   "yes": "The Panama Canal Authority publishes an advisory or press release dated 29 Dec 2026 to 20 Jan 2027 that sets a maximum Neopanamax draft below 49 ft (e.g. 48 ft), whenever it takes effect.",
+   "no": "No such advisory or release in the window; limit stays at 49 ft or higher; only interviews or forecasts.",
+   "edge": "A figure given only in remarks or projections does not count. Publication date decides, not effective date. A booking-slot cut with no draft change does not count.",
+   "where": [
+    "pancanal.com advisories to shipping and press releases",
+    "trade press (Lloyd's List, Splash247)"
+   ],
+   "clear": 3,
+   "group": "panama_draft"
+  },
+  {
+   "id": "gulf2",
+   "yes": "Panama Canal Authority advisory published up to 20 Jan 2027 that sets the total daily booking slots or transits at 32 or fewer, or withdraws two or more daily slots from the current 34, from any effective date.",
+   "no": "No such advisory by 20 Jan: speeches, forecasts, draft restrictions, or a cut of only one slot.",
+   "edge": "Temporary slot reductions for lock maintenance or lane outages do not count unless the advisory itself says total daily transits fall to 32 or fewer. Press statements without an advisory do not count.",
+   "where": [
+    "pancanal.com Advisories to Shipping",
+    "canalagent.com or Infobae"
+   ],
+   "clear": 2,
+   "group": "panama_slots"
+  },
+  {
+   "id": "gulf3",
+   "yes": "Edison announces between 2 and 20 January 2027 that QatarEnergy has sent a further force majeure notice adding cargoes or extending beyond early May 2027.",
+   "no": "No such announcement in the window, or a notice that changes neither; silence counts as this.",
+   "edge": "A notice announced before 2 January does not count. Cargoes newly listed within April to early May that were not in the 13 count as more cargoes.",
+   "where": [
+    "edison.it press releases",
+    "Teleborsa or Reuters"
+   ],
+   "clear": 3,
+   "group": "qatar_fm"
+  },
+  {
+   "id": "gulf4",
+   "yes": "'Happened' means that up to the end of 20 January 2027 neither Maersk nor Hapag-Lloyd has announced a postponement or cancellation of the AE1/NE2 Suez switch, nor a return to the Cape route of any Gemini service already switched to Suez.",
+   "no": "Either carrier announces by 20 January that the AE1/NE2 switch is postponed or cancelled, or that a switched Gemini service goes back round the Cape.",
+   "edge": "Rerouting of single voyages or vessels round the Cape, announced as temporary and leaving the service on Suez, is not a yes-breaker; a service-wide return, even called temporary, is. A later first sailing date for schedule reasons that the carrier calls a postponement of the switch counts as postponement. Press rumours without a carrier statement do not count.",
+   "where": [
+    "maersk.com and hapag-lloyd.com customer advisories",
+    "gcaptain.com or theloadstar.com"
+   ],
+   "clear": 2,
+   "group": "gemini-suez"
+  },
+  {
+   "id": "gulf5",
+   "yes": "A Joint War Committee listed-areas circular numbered JWLA-036 or later, dated 29 Dec 2026 to 20 Jan 2027, is published.",
+   "no": "JWLA-035 remains the latest, or a new one is dated after 20 Jan.",
+   "edge": "Any change counts, including only removing an area. Other JWC notes that are not JWLA listed-areas circulars do not count.",
+   "where": [
+    "lmalloyds.com listed areas page",
+    "lmalloyds / insurance trade press"
+   ],
+   "clear": 3,
+   "group": "jwc"
+  },
+  {
+   "id": "inhouse1",
+   "yes": "Jiangsu Hongdou Industrial publishes on the SSE its full-year 2026 results forecast (业绩预告) by 20 January 2027.",
+   "no": "None by then; silence counts as this.",
+   "edge": "Dated 20 January or earlier (an evening release dated for the next trading day counts if posted on the 20th).",
+   "where": [
+    "sse.com.cn (600400)",
+    "cninfo.com.cn"
+   ],
+   "clear": 3,
+   "group": "hongdou"
+  },
+  {
+   "id": "inhouse2",
+   "yes": "By 20 January 2027 (China time) Xiwang Foodstuffs publishes a notice that it has received the regulator's final administrative penalty decision.",
+   "no": "No such notice, even if the regulator posts a decision without a company notice by then.",
+   "edge": "It must be the decision following the 19 December advance notice; a notice that only individuals received decisions, not the company, does not count if the company was to be fined.",
+   "where": [
+    "cninfo.com.cn (000639)",
+    "szse.cn announcements"
+   ],
+   "clear": 3,
+   "group": "xiwang-penalty"
+  },
+  {
+   "id": "inhouse3",
+   "yes": "Chengde Lolo publishes by 20 Jan 2027 a notice that it has made its first share purchase under the buyback plan approved 17 Dec 2026.",
+   "no": "No first-purchase notice by 20 Jan.",
+   "edge": "A monthly progress notice stating shares have been bought under this plan also counts.",
+   "where": [
+    "cninfo announcements 000848",
+    "SZSE disclosure"
+   ],
+   "clear": 3,
+   "group": "lolo"
+  },
+  {
+   "id": "inhouse4",
+   "yes": "HKEX notices show trading in all three securities (84542, 85000, 85077) has resumed by 20 Jan 2027 HK time.",
+   "no": "Any of the three still suspended at end of 20 Jan; only an announced future resumption date after that.",
+   "edge": "All three must resume. Redemption, maturity or delisting is not resumption; if one matured, the other two plus that one not resuming = no.",
+   "where": [
+    "hkexnews.hk announcements for the three codes",
+    "caiwennews.com or HKEX trading halt notices"
+   ],
+   "clear": 3,
+   "group": "huafa_halt"
+  },
+  {
+   "id": "inhouse5",
+   "yes": "Hongdou publishes by 20 January 2027 an SSE notice stating its deposits in the Hongdou group finance company have been fully paid back.",
+   "no": "No notice, or partial repayment only; silence counts as this.",
+   "edge": "A clear statement in any SSE notice that the deposit balance there is zero or fully recovered counts.",
+   "where": [
+    "sse.com.cn (600400)",
+    "cninfo.com.cn"
+   ],
+   "clear": 3,
+   "group": "hongdou"
+  },
+  {
+   "id": "inputs3",
+   "yes": "US Commerce announces or publishes its preliminary CVD determination on certain amine compounds from China (affirmative or negative) on or before 20 January 2027 (US Eastern).",
+   "no": "Not issued by then (now postponed to 26 February 2027), including only further notices or an antidumping determination.",
+   "edge": "A signed decision or Commerce fact sheet dated by 20 January counts even if Federal Register printing is later.",
+   "where": [
+    "federalregister.gov (International Trade Administration notices)",
+    "trade.gov AD/CVD announcements"
+   ],
+   "clear": 3,
+   "group": "amines-case"
+  },
+  {
+   "id": "inputs4",
+   "yes": "A public report of a new Kingboard Laminates laminate or prepreg price-increase notice whose own date is 30 Dec 2026 to 20 Jan 2027.",
+   "no": "No new notice dated in the window; only re-reports of the 28 Dec or earlier notices; price talk without a notice.",
+   "edge": "The notice date decides, not the article date. A notice dated 29 Dec or earlier does not count. A Kingboard group notice counts if it raises laminate or prepreg prices; other makers' notices do not.",
+   "where": [
+    "Kingboard Laminates / HKEX news",
+    "Chinese or HK trade and financial press (moomoo, STCN, PCB media)"
+   ],
+   "clear": 2,
+   "group": "kingboard"
+  },
+  {
+   "id": "january15",
+   "yes": "By 20 January 2027 Amarin announces a signed definitive agreement to be acquired or merged.",
+   "no": "Strategic review, offers received, letter of intent, licensing or asset deals, or silence.",
+   "edge": "A signed tender-offer or merger agreement for the whole company counts, including a reverse merger; sale of a product or region does not.",
+   "where": [
+    "amarincorp.com press releases / 8-K",
+    "GlobeNewswire"
+   ],
+   "clear": 3,
+   "group": "amarin-deal"
+  },
+  {
+   "id": "japankorea3",
+   "yes": "Through 20 Jan 2027 KST the Seoul Rehabilitation Court has issued no order commencing rehabilitation for Daedong Co.",
+   "no": "A commencement order dated on or before 20 Jan is reported or disclosed.",
+   "edge": "ARS deferral, preservation order or blanket stay is not commencement. Withdrawal of the filing or no news = happened.",
+   "where": [
+    "DART disclosures of Daedong (000490)",
+    "Korean press / daedong.co.kr notices"
+   ],
+   "clear": 3,
+   "group": "daedong"
+  },
+  {
+   "id": "japankorea4",
+   "yes": "Oasis or its vehicle actually commences a tender offer for Nichirei shares (public notice and registration statement filed) on or before 20 Jan 2027 JST.",
+   "no": "Only intention, proposal, preconditions, talks, or a planned future start; silence.",
+   "edge": "An announcement of a planned offer subject to preconditions is not a launch.",
+   "where": [
+    "EDINET tender offer filings / TDnet notices from Nichirei",
+    "Reuters or Nikkei"
+   ],
+   "clear": 3,
+   "group": "oasis_nichirei"
+  },
+  {
+   "id": "krcuts3",
+   "yes": "'Happened' means that up to the end of 20 January 2027 neither POSCO Future M nor any news report citing a company source names the customer of the contract changed on 18 December 2026 from cathode to graphite anode.",
+   "no": "POSCO Future M, or a report attributing it to a company source, names the customer by 20 January.",
+   "edge": "Analyst or press guesses and reports citing industry sources do not count as naming; hints ('a global automaker') are not names.",
+   "where": [
+    "DART/KIND filings and POSCO Future M newsroom",
+    "Korean press (fajournal, yna, hankyung)"
+   ],
+   "clear": 2,
+   "group": "poscofm-customer"
+  },
+  {
+   "id": "krcuts4",
+   "yes": "Aluko files by 20 Jan 2027 KST a further correction or termination disclosure that reduces the amount of another battery supply contract (not the one already cut).",
+   "no": "No such filing; only date extensions or corrections that leave the amount; rumours.",
+   "edge": "Any reduction, however small, of a different battery contract counts, including termination. Repeat corrections of the already-cut 2022 contract do not.",
+   "where": [
+    "DART filings of Aluko (001780)",
+    "Korean press"
+   ],
+   "clear": 3,
+   "group": "aluko"
+  },
+  {
+   "id": "krcuts5",
+   "yes": "SK On or SK Innovation publicly confirms, up to 20 Jan 2027, which vehicle model or product ended mass production behind the Aluko contract termination.",
+   "no": "No comment, refusal, or only press or analyst identification.",
+   "edge": "A named company spokesperson or company statement quoted by media counts; unnamed industry sources do not. A customer name alone without vehicle or product = no.",
+   "where": [
+    "SK On / SK Innovation newsroom or filings",
+    "g-enews.com or The Elec"
+   ],
+   "clear": 3,
+   "group": "aluko_cut"
+  },
+  {
+   "id": "latam1",
+   "yes": "'Happened' means Ero Copper has announced no SEMAS authorisation to resume mining or processing at Tucumã up to the end of 20 January 2027.",
+   "no": "Ero announces by 20 January that SEMAS has authorised resumption of mining or of processing.",
+   "edge": "Partial authorisation (only processing, only stockpile feed, only part of the site) is an authorisation and makes this 'did not happen'. A court order or other body's permit without SEMAS authorisation, a filed plan, or an expected approval does not. Only Ero's announcements decide.",
+   "where": [
+    "erocopper.com news releases / SEDAR+",
+    "stocktitan.net or globenewswire copy"
+   ],
+   "clear": 2,
+   "group": "ero-tucuma"
+  },
+  {
+   "id": "latam2",
+   "yes": "Anglo American has announced no restart of copper production at Los Bronces from 29 Dec 2026 through 20 Jan 2027.",
+   "no": "Anglo American announces by 20 Jan that copper production (processing or output) at Los Bronces has restarted or is restarting, even partially.",
+   "edge": "A court or regulator lifting a measure without a company announcement does not count as 'no'. A company statement reported by press counts. 'Will restart on a later date' is not a restart. Partial or staged restart counts as restart. If it emerges that production never stopped in one area, that is not an announced restart.",
+   "where": [
+    "angloamerican.com / angloamerican.cl releases",
+    "La Tercera Pulso / Diario Financiero"
+   ],
+   "clear": 2,
+   "group": "losbronces"
+  },
+  {
+   "id": "latam3",
+   "yes": "Aneel announces, up to 20 Jan 2027 (Brasília), that its board has concluded its vote and decided to recommend to the government forfeiture (caducidade) of Enel São Paulo's concession.",
+   "no": "Vote not concluded or result not announced (held, suspended, court-blocked), or the board concludes with another outcome.",
+   "edge": "A 4 of 5 majority already cast is not a final result while the item is unconcluded. A court suspension after the final result is announced does not undo it.",
+   "where": [
+    "gov.br/aneel news and board meeting records",
+    "CNN Brasil, Agência Brasil or Reuters"
+   ],
+   "clear": 3,
+   "group": "enel_sp"
+  },
+  {
+   "id": "latam4",
+   "yes": "BOE (000725) publishes a Shenzhen exchange announcement (cninfo) dealing with the 28 December Tijuana plant fire, by 20 January 2027.",
+   "no": "No exchange announcement; only press statements or investor-platform answers; silence counts as this.",
+   "edge": "A mention in another formal announcement (e.g. results forecast) that states the fire's effect counts; 互动易 replies and IR records do not.",
+   "where": [
+    "cninfo.com.cn (000725)",
+    "cls.cn or Reuters"
+   ],
+   "clear": 2,
+   "group": "boe_fire"
+  },
+  {
+   "id": "latam5",
+   "yes": "Between 2 and 20 January 2027 (Peru time), news reports show informal miners (including Reinfo registrants) blocking traffic on the Southern Mining Corridor or the Panamericana Sur in protest at the Reinfo closure or the formalisation law ending it.",
+   "no": "No such blockade: marches, strikes or blockades of other roads, blockades by communities over other grievances, threats only, or nothing reported.",
+   "edge": "Mixed protests count if reports name informal miners as blockers and Reinfo as one of the demands. A short blockade counts. Blockades starting before 2 January and still in place on or after 2 January count only if reports show the road blocked within the window.",
+   "where": [
+    "Sutran road-status alerts / Defensoría del Pueblo",
+    "Infobae Perú, La República, RPP"
+   ],
+   "clear": 2,
+   "group": "peru-reinfo"
+  },
+  {
+   "id": "meds1",
+   "yes": "Pharming announces by 20 Jan 2027 that at least some held RUCONEST batches or finished inventory have been, are being or will be released to the US market.",
+   "no": "Holds continue; decision postponed; batches rejected or discarded; only new production promised; no update.",
+   "edge": "A firm 'will be released' with a date or process counts; 'may be' or 'expect to seek FDA agreement' does not. Release of only some lots or for some patients in the US counts.",
+   "where": [
+    "pharming.com news releases",
+    "AFM / GlobeNewswire"
+   ],
+   "clear": 2,
+   "group": "pharming"
+  },
+  {
+   "id": "meds2",
+   "yes": "Pharming announcement dated up to 20 Jan 2027 stating that RUCONEST manufacturing has restarted (resumed) at the fill-finish site.",
+   "no": "Silence; requalification, media fills or investigation still under way; only an expected restart date.",
+   "edge": "Successful media fills or 'cleared to restart' without saying production has restarted = no. A restart on a limited line or partial basis counts.",
+   "where": [
+    "pharming.com news / Euronext releases",
+    "GlobeNewswire or BioPharma Dive"
+   ],
+   "clear": 3,
+   "group": "pharming_ruconest"
+  },
+  {
+   "id": "meds3",
+   "yes": "By 20 January 2027 the EU appeal committee has voted on restoring Brazil to the list for poultry meat and honey and there was no qualified majority against (positive opinion or no opinion).",
+   "no": "No vote by then, a qualified majority against, or the vote pulled; silence counts as this.",
+   "edge": "Both products must be covered. A positive opinion also counts, as the Commission is then free to adopt. A Standing Committee vote does not count.",
+   "where": [
+    "European Commission comitology register / DG SANTE",
+    "agenceurope.eu or Reuters"
+   ],
+   "clear": 2,
+   "group": "eu_brazil"
+  },
+  {
+   "id": "meds4",
+   "yes": "By 20 January 2027 (China time) there is an NMPA approval of a ferric carboxymaltose injection from a Chinese manufacturer, shown by NMPA records or a company filing.",
+   "no": "No approval published; applications in review; approval of an imported product or of the API only.",
+   "edge": "The NMPA approval date must be no later than 20 January; a company announcing receipt of the registration certificate counts. Any Chinese maker counts, not only 688166. An approval granted before this window but not previously known would count and should be flagged.",
+   "where": [
+    "nmpa.gov.cn drug approval database / CDE",
+    "cninfo.com.cn or sse.com.cn company announcements"
+   ],
+   "clear": 3,
+   "group": "fcm-generic"
+  },
+  {
+   "id": "metals1",
+   "yes": "A public report dated 29 Dec 2026 to 20 Jan 2027 shows Zimbabwe has granted at least one lithium producer without an operating sulphate plant the right to export concentrate after 1 Jan 2027 (quota, extension or permit).",
+   "no": "Ban stands; government only 'considering'; silence; exemptions only for Huayou or others with an operating plant.",
+   "edge": "A general extension or quota scheme that covers such producers counts once announced as decided, even before any shipment. Industry lobbying or unnamed hopes do not count.",
+   "where": [
+    "Zimbabwe Ministry of Mines / government gazette statements",
+    "news.metal.com (SMM) or Reuters"
+   ],
+   "clear": 2,
+   "group": "zim_lithium"
+  },
+  {
+   "id": "metals2",
+   "yes": "Up to 20 January 2027 Peru publishes (El Peruano) no law or decree that moves the 31 December 2026 closure of REINFO or readmits excluded miners.",
+   "no": "Such a law or decree is published by 20 January.",
+   "edge": "Negative event: silence counts as happened. The 18 December MAPE law and its one-year adaptation for registered miners do not count; bills, congressional votes not yet published do not.",
+   "where": [
+    "diariooficial.elperuano.pe",
+    "rpp.pe or Reuters"
+   ],
+   "clear": 2,
+   "group": "reinfo"
+  },
+  {
+   "id": "metals3",
+   "yes": "By 20 January 2027 Eramet publishes the 2027 ore quota (RKAB volume) granted to PT Weda Bay Nickel.",
+   "no": "No figure: statements that the application is pending, national quota news, or press figures not published by Eramet.",
+   "edge": "An initial or provisional granted volume counts; a requested volume does not.",
+   "where": [
+    "eramet.com press releases",
+    "Reuters / bloombergtechnoz report of the Eramet release"
+   ],
+   "clear": 3,
+   "group": "weda-quota"
+  },
+  {
+   "id": "metals4",
+   "yes": "From 29 Dec 2026 through 20 Jan 2027 the Indonesian government announces no postponement of the DSI export-document check and 0.5% fee on ferroalloy exports due from 1 Jan 2027.",
+   "no": "An official announcement delays or suspends the check or the fee for ferroalloys (or for all covered goods), before or after 1 Jan.",
+   "edge": "Delay of only the fee, or only the check, counts as postponement ('no'). A grace period without sanction that waives the requirement counts as postponement; technical system help does not. Whether nickel pig iron is in scope does not change the event, which is about ferroalloy.",
+   "where": [
+    "Indonesian Trade Ministry (kemendag.go.id)",
+    "Antara News"
+   ],
+   "clear": 2,
+   "group": "dsi_export"
+  },
+  {
+   "id": "metals5",
+   "yes": "Nickel Industries announces, up to 20 Jan 2027, the approved 2027 RKAB ore sales quota (tonnage) for its Indonesian mines.",
+   "no": "Silence; application pending; only indicative numbers; press figures without company announcement.",
+   "edge": "A figure for Hengjaya Mine alone counts. An approval announced without a tonnage does not.",
+   "where": [
+    "ASX announcements for NIC",
+    "nickelindustries.com or Mining.com"
+   ],
+   "clear": 2,
+   "group": "indo_rkab"
+  },
+  {
+   "id": "mines2",
+   "yes": "QMM/Rio Tinto or the Madagascar government announces by 20 January 2027 that mining or processing at Mandena has restarted (resumed).",
+   "no": "No restart announced; agreements, talks or plans to restart only; silence counts as this.",
+   "edge": "Partial or gradual resumption counts. 'Will resume' without a statement that it has does not.",
+   "where": [
+    "riotinto.com / QMM statements",
+    "allafrica.com or Reuters"
+   ],
+   "clear": 2,
+   "group": "qmm"
+  },
+  {
+   "id": "mines4",
+   "yes": "The Zimbabwe government announces (minister, Cabinet briefing, gazette or official letter reported by reliable press) by 20 Jan 2027 that at least some producers may export lithium concentrate after 1 Jan 2027 (extension, quota, permit or exemption).",
+   "no": "Ban stands with no exception announced; talks or a committee only; industry claims not confirmed by government.",
+   "edge": "A conditional permit or quota counts. Exports of lithium sulphate do not count. Clearing concentrate already in transit under old permits alone does not count. Reports citing only industry sources do not count; a reliable report of an official government decision does.",
+   "where": [
+    "Zimbabwe Ministry of Mines / post-Cabinet briefings",
+    "Reuters / Herald / SMM"
+   ],
+   "clear": 2,
+   "group": "zimbabwe_li"
+  },
+  {
+   "id": "movers4",
+   "yes": "Ackland Investments, Goodman Group or Digital Realty itself announces (alone or jointly), up to 20 Jan 2027, an offer or revised proposal to NEXTDC stating a price per NEXTDC share.",
+   "no": "No such announcement by them: silence, press leaks, board seat or asset swap proposals without a per-share price, or only NEXTDC reporting an approach.",
+   "edge": "A non-binding indicative proposal with a per-share price counts. A NEXTDC-only disclosure of a priced proposal counts only if the bidder also confirms it, since the sentence names who announces.",
+   "where": [
+    "ASX announcements for NXT and GMG; Digital Realty investor releases",
+    "AFR or Reuters"
+   ],
+   "clear": 2,
+   "group": "nextdc_bid"
+  },
+  {
+   "id": "nature2",
+   "yes": "Vail Resorts' January 2027 season-to-date metrics release shows total skier visits up at least 5.0% against the prior-year period, and is published by 20 Jan 2027.",
+   "no": "Change below +5.0% or negative; no release published by the judging day.",
+   "edge": "Use the headline 'total skier visits' percentage as published, not pass units, lift revenue or a same-store variant if a headline figure exists. Exactly 5.0% counts.",
+   "where": [
+    "investors.vailresorts.com news releases",
+    "PR Newswire"
+   ],
+   "clear": 3,
+   "group": "vail"
+  },
+  {
+   "id": "nature3",
+   "yes": "Panama Canal Authority advisory published up to 20 Jan 2027 that lowers the total number of daily transit booking slots below 34, from any effective date.",
+   "no": "No such advisory by 20 Jan; statements or forecasts only; draft cuts only.",
+   "edge": "Temporary slot reductions for lock maintenance or lane outages do not count unless the advisory says the total daily booking slots fall below 34.",
+   "where": [
+    "pancanal.com Advisories to Shipping",
+    "canalagent.com or Reuters"
+   ],
+   "clear": 2,
+   "group": "panama_slots"
+  },
+  {
+   "id": "nature5",
+   "yes": "By 20 January 2027 Ero Copper announces that SEMAS has authorised mining or processing to resume at Tucumã.",
+   "no": "No such announcement: review pending, further requests, expected approval, or silence.",
+   "edge": "Partial authorisation (only processing or only mining) counts. Exact opposite of latam1.",
+   "where": [
+    "erocopper.com news releases / SEDAR+",
+    "stocktitan.net or globenewswire copy"
+   ],
+   "clear": 3,
+   "group": "ero-tucuma"
+  },
+  {
+   "id": "oldpaper_live_15_162",
+   "yes": "Hunter Group publishes, up to 20 Jan 2027, an update stating a total disputed charter amount above USD 115.0 million.",
+   "no": "Stated total of 115.0m or less, no new total, or settlement with no such figure.",
+   "edge": "The company's stated cumulative total decides; a monthly shortfall without a stated total is not added up unless the same release says it comes on top of the earlier total.",
+   "where": [
+    "huntergroup.no press releases / Oslo Newsweb",
+    "MarketScreener or TradeWinds"
+   ],
+   "clear": 2,
+   "group": "hunter_dispute"
+  },
+  {
+   "id": "oldpaper_live_21_222",
+   "yes": "DHT publishes a business update by 20 Jan 2027 giving Q4 2026 spot earnings above USD 350,000 per day.",
+   "no": "Figure 350,000 or lower; no update with a Q4 figure by 20 Jan.",
+   "edge": "Use the Q4 average VLCC spot TCE (estimated or achieved) for the spot days of the whole quarter; not the earlier booked-to-date figure, not time-charter or fleet average, not Q1 2027 bookings.",
+   "where": [
+    "dhtankers.com news",
+    "GlobeNewswire"
+   ],
+   "clear": 2,
+   "group": "dht"
+  },
+  {
+   "id": "people4",
+   "yes": "By 20 January 2027 (UK time) Card Factory announces that it expects FY27 (year to January 2027) adjusted pre-tax profit below GBP 54m.",
+   "no": "No statement, guidance held at GBP 54m or more, or only 'at the lower end of consensus 54.0-59.0m'.",
+   "edge": "A point figure or a whole range below 54.0 counts; 'below/slightly below the bottom of the 54.0m range' counts; a range reaching 54.0 or higher does not; 'approximately 54m' does not.",
+   "where": [
+    "London Stock Exchange RNS (CARD)",
+    "cardfactoryinvestors.com"
+   ],
+   "clear": 2,
+   "group": "cardfactory"
+  },
+  {
+   "id": "plants2",
+   "yes": "Anglo American publishes by 20 January 2027 a figure for copper production lost to the Los Bronces stoppage, or lowers any copper production guidance (Los Bronces, Chile or group).",
+   "no": "No figure and guidance unchanged or unmentioned; silence counts as this.",
+   "edge": "A daily or weekly tonnage loss rate counts. Money figures or 'immaterial' do not. A figure from press or analysts does not. A lowered guidance counts whatever the stated cause.",
+   "where": [
+    "angloamerican.com press releases",
+    "Reuters"
+   ],
+   "clear": 2,
+   "group": "losbronces_output"
+  },
+  {
+   "id": "plants4",
+   "yes": "JCET issues a company announcement after 29 Dec 2026 and by 20 Jan 2027 giving a money amount for the loss from the 24 December Jiangyin roof fire.",
+   "no": "No further announcement, or one without a money figure; only 'small effect' wording; analyst or press estimates.",
+   "edge": "An estimate or preliminary amount or upper bound in yuan counts; a percentage of profit or 'no material effect' does not. Insurance sum insured alone is not a loss figure. A figure inside an annual results preview counts if tied to the fire.",
+   "where": [
+    "SSE announcements 600584",
+    "cninfo / eastmoney announcement list"
+   ],
+   "clear": 3,
+   "group": "jcet_fire"
+  },
+  {
+   "id": "plants5",
+   "yes": "Yamaha Corporation release dated up to 20 Jan 2027 JST that either revises its earnings forecast citing the Toyooka fire, or states a loss amount in money from the fire.",
+   "no": "Silence; damage or supply notices with no amount; 'impact under review'; a forecast revision that does not mention the fire.",
+   "edge": "'An extraordinary loss is expected, amount undetermined' = no. A revision naming the fire as one of several causes counts. Loss figures from press or insurers do not count.",
+   "where": [
+    "yamaha.com IR news / TDnet",
+    "Nikkei or Kyodo"
+   ],
+   "clear": 2,
+   "group": "yamaha_fire"
+  },
+  {
+   "id": "second11",
+   "yes": "By 20 January 2027 NEC publishes a release or filing stating an amount (cost, loss, sales) or an effect on earnings of the CSG cyber incident.",
+   "no": "No NEC publication with either; 'under review', 'to be disclosed if needed', or figures only from CSG or press.",
+   "edge": "An NEC statement that the effect on consolidated results is nil, minor or immaterial counts as putting an earnings effect on it; 'being assessed' does not.",
+   "where": [
+    "nec.com press releases / IR",
+    "TDnet (release.tdnet.info)"
+   ],
+   "clear": 2,
+   "group": "nec-csg"
+  },
+  {
+   "id": "second15",
+   "yes": "By 20 January 2027 a maker of OLT hardware shown to be attacked in the gpwn talk (by the talk, slides, researchers or the maker) publishes its own security advisory or fixed firmware for those flaws.",
+   "no": "No maker advisory or fix; CERT or news notes only; general hardening statements; maker not identifiable.",
+   "edge": "Makers may not be named, or an advisory may not mention the talk: it counts only if it credits the researchers, cites the talk, or its flaws plainly match those shown on the identified model. Matching can stay a matter of judgement.",
+   "where": [
+    "vendor PSIRT pages of the maker named in the talk (media.ccc.de recording)",
+    "NVD / heise.de"
+   ],
+   "clear": 1,
+   "group": "gpwn-olt"
+  },
+  {
+   "id": "second22",
+   "yes": "A price-fixing (antitrust) class action against gun makers, distinct from the New Hampshire one filed about 24 Nov 2026, is publicly reported by 20 Jan 2027.",
+   "no": "Only the first suit is reported, amendments to it, or suits on other claims.",
+   "edge": "A separate complaint in any court counts, even if filed before 29 Dec or later consolidated. State or federal both count.",
+   "where": [
+    "CourtListener dockets",
+    "Reuters, Law360 or pymnts.com"
+   ],
+   "clear": 3,
+   "group": "gun_antitrust"
+  },
+  {
+   "id": "second23",
+   "yes": "By 20 January 2027 USAspending shows one new obligation of more than USD 100M on 693KA726C00050 with an action date after 28 December 2026.",
+   "no": "No such transaction visible by 20 January; silence counts as this.",
+   "edge": "Single transaction, not the sum of smaller ones or a ceiling/option value. A qualifying action not yet posted by the judging day does not count.",
+   "where": [
+    "usaspending.gov award page",
+    "api.usaspending.gov transactions"
+   ],
+   "clear": 2,
+   "group": "indra_faa"
+  },
+  {
+   "id": "second25",
+   "yes": "Between 29 Dec 2026 and 20 Jan 2027 BlackLine announces a cooperation agreement with an activist holder, or appoints a new director proposed by one.",
+   "no": "Neither announced; only letters, filings, nominations or talks.",
+   "edge": "An activist holder is one that has filed a 13D or publicly (or by press report) pressed for changes. A director counts only if the announcement, agreement or filing ties them to that holder. Arrangements announced before 29 Dec are not counted.",
+   "where": [
+    "investors.blackline.com releases",
+    "stocktitan.net filings / business press"
+   ],
+   "clear": 2,
+   "group": "blackline"
+  },
+  {
+   "id": "southasia4",
+   "yes": "Eramet publishes, up to 20 Jan 2027, a statement giving the 2027 nickel ore quota (tonnage) approved for PT Weda Bay Nickel.",
+   "no": "Silence; approval still pending; only a requested or expected volume; only Indonesian press figures.",
+   "edge": "An initial or partial approved quota with a figure counts, even if a revision will be sought.",
+   "where": [
+    "eramet.com press releases",
+    "Euronext company news or Reuters"
+   ],
+   "clear": 3,
+   "group": "indo_rkab"
+  },
+  {
+   "id": "southasia5",
+   "yes": "Nickel Industries announces on ASX by 20 January 2027 that the Hengjaya mine's 2027 RKAB has been approved.",
+   "no": "No such statement; submitted or expected only; silence counts as this.",
+   "edge": "Approval for a lower tonnage than requested, or a statement inside another ASX report, counts.",
+   "where": [
+    "asx.com.au (NIC)",
+    "nickelindustries.com or Reuters"
+   ],
+   "clear": 3,
+   "group": "nic_rkab"
+  },
+  {
+   "id": "starts3",
+   "yes": "Coinbase announces, up to 20 Jan 2027, that it will delist USDT or limit what US customers can do with it (trade, buy, send, hold, convert).",
+   "no": "No announcement; statements about non-US (e.g. EU) users only; press speculation.",
+   "edge": "Any announced limit for US customers counts, even if it takes effect later. Ending a promotion or reward is not a restriction.",
+   "where": [
+    "coinbase.com blog / help pages and Coinbase Markets posts",
+    "CoinDesk or The Block"
+   ],
+   "clear": 3,
+   "group": "usdt_genius"
+  },
+  {
+   "id": "state2",
+   "yes": "The US House passes, up to 20 Jan 2027 Washington time, a bill of the 120th Congress that is a fiscal 2027 defense authorization act.",
+   "no": "No House passage by then; only introduction, committee action or a rule vote; action in the Senate only.",
+   "edge": "A newly numbered NDAA, or a Senate measure amended with NDAA text and passed by the House, counts; passage by suspension or voice vote counts.",
+   "where": [
+    "clerk.house.gov votes / congress.gov",
+    "ndaa.ai or Defense News"
+   ],
+   "clear": 3,
+   "group": "ndaa_fy27"
+  },
+  {
+   "id": "state4",
+   "yes": "By 20 January 2027 Frequentis's investor news page carries a release stating a monetary value of an FAA voice communication switch order.",
+   "no": "No release, or a release without any amount (e.g. 'a significant order').",
+   "edge": "An approximate or range value ('around EUR 100m', 'three-digit million') with a currency counts if it gives a magnitude for the order; FAA or US spending figures published by others do not. An order value in an ad-hoc release on that page counts.",
+   "where": [
+    "frequentis.com/en/IRNews",
+    "EQS News / Vienna Stock Exchange releases"
+   ],
+   "clear": 2,
+   "group": "frequentis-faa"
+  },
+  {
+   "id": "ustowns2",
+   "yes": "Georgia's new governor signs, by 20 January 2027 (Georgia), an executive order halting or pausing new data centre construction or permitting statewide.",
+   "no": "No such order; only tax-incentive pause, study commission or legislation call; silence counts as this.",
+   "edge": "A statewide pause of state permits for new data centres counts, with exemptions; an order covering only some regions or only incentives or review does not.",
+   "where": [
+    "gov.georgia.gov executive orders",
+    "decaturish.com or AP/AJC"
+   ],
+   "clear": 3,
+   "group": "georgia_dc"
+  },
+  {
+   "id": "ustowns3",
+   "yes": "By 20 January 2027 (Ohio time) the Ohio governor who takes office in January 2027 signs an executive order imposing a moratorium or pause on new data centre construction.",
+   "no": "No such order: pledges, study orders, tax or permitting reviews, legislative proposals, or silence.",
+   "edge": "A pause limited to some permits or incentives is a yes only if the order stops new construction from being approved or begun; pausing tax breaks alone is not.",
+   "where": [
+    "governor.ohio.gov executive orders",
+    "statenews.org / Ohio Capital Journal"
+   ],
+   "clear": 3,
+   "group": "ohio-datacentres"
+  },
+  {
+   "id": "ustowns5",
+   "yes": "Arkansas PSC issues an order, dated up to 20 Jan 2027, approving Entergy Arkansas's amended agreement with Google for the West Memphis data centre.",
+   "no": "No order by 20 Jan; hearing only; rejection.",
+   "edge": "Approval with conditions or modifications counts. An interim or partial order that does not approve the amended agreement does not.",
+   "where": [
+    "apps.apsc.arkansas.gov docket filings",
+    "Arkansas Advocate or Latitude Media"
+   ],
+   "clear": 3,
+   "group": "entergy_google"
+  },
+  {
+   "id": "vineland1",
+   "yes": "By 20 January 2027 a news report or official notice says DataOne did not stop 16 of its Vineland gas generators by 1 January 2027, or has been charged the stipulated daily penalty for them.",
+   "no": "No such report or notice; or reports of compliance; silence counts as this.",
+   "edge": "Residents' or activists' claims count only if a news report states as finding that units still ran or were not stopped; an allegation merely quoted does not. Running of other units does not count.",
+   "where": [
+    "nj.gov / NJ DEP notices",
+    "NJ local news (nj.com, pressofAtlanticCity)"
+   ],
+   "clear": 2,
+   "group": "dataone"
+  },
+  {
+   "id": "vineland2",
+   "yes": "Between 29 December 2026 and 20 January 2027 Nebius announces, or a major outlet (Reuters, Bloomberg, WSJ, FT, The Information, CNBC, Data Center Dynamics or similar) reports, that remaining Vineland tranches slip beyond Q2 2027 or that Microsoft cuts or cancels any of them.",
+   "no": "No such announcement or report; delays within Q2 2027, local opposition or risk warnings without a stated slip.",
+   "edge": "A report citing sources counts even if denied. Re-reports of news published before 29 December count only if the slip or cut itself is stated; flag them.",
+   "where": [
+    "Nebius newsroom / 6-K",
+    "Reuters, Data Center Dynamics"
+   ],
+   "clear": 2,
+   "group": "nebius-vineland"
+  },
+  {
+   "id": "vineland3",
+   "yes": "Between 29 Dec 2026 and 20 Jan 2027 at least one new official action or lawsuit against DataOne's Vineland campus (fine, violation notice, stop-work order, new court filing, state denial) is newly reported.",
+   "no": "Only recaps of earlier actions, protests, meetings or commentary.",
+   "edge": "The action or filing must itself be dated in the window or first become public in it as a new step; a fresh filing in an existing suit counts; an action against Nebius or Microsoft counts only if it concerns this campus. A first report of an older action not earlier public counts.",
+   "where": [
+    "NJ Spotlight News",
+    "local press (NJ.com, Daily Journal) / NJDEP or city notices"
+   ],
+   "clear": 2,
+   "group": "vineland"
+  },
+  {
+   "id": "vineland4",
+   "yes": "Nebius, Bloom Energy or DataOne states publicly, up to 20 Jan 2027, a number of megawatts of Bloom fuel cells now operating at Vineland.",
+   "no": "No figure; only contracted, installed-by-target or planned capacity; only 'generation is online'.",
+   "edge": "'More than X MW operating' counts. IT or data hall capacity is not fuel cell megawatts. Third-party estimates (satellite, permits, press) do not count.",
+   "where": [
+    "nebius.com newsroom/investor letters; bloomenergy.com; DataOne releases",
+    "Data Center Dynamics"
+   ],
+   "clear": 3,
+   "group": "nebius_vineland"
+  },
+  {
+   "id": "vineland5",
+   "yes": "Nebius announces, dated 29 December 2026 to 20 January 2027, a new debt or equity-linked financing of at least USD 1bn.",
+   "no": "None announced, or only smaller, plain equity, or customer prepayments; silence counts as this.",
+   "edge": "A launched or priced convertible or notes offering or a signed facility counts; several announced separately are not added unless one announcement gives a total of at least USD 1bn. Press reports of talks do not count.",
+   "where": [
+    "nebius.com newsroom / investor releases",
+    "Reuters or businesswire"
+   ],
+   "clear": 3,
+   "group": "nebius_fin"
+  },
+  {
+   "id": "w7_hunter1",
+   "yes": "Hunter Group publishes by 20 January 2027 December 2026 net time charter earnings below USD 60 million.",
+   "no": "Figure of USD 60m or more, or no December figure published by the date.",
+   "edge": "Use the total net TCE earnings stated for December (same basis as November's USD 69,076,000), including any disputed part; not a daily rate or amount collected.",
+   "where": [
+    "huntergroup.no press releases",
+    "newsweb.oslobors.no (HUNT)"
+   ],
+   "clear": 3,
+   "group": "hunter-tce"
+  },
+  {
+   "id": "yearend1",
+   "yes": "By 20 January 2027 Energy Fuels or Astron announces a final investment decision (positive) on the Donald project.",
+   "no": "Decision deferred, expected later, financing news only, or silence.",
+   "edge": "An FID announced subject to closing finance still counts if the company calls it a final investment decision; a negative or deferred decision does not.",
+   "where": [
+    "Astron ASX announcements",
+    "Energy Fuels press releases"
+   ],
+   "clear": 2,
+   "group": "donald-fid"
+  },
+  {
+   "id": "yearend2",
+   "yes": "Boston Scientific announces by 20 Jan 2027 that it has completed the acquisition of Penumbra.",
+   "no": "No completion announcement by 20 Jan: approvals pending, expected date only, or deal ended.",
+   "edge": "Announcement date decides. Regulatory clearance is not completion.",
+   "where": [
+    "news.bostonscientific.com",
+    "PR Newswire"
+   ],
+   "clear": 3,
+   "group": "bsx_pen"
+  }
+ ]
+}
