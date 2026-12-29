@@ -1,7 +1,10 @@
 """Exchanges abroad on their holidays and half days round New Year (simbroker.OFF)."""
 import datetime as dt
 
-from tradebot import execution, simbroker
+import pytest
+
+from tradebot import db, execution, simbroker
+from test_pipeline import world  # noqa: F401
 
 UTC = dt.UTC
 
@@ -23,4 +26,17 @@ def test_a_time_stop_abroad_counts_the_sessions_of_its_own_exchange():
     assert leaves("BP.L", 2026, 12, 29, 8, 1) == dt.datetime(2027, 1, 6, 8)
     assert leaves("BHP.AX", 2026, 12, 28, 23, 1) == dt.datetime(2027, 1, 5, 23)
     assert leaves("SPY", 2026, 12, 29, 14, 31) == dt.datetime(2027, 1, 6, 14, 30)
-    assert leaves("0700.HK", 2026, 12, 29, 1, 31) == dt.datetime(2027, 1, 5, 1, 30)              # its rules count New Year's Day into their number of days
+    assert leaves("0700.HK", 2026, 12, 29, 1, 31) == dt.datetime(2027, 1, 6, 1, 30)
+    assert execution._hold_until("0700.HK", dt.datetime(2026, 12, 29, 1, 31), 5, weekdays=True) == dt.datetime(2027, 1, 5, 1, 30)      # the unlock rule counts New Year's Day into its number of days
+
+
+@pytest.mark.parametrize("meta, leaves", [({"source": "hk_unlock"}, 5), ({"source": "claude_code", "rule": "hk_unlock"}, 5), ({"source": "readers"}, 6), ({"source": "cards"}, 6)])
+def test_only_the_unlock_rule_counts_holidays_into_its_days(world, monkeypatch, meta, leaves):  # noqa: F811
+    monkeypatch.setattr(execution, "utcnow", lambda: dt.datetime(2026, 12, 29, 1, 31))
+    with db.session() as s:
+        s.add(db.Thesis(id=7, ticker="0700.HK", driver="d", mechanism="", direction="short", probability=.5, expected_move_pct=5, horizon_days=10, tier="small", meta=meta | {"time_stop_days": 5}))
+        s.add(db.Proposal(thesis_id=7, symbol="0700.HK", side="sell", qty=1, entry_ref_price=10, notional=10, state="submitted", client_order_id="hk"))
+    broker = type("B", (), {"symbols": lambda self: {"0700.HK"}, "order_by_client_id": lambda self, c: {"status": "filled", "filled_avg_price": 10.0}})()
+    execution._book_fills(broker)
+    with db.session() as s:
+        assert s.scalar(db.select(db.Proposal)).hold_until == dt.datetime(2027, 1, leaves, 1, 30)

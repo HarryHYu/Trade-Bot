@@ -431,6 +431,13 @@ class SimBroker:
             return {"id": o.client_order_id, "status": o.status, "filled_avg_price": o.filled_avg_price, "commission": o.commission,
                     "symbol": o.symbol, "legs": []}
 
+    def closing(self, symbol: str, since: dt.datetime | None) -> dict[str, Any] | None:
+        """The last order that ended a holding of this share since then."""
+        with session() as db:
+            o = db.scalar(select(SimOrder).where(SimOrder.symbol == symbol, SimOrder.status == "filled", SimOrder.client_order_id.startswith(f"close-{symbol}-"),
+                                                 SimOrder.filled_at >= (since or dt.datetime.min)).order_by(SimOrder.filled_at.desc()).limit(1))
+            return {"filled_avg_price": o.filled_avg_price, "commission": o.commission} if o else None
+
     def submit_bracket(self, symbol: str, side: str, qty: float, stop: float | None, tp: float | None,
                        client_order_id: str) -> dict[str, Any]:
         """Market order. Stops and targets are managed by the bot (execution.manage_exits)."""

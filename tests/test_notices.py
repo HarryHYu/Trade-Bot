@@ -1,4 +1,5 @@
 """The scouts' first-hand sources: company notices of ten exchanges, papers in their own language, PDFs."""
+import datetime as dt
 import io
 import json
 import re
@@ -259,6 +260,7 @@ def test_a_paper_that_cannot_be_read_does_not_lose_the_notice(boards, monkeypatc
 
 def test_the_first_filter_is_told_what_a_notice_is_and_nothing_else_changes_for_the_rest(boards, monkeypatch):
     from tradebot import brain, collectors
+    monkeypatch.setattr(collectors, "utcnow", lambda: dt.datetime(2026, 12, 28, 12))      # the notices are of that day; older than a week they would not be asked about
     notices.collect()
     collectors.store([dict(source="news/x", source_tier=2, external_id="n", title="Something", text="…")])
     asked = []

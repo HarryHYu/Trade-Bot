@@ -167,6 +167,7 @@ def test_a_double_is_written_down_even_when_the_halt_rule_has_already_shorted_it
 
 
 def test_the_readers_may_look_at_a_stock_that_is_only_watched(world, monkeypatch):
+    monkeypatch.setattr(scan, "utcnow", lambda: dt.datetime(2026, 12, 28))
     old = scan._cfg
     scan.run()
     assert scan.flag("UP", shorted=True)

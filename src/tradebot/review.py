@@ -143,7 +143,7 @@ def build(hours: int = 24) -> str:
     return "\n".join(lines)
 
 
-WHY = {"no_price": "no price for days (taken over or delisted?), closed at the last one", "time_stop": "time was up", "stop": "hit its stop", "trailing_stop": "profit locked in", "breakeven_stop": "back at the price we paid", "target": "reached its target", "thesis_killed": "the reason fell away"}
+WHY = {"restart": "sold just as the bot restarted", "no_price": "no price for days (taken over or delisted?), closed at the last one", "time_stop": "time was up", "stop": "hit its stop", "trailing_stop": "profit locked in", "breakeven_stop": "back at the price we paid", "target": "reached its target", "thesis_killed": "the reason fell away"}
 
 
 def _usd(x: float) -> str:

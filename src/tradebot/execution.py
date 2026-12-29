@@ -454,10 +454,10 @@ def _loan(p: Proposal, th: Thesis | None) -> str | None:
     return None
 
 
-def _hold_until(symbol: str, filled: dt.datetime, days: float, bell: bool = False) -> dt.datetime:
+def _hold_until(symbol: str, filled: dt.datetime, days: float, bell: bool = False, weekdays: bool = False) -> dt.datetime:
     """The same time of day so many sessions later. A fill of the first half hour leaves with the opening bell, so that its place is free for the
     orders of that open: at the very minute of its fill it left just after they had been turned away. `bell`: a trade tested
-    from opening to opening leaves with it even if its short had to wait for the price."""
+    from opening to opening leaves with it even if its short had to wait for the price. `weekdays`: holidays are already counted in `days`."""
     from .market import sessions_later
     from .simbroker import NY, _exchange, closed_days
     ex = _exchange(symbol)
@@ -466,7 +466,7 @@ def _hold_until(symbol: str, filled: dt.datetime, days: float, bell: bool = Fals
     clock = at.time()
     if ex and (bell or dt.timedelta(0) <= at - dt.datetime.combine(at.date(), ex[1], tz) < WAIT_FOR_ROOM):
         clock = ex[1]
-    closed = () if symbol.endswith(".HK") else closed_days(symbol)       # Hong Kong's two rules, and orders already waiting, count its holidays into `days`
+    closed = () if weekdays else closed_days(symbol)
     return dt.datetime.combine(sessions_later(at.date(), round(days), us=tz == NY, closed=closed), clock, tz).astimezone(dt.UTC).replace(tzinfo=None)
 
 
@@ -494,12 +494,14 @@ def sync_fills() -> None:
 
 def _book_fills(br: Any) -> tuple[list[int], list[int]]:
     held = br.symbols() if hasattr(br, "symbols") else {p["symbol"] for p in br.positions()}
-    filled, closed, orders = [], [], {}
+    filled, closed, orders, sold = [], [], {}, {}
     with session() as db:
-        rows = db.execute(select(Proposal.id, Proposal.client_order_id).where(Proposal.state.in_(["submitted", "filled"]))).all()
-    for pid, cid in rows:               # outside any write: the simulator may fill one now, and needs the database for that itself
+        rows = db.execute(select(Proposal.id, Proposal.client_order_id, Proposal.symbol, Proposal.filled_at, Proposal.state).where(Proposal.state.in_(["submitted", "filled"]))).all()
+    for pid, cid, symbol, since, state in rows:               # outside any write: the simulator may fill one now, and needs the database for that itself
         try:
             orders[pid] = br.order_by_client_id(cid)
+            if state == "filled" and symbol not in held and hasattr(br, "closing"):
+                sold[pid] = br.closing(symbol, since)
         except Exception:
             log.exception("could not ask for the order of proposal %s", pid)
     with session() as db:
@@ -514,7 +516,8 @@ def _book_fills(br: Any) -> tuple[list[int], list[int]]:
                 th = db.get(Thesis, p.thesis_id) if p.thesis_id else None
                 days = ((th.meta or {}).get("time_stop_days") if th else None) or load_yaml("strategy.yaml").get("default_time_stop_days", 5)
                 p.hold_until = _opening((th.meta or {})["out"], p.symbol) if th and (th.meta or {}).get("out") else _hold_until(
-                    p.symbol, p.filled_at, days, bell=bool(th and (th.meta or {}).get("enter") == "next_open"))
+                    p.symbol, p.filled_at, days, bell=bool(th and (th.meta or {}).get("enter") == "next_open"),
+                    weekdays=bool(th and "hk_unlock" in ((th.meta or {}).get("source"), (th.meta or {}).get("rule"))))      # that rule counts Hong Kong's holidays into its days (hkunlock.run)
                 filled.append(p.id)
             elif p.state == "submitted" and o["status"] in ("canceled", "expired", "rejected"):
                 p.state = "canceled"
@@ -525,6 +528,9 @@ def _book_fills(br: Any) -> tuple[list[int], list[int]]:
                     p.exit_price = float(legs[0]["filled_avg_price"])
                     sign = 1 if p.side == "buy" else -1
                     p.pnl_usd = (p.exit_price - p.fill_price) * p.qty * sign
+                elif (out := sold.get(p.id)) and p.fill_price:      # the program stopped between the sale and its booking (_close): the money was right, the trade would be missing from every count
+                    p.exit_price, p.exit_reason = float(out["filled_avg_price"]), "restart"
+                    p.pnl_usd = (p.exit_price - p.fill_price) * p.qty * (1 if p.side == "buy" else -1) - (out.get("commission") or 0) - (o.get("commission") or 0)
                 log_decision(db, "closed", p.id, pnl=p.pnl_usd)
                 closed.append(p.id)
     return filled, closed
@@ -608,7 +614,7 @@ def manage_exits() -> int:
         with session() as db:
             th = db.get(Thesis, p.thesis_id) if p.thesis_id else None
             alive = th is None or th.status == "open"
-        reason, new_stop, peak = exit_decision(p.side, p.fill_price, p.stop_price or p.fill_price * 0.97,
+        reason, new_stop, peak = exit_decision(p.side, p.fill_price, p.stop_price or p.fill_price * (0.97 if p.side == "buy" else 1.03),
                                                p.take_profit, p.peak_price or p.fill_price, px, utcnow(),
                                                p.hold_until, alive, st | ((th.meta or {}).get("exits") or {} if th else {}),
                                                r=(p.risk_usd / p.qty) if p.risk_usd and p.qty else None)
