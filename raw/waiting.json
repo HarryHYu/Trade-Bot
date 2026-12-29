@@ -173,7 +173,7 @@
   "ticker": "HUBG",
   "lean": "short",
   "via": "free",
-  "surprise": 2,
+  "surprise": 4,
   "status": "ready",
   "result": "",
   "boxes": {
@@ -183,7 +183,12 @@
    "link": "own event. The company's listing and its ability to refinance, borrow or sign new contracts depend on the filing; the auditor change means a new auditor (BDO) must be engaged by 31 December.",
    "size": "$450m five-year revolving credit facility (Credit Agreement dated 20 June 2025, Bank of Montreal as agent), source https://www.sec.gov/Archives/edgar/data/940942/000119312525266623/hubg-20250930.htm filed 2025-11-05. Not a payment, available only if drawn, so no day it is paid from. Share: 12% of sales ($3.73bn, twelve months to 30 September 2025), 39% of market value (about $1.14bn), 13 days of ordinary trading (about $35.6m a day), company tool 28 December 2026. Availability of $449.3m is as of 30 September 2025; current availability not found. Fourth Amendment of 25 November 2026 at https://www.sec.gov/Archives/edgar/data/940942/000119312526478483/d168949d8k.htm extended the financial statement delivery deadline to 31 January 2027.",
    "against": "The Hearings Panel approved continued listing on 11 November, and the company's revised extension request (to 26 February 2027) is already on file. The market has priced in much of the drop. The reason is stated, so the 'nobody says why' test is not met.",
-   "settles": "2026-12-31 (BDO engagement and Nasdaq compliance date); then 2027-01-29 (2025 10-K and preliminary 2026 results due under the revised request)"
+   "settles": "2026-12-31 (BDO engagement and Nasdaq compliance date); then 2027-01-29 (2025 10-K and preliminary 2026 results due under the revised request)",
+   "also": [
+    "Hub's lenders extended the deadline for the overdue 2026 quarterly statements and 2025 audited statements to 31 Jan 2027, fixed pricing at Level III and required pro forma leverage representations on each new borrowing. https://www.sec.gov/Archives/edgar/data/940942/000119312526478483/d168949d8k.htm 2026-11-25 (lean: unclear)",
+    "EY declined reappointment for FY2026 on 17 Dec, citing the investigation, removal of independent directors, director independence doubts and remediation pace; the audit committee had not recommended the decision. https://www.sec.gov/Archives/edgar/data/940942/000119312526506924/d191954d8k.htm 2026-12-22 (lean: unclear)",
+    "Nasdaq's Hearings Panel cannot extend beyond 12 Mar 2027; the revised request asks for 26 Feb 2027 and is conditional on filing milestones. https://www.sec.gov/Archives/edgar/data/940942/000119312526506924/d191954d8k.htm 2026-12-22 (lean: unclear)"
+   ]
   },
   "before": [],
   "mission": 3356,
@@ -215,6 +220,177 @@
   "before": [],
   "mission": 3355,
   "lookup": 3370,
+  "lead": null,
+  "thesis": null
+ },
+ {
+  "id": 471,
+  "made": "2026-12-29 00:28:00.652464",
+  "ticker": "UTI",
+  "lean": "long",
+  "via": "sonnet",
+  "surprise": 3,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "Director buys $25.2M of UTI shares at $26.56",
+   "source": "https://www.sec.gov/Archives/edgar/data/1261654/000119312526510972/0001193125-26-510972-index.htm",
+   "seen": "2026-12-28",
+   "link": "NOT FOUND, looked in: Company own-store items, SEC Form 4, company data tool, news search, Yahoo Finance earnings-call notice. Not checked: 10-K and 10-Q filings.. The finder wrote, without a source that holds: not found: the buy moves money between the buyer (Coliseum Capital entities, per https://www.sec.gov/Archives/edgar/data/1261654/000119312526510972/ownership.xml) and the sellers, not into or out of UTI. No paper found ties UTI's cash flows, contracts or costs to the purchase; the only tie is the sh",
+   "size": "$25,243,888 for 950,613 shares, per the Form 4 (https://www.sec.gov/Archives/edgar/data/1261654/000119312526510972/ownership.xml). Trades on 2026-12-23, 2026-12-24 and 2026-12-28 at weighted averages of $26.36, $26.47 and $26.67; $26.56 is the blended average. Against company tool figures (twelve-month sales $897M to 2026-09-30; market value $1.49B), this is 2.8% of yearly sales and 1.7% of market value, about 0.77 days of ordinary trading. These measure the buyer's spend, not money UTI receives. UTI issued or sold no shares.",
+   "against": "A single insider buy is a weak driver with no dated catalyst in the next six weeks. The price is 27 with no session since the filing.",
+   "settles": "none known"
+  },
+  "before": [],
+  "mission": null,
+  "lookup": 3387,
+  "lead": 2754,
+  "thesis": null
+ },
+ {
+  "id": 474,
+  "made": "2026-12-29 00:39:42.924880",
+  "ticker": "ADUS",
+  "lean": "unclear",
+  "via": "link",
+  "surprise": 5,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "HHAeXchange suspended its home-care platform December 9, restored access December 11 with processing delays, and had a second nationwide login outage restored December 24; Addus paid HHAeXchange $2.0M in FY2025 under a Gentiva-linked software agreement.",
+   "source": "https://dysruptionhub.com/hhaexchange-cyber-incident-home-care/ https://content.govdelivery.com/accounts/TXHHSC/bulletins/435e791 https://www.sec.gov/Archives/edgar/data/1468328/000143774926005352/adus20251231_10k.htm",
+   "seen": "2026-12-10",
+   "link": "NOT FOUND, looked in: FY2025 10-K (Note 17, EVV risk factor); December 1, 2026 8-K index; desk company and who-depends-on tools.. The finder wrote, without a source that holds: Addus has an agreement with HHAeXchange as its Gentiva software provider (FY2025 10-K); a director of Addus, Darin Gordon, sits on HHAeXchange's board; Addus paid it $2.0M in 2025. Whether the outage hit Addus's billing is not disclosed.",
+   "size": "No outage-specific amount found. The only sourced figure is $2.0M paid to HHAeXchange for the year ended Dec 31, 2025 (Note 17, https://www.sec.gov/Archives/edgar/data/1468328/000143774926005352/adus20251231_10k.htm). It is an annual total with no payment date and is not tied to the Dec 9-11 suspension or the Dec 24 login outage. It is about 0.13% of twelve-month sales of $1.50B and about 0.091% of $2.19B market value, or about 0.1 day of ordinary trading. No shares are involved.",
+   "against": "Addus's 10-K says personal-care EVV runs through CellTrak, so HHAeXchange may not be its primary EVV. HHAeXchange said it had no evidence of compromised data. No Addus disclosure of an outage was found.",
+   "settles": "none known"
+  },
+  "before": [],
+  "mission": 3383,
+  "lookup": 3386,
+  "lead": null,
+  "thesis": null
+ },
+ {
+  "id": 475,
+  "made": "2026-12-29 00:39:42.993267",
+  "ticker": "SGRY",
+  "lean": "long",
+  "via": "link",
+  "surprise": 2,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "Surgery Partners' special committee said UnitedHealth's December 22 proposal of $28 cash (up to $30 with additional payments) is reasonably likely to produce a Superior Proposal, allowing talks while the $25 HealthSpan deal stays in force.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1638833/000110465926140804/tm2632781d1_ex99-1.htm",
+   "seen": "2026-12-28",
+   "link": "NOT FOUND, looked in: Desk's own store, SGRY Form 8-K exhibit text, SEC full-text search, SEC financials data, desk company tool. The finder wrote, without a source that holds: Surgery Partners is the target. No link to the outages was found.",
+   "size": "about $3.66 billion in cash for all 130,881,223 shares at $28.00 per share (cash price, source: https://www.sec.gov/Archives/edgar/data/1638833/000110465926140804/tm2632781d1_ex99-1.htm, filed 2026-12-28), paid at closing of any UnitedHealth deal, with no definitive agreement yet; a ticking fee of up to $2.00 per share (about $3.93 billion total at $30.00) accrues from 2027-03-01. About 109% of SGRY's twelve-month sales of $3.36 billion (to 2026-09-30) and about 102% of its $3.60 billion market value at the $27.53 close on 2026-12-28, roughly 82 days of ordinary trading. The 130.9 million shares would change hands. The $1.0 billion figure on the card could not be traced and is not used.",
+   "against": "The board still recommends the HealthSpan deal, and the company says there is no assurance talks will produce a superior proposal. SGRY trades at $27.53 (December 28 close).",
+   "settles": "2027-01-25 Surgery Partners stockholder vote on the HealthSpan merger"
+  },
+  "before": [],
+  "mission": 3383,
+  "lookup": 3385,
+  "lead": null,
+  "thesis": null
+ },
+ {
+  "id": 478,
+  "made": "2026-12-29 04:03:28.372550",
+  "ticker": "FLUT",
+  "lean": "unclear",
+  "via": "free",
+  "surprise": 3,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "Germany's mandatory OASIS gambling-ban check was hit by DDoS attacks from 24 December 2025 and access was restricted as a precaution, blocking online bets such as Tipico's.",
+   "source": "https://www.hessenschau.de/panorama/it-probleme-bei-..-behoben---ursache-war-cyberangriff-v4,oasis-102.html",
+   "seen": "2026-12-26",
+   "link": "NOT FOUND, looked in: Hessenschau article; Flutter FY2025 10-K; own store search for 'Flutter' and 'OASIS'; news search for Flutter results date.. The finder wrote, without a source that holds: ASSUMED. Operators must check OASIS before every bet or login, so a block stops deposits and wagers. No paper shows a listed company's revenue loss. The paper that would show it is a listed operator's trading update or filing that quantifies German disruption. PokerStars, owned by Flutter Entertainm",
+   "size": "NOT FOUND, looked in: Hessenschau article; Flutter FY2025 10-K; own store search for 'Flutter' and 'OASIS'; news search for Flutter results date.. The finder wrote, without a source that holds: not found. For scale only: Flutter's yearly sales are about $17.2bn (1% about $172M) and its market value about $12.9bn (company tool, to 2026-09-30). Any German loss from a few days of blocked bets would be a small fraction of that. Flutter trades about $141M a day, so the stock would not move on t",
+   "against": "The authority says the system was 'weitgehend normal' again by Monday 28 December and was never compromised. Existing casino customers were exempted from the new-customer block. No listed company has disclosed any loss.",
+   "settles": "none known: No dated Flutter event was found that would show a German impact. Q3 2026 results came out on 2026-11-04 per news reports, and the next results date was not verified. The regulator's status update has no date. Darmstadt said on Monday 28 December that the system was running largely normal again, which weakens the case for a lasting impact."
+  },
+  "before": [],
+  "mission": 3377,
+  "lookup": 3388,
+  "lead": null,
+  "thesis": null
+ },
+ {
+  "id": 479,
+  "made": "2026-12-29 04:03:31.687487",
+  "ticker": "KREF",
+  "lean": "long",
+  "via": "event",
+  "surprise": 2,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "Terra Capital and Mavik Capital (Vikram Uppal) disclosed a 9.6% stake (5,516,801 shares, about $39.34m cost) in KREF and an NDA signed 2026-12-24 to explore a possible negotiated transaction, while KREF trades at $4.78 against $10.14 common book value (about 0.47x).",
+   "source": "https://www.sec.gov/Archives/edgar/data/1631596/000110465926141043/xslSCHEDULE_13D_X02/primary_doc.xml",
+   "seen": "2026-12-28",
+   "link": "OWN EVENT. The filers' Item 4 and Item 6 describe a possible negotiated transaction with the company itself; the 13D shows Terra's Vaspen and Maspen entities as direct holders.",
+   "size": "$39,338,823.93 paid by Vaspen and Maspen (the filers, not KREF cash) for 5,516,801 open-market shares, per https://www.sec.gov/Archives/edgar/data/1631596/000110465926141043/xslSCHEDULE_13D_X02/primary_doc.xml (Item 3), checked 2026-12-29; the notes give no payment dates. KREF issues or sells no shares in this event. Share of business: about 44% of trailing twelve-month sales ($90.1m to 2026-09-30) and about 14% of market value ($273m), from the desk's company tool with no primary web address, so unverified. Dividend of $0.10 on 2026-12-31: not found.",
+   "against": "No agreement reached (13D Item 4). KKR holds 17.5% and is the external manager; its termination fee (three times the 24-month trailing average fee plus incentive) applies on non-renewal, and the dollar amount was not found. The stake is only 9.6% and was bought with equity, so Mavik has no disclosed capacity to buy the whole company.",
+   "settles": "2026-12-31: ex-dividend date for the $0.10 quarterly dividend (headline only, Kalkine, 2026-12-24; not verified in a primary source). The first real test is any 8-K or announcement of a definitive agreement from the strategic review committee; no date set.",
+   "also": [
+    "KKR Real Estate Finance Trust (KREF) is at about 0.47x book. A 13D filed 2026-12-28 shows Terra and Mavik at 9.6%, with the NDA dated 2026-12-24, and KKR's manager parent holds 17.5%. https://www.sec.gov/Archives/edgar/data/1639928/000110465926141043/primary_doc.xml 2026-12-28 (lean: long)"
+   ]
+  },
+  "before": [],
+  "mission": 3376,
+  "lookup": 3389,
+  "lead": null,
+  "thesis": null
+ },
+ {
+  "id": 481,
+  "made": "2026-12-29 04:04:15.969701",
+  "ticker": "STB.VN",
+  "lean": "unclear",
+  "via": "free",
+  "surprise": 3,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "Bamboo Airways, with no aircraft flying, owes about 8,783 billion VND, of which Sacombank is the largest creditor at 3,795 billion VND (43.2%), while its air transport licence falls due for renewal in December 2026.",
+   "source": "https://cafebiz.vn/he-lo-chi-tiet-11-khoan-no-gan-8783-ty-dong-cua-bamboo-airways-rieng-sacombank-va-acv-chiem-hon-74-176261223093040956.chn",
+   "seen": "2026-12-23",
+   "link": "PAPER: Bamboo Airways owes Sacombank on loans, and Bamboo's proposal to the Prime Minister, as reported by Cafebiz (https://cafebiz.vn/he-lo-chi-tiet-11-khoan-no-gan-8783-ty-dong-cua-bamboo-airways-rieng-sacombank-va-acv-chiem-hon-74-176261223093040956.chn, seen 2026-12-29), names Sacombank as the largest creditor at 3,795 billion VND, 43.2% of total debt, counted as of 31 October 2026 in a proposal dated 8 December 2026. MoneyF repeats the figures (https://moneyf.vn/bamboo-airways-no-sacombank-3795-ty-dong-de-xuat-a-p9u0cz0z). Sacombank's auction notice (https://cafef.vn/sacombank-rao-ban-tai-san-cua-bamboo-airways-gia-khoi-diem-hon-3600-ty-dong-188261014201746975.chn, dated 2026-09-29 on the page) names the Bamboo loan collateral: commercial-operation rights on floors 1 to 6 of the Xi Grand Court project in Ho Chi Minh City, starting price over 3,620 billion VND. The 3,795 billion figu",
+   "size": "About 3,795 billion VND, roughly $146M at an assumed rate of 26,000 VND per dollar (the rate is the scout's assumption, not sourced). On that basis the tool gives 9.6% of Sacombank's trailing sales, 3% of its market value, and about 27 days of ordinary trading. Source for the amount: https://cafebiz.vn/he-lo-chi-tiet-11-khoan-no-gan-8783-ty-dong-cua-bamboo-airways-rieng-sacombank-va-acv-chiem-hon-74-176261223093040956.chn",
+   "against": "The claim may already be provisioned or restructured; Sacombank's filings were not checked (own_store had nothing on Sacombank in 30 days). Bamboo says it will keep flying, and ACV says its lawsuit does not stop Bamboo operating.",
+   "settles": "none known for the ATL and AOC renewal dates; the exact renewal decision date was not published in the notes read. Court: ACV's Gia Lai suit has no hearing date found."
+  },
+  "before": [],
+  "mission": 3375,
+  "lookup": 3402,
+  "lead": null,
+  "thesis": null
+ },
+ {
+  "id": 483,
+  "made": "2026-12-29 04:04:25.108756",
+  "ticker": "446840.KQ",
+  "lean": "unclear",
+  "via": "free",
+  "surprise": 4,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "Gison (KOSDAQ) rights offering of 1,158,301 new ordinary shares at KRW 2,590 was oversubscribed about 66.7 times, with 77,256,908 shares subscribed on 28 Dec.",
+   "source": "https://dart.fss.or.kr/api/link.jsp",
+   "seen": "2026-12-29",
+   "link": "OWN EVENT: The rights offering is GITSN's own share issue, so no other company or paper is needed to tie it to the company. The DART 20261223900495 notice (https://dart.fss.or.kr/dsaf001/main.do final price fixed 2026-12-22) sets 1,158,301 new shares at KRW 2,590. The 21 Dec decision (https://dart.fss.or.kr/dsaf001/main.do) gives the purpose as operating funds, about KRW 2,999,997,350. The company is listed under \uc9c0\uc2a8(GITSN) per ZDNet Korea (https://zdnet.co.kr/view/ 2025-08-14), so the earlier ASSUMED private-company label is withdrawn.",
+   "size": "Gross proceeds about KRW 2,999,999,590 (1,158,301 x 2,590, my calculation), due 30 Dec 2026 per DART 20261229900178 (https://dart.fss.or.kr/api/link.jsp seen 2026-12-29). Share of trailing sales: about 22% (estimate; the company tool gives 0.022% of $10.3M sales to 2026-06-30, and the scaling to KRW is my own conversion). Share of market value: about 8% using 11,015,237 pre-issue shares x KRW 3,500 on 29 Dec (my calculation, unreconciled); the company tool's $5.79M market value implies about 39%, which I do not trust. New shares: 1,158,301, about 10.5% of 11,015,237 ordinary shares before issue. Trading days: about 1.1 days of trading at the tool's roughly $2.04M daily value. Context: Shinhan Securities 2026 revenue estimate KRW 13.2bn with operating loss KRW 4.0bn (https://breaknews.com/1264391, 2026-12-28).",
+   "against": "A 66-fold subscription on a small Korean retail offering is common and not in itself a surprise.",
+   "settles": "2027-01-13, the listing of the new shares, per the DART notice."
+  },
+  "before": [],
+  "mission": 3373,
+  "lookup": 3403,
   "lead": null,
   "thesis": null
  }
