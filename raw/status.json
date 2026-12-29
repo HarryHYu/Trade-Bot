@@ -1,59 +1,61 @@
 {
- "at": "2026-12-29T05:12:46",
+ "at": "2026-12-29T05:42:45",
  "started": "2026-12-29T05:10:46",
  "code": "725a9f836b",
  "items_24h": {
-  "notices/AU": 366,
+  "notices/AU": 378,
   "notices/HK": 304,
-  "news/consumer-heat": 162,
+  "news/consumer-heat": 169,
   "notices/FR": 131,
   "notices/NORDIC": 131,
+  "notices/KR": 122,
   "notices/TW": 121,
   "notices/JP": 120,
-  "news/strikes": 108,
-  "notices/KR": 104,
+  "news/strikes": 109,
   "news/supply-shocks": 97,
   "news/cyber": 94,
+  "news/oil-supply": 80,
   "news/Hong Kong AI shares lock-up January 2027": 73,
-  "news/oil-supply": 73,
-  "news/chips": 69,
-  "gnews-oil": 62,
-  "news/datacenters": 62,
-  "news/Trump Media at-the-market": 61,
-  "news/Hormuz LNG tanker": 60,
-  "news/Turing AI data Chinese labs": 58,
-  "news/collapses": 58,
-  "news/Hormuz reopen agreement Iran US": 57,
-  "news/IREN financing": 57,
-  "news/animal-disease": 57,
-  "news/trade-rules": 57,
-  "fda/letters": 56
+  "news/chips": 73,
+  "news/IREN financing": 69,
+  "news/Hormuz LNG tanker": 67,
+  "gnews-oil": 66,
+  "news/datacenters": 64,
+  "news/Hormuz reopen agreement Iran US": 63,
+  "news/Trump Media at-the-market": 62,
+  "news/Hormuz agreement Iran": 61,
+  "news/Hormuz agreement signed": 61,
+  "news/animal-disease": 59,
+  "news/collapses": 59,
+  "news/trade-rules": 59
  },
  "leads_24h": {
   "analysis/reviewed": 6,
-  "data/reviewed": 2,
+  "data/reviewed": 4,
   "emergency/dismissed": 5,
   "evaluated/dismissed": 10,
   "evaluated/filtered": 7,
   "evaluated/new": 2,
   "filing/reviewed": 4,
   "official/new": 2,
-  "official/reviewed": 149,
+  "official/reviewed": 170,
+  "recap_or_promo/new": 1,
   "recap_or_promo/reviewed": 2,
-  "rumour/reviewed": 22,
-  "witness/reviewed": 6
+  "rumour/new": 2,
+  "rumour/reviewed": 29,
+  "witness/reviewed": 7
  },
  "decisions_24h": {
   "armed": 2,
   "card_joined": 52,
-  "card_made": 160,
+  "card_made": 163,
   "card_read": 24,
   "card_repeat": 27,
   "emergency_check": 8,
   "evaluated": 32,
   "fast_lane": 5,
   "hedge": 2,
-  "inbox_imported": 34,
+  "inbox_imported": 35,
   "lead_dismissed": 15,
   "looked_back": 15,
   "proposal_blocked": 2,
@@ -77,7 +79,7 @@
   ],
   "evaluate": [
    32,
-   1.391
+   1.436
   ],
   "evaluate_emergency": [
    8,
@@ -144,55 +146,60 @@
    0.033
   ],
   "triage": [
-   2706,
-   0.719
+   3088,
+   0.844
   ]
  },
  "items_1h": {
   "notices/TW": 76,
+  "news/Hormuz LNG tanker": 63,
+  "news/Hormuz agreement signed": 60,
   "news/Trump Media at-the-market": 60,
-  "news/Hormuz LNG tanker": 57,
-  "news/Trump Media bitcoin sold": 55,
-  "news/agreed-deals": 55,
-  "news/Hormuz agreement signed": 54,
-  "news/Oman Iran Hormuz deal reached": 52,
-  "news/Trump Media offering": 51,
-  "news/Hormuz agreement Iran": 50,
-  "news/Hormuz reopen": 45,
+  "news/Hormuz agreement Iran": 58,
+  "news/agreed-deals": 58,
+  "news/Trump Media bitcoin sold": 56,
+  "news/Trump Media offering": 54,
+  "news/Oman Iran Hormuz deal reached": 53,
+  "news/Hormuz reopen": 49,
+  "news/IREN financing": 43,
+  "news/Iran US agreement Qatar": 43,
+  "news/Araghchi negotiations Washington": 42,
+  "news/animal-disease": 42,
+  "news/Hormuz reopen agreement Iran US": 41,
+  "news/Hormuz reopening agreement": 41,
+  "news/activists": 41,
   "news/sellouts": 41,
-  "news/Araghchi negotiations Washington": 39,
-  "news/Hormuz reopening agreement": 39,
-  "news/activists": 39,
-  "news/animal-disease": 39,
-  "news/Iran US agreement Qatar": 38,
-  "news/collapses": 37,
-  "news/Hormuz reopen agreement Iran US": 36,
-  "news/Strategy 8-K bitcoin sold": 36,
-  "news/biotech": 36,
-  "news/Iran US ceasefire Qatar": 35,
+  "news/collapses": 39,
+  "news/Iran US ceasefire Qatar": 37,
+  "news/Strategy 8-K bitcoin sold": 37,
   "news/S&P Nvidia downgrade": 35,
-  "news/crop-weather": 34,
-  "news/IREN financing": 31,
-  "news/Japan Tobacco Imperial": 31
+  "news/biotech": 35,
+  "news/crop-weather": 35,
+  "notices/KR": 34
  },
  "leads_1h": {
+  "data/reviewed": 2,
   "emergency/dismissed": 1,
   "official/new": 2,
-  "official/reviewed": 6
+  "official/reviewed": 23,
+  "recap_or_promo/new": 1,
+  "rumour/new": 2,
+  "rumour/reviewed": 7,
+  "witness/reviewed": 1
  },
  "decisions_1h": {
-  "card_joined": 3,
-  "card_repeat": 2,
+  "card_made": 3,
   "emergency_check": 1,
   "evaluated": 2,
   "fast_lane": 1,
+  "inbox_imported": 1,
   "lead_dismissed": 1,
   "source_added": 1
  },
  "spend_1h": {
   "evaluate": [
    2,
-   0.088
+   0.094
   ],
   "evaluate_emergency": [
    1,
@@ -211,18 +218,18 @@
    0.002
   ],
   "triage": [
-   88,
-   0.028
+   436,
+   0.142
   ]
  },
- "untriaged": 583,
+ "untriaged": 409,
  "missions_24h": {
   "done": 201
  },
  "missions_waiting": 8,
  "opus_queue": {
   "waiting": 2,
-  "oldest_hours": 4.7,
+  "oldest_hours": 5.2,
   "in_work": 0
  },
  "health": {},
@@ -236,6 +243,7 @@
   "reddit/geopolitics": "never: reddit_client_id is missing",
   "reddit/OSINT": "never: reddit_client_id is missing",
   "news/EDGAR filings for CIK 1871638: 8-K Item ": "never",
+  "news/Blaize Bess Ventures": "2026-12-15",
   "news/Avio Iceye rilancio": "never",
   "news/ICEYE offer page (iceye.com/hubfs, the 1": "never",
   "news/Riot Morgan Stanley term loan amendment": "2026-12-06",
@@ -460,17 +468,17 @@
  ],
  "allowance_usd": {
   "day": 27.95,
-  "left": 22.03,
+  "left": 21.83,
   "readers": 8.39,
   "explore": 5.57,
-  "evaluate": 2.22,
+  "evaluate": 2.14,
   "research": 3.88,
   "review": 0.75
  },
  "cards_24h": {
-  "made": 160,
+  "made": 163,
   "by": {
-   "sonnet": 29,
+   "sonnet": 32,
    "free": 49,
    "event": 27,
    "link": 24,
@@ -482,7 +490,7 @@
    "read": 69,
    "out": 61,
    "unread": 6,
-   "new": 2,
+   "new": 5,
    "ready": 16,
    "looking": 6
   },
@@ -503,6 +511,12 @@
  },
  "disk_free_gb": 89.0,
  "errors_since_start": {
-  "tradebot.collectors.rss:72 WARNING": 7
+  "tradebot.collectors.rss:72 WARNING": 53,
+  "tradebot.collectors._safe_page:304 WARNING": 9,
+  "apscheduler.scheduler._process_jobs:1199 WARNING": 4,
+  "tradebot.cash.flag:149 WARNING": 2,
+  "tradebot.facts.no_buy:164 WARNING": 2,
+  "tradebot.earnings.calendar:63 ERROR": 1,
+  "tradebot.telegram.listen_forever:487 ConnectError": 1
  }
 }
