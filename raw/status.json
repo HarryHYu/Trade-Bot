@@ -1,56 +1,56 @@
 {
- "at": "2026-12-29T08:12:45",
+ "at": "2026-12-29T08:42:45",
  "started": "2026-12-29T05:10:46",
  "code": "725a9f836b",
  "items_24h": {
   "notices/AU": 425,
-  "notices/HK": 305,
-  "notices/KR": 303,
-  "news/consumer-heat": 176,
+  "notices/KR": 337,
+  "notices/HK": 307,
+  "news/consumer-heat": 175,
   "notices/TW": 160,
-  "notices/JP": 142,
+  "notices/JP": 143,
   "notices/NORDIC": 142,
   "notices/FR": 131,
-  "news/strikes": 101,
-  "news/supply-shocks": 101,
-  "news/oil-supply": 96,
-  "news/cyber": 85,
-  "news/Trump Media at-the-market": 84,
-  "news/Hormuz LNG tanker": 81,
-  "news/chips": 81,
+  "news/supply-shocks": 106,
+  "news/strikes": 98,
+  "news/oil-supply": 97,
+  "news/cyber": 87,
+  "news/Trump Media at-the-market": 86,
+  "news/Hormuz LNG tanker": 85,
+  "news/chips": 84,
   "news/Trump Media bitcoin sold": 80,
-  "news/Hong Kong AI shares lock-up January 2027": 77,
+  "news/Hong Kong AI shares lock-up January 2027": 78,
+  "news/plant-outages": 74,
   "news/IREN financing": 72,
-  "news/plant-outages": 72,
-  "news/Hormuz reopen agreement Iran US": 68,
-  "news/collapses": 68,
-  "gnews-oil": 67,
-  "news/datacenters": 67,
-  "news/Iran US agreement Qatar": 65,
-  "news/Hormuz agreement signed": 64
+  "news/collapses": 71,
+  "gnews-oil": 70,
+  "news/Hormuz reopen agreement Iran US": 69,
+  "news/Iran US agreement Qatar": 66,
+  "news/Oman Iran Hormuz deal reached": 65,
+  "news/Strategy 8-K bitcoin sold": 65
  },
  "leads_24h": {
-  "analysis/reviewed": 11,
+  "analysis/reviewed": 13,
   "data/reviewed": 4,
   "emergency/dismissed": 5,
   "evaluated/dismissed": 10,
   "evaluated/filtered": 7,
-  "evaluated/new": 5,
+  "evaluated/new": 7,
   "filing/reviewed": 9,
   "news/reviewed": 2,
-  "official/reviewed": 226,
+  "official/reviewed": 232,
   "recap_or_promo/reviewed": 6,
-  "rumour/reviewed": 35,
+  "rumour/reviewed": 38,
   "witness/reviewed": 7
  },
  "decisions_24h": {
   "armed": 2,
   "card_asked": 5,
   "card_joined": 51,
-  "card_made": 176,
+  "card_made": 187,
   "card_read": 28,
-  "card_repeat": 27,
-  "emergency_check": 9,
+  "card_repeat": 28,
+  "emergency_check": 10,
   "evaluated": 33,
   "fast_lane": 5,
   "hedge": 2,
@@ -71,39 +71,39 @@
  "spend_24h": {
   "direct": [
    12,
-   1.392
+   1.459
   ],
   "dossier": [
-   219,
-   0.328
+   229,
+   0.343
   ],
   "evaluate": [
    33,
-   1.608
+   1.654
   ],
   "evaluate_emergency": [
-   9,
-   0.063
+   10,
+   0.07
   ],
   "evaluate_trigger": [
    1,
    0.0
   ],
   "explore": [
-   1678,
-   4.372
+   1752,
+   4.413
   ],
   "explore_lookup": [
-   318,
-   0.924
+   364,
+   1.062
   ],
   "fund_rights": [
    10,
    0.003
   ],
   "outsider": [
-   7,
-   0.089
+   8,
+   0.103
   ],
   "plain": [
    1,
@@ -154,120 +154,97 @@
    0.033
   ],
   "triage": [
-   4238,
-   1.199
+   4349,
+   1.235
   ]
  },
  "items_1h": {
-  "notices/KR": 98,
-  "notices/GB": 51,
-  "news/plant-outages": 16,
-  "news/Trump Media at-the-market": 13,
-  "news/oil-supply": 13,
-  "news/TeraWulf notes pricing": 11,
-  "notices/AU": 11,
-  "news/Araghchi negotiations Washington": 9,
-  "notices/NORDIC": 7,
-  "news/Hormuz LNG tanker": 6,
-  "notices/JP": 6,
-  "news/chips": 5,
-  "news/collapses": 5,
-  "news/consumer-heat": 5,
-  "news/crop-weather": 5,
-  "news/Oman Iran Hormuz deal reached": 4,
-  "news/biotech": 4,
-  "news/critical-minerals": 4,
-  "news/takeovers": 4,
-  "notices/NO": 4,
-  "evaluator": 3,
+  "notices/KR": 89,
+  "news/oil-supply": 9,
+  "news/Hormuz LNG tanker": 8,
+  "news/consumer-heat": 6,
+  "news/recalls": 6,
+  "news/supply-shocks": 6,
+  "news/warnings": 6,
+  "news/CoreWeave term loan priced": 5,
+  "news/cyber": 5,
+  "notices/AU": 5,
+  "evaluator": 4,
+  "news/Araghchi negotiations Washington": 4,
+  "news/Trump Media at-the-market": 4,
+  "news/chips": 4,
+  "news/collapses": 4,
+  "news/crop-weather": 4,
+  "notices/NORDIC": 4,
   "gnews-oil": 3,
-  "news/CoreWeave bonds / CoreWeave CDS": 3,
-  "news/Hormuz reopening agreement": 3,
-  "news/datacenters": 3
+  "news/CoreWeave loan pricing": 3,
+  "news/Japan Tobacco Imperial": 3,
+  "news/OpenAI CoreWeave contract": 3,
+  "news/Strategy 8-K bitcoin sold": 3,
+  "news/animal-disease": 3,
+  "news/critical-minerals": 3,
+  "news/ebola": 3
  },
  "leads_1h": {
-  "analysis/reviewed": 2,
-  "evaluated/new": 3,
-  "filing/reviewed": 5,
-  "news/reviewed": 2,
-  "official/reviewed": 26,
-  "recap_or_promo/reviewed": 2,
-  "rumour/reviewed": 2
+  "analysis/reviewed": 3,
+  "evaluated/new": 4,
+  "official/reviewed": 19,
+  "rumour/reviewed": 4
  },
  "decisions_1h": {
-  "card_asked": 5,
-  "card_made": 9,
-  "card_read": 12,
-  "emergency_check": 1,
+  "card_joined": 1,
+  "card_made": 24,
+  "card_repeat": 1,
+  "emergency_check": 2,
   "evaluated": 2,
-  "plain_words": 1,
-  "proposal_blocked": 4,
-  "proposed": 1,
-  "read_twice": 10,
-  "thesis_opened": 5
+  "plain_words": 1
  },
  "spend_1h": {
+  "direct": [
+   1,
+   0.159
+  ],
   "dossier": [
-   16,
-   0.013
+   33,
+   0.042
   ],
   "evaluate": [
    2,
-   0.119
+   0.14
   ],
   "evaluate_emergency": [
-   1,
-   0.007
+   2,
+   0.014
   ],
   "explore": [
-   16,
-   0.058
+   190,
+   0.415
   ],
   "explore_lookup": [
-   73,
-   0.155
+   96,
+   0.276
+  ],
+  "outsider": [
+   1,
+   0.013
   ],
   "plain": [
    1,
    0.004
   ],
-  "reader_a": [
-   2,
-   0.241
-  ],
-  "reader_b": [
-   2,
-   0.241
-  ],
-  "reader_card_a": [
-   6,
-   0.468
-  ],
-  "reader_card_a_again": [
-   1,
-   0.023
-  ],
-  "reader_card_b": [
-   2,
-   0.115
-  ],
-  "reader_choice": [
-   1,
-   0.02
-  ],
   "triage": [
-   366,
-   0.112
+   266,
+   0.087
   ]
  },
  "untriaged": 1,
  "missions_24h": {
-  "done": 217
+  "done": 227
  },
  "missions_waiting": 0,
  "opus_queue": {
-  "waiting": 5,
-  "oldest_hours": 7.7,
+  "waiting": 7,
+  "oldest_hours": 8.2,
   "in_work": 0
  },
  "health": {},
@@ -322,7 +299,8 @@
    "6600.HK": "2026-12-29: only 0 shares to borrow",
    "2657.HK": "2026-12-29: too little traded",
    "3317.HK": "2026-12-29: already short on another idea",
-   "2671.HK": "2026-12-29: too little traded"
+   "2671.HK": "2026-12-29: too little traded",
+   "6082.HK": "2026-12-30: only 0 shares to borrow"
   },
   "hk_dividends_seen": {
    "0398.HK 2027-01-07": "6.2%: too little traded",
@@ -559,41 +537,41 @@
  ],
  "allowance_usd": {
   "day": 27.95,
-  "left": 19.82,
+  "left": 18.99,
   "readers": 7.28,
-  "explore": 5.35,
-  "evaluate": 1.86,
+  "explore": 4.66,
+  "evaluate": 1.78,
   "research": 3.88,
-  "review": 0.75
+  "review": 0.74
  },
  "cards_24h": {
-  "made": 176,
+  "made": 187,
   "by": {
-   "free": 51,
-   "event": 27,
-   "sonnet": 42,
-   "link": 25,
-   "security": 9,
-   "chain": 19,
+   "sonnet": 44,
+   "link": 28,
+   "free": 52,
+   "event": 24,
+   "security": 14,
+   "chain": 22,
    "sweep": 3
   },
   "now": {
-   "read": 77,
-   "out": 65,
+   "read": 72,
+   "out": 66,
    "unread": 6,
-   "new": 15,
-   "ready": 10,
+   "new": 23,
+   "ready": 17,
    "no order": 2,
    "traded": 1
   },
   "empty": {
-   "size": 43,
-   "settles": 9,
    "source": 5,
    "seen": 4,
-   "link": 15
+   "link": 17,
+   "size": 42,
+   "settles": 8
   },
-  "waiting": 10
+  "waiting": 17
  },
  "borrow_list": 17284,
  "borrow_lists_abroad": {
@@ -603,7 +581,7 @@
  },
  "disk_free_gb": 89.0,
  "errors_since_start": {
-  "tradebot.collectors.rss:72 WARNING": 183,
+  "tradebot.collectors.rss:72 WARNING": 220,
   "apscheduler.scheduler._process_jobs:1199 WARNING": 10,
   "tradebot.collectors._safe_page:304 WARNING": 9,
   "tradebot.cash.flag:149 WARNING": 4,
