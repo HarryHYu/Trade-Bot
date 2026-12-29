@@ -1,70 +1,72 @@
 {
- "at": "2026-12-29T03:02:34",
+ "at": "2026-12-29T03:32:34",
  "started": "2026-12-29T03:00:35",
  "code": "8fe6c0b5d9",
  "items_24h": {
-  "notices/AU": 347,
-  "notices/HK": 292,
+  "notices/AU": 350,
+  "notices/HK": 293,
   "news/consumer-heat": 153,
   "notices/FR": 131,
   "notices/NORDIC": 130,
   "notices/JP": 118,
-  "news/strikes": 95,
-  "news/supply-shocks": 92,
-  "notices/KR": 73,
+  "news/strikes": 100,
+  "news/supply-shocks": 90,
+  "notices/KR": 74,
+  "news/oil-supply": 66,
   "news/cyber": 65,
-  "news/oil-supply": 64,
   "gnews-oil": 63,
   "news/Hong Kong AI shares lock-up January 2027": 61,
   "fda/letters": 56,
-  "news/Turing AI data Chinese labs": 54,
-  "news/chips": 53,
+  "news/Turing AI data Chinese labs": 55,
+  "news/chips": 55,
   "news/Cogent Communications asset sale": 50,
-  "news/trade-rules": 50,
+  "news/trade-rules": 48,
   "notices/TW": 45,
-  "news/recalls": 42,
   "notices/NO": 42,
+  "news/recalls": 41,
   "reuters-business": 41,
   "sec/8-K": 40,
   "gnews-roblox": 39,
   "news/UKMTO tanker struck": 35
  },
  "leads_24h": {
+  "analysis/new": 1,
   "analysis/reviewed": 5,
   "data/reviewed": 2,
   "emergency/dismissed": 4,
   "evaluated/dismissed": 10,
   "evaluated/filtered": 7,
-  "evaluated/new": 1,
+  "evaluated/new": 2,
   "filing/reviewed": 4,
-  "official/new": 12,
-  "official/reviewed": 134,
+  "official/reviewed": 146,
+  "recap_or_promo/new": 1,
   "recap_or_promo/reviewed": 1,
+  "rumour/new": 2,
   "rumour/reviewed": 20,
   "witness/new": 1,
-  "witness/reviewed": 4
+  "witness/reviewed": 5
  },
  "decisions_24h": {
   "armed": 2,
   "card_joined": 58,
   "card_made": 149,
   "card_read": 24,
-  "card_repeat": 25,
+  "card_repeat": 26,
   "emergency_check": 7,
-  "evaluated": 30,
+  "evaluated": 31,
   "fast_lane": 4,
   "hedge": 2,
   "inbox_imported": 33,
   "lead_dismissed": 14,
   "looked_back": 15,
   "proposal_blocked": 2,
-  "proposed": 6,
+  "proposed": 7,
   "read_twice": 25,
   "research_interrupted": 3,
   "source_added": 12,
   "submitted": 9,
   "thesis_killed": 3,
-  "thesis_opened": 8,
+  "thesis_opened": 9,
   "watch_rechecked": 1
  },
  "spend_24h": {
@@ -77,8 +79,8 @@
    0.302
   ],
   "evaluate": [
-   30,
-   1.284
+   31,
+   1.358
   ],
   "evaluate_emergency": [
    7,
@@ -145,59 +147,73 @@
    0.031
   ],
   "triage": [
-   2599,
-   0.69
+   2621,
+   0.695
   ]
  },
  "items_1h": {
-  "notices/AU": 20,
-  "notices/KR": 19,
+  "notices/AU": 15,
+  "notices/KR": 14,
+  "news/oil-supply": 8,
   "news/chips": 7,
-  "news/oil-supply": 7,
-  "news/consumer-heat": 6,
-  "gnews-oil": 4,
+  "news/strikes": 5,
   "news/CoreWeave missed coupon": 4,
+  "news/IREN Microsoft financing": 4,
   "news/trade-rules": 4,
-  "news/IREN financing": 3,
-  "news/TeraWulf equity offering": 3,
+  "gnews-oil": 3,
+  "news/IREN Microsoft contract": 3,
   "news/UKMTO tanker struck": 3,
-  "news/datacenters": 3,
-  "news/Hormuz reopen agreement Iran US": 2,
-  "news/Nebius Vineland": 2,
-  "news/animal-disease": 2,
-  "news/cyber": 2,
-  "news/memoryindex.io/dram-prices": 2,
-  "news/recalls": 2,
+  "news/consumer-heat": 3,
+  "news/cyber": 3,
+  "news/IREN Microsoft financing closes": 2,
+  "news/IREN at-the-market": 2,
+  "news/IREN financing prepayment": 2,
+  "news/Strategy 8-K bitcoin sold": 2,
+  "news/critical-minerals": 2,
+  "news/datacenters": 2,
+  "news/supply-shocks": 2,
+  "evaluator": 1,
   "news/Avio golden power": 1,
+  "news/Baltic TD3C": 1,
   "news/Blaize private placement": 1,
-  "news/CVR Energy Icahn shares sale": 1,
-  "news/CoreWeave bond yield": 1,
-  "news/CoreWeave bonds yield": 1,
-  "news/DayOne licence": 1,
-  "news/Gigabyte December revenue": 1
+  "news/CVR Energy Icahn shares sale": 1
  },
  "leads_1h": {
-  "official/new": 5
+  "analysis/new": 1,
+  "evaluated/new": 1,
+  "official/reviewed": 3,
+  "recap_or_promo/new": 1,
+  "rumour/new": 2,
+  "witness/new": 1
  },
- "decisions_1h": {},
+ "decisions_1h": {
+  "card_repeat": 1,
+  "evaluated": 1,
+  "proposed": 1,
+  "thesis_opened": 1
+ },
  "spend_1h": {
-  "outsider": [
-   5,
+  "evaluate": [
+   1,
    0.073
   ],
+  "outsider": [
+   3,
+   0.036
+  ],
   "triage": [
-   108,
-   0.032
+   97,
+   0.027
   ]
  },
- "untriaged": 1,
+ "untriaged": 0,
  "missions_24h": {
   "done": 194
  },
  "missions_waiting": 9,
  "opus_queue": {
-  "waiting": 1,
-  "oldest_hours": 2.6,
+  "waiting": 2,
+  "oldest_hours": 3.1,
   "in_work": 0
  },
  "health": {},
@@ -298,9 +314,26 @@
    "p": 0.61,
    "move": 13.0,
    "source": "claude_code"
+  },
+  {
+   "id": 120,
+   "ticker": "UTI",
+   "dir": "long",
+   "tier": "small",
+   "p": 0.52,
+   "move": 5.0,
+   "source": "insiders"
   }
  ],
  "proposals_open": [
+  {
+   "id": 17,
+   "symbol": "UTI",
+   "side": "buy",
+   "state": "approved",
+   "notional": 99.306,
+   "fill": null
+  },
   {
    "id": 2,
    "symbol": "FLO",
@@ -392,10 +425,10 @@
  ],
  "allowance_usd": {
   "day": 27.95,
-  "left": 23.55,
+  "left": 23.47,
   "readers": 8.39,
   "explore": 6.37,
-  "evaluate": 2.41,
+  "evaluate": 2.34,
   "research": 4.36,
   "review": 0.75
  },
@@ -433,5 +466,10 @@
   "AX": 199
  },
  "disk_free_gb": 89.5,
- "errors_since_start": {}
+ "errors_since_start": {
+  "tradebot.collectors._safe_page:286 WARNING": 9,
+  "tradebot.notices.one:271 WARNING": 2,
+  "tradebot.cash.flag:149 WARNING": 2,
+  "tradebot.facts.no_buy:164 WARNING": 2
+ }
 }
