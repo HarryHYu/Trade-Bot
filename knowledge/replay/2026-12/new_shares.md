@@ -408,6 +408,8 @@ five best; borrowing at 200% a year, costs 1.25% each way (cheaper shares 1.75%)
 a loan above 150% are counted apart (`loan_fee_pct`): **after ten of them, an average below zero means back to 150%.**
 Scripts: `score_new_shares_small_and_wild.py.txt`, `score_new_shares_dear_loan.py.txt`.
 
+**Range of 50% and more in the $5-20M group** (01:29 UTC, mark first: 15 fresh cases at +8%, and t 2 in the seen ones): seen +9.7% (37 cases, t 1.9, loan 150%, 1.25% costs; +30.8% to 2021, +3.8% since); fresh only **3** cases. Not added; count again at the end of 2027.
+
 ## Every kind of paper once more, only the wildest shares (29 December 2026, 01:13 UTC)
 Range 50% and more, $5+, $20M+ a day, since 2018; short ten sessions, 0.6% costs, loan 100% a year. Mark for a new paper: 30 cases, +6%, t 3.3 (about 25 kinds), both halves, four points better than such shares without a paper.
 

@@ -97,3 +97,10 @@ Now each of them counts as "no answer yet" and is asked again (`tests/test_empty
 The five periods with good answers: the same trades, except one more in August (WYHG: exactly 14 days after its first halt, where the bot had counted to the minute). With one answer in ten hollow, August to October: every trade it makes is one the rules would make, some of them a pass later. The old code
 had made shorts that the cash rule forbids, because "no numbers" was read as "little cash".
 An idea whose price is missing at the moment it is opened used to be left out of the ledger; it is now written down on a later pass.
+
+## With invented model answers (29 December, 01:30 UTC)
+
+Until now the rehearsals ran the trading code only; every model was switched off. This time each model call got a random answer in its own form, one in twenty of them broken, and the costs were booked. 29 and 30 December, 06:50 to 22:40: about 700 calls a day, 74 and 82 finds, 27 and 31 ideas, 4 and 5 orders filled. **No error of our own**; every failure in the log is an invented one, and none of them lost an idea or stopped a run.
+The money limits were not tried: an empty database hands the whole month's budget to its last days, so nothing ever ran out.
+It looked as if finds never got an order ("the account would be 65 to 81% full"). That was the rehearsal's own doing: it holds ten positions of $400. The real account is 37% full.
+The program is now in the repo: `scripts/rehearsal/`.
