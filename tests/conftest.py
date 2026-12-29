@@ -49,6 +49,8 @@ def no_borrow_download(monkeypatch):
     monkeypatch.setattr(simbroker, "_unsure", set())
     monkeypatch.setattr(simbroker, "_slippage", lambda symbol: simbroker.SLIPPAGE)      # no price look-ups either
     monkeypatch.setattr(simbroker, "_no_price", set())
+    monkeypatch.setattr(simbroker, "_div_asked", {})
+    monkeypatch.setattr(simbroker, "_fell", {})
     monkeypatch.setattr(simbroker, "_banned", {})
     monkeypatch.setattr(simbroker, "_uptick", {})
     monkeypatch.setattr(simbroker, "_own_px", {})

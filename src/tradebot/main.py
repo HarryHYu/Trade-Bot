@@ -98,8 +98,8 @@ def trade_cycle() -> None:
     if hasattr(br, "adjust_splits"):
         br.adjust_splits()          # before anything looks at prices
     # Exits first: what leaves at the open makes room for what comes in at the open.
-    for step in (execution.sync_fills, execution.manage_exits, execution.execute_approved, execution.sync_fills, hedge.rebalance, getattr(br, "charge_borrowing", None),
-                 getattr(br, "book_dividends", None)):
+    for step in (execution.sync_fills, getattr(br, "adjust_dividends", None), execution.manage_exits, execution.execute_approved, execution.sync_fills, hedge.rebalance,
+                 getattr(br, "charge_borrowing", None), getattr(br, "book_dividends", None)):
         try:                            # a stop must not wait because a new order failed
             if step:
                 step()

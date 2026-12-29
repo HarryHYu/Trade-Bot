@@ -3,6 +3,7 @@ proposed -> approved | rejected | expired -> submitted -> filled -> closed"""
 from __future__ import annotations
 
 import datetime as dt
+import json
 import logging
 import time
 import uuid
@@ -14,7 +15,7 @@ from sqlalchemy import func
 from . import borrow, facts, hedge, simbroker
 from .broker import get_broker
 from .config import get_settings, load_yaml
-from .db import Proposal, Thesis, is_halted, log_decision, select, session, utcnow
+from .db import Proposal, Thesis, is_halted, kv_get, log_decision, select, session, utcnow
 from .risk import check_portfolio, exit_decision, size
 from .simbroker import ACTING
 
@@ -628,6 +629,7 @@ def manage_exits() -> int:
     n = 0
     with session() as db:
         rows = db.scalars(select(Proposal).where(Proposal.state == "filled", Proposal.role == "main")).all()
+        gave = json.loads(kv_get(db, "sim_ex_days", "{}"))
     _close_legs(br)
     for p in rows:
         gone = p.symbol in lost
@@ -637,8 +639,9 @@ def manage_exits() -> int:
         with session() as db:
             th = db.get(Thesis, p.thesis_id) if p.thesis_id else None
             alive = th is None or th.status == "open"
-        reason, new_stop, peak = exit_decision(p.side, p.fill_price, p.stop_price or p.fill_price * (0.97 if p.side == "buy" else 1.03),
-                                               p.take_profit, p.peak_price or p.fill_price, px, utcnow(),
+        entry = p.fill_price * (1 - (gave.get(str(p.id)) or {}).get("paid", 0))       # less the dividends since then: or a short would count as ahead by them and get a tight stop, and a long that is ahead as dead money
+        reason, new_stop, peak = exit_decision(p.side, entry, p.stop_price or entry * (0.97 if p.side == "buy" else 1.03),
+                                               p.take_profit, p.peak_price or entry, px, utcnow(),
                                                p.hold_until, alive, st | ((th.meta or {}).get("exits") or {} if th else {}),
                                                r=(p.risk_usd / p.qty) if p.risk_usd and p.qty else None)
         reason = "no_price" if gone else reason

@@ -60,9 +60,11 @@ _own_px: dict[str, float] = {}                       # the same price in the sha
 _fx_odd: dict[str, tuple[float, float]] = {}         # a rate nobody believes yet, and when it was first seen
 FX_AGAIN = 600                         # so long it must stay before it is believed: the same wrong answer comes twice within one trading pass
 _traded_at: dict[str, float] = {}      # when each quoted security last traded, as Yahoo reports it
-_unsure: set[str] = set()              # holdings whose price may still hide a split (adjust_splits)
+_unsure: set[str] = set()              # holdings whose price may still hide a split (adjust_splits) or a dividend (adjust_dividends)
 _no_price: set[str] = set()            # holdings valued at their last known price because Yahoo did not answer; not traded meanwhile
 SPLIT_WAIT = 20 * 60                   # how long an unexplained jump waits for the split to be listed
+_div_asked: dict[str, dt.datetime] = {}  # when the list of dividends last answered for a holding, in its exchange's time
+_fell: dict[str, float] = {}           # holdings that came back from the night more than 10% lower, with the price before (adjust_splits); nobody has looked yet why
 FROZEN_AFTER = 14 * 86400              # a holding that has not traded for this long is closed at its last price
 FROZEN_LONGER = {".HK": 120 * 86400}   # Hong Kong lets a share stand still for up to 18 months before it takes it off the exchange: after two weeks nobody gets the last price for it, up or down
 STALE_AFTER = 45 * 60                  # Yahoo runs up to 20 minutes late on some exchanges
@@ -590,6 +592,8 @@ class SimBroker:
                     new[s] = {"day": today, "px": px, "split": today if found else old["split"]}
             else:                                                # nothing found, or no answer: ask again next time if there was no answer
                 new[s] = {"day": old["day"] if found is None else today, "px": px, "split": old["split"]}
+            if s not in unsure and not (found and fits) and old["day"] not in ("", today) and px < .9 * old["px"]:
+                _fell[s] = old["px"]
         _unsure = unsure
         if new != state:
             with session() as db:
@@ -619,6 +623,98 @@ class SimBroker:
                     ledger.update("trades", {"id": t["id"]}, **{f: t[f] / k for f in ("entry", "stop", "target") if t.get(f)})
         except Exception:
             log.exception("could not adjust the ledger for the split in %s", symbol)
+
+    def adjust_dividends(self) -> None:
+        """On its first day without the dividend a share is worth less by just that, and nobody has lost or earned anything. Stop, target and best price go down with it, for longs and shorts,
+        or a large dividend fires the stop of a holder and the target of a short seller. The entry price stays, for the money is booked by itself (book_dividends); `paid` tells manage_exits how much of it is gone.
+        Looked up at the first look of the day and every quarter of an hour until noon: the list may lack it at the open. What the exits did to stop and best price until then is undone."""
+        from . import market
+        from .db import Proposal
+        from .telegram import send_later
+        with session() as db:
+            rows = db.execute(select(Proposal, SimOrder.filled_at).outerjoin(SimOrder, SimOrder.client_order_id == Proposal.client_order_id)
+                              .where(Proposal.state == "filled", Proposal.role == "main", Proposal.fill_price > 0)).all()
+            state = json.loads(kv_get(db, "sim_ex_days", "{}"))
+        new = {k: dict(v) for p, _ in rows if (v := state.get(k := str(p.id)))}
+        for s in _fell.keys() - {p.symbol for p, _ in rows}:
+            del _fell[s]
+        listed, asked, cuts, odd, silent = {}, {}, {}, {}, set()
+        for p, at in rows:
+            s, ex = p.symbol, _exchange(p.symbol)
+            if ex is None or s in _unsure:                       # no exit is looked at either
+                continue
+            try:                                                 # not `clock`: it still counts a share as without a price that had none a minute ago, and manage_exits would look at its stop all the same
+                if not tradable_now(s):
+                    raise LookupError(f"{s} does not trade")
+                px = quote(s)
+            except Exception:
+                _unsure.add(s)                                   # until the next pass: the price may be back in a second, and the dividend not looked up
+                continue
+            now = dt.datetime.now(ZoneInfo(ex[0]))
+            today = now.date().isoformat()
+            x = new.get(str(p.id)) or {"until": (at or p.filled_at or utcnow()).replace(tzinfo=dt.UTC).astimezone(now.tzinfo).date().isoformat(), "paid": 0.0}      # bought on that day, it was bought without the dividend
+            if x.get("day") != today:                            # as parts of the entry price, so that a split changes nothing in them
+                x = x | {"day": today, "stop": p.stop_price and p.stop_price / p.fill_price, "peak": (p.peak_price or p.fill_price) / p.fill_price}
+            new[str(p.id)] = x
+            if s not in listed:
+                last = _div_asked.get(s)
+                fresh = last is None or last.date() != now.date()
+                listed[s] = []
+                if fresh or last.hour < 12 and now - last >= dt.timedelta(minutes=15):
+                    try:
+                        listed[s] = [(d.isoformat(), a, a * fx_to_usd(s)) for d, a in market.dividends(s) if d <= now.date()]
+                        asked[s] = now
+                    except Exception as e:
+                        log.info("no dividends looked up for the stop of %s: %s", s, type(e).__name__)
+                        if utcnow() - (session_start(s) or dt.datetime.min) >= dt.timedelta(seconds=SPLIT_WAIT):
+                            asked[s] = now                       # nobody waits for it any more: again in a quarter of an hour, not every minute
+                        elif fresh:
+                            silent.add(s)
+            if s in silent and px <= (p.stop_price or p.fill_price) and not (p.hold_until and utcnow() >= p.hold_until):
+                _unsure.add(s)                                   # it may be one: the exits wait a little, as for a split. Not a short above its stop: no dividend lifts a price. A trade that is due leaves with the bell all the same
+                continue
+            due = [r for r in listed[s] if r[0] > x["until"]]
+            if due:
+                x["until"] = due[-1][0]
+                if sum(r[2] for r in due) < px / 2:
+                    cuts[p.id] = due
+                else:                                            # pence taken for pounds would push the stop below zero, and nothing would ever sell the share
+                    odd[p.id] = f"a dividend of {sum(r[1] for r in due):g} is listed, half of the price or more: stop and target were left as they are"
+            if (was := _fell.get(s)) and s not in silent and p.id not in odd and px + sum(r[2] for r in due) < .9 * was:
+                odd[p.id] = (f"{1 - px / was:.0%} lower than at the last look before, and no dividend or split is listed so far that explains it. If the company handed out shares of a daughter, or rights, "
+                             "the loss (for a short: the gain) is not real and has to be put right by hand")
+        if new != state or odd:
+            self._lower(new, cuts, odd)
+        _div_asked.update(asked)                                 # only now: a write that failed is tried again on the next pass
+        for s in listed.keys() - _unsure - silent:
+            _fell.pop(s, None)
+        for s, why in {p.symbol: odd[p.id] for p, _ in rows if p.id in odd}.items():
+            send_later(f"LOOK AT {s}: {why}. The stop works on as usual.", topic="Alerts")
+
+    def _lower(self, new: dict[str, Any], cuts: dict[int, list[tuple[str, float, float]]], odd: dict[int, str]) -> None:
+        from .db import Proposal, log_decision
+        with ACTING, session() as db:
+            for pid, due in cuts.items():
+                r, x, less = db.get(Proposal, pid), new[str(pid)], sum(d[2] for d in due)
+                if r.state != "filled":                          # /flatten was faster
+                    continue
+                best = max if r.side == "buy" else min
+                peak, since = x["peak"] * r.fill_price, r.peak_price or r.fill_price
+                old = {"stop": r.stop_price, "target": r.take_profit, "best": r.peak_price}
+                r.take_profit = r.take_profit and r.take_profit - less
+                x["paid"] += less / r.fill_price
+                if r.side != "buy" and due[-1][0] < x["day"]:    # heard of a day or more too late: stop and best price followed the lower price already, and lowered once more the stop would lie on the price
+                    log_decision(db, "dividend", pid, day=due[-1][0], per_share=sum(d[1] for d in due), usd=less, before=old, after=old | {"target": r.take_profit})
+                    continue
+                r.stop_price = x["stop"] and x["stop"] * r.fill_price - less
+                r.peak_price = peak - less if abs(since - peak) < 1e-9 * peak else best(peak - less, since)      # a best price of today was paid without the dividend
+                x |= {"stop": r.stop_price and r.stop_price / r.fill_price, "peak": (peak - less) / r.fill_price}
+                log_decision(db, "dividend", pid, day=due[-1][0], per_share=sum(d[1] for d in due), usd=less, before=old, after={"stop": r.stop_price, "target": r.take_profit, "best": r.peak_price})
+            for pid, why in odd.items():
+                r = db.get(Proposal, pid)
+                r.note = why
+                log_decision(db, "odd_price", pid, symbol=r.symbol, why=why)
+            kv_set(db, "sim_ex_days", json.dumps(new))           # in the same write as the stops, so that no day can count twice
 
     def charge_borrowing(self) -> float:
         """Once a day, the fee for borrowed shares as Interactive Brokers lists it. Without a list: 3% a year, 50% for stocks that swing
