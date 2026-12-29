@@ -156,7 +156,8 @@ def _owns() -> list[str]:
 
 
 DROPPED = "its idea was dropped"
-CALLED_OFF = ((re.compile(r"cannot be borrowed: 0 shares.*|only [\d,]+ shares to borrow.*"), "nobody lent its shares that day, and only borrowed shares can be bet on a fall"),
+CALLED_OFF = ((re.compile(r"cannot be borrowed: 0 shares.*|only 0 shares to borrow.*"), "nobody lent its shares that day, and only borrowed shares can be bet on a fall"),
+              (re.compile(r"only [\d,]+ shares to borrow.*"), "too few of its shares were lent that day, and only borrowed shares can be bet on a fall"),
               (re.compile(r"no list of shares to borrow.*"), "the list of shares that can be borrowed did not come"),
               (re.compile(r"cannot be sold short: .*"), "bets on a fall are not possible in this share"))
 

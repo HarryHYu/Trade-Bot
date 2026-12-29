@@ -174,10 +174,13 @@ def test_one_line_for_each_company_and_the_real_reason_in_plain_words(world, mon
         put(92, "DGXX", "its idea was dropped meanwhile", "buy")
         put(93, "CCOI", "its idea was dropped")
         put(94, "NEW", "price moved")
+        s.add(db.Thesis(id=96, ticker="FEW", driver="d", mechanism="", direction="short", probability=.5, expected_move_pct=5, horizon_days=10, tier="small"))
+        put(96, "FEW", "only 1,200 shares to borrow by now, the rule asks for 10,000")
         put(95, "NEW", "", state="filled")
         for i, why in ((90, "replaced"), (92, "The contracts start in June, not in January.")):
             db.log_decision(s, "thesis_killed", i, reason=why)
     text = page.build()["README.md"]
     lines = [x for x in text.splitlines() if x.startswith(("- Called off", "- Dropped by us"))]
-    assert lines == ["- Dropped by us: **Name of DGXX**, that it rises. Why: the contracts start in June, not in January.",
+    assert lines == ["- Called off: **Name of FEW**, that it falls. Why: too few of its shares were lent that day, and only borrowed shares can be bet on a fall",
+                     "- Dropped by us: **Name of DGXX**, that it rises. Why: the contracts start in June, not in January.",
                      "- Called off: **Name of 3317.HK**, that it falls. Why: nobody lent its shares that day, and only borrowed shares can be bet on a fall"]

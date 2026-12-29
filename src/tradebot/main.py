@@ -140,7 +140,9 @@ def run() -> None:
     from . import health
     sch.add_job(_safe(health.check), "interval", minutes=30, max_instances=1, next_run_time=now + dt.timedelta(minutes=20))
     sch.add_job(_safe(_job("reviews", reflection.post_mortems)), "cron", hour=7, minute=0)
-    sch.add_job(_safe(_job("earnings", earnings.run_protocol)), "cron", hour=6, minute=0)
+    # Before New York opens, summer and winter: a bet is made on the morning of its last opening. By the owner's clock six in the morning was 19:00 or 20:00 UTC, and no bet would ever have been made
+    # (found 29 December 2026, before the first report). The second run is for what failed in the first.
+    sch.add_job(_safe(_job("earnings", earnings.run_protocol)), "cron", hour="6,12", minute=0, timezone="UTC", max_instances=1)
     sch.add_job(_safe(_job("earnings", earnings.run_protocol)), "date", run_date=now + dt.timedelta(minutes=5))
     # Collated to-do list for the Ultra-plan research sessions: before the evening scan, pre-open, mid-session, morning
     sch.add_job(_safe(_job("digest", digest.run)), "cron", hour="3,6,12,19,22", minute=30)

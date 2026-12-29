@@ -47,7 +47,7 @@ def tell(text, buttons=None, topic="Alerts", thread_id=None):
     return True
 telegram.send = tell; telegram.send_later = lambda t, topic="Alerts": tell(t, topic=topic); telegram.send_file = lambda *a, **k: None; telegram.start_listener = lambda: None
 def ib(file="usa.txt"):
-    syms = {"usa.txt": [s for s in W.BASE if "." not in s] + ["ZZA", "ZZB"], "hongkong.txt": ["700", "2513", "3317", "6082"], "japan.txt": ["7203"], "australia.txt": ["BHP"]}[file]
+    syms = {"usa.txt": [s for s in W.BASE if "." not in s] + ["ZZA", "ZZB", "RBLX", "TTWO", "EA", "U", "APP", "XOM", "OXY"], "hongkong.txt": ["700", "2513", "3317", "6082"], "japan.txt": ["7203"], "australia.txt": ["BHP"]}[file]
     fee = {"CCOI": 6.0, "NEWS": 30., "2513": 8., "3317": 12., "6082": 9., "FNDR": 2., "FNDS": 2.}
     rows = [f"{s}|USD|x|1|x|1.0|{fee.get(s, .4)}|500000|" for s in syms] + [f"Q{i}|USD|x|1|x|1.0|0.4|500000|" for i in range(1200)]
     return "#BOF|2026\n#SYM|CUR|NAME|CON|ISIN|REBATERATE|FEERATE|AVAILABLE|\n" + "\n".join(rows) + "\n#EOF|1\n"
@@ -84,7 +84,12 @@ feed.push = lambda files, msg, branch="b", root="feed", fresh=False: ((say(f"  p
 health._behind = lambda: []
 collectors.run_all = filings.collect = notices.collect = lambda: None
 for n in ("run_all",): getattr(collectors, n).__name__ = n
-earnings.run_protocol = lambda: None
+# Company reports: seven days round New Year, or from the third day of the rehearsal on. This step was switched off here until 29 December 2026, and so nobody saw that it bought a week early.
+_first = max(START.date() + dt.timedelta(days=1), D(2026, 12, 30))
+REPORTS = {tk: {"date": str(_first + dt.timedelta(days=k)), "time": hour, "eps_forecast": "1.0", "n_estimates": "9", "quarter": "Dec/2026", "last_year_eps": "0.9"} for tk, k, hour in (
+    ("U", 0, "time-not-supplied"), ("RBLX", 1, "time-after-hours"), ("XOM", 1, "time-pre-market"), ("EA", 5, "time-pre-market"), ("APP", 5, "time-after-hours"), ("OXY", 6, "time-pre-market"), ("TTWO", 7, None))}
+earnings.calendar = lambda days=30: {k: v for k, v in REPORTS.items() if v["date"] >= str(now().date())}
+earnings.implied_move = lambda symbol, event: None                   # as since December 2026
 
 db.init_db()
 if os.environ.get("REHEARSE_ALLOWANCE"):      # dollars a day, as in a normal month: an empty database would hand the whole month's money to its last days
@@ -153,7 +158,7 @@ telegram_names = None
 inbox_poll = inbox.import_inbox
 main.run(); logging.getLogger().handlers = [H()]
 import apscheduler
-SKIP = {"after_start", "startup_selftest", "run_protocol"}
+SKIP = {"after_start", "startup_selftest"}
 import random as _r
 q = _r.Random(int(os.environ.get("SEED", 3)))
 def news():
@@ -198,7 +203,7 @@ while t <= END:
     for j in jobs:
         name = j["fn"].__name__
         if j["next"] is None or j["next"] > now(): continue
-        if name not in SKIP and not (ONLY_TRADES and name not in ("trade_cycle", "rules_cycle", "inbox_cycle", "send_daily")):
+        if name not in SKIP and not (ONLY_TRADES and name not in ("trade_cycle", "rules_cycle", "inbox_cycle", "send_daily", "run_protocol")):
             j["fn"]()
         j["next"] = j["t"].get_next_fire_time(j["next"], now() + dt.timedelta(seconds=1)) if j["kind"] != "date" else None
         while j["next"] and j["next"] <= now(): j["next"] = j["t"].get_next_fire_time(j["next"], now() + dt.timedelta(seconds=1))

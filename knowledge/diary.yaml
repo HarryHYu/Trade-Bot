@@ -52,7 +52,7 @@ diary:
     who: hand
     title: "Company reports in late January: does the bot know the days?"
     rule: "By now the bot must have opened a file for each of its seven followed companies that reports before 2 February (decisions of the kind earnings_opened). If none is there, the calendar it reads does not answer: take the days from the companies' own pages. Also look whether option prices come from anywhere; if not, the largest move of each of the last four quarters stands in."
-    known: "The step was written in November and has never run through a report season. On 29 December 2026 it was found to buy up to a week early, to sell by the clock before the report, and to take 8% as the usual move of every share."
+    known: "The step was written in November and has never run through a report season. On 29 December 2026 it was found to buy up to a week early, to sell by the clock before the report, and to take 8% as the usual move of every share. The same night a second reader found that it ran after New York had opened and so would never have traded at all."
   - id: hold-longer-2027-01-20
     day: 2027-01-20
     who: hand

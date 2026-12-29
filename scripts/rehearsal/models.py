@@ -58,6 +58,10 @@ def parse(purpose, model, system, user, schema, effort=None, max_tokens=16000):
                 if "stop_kind" in r: r["stop_kind"] = "none" if go else rnd.choice(["odds", "too_small", "moved", "covered"]); r["stop_fact"] = "" if go else "only 0.4% of sales of $2,300 million on 2026-12-20"
                 out.append(r)
             a = {"cases": out}
+        elif purpose == "earnings_extract":
+            up = rnd.random() < .5
+            a |= {"stance": rnd.choice(["beat", "miss"] * 4 + ["no_view"]), "expected_reaction_pct": round(rnd.uniform(4, 30) * (1 if up else -1), 1), "confidence": round(rnd.uniform(.58, .9), 2), "eps_mid": 1.2 if up else .8, "eps_consensus": 1.0}
+            for x in a["checks"]: x["verdict"] = "pass"
         elif purpose == "reader_choice":
             ids = [int(x) for x in re.findall(r"^CARD (\d+)", user, re.M)]; rnd.shuffle(ids); a = {"order": ids[:rnd.randint(0, len(ids))] + [999999]}
         elif purpose in ("evaluate", "evaluate_emergency"):

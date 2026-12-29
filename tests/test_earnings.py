@@ -47,7 +47,7 @@ def test_no_bet_without_knowing_what_is_usual_and_never_a_big_one(change, implie
 
 def test_the_promise_names_the_number_on_which_we_differ_most():
     p = earnings._promise("RBLX", call(), D(2027, 2, 4))
-    assert p == {"should": "RBLX's report of 2027-02-04 shows bookings above 1500, which is what others expect (we say 1900)", "by": "2027-02-04", "p_happens": .7}
+    assert p == {"should": "RBLX's report of 2027-02-04 shows bookings above 1,500, which is what others expect (we say 1,900)", "by": "2027-02-04", "p_happens": .7}
     assert "earnings per share above 1," in earnings._promise("X", call(kpis=[]), D(2027, 2, 4))["should"]
     assert earnings._promise("X", call(expected_reaction_pct=-9.0), D(2027, 2, 4)) == {}                   # it expects a fall on better numbers: nothing to hold it to
 
@@ -114,9 +114,99 @@ def test_a_start_after_the_opening_does_not_buy_behind_the_report(desk):
 
 
 def test_a_prediction_made_on_the_very_morning_still_trades(desk):
-    assert days(desk, dt.datetime(2027, 2, 4, 5), dt.datetime(2027, 2, 4, 6)) == [0, 1]
+    assert days(desk, dt.datetime(2027, 2, 4, 6), dt.datetime(2027, 2, 4, 12)) == [1, 1] and desk.asked == ["RBLX"]
 
 
 def test_what_is_only_watched_makes_no_order(desk):
     desk.call = call(confidence=.5)
     assert days(desk, dt.datetime(2027, 1, 29, 5), dt.datetime(2027, 1, 29, 6), dt.datetime(2027, 2, 4, 6)) == [0] * 3
+
+
+def test_the_daily_run_comes_before_new_york_opens(tmp_path, monkeypatch):
+    """By the owner's clock it came at 19:00 UTC, after the opening, and no bet would ever have been made."""
+    from apscheduler.schedulers.blocking import BlockingScheduler
+    from tradebot import brain, explore, main, telegram
+    db.init_db(f"sqlite:///{tmp_path}/m.db")
+    got = []
+    class S(BlockingScheduler):
+        def start(self): got.append(self)
+    monkeypatch.setattr(main, "BlockingScheduler", S)
+    monkeypatch.setattr(telegram, "start_listener", lambda: None)
+    monkeypatch.setattr(telegram, "send_later", lambda *a, **k: None)
+    for m in (explore, brain, execution):
+        monkeypatch.setattr(m, "recover", lambda: None)
+    main.run()
+    ways = [j.trigger for j in got[0].get_jobs() if j.name == "run_protocol" and type(j.trigger).__name__ == "CronTrigger"]
+    for now in (dt.datetime(2027, 2, 4, tzinfo=dt.UTC), dt.datetime(2027, 7, 29, tzinfo=dt.UTC)):
+        assert [t.get_next_fire_time(None, now).astimezone(dt.UTC).hour for t in ways] == [6]
+        assert [t.get_next_fire_time(None, now + dt.timedelta(hours=7)).astimezone(dt.UTC).hour for t in ways] == [12]
+
+
+def test_one_day_that_did_not_answer_is_asked_again(tmp_path, monkeypatch):
+    db.init_db(f"sqlite:///{tmp_path}/e.db")
+    day = next(d for i in range(5) if (d := dt.date.today() + dt.timedelta(days=i)).weekday() < 5).isoformat()
+    monkeypatch.setattr(earnings, "load_yaml", lambda f: {"core": {"RBLX": {}}})
+    broken = [True]
+    def get(url, params, **k):
+        if params["date"] == day and broken[0]:
+            raise OSError
+        return SimpleNamespace(json=lambda: {"data": {"rows": [{"symbol": "RBLX", "time": "time-after-hours"}] if params["date"] == day else []}})
+    monkeypatch.setattr(earnings.httpx, "get", get)
+    assert earnings.calendar() == {}
+    broken[0] = False
+    assert list(earnings.calendar()) == ["RBLX"]
+
+
+@pytest.mark.parametrize("new, at", [("2027-02-04", dt.datetime(2027, 2, 4, 6)), ("2027-02-11", dt.datetime(2027, 2, 11, 6))])
+def test_a_report_on_another_day_keeps_its_file_and_its_prediction(desk, new, at):
+    desk.cal = {"RBLX": {"date": "2027-02-09", "time": "time-after-hours"}}
+    assert days(desk, dt.datetime(2027, 1, 29, 6), dt.datetime(2027, 2, 2, 6), dt.datetime(2027, 2, 3, 6)) == [0] * 3 and desk.asked == ["RBLX"]
+    desk.cal = {"RBLX": {"date": new, "time": "time-after-hours"}}
+    assert days(desk, at) == [1] and desk.asked == ["RBLX"]
+    with db.session() as s:
+        assert str(s.scalars(db.select(db.Prediction)).one().event_date) == new and s.scalars(db.select(db.Thesis)).one().meta["first"] == new
+
+
+def test_next_quarter_gets_a_file_of_its_own(desk):
+    days(desk, dt.datetime(2027, 2, 4, 6))
+    desk.cal = {"RBLX": {"date": "2027-05-06", "time": "time-after-hours"}}
+    days(desk, dt.datetime(2027, 4, 20, 6))
+    with db.session() as s:
+        assert [str(p.event_date) for p in s.scalars(db.select(db.Prediction))] == ["2027-02-04", "2027-05-06"]
+
+
+def test_two_runs_at_once_pay_and_bet_once(desk, monkeypatch):
+    days(desk, dt.datetime(2027, 1, 13, 5))                 # the file is opened
+    asked = []
+    def predict(*a):
+        asked.append(1)
+        earnings.run_protocol()                             # the other job starts while this one is asking
+        return desk.call, "note", {"implied_move_pct": 18.0}
+    monkeypatch.setattr(earnings, "_predict", predict)
+    assert days(desk, dt.datetime(2027, 2, 4, 6)) == [1] and asked == [1]
+
+
+def test_scored_only_when_the_share_has_had_its_day(desk, monkeypatch):
+    scored = []
+    monkeypatch.setattr(earnings, "_score", lambda sym, p: scored.append(desk.now.day))
+    days(desk, dt.datetime(2027, 2, 4, 6), *(dt.datetime(2027, 2, d, 6) for d in (5, 6, 7, 8)))      # Thursday evening: the share answers on Friday
+    assert scored == [8]
+
+
+def test_the_reaction_comes_from_the_prices(monkeypatch):
+    bars = [{"t": dt.datetime(2027, 2, d, 14, 30), "c": c} for d, c in ((2, 90.0), (3, 100.0), (4, 104.0), (5, 83.2), (8, 80.0))]
+    monkeypatch.setattr(earnings.market, "bars", lambda s, r: bars)
+    assert [earnings.reaction("X", D(2027, 2, 4), t) for t in ("time-pre-market", "time-after-hours", "time-not-supplied", None)] == [4.0, -20.0, -20.0, -20.0]
+    assert earnings.reaction("X", D(2027, 2, 8), "time-after-hours") is None              # its day is not over
+    monkeypatch.setattr(earnings.market, "bars", lambda s, r: 1 / 0)
+    assert earnings.reaction("X", D(2027, 2, 4), None) is None
+
+
+def test_held_through_the_report_with_a_stop_one_report_away():
+    assert earnings._exits(18.0) == {"stop_pct": 18.0, "breakeven_at_r": 99, "trail_activate_r": 99, "target_r_min": 10}
+    assert earnings._exits(1.7)["stop_pct"] == 5.0 and earnings._exits(90)["stop_pct"] == 60.0
+
+
+def test_large_numbers_are_written_out():
+    p = earnings._promise("RBLX", call(eps_mid=None, kpis=[earnings.KPI(name="bookings", ours_low=1, ours_mid=2.31e9, ours_high=3, consensus=2_104_500_000, evidence="")]), D(2027, 2, 4))
+    assert "above 2,104,500,000, which is what others expect (we say 2,310,000,000)" in p["should"]

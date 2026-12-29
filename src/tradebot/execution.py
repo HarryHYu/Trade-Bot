@@ -477,16 +477,19 @@ def _hold_until(symbol: str, filled: dt.datetime, days: float, bell: bool = Fals
 
 
 def _day_is_near(th: Thesis | None) -> str | None:
-    """A trade that ends on a fixed date is not begun the day before it or later: what it was bought for has happened by then."""
-    out = (th.meta or {}).get("out") if th else None
+    """A trade that ends on a fixed date is not begun the day before it or later: what it was bought for has happened by then. A bet on a report also has a last day to begin (`first`):
+    an order left over from it, because the server was down or a short found no price, would have been filled after the report."""
+    first, out = ((th.meta or {}).get(k) if th else None for k in ("first", "out"))
+    if first and utcnow() >= _opening(first, th.ticker, 2):
+        return f"too late: the report it is about may be out since {first}"
     return f"too late: it is to be sold on {out}" if out and utcnow() >= _opening(out, th.ticker) - dt.timedelta(hours=12) else None
 
 
-def _opening(day: str, symbol: str) -> dt.datetime:
-    """The opening of that day where the share trades: for a trade that ends on a fixed date, however late it was filled."""
+def _opening(day: str, symbol: str, bell: int = 1) -> dt.datetime:
+    """The opening of that day where the share trades (bell 2: its close): for a trade that ends on a fixed date, however late it was filled."""
     from .simbroker import _exchange
     ex = _exchange(symbol)
-    return dt.datetime.combine(dt.date.fromisoformat(day), ex[1] if ex else dt.time(0), ZoneInfo(ex[0] if ex else "UTC")).astimezone(dt.UTC).replace(tzinfo=None)
+    return dt.datetime.combine(dt.date.fromisoformat(day), ex[bell] if ex else dt.time(0), ZoneInfo(ex[0] if ex else "UTC")).astimezone(dt.UTC).replace(tzinfo=None)
 
 
 def sync_fills() -> None:
@@ -679,7 +682,7 @@ def _close(br: Any, p: Proposal, reason: str, px: float, at: float | None = None
     from .telegram import send_later
     with session() as db:
         th = db.get(Thesis, p.thesis_id) if p.thesis_id else None
-        waits = bool(th and th.direction == "long" and (th.meta or {}).get("out")) and reason == "time_stop"
+        waits = bool(th and th.direction == "long" and (th.meta or {}).get("source") in ("special_dividend", "hk_dividend")) and reason == "time_stop"
     send_later(f"EXIT {p.symbol} ({reason}) @ {px:.2f}  pnl ${net:,.0f}" + (" (without the dividend it was held for: that is booked at noon in New York)" if waits else ""), topic="Alerts")
 
 

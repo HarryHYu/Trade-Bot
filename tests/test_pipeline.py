@@ -515,3 +515,49 @@ def test_the_evaluator_sees_the_release_and_the_terms(world):
         s.add(db.Lead(item_id=it.id, tickers=["ABC"], theme="flag", signal_kind="official", priority=0.5))
     line = next(l for l in evaluate._context(db.utcnow() - dt.timedelta(hours=1))[0].split("\n") if "text: RELEASE" in l)
     assert "THE REPORT ITSELF: Item 3.02 sold at $1.05" in line and len(line) < 1300
+
+
+def _bet_on_a_report(monkeypatch, exits):
+    said = []
+    tid = _thesis("XYZ", source="earnings", enter="next_open", first="2027-02-04", out="2027-02-08", exits=exits)
+    with db.session() as s:
+        s.get(db.Thesis, tid).opened_at = db.utcnow() - dt.timedelta(hours=9)
+    monkeypatch.setattr(execution, "utcnow", lambda: dt.datetime(2027, 2, 4, 15, 0))
+    [pid] = execution.propose_for_thesis(tid)
+    with db.session() as s:
+        s.get(db.Proposal, pid).created_at = dt.datetime(2027, 2, 4, 6)
+    assert execution.execute_approved() == 1
+    execution.sync_fills()
+    monkeypatch.setattr("tradebot.telegram.send_later", lambda t, topic="": said.append(t))
+    return pid, said
+
+
+def test_a_bet_on_a_report_is_held_through_it_and_sold_on_its_day(world, monkeypatch):
+    """With the desk's own exits it was sold at its entry price the day before the report, or kept for weeks after a good one."""
+    from tradebot import earnings
+    pid, said = _bet_on_a_report(monkeypatch, earnings._exits(18.0))
+    for at, px, sold in ((dt.datetime(2027, 2, 4, 16), 112, 0), (dt.datetime(2027, 2, 4, 20), 99, 0), (dt.datetime(2027, 2, 5, 14, 31), 130, 0), (dt.datetime(2027, 2, 5, 20), 119, 0),
+                         (dt.datetime(2027, 2, 8, 14, 31), 121, 1)):
+        world[1]["XYZ"] = px
+        monkeypatch.setattr(execution, "utcnow", lambda at=at: at)
+        assert execution.manage_exits() == sold
+    with db.session() as s:
+        assert s.get(db.Proposal, pid).exit_reason == "time_stop"
+    assert "EXIT XYZ" in said[-1] and "dividend" not in said[-1]
+
+
+@pytest.mark.parametrize("at, sent", [(dt.datetime(2027, 2, 4, 20, 55), 1), (dt.datetime(2027, 2, 4, 21, 0), 0), (dt.datetime(2027, 2, 5, 15, 0), 0)])
+def test_an_order_left_over_from_the_day_before_the_report_is_called_off(world, monkeypatch, at, sent):
+    tid = _thesis("XYZ", source="earnings", enter="next_open", first="2027-02-04", out="2027-02-08")
+    with db.session() as s:
+        s.get(db.Thesis, tid).opened_at = dt.datetime(2027, 2, 4, 6)
+    monkeypatch.setattr(execution, "utcnow", lambda: dt.datetime(2027, 2, 4, 6))
+    [pid] = execution.propose_for_thesis(tid)
+    with db.session() as s:
+        s.get(db.Proposal, pid).created_at = dt.datetime(2027, 2, 4, 6)
+    monkeypatch.setattr(execution, "utcnow", lambda: at)
+    monkeypatch.setattr(simbroker, "session_start", lambda sym, now=None: at.replace(hour=14, minute=30))
+    assert execution.execute_approved() == sent
+    with db.session() as s:
+        p = s.get(db.Proposal, pid)
+        assert p.state == ("submitted" if sent else "canceled") and (sent or p.note == "too late: the report it is about may be out since 2027-02-04")
