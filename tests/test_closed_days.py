@@ -20,6 +20,17 @@ def test_no_exchange_is_open_on_its_holiday_or_after_an_early_close():
     assert simbroker.market_open("RELIANCE.NS", at(2027, 1, 1, 5)) and simbroker.market_open("SPY", at(2026, 12, 31, 20, 59)) and simbroker.market_open("BTC-USD", at(2027, 1, 1, 5))
 
 
+def test_the_year_2027_is_known_abroad():
+    at = lambda *a: dt.datetime(2027, *a, tzinfo=UTC)
+    opened = lambda symbol, *a: simbroker.market_open(symbol, at(*a))
+    assert opened("0700.HK", 2, 5, 3, 59) and not opened("0700.HK", 2, 5, 4) and not opened("0700.HK", 2, 8, 3) and not opened("0700.HK", 2, 9, 3) and opened("0700.HK", 2, 10, 3)
+    assert opened("2330.TW", 2, 1, 3) and not any(opened("2330.TW", 2, d, 3) for d in range(2, 11)) and opened("2330.TW", 2, 11, 3)          # two days of settling without trading before the feast
+    assert not opened("005930.KS", 2, 9, 3) and opened("005930.KS", 2, 10, 3) and not opened("7203.T", 2, 11, 3) and not opened("7203.T", 3, 22, 3) and opened("7203.T", 3, 23, 3)
+    assert not opened("BP.L", 5, 3, 10) and opened("MC.PA", 5, 3, 10) and not opened("SHOP.TO", 2, 15, 16) and not opened("BHP.AX", 6, 14, 2)
+    assert all(d.weekday() < 5 for days in simbroker.OFF.values() for d in days)
+    assert execution._hold_until("0700.HK", dt.datetime(2027, 2, 4, 1, 31), 3) == dt.datetime(2027, 2, 11, 1, 30)                             # 5, 10, 11 February
+
+
 def test_a_time_stop_abroad_counts_the_sessions_of_its_own_exchange():
     leaves = lambda symbol, *filled: execution._hold_until(symbol, dt.datetime(*filled), 5)
     assert leaves("7203.T", 2026, 12, 29, 0, 1) == dt.datetime(2027, 1, 7)                       # 30 December, 4, 5, 6, 7 January
