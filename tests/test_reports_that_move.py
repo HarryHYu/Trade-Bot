@@ -132,10 +132,14 @@ def life(world, monkeypatch):
     monkeypatch.setattr(recorder, "on_thesis", lambda i: None)
     monkeypatch.setattr("tradebot.telegram.send_later", lambda *a, **k: None)
     monkeypatch.setattr("tradebot.facts.no_buy", lambda t: [])
+    stamped = set()
     def stamp():
         with db.session() as x:                     # rows get the real clock's time otherwise
-            for r in x.scalars(db.select(db.Proposal).where(db.Proposal.created_at < T(2027, 1, 1))): r.created_at = s.now
-            for r in x.scalars(db.select(db.Thesis).where(db.Thesis.opened_at < T(2027, 1, 1))): r.opened_at = s.now
+            for table, field in ((db.Proposal, "created_at"), (db.Thesis, "opened_at")):
+                for r in x.scalars(db.select(table)):
+                    if (table, r.id) not in stamped:
+                        stamped.add((table, r.id))
+                        setattr(r, field, s.now)
     s.stamp = stamp
     def report(*at):
         s.now = T(2027, *at); earnings.run_protocol(); stamp()
