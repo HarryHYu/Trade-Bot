@@ -14,8 +14,9 @@ import httpx
 from pydantic import BaseModel, Field
 
 from .brain import Check
+from .cards import date_in
 from .config import get_settings, load_yaml
-from .db import Prediction, Thesis, kv_get, kv_set, log_decision, select, session, utcnow
+from .db import Prediction, Proposal, Thesis, kv_get, kv_set, log_decision, select, session, utcnow
 from .knowledge import append_lesson, ensure_security, profile_context
 from .llm import claude
 from . import market
@@ -36,7 +37,7 @@ def calendar(days: int = 30) -> dict[str, dict[str, Any]]:
         if c.get("asof") == today.isoformat():
             return c["rows"]
     rows: dict[str, dict[str, Any]] = {}
-    answered = silent = 0
+    answered, silent = 0, []
     for i in range(days):
         d = today + dt.timedelta(days=i)
         if d.weekday() >= 5:
@@ -46,7 +47,7 @@ def calendar(days: int = 30) -> dict[str, dict[str, Any]]:
                           headers=UA, timeout=20).json()
             listed = (r.get("data") or {}).get("rows") or []
         except Exception:
-            silent += 1
+            silent.append(d)
             continue
         answered += 1
         for row in listed:
@@ -54,8 +55,12 @@ def calendar(days: int = 30) -> dict[str, dict[str, Any]]:
                 rows[row["symbol"]] = {"date": d.isoformat(), "time": row.get("time"),
                                        "eps_forecast": row.get("epsForecast"), "n_estimates": row.get("noOfEsts"),
                                        "quarter": row.get("fiscalQuarterEnding"), "last_year_eps": row.get("lastYearEPS")}
+    with session() as db:               # a day that does not answer does not take back the report we have on file for it: on that very day there was no bet
+        for p in db.scalars(select(Prediction).where(Prediction.event == "earnings", Prediction.stage != "scored", Prediction.event_date.in_(silent))):
+            if p.ticker in core:
+                rows.setdefault(p.ticker, (p.consensus or {}) | {"date": p.event_date.isoformat()})
     if not answered:                    # an empty calendar would look like a quiet month: said aloud, and asked again at the next run
-        raise RuntimeError("the calendar of company reports did not answer for a single day")
+        log.error("the calendar of company reports did not answer for a single day; going on with the %s reports on file", len(rows))
     if not silent:                      # a day that did not answer is asked again at the next run: it may be the one with the report
         with session() as db:
             kv_set(db, "earnings_cal", json.dumps({"asof": today.isoformat(), "rows": rows}))
@@ -113,7 +118,7 @@ def reaction(symbol: str, event: dt.date, time: str | None) -> float | None:
     before = [x for d, x in c if d < event]
     here = [x for d, x in c if d >= event]                   # the day of the report and the one after it
     early = "pre" in (time or "")
-    if not before or len(here) < (1 if early else 2):
+    if not before or len(here) < (1 if early else 2) or event not in {d for d, _ in c}:       # without the day itself the next one would silently take its place
         return None
     morning, evening = (here[0] / before[-1] - 1) * 100, 0.0 if early else (here[1] / here[0] - 1) * 100
     return round(morning if early else evening if "after" in (time or "") else max(morning, evening, key=abs), 2)
@@ -187,18 +192,27 @@ class Actual(BaseModel):
     guidance: Literal["raise", "maintain", "cut", "unknown"]
     reaction_pct: float | None = Field(description="stock % move the session after the report")
     notes: str
+    report_date: str = Field(default="", description="the day on which this report came out, YYYY-MM-DD; empty if the note does not say")
+    report_time: Literal["pre-market", "after-hours", "unknown"] = Field(default="unknown", description="before the market opened or after it closed that day")
 
 
 def _predict(sym: str, cfg: dict[str, Any], cal: dict[str, Any], event: dt.date) -> tuple[EarningsCall, str, Any]:
     s = get_settings()
     im = implied_move(sym, event) or usual_move(sym)
+    mine = select(Prediction).where(Prediction.ticker == sym, Prediction.event == "earnings", Prediction.event_date == event)
+    with session() as db:
+        note = ((p.payload or {}).get("note") if (p := db.scalars(mine).first()) else None) or ""
     ensure_security(sym, cfg.get("type", "_default"))
     user = (f"Today is {utcnow():%d %B %Y}. COMPANY {sym}, reports {event} ({cal.get('time')}), quarter {cal.get('quarter')}.\n"
             f"Consensus EPS {cal.get('eps_forecast')} from {cal.get('n_estimates')} estimates; last year {cal.get('last_year_eps')}.\n"
             f"KPIs that move the stock: {', '.join(cfg.get('kpis', []))}\n"
             f"Options-implied move: {json.dumps(im, default=str)}\nPrice action: {json.dumps(market.snapshot(sym), default=str)}\n\n"
             f"{profile_context(sym)}")
-    note = claude().research("earnings_predict", s.prediction_model, PREDICT_SYSTEM, user, effort="high", max_searches=25)
+    if not note:                        # kept before it is taken apart: when that failed, the dearest call of all was made and paid again at every run
+        note = claude().research("earnings_predict", s.prediction_model, PREDICT_SYSTEM, user, effort="high", max_searches=25)
+        with session() as db:
+            if p := db.scalars(mine).first():
+                p.payload = (p.payload or {}) | {"note": note[:20000]}
     call = claude().parse("earnings_extract", s.triage_model,
                           "Extract the note's conclusion into the schema exactly as stated.", note, EarningsCall, max_tokens=8000)
     return call, note, im
@@ -213,18 +227,23 @@ def _tier(call: EarningsCall, implied_pct: float | None) -> str:
 
 def _score(sym: str, p: Prediction) -> None:
     s = get_settings()
+    moved, waits = reaction(sym, p.event_date, (p.consensus or {}).get("time")), (dt.date.today() - p.event_date).days < 9
+    if moved is None and waits:         # once scored it is never looked at again: tomorrow the prices may answer. Asked before the model is, which costs money each time
+        return
     note = claude().research("earnings_score", s.triage_model,
-                             "Find the actual reported results and the next-session stock reaction. Facts only.",
+                             "Find the actual reported results, the day on which they came out (before the opening or after the close) and the next-session stock reaction. Facts only.",
                              f"Today is {utcnow():%d %B %Y}. {sym} reported around {p.event_date}. Find EPS, these KPIs: "
                              f"{[k['name'] for k in p.payload.get('kpis', [])]}, guidance, and the stock's % move.",
                              effort="low", max_searches=8)
     act = claude().parse("earnings_actual", s.triage_model, "Extract into the schema.", note, Actual)
     if not act.reported:
         return
-    moved = reaction(sym, p.event_date, (p.consensus or {}).get("time"))
+    came = date_in(act.report_date)
+    if came and 0 < abs((came - p.event_date).days) <= 10:                          # it came on another day than the last calendar we saw said
+        moved = reaction(sym, came, act.report_time)
     act.reaction_pct = act.reaction_pct if moved is None else moved                 # prices before what a model read somewhere
-    if act.reaction_pct is None and (dt.date.today() - p.event_date).days < 9:
-        return                          # once scored it is never looked at again: tomorrow the prices may answer
+    if act.reaction_pct is None and waits:
+        return
     pay = p.payload
     kpi_err = {}
     for k in pay.get("kpis", []):
@@ -247,8 +266,8 @@ def _score(sym: str, p: Prediction) -> None:
     append_lesson(sym, cfg.get("type", "_default"), "lesson",
                   f"Earnings {p.event_date}: called {pay.get('stance')} / {exp}% vs actual {real}%. KPI errors {json.dumps(kpi_err)}",
                   why=act.notes[:500])
-    from .telegram import send
-    send(f"EARNINGS SCORED {sym}: we said {pay.get('stance')} {exp}%, actual {real}% "
+    from .telegram import send_later
+    send_later(f"EARNINGS SCORED {sym}: we said {pay.get('stance')} {exp}%, actual {real}% "
          f"({'right' if score['direction_right'] else 'wrong'} direction)", topic="Research")
 
 
@@ -288,19 +307,42 @@ def _bet(prediction_id: int, c: dict[str, Any]) -> int | None:
     return new
 
 
+def _follow(db: Any, thesis_id: int, event: dt.date, time: str | None) -> bool:
+    """The report has another day or hour than when we bet on it. Shares we hold are kept for the new one (True); an order still waiting is withdrawn, and the bet is made again on its day."""
+    from .execution import _opening
+    th = db.get(Thesis, thesis_id)
+    orders = db.scalars(select(Proposal).where(Proposal.thesis_id == thesis_id, Proposal.state.in_(["proposed", "approved", "submitted", "filled"]))).all() if th else []
+    if not any(o.state in ("submitted", "filled") for o in orders):
+        for o in orders:
+            o.state, o.note = "canceled", "the report was put on another day or hour"
+        return False
+    first, out = trade_days(event, time)
+    th.meta = (th.meta or {}) | {"first": first.isoformat(), "out": out.isoformat()}
+    for o in orders:
+        if o.hold_until:
+            o.hold_until = _opening(out.isoformat(), th.ticker)
+    return True
+
+
 def _file(sym: str, event: dt.date, c: dict[str, Any], opens: bool) -> Prediction | None:
-    """The file of this report. A company that puts its report on another day keeps its file, and the prediction in it: before, a new one was opened, and the prediction waited (and was paid) again."""
+    """The file of this report. A company that puts its report on another day keeps its file, and the prediction in it: before, a new one was opened, and the prediction waited (and was paid) again.
+    What the calendar says last counts, the hour too: the day on which the share is measured hangs on it."""
     with session() as db:
         mine = select(Prediction).where(Prediction.ticker == sym, Prediction.event == "earnings")
-        if p := db.scalars(mine.where(Prediction.event_date == event)).first():
+        p = db.scalars(mine.where(Prediction.event_date == event)).first()
+        if p and p.stage == "scored":
             return p
-        near = [x for x in db.scalars(mine.where(Prediction.stage != "scored")) if abs((x.event_date - event).days) <= 45]       # the next quarter's is 90 days away
+        near = [p] if p else [x for x in db.scalars(mine.where(Prediction.stage != "scored")) if abs((x.event_date - event).days) <= 45]       # the next quarter's is 90 days away
         if near:
             p = max(near, key=lambda x: x.event_date)
-            log_decision(db, "earnings_moved", sym, before=p.event_date.isoformat(), event=event.isoformat())
+            before = trade_days(p.event_date, (p.consensus or {}).get("time"))
+            if p.event_date != event:
+                log_decision(db, "earnings_moved", sym, before=p.event_date.isoformat(), event=event.isoformat())
+                p.stage = "predicted" if p.stage == "frozen" else p.stage
             p.event_date, p.consensus = event, c
-            p.payload = {k: v for k, v in (p.payload or {}).items() if k != "thesis_id"}
-            p.stage = "predicted" if p.stage == "frozen" else p.stage
+            tid = (p.payload or {}).get("thesis_id")
+            if tid and trade_days(event, c.get("time")) != before and not _follow(db, tid, event, c.get("time")):
+                p.payload = {k: v for k, v in p.payload.items() if k != "thesis_id"}
         elif opens:
             p = Prediction(ticker=sym, event="earnings", event_date=event, consensus=c, stage="opened")
             db.add(p)
@@ -320,8 +362,14 @@ def run_protocol() -> None:
         RUNNING.release()
 
 
+def _is_out(sym: str, event: dt.date, time: str | None) -> bool:
+    """The report may be public already: whoever forecasts it now can read it. Before the opening: the first come at 11:00 UTC."""
+    from .execution import _opening
+    return utcnow() >= (_opening(event.isoformat(), sym, 2) if "after" in (time or "") else dt.datetime.combine(event, dt.time(10)))
+
+
 def _run_protocol() -> None:
-    from .telegram import send
+    from .telegram import send_later
     core = load_yaml("watchlist.yaml").get("core", {})
     cal = calendar()
     today = dt.date.today()
@@ -329,7 +377,7 @@ def _run_protocol() -> None:
         event = dt.date.fromisoformat(c["date"])
         days = (event - today).days
         p = _file(sym, event, c, opens=days <= 21)
-        if p is not None and p.stage == "opened" and days <= 7:
+        if p is not None and p.stage == "opened" and days <= 7 and not _is_out(sym, event, c.get("time")):
             from . import budget
             if budget.left("research") <= 0:
                 continue
@@ -347,7 +395,7 @@ def _run_protocol() -> None:
             from . import recorder
             recorder.on_earnings_call(p.id)
             kp = "; ".join(f"{k.name} {k.ours_mid:,.10g} vs {k.consensus if k.consensus is None else format(k.consensus, ',.10g')}" for k in call.kpis)
-            send(f"EARNINGS CALL {sym} ({event}, {days}d): {call.stance.upper()} guidance {call.guidance}\n"
+            send_later(f"EARNINGS CALL {sym} ({event}, {days}d): {call.stance.upper()} guidance {call.guidance}\n"
                  f"Expect {call.expected_reaction_pct:+.1f}% vs implied {(im or {}).get('implied_move_pct')}%  "
                  f"conf {call.confidence:.0%}  tier {tier}\nKPIs: {kp}\nTrade: {call.trade_idea}\n\n{call.summary}",
                  topic="Research")

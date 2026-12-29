@@ -52,12 +52,11 @@ def test_the_promise_names_the_number_on_which_we_differ_most():
     assert earnings._promise("X", call(expected_reaction_pct=-9.0), D(2027, 2, 4)) == {}                   # it expects a fall on better numbers: nothing to hold it to
 
 
-def test_an_empty_calendar_is_no_quiet_month(tmp_path, monkeypatch):
+def test_an_empty_calendar_is_no_quiet_month(tmp_path, monkeypatch, caplog):
     db.init_db(f"sqlite:///{tmp_path}/e.db")
     monkeypatch.setattr(earnings, "load_yaml", lambda f: {"core": {"RBLX": {}}})
     monkeypatch.setattr(earnings.httpx, "get", lambda *a, **k: 1 / 0)
-    with pytest.raises(RuntimeError):
-        earnings.calendar()
+    assert earnings.calendar() == {} and "did not answer for a single day" in caplog.text
     row = {"symbol": "RBLX", "time": "time-after-hours", "epsForecast": "1", "noOfEsts": "9", "fiscalQuarterEnding": "Dec/2026", "lastYearEPS": "0"}
     monkeypatch.setattr(earnings.httpx, "get", lambda *a, **k: SimpleNamespace(json=lambda: {"data": {"rows": [row]}}))
     assert list(earnings.calendar()) == ["RBLX"]

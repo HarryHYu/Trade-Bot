@@ -48,6 +48,15 @@ def propose(thesis_id: int) -> list[int]:
     return []
 
 
+def _stale(symbol: str, since: dt.datetime) -> bool:
+    """Five days old, and its market has been open on three of them: at Lunar New Year or in Tokyo's Golden Week an order was thrown away at the very opening it was made for."""
+    from .market import sessions_later
+    from .simbroker import NY, _exchange, closed_days
+    ex = _exchange(symbol)
+    us = bool(ex) and ZoneInfo(ex[0]) == NY
+    return utcnow() - since > dt.timedelta(days=5) and sessions_later(since.date(), 3, us=us, closed=closed_days(symbol)) <= utcnow().date()
+
+
 def retry_orders() -> None:
     """Theses whose order could not be made because prices did not come: every ten minutes three times, then every hour, until the market they are
     for has opened. An order is for the next open anyway, so nothing is lost by waiting; giving up after twenty minutes lost the trade."""
@@ -60,7 +69,7 @@ def retry_orders() -> None:
             th = db.get(Thesis, int(tid))
         start = simbroker.session_start(th.ticker) if th else None
         ours = th and not ((th.meta or {}).get("enter") == "next_open" and start and start <= th.opened_at)        # the session it is for, not the one it was made in
-        late = tries >= 3 and (th is None or ours and market_open(th.ticker) or utcnow() - th.opened_at > dt.timedelta(days=5))
+        late = tries >= 3 and (th is None or ours and market_open(th.ticker) or _stale(th.ticker, th.opened_at))
         left = tries + 1
         if tries < 3 or tries % 6 == 0 or late:         # once more before it is dropped
             try:
@@ -362,7 +371,8 @@ def execute_approved() -> int:
         for p in db.scalars(select(Proposal).where(Proposal.state == "proposed", Proposal.expires_at < utcnow())):
             p.state = "expired"
         for p in db.scalars(select(Proposal).where(Proposal.state == "approved", Proposal.created_at < utcnow() - dt.timedelta(days=5))):
-            p.state, p.note = "canceled", "never filled within five days: its market did not trade, or a short found no price it may be sold at"
+            if _stale(p.symbol, p.created_at):
+                p.state, p.note = "canceled", "never filled within five days: its market did not trade, or a short found no price it may be sold at"
         approved = db.scalars(select(Proposal).where(Proposal.state == "approved")).all()
         cards = set(db.scalars(select(Thesis.id).where(Thesis.id.in_([p.thesis_id for p in approved]), func.json_extract(Thesis.meta, "$.source") == "cards")))
     waits: list[dict[str, Any]] = []
