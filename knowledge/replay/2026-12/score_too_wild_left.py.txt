@@ -1,0 +1,35 @@
+import os; os.chdir("tests")
+import io,contextlib
+with contextlib.redirect_stdout(io.StringIO()): exec(open("smallwide/t.py").read().split('def cases2')[0])
+TR=np.fmax(H[:,1:]-L[:,1:],np.fmax(abs(H[:,1:]-Cl[:,:-1]),abs(L[:,1:]-Cl[:,:-1])))/Cl[:,1:]; TR=np.pad(TR,((0,0),(1,0)),constant_values=np.nan)
+fin=np.isfinite(TR); cs=np.cumsum(np.where(fin,TR,0),1); cn=np.cumsum(fin,1); RG=np.full_like(Cl,np.nan)
+RG[:,21:]=2*(cs[:,20:-1]-cs[:,:-21])/np.maximum(cn[:,20:-1]-cn[:,:-21],1)
+h0=bisect.bisect_left(days,"2018-01-01"); iw=[TI[x] for x in("IWM","SPY","QQQ","XBI")]
+D1=np.full_like(Cl,np.nan); D1[:,1:]=Cl[:,1:]/Cl[:,:-1]-1; JP=np.zeros((N,ND),bool)
+for j in range(1,6): JP[:,6:]|=np.nan_to_num(D1[:,6-j:ND-j])>.20
+JP[:,7:]|=np.nan_to_num(Cl[:,6:-1]/Cl[:,1:-6]-1)>.5
+RSP=None
+def go(name,lo,hi,p0,t0,t1):
+    Q=np.zeros((N,ND),bool); Q[:,62:]=(TO[:,61:-1]>=t0)&(TO[:,61:-1]<t1)&(P[:,61:-1]>=p0)&(RG[:,62:]>=lo)&(RG[:,62:]<hi)&np.isfinite(O[:,62:])&(O[:,62:]>0); Q[iw]=False; Q&=~JP; Q[:,:h0]=False; Q[:,ND-10:]=False
+    X=[]
+    for i in np.where(Q.any(1))[0]:
+        last=-99
+        for k in np.where(Q[i])[0]:
+            if k-last<10: continue
+            last=k; r=[]
+            for h in (5,10):
+                e=CF[i,k+h-1]; r.append(e/O[i,k]-1-.006-(CF[IW,k+h-1]/(O[IW,k] if np.isfinite(O[IW,k]) else CF[IW,k-1])-1))
+            st=O[i,k]*(1-3.5*RG[i,k]/2); hit=np.where(L[i,k:k+10]<=st)[0]; s=r[1] if not len(hit) or st<=0 else st/O[i,k]-1-.006-(CF[IW,k+hit[0]]/(O[IW,k] if np.isfinite(O[IW,k]) else CF[IW,k-1])-1)
+            if np.isfinite(r).all(): X.append((k,*r,s,T[i]))
+    if len(X)<20: return print(name,len(X))
+    ks=[z[0] for z in X]; o=[]
+    for j in (1,2,3):
+        v=np.array([z[j] for z in X]); m,t,G=tstat(v,[mo(k) for k in ks]); a,b=[100*np.mean([z[j] for z in X if x<=days[z[0]]<y] or [np.nan]) for x,y in (("2018","2023"),("2023","2027"))]
+        o.append(f"{100*m:+6.1f} t{t:+5.1f} mid{100*np.median(v):+6.1f} won {100*(v>0).mean():2.0f}% ({a:+5.1f}/{b:+5.1f})")
+    v=np.sort([z[2] for z in X]); print(f"{name:26s} n{len(X):5d} sh{len({z[4] for z in X}):4d} | 5s {o[0]} | 10s {o[1]} less 5 worst {100*v[5:].mean():+5.1f} | stop {o[2]}")
+
+
+
+
+for lo,hi in ((.5,9),(.4,.5),(.33,.4)): go(f"$5+ $20M+ {lo:.0%}-{hi:.0%}",lo,hi,5,2e7,9e19)
+for lo,hi in ((.5,9),(.4,.5),(.33,.4)): go(f"$1+ $2M-20M {lo:.0%}-{hi:.0%}",lo,hi,1,2e6,2e7)

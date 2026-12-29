@@ -117,3 +117,15 @@ def test_news_older_than_the_prices_is_called_old(px):
     r = facts.reaction("ABC", dt.datetime(2026, 3, 2))
     assert "2026-03-02 is older" in facts.reaction_line(r)
     assert facts.dated(dt.datetime(2026, 12, 15)).endswith("first published 15 December 2026, 00:00 UTC, 7 days ago.") and "find out" in facts.dated(None)
+
+
+def test_a_share_that_swings_by_half_its_price_is_not_bought(monkeypatch):
+    """Such shares lost their buyers 5 to 9% in ten sessions, whatever the story (too_wild.md). The smaller ones only from half the price on."""
+    def share(half, price=20.0, volume=2e6):       # each day goes `half` percent of the price up and down from its close
+        b = [dict(t=dt.datetime(2026, 11, 1, 14, 30) + dt.timedelta(days=i), o=price, c=price, h=price * (1 + half / 100), l=price * (1 - half / 100), v=volume) for i in range(30)]
+        monkeypatch.setattr(market, "bars", lambda *a, **k: b)
+        return facts.too_wild("WILD")
+    assert share(9) is None and "44% of its price" in share(11)                  # $40M a day: from 40% on
+    assert share(11, volume=2e5) is None and share(11, price=3, volume=2e7) is None and "52%" in share(13, volume=2e5)
+    assert facts.too_wild("WILD.AX") is None
+    assert any("44%" in x for x in (share(11), *facts.no_buy("WILD")) if x)

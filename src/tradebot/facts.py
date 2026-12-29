@@ -134,11 +134,29 @@ def shares_outstanding(ticker: str) -> str | None:
         return None
 
 
+def too_wild(ticker: str) -> str | None:
+    """A share that swings by half its price in two days loses its buyers money, whatever the story (knowledge/replay/2026-12/too_wild.md). Counted in US shares only."""
+    from .config import load_yaml
+    c = load_yaml("strategy.yaml").get("no_long_too_wild") or {}
+    if not c or "." in ticker:
+        return None
+    from .readers import _done
+    from .risk import atr_pct
+    b = _done(market.bars(ticker, "6mo"), ticker)
+    if len(b) < 21:
+        return None
+    rng = 200 * atr_pct(b)
+    large = b[-1]["c"] >= 5 and sum(x["c"] * x["v"] for x in b[-20:]) / 20 >= 2e7
+    if rng < c["range_pct_large" if large else "range_pct"]:
+        return None
+    return f"its range over two normal days is {rng:.0f}% of its price: such stocks then lost their buyers {'5 to 9' if large else '7'}% against the market in ten sessions, two times in three (since 2018)"
+
+
 def no_buy(ticker: str) -> list[str]:
     """Every tested reason why nobody here buys this stock now. One look-up that fails does not hide the others."""
     from . import cash, hkunlock, newshares, scan
     out = []
-    for f in (newshares.flag, scan.flag, cash.flag, hkunlock.flag):
+    for f in (newshares.flag, scan.flag, cash.flag, hkunlock.flag, too_wild):
         try:
             if why := f(ticker):
                 out.append(why)
