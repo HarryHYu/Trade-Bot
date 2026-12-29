@@ -1,62 +1,62 @@
 {
- "at": "2026-12-29T13:03:45",
+ "at": "2026-12-29T13:33:45",
  "started": "2026-12-29T09:31:45",
  "code": "6e7d29c41a",
  "items_24h": {
   "notices/KR": 352,
   "notices/AU": 263,
-  "notices/HK": 251,
-  "news/consumer-heat": 211,
+  "notices/HK": 256,
+  "news/consumer-heat": 209,
   "notices/TW": 159,
   "notices/FR": 133,
-  "news/supply-shocks": 131,
-  "news/oil-supply": 128,
-  "news/Trump Media at-the-market": 118,
-  "news/cyber": 110,
-  "news/Hormuz LNG tanker": 105,
-  "news/chips": 100,
-  "news/datacenters": 100,
-  "news/Trump Media offering": 99,
-  "news/Trump Media bitcoin sold": 86,
+  "news/oil-supply": 130,
+  "news/supply-shocks": 130,
+  "news/Trump Media at-the-market": 119,
+  "news/cyber": 112,
+  "news/Hormuz LNG tanker": 106,
+  "news/chips": 103,
+  "news/datacenters": 101,
+  "news/Trump Media offering": 100,
+  "news/Trump Media bitcoin sold": 87,
+  "news/recalls": 87,
   "news/plant-outages": 85,
-  "news/recalls": 84,
-  "news/collapses": 81,
-  "news/Hormuz agreement Iran": 76,
-  "news/strikes": 76,
-  "news/trade-rules": 76,
-  "news/Oman Iran Hormuz deal reached": 75,
+  "news/collapses": 83,
+  "news/Hormuz agreement Iran": 77,
+  "news/strikes": 77,
+  "news/trade-rules": 77,
+  "news/Oman Iran Hormuz deal reached": 76,
   "news/Strategy 8-K bitcoin sold": 75,
   "news/animal-disease": 75,
-  "news/Hormuz reopen agreement Iran US": 73
+  "news/IREN financing": 74
  },
  "leads_24h": {
   "analysis/reviewed": 17,
   "data/reviewed": 5,
-  "emergency/dismissed": 4,
-  "evaluated/dismissed": 9,
-  "evaluated/filtered": 6,
-  "evaluated/new": 1,
+  "emergency/dismissed": 3,
+  "evaluated/dismissed": 8,
+  "evaluated/filtered": 5,
+  "evaluated/new": 2,
   "evaluated/watch": 2,
   "filing/reviewed": 9,
   "news/reviewed": 2,
-  "official/reviewed": 229,
-  "recap_or_promo/reviewed": 8,
+  "official/reviewed": 222,
+  "recap_or_promo/reviewed": 7,
   "rumour/reviewed": 41,
-  "witness/reviewed": 7
+  "witness/reviewed": 8
  },
  "decisions_24h": {
   "armed": 4,
   "card_asked": 5,
   "card_joined": 26,
-  "card_made": 158,
+  "card_made": 157,
   "card_read": 28,
   "card_repeat": 18,
-  "emergency_check": 10,
+  "emergency_check": 8,
   "evaluated": 32,
-  "fast_lane": 4,
+  "fast_lane": 3,
   "hedge": 2,
-  "inbox_imported": 32,
-  "lead_dismissed": 13,
+  "inbox_imported": 31,
+  "lead_dismissed": 11,
   "looked_back": 15,
   "plain_words": 1,
   "proposal_blocked": 6,
@@ -88,15 +88,11 @@
   ],
   "evaluate": [
    32,
-   1.578
+   1.555
   ],
   "evaluate_emergency": [
-   10,
-   0.068
-  ],
-  "evaluate_trigger": [
-   1,
-   0.0
+   8,
+   0.055
   ],
   "explore": [
    1456,
@@ -147,94 +143,89 @@
    0.123
   ],
   "research": [
-   11,
-   8.546
+   10,
+   7.251
   ],
   "research_fast": [
-   4,
-   1.64
+   3,
+   1.401
   ],
   "selftest": [
    7,
    0.057
   ],
   "thesis_extract": [
-   15,
-   0.032
+   13,
+   0.028
   ],
   "thesis_rest": [
    2,
    0.061
   ],
   "triage": [
-   4744,
-   1.389
+   4748,
+   1.39
   ]
  },
  "items_1h": {
-  "notices/HK": 16,
+  "notices/HK": 11,
+  "news/chips": 8,
+  "news/supply-shocks": 8,
+  "news/oil-supply": 7,
   "news/biotech": 6,
-  "news/oil-supply": 6,
-  "news/supply-shocks": 6,
   "news/Micron guidance fiscal second quarter": 5,
-  "news/Trump Media offering": 5,
   "news/agreed-deals": 5,
-  "news/recalls": 5,
-  "news/trade-rules": 5,
-  "sec/6-K": 5,
-  "news/Nscale financing closes": 4,
+  "news/cyber": 5,
   "news/Trump Media at-the-market": 4,
-  "news/chips": 4,
   "news/consumer-heat": 4,
+  "news/recalls": 4,
+  "sec/8-K": 4,
   "news/CoreWeave loan closes / funded": 3,
-  "news/Nscale financing": 3,
-  "news/cyber": 3,
-  "news/datacenters": 3,
+  "news/Trump Media offering": 3,
+  "news/short-reports": 3,
+  "news/trade-rules": 3,
   "news/upgrades": 3,
-  "news/war risk premium Hormuz falls": 3,
-  "reuters-business": 3,
   "gnews-roblox": 2,
+  "news/Applied Digital Delta Forge notes priced": 2,
   "news/CoreWeave convertible": 2,
   "news/CoreWeave loan pricing": 2,
-  "news/Hafnia TORM distribution payment": 2
+  "news/Hafnia TORM distribution payment": 2,
+  "news/Nscale financing": 2,
+  "news/Nscale financing close": 2,
+  "news/Nscale financing closes": 2
  },
  "leads_1h": {
   "data/reviewed": 1,
-  "official/reviewed": 3,
-  "rumour/reviewed": 1,
-  "witness/reviewed": 1
+  "evaluated/new": 1,
+  "official/reviewed": 4,
+  "witness/reviewed": 2
  },
  "decisions_1h": {
-  "card_made": 3,
-  "emergency_check": 1,
+  "card_made": 2,
   "evaluated": 2
  },
  "spend_1h": {
   "evaluate": [
    2,
-   0.06
-  ],
-  "evaluate_emergency": [
-   1,
-   0.007
+   0.061
   ],
   "outsider": [
    1,
    0.003
   ],
   "triage": [
-   186,
-   0.054
+   161,
+   0.047
   ]
  },
- "untriaged": 3,
+ "untriaged": 0,
  "missions_24h": {
   "done": 204
  },
  "missions_waiting": 5,
  "opus_queue": {
-  "waiting": 1,
-  "oldest_hours": 12.6,
+  "waiting": 2,
+  "oldest_hours": 13.1,
   "in_work": 0
  },
  "health": {},
@@ -291,7 +282,7 @@
   "stocks": 5397,
   "halted_last_month": 277,
   "doubled_last_month": 3,
-  "filings_on_file": 55,
+  "filings_on_file": 56,
   "hk_unlocks_seen": {
    "6651.HK": "2026-12-29: only 0 shares to borrow",
    "6600.HK": "2026-12-29: only 0 shares to borrow",
@@ -544,17 +535,17 @@
  ],
  "allowance_usd": {
   "day": 27.95,
-  "left": 13.8,
+  "left": 13.74,
   "readers": 7.28,
   "explore": 2.91,
-  "evaluate": 1.42,
+  "evaluate": 1.39,
   "research": 1.25,
   "review": 0.73
  },
  "cards_24h": {
-  "made": 158,
+  "made": 157,
   "by": {
-   "sonnet": 42,
+   "sonnet": 41,
    "free": 47,
    "link": 22,
    "chain": 23,
@@ -564,19 +555,19 @@
    "paper": 2
   },
   "now": {
-   "out": 44,
-   "read": 45,
+   "out": 43,
+   "read": 44,
    "unread": 6,
-   "new": 29,
+   "new": 30,
    "ready": 26,
    "no order": 2,
    "traded": 1,
    "looking": 5
   },
   "empty": {
-   "link": 22,
-   "size": 29,
-   "settles": 7,
+   "link": 21,
+   "size": 28,
+   "settles": 6,
    "source": 2,
    "seen": 2
   },
@@ -590,12 +581,13 @@
  },
  "disk_free_gb": 88.4,
  "errors_since_start": {
-  "tradebot.collectors.rss:74 WARNING": 196,
+  "tradebot.collectors.rss:74 WARNING": 225,
   "tradebot.collectors._safe_page:327 WARNING": 9,
   "tradebot.telegram.listen_forever:487 ConnectError": 4,
   "tradebot.earnings.calendar:67 ERROR": 2,
   "tradebot.newspaper.paper:136 WARNING": 1,
   "tradebot.cash.flag:149 WARNING": 1,
-  "tradebot.facts.no_buy:175 WARNING": 1
+  "tradebot.facts.no_buy:175 WARNING": 1,
+  "tradebot.filings.work:277 WARNING": 1
  }
 }
