@@ -271,7 +271,7 @@ def _wild(since: dt.datetime, skip: set[str], room: int, news: bool = False) -> 
     day, best = f"{utcnow():%Y-%m-%d}", {}
     low = (4.0, min(c["short_min_dollar_volume_usd"], t.get("min_dollar_volume_usd", 2e7)), min(c["short_min_price"], t.get("min_price", 5.0)))
     with session() as db:
-        kind_of = or_(Item.source.startswith("news/"), Item.source.startswith("gnews-"), Item.source.startswith("reuters")) if news else Item.source.in_(["sec/8-K", "sec/6-K"])
+        kind_of = or_(Item.source.startswith("news/"), Item.source.startswith("gnews-"), Item.source.startswith("reuters"), Item.source.startswith("fda/")) if news else Item.source.in_(["sec/8-K", "sec/6-K"])
         for it in db.scalars(select(Item).where(kind_of, Item.observed_at >= since, Item.triaged.is_(True)).order_by(Item.id.desc())):
             tk, worth = _in_the_news(it) if news else (((it.meta or {}).get("ticker") or "").upper(), _worth(it))
             if tk and (worth >= c.get("wild_news_min_weight", 0.03) if news else it.text) and tk not in skip and (tk, day) not in _calm and (tk not in best or worth > best[tk][0]):

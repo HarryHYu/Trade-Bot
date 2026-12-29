@@ -971,8 +971,12 @@ def stopped(db: Any, rows: list[Card]) -> dict[int, str]:
     from .db import Decision, Proposal
     want = {x.thesis_id: x.id for x in rows if x.status == "traded" and x.thesis_id}
     done = set(db.scalars(select(Proposal.thesis_id).where(Proposal.thesis_id.in_(want)))) if want else set()
+    void: dict[int, str] = {}
+    for t, state, note in db.execute(select(Proposal.thesis_id, Proposal.state, Proposal.note).where(Proposal.thesis_id.in_(want))).all() if want else []:
+        void[t] = "" if state not in ("canceled", "expired", "rejected") or void.get(t) == "" else note or "the order was called off before it was filled"
+    void = {want[t]: v for t, v in void.items() if v}
     want = {str(t): c for t, c in want.items() if t not in done}
-    return {want[d.ref]: "; ".join(map(str, (d.payload or {}).get("violations") or [])) for d in db.scalars(select(Decision).where(Decision.kind == "proposal_blocked", Decision.ref.in_(want)))} if want else {}
+    return void | ({want[d.ref]: "; ".join(map(str, (d.payload or {}).get("violations") or [])) for d in db.scalars(select(Decision).where(Decision.kind == "proposal_blocked", Decision.ref.in_(want)))} if want else {})
 
 
 def funnel(hours: int = 24) -> dict[str, Any]:

@@ -6,11 +6,13 @@ from __future__ import annotations
 import datetime as dt
 import io
 import logging
+import re
 from typing import Any, Iterable
 from urllib.parse import urlparse
 
 import feedparser
 import httpx
+from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
 from .config import get_settings
@@ -141,6 +143,39 @@ def alpaca_news() -> int:
     return store(out)
 
 
+_letters_at: list[dt.datetime] = []
+
+
+def fda_letters() -> int:
+    """The refusal letters of the FDA, in its own words, published some days after the company told its version: Praxis fell 13% on the day (18 December 2026) on which the letter was in the list.
+    Asked every half hour. The first time, everything older than ten days is only remembered."""
+    if _letters_at and utcnow() - _letters_at[-1] < dt.timedelta(minutes=29):
+        return 0
+    from .sources import safe_get
+    _letters_at[:] = [utcnow()]
+    r = safe_get("https://api.fda.gov/transparency/crl.json?sort=letter_date:desc&limit=60", UA, seconds=40)
+    r.raise_for_status()
+    with session() as s:
+        first = not s.scalar(select(Item.id).where(Item.source == "fda/letters").limit(1))
+    out = []
+    for x in r.json()["results"]:
+        text, name = re.sub(r"\s+", " ", x.get("text") or ""), str(x.get("file_name") or "")
+        try:
+            day = dt.datetime.strptime(x.get("letter_date") or "", "%m/%d/%Y")
+        except ValueError:
+            continue
+        if x.get("approval_status") != "Unapproved" or len(text) < 500 or not name.lower().endswith(".pdf"):    # approved since, or the text is not out yet
+            continue
+        cut = re.search(r"recommendations to address these issues[. ]*|(?=we cannot grant)|(?=deficiencies)", text)
+        why = text[cut.end() if cut else 0:].strip()
+        old = utcnow() - day > dt.timedelta(days=10 if first else 120)
+        out.append(dict(source="fda/letters", source_tier=1, external_id=name[:500], url=f"https://open.fda.gov/crltable/#{name}", published_at=utcnow(),
+                        title=f"The FDA publishes its refusal letter to {x.get('company_name')} ({', '.join(x.get('application_number') or [])}, letter of {day:%-d %B %Y}): {why[:160]}",
+                        text=f"What the regulator itself wrote. Compare it with what the company said when it announced the refusal: is anything worse, and does it name a new trial, a factory or a time?\n\n{why[:3700]}",
+                        author="FDA", meta={"letter": f"{day:%Y-%m-%d}"}, **({"triaged": True, "triage": {"reason": "old news"}} if old else {})))
+    return store(out)
+
+
 def roblox_games(universe_ids: list[int]) -> int:
     """Concurrent players per game. One item per poll, so velocity is a time series in the DB."""
     if not universe_ids:
@@ -217,6 +252,7 @@ def run_all() -> dict[str, int]:
         "reddit": lambda: reddit([{"name": s.key, "tier": s.tier} for s in by.get("subreddit", [])]),
         "youtube": lambda: youtube([{"id": s.key, "name": s.name, "tier": s.tier} for s in by.get("youtube_channel", [])]),
         "alpaca_news": alpaca_news,
+        "fda_letters": fda_letters,
         "roblox": lambda: roblox_games([int(s.key) for s in by.get("roblox_game", [])]),
         "roblox_charts": roblox_charts,
         "steam": lambda: steam_players([{"appid": int(s.key), "name": s.name, "ticker": s.ticker} for s in by.get("steam_app", [])]),

@@ -238,7 +238,7 @@ def _found(days: int = 3) -> list[str]:
     with session() as db:
         rows = db.scalars(select(Card).where(Card.created_at >= utcnow() - dt.timedelta(days=days)).order_by((Card.status == "traded").desc(), Card.surprise.desc(), Card.id.desc()).limit(10)).all()
         no = cards.stopped(db, rows)
-        out += [_entry(f"**{_t(x.ticker) or 'nothing listed yet'}**: {'both readers wanted it, but no order was made' if x.id in no else said.get(x.status, x.status)}, {VIA.get(x.via, 'found on an assignment')}, {_day(x.created_at)}", _t(x.boxes.get("what"), 240),
+        out += [_entry(f"**{_t(x.ticker) or 'nothing listed yet'}**: {'both readers wanted it, but nothing was bought or sold' if x.id in no else said.get(x.status, x.status)}, {VIA.get(x.via, 'found on an assignment')}, {_day(x.created_at)}", _t(x.boxes.get("what"), 240),
                        f"Why not: {_t(no.get(x.id) or x.result, 200)}" if x.id in no or x.status in ("read", "out") else "") for x in rows]
     return [*(out or ["Nothing yet."]), ""]
 

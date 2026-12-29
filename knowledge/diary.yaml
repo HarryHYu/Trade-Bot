@@ -47,6 +47,20 @@ diary:
     ask: "Has China's commerce ministry (mofcom.gov.cn) announced a new ban or limit on exports of rare earths, magnets or other metals since the US chip-export bill (S.6088) became law?"
     rule: "Long MP Materials only if a ministry notice with a number and a starting day is out, it goes beyond the limits of 2025, and MP has risen less than 8% since the last close before it. Threats and newspaper reports are not enough."
     known: "Trump said on 24 December that he would sign (MP rose 11% that day) and on 27 December that he will not sign but lets the bill become law, which happens by itself on 1 January. On 28 December MP rose another 4%, USA Rare Earth 8%, Critical Metals 17%: the threat is in the price, only a written ban is not. China vowed countermeasures on 23 December and was reported to weigh a rare-earth ban. The trade truce runs out on 10 January 2027."
+  - id: outsider-2027-01-31
+    day: 2027-01-31
+    who: hand
+    title: "Who guesses better: our readers or somebody who never saw the idea?"
+    rule: "For every line of knowledge/replay/2026-12/outsider.json that is due, fill in whether it happened, then compare the average squared miss of both. The outsider clearly closer in 30 or more: ask one for every promise and use the middle of the two. We closer: leave it."
+    known: "89 comparable promises: ours 67% on average, the outsider's 58%. Eight more are not blind and do not count: L2243, L2067, L2076, L2459, L2513, L2114, L2343, L2434."
+  - id: covered-factories-2027-04-01
+    day: 2027-04-01
+    who: hand
+    title: "First US list of chip factories and tool makers in China that nobody may supply"
+    tickers: [ACMR, 688082.SS]
+    ask: "Has the US Commerce Department published its list of covered facilities under the Export Controls Modernization Act (S.6088), and does it name ACM Research (Shanghai)?"
+    rule: "No trade by default: 189 earlier US blacklistings moved nothing for us. A short in ACMR only if the list names ACM Shanghai, Korea joins in or US rules reach Korean goods, and the share has lost less than 5% since."
+    known: "The law counts tool makers on the US Entity List as covered, and ACM Shanghai (72.7% owned by ACMR) is on it since December 2024. It plans to buy RMB 1.54 billion of robot arms from Ninebell in Korea in 2027, about 23% of its 2025 sales (owners vote on 5 January). The list is due 90 days after the bill becomes law (about 1 January), the rules after 150. The law itself is front-page news: ACMR fell 4.8% and 7.1% on 21 and 22 December."
   - id: ondo-2027-01-04
     day: 2027-01-04
     who: hand

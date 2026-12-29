@@ -408,3 +408,11 @@ So the guess was wrong and nothing follows: such reasons are neither punished no
 
 Readers' prompt, rule for a trade, limits and yardstick stay as written above. Only the mix of what is read changes (`jumpy_news.md`). The look at 40 and 80 live shorts is made for all of them together, and once for headline shorts and filing shorts apart; if headline shorts are
 below zero after costs at 30 closed trades, their places go back to the ordinary queue.
+
+## What we want, in one sentence (29 December 2026, from somebody who had never seen the desk)
+
+Each week, name five dated events at listed companies that anybody can check, public for two sessions at most, which come true 15 points more often
+than an outsider expects who never saw our idea.
+
+Why this and not "ideas that make money": thirty trades say almost nothing about skill, thirty dated promises with a stated chance do. A promise that
+"nothing will change" is easy to keep, so the measure is the distance to the outsider's chance, never the share of promises kept.

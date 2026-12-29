@@ -2,7 +2,7 @@
 import datetime as dt
 
 import pytest
-from sqlalchemy import func
+from sqlalchemy import func, select
 
 from tradebot import brain, budget, cards, db, evaluate, explore, ledger, readers, recorder
 
@@ -926,7 +926,7 @@ def test_the_page_and_the_status_show_the_way_of_a_find(desk, monkeypatch):
     with db.session() as s:
         db.log_decision(s, "proposal_blocked", 70, violations=["not worth its costs: 1.1% left"])
     text = "\n".join(page._found())
-    assert "both readers wanted it, but no order was made" in text and "Why not: not worth its costs: 1.1% left" in text and "0 traded, 1 read and not traded" in text
+    assert "both readers wanted it, but nothing was bought or sold" in text and "Why not: not worth its costs: 1.1% left" in text and "0 traded, 1 read and not traded" in text
     with db.session() as s:                                                              # an order's own number is no thesis: with an order on file it was a trade
         s.add(db.Proposal(thesis_id=70, symbol="AAA", side="buy", qty=1, entry_ref_price=1, notional=1, state="filled", client_order_id="c1"))
     assert cards.funnel()["now"] == {"traded": 1}
@@ -1005,3 +1005,14 @@ def test_nobody_trades_against_our_own_count_without_a_fact_that_makes_this_case
     assert say(count_says="nothing", this_time="nobody lends the share: 0 of 1.2 million free shares on 27 December") == []
     assert say(count_says="none_fits")[0].startswith("count_says") and say(before="None fits: a dam breaks. 2019 Vale fell 24%.")[0].startswith("count_says")
     assert say(count_says="none_fits", before="none fits: a dam breaks. Vale, January 2019, fell 24% in a day") == []
+
+
+def test_an_order_that_was_called_off_is_not_shown_as_a_trade(tmp_path):
+    db.init_db(f"sqlite:///{tmp_path}/v.db")
+    with db.session() as s:
+        for i, states in ((81, ["canceled"]), (82, ["canceled", "filled"]), (83, ["submitted"])):
+            s.add(db.Card(id=i, ticker=f"T{i}", boxes={}, status="traded", thesis_id=i))
+            for n, state in enumerate(states):
+                s.add(db.Proposal(thesis_id=i, symbol=f"T{i}", side="buy", qty=1, entry_ref_price=1, notional=1, state=state, client_order_id=f"{i}{n}", note="a sceptic found the hole" if state == "canceled" else ""))
+    with db.session() as s:
+        assert cards.stopped(s, s.scalars(select(db.Card)).all()) == {81: "a sceptic found the hole"}
