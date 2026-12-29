@@ -685,8 +685,11 @@ def said_nothing(judgement: dict[str, Any]) -> bool:
 
 
 def due(today: str | None = None) -> list[dict[str, Any]]:
-    """Ideas that said what would be seen by a day which has come, and that nobody has judged yet. Kept or thrown away; the oldest first."""
-    return sorted((l for l in load("leads") if l.get("should") and l.get("by") and l["by"] <= (today or _today()) and not l.get("judgement")), key=lambda l: l["by"])
+    """Ideas that said what would be seen by a day which has come, and that nobody has judged yet. More come in than anybody can check, so first those we kept, then those on which we and the outsider
+    are far apart: what both expect teaches nothing (outsider.py)."""
+    from .outsider import gap
+    ripe = [l for l in load("leads") if l.get("should") and l.get("by") and l["by"] <= (today or _today()) and not l.get("judgement")]
+    return sorted(ripe, key=lambda l: (l["stance"] == "rejected", -gap(l), l["by"]))
 
 
 def thesis_summary(today: str | None = None) -> str:

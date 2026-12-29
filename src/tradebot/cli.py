@@ -161,8 +161,10 @@ def ledger_judge(lead_id: str, verdict: str, signal: str, cause: str, notes: str
 def ledger_tojudge(n: int = 15):
     """The biggest unjudged surprises, kept or rejected, for a review shift to judge."""
     from . import ledger
+    from .outsider import APART, gap
     for l in ledger.due():
-        print(f"  DAY HAS COME {l['id']} {l['ticker']} {l['stance']}, said {l['flagged']} for {l['by']}: {l['should']}")
+        both = f" (we {l['p_happens']:.0%}, the outsider {l['outsider']:.0%}{'' if gap(l) >= APART else ': too close to teach anything, only if there is time'})" if l.get("p_happens") and l.get("outsider") is not None else ""
+        print(f"  DAY HAS COME {l['id']} {l['ticker']} {l['stance']}, said {l['flagged']} for {l['by']}{both}: {l['should']}")
     print("\n".join(ledger.biggest_calls(n=n)) or "Nothing to judge.")
 
 

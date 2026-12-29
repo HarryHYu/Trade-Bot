@@ -59,14 +59,24 @@ def test_the_page_compares_only_what_was_checked(desk):
     rows = [lead(n, outsider=.4) for n in range(12)]
     ledger.save("leads", rows[:9])
     assert outsider.line() == ""
+    rows += [lead(50 + n, outsider=.65, judgement=judged(1)) for n in range(40)]       # nobody doubts these: they are not counted, whatever happened
     ledger.save("leads", rows)
-    assert "they say 40% on average, we say 70%. None checked so far" in outsider.line() and outsider.line() in page._good()
+    assert "For 52 things" in outsider.line() and "On 12 of them we clearly disagree" in outsider.line() and "None of these checked so far" in outsider.line() and outsider.line() in page._good()
     rows += [lead(100 + n, outsider=.4, judgement=judged(n % 4)) for n in range(32)]
     ledger.save("leads", rows)
-    said = outsider.line()
-    assert "Of the 32 we could check, 75% happened; the stranger expected 40%, we are where we want to be. Our guesses were closer." in said
-    s = outsider.score()
-    assert s["miss_ours"] == pytest.approx(.75 * .09 + .25 * .49) and s["miss_theirs"] == pytest.approx(.75 * .36 + .25 * .16)
+    assert "Of the 32 we could check, things went our way 35 points more often than the stranger expected. That is where we want to be." in outsider.line()
+    assert outsider.score()["edge"] == pytest.approx(.35) and outsider.score()["gap"] == pytest.approx(.3)
+    ledger.save("leads", rows[:52] + [lead(200 + n, p_happens=.2, outsider=.5, judgement=judged(n % 5 < 2)) for n in range(30)])       # we said that it would rather not happen
+    assert outsider.score()["edge"] == pytest.approx(.1) and "went our way 10 points more often than the stranger expected. We want 15 points." in outsider.line()
+    ledger.save("leads", rows[:52] + [lead(200 + n, outsider=.5, judgement=judged(n % 2)) for n in range(30)])
+    assert outsider.score()["edge"] == pytest.approx(0) and "did not go our way more often" in outsider.line()
+
+
+def test_what_we_kept_is_checked_first_and_then_what_we_and_the_outsider_see_differently(desk):
+    ledger.save("leads", [lead(1, stance="rejected", outsider=.69, by="2026-12-01"), lead(2, stance="rejected", outsider=.2, by="2026-12-20"), lead(3, stance="rejected", by="2026-12-02"), lead(4, by="2026-12-28"),
+                          lead(5, stance="rejected", outsider=.6, by="2026-12-10"), lead(6, by="2026-12-30"), lead(7, by="2026-12-01", judgement={"signal": "failed"})])
+    assert [l["id"] for l in ledger.due()] == ["L4", "L2", "L5", "L1", "L3"]
+    assert [outsider.gap(x) for x in (lead(1), lead(1, outsider=.6), lead(1, p_happens=None, outsider=.6), lead(1, p_happens=.3, outsider=.4))] == [0, .1, 0, .1] and outsider.APART == .1
 
 
 def test_no_job_that_must_run_belongs_to_a_group_that_is_switched_off():

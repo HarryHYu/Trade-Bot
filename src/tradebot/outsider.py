@@ -1,5 +1,6 @@
 """What does somebody expect who never saw our idea? Every promise (an event, a day, our chance of it) gets a second number from a model that reads the event and the day and nothing else.
-"43% of our promises came true" says nothing by itself: perhaps anybody would have expected 60%. What we want is events that come true clearly more often than an outsider thinks.
+"43% of our promises came true" says nothing by itself: perhaps anybody would have expected 60%. What we want is to be right where an outsider thinks otherwise. Only promises on which the two
+are APART can show that: half of all promises are things nobody doubts ("no loss will be reported", 95%), and an average over all of them would say +3 to +10 points even if we knew everything.
 Until 29 December 2026 this was tried once by hand (97 promises: we said 67% on average, the outsider 58%); no decision to trade reads it yet (knowledge/diary.yaml, outsider-2027-01-31)."""
 from __future__ import annotations
 
@@ -15,7 +16,8 @@ from .llm import claude
 
 log = logging.getLogger(__name__)
 BATCH, PER_DAY = 20, 100
-ENOUGH = 30                         # promises checked before the two are compared
+APART = .10                         # so far apart the two must be before the outcome says who knows more
+ENOUGH = 30                         # such promises checked before the two are compared
 _asked: dict[str, int] = {}         # how often a line came back without an answer
 _day: list[Any] = [None, 0]
 
@@ -69,13 +71,19 @@ def run() -> int:
     return n
 
 
+def gap(lead: dict[str, Any]) -> float:
+    """How far apart we and the outsider are, 0 to 1; 0 too while one of the two numbers is missing."""
+    return round(abs(lead["p_happens"] - lead["outsider"]), 3) if lead.get("p_happens") and lead.get("outsider") is not None else 0.0
+
+
 def score(leads: list[dict[str, Any]] | None = None) -> dict[str, Any]:
-    """All promises with both numbers; and of those that were checked, whose chance was closer to what happened (mean squared miss)."""
+    """The promises on which the two are apart. `edge`: how much more often than the outsider expected things went the way we said, up or down. 0: we know nothing more; as much as `gap`: we were
+    right and the outsider was not."""
     both = [l for l in (ledger.load("leads") if leads is None else leads) if l.get("p_happens") and l.get("outsider") is not None]
-    done = [(l["p_happens"], l["outsider"], bool(ok)) for l in both if l.get("judgement") and (ok := ledger.came_true(l["judgement"])) is not None]
+    apart = [l for l in both if gap(l) >= APART]
+    done = [(l["p_happens"], l["outsider"], bool(ok)) for l in apart if l.get("judgement") and (ok := ledger.came_true(l["judgement"])) is not None]
     mean = lambda v: sum(v) / len(v) if v else None
-    return dict(n=len(both), ours=mean([l["p_happens"] for l in both]), theirs=mean([l["outsider"] for l in both]), checked=len(done), came=mean([ok for *_, ok in done]),
-                expected=mean([q for _, q, _ in done]), miss_ours=mean([(p - ok) ** 2 for p, _, ok in done]), miss_theirs=mean([(q - ok) ** 2 for _, q, ok in done]))
+    return dict(n=len(both), apart=len(apart), checked=len(done), edge=mean([(ok - q) * (1 if p > q else -1) for p, q, ok in done]), gap=mean([abs(p - q) for p, q, _ in done]))
 
 
 def line() -> str:
@@ -83,9 +91,10 @@ def line() -> str:
     s = score()
     if s["n"] < 10:
         return ""
-    head = f"- **Do we know more than a stranger?** For {s['n']} things we said would happen, we also asked somebody who sees only the event and the day: they say {s['theirs']:.0%} on average, we say {s['ours']:.0%}."
+    head = (f"- **Do we know more than a stranger?** For {s['n']} things we said would happen, we also asked somebody who sees only the event and the day. On {s['apart']} of them we clearly disagree, "
+            "and only those can show who knows more.")
     if s["checked"] < ENOUGH:
-        return head + f" {s['checked'] or 'None'} checked so far; we compare after {ENOUGH}."
-    more = s["came"] - s["expected"]
-    return head + f" Of the {s['checked']} we could check, {s['came']:.0%} happened; the stranger expected {s['expected']:.0%}, we " + ("want 15 points more than that." if more < .15 else "are where we want to be.") \
-        + (" Our guesses were closer." if s["miss_ours"] < s["miss_theirs"] else " The stranger's guesses were closer.")
+        return head + f" {s['checked'] or 'None'} of these checked so far; we compare after {ENOUGH}."
+    more = round(s["edge"] * 100)
+    return head + (f" Of the {s['checked']} we could check, things went our way {more} points more often than the stranger expected." if more > 0 else
+                   f" Of the {s['checked']} we could check, things did not go our way more often than the stranger expected.") + (" That is where we want to be." if more >= 15 else " We want 15 points.")
