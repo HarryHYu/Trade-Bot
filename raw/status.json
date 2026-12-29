@@ -1,33 +1,33 @@
 {
- "at": "2026-12-29T01:13:20",
- "started": "2026-12-29T01:11:20",
- "code": "0b26afb40c",
+ "at": "2026-12-29T01:23:19",
+ "started": "2026-12-29T01:21:19",
+ "code": "7eb9ad779f",
  "items_24h": {
-  "notices/AU": 308,
+  "notices/AU": 312,
   "notices/HK": 291,
   "news/consumer-heat": 148,
   "notices/FR": 131,
   "notices/NORDIC": 130,
   "notices/JP": 114,
   "news/strikes": 94,
-  "news/supply-shocks": 87,
+  "news/supply-shocks": 88,
   "news/cyber": 65,
   "news/Hong Kong AI shares lock-up January 2027": 60,
   "gnews-oil": 59,
-  "news/oil-supply": 57,
+  "news/oil-supply": 58,
   "fda/letters": 56,
   "news/Turing AI data Chinese labs": 54,
   "news/Cogent Communications asset sale": 50,
   "news/chips": 50,
-  "notices/KR": 47,
+  "notices/KR": 48,
   "news/trade-rules": 46,
   "notices/TW": 45,
   "notices/NO": 42,
   "news/recalls": 41,
   "sec/8-K": 40,
   "gnews-roblox": 39,
-  "news/UKMTO tanker struck Hormuz": 35,
-  "reuters-business": 34
+  "reuters-business": 34,
+  "news/AfterQuery China sales": 33
  },
  "leads_24h": {
   "analysis/reviewed": 5,
@@ -37,10 +37,11 @@
   "evaluated/filtered": 7,
   "evaluated/new": 1,
   "filing/reviewed": 4,
-  "official/new": 3,
+  "official/new": 4,
   "official/reviewed": 135,
   "recap_or_promo/reviewed": 1,
   "rumour/reviewed": 20,
+  "witness/new": 1,
   "witness/reviewed": 4
  },
  "decisions_24h": {
@@ -140,41 +141,42 @@
    0.031
   ],
   "triage": [
-   2471,
-   0.655
+   2477,
+   0.657
   ]
  },
  "items_1h": {
   "fda/letters": 56,
-  "notices/KR": 13,
-  "news/consumer-heat": 7,
+  "notices/KR": 14,
+  "notices/AU": 6,
+  "news/consumer-heat": 5,
   "news/cyber": 4,
+  "news/oil-supply": 4,
   "news/strikes": 4,
+  "news/supply-shocks": 4,
   "evaluator": 3,
   "gnews-oil": 3,
   "news/chips": 3,
-  "news/supply-shocks": 3,
-  "notices/AU": 3,
   "sec/4": 3,
   "news/Gigabyte December revenue": 2,
-  "news/Hong Kong AI shares lock-up January 2027": 2,
   "news/Nvidia restatement": 2,
-  "news/Oracle 10-Q financing": 2,
   "news/Raylan Finance notes": 2,
   "news/TeraWulf notes pricing": 2,
-  "news/biotech": 2,
   "news/bitcoin quantum OpenAI NSA": 2,
-  "news/oil-supply": 2,
+  "news/neocloud financing": 2,
   "news/plant-outages": 2,
-  "news/recalls": 2,
   "notices/HK": 2,
   "news/Applied Digital Delta Forge notes priced": 1,
-  "news/Bass Pro Sportsman's Warehouse FTC": 1
+  "news/Bass Pro Sportsman's Warehouse FTC": 1,
+  "news/DHT business update fourth quarter": 1,
+  "news/Evadale mill restart": 1,
+  "news/FOMC December 9 hike": 1
  },
  "leads_1h": {
   "evaluated/dismissed": 2,
   "evaluated/new": 1,
-  "official/new": 3
+  "official/new": 4,
+  "witness/new": 1
  },
  "decisions_1h": {
   "card_made": 6,
@@ -190,8 +192,8 @@
    0.126
   ],
   "dossier": [
-   9,
-   0.016
+   6,
+   0.015
   ],
   "evaluate": [
    1,
@@ -200,10 +202,6 @@
   "explore": [
    78,
    0.192
-  ],
-  "explore_lookup": [
-   15,
-   0.013
   ],
   "research": [
    2,
@@ -225,7 +223,7 @@
  "missions_waiting": 8,
  "opus_queue": {
   "waiting": 1,
-  "oldest_hours": 0.8,
+  "oldest_hours": 0.9,
   "in_work": 0
  },
  "health": {},
@@ -428,7 +426,7 @@
  ],
  "allowance_usd": {
   "day": 27.95,
-  "left": 23.69,
+  "left": 23.68,
   "readers": 8.39,
   "explore": 6.37,
   "evaluate": 1.85,
@@ -468,9 +466,6 @@
   "T": 745,
   "AX": 199
  },
- "disk_free_gb": 90.1,
- "errors_since_start": {
-  "tradebot.telegram.listen_forever:470 WARNING": 1,
-  "tradebot.telegram.listen_forever:484 ReadTimeout": 1
- }
+ "disk_free_gb": 89.6,
+ "errors_since_start": {}
 }
