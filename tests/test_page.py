@@ -12,7 +12,7 @@ API = "https://api.github.com/repos/HarryHYu/Trade-Bot"
 
 def test_the_page_shows_what_is_held_and_why(world, monkeypatch):  # noqa: F811
     monkeypatch.setattr("tradebot.review._spy_change", lambda since: 0.0)
-    empty = page.build()["README.md"]
+    empty = "".join(page.build()[x] for x in ("README.md", page.MORE))
     assert "Nothing right now." in empty and "None this week." in empty and "Not available" not in empty
     with db.session() as s:
         s.add(db.Item(source="steam", source_tier=1, external_id="1", title="XYZ game record", text="players 170k"))
@@ -28,7 +28,7 @@ def test_the_page_shows_what_is_held_and_why(world, monkeypatch):  # noqa: F811
         s.add(db.Thesis(ticker="XYZ", driver="an older look", mechanism="", direction="short", probability=0, expected_move_pct=5, horizon_days=10, tier="watch", opened_at=db.utcnow() - db.dt.timedelta(days=2)))
         s.add(db.Thesis(ticker="QQQQ", driver="no numbers", mechanism="", direction="short", probability=0, expected_move_pct=5, horizon_days=10, tier="watch"))
     ledger.reject("ABC", "short", "sonnet", "too thin | really", "a rumour")
-    text = page.build()["README.md"]
+    text = page.build()[page.MORE]
     row = text.split("- **XYZ rises**")[1].splitlines()
     assert "bought at" in row[0] and row[0].endswith("  ") and row[1].startswith("  Opus: Record \\| players !") and "evil" not in text and "<img" not in text.replace("\\<", "") and "@someone" not in text
     assert "Our reason was right if by 20 Jan: Valve shows more than 200k players" in text
@@ -69,24 +69,26 @@ def test_what_was_judged_here_shows_without_asking_for_prices(world, monkeypatch
                           row("L6", "FFF", "rejected", J("unclear", "unrelated", notes="[no real reason] only repeats the filing")),
                           row("L7", "GGG", "rejected", J("played_out", "right_reason", notes="[right but already priced] it was in the paper the day before"))])
     ledger._judgements_file().write_text(json.dumps({"L1|AAA|2026-12-20": J("played_out", "right_reason", notes="[right] the port reopened | for real", actual_driver="rose with the market") | {"ticker": "AAA", "flagged": "2026-12-20"}}))
-    text = page.build()["README.md"]
-    assert "**1 of 3 (33%)** of the ideas we kept" in text and "threw away, 1 of 1 (100%) came true. That is too close to say whether our choosing helps." in text and "Another 1 cannot be told yet, and 2 named nothing that could still happen" in text
+    text = page.build()[page.MORE]
+    assert "**1 of 3 (33%)** of the ideas we kept" in text and "threw away, 1 of 1 (100%) came true. Too close to say anything." in text and "Another 1 cannot be told yet, and 2 named nothing that could still happen" in text
     assert "- **AAA: right**, 20 Dec  \n  We said: ships wait  \n  What happened: the port reopened \\| for real\n" in text and "BBB: wrong" in text and "**CCC:" not in text and not asked
 
 
-def test_the_page_says_that_choosing_helps_only_when_the_numbers_do(world):  # noqa: F811
+def test_the_page_draws_no_conclusion_from_an_unfair_comparison(world):  # noqa: F811
     def says(kept, thrown):
         j = lambda ok: dict(verdict="right_reason" if ok else "reasoning_error", signal="played_out", cause="driver", notes="n", judged="2026-12-24", actual_driver="")
         ledger.save("leads", [dict(id=f"L{i}", ticker=f"T{i}", flagged="2026-12-20", stance=st, idea="x", source="sonnet", benchmark="SPY", ref=1.0, judgement=j(k < right))
                               for i, (st, k, right) in enumerate([("long", k, kept[0]) for k in range(kept[1])] + [("rejected", k, thrown[0]) for k in range(thrown[1])])])
         return page._reasons()[0].split(". ")[-1]
-    assert says((28, 65), (52, 132)) == says((3, 4), (0, 9)) == "That is too close to say whether our choosing helps."
-    assert says((60, 80), (40, 120)) == "So our choosing helps." and says((20, 80), (80, 120)) == "So our choosing does harm."
+    assert says((28, 65), (52, 132)) == says((3, 4), (0, 9)) == "Too close to say anything."
+    assert says((60, 80), (40, 120)) == says((20, 80), (80, 120)) == 'A clear difference, but no fair one: what we throw away is often a safe guess ("nothing will change").'
 
 
 def test_a_broken_part_leaves_the_rest(world, monkeypatch):  # noqa: F811
     monkeypatch.setattr(page, "PARTS", (("A", lambda: 1 / 0), ("B", lambda: ["fine"])))
-    assert "Not available right now." in page.build()["README.md"] and "fine" in page.build()["README.md"]
+    monkeypatch.setattr(page, "SHORT", page.PARTS)
+    for x in ("README.md", page.MORE):
+        assert "Not available right now." in page.build()[x] and "fine" in page.build()[x]
 
 
 @respx.mock
@@ -113,7 +115,7 @@ def test_a_trade_no_real_account_of_this_size_could_place_says_so(world, monkeyp
     with db.session() as s:
         s.add(db.Thesis(id=60, ticker="7203.T", driver="d", mechanism="", direction="long", probability=.5, expected_move_pct=5, horizon_days=10, tier="small"))
         s.add(db.Proposal(thesis_id=60, symbol="7203.T", side="buy", qty=8, entry_ref_price=18, notional=144, state="approved", client_order_id="lot"))
-    assert "7203.T rises (only on paper: the smallest order there is 100 shares, $1,800)" in page.build()["README.md"]
+    assert "7203.T rises (only on paper: the smallest order there is 100 shares, $1,800)" in page.build()[page.MORE] and "that it rises (only on paper: a real order would have to be bigger)" in page.build()["README.md"]
     assert "Only possible on paper, a real order there would be too large for this account: 7203.T" in review.brief()
 
 

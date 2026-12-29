@@ -10,7 +10,7 @@ from pathlib import Path
 
 from sqlalchemy import func
 
-from . import borrow, budget, hedge, ledger, market, scoreboard
+from . import borrow, budget, hedge, ledger, market, plain, scoreboard
 from .broker import get_broker
 from .db import Decision, Item, Lead, Mission, Proposal, Thesis, select, session, utcnow
 from .llm import spend_by_key
@@ -168,9 +168,10 @@ def brief(hours: int = 24) -> str:
                for p in br.positions() if p["symbol"] != hedge.symbol()]
         if pos:
             pos.sort(key=lambda x: -x[2])
-            name = lambda x: f"{market.called(x[0])} {'long' if x[1] > 0 else 'short'} {_pct(x[2])}"
+            name = lambda x: f"{market.called(x[0])}{' (a bet that it falls)' if x[1] < 0 else ''} {_pct(x[2])}"
             longs = sum(x[1] > 0 for x in pos)
-            L.append(f"\nHolding {len(pos)} ({longs} long, {len(pos) - longs} short), together {_usd(sum(x[3] for x in pos))}. "
+            guard = [float(p["unrealized_pl"]) for p in br.positions() if p["symbol"] == hedge.symbol()]
+            L.append(f"\nHolding {len(pos)} bets, {longs} that a share rises and {len(pos) - longs} that one falls: together {_usd(sum(x[3] for x in pos))}" + (f", and {_usd(guard[0])} on the bet against the whole market that protects them. " if guard else ". ")
                      + (f"Best {name(pos[0])}, worst {name(pos[-1])}." if len(pos) > 1 else name(pos[0]) + "."))
         else:
             L.append("\nHolding nothing.")
@@ -183,9 +184,10 @@ def brief(hours: int = 24) -> str:
         waiting = db.scalars(select(Proposal).where(Proposal.state == "approved", Proposal.role == "main").order_by(Proposal.id)).all()
         items = db.scalar(select(func.count()).select_from(Item).where(Item.observed_at >= since)) or 0
         read = db.scalar(select(func.count()).select_from(Decision).where(Decision.kind == "read_twice", Decision.ts >= since)) or 0
-    side = lambda p: "long" if p.side == "buy" else "short"
-    done = [f"  {market.called(p.symbol)} {side(p)} {_usd(p.pnl_usd or 0)} ({WHY.get(p.exit_reason or '', p.exit_reason)})" for p in closed]
-    new = [f"  {market.called(p.symbol)} {side(p)} ({_who(by.get(p.thesis_id))}): {textwrap.shorten(by[p.thesis_id].driver if p.thesis_id in by else p.rationale or '', 90, placeholder=' ...')}" for p in opened]
+    side = lambda p: "rises" if p.side == "buy" else "falls"
+    words = lambda p: (plain.of(by.get(p.thesis_id)) or {}).get("why") or textwrap.shorten(by[p.thesis_id].driver if p.thesis_id in by else p.rationale or "", 170, placeholder=" ...")
+    done = [f"  {market.called(p.symbol)}: {_usd(p.pnl_usd or 0)}, we said it {side(p)} ({WHY.get(p.exit_reason or '', p.exit_reason)})" for p in closed]
+    new = [f"  {market.called(p.symbol)} {side(p)} ({_who(by.get(p.thesis_id))}): {words(p)}" for p in opened]
     wait = [f"{market.called(p.symbol)} {side(p)}" for p in waiting]
     small = sorted({market.called(p.symbol) for p in [*opened, *waiting] if borrow.paper_only(p.symbol, p.qty, p.entry_ref_price)})
     for head, rows in (("Closed", done), ("Opened", new)):
@@ -195,16 +197,20 @@ def brief(hours: int = 24) -> str:
         L.append(f"\nWaiting for the next open: {_some(wait, 8)}")
     if small:
         L.append(f"Only possible on paper, a real order there would be too large for this account: {_some(small, 8)}")
-    first = ledger.thesis_summary(today).splitlines()
-    L.append("\nWere our reasons right? " + (first[0].split(": ", 1)[1] if first[0].startswith("Thesis right") else "Nothing judged yet."))
+    from . import page
+    try:
+        good = [x.removeprefix("- ").replace("**", "").replace("\\", "") for x in page._good() if x]
+    except Exception:
+        log.exception("daily message: is any of it good")
+        good = ["Not available right now."]
+    L.append("\nIs any of it good?\n" + "\n".join(f"  {x}" for x in good))
     test = [x.strip().replace("THE LIVE TEST: ", "").split(" (judge")[0] + ": " + x.split("): ", 1)[1].split(" (90%")[0] for x in scoreboard.summary().splitlines() if "THE LIVE TEST" in x]
     rules = [x.strip().removeprefix("rule: ") for x in rule_record().splitlines()[1:]]
     if test or rules:
         L.append("Tests on live data so far:\n" + "\n".join(f"  {x}" for x in [f"readers' {t}" for t in test] + rules))
     L.append(f"\nLooked at {items:,} items, read {read} ideas twice. API ${sum(spend_by_key().values()):.2f} this month.\nAsk in Chat for the full report.")
-    from . import page
     if page.link():
-        L.append(f"Everything on one page: {page.link()}")
+        L.append(f"One short page, always fresh: {page.link()}")
     return "\n".join(L)
 
 

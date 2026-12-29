@@ -1,22 +1,27 @@
-"""One readable page of the desk for the owner's phone: the front page of the branch desk-page on GitHub, renewed every half hour.
+"""One short page of the desk for the owner's phone, the front page of the branch desk-page on GitHub, renewed every half hour, and a second, long one with everything else.
+The short one is for somebody who has never seen the desk: is it working, is any of it good, what does it own and why. Until 29 December 2026 there was only the long one, 3,765 words; a stranger who read it could not say whether the bot was any good.
 Nothing here that the daily export does not publish already. No model calls."""
 from __future__ import annotations
 
 import datetime as dt
 import logging
 import re
+import statistics as st
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 from sqlalchemy import func
 
-from . import borrow, budget, cards, hedge, ledger, lookback, market, review, scoreboard
+from . import borrow, budget, cards, hedge, ledger, lookback, market, plain, review, scoreboard
 from .broker import get_broker
 from .db import ApiUsage, Card, Decision, Item, Proposal, Thesis, select, session, utcnow
 
 log = logging.getLogger(__name__)
 BRANCH = "desk-page"
+MORE = "MORE.md"
+ENOUGH = 30          # finished trades before anybody may say whether it can pick stocks
 SPEND = {"readers": "Two readers", "explore": "Explorers", "evaluate": "Sonnet's shortlist", "research": "Opus's research", "review": "Lessons"}
 
 
@@ -38,6 +43,128 @@ _day = lambda d: f"{d:%-d %b}" if d else "-"
 _when = lambda s: _day(dt.date.fromisoformat(s[:10]))
 _bet = lambda down: "falls" if down else "rises"
 
+
+# ---------- the short page ----------
+
+_bold = lambda x: f"**{'-' if round(x) < 0 else '+' if round(x) > 0 else ''}${abs(x):,.0f}**"
+_cap = lambda x: x[:1].upper() + x[1:]
+_plus = lambda x: review._usd(x) if round(x) else "$0"
+
+
+def _closed_trades() -> list[tuple[float, float]]:
+    """(profit in dollars, in per cent of what was put in) of every finished trade, without the market hedge."""
+    with session() as db:
+        rows = db.scalars(select(Proposal).where(Proposal.state == "closed", Proposal.role == "main", Proposal.pnl_usd.is_not(None), Proposal.fill_price.is_not(None))).all()
+        return [(p.pnl_usd, 100 * p.pnl_usd / (p.fill_price * p.qty)) for p in rows if p.symbol != hedge.symbol() and p.fill_price and p.qty]
+
+
+def _headline(gain: float, done: list[tuple[float, float]]) -> str:
+    """What the numbers allow to be said, and no more."""
+    if len(done) < ENOUGH:
+        money = "No profit yet" if gain <= 0 else "It is ahead so far"
+        return f"**It runs. {money}, and there is no proof that it can pick stocks.** That takes at least {ENOUGH} finished trades; it has {len(done) or 'none'}."
+    v = [x for _, x in done]
+    avg, wide = st.mean(v), 1.64 * st.stdev(v) / len(v) ** .5
+    luck = "That is more than luck usually gives." if avg > wide else "It loses more than bad luck explains." if avg < -wide else "That can still be luck, good or bad."
+    return f"**It runs. {len(v)} finished trades, {avg:+.1f}% each on average.** {luck}"
+
+
+def _now() -> list[str]:
+    from .config import get_settings
+    a = get_broker().account()
+    eq, start = float(a["equity"]), get_settings().sim_starting_cash
+    gain, done = eq - start, _closed_trades()
+    open_ = sum(float(p["unrealized_pl"]) for p in get_broker().positions())
+    over = sum(x for x, _ in done)
+    parts = f"open bets {_plus(open_)}, {len(done)} finished {_plus(over)}, fees and the rest {_plus(gain - open_ - over)}"
+    out = [_headline(gain, done), "", f"- Pretend money: **${eq:,.0f}** of ${start:,.0f}, so {_bold(gain)} ({parts})"]
+    ny = ZoneInfo("America/New_York")
+    with session() as db:
+        first = db.scalar(select(func.min(Proposal.filled_at)))
+        since = utcnow() - dt.timedelta(days=5)
+        acts = [(when.replace(tzinfo=dt.UTC).astimezone(ny).date(), kind) for p in db.scalars(select(Proposal).where(Proposal.role == "main", (Proposal.filled_at >= since) | (Proposal.closed_at >= since)))
+                for when, kind in ((p.filled_at, "in"), (p.closed_at if p.fill_price else None, "out")) if when and when >= since]
+    if acts:
+        day = max(d for d, _ in acts)
+        out.append(f"- Last trades, {day:%a %-d %b}: {sum(d == day and k == 'in' for d, k in acts)} bets started, {sum(d == day and k == 'out' for d, k in acts)} ended")
+    if first and (spy := review._spy_change((first - dt.timedelta(days=1)).date().isoformat())) is not None:
+        out.append(f"- Since the first trade on {_day(first)}: us {review._pct(eq / start - 1)}, the US stock market {review._pct(spy)}")
+    return [*out, ""]
+
+
+def _held() -> list[tuple[Any, ...]]:
+    """(position, order, idea, plain words, promise) of everything held but the hedge, by the day on which its reason is judged."""
+    with session() as db:
+        mine = {p.symbol: (p, th) for p, th in db.execute(select(Proposal, Thesis).outerjoin(Thesis, Thesis.id == Proposal.thesis_id).where(Proposal.state == "filled", Proposal.role == "main"))}
+        db.expunge_all()
+    rows = [(x, *mine.get(x["symbol"], (None, None))) for x in get_broker().positions() if x["symbol"] != hedge.symbol()]
+    rows = [(x, p, th, plain.of(th), ((th.meta or {}).get("claim") if th else None) or {}) for x, p, th in rows]
+    return sorted(rows, key=lambda r: (r[4].get("by") or "9999", r[0]["symbol"]))
+
+
+def _good() -> list[str]:
+    """Is the picking any good? Three answers: our reasons on old cases, our finished trades, our promises."""
+    got = [plain.verdict(said)[0] for *_, said, _ in _held()]
+    out = []
+    if got:
+        n = lambda k: got.count(k)
+        bits = [f"{c} {w}" for c, w in ((n("yes"), "worked"), (n("maybe"), "maybe"), (n("no"), "made next to nothing or worse"), (n("untested"), "never tested")) if c]
+        out.append(f"- **The reasons behind what it owns**, tried on old cases: {', '.join(bits)}.")
+        if n("no") + n("untested") > len(got) / 2:
+            out.append("- **Why own them, then?** Two AI readers picked most of them from the news. The small bets test whether their choice is worth more than the reason alone. If it is not, they stop.")
+    done = _closed_trades()
+    out.append(f"- **Finished trades:** {len(done)}, {sum(x > 0 for x, _ in done) or 'none'} of them made money. We look for the first time after {ENOUGH}." if done else f"- **Finished trades:** none yet. We look for the first time after {ENOUGH}.")
+    known = [(x, ok) for x in ledger.load("leads") if x.get("judgement") and (ok := ledger.came_true(x["judgement"])) is not None]
+    promised = [(x["p_happens"], ok) for x, ok in known if x.get("p_happens") and x["stance"] != "rejected"]
+    if promised:
+        out.append(f"- **Our promises:** each bet says what must happen, and how likely we think it is. {len(promised)} have been checked: we expected {sum(p for p, _ in promised):.1f} to come true, {sum(ok for _, ok in promised)} did.")
+    else:
+        days = sorted(c["by"] for *_, c in _held() if c.get("by"))
+        out.append("- **Our promises:** each bet says what must happen, and how likely we think it is." + (f" The first is checked on {_when(days[0])}." if days else ""))
+    if kept := [ok for x, ok in known if x["stance"] != "rejected" and not x.get("p_happens")]:
+        out.append(f"- **Older ideas**, most of them only watched and not bought: {sum(kept)} of {len(kept)} came true ({sum(kept) / len(kept):.0%}). They had no stated chance, so nobody can say whether that is good.")
+    return [*out, ""]
+
+
+def _owns() -> list[str]:
+    held = _held()
+    if not held:
+        return ["Nothing right now.", ""]
+    at = lambda x: float(x["qty"]) * float(x["current_price"])
+    up, down = sum(at(x) for x, *_ in held if at(x) > 0), -sum(at(x) for x, *_ in held if at(x) < 0)
+    guard = -sum(at(x) for x in get_broker().positions() if x["symbol"] == hedge.symbol())
+    out = [f"${up:,.0f} says that shares go up" + (f", ${down:,.0f} that shares go down" if down else "") + (f". Another ${guard:,.0f} bets against the whole US market, so that only the choice of shares counts, not the mood of the market." if guard > 0 else "."),
+           "", "The date is the day on which we check whether the reason was right. The percentage is how sure we are of that.", ""]
+    for x, _, th, said, claim in held:
+        q, val = float(x["qty"]), at(x)
+        right = (said or {}).get("right_if") or claim.get("should")
+        out.append(_entry(f"**{_when(claim['by']) + ': ' if claim.get('by') else ''}{_t(market.called(x['symbol']))}**, ${abs(val):,.0f} that it {_bet(q < 0)}, now {_plus(float(x['unrealized_pl']))}",
+                          _t(said["why"] if said else (th.driver if th else ""), 220),
+                          (f"Right if {_t(right, 170)}." if right else "") + (f" {claim['p_happens']:.0%} sure." if claim.get("p_happens") else ""),
+                          f"Did this kind of reason work before? **{_cap(_t(plain.verdict(said)[1]))}**" if said else ""))
+    return [*out, ""]
+
+
+def _soon() -> list[str]:
+    with session() as db:
+        rows = db.execute(select(Proposal, Thesis).outerjoin(Thesis, Thesis.id == Proposal.thesis_id).where(Proposal.state == "approved", Proposal.role == "main").order_by(Proposal.id)).all()
+        out = [_entry(f"**{_t(market.called(p.symbol))}**, ${p.notional:,.0f} that it {_bet(p.side == 'sell')}" + (" (only on paper: a real order would have to be bigger)" if borrow.paper_only(p.symbol, p.qty, p.entry_ref_price) else ""),
+                      _t((plain.of(th) or {}).get("why") or (th.driver if th else p.rationale), 220), f"Did this kind of reason work before? **{_cap(_t(plain.verdict(plain.of(th))[1]))}**" if plain.of(th) else "") for p, th in rows[:8]]
+    return [*(out or ["No order is waiting."]), ""]
+
+
+def _dates() -> list[str]:
+    """Only the days themselves; what is decided on them stands on the long page."""
+    from . import diary
+    until = utcnow() + dt.timedelta(days=10)
+    out = [f"- {_day(e['due'])}: {_t(e['title'], 140)}" for e in diary.shown(ahead=8)[0] if e["due"] <= until][:5]
+    return [*(out or ["Nothing in the next ten days."]), ""]
+
+
+SHORT: tuple[tuple[str, Callable[[], list[str]]], ...] = (("", _now), ("Is any of it good?", _good), ("What it owns, and why", _owns), ("Bets that start at the next opening", _soon), ("Dates it waits for", _dates))
+
+
+# ---------- the long page ----------
 
 def _account() -> list[str]:
     from .config import get_settings
@@ -136,8 +263,7 @@ def _reasons() -> list[str]:
     share = lambda v: f"{sum(v)} of {len(v)} ({sum(v) / len(v):.0%})" if v else "none yet"
     sure = lambda v: 1.64 * (sum(v) / len(v) * (1 - sum(v) / len(v)) / len(v)) ** .5
     far = kept and thrown and sum(kept) / len(kept) - sum(thrown) / len(thrown)
-    says = "" if not kept or not thrown else " That is too close to say whether our choosing helps." if min(len(kept), len(thrown)) < 10 or abs(far) < sure(kept) + sure(thrown) else \
-        " So our choosing helps." if far > 0 else " So our choosing does harm."
+    says = "" if not kept or not thrown else " Too close to say anything." if min(len(kept), len(thrown)) < 10 or abs(far) < sure(kept) + sure(thrown) else " A clear difference, but no fair one: what we throw away is often a safe guess (\"nothing will change\")."
     out = [f"**{share(kept)}** of the ideas we kept and could check. Of the ideas we threw away, {share(thrown)} came true.{says}",
            f"Another {len(known) - len(said) - mute} cannot be told yet" + (f", and {mute} named nothing that could still happen (many only repeated news that was out), so nobody can check them" if mute else "")
            + ". Right does not mean money made: often the price had moved before us.", ""]
@@ -187,26 +313,37 @@ PARTS: tuple[tuple[str, Callable[[], list[str]]], ...] = (
     ("Thrown away lately, and why", _thrown), ("Seen too late", _late), ("Is any of it working?", _working), ("What it costs", _money))
 
 
-def build() -> dict[str, str | bytes]:
-    try:
-        ledger.merge_judgements()       # what a review session has just judged; otherwise it waits for the morning
-    except Exception:
-        log.exception("page: judgements not merged")
-    out = ["# The paper desk", ""]
-    png = Path(ledger._dir()) / "equity.png"
-    for title, part in PARTS:
+def _put(parts: tuple[tuple[str, Callable[[], list[str]]], ...]) -> list[str]:
+    out = []
+    for title, part in parts:
         try:
             body = part()
         except Exception:               # a missing price must not take the page away
             log.exception("page: %s failed", part.__name__)
             body = ["Not available right now.", ""]
         out += ([f"## {title}", ""] if title else []) + body
-        if part is _account and png.exists():
-            out += ["![The account against the US market](equity.png)", ""]
-    out += [f"Updated {utcnow():%-d %B %Y, %H:%M} UTC, every half hour. The chart is renewed once a day."]
+    return out
+
+
+def build() -> dict[str, str | bytes]:
+    try:
+        ledger.merge_judgements()       # what a review session has just judged; otherwise it waits for the morning
+    except Exception:
+        log.exception("page: judgements not merged")
+    png = Path(ledger._dir()) / "equity.png"
+    here = utcnow().replace(tzinfo=dt.UTC).astimezone(ZoneInfo("Pacific/Auckland"))
+    when = f"Updated {here:%a %-d %b, %-I:%M} {here:%p}".replace("AM", "am").replace("PM", "pm") + " New Zealand time, every half hour."
+    short = ["# Trading robot: is it working?", "", *_put(SHORT), f"{when} [Everything else]({MORE}): what the scouts found, what was thrown away and why, all tests, the costs."]
+    long = ["# The paper desk, everything", "", "[Back to the short page](README.md)", ""]
+    for part in PARTS:
+        long += _put((part,))
+        if part[1] is _account and png.exists():
+            long += ["![The account against the US market](equity.png)", ""]
+    long += [f"{when} The chart is renewed once a day."]
     from .feed import public
     from .telegram import redact
-    return {"README.md": redact(public("\n".join(out) + "\n"))} | ({"equity.png": png.read_bytes()} if png.exists() else {})
+    safe = lambda lines: redact(public("\n".join(lines) + "\n"))
+    return {"README.md": safe(short), MORE: safe(long)} | ({"equity.png": png.read_bytes()} if png.exists() else {})
 
 
 def link() -> str:

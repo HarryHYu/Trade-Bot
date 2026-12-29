@@ -76,5 +76,8 @@ Finds that are no idea at all (no amount, no day, wrong company) need no directi
 
 `PYTHONPATH=src python scripts/check_inbox.py` reads all files into an empty throw-away database and says what the bot would make of each.
 
+The short page and the daily message explain each trade in everyday words. The smallest model writes them a few minutes after a trade is made; better ones can be handed over: `{"plain": [{"ticker": "FLO", "why": "one sentence a
+14-year-old understands", "right_if": "what will be seen", "counted": "id of the fitting line in config/counted.yaml, or empty", "agrees": true, "old": "the one number that says most"}]}`. Whether that kind of reason worked before is not written by anybody, the table says it.
+
 An open idea that only names a share price as its proof can be given a better one, before the day: `{"promise": [{"ticker": "FLO", "should": "what somebody will see if the reason is right, not the price",
 "by": "2027-01-20", "p": 0.35}]}`. It is shown on the page, and on its day the daily report asks whether it happened.

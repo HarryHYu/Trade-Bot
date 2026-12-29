@@ -1,6 +1,6 @@
 """Imports what the Claude Code sessions (on the Ultra plan) decide: since 24 December 2026 they are the desk's main brain.
 The thinking happens there; here we only validate, apply hard caps, and hand the idea to the normal flow. A file opens an idea,
-or, with "close", ends one, or, with "promise", says what must be seen if its reason is right, or, with "rejected" or "read", lists what was looked at and thrown away. The format is in inbox/README.md."""
+or, with "close", ends one, or, with "promise", says what must be seen if its reason is right, or, with "plain", explains it in everyday words, or, with "rejected" or "read", lists what was looked at and thrown away. The format is in inbox/README.md."""
 from __future__ import annotations
 
 import datetime as dt
@@ -132,6 +132,20 @@ def _promises(name: str, raw: dict) -> None:
         ledger.update("leads", {"thesis_id": tid}, **said)
 
 
+def _words(name: str, raw: dict) -> None:
+    """Plain words for open ideas (plain.py), written by hand where the small model would do worse."""
+    from . import plain
+    rows = [(str(x["ticker"]).upper(), plain.check(x)) for x in raw["plain"]]      # all or none
+    with session() as db:
+        for tk, said in rows:
+            ths = list(db.scalars(select(Thesis).where(Thesis.ticker == tk, Thesis.status == "open")))
+            if not ths:
+                raise ValueError(f"no open idea on {tk}")
+            for th in ths:
+                th.meta = {**(th.meta or {}), "plain": said}
+        log_decision(db, "inbox_imported", name, plain=[tk for tk, _ in rows])
+
+
 def _seen(name: str, raw: dict) -> None:
     """Finds of the bot that a session has read and that are no idea at all (no size, no day, wrong company): closed with the reason, not followed on paper."""
     from . import cards
@@ -160,6 +174,9 @@ def import_inbox() -> list[int]:
                 continue
             if "promise" in raw:
                 _promises(f.name, raw)
+                continue
+            if "plain" in raw:
+                _words(f.name, raw)
                 continue
             if "read" in raw:
                 _seen(f.name, raw)

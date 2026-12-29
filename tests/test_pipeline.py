@@ -114,8 +114,8 @@ def test_full_autonomous_chain(world):
     assert "sonnet" in ledger.source_summary() and "opus" in ledger.source_summary()
     assert "DAILY REVIEW" in text and "1 new theses" in text and "(Opus)" in text and "Scorecard: 1 closed" in text
     short = review.brief()
-    assert "Paper account $" in short and "Closed 1:\n  XYZ long -$" in short and "(hit its stop)" in short and "Opened 1:\n  XYZ long (Opus)" in short and "Nothing judged yet" in short
-    assert len(short) < 900 and "resolved" not in short
+    assert "Paper account $" in short and "Closed 1:\n  XYZ: -$" in short and "we said it rises (hit its stop)" in short and "Opened 1:\n  XYZ rises (Opus): " in short and "Finished trades: 1, none of them made money." in short
+    assert len(short) < 1100 and "resolved" not in short
 
 
 def test_profit_of_a_trade_is_what_the_account_made(world, monkeypatch):
