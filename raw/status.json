@@ -1,32 +1,32 @@
 {
- "at": "2026-12-29T01:52:28",
- "started": "2026-12-29T01:50:29",
- "code": "66b29dee3b",
+ "at": "2026-12-29T02:02:32",
+ "started": "2026-12-29T02:00:33",
+ "code": "9b6f5deb8d",
  "items_24h": {
-  "notices/AU": 326,
-  "notices/HK": 291,
+  "notices/AU": 327,
+  "notices/HK": 292,
   "news/consumer-heat": 149,
   "notices/FR": 131,
   "notices/NORDIC": 130,
   "notices/JP": 117,
-  "news/strikes": 94,
+  "news/strikes": 95,
   "news/supply-shocks": 91,
   "news/cyber": 64,
-  "gnews-oil": 61,
+  "gnews-oil": 63,
   "news/Hong Kong AI shares lock-up January 2027": 61,
-  "news/oil-supply": 58,
+  "news/oil-supply": 59,
   "fda/letters": 56,
   "news/Turing AI data Chinese labs": 54,
+  "notices/KR": 54,
   "news/Cogent Communications asset sale": 50,
   "news/chips": 50,
-  "notices/KR": 50,
-  "news/trade-rules": 45,
+  "news/trade-rules": 46,
   "notices/TW": 45,
   "notices/NO": 42,
+  "reuters-business": 42,
   "news/recalls": 41,
   "sec/8-K": 40,
   "gnews-roblox": 39,
-  "reuters-business": 34,
   "news/AfterQuery China sales": 33
  },
  "leads_24h": {
@@ -37,8 +37,8 @@
   "evaluated/filtered": 7,
   "evaluated/new": 1,
   "filing/reviewed": 4,
-  "official/new": 6,
-  "official/reviewed": 135,
+  "official/new": 7,
+  "official/reviewed": 134,
   "recap_or_promo/reviewed": 1,
   "rumour/reviewed": 20,
   "witness/new": 1,
@@ -100,6 +100,10 @@
    10,
    0.003
   ],
+  "outsider": [
+   1,
+   0.014
+  ],
   "reader_a": [
    7,
    0.514
@@ -141,70 +145,65 @@
    0.031
   ],
   "triage": [
-   2499,
-   0.663
+   2515,
+   0.666
   ]
  },
  "items_1h": {
-  "notices/AU": 19,
-  "notices/KR": 10,
-  "news/supply-shocks": 5,
-  "news/consumer-heat": 4,
-  "news/oil-supply": 4,
+  "notices/AU": 20,
+  "notices/KR": 14,
+  "reuters-business": 9,
+  "news/oil-supply": 5,
+  "gnews-oil": 4,
+  "news/supply-shocks": 4,
+  "news/consumer-heat": 3,
   "news/neocloud financing": 3,
   "notices/JP": 3,
   "sec/4": 3,
-  "gnews-oil": 2,
   "news/Hong Kong AI shares lock-up January 2027": 2,
-  "news/Nvidia NT 10-Q second": 2,
+  "news/Nscale financing": 2,
   "news/STRC dividend rate January": 2,
   "news/TeraWulf equity offering": 2,
   "news/biotech": 2,
-  "news/cyber": 2,
+  "news/strikes": 2,
+  "news/trade-rules": 2,
   "news/warnings": 2,
+  "notices/HK": 2,
   "news/Bass Pro Sportsman's Warehouse FTC": 1,
   "news/CoreWeave bonds yield": 1,
+  "news/CoreWeave loan closes / funded": 1,
   "news/Evadale mill restart": 1,
   "news/FOMC December 9 hike": 1,
-  "news/Frontline FRO fixtures": 1,
-  "news/IREN 6-K": 1,
-  "news/IREN financing": 1,
-  "news/Japan Tobacco Imperial": 1,
-  "news/Megaspeed indictment": 1
+  "news/Frontline FRO fixtures": 1
  },
  "leads_1h": {
-  "official/new": 4,
+  "official/new": 5,
   "witness/new": 1
  },
  "decisions_1h": {
   "inbox_imported": 1,
-  "lead_dismissed": 1,
   "proposal_blocked": 1,
   "research_interrupted": 1,
   "submitted": 1
  },
  "spend_1h": {
-  "research": [
+  "outsider": [
    1,
-   0.712
-  ],
-  "thesis_extract": [
-   1,
-   0.002
+   0.014
   ],
   "triage": [
-   61,
-   0.017
+   75,
+   0.019
   ]
  },
- "untriaged": 9,
+ "untriaged": 10,
  "missions_24h": {
   "done": 194
  },
  "missions_waiting": 8,
  "opus_queue": {
   "waiting": 1,
-  "oldest_hours": 1.4,
+  "oldest_hours": 1.6,
   "in_work": 0
  },
  "health": {},
@@ -399,12 +398,12 @@
  ],
  "allowance_usd": {
   "day": 27.95,
-  "left": 23.67,
+  "left": 23.66,
   "readers": 8.39,
   "explore": 6.37,
   "evaluate": 2.41,
   "research": 4.36,
-  "review": 0.84
+  "review": 0.82
  },
  "cards_24h": {
   "made": 149,
@@ -433,10 +432,10 @@
   },
   "waiting": 9
  },
- "borrow_list": 19049,
+ "borrow_list": 19012,
  "borrow_lists_abroad": {
-  "HK": 1100,
-  "T": 741,
+  "HK": 705,
+  "T": 734,
   "AX": 199
  },
  "disk_free_gb": 89.6,
