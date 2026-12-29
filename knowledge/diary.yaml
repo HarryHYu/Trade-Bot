@@ -47,6 +47,12 @@ diary:
     ask: "Has China's commerce ministry (mofcom.gov.cn) announced a new ban or limit on exports of rare earths, magnets or other metals since the US chip-export bill (S.6088) became law?"
     rule: "Long MP Materials only if a ministry notice with a number and a starting day is out, it goes beyond the limits of 2025, and MP has risen less than 8% since the last close before it. Threats and newspaper reports are not enough."
     known: "Trump said on 24 December that he would sign (MP rose 11% that day) and on 27 December that he will not sign but lets the bill become law, which happens by itself on 1 January. On 28 December MP rose another 4%, USA Rare Earth 8%, Critical Metals 17%: the threat is in the price, only a written ban is not. China vowed countermeasures on 23 December and was reported to weigh a rare-earth ban. The trade truce runs out on 10 January 2027."
+  - id: hold-longer-2027-01-20
+    day: 2027-01-20
+    who: hand
+    title: "Do we sell too early? Test 8c on 1,332 cases nobody has looked at"
+    rule: "As fixed in holding.md on 24 and 29 December: best minus worst of the day above zero with t of 1.65 or more, and both the longs and the shorts the readers wanted above zero from session 5 to 20: then readers and finds are held ten sessions instead of five. Otherwise five stays."
+    known: "On the same eight weeks trades both readers wanted made about +1.3% after five sessions, +2.4% after ten and +3.0% after twenty against look-alikes; the event our ideas wait for is due after 38 days in the middle."
   - id: outsider-2027-01-31
     day: 2027-01-31
     who: hand

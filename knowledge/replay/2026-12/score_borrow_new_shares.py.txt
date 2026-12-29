@@ -1,0 +1,12 @@
+import io,contextlib
+with contextlib.redirect_stdout(io.StringIO()): exec(open("/tmp/claude-0/s/995571481561/scratchpad/tests/smallwide/t.py").read().split('if __name__')[0])
+exec(open("/tmp/claude-0/s/995571481561/scratchpad/borrow/b.py").read())
+for nm,w in(("range 26-40%",(.26,.40)),("range 40%+",(.40,9))):
+    seen={}
+    for i,E in ev.items():
+        for k in E:
+            if days[k]>="2026-01-01" and k>=62 and k<ND and SW[i,k-1]>=.06 and TO[i,k-1]>=2e7 and P[i,k-1]>=5 and w[0]<=rng(i,k)<w[1]: seen[T[i]]=max(seen.get(T[i],""),days[k])
+    print(nm,len(seen),"companies since January"); 
+    for t,d in sorted(seen.items(),key=lambda x:x[1]): f=F.get(("US",t)); print("  ",d,t,f"fee {f[0]:.0f}% a year, {f[1]:,} to lend" if f else "NOT LENT", f"price now {P[T.index(t),ND-1]:.2f}")
+import collections
+c=collections.Counter(days[k][:7] for i,E in ev.items() for k in E if days[k]>="2026-06"); print("all events by month",sorted(c.items()))

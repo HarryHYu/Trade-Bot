@@ -18,8 +18,20 @@ Trades of the past counted with today's rules and today's sizes, after borrowing
 
 If everything could be borrowed: about +10% a year on paper (about +9% without Hong Kong, whose lots are too large for a real account of this size). About half of a point less since 23:20 UTC: half of the very wild shares may not be sold short at the bid on the day we want in, and an offer above it is not always taken (`fees.md`, last section). If only a quarter could, as an earlier look at undelivered shares suggests may be nearer the truth: about +3%.
 
+**The first real lending list says more than a quarter (Interactive Brokers, 28 December 2026, looked up 29 December).** Every US company that would have been a new-share short in 2026:
+
+| | companies | lent at all | within our limit | middle fee a year |
+|---|---|---|---|---|
+| very wild (40%+) | 28 | 28 | 22 (150% a year) | 45% |
+| of these, filed since 24 August | 7 | 7 | 5 | 102% |
+| wild (26 to 40%) | 32 | 32 | 27 (50% a year) | 8% |
+
+The past was counted with 100% a year, so about right for fresh cases. Two things make it look better than it will be: this is the fee of today, not of the day of the filing, when everybody wants the share;
+and companies that have vanished are missing. The bot writes down the real fee of every candidate since 28 December; that decides at the end of February. (`score_borrow_new_shares.py.txt`)
+Also seen: only three such filings since the middle of September, none since 26 October. When the market is calm the rule waits; 30 closed trades can take until autumn.
+
 **What follows**
-1. **Money is not what is missing.** The very wild shorts tie up 1 to 2% of the account on an average day. Nine tenths of the account does nothing.
+1. **Money is not what is missing.** The very wild shorts tie up 1 to 2% of the account on an average day. (On 28 December 35% of the account was in shares bought and 32% in the bet against the market that protects them; almost none of that rests on a counted rule.)
 2. **Three things decide:** can the shares be borrowed and at what price (first real list tonight), how soon we may bet more (plan of 28 December: after 30 closed trades), and how many such days we find.
 3. **Hong Kong will be the busiest rule of 2027, but only on paper** (added 23:15 UTC: one lot costs $672 in the middle case, the rule puts $150 into a trade). 120 mainland companies listed there in 2026, 68 trade HK$20M a day or more, about 37 of them only in Hong Kong: five in January, seven at the end of March, nine at the end of June. With at most five at a time three would be left out; the limit goes to eight (12% of the account short at most, the stop at 25% makes that 3% lost if all go wrong at once).
 4. **All of it is the same thing:** many new shares, large against the daily trading, on a day everybody can see. The ideas of scouts and readers have not shown that they earn anything. So the scouts get weekly searches for exactly this, and free hunting stays free, but small.
