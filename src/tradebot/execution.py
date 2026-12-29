@@ -20,6 +20,7 @@ from .simbroker import ACTING
 
 log = logging.getLogger(__name__)
 WAIT_FOR_ROOM = dt.timedelta(minutes=30)                 # after the open: the trades that leave then make room for those that come in
+WAIT_FOR_LOAN = dt.timedelta(hours=3)          # shares nobody lends at the bell, or only at a price past the limit, are often lent again later in the day; waiting for an uptick may take as long
 LIVE = ["proposed", "approved", "submitted", "filled"]   # proposal states that hold, or are about to hold, a position
 
 
@@ -390,7 +391,12 @@ def execute_approved() -> int:
                 log.exception("no price to compare with the limit of %s, again on the next pass", p.symbol)
                 continue
             try:
-                why = ("its idea was dropped meanwhile" if th and th.status != "open" else None) or _day_is_near(th) or _chasing_now(br, p) or _out_of_reach(br, p) or (_loan(p, th) if p.side == "sell" else next((f"not buying: {x}" for x in facts.no_buy(p.symbol)), None))
+                why = ("its idea was dropped meanwhile" if th and th.status != "open" else None) or _day_is_near(th) or _chasing_now(br, p) or _out_of_reach(br, p)
+                if not why and p.side == "sell":
+                    why = _loan(p, th)
+                    if why and not why.startswith("cannot be sold short") and utcnow() - (simbroker.session_start(p.symbol) or dt.datetime.min) < WAIT_FOR_LOAN:
+                        continue
+                why = why or (None if p.side == "sell" else next((f"not buying: {x}" for x in facts.no_buy(p.symbol)), None))
                 full = None if why else _no_room(br, p, th, waits)
                 if full and utcnow() - (simbroker.session_start(p.symbol) or dt.datetime.min) < WAIT_FOR_ROOM:
                     continue            # what leaves at the open has not all traded yet

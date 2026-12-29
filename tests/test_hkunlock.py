@@ -314,3 +314,21 @@ def test_a_share_that_can_be_borrowed_a_day_later_is_shorted_a_day_later(desk, m
     with db.session() as s:
         row = hkunlock._seen(s)["6082.HK"]
     assert (row["from"], row["entry"], row["again"]) == ("2026-12-29", "2026-12-31", False)
+
+
+@pytest.mark.parametrize("status, n", [("open", 1), ("killed", 0)])
+def test_a_short_called_off_at_the_opening_is_tried_once_more_a_day_later(desk, status, n):
+    """Nobody lent the shares at that minute, or no place was free. What somebody dropped on purpose stays dropped."""
+    first, = hkunlock.run()
+    with db.session() as s:
+        s.add(db.Proposal(thesis_id=first, symbol="6082.HK", side="sell", qty=1, entry_ref_price=1, notional=1, rationale="", client_order_id="off", state="canceled", note="cannot be borrowed: 0 shares available"))
+        s.get(db.Thesis, first).status = status
+    assert hkunlock.run() == []                                     # for the same opening nothing new
+    desk.now = dt.datetime(2026, 12, 30, 20, 0, tzinfo=HK)
+    assert len(again := hkunlock.run()) == n
+    if again:
+        with db.session() as s:
+            s.get(db.Thesis, again[0]).meta = s.get(db.Thesis, again[0]).meta | {"order_checked": True}        # the limits refused it: no third idea every ten minutes
+        assert hkunlock.run() == []
+    desk.now = dt.datetime(2026, 12, 31, 20, 0, tzinfo=HK)
+    assert hkunlock.run() == []

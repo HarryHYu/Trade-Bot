@@ -154,6 +154,14 @@ def short_now(db: Any) -> set[str]:
     return out
 
 
+def called_off(db: Any) -> set[str]:
+    """Shorts whose order was called off at the opening (nobody lent the shares that minute, no place was free) and that nobody has dropped: asked again for the next opening, a day late still worked.
+    On 29 December 2026 the first one of the year went that way and could not have come back."""
+    rows = db.execute(select(Thesis.ticker).join(Proposal, Proposal.thesis_id == Thesis.id).where(
+        Thesis.status == "open", Thesis.direction == "short", Thesis.ticker.like("%.HK"), Proposal.role == "main", Proposal.state == "canceled", Proposal.created_at >= utcnow() - dt.timedelta(days=5)))
+    return {tk for tk, in rows}
+
+
 def turnover(bars: list[dict[str, Any]]) -> float:
     return sum((b["c"] or 0) * (b["v"] or 0) for b in bars[-20:]) / 20
 
@@ -189,10 +197,12 @@ def run() -> list[int]:
     with session() as db:
         seen = {k: v for k, v in _seen(db).items() if v["unlock"] >= (now.date() - dt.timedelta(days=60)).isoformat()}
         ours = short_now(db)
+        back = called_off(db) - ours
     made: list[int] = []
     for x in due(opens):
         tk, before = x["code"], seen.get(x["code"])
-        if before and not before.get("again", before["why"].startswith(("only ", "borrowing costs"))):      # rows from before 28 December do not say
+        late = tk in back and before and before.get("entry", "") < opens.isoformat()       # once per opening
+        if before and not late and not before.get("again", before["why"].startswith(("only ", "borrowing costs"))):      # rows from before 28 December do not say
             continue
         try:
             bars = _done(market.bars(tk, "3mo"), tk)

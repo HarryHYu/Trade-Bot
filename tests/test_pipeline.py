@@ -63,7 +63,7 @@ def world(tmp_path, monkeypatch):
     monkeypatch.setattr(simbroker, "quote", lambda sym: prices[sym])
     monkeypatch.setattr(simbroker, "fx_to_usd", lambda sym: 1.0)
     monkeypatch.setattr(simbroker, "market_open", lambda sym=None, now=None: True)
-    monkeypatch.setattr(simbroker, "session_start", lambda sym, now=None: db.utcnow() - dt.timedelta(hours=2))
+    monkeypatch.setattr(simbroker, "session_start", lambda sym, now=None: db.utcnow() - dt.timedelta(hours=5))      # past every wait for a place or a loan
     monkeypatch.setattr(simbroker.SimBroker, "daily_bars", lambda self, sym, limit=120: [dict(h=101, l=99, c=100)] * 30)
     monkeypatch.setattr("tradebot.market.snapshot", lambda t: {"symbol": t, "last": prices[t]})
     monkeypatch.setattr("tradebot.market.move_since", lambda t, since: 0.0)
@@ -442,6 +442,24 @@ def test_a_short_nobody_lends_is_cancelled_with_the_reason(world, monkeypatch):
     execution.propose_for_thesis(_thesis("XYZ", direction="short"))
     assert execution.execute_approved() == 0
     assert _state("XYZ")[0][0] == "canceled" and "cannot be borrowed" in _state("XYZ")[0][1]
+
+
+def test_shares_nobody_lends_at_the_bell_are_asked_for_until_the_early_afternoon(world, monkeypatch):
+    """On 29 December 2026 the year's first short in Hong Kong was gone a minute after the opening."""
+    from tradebot import borrow
+    lent = {"XYZ": (320.0, 0), "NEVER": (5.0, 0), "FAST": (5.0, 10**6)}
+    world[1].update(NEVER=100.0, FAST=100.0)
+    monkeypatch.setattr(borrow, "table", lambda: lent)
+    opened = [db.utcnow() - dt.timedelta(minutes=1)]
+    monkeypatch.setattr(simbroker, "session_start", lambda sym, now=None: opened[0])
+    for tk in ("XYZ", "NEVER", "FAST"):
+        execution.propose_for_thesis(_thesis(tk, direction="short"))
+    assert execution.execute_approved() == 1 and _state("FAST")[0][0] == "submitted" and _state("XYZ")[0][0] == _state("NEVER")[0][0] == "approved"
+    lent["XYZ"] = (12.0, 50_000)
+    opened[0] -= dt.timedelta(hours=2)
+    assert execution.execute_approved() == 1 and _state("XYZ")[0][0] == "submitted" and _state("NEVER")[0][0] == "approved"
+    opened[0] -= dt.timedelta(hours=1)
+    assert execution.execute_approved() == 0 and _state("NEVER")[0][0] == "canceled" and "cannot be borrowed: 0 shares" in _state("NEVER")[0][1]
 
 
 def test_stop_and_target_keep_their_distance_from_the_real_fill(world):
