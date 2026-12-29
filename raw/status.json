@@ -1,29 +1,29 @@
 {
- "at": "2026-12-29T01:03:39",
- "started": "2026-12-29T01:01:39",
- "code": "1b2c43b4d6",
+ "at": "2026-12-29T01:13:20",
+ "started": "2026-12-29T01:11:20",
+ "code": "0b26afb40c",
  "items_24h": {
-  "notices/AU": 307,
-  "notices/HK": 290,
+  "notices/AU": 308,
+  "notices/HK": 291,
   "news/consumer-heat": 148,
   "notices/FR": 131,
   "notices/NORDIC": 130,
   "notices/JP": 114,
-  "news/strikes": 93,
+  "news/strikes": 94,
   "news/supply-shocks": 87,
   "news/cyber": 65,
-  "gnews-oil": 60,
-  "news/Hong Kong AI shares lock-up January 2027": 59,
+  "news/Hong Kong AI shares lock-up January 2027": 60,
+  "gnews-oil": 59,
   "news/oil-supply": 57,
   "fda/letters": 56,
   "news/Turing AI data Chinese labs": 54,
   "news/Cogent Communications asset sale": 50,
   "news/chips": 50,
-  "news/trade-rules": 45,
+  "notices/KR": 47,
+  "news/trade-rules": 46,
   "notices/TW": 45,
   "notices/NO": 42,
   "news/recalls": 41,
-  "notices/KR": 40,
   "sec/8-K": 40,
   "gnews-roblox": 39,
   "news/UKMTO tanker struck Hormuz": 35,
@@ -37,7 +37,7 @@
   "evaluated/filtered": 7,
   "evaluated/new": 1,
   "filing/reviewed": 4,
-  "official/new": 2,
+  "official/new": 3,
   "official/reviewed": 135,
   "recap_or_promo/reviewed": 1,
   "rumour/reviewed": 20,
@@ -59,7 +59,7 @@
   "proposal_blocked": 1,
   "proposed": 6,
   "read_twice": 25,
-  "research_interrupted": 2,
+  "research_interrupted": 3,
   "source_added": 12,
   "submitted": 8,
   "thesis_killed": 3,
@@ -140,23 +140,24 @@
    0.031
   ],
   "triage": [
-   2460,
-   0.652
+   2471,
+   0.655
   ]
  },
  "items_1h": {
   "fda/letters": 56,
+  "notices/KR": 13,
   "news/consumer-heat": 7,
-  "notices/KR": 6,
   "news/cyber": 4,
+  "news/strikes": 4,
   "evaluator": 3,
   "gnews-oil": 3,
-  "gnews-roblox": 3,
   "news/chips": 3,
-  "news/strikes": 3,
   "news/supply-shocks": 3,
   "notices/AU": 3,
+  "sec/4": 3,
   "news/Gigabyte December revenue": 2,
+  "news/Hong Kong AI shares lock-up January 2027": 2,
   "news/Nvidia restatement": 2,
   "news/Oracle 10-Q financing": 2,
   "news/Raylan Finance notes": 2,
@@ -168,56 +169,53 @@
   "news/recalls": 2,
   "notices/HK": 2,
   "news/Applied Digital Delta Forge notes priced": 1,
-  "news/CoreWeave term loan priced": 1,
-  "news/DHT business update fourth quarter": 1
+  "news/Bass Pro Sportsman's Warehouse FTC": 1
  },
  "leads_1h": {
-  "evaluated/dismissed": 3,
+  "evaluated/dismissed": 2,
   "evaluated/new": 1,
-  "official/new": 2
+  "official/new": 3
  },
  "decisions_1h": {
-  "card_joined": 1,
-  "card_made": 17,
-  "card_repeat": 9,
+  "card_made": 6,
+  "card_repeat": 5,
   "evaluated": 1,
   "inbox_imported": 1,
-  "lead_dismissed": 3,
-  "research_interrupted": 1,
-  "watch_rechecked": 1
+  "lead_dismissed": 2,
+  "research_interrupted": 2
  },
  "spend_1h": {
   "direct": [
-   2,
-   0.246
+   1,
+   0.126
   ],
   "dossier": [
-   32,
-   0.055
+   9,
+   0.016
   ],
   "evaluate": [
    1,
    0.103
   ],
   "explore": [
-   235,
-   0.677
+   78,
+   0.192
   ],
   "explore_lookup": [
-   65,
-   0.124
+   15,
+   0.013
   ],
   "research": [
-   3,
-   2.898
+   2,
+   2.271
   ],
   "thesis_extract": [
-   3,
-   0.007
+   2,
+   0.004
   ],
   "triage": [
-   59,
-   0.017
+   64,
+   0.018
   ]
  },
  "untriaged": 0,
@@ -227,7 +225,7 @@
  "missions_waiting": 8,
  "opus_queue": {
   "waiting": 1,
-  "oldest_hours": 0.6,
+  "oldest_hours": 0.8,
   "in_work": 0
  },
  "health": {},
@@ -431,10 +429,10 @@
  "allowance_usd": {
   "day": 27.95,
   "left": 23.69,
-  "readers": 5.59,
-  "explore": 5.81,
+  "readers": 8.39,
+  "explore": 6.37,
   "evaluate": 1.85,
-  "research": 7.72,
+  "research": 4.36,
   "review": 1.4
  },
  "cards_24h": {
@@ -464,12 +462,15 @@
   },
   "waiting": 9
  },
- "borrow_list": 19058,
+ "borrow_list": 19056,
  "borrow_lists_abroad": {
   "HK": 1100,
   "T": 745,
   "AX": 199
  },
- "disk_free_gb": 90.6,
- "errors_since_start": {}
+ "disk_free_gb": 90.1,
+ "errors_since_start": {
+  "tradebot.telegram.listen_forever:470 WARNING": 1,
+  "tradebot.telegram.listen_forever:484 ReadTimeout": 1
+ }
 }
