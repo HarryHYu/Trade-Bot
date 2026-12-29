@@ -1,33 +1,33 @@
 {
- "at": "2026-12-29T05:04:58",
- "started": "2026-12-29T05:02:59",
- "code": "2fae907a80",
+ "at": "2026-12-29T05:12:46",
+ "started": "2026-12-29T05:10:46",
+ "code": "725a9f836b",
  "items_24h": {
-  "notices/AU": 362,
+  "notices/AU": 366,
   "notices/HK": 304,
-  "news/consumer-heat": 152,
+  "news/consumer-heat": 162,
   "notices/FR": 131,
-  "notices/NORDIC": 130,
+  "notices/NORDIC": 131,
+  "notices/TW": 121,
   "notices/JP": 120,
-  "news/strikes": 99,
-  "news/supply-shocks": 88,
-  "notices/KR": 88,
-  "news/cyber": 67,
-  "news/oil-supply": 65,
+  "news/strikes": 108,
+  "notices/KR": 104,
+  "news/supply-shocks": 97,
+  "news/cyber": 94,
+  "news/Hong Kong AI shares lock-up January 2027": 73,
+  "news/oil-supply": 73,
+  "news/chips": 69,
   "gnews-oil": 62,
-  "news/Hong Kong AI shares lock-up January 2027": 61,
-  "fda/letters": 56,
-  "news/Turing AI data Chinese labs": 56,
-  "news/chips": 54,
-  "news/Cogent Communications asset sale": 50,
-  "news/trade-rules": 45,
-  "notices/TW": 45,
-  "reuters-business": 44,
-  "gnews-roblox": 43,
-  "news/recalls": 42,
-  "notices/NO": 42,
-  "sec/8-K": 41,
-  "news/datacenters": 35
+  "news/datacenters": 62,
+  "news/Trump Media at-the-market": 61,
+  "news/Hormuz LNG tanker": 60,
+  "news/Turing AI data Chinese labs": 58,
+  "news/collapses": 58,
+  "news/Hormuz reopen agreement Iran US": 57,
+  "news/IREN financing": 57,
+  "news/animal-disease": 57,
+  "news/trade-rules": 57,
+  "fda/letters": 56
  },
  "leads_24h": {
   "analysis/reviewed": 6,
@@ -37,7 +37,8 @@
   "evaluated/filtered": 7,
   "evaluated/new": 2,
   "filing/reviewed": 4,
-  "official/reviewed": 150,
+  "official/new": 2,
+  "official/reviewed": 149,
   "recap_or_promo/reviewed": 2,
   "rumour/reviewed": 22,
   "witness/reviewed": 6
@@ -99,8 +100,8 @@
    0.003
   ],
   "outsider": [
-   6,
-   0.087
+   7,
+   0.089
   ],
   "reader_a": [
    7,
@@ -143,44 +144,44 @@
    0.033
   ],
   "triage": [
-   2690,
-   0.714
+   2706,
+   0.719
   ]
  },
  "items_1h": {
-  "notices/HK": 10,
-  "notices/KR": 10,
-  "notices/AU": 7,
-  "news/Nebius convertible notes offering": 4,
-  "news/IREN financing": 3,
-  "news/Nvidia receives Nasdaq notice": 3,
-  "news/TeraWulf notes pricing": 3,
-  "news/TeraWulf prices senior secured notes": 3,
-  "news/supply-shocks": 3,
-  "news/warnings": 3,
-  "gnews-oil": 2,
-  "news/MARA convertible": 2,
-  "news/Melrose rival bid": 2,
-  "news/Nebius asset-backed financing": 2,
-  "news/Strategy repurchases STRD stock": 2,
-  "news/Super Micro indictment Megaspeed": 2,
-  "news/TeraWulf notes priced": 2,
-  "news/TeraWulf pricing senior secured notes": 2,
-  "news/UKMTO tanker Hormuz": 2,
-  "news/UKMTO tanker struck Hormuz": 2,
-  "news/critical-minerals": 2,
-  "news/cyber": 2,
-  "news/oil-supply": 2,
-  "reuters-business": 2,
-  "gnews-roblox": 1
+  "notices/TW": 76,
+  "news/Trump Media at-the-market": 60,
+  "news/Hormuz LNG tanker": 57,
+  "news/Trump Media bitcoin sold": 55,
+  "news/agreed-deals": 55,
+  "news/Hormuz agreement signed": 54,
+  "news/Oman Iran Hormuz deal reached": 52,
+  "news/Trump Media offering": 51,
+  "news/Hormuz agreement Iran": 50,
+  "news/Hormuz reopen": 45,
+  "news/sellouts": 41,
+  "news/Araghchi negotiations Washington": 39,
+  "news/Hormuz reopening agreement": 39,
+  "news/activists": 39,
+  "news/animal-disease": 39,
+  "news/Iran US agreement Qatar": 38,
+  "news/collapses": 37,
+  "news/Hormuz reopen agreement Iran US": 36,
+  "news/Strategy 8-K bitcoin sold": 36,
+  "news/biotech": 36,
+  "news/Iran US ceasefire Qatar": 35,
+  "news/S&P Nvidia downgrade": 35,
+  "news/crop-weather": 34,
+  "news/IREN financing": 31,
+  "news/Japan Tobacco Imperial": 31
  },
  "leads_1h": {
   "emergency/dismissed": 1,
+  "official/new": 2,
   "official/reviewed": 6
  },
  "decisions_1h": {
-  "card_joined": 4,
-  "card_made": 14,
+  "card_joined": 3,
   "card_repeat": 2,
   "emergency_check": 1,
   "evaluated": 2,
@@ -189,14 +190,6 @@
   "source_added": 1
  },
  "spend_1h": {
-  "direct": [
-   1,
-   0.114
-  ],
-  "dossier": [
-   14,
-   0.025
-  ],
   "evaluate": [
    2,
    0.088
@@ -205,13 +198,9 @@
    1,
    0.008
   ],
-  "explore": [
-   153,
-   0.379
-  ],
-  "explore_lookup": [
-   9,
-   0.042
+  "outsider": [
+   1,
+   0.003
   ],
   "research_fast": [
    1,
@@ -222,18 +211,18 @@
    0.002
   ],
   "triage": [
-   72,
-   0.023
+   88,
+   0.028
   ]
  },
- "untriaged": 14,
+ "untriaged": 583,
  "missions_24h": {
   "done": 201
  },
  "missions_waiting": 8,
  "opus_queue": {
   "waiting": 2,
-  "oldest_hours": 4.6,
+  "oldest_hours": 4.7,
   "in_work": 0
  },
  "health": {},
@@ -281,7 +270,7 @@
   "stocks": 5397,
   "halted_last_month": 277,
   "doubled_last_month": 3,
-  "filings_on_file": 52,
+  "filings_on_file": 53,
   "hk_unlocks_seen": {
    "6651.HK": "2026-12-29: only 0 shares to borrow",
    "6600.HK": "2026-12-29: only 0 shares to borrow",
@@ -471,7 +460,7 @@
  ],
  "allowance_usd": {
   "day": 27.95,
-  "left": 22.04,
+  "left": 22.03,
   "readers": 8.39,
   "explore": 5.57,
   "evaluate": 2.22,
@@ -514,6 +503,6 @@
  },
  "disk_free_gb": 89.0,
  "errors_since_start": {
-  "tradebot.collectors.rss:72 WARNING": 3
+  "tradebot.collectors.rss:72 WARNING": 7
  }
 }
