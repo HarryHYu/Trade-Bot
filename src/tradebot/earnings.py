@@ -335,14 +335,22 @@ def _file(sym: str, event: dt.date, c: dict[str, Any], opens: bool) -> Predictio
         near = [p] if p else [x for x in db.scalars(mine.where(Prediction.stage != "scored")) if abs((x.event_date - event).days) <= 45]       # the next quarter's is 90 days away
         if near:
             p = max(near, key=lambda x: x.event_date)
-            before = trade_days(p.event_date, (p.consensus or {}).get("time"))
+            old, before = p.event_date, trade_days(p.event_date, (p.consensus or {}).get("time"))
             if p.event_date != event:
                 log_decision(db, "earnings_moved", sym, before=p.event_date.isoformat(), event=event.isoformat())
                 p.stage = "predicted" if p.stage == "frozen" else p.stage
             p.event_date, p.consensus = event, c
             tid = (p.payload or {}).get("thesis_id")
-            if tid and trade_days(event, c.get("time")) != before and not _follow(db, tid, event, c.get("time")):
-                p.payload = {k: v for k, v in p.payload.items() if k != "thesis_id"}
+            if tid:
+                from . import recorder
+                kept = trade_days(event, c.get("time")) == before or _follow(db, tid, event, c.get("time"))
+                th = db.get(Thesis, tid)
+                if kept and old != event and (claim := (th.meta or {}).get("claim") if th else None):
+                    th.meta = th.meta | {"claim": claim | {"should": claim["should"].replace(old.isoformat(), event.isoformat()), "by": event.isoformat()}}
+                if not kept:
+                    p.payload = {k: v for k, v in p.payload.items() if k != "thesis_id"}
+                if old != event or not kept:
+                    recorder.on_report_moved(tid, old, event if kept else None)
         elif opens:
             p = Prediction(ticker=sym, event="earnings", event_date=event, consensus=c, stage="opened")
             db.add(p)

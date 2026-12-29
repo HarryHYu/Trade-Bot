@@ -68,6 +68,20 @@ def on_thesis(thesis_id: int) -> None:
                        thesis_id=thesis_id)
 
 
+@_safe
+def on_report_moved(thesis_id: int, before: dt.date, after: dt.date | None) -> None:
+    """The company puts its report on another day: our promise about it moves along, or it would be judged on a day without a report. None: the bet was withdrawn and is made again with a promise of its own."""
+    with ledger.LOCK:
+        rows = ledger.load("leads")
+        mine = [r for r in rows if r.get("thesis_id") == thesis_id and r.get("by") and not r.get("judgement")]
+        for r in mine:
+            r["by"] = after.isoformat() if after else ""
+            r["should"] = r["should"].replace(before.isoformat(), r["by"] or before.isoformat())
+            r.pop("seen", None)
+        if mine:
+            ledger.save("leads", rows)
+
+
 _tries: dict[int, int] = {}
 
 

@@ -691,7 +691,7 @@ _CHANCE = re.compile(r"\(?\b(?:chances?|probability|likelihood|odds|p)\b[^.;()]{
 def event(lead: dict[str, Any]) -> str:
     """What has to happen, without how likely we think it is. Of the first 97 promises eight said that in the text itself ("... (p 0.70). It files its report (p 0.25)"): whoever is asked for a view of
     his own had read ours, and nobody could say which of two events counts. The one to which our chance belongs does, and that stands before its number."""
-    text = re.sub(r"^If (the idea|this) is right[:,]\s*", "", " ".join((lead.get("should") or "").split()))
+    text = re.sub(r"^If (the idea|this) is right[:,]\s*| \(we say [^()]*\)", "", " ".join((lead.get("should") or "").split()))
     if not (m := _CHANCE.search(text)):
         return text
     number = m["a"] or m["b"] or m["c"]

@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from tradebot import db, earnings, execution, recorder, simbroker
+from tradebot import db, earnings, execution, ledger, recorder, simbroker
 
 from test_earnings import call, days, desk  # noqa: F401
 from test_pipeline import _thesis, world  # noqa: F401
@@ -182,6 +182,29 @@ def test_an_order_still_waiting_is_withdrawn_when_the_report_is_put_off(life):
     assert [(p[1], p[4]) for p in life.trade(2, 4, 14, 31)] == [("canceled", "the report was put on another day or hour")]
     life.report(2, 9, 6)
     assert [p[1] for p in life.trade(2, 9, 14, 31)] == ["canceled", "filled"] and life.asked == ["RBLX"]
+
+
+@pytest.mark.parametrize("bought", [True, False])
+def test_our_promise_moves_with_the_report(life, monkeypatch, tmp_path, bought):
+    monkeypatch.setattr(ledger, "_dir", lambda: tmp_path)
+    life.cal = {"RBLX": ROW}
+    life.report(2, 4, 6)
+    if bought:
+        assert life.trade(2, 4, 14, 31)[0][1] == "filled"
+    said = {"should": "RBLX's report of 2027-02-04 shows bookings above 5, which is what others expect (we say 6)", "by": "2027-02-04", "p_happens": .6}
+    ledger.save("leads", [dict(id=f"L{n}", ticker="RBLX", stance="long", flagged="2027-02-03", thesis_id=n) | said for n in (1, 2)])
+    with db.session() as x:
+        th = x.get(db.Thesis, 1)
+        th.meta = th.meta | {"claim": said}
+    life.cal = {"RBLX": {"date": "2027-02-11", "time": "time-after-hours"}}
+    life.report(2, 4, 19)
+    mine, other = ledger.load("leads")
+    assert other["by"] == "2027-02-04" and "2027-02-04" in other["should"]
+    assert mine["by"] == ("2027-02-11" if bought else "") and ("report of 2027-02-11" in mine["should"]) == bought          # withdrawn: the bet is made again, with a promise of its own
+    assert [l["id"] for l in ledger.due("2027-02-10")] == ["L2"] and "we say" not in ledger.event(mine)
+    with db.session() as x:
+        claim = x.get(db.Thesis, 1).meta["claim"]
+        assert (claim["by"] == "2027-02-11" and "2027-02-11" in claim["should"]) == bought
 
 
 def _approved(life, sym, made):
