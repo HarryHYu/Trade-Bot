@@ -1,65 +1,65 @@
 {
- "at": "2026-12-29T04:32:41",
- "started": "2026-12-29T04:00:41",
- "code": "d23b8fdaab",
+ "at": "2026-12-29T05:04:58",
+ "started": "2026-12-29T05:02:59",
+ "code": "2fae907a80",
  "items_24h": {
-  "notices/AU": 360,
-  "notices/HK": 302,
-  "news/consumer-heat": 154,
+  "notices/AU": 362,
+  "notices/HK": 304,
+  "news/consumer-heat": 152,
   "notices/FR": 131,
   "notices/NORDIC": 130,
   "notices/JP": 120,
-  "news/strikes": 100,
-  "news/supply-shocks": 89,
-  "notices/KR": 78,
-  "news/cyber": 66,
+  "news/strikes": 99,
+  "news/supply-shocks": 88,
+  "notices/KR": 88,
+  "news/cyber": 67,
   "news/oil-supply": 65,
+  "gnews-oil": 62,
   "news/Hong Kong AI shares lock-up January 2027": 61,
-  "gnews-oil": 60,
   "fda/letters": 56,
-  "news/Turing AI data Chinese labs": 55,
-  "news/chips": 53,
+  "news/Turing AI data Chinese labs": 56,
+  "news/chips": 54,
   "news/Cogent Communications asset sale": 50,
-  "news/trade-rules": 46,
+  "news/trade-rules": 45,
   "notices/TW": 45,
-  "reuters-business": 43,
-  "gnews-roblox": 42,
+  "reuters-business": 44,
+  "gnews-roblox": 43,
   "news/recalls": 42,
   "notices/NO": 42,
-  "sec/8-K": 40,
-  "news/UKMTO tanker struck": 34
+  "sec/8-K": 41,
+  "news/datacenters": 35
  },
  "leads_24h": {
   "analysis/reviewed": 6,
   "data/reviewed": 2,
-  "emergency/dismissed": 4,
+  "emergency/dismissed": 5,
   "evaluated/dismissed": 10,
   "evaluated/filtered": 7,
   "evaluated/new": 2,
   "filing/reviewed": 4,
-  "official/reviewed": 149,
+  "official/reviewed": 150,
   "recap_or_promo/reviewed": 2,
   "rumour/reviewed": 22,
   "witness/reviewed": 6
  },
  "decisions_24h": {
   "armed": 2,
-  "card_joined": 54,
-  "card_made": 162,
+  "card_joined": 52,
+  "card_made": 160,
   "card_read": 24,
-  "card_repeat": 28,
-  "emergency_check": 7,
+  "card_repeat": 27,
+  "emergency_check": 8,
   "evaluated": 32,
-  "fast_lane": 4,
+  "fast_lane": 5,
   "hedge": 2,
   "inbox_imported": 34,
-  "lead_dismissed": 14,
+  "lead_dismissed": 15,
   "looked_back": 15,
   "proposal_blocked": 2,
   "proposed": 7,
   "read_twice": 25,
   "research_interrupted": 3,
-  "source_added": 12,
+  "source_added": 13,
   "submitted": 9,
   "thesis_killed": 4,
   "thesis_opened": 9,
@@ -76,11 +76,11 @@
   ],
   "evaluate": [
    32,
-   1.422
+   1.391
   ],
   "evaluate_emergency": [
-   7,
-   0.048
+   8,
+   0.056
   ],
   "evaluate_trigger": [
    1,
@@ -131,59 +131,62 @@
    7.677
   ],
   "research_fast": [
-   4,
-   1.476
+   5,
+   1.955
   ],
   "selftest": [
    14,
    0.118
   ],
   "thesis_extract": [
-   14,
-   0.031
+   15,
+   0.033
   ],
   "triage": [
-   2677,
-   0.708
+   2690,
+   0.714
   ]
  },
  "items_1h": {
-  "notices/AU": 10,
-  "notices/HK": 9,
-  "news/plant-outages": 5,
-  "gnews-roblox": 4,
-  "news/Nvidia receives Nasdaq notice": 4,
-  "news/consumer-heat": 4,
-  "notices/KR": 4,
-  "news/IREN financing prepayment": 3,
-  "news/Raylan Finance notes": 3,
+  "notices/HK": 10,
+  "notices/KR": 10,
+  "notices/AU": 7,
+  "news/Nebius convertible notes offering": 4,
+  "news/IREN financing": 3,
+  "news/Nvidia receives Nasdaq notice": 3,
   "news/TeraWulf notes pricing": 3,
   "news/TeraWulf prices senior secured notes": 3,
-  "news/critical-minerals": 3,
-  "news/recalls": 3,
-  "reuters-business": 3,
-  "news/Hormuz reopen agreement Iran US": 2,
-  "news/IREN Microsoft contract": 2,
-  "news/IREN at-the-market": 2,
-  "news/IREN financing": 2,
+  "news/supply-shocks": 3,
+  "news/warnings": 3,
+  "gnews-oil": 2,
+  "news/MARA convertible": 2,
+  "news/Melrose rival bid": 2,
   "news/Nebius asset-backed financing": 2,
-  "news/Nscale financing": 2,
-  "news/Nvidia Taiwan export shipments": 2,
+  "news/Strategy repurchases STRD stock": 2,
+  "news/Super Micro indictment Megaspeed": 2,
   "news/TeraWulf notes priced": 2,
   "news/TeraWulf pricing senior secured notes": 2,
-  "news/animal-disease": 2,
-  "news/cyber": 2
+  "news/UKMTO tanker Hormuz": 2,
+  "news/UKMTO tanker struck Hormuz": 2,
+  "news/critical-minerals": 2,
+  "news/cyber": 2,
+  "news/oil-supply": 2,
+  "reuters-business": 2,
+  "gnews-roblox": 1
  },
  "leads_1h": {
-  "official/reviewed": 3
+  "emergency/dismissed": 1,
+  "official/reviewed": 6
  },
  "decisions_1h": {
-  "card_joined": 7,
-  "card_made": 21,
-  "card_repeat": 3,
+  "card_joined": 4,
+  "card_made": 14,
+  "card_repeat": 2,
+  "emergency_check": 1,
   "evaluated": 2,
-  "inbox_imported": 1,
-  "thesis_killed": 1
+  "fast_lane": 1,
+  "lead_dismissed": 1,
+  "source_added": 1
  },
  "spend_1h": {
   "direct": [
@@ -191,37 +194,83 @@
    0.114
   ],
   "dossier": [
-   23,
-   0.043
+   14,
+   0.025
   ],
   "evaluate": [
    2,
-   0.093
+   0.088
+  ],
+  "evaluate_emergency": [
+   1,
+   0.008
   ],
   "explore": [
-   208,
-   0.576
+   153,
+   0.379
   ],
   "explore_lookup": [
-   29,
-   0.057
+   9,
+   0.042
+  ],
+  "research_fast": [
+   1,
+   0.479
+  ],
+  "thesis_extract": [
+   1,
+   0.002
   ],
   "triage": [
-   87,
+   72,
    0.023
   ]
  },
- "untriaged": 2,
+ "untriaged": 14,
  "missions_24h": {
   "done": 201
  },
- "missions_waiting": 7,
+ "missions_waiting": 8,
  "opus_queue": {
   "waiting": 2,
-  "oldest_hours": 4.1,
+  "oldest_hours": 4.6,
   "in_work": 0
  },
  "health": {},
+ "sources_that_bring_nothing": {
+  "reddit/roblox": "never: reddit_client_id is missing",
+  "reddit/RobloxDevelopers": "never: reddit_client_id is missing",
+  "reddit/GrowAGarden": "never: reddit_client_id is missing",
+  "reddit/stocks": "never: reddit_client_id is missing",
+  "reddit/wallstreetbets": "never: reddit_client_id is missing",
+  "reddit/oil": "never: reddit_client_id is missing",
+  "reddit/geopolitics": "never: reddit_client_id is missing",
+  "reddit/OSINT": "never: reddit_client_id is missing",
+  "news/EDGAR filings for CIK 1871638: 8-K Item ": "never",
+  "news/Avio Iceye rilancio": "never",
+  "news/ICEYE offer page (iceye.com/hubfs, the 1": "never",
+  "news/Riot Morgan Stanley term loan amendment": "2026-12-06",
+  "web/https://mempool.space/mining": "never",
+  "web/https://investor.nvidia.com/news/default.aspx": "never",
+  "web/https://www.justice.gov/news": "never",
+  "web/https://listingcenter.nasdaq.com/noncompliantcompa": "never",
+  "news/\ucf54\uc624\ub871\ud2f0\uc288\uc9c4 FDA \ubbf8\ud305": "2026-12-10",
+  "news/\ucf54\uc624\ub871\ud2f0\uc288\uc9c4 \uc720\uc0c1\uc99d\uc790 \ub0a9\uc785": "never",
+  "news/\ucf54\uc624\ub871\ud2f0\uc288\uc9c4 \uad00\ub9ac\uc885\ubaa9": "never",
+  "news/\ucf54\uc624\ub871\ud2f0\uc288\uc9c4 \uc190\uc0c1\ucc28\uc190": "never",
+  "web/https://nebius.com/newsroom": "never",
+  "news/Micron IR and SEC EDGAR (CIK 723125): 8-": "never",
+  "news/\u6280\u5609 \u8a31\u53ef\u8b49 \u6838\u51c6": "never",
+  "news/Iceye Avio rilancio": "never",
+  "news/Consob approva documento offerta Avio": "never",
+  "news/Leonardo Avio partecipazione Consob": "never",
+  "news/Avio documento offerta approvato": "never",
+  "news/2CRSi commandes d\u00e9tail": "never",
+  "news/\u6280\u5609 \u5be6\u9ad4\u6e05\u55ae": "never",
+  "news/\u6280\u5609 \u51fa\u53e3\u7ba1\u5236 \u6388\u6b0a": "never",
+  "web/https://iranwarlive.com/recaps": "never"
+ },
+ "newspaper": {},
  "scan": {
   "day": "2026-12-28",
   "tries": {
@@ -422,17 +471,17 @@
  ],
  "allowance_usd": {
   "day": 27.95,
-  "left": 22.56,
+  "left": 22.04,
   "readers": 8.39,
   "explore": 5.57,
-  "evaluate": 2.25,
-  "research": 4.36,
+  "evaluate": 2.22,
+  "research": 3.88,
   "review": 0.75
  },
  "cards_24h": {
-  "made": 162,
+  "made": 160,
   "by": {
-   "sonnet": 31,
+   "sonnet": 29,
    "free": 49,
    "event": 27,
    "link": 24,
@@ -441,32 +490,30 @@
    "sweep": 3
   },
   "now": {
-   "read": 71,
+   "read": 69,
    "out": 61,
    "unread": 6,
-   "new": 3,
+   "new": 2,
    "ready": 16,
-   "looking": 5
+   "looking": 6
   },
   "empty": {
-   "source": 7,
-   "seen": 6,
-   "link": 13,
-   "size": 42,
-   "settles": 11
+   "link": 11,
+   "size": 40,
+   "settles": 9,
+   "source": 5,
+   "seen": 4
   },
   "waiting": 16
  },
- "borrow_list": 19013,
+ "borrow_list": 19012,
  "borrow_lists_abroad": {
   "HK": 705,
   "T": 734,
   "AX": 199
  },
- "disk_free_gb": 89.5,
+ "disk_free_gb": 89.0,
  "errors_since_start": {
-  "tradebot.collectors._safe_page:286 WARNING": 9,
-  "tradebot.notices.one:279 WARNING": 2,
-  "tradebot.earnings.calendar:63 ERROR": 1
+  "tradebot.collectors.rss:72 WARNING": 3
  }
 }
