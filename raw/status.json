@@ -1,30 +1,30 @@
 {
- "at": "2026-12-29T02:32:30",
- "started": "2026-12-29T02:30:30",
- "code": "1042cd4b32",
+ "at": "2026-12-29T02:42:31",
+ "started": "2026-12-29T02:40:31",
+ "code": "c30949dc08",
  "items_24h": {
-  "notices/AU": 335,
+  "notices/AU": 337,
   "notices/HK": 292,
-  "news/consumer-heat": 152,
+  "news/consumer-heat": 153,
   "notices/FR": 131,
   "notices/NORDIC": 130,
   "notices/JP": 118,
   "news/strikes": 95,
   "news/supply-shocks": 91,
+  "notices/KR": 67,
   "gnews-oil": 64,
   "news/cyber": 64,
   "news/Hong Kong AI shares lock-up January 2027": 61,
-  "notices/KR": 60,
-  "news/oil-supply": 59,
+  "news/oil-supply": 60,
   "fda/letters": 56,
   "news/Turing AI data Chinese labs": 54,
   "news/Cogent Communications asset sale": 50,
-  "news/chips": 48,
+  "news/chips": 49,
   "news/trade-rules": 46,
   "notices/TW": 45,
   "news/recalls": 42,
   "notices/NO": 42,
-  "reuters-business": 40,
+  "reuters-business": 41,
   "sec/8-K": 40,
   "gnews-roblox": 39,
   "news/AfterQuery China sales": 33
@@ -37,7 +37,7 @@
   "evaluated/filtered": 7,
   "evaluated/new": 1,
   "filing/reviewed": 4,
-  "official/new": 9,
+  "official/new": 10,
   "official/reviewed": 134,
   "recap_or_promo/reviewed": 1,
   "rumour/reviewed": 20,
@@ -101,8 +101,8 @@
    0.003
   ],
   "outsider": [
-   3,
-   0.05
+   4,
+   0.064
   ],
   "reader_a": [
    7,
@@ -145,36 +145,36 @@
    0.031
   ],
   "triage": [
-   2547,
-   0.674
+   2563,
+   0.68
   ]
  },
  "items_1h": {
-  "notices/AU": 19,
-  "notices/KR": 10,
+  "notices/AU": 18,
+  "notices/KR": 17,
   "reuters-business": 9,
   "gnews-oil": 6,
-  "news/TeraWulf equity offering": 5,
-  "news/consumer-heat": 5,
-  "news/IREN financing": 3,
-  "news/oil-supply": 3,
+  "news/consumer-heat": 6,
+  "news/TeraWulf equity offering": 4,
+  "news/oil-supply": 4,
+  "news/chips": 3,
   "news/recalls": 3,
   "news/Hormuz reopen agreement Iran US": 2,
+  "news/IREN financing": 2,
   "news/Nebius Vineland": 2,
-  "news/STRC dividend rate January": 2,
   "news/animal-disease": 2,
-  "news/biotech": 2,
-  "news/chips": 2,
   "news/datacenters": 2,
+  "news/memoryindex.io/dram-prices": 2,
+  "news/Avio golden power": 1,
   "news/CoreWeave bond yield": 1,
   "news/CoreWeave loan closes / funded": 1,
   "news/DayOne licence": 1,
   "news/Frontline FRO fixtures": 1,
+  "news/Gigabyte December revenue": 1,
   "news/Hormuz reopening agreement": 1,
+  "news/IREN Microsoft financing": 1,
   "news/IREN Microsoft financing closes": 1,
-  "news/Iran US agreement Qatar": 1,
-  "news/Japan Tobacco Imperial": 1,
-  "news/Nscale Monarch financing": 1
+  "news/Iran US agreement Qatar": 1
  },
  "leads_1h": {
   "official/new": 5
@@ -184,12 +184,12 @@
  },
  "spend_1h": {
   "outsider": [
-   3,
-   0.05
+   4,
+   0.064
   ],
   "triage": [
-   84,
-   0.022
+   91,
+   0.025
   ]
  },
  "untriaged": 1,
@@ -199,7 +199,7 @@
  "missions_waiting": 9,
  "opus_queue": {
   "waiting": 1,
-  "oldest_hours": 2.1,
+  "oldest_hours": 2.2,
   "in_work": 0
  },
  "health": {},
@@ -394,12 +394,12 @@
  ],
  "allowance_usd": {
   "day": 27.95,
-  "left": 23.61,
+  "left": 23.59,
   "readers": 8.39,
   "explore": 6.37,
   "evaluate": 2.41,
   "research": 4.36,
-  "review": 0.79
+  "review": 0.77
  },
  "cards_24h": {
   "made": 149,
@@ -428,12 +428,12 @@
   },
   "waiting": 9
  },
- "borrow_list": 19029,
+ "borrow_list": 19027,
  "borrow_lists_abroad": {
   "HK": 705,
   "T": 734,
   "AX": 199
  },
- "disk_free_gb": 89.6,
+ "disk_free_gb": 89.5,
  "errors_since_start": {}
 }
