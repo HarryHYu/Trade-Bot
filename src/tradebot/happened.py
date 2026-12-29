@@ -66,7 +66,7 @@ def run() -> int:
             break
         _day[1] += 1
         try:
-            notes = claude().agent("check_promise", s.explorer_model, SYSTEM, f"Today is {today}.\nCompany: {l['ticker']}\nThe event: {' '.join(l['should'].split())}\nWritten down on: {l['flagged']}\nLast day: {l['by']}",
+            notes = claude().agent("check_promise", s.explorer_model, SYSTEM, f"Today is {today}.\nCompany: {l['ticker']}\nThe event: {ledger.event(l)}\nWritten down on: {l['flagged']}\nLast day: {l['by']}",
                                    EXPLORER_TOOLS, run_tool, effort="medium", max_turns=min(s.explorer_max_turns, 14), max_searches=min(s.explorer_web_searches, 3), max_fetches=0)
             got = _checked(claude().parse("check_promise", s.explorer_model, "Fill in the form from these notes. Take over only what they say.", notes[:60000] or "no notes", Seen, max_tokens=4000), notes, l)
         except Exception:
@@ -78,7 +78,7 @@ def run() -> int:
                 row["seen"], n = got | {"asked": today, "n": (l.get("seen") or {}).get("n", 0) + 1}, n + 1
                 ledger.save("leads", rows)
         if l["stance"] != "rejected" and got["happened"] != "cannot say":
-            telegram.send_later(f"We said about {l['ticker']}: {l['should']}\nIt {'happened' if got['happened'] == 'yes' else 'did not happen'} by {l['by']}, as far as the bot can see: {got['why']}\n{got['url']}", topic="Research")
+            telegram.send_later(f"We said about {l['ticker']}: {ledger.event(l)}\nIt {'happened' if got['happened'] == 'yes' else 'did not happen'} by {l['by']}, as far as the bot can see: {got['why']}\n{got['url']}", topic="Research")
     return n
 
 

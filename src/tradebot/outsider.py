@@ -42,7 +42,8 @@ class Guesses(BaseModel):
 
 
 def _open() -> list[dict[str, Any]]:
-    return [l for l in ledger.load("leads") if l.get("should") and l.get("by") and l.get("p_happens") and l.get("outsider") is None and not l.get("judgement") and _asked.get(l["id"], 0) < 3]
+    told = lambda l: l.get("saw") != "event" and ledger.event(l) != " ".join(l["should"].split())      # it was asked before 29 December 2026 and had read our own number
+    return [l for l in ledger.load("leads") if l.get("should") and l.get("by") and l.get("p_happens") and (l.get("outsider") is None or told(l)) and not l.get("judgement") and _asked.get(l["id"], 0) < 3]
 
 
 def run() -> int:
@@ -54,7 +55,7 @@ def run() -> int:
     todo = sorted(_open(), key=lambda l: l["flagged"], reverse=True)[:min(BATCH, PER_DAY - _day[1])]
     if not todo or budget.left("review") <= 0:
         return 0
-    lines = "\n".join(f"{l['id']} | written {l['flagged']} | {l['ticker']}: {' '.join(l['should'].split())} | last day {l['by']}" for l in todo)
+    lines = "\n".join(f"{l['id']} | written {l['flagged']} | {l['ticker']}: {ledger.event(l)} | last day {l['by']}" for l in todo)
     for l in todo:
         _asked[l["id"]] = _asked.get(l["id"], 0) + 1
     _day[1] += len(todo)
@@ -65,7 +66,7 @@ def run() -> int:
         rows = ledger.load("leads")
         for r in rows:
             if r["id"] in said and any(r["id"] == l["id"] for l in todo):
-                r["outsider"], n = said[r["id"]], n + 1
+                r["outsider"], r["saw"], n = said[r["id"]], "event", n + 1
         if n:
             ledger.save("leads", rows)
     return n

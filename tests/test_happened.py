@@ -74,3 +74,29 @@ def test_the_page_and_the_reviewer_see_it(desk, monkeypatch):
     assert happened.told(rows[0]) == " | THE BOT FOUND: yes on 2026-12-30: it filed https://x.com/a" and happened.told(lead(9)) == ""
     ledger.save("leads", [r | {"judgement": {"signal": "played_out", "verdict": "right_reason", "notes": ""}} for r in rows])
     assert happened.line() == ""
+
+
+@pytest.mark.parametrize("should, p, event", [
+    ("A complaint naming Abacus is filed by 8 Feb (p 0.70). Abacus files its report by 8 Feb (p 0.25).", .7, "A complaint naming Abacus is filed by 8 Feb"),
+    ("If the idea is right: Oasis reports 11.43% of Nichirei by 8 Feb (0.6); Oasis launches an offer (0.12).", .6, "Oasis reports 11.43% of Nichirei by 8 Feb"),
+    ("The cap applies from 1 Jan and bars both from new users. Chance 0.2. The other outcome has a chance of about 0.75.", .2, "The cap applies from 1 Jan and bars both from new users."),
+    ("Kamoa files its plan, and output stays at 300-350kt. Bearish version (a trim) has chance 0.15.", .75, "Kamoa files its plan, and output stays at 300-350kt."),
+    ("The bank opens its app again\nby 5 Feb, a 60% chance.", .6, "The bank opens its app again by 5 Feb, a"),
+    ("Exports rise at least 60% on the year, led by chips.", .9, "Exports rise at least 60% on the year, led by chips."),
+    ("Output falls below 22,000 t after 13,700 t (0.5 t a day less) in nine months.", .8, "Output falls below 22,000 t after 13,700 t (0.5 t a day less) in nine months."),
+    ("Chance 0.4: it opens.", .4, ": it opens.")])
+def test_nobody_who_is_asked_for_a_view_reads_ours(should, p, event):
+    assert ledger.event({"should": should, "p_happens": p}) == event
+
+
+def test_the_outsider_is_asked_again_where_it_had_read_our_number(tmp_path, monkeypatch):
+    from tradebot import outsider
+    lines = []
+    monkeypatch.setattr(ledger, "_dir", lambda: tmp_path)
+    monkeypatch.setattr(budget, "left", lambda g=None: 1.0)
+    monkeypatch.setattr(outsider, "_asked", {})
+    monkeypatch.setattr(outsider, "_day", [None, 0])
+    monkeypatch.setattr(outsider, "claude", lambda: SimpleNamespace(parse=lambda purpose, model, system, user, form, **k: lines.append(user) or form(guesses=[dict(id=x.split(" | ")[0], group="g", p=.3) for x in user.splitlines()])))
+    ledger.save("leads", [lead(1, should="The company files its report (p 0.73).", outsider=.7), lead(2, outsider=.5), lead(3)])
+    assert outsider.run() == 2 and "0.73" not in lines[0] and "L2" not in lines[0]
+    assert [l["outsider"] for l in ledger.load("leads")] == [.3, .5, .3] and outsider.run() == 0

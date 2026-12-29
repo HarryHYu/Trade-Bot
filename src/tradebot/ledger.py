@@ -11,6 +11,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import logging
+import re
 import shutil
 import statistics as st
 import threading
@@ -682,6 +683,23 @@ def came_true(judgement: dict[str, Any]) -> bool | None:
 def said_nothing(judgement: dict[str, Any]) -> bool:
     """The idea named nothing that could still happen, so no later day can tell whether it was right (the look-back marks its notes that way)."""
     return came_true(judgement) is None and str(judgement.get("notes", "")).startswith(("[no real reason]", "[right but already priced]"))
+
+
+_CHANCE = re.compile(r"\(?\b(?:chances?|probability|likelihood|odds|p)\b[^.;()]{0,60}?(?P<a>[01]?\.\d+|\d{1,3} ?%)|\((?P<b>[01]?\.\d+)\)|\(?(?P<c>\d{1,3}) ?% (?:chance|probability|likely)", re.I)
+
+
+def event(lead: dict[str, Any]) -> str:
+    """What has to happen, without how likely we think it is. Of the first 97 promises eight said that in the text itself ("... (p 0.70). It files its report (p 0.25)"): whoever is asked for a view of
+    his own had read ours, and nobody could say which of two events counts. The one to which our chance belongs does, and that stands before its number."""
+    text = re.sub(r"^If (the idea|this) is right[:,]\s*", "", " ".join((lead.get("should") or "").split()))
+    if not (m := _CHANCE.search(text)):
+        return text
+    number = m["a"] or m["b"] or m["c"]
+    value = float(number.strip(" %")) / (100 if "%" in number or m["c"] else 1)
+    head = text[:m.start()].rstrip(" ,;:")
+    if abs(value - (lead.get("p_happens") or value)) > .006:        # another event's number: its sentence goes too
+        head = head[:max(head.rfind(". "), head.rfind("; ")) + 1]
+    return head if len(head) >= 20 else _CHANCE.sub("", text).strip()
 
 
 def due(today: str | None = None) -> list[dict[str, Any]]:
