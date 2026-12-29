@@ -677,6 +677,13 @@ counted:
   sure: leaning
   years: "2018-2026"
   report: "trials.md"
+- id: trial_stopped_in_register
+  event: "The public register (ClinicalTrials.gov) shows that a listed company stopped, paused or withdrew a drug trial"
+  then: "Nothing: -0.4% against similar shares in five sessions, -0.1% in twenty (t -1.4 and -0.2). In shares that swing 3%+ a day the price even did a little better (157 cases). The day of the entry is no news."
+  n: 721
+  sure: nothing
+  years: "2021-2026"
+  report: "trials.md"
 - id: fda_rejection
   event: "The FDA refuses a company's drug (complete response letter); will the share fall a second time?"
   then: "No second fall seen, too few to decide: +10.2% on average against similar stocks in 20 sessions from the opening after the first session; +3.4% since (8 cases)."

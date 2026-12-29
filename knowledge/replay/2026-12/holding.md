@@ -35,3 +35,21 @@ session 20, minus the average of the same set and entry day, capped at 40%. Scor
 **Main question:** best minus worst of the day over all 1,332, as in 8a. **Pass: above zero with t of 1.65 or more, and both the longs and the shorts the readers wanted above zero on average.**
 
 **What follows.** 8c passes: the readers' trades are held 10 sessions instead of 5 (not 20: that would tie up the slots four times as long on the evidence of one autumn). Otherwise 5 stays, and the live scoreboard also records 10 and 20 sessions so that the question answers itself by spring.
+
+## Seen on 29 December, for test 8c to answer (the same eight weeks, so no proof of anything)
+
+Why this matters: the things our ideas wait for come late. In the 257 old cases with a stated day the middle one is 38 days off, and we sell after five sessions.
+
+All blind sets together, against 40 look-alike shares, cases with a 20th session only:
+
+| the holding time both readers named (middle of the two) | trades both wanted | 5 sessions | 10 | 20 |
+|---|---|---|---|---|
+| 6 to 9 sessions | 439 | +1.1% | +2.1% | +2.9% |
+| 10 or more | 387 | +1.7% | +2.7% | +3.2% |
+
+Ideas for which they named only five sessions were worth nothing at any length, even when both agreed on the direction (1,169 cases, 0.0% after five sessions, +0.4% after twenty); with ten or more
+sessions the mere agreement on the direction was worth +1.0, +1.4 and +2.1% (840, 787, 643). And of the 257 cases with a stated day, those whose event was due within a week did best (+7.2% in five
+sessions, only 10 cases); later than three weeks: +0.3% (131).
+
+**Added to 8c, fixed today:** if 8c passes, ten sessions become the rule for the readers and for the finds alike, and an idea for which both name under six sessions gets half the size only if its
+trades in the new cases are again below the others. Nothing changes before 20 January.

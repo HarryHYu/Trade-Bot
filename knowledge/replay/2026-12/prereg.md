@@ -416,3 +416,21 @@ than an outsider expects who never saw our idea.
 
 Why this and not "ideas that make money": thirty trades say almost nothing about skill, thirty dated promises with a stated chance do. A promise that
 "nothing will change" is easy to keep, so the measure is the distance to the outsider's chance, never the share of promises kept.
+
+## Do our readers recognise a winner? (gate test, written 29 December 2026 before any answer was in)
+
+60 cards made afterwards from November and December: 30 shares that then moved a lot and whose clue was public the evening before, 30 look-alikes that did not.
+Two blind readers with the live prompt and the live form, no web, one evening at a time. A card counts as wanted when both would trade it the same way (the live rule).
+**Passed:** at least 8 of the 30 winners wanted the right way and at most 3 of the 30 look-alikes wanted. **Failed:** fewer than 4 winners the right way, whatever
+the look-alikes do; then the readers are the bottleneck and get repaired before the scouts. In between: written down, nothing changed. Also reported: the average
+move of everything they wanted, long and short, because a look-alike can move too.
+
+## Stopped trials in the public register (written 29 December 2026 before any price was looked at)
+
+ClinicalTrials.gov says when a drug trial was terminated, suspended or withdrawn, and why. The question: does the share of a listed company fall after the day on
+which that entry was changed? The register keeps only the day of the LAST change, so an entry that was touched again later has the wrong day; that makes any effect
+look smaller, not larger. Cases: phase 1 to 3, a company as the sponsor, last change since January 2021, the sponsor's name fits one US share, $2+ and $1M+ a day.
+Short from the next opening, against 40 look-alikes, five and twenty sessions.
+**Passed:** at least 60 cases, -2.5% or worse in five sessions or -5% in twenty, t of -2.5 or stronger, both halves (to 2023, since 2024) below zero.
+My guess: nothing in five sessions; a little in twenty, because companies that stop trials are weak in any case. The control is the same companies' other changes
+of the register (trials that go on).

@@ -13,3 +13,11 @@ After a stopped trial the shares went on falling since 2022, but not before, and
 
 Weak: a third of the reports belong to companies that are no longer listed and have no prices here. After a failed trial many merge or close, so the true numbers are probably worse for buyers.
 Script: `score_trial_fails.py.txt`.
+
+## Stopped trials in the public register (29 December 2026)
+
+5,707 trials of companies terminated, suspended or withdrawn on ClinicalTrials.gov and last changed since January 2021; 1,524 fit one US share, 721 could be
+traded ($2+, $1M+ a day). A short from the opening after the change: -0.4% against 40 look-alikes in five sessions (t -1.4), -0.1% in twenty (t -0.2), the same
+before and after 2024. Shares that swing 3%+ a day: +0.4 and +2.7% (157), the wrong way. Only fresh stops (within 200 days of the end of the trial, no results
+yet) in such shares: -0.7% in five sessions (52). **Not passed** (asked: -2.5%, t -2.5). The mark was in prereg.md before any price was looked at.
+Weakness: the register shows only the day of the last change, so some days are wrong; that can hide a small effect, not a large one.
