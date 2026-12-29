@@ -234,6 +234,31 @@ def test_cheap_shares_that_are_lent_fill_the_places_the_liquid_ones_leave(desk, 
     assert lane(6) == ["WILD"]
 
 
+def test_headlines_about_jumpy_shares_have_their_own_places_behind_the_filings(desk, monkeypatch):
+    from tradebot import newshares, scan
+    readers._calm.clear()
+    say = lambda tk, nov, kind="official", driver="a fine": {"novelty": nov, "materiality": 1, "tickers": [tk] if tk else [], "kind": kind, "driver": driver}
+    with db.session() as s:
+        s.add(db.Item(source="sec/8-K", source_tier=1, external_id="f", title="f", text="body", triaged=True, meta={"ticker": "FILE", "items": ["8.01"]}, triage=say("FILE", .1)))
+        for i, (src, t) in enumerate((("news/x", say("NEWA", .1)), ("news/x", say("NEWA", .5)), ("gnews-oil", say("NEWB", .4)), ("news/x", say("QUIE", .02)), ("news/x", say("ADVE", .9, "recap_or_promo")), ("news/x", say("EMPT", .9, driver="")),
+                                      ("reddit/x", say("REDD", .9)), ("notices/HK", say("NOTE", .9)), ("news/x", say("2513.HK", .9)), ("news/x", say("", .9)), ("news/x", say("CALM", .9)), ("news/x", say("FILE", .9)), ("news/x", say("NEWC", .3)))):
+            s.add(db.Item(source=src, source_tier=2, external_id=f"n{i}", title=f"n{i}", text="", triaged=True, meta={}, triage=t))
+    asked = []
+    monkeypatch.setattr(newshares, "check", lambda tk, at, low: asked.append(tk) or {"wild": tk != "CALM", "price": 20.0, "dv": 9e7})
+    monkeypatch.setattr(scan, "flag", lambda tk, shorted=False: None)
+    monkeypatch.setattr(newshares, "flag", lambda tk: None)
+    cfg = readers._cfg() | {"max_per_day": 10, "wild_per_run": 2, "wild_news_per_run": 2}
+    monkeypatch.setattr(readers, "_cfg", lambda: cfg)
+    pool = readers._pool(5)
+    assert [t for _, t in pool][:4] == ["FILE", "NEWA", "NEWB", "AAA"] and sorted(asked) == ["CALM", "FILE", "NEWA", "NEWB", "NEWC"]
+    with db.session() as s:
+        ld = s.get(db.Lead, pool[1][0])
+        assert s.get(db.Item, ld.item_id).title == "n1" and ld.tickers == ["NEWA"] and ld.theme == "a fine"      # the weightier of its two stories
+    assert [t for _, t in readers._pool(2)][:2] == ["FILE", "NEWA"] and [t for _, t in readers._pool(1)][0] == "FILE"      # never more than there is room for
+    cfg["wild_news_per_run"] = 0
+    assert [t for _, t in readers._pool(5)][:2] == ["FILE", "AAA"]
+
+
 def _on_file():
     with db.session() as s:
         return [d.payload["ticker"] for d in s.scalars(db.select(db.Decision).where(db.Decision.kind == "read_twice").order_by(db.Decision.id))]

@@ -18,6 +18,7 @@ from zoneinfo import ZoneInfo
 
 import httpx
 from pydantic import BaseModel, Field, ValidationInfo, field_validator
+from sqlalchemy import or_
 
 from . import borrow, budget
 from .config import get_settings, load_yaml
@@ -227,6 +228,7 @@ def _pool(room: int) -> list[tuple[int, str]]:
         from .execution import LIVE
         held = set(db.scalars(select(Proposal.symbol).where(Proposal.state.in_(LIVE))))   # not open theses: those outlive their trades
     first = _wild(since, held | set(seen), min(c.get("wild_per_run", 0), room))
+    first += _wild(since, held | set(seen) | {tk for _, tk in first}, min(c.get("wild_news_per_run", 0), room - len(first)), news=True)
     with session() as db:
         rows = db.scalars(select(Lead).where(Lead.created_at >= since, Lead.signal_kind.not_in(["evaluated", "emergency"]))
                           .order_by(Lead.priority.desc()).limit(200)).all()
@@ -244,20 +246,36 @@ def _pool(room: int) -> list[tuple[int, str]]:
     return out[:room * 3]
 
 
-def _wild(since: dt.datetime, skip: set[str], room: int) -> list[tuple[int, str]]:
+_US = re.compile(r"[A-Z]{1,5}(?:-[A-Z])?")
+
+
+def _in_the_news(it: Item) -> tuple[str, float]:
+    """The US company a news item is about and what triage thought of it; no weight if nothing happened. The older headline tests began at a weight of 0.02."""
+    from .brain import KIND_WEIGHT, TIER_WEIGHT
+    tr = it.triage or {}
+    tk = str((tr.get("tickers") or [""])[0]).upper().strip()
+    return (tk, _worth(it) * TIER_WEIGHT.get(it.source_tier, 0.4) * KIND_WEIGHT.get(tr.get("kind"), 0.6)) if tr.get("driver") and _US.fullmatch(tk) else ("", 0.0)
+
+
+def _wild(since: dt.datetime, skip: set[str], room: int, news: bool = False) -> list[tuple[int, str]]:
     """Filings since the last opening bell by stocks that swing 4%+ a day, trade $20M+ and cost $5+: the best ideas the readers were ever tested on (all agreed trades +1.8%,
     shorts +4.3%, 487 cases), but by triage's priority only one a day got through. They go first, a few a run. Not those a fixed rule already shorts.
-    Behind them, in what is left of these places: the same filings by cheaper or less traded shares that can really be borrowed (thin_shorts)."""
+    Behind them, in what is left of these places: the same filings by cheaper or less traded shares that can really be borrowed (thin_shorts).
+    With `news`: headlines about the same kind of share, which have their own places. Shorts both readers wanted from such headlines made +2.3% each against the day before costs (40 cases,
+    t about 3), headlines about calm shares nothing (shorts -2.5%, buys -0.3%); on a normal day 6 to 12 such stories found no room (knowledge/replay/2026-12/jumpy_news.md)."""
+    if room <= 0:
+        return []
     from . import newshares, scan
     c = _cfg()
     t = c.get("thin_shorts") or {}
     day, best = f"{utcnow():%Y-%m-%d}", {}
     low = (4.0, min(c["short_min_dollar_volume_usd"], t.get("min_dollar_volume_usd", 2e7)), min(c["short_min_price"], t.get("min_price", 5.0)))
     with session() as db:
-        for it in db.scalars(select(Item).where(Item.source.in_(["sec/8-K", "sec/6-K"]), Item.observed_at >= since, Item.triaged.is_(True)).order_by(Item.id.desc())):
-            tk = ((it.meta or {}).get("ticker") or "").upper()
-            if tk and it.text and tk not in skip and (tk, day) not in _calm and (tk not in best or _worth(it) > best[tk][0]):
-                best[tk] = (_worth(it), it.id, it.published_at or it.observed_at)
+        kind_of = or_(Item.source.startswith("news/"), Item.source.startswith("gnews-"), Item.source.startswith("reuters")) if news else Item.source.in_(["sec/8-K", "sec/6-K"])
+        for it in db.scalars(select(Item).where(kind_of, Item.observed_at >= since, Item.triaged.is_(True)).order_by(Item.id.desc())):
+            tk, worth = _in_the_news(it) if news else (((it.meta or {}).get("ticker") or "").upper(), _worth(it))
+            if tk and (worth >= c.get("wild_news_min_weight", 0.03) if news else it.text) and tk not in skip and (tk, day) not in _calm and (tk not in best or worth > best[tk][0]):
+                best[tk] = (worth, it.id, it.published_at or it.observed_at)
 
     def look(tk: str) -> int:                       # 2 liquid, 1 thin but lent, 0 no; prices are looked up outside the database session
         try:
@@ -273,24 +291,24 @@ def _wild(since: dt.datetime, skip: set[str], room: int) -> list[tuple[int, str]
             return 0
     if len(_calm) > 5000:
         _calm.clear()
-    tks = sorted(best, key=lambda tk: -best[tk][0])
+    tks = sorted(best, key=lambda tk: -best[tk][0])[:40 if news else None]      # each costs a look at its prices
     with ThreadPoolExecutor(4) as ex:
         kind = dict(zip(tks, ex.map(look, tks)))
     good = sorted((tk for tk in tks if kind[tk]), key=lambda tk: -kind[tk])[:max(room, 0)]
     with session() as db:
-        return [(_lead_for(db, db.get(Item, best[tk][1])).id, tk) for tk in good]
+        return [(_lead_for(db, db.get(Item, best[tk][1]), *(("news", "In the news", tk) if news else ())).id, tk) for tk in good]
 
 
 _calm: set[tuple[str, str]] = set()      # looked up today and not wild, traded or dear enough
 _worth = lambda it: ((it.triage or {}).get("novelty") or 0) * ((it.triage or {}).get("materiality") or 0)
 
 
-def _lead_for(db: Any, it: Item, kind: str = "filing", theme: str = "Company filing") -> Lead:
+def _lead_for(db: Any, it: Item, kind: str = "filing", theme: str = "Company filing", ticker: str = "") -> Lead:
     """The lead triage made of this item, or one made now."""
     ld = db.scalars(select(Lead).where(Lead.item_id == it.id)).first()
     if ld is None:
         tr = it.triage or {}
-        ld = Lead(item_id=it.id, tickers=[it.meta["ticker"]], theme=tr.get("driver") or theme, signal_kind=kind, priority=_worth(it), urgency="now", status="reviewed",
+        ld = Lead(item_id=it.id, tickers=[ticker or it.meta["ticker"]], theme=tr.get("driver") or theme, signal_kind=kind, priority=_worth(it), urgency="now", status="reviewed",
                   summary=tr.get("reason") or "")
         db.add(ld)
         db.flush()

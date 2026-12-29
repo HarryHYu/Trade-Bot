@@ -400,3 +400,11 @@ readers' live record and nobody may pick from that by hand; the readers now get 
 **Guess:** the named ones do about 0.5% worse in five sessions. **What follows:** worse by 1% or more with at least 25 on each side: such reasons no longer count as a reason (both readers are asked again without them, tried on old cases first). Anything else: nothing changes. Nothing is closed or left out by hand until then.
 
 **Seen right after the words were fixed:** of the eight buys both readers have agreed on since 24 December, seven name such a reason (all but Surgery Partners). So the rest may stay too small. If it has fewer than 25 cases, only the named ones are looked at, against zero, and nothing follows from it beyond the main plan for the readers' buys above.
+
+**Answered on 29 December 2026, 00:10 UTC, on the old blind readings** (the plan above allowed old cases first): 897 buys both readers wanted, 216 of them with one of the words above. Named +0.61% against the day's average, the rest +0.69%, difference -0.07% (t -0.1).
+So the guess was wrong and nothing follows: such reasons are neither punished nor removed, and the count planned for 80 buys or 30 June 2027 is dropped. "Tax selling" alone was -1.88% (31 cases, t -1.4).
+
+## Headlines about jumpy shares get places in the readers' queue (from 29 Dec 2026)
+
+Readers' prompt, rule for a trade, limits and yardstick stay as written above. Only the mix of what is read changes (`jumpy_news.md`). The look at 40 and 80 live shorts is made for all of them together, and once for headline shorts and filing shorts apart; if headline shorts are
+below zero after costs at 30 closed trades, their places go back to the ordinary queue.

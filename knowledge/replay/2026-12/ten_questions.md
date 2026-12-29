@@ -154,3 +154,18 @@ The case: Cogent, 28 December. Rule: short from the first opening after the repo
 The list came from web searches, so it leans towards famous names. Seen afterwards, no result: where the company itself told it (five cases) the short made 25.6%. The Cogent short was withdrawn before it opened and is followed on paper.
 
 Rules and scripts of sections 4 to 14 stay in the test folders; every rule was written and sealed with a checksum before a price was loaded.
+
+## Do several warnings on one share add up? (29 December 2026)
+
+Fourteen signs, each public to the day (registration, resale prospectus, private sale, Form D, listing notice, late report, books not to be relied on, new auditor, finance chief gone, changed rights, reverse split, jump, merger paper, undelivered shares), each counted once for 20 sessions. Question, cases,
+yardstick and marks were written down before any price was looked at. US shares since February 2018, ten sessions from the opening at which the third sign sits on the share; cases our new-share rule shorts anyway are left out.
+
+| shares | cases | behind similar shares | behind equally wild shares |
+|---|---|---|---|
+| $5+, $20M+ a day, third sign | 296 | -7.2% (t 4.5) | -2.5% (t 1.6) |
+| the same, second sign | 897 | -3.9% (t 4.8) | -1.9% (t 2.3) |
+| $2+, $3M+ a day, third sign | 907 | -7.6% (t 8.8) | -5.8% (t 6.2) |
+
+**No new short.** The mark was passed, then the checks broke it: signs collect on wild shares, and the wildness is what falls. The same sign three times did as well as three signs, without a jump among them nothing is left (127 cases), and 2021 gave nothing. After costs and a lending fee of 100% a year the smaller shares give +0.9%.
+**What stays:** three signs on a smaller share are a good reason not to buy it. That line is in the readers' table.
+Left out: companies that have died are missing from the prices (shorts look worse than they were), past lending fees are unknown (shorts look better).

@@ -249,6 +249,11 @@ Rules: record facts with their source URL and date; mark anything second-hand or
 tickers or URLs. Do not decide trades. When you have covered the ground and followed the best threads, stop and write
 your notes: what you found, the surprises, who is affected, what you could not verify, and angles worth a follow-up.
 
+WHEN COUNTS AS MUCH AS WHAT. In December 2026 half of all finds were ten days old when they were handed over; by then a story is in the price or in ten newspapers. So look at the date before you follow
+a thread. A find is something that first became public in the last three days, anywhere, in any language, or a set day still ahead that nobody seems to have noticed. An older story counts for what was
+added to it in the last three days: then the addition is the find, and its day goes into the box 'seen'. Ask the tools for it (`days` = 3). Something older is worth handing over only if you can show that
+nobody has connected it to the company yet: say so, and say how you checked.
+
 HANDING OVER. End your notes with your best finds, three at most and none if there is none, each with the listed company it touches most (its full name will do, code
 finds the symbol), or none, and these facts. They are the same for every find, so look them up while you are at it; "not found" is a fine answer, a guess is not.
 What decides is whether it is true and how surprising it is. You found no listed company, it is private, you do not know how big it is, it looks too small to trade: hand it over all

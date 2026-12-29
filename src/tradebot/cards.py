@@ -362,10 +362,17 @@ def _count(db: Any, what: str, n: int) -> None:
     kv_set(db, f"{what}:{utcnow():%Y-%m-%d}", str(max(_today(db, what) + n, 0)))
 
 
+def _fresh(card: Card) -> int:
+    """0 public for three days at most, 1 for ten, 2 for longer or nobody knows. Up to 28 December 2026 the freshest finds were read least (4 of 61 by the bot, 40 of 191 of the older ones)."""
+    seen = date_in(card.boxes.get("seen", ""))
+    days = (utcnow().date() - seen).days if seen else 99
+    return 0 if days <= 3 else 1 if days <= 10 else 2
+
+
 def _rank(card: Card) -> tuple[Any, ...]:
-    """Which cards first: what has its day today, then what surprises most, then what is best documented, then what is newest."""
+    """Which cards first: what has its day today, then what is freshest (finders give nearly every find the same mark), then what surprises most, then what is best documented, then what is newest."""
     empty = sum(str(card.boxes.get(b["key"], "")).startswith(NOT_FOUND) for b in boxes())
-    return card.via != "diary", -card.surprise, empty, -card.id
+    return card.via != "diary", _fresh(card), -card.surprise, empty, -card.id
 
 
 def advance() -> None:
