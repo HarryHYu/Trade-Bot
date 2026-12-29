@@ -25,7 +25,7 @@ def test_the_readers_and_the_research_see_the_table_the_scouts_do_not():
     assert table.count("\n") == len(ROWS) and table.split("\n")[1].startswith(ROWS[0]["id"] + ": ") and "None cases" not in table and "[[" not in table
     assert knowledge.with_counts(cards.READ_SYSTEM).startswith(cards.READ_SYSTEM) and knowledge.with_counts("x").endswith(table)
     assert not any("WHAT WE COUNTED" in str(v) for m in (explore,) for k, v in vars(m).items() if k.isupper())        # they are to find what nobody has counted yet
-    assert "WHAT WE COUNTED" in next(q["ask"] for q in cards.questions() if q["key"] == "before")
+    assert "WHAT WE COUNTED" in next(q["ask"] for q in cards.questions("counted") if q["key"] == "before")
 
 
 @pytest.mark.parametrize("content", ["", "counted: []\n", "counted: [nonsense, {id: a}]\n"])

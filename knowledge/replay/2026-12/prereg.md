@@ -434,3 +434,61 @@ Short from the next opening, against 40 look-alikes, five and twenty sessions.
 **Passed:** at least 60 cases, -2.5% or worse in five sessions or -5% in twenty, t of -2.5 or stronger, both halves (to 2023, since 2024) below zero.
 My guess: nothing in five sessions; a little in twenty, because companies that stop trials are weak in any case. The control is the same companies' other changes
 of the register (trials that go on).
+
+### Result of the gate test, and the test that follows from it (29 December 2026, 00:44 UTC, written before the second round was started)
+
+Failed: both readers wanted 2 of 30 winners (both the right way) and 0 of 30 look-alikes. One of the two wanted 7 times, always the right way, never a look-alike.
+Their chances lay between 0.50 and 0.55 for nearly everything (middle 0.51), for winners and look-alikes alike. In the 4,095 older blind cases, read with the short prompt, both wanted 30%.
+
+**Second round, same 60 cards, new readers, two arms with two readers each:** (S) the short prompt and short form that filings are read with; (Q) the prompt and form for
+finds with the nine questions, but without the table of what we counted. Same mark: at least 8 of 30 winners wanted by both the right way, at most 3 of 30 look-alikes.
+- S passes: finds are read with the short prompt as filings are; the nine questions are asked after the decision and only for the record.
+- S fails and Q passes: the table leaves the readers of finds (scouts' and research prompts are not touched).
+- Both pass: the one with the larger (winners the right way minus three times look-alikes).
+- Neither: the form is not the reason, nothing changes, and the note says so.
+Weakness known beforehand: whoever wrote the winners' cards knew which way they went, so the direction is easier to guess than in life. That is the same for all arms; it
+makes the comparison fair and the level too good.
+
+**Result of the second round (00:50 UTC).** Wanted by both readers, of 30 winners and 30 look-alikes:
+
+| | winners, all the right way | look-alikes | single answers that wanted it (of 60 and 60) |
+|---|---|---|---|
+| nine questions and our table (as it ran live) | 2 | 0 | 7 / 0 |
+| nine questions, no table | 7 | 0 | 16 / 5 |
+| short form, as for filings | **10** | 2 | 22 / 8 |
+
+The short form passes (8 and 3 asked). The questions without the table miss the mark by one winner, with no look-alike at all: the difference between these two is noise, the difference
+to the table is not. So the mark decides, and what speaks for the short form besides is its record: 1,134 old cases wanted by both, +1.3% in five sessions against similar shares.
+**Why the table did harm:** it says what a KIND of event does on average, and that is nearly always nothing. The readers took "nothing on average" as "nothing here" and the code then
+asked for a special fact before it allowed a trade. But the 1,134 cases that earned something were of just these kinds. An average of nothing is no reason against one case of it.
+In the test of 28 December the wish to trade had already fallen from 18 to 11 of 320 answers with the table. It stood in the output and I did not look at it.
+Small faults: one reader shortened three sentences of an earlier evening after opening the next (verdicts unchanged), one saw five answers of the other after its own were final.
+
+### Does the short form earn anything on ordinary finds? (written 29 December 2026, 00:48 UTC, before any answer; arm Q of the round above was still being read)
+
+Short form after its round: 10 of 30 winners wanted by both, all the right way, 2 of 30 look-alikes. Passed. But winners were chosen by hindsight. So the form exactly as it will run
+(`cards.read_form`, "why not" asked after the verdict) reads 290 old finds of the desk, November to 16 December 2026: the 160 of the first table test and the 130 of the second,
+whose prices nobody has looked at. Two new readers, in order of time, no look-ups.
+Measured: finds wanted by both, against the 40 most alike shares, five sessions from the next opening, with the live limits, the live stop (3.5 ranges, at closing prices) and costs
+(`tests/timid3.py`, written before). Days resampled.
+- The whole 90% range below zero: finds go back to the long form, and nothing else of today changes.
+- Anything else: the short form stays, half size as now, and is judged on live trades like the readers' longs (80 and 160 trades).
+- Also written down: how many are wanted (the readers of filings wanted 30%), longs and shorts apart, and the same for ten sessions.
+
+**Result (00:55 UTC), all 290 answered twice.** Wanted by both 29 (10%), by one 12, by none 249. Seven of the 29 lie outside the live limits (price, turnover) and are not counted.
+
+| wanted by both, after costs, against 40 alike | 5 sessions | 10 sessions |
+|---|---|---|
+| all | -4.1% (22; 90% range -11.8 to +3.0), 41% right | -4.2% (19; -12.3 to +5.8) |
+| longs | -5.9% (12; -7.8 to -2.0), 25% right | -6.6% (11; -8.4 to -2.5) |
+| shorts | -1.9% (10; -17.1 to +10.7), 60% right | -0.8% (8; -23.6 to +14.9) |
+| wanted by none | -0.2% (201; -1.5 to +1.2) | -0.1% (175; -3.1 to +1.8) |
+
+By the rule: the range includes zero, so the short form stays at half size and is judged live. That is all this shows. **It is no sign that the finds earn anything: the average is negative**, and one
+short (BNAI, -64%) and one long (ABEO, -44%) make much of it. Ten percent wanted, not thirty: most old finds were bare headers of filings without a figure, and the readers said so ("unproven").
+The longs look bad. They are 12, on few days (seven of them on 6 November), and were looked at apart only as a side question, so they decide nothing here.
+Two of the 29 were marked as known by a reader; without them -4.4% (20).
+
+**Written now, before any live trade read the short way:** besides 80 and 160 trades for all, the LONGS from finds are judged by themselves at 40 closed: whole 90% range below zero, and finds are no
+longer bought, only sold short; anything else, no change. No size goes up before 80, whatever the average says.
+Eight of the 290 (3%) carried the ticker of another company with a similar name (REI for Riley Permian, COGT for Cognition, BLZE, NXT, IMNM, APPS, ANAB, NAVI); the readers noticed each one.

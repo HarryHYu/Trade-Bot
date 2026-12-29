@@ -94,7 +94,7 @@ def update(max_new: int = 150) -> int:
             sign = lambda r: 1 if r["direction"] == "long" else -1
             if p.get("thin") and p.get("thesis") in money:          # orders of $40 to $100: the least fee makes them two or three times as dear as the 0.6% of the tests
                 o = o | dict(cost=round(max(o["cost"], 100 * simbroker.round_trip(p["ticker"], *money[p["thesis"]])), 2))
-            new.append(dict(id=did, ticker=p["ticker"], source="" if p.get("lane") else src.get(ref, ""), **({"lane": p["lane"], "via": p.get("via")} if p.get("lane") else {}), **({"thin": True} if p.get("thin") else {}), side=sign(p["a"]) if p.get("agreed") else 0, swing=p.get("swing"),
+            new.append(dict(id=did, ticker=p["ticker"], source="" if p.get("lane") else src.get(ref, ""), **({"lane": p["lane"], "via": p.get("via"), "form": p.get("form", "counted")} if p.get("lane") else {}), **({"thin": True} if p.get("thin") else {}), side=sign(p["a"]) if p.get("agreed") else 0, swing=p.get("swing"),
                             traded=filled.get(p.get("thesis")) == o["day"],         # one that was bought a day late is not the trade that is scored here
                             p=round((p["a"]["p_beat_5d"] + p["b"]["p_beat_5d"]) / 2, 4),
                             score=round(sum((r["p_beat_5d"] - .5) * sign(r) for r in (p["a"], p["b"])) / 2, 4),
@@ -172,8 +172,10 @@ def card_lines(rows: list[dict[str, Any]] | None = None) -> list[str]:
                       ("passed on by Sonnet or Opus", [r for r in mine if r.get("via") in ("sonnet", "opus")])):
         if sub:
             out.append(f"  {name}: {len(sub)}, {beat(sub):.0%} right")
-    if t := trades(mine):
-        out.append(f"  traded: {t['n']} on {t['days']} days, {t['right']:.0%} right, {t['mean']:+.1f}% each (90% range {t['low']:+.1f} to {t['high']:+.1f})")
+    brief = [r for r in mine if r.get("form") == "short"]
+    for name, sub in (("traded, read the short way (judge at 80, then 160: prereg.md, gate test)", brief), ("  of these the buys (judge at 40)", [r for r in brief if r["side"] > 0]), ("traded, read with the nine questions first", [r for r in mine if r.get("form") != "short"])):
+        if t := trades(sub):
+            out.append(f"  {name}: {t['n']} on {t['days']} days, {t['right']:.0%} right, {t['mean']:+.1f}% each (90% range {t['low']:+.1f} to {t['high']:+.1f})")
     return out
 
 

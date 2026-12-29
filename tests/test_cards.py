@@ -32,7 +32,7 @@ def answer(form, cid, **k):
     case = form.model_fields["cases"].annotation.__args__[0]
     base = {q["key"]: f"answer to {q['key']} with 12%" for q in cards.questions()} | dict(
         id=cid, theme="glue", driver="glue plant burned down", already_priced="no", should_happen="CartonCo cuts its delivery forecast by a tenth or more", by_date=DAY(20), p_happens=.6,
-        falsifier="CartonCo says it has a second supplier", direction="short", count_says="for", this_time="", p_beat_5d=.62, exp_move_5d_pct=6, conviction=3, horizon_sessions=8, stop_kind="none", stop_fact="", trade=True, why="w")
+        falsifier="CartonCo says it has a second supplier", reason_fails_if="CartonCo says it has a second supplier", direction="short", count_says="for", this_time="", p_beat_5d=.62, exp_move_5d_pct=6, conviction=3, horizon_sessions=8, stop_kind="none", stop_fact="", trade=True, why="w")
     return case(**(base | k))
 
 
@@ -61,7 +61,10 @@ def get(i):
 def test_every_box_and_question_has_what_it_needs():
     assert all(b["must"] in ("url", "date", "number", "sourced", "text") and b["ask"] for b in cards.boxes()) and len({b["key"] for b in cards.boxes()}) == len(cards.boxes())
     assert all(q["key"].isidentifier() and q["ask"] and q["because"] for q in cards.questions())
-    order = list(cards.read_form().model_fields["cases"].annotation.__args__[0].model_fields)
+    order = list(cards.read_form(form="short").model_fields["cases"].annotation.__args__[0].model_fields)
+    tested = list(readers.Read.model_fields)
+    assert order == [*tested, "stop_kind", "stop_fact"] and order.index("should_happen") > order.index("trade")      # what is asked after the verdict cannot change it
+    order = list(cards.read_form(form="counted").model_fields["cases"].annotation.__args__[0].model_fields)
     asked = [q["key"] for q in cards.questions()]
     assert order[1:1 + len(asked)] == asked and order.index("trade") > order.index("stop_fact") > order.index(asked[-1])      # answers first, verdict last
     import anthropic
@@ -643,7 +646,7 @@ def test_both_readers_answer_everything_and_agreement_becomes_a_trade(desk, monk
         assert t.meta["source"] == "cards" and t.meta["enter"] == "next_open" and t.meta["claim"]["by"] == DAY(20) and t.meta["claim"]["p_happens"] == .6 and t.direction == "short"
         assert db.rules_todo(s) == {str(t.id): 0}                                  # the order is not lost by a restart
         d = s.scalars(db.select(db.Decision).where(db.Decision.kind == "card_read")).one().payload
-        assert d["agreed"] and d["via"] == "free" and d["holes"] == {} and d["a"]["money"]
+        assert d["agreed"] and d["via"] == "free" and d["holes"] == {} and d["a"]["why"]
         assert not s.scalars(db.select(db.Decision).where(db.Decision.kind == "read_twice")).all()       # the readers' live test stays what it was
     assert get(i).status == "traded" and get(i).thesis_id == made[0] and [p for p, _ in desk["calls"]].count("reader_card_a") == 1
     assert cards.read() == []
@@ -710,10 +713,12 @@ def test_the_tested_readers_money_is_not_touched(desk, monkeypatch):
     monkeypatch.setattr(readers, "_cfg", lambda: {"max_per_day": 40, "max_per_run": 10})
     monkeypatch.setattr(cards, "utcnow", lambda: dt.datetime(2026, 12, 28, 7, 30))        # 02:30 in New York: three more runs today
     assert cards._room(cards._cfg() | {"max_per_run": 50, "max_per_day": 99}) == int((5 - 30 * cards.COST_READ) / cards.COST_CARD)
-    monkeypatch.setattr(cards.budget, "left", lambda g=None: 1.0)
+    monkeypatch.setattr(cards.budget, "left", lambda g=None: .5)
     assert cards._room(cards._cfg()) == 0
     monkeypatch.setattr(cards, "utcnow", lambda: dt.datetime(2026, 12, 28, 22, 0))        # after the last one
-    assert cards._room(cards._cfg()) == int(1.0 / cards.COST_CARD)
+    assert cards._room(cards._cfg()) == int(.5 / cards.COST_CARD) > int(.5 / cards.COST_LONG)
+    monkeypatch.setattr(cards, "_form", lambda: "questions")
+    assert cards._room(cards._cfg()) == int(.5 / cards.COST_LONG)
 
 
 def test_a_stock_we_hold_is_not_read_again(desk, monkeypatch):
@@ -842,9 +847,10 @@ def test_a_no_from_opus_without_a_fact_is_asked_again():
 
 
 def test_a_card_answer_that_only_names_the_share_price_is_sent_back():
-    r = answer(cards.read_form(), "C1", falsifier="The stock closes below $4.56 within two weeks", should_happen="Shares rally above $6 as sellers stop")
-    said = " ".join(cards.faults(r, {}))
-    assert "falsifier: that is only this share's price" in said and "should_happen: that is only this share's price" in said
+    for form, field in (("short", "reason_fails_if"), ("questions", "falsifier"), ("counted", "falsifier")):
+        r = answer(cards.read_form(form=form), "C1", **{field: "The stock closes below $4.56 within two weeks"}, should_happen="Shares rally above $6 as sellers stop")
+        said = " ".join(cards.faults(r, {}))
+        assert f"{field}: that is only this share's price" in said and "should_happen: that is only this share's price" in said
 
 
 def test_opus_answers_to_our_own_count_too():
@@ -883,7 +889,7 @@ def test_what_the_note_said_about_our_count_is_not_written_over(monkeypatch):
     ("none: a dam breaks. Vale fell 24% in January 2019", "none_fits", True), ("nordic_notice fits. It then fell 3%", "for", True),
     ("nordic_notice is near, but the size differs. It then fell 3%", "none_fits", False), ("None fits: a dam breaks. Vale fell 24% in 2019", "for", False)])
 def test_no_line_fits_may_be_said_in_other_words(before, says, fine):
-    assert (cards.faults(answer(cards.read_form(), "C1", before=before, count_says=says), {}) == []) == fine
+    assert (cards.faults(answer(cards.read_form(form="counted"), "C1", before=before, count_says=says), {}) == []) == fine
 
 
 def test_sonnet_passes_on_with_a_fact_or_the_idea_gets_a_card(desk, monkeypatch, tmp_path):
@@ -939,6 +945,9 @@ def test_cards_are_scored_apart_from_the_readers(monkeypatch):
     monkeypatch.setattr(ledger, "load", lambda name: rows + mine)
     text = scoreboard.summary()
     assert "8 ideas scored so far" in text and "Finds read on cards: 3" in text and "found without an assignment: 1, 100% right" in text
+    mine[:] = [dict(rows[0], id=200 + i, day=f"2026-12-{10 + i % 2}", move=9.0 if i < 12 else -9.0, side=1, lane="cards", via="free", form="short" if i < 12 else "counted") for i in range(24)]
+    text = scoreboard.summary()
+    assert "traded, read the short way (judge at 80, then 160: prereg.md, gate test): 12 on" in text and "of these the buys (judge at 40): 12 on" in text and "traded, read with the nine questions first: 12 on" in text
 
 
 @pytest.mark.parametrize("said,rows,symbol", [
@@ -998,7 +1007,7 @@ def test_a_refusal_by_yahoo_is_said_and_not_taken_for_an_unknown_company(monkeyp
 
 
 def test_nobody_trades_against_our_own_count_without_a_fact_that_makes_this_case_different():
-    form = cards.read_form()
+    form = cards.read_form(form="counted")
     say = lambda **k: [x.split(":")[0] for x in cards.faults(answer(form, "C1", **k).model_copy(), {})]
     assert say() == [] and say(count_says="nothing", trade=False, stop_kind="odds", stop_fact="the count says 0.1% in 5,646 cases") == []
     assert say(count_says="nothing") == say(count_says="against", this_time="this time it is really much bigger than usual") == ["this_time"]
@@ -1016,3 +1025,28 @@ def test_an_order_that_was_called_off_is_not_shown_as_a_trade(tmp_path):
                 s.add(db.Proposal(thesis_id=i, symbol=f"T{i}", side="buy", qty=1, entry_ref_price=1, notional=1, state=state, client_order_id=f"{i}{n}", note="a sceptic found the hole" if state == "canceled" else ""))
     with db.session() as s:
         assert cards.stopped(s, s.scalars(select(db.Card)).all()) == {81: "a sceptic found the hole"}
+
+
+@pytest.mark.parametrize("form", ["short", "questions", "counted"])
+def test_every_way_of_reading_ends_in_a_trade_and_only_one_shows_our_table(desk, monkeypatch, form):
+    """29 December 2026: with the table of our counts both readers wanted 2 of 30 finds that were about to jump, without it 10. An average of nothing for a KIND of event is no reason against this one."""
+    real = cards._cfg
+    monkeypatch.setattr(cards, "_cfg", lambda: real() | {"form": form})
+    assert ("WHAT WE COUNTED" in cards.read_system()) == (form == "counted") and (cards.read_system() == readers.SYSTEM) == (form == "short")
+    assert any("WHAT WE COUNTED" in q["ask"] for q in cards.questions(form)) == (form == "counted")
+    fields = cards.read_form().model_fields["cases"].annotation.__args__[0].model_fields
+    assert ("count_says" in fields) == (form == "counted") and ("money" in fields) == (form != "short") and list(fields)[-1] == ("stop_fact" if form == "short" else "why")
+    i = ready()
+    monkeypatch.setattr(cards, "claude", lambda: Reader(desk))
+    made = cards.read()
+    with db.session() as s:
+        t = s.get(db.Thesis, made[0])
+        assert t.meta["claim"]["by"] == DAY(20) and t.kill_criteria == ["CartonCo says it has a second supplier"] * 2 and t.mechanism and ("count_says" in t.meta) == (form == "counted")
+    assert get(i).status == "traded"
+
+
+def test_a_no_still_needs_a_fact_in_the_short_form(desk, monkeypatch):
+    form = cards.read_form(form="short")
+    say = lambda **k: [x.split(":")[0].split(" ")[0] for x in cards.faults(answer(form, "C1", **k), {})]
+    assert say() == [] and say(trade=False) == ["stop_kind"] and say(trade=False, stop_kind="old", stop_fact="known for long") == ["stop_fact"]
+    assert say(trade=False, stop_kind="old", stop_fact="in the paper since 3 November") == [] and say(reason_fails_if="") == ["reason_fails_if"]

@@ -30,8 +30,16 @@ def _t(x: Any, n: int = 160) -> str:
     from .feed import public
     from .telegram import redact
     s = " ".join(re.sub(r"(?i)(?:https?|ftp)://\S+|www\.\S+|[^\s@]+@[^\s@]+\.\w+", "", redact(public(str(x or "")))).split())
-    s = s if len(s) <= n else s[:n].rsplit(" ", 1)[0] + " ..."
+    if len(s) > n:
+        s = s[:n].rsplit(" ", 1)[0]
+        s = (s[:s.rfind("(")] if s.rfind("(") > max(s.rfind(")"), n // 2) else s).rstrip(" ,;:.") + " ..."     # half a remark in brackets says nothing
     return re.sub(r"([\\`*_\[\]<>|~#@])", r"\\\1", s).replace("\\@", "@\u200b")
+
+
+def _half(x: str, n: int = 170) -> str:
+    """The second half of a sentence: it goes on in small letters and ends with one full stop."""
+    s = _t(re.sub(r"^(The|A|An|Its?|This|That|These|Those)\b", lambda m: m[0].lower(), x.strip()), n)
+    return s if s.endswith("...") else s.rstrip(".") + "."
 
 
 def _entry(head: str, *lines: str) -> str:
@@ -140,7 +148,7 @@ def _owns() -> list[str]:
         right = (said or {}).get("right_if") or claim.get("should")
         out.append(_entry(f"**{_when(claim['by']) + ': ' if claim.get('by') else ''}{_t(market.called(x['symbol']))}**, ${abs(val):,.0f} that it {_bet(q < 0)}, now {_plus(float(x['unrealized_pl']))}",
                           _t(said["why"] if said else (th.driver if th else ""), 220),
-                          (f"Right if {_t(right, 170)}." if right else "") + (f" {claim['p_happens']:.0%} sure." if claim.get("p_happens") else ""),
+                          (f"Right if {_half(right)}" if right else "") + (f" {claim['p_happens']:.0%} sure." if claim.get("p_happens") else ""),
                           f"Did this kind of reason work before? **{_cap(_t(plain.verdict(said)[1]))}**" if said else ""))
     return [*out, ""]
 

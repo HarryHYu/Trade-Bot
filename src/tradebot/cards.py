@@ -3,7 +3,7 @@
   1. every find goes on a card with the same boxes (config/flow.yaml),
   2. code fills in what code can look up, and an empty box is sent back once to be looked up; what nobody finds is marked NOT FOUND and the card goes on,
   3. if more cards are ready than can be read, they are compared side by side and the best are read first,
-  4. two readers answer the same questions in the same order before they decide anything,
+  4. two readers fill in the same form in the same order (cards.form in flow.yaml says which),
   5. an answer with a hole in it is sent back once with the list of holes,
   6. "no" needs a fact or a number, and a refused idea is followed on paper like a trade.
 
@@ -35,7 +35,7 @@ OPEN = ("new", "looking", "ready")
 STALE = "public since"
 NOT_FOUND = "NOT FOUND"
 AGAIN, FAILED = "one look-up failed", "the readers failed on it once"
-COST_READ, COST_CARD = 0.05, 0.13           # dollars for both readers together, a case of the tested readers and a card
+COST_READ, COST_CARD, COST_LONG = 0.05, 0.07, 0.13           # dollars for both readers together: a case of the tested readers, a card read the short way, one with the questions first
 _busy, _add = threading.Lock(), threading.Lock()
 
 
@@ -52,8 +52,9 @@ def boxes() -> list[dict[str, Any]]:
     return _flow().get("boxes") or []
 
 
-def questions() -> list[dict[str, Any]]:
-    return _flow().get("questions") or []
+def questions(form: str = "") -> list[dict[str, Any]]:
+    """`ask_counted` instead of `ask` only when the readers have our table in front of them."""
+    return [q | ({"ask": q["ask_counted"]} if form == "counted" and "ask_counted" in q else {}) for q in _flow().get("questions") or []]
 
 
 # ---------- the boxes ----------
@@ -667,30 +668,44 @@ class _Chances(Clamped):
         return min(max(v / 100 if v > 1 else v, 0), 1) if isinstance(v, (int, float)) else v
 
 
-def read_form(max_days: int = 42) -> type[BaseModel]:
-    """The questions first, one field each, in the order of flow.yaml; then the verdict. A field cannot be skipped, and what is written first cannot be fitted to the verdict."""
-    old = {n: (f.annotation, f) for n, f in Read.model_fields.items()}
+def _form() -> str:
+    """short: as the tested readers of filings; questions: the nine questions first; counted: these and our table, as it was until 29 December 2026."""
+    return _cfg().get("form", "short")
+
+
+def read_system() -> str:
+    """With our table of counts in front of them both readers wanted 2 of 30 finds that were about to jump, live 1 of 47: an average of nothing for a KIND of event is no reason against
+    this one. Without it they wanted several times as many and hardly more look-alikes (knowledge/replay/2026-12/prereg.md, "gate test")."""
+    from .readers import SYSTEM
+    return SYSTEM if _form() == "short" else with_counts(READ_SYSTEM) if _form() == "counted" else READ_SYSTEM
+
+
+def read_form(max_days: int = 42, form: str = "") -> type[BaseModel]:
+    """Short: the form of the tested readers, and after the verdict what stopped them. Else the questions first, one field each, in the order of flow.yaml; then the verdict."""
+    old, form = {n: (f.annotation, f) for n, f in Read.model_fields.items()}, form or _form()
     pick = lambda *names: {n: old[n] for n in names}
-    case = create_model("CardRead", __base__=_Chances, **pick("id"), **{q["key"]: (str, Field(description=q["ask"])) for q in questions()}, **pick("theme", "driver", "already_priced"),
-                        should_happen=(str, Field(description=SHOULD)),
-                        by_date=(str, Field(description=f"YYYY-MM-DD: the day by which it will be seen, within {max_days} days")),
-                        p_happens=(float, Field(description="0 to 1: calibrated probability that this happens by then, whatever the price does")),
-                        falsifier=(str, Field(description=FAILS)), **pick("direction"),
-                        count_says=(Literal[tuple(COUNTS)], Field(description="what the counted line you named says about YOUR direction: " + "; ".join(f"{k} = {v}" for k, v in COUNTS.items()))),
-                        this_time=(str, Field(description="only if you would trade although the count says nothing or speaks against you: the fact, with its number or date, that is true here and was not "
-                                                          "true of the usual case we counted. Else empty")),
-                        **pick("p_beat_5d", "exp_move_5d_pct", "conviction", "horizon_sessions"),
-                        stop_kind=(Literal[tuple(STOPS)], Field(description="why you would not trade it: " + "; ".join(f"{k} = {v}" for k, v in STOPS.items()))),
-                        stop_fact=(str, Field(description="the fact or number behind that, with its date; empty if you would trade")),
-                        **pick("trade", "why"))
+    by_date = (str, Field(description=f"YYYY-MM-DD: the day by which it will be seen, within {max_days} days"))
+    stops = dict(stop_kind=(Literal[tuple(STOPS)], Field(description="why you would not trade it: " + "; ".join(f"{k} = {v}" for k, v in STOPS.items()))),
+                 stop_fact=(str, Field(description="the fact or number behind that, with its date; empty if you would trade")))
+    counts = dict(count_says=(Literal[tuple(COUNTS)], Field(description="what the counted line you named says about YOUR direction: " + "; ".join(f"{k} = {v}" for k, v in COUNTS.items()))),
+                  this_time=(str, Field(description="only if you would trade although the count says nothing or speaks against you: the fact, with its number or date, that is true here and was not "
+                                                    "true of the usual case we counted. Else empty")))
+    if form == "short":
+        case = create_model("CardRead", __base__=_Chances, **(old | {"by_date": by_date}), **stops)
+    else:
+        case = create_model("CardRead", __base__=_Chances, **pick("id"), **{q["key"]: (str, Field(description=q["ask"])) for q in questions(form)}, **pick("theme", "driver", "already_priced"),
+                            should_happen=(str, Field(description=SHOULD)), by_date=by_date,
+                            p_happens=(float, Field(description="0 to 1: calibrated probability that this happens by then, whatever the price does")),
+                            falsifier=(str, Field(description=FAILS)), **pick("direction"), **(counts if form == "counted" else {}),
+                            **pick("p_beat_5d", "exp_move_5d_pct", "conviction", "horizon_sessions"), **stops, **pick("trade", "why"))
     return create_model("CardReads", cases=(list[case], ...))
 
 
 def faults(r: Any, facts: dict[str, Any], max_days: int = 42) -> list[str]:
     """Holes in an answer. Only what can be checked without an opinion."""
-    out = []
+    out, fails = [], "reason_fails_if" if hasattr(r, "reason_fails_if") else "falsifier"
     for q in questions():
-        if len((getattr(r, q["key"], "") or "").strip()) < 12:
+        if hasattr(r, q["key"]) and len((getattr(r, q["key"]) or "").strip()) < 12:
             out.append(f"{q['key']}: not answered")
     if len(r.should_happen.strip()) < 20:
         out.append("should_happen: say who does what, so that somebody else can check it")
@@ -701,14 +716,14 @@ def faults(r: Any, facts: dict[str, Any], max_days: int = 42) -> list[str]:
     d, today = date_in(r.by_date), utcnow().date()
     if d is None or not today < d <= today + dt.timedelta(days=max_days + 3):
         out.append(f"by_date: a day between {today + dt.timedelta(days=1)} and {today + dt.timedelta(days=max_days)}, as YYYY-MM-DD")
-    if len(r.falsifier.strip()) < 15:
-        out.append("falsifier: name the event that would show the reason was wrong")
-    elif price_only(r.falsifier):
-        out.append("falsifier: that is only this share's price, and the stop takes care of that. Name what somebody would do, say or publish if the REASON were wrong")
-    none = re.match(r"\W*(none|no (\w+ )?line)\b", r.before.strip(), re.I) if hasattr(r, "before") else None
-    if hasattr(r, "before") and bool(none) != (r.count_says == "none_fits"):
+    if len(getattr(r, fails).strip()) < 15:
+        out.append(f"{fails}: name the event that would show the reason was wrong")
+    elif price_only(getattr(r, fails)):
+        out.append(f"{fails}: that is only this share's price, and the stop takes care of that. Name what somebody would do, say or publish if the REASON were wrong")
+    none = re.match(r"\W*(none|no (\w+ )?line)\b", r.before.strip(), re.I) if hasattr(r, "count_says") else None
+    if hasattr(r, "count_says") and bool(none) != (r.count_says == "none_fits"):
         out.append(f"count_says is '{r.count_says}', but under 'before' you " + ("say that no line fits" if none else "name a line, or do not begin with 'none fits:'") + ": which is it?")
-    if r.trade and r.count_says in ("nothing", "against") and (len(r.this_time.strip()) < 25 or not a_fact(r.this_time)):
+    if r.trade and getattr(r, "count_says", "") in ("nothing", "against") and (len(r.this_time.strip()) < 25 or not a_fact(r.this_time)):
         out.append(f"this_time: you would trade although our count says '{r.count_says}'. Name the fact, with a number or a date, that is true here and was not true of the usual case; a good story is "
                    "none. If there is no such fact, do not trade it")
     if r.trade and r.stop_kind != "none":
@@ -764,7 +779,7 @@ def packet(card: Card) -> tuple[str, dict[str, Any]] | None:
         return None
     name, info = market.name(card.ticker), dict(q[1])
     L = [f"CASE C{card.id}  {card.ticker}  {name}", f"DECISION TIME: {utcnow():%Y-%m-%d %H:%M} UTC.", "",
-         f"THE FIND, as a cheaper model wrote it down (unverified; its lean: {card.lean}):"]
+         f"THE FIND, as a cheaper model wrote it down (unverified; its lean: {card.lean}). NOT FOUND is a gap in what we know, no reason against the idea by itself:"]
     L += [f"- {b['key']}: {card.boxes.get(b['key']) or NOT_FOUND}" for b in boxes()] + [f"- also: {x}" for x in card.boxes.get("also", [])[-12:]]
     L.append("\nLOOKED UP BY CODE:")
     d = date_in(card.boxes.get("seen", ""))
@@ -798,7 +813,7 @@ def _room(c: dict[str, Any]) -> int:
     with session() as db:
         used, mine = _today(db, "readers_used"), _today(db, "cards_used")
     keep = min(rc["max_per_day"] - used, later * rc["max_per_run"]) * COST_READ
-    return max(min(c["max_per_run"], c["max_per_day"] - mine, int((min(budget.left("readers"), budget.left()) - keep) / COST_CARD)), 0)
+    return max(min(c["max_per_run"], c["max_per_day"] - mine, int((min(budget.left("readers"), budget.left()) - keep) / (COST_CARD if _form() == "short" else COST_LONG))), 0)
 
 
 def _ask(which: str, ids: list[str], text: dict[str, str], info: dict[str, dict[str, Any]], back: str, c: dict[str, Any]) -> dict[str, Any]:
@@ -806,7 +821,7 @@ def _ask(which: str, ids: list[str], text: dict[str, str], info: dict[str, dict[
     s, form = get_settings(), read_form(c["max_days"])
     line, have = "\n" + "#" * 60 + "\n", {}
     order = ids if which == "a" else ids[::-1]
-    go = lambda model, purpose, some, extra: {r.id: r for r in claude().parse(purpose, model, with_counts(READ_SYSTEM), line.join(f"{text[i]}\n{back}{extra(i)}" for i in some), form,
+    go = lambda model, purpose, some, extra: {r.id: r for r in claude().parse(purpose, model, read_system(), line.join(f"{text[i]}\n{back}{extra(i)}" for i in some), form,
                                                                              effort=s.research_effort, max_tokens=24000).cases if r.id in some}
     try:
         have |= go(s.reader_model, f"reader_card_{which}", order, lambda i: "")
@@ -921,7 +936,7 @@ def _read(c: dict[str, Any]) -> list[int]:
                     card.boxes = {k: v for k, v in card.boxes.items() if k != "also"} | ({"also": x.boxes["also"]} if x.boxes.get("also") else {})
                     more += [(x, t) for t in since]
                 _close(card, "traded" if ok else "read", why)
-                log_decision(db, "card_read", x.id, ticker=x.ticker, via=x.via, surprise=x.surprise, agreed=ok, reason=why, swing=info[i].get("swing"), thin=ok and "thin_short" in terms(a.direction, info[i], {}), holes=holes,
+                log_decision(db, "card_read", x.id, ticker=x.ticker, via=x.via, surprise=x.surprise, agreed=ok, reason=why, form=_form(), swing=info[i].get("swing"), thin=ok and "thin_short" in terms(a.direction, info[i], {}), holes=holes,
                              empty=[b_["key"] for b_ in boxes() if str(x.boxes.get(b_["key"], "")).startswith(NOT_FOUND)], what=x.boxes.get("what", "")[:300],
                              a=a.model_dump(), b=b.model_dump(), thesis=tid)
         except Exception:
@@ -952,13 +967,13 @@ def _thesis(db: Any, card: Card, a: Any, b: Any, info: dict[str, Any], c: dict[s
     small = str(card.boxes.get("size", "")).startswith(NOT_FOUND)
     if small:                                         # nobody could say how much it is worth to the company
         exits["risk_multiplier"] = exits.get("risk_multiplier", 1.0) * c["size_unknown_multiplier"]
-    th = Thesis(lead_id=card.lead_id, ticker=card.ticker, security_type=a.theme[:64], driver=a.driver, mechanism=f"{a.money} / {a.worth}", direction=a.direction,
+    th = Thesis(lead_id=card.lead_id, ticker=card.ticker, security_type=a.theme[:64], driver=a.driver, mechanism=f"{a.money} / {a.worth}" if hasattr(a, "money") else a.why, direction=a.direction,
                 probability=(a.p_beat_5d + b.p_beat_5d) / 2, expected_move_pct=(a.exp_move_5d_pct + b.exp_move_5d_pct) / 2,
                 horizon_days=max(7, round(max(a.horizon_sessions, b.horizon_sessions) * 7 / 5)), tier="small", checks=[], catalysts=[f"{a.by_date}: {a.should_happen}"],
-                kill_criteria=[a.falsifier, b.falsifier], summary=a.why, evidence=[{"url": card.boxes.get("source"), "reads": [a.model_dump(), b.model_dump()]}],
+                kill_criteria=[getattr(r, "reason_fails_if", r.falsifier) for r in (a, b)], summary=a.why, evidence=[{"url": card.boxes.get("source"), "reads": [a.model_dump(), b.model_dump()]}],
                 meta={"source": "cards", "card": card.id, "via": card.via, "full_diligence_done": True, "no_prediction": True, "enter": "next_open", "swing": info.get("swing"),
                       "size_unknown": small, "time_stop_days": c["time_stop_days"], **terms(a.direction, info, exits), "claim": claim(a, b),
-                      "count_says": [a.count_says, b.count_says], "this_time": [a.this_time[:300], b.this_time[:300]]})
+                      **({"count_says": [a.count_says, b.count_says], "this_time": [a.this_time[:300], b.this_time[:300]]} if hasattr(a, "count_says") else {})})
     db.add(th)
     db.flush()
     log_decision(db, "thesis_opened", th.id, tier="small", ticker=th.ticker, summary=a.why, source="cards")
