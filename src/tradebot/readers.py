@@ -48,7 +48,8 @@ Probabilities must be calibrated: if you say 0.6 on ten cases, about six should 
 # Success is the reason being right, not the price moving our way. So every idea names something else than its own share price.
 _GROUP = "If the reason is only about who buys or sells (tax selling ends, shorts must cover), name the GROUP of shares in which it must be seen as well, and against what; one share alone proves nothing"
 SHOULD = ("what somebody will SEE if the reason is right and would NOT see if it were wrong, so that a stranger can check it: who does or publishes what, how much, and where it can be read. Something that "
-          "happens: 'announces no deal', or a step that comes in any case, is right nearly always and proves nothing. Not this share's price. " + _GROUP + ". Under 40 words")
+          "happens: 'announces no deal', or a step that comes in any case, is right nearly always and proves nothing. By itself it has to push this share the way YOU say: if what is likely speaks for the other side, "
+          "name the event for yours, with its honest chance. Not this share's price. " + _GROUP + ". Under 40 words")
 FAILS = "the event that would show the REASON was wrong: who does, says or publishes what. Not this share's price, the stop takes care of that. Under 30 words"
 _MOVES = r"clos\w+|close|trad\w+|fall\w*|fell|drops?|dropp\w+|ris\w+|rall\w+|rebound\w*|bounc\w+|reclaim\w*|holds?|holding|stays?|breaks?|clears?|gains?|loses?|outperform\w*|beats?|lags?|slips?|slides?|sinks?"
 _PRICE = re.compile(rf"(?i)\b(?:{_MOVES})\b.{{0,40}}?(?:\b(?:below|above|under|over|back to|past|at least)\b|[$€£¥%]|\d)|\b(?:stock|shares?|price)\b.{{0,30}}?\b(?:{_MOVES})\b")
@@ -77,6 +78,8 @@ def claim(a: Any, b: Any) -> dict[str, Any]:
     from .cards import date_in
     both = [a, b] if a.direction == b.direction else [a]        # the other one's event would speak for the opposite trade
     for r in both:
+        if getattr(r, "pushes", r.direction) != r.direction:      # by his own word it speaks for the other side or for nothing: 38 of 72 did, 26 to 28 December 2026, and "it happened" would have made a wrong reason right
+            continue
         if len(r.should_happen.strip()) >= 20 and not price_only(r.should_happen) and not no_event(r.should_happen):
             return dict(should=r.should_happen[:300], by=str(date_in(r.by_date) or ""), p_happens=round(r.p_happens, 3))       # until 29 December 2026 the average of both readers' chances, although each means an event of his own
     return {}
@@ -88,7 +91,7 @@ class Clamped(BaseModel):
     @classmethod
     def clamp(cls, v: float, info: ValidationInfo) -> float:
         lo, hi = {"p_beat_5d": (0.5, 0.97), "exp_move_5d_pct": (0, 100), "conviction": (0, 5), "horizon_sessions": (1, 30)}[info.field_name]
-        return min(max(v, lo), hi)
+        return min(max(v / 100 if info.field_name == "p_beat_5d" and v > 1 else v, lo), hi)       # 60 means 60%, not certainty
 
 
 class Read(Clamped):
@@ -156,17 +159,19 @@ def quote(ticker: str) -> tuple[list[dict[str, Any]], dict[str, Any]] | None:
         return None
     cl, fx = [x["c"] for x in b], fx_to_usd(ticker)
     dv = st.mean(x["c"] * x["v"] for x in b[-20:]) * fx
-    if dv < _cfg()["min_dollar_volume_usd"] or (cl[-1] * fx < 1 and not ticker.endswith((".AX", ".L"))):
+    cheap = cl[-1] * fx < 1 and not ticker.endswith((".AX", ".L"))
+    if dv < _cfg()["min_dollar_volume_usd"] or cheap and ("." not in ticker or cl[-1] * fx < .25):          # elsewhere a price under a dollar is usual (China Communications Construction: HK$3): there the
+                                                                                                          # turnover decides, down to where one step of the price costs more than a trade may
         return None
     rets = [z / a - 1 for a, z in zip(cl, cl[1:])]
-    return b, dict(ticker=ticker, price_usd=cl[-1] * fx, dv=dv, sessions=len(b), swing=round(st.stdev(rets[-60:]) * 100, 1))
+    return b, dict(ticker=ticker, price_usd=cl[-1] * fx, dv=dv, sessions=len(b), swing=round(st.stdev(rets[-60:]) * 100, 1), **({"cheap": True} if cheap else {}))
 
 
 def packet(cid: str, ticker: str, lead: Lead, item: Item) -> tuple[str, dict[str, Any]] | None:
     """The case text, or None when the security cannot be traded sensibly."""
     from . import market
     q = quote(ticker)
-    if q is None or q[1].get("sessions", 61) < 61:         # the readers' live test was fixed with three months of prices; finds on cards need one (Vylor, split off in October, $257M a day)
+    if q is None or q[1].get("cheap") or q[1].get("sessions", 61) < 61:         # the readers' live test was fixed with three months of prices; finds on cards need one (Vylor, split off in October, $257M a day)
         return None
     name = market.name(ticker)
     lean = {"up": "long", "down": "short"}.get((item.triage or {}).get("direction") or "", "none")

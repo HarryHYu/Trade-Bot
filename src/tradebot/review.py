@@ -52,8 +52,10 @@ def _us_day(day: dt.date) -> bool:
 
 
 def _spy_change(since: str) -> float | None:
+    """The US market since the close of that day, with what it paid out: our account is counted with its dividends too."""
     try:
-        move = ledger.last_close("SPY")[1] / ledger.close_on("SPY", since) - 1
+        day, now = ledger.last_close("SPY")
+        move = (now + ledger.paid_out("SPY", since, day)) / ledger.close_on("SPY", since) - 1
         return None if ledger.stale("SPY") else move
     except Exception:
         return None

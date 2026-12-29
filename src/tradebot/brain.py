@@ -9,13 +9,13 @@ import logging
 from typing import Literal
 
 from pydantic import BaseModel, Field
-from sqlalchemy import update
+from sqlalchemy import case, update
 
 from .cards import COUNTS, STOPS, a_fact, date_in
 from .config import get_settings
 from .db import ArmedOrder, Decision, Item, Lead, Thesis, kv_get, kv_set, log_decision, select, session, utcnow
 from .knowledge import append_lesson, profile_context, with_counts
-from .llm import claude
+from .llm import NoAnswer, claude, outage
 from .readers import FAILS, SHOULD, price_only
 
 log = logging.getLogger(__name__)
@@ -70,9 +70,11 @@ KIND_WEIGHT = {"official": 1.0, "data": 1.0, "witness": 0.9, "analysis": 0.6, "r
 def triage_pending(limit: int = 200) -> int:
     s = get_settings()
     with session() as db:
-        items = db.scalars(select(Item).where(Item.triaged.is_(False)).order_by(Item.observed_at).limit(limit)).all()
+        late = case((Item.published_at < utcnow() - dt.timedelta(hours=30), 1), else_=0)            # a search that has just been added brings hundreds of articles of last week: they wait behind this morning's news
+        items = db.scalars(select(Item).where(Item.triaged.is_(False)).order_by(late, Item.observed_at).limit(limit)).all()
     made = 0
     discards: list[tuple] = []
+    failed, answered = [], False
     for it in items:
         out = f"{it.published_at:%d %b %Y}" if it.published_at else "date unknown"
         body = (f"PUBLISHED: {out}, TODAY: {utcnow():%d %b %Y}\nSOURCE: {it.source} (tier {it.source_tier})\nTITLE: {it.title}\n"
@@ -81,7 +83,9 @@ def triage_pending(limit: int = 200) -> int:
             t = claude().parse("triage", s.triage_model, TRIAGE_SYSTEM, body, TriageOut, max_tokens=2000)
         except Exception as e:
             log.warning("triage failed on item %s: %s", it.id, e)
+            failed.append((it.id, isinstance(e, (NoAnswer, ValueError)), getattr(e, "status_code", 0) == 400 and not outage(e), str(e)))       # 400 is also "no credit left"
             continue
+        answered = True
         priority = t.novelty * t.materiality * TIER_WEIGHT.get(it.source_tier, 0.4) * KIND_WEIGHT[t.kind]
         t.odd = t.odd and len(t.odd_words.strip()) >= 5
         with session() as db:
@@ -94,8 +98,24 @@ def triage_pending(limit: int = 200) -> int:
                 made += 1
             elif t.driver and t.tickers and priority >= 0.05:
                 discards.append((t.tickers[0], t.direction, priority, t.driver, t.reason))
+    _give_up([(i, why) for i, paid, refused, why in failed if paid or refused and answered])      # not when the API takes nobody's question
     _track_discards(discards)
     return made
+
+
+_failed: dict[int, int] = {}
+
+
+def _give_up(failed: list[tuple[int, str]], tries: int = 3) -> None:
+    """An item that never gets a usable answer (refused, cut off) was asked about, and paid, every five minutes for ever, and two hundred of them kept everything newer from being read."""
+    for i, why in failed:
+        _failed[i] = _failed.get(i, 0) + 1
+        if _failed[i] >= tries:
+            with session() as db:
+                row = db.get(Item, i)
+                row.triaged, row.triage = True, {"failed": why[:200]}
+                log_decision(db, "triage_failed", i, why=why[:200])
+            _failed.pop(i)
 
 
 def _track_discards(discards: list[tuple], per_day: int = 30) -> None:
@@ -450,14 +470,14 @@ def _fact_sheet(ticker: str, item: Item) -> str:
 MAX_TRIES = 4
 
 
-def put_back(lead_id: int) -> None:
+def put_back(lead_id: int, api_down: bool = False) -> None:
     """An idea whose research broke off (API error, restart) goes back in the queue, behind the ones not tried yet."""
     with session() as db:
         lead = db.get(Lead, lead_id)
         if lead is not None and lead.status == "researching":
-            lead.notes = f"{lead.notes or ''} interrupted".strip()
-            tries = lead.notes.count("interrupted")
-            lead.status = "new" if tries < MAX_TRIES else "failed"
+            lead.notes = f"{lead.notes or ''} interrupted{' (API down)' * api_down}".strip()
+            tries = lead.notes.count("interrupted") - lead.notes.count("interrupted (API down)")        # or the first hiccup after an outage would end it
+            lead.status = "new" if tries < MAX_TRIES or api_down else "failed"      # an API that is down says nothing about the idea; after QUEUE_HOURS it goes on a card
             log_decision(db, "research_interrupted", lead_id, tries=tries)
 
 
@@ -472,8 +492,8 @@ def recover() -> None:
 def research_lead(lead_id: int, fast: bool = False) -> int | None:
     try:
         return _research_lead(lead_id, fast)
-    except Exception:
-        put_back(lead_id)
+    except Exception as e:
+        put_back(lead_id, outage(e))
         raise
 
 

@@ -3,7 +3,8 @@
 #   FINDING IS FREE. Explorers look wherever they like and bring back whatever they like. Nothing is dropped for being strange, for fitting no
 #   category, or for lacking a number. (explore.py, pulse.py; `starts` below only gives each free explorer another place to begin.)
 #   WHAT HAPPENS TO A FIND IS STRICT. Every find goes on a card with the same boxes, code looks up what code can look up, an empty box is sent back to
-#   be looked up, two readers answer the same questions in the same order, and an answer with a hole in it is sent back. (cards.py)
+#   be looked up, a reader answers the same questions in the same order and may have ONE missing fact looked up, a second one reads what the first would trade, and an answer with a
+#   hole in it is sent back. (cards.py)
 #
 # When an idea goes wrong or a big move is missed, ask which box or question would have caught it. If there is none, add one here, with the case that put it
 # there. Nothing else has to change: the forms are built from this file. Never add a limit on what may be looked at. A question informs, it does not
@@ -17,6 +18,9 @@ cards:
   max_per_day: 40                # table a read costs about half (10 cents before)
   max_lookups_per_day: 60       # was 24. On 28 December 2026 77 of 98 waiting finds had no amount because nobody got to look; out of the scouts' money: fewer finds, fuller ones
   max_lookups_passed_on: 8       # of what Sonnet and Opus pass on, which comes without boxes: apart, so that it does not use up those of the scouts' finds
+  max_facts_per_day: 24          # one question a card: the first reader names the fact that could turn his answer round, a scout looks it up, and he reads the card once more with it. The second reader
+  fact_min_chance: 0.2           # sees only what the first one would trade. Until 29 December 2026 both read everything: same answer in 69 of 72, and nobody ever asked back. Not asked when he himself
+  fact_hours: 3                  # gives the fact less than this chance to turn him round (of 30 old finds he named such a fact for 17, eleven at 0.2 or more)
   dedupe_days: 5
   wait_hours: 48                 # a card nobody had room for by then is filed as not read, which is no verdict
   look_hours: 8                  # an empty box that nobody could look up by then is marked so, and the card goes on

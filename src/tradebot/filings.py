@@ -29,6 +29,7 @@ _lock, _next, _table_lock = threading.Lock(), [0.0], threading.Lock()
 _tickers: dict[str, Any] = {}
 _liquid: dict[tuple[str, str], float] = {}
 _refused: dict[str, tuple[int, float]] = {}      # stock -> how often in a row Yahoo gave no answer about it, and when last
+_passes = [0]                                     # since the start of the process
 _asked = [0]                                      # prices asked for in this pass
 MOST_PRICES = 200                                 # a pass: after an outage hundreds are waiting, and a rush would only bring the next refusal
 MATERIAL_ITEMS = {"1.01", "1.02", "1.03", "1.05", "2.01", "2.02", "2.03", "2.04", "2.05", "2.06", "3.01", "3.02", "4.01", "4.02",
@@ -222,7 +223,7 @@ def collect(seconds: float = 170) -> int:
     cfg = load_yaml("sources.yaml").get("filings", {}) | {"watch": {x.key.upper() for x in list_active("sec_ticker")}}   # watched names have no size floor
     end, why = time.monotonic() + seconds, Counter()
     todo: dict[str, tuple] = {}
-    _asked[0] = 0
+    missed, _asked[0] = False, 0
     if market._down[0] >= 5:      # one question tells whether Yahoo is back; if not, this pass asks for no other price
         try:
             market.chart("SPY", range="1d")
@@ -236,6 +237,7 @@ def collect(seconds: float = 170) -> int:
                                              f"&owner={owner}&count=100&start={page * 100}&output=atom"))
             except httpx.HTTPError as ex:      # one busy moment at the SEC must not cost the other forms their pass
                 why[f"list of {form} unavailable ({type(ex).__name__})"] += 1
+                missed = True
                 break
             ids = [e["id"] for e in feed.entries]
             with session() as db:
@@ -245,8 +247,9 @@ def collect(seconds: float = 170) -> int:
                 m = re.match(r"(.+?) - (.+) \((\d{10})\) \((\w[\w ]*)\)$", e.get("title", ""))
                 if m and (m[1] == form or form in FORMS and m[1] in FORMS) and m[4] in ("Filer", "Issuer", "Subject"):   # S-1 also lists S-1/A
                     todo[e["id"]] = (m[1], e, m[2], m[3])
-            if len(ids) < 100 or len(fresh) < 0.9 * len(ids):      # the last page, or one that overlaps what we already have
-                break
+            if len(ids) < 100 or _passes[0] and len(fresh) < 0.9 * len(ids):      # the last page, or one that overlaps what we already have
+                break                                              # not in the first pass: a restart forgets the waiting ones, and after 21:00 UTC a page is an hour
+    _passes[0] += not missed                       # a start while the SEC is busy: the next pass is still the first
 
     def work(eid: str) -> tuple[str, str, dict[str, Any] | None]:
         a = _waiting[eid][:4]
@@ -271,6 +274,8 @@ def collect(seconds: float = 170) -> int:
                 _done[eid] = None
             elif time.monotonic() - _waiting[eid][4] < (3 if reason == FAILED else 48) * 3600:
                 continue
+            else:
+                log.warning("filing given up: %s, %s", _waiting[eid][1].get("title"), reason)
             _waiting.pop(eid)
     while len(_waiting) > 5000:
         _waiting.pop(next(iter(_waiting)))

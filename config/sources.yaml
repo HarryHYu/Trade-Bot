@@ -41,6 +41,7 @@ news_queries:
   - {q: "ban OR tariff OR \"export controls\" OR sanctions new", name: trade-rules, tier: 2}
   - {q: "\"contract award\" OR \"awarded a contract\" OR \"selected by\" government", name: contracts, tier: 2}
   - {q: "\"takeover bid\" OR \"acquisition proposal\" OR \"non-binding offer\"", name: takeovers, tier: 2}
+  - {q: "\"agrees to acquire\" OR \"to be acquired\" OR \"definitive agreement\" OR \"merger agreement\" OR \"all-cash\"", name: agreed-deals, tier: 2}
   - {q: "\"short seller\" OR \"short report\"", name: short-reports, tier: 2}
   - {q: "\"phase 3\" OR \"topline results\" OR \"FDA rejects\" OR \"complete response letter\"", name: biotech, tier: 2}
   - {q: "\"steam\" \"concurrent players\" record OR \"most played\"", name: steam-records, tier: 2}

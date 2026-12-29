@@ -59,10 +59,19 @@ _cap = lambda x: x[:1].upper() + x[1:]
 _plus = lambda x: review._usd(x) if round(x) else "$0"
 
 
+def _began(db: Any) -> dt.datetime:
+    """When the account began. What was traded before a reset belongs to another one."""
+    from .db import kv_get
+    return dt.datetime.fromisoformat(kv_get(db, "sim_reset_at", "") or kv_get(db, "sim_reset_day", "") or "2000-01-01")
+
+
+_made = lambda p: float(p["unrealized_pl"]) + p.get("paid", 0.0)            # with its dividends and borrowing fees: on the day a fund pays, its price falls by as much
+
+
 def _closed_trades() -> list[tuple[float, float]]:
     """(profit in dollars, in per cent of what was put in) of every finished trade, without the market hedge."""
     with session() as db:
-        rows = db.scalars(select(Proposal).where(Proposal.state == "closed", Proposal.role == "main", Proposal.pnl_usd.is_not(None), Proposal.fill_price.is_not(None))).all()
+        rows = db.scalars(select(Proposal).where(Proposal.filled_at >= _began(db), Proposal.state == "closed", Proposal.role == "main", Proposal.pnl_usd.is_not(None), Proposal.fill_price.is_not(None))).all()
         return [(p.pnl_usd, 100 * p.pnl_usd / (p.fill_price * p.qty)) for p in rows if p.symbol != hedge.symbol() and p.fill_price and p.qty]
 
 
@@ -82,13 +91,14 @@ def _now() -> list[str]:
     a = get_broker().account()
     eq, start = float(a["equity"]), get_settings().sim_starting_cash
     gain, done = eq - start, _closed_trades()
-    open_ = sum(float(p["unrealized_pl"]) for p in get_broker().positions())
+    held = get_broker().positions()
+    open_, guard = sum(_made(p) for p in held if p["symbol"] != hedge.symbol()), hedge.result(held) if get_settings().broker == "sim" else sum(_made(p) for p in held if p["symbol"] == hedge.symbol())
     over = sum(x for x, _ in done)
-    parts = f"open bets {_plus(open_)}, {len(done)} finished {_plus(over)}, fees and the rest {_plus(gain - open_ - over)}"
+    parts = f"open bets {_plus(open_)}, {len(done)} finished {_plus(over)}, " + (f"the bet against the market {_plus(guard)}, " if guard else "") + f"fees and the rest {_plus(gain - open_ - over - guard)}"
     out = [_headline(gain, done), "", f"- Pretend money: **${eq:,.0f}** of ${start:,.0f}, so {_bold(gain)} ({parts})"]
     ny = ZoneInfo("America/New_York")
     with session() as db:
-        first = db.scalar(select(func.min(Proposal.filled_at)))
+        first = db.scalar(select(func.min(Proposal.filled_at)).where(Proposal.filled_at >= _began(db)))
         since = utcnow() - dt.timedelta(days=5)
         acts = [(when.replace(tzinfo=dt.UTC).astimezone(ny).date(), kind) for p in db.scalars(select(Proposal).where(Proposal.role == "main", (Proposal.filled_at >= since) | (Proposal.closed_at >= since)))
                 for when, kind in ((p.filled_at, "in"), (p.closed_at if p.fill_price else None, "out")) if when and when >= since]
@@ -151,7 +161,7 @@ def _owns() -> list[str]:
     for x, _, th, said, claim in held:
         q, val = float(x["qty"]), at(x)
         right = (said or {}).get("right_if") or claim.get("should")
-        out.append(_entry(f"**{_when(claim['by']) + ': ' if claim.get('by') else ''}{_t(market.called(x['symbol']))}**, ${abs(val):,.0f} that it {_bet(q < 0)}, now {_plus(float(x['unrealized_pl']))}",
+        out.append(_entry(f"**{_when(claim['by']) + ': ' if claim.get('by') else ''}{_t(market.called(x['symbol']))}**, ${abs(val):,.0f} that it {_bet(q < 0)}, now {_plus(_made(x))}",
                           _t(said["why"] if said else (th.driver if th else ""), 220),
                           (f"Right if {_half(right)}" if right and _half(right) else "") + (f" {claim['p_happens']:.0%} sure." if claim.get("p_happens") else ""),
                           f"Did this kind of reason work before? **{_cap(_t(plain.verdict(said)[1]))}**" if said else ""))
@@ -255,7 +265,7 @@ def _ideas(days: int = 7) -> list[str]:
     return [*(rows or ["None this week."]), ""]
 
 
-VIA = {"free": "found by a scout without an assignment", "link": "two facts put together", "sonnet": "passed on by Sonnet", "opus": "passed on by Opus", "diary": "from our diary"}
+VIA = {"free": "found by a scout without an assignment", "link": "two facts put together", "paper": "from the reader of the whole day's news", "sonnet": "passed on by Sonnet", "opus": "passed on by Opus", "diary": "from our diary"}
 
 
 def _diary() -> list[str]:
@@ -272,7 +282,7 @@ def _found(days: int = 3) -> list[str]:
     """What the scouts brought back, oddest first, and how far it got."""
     f = cards.funnel()
     now = f["now"]
-    said = {"new": "just in", "looking": "sent back: something is missing", "ready": "waiting for the two readers", "read": "read, not traded", "traded": "traded", "out": "not for us", "unread": "no room to read it"}
+    said = {"new": "just in", "looking": "sent back: something is missing", "ready": "waiting to be read", "read": "read, not traded", "traded": "traded", "out": "not for us", "unread": "no room to read it"}
     out = [f"In the last 24 hours {f['made']} finds, {f['by'].get('free', 0)} of them by scouts without an assignment. {now.get('traded', 0)} traded, {now.get('read', 0) + now.get('no order', 0)} read and not traded, "
            f"{f['waiting']} waiting to be read.", ""] if f["made"] else []
     with session() as db:

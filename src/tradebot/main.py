@@ -10,7 +10,7 @@ from apscheduler.schedulers.blocking import BlockingScheduler
 from . import brain, cards, collectors, digest, earnings, evaluate, execution, explore, hedge, inbox, ledger, reflection, review, telegram
 from .broker import get_broker
 from .config import get_settings
-from .db import init_db, kv_get, session
+from .db import init_db, kv_get, session, utcnow
 
 log = logging.getLogger("tradebot")
 
@@ -92,6 +92,8 @@ def inbox_cycle() -> None:
 
 
 def trade_cycle() -> None:
+    from . import health
+    health.stops.setdefault("ok", utcnow())
     br = get_broker()
     if hasattr(br, "adjust_splits"):
         br.adjust_splits()          # before anything looks at prices
@@ -101,17 +103,36 @@ def trade_cycle() -> None:
         try:                            # a stop must not wait because a new order failed
             if step:
                 step()
+            if step is execution.manage_exits:
+                health.stops["ok"] = utcnow()
         except Exception:
             log.exception("trading step %s failed", step.__name__)
 
 
 def heartbeat() -> None:
+    from . import health
     url = get_settings().heartbeat_url
-    if url:
+    if url and not health.stops_late():         # a sign of life while no stop is looked at would be a lie
         httpx.get(url, timeout=10)
 
 
+def mind_the_clock(every: float = 30) -> None:
+    """The scheduler waits for a time of day: with the clock set back an hour no job runs for that hour, the stops neither. Docker starts us again at once."""
+    import os
+    import time
+    was = time.time() - time.monotonic()
+    while True:
+        time.sleep(every)
+        now = time.time() - time.monotonic()
+        if was - now > 120:
+            log.error("the clock went back by %.0f seconds: starting again", was - now)
+            os._exit(1)
+        was = now
+
+
 def run() -> None:
+    import threading
+    threading.Thread(target=mind_the_clock, daemon=True, name="clock").start()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)        # it logs every address, and Telegram's contains the bot's key
     s = get_settings()
@@ -152,9 +173,10 @@ def run() -> None:
     _safe(execution.recover)()
     sch.add_job(_safe(_job("direct", explore.direct)), "interval", minutes=60, max_instances=1,
                 next_run_time=now + dt.timedelta(minutes=4))
-    from . import diary, lookback
+    from . import diary, lookback, newspaper
     sch.add_job(_safe(_job("explore", lookback.run)), "interval", minutes=15, max_instances=1, next_run_time=now + dt.timedelta(minutes=6))   # why did yesterday's biggest movers move, and who could have known?
     sch.add_job(_safe(_job("explore", diary.run)), "interval", minutes=15, max_instances=1, next_run_time=now + dt.timedelta(minutes=5))      # decisions that have their day today
+    sch.add_job(_safe(_job("explore", newspaper.run)), "interval", minutes=15, max_instances=1, next_run_time=now + dt.timedelta(minutes=9))      # once a day: the whole day's news in one head
     sch.add_job(_safe(_job("explore", explore.dispatch)), "interval", minutes=1, max_instances=1)
     sch.add_job(_safe(_job("explore", cards.advance)), "interval", minutes=3, max_instances=1)          # what they find: boxes filled, empty ones sent back
     # Sonnet shortlists for Opus every hour, after the explorers have had time to file

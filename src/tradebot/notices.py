@@ -44,8 +44,13 @@ published by the issuer in the chinese section|corporate communications|non-regi
 section 708A|expiry of listed options|discharging managerial|nomination (?:board|committee)|dates (?:for|of) .{0,40}reports?|johdon liiketoimet|nimitystoimikun|omien osakkeiden|eigin br[eé]f|fj[aá]rhagsdagatal|egna stamaktier|rentekupon|
 배당락|자산양도등의등록|동일인등출자""".replace("\n", ""), re.I)
 _kept: dict[str, tuple[float, list[Row]]] = {}
-_shut: dict[str, int] = {}                       # papers that did not open, and how often
+_gb_past: dict[dt.date, list[Row]] = {}
 _locks: dict[str, threading.Lock] = {}
+
+
+def _dull(title: str) -> bool:
+    """Taiwan's rows carry the text behind the headline, and nearly every text there names the board of directors or the shareholders: 73 of 169 notices of 28 December 2026 fell out for that."""
+    return bool(DULL.search(title.split(" | ")[0]))
 
 
 def _day(back: int = 0) -> dt.date:
@@ -53,11 +58,18 @@ def _day(back: int = 0) -> dt.date:
 
 
 def _japan(days: int) -> list[Row]:
-    out = []
+    out, odd = [], None
     for d in range(days):
         for x in pulse._get(f"https://webapi.yanoshin.jp/webapi/tdnet/list/{_day(d):%Y%m%d}.json", limit=1500).json().get("items") or []:
-            t = x["Tdnet"]
-            out.append((t["pubdate"][:16], f"{t['company_name']} {t['company_code'][:4]}.T", t["title"], t["document_url"].split("?")[-1]))
+            try:
+                t = x if "pubdate" in x else next((v for v in x.values() if isinstance(v, dict)), x)      # since 28 December 2026 without the wrapping "Tdnet", and the whole country was silent
+                out.append((t["pubdate"][:16], f"{t['company_name']} {t['company_code'][:4]}.T", t["title"], t["document_url"].split("?")[-1]))
+            except (KeyError, TypeError, AttributeError):
+                odd = x
+    if odd is not None:
+        log.warning("Japan's list has a line of another form, %s read: %.200s", len(out), odd)
+        if not out:
+            raise LookupError("no line of Japan's list can be read")
     return out
 
 
@@ -120,12 +132,33 @@ def _nordic(days: int) -> list[Row]:
 
 def _britain(days: int) -> list[Row]:
     out = []
-    for page in ["today-announcements", *(f"today-announcements/{_day(d):%Y-%m-%d}" for d in range(1, days))]:
-        for row in re.findall(r"<tr[^>]*>(.*?)</tr>", pulse._get(f"https://www.investegate.co.uk/{page}").text, re.S):
-            cells = [" ".join(html.unescape(re.sub(r"<[^>]+>", " ", c)).split()) for c in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
-            link = re.search(r'class="announcement-link" href="([^"]+)"', row)
-            if link and len(cells) >= 4:
-                out.append((cells[0], re.sub(r"\((\w+)\)$", r"\1.L", cells[2]), cells[3], link[1]))
+    for d in range(days):
+        day, whole = _day(d), True
+        if d and day in _gb_past:                      # a day that is over does not change
+            out += _gb_past[day]
+            continue
+        page = f"today-announcements/{day:%Y-%m-%d}" if d else "today-announcements"
+        found: list[Row] = []
+        for n in range(1, 31):                         # fifty to a page, the newest first: 81 of the 329 of 23 December 2026 came at 7:00 sharp
+            before = len(found)
+            try:
+                text = pulse._get(f"https://www.investegate.co.uk/{page}" + (f"?page={n}" if n > 1 else "")).text
+            except Exception as e:
+                if n == 1:
+                    raise
+                log.warning("London, page %s: %s; the pages before it count", n, type(e).__name__)
+                whole = False
+                break
+            for row in re.findall(r"<tr[^>]*>(.*?)</tr>", text, re.S):
+                cells = [" ".join(html.unescape(re.sub(r"<[^>]+>", " ", c)).split()) for c in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
+                link = re.search(r'class="announcement-link" href="([^"]+)"', row)
+                if link and len(cells) >= 4:
+                    found.append((cells[0], re.sub(r"\((\w+)\)$", r"\1.L", cells[2]), cells[3], link[1]))
+            if len(found) - before < 50:
+                break
+        if d and whole and (found or day.weekday() > 4):      # a page without a line on a weekday may be the site's trouble: asked again
+            _gb_past[day] = found
+        out += found
     return out
 
 
@@ -156,12 +189,12 @@ BOARDS = {"JP": _japan, "KR": _korea, "TW": _taiwan, "HK": _hongkong, "AU": _aus
 _ALSO = {"SE": "NORDIC", "DK": "NORDIC", "FI": "NORDIC", "IS": "NORDIC", "UK": "GB", "CN": "HK"}
 
 
-def rows(country: str, days: int = 2) -> list[Row]:
+def rows(country: str, days: int = 2, age: float = 900) -> list[Row]:
     """Kept for a quarter of an hour: six scouts may ask for the same list at once."""
     key = f"{country}{days}"
     with _locks.setdefault(key, threading.Lock()):        # one asks, the others wait for the answer; a board that hangs holds up nobody else
         hit = _kept.get(key)
-        if not hit or time.time() - hit[0] > 900:
+        if not hit or time.time() - hit[0] > age:
             hit = _kept[key] = (time.time(), BOARDS[country](days))
         return hit[1]
 
@@ -200,7 +233,7 @@ def company_notices(country: str, words: str = "", days: int = 2) -> str:
         log.info("notices of %s failed: %s", at, e)
         live, shut = [], f"the list of {at} does not answer now ({type(e).__name__}): that is no sign that nothing happened. "
     want = [w for w in re.split(r"[,;]\s*|\s+OR\s+", words.strip()) if w]
-    kept = [r for r in live if any(w.lower() in f"{r[1]} {r[2]}".lower() for w in want)] if want else [r for r in live if not DULL.search(r[2])]
+    kept = [r for r in live if any(w.lower() in f"{r[1]} {r[2]}".lower() for w in want)] if want else [r for r in live if not _dull(r[2])]
     seen = {(r[1], " ".join(r[2].split())[:80]) for r in kept}
     try:
         filed = [r for r in _filed(at, want, days) if (r[1], " ".join(r[2].split(" [in the paper: ")[0].split())[:80]) not in seen]
@@ -245,29 +278,37 @@ def when(board: str, text: str) -> dt.datetime | None:
 
 def _board(board: str) -> int:
     from .collectors import store
-    from .db import Item, select, session
+    from .db import Item, kv_get, kv_set, select, session
     source, out, opened, began = f"notices/{board}", [], 0, time.time()
-    new = {hashlib.sha1("|".join((r[1], r[2], r[3])).encode()).hexdigest()[:24]: r for r in rows(board, 1 if board == "HK" else 2) if not DULL.search(r[2])}
+    new = {hashlib.sha1("|".join((r[1], r[2], r[3])).encode()).hexdigest()[:24]: r for r in rows(board, 1 if board == "HK" else 2, 600) if not _dull(r[2])}      # younger than the pause between two turns, or every third turn sees the list of the last one
     with session() as db:
+        waiting = json.loads(kv_get(db, f"notices_waiting_{board}", "{}"))      # not opened yet: tries and row. On file, because the server restarts and Korea's list holds the last fifty only
+        new = {k: tuple(r) for k, (_, r) in waiting.items()} | new
         for i in range(0, len(keys := list(new)), 400):
             for old in db.scalars(select(Item.external_id).where(Item.source == source, Item.external_id.in_(keys[i:i + 400]))):
                 new.pop(old, None)
+    left = {}
     for key, (at, who, title, url) in new.items():
         text = ""
-        if board != "TW" and LOUD.search(title):        # Taiwan's list has the text in it
+        if board != "TW" and (LOUD.search(title) or title.startswith("price sensitive")):        # Taiwan's list has the text in it
+            tries = waiting.get(key, [0])[0]
             if opened >= OPENED or time.time() - began > PATIENCE:
+                left[key] = [tries, (at, who, title, url)]
                 continue
             opened += 1
             try:
                 text = papers.text(url)[:6000]
             except Exception as e:
                 log.info("notice %s could not be opened: %s", url, e)
-                _shut[key] = _shut.get(key, 0) + 1
-                if _shut[key] < 3:                # once it is stored nobody opens it again: two more turns first
+                if tries < 2:                     # once it is stored nobody opens it again: two more turns first
+                    left[key] = [tries + 1, (at, who, title, url)]
                     continue
             time.sleep(1)
         out.append(dict(source=source, source_tier=1, external_id=key, url=url, title=f"{who}: {' '.join(title.split())}"[:500], text=text, published_at=when(board, at), meta={"company": who, "exchange": board}))
-    return store(out)
+    made = store(out)
+    with session() as db:
+        kv_set(db, f"notices_waiting_{board}", json.dumps(left))
+    return made
 
 
 def collect() -> dict[str, int]:

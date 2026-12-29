@@ -34,6 +34,12 @@ def allowance_left() -> float:
     return budget.left_now("explore")
 
 
+def may_answer() -> bool:
+    """One question on which a reader's decision hangs (cards._wants) costs two cents. The scouts have spent what is released soon after each release, so it does not wait for the next one, and may go a little over the day."""
+    from . import budget
+    return budget.left("explore") > -0.5 and budget.left() > 0
+
+
 # ---------- free tools for explorers ----------
 
 # Google News has an edition for each of these, in its own language: the local paper where the plant stands, not the wire story a day later.
@@ -326,6 +332,19 @@ def _one_each(rows: list[Any]) -> list[Any]:
     return out
 
 
+_HAPPENS = re.compile(r"\b(recall\w*|strikes?|walkouts?|cyber\w*|hack\w*|breach\w*|ransomware|insolven\w*|administration|receiver\w*|bankrupt\w*|liquidat\w*|fine[sd]?|sue[sd]|lawsuit|ban(?:s|ned)?|shortage\w*|halt(?:s|ed)?"
+                      r"|suspend\w*|shuts?|shut(?:ting)? ?down|closes|closure|fire|blaze|explosion|collapse\w*|record|sold out|sells out|outage|grounded|cancels|probe|investigat\w*|raid\w*|contaminat\w*)\b", re.I)
+_PRIVATE = re.compile(r"\bprivate(?:ly)?\b|\bunlisted\b|\bnot listed\b|\bno (?:direct |clear |identifi\w+ |plausibl\w+ )*(?:publicly )?(?:listed|traded|public)\b", re.I)
+
+
+def _whose(rows: list[Any], n: int = 25) -> list[str]:
+    """Things that happen to somebody for whom the first filter found no listed company. It reads one paper at a time and is often wrong: 31 million NutriBullet blenders were called back on 10 December 2026,
+    "privately held brand", and in 58 papers nobody noticed that the brand is De'Longhi's. Of 2,103 such headlines of December about forty had a listed owner, landlord or tenant behind them, ten of them large for it."""
+    some = [(t.get("driver") or "", title or "", url, t) for title, url, t in rows if not t.get("tickers") and t.get("kind") != "recap_or_promo" and _HAPPENS.search(title or "")
+            and _PRIVATE.search(f"{t.get('driver') or ''} {t.get('reason') or ''}")]
+    return [f"- {title[:150]} | {url or ''}" for _, title, url, _ in _one_each(some)[:n]]
+
+
 def _context() -> str:
     now = utcnow()
     since = now - dt.timedelta(hours=6)
@@ -336,6 +355,7 @@ def _context() -> str:
                                    .order_by(Lead.id.desc()).limit(200)).all())[:25]
         heads = db.execute(select(Item.title, Item.url).where(Item.observed_at >= now - dt.timedelta(hours=14)).order_by(Item.id.desc()).limit(8000)).all()
         found = db.scalars(select(Card).where(Card.created_at >= now - dt.timedelta(days=3)).order_by(Card.surprise.desc(), Card.id.desc()).limit(40)).all()
+        nobody = [(title, url, t) for title, url, t in db.execute(select(Item.title, Item.url, Item.triage).where(Item.id >= select(func.min(Item.id)).where(Item.observed_at >= since).scalar_subquery(), Item.triaged.is_(True)).order_by(Item.id.desc()).limit(4000)).all() if isinstance(t, dict)]
     recent = _stories()
     parts = [f"NOW: {now:%d %b %Y %H:%M} UTC"]
     if odd:
@@ -350,6 +370,10 @@ def _context() -> str:
         parts.append("\nHEADLINES ABOUT SOMEBODY ON WHOM A LISTED COMPANY HANGS (code found the name; most of them mean nothing for that company. Where the event could change what the customer buys from it, that is a good 'link' mission: read the "
                      "original in its own language first, a headline often says the opposite. That the customer's share jumped or fell is no reason: in 445 cases the supplier had moved with it by the evening and did nothing more):")
         parts += hangs
+    if whose := _whose(nobody):
+        parts.append("\nIT HAPPENED TO SOMEBODY FOR WHOM OUR FIRST FILTER FOUND NO LISTED COMPANY (it is often wrong. Whose brand, product, plant, building, shop or website is it, and who lives from it: owner, maker, landlord, largest "
+                     "customer? Most of these are nothing. Where you know or suspect a listed one for whom it is LARGE, send a scout, and name that company in the mission; whether it is so he has to look up):")
+        parts += whose
     if late := lookback.lines():
         parts.append("\nWHAT WE SAW TOO LATE (shares that jumped or fell, and where it could have been read before. The share itself is over: send a scout to the same KIND of place, for the next one of its kind):")
         parts += late
@@ -496,7 +520,8 @@ def run_mission(mid: int) -> None:
                                    lambda name, inp: run_tool(name, inp | {"finds": False} if name == "own_store" else inp),       # its own card is no answer to the question on it
                                    effort="medium", max_turns=min(s.explorer_max_turns, 14),
                                    max_searches=min(s.explorer_web_searches, 3), max_fetches=0)
-            got = _parse(notes, "Fill in the form from these notes. Take over only what they say, with the web address and the date.", cards.lookup_form(keys))
+            what = f" The one question they are about: {task.rpartition(chr(10) + '- answer: ')[2].partition(chr(10))[0]}" if keys == ["answer"] else ""         # else whoever fills in the form does not know what was asked
+            got = _parse(notes, "Fill in the form from these notes. Take over only what they say, with the web address and the date." + what, cards.lookup_form(keys))
             dossier = {"summary": angle, "boxes": got.model_dump()}
         elif kind == lookback.KIND:
             notes = claude().agent("explore", s.explorer_model, lookback.SYSTEM, task, EXPLORER_TOOLS, run_tool, effort="medium", max_turns=s.explorer_max_turns, max_searches=s.explorer_web_searches, max_fetches=0)
@@ -540,7 +565,8 @@ def dispatch() -> int:
     """Start queued missions up to the concurrency limit while today's allowance lasts."""
     global _pool
     s = get_settings()
-    if allowance_left() <= 0:
+    broke = allowance_left() <= 0
+    if broke and not may_answer():
         return 0
     if _pool is None:
         _pool = ThreadPoolExecutor(max_workers=max(s.explorer_concurrency, 1), thread_name_prefix="explorer")
@@ -551,7 +577,7 @@ def dispatch() -> int:
         room = s.explorer_concurrency - running
         # First what is due today, then the empty boxes of a card that waits, then the look back (made in the evening, when the day's money is gone: behind the newest it was never
         # sent and expired after a day), then the newest missions
-        ids = db.scalars(select(Mission.id).where(Mission.status == "queued").order_by((Mission.kind == "diary").desc(), (Mission.kind == "lookup").desc(), (Mission.kind == lookback.KIND).desc(), Mission.id.desc()).limit(max(room, 0))).all()
+        ids = db.scalars(select(Mission.id).where(Mission.status == "queued", *([(Mission.kind == "lookup") & Mission.angle.startswith(cards.ONE) | (Mission.kind == "paper")] if broke else [])).order_by((Mission.kind == "diary").desc(), (Mission.kind == "lookup").desc(), (Mission.kind == "paper").desc(), (Mission.kind == lookback.KIND).desc(), Mission.id.desc()).limit(max(room, 0))).all()
         for i in ids:
             db.get(Mission, i).status = "running"
     for i in ids:

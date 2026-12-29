@@ -57,11 +57,14 @@ class SimPosition(Base):
 
 _px_cache: dict[str, tuple[float, float]] = {}
 _own_px: dict[str, float] = {}                       # the same price in the share's own currency
+_fx_odd: dict[str, tuple[float, float]] = {}         # a rate nobody believes yet, and when it was first seen
+FX_AGAIN = 600                         # so long it must stay before it is believed: the same wrong answer comes twice within one trading pass
 _traded_at: dict[str, float] = {}      # when each quoted security last traded, as Yahoo reports it
 _unsure: set[str] = set()              # holdings whose price may still hide a split (adjust_splits)
 _no_price: set[str] = set()            # holdings valued at their last known price because Yahoo did not answer; not traded meanwhile
 SPLIT_WAIT = 20 * 60                   # how long an unexplained jump waits for the split to be listed
 FROZEN_AFTER = 14 * 86400              # a holding that has not traded for this long is closed at its last price
+FROZEN_LONGER = {".HK": 120 * 86400}   # Hong Kong lets a share stand still for up to 18 months before it takes it off the exchange: after two weeks nobody gets the last price for it, up or down
 STALE_AFTER = 45 * 60                  # Yahoo runs up to 20 minutes late on some exchanges
 _fx_cache: dict[str, tuple[float, float]] = {}
 
@@ -122,6 +125,15 @@ def closed_days(symbol: str) -> set[dt.date]:
     return {d for d, at in OFF.get(_suffix(symbol), {}).items() if at is None}
 
 
+# The hour or so at noon in which these exchanges are shut. The day goes on (market_open), but the price on hand is the last one of the morning and nobody can trade at it.
+LUNCH = {".HK": (dt.time(12), dt.time(13)), ".T": (dt.time(11, 30), dt.time(12, 30)), ".SS": (dt.time(11, 30), dt.time(13)), ".SZ": (dt.time(11, 30), dt.time(13))}
+
+
+def _at_lunch(symbol: str) -> bool:
+    ex, noon = _exchange(symbol), LUNCH.get(_suffix(symbol))
+    return bool(ex and noon and noon[0] <= dt.datetime.now(ZoneInfo(ex[0])).time() < noon[1])
+
+
 def _exchange(symbol: str) -> tuple[str, dt.time, dt.time] | None:
     if "-USD" in symbol or symbol.endswith("=F") or symbol.endswith("=X"):
         return None   # crypto, futures and FX: treated as always open
@@ -158,6 +170,13 @@ def fx_to_usd(symbol: str) -> float:
         if not hit:
             raise
         return hit[1]                       # an hour-old rate is better than none
+    if hit and not .5 < rate / hit[1] < 2:      # no currency does that: one answer took pence for pounds, and $500 in London became $50,000
+        first, odd = _fx_odd.get(symbol, (0.0, rate))
+        if not .9 < rate / odd < 1.1 or time.time() - first > 86400:
+            _fx_odd[symbol] = first, _ = time.time(), rate
+        if time.time() - first < FX_AGAIN:      # the same ten minutes later: then the old one was wrong
+            raise LookupError(f"the currency of {symbol} changed from one hour to the next: {hit[1]:.4g} to {rate:.4g} dollars")
+    _fx_odd.pop(symbol, None)
     _fx_cache[symbol] = (time.time(), rate)
     return rate
 
@@ -200,7 +219,12 @@ def tradable_now(symbol: str) -> bool:
         quote(symbol)
     except Exception:
         return False
-    return symbol not in _traded_at or time.time() - _traded_at[symbol] < STALE_AFTER
+    return symbol not in _traded_at or time.time() - _traded_at[symbol] < STALE_AFTER and not _at_lunch(symbol)
+
+
+def price_is_older(symbol: str, than: dt.datetime | None) -> bool:
+    """Was the price on hand made before that moment (naive UTC)? Yahoo shows Hong Kong 15 minutes late and other exchanges up to 20: an order given on news of 10:00 was filled at the price of 9:45, from before the news."""
+    return bool(than and 0 < _traded_at.get(symbol, 0) < than.replace(tzinfo=dt.UTC).timestamp())
 
 
 def session_start(symbol: str, now: dt.datetime | None = None) -> dt.datetime | None:
@@ -389,11 +413,12 @@ class SimBroker:
         out = []
         with session() as db:
             marks = self._marks(db)
+            paid = json.loads(kv_get(db, "sim_borrow_paid", "{}"))          # borrowing fees less dividends, since it was bought
             for p in db.scalars(select(SimPosition)).all():
                 px = marks(p.symbol)
                 out.append({"symbol": p.symbol, "qty": str(p.qty), "avg_entry_price": str(p.avg_price),
                             "current_price": str(px), "market_value": str(p.qty * px),
-                            "unrealized_pl": str((px - p.avg_price) * p.qty)})
+                            "unrealized_pl": str((px - p.avg_price) * p.qty), "paid": -paid.get(p.symbol, 0.0)})
         return out
 
     def symbols(self) -> set[str]:
@@ -452,7 +477,8 @@ class SimBroker:
         with session() as db:
             o = db.scalar(select(SimOrder).where(SimOrder.symbol == symbol, SimOrder.status == "filled", SimOrder.client_order_id.startswith(f"close-{symbol}-"),
                                                  SimOrder.filled_at >= (since or dt.datetime.min)).order_by(SimOrder.filled_at.desc()).limit(1))
-            return {"filled_avg_price": o.filled_avg_price, "commission": o.commission} if o else None
+            fees = json.loads(kv_get(db, "sim_borrow_closed", "{}"))
+            return {"filled_avg_price": o.filled_avg_price, "commission": o.commission, "borrowing": fees.get(o.client_order_id, 0.0)} if o else None
 
     def submit_bracket(self, symbol: str, side: str, qty: float, stop: float | None, tp: float | None,
                        client_order_id: str) -> dict[str, Any]:
@@ -475,7 +501,7 @@ class SimBroker:
                     if s in _no_price and utcnow() - dt.datetime.fromisoformat(since) > dt.timedelta(days=days)]
             marks = _last_known(db)
         # Yahoo may go on answering with the last price of a stock that was taken over; a halt by the authorities rarely lasts this long
-        gone += [s for s in marks if s not in gone and 0 < _traded_at.get(s, 0) < time.time() - FROZEN_AFTER]
+        gone += [s for s in marks if s not in gone and 0 < _traded_at.get(s, 0) < time.time() - FROZEN_LONGER.get(_suffix(s), FROZEN_AFTER)]
         if gone:
             try:
                 quote("SPY")
@@ -499,6 +525,8 @@ class SimBroker:
             fee = paid.pop(symbol, 0.0)
             if fee:
                 kv_set(db, "sim_borrow_paid", json.dumps(paid))
+                kept = json.loads(kv_get(db, "sim_borrow_closed", "{}")) | {o.client_order_id: fee}          # for `closing`, should the program stop before the trade is booked
+                kv_set(db, "sim_borrow_closed", json.dumps(dict(list(kept.items())[-50:])))
             return {"id": o.client_order_id, "status": o.status, "filled_avg_price": o.filled_avg_price, "commission": o.commission, "borrowing": fee}
 
     def adjust_splits(self) -> list[tuple[str, float]]:
@@ -555,7 +583,7 @@ class SimBroker:
                 since = old.get("since") or now
                 if dt.datetime.fromtimestamp(since, tz).date().isoformat() != today:      # that was another day's jump
                     since = now
-                if now - since < (SPLIT_WAIT if found is not None else 6 * SPLIT_WAIT):   # longer when Yahoo does not answer at all
+                if now - since < (SPLIT_WAIT if found is not None and .2 < px / old["px"] < 5 else 6 * SPLIT_WAIT):   # longer when Yahoo does not answer at all, or for a price five times off: far more often an error than a trade
                     unsure.add(s)
                     new[s] = old | {"since": since}
                 else:                                            # then the price is real
@@ -609,7 +637,7 @@ class SimBroker:
         for s, q in shorts if last else []:
             known = borrow.look(s)
             try:
-                rate = known[0] / 100 if known and known[1] else .5 if swing([x["c"] for x in market.bars(s, "6mo")]) >= 6 else .03
+                rate = known[0] / 100 if known and (known[0] or known[1]) else .5 if swing([x["c"] for x in market.bars(s, "6mo")]) >= 6 else .03
             except Exception:
                 rate = .5
             try:
@@ -679,6 +707,7 @@ class SimBroker:
                 db.delete(p)
             kv_set(db, "sim_cash", str(cash if cash is not None else get_settings().sim_starting_cash))
             kv_set(db, "sim_reset_day", dt.datetime.now(NY).date().isoformat())
+            kv_set(db, "sim_reset_at", utcnow().isoformat())
             for r in db.scalars(select(Proposal).where(Proposal.state.in_(["proposed", "approved", "submitted", "filled"]))):
                 r.state, r.closed_at, r.exit_reason = "closed" if r.state == "filled" else "canceled", utcnow(), "account reset"
             for k in ("sim_last_equity_date", "sim_equity_now", "sim_last_equity", "sim_splits", "sim_borrow_paid", "sim_no_price"):     # or the day would show the difference as a loss

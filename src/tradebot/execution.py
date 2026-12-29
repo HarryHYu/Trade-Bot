@@ -379,6 +379,8 @@ def execute_approved() -> int:
     for p in sorted(approved, key=lambda p: p.thesis_id in cards):        # at the open the tested trades take their places first
         if not br.clock(p.symbol)["is_open"]:
             continue   # each exchange on its own hours; the order waits for the open
+        if getattr(br, "name", "") == "sim" and simbroker.price_is_older(p.symbol, p.created_at):
+            continue   # and for the first price from after it was given
         with session() as db:
             th = db.get(Thesis, p.thesis_id) if p.thesis_id else None
         try:
@@ -549,7 +551,7 @@ def _book_fills(br: Any) -> tuple[list[int], list[int]]:
                     p.pnl_usd = (p.exit_price - p.fill_price) * p.qty * sign
                 elif (out := sold.get(p.id)) and p.fill_price:      # the program stopped between the sale and its booking (_close): the money was right, the trade would be missing from every count
                     p.exit_price, p.exit_reason = float(out["filled_avg_price"]), "restart"
-                    p.pnl_usd = (p.exit_price - p.fill_price) * p.qty * (1 if p.side == "buy" else -1) - (out.get("commission") or 0) - (o.get("commission") or 0)
+                    p.pnl_usd = (p.exit_price - p.fill_price) * p.qty * (1 if p.side == "buy" else -1) - (out.get("commission") or 0) - (out.get("borrowing") or 0) - (o.get("commission") or 0)
                 log_decision(db, "closed", p.id, pnl=p.pnl_usd)
                 closed.append(p.id)
     return filled, closed
@@ -602,6 +604,8 @@ def halt(flatten: bool = False) -> str:
         try:
             if not .7 < quote(s) / float(h["current_price"]) < 1.43:
                 raise ValueError("its price jumped, perhaps a split")
+            if not simbroker.tradable_now(s):               # sold now, it would get a price of yesterday that nobody pays any more
+                raise ValueError("its market is shut")
             if s in rows:
                 _close(br, rows[s], "flattened", float(h["current_price"]))
             else:
@@ -611,7 +615,7 @@ def halt(flatten: bool = False) -> str:
             log.exception("could not flatten %s", s)
             left[s] = str(e)
     return f"Closed {len(done)}: {', '.join(done) or 'nothing was open'}." + (
-        f"\nNOT closed: {', '.join(left)} (no sure price right now). Their stops keep running; send /flatten again later." if left else "")
+        f"\nNOT closed: {', '.join(left)} (market shut, or no sure price right now). Their stops keep running; send /flatten again when it is open." if left else "")
 
 
 def manage_exits() -> int:

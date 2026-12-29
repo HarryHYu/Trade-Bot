@@ -147,7 +147,7 @@ def seed_from_config() -> int:
 
 
 def news_query_url(q: str) -> str:
-    return "https://news.google.com/rss/search?" + urllib.parse.urlencode({"q": q, "hl": "en-US", "gl": "US", "ceid": "US:en"})
+    return "https://news.google.com/rss/search?" + urllib.parse.urlencode({"q": q if "when:" in q else f"{q} when:3d", "hl": "en-US", "gl": "US", "ceid": "US:en"})
 
 
 def fetch_web_page(src: Source) -> dict[str, Any] | None:

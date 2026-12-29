@@ -118,10 +118,10 @@ def history(symbol: str) -> tuple[tuple[str, float, float, float, float], ...]:
     return rows
 
 
-def paid_out(symbol: str, after: str, until: str) -> float:
+def paid_out(symbol: str, after: str, until: str, short: bool = False) -> float:
     """Dividends a share that somebody got who held it from the close of `after` to `until`, in the same money as the prices. Without them every payer looks like a loser on the day it pays, and a rule
-    that holds a share for its dividend always. A tenth less in Hong Kong, as in the paper account."""
-    return sum(a for day, a in _dividends.get(symbol, ()) if after < day <= until) * (.9 if symbol.endswith(".HK") else 1)
+    that holds a share for its dividend always. A tenth less in Hong Kong for a holder, as in the paper account; a short seller owes all of it."""
+    return sum(a for day, a in _dividends.get(symbol, ()) if after < day <= until) * (.9 if symbol.endswith(".HK") and not short else 1)
 
 
 def _fetch_history(symbol: str) -> tuple[tuple[str, float, float, float, float], ...]:
@@ -241,7 +241,7 @@ def close_trade(tid: str, price: float | None = None, reason: str = "manual", wh
 
 def _ret(t: dict[str, Any], price: float, day: str | None = None) -> float:
     """What the trade made up to `day` (or its end, or today), dividends included: a holder gets them, a short pays them."""
-    r = (price + paid_out(t["ticker"], t["opened"], min(x for x in (day or _today(), t.get("closed")) if x))) / t["entry"] - 1
+    r = (price + paid_out(t["ticker"], t["opened"], min(x for x in (day or _today(), t.get("closed")) if x), t["side"] == "short")) / t["entry"] - 1
     return r if t["side"] == "long" else -r
 
 
@@ -981,6 +981,7 @@ def _report(today: str, chart: bool) -> str:
         b0, b1 = (next((x[4] for x in reversed(ix) if x[0] <= d), None) for d in (t["opened"], end))
         if t.get("managed_by") == "bot":            # bought during that session, not at its close
             b0 = next((x[1] for x in ix if x[0] >= t["opened"]), None)
+        b1 = b1 and b1 + paid_out(t["benchmark"], t["opened"], end)                 # the trade is counted with its dividends, so the index is too
         alpha = r - (b1 / b0 - 1) * (1 if t["side"] == "long" else -1) if b0 and b1 else None
         rows.append(f"| {t['id']} | {t['ticker']} | {t['side']} | {t['opened']} | {t['entry']:.4g} | "
                     f"{t['status']}{' ' + t['exit_reason'] if t['exit_reason'] else ''} | {px:.4g} | {_fmt(r)} | "
@@ -1106,7 +1107,7 @@ def _draw(curve: list[tuple[str, float]], label: str, missing: set[str]) -> None
     fig, ax = plt.subplots(figsize=(8, 3.5))
     ax.plot([dt.date.fromisoformat(d) for d, _ in curve], [e for _, e in curve], label=label)
     if spy:
-        ax.plot([dt.date.fromisoformat(max(d, curve[0][0])) for d, _ in spy], [curve[0][1] * c / spy[0][1] for _, c in spy], label="SPY", alpha=0.7)
+        ax.plot([dt.date.fromisoformat(max(d, curve[0][0])) for d, _ in spy], [curve[0][1] * (c + paid_out("SPY", spy[0][0], d)) / spy[0][1] for d, c in spy], label="SPY with dividends", alpha=0.7)
     ax.set_title("Paper equity vs SPY")
     ax.legend()
     fig.tight_layout()

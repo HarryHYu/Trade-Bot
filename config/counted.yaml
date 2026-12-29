@@ -507,6 +507,20 @@ counted:
   sure: leaning
   years: "2018-2026"
   report: "us_forms.md"
+- id: promise_not_to_sell_again_ends
+  event: "A jumpy US share (range over two days 26%+) sold new shares 59 days ago; the usual promise not to sell again ends tomorrow (short, ten sessions)"
+  then: "3.6% behind similar shares (214, t 2.3), but false dates do nearly the same (+1.7%); after costs and loan -2.6%. No jump in new sales after day 45, 60 or 90. Short of cash and 60 to 120 days past the last sale: no short either (-3.8%)."
+  n: 214
+  sure: nothing
+  years: "2018-2026"
+  report: "night_29.md"
+- id: vote_or_staff_shares_after_a_sale
+  event: "A jumpy US company that sold new shares in the last 90 days reports a holders' vote (8-K item 5.07, often for more shares) or registers shares for its staff (S-8)"
+  then: "Nothing: a short lost 1.1% after the vote (347) and 1.9% after the S-8 (651) in five sessions after costs; ten sessions were worse. The sale itself is the event, not these papers."
+  n: 998
+  sure: nothing
+  years: "2018-2026"
+  report: "night_29.md"
 - id: shareholder_vote_result
   event: "A US company reports how its shareholders voted (8-K item 5.07)"
   then: "Nothing: +0.4% in larger and +0.5% in smaller companies against similar shares in twenty sessions."
@@ -1583,6 +1597,91 @@ counted:
   sure: nothing
   years: "2009-2025"
   report: "forced_sellers.md"
+
+- id: private_sale_six_months_over
+  event: "Six months after a US company in a wild share (5%+ a day, $5M+ traded) sold shares privately (8-K item 3.02) without registering them: the buyers may now sell freely (Rule 144)"
+  then: "Nothing: a short lost 1.3% against similar shares in ten sessions (t -1.2); all shares -0.5% (1,130). Two in three sales are registered earlier; the rest is mostly convertible bonds, conversions and payments, seldom cash sales."
+  n: 189
+  sure: nothing
+  years: "2017-2026"
+  report: "night_29.md"
+- id: fund_takes_back_shares
+  event: "A listed US closed-end fund ends an offer to take back a part of its ordinary shares near asset value (tender offer); arbitrage funds should then sell what was not taken"
+  then: "No trade: 1.1% behind other funds in ten sessions after the result (t 2.3, asked for 2.7), but 0.3% ahead in 52 offers of 2004-2017 and nothing where $2M+ a day trade. Bought at the announcement and held to the last day: +0.1%."
+  n: 66
+  sure: nothing
+  years: "2004-2026"
+  report: "night_29.md"
+- id: us_listing_index_fast_lane
+  event: "A large new US listing (market value in the top 1000, $20M+ a day): index funds buy at the close of its fifth session"
+  then: "Rose 2.9% from session 2 to 5 (t 2.2, asked 2.7; +0.7% since July 2024). From close 5 to 15 it fell 2.9% behind (164 cases, t 2.8), since July 2024 only 1.9% (t 0.6). Not the funds' doing. Fee to borrow unknown: counted forward, no trade."
+  n: 164
+  sure: leaning
+  years: "2017-2026"
+  report: "night_29.md"
+- id: russell_june_movers
+  event: "A US share moves up from the Russell 2000 to the 1000, or joins the 2000, on the last Friday of June (own ranking)"
+  then: "Nothing in nine Junes. Moving up: 1.3% behind alike shares in the week before (t 1.2), +1.0% the week after (t 1.1). Joining: 1.0% behind the week before (t -1.5), so buying ahead of the funds lost; -0.2% after."
+  n: 252
+  sure: nothing
+  years: "2018-2026"
+  report: "night_29.md"
+- id: japan_old_holders_sell
+  event: "Old holders of a Japanese company (banks, insurers, partners) sell existing shares worth 5+ days of trading by public offering, no new shares"
+  then: "The first opening is already 3.8% lower; from there to the eve of pricing nothing (short +0.3%, t 0.6). Ten sessions after delivery +1.6%, but false dates give +1.8%. No trade."
+  n: 117
+  sure: nothing
+  years: "2015-2026"
+  report: "night_29.md"
+- id: tokyo_block_before_opening
+  event: "A Japanese company plans to hand out a block of shares before the opening at a fixed price (off-auction distribution, 立会外分売), usually four days of its trading"
+  then: "Nothing before the day (short -0.2% in six sessions, t -0.7), +0.6% in the ten sessions after, less than the costs. Fixed price, small lots, the buyers are there: the forced amount never reaches the market."
+  n: 200
+  sure: nothing
+  years: "2018-2026"
+  report: "night_29.md"
+- id: commodity_indexes_january
+  event: "Second week of January: commodity index funds must sell last year's winners and buy the losers (5th to 10th business day), a story told every year about silver, oil or cocoa"
+  then: "Against the story: last year's three winners, sold short against the three losers, lost 1.1% in those days (20 years, t -2.0), in 13 of 20 years. Neither side is a trade; do not follow the story."
+  n: 120
+  sure: against
+  years: "2005-2024"
+  report: "night_29.md"
+- id: futures_deposit_raised
+  event: "Shanghai's futures exchange raises the deposit on gold, silver, copper, aluminium or oil by its own notice (not for a holiday)"
+  then: "No fall: producers' shares +0.7% against normal in five sessions (t 0.4), down before July 2024, up since. After a 20% rise -5.3% in ten sessions, but only 12 cases. Metal funds themselves and Chicago's notices could not be counted."
+  n: 40
+  sure: nothing
+  years: "2018-2026"
+  report: "night_29.md"
+- id: hk_daily_buyer_pauses
+  event: "A Hong Kong company that bought its own shares almost every day must stop for the month before its results"
+  then: "Nothing: +0.6% against shares with the same turnover while the buyer is away (t 0.3), +1.6% in the 20 sessions after he may buy again (25 cases, t 0.5). In shares with less trading -0.8% (94 cases, t -0.7)."
+  n: 40
+  sure: nothing
+  years: "2022-2026"
+  report: "night_29.md"
+- id: fund_wound_up
+  event: "A listed US closed-end fund has told its holders a last day: end of term or a wind-up paid in cash; bought 30 sessions before that day"
+  then: "No trade: +0.5% until the last price, eaten by costs of 0.6%; 0.2% behind other funds (t -0.2). From 60 sessions before: +0.8% against them (t 0.4). From the first paper on: +1.9% (17 cases, t 1.0), behind them without the best three."
+  n: 35
+  sure: nothing
+  years: "2017-2026"
+  report: "night_29.md"
+- id: foreign_firm_leaves_new_york
+  event: "A foreign company says it will end its American shares (ADR/ADS) or its New York listing on a set day while the home listing goes on: buy or sell them?"
+  then: "Cannot be tested: only 18 of 46 were tradable ($1+, $0.25M a day). To the last day -1.9% against alike shares (t -0.9; 60 sessions earlier: also -1.9%). Eight Asian ADS stood 0.7% below home, less than the costs. 20 sessions after: 12 cases, t 1.2."
+  n: 18
+  sure: nothing
+  years: "2018-2026"
+  report: "night_29.md"
+- id: dividend_cut_funds_sell
+  event: "A US company cuts or stops its dividend, and dividend funds (SCHD, SDY, DVY, VYM) must sell it on a later day"
+  then: "Nothing after the cut day (-5.8% against the sector). In the 20 sessions before the assumed selling day +0.6% against similar shares (t 0.5), in the 20 after it +0.5% (t 0.3). DVY still held three cutters on 24 December 2026."
+  n: 75
+  sure: nothing
+  years: "2018-2026"
+  report: "night_29.md"
 
 habits:
 - text: "The stated reason was right in 154 of 268 ideas (57%), but only 49 were still worth trading: 74 had already moved, 31 were swamped by something bigger."

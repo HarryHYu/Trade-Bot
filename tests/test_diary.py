@@ -76,7 +76,7 @@ def test_it_is_dispatched_first_and_its_find_brings_our_rule_to_the_readers(book
     monkeypatch.setattr(explore, "allowance_left", lambda: 1.0)
     monkeypatch.setattr(explore, "_pool", type("P", (), {"submit": lambda self, f, i: sent.append(i)})())
     assert explore.dispatch() == 1 and sent == [1]
-    find = dict(FULL(what="Eggs cost 30 cents a dozen in New York, Cal-Maine reports tomorrow"), ticker="CALM", direction="short", surprise=2)
+    find = dict(FULL(what="Eggs cost 30 cents a dozen in New York, Cal-Maine reports tomorrow"), ticker="CALM", direction="short", guess="short", surprise=2)
     seen = {}
 
     class Scout(Fake):

@@ -79,6 +79,8 @@ def update(max_new: int = 150) -> int:
             Proposal.role == "main", Proposal.fill_price.is_not(None), Proposal.filled_at.is_not(None)))}
         money = {t: (q * px, px) for t, q, px in db.execute(select(Proposal.thesis_id, Proposal.qty, Proposal.fill_price).where(Proposal.role == "main", Proposal.fill_price.is_not(None)))}
     for did, ts, ref, p in ds:
+        if p.get("lane") and p.get("a") and not p.get("b"):       # since 29 December 2026 the second reader only sees what the first one wants; the two gave the same answer to 69 of 72 finds
+            p = p | {"b": p["a"]}
         if did in have or not (p.get("a") and p.get("b")) or len(new) >= max_new:
             continue
         try:
@@ -168,7 +170,7 @@ def card_lines(rows: list[dict[str, Any]] | None = None) -> list[str]:
         return []
     beat = lambda v: sum(x["rel"] * x["score"] > 0 for x in v) / len(v)
     out = [f"Finds read on cards: {len(mine)} scored after five sessions, direction right in {beat(mine):.0%} (judge at 100: knowledge/tuning_log.md)"]
-    for name, sub in (("found without an assignment", [r for r in mine if r.get("via") == "free"]), ("found on Sonnet's assignments", [r for r in mine if r.get("via") not in ("free", "sonnet", "opus")]),
+    for name, sub in (("found without an assignment", [r for r in mine if r.get("via") == "free"]), ("found on Sonnet's assignments", [r for r in mine if r.get("via") not in ("free", "sonnet", "opus", "paper")]), ("found by the reader of the whole day's news", [r for r in mine if r.get("via") == "paper"]),
                       ("passed on by Sonnet or Opus", [r for r in mine if r.get("via") in ("sonnet", "opus")])):
         if sub:
             out.append(f"  {name}: {len(sub)}, {beat(sub):.0%} right")

@@ -29,7 +29,7 @@ def test_what_cannot_be_traded_sensibly_is_not_read(shut, monkeypatch):
     assert q("A", price=.9, vol=1e8) is None and q("A.AX", price=.9, vol=1e8) and q("A", n=22) and q("A", n=21) is None
     assert q("A", move=.04)[1]["swing"] == pytest.approx(4, abs=.1)                                       # in per cent: the scoreboard and the size read it
     monkeypatch.setattr(simbroker, "fx_to_usd", lambda s: .01)
-    assert q("A.T", price=2000, vol=9e4) is None and q("A.T", price=90, vol=1e8) is None
+    assert q("A.T", price=2000, vol=9e4) is None and q("A.T", price=90, vol=1e8)[1]["cheap"]
     k = q("A.T", price=2000, vol=1.1e5)[1]
     assert (k["price_usd"], k["dv"]) == (pytest.approx(20), pytest.approx(2.2e6))
 

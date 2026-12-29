@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import datetime as dt
 import logging
+import threading
 import time
 from typing import Any, TypeVar
 
@@ -11,7 +12,7 @@ from pydantic import BaseModel
 from sqlalchemy import func
 
 from .config import get_settings
-from .db import ApiUsage, select, session
+from .db import ApiUsage, select, session, utcnow
 
 log = logging.getLogger(__name__)
 T = TypeVar("T", bound=BaseModel)
@@ -29,14 +30,23 @@ WEB_SEARCH_USD = 0.01
 FALLBACK_MODELS = {"claude-fable-5-1", "claude-opus-5-5", "claude-opus-5-6", "claude-sonnet-5-5", "claude-sonnet-5-6"}
 
 
-class CutShort(RuntimeError):
+class NoAnswer(RuntimeError):
+    """Paid for, and nothing usable came: refused, empty or cut off. The same question again most likely ends the same way."""
+
+
+class CutShort(NoAnswer):
     """The answer did not fit in max_tokens."""
+
+
+class KeysRejected(RuntimeError):
+    pass
 
 
 class BudgetExceeded(RuntimeError):
     pass
 
 
+failing: dict[str, list[Any]] = {}      # model: [first failure, last one, why]; gone with its next answer. health.py tells the owner
 SKIP_SECONDS = 6 * 3600     # then a key that was refused is tried again: credit is bought, limits are raised, months end
 
 
@@ -44,6 +54,13 @@ def _out_of_money(e: anthropic.APIStatusError) -> bool:
     """The account cannot pay: 402, no credit left (400), the owner's own spending limit (400) or the one of its tier (429, "usage limits")."""
     text = str(e).lower()
     return e.status_code == 402 or e.status_code == 400 and "credit" in text or e.status_code in (400, 429) and "usage limits" in text
+
+
+def outage(e: BaseException) -> bool:
+    """The API did not take the question at all: that says nothing about the question. (A time-out is not one, nor an error in the middle of an answer, which
+    carries the status 200 the answer began with: what was done until then is paid.)"""
+    return (isinstance(e, (BudgetExceeded, KeysRejected)) or isinstance(e, anthropic.APIConnectionError) and type(e.__cause__).__name__ in ("ConnectError", "ConnectTimeout")
+            or isinstance(e, anthropic.APIStatusError) and (e.status_code not in (200, 400) or _out_of_money(e)))
 
 
 def _said(parts: list[Any]) -> str:
@@ -88,6 +105,8 @@ class Claude:
         self._both: set[int] = set()  # keys switched to x-api-key + Bearer after a 401
         self._skip: set[int] = set()
         self._rest: dict[int, float] = {}   # when a skipped key is tried again
+        self._unbooked: list[dict[str, Any]] = []
+        self._booking = threading.Lock()
 
     def _make(self, key: str, both: bool, index: int = 0) -> anthropic.Anthropic:
         """Console user/service keys (sk-ant-usr-, sk-ant-svc-) may need a Bearer header as well as x-api-key.
@@ -118,16 +137,38 @@ class Claude:
         stu = getattr(resp.usage, "server_tool_use", None)
         if stu is not None:
             searches = getattr(stu, "web_search_requests", 0) or 0
-        with session() as s:
-            s.add(ApiUsage(
-                key_index=idx, model=model, purpose=purpose,
-                input_tokens=resp.usage.input_tokens, output_tokens=resp.usage.output_tokens,
-                cache_read_tokens=getattr(resp.usage, "cache_read_input_tokens", 0) or 0,
-                cache_write_tokens=getattr(resp.usage, "cache_creation_input_tokens", 0) or 0,
-                web_searches=searches, cost_usd=_cost(model, resp.usage, searches),
-            ))
+        self._unbooked.append(dict(
+            ts=utcnow(), key_index=idx, model=model, purpose=purpose,
+            input_tokens=resp.usage.input_tokens, output_tokens=resp.usage.output_tokens,
+            cache_read_tokens=getattr(resp.usage, "cache_read_input_tokens", 0) or 0,
+            cache_write_tokens=getattr(resp.usage, "cache_creation_input_tokens", 0) or 0,
+            web_searches=searches, cost_usd=_cost(model, resp.usage, searches),
+        ))
+        try:
+            self._book()
+        except Exception:               # the answer is paid for: it is used all the same
+            log.exception("the cost of %s could not be written down", purpose)
+
+    def _book(self) -> None:
+        """A full disk or a locked database: what a call cost is written down before the next one is made, or there is none. Otherwise every
+        limit sees a month without spending while the jobs, which cannot file what they get, ask and pay again for ever."""
+        with self._booking:
+            while self._unbooked:
+                with session() as s:
+                    s.add(ApiUsage(**self._unbooked[0]))
+                self._unbooked.pop(0)
 
     def _call(self, purpose: str, model: str, fn: Any, talk: dict[str, int] | None = None) -> Any:
+        self._book()
+        try:
+            return self._ask(purpose, model, fn, talk)
+        except NoAnswer:
+            raise
+        except Exception as e:
+            failing[model] = [failing.get(model, [utcnow()])[0], utcnow(), str(e)[:300]]
+            raise
+
+    def _ask(self, purpose: str, model: str, fn: Any, talk: dict[str, int] | None = None) -> Any:
         """talk: pass the same empty dict to every call of one conversation. It then stays on the account that began it: the prompt
         cache, the model's thinking and stored search results do not work in another account. When that account stops working and there is
         another one, talk["stopped"] is set and the error raised: the caller decides how to go on. Without another one the call is repeated."""
@@ -152,7 +193,7 @@ class Claude:
                 last = e
                 stop(e)
                 if len(self._skip) >= len(self.clients):
-                    raise RuntimeError(f"Every Anthropic key was rejected (401). Check them in the Console. Last: {e}")
+                    raise KeysRejected(f"Every Anthropic key was rejected (401). Check them in the Console. Last: {e}")
                 continue
             except anthropic.APIStatusError as e:
                 if "not scoped to a workspace" in str(e):
@@ -170,9 +211,10 @@ class Claude:
                 continue
             if talk is not None:
                 talk["key"] = idx
+            failing.pop(model, None)
             self._record(idx, model, purpose, resp)
             if resp.stop_reason == "refusal":
-                raise RuntimeError(f"{purpose}: model refused")
+                raise NoAnswer(f"{purpose}: model refused")
             return resp
         raise last  # noqa: F821
 
@@ -198,13 +240,20 @@ class Claude:
         kw["output_config"] = {"format": {"type": "json_schema", "schema": anthropic.transform_schema(schema.model_json_schema())}}
         if effort:
             kw["output_config"]["effort"] = effort
+        if max_tokens <= 4000:              # a short answer takes seconds. Fifteen minutes, four times over, held up the armed price orders, the rules and the news for an hour
+            kw["timeout"] = 180
         # create() and not the SDK's parse(): parse() raises on a cut-off or invalid answer before its cost can be recorded.
-        resp = self._call(purpose, model, lambda c: c.messages.create(**kw))
+        def ask(c: anthropic.Anthropic) -> Any:
+            if max_tokens <= 24000:
+                return c.messages.create(**kw)
+            with c.messages.stream(**kw) as st:         # a long answer without a stream runs into the time-out of 900 seconds, and the SDK then asks (and we pay) three times more, which nobody books
+                return st.get_final_message()
+        resp = self._call(purpose, model, ask)
         text = "".join(b.text for b in resp.content if b.type == "text")
         if resp.stop_reason == "max_tokens":
             raise CutShort(f"{purpose}: answer cut off at {max_tokens} tokens")
         if resp.stop_reason not in ("end_turn", "stop_sequence") or not text:
-            raise RuntimeError(f"{purpose}: no parsed output (stop_reason={resp.stop_reason})")
+            raise NoAnswer(f"{purpose}: no parsed output (stop_reason={resp.stop_reason})")
         return schema.model_validate_json(text)
 
     def research(self, purpose: str, model: str, system: str, user: str,

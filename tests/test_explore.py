@@ -108,3 +108,15 @@ def test_the_word_search_of_the_sec_names_company_paper_and_address(monkeypatch)
     assert out[1] == f"[more: call again with start={len(out) - 2}]" and 40 < len(out) < 100 and out[-1].endswith(".htm")
     monkeypatch.setattr(datatools.filings, "_get", lambda url: 1 / 0)
     assert "no sign that there is nothing" in datatools.sec_search("x")
+
+
+def test_the_director_sees_what_happened_to_somebody_our_filter_called_private():
+    t = lambda why, **k: dict(kind="official", tickers=[], driver="", reason=why) | k
+    rows = [("Over 31 million Nutribullet blenders recalled over burn hazards", "https://a.example/1", t("a privately held appliance brand")),
+            ("Is my Nutribullet blender recalled? 31 million burn hazards", "https://a.example/2", t("privately held brand owner")),                    # the same story
+            ("NJ fines Vineland data center $1M over unpermitted generation", "https://a.example/3", t("no identified listed operator")),
+            ("Ford recalls 300,000 trucks", "https://a.example/4", t("no listed company beyond it", tickers=["F"])),
+            ("Ten blenders we love", "https://a.example/5", t("private brand")), ("Bakery recalled bread", "https://a.example/6", t("private bakery", kind="recap_or_promo")),
+            ("Port shut by storm", "https://a.example/7", t("shipping lines wait")), (None, None, t("private"))]
+    out = explore._whose(rows)
+    assert [x.split(" | ")[1] for x in out] == ["https://a.example/1", "https://a.example/3"]

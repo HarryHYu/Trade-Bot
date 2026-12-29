@@ -15,7 +15,6 @@ from tradebot import explore, notices, papers, pulse, sources
 @pytest.fixture(autouse=True)
 def fresh(monkeypatch):
     monkeypatch.setattr(notices, "_kept", {})
-    monkeypatch.setattr(notices, "_shut", {})
     monkeypatch.setattr(papers, "time", types.SimpleNamespace(sleep=lambda s: None, time=time.time))
     monkeypatch.setattr(pulse, "time", types.SimpleNamespace(sleep=lambda s: None))
 

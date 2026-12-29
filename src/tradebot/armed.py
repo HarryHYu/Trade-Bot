@@ -10,11 +10,13 @@ from typing import Any
 from pydantic import BaseModel
 
 from .db import ArmedOrder, Decision, Item, Lead, Thesis, kv_get, log_decision, select, session, utcnow
+from .llm import NoAnswer
 
 log = logging.getLogger(__name__)
 
 # Items the bot writes for itself. They quote trigger texts, so matching them would make a trigger fire itself.
 INTERNAL_SOURCES = {"evaluator", "watch_recheck", "armed_trigger"}
+_failed: dict[tuple[int, int], int] = {}
 COOLDOWN_HOURS = 24   # at most one event re-check per ticker per day
 
 
@@ -92,7 +94,7 @@ def check() -> list[str]:
             o.status, o.note = "cancelled", "its idea is closed"        # or a price could reopen and trade what was given up
         paused = kv_get(db, "research_paused", "0") == "1"
         orders = [(o.id, o.thesis_id, o.ticker, o.direction, o.kind, o.op, o.level, o.keywords, o.tier, o.description,
-                   o.created_at) for o in db.scalars(select(ArmedOrder).where(ArmedOrder.status == "armed")).all()]
+                   o.created_at) for o in db.scalars(select(ArmedOrder).where(ArmedOrder.status == "armed").order_by(ArmedOrder.kind == "event", ArmedOrder.id)).all()]      # prices first: they wait for no model
     for oid, tid, tk, direction, kind, op, level, kws, tier, desc, created in orders:
         fired, note = False, ""
         if kind == "price":
@@ -126,9 +128,13 @@ def check() -> list[str]:
             for h in hits:
                 try:
                     m = _really_happened(desc, direction, h, created)
-                except Exception:
+                except Exception as e:
                     log.exception("trigger check failed for armed order %s", oid)
-                    break
+                    _failed[oid, h[0]] = _failed.get((oid, h[0]), 0) + 1
+                    paused = not isinstance(e, (NoAnswer, ValueError))         # the API is away: not asked for every other order too, while the prices wait for the next pass
+                    if paused or _failed[oid, h[0]] < 3:
+                        break
+                    m = TriggerMatch(satisfied=False, reason="no usable answer")       # or it is asked, and paid, every three minutes for ever, and no later news is looked at
                 if m.satisfied:
                     fired, note = True, f"news: {h[1]} {h[2] or ''} ({m.reason[:150]})"
                     break

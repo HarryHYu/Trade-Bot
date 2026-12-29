@@ -32,8 +32,8 @@ def answer(form, cid, **k):
     case = form.model_fields["cases"].annotation.__args__[0]
     base = {q["key"]: f"answer to {q['key']} with 12%" for q in cards.questions()} | dict(
         id=cid, theme="glue", driver="glue plant burned down", already_priced="no", should_happen="CartonCo cuts its delivery forecast by a tenth or more", by_date=DAY(20), p_happens=.6,
-        falsifier="CartonCo says it has a second supplier", reason_fails_if="CartonCo says it has a second supplier", direction="short", count_says="for", this_time="", p_beat_5d=.62, exp_move_5d_pct=6, conviction=3, horizon_sessions=8, stop_kind="none", stop_fact="", trade=True, why="w")
-    return case(**(base | k))
+        falsifier="CartonCo says it has a second supplier", reason_fails_if="CartonCo says it has a second supplier", direction="short", count_says="for", this_time="", p_beat_5d=.62, exp_move_5d_pct=6, conviction=3, horizon_sessions=8, stop_kind="none", stop_fact="", missing_fact="none", chance_it_turns=0, trade=True, why="w")
+    return case(**(base | {'pushes': (base | k)['direction']} | k))
 
 
 class Reader:
@@ -63,7 +63,7 @@ def test_every_box_and_question_has_what_it_needs():
     assert all(q["key"].isidentifier() and q["ask"] and q["because"] for q in cards.questions())
     order = list(cards.read_form(form="short").model_fields["cases"].annotation.__args__[0].model_fields)
     tested = list(readers.Read.model_fields)
-    assert order == [*tested, "stop_kind", "stop_fact"] and order.index("should_happen") > order.index("trade")      # what is asked after the verdict cannot change it
+    assert order == [*tested, "pushes", "stop_kind", "stop_fact", "missing_fact", "chance_it_turns"] and order.index("should_happen") > order.index("trade")      # what is asked after the verdict cannot change it
     order = list(cards.read_form(form="counted").model_fields["cases"].annotation.__args__[0].model_fields)
     asked = [q["key"] for q in cards.questions()]
     assert order[1:1 + len(asked)] == asked and order.index("trade") > order.index("stop_fact") > order.index(asked[-1])      # answers first, verdict last
@@ -467,13 +467,14 @@ def test_the_second_half_is_not_read_when_the_first_cost_too_much(desk, monkeypa
     class Dear(Reader):
         def parse(self, *a, **k):
             out = super().parse(*a, **k)
-            if len(self.log["calls"]) == 5:              # the choice, then two batches for two readers
+            if len(self.log["calls"]) == 5:              # the choice, three batches for the first reader, one for the second: no money for the other two
                 monkeypatch.setattr(budget, "left", lambda g=None: 0.0)
             return out
     monkeypatch.setattr(cards, "_choose", lambda ready, room: ready)
     desk["calls"].append(("", ""))
     monkeypatch.setattr(cards, "claude", lambda: Dear(desk))
-    assert len(cards.read()) == 6 and len(desk["calls"]) == 5
+    made = cards.read()
+    assert len(made) in (6, 8) and len(desk["calls"]) == 7 and sum(get(i).status == "ready" for i in range(1, 9)) == 8 - len(made)
 
 
 def test_what_the_finder_wrote_stays_readable(desk):
@@ -539,7 +540,7 @@ def test_when_nobody_answers_no_card_is_blamed(desk, monkeypatch):
     monkeypatch.setattr(cards, "claude", lambda: Down())
     for _ in range(3):
         assert cards.read() == []
-    assert [get(i).status for i in ids] == ["ready"] * 3 and len(calls) == 3 * 2 * 3           # the three together, then two alone, for each reader
+    assert [get(i).status for i in ids] == ["ready"] * 3 and len(calls) == 3 * 3               # the three together, then two alone; without a first reader there is none to ask
 
 
 def test_answers_that_fail_do_not_use_up_the_tested_readers_money(desk, monkeypatch):
@@ -554,7 +555,7 @@ def test_answers_that_fail_do_not_use_up_the_tested_readers_money(desk, monkeypa
             monkeypatch.setattr(budget, "left", lambda g=None: 0.0)
             raise ValueError("cut off at 24,000 tokens")
     monkeypatch.setattr(cards, "claude", lambda: CutOff())
-    assert cards.read() == [] and len(calls) == 2
+    assert cards.read() == [] and len(calls) == 1
 
 
 def test_a_story_that_comes_in_while_the_card_is_read_gets_its_own(desk, monkeypatch):
@@ -790,7 +791,7 @@ def test_a_finished_mission_hands_over_and_a_look_up_comes_first(monkeypatch, de
                 return schema(size="31% of loans, https://x.example/10k", looked_in="10-K")
             find = schema.model_fields["finds"].annotation.__args__[0]
             return schema(summary="s", findings=[], affected=[], surprises=[], unverified=[], follow_up_angles=[], interest=4,
-                          finds=[find(ticker="CART.DE", direction="short", surprise=5, **FULL(size="not found"))])
+                          finds=[find(ticker="CART.DE", direction="short", guess="short", surprise=5, **FULL(size="not found"))])
     monkeypatch.setattr(explore, "claude", lambda: C())
     with db.session() as s:
         s.add(db.Mission(angle="Free: job advertisements", kind="free", brief="No assignment. A place to begin: x. A way of looking: y."))
@@ -924,7 +925,7 @@ def test_the_page_and_the_status_show_the_way_of_a_find(desk, monkeypatch):
     f = cards.funnel()
     assert f["made"] == 1 and f["by"] == {"free": 1} and f["now"] == {"ready": 1}
     text = "\n".join(page._found())
-    assert "1 of them by scouts without an assignment" in text and "waiting for the two readers" in text
+    assert "1 of them by scouts without an assignment" in text and "waiting to be read" in text
     with db.session() as s:                                                              # both readers said yes, then the costs said no
         c = s.scalar(db.select(db.Card))
         s.add(db.Thesis(id=70, ticker=c.ticker, driver="d", mechanism="", direction="long", probability=.55, expected_move_pct=5, horizon_days=10, tier="small"))
@@ -1037,7 +1038,7 @@ def test_every_way_of_reading_ends_in_a_trade_and_only_one_shows_our_table(desk,
     assert ("WHAT WE COUNTED" in cards.read_system()) == (form == "counted") and (cards.read_system() == readers.SYSTEM) == (form == "short")
     assert any("WHAT WE COUNTED" in q["ask"] for q in cards.questions(form)) == (form == "counted")
     fields = cards.read_form().model_fields["cases"].annotation.__args__[0].model_fields
-    assert ("count_says" in fields) == (form == "counted") and ("money" in fields) == (form != "short") and list(fields)[-1] == ("stop_fact" if form == "short" else "why")
+    assert ("count_says" in fields) == (form == "counted") and ("money" in fields) == (form != "short") and list(fields)[-3:] == [*(["stop_fact"] if form == "short" else ["why"]), "missing_fact", "chance_it_turns"]
     i = ready()
     monkeypatch.setattr(cards, "claude", lambda: Reader(desk))
     made = cards.read()
@@ -1052,3 +1053,116 @@ def test_a_no_still_needs_a_fact_in_the_short_form(desk, monkeypatch):
     say = lambda **k: [x.split(":")[0].split(" ")[0] for x in cards.faults(answer(form, "C1", **k), {})]
     assert say() == [] and say(trade=False) == ["stop_kind"] and say(trade=False, stop_kind="old", stop_fact="known for long") == ["stop_fact"]
     assert say(trade=False, stop_kind="old", stop_fact="in the paper since 3 November") == [] and say(reason_fails_if="") == ["reason_fails_if"]
+
+
+# One reader first, and the one fact that would turn him round.
+
+ASK = "Does the glue contract name a second supplier? CartonCo annual report 2025, note 14"
+
+
+class Turns(Reader):
+    """Says no and asks, until the answer stands on the card."""
+    def parse(self, purpose, model, system, user, schema, **k):
+        self.log["calls"].append((purpose, user))
+        ids = [x.split()[0] for x in user.split("CASE ")[1:]]
+        return schema(cases=[answer(schema, i, **({} if get(int(i[1:])).boxes.get("answer") else self.by)) for i in ids])
+
+
+def said(i, **got):
+    with db.session() as s:
+        m = s.get(db.Mission, get(i).lookup_id)
+        m.status, m.dossier = "done", {"boxes": got}
+
+
+def test_one_missing_fact_is_looked_up_and_the_card_is_read_again_at_once(desk, monkeypatch):
+    monkeypatch.setattr(brain, "claude", lambda: Turns(desk, trade=False, stop_kind="unproven", stop_fact="no paper names the plant, 12%", missing_fact=ASK, chance_it_turns=.3))
+    monkeypatch.setattr(cards, "claude", brain.claude, raising=False)
+    i = ready()
+    assert cards.read() == [] and [p for p, _ in desk["calls"]] == ["reader_card_a"] and desk["rejects"] == []       # the second reader is not paid for a no
+    c = get(i)
+    with db.session() as s:
+        m = s.get(db.Mission, c.lookup_id)
+        assert (c.status, c.boxes["asked"], len(c.reads)) == ("looking", ASK, 1) and m.kind == "lookup" and m.seeds == ["answer"] and ASK in m.brief and "THE ONE QUESTION" in m.brief
+        assert "answer" in cards.lookup_form(m.seeds).model_fields
+    cards.advance()
+    assert get(i).status == "looking"                # the scout is still under way
+    said(i, answer="No second supplier: note 14, 28 February 2026, https://cartonco.example/ar.pdf", looked_in="annual report")
+    cards.advance()                                  # not in the next of the four runs: now
+    c = get(i)
+    assert c.status == "traded" and [p for p, _ in desk["calls"]] == ["reader_card_a", "reader_card_a", "reader_card_b"]
+    with db.session() as s:
+        d = s.scalars(select(db.Decision).where(db.Decision.kind == "card_read")).one().payload
+        assert d["agreed"] and d["asked"] == ASK and d["before_answer"]["trade"] is False and d["a"]["trade"] is True and s.query(db.Decision).filter_by(kind="card_asked").count() == 1
+
+
+def test_an_answer_that_nobody_finds_costs_no_second_reading(desk, monkeypatch):
+    monkeypatch.setattr(brain, "claude", lambda: Reader(desk, reader_card_a=dict(trade=False, stop_kind="unproven", stop_fact="no paper names the plant, 12%", missing_fact=ASK, chance_it_turns=.3)))
+    monkeypatch.setattr(cards, "claude", brain.claude, raising=False)
+    i = ready()
+    cards.read()
+    said(i, answer="not found", looked_in="annual report 2025")
+    cards.advance()
+    c = get(i)
+    assert c.status == "read" and len(desk["calls"]) == 1 and c.boxes["answer"] == "NOT FOUND, looked in: annual report 2025"
+    assert "the first reader would not trade it" in desk["rejects"][0][3] and "answer" not in desk["rejects"][0][3].split(".")[0]
+
+
+def test_a_scout_who_never_comes_back_does_not_hold_the_card(desk, monkeypatch):
+    monkeypatch.setattr(brain, "claude", lambda: Reader(desk, reader_card_a=dict(missing_fact=ASK, chance_it_turns=.5)))
+    monkeypatch.setattr(cards, "claude", brain.claude, raising=False)
+    i = ready()
+    cards.read()
+    with db.session() as s:
+        s.get(db.Mission, get(i).lookup_id).created_at = db.utcnow() - dt.timedelta(hours=4)
+    cards.advance()                                  # he wanted the trade as it stood: the second reader decides
+    assert get(i).status == "traded" and [p for p, _ in desk["calls"]] == ["reader_card_a", "reader_card_b"]
+
+
+@pytest.mark.parametrize("fact,chance", [("none", .9), ("None: the case has it all already, nothing to add here", .9), (ASK, .1), ("Is it so?", .9)])
+def test_only_a_real_question_with_a_real_chance_sends_somebody(desk, monkeypatch, fact, chance):
+    monkeypatch.setattr(brain, "claude", lambda: Reader(desk, reader_card_a=dict(trade=False, stop_kind="unproven", stop_fact="no paper names the plant, 12%", missing_fact=fact, chance_it_turns=chance)))
+    monkeypatch.setattr(cards, "claude", brain.claude, raising=False)
+    i = ready()
+    cards.read()
+    assert get(i).status == "read" and "asked" not in get(i).boxes and len(desk["calls"]) == 1
+
+
+def test_questions_end_with_the_days_pot(desk, monkeypatch):
+    monkeypatch.setattr(brain, "claude", lambda: Reader(desk, reader_card_a=dict(trade=False, stop_kind="unproven", stop_fact="no paper names the plant, 12%", missing_fact=ASK, chance_it_turns=.5)))
+    monkeypatch.setattr(cards, "claude", brain.claude, raising=False)
+    c = cards._cfg()
+    monkeypatch.setattr(cards, "_cfg", lambda: c | {"max_facts_per_day": 1})
+    a, b = ready(), cards.add("GLUE.MI", "long", FULL(what="Italian rival gains orders after a flood at another mill"), "link", 3)
+    cards.advance()
+    cards.read()
+    assert sorted(get(x).status for x in (a, b)) == ["looking", "read"]
+
+
+def test_a_card_read_once_is_scored_and_shown(desk, monkeypatch):
+    from tradebot import feed, page
+    monkeypatch.setattr(brain, "claude", lambda: Reader(desk, reader_card_a=dict(trade=False, stop_kind="unproven", stop_fact="no paper names the plant, 12%")))
+    monkeypatch.setattr(cards, "claude", brain.claude, raising=False)
+    i = ready()
+    cards.read()
+    assert len(get(i).reads) == 1 and "card_asked" in open(feed.__file__).read() and page
+
+
+def test_a_reader_who_waits_for_one_fact_does_not_wait_for_the_scouts_next_money(desk, monkeypatch):
+    monkeypatch.setattr(brain, "claude", lambda: Reader(desk, reader_card_a=dict(trade=False, stop_kind="unproven", stop_fact="no paper names the plant, 12%", missing_fact=ASK, chance_it_turns=.5)))
+    monkeypatch.setattr(cards, "claude", brain.claude)
+    ready()
+    with db.session() as s:
+        s.add(db.Mission(angle="Free: bells", kind="free", brief="b", seeds=[]))
+        s.add(db.Mission(angle="Look up: GLUE.MI", kind="lookup", brief="b", seeds=["size"]))
+    monkeypatch.setattr(explore, "allowance_left", lambda: -1.0)
+    monkeypatch.setattr(budget, "left", lambda g=None: 0.0 if g == "explore" else 5.0)
+    cards.read()
+    ran = []
+    monkeypatch.setattr(explore, "run_mission", ran.append)
+    monkeypatch.setattr(explore, "_pool", None)
+    assert explore.dispatch() == 1
+    explore._pool.shutdown(wait=True)
+    with db.session() as s:
+        assert [s.get(db.Mission, i).seeds for i in ran] == [["answer"]]
+    monkeypatch.setattr(budget, "left", lambda g=None: -1.0 if g == "explore" else 5.0)
+    assert explore.dispatch() == 0 and not explore.may_answer()

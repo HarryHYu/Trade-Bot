@@ -18,7 +18,9 @@ httpx.Client.send = no_net
 time.sleep = lambda s: None
 from tradebot import (armed, borrow, brain, cards, cash, config, datatools, db, diary, execution, explore, feed, fundrights, health, hedge, hkdividends, hkunlock, inbox, insiders, ledger, llm, lookback, main, market,
                       newshares, notices, filings, collectors, page, payouts, pulse, readers, recorder, review, scan, simbroker, specials, telegram, selftest, earnings)
+from tradebot import newspaper
 from tradebot.db import Proposal, Thesis, Item, Decision, Mission, select, session
+newspaper.LEAST = 5
 now = lambda: dt.datetime.now(UTC)
 stamp = lambda: f"{now():%a %d %b %H:%M}"
 OUT = open(W.TMP / "log.txt", "w")

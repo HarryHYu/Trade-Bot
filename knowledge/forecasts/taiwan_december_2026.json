@@ -1,0 +1,1008 @@
+{
+ "question": "Are the sales of December 2026 above those of November 2026? (equal = no)",
+ "source_of_answer": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L once it shows month 11512",
+ "judge_on": "2027-01-12",
+ "rule": "taiwan_rule.md",
+ "companies": [
+  {
+   "code": "3004",
+   "name": "NAFCO",
+   "industry": "iron and steel",
+   "baseline": 0.84,
+   "without_numbers": 0.71,
+   "with_numbers": 0.72,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "9943",
+   "name": "HOLIDAY",
+   "industry": "tourism and hospitality",
+   "baseline": 0.8478,
+   "without_numbers": 0.93,
+   "with_numbers": 0.97,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "9930",
+   "name": "CHC",
+   "industry": "green energy and environment",
+   "baseline": 0.8901,
+   "without_numbers": 0.7,
+   "with_numbers": 0.66,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "1219",
+   "name": "FWUSOW",
+   "industry": "food",
+   "baseline": 0.5616,
+   "without_numbers": 0.73,
+   "with_numbers": 0.83,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "1236",
+   "name": "Hunya",
+   "industry": "food",
+   "baseline": 0.8846,
+   "without_numbers": 0.83,
+   "with_numbers": 0.98,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "2028",
+   "name": "WEI CHIH",
+   "industry": "iron and steel",
+   "baseline": 0.7323,
+   "without_numbers": 0.6,
+   "with_numbers": 0.34,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "4958",
+   "name": "ZDT",
+   "industry": "electronic components",
+   "baseline": 0.3505,
+   "without_numbers": 0.04,
+   "with_numbers": 0.3,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "3583",
+   "name": "Scientech",
+   "industry": "semiconductors",
+   "baseline": 0.744,
+   "without_numbers": 0.7,
+   "with_numbers": 0.6,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "5236",
+   "name": "SunplusIT",
+   "industry": "semiconductors",
+   "baseline": 0.5824,
+   "without_numbers": 0.4,
+   "with_numbers": 0.77,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "8482",
+   "name": "Shane Global",
+   "industry": "household",
+   "baseline": 0.7185,
+   "without_numbers": 0.52,
+   "with_numbers": 0.85,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "6201",
+   "name": "YAHORNG",
+   "industry": "other electronics",
+   "baseline": 0.4368,
+   "without_numbers": 0.51,
+   "with_numbers": 0.3,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "8028",
+   "name": "PSI",
+   "industry": "semiconductors",
+   "baseline": 0.3426,
+   "without_numbers": 0.73,
+   "with_numbers": 0.6,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "2615",
+   "name": "WANHAI",
+   "industry": "shipping and transport",
+   "baseline": 0.6758,
+   "without_numbers": 0.83,
+   "with_numbers": 0.73,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "2884",
+   "name": "E.S.F.H",
+   "industry": "finance and insurance",
+   "baseline": 0.5046,
+   "without_numbers": 0.34,
+   "with_numbers": 0.93,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "1305",
+   "name": "CGPC",
+   "industry": "plastics",
+   "baseline": 0.4883,
+   "without_numbers": 0.55,
+   "with_numbers": 0.53,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "8081",
+   "name": "GMT",
+   "industry": "semiconductors",
+   "baseline": 0.2594,
+   "without_numbers": 0.45,
+   "with_numbers": 0.34,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "6591",
+   "name": "SUN MAX",
+   "industry": "computers and peripherals",
+   "baseline": 0.5902,
+   "without_numbers": 0.49,
+   "with_numbers": 0.66,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "5203",
+   "name": "CyberLink",
+   "industry": "information services",
+   "baseline": 0.9098,
+   "without_numbers": 0.73,
+   "with_numbers": 0.3,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "1475",
+   "name": "BIG SUNSHINE",
+   "industry": "textiles",
+   "baseline": 0.8783,
+   "without_numbers": 0.5,
+   "with_numbers": 0.93,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "2049",
+   "name": "HIWIN",
+   "industry": "electrical machinery",
+   "baseline": 0.4384,
+   "without_numbers": 0.67,
+   "with_numbers": 0.45,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "6142",
+   "name": "CAMEO",
+   "industry": "communications and networking",
+   "baseline": 0.6129,
+   "without_numbers": 0.53,
+   "with_numbers": 0.73,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "1735",
+   "name": "EMC",
+   "industry": "chemicals",
+   "baseline": 0.426,
+   "without_numbers": 0.52,
+   "with_numbers": 0.34,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "2457",
+   "name": "PHIHONG",
+   "industry": "electronic components",
+   "baseline": 0.4043,
+   "without_numbers": 0.53,
+   "with_numbers": 0.73,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "2501",
+   "name": "CATHAY RED",
+   "industry": "building and construction",
+   "baseline": 0.7176,
+   "without_numbers": 0.72,
+   "with_numbers": 0.97,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "6743",
+   "name": "AMPACS",
+   "industry": "other electronics",
+   "baseline": 0.4301,
+   "without_numbers": 0.2,
+   "with_numbers": 0.23,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "2488",
+   "name": "HANPIN",
+   "industry": "other electronics",
+   "baseline": 0.5983,
+   "without_numbers": 0.35,
+   "with_numbers": 0.22,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "6641",
+   "name": "GSD-KY",
+   "industry": "green energy and environment",
+   "baseline": 0.5401,
+   "without_numbers": 0.78,
+   "with_numbers": 0.57,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "8105",
+   "name": "GiantPlus",
+   "industry": "optoelectronics",
+   "baseline": 0.2429,
+   "without_numbers": 0.45,
+   "with_numbers": 0.6,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "4764",
+   "name": "DBC",
+   "industry": "chemicals",
+   "baseline": 0.6468,
+   "without_numbers": 0.55,
+   "with_numbers": 0.62,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "6108",
+   "name": "APCB INC.",
+   "industry": "electronic components",
+   "baseline": 0.2428,
+   "without_numbers": 0.55,
+   "with_numbers": 0.3,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "2427",
+   "name": "MDS",
+   "industry": "information services",
+   "baseline": 0.9098,
+   "without_numbers": 0.85,
+   "with_numbers": 0.96,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "6005",
+   "name": "CSC",
+   "industry": "finance and insurance",
+   "baseline": 0.6123,
+   "without_numbers": 0.6,
+   "with_numbers": 0.77,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "3019",
+   "name": "ASIA",
+   "industry": "optoelectronics",
+   "baseline": 0.2968,
+   "without_numbers": 0.45,
+   "with_numbers": 0.15,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "3356",
+   "name": "GeoVision",
+   "industry": "optoelectronics",
+   "baseline": 0.2429,
+   "without_numbers": 0.55,
+   "with_numbers": 0.34,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "4916",
+   "name": "PARPRO",
+   "industry": "computers and peripherals",
+   "baseline": 0.601,
+   "without_numbers": 0.68,
+   "with_numbers": 0.6,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "2017",
+   "name": "Quintain Steel",
+   "industry": "iron and steel",
+   "baseline": 0.5708,
+   "without_numbers": 0.55,
+   "with_numbers": 0.57,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "6112",
+   "name": "Metaage",
+   "industry": "information services",
+   "baseline": 0.6944,
+   "without_numbers": 0.85,
+   "with_numbers": 0.6,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "4106",
+   "name": "WELLELL",
+   "industry": "biotech and medical",
+   "baseline": 0.6118,
+   "without_numbers": 0.68,
+   "with_numbers": 0.7,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "6426",
+   "name": "APOGEE",
+   "industry": "communications and networking",
+   "baseline": 0.4514,
+   "without_numbers": 0.55,
+   "with_numbers": 0.4,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "2376",
+   "name": "GIGABYTE",
+   "industry": "computers and peripherals",
+   "baseline": 0.2241,
+   "without_numbers": 0.6,
+   "with_numbers": 0.45,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "3413",
+   "name": "Fiti",
+   "industry": "semiconductors",
+   "baseline": 0.6363,
+   "without_numbers": 0.65,
+   "with_numbers": 0.29,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "1442",
+   "name": "ADVANCETEK",
+   "industry": "building and construction",
+   "baseline": 0.4484,
+   "without_numbers": 0.55,
+   "with_numbers": 0.45,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "6225",
+   "name": "aiPlex",
+   "industry": "optoelectronics",
+   "baseline": 0.6737,
+   "without_numbers": 0.45,
+   "with_numbers": 0.55,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "2712",
+   "name": "FGH",
+   "industry": "tourism and hospitality",
+   "baseline": 0.4708,
+   "without_numbers": 0.77,
+   "with_numbers": 0.2,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "4108",
+   "name": "PhytoHealth",
+   "industry": "biotech and medical",
+   "baseline": 0.6656,
+   "without_numbers": 0.66,
+   "with_numbers": 0.18,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "2438",
+   "name": "ENLIGHT",
+   "industry": "optoelectronics",
+   "baseline": 0.566,
+   "without_numbers": 0.5,
+   "with_numbers": 0.4,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "2547",
+   "name": "RADIUM",
+   "industry": "building and construction",
+   "baseline": 0.7715,
+   "without_numbers": 0.72,
+   "with_numbers": 0.77,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "5222",
+   "name": "TRANSCOM",
+   "industry": "semiconductors",
+   "baseline": 0.6363,
+   "without_numbers": 0.75,
+   "with_numbers": 0.95,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "1608",
+   "name": "HE",
+   "industry": "electrical and cable",
+   "baseline": 0.6036,
+   "without_numbers": 0.55,
+   "with_numbers": 0.55,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "8488",
+   "name": "JYPKG",
+   "industry": "other",
+   "baseline": 0.5059,
+   "without_numbers": 0.45,
+   "with_numbers": 0.79,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "1558",
+   "name": "ZENG HSING",
+   "industry": "electrical machinery",
+   "baseline": 0.4384,
+   "without_numbers": 0.5,
+   "with_numbers": 0.35,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "6271",
+   "name": "THEIL",
+   "industry": "semiconductors",
+   "baseline": 0.2594,
+   "without_numbers": 0.42,
+   "with_numbers": 0.2,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "2364",
+   "name": "Twinhead",
+   "industry": "computers and peripherals",
+   "baseline": 0.4933,
+   "without_numbers": 0.7,
+   "with_numbers": 0.15,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "1410",
+   "name": "NYDF",
+   "industry": "textiles",
+   "baseline": 0.4476,
+   "without_numbers": 0.5,
+   "with_numbers": 0.2,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "8033",
+   "name": "TT",
+   "industry": "other",
+   "baseline": 0.5867,
+   "without_numbers": 0.85,
+   "with_numbers": 0.93,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "2236",
+   "name": "Patec",
+   "industry": "automobiles",
+   "baseline": 0.5375,
+   "without_numbers": 0.62,
+   "with_numbers": 0.3,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "4306",
+   "name": "YC",
+   "industry": "plastics",
+   "baseline": 0.4883,
+   "without_numbers": 0.64,
+   "with_numbers": 0.65,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "8442",
+   "name": "WW",
+   "industry": "other",
+   "baseline": 0.2959,
+   "without_numbers": 0.66,
+   "with_numbers": 0.45,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "2425",
+   "name": "CHAINTECH",
+   "industry": "computers and peripherals",
+   "baseline": 0.5472,
+   "without_numbers": 0.45,
+   "with_numbers": 0.95,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "8454",
+   "name": "momo",
+   "industry": "digital and cloud services",
+   "baseline": 0.3686,
+   "without_numbers": 0.12,
+   "with_numbers": 0.02,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "2393",
+   "name": "EVERLIGHT",
+   "industry": "optoelectronics",
+   "baseline": 0.3506,
+   "without_numbers": 0.22,
+   "with_numbers": 0.45,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "4551",
+   "name": "GLOBAL PMX",
+   "industry": "automobiles",
+   "baseline": 0.3172,
+   "without_numbers": 0.57,
+   "with_numbers": 0.48,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "2324",
+   "name": "Compal",
+   "industry": "computers and peripherals",
+   "baseline": 0.4933,
+   "without_numbers": 0.82,
+   "with_numbers": 0.73,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "2505",
+   "name": "ky",
+   "industry": "building and construction",
+   "baseline": 0.6638,
+   "without_numbers": 0.62,
+   "with_numbers": 0.93,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "2471",
+   "name": "ARES",
+   "industry": "information services",
+   "baseline": 0.9098,
+   "without_numbers": 0.93,
+   "with_numbers": 0.98,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "2321",
+   "name": "TECOM",
+   "industry": "communications and networking",
+   "baseline": 0.7206,
+   "without_numbers": 0.72,
+   "with_numbers": 0.6,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "2883",
+   "name": "KGI Financial",
+   "industry": "finance and insurance",
+   "baseline": 0.6661,
+   "without_numbers": 0.45,
+   "with_numbers": 0.82,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "4994",
+   "name": "X-LEGEND",
+   "industry": "information services",
+   "baseline": 0.479,
+   "without_numbers": 0.52,
+   "with_numbers": 0.85,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "4540",
+   "name": "TBI MOTION",
+   "industry": "electrical machinery",
+   "baseline": 0.6942,
+   "without_numbers": 0.66,
+   "with_numbers": 0.8,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "2344",
+   "name": "WEC",
+   "industry": "semiconductors",
+   "baseline": 0.4747,
+   "without_numbers": 0.93,
+   "with_numbers": 0.95,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "1702",
+   "name": "NAMCHOW",
+   "industry": "food",
+   "baseline": 0.8308,
+   "without_numbers": 0.64,
+   "with_numbers": 0.55,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "6592",
+   "name": "HOTAI FINANCE",
+   "industry": "other",
+   "baseline": 0.7859,
+   "without_numbers": 0.68,
+   "with_numbers": 0.88,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "3138",
+   "name": "Auden",
+   "industry": "communications and networking",
+   "baseline": 0.559,
+   "without_numbers": 0.85,
+   "with_numbers": 0.91,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "9918",
+   "name": "S.S.N.G",
+   "industry": "oil, gas and electricity",
+   "baseline": 0.918,
+   "without_numbers": 0.83,
+   "with_numbers": 0.97,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "2482",
+   "name": "UIC",
+   "industry": "other electronics",
+   "baseline": 0.5445,
+   "without_numbers": 0.66,
+   "with_numbers": 0.91,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "3443",
+   "name": "GUC",
+   "industry": "semiconductors",
+   "baseline": 0.5286,
+   "without_numbers": 0.62,
+   "with_numbers": 0.66,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "2423",
+   "name": "GW",
+   "industry": "other electronics",
+   "baseline": 0.7599,
+   "without_numbers": 0.78,
+   "with_numbers": 0.89,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "2945",
+   "name": "Simple Mart",
+   "industry": "trading and consumer retail",
+   "baseline": 0.8449,
+   "without_numbers": 0.89,
+   "with_numbers": 0.95,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "3231",
+   "name": "Wistron",
+   "industry": "computers and peripherals",
+   "baseline": 0.4933,
+   "without_numbers": 0.57,
+   "with_numbers": 0.05,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "5484",
+   "name": "EverFocus",
+   "industry": "optoelectronics",
+   "baseline": 0.3506,
+   "without_numbers": 0.62,
+   "with_numbers": 0.91,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "2369",
+   "name": "LPI",
+   "industry": "semiconductors",
+   "baseline": 0.5824,
+   "without_numbers": 0.45,
+   "with_numbers": 0.66,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "1540",
+   "name": "ROUNDTOP",
+   "industry": "electrical machinery",
+   "baseline": 0.3307,
+   "without_numbers": 0.77,
+   "with_numbers": 0.24,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "2610",
+   "name": "CAL",
+   "industry": "shipping and transport",
+   "baseline": 0.8911,
+   "without_numbers": 0.96,
+   "with_numbers": 0.98,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "1233",
+   "name": "Ten Ren",
+   "industry": "food",
+   "baseline": 0.6692,
+   "without_numbers": 0.82,
+   "with_numbers": 0.91,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "4438",
+   "name": "QVE",
+   "industry": "textiles",
+   "baseline": 0.645,
+   "without_numbers": 0.55,
+   "with_numbers": 0.58,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "8112",
+   "name": "Supreme",
+   "industry": "electronic products distribution",
+   "baseline": 0.4828,
+   "without_numbers": 0.43,
+   "with_numbers": 0.77,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "9940",
+   "name": "Sinyi",
+   "industry": "other",
+   "baseline": 0.7482,
+   "without_numbers": 0.86,
+   "with_numbers": 0.95,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "2248",
+   "name": "eLAND",
+   "industry": "automobiles",
+   "baseline": 0.5931,
+   "without_numbers": 0.6,
+   "with_numbers": 0.81,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "9931",
+   "name": "HSIN KAO",
+   "industry": "oil, gas and electricity",
+   "baseline": 0.918,
+   "without_numbers": 0.7,
+   "with_numbers": 0.64,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "1535",
+   "name": "CEC",
+   "industry": "electrical machinery",
+   "baseline": 0.6538,
+   "without_numbers": 0.8,
+   "with_numbers": 0.86,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "1213",
+   "name": "OCEANIC Bev.",
+   "industry": "food",
+   "baseline": 0.7769,
+   "without_numbers": 0.46,
+   "with_numbers": 0.38,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "2062",
+   "name": "SSM",
+   "industry": "household",
+   "baseline": 0.732,
+   "without_numbers": 0.63,
+   "with_numbers": 0.33,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "2328",
+   "name": "PI",
+   "industry": "electronic components",
+   "baseline": 0.6197,
+   "without_numbers": 0.45,
+   "with_numbers": 0.09,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "4169",
+   "name": "TCM",
+   "industry": "biotech and medical",
+   "baseline": 0.7195,
+   "without_numbers": 0.68,
+   "with_numbers": 0.33,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "8473",
+   "name": "FOREST WATER",
+   "industry": "green energy and environment",
+   "baseline": 0.7151,
+   "without_numbers": 0.82,
+   "with_numbers": 0.68,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "1720",
+   "name": "S.C.P.C",
+   "industry": "biotech and medical",
+   "baseline": 0.5041,
+   "without_numbers": 0.8,
+   "with_numbers": 0.53,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "3002",
+   "name": "AHOKU",
+   "industry": "computers and peripherals",
+   "baseline": 0.5472,
+   "without_numbers": 0.52,
+   "with_numbers": 0.17,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "1312",
+   "name": "GPPC",
+   "industry": "plastics",
+   "baseline": 0.596,
+   "without_numbers": 0.55,
+   "with_numbers": 0.2,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "2379",
+   "name": "RT",
+   "industry": "semiconductors",
+   "baseline": 0.2055,
+   "without_numbers": 0.34,
+   "with_numbers": 0.02,
+   "scout": null,
+   "fact": ""
+  },
+  {
+   "code": "6283",
+   "name": "SOE",
+   "industry": "other electronics",
+   "baseline": 0.5445,
+   "without_numbers": 0.55,
+   "with_numbers": 0.93,
+   "scout": null,
+   "fact": ""
+  }
+ ]
+}

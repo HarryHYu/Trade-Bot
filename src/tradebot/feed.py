@@ -16,7 +16,7 @@ from typing import Any
 import httpx
 from sqlalchemy import func
 
-from . import ledger, lookback, scoreboard
+from . import ledger, lookback, newspaper, scoreboard
 from .config import get_settings
 from .db import ApiUsage, ArmedOrder, Card, Decision, Lead, Mission, Proposal, Thesis, kv_get, rules_todo, select, session, utcnow
 
@@ -76,7 +76,7 @@ def bundle(days: int = 30) -> dict[str, str | bytes]:
     files["scoreboard.md"] = scoreboard.summary() + "\n"
     with session() as db:
         files["movers.json"] = _j(json.loads(kv_get(db, "scan_movers") or "{}"))      # the last session's biggest moves, and whether we had a lead on them
-    for name in ("trades", "predictions", "leads", "reads", "equity"):
+    for name in ("trades", "predictions", "leads", "reads", "equity", newspaper.FILE):
         files[f"ledger/{name}.json"] = _j(ledger.load(name))
     daily = Path(ledger._dir()) / "DAILY.md"
     if daily.exists():
@@ -102,7 +102,7 @@ def bundle(days: int = 30) -> dict[str, str | bytes]:
                                             notional=p.notional, created=p.created_at, filled=p.filled_at, closed=p.closed_at,
                                             note=p.note) for p in props])
         evals = db.scalars(select(Decision).where(Decision.kind.in_(["evaluated", "lead_dismissed", "proposal_blocked",
-                                                                      "thesis_opened", "earnings_predicted", "earnings_scored", "read_twice", "read_missing", "card_read",
+                                                                      "thesis_opened", "earnings_predicted", "earnings_scored", "read_twice", "read_missing", "card_read", "card_asked",
                                                                       "diligence_started", "diligence_run", "watch_rechecked", "watch_stale", "thesis_killed", "armed_fired"]),
                                                   Decision.ts >= since).order_by(Decision.id)).all()
         files["decisions.json"] = _j([dict(ts=d.ts, kind=d.kind, ref=d.ref, payload=d.payload) for d in evals])
@@ -329,6 +329,8 @@ def status() -> dict[str, Any]:
         ages = [(now - at).total_seconds() / 3600 for at in db.scalars(select(Lead.created_at).where(Lead.status == "new", Lead.signal_kind.in_(["evaluated", "emergency"])))]
         out["opus_queue"] = {"waiting": len(ages), "oldest_hours": round(max(ages, default=0), 1), "in_work": db.scalar(select(f.count()).select_from(Lead).where(Lead.status == "researching"))}
         out["health"] = json.loads(kv_get(db, "health", "{}"))
+        out["sources_that_bring_nothing"] = health.never()
+        out["newspaper"] = json.loads(kv_get(db, newspaper.KEY, "{}"))
         size = lambda key: len(json.loads(kv_get(db, key, "null")) or [])
         out["scan"] = {"day": kv_get(db, "scan_day"), "tries": json.loads(kv_get(db, "scan_tries", "{}")), "stocks": (json.loads(kv_get(db, "scan_movers", "null")) or {}).get("stocks"),
                        "halted_last_month": size("scan_halts"), "doubled_last_month": size("scan_doubled"), "filings_on_file": size("newshares_seen"),

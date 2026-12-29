@@ -196,8 +196,8 @@ def import_inbox() -> list[int]:
             log.warning("inbox file %s invalid: %s", f.name, e)
             with session() as db:
                 log_decision(db, "inbox_imported", f.name, error=str(e)[:500])
-            from .telegram import send
-            send(f"Inbox file {f.name} was invalid and skipped: {str(e)[:300]}", topic="Alerts")
+            from .telegram import send_later        # with Telegram down the ideas of the files before this one must still get their orders
+            send_later(f"Inbox file {f.name} was invalid and skipped: {str(e)[:300]}", topic="Alerts")
             continue
         with session() as db:
             th = Thesis(ticker=out.ticker.upper(), security_type=out.security_type, driver=out.driver,

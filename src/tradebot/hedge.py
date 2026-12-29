@@ -31,6 +31,17 @@ def exposure(positions: list[dict]) -> float:
     return sum(float(p["market_value"]) for p in positions if p["symbol"] in mine)
 
 
+def result(positions: list[dict]) -> float:
+    """What the bet against the market has made since the account began, in dollars, before the broker's fees: also the parts that were bought back, which the open position does not show."""
+    from .db import kv_get
+    from .simbroker import SimOrder
+    with session() as db:
+        start = kv_get(db, "sim_reset_at", "") or kv_get(db, "sim_reset_day", "")          # an account that was reset before 29 December 2026 knows only the day
+        rows = db.execute(select(SimOrder.side, SimOrder.qty, SimOrder.filled_avg_price, SimOrder.filled_at).where(SimOrder.symbol == symbol(), SimOrder.status == "filled")).all()
+    cash = sum((q if side == "sell" else -q) * px for side, q, px, at in rows if at.isoformat() >= start)
+    return cash + sum(float(p["qty"]) * float(p["current_price"]) + p.get("paid", 0.0) for p in positions if p["symbol"] == symbol())
+
+
 def rebalance() -> float:
     """Bring the hedge to minus the readers' net exposure. Small differences are left, so it trades a few times a week. Returns dollars traded."""
     from .broker import get_broker

@@ -92,10 +92,13 @@ _out = ThreadPoolExecutor(max_workers=1)
 def send_later(text: str, topic: str | None = "Alerts") -> None:
     """For the trading pass: a slow or dead Telegram must not hold up the next stop. Sent in order."""
     def go() -> None:
-        try:
-            send(text, topic=topic)
-        except Exception:
-            log.exception("message not sent: %s", text[:80])
+        for wait in (0, 30, *[300] * 36):       # three hours: a trade that was closed while Telegram was down must be heard of later, and what comes after it soon after Telegram is back
+            time.sleep(wait)
+            try:
+                if send(text, topic=topic) is not False:
+                    return
+            except Exception:
+                log.exception("message not sent: %s", text[:80])
     _out.submit(go)
 
 

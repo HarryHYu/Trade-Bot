@@ -114,3 +114,75 @@ No trade: these shares cost less than our limits allow and cannot be sold short 
 Six scouts of the small model, each with a place and a way of looking drawn from the live list, the new prompt, the archive search and no web search. None invented anything, none found a trade: a Texas board mill stopped by a tornado (size unknown), a tanker index case already decided, a nickel supplier's end that the desk had had the day before, a German builder's insolvency without a listed company, tomorrow's EU forest rule (known to everybody), and one empty hand. Five of the six asked the archive in whole phrases ("class action settlement") and took "nothing" for "we have nothing": the answer now says how often each word stands alone and shows the nearest papers.
 
 An independent checker proved ten faults, all repaired: our own sentences came back as if they were papers (so the look-up of our promises could have read what we had bet); 159 of 1,910 filings and notices hidden because a company's filings share one title; short names drowned ("ING": nothing, with five there); names written in other ways (NTT in wide letters, LG beside Korean, Kohl's with a curly apostrophe) not found; the oldest paper never shown; "Intel" finding "intelligence".
+
+## 18. The vote for more shares, and shares for the staff
+
+Rule written and hashed at 03:48 UTC before any price: jumpy US companies that sold new shares in the last 90 days, short at the opening after an 8-K with a holders' vote (5.07) or after an S-8, five sessions, against similar shares, after costs and loan, vanished companies included. Vote: -1.1% (347, t -0.8); S-8: -1.9% (651, t -3.0); within the live rule's limits -2.2% and -1.5%. Both failed. The program finds the known effect (private sale, item 3.02: +1.9%, 455, t 2.3), so it is not blind. Seen only afterwards and left alone: vote together with a changed charter +4.9% (62), whose check on other companies gave -2.0% (65).
+
+## 19. What does the front door throw away?
+
+Of 5,400 papers of 26 to 28 December the small model passed on 250. Four readers of the middle model each read 500 papers, 450 thrown away and 50 passed on, without knowing which, and chose what they would give a scout: 122. Passed-on papers were chosen a little more often (19 of 200, 9.5%) than those judged small (67 of 1,168, 5.7%) and those put away as an old story (36 of 632, 5.7%). So door and readers hardly agree; but of the 67 "judged small" nearly all were stories the desk had already through another paper (Appen, Nscale, Clearwater, Vineland, Oracle's halted site), old, or without a listed company. Really new were about six: EBR Systems' delayed plant approval, the board mill hit by a tornado, UniUni's receivership, a pledge being enforced at Keo Capital, Eneos' Negishi unit, Yieh United's private placement. The door loses little; what it passes on is no better than what a random reader would pick.
+
+## 20. Two facts that belong together: can a program propose them?
+
+A program joined papers of nine days (27,328) that share a rare name but come from different feeds. Of the best 200 groups 2 were real links nobody had written down (the bar was 3), 6 true but known, 64 the same story twice, 128 nothing. Joining by the small model's remarks gave 5 of 150, two of them the same. New to the desk: Hanwha Ocean's stopped yard and DHT's tankers (one working day, delivery August 2028), Unimicron's restart and Ibiden, CStone's date after 14 January. None can be traded. Reasons: none of the 15,657 news items has a line of text beyond the headline, and the customer or supplier stands in the text; exchange notices exist for one day only. Not built. Try again when notices have been collected for two months.
+
+## 21. Protests against US government contracts
+
+A loser may protest and freeze the winner's contract for up to 100 days. Only 9 small winners with a price were found (40 were asked for), because the official docket refuses programs: short the winner +3.3% in 20 days, median -1.7%, all of it one company (WidePoint, 77% of its sales in one contract). No verdict, no trade. Open now: WidePoint's contract was awarded again on 22 December; too thin to sell short.
+
+## 22. When may the company sell again?
+
+Rule hashed at 04:00:28 UTC before any case or price. After a sale of new shares the company promises not to sell more for 45, 60 or 90 days. Short from day 59 for ten sessions in jumpy shares: 3.6% behind similar shares (214 cases, t 2.3), false dates +1.7% (difference t 1.0), after costs and a loan of 100 to 300% a year -2.6%; days 44 and 89: +1.0% and -0.2%. The time to the next sale has no peak at 45, 60 or 90 days: the middle wait is 99 days, 36% sell again within 60. Short of cash and "due" (60 to 120 days after the last sale): -3.8% after costs (83 cases). Nothing to build; the sale itself stays the event. Not testable: the true length of each promise, companies that vanished after May 2024.
+
+## 23. Seven more kinds of forced buyers and sellers
+
+Each rule written and hashed before any price was seen; each measured against similar shares of the same days. None is a trade.
+
+- **American shares sold privately, free after six months:** short 1.3% in the red (189 cases, t -1.2).
+- **Funds that take back a part of their shares:** 1.1% behind other funds in the ten sessions after the result (66, t 2.3; the bar was 2.7), nothing in 52 older offers.
+- **Index funds buying a large new listing after five sessions:** +2.9% from the second to the fifth close (112, t 2.2), only +0.7% since July 2024, 1.1% without the best five. Seen only afterwards: 3.5% behind from the fifth to the fifteenth close (t 3.1).
+- **The Russell lists in June:** nothing in nine years (252).
+- **Old holders selling in Japan:** the first opening takes it all (-3.8%), then nothing (117).
+- **Tokyo blocks handed out before the opening:** nothing before, +0.6% after (200).
+- **Commodity indexes in January:** the winners that "must be sold" rose 1.1% more than the losers that "must be bought", 20 years, t -2.0 against the story. In January 2026 silver rose 21% in the five days in which the funds had to sell it.
+- Could not be tested: Swedish warrants at their exercise window (21 cases with enough trading, 40 asked for).
+
+What they have in common: a forced sale presses a price only if it has to go through the market, unannounced, and in a share in which it is large. Where a bank places it at a fixed price, or where everybody has read of it, there is nothing left.
+
+## 24. The whole newspaper in one head
+
+Ten days of December, every headline of the day (about 3,000), read once by the large and once by the middle model, no web, no prices, up to six finds a day, each with one event and a chance. Rule fixed before any answer: pass if the events come true at least 10 points more often than a stranger expects who sees only the event (at least 50 clear answers). Five judges who did not see the chances: 35 yes, 49 no, 12 were so already on the day and do not count. **42% came true, the two strangers expected 29%: +12 points (90% range +4 to +22). Passed.** The large model alone +14 (53 events, range +3 to +25), the middle one +10 (31, range -5 to +25). Of the 96 ties between company and event 84 hold.
+Whether money can be made with it was NOT measured: the price service refused us that night. Therefore the reader became a daily step (newspaper.py), its finds go to a scout like everybody's, and its events are kept apart and judged on 25 January.
+**Two corrections, found afterwards.** (1) The papers of the test had lost nearly all American company filings: the line that cuts off " - Reuters" also cut "8-K - Acme Corp" to "8-K", and equal lines count once (12 of 222 were left on 22 December). The test says nothing about filings; the daily step has them. (2) Most of the +12 is level: the strangers were too low as a whole. Their chances and the reader's tell likely from unlikely about equally badly (57% and 62%, a coin has 50%), and the cases in which he was 15 points or more above the stranger came true no more often (41%) than the others (42%). So he names events that happen more often than they look; he does not know which.
+Weak points: the ten days come from feeds the desk had chosen for its own stories; seven judges and strangers are models too; the large one saw more of the world while it was trained, though all days lie after that.
+
+## 25. One missing fact
+
+Of 30 old finds the first reader named a fact for 17 that could turn his answer round, for eleven of them with a chance of a fifth or more. Twelve were looked up: six found, four settle the question, none made a trade out of a "no" (his own chances had promised one or two); the direction changed twice. Built all the same, because without it nobody ever asked back, with a test: after 50 such cards count how often the fact was found and how often the decision changed; under five changes it goes. What paid: "when was it first published", "does the official text really make this company pay". What did not: details of old news, small amounts, forecasts nobody has published.
+
+## 26. Whose is it?
+
+The first filter reads one paper at a time and calls a brand private that belongs to a listed company: 31 million NutriBullet blenders were called back on 10 December, De'Longhi owns the brand, 58 papers, nobody noticed. Of 2,103 such headlines of December about forty had a listed owner, landlord or tenant, ten of them large for it (De'Longhi itself was no trade: 1 to 21 million euros against 700 million a year). A better prompt for the filter named the owner in two of 22: not used. Instead the director is shown these headlines apart and asked whose they are.
+
+## 27. Large new listings from the fifth to the fifteenth close, looked at again
+
+The 3.5% of section 19 were counted once more by somebody who was asked to break it. The first count had left out one listing by name without saying so (it cost a short 42%) and 37 companies that have since vanished. With both filled in: 164 cases, 2.9% behind similar shares (t 2.8), 1.9% since July 2024 (t 0.6), below zero there without the best five. It has nothing to do with the index funds: starting on the third session gives the same, and the trading on the fifth day does not foretell the fall. New listings below the size of the top 1000 lose 0.1%. In 2010 to 2017 it was 1.0% (t 1.0), in Hong Kong 2.5% (t 2.8), in Tokyo 4.5% (t 3.1), in London nothing. What it costs to borrow such shares in their first weeks is not known; above 60% a year nothing is left. Counted forward on paper with a fixed rule, no trade.
+
+## 28. Exchanges that raise the deposit
+
+When a futures exchange asks for more money per contract, speculators have to put it up or sell. Chicago's page broke off the one request, so only Shanghai's notices were read: 162 raises with a day and a size, 111 of them for holidays. The funds on silver, gold and gas are not in our price table, so the shares of the producers had to stand in. 40 notices of the exchange's own accord: +0.7% against normal in five sessions (t 0.4). Only after a rise of 20% or more did they fall (-5.3% in ten sessions), and that is 12 cases. No trade.
+
+## 29. When the daily buyer has to stop
+
+Hong Kong companies that buy back shares every day must stop in the month before their results. 577 daily reports of the exchange, 2022 to 2026: in 40 cases with enough trading the share did 0.6% better than its group while the buyer was away (t 0.3), where a fall was expected; after his return +1.6% (25 cases, t 0.5). A fall of one or two percent cannot be ruled out, four can. No trade.
+
+## 30. Three more forced sellers
+
+- **American funds that are wound up on a set day** (54 since 2017, 35 with a price): bought 30 sessions before the last day 0.2% behind other funds (t -0.2), from the first paper on +1.9% (17 cases, t 1.0), nothing without the best three.
+- **Foreign companies that end their American shares:** only 18 of 46 could be traded, 40 were asked for. -1.9% to the last day (t -0.9), and just as much 60 sessions earlier.
+- **Dividend funds that must throw out a company after a cut:** +0.6% before the assumed selling day (75 cases, t 0.5), +0.5% after it. Many selling days are from memory, and one fund still held three cutters after its day.
+
+## 31. Can our chances be repaired?
+
+259 judged events, 16 formulas (pull towards the average, mean with the stranger, average per kind), each tried on stories and weeks it had not seen: none better than what we have. The old ideas never had a chance of their own, only a priority, and that has nothing to do with coming true (correlation -0.06). No kind of event is proven better than another; the hint that other companies' events come true least often (12% of 41) is from last night. Nothing changed. For the count of 25 January one mark is written down beforehand: events in which the reader is 25 points or more above the stranger against all others (10 of 18 against 38% so far).

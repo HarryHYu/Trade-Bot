@@ -95,8 +95,8 @@ def weekly_review() -> WeeklyReview | None:
             "looked at (traded or not) with what the price did since, relative to a benchmark. Look for where the desk's "
             "judgement is systematically off: ideas it skipped that worked, stances that keep failing, poorly calibrated "
             "probabilities, stages of the pipeline that add or destroy value: feed items flagged by the small model; scouts' finds "
-            "on cards whose empty boxes are looked up; the ranking that decides which cards are read; two readers per card or filing, "
-            "who must both want a trade; research by the large model on what was ranked first; and trades made by counted rules alone.")
+            "on cards whose empty boxes are looked up; the ranking that decides which cards are read; two readers per filing, and per card a first one, "
+            "who may have one missing fact looked up, and a second one where the first would trade; both must want it; research by the large model on what was ranked first; and trades made by counted rules alone.")
     out = claude().parse("weekly_review", s.research_model, sys,
                          f"PRIOR FINDINGS:\n{json.dumps(prior)[-20000:]}\n\nLEDGER SCORECARD:\n{scorecard[-60000:]}\n\n"
                          f"OUTCOMES:\n{json.dumps(data)[-100000:]}",

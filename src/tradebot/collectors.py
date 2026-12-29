@@ -4,7 +4,9 @@ Sources and their tiers come from config/sources.yaml. 1=primary, 2=established 
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import io
+import json
 import logging
 import re
 from typing import Any, Iterable
@@ -16,7 +18,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
 from .config import get_settings
-from .db import Item, session, utcnow
+from .db import Item, kv_get, kv_set, session, utcnow
 
 log = logging.getLogger(__name__)
 UA = {"User-Agent": "tradebot/0.1"}
@@ -29,6 +31,7 @@ def _ts(struct: Any) -> dt.datetime | None:
         return None
 
 
+SEARCH_BEGINS = 12      # hours: the first answer to a search in new words holds the news of days, sixty each; what is older than this is kept, but no model reads it
 OLD_DAYS = 7      # news feeds and searches bring up articles that are months or years old, a third of everything in December 2026
 
 
@@ -51,6 +54,9 @@ def rss(feeds: list[dict[str, Any]]) -> int:
     from .sources import safe_get
     out: list[dict[str, Any]] = []
     failed: dict[str, int] = {}
+    with session() as db:
+        known = set(json.loads(kv_get(db, "searches_known", "[]")))
+    asked, before = set(), utcnow() - dt.timedelta(hours=SEARCH_BEGINS)
     for f in feeds:
         host = urlparse(f["url"]).netloc
         if failed.get(host, 0) >= 3:            # most feeds are searches at one address: when it is down, do not ask it eighty times
@@ -62,14 +68,26 @@ def rss(feeds: list[dict[str, Any]]) -> int:
             failed[host] = failed.get(host, 0) + 1
             continue
         parsed = feedparser.parse(io.BytesIO(r.content), response_headers=dict(r.headers))      # given plain text, it would open a file of that name
-        for e in parsed.entries[:50]:
+        if r.status_code >= 400 or not parsed.entries and not parsed.version:      # a refusal or a page for humans looked like a feed without news: from 7 to 26 November 2026 nobody noticed
+            log.warning("feed %s is no feed: status %s", f.get("name"), r.status_code)
+            failed[host] = failed.get(host, 0) + 1
+            continue
+        failed[host] = 0                        # three in a row: three searches that never work must not silence all those after them
+        mark = hashlib.sha1(f["url"].encode()).hexdigest()[:12] if str(f.get("name")).startswith("news/") else ""
+        asked |= {mark} - {""}
+        for e in parsed.entries[:60]:
+            at = _ts(e.get("published_parsed"))
             out.append(dict(
                 source=f.get("name", "rss"), source_tier=f.get("tier", 2),
                 external_id=e.get("id") or e.get("link", ""), url=e.get("link"),
                 title=e.get("title"), text=(e.get("summary") or "")[:4000],
-                published_at=_ts(e.get("published_parsed")), meta={"feed": f["url"]},
-            ))
-    return store(out)
+                published_at=at, meta={"feed": f["url"]},
+            ) | ({"triaged": True, "triage": {"reason": "older than this search"}} if mark and mark not in known and at and at < before else {}))
+    made = store(out)
+    if asked - known:
+        with session() as db:
+            kv_set(db, "searches_known", json.dumps(sorted(known | asked)))
+    return made
 
 
 def reddit(subs: list[dict[str, Any]]) -> int:

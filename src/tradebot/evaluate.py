@@ -15,7 +15,7 @@ from pydantic import BaseModel, Field
 
 from . import budget
 from .config import get_settings
-from .db import Item, Lead, Mission, Thesis, kv_get, kv_set, log_decision, select, session, utcnow
+from .db import Card, Item, Lead, Mission, Thesis, kv_get, kv_set, log_decision, select, session, utcnow
 from .explore import watch_list
 from .llm import claude
 
@@ -82,6 +82,7 @@ class Passed(BaseModel):
     should_happen: str = Field(default="", description="what must be SEEN if this is right, so that somebody can check it later: who does what, with a number, by which date (year-month-day), in which filing, report or statistic. "
                              "A price move is not it, and neither is news that is already out; empty if nothing more would follow")
     from_lead: int = Field(default=0, description="the lead# it came from, 0 if from a dossier")
+    from_mission: int = Field(default=0, description="the mission# of the dossier it came from, 0 if from a flag. One of the two is never 0")
 
 
 class Shortlist(BaseModel):
@@ -93,6 +94,19 @@ def _should(said: str) -> dict[str, str]:
     """What can be checked later, kept with the idea as the cards do it. Of the 383 ideas judged until December 2026 none had it, and nobody could say of 252 what should happen."""
     from .cards import last_day
     return {"should": said.strip()[:300], "by": str(last_day(said) or "")} if len(said.strip()) >= 20 else {}
+
+
+def _from_dossier(d: dict, x: Passed) -> dict[str, str]:
+    """What the scout wrote down about this very thing. Of 61 such finds of 26 to 28 December 2026 42 came without source, day, tie and size, although every finding in a dossier has a field for its source and its day."""
+    from .cards import date_in, words
+    want = words(x.idea)
+    near = sorted((f for f in d.get("findings") or [] if len(want & words(f.get("fact", ""))) >= 2), key=lambda f: -len(want & words(f.get("fact", ""))))
+    itself = lambda a: bool(x.ticker) and re.search(rf"(?<![A-Z0-9]){re.escape(x.ticker.split('.')[0].upper())}(?![A-Z0-9])", a.partition(":")[0].upper()) is not None
+    touched = sorted((a for a in d.get("affected") or [] if itself(a) or want & words(a.partition(":")[0])), key=lambda a: not itself(a))         # the line about Boeing is no way to Spirit's money
+    if not near:
+        return {"link": touched[0]} if touched else {}
+    day = date_in(near[0].get("date", ""))
+    return {"what": f"{x.idea}. {near[0]['fact']}"[:900], "source": near[0].get("source", ""), "seen": str(day or "")} | ({"link": touched[0]} if touched else {})
 
 
 QUEUED = ("evaluated", "emergency")         # already chosen, waiting for Opus
@@ -264,6 +278,11 @@ def run(max_candidates: int = 4) -> int:
                     ld = db.get(Lead, x.from_lead) if x.from_lead else None
                     it = db.get(Item, ld.item_id) if ld else None
                     found = {"what": x.idea, "source": (it.url or "") if it else "", "seen": f"{it.published_at:%Y-%m-%d}" if it and it.published_at else "", "against": x.reason, "settles": x.should_happen}
+                    m = db.get(Mission, x.from_mission) if x.from_mission and not it else None
+                    if m is not None:
+                        if any(cards._same(x.idea, x.lean, y) for y in db.scalars(select(Card).where(Card.mission_id == m.id))):
+                            continue         # its scout has handed this over already, with all it knew
+                        found |= _from_dossier(m.dossier or {}, x)
                 carded += cards.add(x.ticker, x.lean, found, "sonnet", 3, lead_id=x.from_lead or None) is not None
                 continue
             except Exception:
