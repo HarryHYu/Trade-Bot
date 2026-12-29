@@ -786,9 +786,11 @@ def expire_queue() -> int:
         left = []
         for r, it in old:
             r.status, r.resolved_at = "expired", utcnow()
-            c, day = (it.meta or {}).get("candidate") or {}, (it.meta or {}).get("news_at") or it.published_at or it.observed_at or ""
-            left.append((r.id, (r.tickers or [""])[0], c.get("direction_lean") or {"up": "long", "down": "short"}.get((it.triage or {}).get("direction") or "", "unclear"),
-                         {"what": r.theme or it.title or "", "source": it.url or "", "seen": str(day)[:10], "link": c.get("why_now") or r.summary or ""}))
+            c, day, tr = (it.meta or {}).get("candidate") or {}, _first_out(it), it.triage or {}         # an unknown day stays empty and is looked up: the day of the pick is not the day of the news
+            tk = (r.tickers or [""])[0]
+            lean = {"up": "long", "down": "short"}.get(tr.get("direction") or "", "unclear") if tk in (tr.get("tickers") or [])[:1] else "unclear"      # the direction is that of the first company named
+            left.append((r.id, tk, c.get("direction_lean") or lean, {"what": r.theme or it.title or "", "source": it.url or "", "seen": f"{day:%Y-%m-%d}" if day else "",
+                                                                     "link": c.get("why_now") or r.summary or "", "settles": c.get("should_happen") or ""}))
     for lid, tk, lean, found in left:
         try:
             cards.add(tk, lean, found, "sonnet", 3, lead_id=lid)
@@ -812,6 +814,9 @@ def research_top(n: int = 2) -> list[int]:
         if started >= room or budget.left_now("research") <= 0:
             break
         try:
+            with session() as db:
+                if db.get(Lead, lid).status != "new":       # the fast lane has put it on a card or taken it while the one before was researched
+                    continue
             if _refused(lid):
                 continue
             started += 1

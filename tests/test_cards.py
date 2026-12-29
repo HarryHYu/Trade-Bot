@@ -945,7 +945,8 @@ def test_cards_are_scored_apart_from_the_readers(monkeypatch):
     monkeypatch.setattr(ledger, "load", lambda name: rows + mine)
     text = scoreboard.summary()
     assert "8 ideas scored so far" in text and "Finds read on cards: 3" in text and "found without an assignment: 1, 100% right" in text
-    mine[:] = [dict(rows[0], id=200 + i, day=f"2026-12-{10 + i % 2}", move=9.0 if i < 12 else -9.0, side=1, lane="cards", via="free", form="short" if i < 12 else "counted") for i in range(24)]
+    mine[:] = [dict(rows[0], id=200 + i, day=f"2026-12-{10 + i % 2}", move=9.0 if i < 12 else -9.0, side=1, lane="cards", via="free", form="short" if i < 12 else "counted", ticker=f"C{i}", traded=True) for i in range(24)]
+    mine += [dict(mine[0], id=300 + i, ticker=f"N{i}", traded=False) for i in range(5)] + [dict(mine[0], id=400)]         # agreed on without a place in the account; the same share twice
     text = scoreboard.summary()
     assert "traded, read the short way (judge at 80, then 160: prereg.md, gate test): 12 on" in text and "of these the buys (judge at 40): 12 on" in text and "traded, read with the nine questions first: 12 on" in text
 

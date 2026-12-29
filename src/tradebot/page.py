@@ -38,8 +38,8 @@ def _t(x: Any, n: int = 160) -> str:
 
 def _half(x: str, n: int = 170) -> str:
     """The second half of a sentence: it goes on in small letters and ends with one full stop."""
-    s = _t(re.sub(r"^(The|A|An|Its?|This|That|These|Those)\b", lambda m: m[0].lower(), x.strip()), n)
-    return s if s.endswith("...") else s.rstrip(".") + "."
+    s = _t(re.sub(r"^(The|A|An|Its?|This|That|These|Those)(?=\s)", lambda m: m[0].lower(), x.strip()), n)
+    return s if not s or s.endswith(("...", "\u2026", "?", "!", '."', ".'", ".\u201d")) else s.rstrip(".") + "."
 
 
 def _entry(head: str, *lines: str) -> str:
@@ -148,7 +148,7 @@ def _owns() -> list[str]:
         right = (said or {}).get("right_if") or claim.get("should")
         out.append(_entry(f"**{_when(claim['by']) + ': ' if claim.get('by') else ''}{_t(market.called(x['symbol']))}**, ${abs(val):,.0f} that it {_bet(q < 0)}, now {_plus(float(x['unrealized_pl']))}",
                           _t(said["why"] if said else (th.driver if th else ""), 220),
-                          (f"Right if {_half(right)}" if right else "") + (f" {claim['p_happens']:.0%} sure." if claim.get("p_happens") else ""),
+                          (f"Right if {_half(right)}" if right and _half(right) else "") + (f" {claim['p_happens']:.0%} sure." if claim.get("p_happens") else ""),
                           f"Did this kind of reason work before? **{_cap(_t(plain.verdict(said)[1]))}**" if said else ""))
     return [*out, ""]
 

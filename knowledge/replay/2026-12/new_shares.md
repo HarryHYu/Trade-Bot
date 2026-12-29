@@ -407,3 +407,21 @@ five best; borrowing at 200% a year, costs 1.25% each way (cheaper shares 1.75%)
 **Weak:** old fees are not known, every case was charged the same. The five of this year whose loan costs more than 150% today made +12, +51, +22, +38 and +31%, so there is no sign that the dear ones are the ones that get squeezed. Shorts with
 a loan above 150% are counted apart (`loan_fee_pct`): **after ten of them, an average below zero means back to 150%.**
 Scripts: `score_new_shares_small_and_wild.py.txt`, `score_new_shares_dear_loan.py.txt`.
+
+## Every kind of paper once more, only the wildest shares (29 December 2026, 01:13 UTC)
+Range 50% and more, $5+, $20M+ a day, since 2018; short ten sessions, 0.6% costs, loan 100% a year. Mark for a new paper: 30 cases, +6%, t 3.3 (about 25 kinds), both halves, four points better than such shares without a paper.
+
+| paper | shorts | average | t (months) | to 2022 / since |
+|---|---|---|---|---|
+| **none (equally wild)** | 446 | **-0.6%** | -0.2 | -6.4 / +2.9% |
+| registration effective | 36 | +22.8% | 5.9 | +21.1 / +23.5% |
+| S-1 | 25 | +22.1% | 4.8 | +28.3 / +18.6% |
+| private sale (8-K 3.02) | 52 | +17.8% | 3.6 | +13.0 / +19.9% |
+| prospectus 424B5 | 27 | +18.6% | 2.4 | +6.5 / +24.7% |
+| 6-K of a foreign company | 62 | +7.7% | 1.5 | +1.2 / +9.6% |
+| any other 8-K, 13G, Form 4 | 20 to 92 | -16.6 to +3.5% | under 1 | |
+
+It is the paper, not the wildness, more clearly than ever. **424B5 misses the mark** (27 cases, t 2.4). Second look, fixed beforehand (15 fresh cases, +8%, t 2): companies that no longer exist and years before 2018, other prices, other
+program: only **5** cases, +23.7%. Too few: no trade. Since today the bot writes each such prospectus down as a rejected short (`newshares.py`); decide at 15.
+**The live rule on the same fresh companies** (range 50%+, ten sessions): registrations +14.3% (15, 87% won, one lost 111%), private sales +11.3% (12, 83% won).
+Script of the second look: `score_prospectus_fresh.py.txt`.

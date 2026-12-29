@@ -151,6 +151,8 @@ def run() -> list[int]:
                                                                       "id": iid - bool(no_list)}
         with session() as db:
             kv_set(db, KEY, json.dumps(seen))
+        if form == "424B5" and k["wild"] and k["range"] >= c["wildest"]["from_range_pct"] and tk not in busy and not (old and _banned(tk, old)):
+            ledger.reject(tk, "short", "new_shares", "a sale prospectus alone: +18.6% in 27 old cases, too few to trade on; counted from here on", f"{form}, {words}")
         if not k["wild"] or not short or no_list:
             continue
         wide = c["widest"] if k["range"] >= c["widest"]["from_range_pct"] else {}

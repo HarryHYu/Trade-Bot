@@ -111,6 +111,7 @@ def _context(since: dt.datetime) -> tuple[str, list[int]]:
                               .order_by(Mission.id.desc()).limit(40)).all()
         recent = db.scalars(select(Thesis).where(Thesis.opened_at >= utcnow() - dt.timedelta(days=7))).all()
         waiting = db.scalars(select(Lead).where(Lead.status == "new", Lead.signal_kind.in_(QUEUED)).order_by(Lead.created_at.desc()).limit(40)).all()
+        passed_on = db.scalars(select(Lead).where(Lead.status == "expired", Lead.signal_kind.in_(QUEUED), Lead.resolved_at >= utcnow() - dt.timedelta(days=5))).all()
         dismissed = db.scalars(select(Lead).where(Lead.status.in_(["dismissed", "filtered"]),
                                                   Lead.resolved_at >= utcnow() - dt.timedelta(days=7))
                                .order_by(Lead.resolved_at)).all()
@@ -142,6 +143,9 @@ def _context(since: dt.datetime) -> tuple[str, list[int]]:
     if waiting:
         parts.append("\nYOUR EARLIER PICKS, WAITING FOR THE ANALYST (do not pick these stocks again unless something new has happened since; if so, "
                      "say what is new in the driver): " + "; ".join(f"{l.tickers[0]} ({l.created_at:%d %b %H:%M}, {l.theme[:90]})" for l in waiting if l.tickers))
+    if passed_on:
+        parts.append("\nYOUR EARLIER PICKS THAT WENT TO THE TWO READERS (last 5 days; the same rule: again only with something new): "
+                     + "; ".join(f"{l.tickers[0]} ({l.theme[:90]})" for l in passed_on if l.tickers))
     parts.append("\nALREADY RESEARCHED OR HELD (last 7 days): " + (", ".join(f"{t.ticker} ({t.tier}, {t.status})" for t in recent) or "none"))
     parts.append("REJECTED BY OPUS OR THE TRADABILITY FILTER (last 7 days, do not resubmit without new information): "
                  + (", ".join(f"{tk} ({day})" for tk, day in sorted({(l.tickers or ["?"])[0]: f"{l.resolved_at:%d %b}" for l in dismissed}.items())) or "none")
@@ -259,7 +263,7 @@ def run(max_candidates: int = 4) -> int:
                 with session() as db:
                     ld = db.get(Lead, x.from_lead) if x.from_lead else None
                     it = db.get(Item, ld.item_id) if ld else None
-                    found = {"what": x.idea, "source": (it.url or "") if it else "", "seen": f"{it.published_at:%Y-%m-%d}" if it and it.published_at else "", "against": x.reason}
+                    found = {"what": x.idea, "source": (it.url or "") if it else "", "seen": f"{it.published_at:%Y-%m-%d}" if it and it.published_at else "", "against": x.reason, "settles": x.should_happen}
                 carded += cards.add(x.ticker, x.lean, found, "sonnet", 3, lead_id=x.from_lead or None) is not None
                 continue
             except Exception:

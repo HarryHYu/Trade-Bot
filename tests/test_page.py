@@ -146,4 +146,5 @@ def test_a_sentence_is_never_cut_in_the_middle_of_a_remark():
     long = "US shares down 50% or more in 2026 do better than all other US shares by 1% or more from the opening of 29 December to the close of 8 January (this reason is shared by five trades and judged once)"
     assert page._half(long) == "US shares down 50% or more in 2026 do better than all other US shares by 1% or more from the opening of 29 December to the close of 8 January ..."
     assert page._half("The board (all nine) says yes.") == "the board (all nine) says yes."
+    assert [page._half(x) for x in ("A.P. Moller cuts", "Will it?", 'It says "yes."', "https://x.com/a ", "It is over...")] == ["A.P. Moller cuts.", "Will it?", 'it says "yes."', "", "it is over..."]
     assert page._t("word " * 50, 30) == "word word word word word word ..."

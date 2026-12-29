@@ -15,7 +15,7 @@ Then read as needed from `origin/desk-feed:feed/`: `theses.json` (Opus calls wit
 earnings calls), `REPORT.md`'s live test (only trades that were really made count), `pipeline.json` (funnel and spend by stage), `missions_3d.json` (explorer dossiers),
 `knowledge_changes.json` (situation notes the server wrote), raw ledger in `ledger/`. Prices: Yahoo chart API (curl works).
 `cards.json` (every find: its boxes, who found it, how far it got, what the two readers answered is in `decisions.json` under `card_read`).
-**Cover what we missed:** `before` in `cards.json` says which line of our counts (`config/counted.yaml`) fits. Collect the answers that begin with "none fits:", put the same kinds together, and test the most frequent kind over
+**Cover what we missed:** `before` in `cards.json` says which line of our counts (`config/counted.yaml`) fits. Collect the answers that begin with "none fits:" (only the forms `counted` and `questions` ask for it; since 29 December 2026 finds are read with the short form: then go through `what` of the finds by hand), put the same kinds together, and test the most frequent kind over
 past years (rule and mark written before any price is loaded). The result becomes a new line of the table, whatever it says. That is how the strict half grows without narrowing what the scouts look for.
 Also read `knowledge/tuning_log.md` (what was changed before and why) so changes are judged, not repeated.
 

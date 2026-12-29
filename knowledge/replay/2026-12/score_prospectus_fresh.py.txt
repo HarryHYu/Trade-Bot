@@ -1,0 +1,55 @@
+import os; os.chdir("tests/wild_check"); import sys; sys.path.insert(0,".")
+from lib import *
+base,H,cal,first=pickle.load(open("base.pkl","rb")); dead=pickle.load(open("dead.pkl","rb"))[0]; d4=pickle.load(open("dead4.pkl","rb"))[0]
+BAD={"JHG","CLGX"}
+A={}
+for n,B in(("",base),("+",{t:s for t,s in dead.items() if s["cik"] and t.split("#")[0] not in BAD}),("*",d4)):
+    for t,s in B.items():
+        w=s["x"].W; r=s["x"].raw; T_=s["x"].T
+        if ((w>=.5)&(r>=5)&(T_>=20e6)).any(): A[n+t]=s
+del base; W={s["cik"] for s in A.values()}; print("companies ever this wild",len(A))
+F=C.defaultdict(list)
+for c,fo,ac,fd,an in json.load(gzip.open("filings.json.gz","rt")):
+    if c in W: F[c].append((fo,ac))
+LIVE={"S-1","S-1/A","F-1","F-1/A","EFFECT","S-1MEF","F-1MEF","8-K"}; K=C.defaultdict(lambda:C.defaultdict(set))
+for t,s in A.items():
+    x=s["x"]
+    for fo,ac in F[s["cik"]]:
+        e=entry_day(ac,cal)
+        if e is None: continue
+        k=int(np.searchsorted(x.d,e))
+        if k<len(x.d): K[t][fo].add(k)
+    K[t]["LIVE"]=set().union(*[K[t][f] for f in LIVE]); K[t]["ANY"]=set().union(*[v for f,v in K[t].items()])
+def cases(fo,a,b,only=lambda t:True,clean=True):
+    R=[];bk=C.defaultdict(list)
+    for t,s in A.items():
+        if not only(t): continue
+        x=s["x"]; last=-99
+        for k in sorted(set().union(*[K[t][f] for f in fo])):
+            if not(a<=iso(x.d[k])<b) or not x.ok(k,.5) or k-last<10 or k+10>len(x.d)+5: continue
+            if clean and any(k-10<=j<=k+5 for j in K[t]["LIVE"]): continue
+            if any(abs(x.d[k]-e)<14 for e in bk[s["cik"]]): continue
+            last=k; bk[s["cik"]].append(x.d[k]); R.append((t,k,None))
+    return R
+def out(n,R,pr=False):
+    if len(R)<2: return print(n,len(R))
+    v=res(A,R,H,h=10,bor=1.0); show(n,v,mon(A,R))
+    if pr:
+        for (t,k,_),r in sorted(zip(R,v),key=lambda z:A[z[0][0]]["x"].d[z[0][1]]): x=A[t]["x"]; print("     ",iso(x.d[k]),t,A[t]["name"][:30],f"W {x.W[k-1]:.2f} T {x.T[k-1]/1e6:.0f}M {100*r:+.0f}")
+gone=lambda t:t[0] in "+*"; alive=lambda t:t[0] not in "+*"
+a=cases({"424B5"},"2010","2018",alive); b=cases({"424B5"},"2010","2027",gone)
+out("424B5 living 2010-2017",a); out("424B5 vanished 2010-2026",b); out("424B5 FRESH together",a+b,True); out("424B5 living 2018-2026 (seen)",cases({"424B5"},"2018","2027",alive))
+def none(a,b,only):
+    R=[]
+    for t,s in A.items():
+        if not only(t): continue
+        x=s["x"]; J=np.array(sorted(K[t]["ANY"]) or [-999]); last=-99
+        for k in np.where((x.W[:-1]>=.5)&(x.raw[:-1]>=5)&(x.T[:-1]>=20e6))[0]+1:
+            if not(a<=iso(x.d[k])<b) or k-last<10 or k<21 or k+10>len(x.d)+5: continue
+            i=np.searchsorted(J,k,side="right")
+            if i and k-J[i-1]<=10: continue
+            last=k; R.append((t,k,None))
+    return R
+out("no paper, FRESH",none("2010","2018",alive)+none("2010","2027",gone))
+for n,f,c in(("424B4",{"424B4"},True),("424B3",{"424B3"},True),("424B2/7",{"424B2","424B7"},True),("S-3, F-3",{"S-3","S-3/A","S-3ASR","F-3","F-3/A"},True),("live rule: registrations",{"S-1","S-1/A","F-1","F-1/A","EFFECT"},False),("live rule: private sales 8-K 3.02",{"8-K"},False)):
+    out(n+", FRESH",cases(f,"2010","2018",alive,c)+cases(f,"2010","2027",gone,c))

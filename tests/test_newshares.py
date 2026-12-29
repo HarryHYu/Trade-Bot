@@ -290,6 +290,14 @@ def test_a_filing_on_the_shorts_last_evening_keeps_it_open(world, monkeypatch, d
     assert newshares.run() == []
 
 
+def test_a_prospectus_alone_is_written_down_in_the_wildest_shares_and_never_traded(world, monkeypatch):
+    for tk, rng in (("WILD", 45), ("WILD", 55)):
+        monkeypatch.setattr(newshares, "check", _wide(rng))
+        item(tk, "424B5")
+        assert newshares.run() == [] and [r[:3] for r in world_rejects] == ([("WILD", "short", "new_shares")] if rng > 50 else [])
+    assert "sale prospectus alone" in world_rejects[0][3] and theses() == []
+
+
 def test_a_fee_that_rose_overnight_stops_the_short_at_the_open(world, monkeypatch):
     monkeypatch.setattr(newshares, "check", _wide(45))
     item("WILD", "S-1")

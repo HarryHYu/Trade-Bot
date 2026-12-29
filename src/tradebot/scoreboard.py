@@ -172,7 +172,8 @@ def card_lines(rows: list[dict[str, Any]] | None = None) -> list[str]:
                       ("passed on by Sonnet or Opus", [r for r in mine if r.get("via") in ("sonnet", "opus")])):
         if sub:
             out.append(f"  {name}: {len(sub)}, {beat(sub):.0%} right")
-    brief = [r for r in mine if r.get("form") == "short"]
+    real = live(mine)                # far more is agreed on than there are places for: the marks are for trades that were made
+    brief = [r for r in mine if r.get("form") == "short" and r["id"] in real]
     for name, sub in (("traded, read the short way (judge at 80, then 160: prereg.md, gate test)", brief), ("  of these the buys (judge at 40)", [r for r in brief if r["side"] > 0]), ("traded, read with the nine questions first", [r for r in mine if r.get("form") != "short"])):
         if t := trades(sub):
             out.append(f"  {name}: {t['n']} on {t['days']} days, {t['right']:.0%} right, {t['mean']:+.1f}% each (90% range {t['low']:+.1f} to {t['high']:+.1f})")

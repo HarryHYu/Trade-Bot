@@ -123,7 +123,7 @@ class Verdict(BaseModel):
     reasoning: str
     what_would_upgrade: list[str]
     what_would_kill: list[str]
-    broken_by: list[int] = Field(default_factory=list, description="numbers (n) of the claims whose check says 'wrong' and without which the thesis no longer stands. "
+    broken_by: list[int] = Field(description="numbers (n) of the claims whose check says 'wrong' and without which the thesis no longer stands. "
                                  "A wrong figure in a side remark, or one that spoke against the thesis, is none. Empty if the thesis stands without them")
 
 
@@ -171,7 +171,8 @@ def verify(claims: list[Claim], purpose: str = "diligence") -> Verification:
 JUDGE = """You are the desk's head of research. You receive a thesis, eight specialist diligence reports, and a
 fact-check of every claim. Decide the conviction tier and the numbers. Weight primary-source evidence over press.
 A thesis whose driver has no buyer, no authorisation for the use case, or no material revenue does not trade,
-however good the story. Be specific in reasoning and cite the reports."""
+however good the story. Be specific in reasoning and cite the reports.
+Go through every claim whose check says 'wrong' and ask: does the thesis still stand without it? The numbers (n) of those without which it falls go into broken_by; the code then stops the thesis."""
 
 
 def judge(thesis_brief: str, reports: list[SpecialistReport], ver: Verification, claims: list[Claim], purpose: str = "diligence") -> Verdict:

@@ -425,3 +425,37 @@ def test_a_pick_opus_does_not_get_to_goes_to_the_two_readers(world, monkeypatch)
     (tk, lean, found, via, _), k = next(x for x in got if x[0][0] == "XYZ")
     assert (lean, via, found["seen"], found["link"], k["lead_id"]) == ("short", "sonnet", "2026-12-27", "the plant burned down", old) and found["what"]
     assert brain.expire_queue() == 0 and len(got) == 2
+
+
+def test_the_day_of_the_pick_is_not_the_day_of_the_news_and_a_rival_does_not_get_the_victims_direction(world, monkeypatch):
+    from tradebot import cards
+    got = {}
+    monkeypatch.setattr(cards, "add", lambda tk, lean, found, *a, **k: got.update({tk: (lean, found["seen"], found["settles"])}) or 7)
+    flag = dict(created_at=db.utcnow() - dt.timedelta(hours=22), signal_kind="emergency")
+    with db.session() as s:
+        pick = _pick(s, "XYZ", .9)
+        s.get(db.Lead, pick).created_at = flag["created_at"]
+        s.get(db.Item, s.get(db.Lead, pick).item_id).meta = {"candidate": {"direction_lean": "long", "should_happen": "a vote on 2027-01-20"}, "news_at": None}
+    for tk in ("VICTIM", "RIVAL"):
+        with db.session() as s:
+            s.get(db.Item, s.get(db.Lead, _flag(tk, title=f"{tk} burns", **flag)).item_id).triage = {"tickers": ["VICTIM", "RIVAL"], "direction": "down"}
+    assert brain.expire_queue() == 3
+    assert got["XYZ"] == ("long", "", "a vote on 2027-01-20") and (got["VICTIM"][0], got["RIVAL"][0]) == ("short", "unclear") and got["RIVAL"][1]
+    ctx, _ = evaluate._context(db.utcnow() - dt.timedelta(hours=1))
+    assert "WENT TO THE TWO READERS" in ctx and "RIVAL burns" in ctx                      # Sonnet sees where its picks went, or it picks them again
+
+
+def test_an_idea_that_left_the_queue_meanwhile_does_not_take_a_place(asked, monkeypatch):
+    with db.session() as s:
+        ids = [_pick(s, tk, p, theme=tk) for tk, p in (("ONE", .9), ("TWO", .8), ("SIX", .7))]
+    ran = []
+
+    def research(lid, fast=False):
+        ran.append(lid)
+        with db.session() as s:
+            s.get(db.Lead, lid).status = "dismissed"
+            s.get(db.Lead, ids[1]).status = "expired"
+    monkeypatch.setattr(brain, "research_lead", research)
+    monkeypatch.setattr(brain, "_refused", lambda lid: False)
+    brain.research_top(2)
+    assert ran == [ids[0], ids[2]]

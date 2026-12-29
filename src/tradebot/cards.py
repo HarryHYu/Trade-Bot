@@ -670,7 +670,11 @@ class _Chances(Clamped):
 
 def _form() -> str:
     """short: as the tested readers of filings; questions: the nine questions first; counted: these and our table, as it was until 29 December 2026."""
-    return _cfg().get("form", "short")
+    f = _cfg().get("form", "short")
+    if f not in ("short", "questions", "counted"):
+        log.warning("cards.form %r in flow.yaml is unknown: read with the short form", f)
+        return "short"
+    return f
 
 
 def read_system() -> str:

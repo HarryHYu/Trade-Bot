@@ -12,7 +12,7 @@ def claim(material=True):
 
 def verdict(tier="big"):
     return d.Verdict(tier=tier, probability=0.7, expected_move_pct=20, horizon_days=30, direction="long",
-                     reasoning="", what_would_upgrade=[], what_would_kill=[])
+                     reasoning="", what_would_upgrade=[], what_would_kill=[], broken_by=[])
 
 
 ALLPASS = [rep(n) for n in d.FULL]
@@ -33,6 +33,15 @@ def test_wrong_material_claim_blocks_trade():
     ver = d.Verification(checks=[d.ClaimCheck(index=0, status="wrong", correct_value="2", note="")])
     assert d.apply_caps(verdict("big").model_copy(update={"broken_by": [0]}), ALLPASS, ver, claims)[0] == "watch"
     assert d.apply_caps(verdict("big"), ALLPASS, ver, claims)[0] == "small"          # the judge says the idea stands without it
+
+
+def test_the_judge_cannot_leave_the_question_out():
+    """Left out it would read as "the idea stands without them", and the emergency lane would trade on a wrong fact."""
+    import pydantic
+    import pytest
+    assert "broken_by" in d.Verdict.model_json_schema()["required"] and "broken_by" in d.JUDGE
+    with pytest.raises(pydantic.ValidationError):
+        d.Verdict.model_validate(verdict().model_dump(exclude={"broken_by"}))
 
 
 def test_many_unverifiable_claims_cap_at_small():
