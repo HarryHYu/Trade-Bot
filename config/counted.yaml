@@ -1696,6 +1696,27 @@ counted:
   sure: nothing
   years: "2024-2026"
   report: "night_29.md"
+- id: loud_turnover_no_move
+  event: "A US share ($5+, $20M+ a day) trades three times its usual turnover and the price hardly moves ('somebody is collecting')"
+  then: "No direction: -0.1% against similar shares in five sessions from the next opening (t -0.7). A 15%+ day follows three times as often as usual, but both ways: up 3.4% (alike 1.1%), down 2.7% (alike 0.8%)."
+  n: 2379
+  sure: nothing
+  years: "2018-2022"
+  report: "night_29.md"
+- id: big_day_a_quarter_ago
+  event: "A US share ($5+, $20M+ a day) moved 10%+ on heavy turnover 58 sessions ago; the next results are due ('it will do it again')"
+  then: "A big day comes more often, but not in a known direction: 15%+ within five sessions the same way in 2.9%, the opposite way in 3.3% of cases (alike 1.4% up, 1.1% down). In last time's direction -0.1% (t -0.7)."
+  n: 3354
+  sure: nothing
+  years: "2018-2022"
+  report: "night_29.md"
+- id: up_by_night_sold_by_day
+  event: "A US share ($5+, $20M+ a day) gained 10%+ overnight and lost 10%+ during the day over ten sessions ('a big seller is at work')"
+  then: "No short: -0.1% against similar shares in five sessions from the next opening (t -0.4). Big days of 15%+ come twice as often, up 8.2% (alike 4.3%) more than down 4.1% (alike 2.2%)."
+  n: 2590
+  sure: nothing
+  years: "2018-2022"
+  report: "night_29.md"
 
 habits:
 - text: "The stated reason was right in 154 of 268 ideas (57%), but only 49 were still worth trading: 74 had already moved, 31 were swamped by something bigger."

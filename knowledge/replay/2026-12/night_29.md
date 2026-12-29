@@ -204,3 +204,9 @@ So: large jumps are not there to be foreseen; they ARE the news. What can be kno
 
 - **The silent twin.** When a company falls 15% with a filing out and the share that moves most like it stands still, it goes on standing still (807 days, short -0.4% after costs, t -1.8). With 1,161 vanished companies put back: the same.
 - **Warrants of 2021 that run out after five years.** Only four real cases, because companies call them in early. No fall before the day; all four lagged in the week after it. Next: Core Scientific, 94.9 million warrants at $6.81, last day 25 January.
+
+## 35. Slow moves, and signs in the numbers alone
+
+- **50 slow moves** (25% or more within ten sessions without one huge day), drawn by lot and read the same way: **0 yes, 11 unclear, 39 no.** For 31 of the 50 no cause was found at all. Jumping on after three days does not help either: a lead of 8% over the market after three quiet days went on in fewer than half of 44,518 cases since 2021, and only 7% of them reached 25%.
+- **Eight conditions before large moves, written down first** (turnover without a move, a big day a quarter ago, gains by night and losses by day, a third quiet week and others), counted on April 2018 to December 2022: none told the direction (five sessions: -0.3 to +0.5%, largest t 1.4), so the later years were not opened. Three of them do say that a large move is two to three times as likely as usual, up and down alike. That would only pay whoever sells such days as insurance or buys them cheaply, and the desk has no option prices.
+- **Receipts that end** (a bank sells the home shares left behind): cannot be counted, 0 cases with a printed selling day; the list exists at one bank whose terms forbid programs.
