@@ -1,26 +1,26 @@
 {
- "at": "2026-12-29T01:23:19",
- "started": "2026-12-29T01:21:19",
- "code": "7eb9ad779f",
+ "at": "2026-12-29T01:32:31",
+ "started": "2026-12-29T01:30:31",
+ "code": "0bceee493e",
  "items_24h": {
-  "notices/AU": 312,
+  "notices/AU": 316,
   "notices/HK": 291,
   "news/consumer-heat": 148,
   "notices/FR": 131,
   "notices/NORDIC": 130,
-  "notices/JP": 114,
+  "notices/JP": 117,
   "news/strikes": 94,
-  "news/supply-shocks": 88,
+  "news/supply-shocks": 90,
   "news/cyber": 65,
-  "news/Hong Kong AI shares lock-up January 2027": 60,
+  "news/Hong Kong AI shares lock-up January 2027": 61,
   "gnews-oil": 59,
-  "news/oil-supply": 58,
+  "news/oil-supply": 59,
   "fda/letters": 56,
   "news/Turing AI data Chinese labs": 54,
   "news/Cogent Communications asset sale": 50,
   "news/chips": 50,
-  "notices/KR": 48,
-  "news/trade-rules": 46,
+  "notices/KR": 50,
+  "news/trade-rules": 45,
   "notices/TW": 45,
   "notices/NO": 42,
   "news/recalls": 41,
@@ -54,10 +54,10 @@
   "evaluated": 31,
   "fast_lane": 4,
   "hedge": 2,
-  "inbox_imported": 32,
+  "inbox_imported": 33,
   "lead_dismissed": 14,
   "looked_back": 15,
-  "proposal_blocked": 1,
+  "proposal_blocked": 2,
   "proposed": 6,
   "read_twice": 25,
   "research_interrupted": 3,
@@ -141,49 +141,47 @@
    0.031
   ],
   "triage": [
-   2477,
-   0.657
+   2488,
+   0.66
   ]
  },
  "items_1h": {
   "fda/letters": 56,
-  "notices/KR": 14,
-  "notices/AU": 6,
-  "news/consumer-heat": 5,
-  "news/cyber": 4,
-  "news/oil-supply": 4,
-  "news/strikes": 4,
-  "news/supply-shocks": 4,
-  "evaluator": 3,
-  "gnews-oil": 3,
-  "news/chips": 3,
+  "notices/KR": 16,
+  "notices/AU": 10,
+  "news/consumer-heat": 6,
+  "news/oil-supply": 6,
+  "news/supply-shocks": 6,
+  "news/cyber": 3,
+  "notices/JP": 3,
   "sec/4": 3,
+  "gnews-oil": 2,
   "news/Gigabyte December revenue": 2,
+  "news/Hong Kong AI shares lock-up January 2027": 2,
   "news/Nvidia restatement": 2,
   "news/Raylan Finance notes": 2,
   "news/TeraWulf notes pricing": 2,
   "news/bitcoin quantum OpenAI NSA": 2,
+  "news/chips": 2,
   "news/neocloud financing": 2,
   "news/plant-outages": 2,
+  "news/strikes": 2,
   "notices/HK": 2,
-  "news/Applied Digital Delta Forge notes priced": 1,
   "news/Bass Pro Sportsman's Warehouse FTC": 1,
+  "news/CoreWeave bonds yield": 1,
   "news/DHT business update fourth quarter": 1,
-  "news/Evadale mill restart": 1,
-  "news/FOMC December 9 hike": 1
+  "news/Evadale mill restart": 1
  },
  "leads_1h": {
-  "evaluated/dismissed": 2,
-  "evaluated/new": 1,
   "official/new": 4,
   "witness/new": 1
  },
  "decisions_1h": {
-  "card_made": 6,
-  "card_repeat": 5,
-  "evaluated": 1,
-  "inbox_imported": 1,
+  "card_made": 5,
+  "card_repeat": 2,
+  "inbox_imported": 2,
   "lead_dismissed": 2,
+  "proposal_blocked": 1,
   "research_interrupted": 2
  },
  "spend_1h": {
@@ -194,10 +192,6 @@
   "dossier": [
    6,
    0.015
-  ],
-  "evaluate": [
-   1,
-   0.103
   ],
   "explore": [
    78,
@@ -212,8 +206,8 @@
    0.004
   ],
   "triage": [
-   64,
-   0.018
+   75,
+   0.021
   ]
  },
  "untriaged": 0,
@@ -223,7 +217,7 @@
  "missions_waiting": 8,
  "opus_queue": {
   "waiting": 1,
-  "oldest_hours": 0.9,
+  "oldest_hours": 1.1,
   "in_work": 0
  },
  "health": {},
@@ -333,14 +327,6 @@
    "side": "sell",
    "state": "approved",
    "notional": 113.94680000000001,
-   "fill": null
-  },
-  {
-   "id": 15,
-   "symbol": "3317.HK",
-   "side": "sell",
-   "state": "approved",
-   "notional": 149.1866039955117,
    "fill": null
   },
   {
@@ -460,7 +446,7 @@
   },
   "waiting": 9
  },
- "borrow_list": 19056,
+ "borrow_list": 19054,
  "borrow_lists_abroad": {
   "HK": 1100,
   "T": 745,
