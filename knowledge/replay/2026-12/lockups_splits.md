@@ -52,3 +52,18 @@ Rule first (`score_spac_bans_end.py.txt`): the American twin of the Hong Kong ru
 
 **Fails** (asked: +4% and 3 points more than on days 120 and 150). These shares sink all the time, the day adds nothing. Why Hong Kong is different is a guess: there the law itself freezes every old share to the same day without exceptions, while American contracts end early, for some holders sooner than for others, and the company
 registers the shares for resale long before.
+
+## Merged shares once more, by how jumpy they are (29 December 2026, 01:36 UTC)
+
+Our best rule (new shares) pays only in very jumpy shares, so the same split was asked of reverse splits. Mark written first: $2+ after the merge, $5M+ a day, range over two normal days 40%+, short from the opening after the first merged day, five sessions, stop at two daily ranges, loan 150% a year, costs 1.25%; 40 cases, +4%, t 2.5, both halves and the vanished companies above zero. Guess: +4%, t 1.8, not passed.
+
+| | cases | after costs | t | won | worst |
+|---|---|---|---|---|---|
+| range 40%+ | 138 | +3.0% | 1.1 | 68% | -136% |
+| to 2021 / since 2022 | 29 / 109 | +4.0% / +2.7% | 0.6 / 0.9 | 62% / 70% | |
+| $5+, $20M+ a day | 33 | +5.5% | 1.4 | 61% | -58% |
+| range 26-40% | 35 | +0.9% | 0.2 | 57% | |
+| under 26% | 126 | +0.6% | 0.6 | 40% | |
+
+**Not passed.** Two in three fall, but single ones more than double. A merge is a sign that new shares may come; the paper for the new shares itself is what pays (+9 to +13%), and the rule already waits for that. The ban on buying after a merge stays.
+

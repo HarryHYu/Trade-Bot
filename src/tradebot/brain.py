@@ -856,7 +856,7 @@ def _new_emergencies(cfg: dict) -> None:
     for r in rows:
         if r.tickers and CHECKED not in (r.notes or ""):
             flags.setdefault(r.tickers[0].upper(), []).append(r)
-    if not flags or budget.left("evaluate") <= 0:
+    if not flags or budget.left() <= 0:       # a cent each, on the day's money: it must not fall silent because the half-hourly ranking has used up its share
         return
     ask, seen = [], []
     for tk, same in flags.items():

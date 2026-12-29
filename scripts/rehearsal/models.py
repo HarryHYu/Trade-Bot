@@ -2,7 +2,7 @@
 import os, random, re, datetime as dt, collections, threading, json
 rnd = random.Random(int(os.environ.get("SEED", 7))); LOCK = threading.RLock(); asked = collections.Counter(); seen = collections.defaultdict(list)
 UNI = ["ZZA", "ZZB", "WULF", "IONS", "CCOI", "NEWS", "SPDV", "FLO", "MIDC", "LRGE", "TINY", "ODDL", "BRDG", "7203.T", "BP.L", "2513.HK", "S.TO", "", "NONEX"]
-PRICE = {"reader_card": .035, "reader_": .02, "evaluate": .10, "research": 1.1, "explore": .02, "dossier": .003, "triage": .0004, "direct": .05, "plain": .001, "reader_choice": .05}
+PRICE = {"reader_card": .035, "reader_": .02, "evaluate": .04, "research": 1.1, "explore": .02, "dossier": .003, "triage": .0004, "direct": .05, "plain": .001, "reader_choice": .05}
 now = lambda: dt.datetime.now(dt.UTC)
 WHAT = ["The plant in Halle stops work until 2027-01-19 after the inspectors' visit of 12 December.", "A customer that is 34% of sales ends its contract on 2027-01-15.", "The ministry signs the order for $140 million on 2027-01-08.",
         "The bank releases 12 million locked shares on 2027-01-11.", "It rises by 5%.", "nothing is announced", "The recall covers 92,000 cars, filed on 2026-12-28."]

@@ -1,0 +1,19 @@
+import os; os.chdir("/tmp/claude-0/s/995571481561/scratchpad/tests/wild_check"); import sys; sys.path.insert(0,".")
+from lib import *
+base,H,cal,first=pickle.load(open("base.pkl","rb")); dead=pickle.load(open("dead.pkl","rb"))[0]; d4=pickle.load(open("dead4.pkl","rb"))[0]
+A=dict(base); A.update({"+"+t:s for t,s in dead.items() if s["cik"] and t.split("#")[0] not in {"JHG","CLGX"}}); A.update({"*"+t:s for t,s in d4.items()})
+E=[]
+for t,s in A.items():
+    x=s["x"]
+    if len(x.d)<30: continue
+    for j in np.where(x.f[1:]/x.f[:-1]>1.5)[0]+1:
+        k=j+1
+        if k+5<=len(x.d) and j>=21 and iso(x.d[k])>="2010": E.append((t,k,round(float(x.f[j]/x.f[j-1]),1)))
+print("merges since 2010 with prices",len(E)); live=lambda t:t[0] not in "+*"
+def go(lab,R,h=5,**z):
+    if len(R)<3: return print(lab,len(R))
+    show(lab,res(A,R,H,h=h,fee=.0125,bor=1.5,**z),mon(A,R))
+f=lambda w0,w1,p=2,T=5e6,a="2010",b="2027",q=lambda t:True:[(t,k,m) for t,k,m in E if A[t]["x"].ok(k,w0,w1,p,T) and a<=iso(A[t]["x"].d[k])<b and q(t)]
+go("ALL 40%+",f(.4,9e9))
+go("  to 2021",f(.4,9e9,b="2022")); go("  since 2022",f(.4,9e9,a="2022")); go("  vanished",f(.4,9e9,q=lambda t:not live(t))); go("  living",f(.4,9e9,q=live)); go("  ten sessions",f(.4,9e9),10)
+go("  50%+",f(.5,9e9)); go("  $5+, $20M+",f(.4,9e9,5,2e7)); go("26-40%",f(.26,.4)); go("under 26%",f(0,.26)); go("$1+, $2M+, 40%+",f(.4,9e9,1,2e6))

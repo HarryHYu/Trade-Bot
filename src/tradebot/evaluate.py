@@ -189,7 +189,7 @@ def _news_at(db, lead_ids: list[int], before: Lead | None = None) -> str | None:
 
 def run(max_candidates: int = 4) -> int:
     s = get_settings()
-    if budget.left("evaluate") <= 0:
+    if budget.left_now("evaluate") <= 0:
         return 0
     with session() as db:
         last = kv_get(db, "evaluate_last")

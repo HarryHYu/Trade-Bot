@@ -153,12 +153,20 @@ def _owns() -> list[str]:
     return [*out, ""]
 
 
+def _fell_through(days: int = 4) -> list[str]:
+    """Orders called off at the opening. The first Hong Kong short of the year vanished from this page without a word on 29 December 2026."""
+    with session() as db:
+        rows = db.scalars(select(Proposal).where(Proposal.state == "canceled", Proposal.role == "main", Proposal.note != "", Proposal.created_at >= utcnow() - dt.timedelta(days=days))
+                          .order_by(Proposal.id.desc()).limit(5)).all()
+        return [f"- Called off: **{_t(market.called(p.symbol))}**, that it {_bet(p.side == 'sell')}. Why: {_t(p.note, 220)}" for p in rows]
+
+
 def _soon() -> list[str]:
     with session() as db:
         rows = db.execute(select(Proposal, Thesis).outerjoin(Thesis, Thesis.id == Proposal.thesis_id).where(Proposal.state == "approved", Proposal.role == "main").order_by(Proposal.id)).all()
         out = [_entry(f"**{_t(market.called(p.symbol))}**, ${p.notional:,.0f} that it {_bet(p.side == 'sell')}" + (" (only on paper: a real order would have to be bigger)" if borrow.paper_only(p.symbol, p.qty, p.entry_ref_price) else ""),
                       _t((plain.of(th) or {}).get("why") or (th.driver if th else p.rationale), 220), f"Did this kind of reason work before? **{_cap(_t(plain.verdict(plain.of(th))[1]))}**" if plain.of(th) else "") for p, th in rows[:8]]
-    return [*(out or ["No order is waiting."]), ""]
+    return [*(out or ["No order is waiting.", ""]), *_fell_through(), ""]
 
 
 def _dates() -> list[str]:
@@ -197,7 +205,8 @@ def _holding() -> list[str]:
                            + (f" since {_day(since)}" if since else "") + f", {'bought' if q > 0 else 'sold short'} at {paid:,.2f}, now {now:,.2f}", f"{_t(who)}: {_t(why, 300)}" + (f" ({small})" if (small := borrow.paper_only(p["symbol"], q, now)) else ""),
                            f"Our reason was right if{f' by {_when(said['by'])}' if said.get('by') else ''}: {_t(said['should'], 300)}" if said and said.get("should") else ""))
     out = [*rows, ""] if rows else ["Nothing right now.", ""]
-    return out + ([f"Waiting for the next open: {', '.join(waits[:12])}", ""] if waits else [])
+    fell = _fell_through()
+    return out + ([f"Waiting for the next open: {', '.join(waits[:12])}", ""] if waits else []) + ([*fell, ""] if fell else [])
 
 
 def _closed(days: int = 14) -> list[str]:
@@ -216,8 +225,8 @@ def _ideas(days: int = 7) -> list[str]:
             last.setdefault(t.ticker, t)                # what we think of a stock now, not every time we looked
         orders = {p.thesis_id: p.state for p in db.scalars(select(Proposal).where(Proposal.role == "main", Proposal.thesis_id.in_([t.id for t in last.values()])).order_by(Proposal.id))}
         doing = lambda t: ("in it" if orders.get(t.id) == "filled" else "order waiting" if orders.get(t.id) in ("proposed", "approved", "submitted") and t.status == "open" else
-                           "traded, over" if orders.get(t.id) == "closed" else "dropped" if t.status == "killed" else "over" if t.status != "open" else "watching" if t.tier == "watch" else "not traded")
-        rank = ["in it", "order waiting", "watching", "not traded", "traded, over", "over", "dropped"]
+                           "traded, over" if orders.get(t.id) == "closed" else "dropped" if t.status == "killed" else "over" if t.status != "open" else "watching" if t.tier == "watch" else "called off at the opening" if orders.get(t.id) == "canceled" else "not traded")
+        rank = ["in it", "order waiting", "called off at the opening", "watching", "not traded", "traded, over", "over", "dropped"]
         rows = [_entry(f"**{_t(t.ticker)} {_bet(t.direction == 'short')}**: {doing(t)}, {_t(review._who(t))}, {_day(t.opened_at)}" + (f", chance {t.probability:.0%}" if t.probability else ""),
                        f"What is happening: {_t(t.driver, 220)}") for t in sorted(last.values(), key=lambda t: rank.index(doing(t)))[:12]]
     return [*(rows or ["None this week."]), ""]

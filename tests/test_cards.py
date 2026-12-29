@@ -907,7 +907,7 @@ def test_sonnet_passes_on_with_a_fact_or_the_idea_gets_a_card(desk, monkeypatch,
         s.flush()
         s.add(db.Lead(item_id=1, tickers=["BBB"], theme="t", signal_kind="data", priority=.5, urgency="soon"))
     monkeypatch.setattr(evaluate, "_context", lambda since: ("ctx", [1]))
-    monkeypatch.setattr(evaluate.budget, "left", lambda g=None: 1.0)
+    monkeypatch.setattr(evaluate.budget, "left_now", lambda g: 1.0)
     monkeypatch.setattr(evaluate, "claude", lambda: type("C", (), {"parse": lambda self, *a, **k: out})())
     evaluate.run()
     assert [(r[0], r[2]) for r in desk["rejects"]] == [("AAA", "sonnet"), ("DDD", "sonnet")] and desk["rejects"][0][3].startswith("too_small: 2%")

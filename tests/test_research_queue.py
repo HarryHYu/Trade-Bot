@@ -75,6 +75,14 @@ def test_an_emergency_without_money_waits_and_goes_first(asked, monkeypatch):
     assert runs == [(waiting.id, True), (pick, False)] and len(looks) == 1
 
 
+def test_an_emergency_is_looked_at_although_the_ranking_has_used_up_its_share(asked, monkeypatch):
+    looks, runs = asked
+    _flag()
+    monkeypatch.setattr("tradebot.budget.left", lambda g=None: 0.0 if g == "evaluate" else 5.0)
+    brain.fast_lane()
+    assert len(looks) == 1
+
+
 def test_an_emergency_of_last_week_is_none(asked):
     looks, runs = asked
     lid = _flag(kind="emergency", created_at=db.utcnow() - dt.timedelta(days=9))

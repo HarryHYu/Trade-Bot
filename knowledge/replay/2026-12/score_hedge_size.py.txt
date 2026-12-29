@@ -1,0 +1,31 @@
+import sys; sys.path.insert(0,"/tmp/claude-0/s/995571481561/scratchpad/tests")
+from bt import *
+rng=np.random.default_rng(1); sp=TI["SPY"]; R=np.where(np.abs(RET)<1.5,RET,np.nan).astype("f4"); m=R[sp]; TOT=C.defaultdict(list); LOW=C.defaultdict(list); B=[]
+a0=next(i for i,x in enumerate(DAYS) if x>="2018")
+for j in range(max(a0,130),ND-5,10):
+    s=j-1; X=R[:,s-119:s+1]; mm=m[s-119:s+1]; ok=np.isfinite(X); n=ok.sum(1)
+    X0=np.where(ok,X,0); mb=(ok*mm).sum(1)/np.maximum(n,1); xb=X0.sum(1)/np.maximum(n,1)
+    beta=((X0*mm).sum(1)/np.maximum(n,1)-xb*mb)/np.maximum((ok*mm*mm).sum(1)/np.maximum(n,1)-mb**2,1e-12)
+    beta=np.where(n<60,(beta+1)/2,beta)
+    good=(P[:,s]>=1)&(TO[:,s]>=2e6)&(n>=30)&np.isfinite(O[:,j])&(O[:,j]>0)&np.isfinite(CL[:,j+4]); good[sp]=False
+    I=np.where(good)[0]; r=np.clip(CL[I,j+4]/O[I,j]-1,-.6,1.); rm=CL[sp,j+4]/O[sp,j]-1; b=beta[I]
+    per="A" if DAYS[j]<"2022" else "B"
+    for _ in range(25):
+        q=rng.choice(len(I),10,replace=False); sg=np.array([1]*7+[-1]*3); base=(sg*r[q]).mean()
+        TOT[per,"none"].append(base); TOT[per,"1:1"].append(base-sg.mean()*rm)
+        for w in(1,.67,.5): bb=np.clip(w*b[q]+1-w,0,2.5); TOT[per,f"beta {w}"].append(base-(sg*bb).mean()*rm)
+    lo=b<.3
+    if lo.sum()>=10:
+        for _ in range(5):
+            q=rng.choice(np.where(lo)[0],7,replace=False); base=r[q].mean()
+            LOW[per,"none"].append(base); LOW[per,"1:1"].append(base-rm)
+            for w in(1,.67,.5): LOW[per,f"beta {w}"].append(base-np.clip(w*b[q]+1-w,0,2.5).mean()*rm)
+    B.append((lo.mean(),np.median(b)))
+for nm,D in(("RANDOM BOOKS 7 long 3 short",TOT),("SEVEN LOW-BETA LONGS",LOW)):
+    print(nm)
+    for per in"AB":
+        s1=np.std(D[per,"1:1"])
+        for k in("none","1:1","beta 1","beta 0.67","beta 0.5"): v=np.array(D[per,k]); print("  ","2018-21" if per=="A" else "2022-26",f"{k:10s} n {len(v)} swing {100*v.std():.2f}% ({100*(v.std()/s1-1):+.1f}%) mean {100*v.mean():+.3f}%")
+print("share of names under .3:",round(float(np.mean([x[0] for x in B])),3),"middle beta",round(float(np.median([x[1] for x in B])),2))
+s=ND-1
+print("NOW", {t:(round(float(np.polyfit(m[s-119:s+1][np.isfinite(R[TI[t],s-119:s+1])],R[TI[t],s-119:s+1][np.isfinite(R[TI[t],s-119:s+1])],1)[0]),2)) for t in("FLO","CSV","CVI","WULF","ALM","SGRY","IONS","XMPT","USA","PERI") if t in TI})

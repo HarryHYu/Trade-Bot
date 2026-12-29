@@ -18,9 +18,9 @@ from .db import ApiUsage, select, session, utcnow
 GROUPS: dict[str, tuple[float, tuple[str, ...]]] = {
     "readers": (0.30, ("reader_",)),
     "explore": (0.27, ("explore", "dossier", "direct")),
-    "evaluate": (0.07, ("evaluate",)),
+    "evaluate": (0.09, ("evaluate",)),       # 0.07 until 29 December 2026: a ranking costs 4 cents by now (2.5 in mid-December), and 32 of them a day more than a January day gives
     "research": (0.26, ("research", "thesis_", "diligence", "earnings")),
-    "review": (0.05, ("post_mortem", "weekly_review", "collate")),
+    "review": (0.03, ("post_mortem", "weekly_review", "collate")),       # nothing of it was spent in a month
 }
 
 
@@ -57,10 +57,11 @@ def left(group: str | None = None) -> float:
     return min(mine, day)
 
 
-# Two groups take their share in parts, so that the money is there when news comes. Until 24 December 2026 the deep dives had used all of
+# These groups take their share in parts, so that the money is there when news comes. Until 24 December 2026 the deep dives had used all of
 # theirs by 01:00 UTC and the explorers by 02:30, and nobody looked at anything until the next midnight. (hour UTC, share released from then on)
 RELEASE = {
     "research": ((0, 0.35), (11, 0.75), (20, 1.0)),                                        # overnight, before the US open, after the close
+    "evaluate": ((0, 0.35), (8, 0.55), (13, 0.8), (18, 1.0)),                              # in a rehearsal with a January day's money it was silent from 08:00 UTC on, the whole US session
     "explore": ((0, 0.15), (4, 0.25), (8, 0.4), (11, 0.6), (14, 0.75), (17, 0.85), (20, 1.0)),
 }
 

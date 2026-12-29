@@ -148,3 +148,16 @@ def test_a_sentence_is_never_cut_in_the_middle_of_a_remark():
     assert page._half("The board (all nine) says yes.") == "the board (all nine) says yes."
     assert [page._half(x) for x in ("A.P. Moller cuts", "Will it?", 'It says "yes."', "https://x.com/a ", "It is over...")] == ["A.P. Moller cuts.", "Will it?", 'it says "yes."', "", "it is over..."]
     assert page._t("word " * 50, 30) == "word word word word word word ..."
+
+
+def test_a_bet_called_off_at_the_opening_does_not_vanish_without_a_word(world, monkeypatch):  # noqa: F811
+    monkeypatch.setattr(market, "called", lambda s: f"Name of {s}")
+    with db.session() as s:
+        s.add(db.Thesis(id=90, ticker="3317.HK", driver="d", mechanism="", direction="short", probability=.5, expected_move_pct=5, horizon_days=10, tier="small"))
+        s.add(db.Proposal(thesis_id=90, symbol="3317.HK", side="sell", qty=1, entry_ref_price=1, notional=100, state="canceled", client_order_id="gone", note="borrowing costs 140% a year by now, the rule allows 100%"))
+        s.add(db.Proposal(symbol="OLD", side="buy", qty=1, entry_ref_price=1, notional=100, state="canceled", client_order_id="old", note="x", created_at=db.utcnow() - db.dt.timedelta(days=9)))
+    got = page.build()
+    for text in (got["README.md"], got[page.MORE]):
+        assert "Called off: **Name of 3317.HK**, that it falls. Why: borrowing costs 140% a year by now, the rule allows 100%" in text and "OLD" not in text
+    assert "called off at the opening" in got[page.MORE]
+

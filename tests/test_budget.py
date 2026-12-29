@@ -57,3 +57,18 @@ def test_a_full_diligence_is_paid_from_the_day_and_not_from_the_research_share(t
 
 def test_the_shares_leave_something_for_triage_and_the_readers_come_first():
     assert sum(x for x, _ in budget.GROUPS.values()) <= .951 and max(budget.GROUPS, key=lambda g: budget.GROUPS[g][0]) == "readers"
+
+
+def test_ranking_has_money_left_for_the_american_session(tmp_path, monkeypatch):
+    """29 December 2026: with a January day's $17.26 the ranking was out of money at 08:00 UTC, and nothing was ranked while New York traded."""
+    db.init_db(f"sqlite:///{tmp_path}/b3.db")
+    monkeypatch.setattr(budget, "daily_allowance", lambda: 17.26)
+    clock, ranked = [dt.datetime(2026, 12, 30)], []
+    monkeypatch.setattr(budget, "utcnow", lambda: clock[0])
+    for half in range(48):                          # every half hour something waits: more than any real day so far (42)
+        clock[0] = dt.datetime(2026, 12, 30) + dt.timedelta(minutes=30 * half)
+        if budget.left_now("evaluate") > 0:
+            ranked.append(clock[0].hour)
+            with db.session() as x:
+                x.add(db.ApiUsage(key_index=0, model="m", purpose="evaluate", cost_usd=.04, ts=clock[0]))
+    assert len(ranked) >= 36 and sum(h >= 14 and h < 21 for h in ranked) >= 11 and max(ranked) >= 20
