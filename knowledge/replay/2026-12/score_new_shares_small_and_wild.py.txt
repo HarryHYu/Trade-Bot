@@ -1,0 +1,15 @@
+import io,contextlib
+with contextlib.redirect_stdout(io.StringIO()): exec(open("/tmp/claude-0/s/995571481561/scratchpad/tests/smallwide/t.py").read().split('if __name__')[0])
+Q={"A $5-20M, $5+":(5e6,2e7,5,9e9,.0125,2.0),"B $5M+, $2-5":(5e6,9e19,2,5,.0175,2.0),"C $2-5M, $5+":(2e6,5e6,5,9e9,.0175,2.0),"live group, same dear costs":(2e7,9e19,5,9e9,.0125,2.0)}
+for g,a in Q.items():
+    X=cases2(*a,wide=(.4,9)); print(); show(g,X)
+    for nm,b,c in (("  to 2021","2017","2022"),("  since 2022","2022","2027"),("  2025-26","2025","2027")): show(nm,[z for z in X if b<=days[z[0]]<c])
+    for q in ("302","forms"): show("  "+q,[z for z in X if z[3]==q])
+    s=sorted(X,key=lambda z:z[1]); show("  without best 5",s[:-5]); show("  range 40-50%",[z for z in X if z[4]<.5]); show("  range 50%+",[z for z in X if z[4]>=.5])
+    print("  worst:",[(t,days[k],round(100*r)) for k,r,t,*_ in s[:5]]," cases a year:",round(len([z for z in X if days[z[0]]>="2025"])/1.95))
+    show("  calm: range 26-40%",cases2(*a,wide=(.26,.4)))
+exec(open("/tmp/claude-0/s/995571481561/scratchpad/borrow/b.py").read())
+print()
+for g,a in Q.items():
+    X=cases2(*a,wide=(.4,9)); t26=sorted({z[2] for z in X if days[z[0]]>="2026"}); got=[F.get(("US",t)) for t in t26]; have=[f for f in got if f and f[1]>=500]
+    fee=sorted(f[0] for f in have); print(g,"companies this year",len(t26),"lent today",len(have),"at 200% or less",sum(x<=200 for x in fee),"middle fee",fee[len(fee)//2] if fee else None,"now under $2 or gone:",sum(not np.isfinite(P[T.index(t),ND-1]) or P[T.index(t),ND-1]<2 for t in t26))

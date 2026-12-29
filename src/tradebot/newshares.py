@@ -34,7 +34,8 @@ KEY = "newshares_seen"
 def _cfg() -> dict[str, Any]:
     return {"enabled": False, "min_daily_swing_pct": 6.0, "min_dollar_volume_usd": 2e7, "min_price": 5.0, "flag_days": 7, "ban_days": 28,
             "max_borrow_fee_pct": 50, "max_quarters_of_cash": 4, "max_open": 8, "time_stop_days": 5,
-            "time_stop_days_registration": 10, "min_range_pct": 26, "exits": {}, "widest": {"from_range_pct": 40, "max_borrow_fee_pct": 150, "exits": {"risk_multiplier": 1.5}}} | (load_yaml("strategy.yaml").get("new_shares") or {})
+            "time_stop_days_registration": 10, "min_range_pct": 26, "exits": {}, "widest": {"from_range_pct": 40, "max_borrow_fee_pct": 150, "exits": {"risk_multiplier": 1.5}},
+            "wildest": {"from_range_pct": 50, "max_borrow_fee_pct": 300}} | (load_yaml("strategy.yaml").get("new_shares") or {})
 
 
 def what(form: str, items: list[str]) -> str | None:
@@ -153,9 +154,10 @@ def run() -> list[int]:
         if not k["wild"] or not short or no_list:
             continue
         wide = c["widest"] if k["range"] >= c["widest"]["from_range_pct"] else {}
+        limit = (c["wildest"] if k["range"] >= c["wildest"]["from_range_pct"] else wide or c)["max_borrow_fee_pct"]
         days = c["time_stop_days"] if form == "8-K" else c["time_stop_days_registration"]      # after a private sale the second week added nothing (467 cases), after a registration +3.1% (411)
         why = (f"two normal days' range is {k['range']}% of the price: 490 shorts under {c['min_range_pct']}% earned nothing since 2018" if k["range"] < c["min_range_pct"] else "") \
-            or borrow.problem(tk, wide.get("max_borrow_fee_pct", c["max_borrow_fee_pct"])) or rich
+            or borrow.problem(tk, limit) or rich
         if why:
             ledger.reject(tk, "short", "new_shares", why, f"{form}, {words}")      # still tracked, to see what the unborrowable ones do
             continue
@@ -175,7 +177,7 @@ def run() -> list[int]:
                         "their lookalikes over five sessions, the widest most of all.", evidence=[{"url": url, "note": json.dumps(k)}],
                         meta={"source": "new_shares", "item_id": iid, "full_diligence_done": True, "enter": "next_open", "no_prediction": True,
                               "time_stop_days": days, "exits": c["exits"] | wide.get("exits", {}),
-                              "max_borrow_fee_pct": wide.get("max_borrow_fee_pct", c["max_borrow_fee_pct"])})
+                              "max_borrow_fee_pct": limit, "loan_fee_pct": round((borrow.look(tk) or (0,))[0])})      # the ones above 150% are counted apart (prereg.md)
             db.add(th)
             db.flush()
             log_decision(db, "thesis_opened", th.id, tier="small", ticker=tk, summary=th.summary, source="new_shares")

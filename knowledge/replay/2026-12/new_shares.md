@@ -387,3 +387,23 @@ The Japanese way of selling new shares bit by bit: a bank gets warrants, exercis
 - **Size decides, not how wild the share is:** new shares under 10% of the old ones +0.7%, 10 to 15% -1.4%, 15 to 25% -5.5%, above 25% -7.3% (20 sessions). In America it is the other way round: there the daily swing decides.
 - Use: do not buy such a share for a month after the notice when it is 15% or more. A short only if it can be borrowed (from $2M a day: -4.8%, 127 cases, t -3.3, seen afterwards). The bot has been saving Japan's lending list every day since 28 December; look at it after 20 new cases.
 - Weak spots: a tenth of the companies is gone from the price table; the sizes were read by a machine (two readings agree in 404 of 556, and the result holds in those).
+
+## Small AND very wild, and a dearer loan (29 December 2026, 01:09 UTC)
+Yesterday smaller shares were tested with every range mixed; afterwards it turned out that all the profit sits in ranges of 40% and more. Nobody had put the two together. Marks written first: +5% a trade, t of months 2.5, both halves, +2% without the
+five best; borrowing at 200% a year, costs 1.25% each way (cheaper shares 1.75%).
+
+| range 40% and more | shorts | average | without the five best | t (months) |
+|---|---|---|---|---|
+| $5M to 20M a day, price $5+ | 76 | +5.5% | +2.3% | 1.8 |
+| $5M+ a day, price $2 to 5 | 276 | +2.2% (one lost 177%) | +1.1% | 1.1 |
+| $2M to 5M a day, price $5+ | 39 | -3.2% | -8.4% | -0.7 |
+| **the live group at the same dear costs** | 180 | **+10.2%** | +8.6% | 4.9 |
+
+**Not passed, the limits of $20M and $5 stay.** I had guessed that the first two pass. The first has the right size but eight cases a year; look again when there are 100.
+
+**The loan.** The live rule refused everything above 150% a year. Mark first: ranges of 50% and more, charged 300%: +6%, t 3, both halves, both kinds of paper, +4% without the five best.
+**Passed:** +12.5% a short (109 since 2018, t 5.0; +5.5% to 2021, +14.8% since; registrations +11.3%, private sales +13.8%; +10.3% without the five best; with costs of 1.25% each way +11.9%). A range of 40 to 50% does not carry it (+2.7%, t 0.9).
+**Changed:** the limit is 300% for a range of 50% and more; 40 to 50% keeps 150%. That adds about one trade to every five.
+**Weak:** old fees are not known, every case was charged the same. The five of this year whose loan costs more than 150% today made +12, +51, +22, +38 and +31%, so there is no sign that the dear ones are the ones that get squeezed. Shorts with
+a loan above 150% are counted apart (`loan_fee_pct`): **after ten of them, an average below zero means back to 150%.**
+Scripts: `score_new_shares_small_and_wild.py.txt`, `score_new_shares_dear_loan.py.txt`.

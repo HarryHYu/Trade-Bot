@@ -243,7 +243,7 @@ def company(name_or_symbol: str, since: str = "", amount_usd: float | None = Non
         except ValueError:
             L.append("since: give a day as YYYY-MM-DD")
     if q is not False:
-        L.append(f"trades {money(q[1]['dv'])} a day, an ordinary day moves it {q[1]['swing']:.1f}%" if q else "too little trading, too low a price or too short a history for the desk to buy it: name it all the same")
+        L.append(f"trades {money(q[1]['dv'])} a day, an ordinary day moves it {q[1]['swing']:.1f}%" if q else "too little trading, too low a price or too short a history for the desk to buy it: name it all the same, and walk one step further, to who pays it, supplies it or competes with it and can be traded")
     if len(found) > 1:
         L.append("others of that name: " + "; ".join(f"{x['symbol']} {x['name']} ({x['where']})" for x in found[1:5]))
     return "\n".join(L)

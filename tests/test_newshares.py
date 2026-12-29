@@ -7,7 +7,8 @@ from tradebot import borrow, db, execution, filings, ledger, market, newshares, 
 
 NOW = dt.datetime(2026, 12, 24, 1, 0)                     # evening of 23 December in New York
 CFG = dict(enabled=True, min_daily_swing_pct=6, min_dollar_volume_usd=2e7, min_price=5, flag_days=7, ban_days=28, max_borrow_fee_pct=100, max_quarters_of_cash=4, max_open=8, time_stop_days=5,
-           time_stop_days_registration=10, min_range_pct=26, exits={"stop_atr_mult": 2.0, "risk_multiplier": 1.0}, widest={"from_range_pct": 40, "max_borrow_fee_pct": 150, "exits": {"risk_multiplier": 1.5}})
+           time_stop_days_registration=10, min_range_pct=26, exits={"stop_atr_mult": 2.0, "risk_multiplier": 1.0}, widest={"from_range_pct": 40, "max_borrow_fee_pct": 150, "exits": {"risk_multiplier": 1.5}},
+           wildest={"from_range_pct": 50, "max_borrow_fee_pct": 300})
 
 
 world_rejects = []
@@ -60,13 +61,16 @@ def test_only_wild_liquid_companies_are_shorted(world):
 
 def test_only_wide_stocks_are_shorted_and_the_widest_may_cost_more_to_borrow(world, monkeypatch):
     """Swing says how far it closes from one day to the next, range how far it travels on the way. Under a two-day range of 26% of the price 490 shorts earned nothing."""
-    world |= {"NARROW": series(9, wide=1), "MIDDLE": series(9, wide=3), "WIDEST": series(9, wide=8), "PRIVATE": series(9, wide=8)}
-    monkeypatch.setattr(borrow, "table", lambda: {"NARROW": (5.0, 50000), "MIDDLE": (140.0, 50000), "WIDEST": (140.0, 50000), "PRIVATE": (160.0, 50000)})
+    world |= {"NARROW": series(9, wide=1), "MIDDLE": series(9, wide=3), "WIDEST": series(9, wide=12), "PRIVATE": series(9, wide=8)}
+    monkeypatch.setattr(borrow, "table", lambda: {"NARROW": (5.0, 50000), "MIDDLE": (140.0, 50000), "WIDEST": (290.0, 50000), "PRIVATE": (160.0, 50000)})
     for tk in ("NARROW", "MIDDLE", "WIDEST"):
         item(tk, "S-1")
     item("PRIVATE", "8-K", ["3.02"])
     newshares.run()
     assert [t[0] for t in theses()] == ["WIDEST"] and [(r[0], r[3][:26].strip()) for r in world_rejects] == [("NARROW", "two normal days' range is"), ("MIDDLE", "borrowing costs 140% a yea"), ("PRIVATE", "borrowing costs 160% a yea")]
+    with db.session() as s:
+        m = s.scalar(db.select(db.Thesis).where(db.Thesis.ticker == "WIDEST")).meta
+    assert (m["max_borrow_fee_pct"], m["loan_fee_pct"], m["exits"]["risk_multiplier"]) == (300, 290, 1.5)          # past half the price a dear loan is still paid; which ones, stays written down
     assert all(newshares.flag(tk) for tk in ("NARROW", "MIDDLE", "WIDEST", "PRIVATE"))      # nobody buys any of them
     monkeypatch.setattr(borrow, "table", lambda: {"MIDDLE": (40.0, 50000), "PRIVATE": (90.0, 50000)})
     monkeypatch.setattr(newshares, "utcnow", lambda: NOW + dt.timedelta(days=15))
@@ -106,7 +110,7 @@ def test_the_next_filing_counts_once_the_short_is_closed_but_not_while_it_is_ope
 def test_the_config_file_has_every_number_the_rule_asks_for():
     c = newshares._cfg()
     assert c["enabled"] and c["min_range_pct"] == 26 < c["widest"]["from_range_pct"] == 40 and c["exits"]["max_position_pct"] == 1.5 and (c["time_stop_days"], c["time_stop_days_registration"]) == (5, 10)
-    assert (c["max_borrow_fee_pct"], c["exits"]["risk_multiplier"]) == (50, .5) and (c["widest"]["max_borrow_fee_pct"], c["widest"]["exits"]["risk_multiplier"]) == (150, 1.5)      # nearly all of the profit sits in the widest
+    assert (c["max_borrow_fee_pct"], c["exits"]["risk_multiplier"]) == (50, .5) and (c["widest"]["max_borrow_fee_pct"], c["widest"]["exits"]["risk_multiplier"], c["wildest"]["from_range_pct"], c["wildest"]["max_borrow_fee_pct"]) == (150, 1.5, 50, 300)      # nearly all of the profit sits in the widest
 
 
 def test_one_trade_per_company_and_only_forms_that_bring_shares(world):

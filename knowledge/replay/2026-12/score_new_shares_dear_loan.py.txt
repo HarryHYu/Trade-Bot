@@ -1,0 +1,15 @@
+import io,contextlib
+with contextlib.redirect_stdout(io.StringIO()): exec(open("/tmp/claude-0/s/995571481561/scratchpad/tests/smallwide/t.py").read().split('if __name__')[0])
+for lo,hi in ((.5,9),(.4,.5)):
+    for cost,fee in ((.006,1.5),(.006,3.0),(.0125,3.0),(.0125,4.0)):
+        X=cases2(2e7,9e19,5,9e9,cost,fee,wide=(lo,hi)); s=sorted(X,key=lambda z:z[1]); print(); show(f"range {lo:.0%}+ cost {100*cost:.2f}% fee {100*fee:.0f}%",X)
+        if fee==3.0:
+            for nm,b,c in (("  to 2021","2017","2022"),("  since 2022","2022","2027")): show(nm,[z for z in X if b<=days[z[0]]<c])
+            for q in ("302","forms"): show("  "+q,[z for z in X if z[3]==q])
+            show("  without best 5",s[:-5])
+exec(open("/tmp/claude-0/s/995571481561/scratchpad/borrow/b.py").read())
+seen={}
+for i,E in ev.items():
+    for k in E:
+        if days[k]>="2026-01-01" and k>=62 and k<ND and SW[i,k-1]>=.06 and TO[i,k-1]>=2e7 and P[i,k-1]>=5 and rng(i,k)>=.4: seen[T[i]]=(days[k],round(rng(i,k),2))
+for t,(d,r) in sorted(seen.items(),key=lambda x:-(F.get(("US",x[0])) or (0,0))[0])[:12]: print(d,t,"range",r,"fee today",F.get(("US",t)))
