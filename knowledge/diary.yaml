@@ -69,7 +69,7 @@ diary:
     day: 2027-02-08
     who: hand
     title: "May the robot's own look-ups count as a verdict?"
-    rule: "Take the promises for which the bot wrote yes or no by itself (field `seen` in leads.json, happened.py) and check them again by hand without looking at its answer first; at least 20. 19 of 20 or better the same: from then on its yes and no count as the verdict on whether it happened, and a session only judges the reasons. Less: it stays evidence, and the wrong ones show what the prompt has to say. If more than a third are 'cannot say', look at which kind of promise nobody can check and stop asking for it."
+    rule: "Take the promises for which the bot wrote yes or no by itself (field `seen` in leads.json, happened.py) and check them again by hand without looking at its answer first; at least 20. 19 of 20 or better the same: from then on its yes and no count as the verdict on whether it happened, and a session only judges the reasons. Less: it stays evidence, and the wrong ones show what the prompt has to say. If more than a third are 'cannot say', look at which kind of promise nobody can check and stop asking for it; first candidate: for ideas we do NOT trade, ask for the event the others expect, with its small chance (one event a sentence, 0 of 16 answers sent back instead of 3). Never for a trade: there it would name the opposite event."
     known: "Tried on 29 December on ten statements with a known answer: 8 right, 2 'cannot say', none wrong. First real cases: 30 December to 1 January."
   - id: earnings-judged
     day: 2027-02-19
