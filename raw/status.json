@@ -1,37 +1,36 @@
 {
- "at": "2026-12-29T03:32:34",
- "started": "2026-12-29T03:00:35",
- "code": "8fe6c0b5d9",
+ "at": "2026-12-29T04:02:41",
+ "started": "2026-12-29T04:00:41",
+ "code": "d23b8fdaab",
  "items_24h": {
-  "notices/AU": 350,
-  "notices/HK": 293,
-  "news/consumer-heat": 153,
+  "notices/AU": 353,
+  "notices/HK": 294,
+  "news/consumer-heat": 156,
   "notices/FR": 131,
   "notices/NORDIC": 130,
-  "notices/JP": 118,
+  "notices/JP": 120,
   "news/strikes": 100,
-  "news/supply-shocks": 90,
-  "notices/KR": 74,
+  "news/supply-shocks": 89,
+  "notices/KR": 76,
+  "news/cyber": 66,
   "news/oil-supply": 66,
-  "news/cyber": 65,
-  "gnews-oil": 63,
+  "gnews-oil": 61,
   "news/Hong Kong AI shares lock-up January 2027": 61,
   "fda/letters": 56,
+  "news/chips": 56,
   "news/Turing AI data Chinese labs": 55,
-  "news/chips": 55,
   "news/Cogent Communications asset sale": 50,
-  "news/trade-rules": 48,
+  "news/trade-rules": 47,
   "notices/TW": 45,
+  "reuters-business": 44,
+  "gnews-roblox": 43,
+  "news/recalls": 42,
   "notices/NO": 42,
-  "news/recalls": 41,
-  "reuters-business": 41,
   "sec/8-K": 40,
-  "gnews-roblox": 39,
   "news/UKMTO tanker struck": 35
  },
  "leads_24h": {
-  "analysis/new": 1,
-  "analysis/reviewed": 5,
+  "analysis/reviewed": 6,
   "data/reviewed": 2,
   "emergency/dismissed": 4,
   "evaluated/dismissed": 10,
@@ -39,24 +38,21 @@
   "evaluated/new": 2,
   "filing/reviewed": 4,
   "official/reviewed": 146,
-  "recap_or_promo/new": 1,
-  "recap_or_promo/reviewed": 1,
-  "rumour/new": 2,
-  "rumour/reviewed": 20,
-  "witness/new": 1,
-  "witness/reviewed": 5
+  "recap_or_promo/reviewed": 2,
+  "rumour/reviewed": 22,
+  "witness/reviewed": 6
  },
  "decisions_24h": {
   "armed": 2,
-  "card_joined": 58,
-  "card_made": 149,
+  "card_joined": 57,
+  "card_made": 148,
   "card_read": 24,
   "card_repeat": 26,
   "emergency_check": 7,
-  "evaluated": 31,
+  "evaluated": 32,
   "fast_lane": 4,
   "hedge": 2,
-  "inbox_imported": 33,
+  "inbox_imported": 34,
   "lead_dismissed": 14,
   "looked_back": 15,
   "proposal_blocked": 2,
@@ -65,7 +61,7 @@
   "research_interrupted": 3,
   "source_added": 12,
   "submitted": 9,
-  "thesis_killed": 3,
+  "thesis_killed": 4,
   "thesis_opened": 9,
   "watch_rechecked": 1
  },
@@ -75,12 +71,12 @@
    1.357
   ],
   "dossier": [
-   196,
-   0.302
+   195,
+   0.298
   ],
   "evaluate": [
-   31,
-   1.358
+   32,
+   1.386
   ],
   "evaluate_emergency": [
    7,
@@ -91,12 +87,12 @@
    0.0
   ],
   "explore": [
-   1595,
-   4.191
+   1591,
+   4.252
   ],
   "explore_lookup": [
-   216,
-   0.711
+   231,
+   0.723
   ],
   "fund_rights": [
    10,
@@ -147,73 +143,83 @@
    0.031
   ],
   "triage": [
-   2621,
-   0.695
+   2640,
+   0.698
   ]
  },
  "items_1h": {
-  "notices/AU": 15,
-  "notices/KR": 14,
-  "news/oil-supply": 8,
-  "news/chips": 7,
+  "notices/AU": 6,
   "news/strikes": 5,
-  "news/CoreWeave missed coupon": 4,
-  "news/IREN Microsoft financing": 4,
-  "news/trade-rules": 4,
-  "gnews-oil": 3,
-  "news/IREN Microsoft contract": 3,
-  "news/UKMTO tanker struck": 3,
-  "news/consumer-heat": 3,
-  "news/cyber": 3,
-  "news/IREN Microsoft financing closes": 2,
-  "news/IREN at-the-market": 2,
-  "news/IREN financing prepayment": 2,
+  "gnews-roblox": 4,
+  "news/IREN Microsoft contract": 4,
+  "news/IREN at-the-market": 4,
+  "news/IREN financing prepayment": 4,
+  "news/consumer-heat": 4,
+  "news/plant-outages": 4,
+  "news/IREN Microsoft financing": 3,
+  "news/IREN Microsoft financing closes": 3,
+  "news/chips": 3,
+  "news/critical-minerals": 3,
+  "news/oil-supply": 3,
+  "news/recalls": 3,
+  "notices/KR": 3,
+  "reuters-business": 3,
+  "news/IREN financing": 2,
+  "news/Icahn Enterprises exchange offer": 2,
+  "news/Raylan Finance notes": 2,
   "news/Strategy 8-K bitcoin sold": 2,
-  "news/critical-minerals": 2,
-  "news/datacenters": 2,
-  "news/supply-shocks": 2,
-  "evaluator": 1,
-  "news/Avio golden power": 1,
-  "news/Baltic TD3C": 1,
-  "news/Blaize private placement": 1,
-  "news/CVR Energy Icahn shares sale": 1
+  "news/animal-disease": 2,
+  "news/cyber": 2,
+  "notices/HK": 2,
+  "notices/JP": 2,
+  "evaluator": 1
  },
  "leads_1h": {
-  "analysis/new": 1,
+  "analysis/reviewed": 1,
   "evaluated/new": 1,
-  "official/reviewed": 3,
-  "recap_or_promo/new": 1,
-  "rumour/new": 2,
-  "witness/new": 1
+  "recap_or_promo/reviewed": 1,
+  "rumour/reviewed": 2,
+  "witness/reviewed": 1
  },
  "decisions_1h": {
+  "card_made": 1,
   "card_repeat": 1,
-  "evaluated": 1,
+  "evaluated": 2,
+  "inbox_imported": 1,
   "proposed": 1,
+  "thesis_killed": 1,
   "thesis_opened": 1
  },
  "spend_1h": {
-  "evaluate": [
-   1,
-   0.073
-  ],
-  "outsider": [
+  "dossier": [
    3,
-   0.036
+   0.002
+  ],
+  "evaluate": [
+   2,
+   0.101
+  ],
+  "explore": [
+   18,
+   0.098
+  ],
+  "explore_lookup": [
+   15,
+   0.012
   ],
   "triage": [
-   97,
-   0.027
+   68,
+   0.017
   ]
  },
- "untriaged": 0,
+ "untriaged": 16,
  "missions_24h": {
-  "done": 194
+  "done": 193
  },
- "missions_waiting": 9,
+ "missions_waiting": 0,
  "opus_queue": {
   "waiting": 2,
-  "oldest_hours": 3.1,
+  "oldest_hours": 3.6,
   "in_work": 0
  },
  "health": {},
@@ -327,14 +333,6 @@
  ],
  "proposals_open": [
   {
-   "id": 17,
-   "symbol": "UTI",
-   "side": "buy",
-   "state": "approved",
-   "notional": 99.306,
-   "fill": null
-  },
-  {
    "id": 2,
    "symbol": "FLO",
    "side": "buy",
@@ -425,51 +423,46 @@
  ],
  "allowance_usd": {
   "day": 27.95,
-  "left": 23.47,
+  "left": 23.32,
   "readers": 8.39,
-  "explore": 6.37,
-  "evaluate": 2.34,
+  "explore": 6.25,
+  "evaluate": 2.31,
   "research": 4.36,
   "review": 0.75
  },
  "cards_24h": {
-  "made": 149,
+  "made": 148,
   "by": {
-   "event": 28,
-   "sonnet": 31,
+   "sonnet": 32,
    "free": 39,
    "chain": 17,
    "security": 10,
+   "event": 26,
    "link": 24
   },
   "now": {
-   "read": 77,
+   "read": 75,
    "out": 53,
    "unread": 5,
-   "new": 2,
+   "new": 3,
    "ready": 9,
    "looking": 3
   },
   "empty": {
-   "source": 9,
-   "size": 44,
+   "source": 8,
    "seen": 7,
    "link": 10,
+   "size": 43,
    "settles": 12
   },
   "waiting": 9
  },
- "borrow_list": 19025,
+ "borrow_list": 19013,
  "borrow_lists_abroad": {
   "HK": 705,
   "T": 734,
   "AX": 199
  },
  "disk_free_gb": 89.5,
- "errors_since_start": {
-  "tradebot.collectors._safe_page:286 WARNING": 9,
-  "tradebot.notices.one:271 WARNING": 2,
-  "tradebot.cash.flag:149 WARNING": 2,
-  "tradebot.facts.no_buy:164 WARNING": 2
- }
+ "errors_since_start": {}
 }
