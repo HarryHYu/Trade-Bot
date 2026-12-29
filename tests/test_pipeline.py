@@ -150,7 +150,7 @@ def _pick(db_, ticker, priority, hours_ago=0.0, theme="driver", notes=""):
 
 def test_queue_takes_fresh_ideas_first_and_drops_old_ones(world, monkeypatch):
     with db.session() as s:
-        ids = dict(old=_pick(s, "OLD", 1.0, 50), waited=_pick(s, "WAIT", 0.9, 40), fresh=_pick(s, "NEW", 0.9, 1), weak=_pick(s, "WEAK", 0.7),
+        ids = dict(old=_pick(s, "OLD", 1.0, 25), waited=_pick(s, "WAIT", 0.9, 18), fresh=_pick(s, "NEW", 0.9, 1), weak=_pick(s, "WEAK", 0.7),
                    broken=_pick(s, "BRK", 1.0, 1, notes="interrupted"))
     seen = []
     monkeypatch.setattr(brain, "research_lead", lambda lid, fast=False: seen.append(lid))

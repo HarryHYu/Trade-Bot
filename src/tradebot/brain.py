@@ -754,7 +754,7 @@ def _refused(lead_id: int) -> bool:
 
 
 RULED = ("dismissed", "thesis", "watch")
-QUEUE_HOURS = 48          # an idea nobody got to in two days is no longer about something happening now
+QUEUE_HOURS = 20          # an idea nobody got to by then goes to the two readers, who cost a tenth
 DAY_COSTS = 0.1           # and until then a day of waiting costs it one step of the evaluator's priority
 
 
@@ -772,14 +772,25 @@ def _queue(*kinds: str) -> list[int]:
 
 
 def expire_queue() -> int:
-    """Ideas that waited too long. They stay on the scoreboard: the evaluator's pick was recorded when it was made. Re-checks have their own limit."""
+    """Ideas that waited too long for Opus go on a card for the two readers: they were Sonnet's best of the day, and its lesser ones get there at once. They stay on the scoreboard:
+    the evaluator's pick was recorded when it was made. Re-checks have their own limit."""
+    from . import cards
     with session() as db:
-        old = db.scalars(select(Lead).join(Item, Item.id == Lead.item_id).where(
+        old = db.execute(select(Lead, Item).join(Item, Item.id == Lead.item_id).where(
             Lead.status == "new", Lead.signal_kind.in_(["evaluated", "emergency"]), Item.source != "watch_recheck",
             Lead.created_at < utcnow() - dt.timedelta(hours=QUEUE_HOURS))).all()
-        for r in old:
+        left = []
+        for r, it in old:
             r.status, r.resolved_at = "expired", utcnow()
-        return len(old)
+            c, day = (it.meta or {}).get("candidate") or {}, (it.meta or {}).get("news_at") or it.published_at or it.observed_at or ""
+            left.append((r.id, (r.tickers or [""])[0], c.get("direction_lean") or {"up": "long", "down": "short"}.get((it.triage or {}).get("direction") or "", "unclear"),
+                         {"what": r.theme or it.title or "", "source": it.url or "", "seen": str(day)[:10], "link": c.get("why_now") or r.summary or ""}))
+    for lid, tk, lean, found in left:
+        try:
+            cards.add(tk, lean, found, "sonnet", 3, lead_id=lid)
+        except Exception:
+            log.exception("lead %s waited in vain and did not get on a card", lid)
+    return len(old)
 
 
 def research_top(n: int = 2) -> list[int]:

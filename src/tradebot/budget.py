@@ -13,11 +13,13 @@ from .db import ApiUsage, select, session, utcnow
 
 # Each group's share of the daily allowance, and the ApiUsage.purpose prefixes that count against it. A full diligence ("full_diligence_", about $5) counts
 # against the day only, never against the readers' share: out of Opus's share, one in the morning would leave no research for the whole US session. brain.diligence_budget_left decides on it.
+# 29 December 2026: research had 0.38 and the readers 0.20. In a month research gave 163 opinions, two trades and no skill in the direction (24 shorts +0.2% in five sessions,
+# 7 longs -2.7%); the readers are the only step whose skill passed tests (1,134 old cases both wanted: +1.3%), and up to 40 finds and 40 filings a day need about $4.80.
 GROUPS: dict[str, tuple[float, tuple[str, ...]]] = {
-    "readers": (0.20, ("reader_",)),
-    "explore": (0.25, ("explore", "dossier", "direct")),
+    "readers": (0.30, ("reader_",)),
+    "explore": (0.27, ("explore", "dossier", "direct")),
     "evaluate": (0.07, ("evaluate",)),
-    "research": (0.38, ("research", "thesis_", "diligence", "earnings")),
+    "research": (0.26, ("research", "thesis_", "diligence", "earnings")),
     "review": (0.05, ("post_mortem", "weekly_review", "collate")),
 }
 

@@ -396,3 +396,19 @@ def test_a_price_does_not_order_what_our_count_forbids(world, monkeypatch):
     with db.session() as s:
         assert s.get(db.Thesis, tid).tier == "watch"
     assert armed_with == [event]
+
+
+def test_a_pick_opus_does_not_get_to_goes_to_the_two_readers(world, monkeypatch):
+    from tradebot import cards
+    got = []
+    monkeypatch.setattr(cards, "add", lambda *a, **k: got.append((a, k)) or (1 / 0 if a[0] == "BAD" else 7))
+    with db.session() as s:
+        old, bad, fresh = _pick(s, "XYZ", .9), _pick(s, "BAD", .8, theme="other"), _pick(s, "NEW", .7, theme="third")
+        for i, h in ((old, 21), (bad, 30), (fresh, 5)):
+            s.get(db.Lead, i).created_at = db.utcnow() - dt.timedelta(hours=h)
+        it = s.get(db.Item, s.get(db.Lead, old).item_id)
+        it.meta = {"candidate": {"direction_lean": "short", "why_now": "the plant burned down"}, "news_at": "2026-12-27T10:00:00"}
+    assert brain.expire_queue() == 2 and brain._queue("evaluated") == [fresh]            # a card that fails holds nobody up
+    (tk, lean, found, via, _), k = next(x for x in got if x[0][0] == "XYZ")
+    assert (lean, via, found["seen"], found["link"], k["lead_id"]) == ("short", "sonnet", "2026-12-27", "the plant burned down", old) and found["what"]
+    assert brain.expire_queue() == 0 and len(got) == 2
