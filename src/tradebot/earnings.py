@@ -112,10 +112,11 @@ def reaction(symbol: str, event: dt.date, time: str | None) -> float | None:
         return None
     before = [x for d, x in c if d < event]
     here = [x for d, x in c if d >= event]                   # the day of the report and the one after it
-    if not before or len(here) < 2:
+    early = "pre" in (time or "")
+    if not before or len(here) < (1 if early else 2):
         return None
-    morning, evening = (here[0] / before[-1] - 1) * 100, (here[1] / here[0] - 1) * 100
-    return round(morning if "pre" in (time or "") else evening if "after" in (time or "") else max(morning, evening, key=abs), 2)
+    morning, evening = (here[0] / before[-1] - 1) * 100, 0.0 if early else (here[1] / here[0] - 1) * 100
+    return round(morning if early else evening if "after" in (time or "") else max(morning, evening, key=abs), 2)
 
 
 def implied_move(symbol: str, event: dt.date) -> dict[str, Any] | None:
@@ -220,6 +221,10 @@ def _score(sym: str, p: Prediction) -> None:
     act = claude().parse("earnings_actual", s.triage_model, "Extract into the schema.", note, Actual)
     if not act.reported:
         return
+    moved = reaction(sym, p.event_date, (p.consensus or {}).get("time"))
+    act.reaction_pct = act.reaction_pct if moved is None else moved                 # prices before what a model read somewhere
+    if act.reaction_pct is None and (dt.date.today() - p.event_date).days < 9:
+        return                          # once scored it is never looked at again: tomorrow the prices may answer
     pay = p.payload
     kpi_err = {}
     for k in pay.get("kpis", []):
@@ -228,8 +233,6 @@ def _score(sym: str, p: Prediction) -> None:
             kpi_err[k["name"]] = {"ours_err_pct": round((k["ours_mid"] / a - 1) * 100, 2) if a else None,
                                   "cons_err_pct": round((k["consensus"] / a - 1) * 100, 2) if a and k.get("consensus") else None,
                                   "in_range": k["ours_low"] <= a <= k["ours_high"]}
-    moved = reaction(sym, p.event_date, (p.consensus or {}).get("time"))
-    act.reaction_pct = act.reaction_pct if moved is None else moved                 # prices before what a model read somewhere
     exp, real = pay.get("expected_reaction_pct"), act.reaction_pct
     score = {"stance": pay.get("stance"), "direction_right": (exp or 0) * (real or 0) > 0 if real else None,
              "expected_reaction": exp, "actual_reaction": real, "implied_move": (pay.get("implied") or {}).get("implied_move_pct"),

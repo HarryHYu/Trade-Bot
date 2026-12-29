@@ -79,6 +79,7 @@ def desk(tmp_path, monkeypatch):
     monkeypatch.setattr(earnings, "utcnow", lambda: s.now)
     monkeypatch.setattr(earnings, "calendar", lambda: s.cal)
     monkeypatch.setattr(earnings, "_predict", lambda *a: s.asked.append(a[0]) or (s.call, "note", {"implied_move_pct": 18.0}))
+    s.score = earnings._score
     monkeypatch.setattr(earnings, "_score", lambda *a: None)
     monkeypatch.setattr(earnings, "profile_context", lambda t: "")
     monkeypatch.setattr("tradebot.budget.left", lambda *a: 9.0)
@@ -198,6 +199,7 @@ def test_the_reaction_comes_from_the_prices(monkeypatch):
     monkeypatch.setattr(earnings.market, "bars", lambda s, r: bars)
     assert [earnings.reaction("X", D(2027, 2, 4), t) for t in ("time-pre-market", "time-after-hours", "time-not-supplied", None)] == [4.0, -20.0, -20.0, -20.0]
     assert earnings.reaction("X", D(2027, 2, 8), "time-after-hours") is None              # its day is not over
+    assert earnings.reaction("X", D(2027, 2, 8), "time-pre-market") == -3.85              # scored the next morning: there is one day of prices and no more
     monkeypatch.setattr(earnings.market, "bars", lambda s, r: 1 / 0)
     assert earnings.reaction("X", D(2027, 2, 4), None) is None
 
@@ -210,3 +212,23 @@ def test_held_through_the_report_with_a_stop_one_report_away():
 def test_large_numbers_are_written_out():
     p = earnings._promise("RBLX", call(eps_mid=None, kpis=[earnings.KPI(name="bookings", ours_low=1, ours_mid=2.31e9, ours_high=3, consensus=2_104_500_000, evidence="")]), D(2027, 2, 4))
     assert "above 2,104,500,000, which is what others expect (we say 2,310,000,000)" in p["should"]
+
+
+def test_a_forecast_is_scored_with_the_real_move_or_not_yet(desk, monkeypatch):
+    days(desk, dt.datetime(2027, 2, 4, 6))
+    monkeypatch.setattr(earnings, "_score", desk.score)
+    monkeypatch.setattr(recorder, "on_earnings_scored", lambda i: None)
+    monkeypatch.setattr(earnings, "append_lesson", lambda *a, **k: None)
+    said = earnings.Actual(reported=True, eps=1.3, kpis={"bookings": 1800.0}, guidance="raise", reaction_pct=None, notes="")
+    monkeypatch.setattr(earnings, "claude", lambda: SimpleNamespace(research=lambda *a, **k: "note", parse=lambda *a, **k: said.model_copy()))
+    moves = [None]
+    monkeypatch.setattr(earnings, "reaction", lambda *a: moves[0])
+    def look():
+        with db.session() as s:
+            p = s.scalars(db.select(db.Prediction)).one()
+            return p.stage, (p.score or {}).get("actual_reaction"), (p.score or {}).get("direction_right")
+    days(desk, dt.datetime(2027, 2, 8, 6))
+    assert look() == ("frozen", None, None)                 # no price anywhere: asked again tomorrow
+    moves[0] = 12.5
+    days(desk, dt.datetime(2027, 2, 9, 6))
+    assert look() == ("scored", 12.5, True)
