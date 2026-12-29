@@ -57,7 +57,7 @@ diary:
     day: 2027-01-31
     who: hand
     title: "Who guesses better: our readers or somebody who never saw the idea?"
-    rule: "For every line of knowledge/replay/2026-12/outsider.json that is due, fill in whether it happened, then compare the average squared miss of both. The outsider clearly closer in 30 or more: ask one for every promise and use the middle of the two. We closer: leave it."
+    rule: "For every line of knowledge/replay/2026-12/outsider.json that is due, fill in whether it happened, then compare the average squared miss of both. The outsider clearly closer in 30 or more: ask one for every promise and use the middle of the two. We closer: leave it. Since 29 December the bot asks a small model for every promise by itself (outsider.py, field `outsider` in leads.json): count that one too, it covers every promise made since."
     known: "89 comparable promises: ours 67% on average, the outsider's 58%. Eight more are not blind and do not count: L2243, L2067, L2076, L2459, L2513, L2114, L2343, L2434."
   - id: covered-factories-2027-04-01
     day: 2027-04-01

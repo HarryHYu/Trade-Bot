@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 
 from sqlalchemy import func
 
-from . import borrow, budget, cards, hedge, ledger, lookback, market, plain, review, scoreboard
+from . import borrow, budget, cards, hedge, ledger, lookback, market, outsider, plain, review, scoreboard
 from .broker import get_broker
 from .db import ApiUsage, Card, Decision, Item, Proposal, Thesis, select, session, utcnow
 
@@ -129,6 +129,8 @@ def _good() -> list[str]:
     else:
         days = sorted(c["by"] for *_, c in _held() if c.get("by"))
         out.append("- **Our promises:** each bet says what must happen, and how likely we think it is." + (f" The first is checked on {_when(days[0])}." if days else ""))
+    if said := outsider.line():
+        out.append(said)
     if kept := [ok for x, ok in known if x["stance"] != "rejected" and not x.get("p_happens")]:
         out.append(f"- **Older ideas**, most of them only watched and not bought: {sum(kept)} of {len(kept)} came true ({sum(kept) / len(kept):.0%}). They had no stated chance, so nobody can say whether that is good.")
     return [*out, ""]

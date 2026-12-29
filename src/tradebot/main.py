@@ -181,8 +181,9 @@ def run() -> None:
     logging.getLogger("tradebot").addHandler(_feed.TALLY)
     logging.getLogger("apscheduler").addHandler(_feed.TALLY)
     sch.add_job(_safe(_feed.export_status), "interval", minutes=30, max_instances=1, next_run_time=now + dt.timedelta(minutes=2))
-    from . import page, plain
-    sch.add_job(_safe(_job("reviews", plain.fill)), "interval", minutes=15, max_instances=1, next_run_time=now + dt.timedelta(minutes=4))          # everyday words for each new trade, for the page and the daily message
+    from . import outsider, page, plain
+    sch.add_job(_safe(_job("evaluate", plain.fill)), "interval", minutes=15, max_instances=1, next_run_time=now + dt.timedelta(minutes=4))         # everyday words for each new trade, for the page and the daily message. Not "reviews": that group is switched off
+    sch.add_job(_safe(_job("evaluate", outsider.run)), "interval", minutes=60, max_instances=1, next_run_time=now + dt.timedelta(minutes=7))      # what would somebody expect who never saw our idea?
     sch.add_job(_safe(page.export), "interval", minutes=30, max_instances=1, next_run_time=now + dt.timedelta(minutes=5))
     sch.add_job(_safe(ledger.auto_resolve), "cron", hour="*/6", minute=5)
     sch.add_job(_safe(_job("reviews", reflection.weekly_review)), "cron", day_of_week="sat", hour=9)
