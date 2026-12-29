@@ -1,0 +1,20 @@
+import json,re
+S="/tmp/claude-0/s/995571481561/scratchpad/tests/"
+rows={}
+for l in open(S+"hkborrow/2026-12-28.txt"):
+    p=l.split()
+    if p[0]!="HK": continue
+    if p[1]=="CHEAP": rows|={s:(0.9,100000) for s in p[2:]}
+    else: rows[p[1]]=(float(p[2]),int(p[3]))
+out=[]
+for x in json.load(open(S+"hklock/list.json")):
+    if x["day"]<"2025-12-30" or not re.search(r"H[ -]*shares?",x["name"],re.I) or not re.match(r"[\d,.]+$",str(x["raised"]).strip() or "x"): continue
+    try: r=json.load(open(S+"hklock/px/"+x["code"]+".json"))["rows"][-20:]
+    except Exception: continue
+    turn=sum((a[2] or 0)*(a[3] or 0) for a in r)/max(len(r),1)/1e6
+    out.append((x["day"],x["code"],x["name"][:34],round(turn,1),rows.get(x["code"][:-3].lstrip("0"))))
+big=[o for o in out if o[3]>=20]
+print("with prices",len(out),"| 20M+ a day",len(big),"lent",sum(o[4] is not None for o in big),"| under 20M",len(out)-len(big),"lent",sum(o[4] is not None for o in out if o[3]<20))
+for lo,hi in((20,50),(50,100),(100,300),(300,1e9)):
+    g=[o for o in big if lo<=o[3]<hi]; print(f"{lo}-{hi}M a day: {len(g)}, lent {sum(o[4] is not None for o in g)}")
+for o in big: print(o[0][5:],o[1],o[2],o[3],"LENT %.0f%% %d"%o[4] if o[4] else "-")

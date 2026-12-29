@@ -6,7 +6,7 @@ Trades of the past counted with today's rules and today's sizes, after borrowing
 |---|---|---|---|---|---|---|
 | New shares, very wild (two days' range 40%+) | 28 (2025 and 2026: 40) | +8.1% | 1.2% | **+2.8%** (from -1.3 to +6.7) | +6.7% | two independent checks |
 | New shares, wild (26 to 40%) | 34 | +2.2% | 0.8% | +0.6% | +0.2% | weak, half size |
-| Hong Kong, end of the first year | 6 (2026: 18; **2027: about 37**) | about +9% (+13% before costs; an earlier version called that "after costs") | 1.5% | about +0.8%, **only on paper**: a real account of $10,000 could place 5 of 63 (lots, see `fees.md`) | about +3%, only on paper | one test, a second program |
+| Hong Kong, end of the first year | 6 (2026: 18; 2027: about 37, **of which about 10 can be borrowed**, see the end) | about +9% (+13% before costs; an earlier version called that "after costs") | 1.5% | about +0.8%, **only on paper**: a real account of $10,000 could place 5 of 63 (lots, see `fees.md`) | about +3%, only on paper | one test, a second program |
 | Halted for moving too fast | 94 | about 0 to +5.5% | 1% | about +3.7% | about +0.7% | passed, much weaker since October 2025 |
 | Fund rights offers (**not live**, waits for real borrowing fees) | 15 | about +1.5% | up to 8% | about +1.5% | about +1.5% | passed on older years |
 | Closed-end funds over the turn of the year | 1 or 2 | +2.8% | 8% | +0.3% | open | passed |
@@ -39,3 +39,20 @@ Also seen: only three such filings since the middle of September, none since 26 
 5. **Taxes are left out, except in Hong Kong** (10% of each dividend). An American one-time dividend would be cut by 15% for a holder abroad: with real money one sells at the last close before the day, which is what was measured.
 
 Counted with `score_new_shares_account.py.txt` (sizes of today), `hk_lockups.md`, `portfolio.md`, `fund_rights.md`. The past flatters: rules were partly chosen after seeing it.
+
+## Hong Kong after the first real lending list (29 December 2026, 02:00 UTC)
+
+This week five companies reached the end of their first year. Two were too little traded, and for the other three nobody lent a single share (Xunce, 51WORLD, OneRobotics). So the list of 28 December was held against every mainland company listed in Hong Kong since 30 December 2025:
+
+| | companies | lent at all |
+|---|---|---|
+| trade HK$20M a day or more | 71 | 19 (27%) |
+| of these, only in Hong Kong (what the rule trades) | about 37 | 9: Zhipu, Iluvatar, Busy Ming, Sigenergy, Gpixel, Xizhi, Metis, Creality, Crealights |
+| trade less | 54 | 5 |
+
+The fees of the nine are 8 to 44% a year, far below our limit; the shares to be had are few (4,000 to 250,000).
+
+**So the 37 trades of 2027 are more likely about ten, and the "+3% a year" about +0.8%.** The number was too high because the test only asked whether the exchange allows a short, not whether anybody lends the share.
+It is one evening's list of one broker. A lender may appear shortly before the day, when the old owners get their shares. The bot asks on the evening before, at the opening, for three hours after it, and once more for the next day.
+One more reason to expect less: in the 63 old cases the most heavily traded third earned the short only +3.4% in five sessions, the other two thirds +10.5% and +12.3% (21 cases each, so this can be chance). Large companies are the ones that are lent.
+Cases nobody lends are still written down and followed, because they show whether the reason is right. (`score_hk_lending.py.txt`)
