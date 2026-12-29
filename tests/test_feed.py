@@ -115,7 +115,7 @@ def test_the_finds_go_out_four_times_a_day_and_the_status_every_half_hour(tmp_pa
             s.add(db.Card(ticker="NEW", boxes={"what": "w"}, created_at=now - dt.timedelta(hours=3), reads=[{"before": "none fits: a port closes"}, {}]))
             s.add(db.Card(ticker="WAITS", status="ready", boxes={"what": "w"}, created_at=now - dt.timedelta(days=4)))
         feed.export_status()
-    assert [sorted(f) for f in sent] == [["cards.json", "status.json", "waiting.json"], ["status.json", "waiting.json"], ["status.json", "waiting.json"], ["cards.json", "status.json", "waiting.json"]]
+    assert [sorted(f) for f in sent] == [["books.json", "cards.json", "status.json", "waiting.json"], ["books.json", "status.json", "waiting.json"], ["books.json", "status.json", "waiting.json"], ["books.json", "cards.json", "status.json", "waiting.json"]]
     assert [c["ticker"] for c in json.loads(sent[1]["waiting.json"])] == ["WAITS"]
     assert [(c["ticker"], c["before"]) for c in json.loads(sent[0]["cards.json"])] == [("NEW", ["none fits: a port closes", ""])]
 

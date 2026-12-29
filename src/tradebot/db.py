@@ -8,7 +8,7 @@ from typing import Any, Iterator
 
 from sqlalchemy import (
     JSON, Boolean, DateTime, Float, ForeignKey, Integer, String, Text, UniqueConstraint,
-    create_engine, select,
+    create_engine, select, update,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, sessionmaker
 
@@ -314,9 +314,14 @@ def kv_set(s: Session, key: str, value: str) -> None:
         s.add(KV(key=key, value=value))
 
 
+def locked(s: Session, cls: Any, key: int) -> Any:
+    """A row that is about to be changed, as it is now. Several jobs write into one idea: without the write lock before the reading, what another one is just putting there is lost."""
+    s.execute(update(cls).where(cls.id == key).values(id=key), execution_options={"synchronize_session": False})
+    return s.get(cls, key, populate_existing=True)
+
+
 def rules_todo(s: Session, change: dict | None = None) -> dict[str, int]:
     """Theses from the rules without a model that still need an order, and how often that failed. Written together with the thesis, so none is lost."""
-    from sqlalchemy import update
     if change:                              # several jobs write this list: take the write lock before reading it, or one of them loses an entry
         s.flush()
         s.execute(update(KV).where(KV.key == "rules_todo").values(value=KV.value), execution_options={"synchronize_session": False})

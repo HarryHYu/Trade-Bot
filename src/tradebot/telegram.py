@@ -13,7 +13,7 @@ from typing import Any
 import httpx
 
 from .config import get_settings, load_yaml
-from .db import Proposal, Thesis, kv_get, kv_set, log_decision, select, session
+from .db import Proposal, Thesis, kv_get, kv_set, locked, log_decision, select, session
 
 log = logging.getLogger(__name__)
 TOPICS = ["Proposals", "Alerts", "Brief", "Research", "Chat"]
@@ -173,7 +173,7 @@ def announce_new_theses() -> None:
             return False
         if th.tier == "big":
             send(f"OH SHIT: {th.ticker} {th.direction}. {th.driver}\nFull thesis in Research.", topic="Alerts")
-        db.refresh(th)              # other threads write into meta too
+        locked(db, Thesis, tid)              # other threads write into meta too
         th.meta = (th.meta or {}) | {"announced": True}
         return True
     _each("theses", select(Thesis.id).where(Thesis.status == "open").order_by(Thesis.id), show)
@@ -254,7 +254,7 @@ def _command(text: str, thread: str) -> str:
         with session() as db:
             kv_set(db, "research_paused", "1" if on else "0")
             log_decision(db, "research_paused" if on else "research_unpaused", "")
-        return ("All AI jobs paused (triage, digests and any research). Chat, collectors and exits keep running. /unpause to restart."
+        return ("All AI jobs paused (triage, digests and any research). No new trades of the rules either. Chat, collectors, price triggers and exits keep running. /unpause to restart."
                 if on else f"AI jobs running: {get_settings().enabled_jobs}. Change with /set ENABLED_JOBS.")
     if cmd == "/missions":
         from .db import Mission

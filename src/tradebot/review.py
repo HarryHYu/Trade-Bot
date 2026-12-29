@@ -10,7 +10,7 @@ from pathlib import Path
 
 from sqlalchemy import func
 
-from . import borrow, budget, hedge, ledger, market, plain, scoreboard
+from . import borrow, budget, hedge, ledger, market, newspaper, plain, scoreboard
 from .broker import get_broker
 from .db import Decision, Item, Lead, Mission, Proposal, Thesis, select, session, utcnow
 from .llm import spend_by_key
@@ -81,7 +81,7 @@ def build(hours: int = 24) -> str:
             for p in pos:
                 q, avg, cur = float(p["qty"]), float(p["avg_entry_price"]), float(p["current_price"])
                 lines.append(f"  {p['symbol']} {'long' if q > 0 else 'short'} {abs(q):g} @ {avg:.2f} -> {cur:.2f} "
-                             f"({_pct((cur / avg - 1) * (1 if q > 0 else -1))}, ${float(p['unrealized_pl']):+,.0f})"
+                             f"({_pct((cur / avg - 1) * (1 if q > 0 else -1))}, ${float(p['unrealized_pl']) + p.get('paid', 0.0):+,.0f})"
                              + (" market hedge" if p["symbol"] == hedge.symbol() else ""))
         else:
             lines.append("No open positions.")
@@ -167,13 +167,13 @@ def brief(hours: int = 24) -> str:
         eq, start = float(a["equity"]), get_settings().sim_starting_cash
         L += [f"DAILY REVIEW {today}", f"Paper account ${eq:,.0f}: {_pct(eq / float(a['last_equity']) - 1)} today, {_pct(eq / start - 1)} since the start. "
               + (f"US market {_pct(_spy_change((dt.date.today() - dt.timedelta(days=1)).isoformat()))} today." if _us_day(dt.date.today()) else "The US market was closed today.")]
-        pos = [(p["symbol"], float(p["qty"]), (float(p["current_price"]) / float(p["avg_entry_price"]) - 1) * (1 if float(p["qty"]) > 0 else -1), float(p["unrealized_pl"]))
+        pos = [(p["symbol"], float(p["qty"]), (float(p["current_price"]) / float(p["avg_entry_price"]) - 1) * (1 if float(p["qty"]) > 0 else -1), float(p["unrealized_pl"]) + p.get("paid", 0.0))
                for p in br.positions() if p["symbol"] != hedge.symbol()]
         if pos:
             pos.sort(key=lambda x: -x[2])
             name = lambda x: f"{market.called(x[0])}{' (a bet that it falls)' if x[1] < 0 else ''} {_pct(x[2])}"
             longs = sum(x[1] > 0 for x in pos)
-            guard = [float(p["unrealized_pl"]) for p in br.positions() if p["symbol"] == hedge.symbol()]
+            guard = [float(p["unrealized_pl"]) + p.get("paid", 0.0) for p in br.positions() if p["symbol"] == hedge.symbol()]
             L.append(f"\nHolding {len(pos)} bets, {longs} that a share rises and {len(pos) - longs} that one falls: together {_usd(sum(x[3] for x in pos))}" + (f", and {_usd(guard[0])} on the bet against the whole market that protects them. " if guard else ". ")
                      + (f"Best {name(pos[0])}, worst {name(pos[-1])}." if len(pos) > 1 else name(pos[0]) + "."))
         else:
@@ -182,7 +182,7 @@ def brief(hours: int = 24) -> str:
         L = [f"DAILY REVIEW {today}", f"(account unavailable: {type(e).__name__})"]
     with session() as db:
         by = {t.id: t for t in db.scalars(select(Thesis).where(Thesis.opened_at >= utcnow() - dt.timedelta(days=90)))}
-        opened = db.scalars(select(Proposal).where(Proposal.filled_at >= since, Proposal.role == "main").order_by(Proposal.id)).all()
+        opened = db.scalars(select(Proposal).where(Proposal.filled_at >= since, Proposal.role == "main").order_by(Proposal.notional.desc(), Proposal.id)).all()      # only six are shown: the large ones
         closed = db.scalars(select(Proposal).where(Proposal.closed_at >= since, Proposal.role == "main").order_by(Proposal.id)).all()
         waiting = db.scalars(select(Proposal).where(Proposal.state == "approved", Proposal.role == "main").order_by(Proposal.id)).all()
         items = db.scalar(select(func.count()).select_from(Item).where(Item.observed_at >= since)) or 0
@@ -229,7 +229,7 @@ def note_equity() -> None:
 
 def send_daily() -> None:
     from . import telegram
-    for step in (note_equity, ledger.merge_judgements, ledger.auto_resolve, ledger.settle_ideas, scoreboard.update, ledger.check, ledger.report,
+    for step in (note_equity, ledger.merge_judgements, ledger.auto_resolve, ledger.settle_ideas, scoreboard.update, newspaper.follow, ledger.check, ledger.report,
                  lambda: (Path(ledger._dir()) / "DAILY.md").write_text(build())):       # the long version goes into the export for the review sessions
         try:
             step()

@@ -15,7 +15,7 @@ from sqlalchemy import func
 from . import borrow, facts, hedge, simbroker
 from .broker import get_broker
 from .config import get_settings, load_yaml
-from .db import Proposal, Thesis, is_halted, kv_get, log_decision, select, session, utcnow
+from .db import Proposal, Thesis, is_halted, kv_get, locked, log_decision, select, session, utcnow
 from .risk import check_portfolio, exit_decision, size
 from .simbroker import ACTING
 
@@ -47,6 +47,18 @@ def propose(thesis_id: int) -> list[int]:
             else:
                 time.sleep(wait)
     return []
+
+
+def _soon(symbol: str) -> dt.datetime:
+    """What is to be sold by then leaves at the next opening: on a Friday evening that is 65 hours away, before New Year 88."""
+    return max(utcnow() + dt.timedelta(hours=17), simbroker.next_start(symbol) or utcnow())
+
+
+def staying(db: Any) -> set[str]:
+    """The shares we hold, or are about to, for longer than until the next opening. An idea about one that leaves then is read: its order is for that opening too, and _no_room looks again when it comes."""
+    now = utcnow()
+    return {sym for sym, state, role, out in db.execute(select(Proposal.symbol, Proposal.state, Proposal.role, Proposal.hold_until).where(Proposal.state.in_(LIVE)))
+            if not (state == "filled" and role == "main" and out and now <= out <= _soon(sym))}
 
 
 def _stale(symbol: str, since: dt.datetime) -> bool:
@@ -107,7 +119,7 @@ def propose_for_thesis(thesis_id: int) -> list[int]:
     """The order for a thesis, if the limits allow one. Raises when prices are missing."""
     out = _propose(thesis_id)
     with session() as db:
-        th = db.get(Thesis, thesis_id)
+        th = locked(db, Thesis, thesis_id)
         th.meta = (th.meta or {}) | {"order_checked": True}
     return out
 
@@ -173,12 +185,13 @@ def _propose(thesis_id: int) -> list[int]:
         cap = load_yaml("risk.yaml").get("max_theme_positions", 3)
         live = db.execute(select(Thesis).join(Proposal, Proposal.thesis_id == Thesis.id)
                           .where(Proposal.state.in_(LIVE), Proposal.role != "hedge", Thesis.id != th.id)).scalars().unique().all()
-        if db.scalar(select(Proposal.id).where(Proposal.symbol == th.ticker, Proposal.state.in_(LIVE), Proposal.role != "hedge").limit(1)):
+        leaves = set(db.scalars(select(Proposal.thesis_id).where(Proposal.state == "filled", Proposal.role == "main", Proposal.hold_until.between(utcnow(), _soon(th.ticker)))))
+        if set(db.scalars(select(Proposal.thesis_id).where(Proposal.symbol == th.ticker, Proposal.state.in_(LIVE), Proposal.role != "hedge"))) - (leaves - {th.id}):      # one that leaves at the next opening: _no_room looks again then. Its own trade counts always, or a second try would order it twice
             violations.append(f"already in {th.ticker}")   # one position per name: a second would double it or net against it
         if th.ticker == hedge.symbol():
             violations.append(f"{th.ticker} is the hedge")
         # A rule that sells at a fixed opening decides the evening before: what leaves at that same opening takes up no place (what should have left long ago, a halted share, does).
-        gone = set(db.scalars(select(Proposal.thesis_id).where(Proposal.state == "filled", Proposal.role == "main", Proposal.hold_until.between(utcnow(), utcnow() + dt.timedelta(hours=17))))) if src in ("hk_unlock", "hk_dividend") else set()
+        gone = leaves if src in ("hk_unlock", "hk_dividend") else set()
         n = sum((x.meta or {}).get("source") == src and x.id not in gone for x in live)
         room = {"readers": load_yaml("risk.yaml").get("max_reader_positions", 12), "cards": (load_yaml("flow.yaml").get("cards") or {}).get("max_open", 5)} | {k: (load_yaml("strategy.yaml").get(k) or {}).get("max_open", 5) for k in RULES}
         risk = load_yaml("risk.yaml")
@@ -193,6 +206,8 @@ def _propose(thesis_id: int) -> list[int]:
             violations.append(f"already {rest} open longs and calm shorts from readers, the rest of their places are for shorts in volatile stocks")
         if flagged:
             violations.append(f"not buying: {flagged[0]}")
+        if src in RULES and kv_get(db, "research_paused", "0") == "1":        # /pause. An order that was made before goes its way: /halt stops those
+            violations.append("the desk is paused: no new trades of the rules")
         # Only the readers label the theme; elsewhere security_type is a kind of stock ("biotech"), which is not one bet. The tested readers do not give up a place to a card.
         by_reader = lambda x: (x.meta or {}).get("source") in ("readers", "cards")[:1 if src == "readers" else 2]
         if by_reader(th) and sum(by_reader(x) and x.direction == th.direction and same_theme(x.security_type, th.security_type) for x in live) >= cap:
@@ -338,6 +353,7 @@ def _no_room(br: Any, p: Proposal, th: Thesis | None, waits: list[dict[str, Any]
     equity = float(acct["equity"])
     own = [x for x in br.positions() if x["symbol"] != hedge.symbol()] + (waits or [])
     found = check_portfolio(p.symbol, p.notional or 0, equity, own, (equity / float(acct["last_equity"]) - 1) * 100, th.tier if th else "small", "long" if p.side == "buy" else "short")
+    found += [f"already in {p.symbol}"] if any(x["symbol"] == p.symbol for x in own) else []
     return "; ".join(found + _card_limit(th, p.notional or 0, equity, own)) or None
 
 
@@ -422,6 +438,7 @@ def execute_approved() -> int:
                     for row in db.scalars(select(Proposal).where((Proposal.id == p.id) | (Proposal.parent_id == p.id))):
                         row.state, row.note = "canceled", why
                     log_decision(db, "proposal_blocked", p.id, violations=[why])
+                simbroker.waited_for_uptick(p.symbol)       # forgotten with the order: the next one in this share counts its own minutes
                 if th:
                     _risk_reject(th, why)
                 continue

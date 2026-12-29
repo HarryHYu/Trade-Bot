@@ -1,7 +1,7 @@
 # Review shift: evaluate, reflect, tune (Claude Code on the Ultra plan)
 
-The server makes every trading decision on the API (Haiku scans, Sonnet shortlists, Opus calls, the simulator trades) and
-records everything. **Evaluation, reflection and tuning happen here**, in Claude Code, from the daily export. Nothing the
+The server makes its own trading decisions (Haiku scans, Sonnet shortlists, Opus calls, the readers, the rules; ideas of Claude Code
+sessions come in through `inbox/`), the simulator trades them, and it records everything. **Evaluation, reflection and tuning happen here**, in Claude Code, from the daily export. Nothing the
 server does is "judged" until a review shift looks at it.
 
 ## 1. Get the data

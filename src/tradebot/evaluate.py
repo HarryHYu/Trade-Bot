@@ -112,6 +112,18 @@ def _from_dossier(d: dict, x: Passed) -> dict[str, str]:
 QUEUED = ("evaluated", "emergency")         # already chosen, waiting for Opus
 
 
+_FIRST_HAND = ("sec/", "notices/")
+_NOTICE = re.compile(r"Hong Kong Exchanges and Clearing Limited.{0,700}?upon the whole or any part of the contents of this [^.]{0,40}\.")
+
+
+def _said(i: Item, n: int = 1200, short: int = 400) -> str:
+    """The first words of an item, without tags, without the address a news search puts around its headline and without the paragraph every paper in Hong Kong begins with; empty if it is only the headline again."""
+    clean = lambda t, n: _NOTICE.sub("", " ".join(re.sub(r"</?(?:[A-Za-z!][^>]*>?|$)|&#?\w+;", " ", t[:4000]).split())).replace("  ", " ")[:n]
+    release, itself, report = (i.text or "").partition("THE REPORT ITSELF: ")
+    body = f"{clean(release, 700)} {itself}{clean(report, 500)}" if itself else clean(i.text or "", n if i.source.startswith(_FIRST_HAND) else short)
+    return body if body[:60] != (i.title or "")[:60] else ""
+
+
 def _published(i: Item) -> str:
     return f"published {i.published_at:%d %b %Y %H:%M}" if i.published_at else "publication date unknown"
 
@@ -140,12 +152,8 @@ def _context(since: dt.datetime) -> tuple[str, list[int]]:
     for l, i in leads:
         parts.append(f"- lead#{l.id} [{l.urgency} p={l.priority:.2f} {l.signal_kind}] {l.theme} | tickers {','.join(l.tickers) or '-'} | "
                      f"{(i.title or '')[:160]} | {i.url or ''} | {_published(i)}")
-        if i.text:
-            clean = lambda t, n: " ".join(re.sub(r"<[^>]*>?|&\w+;", " ", t[:3000]).split())[:n]
-            release, itself, report = i.text.partition("THE REPORT ITSELF: ")
-            body = f"{clean(release, 700)} {itself}{clean(report, 500)}" if itself else clean(i.text, 1200 if i.source.startswith("sec/") else 400)
-            if body and body[:60] != (i.title or "")[:60]:      # a news feed's text is often just the headline again
-                parts.append(f"  text: {body}")
+        if body := _said(i):
+            parts.append(f"  text: {body}")
         fact = px.get((l.tickers[0].upper(), i.published_at)) if l.tickers else None
         if fact:
             parts.append(f"  {l.tickers[0].upper()}: {fact}")
@@ -246,7 +254,7 @@ def run(max_candidates: int = 4) -> int:
             db.flush()
             new = queue[c.tickers[0].upper()] = db.scalars(select(Lead).where(Lead.item_id == item.id)).first()
             if before is not None:          # the same idea: tries that broke off still count
-                new.notes = " ".join(["interrupted"] * (before.notes or "").count("interrupted"))
+                new.notes = " ".join(re.findall(r"interrupted(?: \(API down\))?", before.notes or ""))
             if before is not None and (note := kv_get(db, f"research_note_{before.id}", "")):       # Opus already wrote it, reading it failed
                 kv_set(db, f"research_note_{new.id}", note)
                 kv_set(db, f"research_note_{before.id}", "")
@@ -334,13 +342,18 @@ def emergency_check(lead_ids: list[int]) -> list[int]:
     with session() as db:
         rows = db.execute(select(Lead, Item).join(Item, Item.id == Lead.item_id).where(Lead.id.in_(lead_ids))).all()
         ctx = "\n".join(f"- lead#{l.id} [p={l.priority:.2f}] tickers {','.join(l.tickers)} | {l.theme} | {(i.title or '')[:200]} | "
-                        f"{i.url or ''} | {_published(i)} | {(i.text or '')[:600]}" for l, i in rows)
-    from . import market
+                        f"{i.url or ''} | {_published(i)} | {_said(i) or 'no text, only the headline'}" for l, i in rows)
+    from . import facts, market, simbroker
     moves = []
-    for l, _ in rows:
+    try:                                    # as in the half-hourly ranking. "Published 17 minutes ago, new": the bid for Surgery Partners of 28 December 2026 was seven weeks old, and the desk had a note on it from the day before
+        px = facts.brief([(l.tickers[0].upper(), i.published_at) for l, i in rows if l.tickers], seconds=20)
+    except Exception:
+        log.exception("facts for the emergency check failed")
+        px = {}
+    for l, i in rows:
         try:
             snap = market.snapshot(l.tickers[0])
-            moves.append(f"{l.tickers[0]}: 5d {snap.get('ret_5d_pct')}%, volume 5d/60d {snap.get('volume_5d_vs_60d')}")
+            moves.append(f"{l.tickers[0]}: {px.get((l.tickers[0].upper(), i.published_at), 'price: no data')} | its exchange is {'open' if simbroker.market_open(l.tickers[0]) else 'shut'} now, 5d {snap.get('ret_5d_pct')}%, volume 5d/60d {snap.get('volume_5d_vs_60d')}")
         except Exception:
             pass
     out = claude().parse("evaluate_emergency", s.evaluator_model, EMERGENCY_SYSTEM,

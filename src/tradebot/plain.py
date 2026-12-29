@@ -9,7 +9,7 @@ from typing import Any
 from pydantic import BaseModel, Field
 
 from .config import get_settings, load_yaml
-from .db import Proposal, Thesis, log_decision, select, session, utcnow
+from .db import Proposal, Thesis, locked, log_decision, select, session, utcnow
 from .llm import claude
 
 log = logging.getLogger(__name__)
@@ -34,7 +34,7 @@ class Plain(BaseModel):
 # Trades by a fixed rule: the same words every time, no model asked.
 RULES = {
     "new_shares": ("The company is selling many new shares, and its price jumps around wildly. Such shares mostly sink while buyers wait for a cheaper price.", "new_shares_widest", "about +9% a trade in old cases"),
-    "hk_unlock": ("Early investors may sell for the first time after a year. Many more shares can come to market than trade today.", "hong_kong_first_year_ends", "about 7 in 10 fell"),
+    "hk_unlock": ("Early investors may sell for the first time after a year. Many more shares can come to market than trade today. Not checked: whether most of them have promised to wait longer.", "hong_kong_first_year_ends", "about 7 in 10 fell"),
     "special_dividend": ("The company pays out a large sum once. People who want the money buy before the last day.", "special_dividend", "7 in 10 did better than the market"),
     "hk_dividend": ("A Hong Kong company is about to pay a large dividend, and people buy before the last day.", "hong_kong_before_large_dividend", ""),
     "fund_rights": ("The fund sells new shares to its owners below the price, and many sell old ones to pay for them.", "fund_rights_offer", "91 cases, 2.7% behind other funds"),
@@ -105,7 +105,7 @@ def fill(limit: int = 4) -> int:
             log.exception("no plain words for %s", tk)
             continue
         with session() as db:
-            t = db.get(Thesis, tid)
+            t = locked(db, Thesis, tid)
             t.meta = {**(t.meta or {}), "plain": said | {"at": utcnow().isoformat()[:16]}}
             log_decision(db, "plain_words", tk, thesis=tid, **said)
         n += 1

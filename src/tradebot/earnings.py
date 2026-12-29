@@ -8,10 +8,10 @@ import datetime as dt
 import json
 import logging
 import threading
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 
 import httpx
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, BeforeValidator, Field, WithJsonSchema
 
 from .brain import Check
 from .cards import date_in
@@ -37,10 +37,14 @@ def calendar(days: int = 30) -> dict[str, dict[str, Any]]:
         if utcnow() - dt.datetime.fromisoformat(c["asof"]) < dt.timedelta(hours=3):
             return c["rows"]
     rows: dict[str, dict[str, Any]] = {}
-    answered, silent = 0, []
+    from .sources import closed
+    answered, silent, shut = 0, [], bool(closed("https://api.nasdaq.com/api/calendar/earnings"))
     for i in range(days):
         d = today + dt.timedelta(days=i)
         if d.weekday() >= 5:
+            continue
+        if shut:                        # counts as a day that did not answer: nothing on file is taken back
+            silent.append(d)
             continue
         try:
             r = httpx.get("https://api.nasdaq.com/api/calendar/earnings", params={"date": d.isoformat()},
@@ -126,9 +130,12 @@ def reaction(symbol: str, event: dt.date, time: str | None) -> float | None:
 
 def implied_move(symbol: str, event: dt.date) -> dict[str, Any] | None:
     """ATM straddle on the first expiry after the report, as % of spot. The market's own prediction."""
+    from .sources import closed
+    url = f"https://cdn.cboe.com/api/global/delayed_quotes/options/{symbol}.json"
+    if closed(url):
+        return None
     try:
-        d = httpx.get(f"https://cdn.cboe.com/api/global/delayed_quotes/options/{symbol}.json",
-                      headers=UA, timeout=20, follow_redirects=True).json()["data"]
+        d = httpx.get(url, headers=UA, timeout=20, follow_redirects=True).json()["data"]
     except Exception as e:          # in December 2026 Cboe began to turn scripts away; without this line nobody would notice
         log.warning("no option quotes for %s: %s", symbol, type(e).__name__)
         return None
@@ -162,7 +169,7 @@ confident about. Say 'no_view' when the evidence does not support a call; that i
 Interrogate the call with the checks (real_and_size, noticed, transmission, reversal, override, reaction).
 Write a concise note. End it with these, one per line; another model copies them into a form and may add nothing:
 stance (beat, miss, inline, no_view); guidance (raise, maintain, cut, unknown); for each number you forecast: ours low, middle, high and the analysts' figure; earnings per share: ours and the
-analysts'; the share's move you expect the day after, in %, with its sign; your confidence that this direction is right, 0 to 1; for each check: pass, fail or unknown, and why.
+analysts'; the share's move you expect the day after, in %, with its sign; your confidence that this direction is right, 0 to 1; for each check: pass, concern (also when you do not know) or fail, and why.
 A number you do not have: write "none", never a guess."""
 
 
@@ -191,7 +198,9 @@ class EarningsCall(BaseModel):
 class Actual(BaseModel):
     reported: bool
     eps: float | None
-    kpis: dict[str, float]
+    kpis: Annotated[dict[str, float], BeforeValidator(lambda v: {x["name"]: x["value"] for x in v} if isinstance(v, list) else v), WithJsonSchema(
+        {"type": "array", "description": "only numbers that the note gives", "items": {"type": "object", "properties": {"name": {"type": "string", "description": "one of the given names, letter by letter"},
+         "value": {"type": "number", "description": "in the unit of our own forecast"}}, "required": ["name", "value"]}})]        # as a plain dict the API gets an object without a single field, and the answer is always empty
     guidance: Literal["raise", "maintain", "cut", "unknown"]
     reaction_pct: float | None = Field(description="stock % move the session after the report")
     notes: str
@@ -245,7 +254,8 @@ def _score(sym: str, p: Prediction) -> None:
                              f"Today is {utcnow():%d %B %Y}. {sym} reported around {p.event_date}. Find EPS, these KPIs: "
                              f"{[k['name'] for k in p.payload.get('kpis', [])]}, guidance, and the stock's % move.",
                              effort="low", max_searches=8)
-    act = claude().parse("earnings_actual", s.triage_model, "Extract into the schema.", note, Actual)
+    act = claude().parse("earnings_actual", s.triage_model, "Extract into the schema.",
+                         f"Names for the numbers, with our own forecast to show the unit: {'; '.join(f'{k["name"]} {k["ours_mid"]:,.10g}' for k in p.payload.get('kpis', [])) or 'none'}\n\n{note}", Actual)
     if not act.reported:
         return
     came = date_in(act.report_date)

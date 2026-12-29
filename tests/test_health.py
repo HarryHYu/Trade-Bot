@@ -12,7 +12,7 @@ def desk(tmp_path, monkeypatch):
     db.init_db(f"sqlite:///{tmp_path}/t.db")
     (tmp_path / "config").mkdir()
     for n in ("risk", "strategy", "sources"):
-        (tmp_path / "config" / f"{n}.yaml").write_text("a: 1\nb: {c: 2, d: 3}\n")
+        (tmp_path / "config" / f"{n}.yaml").write_text("a: 1\nb: {c: 2, d: 3}\nclosed: []\nrobots_not_asked: []\n")
     monkeypatch.setattr(config, "OVERRIDES_FILE", tmp_path / "data" / "o.json")
     monkeypatch.setattr(config, "_good", {})
     monkeypatch.setattr(config, "broken_yaml", {})

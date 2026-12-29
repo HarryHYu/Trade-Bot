@@ -13,6 +13,7 @@ from typing import Any
 import anthropic
 from sqlalchemy import text as sqltext
 
+from . import sources
 from .config import get_settings, load_yaml
 from .db import ChatTurn, kv_get, kv_set, log_decision, select, session
 from .llm import claude
@@ -331,7 +332,7 @@ def reply(thread: str, user_text: str, media: list[dict[str, Any]]) -> tuple[str
     for _ in range(15):
         def call(c: Any) -> Any:
             return c.beta.messages.create(
-                model=s.chat_model, max_tokens=16000, system=system, tools=TOOLS, messages=messages,
+                model=s.chat_model, max_tokens=16000, system=system, tools=[t | sources.not_for_web_fetch() if t["name"] == "web_fetch" else t for t in TOOLS], messages=messages,
                 output_config={"effort": s.chat_effort}, cache_control={"type": "ephemeral"},
                 betas=["server-side-fallback-2026-07-01"], fallbacks="default")
         try:

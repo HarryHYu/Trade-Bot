@@ -1,10 +1,12 @@
 """Claude client: rotates across Console orgs by month-to-date spend, logs every call's cost."""
 from __future__ import annotations
 
+import contextlib
 import datetime as dt
 import logging
 import threading
 import time
+from types import SimpleNamespace
 from typing import Any, TypeVar
 
 import anthropic
@@ -149,6 +151,20 @@ class Claude:
         except Exception:               # the answer is paid for: it is used all the same
             log.exception("the cost of %s could not be written down", purpose)
 
+    def _final(self, st: Any, c: Any, purpose: str, model: str) -> Any:
+        """The finished answer. When a stream breaks off in the middle, what came until then is paid: the service has reported the input, and the output is at least the letters we have seen
+        (four to a token; thinking that is not shown is missing, so it is rather too little)."""
+        try:
+            return st.get_final_message()
+        except Exception:
+            with contextlib.suppress(Exception):            # nothing had come yet; and a fault in here must not hide the real one
+                half = st.current_message_snapshot
+                seen = sum(len(str(getattr(b, k, None) or "")) for b in half.content for k in ("text", "thinking", "input"))
+                searches = sum(b.type == "server_tool_use" and b.name == "web_search" for b in half.content)
+                usage = half.usage.model_copy(update={"output_tokens": max(half.usage.output_tokens, seen // 4), "server_tool_use": SimpleNamespace(web_search_requests=searches)})
+                self._record(self.clients.index(c), model, purpose, SimpleNamespace(usage=usage))
+            raise
+
     def _book(self) -> None:
         """A full disk or a locked database: what a call cost is written down before the next one is made, or there is none. Otherwise every
         limit sees a month without spending while the jobs, which cannot file what they get, ask and pay again for ever."""
@@ -247,7 +263,7 @@ class Claude:
             if max_tokens <= 24000:
                 return c.messages.create(**kw)
             with c.messages.stream(**kw) as st:         # a long answer without a stream runs into the time-out of 900 seconds, and the SDK then asks (and we pay) three times more, which nobody books
-                return st.get_final_message()
+                return self._final(st, c, purpose, model)
         resp = self._call(purpose, model, ask)
         text = "".join(b.text for b in resp.content if b.type == "text")
         if resp.stop_reason == "max_tokens":
@@ -259,10 +275,11 @@ class Claude:
     def research(self, purpose: str, model: str, system: str, user: str,
                  effort: str = "high", max_searches: int = 15, max_continuations: int = 5) -> str:
         """Agentic research turn with server-side web search and fetch. Returns the final text."""
+        from . import sources
         basic = "haiku" in model   # dynamic-filtering web tools need Opus/Sonnet
         tools = [{"type": "web_search_20250305" if basic else "web_search_20260209", "name": "web_search", "max_uses": max_searches}]
         if not basic:
-            tools.append({"type": "web_fetch_20260209", "name": "web_fetch", "max_uses": max_searches})
+            tools.append({"type": "web_fetch_20260209", "name": "web_fetch", "max_uses": max_searches} | sources.not_for_web_fetch())
         extra: dict[str, Any] = {}
         if model in FALLBACK_MODELS:
             extra = {"betas": ["server-side-fallback-2026-07-01"], "fallbacks": "default"}
@@ -278,7 +295,7 @@ class Claude:
                     system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
                     output_config={"effort": effort}, cache_control={"type": "ephemeral"}, **extra, **box,
                 ) as st:
-                    return st.get_final_message()
+                    return self._final(st, c, purpose, model)
 
             for _ in range(max_continuations):
                 resp = self._call(purpose, model, run, talk)
@@ -299,6 +316,7 @@ class Claude:
         run_tool(name, input) -> str executes client-side tools; errors go back as is_error results.
         The last of max_turns is for the answer: a model that kept searching to the end used to return nothing at all."""
         # Dynamic-filtering web tools need Opus/Sonnet; Haiku gets the basic versions.
+        from . import sources
         basic = "haiku" in model
         server = []
         if max_searches:
@@ -307,7 +325,7 @@ class Claude:
         fetches = max_searches if max_fetches is None else max_fetches
         if fetches:
             server.append({"type": "web_fetch_20250910" if basic else "web_fetch_20260209", "name": "web_fetch",
-                           "max_uses": fetches})
+                           "max_uses": fetches} | sources.not_for_web_fetch())
         all_tools = [*server, *tools]
         extra: dict[str, Any] = {}
         if model in FALLBACK_MODELS:
@@ -323,7 +341,7 @@ class Claude:
                 with c.beta.messages.stream(model=model, max_tokens=32000, system=sys_blocks, tools=all_tools,
                                             messages=messages, output_config={"effort": effort},
                                             cache_control={"type": "ephemeral"}, **extra, **more) as st:
-                    return st.get_final_message()
+                    return self._final(st, c, purpose, model)
 
             for turn in range(1, max_turns + 2):
                 resp = self._call(purpose, model, call, talk)

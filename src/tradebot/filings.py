@@ -137,6 +137,14 @@ def body(form: str, docs: list[tuple[str, str]], items: Collection[str] = (), wh
     return "\n\n".join(parts)[:6000]
 
 
+def cover(link: str, n: int = 500) -> str:
+    """What a prospectus says on its first page: who sells how many shares, or what the supplement is about. The newspaper read "424B3 - Acme" and nothing else."""
+    main = next((u for t, u in documents(link) if t.upper().startswith("424B")), None)
+    t = _plain(_get(main))[:20_000] if main else ""
+    m = re.search(r"This prospectus (?:supplement )?(?:relates|is being filed|covers)|\b[\d,]{6,} (?:\w+ ){0,4}(?:shares|ADSs|units|warrants)\b|\$[\d,.]{6,}(?: \w+)?", t, re.I)
+    return t[max(0, m.start() - 20):][:n] if m else ""
+
+
 def insider_buys(xml: str, min_usd: float) -> str | None:
     """Open-market purchases only (code P). Grants, option exercises and sales say little."""
     val = lambda s, tag: (re.search(rf"<{tag}>\s*(?:<value>)?\s*([^<]+)", s) or [None, ""])[1].strip()
@@ -169,11 +177,17 @@ def _one(form: str, e: Any, name: str, cik: str, cfg: dict[str, Any]) -> tuple[s
     kind, small = "8-K 3.01" if form == "8-K" and "3.01" in items else form, value < floor
     if small and (kind != "4" and kind not in LOOSER or value < min(floor, 2_000_000)):      # insiders.py and the two warnings were tested from $2M a day
         return "untradable", None
-    # The form type is the news: a prospectus is hundreds of pages, and newshares.py needs none of them. A small company's listing notice is not
+    # The form type is the news for newshares.py; of the hundreds of pages only the first is read, for the newspaper. A small company's listing notice is not
     # stored as "sec/8-K", because the readers look through those.
     if form in FORMS and form != "424B5" or small and kind in LOOSER:
+        said = ""
+        if form in ("424B3", "424B4") and not small:                    # about twenty a day
+            try:
+                said = cover(e["link"])
+            except Exception as x:                                      # the rule needs none of it
+                log.info("the prospectus %s stays shut: %s", e["link"], type(x).__name__)
         return "read", dict(source=f"sec/{kind}", source_tier=1, external_id=e["id"], url=e["link"], title=f"{form} - {name} ({tk})",
-                            text=f"{FORMS[kind]}. Not opened.", published_at=_ts(e.get("updated_parsed")), triaged=True,
+                            text=f"{FORMS[kind]}. {said or 'Not opened.'}", published_at=_ts(e.get("updated_parsed")), triaged=True,
                             triage={"reason": "handled by the new-shares rule, not by a model"},
                             meta={"ticker": tk, "form": form, "items": items} | ({"rule_only": True} if small else {}))
     docs = documents(e["link"])

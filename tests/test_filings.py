@@ -148,3 +148,24 @@ def test_the_terms_in_the_report_stand_beside_the_press_release(monkeypatch):
     assert "Agreement and Plan of Merger" in new and new.index("VOTING") < new.index("THE REPORT ITSELF: Item 1.01") < new.index("Second exhibit") and len(new) <= 6000
     assert "THE REPORT ITSELF" not in old and "Second exhibit" in old                 # results: the release has the numbers, the report only points to it
     assert filings.body("8-K", docs[:1], ["8.01"]).startswith("Item 1.01")
+
+
+@pytest.mark.parametrize("page, says", [
+    ("Filed Pursuant to Rule 424(b)(3) Registration No. 333-290001 PROSPECTUS Acme Corp. 12,345,678 Shares of Common Stock This prospectus relates to the resale by the selling stockholders", "12,345,678 Shares of Common Stock"),
+    ("PROSPECTUS SUPPLEMENT NO. 7 Acme Corp. This prospectus supplement is being filed to update the prospectus with our report on Form 8-K, which says the loan was called", "This prospectus supplement is being filed to update"),
+    ("nothing that anybody could use", "")])
+def test_a_prospectus_says_on_its_first_page_who_sells_what(monkeypatch, page, says):
+    monkeypatch.setattr(filings, "documents", lambda url: [("EX-5.1", "x"), ("424B3", "y")])
+    monkeypatch.setattr(filings, "_get", lambda url: {"y": f"<html><p>{page}</p></html>"}[url])
+    got = filings.cover("https://index")
+    assert says in got and bool(got) == bool(says) and len(got) <= 500
+
+
+def test_a_prospectus_that_does_not_open_is_still_kept_for_the_rule(monkeypatch):
+    monkeypatch.setattr(filings, "ticker_for", lambda cik: "ACME")
+    monkeypatch.setattr(filings, "traded_value", lambda tk: 9e7)
+    monkeypatch.setattr(filings, "documents", lambda url: 1 / 0)
+    got = filings._one("424B3", {"id": "1", "link": "https://index", "summary": ""}, "Acme", "1", {})[1]
+    assert got["source"] == "sec/424B3" and got["triaged"] and "Not opened" in got["text"]
+    monkeypatch.setattr(filings, "cover", lambda url: "12,345,678 Shares of Common Stock")
+    assert filings._one("424B3", {"id": "1", "link": "https://index", "summary": ""}, "Acme", "1", {})[1]["text"] == "resale prospectus. 12,345,678 Shares of Common Stock"

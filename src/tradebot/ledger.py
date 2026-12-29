@@ -689,18 +689,29 @@ _CHANCE = re.compile(r"(?:\(?\b(?:chances?|probability|likelihood|odds)\b|\(p\b)
                      r"|(?<!\$)\((?P<b>0?\.\d+)\)|\(?(?P<c>\d{1,3}) ?% (?:chance|probability|likely)", re.I)
 
 
-_MARKET_ODDS = re.compile(r"\b(?:futures|fedwatch|swaps?|polymarket|kalshi|bookmakers?|option prices)\b[^.;]{0,60}\b(?:chances?|probability|likelihood|odds)\b|"
-                          r"\b(?:chances?|probability|likelihood|odds) of \w[^.;]{0,60}\b(?:by|to) \d{1,3} ?%", re.I)
+_MARKET = re.compile(r"\b(?:futures|fedwatch|swaps?|polymarket|kalshi|bookmakers?|option prices)\b", re.I)
+_MARKET_ODDS = re.compile(_MARKET.pattern + r"[^.;]{0,60}\b(?:chances?|probability|likelihood|odds)\b|"
+                          r"(?<![%\d] )(?<!cent )\b(?:chances?|probability|likelihood|odds) of (?!\d{1,3} ?%)\w[^.;]{0,60}\b(?:by|to) \d{1,3} ?%|"
+                          r"\b(?:chances?|probability|likelihood|odds)\b[^.;()%]{0,40}?\d{1,3}(?:\.\d+)? ?% (?:(?!that|of|for|it\b|an?\b|the\b)[a-z]+ ){0,3}(?:to|from) (?:about )?\d{1,3}(?:\.\d+)? ?%", re.I)       # "the default probability of 7% rises to 12%"
+
+_SAID_FIRST = re.compile(r"(?:^|(?<=[.;] ))(?:our |the |an? )?(?:chances?|probability|likelihood|odds) (?:of|that) (?P<what>(?:(?![.;] |\bchance|\bprobab).){8,}?)(?: ?[:=,]| is| at|(?= \()) \(?(?:p )?"
+                         r"(?P<n>\d{1,3} ?(?:%|per ?cent)|[01]?\.\d+)\)?(?=[.;]? |[.;]?$)", re.I)
 
 
 def event(lead: dict[str, Any]) -> str:
     """What has to happen, without how likely we think it is. Of the first 97 promises eight said that in the text itself ("... (p 0.70). It files its report (p 0.25)"): whoever is asked for a view of
     his own had read ours, and nobody could say which of two events counts. The one to which our chance belongs does, and that stands before its number."""
     text = re.sub(r"^If (the idea|this) is right[:,]\s*| \(we say [^()]*\)", "", " ".join((lead.get("should") or "").split()))
-    if _MARKET_ODDS.search(text):                                   # here the chance is the event itself
-        return text
+    p = lead.get("p_happens") or 0
+    ours = rf"(?<![\d.])(?:{100 * p:.0f} ?(?:%|per ?cent)|0?\.{f'{p:.2f}'[2:].rstrip('0')}0?)"
+    for m in _SAID_FIRST.finditer(text) if .01 <= p <= .99 else ():        # "Probability that sales rise by 12%: 70%": the last number is ours, the one in the event is not. Alone it is so even if it is not quite our chance
+        if not _MARKET.search(m["what"]) and (re.fullmatch(ours, m["n"], re.I) or m.start() == 0 and m.end() >= len(text) - 1):
+            return m["what"].strip(" ,;:") + "."
+    odds = [m.span() for m in _MARKET_ODDS.finditer(text)]          # here the chance is the event itself, whatever number of ours stands beside it
+    if .01 <= p <= .99 and not odds:                                # "70% chance of revenue rising by 12%": here the event stands behind our number
+        text = re.sub(rf"(?:\bthere is )?(?:\ban? |\babout )*{ours} (?:chance|probability|likelihood) (?:of|that) ", "", text, flags=re.I)
     begin = 0
-    found = list(_CHANCE.finditer(text))
+    found = [m for m in _CHANCE.finditer(text) if not any(a < m.end() and m.start() < z for a, z in odds)]
     if not any(m["b"] and abs(float(m["b"]) - (lead.get("p_happens") or 9)) <= .006 for m in found):
         found = [m for m in found if not m["b"]]                    # a bare "(0.35)" is a chance only where one of them is ours; else it may be a loss per share
     for m in found:
@@ -714,6 +725,8 @@ def event(lead: dict[str, Any]) -> str:
         return text
     head = text[:found[0].start()]                                  # only the number of another event: its sentence goes, ours stands before it
     head = head[:max(head.rfind(". "), head.rfind("; ")) + 1].strip()
+    if odds:
+        return text
     return head if len(head) >= 20 else _CHANCE.sub("", text).strip()
 
 
@@ -845,12 +858,12 @@ def picked_or_not(today: str, enough: int = 20, settled: bool = False) -> list[s
     Claude Code, Opus or the limits threw it out within three days. (Sonnet turning down the same idea again, because we have it already, does not count.) In December 2026 our shorts looked 75% right, and so did the ones we had thrown away: small wild stocks were falling."""
     cases: dict[tuple[str, int], list[Any]] = {}                # (first day, edge, kept)
     for lead in sorted(load("leads"), key=lambda x: x["flagged"]):
-        kept = lead["stance"] != "rejected"
-        side = sign_of(lead) * (1 if kept else -1)
+        kept = lead["stance"] != "rejected" and lead.get("tier") != "watch"          # Opus's "watch" is not bought: until 29 December 2026 such ideas stood here as thrown away. Sonnet's picks are called watch_long too, and have no tier
+        side = sign_of(lead) * (-1 if lead["stance"] == "rejected" else 1)
         if not side:
             continue
         if case := cases.get((lead["ticker"], side)):
-            if (dt.date.fromisoformat(lead["flagged"]) - dt.date.fromisoformat(case[0])).days <= 3 and (kept or lead.get("stage") in ("claude_code", "opus", "risk")):
+            if (dt.date.fromisoformat(lead["flagged"]) - dt.date.fromisoformat(case[0])).days <= 3 and (kept or lead.get("tier") == "watch" or lead.get("stage") in ("claude_code", "opus", "risk")):
                 case[2] = kept
             continue
         if settled and not lead.get("final"):       # asks nobody for prices

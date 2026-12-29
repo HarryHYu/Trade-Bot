@@ -238,6 +238,16 @@ def session_start(symbol: str, now: dt.datetime | None = None) -> dt.datetime | 
     return dt.datetime.combine(n.date(), ex[1], ZoneInfo(ex[0])).astimezone(dt.UTC).replace(tzinfo=None)
 
 
+def next_start(symbol: str, now: dt.datetime | None = None) -> dt.datetime | None:
+    """The next opening of the security's exchange, as naive UTC; None for what trades round the clock."""
+    now = now or dt.datetime.now(dt.UTC)
+    for k in range(20) if _exchange(symbol) else ():
+        at = session_start(symbol, now + dt.timedelta(days=k)).replace(tzinfo=dt.UTC)
+        if at > now and market_open(symbol, at):
+            return at.replace(tzinfo=None)
+    return None
+
+
 def us_market_open(now: dt.datetime | None = None) -> bool:
     return market_open("SPY", now)
 
@@ -283,8 +293,8 @@ def short_may_fill(symbol: str) -> bool:
     now, px = time.time(), quote(symbol)
     px = _own_px.get(symbol, px)                    # a new exchange rate is no uptick
     seen = _uptick.get(symbol)
-    if seen is None or now - seen[1] > 1800:        # looked at for the first time, or on another day
-        _uptick[symbol] = [now, now, px]
+    if seen is None or now - seen[1] > 1800:        # looked at for the first time, or on another day: last night's price starts no uptick, but the order has waited since then (over a weekend too)
+        _uptick[symbol] = [seen[0] if seen and now - seen[1] < 4 * 86400 else now, now, px]
         return False
     if px > seen[2]:
         return True
@@ -508,6 +518,8 @@ class SimBroker:
             try:
                 quote("SPY")
             except Exception:                   # Yahoo is away altogether: that says nothing about these stocks
+                return {}
+            if 0 < _traded_at.get("SPY", 0) < time.time() - 7 * 86400:      # the whole market looks frozen: it is our clock that is wrong
                 return {}
         return {s: marks[s] for s in gone if s in marks}
 

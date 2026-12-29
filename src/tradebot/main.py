@@ -1,8 +1,13 @@
 """Scheduler: runs every loop on its interval. One process, restarts itself via Docker."""
 from __future__ import annotations
 
+import contextlib
 import datetime as dt
+import fcntl
 import logging
+import sqlite3
+import time
+from pathlib import Path
 
 import httpx
 from apscheduler.schedulers.blocking import BlockingScheduler
@@ -51,22 +56,34 @@ def research_cycle() -> None:
     telegram.announce_new_proposals()
 
 
-def readers_cycle() -> None:
+def readers_cycle(with_cards: bool = True) -> None:
     from . import readers
     for tid in readers.run():
         execution.propose(tid)
     try:
-        cards.read()                        # after the tested readers, with what is left of their money; rules_cycle makes the orders
+        if with_cards:
+            cards.read()                    # after the tested readers, with what is left of their money; rules_cycle makes the orders
     except Exception:
         log.exception("the cards were not read")
     telegram.announce_new_theses()
     telegram.announce_new_proposals()
 
 
+def readers_again() -> None:
+    """One of the four runs fell into an outage of the AI service: once more every quarter of an hour, for an hour and a half at most."""
+    from . import readers
+    lost = cards.refused()
+    if readers.refused():
+        readers_cycle(with_cards=lost)      # cards that were read are not lost: a second dozen now would take the places of the evening's
+    elif lost:
+        cards.read()
+
+
 def rules_cycle() -> None:
     """The trades that need no model: new-share filings, stocks halted for moving too fast, insiders who pay up, special dividends, shares that have just lost a large dividend, funds that sell new shares to their holders, Hong Kong shares whose first year ends or that are about to pay a large dividend; doubled stocks are only watched."""
     from . import fundrights, hkdividends, hkunlock, insiders, newshares, payouts, recorder, scan, specials
     recorder.catch_up()
+    # In a pause too: they keep the bans on buying that price triggers and waiting orders are held against, and drop a short whose reason is gone. What they find then gets no order (execution._propose).
     for rule in (newshares.run, scan.run, insiders.run, specials.run, payouts.run, hkunlock.run, hkdividends.run, fundrights.run):
         try:
             rule()
@@ -130,13 +147,75 @@ def mind_the_clock(every: float = 30) -> None:
         was = now
 
 
+def _db_file() -> Path | None:
+    """None for a database that is no file. Read as SQLAlchemy reads it: with "?timeout=30" behind the name the file was "gone" at every start."""
+    from sqlalchemy.engine import make_url
+    url = make_url(get_settings().database_url)
+    name = url.database if url.get_backend_name() == "sqlite" else None
+    return Path(name) if name and name != ":memory:" and not name.startswith("file:") else None
+
+
+def only_one(folder: Path):
+    """A second copy on the same data waits here until the first is gone: two would sell the same holding twice and be paid twice.
+    The lock is the kernel's: it ends with the process, however that ends. Keep what this returns."""
+    try:
+        folder.mkdir(parents=True, exist_ok=True)
+        held = open(folder / "bot.lock", "a")
+        try:
+            fcntl.flock(held, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            log.error("another copy of the bot is running on %s: waiting until it has stopped", folder)
+            fcntl.flock(held, fcntl.LOCK_EX)
+        return held
+    except OSError as e:                        # a full disk, somebody else's file, a drive that knows no locks: a second copy is rare, a bot that does not start watches no stop
+        log.error("no lock in %s (%s): starting without it", folder, e)
+
+
+def database_trouble(path: Path) -> str | None:
+    """Why the bot must not start: a database that was there and is not, or cannot be read. Without this it starts a new account with the
+    starting cash and says nothing, and the nightly copy writes the empty one over the old ones."""
+    had = (path.parent / "desk_exists").exists() or any(f.stat().st_size > 4096 for f in path.parent.glob("backup-*.db"))      # one page is the nightly copy of nothing, made on a server where the bot has never run
+    if not path.exists() or not path.stat().st_size:
+        return f"the database {path} is gone" if had else None
+    try:
+        with contextlib.closing(sqlite3.connect(path, timeout=30)) as c:
+            tables = c.execute("SELECT count(*) FROM sqlite_master WHERE name = 'kv'").fetchone()[0]
+    except sqlite3.OperationalError:
+        return None                             # locked, or the disk is full: nothing is known about the file
+    except sqlite3.DatabaseError as e:
+        return f"the database {path} is damaged: {e}"
+    return f"the database {path} has no tables" if had and not tables else None
+
+
+def wait_for_database(path: Path, every: float = 60) -> None:
+    """Nothing here may open the database through the bot: that would make a new one."""
+    told = False
+    while why := database_trouble(path):
+        log.error("not starting: %s", why)
+        if not told:
+            try:
+                told = (telegram._api("sendMessage", chat_id=get_settings().telegram_chat_id, text=(
+                    f"NOT STARTED: {why}. No stops are watched. Before 03:15 server time, copy data/backup-*.db elsewhere. Then put one in its "
+                    f"place (and remove the -wal and -shm files). For a new account instead, delete {path.parent}/desk_exists and the backups.")) or {}).get("ok", False)       # a refusal is an answer too
+            except Exception as e:
+                log.warning("Telegram cannot be reached: %s", type(e).__name__)
+        time.sleep(every)
+
+
 def run() -> None:
     import threading
     threading.Thread(target=mind_the_clock, daemon=True, name="clock").start()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)        # it logs every address, and Telegram's contains the bot's key
     s = get_settings()
+    path = _db_file()
+    if path:
+        lock = only_one(path.parent)            # noqa: F841  held as long as this process lives
+        wait_for_database(path)
     init_db()
+    if path and path.exists():                  # the tests start without one: the mark alone would stop every later start in that folder
+        with contextlib.suppress(OSError):      # the mark can wait, the stops cannot
+            (path.parent / "desk_exists").touch()
     telegram.start_listener()       # first of all: whatever else goes wrong below, the owner can still reach the bot
     # Default grace is one second: with every worker busy, a readers run or the daily export would silently not happen.
     # Stops have workers of their own: a model that hangs holds the others for up to an hour.
@@ -186,6 +265,7 @@ def run() -> None:
     from . import readers
     for hh, mm in readers.RUNS:
         sch.add_job(_safe(_job("evaluate", readers_cycle)), "cron", hour=hh, minute=mm, timezone="America/New_York", max_instances=1)
+    sch.add_job(_safe(_job("evaluate", readers_again)), "cron", minute="2,17,32,47", max_instances=1)          # never in the minute of a run
     # Daily performance review after the US close (08:20 Sydney covers both daylight-saving settings)
     _safe(ledger.seed)()
     sch.add_job(_safe(review.send_daily), "cron", hour=8, minute=20)

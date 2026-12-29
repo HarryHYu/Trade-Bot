@@ -42,7 +42,7 @@ def _outcome(ticker: str, read_at: dt.datetime, sessions: int = SESSIONS) -> dic
     before = [x for x in b if x["t"] <= read_at][-20:]
     move = (f[-1]["c"] / (f[0]["o"] or f[0]["c"]) - z["c"] / (ix[0]["o"] or ix[0]["c"])) * 100
     dv = st.mean(x["c"] * x["v"] for x in before) * fx_to_usd(ticker) if before else 0
-    return dict(day=day(f[0]).isoformat(), until=day(z).isoformat(), move=round(move, 3), cost=0.2 if dv >= 5e7 else 0.6) | ({"stopped": True} if stopped else {})
+    return dict(day=day(f[0]).isoformat(), until=day(z).isoformat(), open=f[0]["o"] or f[0]["c"], move=round(move, 3), cost=0.2 if dv >= 5e7 else 0.6) | ({"stopped": True} if stopped else {})
 
 
 def _booked(thesis_id: Any, ticker: str) -> dict[str, Any] | None:

@@ -218,3 +218,56 @@ So: large jumps are not there to be foreseen; they ARE the news. What can be kno
 - **Result: not passed.** 33 finds in New York shares that we could trade: **+1.1% in five sessions after costs (t 0.4)**, asked were +3% with t 2 and 40 finds. The old question on the same days: -2.2% (35 finds, t -1.2). So better by three points, and still no proof of anything.
 - Where companies need money or are about to sell shares and we are short: +3.8% (17 finds, t 0.9), everything else -1.8%. The same side as in section 32 and as our one good rule. A quarter of the finds were companies too tiny to trade; the question now says so.
 - **What follows:** the new wording and the dates stay, as a repair. No priority, no bigger size. The mark deed or sentence is kept with every event and judged on 25 January.
+
+## 37. The papers of last week, read live, and what killed the best finds
+
+- **40 finds** from seven readings of the papers of 22 to 28 December. Four were dug to the bottom by a sceptic each, all four are no trade: Bekaert (sale story told since October, first bids at the end of January: -2.4%), NEXTDC (the "refused bid" was a wish for two board seats; share doubled since November: -5.4%), Datasection (the contract was cancelled in August, the share had fallen from 6,140 to 627 yen, no new shorts allowed), Icahn's holdings (he had sold Monro two weeks before).
+- **All four broke at the same place:** the step that joined the papers to a company came from the model's memory, and the memory was a year old. Independent readers of the same day named the same companies, so agreement between them proves nothing: they share the memory.
+- **The question now says so** (what you remember is a year old or more; write the year you know it from; take it only if the papers of the day speak for it). Tried on four of the days with fresh readers: 16 finds instead of about 23, the year stands beside nearly every remembered tie, the average chance is lower (0.34 instead of 0.40), companies too small to trade are gone. Whether the finds are BETTER is not known; Bekaert came again.
+- **All 40 events are locked** with our chance (0.40 on average) and those of four strangers (0.24); five had already happened when they were named, two were half known. Judged on 8 February. The 231 predictions due by 21 January have written rules for yes and no since today.
+- **Companies that need money, as shorts** (the +3.8% on 17 finds of section 36): counted on fresh cases, nothing. 82 cases of the last weeks held 12 that could be traded (+7.6%, too few), and 334 notices of default or of a threatened listing since 2018 gave +0.1% (t 0.1; those big enough to borrow -1.8%). The lead is dead; only the sale of new shares by a wild share stays.
+- **Two more counts, no trade in either:** the yearly rebuild of the Russell indexes from the ranking day on (12 variants, 709 joiners: buying them early lost 4.8%), and shares that stay listed after a takeover offer has ended (Tokyo -3.4% in 20 sessions, Hong Kong -1.5%, marks missed). Attacked on fresh cases in the US, Australia and the Nordics: -1.5% (30 cases, t -0.7), so no rule. Only in Tokyo it survives every control for shares that trade $2M a day (-8.5%, 22 cases, but that cut was chosen afterwards): a reason not to buy there, no more.
+- **A daughter handed to the parent's holders, whose leftover shares an agent sells** (38 in Sydney, 10 in New York with a foreign parent): -1.4% in sessions 2 to 30 (t -0.4), no recovery that pays. Seen beside: 535 other fresh listings in Sydney fell 4.1% behind in the same time (t -5.1).
+- **So all fresh listings were counted, session 2 to 30, with a new program and a rule written first:** Sydney -3.4% (499, t -4.3), Tokyo -3.5% (891, t -3.7), Korea -7.1% (962, t -4.7; since July 2021 -13.1%); nothing in Hong Kong, New York, euro countries and the Nordics. The mark for a firm warning (-3% and t -3 in BOTH halves) was missed everywhere, so the readers get it as "leaning": do not buy there in the first six weeks. No short: Tokyo +1.5% after costs, New York +1.2% with one case of -617%, Korea closed to us.
+
+## 38. What really reaches the model
+
+- Every text that goes to a model was printed as it leaves the program and read as the model reads it, by three helpers. Fifteen repairs that matter, among them:
+- **"Watch" was lost.** The senior model may answer trade, watch or no; the form behind it knew only yes and no. Of 69 published rejections 34 say "watch" in their own words, and 19 of those lost a trigger. What was lost in money: nothing that can be shown. Two of the lost ones name a price that can be read, neither was reached. Eight price triggers of other notes, as if left standing, made -6.3% each against the market (one above zero; five of them shorts of the same two days), all 28 triggers that ever fired -0.6%. So: news triggers are set again (they only send the idea back to the senior model), **price triggers are written down and trade nothing** until 20 have finished in four different weeks (diary, 22 February).
+- The filing behind a pick never reached the researcher, only the summary of it. The reason why something could not wait was written down and never sent.
+- The check "is this an emergency, is it new?" got a bare link as the text of 1,851 of 1,852 news items, and never what the price had done since. Surgery Partners' seven weeks old bid was called new that way.
+- The look-up whether a promise came true had to fill in its form without being told the promise. A trigger's reader saw days without hours and could not tell news from before the trigger.
+- The director of the scouts was shown 40 finds "on their way" that were all closed already, and sent scouts back to them (7 of 12 missions; 2 of 12 with the repaired text; two runs each, so a hint and no proof).
+- Two of 15 Japanese notices were locked PDFs and reached the first filter as an error message.
+
+## 39. What if the server is lost
+
+- Tried on a copy: with the database gone the bot would have opened a NEW account with $10,000 without a word, and the nightly backup, on the same disk, would have written over the good ones. Two copies running at once would have booked one sale twice. A clock some weeks ahead would have sold everything.
+- Now: the books (positions, cash, orders) are saved every half hour on a branch outside the server, a second copy does not start, a missing database stops the bot with a message, and prices older than a week stop the trading.
+- A fresh reviewer attacked this for a quarter of an hour and found twelve faults, all repaired: five ways in which the protection would have stopped a healthy bot, and a field in the public copy of the books that held the Telegram number of whoever approved an order (it was never published). Kill, restart, second copy, full disk and a restored account were tried and hold. Not tried: the container's own change from the old version to the new.
+- **Nasdaq-100 and MSCI's US lists:** 18 fixed tests on shares that join or leave (138 changes from memory, 2,273 printed ones). No trade. The only number above the mark, leavers bought at the last close (+3.5% in ten sessions, 47 cases), falls to +2.1% without five that reported results and is +0.7% in MSCI's 279 cases.
+
+## 40. Which papers do the finds that come true rest on?
+
+- 290 finds of the newspaper readers traced to their papers; 139 of them judged (60 true, 63 false, 16 old). **No feed is proven better than another.** Best so far Reuters (16 of 21 true; the best of 24 families is that good by luck in one of six tries), worst our own searches on a running story (11 of 33).
+- **What was hidden from the reader:** 556 prospectuses of companies that sell shares sat in the feed of the insiders' forms, which it never gets; and a filing's line began with "Indicate by check mark" or "Departure of Directors" in 48 of 68 cases. Now the form's own words are cut away and the line begins shortly before the verb: "received the final administrative penalty decision", "amended and restated its credit agreement".
+- **Every find now keeps the numbers of its papers and their feeds,** so the count of 25 January can say which feeds are worth their place.
+- Of 64 true events only 15 stood in our archive on an earlier day. Deeds are caught on the day they happen; what comes late is harm that was known.
+- The search for "viral" is gone: 123 lines a day, a tenth of the newspaper, for one find in 290.
+
+## 41. Too few shares in public hands: the owner must sell by a day
+
+- After an offer a Hong Kong owner often holds too much, the exchange grants a waiver, and shares must be sold by a set day. Rule and marks written before the first price; 8 tests, 144 waivers since 2015, 52 of them countable. **Not passed:** 4.8% behind twenty like shares in 20 sessions (t -1.6, asked 2.7), as a short +2.5% after costs, -1.0% without the five best.
+- In shares with HK$8 million a day it was -19.7%, but these are 8 cases: a hint, no rule. Once enough shares are public again, buying earns nothing (104 cases, -2.0%). 24 of the 144 companies have vanished from the prices, direction unknown.
+- Not countable with our files: owners whose pledged shares are sold (the headlines never tell the day of the sale) and called or phased-out preferred shares (called ones are missing).
+
+## 42. Sites that shut programs out
+
+- Every address the bot asks by itself was read against the site's own rules on 29 December. **Closed for good:** the exchanges of Sydney and Oslo, Investegate (London), the papers behind Tokyo's list and Korea's register, Cboe's quotes, Nvidia's site, the French store of papers. `closed` in `config/sources.yaml` holds the list with the reasons; a line taken out there opens a site again. The scouts' own page tool and Anthropic's web fetch keep to it too, and before a page is opened the site's robots.txt is read.
+- What it costs: notices from Australia, Norway and Britain no longer come in by themselves, and of Tokyo's and Korea's only the titles. For shares with American options the options' own guess of a move is gone; the average of old reports stands in.
+- **Left to the owner,** because much hangs on them: Yahoo's prices, Google News, Bing, Hong Kong's papers.
+
+## 43. First lines of the exchange notices
+
+- 1,095 notices of 28 December read again. The word list that decides which are opened and stand first knew what goes wrong and little else: Safran's purchase, new shares, every purchase told in Swedish or Finnish were passed by. The list is longer now, in ten languages. Hong Kong is still asked for no more than 80 papers a day.
+- Taiwan's papers begin with a form's empty boxes: now the reason comes first, then the amount. In the newspaper a notice's line begins at the deed.

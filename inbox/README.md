@@ -44,7 +44,7 @@ looked at, what was chosen, what was thrown away and why. No idea is a good resu
   (`"2026-12-29T05:05Z"`). For ideas that start on a known day, and for an ending set in advance (`{"close": ..., "not_before": ...}`). The bot looks every five minutes.
 - `time_stop_days` (optional, sessions, 1 to 30; 10 if left out): when an idea that has not moved is closed.
 - `max_borrow_fee_pct` (optional, shorts): the most a loan of the shares may cost, in % a year. If it costs more when the order is about to go out, there is no trade. For ideas that only pay while borrowing is cheap (fund offers: 10).
-- `rule` (optional): `hk_unlock`, `new_shares`, `halted`, `insiders` or `special_dividend` (that one with `time_stop_days`), when the idea is one more case of that tested rule which the bot missed. It then gets the rule's stop, size, borrowing limit and days (unless you give `time_stop_days`) instead of the small size of an opinion, and the index filter does not halve it. Your own `exits` still win. `insiders` and `special_dividend` are longs, the others are shorts: the other way round is refused. `hk_unlock`: count Hong Kong's holidays into `time_stop_days` (every weekday is one), as the rule itself does; everywhere else only days on which the share trades count.
+- `rule` (optional): `hk_unlock`, `new_shares`, `halted`, `insiders`, `special_dividend` or `fund_rights` (the last two with `time_stop_days`), when the idea is one more case of that tested rule which the bot missed. It then gets the rule's stop, size, borrowing limit and days (unless you give `time_stop_days`) instead of the small size of an opinion, and the index filter does not halve it. Your own `exits` still win. `insiders` and `special_dividend` are longs, the others are shorts: the other way round is refused. `hk_unlock`: count Hong Kong's holidays into `time_stop_days` (every weekday is one), as the rule itself does; everywhere else only days on which the share trades count.
 - `exits` (optional): any of stop_pct, stop_atr_mult, breakeven_at_r, trail_activate_r, trail_atr_mult, target_r_min, max_position_pct; otherwise config/strategy.yaml.
 - `triggers` (optional, up to six): for a watch idea. A price trigger opens the trade (small) by itself; an event trigger (`"kind": "event", "keywords": ["...", "..."]`)
   sends the idea to Opus for a quick check. New triggers replace all older ones on the same stock.
@@ -68,7 +68,7 @@ One file a round, `YYYYMMDD-HHMM-rejected.json`. They are followed on paper like
 
 ## Read the bot's waiting finds for it
 
-The bot makes about 160 finds a day and can pay to read 24. All that wait are on the branch `desk-raw`, `raw/waiting.json`, new every half hour. Whoever reads one here adds `"card": 412` (its `id`)
+The bot makes about 160 finds a day and reads up to 40. All that wait are on the branch `desk-raw`, `raw/waiting.json`, new every half hour. Whoever reads one here adds `"card": 412` (its `id`)
 to the line under `rejected`, or to the idea that came of it: the find then counts as read, and the bot's readers spend their money on another one.
 Finds that are no idea at all (no amount, no day, wrong company) need no direction and are not followed on paper: `{"read": [{"card": 412, "why": "no amount for this company, known since June"}]}`.
 

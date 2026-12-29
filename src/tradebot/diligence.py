@@ -168,8 +168,8 @@ def verify(claims: list[Claim], purpose: str = "diligence") -> Verification:
                                 for i in range(len(claims))])
 
 
-JUDGE = """You are the desk's head of research. You receive a thesis, eight specialist diligence reports, and a
-fact-check of every claim. Decide the conviction tier and the numbers. Weight primary-source evidence over press.
+JUDGE = """You are the desk's head of research. You receive a thesis, the reports of the specialists who looked at it (eight, or three when it had to be quick), and a
+fact-check of every claim. Decide the conviction tier (watch = no trade; small = half the usual risk; standard; big = one and a half times) and the numbers. Weight primary-source evidence over press.
 A thesis whose driver has no buyer, no authorisation for the use case, or no material revenue does not trade,
 however good the story. Be specific in reasoning and cite the reports.
 Go through every claim whose check says 'wrong' and ask: does the thesis still stand without it? The numbers (n) of those without which it falls go into broken_by; the code then stops the thesis."""
@@ -181,7 +181,7 @@ def judge(thesis_brief: str, reports: list[SpecialistReport], ver: Verification,
               "claims": [{"n": i} | c.model_dump() | {"check": next((x.model_dump() for x in ver.checks if x.index == i), None)}
                          for i, c in enumerate(claims)]}
     return claude().parse(f"{purpose}_judge", s.judge_model, JUDGE,
-                          f"THESIS:\n{thesis_brief}\n\nDILIGENCE:\n{json.dumps(packed)[:180000]}", Verdict,
+                          f"THESIS:\n{thesis_brief}\n\nDILIGENCE:\n{json.dumps(packed, ensure_ascii=False)[:180000]}", Verdict,
                           max_tokens=16000)
 
 

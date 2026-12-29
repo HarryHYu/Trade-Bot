@@ -352,7 +352,7 @@ def test_a_fired_trigger_leaves_on_record_what_opus_said(world, monkeypatch):
     import json
     from tradebot import feed
     _, prices = world
-    armed.arm(_watch(), [brain.Trigger(kind="price", direction="long", op="close_below", level=80, description="buy the dip")])
+    armed.arm(_watch(origin="claude_code_session"), [brain.Trigger(kind="price", direction="long", op="close_below", level=80, description="buy the dip")])
     prices["XYZ"] = 79.0
     armed.check()
     t = json.loads(feed.bundle()["theses.json"])[0]
@@ -362,7 +362,7 @@ def test_a_fired_trigger_leaves_on_record_what_opus_said(world, monkeypatch):
 def test_a_trigger_trades_although_telegram_is_down(world, monkeypatch):
     from tradebot import telegram
     _, prices = world
-    armed.arm(_watch(), [brain.Trigger(kind="price", direction="long", op="close_below", level=80, description="buy the dip")])
+    armed.arm(_watch(origin="claude_code_session"), [brain.Trigger(kind="price", direction="long", op="close_below", level=80, description="buy the dip")])
     monkeypatch.setattr(telegram, "send", lambda *a, **k: 1 / 0)
     monkeypatch.setattr(telegram, "send_later", lambda *a, **k: None)
     prices["XYZ"] = 79.0

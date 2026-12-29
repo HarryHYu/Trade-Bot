@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 
 from sqlalchemy import func
 
-from . import borrow, budget, cards, happened, hedge, ledger, lookback, market, outsider, plain, review, scoreboard
+from . import borrow, budget, cards, happened, hedge, ledger, lookback, market, newspaper, outsider, plain, review, scoreboard
 from .broker import get_broker
 from .db import ApiUsage, Card, Decision, Item, Proposal, Thesis, select, session, utcnow
 
@@ -25,20 +25,22 @@ ENOUGH = 30          # finished trades before anybody may say whether it can pic
 SPEND = {"readers": "Two readers", "explore": "Explorers", "evaluate": "Sonnet's shortlist", "research": "Opus's research", "review": "Lessons"}
 
 
-def _t(x: Any, n: int = 160) -> str:
-    """Text from the news or a model, safe inside a list: no keys, no links, no markup, no line breaks. The keys go first: once a "_" is escaped, no filter knows them any more."""
+def _t(x: Any, n: int = 160, whole: bool = False) -> str:
+    """Text from the news or a model, safe inside a list: no keys, no links, no markup, no line breaks. `whole`: what is too long ends with a sentence and not in the middle of one. The keys go first: once a "_" is escaped, no filter knows them any more."""
     from .feed import public
     from .telegram import redact
     s = " ".join(re.sub(r"(?i)(?:https?|ftp)://\S+|www\.\S+|[^\s@]+@[^\s@]+\.\w+", "", redact(public(str(x or "")))).split())
     if len(s) > n:
+        if whole and (end := max(s.rfind(x, 0, n) for x in (". ", "? ", "! "))) > n // 3:
+            return _t(s[:end + 1], n)
         s = s[:n].rsplit(" ", 1)[0]
         s = (s[:s.rfind("(")] if s.rfind("(") > max(s.rfind(")"), n // 2) else s).rstrip(" ,;:.") + " ..."     # half a remark in brackets says nothing
     return re.sub(r"([\\`*_\[\]<>|~#@])", r"\\\1", s).replace("\\@", "@\u200b")
 
 
-def _half(x: str, n: int = 170) -> str:
+def _half(x: str, n: int = 170, whole: bool = False) -> str:
     """The second half of a sentence: it goes on in small letters and ends with one full stop."""
-    s = _t(re.sub(r"^(The|A|An|Its?|This|That|These|Those)(?=\s)", lambda m: m[0].lower(), x.strip()), n)
+    s = _t(re.sub(r"^(The|A|An|Its?|This|That|These|Those)(?=\s)", lambda m: m[0].lower(), x.strip()), n, whole)
     return s if not s or s.endswith(("...", "\u2026", "?", "!", '."', ".'", ".\u201d")) else s.rstrip(".") + "."
 
 
@@ -191,7 +193,7 @@ def _fell_through(days: int = 4) -> list[str]:
             why = next((plain_ for bad, plain_ in CALLED_OFF if bad.fullmatch(why)), why)
             if why and p.symbol not in held and (p.symbol not in said or said[p.symbol][0] and not ours):       # what stopped an order counts more than what we dropped before
                 said[p.symbol] = (ours, _bet(p.side == "sell"), why)
-    return [f"- {'Dropped by us' if ours else 'Called off'}: **{_t(market.called(tk))}**, that it {bet}. Why: {_half(why, 220) if ours else _t(why, 220)}" for tk, (ours, bet, why) in list(said.items())[:5]]
+    return [f"- {'Dropped by us' if ours else 'Called off'}: **{_t(market.called(tk))}**, that it {bet}. Why: {_half(why, 220, True) if ours else _t(why, 220)}" for tk, (ours, bet, why) in list(said.items())[:5]]
 
 
 def _soon() -> list[str]:
@@ -234,7 +236,7 @@ def _holding() -> list[str]:
         since, why, who, said = mine.get(p["symbol"], (None, "", "", None))
         if p["symbol"] == hedge.symbol():
             why, who = "bets against the whole market, so that the rest is about the stocks and not about the market's mood", "protection"
-        rows.append(_entry(f"**{_t(market.called(p['symbol']))} {_bet(q < 0)}**: {review._pct((now / paid - 1) * (1 if q > 0 else -1))} ({review._usd(float(p['unrealized_pl']))})"
+        rows.append(_entry(f"**{_t(market.called(p['symbol']))} {_bet(q < 0)}**: {review._pct((now / paid - 1) * (1 if q > 0 else -1))} ({review._usd(_made(p))})"
                            + (f" since {_day(since)}" if since else "") + f", {'bought' if q > 0 else 'sold short'} at {paid:,.2f}, now {now:,.2f}", f"{_t(who)}: {_t(why, 300)}" + (f" ({small})" if (small := borrow.paper_only(p["symbol"], q, now)) else ""),
                            f"Our reason was right if{f' by {_when(said['by'])}' if said.get('by') else ''}: {_t(said['should'], 300)}" if said and said.get("should") else ""))
     out = [*rows, ""] if rows else ["Nothing right now.", ""]
@@ -341,7 +343,7 @@ def _late(days: int = 14) -> list[str]:
 
 def _working() -> list[str]:
     L = [x.strip() for x in scoreboard.summary().splitlines() if "LIVE TEST" in x or "scored so far" in x] + [x.strip() for x in review.rule_record().splitlines()]
-    L += [x.removeprefix("- ").capitalize() for x in ledger.picked_or_not(ledger._today(), settled=True)]
+    L += [x.removeprefix("- ").capitalize() for x in ledger.picked_or_not(ledger._today(), settled=True)] + [newspaper.line()]
     return [f"- {_t(x, 400)}" for x in L if x] + [""]
 
 

@@ -340,13 +340,13 @@ diary:
     day: 2027-01-21
     who: hand
     title: "Judge the dated predictions of 29 December"
-    rule: "knowledge/forecasts/2026-12-29.json: each with the hunter's chance, strangers' chances without notes and with the hunter's notes. Averages only, one vote for every story, events that were already decided or cannot be checked left out. Questions: does the hunter beat the stranger, does the stranger with notes beat the hunter, own event against somebody else's. Also: the 120 to which we give 25 points more than the stranger, and deeds against sentences (mark act: something is done, or a report only names it). What counts as yes and no for each stands in 2026-12-29_rules.json, written down beforehand. Those due in February are judged on 16 February, the last on 6 March. The 40 finds of the newspaper readers of 22 to 28 December (2026-12-29_newspaper.json) are judged on 8 February, those marked as already happened left out."
+    rule: "knowledge/forecasts/2026-12-29.json: each with the hunter's chance, strangers' chances without notes and with the hunter's notes. Averages only, one vote for every story, events that were already decided or cannot be checked left out. Questions: does the hunter beat the stranger, does the stranger with notes beat the hunter, own event against somebody else's. Also: the 120 to which we give 25 points more than the stranger, and deeds against sentences (mark act: something is done, or a report only names it). What counts as yes and no for each stands in 2026-12-29_rules.json, written down beforehand. Those due in February are judged on 16 February, the last on 6 March. The 40 finds of the newspaper readers of 22 to 28 December (2026-12-29_newspaper.json) are judged on 8 February, those marked as already happened left out, and with them the 16 of the sharper question (2026-12-29_newspaper_2.json)."
     known: "346 events, 231 due by 21 January. We give 48% on average, strangers 35%, strangers with our notes 42%."
   - id: newspaper-2027-01-25
     day: 2027-01-25
     who: hand
     title: "The reader of the whole newspaper: did the events it named come true more often than a stranger expects?"
-    rule: "Take every event of ledger/newspaper.json whose day has passed. One person checks each without seeing the chance (yes, no, was so already, cannot say), two strangers give a chance from the event, the company and the day of writing alone. With 50 clear answers: +10 points or more = it stays (read first only if its New York shares also gained after costs, 40 cases or more; in both tests they gained nothing); +5 to +10 = it stays; under +5 = it is switched off. Fewer than 50: again on 15 February. Beside it, only to look at: how many of its finds reached a card, a reader, a trade, and what the shares did in five sessions. Marks written down now: events 25 points or more above the stranger against all others; deeds against sentences (act); shorts of companies that need money or sell shares against the rest (+3.8% in 17 old finds, t 0.9)."
+    rule: "Take every event of ledger/newspaper.json whose day has passed. One person checks each without seeing the chance (yes, no, was so already, cannot say), two strangers give a chance from the event, the company and the day of writing alone. With 50 clear answers: +10 points or more = it stays (read first only if its New York shares also gained after costs, 40 cases or more; in both tests they gained nothing); +5 to +10 = it stays; under +5 = it is switched off. Fewer than 50: again on 15 February. Beside it, only to look at: how many of its finds reached a card, a reader, a trade, and what the shares did in five sessions (after5 and after10 in the same file: per cent our way, less market and costs; empty = no price, not_followed = the symbol is another company's). Marks written down now: events 25 points or more above the stranger against all others; deeds against sentences (act); shorts of companies that need money or sell shares against the rest (+3.8% in 17 old finds, t 0.9)."
     known: "Test on ten days of December: 42% of 84 events came true, strangers expected 29%; most of that is that strangers were too low as a whole, and the papers of the test lacked American filings."
   - id: missing-fact-2027-01-31
     day: 2027-01-31
@@ -359,7 +359,7 @@ diary:
     who: hand
     title: "Large new American listings: do they fall behind from the fifth to the fifteenth close?"
     rule: "Every first US listing from 29 December 2026 on worth $5.5bn or more and $20M a day in its first two sessions: short on paper from close 5 to close 15, out at a close 25% higher, against the 20 nearest shares of the same industry, less 0.6% and the lending fee of that morning. After 20 cases at or below zero it is dead; it becomes a trade only with 75 cases, 1.5% after costs and t 2."
-    known: "Two counts afterwards: 3.5% and 2.9% behind (t 3.1 and 2.8), but only 1.9% since July 2024 and nothing without the best five; smaller listings 0.1%. Likely five years until it is decided."
+    known: "Two counts afterwards: 3.5% and 2.9% behind (t 3.1 and 2.8), but only 1.9% since July 2024 and nothing without the best five; smaller listings 0.1%. Likely five years until it is decided. Beside it, only looked at: the same from close 30 to 60 for listings of $20M+ a day (-3.9% since 2017, t -2.8, but +0.8% before July 2021; seen afterwards)."
   - id: taiwan-field-2027-01-12
     day: 2027-01-12
     who: hand
@@ -384,3 +384,9 @@ diary:
     title: "Dates the hunters of 29 December named: February and later"
     rule: "Look, do not trade from the list. Aker's value per share (16 February). Himax's notice on memory (mid-February). USA Rare Earth's target (March). Digital Garage's nine months. Himax, Nexity and KEO Capital: did the event come? Then judge the February part of the forecasts."
     known: "Chances of each are in the forecasts of 29 December."
+  - id: watch-price-triggers
+    day: 2027-02-22
+    who: hand
+    title: "May a price trigger of a watched idea trade again?"
+    rule: "Ledger leads with source opus_armed whose text begins 'armed trigger fired' and whose trigger was a price, from 29 December on, five sessions against the index after 0.6% costs. With 20 finished in at least four different weeks: average above +2% and more than half above zero = config/risk.yaml watch_price_triggers: trade; anything else stays on paper. Fewer than 20: again on 22 March."
+    known: "Eight old cases: -6.3% each, one above zero, but five are shorts of the same two days. All 28 fired triggers -0.6%."

@@ -3,6 +3,7 @@ from __future__ import annotations
 import copy
 import logging
 import threading
+import time
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -221,9 +222,14 @@ def load_yaml(name: str, settings: Settings | None = None) -> dict[str, Any]:
         return {}
     kept = OVERRIDES_FILE.parent / "last_good" / f"{name}.json"
     try:
-        data = yaml.safe_load(path.read_text()) or {}
+        st = path.stat()
+        mark = (st.st_mtime_ns, st.st_size, st.st_ino)
+        was, data = _parsed.get(str(path), (None, None))
+        if was != mark or time.time() - st.st_mtime < 2:        # parsing flow.yaml takes 10 to 40 ms, and a card asked for it up to six times. Two changes within one tick of the disk's clock look alike: a file that young is read afresh
+            data = yaml.safe_load(path.read_text()) or {}
         if not isinstance(data, dict):
             raise ValueError("not a list of settings")
+        _parsed[str(path)] = (mark, data)
         broken_yaml.pop(name, None)
         if _good.get(str(path)) != data:
             _good[str(path)] = data
@@ -243,6 +249,7 @@ def load_yaml(name: str, settings: Settings | None = None) -> dict[str, Any]:
 
 
 _good: dict[str, dict[str, Any]] = {}
+_parsed: dict[str, tuple[Any, dict[str, Any]]] = {}         # file: (its time, size and number, what it says); nobody outside load_yaml gets hold of it, each caller has a copy
 broken_yaml: dict[str, str] = {}
 
 

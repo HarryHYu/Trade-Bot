@@ -26,18 +26,20 @@ from sqlalchemy import func
 
 from . import budget
 from .config import get_settings, load_yaml
-from .db import Card, Mission, Proposal, Thesis, kv_get, kv_set, log_decision, rules_todo, select, session, utcnow
+from .db import Card, Mission, Thesis, kv_get, kv_set, log_decision, rules_todo, select, session, utcnow
 from .knowledge import with_counts
-from .llm import claude
-from .readers import FAILS, SHOULD, Clamped, Read, agreed, claim, no_event, price_only, terms
+from .llm import claude, outage
+from .readers import FAILS, LATE, SHOULD, Clamped, Read, agreed, claim, no_event, price_only, terms
 
 log = logging.getLogger(__name__)
 OPEN = ("new", "looking", "ready")
 STALE = "public since"
 NOT_FOUND = "NOT FOUND"
 AGAIN, FAILED = "one look-up failed", "the readers failed on it once"
+HELD = "the first reader wants it, the second has to wait; read on"
 COST_READ, COST_CARD, COST_LONG = 0.05, 0.07, 0.13           # dollars for both readers together: a case of the tested readers, a card read the short way, one with the questions first
 _busy, _add = threading.Lock(), threading.Lock()
+_down, _since = set(), []                                    # the cases of this round whose last question the AI service did not take; when the first run that was lost that way was
 
 
 def _flow() -> dict[str, Any]:
@@ -298,7 +300,7 @@ def _join(db: Any, card: Card, new: dict[str, Any], lean: str, via: str, surpris
         more = [f"{new['what'][:500]} {address(new.get('source', ''))} {date_in(new.get('seen', '')) or ''} (lean: {lean})", *more]
     if more:
         keep["also"] = [*keep.get("also", []), *more]
-    if "asked" in keep and keep != card.boxes:
+    if keep != card.boxes:
         card.reads = []                          # the first reader's word was about another text: he reads it again, answer or not
     card.boxes, card.surprise = keep, max(card.surprise, _five(surprise))
     log_decision(db, "card_joined", card.id, ticker=card.ticker, via=via, same=same, what=new["what"][:300])
@@ -363,10 +365,12 @@ def _brief(card: Card, keys: list[str]) -> str:
     return f"THE CARD so far ({card.ticker or 'no stock yet'}, {card.lean}):\n{have}\n\nEMPTY, FIND THESE:\n" + "\n".join(f"- {k}: {ask[k]}" for k in keys)
 
 
-def _give_up(card: Card, where: str) -> None:
-    """What the finder wrote without a source that holds stays readable, marked as such."""
-    said = lambda t: "" if _NOTHING.match(t) or re.fullmatch(r"(size )?not found\W*", t, re.I) else f". The finder wrote, without a source that holds: {t[:300]}"
-    card.boxes = dict(card.boxes) | {b["key"]: f"{NOT_FOUND}, {where}{said(card.boxes.get(b['key'], ''))}" for b in boxes() if not filled(b, card.boxes.get(b["key"], ""))}
+def _give_up(card: Card, where: str, got: dict[str, Any] = {}) -> None:
+    """What the finder wrote without a source that holds stays readable, marked as such; so does what the scout found on the way (`got`)."""
+    bare = lambda t: _NOTHING.match(t) or re.fullmatch(r"(size )?not found\W*", t, re.I)
+    said = lambda t: "" if bare(t) else f". The finder wrote, without a source that holds: {t[:300]}"
+    scout = lambda t, was: "" if bare(t) or t[:300] == was else f". The scout wrote: {t[:300]}"
+    card.boxes = dict(card.boxes) | {b["key"]: f"{NOT_FOUND}, {where}{said(was := card.boxes.get(b['key'], ''))}{scout(' '.join(str(got.get(b['key']) or '').split()), was)}" for b in boxes() if not filled(b, card.boxes.get(b["key"], ""))}
 
 
 def _close(card: Card, status: str, why: str) -> None:
@@ -479,12 +483,21 @@ def _dead(text: str) -> bool:
         return False
 
 
+def _opens_soon(tk: str) -> bool:
+    """Half an hour or less to the next opening: the time that the second reader and the order (made every ten minutes) need. A trade that is wanted as it stands waits for no answer any more, or the question
+    costs it that opening: asked at 13:40 UTC, three hours of waiting went past New York's at 14:30. In the last three minutes the second reader does not make it either: then it is for the opening after that, on
+    a Friday for Monday's, and there is time for the answer."""
+    from . import simbroker
+    bell = simbroker.next_start(tk)
+    return bool(bell and dt.timedelta(minutes=3) < bell - utcnow() < dt.timedelta(minutes=30))
+
+
 def _wants(r: Any, card: Card, c: dict[str, Any]) -> str:
     """The one fact that would turn the first reader round, if it is worth sending somebody. Of 72 finds read twice from 26 to 28 December 2026 the second reading of the same text agreed with the first in 69; 47
     were read although nobody knew how big the thing is for the company, and the only idea that was bought died of a date that stood in a paper both readers had named."""
     from . import explore
     q = " ".join(r.missing_fact.split())
-    if "asked" in card.boxes or len(q) < 25 or re.match(r"\W*(none|no single|nothing)\b", q, re.I) or r.chance_it_turns < c["fact_min_chance"]:
+    if "asked" in card.boxes or len(q) < 25 or re.match(r"\W*(none|no single|nothing)\b", q, re.I) or r.chance_it_turns < c["fact_min_chance"] or r.trade and _opens_soon(card.ticker):
         return ""
     with session() as db:
         return q[:600] if _today(db, "card_facts") < c["max_facts_per_day"] and explore.may_answer() else ""
@@ -496,7 +509,7 @@ def _send(card: Card, first: Any, q: str) -> None:
         x = db.get(Card, card.id)
         if x.status != "ready":                    # read by hand meanwhile
             return
-        x.boxes, x.reads = dict(x.boxes) | {"asked": q}, [first.model_dump()]
+        x.boxes, x.reads = dict(x.boxes) | {"asked": q}, [first.model_dump()] if x.boxes == card.boxes else []           # what joined the card while he read it he has not seen (_join)
         m = Mission(angle=f"{ONE} {x.ticker}", kind="lookup", brief=_brief(x, ["answer"]), seeds=["answer"])
         db.add(m)
         db.flush()
@@ -508,14 +521,19 @@ def _send(card: Card, first: Any, q: str) -> None:
 def _answered(db: Any, card: Card, c: dict[str, Any]) -> None:
     """The answer goes on the card, or that there is none; then it is read again at once (advance)."""
     m = db.get(Mission, card.lookup_id) if card.lookup_id else None
-    if m is not None and m.status in ("queued", "running") and utcnow() - m.created_at < dt.timedelta(hours=c["fact_hours"]):
+    now_or_never = bool(card.reads and card.reads[0].get("trade")) and _opens_soon(card.ticker)
+    if m is not None and m.status in ("queued", "running") and utcnow() - m.created_at < dt.timedelta(hours=c["fact_hours"]) and not now_or_never:
         return
     if m is not None and m.status == "queued":
         m.status, m.finished_at, m.notes = "expired", utcnow(), "the card did not wait any longer"
     got = (m.dossier or {}).get("boxes") or {} if m is not None and m.status == "done" else {}
     said = " ".join(str(got.get("answer") or "").split())[:900]
-    if _NOTHING.match(said) or re.match(r"not found\b", said, re.I):
-        said = f"{NOT_FOUND}, " + (f"looked in: {str(got.get('looked_in') or 'nothing named')[:200]}" if got else "nobody got to look")
+    if _NOTHING.match(said) or re.match(r"\W*not found\b", said, re.I):
+        if address(said) and a_fact(_URL.sub(" ", said)):         # not what was asked, but a fact with its paper: he reads the card again with it
+            said = f"In part: {said}"
+        else:
+            said = (f"{NOT_FOUND}, " + (f"looked in: {str(got.get('looked_in') or 'nothing named')[:200]}" if got else "nobody got to look")
+                    + ("" if _NOTHING.match(said) else f". The scout wrote: {said}"))
     card.boxes, card.status = dict(card.boxes) | {"answer": said}, "ready"
 
 
@@ -578,7 +596,7 @@ def _step(cid: int, c: dict[str, Any]) -> dict[str, Any] | None:
                     if _read_before(card.boxes, card.lean, card.via, x):
                         _close(card, "out", f"the same story was read for {card.ticker} on card {x.id}")
                         return None
-            _give_up(card, f"looked in: {str(got.get('looked_in') or 'nothing named')[:200]}" if done else "nobody got to look")
+            _give_up(card, f"looked in: {str(got.get('looked_in') or 'nothing named')[:200]}" if done else "nobody got to look", got)
             card.status = "new"                    # with a stock now: its price is checked like any other
         tk, looked, has = card.ticker, card.lookup_id is not None, dict(card.boxes)
         m = db.get(Mission, card.lookup_id) if looked else None
@@ -700,8 +718,10 @@ def _choose(cards: list[Card], room: int) -> list[Card]:
         return cards
     show = sorted(cards, key=lambda x: -x.id)[:120]           # the newest; older ones have been passed over before
     ruler = _measure(show)
-    line = lambda x: (f"CARD {x.id} | {x.ticker} | {x.lean} | since {x.boxes.get('seen', '?')[:10]} | {x.boxes.get('what', '')[:260]} | link: {x.boxes.get('link', '')[:200]} | "
-                      f"size: {x.boxes.get('size', '')[:180]}\n   by code: {ruler.get(x.id, 'no figures')}")
+    # A box nobody could fill begins with where they looked, and what its finder had written fell off the end
+    box = lambda x, k, n: ("NOT FOUND; its finder wrote: " + t[2] if (t := str(x.boxes.get(k, "")).partition("without a source that holds: "))[2] else t[0])[:n]
+    line = lambda x: (f"CARD {x.id} | {x.ticker} | {x.lean} | since {x.boxes.get('seen', '?')[:10]} | {x.boxes.get('what', '')[:260]} | link: {box(x, 'link', 200)} | "
+                      f"size: {box(x, 'size', 180)}\n   by code: {ruler.get(x.id, 'no figures')}")
     try:
         got = claude().parse("reader_choice", get_settings().director_model, CHOICE_SYSTEM, f"Today is {utcnow():%Y-%m-%d}. The first {room} will be read.\n\n" + "\n".join(line(x) for x in show),
                              Choice, max_tokens=6000).order
@@ -775,7 +795,7 @@ def read_form(max_days: int = 42, form: str = "", ask: bool = True) -> type[Base
     fact = dict(missing_fact=(str, Field(description="The ONE fact that is not in the case and would turn your trade into no trade, or your no into a trade. As a question, with both answers and what you would do after each; "
                                                      "for a number, the dividing line. And the ONE published paper that must say it. Good: 'Does the text of the order make THIS company pay? If yes a short, if no nothing. The "
                                                      "governor's proclamation of 24 December'; 'On which day was it first told? After 20 December: trade; before: no. The company's notices'. Not worth a scout: details of old news, an amount "
-                                                     "that is small either way, somebody's forecast, a number nobody has published yet. It is looked up and you get the case again with the answer. Otherwise 'none'")),
+                                                     "that is small either way, somebody's forecast, a number nobody has published yet. It is looked up and you get the case again with the answer, once: if there is no such fact, or the case already says that something was asked afterwards, write 'none'")),
                 chance_it_turns=(float, Field(description="0 to 1: how likely the answer is one that turns you round"))) if ask else {}         # for the second reader nobody looks anything up
     stops = dict(pushes=(Literal["long", "short", "neither"], Field(description="if what you wrote under should_happen comes true, which way does THAT push this share by itself? 'neither' if it only says "
                                                                                "that things stay as they are, or that no damage is reported")),
@@ -851,6 +871,13 @@ def _worth(tk: str, price: float) -> list[str]:
     from . import facts as F
     out = []
     so = F.shares_outstanding(tk)
+    if not so or "20-F" in so:           # not a US filer: what the scouts' tool and the choice of cards see. of 38 shares abroad read up to 28 December 2026 four had their value guessed or missing
+        try:
+            from . import company
+            if (s := company.size(tk)).get("value") or s.get("sales"):
+                out.append("from Yahoo, in dollars: " + ", ".join(f"{w} {company.money(s[k])}" for k, w in (("value", "market value"), ("sales", "yearly sales"), ("profit", "net profit"), ("cash", "cash"), ("debt", "debt")) if k in s))
+        except Exception as e:
+            log.info("no size for %s: %s", tk, type(e).__name__)
     if so:
         n = float(so.split("M", 1)[0].replace(",", ""))
         out.append(so + ("; no market value: one US share may stand for several of these" if "20-F" in so else f"; market value about ${n * price / 1000:,.2f} billion"))
@@ -925,13 +952,14 @@ def _room(c: dict[str, Any]) -> int:
 def _ask(which: str, ids: list[str], text: dict[str, str], info: dict[str, dict[str, Any]], back: str, c: dict[str, Any]) -> dict[str, Any]:
     """One reader's complete answers. A case that spoils the answer for its neighbours is asked alone. What comes back with holes goes back once, with the list."""
     s, form = get_settings(), read_form(c["max_days"], ask=which == "a")
-    line, have = "\n" + "#" * 60 + "\n", {}
+    line, have, down = "\n" + "#" * 60 + "\n", {}, set()
     order = ids if which == "a" else ids[::-1]
     go = lambda model, purpose, some, extra: {r.id: r for r in claude().parse(purpose, model, read_system(), line.join(f"{text[i]}\n{back}{extra(i)}" for i in some), form,
                                                                              effort=s.research_effort, max_tokens=24000).cases if r.id in some}
     try:
         have |= go(s.reader_model, f"reader_card_{which}", order, lambda i: "")
-    except Exception:
+    except Exception as e:
+        down = set(order) if outage(e) else down
         log.exception("card reader %s failed on %s", which, order)
     bad = 0
     for i in order if len(order) > 1 or not have else []:
@@ -940,7 +968,8 @@ def _ask(which: str, ids: list[str], text: dict[str, str], info: dict[str, dict[
         try:
             have |= go(s.reader_model, f"reader_card_{which}", [i], lambda _: "")
             bad = 0
-        except Exception:
+        except Exception as e:
+            down = down | set(order[order.index(i):]) if outage(e) else down - {i}         # an answer that was cut off or timed out is paid for: that is the case's own failure, whoever else was refused
             bad += 1
             log.exception("card reader %s failed on %s alone", which, i)
     holes = {i: f for i, r in have.items() if (f := faults(r, info[i], c["max_days"]))}
@@ -949,9 +978,33 @@ def _ask(which: str, ids: list[str], text: dict[str, str], info: dict[str, dict[
                                                                                                                         "Keep what was right; change your mind only if closing the hole changes it."
         try:
             have |= go(s.reader_model, f"reader_card_{which}_again", [i for i in order if i in holes], say)
-        except Exception:
+        except Exception as e:
+            if outage(e):                             # he never got to close them: a yes with holes would end the card for good
+                have, down = {i: r for i, r in have.items() if i not in holes or not r.trade}, down | set(holes)
             log.exception("card reader %s did not answer again", which)
+    _down.update(down - set(have))
     return have
+
+
+def refused() -> bool:
+    """The last run fell into an outage and cards were left without an answer: again, until LATE after that run. A round of look-ups that is just going (every three minutes) is waited for in read():
+    the tries come every fifteen, so the two would meet every time or never."""
+    return bool(_since) and utcnow() - _since[0] < LATE
+
+
+def _held(x: Card) -> bool:
+    return bool(x.reads) and x.result.startswith(f"{HELD} {utcnow():%Y-%m-%d}")
+
+
+def _hold(x: Card, a: Any) -> None:
+    """His reading is paid for. It is good for the rest of the day, as long as nobody adds anything to the card (_join)."""
+    try:
+        with session() as db:
+            card = db.get(Card, x.id)
+            if card.status == "ready" and card.boxes == x.boxes:
+                card.reads, card.result = [*(card.reads or []), a.model_dump()], f"{HELD} {utcnow():%Y-%m-%d}" + (f"; {FAILED}" if card.result.endswith(FAILED) else "")
+    except Exception:                                 # then it is paid for again; the others' answers are still to be filed
+        log.exception("the first reading of card %s could not be kept", x.id)
 
 
 def read() -> list[int]:
@@ -971,13 +1024,13 @@ def read() -> list[int]:
 def _read(c: dict[str, Any], only: list[int] | None = None) -> list[int]:
     """One reader first. What he would not trade is over, unless one fact would turn him round: that is looked up, and he reads the card once more with it (`only`: such cards, as soon as the answer is there).
     What he would trade goes to the second one, who does not see his answer."""
-    from .execution import LIVE
+    from .execution import staying
     from .readers import _backdrop
-    room = _room(c) if only is None else min(c["max_per_run"], _money(c))         # an answered card has had its place among the day's cards
+    room, began = min(c["max_per_run"], _money(c)), utcnow()                      # an answered card has had its place among the day's cards
     if room <= 0:
         return []
     with session() as db:
-        held = set(db.scalars(select(Proposal.symbol).where(Proposal.state.in_(LIVE))))
+        held = staying(db)
         cards = sorted(db.scalars(select(Card).where(Card.status == "ready", *([Card.id.in_(only)] if only is not None else []))), key=_rank)
         for x in cards:
             if x.ticker in held:
@@ -985,8 +1038,11 @@ def _read(c: dict[str, Any], only: list[int] | None = None) -> list[int]:
         db.flush()
         cards = [x for x in cards if x.status == "ready"]
         db.expunge_all()
+    begun = [x for x in cards if only is None and _held(x)]                       # so has one whose first reading waits for the second: before all others, or at the end of the day it was paid for in vain
+    if only is None:
+        room = min(room, len(begun) + _room(c))
     text, info, by = {}, {}, {}
-    for x in _choose(cards, room):
+    for x in begun + (_choose([x for x in cards if x not in begun], room - len(begun)) if room > len(begun) else []):
         if len(text) >= room:
             break
         try:
@@ -1006,6 +1062,7 @@ def _read(c: dict[str, Any], only: list[int] | None = None) -> list[int]:
     got: dict[str, dict[str, Any]] = {"a": {}, "b": {}}
     asked: list[str] = []
     stale = lambda x: str(x.boxes.get("answer", "")).startswith(NOT_FOUND)
+    _down.clear()
     with ThreadPoolExecutor(4) as ex:
         def go(which: str, some: list[str]) -> list[str]:
             """Four batches at a time, as long as there is money. Returns whom it was asked about."""
@@ -1017,10 +1074,10 @@ def _read(c: dict[str, Any], only: list[int] | None = None) -> list[int]:
                     got[which].update(have)
                 did += [i for some in batches[k:k + 4] for i in some]
             return did
-        for i in ids:                                 # nobody found the answer: his first word stands, and the same text is not paid for again
-            if stale(by[i]) and by[i].reads:
+        for i in ids:                                 # nobody found the answer, or the second reader's turn never came: his first word stands, and the same text is not paid for again
+            if by[i].reads and stale(by[i]) or _held(by[i]):
                 try:
-                    got["a"][i] = read_form(c["max_days"]).model_fields["cases"].annotation.__args__[0].model_validate(by[i].reads[0])
+                    got["a"][i] = read_form(c["max_days"]).model_fields["cases"].annotation.__args__[0].model_validate(by[i].reads[-1])
                     asked.append(i)
                 except ValueError:                    # the form has changed since
                     log.info("the first reading of card %s is of another form", by[i].id)
@@ -1039,18 +1096,27 @@ def _read(c: dict[str, Any], only: list[int] | None = None) -> list[int]:
         want = [i for i in asked if (r := got["a"].get(i)) is not None and r.trade]
         unread = set(want) - set(go("b", want))       # the money ended before the second reader: next run
     asked = [i for i in asked if i not in unread]
+    left = [i for i in asked if (i not in got["a"] or got["a"][i].trade and i not in got["b"]) and i in _down]        # not the cards' fault: nobody took the question
+    for i in fresh:                                   # whether the money ended, nobody took the question or his time ran out: the first one's yes is paid for
+        if (i in unread or i in asked) and i in got["a"] and got["a"][i].trade and i not in got["b"]:
+            _hold(by[i], got["a"][i])
+    if only is None:                                  # answered cards that are read between two runs have their own ten minutes (advance)
+        if not left:
+            _since.clear()
+        elif not _since or began - _since[0] >= LATE:             # a try that only ends after the hour and a half is still one of the old ones
+            _since[:] = [utcnow()]
     made, after, lost, more = [], [], [], []
     for i in asked:                                   # first everything that was paid for goes on file
         x, a, b = by[i], got["a"].get(i), got["b"].get(i)
         if a is None or a.trade and b is None:        # no answer: once more in the next run, unless it was the case that nobody could answer
-            if any(j in got["a"] for j in fresh) if a is None else got["b"]:            # a word kept from before does not show that anybody answers now
+            if i not in left and (any(j in got["a"] for j in fresh) if a is None else got["b"]):            # a word kept from before does not show that anybody answers now
                 with session() as db:
                     card = db.get(Card, x.id)
-                    if card.result == FAILED:
+                    if card.result.endswith(FAILED):
                         _close(card, "unread", "the readers failed on it twice")
                         lost.append(_note(card, "not read: the readers failed on it twice"))
                     else:
-                        card.result = FAILED
+                        card.result = f"{card.result}; {FAILED}" if _held(card) else FAILED
             continue
         try:
             holes = {w: f for w, r in (("a", a), ("b", b)) if r is not None and (f := faults(r, info[i], c["max_days"]))}
@@ -1062,7 +1128,7 @@ def _read(c: dict[str, Any], only: list[int] | None = None) -> list[int]:
                 if card.status != "ready":            # a session has read it by hand meanwhile, and that is final
                     continue
                 tid = _thesis(db, card, a, b, info[i], c) if ok else None
-                first = card.reads[:1] if "answer" in card.boxes and not stale(card) else []          # what he said before he had the answer: did it turn him round?
+                first = card.reads[:1] if "answer" in card.boxes and not stale(card) and not (len(card.reads) == 1 and card.result.startswith(HELD)) else []          # what he said before he had the answer: did it turn him round?
                 card.reads, card.thesis_id = [r.model_dump() for r in (a, b) if r is not None], tid
                 since = [t for t in card.boxes.get("also", []) if t not in x.boxes.get("also", [])]
                 if since:                             # came in while the readers had it: nobody has judged that

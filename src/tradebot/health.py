@@ -47,10 +47,11 @@ def _shut(prefix: str, year: int) -> set[dt.date]:
 
 def silent(last: dict[str, dt.datetime], now: dt.datetime) -> dict[str, str]:
     """`last`: when each source brought something last. A source that never did is none of ours: `never` lists those."""
+    from . import notices
     out = {}
     for prefix, (limit, working) in QUIET.items():
         newest = max((at for s, at in last.items() if s.startswith(prefix)), default=None)
-        if newest is None:
+        if newest is None or prefix.startswith("notices/") and notices.barred(prefix.split("/")[1]):
             continue
         hours = int((now - newest).total_seconds() // 3600)
         if working and hours < 24 * 60:
@@ -68,13 +69,14 @@ def last_seen() -> dict[str, dt.datetime]:
 
 def never(days: int = 14) -> dict[str, str]:
     """For the status file: every active source that has brought nothing for two weeks, or never."""
-    from .sources import NEEDS_KEY, list_active
+    from .sources import NEEDS_KEY, closed, list_active
     last, now, out = last_seen(), utcnow(), {}
     for s in list_active():
         name = {"rss": s.name, "news_query": f"news/{s.name[:40]}", "web_page": f"web/{s.name[:50]}", "subreddit": f"reddit/{s.key}", "youtube_channel": f"youtube/{s.name or s.key}"}.get(s.kind)
         if name and now - s.created_at > dt.timedelta(days=1) and (name not in last or now - last[name] > dt.timedelta(days=days)):
             need = NEEDS_KEY.get(s.kind)
-            out[name] = f"{last[name]:%Y-%m-%d}" if name in last else f"never: {need} is missing" if need and not getattr(get_settings(), need) else "never"
+            shut = s.kind in ("rss", "web_page") and closed(s.key)
+            out[name] = f"not asked any more, closed to programs: {shut}" if shut else f"{last[name]:%Y-%m-%d}" if name in last else f"never: {need} is missing" if need and not getattr(get_settings(), need) else "never"
     return out
 
 
@@ -97,6 +99,7 @@ def _behind() -> list[str]:
 
 
 def problems() -> dict[str, str]:
+    from .sources import closed_faults
     out = {}
     free = disk_free_gb()
     if free < MIN_FREE_GB:
@@ -106,6 +109,8 @@ def problems() -> dict[str, str]:
             load_yaml(name)
         except Exception as e:
             out[name] = f"{name} cannot be read at all: {type(e).__name__}"
+    if odd := closed_faults():
+        out["closed"] = f"sources.yaml, the lists of sites that do not want programs: {'; '.join(odd[:3])}. The bot may be asking there again."
     for name, why in dict(config.broken_yaml).items():
         out[name] = f"{name} does not parse, so the last good copy is used: {why}"
     with session() as db:

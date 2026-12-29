@@ -254,7 +254,7 @@ def test_what_cannot_be_opened_in_one_turn_waits_for_the_next(boards, monkeypatc
 
 def test_a_paper_that_cannot_be_read_does_not_lose_the_notice(boards, monkeypatch):
     monkeypatch.setattr(notices.papers, "text", lambda url: (_ for _ in ()).throw(httpx.ReadTimeout("slow")))
-    assert [notices.collect()["KR"] for _ in range(4)] == [1, 0, 1, 0] and len(items()) == 4 and not any(i.text for i in items())       # two more turns, then without its text
+    assert [notices.collect()["KR"] for _ in range(4)] == [1, 0, 1, 0] and len(items()) == 4 and not any(i.text for i in items() if i.source != "notices/TW")       # two more turns, then without its text. Taiwan's list brings its own
 
 
 def test_the_first_filter_is_told_what_a_notice_is_and_nothing_else_changes_for_the_rest(boards, monkeypatch):

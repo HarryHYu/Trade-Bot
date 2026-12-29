@@ -18,7 +18,7 @@ import httpx
 from pydantic import BaseModel, Field, create_model
 from sqlalchemy import func
 
-from . import cards, company, datatools, depends, lookback, notices, papers, pulse, store
+from . import cards, collectors, company, datatools, depends, lookback, notices, papers, pulse, store
 from .config import get_settings, load_yaml
 from .db import Card, Item, Lead, Mission, select, session, utcnow
 from .llm import CutShort, claude
@@ -55,6 +55,8 @@ def news_search(q: str, country: str = "US", days: int = 0, n: int = 15) -> str:
     at = {"UK": "GB"}.get(country.upper().strip(), country.upper().strip()) if country else "US"
     if at not in EDITIONS:
         return f"no edition for {country}. There are: {', '.join(EDITIONS)}"
+    if len(_shut_searches()) == 2:
+        return "news_search is switched off: neither search engine lets programs in. Use gdelt_search or web_search."
     days, words, down = max(int(days or 0), 0), q.split(), []
     for some in dict.fromkeys((len(words), 3, 2)):           # a paper must hold every word: six in a row find nothing even where the story is on every front page
         if some > len(words) or (some < len(words) and re.search(r'["():]|\bOR\b', q)):
@@ -70,24 +72,39 @@ def news_search(q: str, country: str = "US", days: int = 0, n: int = 15) -> str:
     return f"no results in {at}{f' in {days} days' if days else ''}. That does not say that nothing happened: a paper must hold every word you give, so give two or three{own}."
 
 
+def _shut_searches() -> set[str]:
+    """Which of the two the owner has closed to programs (config/sources.yaml)."""
+    from .sources import closed
+    return {name for name, url in (("bing", "https://www.bing.com/news/search"), ("google", "https://news.google.com/rss/search")) if closed(url)}
+
+
 def _news(q: str, at: str, days: int, n: int) -> list[str]:
     import feedparser
-    lang, out = EDITIONS[at], []
+    from .sources import Closed
+    lang, out, shut = EDITIONS[at], [], _shut_searches()
     try:
+        if "bing" in shut:                      # not "failed": then every empty search would say "ask again later"
+            raise Closed
         r = httpx.get("https://www.bing.com/news/search", params={"q": q, "format": "rss"} | ({"cc": at, "setmkt": f"{lang[:2]}-{at}"} if at != "US" else {}) | ({"qft": f'interval="{7 if days == 1 else 8 if days <= 7 else 9}"'} if days else {}),
                       headers=UA, timeout=20, follow_redirects=True)          # now and then it sends a visitor once round the corner (307 to the same page)
         r.raise_for_status()
         for e in feedparser.parse(r.text).entries[:n]:
             link = urllib.parse.parse_qs(urllib.parse.urlparse(e.get("link", "")).query).get("url", [e.get("link", "")])[0]
             out.append(f"- {e.get('published', '')[:16]} | {e.get('title', '')} | {link}")
+    except Closed:
+        pass
     except Exception as ex:
         out.append(f"(bing failed: {type(ex).__name__})")
     url = "https://news.google.com/rss/search?" + urllib.parse.urlencode({"q": q + (f" when:{days}d" if days else ""), "hl": lang, "gl": at, "ceid": f"{at}:{_CEID.get(lang, lang.split('-')[0])}"})
     try:
+        if "google" in shut:
+            raise Closed
         g = httpx.get(url, headers=UA, timeout=20, follow_redirects=True)
         g.raise_for_status()
         for e in feedparser.parse(g.text).entries[:n]:
             out.append(f"- {e.get('published', '')[:16]} | {e.get('title', '')} | (google redirect, search the title to open)")
+    except Closed:
+        pass
     except Exception as ex:
         out.append(f"(google failed: {type(ex).__name__})")
     return out
@@ -143,7 +160,10 @@ def fetch_url(url: str, start: int = 0, find: str = "") -> str:
 
 
 def steam_players(appid: int) -> str:
-    r = httpx.get("https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/",
+    from .sources import closed
+    if why := closed(url := "https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/"):
+        return f"not available: {why}"
+    r = httpx.get(url,
                   params={"appid": appid}, timeout=15).json()
     return json.dumps(r.get("response", {}))
 
@@ -223,7 +243,7 @@ How:
 - Follow what surprises you, link by link, for as long as it stays interesting. When it turns out to be ordinary, leave it and start somewhere else, at once. You have time
   for four or five starts; most scouts give up after one or two.
 - Everybody who does this job reads the same English headlines, and so everybody finds the same stories. Do not. Look where a thing is counted or written down first, in its
-  own language: `company_notices` (what companies had to tell their own stock exchange today, in ten places from Seoul to Oslo), `news_search` with `country` and `days` (the
+  own language: `company_notices` (what companies had to tell their own stock exchange today, in ten countries from Korea to Brazil), `news_search` with `country` and `days` (the
   local papers of 55 countries: write the words in the language of that country, you can read them all), `sec_search` (every sentence in every paper American-listed companies filed,
   contracts included: ask for the words a lawyer would have had to write if the thing you are after had happened, one or two short phrases, in the kind of paper where they would stand), the register, the docket, the tender, the price list, the timetable,
   the data series, the forum of the people who do the work. PDFs are opened for you. An English article is only a pointer.
@@ -255,7 +275,7 @@ estimate it. For a rival, name the product or market where the two compete. Do n
 
 RULES = """
 Rules: record facts with their source URL and date; mark anything second-hand or unverified; never invent numbers,
-tickers or URLs. Do not decide trades. When you have covered the ground and followed the best threads, stop and write
+tickers or URLs. A page that fetch_url calls "closed to programs" stays closed: leave it and any copy of it, and look for somebody else who writes about the thing. Do not decide trades. When you have covered the ground and followed the best threads, stop and write
 your notes: what you found, the surprises, who is affected, what you could not verify, and angles worth a follow-up.
 
 WHEN COUNTS AS MUCH AS WHAT. In December 2026 half of all finds were ten days old when they were handed over; by then a story is in the price or in ten newspapers. So look at the date before you follow
@@ -342,7 +362,7 @@ def _whose(rows: list[Any], n: int = 25) -> list[str]:
     "privately held brand", and in 58 papers nobody noticed that the brand is De'Longhi's. Of 2,103 such headlines of December about forty had a listed owner, landlord or tenant behind them, ten of them large for it."""
     some = [(t.get("driver") or "", title or "", url, t) for title, url, t in rows if not t.get("tickers") and t.get("kind") != "recap_or_promo" and _HAPPENS.search(title or "")
             and _PRIVATE.search(f"{t.get('driver') or ''} {t.get('reason') or ''}")]
-    return [f"- {title[:150]} | {url or ''}" for _, title, url, _ in _one_each(some)[:n]]
+    return [f"- {title[:150]} | {store._address(url)}" for _, title, url, _ in _one_each(some)[:n]]
 
 
 def _context() -> str:
@@ -351,18 +371,20 @@ def _context() -> str:
     with session() as db:
         leads = db.execute(select(Lead, Item).join(Item, Item.id == Lead.item_id).where(Lead.created_at >= since)
                            .order_by(Lead.priority.desc()).limit(80)).all()
-        odd = _one_each(db.execute(select(Lead.theme, Item.title, Item.url, Item.triage).join(Item, Item.id == Lead.item_id).where(Lead.created_at >= now - dt.timedelta(hours=36), func.json_extract(Item.triage, "$.odd") == 1)
+        odd = _one_each(db.execute(select(Lead.theme, Item.title, Item.url, Item.triage, Item.published_at).join(Item, Item.id == Lead.item_id).where(Lead.created_at >= now - dt.timedelta(hours=36), func.json_extract(Item.triage, "$.odd") == 1)
                                    .order_by(Lead.id.desc()).limit(200)).all())[:25]
-        heads = db.execute(select(Item.title, Item.url).where(Item.observed_at >= now - dt.timedelta(hours=14)).order_by(Item.id.desc()).limit(8000)).all()
+        heads = db.execute(select(Item.title, Item.url).where(Item.observed_at >= now - dt.timedelta(hours=14), func.coalesce(Item.published_at, now) >= now - dt.timedelta(days=collectors.OLD_DAYS))      # a search brings up articles that are months old
+                           .order_by(Item.id.desc()).limit(8000)).all()
         found = db.scalars(select(Card).where(Card.created_at >= now - dt.timedelta(days=3)).order_by(Card.surprise.desc(), Card.id.desc()).limit(40)).all()
         nobody = [(title, url, t) for title, url, t in db.execute(select(Item.title, Item.url, Item.triage).where(Item.id >= select(func.min(Item.id)).where(Item.observed_at >= since).scalar_subquery(), Item.triaged.is_(True)).order_by(Item.id.desc()).limit(4000)).all() if isinstance(t, dict)]
     recent = _stories()
     parts = [f"NOW: {now:%d %b %Y %H:%M} UTC"]
     if odd:
         parts.append("\nSTRANGE THINGS (seen in the feed in the last day and a half; nobody knows yet what they mean):")
-        parts += [f"- {theme} | {(title or '')[:150]}" + (f" | does not fit: \"{w[:120]}\"" if (w := (triage or {}).get("odd_words")) else "") + f" | {url or ''}" for theme, title, url, triage in odd]
+        parts += [f"- {theme}" + (f" | {title[:150]}" if title and title != theme else "") + (f" | does not fit: \"{w[:120]}\"" if (w := (triage or {}).get("odd_words")) else "")
+                  + (f" | published {out:%d %b %Y}" if out else "") + f" | {store._address(url)}" for theme, title, url, triage, out in odd]
     try:                                        # a slip in here must not stop the director
-        hangs = depends.alarms([(t, u) for t, u in heads])
+        hangs = depends.alarms([(t, store._address(u)) for t, u in heads])
     except Exception:
         log.exception("headlines about customers")
         hangs = []
@@ -378,15 +400,18 @@ def _context() -> str:
         parts.append("\nWHAT WE SAW TOO LATE (shares that jumped or fell, and where it could have been read before. The share itself is over: send a scout to the same KIND of place, for the next one of its kind):")
         parts += late
     if found:
-        parts.append("\nWHAT THE SCOUTS FOUND LATELY (surprise 1 to 5; on their way to the readers, so do not research them again: use them for links):")
-        parts += [f"- [{c.surprise}] {c.ticker or 'nothing listed yet'}: {c.boxes.get('what', '')[:220]}" for c in found]
+        parts.append("\nWHAT THE SCOUTS FOUND LATELY (surprise 1 to 5; behind the arrow what the desk has made of it. The desk goes on with the others by itself, so do not research any of them again: use what is true in them for links):")
+        parts += [f"- [{c.surprise}] {c.ticker or ('nothing listed yet' if c.status in cards.OPEN else 'nothing listed')}: {c.boxes.get('what', '')[:220]}" + (f" -> {c.result[:110]}" if c.status not in cards.OPEN and c.result else "") for c in found]
     if lying := left_lying(n=15):
         parts.append("\nSEEN BY SCOUTS AND LEFT LYING, because a piece was missing (nobody has these; a mission that goes for the missing piece of one of them is a good one):")
         parts += [f"- {x}" for x in lying]
+    if ours := [l for l, i in leads if i.source in store.OURS]:
+        parts.append("\nWITH THE DESK'S RESEARCHERS (its own pick of the last 6h; they judge that company themselves, so no mission to the same thing. Whom else it hits is open):")
+        parts += [f"- {l.theme} | tickers {','.join(l.tickers) or '-'}" + (" | turned down already" if l.status in ("dismissed", "filtered") else "") for l in ours]
     parts.append("\nLEADS FLAGGED BY TRIAGE (last 6h, best first):")
-    parts += [f"- [{l.urgency} p={l.priority:.2f}] {l.theme} | tickers {','.join(l.tickers) or '-'} | {(i.title or '')[:150]} | {i.url or ''}"
+    parts += [f"- [{l.urgency} p={l.priority:.2f}] {l.theme} | tickers {','.join(l.tickers) or '-'} | {(i.title or '')[:150]} | {store._address(i.url)}"
               + (f" | published {i.published_at:%d %b %Y}" if i.published_at else "")
-              for l, i in leads]
+              for l, i in leads if i.source not in store.OURS]
     parts.append("\nSTORIES OF THE LAST THREE DAYS (looked into already; the follow-ups are what their explorers suggested: worth a mission only where they lead to another story):")
     for n, m in enumerate(recent[:160]):
         follow = "; ".join((m.dossier or {}).get("follow_up_angles", [])[:3]) if n < 30 else ""
@@ -577,7 +602,7 @@ def dispatch() -> int:
         room = s.explorer_concurrency - running
         # First what is due today, then the empty boxes of a card that waits, then the look back (made in the evening, when the day's money is gone: behind the newest it was never
         # sent and expired after a day), then the newest missions
-        ids = db.scalars(select(Mission.id).where(Mission.status == "queued", *([(Mission.kind == "lookup") & Mission.angle.startswith(cards.ONE) | (Mission.kind == "paper")] if broke else [])).order_by((Mission.kind == "diary").desc(), (Mission.kind == "lookup").desc(), (Mission.kind == "paper").desc(), (Mission.kind == lookback.KIND).desc(), Mission.id.desc()).limit(max(room, 0))).all()
+        ids = db.scalars(select(Mission.id).where(Mission.status == "queued", *([(Mission.kind == "lookup") & Mission.angle.startswith(cards.ONE) | Mission.kind.in_(("diary", "paper"))] if broke else [])).order_by((Mission.kind == "diary").desc(), (Mission.kind == "lookup").desc(), (Mission.kind == "paper").desc(), (Mission.kind == lookback.KIND).desc(), Mission.id.desc()).limit(max(room, 0))).all()
         for i in ids:
             db.get(Mission, i).status = "running"
     for i in ids:

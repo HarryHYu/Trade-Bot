@@ -32,6 +32,17 @@ def dated(first: dt.datetime | None) -> str:
     return said + f"The news was first published {first:%d %B %Y, %H:%M} UTC" + (f", {days} days ago." if days > 1 else ".")
 
 
+def px(x: float) -> str:
+    """A price in four figures, from 10,000 on in full: Seoul, Jakarta and Saigon came to the readers as "5.83e+04"."""
+    return f"{x:.0f}" if abs(x) >= 9999.5 else f"{x:.4g}"
+
+
+def day_of(ticker: str, at: dt.datetime) -> dt.date:
+    """The day of a session on its own exchange. Sydney opens at 23:00 UTC of the day before, so its Monday was called a Sunday."""
+    from . import ledger
+    return max(at.date(), ledger.session_day(ticker, at))
+
+
 def reaction(ticker: str, since: dt.datetime | None, b: list[dict[str, Any]] | None = None) -> dict[str, Any]:
     """Last close before the news, price now, and how many full sessions have closed since on the stock's own exchange."""
     from .simbroker import _exchange, market_open
@@ -55,7 +66,7 @@ def reaction(ticker: str, since: dt.datetime | None, b: list[dict[str, Any]] | N
         return out | {"older": since.date().isoformat()}
     # A session the news landed in the middle of does not count as a full one.
     full = [x for x in done if x["t"] >= since]
-    return out | {"before": before[-1]["c"], "before_day": before[-1]["t"].date().isoformat(), "full_sessions": len(full),
+    return out | {"before": before[-1]["c"], "before_day": day_of(ticker, before[-1]["t"]).isoformat(), "full_sessions": len(full),
                   "move": (b[-1]["c"] / before[-1]["c"] - 1) * 100}
 
 
@@ -79,9 +90,9 @@ def reaction_line(r: dict[str, Any]) -> str:
     if not r:
         return "price: no data"
     if "before" not in r:
-        return f"price {r['now']:.4g}, 5d {r['d5']:+.1f}%" + (f"; the news of {r['older']} is older than the prices looked at (three months at most)" if "older" in r else "")
+        return f"price {px(r['now'])}, 5d {r['d5']:+.1f}%" + (f"; the news of {r['older']} is older than the prices looked at (three months at most)" if "older" in r else "")
     n = r["full_sessions"]
-    return (f"last close before the news {r['before']:.4g} ({r['before_day']}), now {r['now']:.4g} ({r['move']:+.1f}%), "
+    return (f"last close before the news {px(r['before'])} ({r['before_day']}), now {px(r['now'])} ({r['move']:+.1f}%), "
             + (f"{n} full session{'s' if n != 1 else ''} since" if n else "no full session has traded since, so it cannot be called priced in yet"))
 
 

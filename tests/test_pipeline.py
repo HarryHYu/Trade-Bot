@@ -292,7 +292,7 @@ def test_armed_price_trigger_turns_watch_into_trade(world, monkeypatch):
     monkeypatch.setattr(armed, "_local_price", lambda s: prices[s])
     with db.session() as s:
         th = db.Thesis(ticker="XYZ", driver="credit stress", mechanism="m", direction="short", probability=0.4,
-                       expected_move_pct=15, horizon_days=10, tier="watch", checks=[], summary="s")
+                       expected_move_pct=15, horizon_days=10, tier="watch", checks=[], summary="s", meta={"origin": "claude_code_session"})
         s.add(th)
         s.flush()
         tid = th.id
@@ -311,10 +311,28 @@ def test_armed_price_trigger_turns_watch_into_trade(world, monkeypatch):
     assert any(l["source"] == "opus_armed" for l in ledger.load("leads"))
 
 
-def _watch(ticker="XYZ"):
+def test_a_price_trigger_of_opus_is_only_written_down(world, monkeypatch):
+    """Its "watch, and sell below 95" lost 6% a time in the old cases: twenty more on paper before one trades."""
+    from tradebot import armed, ledger
+    _, prices = world
+    monkeypatch.setattr(armed, "_local_price", lambda s: prices[s])
+    said = []
+    monkeypatch.setattr("tradebot.telegram.send_later", lambda text, **k: said.append(text))
+    monkeypatch.setattr(ledger, "add_lead", lambda *a, **k: said.append(k["source"]))
+    tid = _watch()
+    armed.arm(tid, [brain.Trigger(kind="price", direction="short", op="close_below", level=95, description="breaks 95")])
+    prices["XYZ"] = 94.0
+    assert len(armed.check()) == 1 and armed.check() == []
+    with db.session() as s:
+        th = s.get(db.Thesis, tid)
+        assert (th.tier, th.status) == ("watch", "open") and "below 95" in th.meta["armed_fired"] and not s.scalars(db.select(db.Proposal)).all()
+    assert "opus_armed" in said and any("only on paper" in x for x in said)
+
+
+def _watch(ticker="XYZ", **meta):
     with db.session() as s:
         th = db.Thesis(ticker=ticker, driver="d", mechanism="m", direction="short", probability=0.4, expected_move_pct=15,
-                       horizon_days=10, tier="watch", checks=[], summary="s", meta={"fast": True})
+                       horizon_days=10, tier="watch", checks=[], summary="s", meta={"fast": True} | meta)
         s.add(th)
         s.flush()
         return th.id

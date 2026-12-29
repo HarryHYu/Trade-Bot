@@ -45,8 +45,6 @@ See README "Autonomous paper desk".
 ## Open items (as of 2026-11-27)
 - Confirm the server runs the swarm (`git pull && bash deploy/install.sh`, `/unpause`, credits and cap set) and check real cost per mission.
 - Set `GITHUB_FEED_TOKEN` (repo-scoped, Contents read/write) so to-do lists land on the `desk-feed` branch for sessions to read.
-- Merge branch `paper-simulator` (built-in paper broker) into main, then build the web dashboard (behind Tailscale Funnel + password)
-  and Telegram charts, so every call is logged at real prices.
 - Daily macro tripwires and the mega-cap correlation measure as bot checks (thresholds in knowledge/macro/2026-11-13-regime.md).
 - Open paper position: tinyBuild (TBLD.L) long from 12.25p, driver = Steam players for Probably Stolen (app 4348910).
 - Watching: oil after an Iran deal, Bitcoin levels ($75k weekly close long / $58.5k risk-off / capitulation signals), Nvidia after the

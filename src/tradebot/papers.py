@@ -13,6 +13,7 @@ import unicodedata
 import httpx
 
 UA = {"User-Agent": "Mozilla/5.0 (tradebot research)"}
+NAMED = {"view.news.eu.nasdaq.com": {"User-Agent": "researchbot research"}}      # opened by the program itself every day, not for a scout: there it says what it is and wears no browser's name (answered on 29 December 2026)
 PAGES, ALL_PAGES = 40, 400                  # what is read to be paged through, and what is read to look for a word in it
 # In a process of its own, with an end to its time and memory: anybody can have written this file.
 _READER = """
@@ -48,11 +49,13 @@ class Refused(Exception):
 
 
 def _get(url: str) -> httpx.Response:
-    from .sources import safe_get
+    from .sources import Closed, safe_get
     for n in range(4):                          # the Korean register closes the door on every other visitor
         try:
-            r = safe_get(url, UA, cap=15_000_000)
+            r = safe_get(url, NAMED.get(httpx.URL(url).host, UA), cap=15_000_000, robots=True)
             break
+        except Closed as e:
+            raise Refused(f"{e}. It stays closed: do not ask for it again, and not for a copy of it in an archive, a cache or a translator") from None
         except (httpx.RemoteProtocolError, httpx.ConnectError):
             if n == 3:
                 raise

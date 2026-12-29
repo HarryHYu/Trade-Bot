@@ -8,12 +8,12 @@ import json
 import logging
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import case, update
 
 from .cards import COUNTS, STOPS, a_fact, date_in
 from .config import get_settings
-from .db import ArmedOrder, Decision, Item, Lead, Thesis, kv_get, kv_set, log_decision, select, session, utcnow
+from .db import ArmedOrder, Decision, Item, Lead, Thesis, kv_get, kv_set, locked, log_decision, select, session, utcnow
 from .knowledge import append_lesson, profile_context, with_counts
 from .llm import NoAnswer, claude, outage
 from .readers import FAILS, SHOULD, price_only
@@ -87,7 +87,7 @@ def triage_pending(limit: int = 200) -> int:
             continue
         answered = True
         priority = t.novelty * t.materiality * TIER_WEIGHT.get(it.source_tier, 0.4) * KIND_WEIGHT[t.kind]
-        t.odd = t.odd and len(t.odd_words.strip()) >= 5
+        t.odd = t.odd and len(t.odd_words.strip().encode()) >= 5        # bytes: "撤回" (withdrawn) is a whole quote in two signs
         with session() as db:
             row = db.get(Item, it.id)
             row.triaged, row.triage = True, t.model_dump()
@@ -164,8 +164,8 @@ Method:
 5. List what the desk should keep watching for this driver (monitor): news search queries and specific URLs
    (status pages, trackers, regulator pages) whose changes would confirm or kill it.
 6. If the verdict is watch (not yet, but could be), arm it: give up to 3 concrete triggers that would turn it into a
-   trade, each checkable by a machine. Price triggers: a close above/below a level (in the stock's own currency) with
-   the direction to trade. Event triggers: 2-4 keywords that would all appear in the headline of the news that fires it
+   trade, each checkable by a machine. Price triggers: a level (in the stock's own currency) with the direction to trade; the trade is made at the first price above/below it while the
+   exchange is open, nobody waits for the close: set the level so that a short dip or spike does not reach it. Event triggers: 2-4 keywords that would all appear in the headline of the news that fires it
    (e.g. "CoreWeave", "loan", "pulled"), with the direction. A price trigger trades automatically at small size; an
    event trigger sends the idea straight back to you for a fast check. Do not arm ideas you would never trade.
 
@@ -216,7 +216,7 @@ Use the security profile and situation provided; they hold what the desk has lea
 research note, then end with this block. Fill in every line with your honest estimate even when the verdict is watch or
 no thesis: a missing or zero number is scored as a zero and the idea is lost.
 VERDICT
-- has_thesis: yes or no
+- has_thesis: yes (you would trade it today), watch (no trade today, but one of your triggers would make it one) or no (neither)
 - ticker, security type, direction (long or short; your best lean if there is no thesis)
 - probability: chance the driver goes through to the price, 0 to 1
 - expected_move_pct: size of the move if it does, in percent
@@ -250,7 +250,7 @@ class Diligence(BaseModel):
 class Trigger(BaseModel):
     kind: Literal["price", "event"]
     direction: Literal["long", "short"]
-    op: Literal["close_above", "close_below", "none"] = "none"
+    op: Literal["close_above", "close_below", "none"] = Field(default="none", description="for a price trigger: above or below the level")
     level: float | None = None
     keywords: list[str] = Field(default_factory=list)
     description: str
@@ -258,7 +258,9 @@ class Trigger(BaseModel):
 
 
 class ThesisOut(BaseModel):
-    has_thesis: bool
+    model_config = ConfigDict(json_schema_extra=lambda form: form["required"].extend(("watch", "triggers")))        # what has a default may be left out by the model, and a watch left out is a "no"
+    has_thesis: bool = Field(description="true only if the note would trade it today")
+    watch: bool = Field(default=False, description="true if the note says watch: no trade today, but one of its triggers would make it one. false if it is a trade, and false if the idea is thrown out")
     ticker: str
     security_type: str = Field(description="e.g. consumer-gaming, energy-commodity, biotech-binary")
     driver: str
@@ -298,7 +300,7 @@ class Numbers(BaseModel):
 def fill_numbers(out: ThesisOut, note: str) -> ThesisOut:
     """A note without a probability or a move used to be stored as zero, which can never become a trade (81 of the first
     95 theses). The researcher is asked again, for the numbers only."""
-    if not out.has_thesis or (out.probability > 0 and out.expected_move_pct > 0 and out.horizon_days > 0):
+    if not (out.has_thesis or out.watch) or (out.probability > 0 and out.expected_move_pct > 0 and out.horizon_days > 0):
         return out
     try:
         n = claude().parse("thesis_numbers", get_settings().research_model,
@@ -323,21 +325,22 @@ class Rest(BaseModel):
 
 def against_our_count(out: ThesisOut) -> bool:
     """A trade in a kind of event that, by our own count, does nothing or the opposite, and nobody can say what is different this time."""
-    return out.has_thesis and out.count_says in ("nothing", "against") and not a_fact(out.this_time)
+    return (out.has_thesis or out.watch) and out.count_says in ("nothing", "against") and not a_fact(out.this_time)
 
 
 def holes(out: ThesisOut) -> list[str]:
     """What the verdict leaves open. The same list for every idea."""
     L = []
+    trade = out.has_thesis or out.watch and bool(out.triggers)         # a watch is asked like a trade: its price trigger trades without another word from the researcher, and what stops it is kept nowhere
     if len(out.should_happen.strip()) < 20 or price_only(out.should_happen):
         L.append("what should happen, other than this share's price")
     if not date_in(out.by_date):
         L.append("by which date")
-    if out.has_thesis and all(price_only(x) for x in out.kill_criteria):
+    if trade and all(price_only(x) for x in out.kill_criteria):
         L.append("what would show that the reason is wrong, other than this share's price")
-    if not out.has_thesis and not (out.stop_kind != "none" and a_fact(out.stop_fact)):
+    if not trade and not (out.stop_kind != "none" and a_fact(out.stop_fact)):
         L.append("what stops it, with the fact or number")
-    if out.has_thesis and (out.count_says == "not stated" or against_our_count(out)):
+    if trade and (out.count_says == "not stated" or against_our_count(out)):
         L.append("what our own count of such events says, and what is different here if it says nothing or the opposite")
     return L
 
@@ -365,6 +368,8 @@ def _claim(out: ThesisOut) -> dict:
 def tier_for(t: ThesisOut) -> str:
     """Conviction tier. Big requires every check to pass: independent confirmation, not crowded.
     Short-term desk: anything expected to take longer than max_hold_trading_days is watch only."""
+    if t.watch and (t.has_thesis or t.triggers):         # until 29 December 2026 the form knew only yes and no: a "no" with triggers was thrown out and the triggers never armed, a "yes" with "no trade today" could be bought
+        return "watch"
     if not t.has_thesis:
         return "none"
     from .config import load_yaml as _ly
@@ -461,10 +466,31 @@ def _first_out(item: Item) -> dt.datetime | None:
 def _fact_sheet(ticker: str, item: Item) -> str:
     from . import facts
     try:
-        return facts.sheet(ticker, _first_out(item))
+        said = facts.sheet(ticker, _first_out(item))
+        return said.replace("last close before the news", "last close before we wrote this idea down") if item.source == "watch_recheck" else said
     except Exception:
         log.exception("fact sheet failed for %s", ticker)
         return ""
+
+
+def clean(text: str) -> str:
+    """A news feed's text without its markup, which is often longer than the text. The text of a filing has none, and its "p<0.001" is no tag: everything behind it was cut off."""
+    import re
+    return " ".join(re.sub(r"</?(?:[A-Za-z!][^>]*>?|$)|&#?\w+;", " ", text or "").split())
+
+
+def _behind(item: Item, room: int = 6000) -> str:
+    """What came in and made the evaluator pick this: its own words name the source, but the text we have of it never reached the researcher, who then could not open the filing."""
+    ids = ((item.meta or {}).get("candidate") or {}).get("from_leads") or []
+    with session() as db:
+        rows = [i for lid in ids[:4] if (l := db.get(Lead, lid)) is not None and (i := db.get(Item, l.item_id)) is not None]
+    rows = [(i, t) for i in rows if (t := clean(i.text)) and t[:60] != (i.title or "")[:60]]
+    return "".join(f"\n\nWHAT CAME IN [{i.source}] {i.title or ''}, {f'published {i.published_at:%d %B %Y, %H:%M} UTC' if i.published_at else 'publication date unknown'}\n{i.url or ''}\n{t[:room // len(rows)]}" for i, t in rows)
+
+
+def shorter(note: str, n: int) -> str:
+    """A long note without its middle: the verdict with its numbers and triggers stands at the end."""
+    return note if len(note) <= n else f"{note[:n // 2]}\n[... the middle is left out ...]\n{note[-n // 2:]}"
 
 
 MAX_TRIES = 4
@@ -503,7 +529,7 @@ def _extract(note: str) -> ThesisOut:
         try:
             return claude().parse(
                 "thesis_extract", get_settings().triage_model,
-                "Extract the research note's conclusion into the schema exactly as the note states it. Do not add judgement.",
+                f"Extract the research note's conclusion into the schema exactly as the note states it. Do not add judgement. Today is {utcnow():%d %B %Y}; a last day (by_date) without a year is the next one after it.",
                 note, ThesisOut, max_tokens=6000)
         except Exception:
             if last:
@@ -537,7 +563,8 @@ def _research_lead(lead_id: int, fast: bool = False) -> int | None:
         except Exception:
             px.append({"symbol": tk, "error": "no price data"})
     user = (f"{when}\nLEAD (priority {lead.priority:.2f}, {lead.signal_kind}, urgency {lead.urgency}):\n{lead.theme}\n\n"
-            f"ORIGINAL ITEM [{item.source}, tier {item.source_tier}] {item.title}\n{item.url}\n{item.text[:8000]}\n\n"
+            + (f"WHY IT CANNOT WAIT, from the model that passed it on: {lead.summary.replace('..', '.')}\n\n" if lead.signal_kind == "emergency" and lead.summary and item.source != "armed_trigger" else "")
+            + f"ORIGINAL ITEM [{item.source}, tier {item.source_tier}] {item.title or ''}\n{item.url or ''}\n{item.text[:14000 if item.source in ('armed_trigger', 'watch_recheck') else 8000]}{_behind(item)}\n\n"
             f"CANDIDATE TICKERS: {', '.join(lead.tickers)}\n"
             f"PRICE ACTION (use for the 'noticed' check; a big move since the item means the market may have it):\n"
             f"{json.dumps(px, default=str)}\n\n{_fact_sheet(ticker, item)}\n\n{profile_context(ticker)}{_movers_context()}")
@@ -554,7 +581,7 @@ def _research_lead(lead_id: int, fast: bool = False) -> int | None:
     dil = None
     if fast and tier in ("small", "standard", "big"):
         brief = (f"{when}\nTICKER {out.ticker}, {out.direction}. BREAKING DRIVER: {out.driver}\nMECHANISM: {out.mechanism}\n"
-                 f"FIRST-PASS NOTE:\n{note[:8000]}")
+                 f"FIRST-PASS NOTE:\n{shorter(note, 8000)}")
         try:
             dil = _diligence(brief, out.ticker.upper(), fast=True)
             tier = min(_judged(out.direction, dil), "small", key=TIERS.index)  # fast lane enters small
@@ -564,7 +591,7 @@ def _research_lead(lead_id: int, fast: bool = False) -> int | None:
     elif tier in ("small", "standard", "big") and diligence_budget_left():
         brief = (f"{when}\nTICKER {out.ticker} ({out.security_type}), {out.direction}.\nDRIVER: {out.driver}\n"
                  f"MECHANISM: {out.mechanism}\nCATALYSTS: {'; '.join(out.catalysts)}\n"
-                 f"FIRST-PASS NOTE:\n{note[:12000]}")
+                 f"FIRST-PASS NOTE:\n{shorter(note, 12000)}")
         try:
             dil = _diligence(brief, out.ticker.upper())
             tier = _judged(out.direction, dil)
@@ -605,7 +632,7 @@ def _research_lead(lead_id: int, fast: bool = False) -> int | None:
                     probability=out.probability, expected_move_pct=out.expected_move_pct,
                     horizon_days=out.horizon_days, tier=tier, checks=[c.model_dump() for c in out.checks],
                     catalysts=out.catalysts, kill_criteria=out.kill_criteria, summary=out.summary,
-                    situation_snapshot=profile_context(out.ticker), evidence=[{"item": item.id, "note": note[:20000]}],
+                    situation_snapshot=profile_context(out.ticker), evidence=[{"item": item.id, "note": shorter(note, 20000)}],
                     meta={"hedge_idea": out.hedge_idea, "call_5d": [out.direction_5d, out.p_beat_5d, out.exp_move_5d_pct], "diligence": out.diligence.model_dump(),
                           "diligence_run": dil, "fast": fast, "news_at": first and first.isoformat(), "full_diligence_done": bool(dil) and not fast, "claim": _claim(out),
                           "count_says": out.count_says, "this_time": out.this_time[:300]})
@@ -630,7 +657,7 @@ def _research_lead(lead_id: int, fast: bool = False) -> int | None:
     try:
         if tier == "watch" and out.triggers:
             from . import armed
-            armed.arm(tid, [t for t in out.triggers if t.kind != "price" or not against_our_count(out)])      # a price is no fact that makes this case different
+            armed.arm(tid, [t for t in out.triggers if t.kind != "price" or not against_our_count(out) and not armed.true_already(th.ticker, t)])      # a price is no fact that makes this case different
     except Exception:
         log.exception("triggers of thesis %s could not be armed", tid)
     from . import recorder
@@ -675,10 +702,14 @@ def recheck_watch() -> int:
             continue
         with session() as db:
             th = db.get(Thesis, tid)
+            waits = [f"{o.direction}: {o.description} ({o.status})" for o in db.scalars(select(ArmedOrder).where(ArmedOrder.thesis_id == tid))]
+            claim = (th.meta or {}).get("claim") or {}
             item = Item(source="watch_recheck", source_tier=2, external_id=f"recheck-{tid}", title=f"Re-check watch: {tk}",
                         text=f"WATCH THESIS #{tid} from {th.opened_at:%Y-%m-%d}, re-check whether its trigger fired.\n"
                              f"DRIVER: {th.driver}\nCATALYSTS: {'; '.join(th.catalysts or [])}\n"
-                             f"KILL: {'; '.join(th.kill_criteria or [])}\nEARLIER NOTE:\n{(th.evidence or [{}])[0].get('note', '')[:6000]}",
+                             f"KILL: {'; '.join(th.kill_criteria or [])}\nTRIGGERS SET THEN: {'; '.join(waits) or 'none'}\n"
+                             + (f"WE SAID WOULD HAPPEN: {claim['should']} (by {claim.get('by') or 'no date'})\n" if claim.get("should") else "")
+                             + f"EARLIER NOTE:\n{shorter((th.evidence or [{}])[0].get('note') or '', 6000)}",
                         published_at=th.opened_at, triaged=True)
             db.add(item)
             db.flush()
@@ -694,7 +725,7 @@ def _recheck_done(item: Item, new_id: int | None) -> None:
     if item.source != "watch_recheck":
         return
     with session() as db:
-        old = db.get(Thesis, int(item.external_id.split("-")[1]))
+        old = locked(db, Thesis, int(item.external_id.split("-")[1]))
         if old is None or old.tier != "watch":          # its price trigger fired meanwhile: it is a trade now
             return
         old.status, old.closed_at = "closed", old.closed_at or utcnow()
@@ -963,7 +994,7 @@ def followup_diligence() -> int:
             log.exception("followup diligence failed %s", th.ticker)
             continue
         with session() as db:
-            t = db.get(Thesis, th.id)
+            t = locked(db, Thesis, th.id)
             t.meta = (t.meta or {}) | {"full_diligence_done": True, "followup_diligence": dil}
             if tier == "watch":
                 t.status, t.closed_at = "killed", utcnow()

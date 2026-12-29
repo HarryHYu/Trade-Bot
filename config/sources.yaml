@@ -20,6 +20,38 @@ filings:
   pages: 3                        # 100 filings each; more pages only when everything on a page is new
   min_dollar_volume_usd: 5000000  # Form 4, 424B3 and listing notices (8-K 3.01) count from 2 million, for the rules only: no model reads the smaller ones
   min_insider_buy_usd: 100000     # Form 4: open-market purchases only
+# Addresses no program may ask, because their owners say so in robots.txt or in their terms of use (read 29 December 2026).
+# Host (its subdomains too) or host with the beginning of a path. Take a line out only with a permission or an official access; `closed: []` opens everything.
+# A line that cannot be read, or no list at all, is reported on Telegram as NEEDS ATTENTION (health.py). Yahoo's prices and the SEC's own tools do not look at this list.
+# Korea's official way for programs: opendart.fss.or.kr with a free key.
+closed:
+  - {at: asx.com.au, why: "terms of use: no spider, screen scraper, robot or similar software to use or access the site"}
+  - {at: investegate.co.uk, why: "terms of use: no robot, spider, scraper or automated system without written permission"}
+  - {at: oslobors.no, why: "Euronext terms of use, which name newsweb.oslobors.no: spiders, robots, agents strictly prohibited without written permission"}
+  - {at: release.tdnet.info, why: "robots.txt shuts out every program; the list of titles comes from elsewhere"}
+  - {at: dart.fss.or.kr/dsaf001/main.do, why: "robots.txt; the list of titles stays open"}
+  - {at: dart.fss.or.kr/report/, why: "robots.txt; the list of titles stays open"}
+  - {at: dart.fss.or.kr/pdf/, why: "robots.txt; the list of titles stays open"}
+  - {at: fr.ftp.opendatasoft.com, why: "robots.txt shuts out every program"}
+  - {at: nvidia.com, why: "terms of service: no robot, spider, scraper to access or monitor the site"}
+  - {at: cdn.cboe.com, why: "turns programs away since December 2026"}
+  # Not clear, the owner decides: take the # away to close one.
+  #- {at: euronext.com, why: "the same terms as Oslo's: no spiders, robots, agents without written permission"}
+  #- {at: bing.com, why: "the feed itself: only for rendering Bing results within an RSS aggregator for personal, non-commercial use"}
+  #- {at: assets.msn.com, why: "the inner data service of msn.com; Microsoft forbids getting round restrictions"}
+  #- {at: api.nasdaq.com, why: "hangs up on programs that give their name"}
+  #- {at: gamma-api.polymarket.com, why: "terms: no data mining tools or robots, and closed to residents of the countries on its list"}
+  #- {at: roblox.com, why: "the inner data service of roblox.com; terms not readable for a program"}
+  #- {at: api.steampowered.com, why: "robots.txt; the published terms ask for a free key"}
+  #- {at: www.eia.gov/rss, why: "robots.txt, although the site invites feed readers"}
+  #- {at: www.info-financiere.gouv.fr/api, why: "robots.txt, although the site offers this service under an open licence"}
+# Before a scout or the reader of notices opens a page, the site's robots.txt is read, once a day, and obeyed. Not asked for and not obeyed at:
+robots_not_asked:
+  - {at: hkexnews.hk, why: "the owner decides; the rule for Hong Kong's lock-ups reads its papers there"}
+  - {at: sec.gov, why: "offers its papers to programs, but wants a contact in the name"}
+  - {at: google.com, why: "the owner decides"}
+  - {at: yahoo.com, why: "the owner decides"}
+  - {at: clinicaltrials.gov, why: "its data service is made for programs, its robots.txt shuts it all the same"}
 youtube: []   # - {id: UCxxxx, name: channel, tier: 3}
 roblox_universes: []   # universe IDs of top games to track concurrents for
 # Any topic or company, via Google News search. The bot adds more of these itself as research finds drivers.
@@ -28,7 +60,7 @@ news_queries:
   - {q: "shortage OR recall OR \"production halted\" OR \"force majeure\"", name: supply-shocks, tier: 2}
   - {q: "\"emergency use authorization\" OR \"FDA approves\"", name: fda, tier: 2}
   - {q: "\"activist investor\" OR \"13D\" stake", name: activists, tier: 2}
-  - {q: "viral OR \"sold out\" OR \"record sales\"", name: consumer-heat, tier: 3}
+  - {q: "\"sold out\" OR \"record sales\"", name: consumer-heat, tier: 3}
   # Wide, cheap net for Haiku (things-first themes, any market)
   - {q: "outbreak OR \"cases rise\" OR quarantine virus", name: outbreaks, tier: 2}
   - {q: "\"bird flu\" OR H5N1 OR \"swine fever\" OR screwworm", name: animal-disease, tier: 2}

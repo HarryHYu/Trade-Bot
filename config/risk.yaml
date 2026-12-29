@@ -11,6 +11,7 @@ max_reader_untested: 8             # of these: longs, and shorts in stocks swing
                                    # on unseen cases (+3.0%, 77; longs -0.1%, 246). Without it the first run's longs took every place and blocked 163 later ideas
 max_reader_thin_shorts: 4          # own places for shorts in cheap or little traded shares (readers.thin_shorts), half the size: they must not wait behind the longs
 max_theme_positions: 3             # correlated cluster cap
+watch_price_triggers: paper        # "watch, and buy below 5": the price is written down and trades nothing (eight old cases -6.3% against the market, all fired triggers -0.6%). "trade" once 20 finished cases show a gain
 daily_loss_halt_pct: 3.0           # halt new trades for the day past this drawdown
 dry_powder_pct: 15                 # cash kept back for big-tier opportunities
 # One index position against the net exposure of all reader trades (hedge.py). Their edge is against the average stock and three in four

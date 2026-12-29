@@ -149,7 +149,7 @@ def own_store(words: str = "", days: int = 14, finds: bool = True) -> str:
 
 TOOL: dict[str, Any] = {
     "name": "own_store",
-    "description": "What this desk has collected itself in the last weeks, about 3,000 items a day: filings, notices of companies to their exchanges in ten countries, headlines, regulators, forums. Free and instant. "
+    "description": "What this desk has collected itself in the last weeks, about 3,000 items a day: filings, notices of companies to their exchanges in many countries, headlines, regulators, forums. Free and instant. "
                    "Ask it as soon as you have a name, before you search outside: it says when we first heard of it, what else was written about the same name, by somebody who did not see the connection, and whether the desk has had the find already. "
                    "words: ONE or two, ALL must be in the item: the name of a company, a place, a product; never a phrase or a question. In the language the paper would use. "
                    "Many headlines have only a google address that cannot be opened: search the title outside or go to the company's own site. days: up to 30, default 14.",

@@ -10,7 +10,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
-from . import ledger
+from . import ledger, market
 from .cards import date_in
 from .config import get_settings
 from .llm import claude
@@ -34,7 +34,7 @@ Write down what you found, with the web address and the date of each paper. Then
 
 
 class Seen(BaseModel):
-    happened: Literal["yes", "no", "before", "cannot say"]
+    happened: Literal["yes", "no", "before", "cannot say"] = Field(description="did it come true as the event is written (also one that says that something does NOT happen), after the day of writing and by the last day? before = it was so already on the day of writing; cannot say = the notes do not settle it")
     day: str = Field(default="", description="the day on which it happened or was first told, YYYY-MM-DD; empty if it did not or nobody says")
     url: str = Field(default="", description="the web address, exactly as in the notes, of the one page that shows it best")
     why: str = Field(description="what that page says, 40 words at most")
@@ -75,9 +75,10 @@ def run() -> int:
             break
         _day[1] += 1
         try:
-            notes = claude().agent("check_promise", s.explorer_model, SYSTEM, f"Today is {today}.\nCompany: {l['ticker']}\nThe event: {ledger.event(l)}\nWritten down on: {l['flagged']}\nLast day: {l['by']}",
+            ask = f"Today is {today}.\nCompany: {market.name(l['ticker'])} ({l['ticker']})\nThe event: {ledger.event(l)}\nWritten down on: {l['flagged']}\nLast day: {l['by']}"
+            notes = claude().agent("check_promise", s.explorer_model, SYSTEM, ask,
                                    EXPLORER_TOOLS, run_tool, effort="medium", max_turns=min(s.explorer_max_turns, 14), max_searches=min(s.explorer_web_searches, 3), max_fetches=0)
-            got = _checked(claude().parse("check_promise", s.explorer_model, "Fill in the form from these notes. Take over only what they say.", notes[:60000] or "no notes", Seen, max_tokens=4000), notes, l)
+            got = _checked(claude().parse("check_promise", s.explorer_model, "Fill in the form from these notes. Take over only what they say.", f"{ask}\n\nTHE NOTES:\n{notes[:60000] or 'no notes'}", Seen, max_tokens=4000), notes, l)
         except Exception:
             log.exception("could not check the promise of %s", l["id"])
             got = dict(happened="cannot say", day="", url="", why="the search failed")

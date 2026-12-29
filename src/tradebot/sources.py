@@ -6,8 +6,11 @@ from __future__ import annotations
 import hashlib
 import ipaddress
 import logging
+import posixpath
 import re
 import socket
+import string
+import threading
 import time
 import urllib.parse
 import urllib.request
@@ -44,7 +47,126 @@ def public_url(url: str) -> str:
     return urllib.parse.urlunsplit(u._replace(netloc=u.netloc.rpartition("@")[2], query=urllib.parse.urlencode(kept)))
 
 
-def safe_get(url: str, headers: dict[str, str] | None = None, cap: int = 5_000_000, seconds: float = 40) -> httpx.Response:
+class Closed(ValueError):
+    """The owner of the site does not want programs there."""
+
+
+def _lines(name: str) -> tuple[list[tuple[str, str, str]], list[str]]:
+    """A list of addresses in config/sources.yaml as (host, beginning of the path, why), and what cannot be understood in it. One slip of the pen must neither stop every fetch nor open a door
+    without anybody hearing of it: health.py says it."""
+    try:
+        cfg = load_yaml("sources.yaml")
+    except Exception as e:                      # health.py says this one too
+        return [], [f"the file cannot be read ({type(e).__name__})"]
+    if name not in cfg:
+        return [], ["the whole list is missing"]
+    good, bad, lines = [], [], cfg[name] or []
+    for x in lines if isinstance(lines, list) else [lines]:
+        at, why = (x.get("at"), x.get("why")) if isinstance(x, dict) else (x, "")
+        m = re.fullmatch(r"(?:https?://)?(?:\*\.)?([a-z0-9-]+(?:\.[a-z0-9-]+)+)(?::\d+)?(/[^?#\s]*)?", str(at or "").strip().lower())
+        if m:
+            good.append((m[1], m[2] or "/", str(why or "its owner does not want programs there")))
+        else:
+            bad.append(f"line not understood: {str(x)[:100]}")
+    return good, bad
+
+
+def _is_at(url: str, lines: list[tuple[str, str, str]]) -> str:
+    """The reason of the first line that this address falls under, or "". Read as httpx reads it: //report/, %72eport/ and /x/../report/ are all /report/."""
+    try:
+        u = httpx.URL(str(url or "").strip())
+        host, path = f".{u.raw_host.decode().lower().rstrip('.')}", posixpath.normpath(re.sub("/{2,}", "/", u.path or "/")).lower()
+    except Exception:                           # no address at all: whoever opens it finds out
+        return ""
+    return next((why for at, begins, why in lines if host.endswith(f".{at}") and f"{path}/".startswith(begins)), "")
+
+
+def closed(url: str) -> str:
+    """Why no program may ask this address (config/sources.yaml, `closed`), or "" if it may. A copy in an archive (web.archive.org/web/2026/https://...) is as closed as the page."""
+    lines = _lines("closed")[0]
+    copy = re.match(r"\s*\w+://[^/?#]+/(?:[^?#]*/)?(https?):/{1,2}([^/].*)", str(url or ""), re.I)
+    return _is_at(url, lines) or (copy and _is_at(f"{copy[1]}://{copy[2]}", lines)) or ""
+
+
+def not_for_web_fetch() -> dict[str, list[str]]:
+    """For Anthropic's own web_fetch, which opens pages for us from their machines: the sites that are closed as a whole. Nothing else, because a list it does not accept would refuse the whole question."""
+    hosts = sorted({at for at, begins, _ in _lines("closed")[0] if begins == "/"})
+    return {"blocked_domains": hosts} if hosts else {}
+
+
+def closed_faults() -> list[str]:
+    """What health.py has to say about the two lists of addresses."""
+    return [f"`{name}`: {x}" for name in ("closed", "robots_not_asked") for x in _lines(name)[1]]
+
+
+_robots: dict[str, tuple[float, list[tuple[str, bool]]]] = {}
+
+
+def _robot_rules(text: str) -> list[tuple[str, bool]]:
+    """What a robots.txt tells every program, or us by name: (path, allowed). Lines for other programs are none of ours. Python's own reader takes the first line that fits and knows no *,
+    and so shut a paper that is open (cnbctv18.com)."""
+    groups: list[tuple[list[str], list[tuple[str, bool]]]] = []
+    for line in text.lstrip("\ufeff").splitlines()[:20_000]:
+        what, _, value = (x.strip() for x in line.split("#")[0].partition(":"))
+        if (what := what.lower()) == "user-agent":
+            if not groups or groups[-1][1]:
+                groups.append(([], []))
+            groups[-1][0].append(value.lower())
+        elif what in ("allow", "disallow", "crawl-delay") and groups:           # a pause ends the names above it too: "*: ten seconds; GPTBot: nothing" is no ban for all
+            groups[-1][1].append((value if what != "crawl-delay" else "", what == "allow"))
+    ours = [r for names, r in groups if "tradebot" in names] or [r for names, r in groups if "*" in names]
+    return [(urllib.parse.quote(path, safe=string.punctuation), ok) for r in ours for path, ok in r if path]       # /médias as httpx asks for it; what is written as %2F stays that
+
+
+def _fits(rule: str, path: str) -> bool:
+    """* stands for anything, $ for the end. No regular expression: anybody can have written this file."""
+    first, *rest = rule.removesuffix("$").split("*")
+    if not path.startswith(first):
+        return False
+    at = len(first)
+    for i, piece in enumerate(rest):
+        if rule.endswith("$") and i == len(rest) - 1:
+            return path.endswith(piece) and len(path) - len(piece) >= at
+        if (found := path.find(piece, at)) < 0:
+            return False
+        at = found + len(piece)
+    return not rule.endswith("$") or at == len(path)
+
+
+def robots_say_no(url: str) -> bool:
+    """The site's robots.txt asks every program to stay away from this page. Read once a day for each host, in five seconds at most; where there is none, or none can be read, nothing is forbidden.
+    It never raises: a scout's mission must not be lost over it."""
+    try:
+        u = httpx.URL(url)
+        site, now = f"{u.scheme}://{u.netloc.decode()}", time.time()
+        if _is_at(url, _lines("robots_not_asked")[0]):
+            return False
+        at, rules = _robots.get(site, (0.0, []))
+        if now - at > 86400:
+            got: list[list[tuple[str, bool]]] = []
+
+            def ask() -> None:
+                try:
+                    r = safe_get(f"{site}/robots.txt", {"User-Agent": "tradebot research"}, cap=600_000, seconds=5)
+                    if r.status_code == 200:
+                        got.append(_robot_rules(r.text))
+                except Exception as e:
+                    log.info("no robots.txt from %s: %s", u.host, type(e).__name__)
+            asking = threading.Thread(target=ask, daemon=True)      # a name that is not found, or a server that drips, takes longer than any limit of httpx
+            asking.start()
+            asking.join(5)
+            rules = got[0] if got else []
+            if len(_robots) > 2000:
+                _robots.clear()
+            _robots[site] = (now, rules)
+        path = u.raw_path.decode()
+        return not max(((len(rule), ok) for rule, ok in rules if _fits(rule, path)), default=(0, True))[1]      # the longest line counts
+    except Exception as e:
+        log.warning("robots.txt for %.100s: %s", url, type(e).__name__)
+        return False
+
+
+def safe_get(url: str, headers: dict[str, str] | None = None, cap: int = 5_000_000, seconds: float = 40, robots: bool = False) -> httpx.Response:
     """For every address that a page, a model or a person names. Pages can say anything, so no redirect may lead into this machine or its
     network (169.254.169.254 hands a server's settings to whoever asks), and nothing endless may fill the memory or hold the thread."""
     end = time.monotonic() + seconds
@@ -53,6 +175,10 @@ def safe_get(url: str, headers: dict[str, str] | None = None, cap: int = 5_000_0
         u = httpx.URL(url)
         if u.scheme not in ("http", "https") or not u.host:
             raise ValueError("only http and https addresses")
+        if why := closed(url):          # asked at every step: a redirect can lead there too
+            raise Closed(f"this page of {u.host} is closed to programs: {why}")
+        if robots and robots_say_no(url):
+            raise Closed(f"this page of {u.host} is closed to programs: its robots.txt asks them all to stay away")
         _public(u.host, _addresses(u.host, u.port or (443 if u.scheme == "https" else 80)))
         with httpx.stream("GET", url, headers=headers, cookies=jar, timeout=max(1.0, min(20.0, end - time.monotonic())), follow_redirects=False) as r:
             wire = r.extensions.get("network_stream")
@@ -78,6 +204,8 @@ def add(kind: str, key: str, name: str = "", tier: int = 3, ticker: str | None =
     if kind not in KINDS:
         return f"Unknown kind {kind}. Use one of: {', '.join(KINDS)}"
     key = key.strip()
+    if kind in ("rss", "web_page") and (why := closed(key)):
+        return f"Not watched, its owner does not want programs there: {key} ({why})"
     name = name or urllib.parse.urlparse(key).hostname or key[:120]         # not the whole address: it can hold a password, and names are published
     with session() as db:
         row = db.scalars(select(Source).where(Source.kind == kind, Source.key == key)).first()

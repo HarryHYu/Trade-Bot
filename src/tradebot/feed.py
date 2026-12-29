@@ -352,6 +352,53 @@ def status() -> dict[str, Any]:
     return out
 
 
+# The state of the paper account. Only these, by name: nothing else of the KV table may reach a public branch.
+BOOK_KEYS = ("sim_cash", "sim_reset_day", "sim_reset_at", "sim_splits", "sim_ex_days", "sim_borrow_date", "sim_borrow_paid", "sim_borrow_closed", "sim_dividend_date", "sim_dividends",
+             "sim_last_equity", "sim_last_equity_date", "sim_equity_now", "halted", "research_paused", "rules_todo", "orders_checked_from", "hk_unlock_seen", "hk_dividends_seen")
+META_KEYS = ("source", "rule", "exits", "time_stop_days", "out", "first", "enter", "entry_limit", "swing", "thin_short", "max_borrow_fee_pct", "min_available", "armed_fired", "order_checked",
+             "claim", "no_prediction", "opened_as", "fast", "full_diligence_done", "earnings_prediction")
+
+
+def books() -> dict[str, Any]:
+    """Everything the paper account is, so that it can be rebuilt when the database is lost (restore_books). Read in one transaction."""
+    from .db import KV, Prediction
+    from .simbroker import SimOrder, SimPosition
+    # What is empty is left out: written back as a null, an idea without an outcome would count as one that has its outcome. Who approved an order goes by a Telegram number.
+    row = lambda x: {c.name: v.partition(":")[0] if c.name == "decided_by" else v for c in x.__table__.columns if (v := getattr(x, c.name)) is not None}
+    newest = lambda t: t.id == select(func.max(t.id)).scalar_subquery()          # or the next one gets a number that the ledger and old orders already know
+    with session() as db:
+        db.connection().exec_driver_sql("BEGIN")             # or cash and holdings could be from either side of a sale
+        props = db.scalars(select(Proposal).order_by(Proposal.id)).all()
+        live = {p.thesis_id for p in props if p.state in ("proposed", "approved", "submitted", "filled")} | {int(k) for k in rules_todo(db)}
+        # The rules know by the ideas of the last weeks what they have traded already: without those a trade that is over would be made again.
+        theses = db.scalars(select(Thesis).where(Thesis.id.in_(live) | newest(Thesis) | (Thesis.opened_at >= utcnow() - dt.timedelta(days=60)) & Thesis.tier.not_in(("watch", "none")))).all()
+        over = lambda x: {} if x.id in live or x.tier == "watch" else {"mechanism": "", "summary": "", "checks": [], "catalysts": [], "kill_criteria": []}
+        return {"at": utcnow(), "kv": {x.key: x.value for x in db.scalars(select(KV).where(KV.key.in_(BOOK_KEYS)))},
+                "positions": [row(x) for x in db.scalars(select(SimPosition))],
+                "orders": [row(x) for x in db.scalars(select(SimOrder))],
+                "proposals": [row(x) | {"rationale": ""} for x in props],
+                "predictions": [row(x) | {"payload": {k: v for k, v in (x.payload or {}).items() if k != "note"}} for x in db.scalars(select(Prediction).where((Prediction.stage != "scored") | newest(Prediction)))],
+                "theses": [row(x) | {"evidence": [], "situation_snapshot": "", "meta": {k: v for k, v in (x.meta or {}).items() if k in META_KEYS}} | over(x) for x in theses]}
+
+
+def restore_books(data: dict[str, Any]) -> None:
+    """Into a new, empty database (the bot stopped): raw/books.json of the desk-raw branch."""
+    from .db import KV, Prediction
+    from .simbroker import SimOrder, SimPosition
+    with session() as db:
+        if db.scalar(select(func.count()).select_from(SimOrder)) or db.scalar(select(func.count()).select_from(Proposal)):
+            raise RuntimeError("this database has trades of its own: restore only into a new one")
+        for key, value in data["kv"].items():
+            db.merge(KV(key=key, value=value))
+        for name, table in (("theses", Thesis), ("predictions", Prediction), ("proposals", Proposal), ("positions", SimPosition), ("orders", SimOrder)):
+            for r in data[name]:
+                for c in table.__table__.columns:
+                    kind = c.type.python_type if c.name in r and r[c.name] is not None else None
+                    if kind in (dt.datetime, dt.date):
+                        r = r | {c.name: kind.fromisoformat(r[c.name])}
+                db.merge(table(**r))
+
+
 def export_status() -> None:
     if get_settings().github_feed_token:
         files: dict[str, str | bytes] = {"status.json": _j(status())}
@@ -359,4 +406,9 @@ def export_status() -> None:
             files["waiting.json"] = _cards(db, utcnow() - dt.timedelta(days=5), Card.status == "ready")      # every find nobody has read yet: the bot makes 160 a day and can pay for 24
             if utcnow().hour % 6 == 1 and utcnow().minute < 30:       # the finds of two days, four times a day: whoever reviews them need not wait for the nightly bundle
                 files["cards.json"] = _cards(db, utcnow() - dt.timedelta(days=2))
+        if get_settings().broker == "sim":
+            try:                        # the status must go out all the same
+                files["books.json"] = _line(books(), separators=(",", ":")) + "\n"      # it goes out whole 48 times a day: every blank counts
+            except Exception:
+                log.exception("the books could not be read")
         push(files, f"Status {utcnow():%Y-%m-%d %H:%M} UTC", RAW_BRANCH, "raw")

@@ -9,10 +9,12 @@ import pytest
 
 os.environ.setdefault("NOTES_DIR", tempfile.mkdtemp())        # what the bot writes down must not land in the checkout
 
-from tradebot import borrow, cash, company, ledger, market, simbroker, telegram
+from tradebot import borrow, cash, company, ledger, market, simbroker, sources, telegram
 
 REAL_SPLITS = market.splits
 REAL_CASH = cash.look
+REAL_CLOSED = sources.closed
+REAL_ROBOTS = sources.robots_say_no
 REAL_LEDGER_DIR = ledger._dir
 CHECKOUT = Path(__file__).parent.parent / "ledger"
 
@@ -34,6 +36,13 @@ def no_network():
             m.setattr(x, "time", types.SimpleNamespace(time=time.time, sleep=lambda s: None))           # their pauses between tries took a minute of every run
         m.setattr(company, "_kept", {})
         yield
+
+
+@pytest.fixture(autouse=True)
+def every_door_open(monkeypatch):
+    """The tests of how a list is read stay valid when its owner shuts it to programs; test_closed.py looks at the real list."""
+    monkeypatch.setattr(sources, "closed", lambda url: "")
+    monkeypatch.setattr(sources, "robots_say_no", lambda url: False)
 
 
 @pytest.fixture(autouse=True)

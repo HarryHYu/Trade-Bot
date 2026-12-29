@@ -22,6 +22,7 @@ def desk(tmp_path, monkeypatch):
     monkeypatch.setattr(readers, "_backdrop", lambda: "flat")
     monkeypatch.setattr(cards, "_dead", lambda text: False)
     monkeypatch.setattr(cards, "_by_now", lambda most: most)
+    monkeypatch.setattr("tradebot.simbroker.next_start", lambda s, now=None: None)          # or what is asked would hang on the hour at which the tests run
     monkeypatch.setattr(cards.budget, "left", lambda g=None: 5.0)
     monkeypatch.setattr(ledger, "reject", lambda tk, d, stage, why, idea, **k: log["rejects"].append((tk, d, stage, why, k)))
     monkeypatch.setattr(recorder, "on_thesis", lambda tid: None)

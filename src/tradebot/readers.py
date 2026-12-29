@@ -1,7 +1,7 @@
 """Two independent readers. Each sees the same short packet (the idea, the item itself, headlines, prices) and says long or
 short, how likely, and whether it would trade at the next open. Only ideas where both would trade the same way become a
 (small) thesis. This is the exact set-up of the December 2026 blind replay (knowledge/replay/2026-12): same packet, same
-prompt, same questions, so live results can be compared with the test. No web search: a read costs a few cents, so every
+prompt, same questions, so live results can be compared with the test (since 29 December 2026 the packet also says when the item came out). No web search: a read costs a few cents, so every
 tradable idea of the day gets one instead of the three or four that a full research run can afford."""
 from __future__ import annotations
 
@@ -23,12 +23,13 @@ from sqlalchemy import or_
 from . import borrow, budget
 from .config import get_settings, load_yaml
 from .db import Decision, Item, Lead, Proposal, Thesis, kv_get, kv_set, log_decision, rules_todo, select, session, utcnow
-from .llm import claude
+from .llm import claude, outage
 
 log = logging.getLogger(__name__)
 RUNS = ((2, 25), (8, 40), (12, 10), (16, 50))       # New York time: before Europe opens, before the US open, midday and after the close
 LATE = dt.timedelta(minutes=90)                     # a run missed by a restart is made up for this long
 _busy, _STARTED = threading.Lock(), utcnow()
+_down = threading.Event()                           # the AI service did not take a question of the last run
 
 SYSTEM = """You trade a paper account that lives on short moves, holding days to about three weeks, long or short.
 You get up to 6 cases. Judge each on its own, as of its DECISION TIME. The idea text was written by cheaper models and can be
@@ -53,7 +54,9 @@ SHOULD = ("what somebody will SEE if the reason is right and would NOT see if it
 FAILS = "the event that would show the REASON was wrong: who does, says or publishes what. Not this share's price, the stop takes care of that. Under 30 words"
 _MOVES = r"clos\w+|close|trad\w+|fall\w*|fell|drops?|dropp\w+|ris\w+|rall\w+|rebound\w*|bounc\w+|reclaim\w*|holds?|holding|stays?|breaks?|clears?|gains?|loses?|outperform\w*|beats?|lags?|slips?|slides?|sinks?"
 _PRICE = re.compile(rf"(?i)\b(?:{_MOVES})\b.{{0,40}}?(?:\b(?:below|above|under|over|back to|past|at least)\b|[$€£¥%]|\d)|\b(?:stock|shares?|price)\b.{{0,30}}?\b(?:{_MOVES})\b")
-_STAKE = re.compile(r"(?i)\b(?:holds?|holding|owns?|raises?|builds?|lifts?|cuts?|trims?)\b.{0,30}?(?:%|\bper cent\b|\bpercent\b).{0,12}?\b(?:of|in|stake)\b|\bstakes?\b.{0,25}?(?:%|\bper cent\b|\bpercent\b)|\b13[DG]\b")      # "Engine holds over 10% of the company" is no price
+_STAKE = re.compile(r"(?i)\b(?:holds?|holding|owns?|raises?|builds?|lifts?|cuts?|trims?)\b.{0,30}?(?:%|\bper cent\b|\bpercent\b).{0,12}?\b(?:of|in|stake)\b|\bstakes?\b.{0,25}?(?:%|\bper cent\b|\bpercent\b)|\b13[DG]\b|\bfinancial close\b")      # "Engine holds over 10% of the company" is no price, nor is "financial close of the $4.8B loan"
+_FIGURE = re.compile(r"(?i)^(?!\W*(?:after|on|upon|despite|following|with|once|when)\b).*\b(?:sales|revenues?|profits?|earnings|margins?|orders?|exports?|imports?|deliver(?:y|ies)|registrations?|shipments?|transits?|"
+                     r"traffic|production|output|inventor(?:y|ies)|bookings?|arrivals?|passengers?|players?|rates?|prices)\b(?:(?!\b(?:it|stock|shares?|price)\b).)*$")          # before the verb: "December exports rise under 60%"
 _TAIL = re.compile(r"(?i)^(?:and |but )?(?:eras|show|confirm|prov|mean|signal|suggest|leav)\w*\b|^(?:which|that|would|despite|on|by|with|before|within|without|then|so)\b")
 
 
@@ -61,7 +64,7 @@ def price_only(text: str) -> bool:
     """Does this name nothing but the share's own price? "It closes below $25.50, or fails to reclaim 27.5"."""
     parts = [p.strip() for p in re.split(r"[;,.](?!\d)|\bor\b", re.sub(r"(?i)\b(?:right|wrong|confirmed|disproved) if\b|\(right\)|\(wrong\)", "", text))]
     parts = [p for p in parts if len(p.split()) > 2 and not _TAIL.match(p)]
-    return bool(parts) and all(_PRICE.search(p) and not _STAKE.search(p) for p in parts)
+    return bool(parts) and all((m := _PRICE.search(p)) and not _STAKE.search(p) and not _FIGURE.match(p[:m.start() + 5]) for p in parts)
 
 
 _NOTHING = re.compile(r"(?i)^\W*no\b|\b(?:announce|report|name|file|disclose|publishe|sign|release|win|get)s?\s+(?:no|nothing)\b")
@@ -138,6 +141,9 @@ def _headlines(name: str, ticker: str, n: int = 28) -> list[str]:
     nm = re.sub(r",?\s+(Inc|Corp|Corporation|Ltd|Limited|plc|PLC|N\.V|S\.A|SE|AG|Co|Company|Holdings?)\.?(?=\s|$|,)", "", name or ticker).strip(" .,")
     q = f'"{nm}" {"shares" if "." in ticker else "stock"} when:21d'
     url = "https://news.google.com/rss/search?" + urllib.parse.urlencode({"q": q, "hl": "en-US", "gl": "US", "ceid": "US:en"})
+    from .sources import closed
+    if closed(url):
+        return []
     r = httpx.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=20, follow_redirects=True)
     e = [(x.published_parsed, x.title) for x in feedparser.parse(r.text).entries if x.get("published_parsed")]
     return [f"- {t.tm_year}-{t.tm_mon:02d}-{t.tm_mday:02d} {h[:170]}" for t, h in sorted(e, key=lambda x: x[0])[-n:]]
@@ -167,6 +173,17 @@ def quote(ticker: str) -> tuple[list[dict[str, Any]], dict[str, Any]] | None:
     return b, dict(ticker=ticker, price_usd=cl[-1] * fx, dv=dv, sessions=len(b), swing=round(st.stdev(rets[-60:]) * 100, 1), **({"cheap": True} if cheap else {}))
 
 
+def told(item: Item) -> str:
+    """When a paper came out, or since when we have had it. Until 29 December 2026 neither reader was told, and read last week's story as this morning's."""
+    at = item.published_at
+    if at is None:
+        return f"day of publication not known, seen by us on {item.observed_at or utcnow():%Y-%m-%d %H:%M} UTC, may be older"
+    return f"published {at:%Y-%m-%d %H:%M} UTC" if at.time() != dt.time() else f"published {at:%Y-%m-%d}, hour not known"          # a bare date is stored as midnight
+
+
+FRESH = "The question is whether the market has already had time to react to it: count the sessions since then."
+
+
 def packet(cid: str, ticker: str, lead: Lead, item: Item) -> tuple[str, dict[str, Any]] | None:
     """The case text, or None when the security cannot be traded sensibly."""
     from . import market
@@ -178,7 +195,7 @@ def packet(cid: str, ticker: str, lead: Lead, item: Item) -> tuple[str, dict[str
     L = [f"CASE {cid}  {ticker}  {name}", f"DECISION TIME: {utcnow():%Y-%m-%d %H:%M} UTC.", "",
          "IDEAS THE DESK HAD ON FILE (unverified; written by cheaper models):",
          f"- [{lead.created_at:%Y-%m-%d}] {lead.theme} Reader's note: {lead.summary} (their lean: {lean})",
-         f"\nTHE ITEM ITSELF ({item.source}): {item.title}", (item.text or "")[:4500]]
+         f"\nTHE ITEM ITSELF ({item.source}, {told(item)}): {item.title}", FRESH, (item.text or "")[:4500]]
     return "\n".join(L + tape(ticker, name, *q)), q[1]
 
 
@@ -194,10 +211,11 @@ def tape(ticker: str, name: str, b: list[dict[str, Any]], info: dict[str, Any]) 
         L += _headlines(name, ticker) or ["- none found"]
     except Exception:
         L.append("- none found")
-    v = [x["v"] for x in b]
-    L.append(f"\nPRICES (last completed session {b[-1]['t']:%Y-%m-%d}): close {cl[-1]:.4g}; 1d {pct(cl[-2], cl[-1])}, 5d {pct(cl[-6], cl[-1])}, "
-             f"20d {pct(cl[-21], cl[-1])}, " + (f"60d {pct(cl[-61], cl[-1])}; 1y range" if len(cl) > 60 else f"first traded {len(cl)} sessions ago at {cl[0]:.4g}; range since")
-             + f" {min(cl):.4g}-{max(cl):.4g}")
+    v, px, day = [x["v"] for x in b], facts.px, lambda x: facts.day_of(ticker, x["t"])
+    own = f" in its own currency (${info['price_usd']:.4g})" if "." in ticker and "price_usd" in info else ""
+    L.append(f"\nPRICES (last completed session {day(b[-1]):%Y-%m-%d}): close {px(cl[-1])}{own}; 1d {pct(cl[-2], cl[-1])}, 5d {pct(cl[-6], cl[-1])}, "
+             f"20d {pct(cl[-21], cl[-1])}, " + (f"60d {pct(cl[-61], cl[-1])}; 1y range" if len(cl) > 60 else f"first traded {len(cl)} sessions ago at {px(cl[0])}; range since")
+             + f" {px(min(cl))}-{px(max(cl))}")
     L.append(f"Daily volatility {st.stdev(rets[-60:]) * 100:.1f}%, ATR {st.mean(tr[-14:]) / cl[-1] * 100:.1f}% of price, volume last/20d avg "
              f"{v[-1] / max(1, st.mean(v[-20:])):.1f}x, traded value ~${dv / 1e6:.1f}M/day")
     ix = ledger.benchmark_for(ticker)
@@ -207,17 +225,17 @@ def tape(ticker: str, name: str, b: list[dict[str, Any]], info: dict[str, Any]) 
     except Exception:
         pass
     L += [f"WARNING (looked up by code): {f}" for f in facts.no_buy(ticker)]
-    L.append("Last 25 closes: " + " ".join(f"{x['t']:%m-%d}:{x['c']:.4g}" for x in b[-25:]))
+    L.append("Last 25 closes: " + " ".join(f"{day(x):%m-%d}:{px(x['c'])}" for x in b[-25:]))
     return L
 
 
 def _backdrop() -> str:
-    from . import market
+    from . import facts, market
     out = []
     for s in ("QQQ", "SMH", "^VIX", "^TNX", "CL=F", "BTC-USD"):
         try:
             c = [x["c"] for x in market.bars(s, "1mo")]
-            out.append(f"{s} {c[-1]:.4g} (5d {(c[-1] / c[-6] - 1) * 100:+.1f}%)")
+            out.append(f"{s} {facts.px(c[-1])} (5d {(c[-1] / c[-6] - 1) * 100:+.1f}%)")
         except Exception:
             continue
     return "Market backdrop: " + ", ".join(out)
@@ -230,8 +248,8 @@ def _pool(room: int) -> list[tuple[int, str]]:
     old = utcnow() - dt.timedelta(days=c["dedupe_days"])
     with session() as db:
         seen = {k: v for k, v in (kv_get_json(db, "readers_seen") or {}).items() if v >= old.isoformat()}
-        from .execution import LIVE
-        held = set(db.scalars(select(Proposal.symbol).where(Proposal.state.in_(LIVE))))   # not open theses: those outlive their trades
+        from .execution import staying
+        held = staying(db)                          # not open theses: those outlive their trades
     first = _wild(since, held | set(seen), min(c.get("wild_per_run", 0), room))
     first += _wild(since, held | set(seen) | {tk for _, tk in first}, min(c.get("wild_news_per_run", 0), room - len(first)), news=True)
     with session() as db:
@@ -412,6 +430,11 @@ def overdue() -> bool:
     return bool(_cfg()["enabled"]) and not _busy.locked() and (_missed() or bool(_left_over()))
 
 
+def refused() -> bool:
+    """The last run fell into an outage and nobody answered: again, until LATE."""
+    return _down.is_set() and not _busy.locked() and _missed()
+
+
 def run() -> list[int]:
     """Read the best new ideas twice. Returns ids of theses that need an order."""
     if not _busy.acquire(blocking=False):       # the run made up for after a start is still going
@@ -428,19 +451,30 @@ def _finished() -> None:
         kv_set(db, "readers_done", utcnow().isoformat())
 
 
+HALF = dt.timedelta(hours=10)                       # from the evening's run to the one before Europe opens
+
+
+def _halves(db: Any) -> dict[str, dict[str, Any]]:
+    """Leads that only one of the two has read, with his reading: it is paid for, and only the other one is asked in the next run. By then prices have moved on, so it does not last longer than that."""
+    return {k: v for k, v in (kv_get_json(db, "readers_half") or {}).items() if v["at"] >= (utcnow() - HALF).isoformat()}
+
+
 def _run() -> list[int]:
     c, s = _cfg(), get_settings()
     if not c["enabled"] or budget.left("readers") <= 0:
         return []
     day = f"readers_used:{utcnow():%Y-%m-%d}"
     with session() as db:
-        used = int(kv_get(db, day, "0"))
-    room = min(c["max_per_run"], c["max_per_day"] - used)
+        used, half = int(kv_get(db, day, "0")), _halves(db)
+    free = max(c["max_per_day"] - used, 0)
+    room = min(c["max_per_run"], free + len(half))      # a half read one has had its place among the day's
     cases: dict[str, tuple[int, str, dict[str, Any]]] = {}
     looked: list[str] = []
-    for lid, tk in _pool(room) if room > 0 else []:
+    for lid, tk in sorted(_pool(room), key=lambda x: str(x[0]) not in half) if room > 0 else []:         # what was half read goes first, or it was paid for in vain
         if len(cases) >= room:
             break
+        if str(lid) not in half and sum(str(x[0]) not in half for x in cases.values()) >= free:
+            continue
         with session() as db:
             lead = db.get(Lead, lid)
             item = db.get(Item, lead.item_id)
@@ -461,28 +495,42 @@ def _run() -> list[int]:
     back = _backdrop()
     borrow.table()                                      # fetched here, so that nobody waits for it with the database open
     batches = [ids[i:i + c["batch"]] for i in range(0, len(ids), c["batch"])]
-    jobs = [(which, b) for b in batches for which in ("a", "b")]
+    got: dict[str, dict[str, Read]] = {"a": {}, "b": {}}
+    for cid, (lid, _, _) in cases.items():
+        for which in got.keys() & half.get(str(lid), {}).keys():
+            try:
+                got[which][cid] = Read.model_validate(half[str(lid)][which])
+            except ValueError:                          # the form has changed since
+                log.info("the reading of lead %s is of another form", lid)
+    jobs = [(which, some) for b in batches for which in ("a", "b") if (some := [i for i in b if i not in got[which]])]
 
     def read(job: tuple[str, list[str]]) -> tuple[str, list[Read]]:
         which, b = job
         # The second reader gets the cases in the opposite order, so the two reads share no position effects.
         text = ("\n" + "#" * 60 + "\n").join(cases[i][1] + "\n" + back for i in (b if which == "a" else b[::-1]))
-        want, have = set(b), {}
+        want, have, why = set(b), {}, None
         for model in (s.reader_model, s.reader_model, s.research_model):   # one retry, then the ordinary research model
             try:
                 have |= {r.id: r for r in claude().parse(f"reader_{which}", model, SYSTEM, text, Reads, effort=s.research_effort,
                                                          max_tokens=24000).cases if r.id in want and r.id not in have}
-            except Exception:
+                why = None
+            except Exception as e:
+                why = e
                 log.exception("reader %s failed on %s", which, model)
             if want <= set(have):
                 break
+        if why is not None and outage(why):         # the last word counts: refused once and then cut off twice is paid for, and would be again every quarter of an hour
+            _down.set()
         return which, list(have.values())
-    got: dict[str, dict[str, Read]] = {"a": {}, "b": {}}
+    _down.clear()
+    answered = False                                    # in this run: a reading kept from the last one does not show that anybody answers now
     with ThreadPoolExecutor(4) as ex:
         for which, reads in ex.map(read, jobs):
             got[which] |= {r.id: r for r in reads if r.id in cases}
-    with session() as db:
-        kv_set(db, day, str(used + len(cases)))
+            answered = answered or bool(reads)
+    if answered or not _down.is_set():                  # what nobody took is not read: six tries in an outage would use up the day's places
+        with session() as db:
+            kv_set(db, day, str(used + sum(str(lid) not in half for lid, _, _ in cases.values())))         # a half read one has had its place
     _mark_seen(looked)
     made, after = [], []
     # First everything that was paid for goes on file, each case in one write with its mark as seen; what asks for prices comes after.
@@ -490,6 +538,10 @@ def _run() -> list[int]:
         a, b = got["a"].get(cid), got["b"].get(cid)
         try:
             with session() as db:
+                keep = {k: v for k, v in _halves(db).items() if k != str(lid)}
+                if one := a or b if a is None or b is None else None:
+                    keep[str(lid)] = {"at": half.get(str(lid), {}).get("at") or utcnow().isoformat(), "a" if a else "b": one.model_dump()}
+                kv_set(db, "readers_half", json.dumps(keep))
                 if a is None or b is None:              # not read twice: it stays in the pool for the next run
                     log_decision(db, "read_missing", lid, ticker=info["ticker"], have="a" if a else "b" if b else "none")
                     continue
@@ -503,7 +555,7 @@ def _run() -> list[int]:
         if ok:
             made.append(tid)
         after.append((lid, info["ticker"], a, b, tid, why))
-    if got["a"] or got["b"]:                            # with the API down, a restart may try again
+    if answered:                                        # with the API down, a restart may try again
         _finished()
     from . import ledger, recorder
     for lid, tk, a, b, tid, why in after:

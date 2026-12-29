@@ -51,13 +51,15 @@ def store(items: Iterable[dict[str, Any]]) -> int:
 
 
 def rss(feeds: list[dict[str, Any]]) -> int:
-    from .sources import safe_get
+    from .sources import closed, safe_get
     out: list[dict[str, Any]] = []
     failed: dict[str, int] = {}
     with session() as db:
         known = set(json.loads(kv_get(db, "searches_known", "[]")))
     asked, before = set(), utcnow() - dt.timedelta(hours=SEARCH_BEGINS)
     for f in feeds:
+        if closed(f["url"]):                    # no failure: it must not silence other feeds of the same site, nor fill the log
+            continue
         host = urlparse(f["url"]).netloc
         if failed.get(host, 0) >= 3:            # most feeds are searches at one address: when it is down, do not ask it eighty times
             continue
@@ -196,7 +198,8 @@ def fda_letters() -> int:
 
 def roblox_games(universe_ids: list[int]) -> int:
     """Concurrent players per game. One item per poll, so velocity is a time series in the DB."""
-    if not universe_ids:
+    from .sources import closed
+    if not universe_ids or closed("https://games.roblox.com/v1/games"):
         return 0
     r = httpx.get("https://games.roblox.com/v1/games",
                   params={"universeIds": ",".join(map(str, universe_ids))}, timeout=30)
@@ -211,9 +214,24 @@ def roblox_games(universe_ids: list[int]) -> int:
     return store(out)
 
 
+_asked_in: dict[str, str] = {}
+
+
+def _once_an_hour(what: str, url: str) -> bool:
+    """One line an hour is kept of these counts, and until 29 December 2026 they were asked for six times an hour, up to forty pages each time."""
+    from .sources import closed
+    hour = f"{utcnow():%Y%m%d%H}"
+    if closed(url) or _asked_in.get(what) == hour:
+        return False
+    _asked_in[what] = hour
+    return True
+
+
 def roblox_charts(pages: int = 20) -> int:
     """Roblox explore charts: 'top-earning' (ranked by Robux spent in the last 7 days) and 'top-playing-now'.
     One snapshot item per chart per hour, so spend concentration and new-game share become time series."""
+    if not _once_an_hour("roblox_charts", "https://apis.roblox.com/explore-api/"):
+        return 0
     now = dt.datetime.now(dt.UTC).replace(tzinfo=None)
     out = []
     with httpx.Client(headers={"User-Agent": "Mozilla/5.0"}, timeout=30) as c:
@@ -238,6 +256,8 @@ def roblox_charts(pages: int = 20) -> int:
 def steam_players(apps: list[dict[str, Any]]) -> int:
     """Live concurrent players per Steam game, one item per poll, so retention is a time series.
     Free, no key. Pair each game with the listed company that earns from it."""
+    if not _once_an_hour("steam", "https://api.steampowered.com/"):
+        return 0
     now = dt.datetime.now(dt.UTC).replace(tzinfo=None)
     out = []
     with httpx.Client(timeout=20) as c:
@@ -283,6 +303,7 @@ def run_all() -> dict[str, int]:
         except Exception as e:
             log.warning("collector %s failed: %s", name, e)
             counts[name] = -1
+            _asked_in.pop(name, None)           # that hour has no count yet: again in ten minutes, as before
     return counts
 
 
@@ -291,7 +312,9 @@ _FAILED: dict[int, tuple[int, dt.datetime]] = {}
 
 def _safe_page(s):
     """A page that failed three times in a row is asked again only every six hours: some sites refuse programs, and three such pages were asked 144 times a day each."""
-    from .sources import fetch_web_page
+    from .sources import closed, fetch_web_page
+    if closed(s.key):
+        return None
     n, at = _FAILED.get(s.id, (0, utcnow()))
     if n >= 3 and utcnow() - at < dt.timedelta(hours=6):
         return None
