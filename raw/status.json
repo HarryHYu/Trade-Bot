@@ -1,50 +1,50 @@
 {
- "at": "2026-12-30T06:03:45",
+ "at": "2026-12-30T06:33:45",
  "started": "2026-12-29T09:31:45",
  "code": "6e7d29c41a",
  "items_24h": {
-  "notices/KR": 408,
+  "notices/KR": 413,
   "news/consumer-heat": 248,
   "notices/HK": 239,
   "news/supply-shocks": 183,
-  "news/oil-supply": 125,
-  "news/recalls": 124,
-  "news/cyber": 119,
-  "notices/TW": 111,
-  "news/chips": 109,
-  "news/Trump Media at-the-market": 102,
-  "news/datacenters": 91,
-  "news/Trump Media offering": 88,
+  "news/oil-supply": 127,
+  "news/recalls": 125,
+  "news/cyber": 116,
+  "notices/TW": 113,
+  "news/chips": 104,
+  "news/Trump Media at-the-market": 98,
+  "news/datacenters": 89,
+  "news/Trump Media offering": 86,
   "news/collapses": 75,
-  "gnews-oil": 73,
+  "gnews-oil": 71,
   "news/trade-rules": 69,
-  "news/animal-disease": 64,
-  "news/Trump Media bitcoin sold": 63,
-  "news/plant-outages": 57,
-  "news/Hormuz LNG tanker": 55,
-  "news/strikes": 55,
+  "news/animal-disease": 63,
+  "news/plant-outages": 55,
   "notices/GB": 55,
-  "news/FOMC December 9 hike": 54,
-  "news/Hormuz agreement Iran": 52,
-  "news/box-office": 49,
-  "reuters-business": 49
+  "news/Hormuz agreement Iran": 54,
+  "news/strikes": 54,
+  "news/FOMC December 9 hike": 53,
+  "news/Hormuz LNG tanker": 52,
+  "news/activists": 48,
+  "news/box-office": 48,
+  "reuters-business": 48
  },
  "leads_24h": {
-  "analysis/reviewed": 18,
+  "analysis/reviewed": 20,
   "data/reviewed": 5,
   "emergency/dismissed": 1,
   "emergency/watch": 1,
   "evaluated/dismissed": 7,
   "evaluated/filtered": 7,
-  "evaluated/new": 7,
+  "evaluated/new": 8,
   "evaluated/watch": 2,
   "filing/reviewed": 12,
   "news/reviewed": 6,
-  "official/new": 1,
-  "official/reviewed": 174,
+  "official/new": 2,
+  "official/reviewed": 172,
   "recap_or_promo/reviewed": 20,
   "rumour/reviewed": 40,
-  "witness/reviewed": 5
+  "witness/reviewed": 6
  },
  "decisions_24h": {
   "armed": 4,
@@ -58,7 +58,6 @@
   "emergency_check": 4,
   "evaluated": 47,
   "fast_lane": 2,
-  "inbox_imported": 1,
   "lead_dismissed": 8,
   "looked_back": 6,
   "plain_words": 1,
@@ -89,7 +88,7 @@
   ],
   "evaluate": [
    47,
-   2.013
+   2.036
   ],
   "evaluate_emergency": [
    4,
@@ -156,55 +155,56 @@
    0.124
   ],
   "triage": [
-   5419,
-   1.604
+   5205,
+   1.55
   ]
  },
  "items_1h": {
-  "notices/KR": 40,
-  "news/UKMTO tanker struck": 5,
-  "news/Oracle OpenAI contract": 4,
-  "news/oil-supply": 4,
-  "news/recalls": 4,
+  "notices/KR": 48,
+  "notices/TW": 41,
+  "news/oil-supply": 10,
+  "news/Hormuz agreement Iran": 5,
+  "news/recalls": 5,
+  "news/chips": 4,
+  "news/FOMC December 9 hike": 3,
+  "news/Hormuz agreement signed": 3,
+  "news/Oman Iran Hormuz deal reached": 3,
   "news/cyber": 3,
-  "news/supply-shocks": 3,
-  "news/takeovers": 3,
   "news/trade-rules": 3,
-  "news/Bloom Energy Oracle": 2,
-  "news/FOMC December 9 hike": 2,
-  "news/Hormuz agreement Iran": 2,
-  "news/Iran Oman Hormuz talks": 2,
-  "news/Nebius proposed offering": 2,
+  "notices/JP": 3,
+  "news/IREN financing": 2,
+  "news/Nebius prepayment financing": 2,
   "news/Nvidia Taiwan export shipments": 2,
-  "news/Trump Media bitcoin sold": 2,
-  "news/animal-disease": 2,
+  "news/Oracle OpenAI contract": 2,
+  "news/UKMTO tanker struck": 2,
   "news/biotech": 2,
-  "news/collapses": 2,
   "news/consumer-heat": 2,
   "news/contracts": 2,
+  "news/supply-shocks": 2,
+  "notices/NORDIC": 2,
+  "evaluator": 1,
   "gnews-oil": 1,
-  "news/Affle Perion acquisition closing": 1,
-  "news/CVR Energy Icahn shares sale": 1,
-  "news/Core Scientific common stock offering": 1
+  "news/Bloom Energy Oracle": 1
  },
  "leads_1h": {
-  "official/new": 1,
-  "official/reviewed": 2,
-  "rumour/reviewed": 2
+  "analysis/reviewed": 2,
+  "evaluated/new": 1,
+  "official/new": 2,
+  "official/reviewed": 17,
+  "witness/reviewed": 1
  },
  "decisions_1h": {
-  "card_joined": 1,
   "card_made": 1,
   "evaluated": 2
  },
  "spend_1h": {
   "evaluate": [
    2,
-   0.053
+   0.106
   ],
   "triage": [
-   120,
-   0.038
+   203,
+   0.076
   ]
  },
  "untriaged": 0,
@@ -213,8 +213,8 @@
  },
  "missions_waiting": 6,
  "opus_queue": {
-  "waiting": 7,
-  "oldest_hours": 16.6,
+  "waiting": 8,
+  "oldest_hours": 17.1,
   "in_work": 0
  },
  "health": {},
@@ -524,10 +524,10 @@
  ],
  "allowance_usd": {
   "day": 30.43,
-  "left": 23.49,
+  "left": 23.36,
   "readers": 9.13,
   "explore": 6.06,
-  "evaluate": 2.28,
+  "evaluate": 2.19,
   "research": 3.84,
   "review": 0.91
  },
@@ -571,17 +571,18 @@
  },
  "disk_free_gb": 88.3,
  "errors_since_start": {
-  "tradebot.collectors.rss:74 WARNING": 829,
-  "tradebot.collectors._safe_page:327 WARNING": 20,
+  "tradebot.collectors.rss:74 WARNING": 855,
+  "tradebot.collectors._safe_page:327 WARNING": 21,
   "tradebot.telegram.listen_forever:487 ConnectError": 16,
+  "tradebot.earnings.calendar:67 ERROR": 3,
   "tradebot.cash.flag:149 WARNING": 3,
   "tradebot.facts.no_buy:175 WARNING": 3,
   "tradebot.filings.work:277 WARNING": 3,
-  "tradebot.earnings.calendar:67 ERROR": 2,
+  "apscheduler.scheduler._process_jobs:1199 WARNING": 2,
   "tradebot.newspaper.paper:136 WARNING": 1,
   "tradebot.notices.one:393 WARNING": 1,
-  "apscheduler.scheduler._process_jobs:1199 WARNING": 1,
   "tradebot.telegram.listen_forever:473 WARNING": 1,
-  "tradebot.telegram.listen_forever:487 ReadTimeout": 1
+  "tradebot.telegram.listen_forever:487 ReadTimeout": 1,
+  "tradebot.brain.triage_pending:85 WARNING": 1
  }
 }
