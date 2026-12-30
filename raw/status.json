@@ -1,49 +1,46 @@
 {
- "at": "2026-12-30T22:03:45",
+ "at": "2026-12-30T22:33:45",
  "started": "2026-12-29T09:31:45",
  "code": "6e7d29c41a",
  "items_24h": {
   "notices/KR": 593,
-  "notices/HK": 275,
-  "news/consumer-heat": 205,
-  "news/supply-shocks": 138,
+  "notices/HK": 273,
+  "news/consumer-heat": 196,
+  "news/supply-shocks": 134,
   "notices/TW": 100,
-  "notices/NORDIC": 88,
-  "news/oil-supply": 85,
-  "news/chips": 83,
-  "news/cyber": 79,
-  "news/trade-rules": 74,
-  "news/recalls": 72,
-  "news/datacenters": 70,
-  "news/FOMC December 9 hike": 63,
+  "notices/NORDIC": 89,
+  "news/oil-supply": 87,
+  "news/chips": 84,
+  "news/cyber": 80,
+  "news/trade-rules": 77,
+  "news/datacenters": 71,
+  "news/recalls": 70,
+  "news/FOMC December 9 hike": 64,
   "gnews-oil": 61,
-  "news/animal-disease": 59,
+  "news/animal-disease": 61,
   "news/plant-outages": 53,
   "news/ebola": 52,
   "news/Trump Media bitcoin sold": 51,
-  "news/collapses": 49,
-  "news/Trump Media offering": 48,
-  "news/UKMTO tanker struck": 45,
+  "news/collapses": 47,
+  "news/Trump Media offering": 46,
   "notices/JP": 45,
   "gnews-roblox": 44,
+  "news/UKMTO tanker struck": 44,
   "news/outbreaks": 43,
   "news/Oracle OpenAI contract": 41
  },
  "leads_24h": {
   "analysis/reviewed": 16,
-  "data/new": 1,
-  "data/reviewed": 3,
-  "evaluated/dismissed": 3,
+  "data/reviewed": 2,
+  "evaluated/dismissed": 2,
   "evaluated/filtered": 8,
   "evaluated/new": 8,
   "evaluated/watch": 2,
   "filing/reviewed": 5,
   "news/reviewed": 9,
-  "official/new": 1,
-  "official/reviewed": 152,
-  "recap_or_promo/reviewed": 22,
-  "rumour/new": 1,
-  "rumour/reviewed": 34,
+  "official/reviewed": 149,
+  "recap_or_promo/reviewed": 21,
+  "rumour/reviewed": 32,
   "witness/reviewed": 3
  },
  "decisions_24h": {
@@ -85,7 +82,7 @@
   ],
   "evaluate": [
    47,
-   2.004
+   1.959
   ],
   "evaluate_emergency": [
    5,
@@ -140,47 +137,43 @@
    0.066
   ],
   "triage": [
-   4804,
-   1.359
+   4763,
+   1.345
   ]
  },
  "items_1h": {
   "notices/TW": 59,
-  "sec/8-K": 17,
   "news/Core Scientific equity offering": 16,
-  "news/consumer-heat": 10,
   "news/supply-shocks": 9,
-  "news/Hormuz agreement signed": 8,
-  "news/outbreaks": 8,
-  "sec/6-K": 8,
-  "news/ebola": 7,
-  "news/agreed-deals": 6,
+  "news/agreed-deals": 8,
+  "notices/HK": 8,
+  "news/Hormuz agreement signed": 7,
   "news/animal-disease": 6,
-  "news/FOMC December 9 hike": 5,
-  "news/Strategy 8-K bitcoin sold": 5,
-  "news/box-office": 5,
-  "news/chips": 4,
-  "news/cyber": 4,
-  "news/recalls": 4,
-  "sec/4": 4,
-  "news/Core Scientific common stock offering": 3,
-  "news/IREN at-the-market increase": 3,
-  "news/Japan Tobacco Imperial": 3,
-  "news/Riot Platforms offering": 3,
-  "news/biotech": 3,
-  "news/strikes": 3,
-  "news/trade-rules": 3
+  "news/consumer-heat": 6,
+  "news/trade-rules": 6,
+  "sec/8-K": 6,
+  "news/Riot Morgan Stanley term loan amendment": 5,
+  "news/cyber": 5,
+  "news/outbreaks": 5,
+  "news/FOMC December 9 hike": 4,
+  "news/Riot Platforms offering": 4,
+  "news/activists": 4,
+  "news/ebola": 4,
+  "news/Blaize 8-K": 3,
+  "news/Blaize Bess Ventures": 3,
+  "news/Strategy 8-K bitcoin sold": 3,
+  "news/chips": 3,
+  "sec/6-K": 3,
+  "web/www.nrg.com": 3,
+  "gnews-oil": 2,
+  "news/Blaize private placement": 2
  },
  "leads_1h": {
-  "analysis/reviewed": 2,
-  "data/new": 1,
-  "evaluated/new": 1,
+  "data/reviewed": 1,
   "filing/reviewed": 3,
   "news/reviewed": 3,
-  "official/new": 1,
-  "official/reviewed": 20,
-  "recap_or_promo/reviewed": 4,
-  "rumour/new": 1,
+  "official/reviewed": 21,
+  "recap_or_promo/reviewed": 2,
   "rumour/reviewed": 1
  },
  "decisions_1h": {
@@ -188,7 +181,7 @@
   "card_joined": 4,
   "card_made": 9,
   "card_read": 4,
-  "emergency_check": 2,
+  "emergency_check": 1,
   "evaluated": 2,
   "looked_back": 9,
   "proposal_blocked": 4,
@@ -206,11 +199,11 @@
   ],
   "evaluate": [
    2,
-   0.15
+   0.137
   ],
   "evaluate_emergency": [
-   2,
-   0.013
+   1,
+   0.007
   ],
   "explore": [
    154,
@@ -241,18 +234,18 @@
    0.06
   ],
   "triage": [
-   269,
+   274,
    0.095
   ]
  },
- "untriaged": 3,
+ "untriaged": 0,
  "missions_24h": {
   "done": 243
  },
  "missions_waiting": 0,
  "opus_queue": {
   "waiting": 8,
-  "oldest_hours": 9.1,
+  "oldest_hours": 9.6,
   "in_work": 0
  },
  "health": {
@@ -268,7 +261,6 @@
   "reddit/geopolitics": "never: reddit_client_id is missing",
   "reddit/OSINT": "never: reddit_client_id is missing",
   "news/EDGAR filings for CIK 1871638: 8-K Item ": "never",
-  "news/Blaize Bess Ventures": "2026-12-15",
   "news/Avio Iceye rilancio": "never",
   "news/ICEYE offer page (iceye.com/hubfs, the 1": "never",
   "news/Riot Starboard 13D": "2026-12-15",
@@ -313,14 +305,14 @@
  "scan": {
   "day": "2026-12-29",
   "tries": {
-   "2026-12-30": 2,
-   "next": "2026-12-30T17:16:45.974662-05:00",
+   "2026-12-30": 3,
+   "next": "2026-12-30T18:16:46.046538-05:00",
    "missing": 168
   },
   "stocks": 5383,
   "halted_last_month": 281,
   "doubled_last_month": 3,
-  "filings_on_file": 71,
+  "filings_on_file": 72,
   "hk_unlocks_seen": {
    "6651.HK": "2026-12-29: only 0 shares to borrow",
    "6600.HK": "2026-12-29: only 0 shares to borrow",
@@ -600,10 +592,10 @@
  ],
  "allowance_usd": {
   "day": 30.43,
-  "left": 9.19,
+  "left": 9.12,
   "readers": 5.14,
   "explore": 0.27,
-  "evaluate": 0.84,
+  "evaluate": 0.8,
   "research": 1.88,
   "review": 0.85
  },
@@ -634,7 +626,7 @@
   },
   "waiting": 68
  },
- "borrow_list": 19122,
+ "borrow_list": 19116,
  "borrow_lists_abroad": {
   "HK": 707,
   "T": 737,
@@ -642,7 +634,7 @@
  },
  "disk_free_gb": 88.3,
  "errors_since_start": {
-  "tradebot.collectors.rss:74 WARNING": 1624,
+  "tradebot.collectors.rss:74 WARNING": 1630,
   "tradebot.collectors._safe_page:327 WARNING": 35,
   "tradebot.telegram.listen_forever:487 ConnectError": 25,
   "tradebot.cash.flag:149 WARNING": 7,
