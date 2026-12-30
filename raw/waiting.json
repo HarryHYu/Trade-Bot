@@ -978,6 +978,84 @@
   "thesis": null
  },
  {
+  "id": 644,
+  "made": "2026-12-30 00:02:48.429292",
+  "ticker": "DOCN",
+  "lean": "unclear",
+  "via": "free",
+  "surprise": 4,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "CVE-2026-157840 'ConfusedTCP': remote unauthenticated out-of-bounds read in the Linux IPv4/IPv6 TCP stack, fixed in mainline 7.4 and stable 7.3.11 and 6.18.71, with no patch yet for stable 6.12, 6.6 and 6.1 as of 2026-12-29.",
+   "source": "https://www.openwall.com/lists/oss-security/2026/12/29/9",
+   "seen": "2026-12-29",
+   "link": "NOT FOUND, looked in: openwall oss-security post; SEC EDGAR FY2025 10-K; 8-K, 10-K and 10-Q filings over 100 days; own-name and bug-name searches. The finder wrote, without a source that holds: ASSUMED: hosting and VPS providers running 6.12-based images on dual-stack servers would carry exposure; no paper found showing DigitalOcean running those images. A DigitalOcean filing or statement naming kernel versions in its hosting stack, or an advisory tying the bug to its images, would have to. The scout wrote: ASSUMED. No paper I opened shows DigitalOcean running Linux 6.12, or any kernel version, on its hosting stack, and none ties the bug to its images. The openwall post (https://www.openwall.com/lists/oss-security/2026/12/29/9, seen 2026-12-29) names no hosting provider or company; its only cloud refer",
+   "size": "NOT FOUND, looked in: openwall oss-security post; SEC EDGAR FY2025 10-K; 8-K, 10-K and 10-Q filings over 100 days; own-name and bug-name searches. The finder wrote, without a source that holds: Ceiling only: $11.0M, which is 1% of twelve-month sales of $1.10bn to 2026-09-30 (company tool, 2026-12-29; no web address given in notes). Market value $9.51bn. Not an exposure estimate.. The scout wrote: not found. The card's $11.0M is not an amount this event moves; it is 1% of twelve-month sales, a ceiling produced by arithmetic and not tied to any exposure, and should be struck or marked as a reference figure only. Company tool run 2026-12-30 on the card's figures gives reference values: twelve-m",
+   "against": "Fix already in mainline and stable 7.3.11 and 6.18.71; published iptables and sysctl mitigations block all three paths (the sysctl option disables IPv4 path MTU discovery); remote attack is slow (about 48 minutes for a crash, about 16 hours per collision) and remote code execution was shown only in lab conditions with KASLR disabled.",
+   "settles": "none known. No date published for a 6.12 stable patch; watch the kernel.org stable queue and any 8-K or 10-Q naming the bug.",
+   "guess": "short"
+  },
+  "before": [],
+  "mission": 3564,
+  "lookup": 3635,
+  "lead": null,
+  "thesis": null
+ },
+ {
+  "id": 646,
+  "made": "2026-12-30 00:03:59.948270",
+  "ticker": "000660.KS",
+  "lean": "short",
+  "via": "link",
+  "surprise": 4,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "Samsung and SK hynix China fab tool approvals expire 31 Dec 2026, and no 2027 Commerce approval had been reported as of 28 Dec.",
+   "source": "https://www.techtimes.com/articles/333086/20261228/trump-wont-sign-chip-export-law-samsung-sk-hynix-china-fab-licenses-expire-day-before-it-starts.htm",
+   "seen": "2026-12-28",
+   "link": "OWN EVENT: Commerce's one-year 2026 approvals for SK hynix's Wuxi DRAM and Dalian NAND fabs expire 31 Dec 2026, so US-origin tools cannot reach those fabs without a 2027 approval (https://www.techtimes.com/articles/333086/20261228/trump-wont-sign-chip-export-law-samsung-sk-hynix-china-fab-licenses-expire-day-before-it-starts.htm, 28 Dec 2026). The article says the Dalian upgrade from 192 to 240-plus layers depends on tool deliveries and does not say whether a 2027 approval would cover tools due in early 2027, so that stall is not confirmed. China fabs are about 40-45% of SK hynix NAND output (TrendForce, the only share found); no dollar figure for lost output or capex was found. The article, citing Reuters second-hand, says Solidigm dropped a New York fab plan expected to take at least $45 billion after Dalian export licenses were not approved; this was not checked against Reuters. Again",
+   "size": "SK hynix's China fabs are about 40-45% of its NAND output (TrendForce estimate, cited at https://www.techtimes.com/articles/333086/20261228/trump-wont-sign-chip-export-law-samsung-sk-hynix-china-fab-licenses-expire-day-before-it-starts.htm); no dollar figure found. SK hynix sales are $202bn, so 1% is $2.02bn.",
+   "against": "Export Controls Modernization Act Section 3 appears to exempt existing fabs from the new equipment controls, and Commerce could still approve a 2027 license.",
+   "settles": "2026-12-31 Samsung and SK hynix China fab tool approvals expire; watch for a 2027 Commerce approval.",
+   "guess": "short",
+   "also": [
+    "Samsung and SK hynix China 2026 tool approvals for SK hynix's Wuxi DRAM and Dalian NAND factories expire 2026-12-31, with the 2027 renewal undecided as of mid-December. https://biz.heraldcorp.com/article/10969666 2026-12-15 (lean: unclear)"
+   ]
+  },
+  "before": [],
+  "mission": 3563,
+  "lookup": 3634,
+  "lead": null,
+  "thesis": null
+ },
+ {
+  "id": 647,
+  "made": "2026-12-30 00:03:59.958351",
+  "ticker": "2408.TW",
+  "lean": "unclear",
+  "via": "link",
+  "surprise": 4,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "Nanya rose 6.5% and Winbond 5.2% on 29 Dec while Micron fell 4.5%.",
+   "source": "https://www.ctee.com.tw/news/20261229700642-430201",
+   "seen": "2026-12-29",
+   "link": "NOT FOUND, looked in: own_store (Nanya, 14 days; CXMT, 30 days); CTEE and Wantrich news pages; Rambus and Sandisk US filings; who_depends_on (CXMT); company tool for Nanya figures.. The finder wrote, without a source that holds: ASSUMED: no paper shows a link beyond the sector move; a Nanya filing or customer disclosure tying its DRAM sales to the CXMT delisting would have to show it.. The scout wrote: ASSUMED. The only paper I opened tying Nanya to the CXMT event is CTEE analyst commentary (https://www.ctee.com.tw/news/20261229700642-430201, read 2026-12-30): it says Nanya is hit first because its main product is DRAM like CXMT's, and faster Chinese expansion could add standard DRAM supply and pr",
+   "size": "NOT FOUND, looked in: own_store (Nanya, 14 days; CXMT, 30 days); CTEE and Wantrich news pages; Rambus and Sandisk US filings; who_depends_on (CXMT); company tool for Nanya figures.. The finder wrote, without a source that holds: Nanya market value is $30.1bn and sales $8.95bn; no amount tied to this event found.. The scout wrote: not found. No amount tied to this event was found in any paper opened; the removal moves no payment, contract or loan to Nanya. The share of Nanya's business that hangs on it: not found. For scale only, whole-company figures (company tool, 2026-12-30): sales $8.93bn for the twelve months to 2026-09-",
+   "against": "Nanya's gain is sector tape; no company-specific reason was found.",
+   "settles": "2027-01-13 Nanya investor call, per its filing (TWSE notice at https://openapi.twse.com.tw/v1/opendata/t187ap04_L).",
+   "guess": "long"
+  },
+  "before": [],
+  "mission": 3563,
+  "lookup": 3633,
+  "lead": null,
+  "thesis": null
+ },
+ {
   "id": 648,
   "made": "2026-12-30 00:08:59.059776",
   "ticker": "2885.TW",
@@ -1152,6 +1230,32 @@
   "before": [],
   "mission": 3606,
   "lookup": 3608,
+  "lead": null,
+  "thesis": null
+ },
+ {
+  "id": 689,
+  "made": "2026-12-30 04:38:37.493665",
+  "ticker": "358570.KQ",
+  "lean": "short",
+  "via": "free",
+  "surprise": 3,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "GI Innovation's licence to Yuhan carries a 503.5bn won headline but only 2.5bn won refundable upfront, while the company had no Q3 2026 revenue and a 50.5% capital-impairment ratio above the KOSDAQ warning threshold.",
+   "source": "https://www.senmoney.co.kr/news/100441",
+   "seen": "2026-12-28",
+   "link": "PAPER: The Senmoney piece says Yuhan must pay the 2.5bn won within 30 days of signing and carries the development costs, so GI Innovation's cash position is the one that changes. The Dailypharm piece https://www.dailypharm.com/user/news/346225 gives the revenue and impairment figures.",
+   "size": "2.5bn won upfront (about $1.88 million at the tool's conversion), paid by Yuhan Corporation, not GI Innovation. Due within 30 days of signing, so by about 27 Jan 2027 if signed 28 Dec 2026 (source: https://www.senmoney.co.kr/news/100441, dated 28 Dec 2026). That is 43% of GI Innovation's 2025 sales of about $4.38 million (5.84bn won per Alphasquare, https://alphasquare.co.kr/home/stock-summary dated 2026-12-09), and 0.33% of its market value of $576 million (company tool). The 2.5bn won figure and 30-day term rest on the Senmoney article alone; the DART filing could not be read.",
+   "against": "The upfront is stated plainly in the disclosure, and the market has already priced the headline: GI Innovation rose about 13% on 29 Dec per a Wide Economy headline not opened.",
+   "settles": "2027-01-27: the 30-day deadline for Yuhan's 2.5bn won payment; the impairment ratio is a FY2026 figure, so any warning comes with 2027 year-end results.",
+   "guess": "short",
+   "symbol": "its finder named \uc9c0\uc544\uc774\uc774\ub178\ubca0\uc774\uc158"
+  },
+  "before": [],
+  "mission": 3624,
+  "lookup": 3637,
   "lead": null,
   "thesis": null
  }
