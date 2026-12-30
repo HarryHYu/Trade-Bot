@@ -269,7 +269,10 @@
    "size": "NOT FOUND, looked in: Chosun Biz article (2026-12-27); Nvidia 10-K (filed 2026-02-25); store search for Nvidia and Omdia/HBM; supplier-dependency search for SK hynix. Phemex article not opened.. The finder wrote, without a source that holds: Not a money exposure. Nvidia market value $3.43 trillion; size not found for any direct money at stake.. The scout wrote: not found. Omdia and Chosun give no dollar amount for the share change or for the forecast 50% to 90% rise in next year's HBM supply prices, and neither article gives a dollar base for that rise. The 10-K has no HBM-specific purchase figure, so no share of sales can be stated. Nvidia's market value ",
    "against": "The Omdia report was not read directly; Chosun Biz and Phemex agree on the metric.",
    "settles": "none known",
-   "guess": "short"
+   "guess": "short",
+   "also": [
+    "Nvidia named in Megaspeed server diversion story https://news.google.com/rss/articles/CBMi3wFBVV95cUxNTjl1T3JHMFpEQkRUT1Vvcy1adFVDMVF6bGNWUmxidzVpMnJ4MlJEV3pjVlgyTVhRNDJLTWt6dVVVVHRRN25CbFNPTUc0dDFmejFBVERwaE9aakFWSDZtOGlVMElfMnVVdzB5NmZQUDVucFc3Tkp4THItallxbkxtZGpQcFVWR1ctQzZLRDVfOUt2LXBMbXhwODNFVFhxTXNoaHV0dWZ6aTdpRDVQS0N3ZlpPdkRyZWtnWTloLTNYQlBadjZUWDB6RExWbElBZTE1OWJjelFqZ2ZBZDVlM2Nr 2026-12-30 (lean: unclear)"
+   ]
   },
   "before": [],
   "mission": 3452,
@@ -840,6 +843,35 @@
   "before": [],
   "mission": 3566,
   "lookup": null,
+  "lead": null,
+  "thesis": null
+ },
+ {
+  "id": 663,
+  "made": "2026-12-30 00:40:24.793250",
+  "ticker": "AAOI",
+  "lean": "short",
+  "via": "security",
+  "surprise": 4,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "1.6T orders of about $450M against expected October-December 1.6T deliveries of only $50M-$70M, per a second-hand report.",
+   "source": "https://xenospectrum.com/en/optical-transceiver-dsp-shortage-prices/ (primary: 2026-11-05 call transcript, https://www.fool.com/earnings/call-transcripts/2026/11/06/applied-optics-aaoi-q3-2026-earnings-call-transcript/)",
+   "seen": "2026-12-29",
+   "link": "OWN EVENT. The 1.6T shortfall sits at AAOI itself: the report says a customer moved from 800G to 1.6T earlier than expected and is unhappy with delivery volumes, and the call ties constrained supply to DSP and memory shortages.",
+   "size": "$450M of 1.6T orders is the exposed book, but only $50M\u2013$70M ships in Oct\u2013Dec 2026, per the CEO on the 5 November 2026 call (https://www.fool.com/earnings/call-transcripts/2026/11/06/applied-optics-aaoi-q3-2026-earnings-call-transcript/). No payment date is given. At $60M, that is about 8% of trailing sales ($747M, to 2026-09-30) and 2.2% of market value ($2.77B, as of 2026-12-29). No shares are sold, issued or freed.",
+   "against": "Q4 guidance of $385M-$420M still stands, and management expects the DSP constraint to ease in January-March 2027.",
+   "settles": "2027-02-25 (AAOI Q4 results; date from xenospectrum, not confirmed by the company)",
+   "guess": "short",
+   "also": [
+    "Only 8,567,590 authorized shares are free after reserves, against about 17.8M shares needed for the new $550M ATM at $30.82, so the ATM cannot be fully used before the 2027-01-29 vote. https://www.sec.gov/Archives/edgar/data/1158114/000110465926139601/tm2631408-2_def14a.htm 2026-12-21 (lean: short)",
+    "The Q3 2026 10-Q does not name Microsoft at all, after the FY2025 10-K gave Microsoft 28.8% of 2025 revenue; the 10-Q names Digicomm at about 41.9% of nine-month revenue and says three customers exceeded 10%. https://www.sec.gov/Archives/edgar/data/1158114/000143774926035282/aaoi20260930_10q.htm 2026-11-05 (lean: unclear)"
+   ]
+  },
+  "before": [],
+  "mission": 3592,
+  "lookup": 3594,
   "lead": null,
   "thesis": null
  }
