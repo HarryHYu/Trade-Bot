@@ -1,37 +1,36 @@
 {
- "at": "2026-12-30T23:03:45",
+ "at": "2026-12-30T23:33:45",
  "started": "2026-12-29T09:31:45",
  "code": "6e7d29c41a",
  "items_24h": {
-  "notices/KR": 589,
+  "notices/KR": 584,
   "notices/HK": 277,
-  "news/consumer-heat": 193,
+  "news/consumer-heat": 191,
   "news/supply-shocks": 132,
   "notices/TW": 100,
   "notices/NORDIC": 89,
-  "news/oil-supply": 88,
+  "news/oil-supply": 87,
   "news/chips": 85,
-  "news/cyber": 79,
   "news/trade-rules": 79,
-  "news/datacenters": 71,
-  "news/recalls": 70,
-  "news/FOMC December 9 hike": 62,
-  "news/animal-disease": 62,
-  "gnews-oil": 61,
+  "news/datacenters": 73,
+  "news/cyber": 72,
+  "news/recalls": 69,
+  "news/FOMC December 9 hike": 63,
+  "news/animal-disease": 63,
+  "gnews-oil": 60,
   "news/plant-outages": 53,
   "news/ebola": 51,
-  "news/Trump Media bitcoin sold": 48,
-  "gnews-roblox": 46,
-  "news/Trump Media offering": 45,
+  "gnews-roblox": 47,
   "notices/JP": 45,
   "news/collapses": 44,
-  "news/outbreaks": 43,
-  "news/Oracle OpenAI contract": 41,
-  "news/UKMTO tanker struck": 41
+  "news/outbreaks": 44,
+  "news/Trump Media bitcoin sold": 43,
+  "news/Trump Media offering": 43,
+  "news/Oracle OpenAI contract": 42,
+  "news/IREN at-the-market increase": 41
  },
  "leads_24h": {
-  "analysis/new": 1,
-  "analysis/reviewed": 16,
+  "analysis/reviewed": 17,
   "data/reviewed": 2,
   "evaluated/dismissed": 2,
   "evaluated/filtered": 8,
@@ -39,8 +38,8 @@
   "evaluated/watch": 2,
   "filing/reviewed": 5,
   "news/reviewed": 9,
-  "official/new": 4,
-  "official/reviewed": 149,
+  "official/new": 1,
+  "official/reviewed": 153,
   "recap_or_promo/reviewed": 21,
   "rumour/reviewed": 32,
   "witness/reviewed": 3
@@ -55,7 +54,7 @@
   "diary_sent": 1,
   "dividend": 1,
   "emergency_check": 5,
-  "evaluated": 47,
+  "evaluated": 48,
   "inbox_imported": 1,
   "lead_dismissed": 5,
   "looked_back": 9,
@@ -83,8 +82,8 @@
    0.399
   ],
   "evaluate": [
-   47,
-   1.987
+   48,
+   2.014
   ],
   "evaluate_emergency": [
    5,
@@ -143,42 +142,42 @@
    0.066
   ],
   "triage": [
-   4755,
-   1.346
+   4748,
+   1.343
   ]
  },
  "items_1h": {
-  "notices/HK": 14,
-  "news/Blaize 8-K": 7,
   "news/consumer-heat": 7,
-  "news/oil-supply": 6,
-  "news/trade-rules": 6,
-  "news/Blaize Bess Ventures": 5,
+  "notices/HK": 6,
+  "news/box-office": 5,
+  "news/oil-supply": 5,
   "news/supply-shocks": 5,
-  "news/Blaize reverse split": 4,
+  "gnews-roblox": 4,
+  "news/Blaize 8-K": 4,
+  "news/IREN at-the-market increase": 4,
   "news/TeraWulf equity offering": 4,
-  "news/activists": 4,
-  "news/biotech": 4,
-  "news/chips": 4,
-  "sec/8-K": 4,
+  "news/agreed-deals": 4,
+  "news/collapses": 4,
+  "news/trade-rules": 4,
   "web/www.nrg.com": 4,
-  "news/Blaize private placement": 3,
+  "news/Blaize Bess Ventures": 3,
   "news/FOMC December 9 hike": 3,
-  "news/Riot Morgan Stanley term loan amendment": 3,
-  "news/agreed-deals": 3,
-  "news/animal-disease": 3,
-  "news/collapses": 3,
+  "news/IREN financing": 3,
+  "news/biotech": 3,
+  "news/chips": 3,
+  "news/cyber": 3,
+  "news/recalls": 3,
   "notices/KR": 3,
   "evaluator": 2,
-  "gnews-roblox": 2,
   "news/Anthropic covered interest TeraWulf": 2,
-  "news/Blaize restatement": 2
+  "news/Blaize reverse split": 2,
+  "news/Hormuz LNG tanker": 2
  },
  "leads_1h": {
-  "analysis/new": 1,
+  "analysis/reviewed": 1,
   "evaluated/new": 2,
-  "official/new": 4,
-  "official/reviewed": 7,
+  "official/new": 1,
+  "official/reviewed": 6,
   "witness/reviewed": 1
  },
  "decisions_1h": {
@@ -197,7 +196,7 @@
   ],
   "evaluate": [
    2,
-   0.1
+   0.086
   ],
   "evaluate_trigger": [
    1,
@@ -212,18 +211,18 @@
    0.011
   ],
   "triage": [
-   183,
-   0.052
+   146,
+   0.041
   ]
  },
- "untriaged": 0,
+ "untriaged": 1,
  "missions_24h": {
   "done": 252
  },
  "missions_waiting": 3,
  "opus_queue": {
   "waiting": 10,
-  "oldest_hours": 10.1,
+  "oldest_hours": 10.6,
   "in_work": 0
  },
  "health": {
@@ -283,8 +282,8 @@
  "scan": {
   "day": "2026-12-29",
   "tries": {
-   "2026-12-30": 3,
-   "next": "2026-12-30T18:16:46.046538-05:00",
+   "2026-12-30": 4,
+   "next": "2026-12-30T20:16:46.032089-05:00",
    "missing": 168
   },
   "stocks": 5383,
@@ -570,10 +569,10 @@
  ],
  "allowance_usd": {
   "day": 30.43,
-  "left": 8.66,
+  "left": 8.62,
   "readers": 5.14,
   "explore": -0.1,
-  "evaluate": 0.74,
+  "evaluate": 0.71,
   "research": 1.88,
   "review": 0.83
  },
@@ -612,7 +611,7 @@
  },
  "disk_free_gb": 88.3,
  "errors_since_start": {
-  "tradebot.collectors.rss:74 WARNING": 1640,
+  "tradebot.collectors.rss:74 WARNING": 1646,
   "tradebot.collectors._safe_page:327 WARNING": 37,
   "tradebot.telegram.listen_forever:487 ConnectError": 25,
   "tradebot.cash.flag:149 WARNING": 7,
