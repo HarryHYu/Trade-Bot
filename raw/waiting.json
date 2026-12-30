@@ -506,7 +506,8 @@
    "settles": "none known",
    "guess": "long",
    "also": [
-    "Tanker hit at the Jazan refinery per UKMTO, with a possible disruption to Saudi refining and Red Sea shipping https://news.google.com/rss/articles/CBMiuwFBVV95cUxPdEludGx2Ni10MlRzdnpIUksxWl9kZ0RnODdHX2J5ZnItWUkyN2FFbGx1NV9sTHlBeGUtdnJkb00zNzdKUDRscl9JcjNEbllyUmdFWmFDa1JZak5halgzcm1Fem84MDdTVFA5S1U2LW41TUwwQTJFeUZrSUYzY1pBeG9aeEVvT0dzb3BFZVhMeWtQTGpuTFI4dVQ3WVZpWVFSTXRWNElvRnRaVXVRaERoNFRFTE9faV95NVdN 2026-12-30 (lean: unclear)"
+    "Tanker hit at the Jazan refinery per UKMTO, with a possible disruption to Saudi refining and Red Sea shipping https://news.google.com/rss/articles/CBMiuwFBVV95cUxPdEludGx2Ni10MlRzdnpIUksxWl9kZ0RnODdHX2J5ZnItWUkyN2FFbGx1NV9sTHlBeGUtdnJkb00zNzdKUDRscl9JcjNEbllyUmdFWmFDa1JZak5halgzcm1Fem84MDdTVFA5S1U2LW41TUwwQTJFeUZrSUYzY1pBeG9aeEVvT0dzb3BFZVhMeWtQTGpuTFI4dVQ3WVZpWVFSTXRWNElvRnRaVXVRaERoNFRFTE9faV95NVdN 2026-12-30 (lean: unclear)",
+    "UKMTO reported that an unidentified projectile hit a tanker docked at Aramco's Jazan refinery before dawn on 30 Dec. The vessel is unnamed, and the refinery's restart after the July attack has been delayed. https://www.thenationalnews.com/news/mena/2026/12/30/tanker-at-aramco-refinery-struck-by-projectile-ukmto-says/ 2026-12-29 (lean: unclear)"
    ]
   },
   "before": [],
@@ -1366,6 +1367,31 @@
   "thesis": null
  },
  {
+  "id": 673,
+  "made": "2026-12-30 01:41:12.801351",
+  "ticker": "3260.TWO",
+  "lean": "short",
+  "via": "link",
+  "surprise": 3,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "TrendForce's 29 Dec 1Q27 outlook (conventional DRAM contracts +3-8% QoQ vs +10-15% in 4Q26) lands while DDR5 chip spot is 17% off its peak and below contract, and server RDIMM spot is down about 43%.",
+   "source": "https://www.msn.com/en-us/technology/hardware-and-devices/dram-price-gains-to-slow-in-q1-nand-flash-prices-set-to-decline-trendforce/ar-AA2kwXaj",
+   "seen": "2026-12-23 for the spot drop; 2026-12-29 for the contract outlook",
+   "link": "NOT FOUND, nobody got to look. The finder wrote, without a source that holds: ASSUMED. ADATA is a module maker and appears among memory suppliers in a filing (Fortinet 10-K, https://www.sec.gov/Archives/edgar/data/1262039/000126203926000007/ftnt-20251231.htm), but no paper shows ADATA's module volumes or prices being hit by spot. A paper would have to show ADATA's module reve",
+   "size": "NOT FOUND, nobody got to look. The finder wrote, without a source that holds: not found. ADATA's yearly sales are about $4.03B (company tool), but no paper gives the share of sales exposed to spot.",
+   "against": "Spot is about 10% of DRAM; contract prices are still rising for Q1 (TrendForce); desktop module spot is flat; the ADATA chairman expects shortage through 2030.",
+   "settles": "2026-12-30 next TrendForce weekly DRAM spot print: whether DDR5 module (not chip) spot falls. Not verified against a published calendar.",
+   "guess": "short"
+  },
+  "before": [],
+  "mission": 3600,
+  "lookup": null,
+  "lead": null,
+  "thesis": null
+ },
+ {
   "id": 674,
   "made": "2026-12-30 01:41:12.806644",
   "ticker": "2344.TW",
@@ -1615,6 +1641,31 @@
   "before": [],
   "mission": 3654,
   "lookup": 3657,
+  "lead": null,
+  "thesis": null
+ },
+ {
+  "id": 731,
+  "made": "2026-12-30 09:43:26.499456",
+  "ticker": "APD",
+  "lean": "short",
+  "via": "event",
+  "surprise": 4,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "Air Products holds a 51-55% stake in JIGPC, which supplies power and utilities to Aramco's Jazan refinery complex. The Jazan IGCC complex was damaged in July, a Jazan power plant was struck on 16-17 Dec, and the 10-K does not mention the attacks.",
+   "source": "https://www.sec.gov/Archives/edgar/data/2969/000000296926000050/apd-20260930.htm",
+   "seen": "2026-12-16",
+   "link": "PAPER: the 10-K says JIGPC took project financing for the power blocks, gasifiers, air separation units and utilities that supply electricity, steam, hydrogen and utilities to Aramco's refinery and terminal complex under a 25-year agreement (https://www.sec.gov/Archives/edgar/data/2969/000000296926000050/apd-20260930.htm). Whether the December strike hit JIGPC's own assets is ASSUMED: no paper names the JIGPC plant as the struck facility.",
+   "size": "Carrying value about $3.2bn at 30 Sep 2026, about 25% of Air Products' sales and 4.8% of its market value (desk tool: market value $66.2bn, sales $13.0bn), per https://www.sec.gov/Archives/edgar/data/2969/000000296926000050/apd-20260930.htm. The share of loss actually at stake was not found.",
+   "against": "The 10-K says the company's loss exposure is limited to its investment in the joint venture. The December power plant strike caused no injuries and disrupted supply to only a limited number of customers.",
+   "settles": "none known",
+   "guess": "short"
+  },
+  "before": [],
+  "mission": 3661,
+  "lookup": null,
   "lead": null,
   "thesis": null
  }
