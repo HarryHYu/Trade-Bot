@@ -1,33 +1,33 @@
 {
- "at": "2026-12-30T04:03:45",
+ "at": "2026-12-30T04:33:45",
  "started": "2026-12-29T09:31:45",
  "code": "6e7d29c41a",
  "items_24h": {
-  "notices/KR": 406,
-  "news/consumer-heat": 257,
-  "notices/HK": 242,
-  "news/supply-shocks": 194,
+  "notices/KR": 416,
+  "news/consumer-heat": 261,
+  "notices/HK": 239,
+  "news/supply-shocks": 195,
   "notices/TW": 187,
-  "news/Trump Media at-the-market": 164,
-  "news/cyber": 146,
+  "news/Trump Media at-the-market": 163,
+  "news/cyber": 145,
   "news/Trump Media offering": 144,
-  "news/oil-supply": 138,
+  "news/oil-supply": 141,
   "news/recalls": 133,
-  "news/chips": 128,
-  "news/Hormuz LNG tanker": 123,
+  "news/chips": 130,
+  "news/Hormuz LNG tanker": 122,
   "news/datacenters": 121,
-  "news/Trump Media bitcoin sold": 116,
-  "news/collapses": 115,
+  "news/Trump Media bitcoin sold": 117,
+  "news/collapses": 116,
   "news/Hormuz agreement Iran": 108,
-  "news/animal-disease": 103,
+  "news/animal-disease": 104,
   "news/Oman Iran Hormuz deal reached": 98,
+  "news/Hormuz agreement signed": 93,
   "news/activists": 88,
   "news/plant-outages": 88,
-  "news/Hormuz agreement signed": 87,
-  "news/Iran US agreement Qatar": 85,
+  "news/Iran US agreement Qatar": 86,
+  "news/Hormuz reopen": 83,
   "news/Hormuz reopen agreement Iran US": 83,
-  "news/Hormuz reopen": 82,
-  "news/IREN financing": 81
+  "news/biotech": 82
  },
  "leads_24h": {
   "analysis/reviewed": 20,
@@ -40,9 +40,9 @@
   "evaluated/watch": 2,
   "filing/reviewed": 12,
   "news/reviewed": 6,
-  "official/new": 1,
-  "official/reviewed": 203,
-  "recap_or_promo/reviewed": 20,
+  "official/new": 2,
+  "official/reviewed": 204,
+  "recap_or_promo/reviewed": 21,
   "rumour/reviewed": 48,
   "witness/reviewed": 6
  },
@@ -50,10 +50,10 @@
   "armed": 4,
   "armed_fired": 1,
   "card_asked": 11,
-  "card_joined": 37,
-  "card_made": 200,
+  "card_joined": 30,
+  "card_made": 190,
   "card_read": 40,
-  "card_repeat": 10,
+  "card_repeat": 8,
   "diary_sent": 1,
   "emergency_check": 5,
   "evaluated": 46,
@@ -76,20 +76,20 @@
    0.066
   ],
   "direct": [
-   11,
-   1.245
+   10,
+   1.131
   ],
   "direct_paper": [
    1,
    1.118
   ],
   "dossier": [
-   229,
-   0.364
+   217,
+   0.339
   ],
   "evaluate": [
    46,
-   2.01
+   1.988
   ],
   "evaluate_emergency": [
    5,
@@ -100,12 +100,12 @@
    0.001
   ],
   "explore": [
-   1861,
-   4.057
+   1724,
+   3.788
   ],
   "explore_lookup": [
-   416,
-   0.961
+   408,
+   0.931
   ],
   "outsider": [
    14,
@@ -156,76 +156,78 @@
    0.124
   ],
   "triage": [
-   5979,
-   1.788
+   6012,
+   1.8
   ]
  },
  "items_1h": {
-  "notices/KR": 12,
-  "news/strikes": 6,
-  "news/Hormuz reopening agreement": 5,
-  "news/Iran US agreement Qatar": 5,
-  "news/supply-shocks": 5,
-  "news/cyber": 4,
-  "news/sellouts": 4,
-  "news/Iran US ceasefire Qatar": 3,
-  "news/UKMTO tanker struck": 3,
-  "news/UKMTO tanker struck Hormuz": 3,
-  "news/chips": 3,
-  "news/consumer-heat": 3,
-  "news/crop-weather": 3,
-  "news/takeovers": 3,
+  "notices/KR": 15,
+  "news/Hormuz agreement signed": 7,
+  "news/strikes": 7,
+  "news/Iran US agreement Qatar": 6,
+  "news/consumer-heat": 6,
+  "news/supply-shocks": 6,
+  "news/IREN Microsoft financing": 5,
+  "news/crop-weather": 5,
+  "notices/HK": 5,
+  "news/UKMTO tanker struck": 4,
+  "news/chips": 4,
+  "news/oil-supply": 4,
+  "news/Japan Tobacco Imperial": 3,
+  "news/FOMC December 9 hike": 2,
   "news/Hormuz LNG tanker": 2,
-  "news/Hormuz agreement signed": 2,
-  "news/Japan Tobacco Imperial": 2,
+  "news/Hormuz reopening agreement": 2,
+  "news/Iran US ceasefire Qatar": 2,
+  "news/Oracle OpenAI contract": 2,
+  "news/Oracle bond offering": 2,
+  "news/TeraWulf notes pricing": 2,
   "news/animal-disease": 2,
-  "news/outbreaks": 2,
-  "notices/JP": 2,
-  "gnews-roblox": 1,
-  "news/CoreWeave loan pricing": 1,
-  "news/FOMC December 9 hike": 1,
-  "news/Hormuz agreement Iran": 1,
-  "news/IREN at-the-market increase": 1
+  "news/biotech": 2,
+  "news/collapses": 2,
+  "news/cyber": 2,
+  "news/recalls": 2
  },
  "leads_1h": {
-  "official/new": 1,
-  "official/reviewed": 2,
+  "official/new": 2,
+  "official/reviewed": 4,
+  "recap_or_promo/reviewed": 1,
   "rumour/reviewed": 1
  },
  "decisions_1h": {
+  "card_made": 7,
   "diary_sent": 1,
   "evaluated": 2
  },
  "spend_1h": {
   "dossier": [
-   9,
-   0.007
+   14,
+   0.014
   ],
   "evaluate": [
    2,
-   0.055
+   0.069
   ],
   "explore": [
-   56,
-   0.11
+   77,
+   0.233
   ],
   "explore_lookup": [
-   31,
-   0.082
+   37,
+   0.097
   ],
   "triage": [
-   103,
-   0.032
+   127,
+   0.041
   ]
  },
- "untriaged": 0,
+ "untriaged": 4,
  "missions_24h": {
-  "done": 228
+  "done": 216
  },
  "missions_waiting": 0,
  "opus_queue": {
   "waiting": 5,
-  "oldest_hours": 14.6,
+  "oldest_hours": 15.1,
   "in_work": 0
  },
  "health": {},
@@ -535,54 +537,53 @@
  ],
  "allowance_usd": {
   "day": 30.43,
-  "left": 24.3,
+  "left": 24.09,
   "readers": 9.13,
-  "explore": 6.63,
-  "evaluate": 2.44,
+  "explore": 6.49,
+  "evaluate": 2.4,
   "research": 3.84,
   "review": 0.91
  },
  "cards_24h": {
-  "made": 200,
+  "made": 190,
   "by": {
-   "free": 86,
-   "chain": 25,
-   "sweep": 6,
    "sonnet": 39,
    "link": 20,
+   "free": 78,
    "security": 12,
    "event": 8,
+   "chain": 26,
    "paper": 2,
-   "theme": 2
+   "theme": 2,
+   "sweep": 3
   },
   "now": {
-   "read": 28,
-   "out": 55,
-   "unread": 3,
-   "ready": 42,
-   "new": 67,
+   "new": 73,
+   "out": 46,
+   "read": 26,
+   "ready": 41,
    "no order": 1,
-   "looking": 4
+   "unread": 3
   },
   "empty": {
-   "link": 32,
-   "size": 40,
-   "settles": 7,
+   "link": 31,
+   "size": 39,
    "seen": 2,
+   "settles": 6,
    "source": 3
   },
-  "waiting": 45
+  "waiting": 48
  },
- "borrow_list": 19013,
+ "borrow_list": 19010,
  "borrow_lists_abroad": {
   "HK": 703,
-  "T": 726,
+  "T": 725,
   "AX": 199
  },
  "disk_free_gb": 88.3,
  "errors_since_start": {
-  "tradebot.collectors.rss:74 WARNING": 740,
-  "tradebot.collectors._safe_page:327 WARNING": 18,
+  "tradebot.collectors.rss:74 WARNING": 764,
+  "tradebot.collectors._safe_page:327 WARNING": 20,
   "tradebot.telegram.listen_forever:487 ConnectError": 14,
   "tradebot.filings.work:277 WARNING": 3,
   "tradebot.earnings.calendar:67 ERROR": 2,
