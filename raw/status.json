@@ -1,49 +1,51 @@
 {
- "at": "2026-12-30T12:33:45",
+ "at": "2026-12-30T13:03:45",
  "started": "2026-12-29T09:31:45",
  "code": "6e7d29c41a",
  "items_24h": {
   "notices/KR": 593,
-  "notices/HK": 234,
-  "news/consumer-heat": 214,
-  "news/supply-shocks": 177,
+  "notices/HK": 245,
+  "news/consumer-heat": 221,
+  "news/supply-shocks": 175,
   "notices/TW": 113,
-  "news/recalls": 104,
-  "news/chips": 103,
+  "news/recalls": 107,
+  "news/chips": 100,
   "news/cyber": 99,
-  "news/oil-supply": 94,
-  "notices/NORDIC": 78,
+  "news/oil-supply": 93,
+  "notices/NORDIC": 80,
   "news/trade-rules": 70,
-  "gnews-oil": 65,
+  "gnews-oil": 67,
   "news/collapses": 65,
-  "news/Trump Media offering": 62,
-  "news/animal-disease": 58,
+  "news/Trump Media offering": 61,
+  "news/animal-disease": 59,
   "news/Hormuz agreement Iran": 55,
-  "news/Trump Media at-the-market": 54,
-  "news/UKMTO tanker struck": 53,
+  "news/UKMTO tanker struck": 54,
+  "news/Trump Media at-the-market": 52,
+  "news/datacenters": 50,
   "news/strikes": 50,
-  "news/datacenters": 48,
+  "news/FOMC December 9 hike": 46,
   "news/freight": 45,
   "notices/JP": 45,
   "news/asx-movers": 44,
-  "news/Trump Media bitcoin sold": 43,
-  "news/CoreWeave loan pricing": 41
+  "news/Trump Media bitcoin sold": 43
  },
  "leads_24h": {
-  "analysis/reviewed": 14,
-  "data/reviewed": 3,
+  "analysis/reviewed": 15,
+  "data/reviewed": 2,
   "emergency/dismissed": 1,
   "emergency/watch": 1,
   "evaluated/dismissed": 6,
   "evaluated/expired": 3,
   "evaluated/filtered": 11,
+  "evaluated/new": 2,
   "evaluated/watch": 2,
   "filing/reviewed": 8,
   "news/reviewed": 6,
-  "official/reviewed": 137,
+  "official/new": 2,
+  "official/reviewed": 139,
   "recap_or_promo/reviewed": 18,
   "rumour/reviewed": 30,
-  "witness/reviewed": 6
+  "witness/reviewed": 5
  },
  "decisions_24h": {
   "armed": 3,
@@ -54,7 +56,7 @@
   "card_read": 40,
   "card_repeat": 11,
   "diary_sent": 1,
-  "emergency_check": 1,
+  "emergency_check": 2,
   "evaluated": 47,
   "fast_lane": 2,
   "lead_dismissed": 7,
@@ -85,11 +87,11 @@
   ],
   "evaluate": [
    47,
-   1.921
+   1.936
   ],
   "evaluate_emergency": [
-   1,
-   0.008
+   2,
+   0.015
   ],
   "evaluate_trigger": [
    2,
@@ -104,8 +106,8 @@
    0.741
   ],
   "outsider": [
-   13,
-   0.088
+   12,
+   0.085
   ],
   "reader_a": [
    8,
@@ -144,80 +146,72 @@
    0.095
   ],
   "triage": [
-   4712,
-   1.355
+   4756,
+   1.369
   ]
  },
  "items_1h": {
-  "notices/HK": 29,
-  "news/consumer-heat": 10,
-  "news/Icahn Enterprises exchange offer": 6,
+  "notices/HK": 25,
+  "news/consumer-heat": 15,
+  "news/FOMC December 9 hike": 10,
+  "news/Iran US agreement Qatar": 7,
   "news/oil-supply": 6,
   "news/supply-shocks": 6,
-  "news/Iran US agreement Qatar": 5,
+  "notices/NORDIC": 5,
+  "sec/8-K": 5,
   "news/Bloom Energy Oracle": 4,
-  "news/CoreWeave lease termination": 4,
-  "news/Nvidia Taiwan export shipments": 4,
-  "news/sellouts": 4,
-  "notices/NORDIC": 4,
+  "news/trade-rules": 4,
   "sec/6-K": 4,
-  "news/Hormuz reopening agreement": 3,
-  "news/Oracle OpenAI contract": 3,
+  "gnews-oil": 3,
+  "gnews-roblox": 3,
+  "news/CoreWeave loan pricing": 3,
+  "news/Iran US ceasefire Qatar": 3,
   "news/animal-disease": 3,
-  "news/chips": 3,
-  "news/collapses": 3,
-  "news/contracts": 3,
-  "news/neocloud financing": 3,
-  "news/trade-rules": 3,
-  "reuters-business": 3,
-  "gnews-roblox": 2,
-  "news/CoreWeave loan pricing": 2,
-  "news/Hormuz transits Kpler": 2,
-  "news/Micron guidance fiscal second quarter": 2
+  "news/critical-minerals": 3,
+  "news/cyber": 3,
+  "news/datacenters": 3,
+  "news/recalls": 3,
+  "evaluator": 2,
+  "news/Altria does not intend Imperial": 2,
+  "news/Bloom Energy 8-K": 2,
+  "news/Icahn Enterprises exchange offer": 2,
+  "news/Icahn Enterprises tender results": 2
  },
  "leads_1h": {
+  "analysis/reviewed": 1,
+  "evaluated/new": 2,
+  "official/new": 2,
   "official/reviewed": 7,
-  "rumour/reviewed": 2
+  "rumour/reviewed": 1
  },
  "decisions_1h": {
-  "card_joined": 5,
-  "card_made": 15,
+  "card_joined": 1,
+  "card_made": 2,
+  "emergency_check": 1,
   "evaluated": 2
  },
  "spend_1h": {
-  "direct": [
-   1,
-   0.106
-  ],
-  "dossier": [
-   11,
-   0.022
-  ],
   "evaluate": [
    2,
-   0.096
+   0.074
   ],
-  "explore": [
-   153,
-   0.289
-  ],
-  "outsider": [
+  "evaluate_emergency": [
    1,
-   0.003
+   0.007
   ],
   "triage": [
-   171,
-   0.052
+   203,
+   0.061
   ]
  },
- "untriaged": 5,
+ "untriaged": 1,
  "missions_24h": {
   "done": 227
  },
- "missions_waiting": 4,
+ "missions_waiting": 6,
  "opus_queue": {
-  "waiting": 0,
-  "oldest_hours": 0,
+  "waiting": 2,
+  "oldest_hours": 0.1,
   "in_work": 0
  },
  "health": {},
@@ -282,7 +276,7 @@
   "stocks": 5391,
   "halted_last_month": 274,
   "doubled_last_month": 3,
-  "filings_on_file": 68,
+  "filings_on_file": 69,
   "hk_unlocks_seen": {
    "6651.HK": "2026-12-29: only 0 shares to borrow",
    "6600.HK": "2026-12-29: only 0 shares to borrow",
@@ -517,10 +511,10 @@
  ],
  "allowance_usd": {
   "day": 30.43,
-  "left": 17.34,
+  "left": 17.26,
   "readers": 8.04,
   "explore": 3.21,
-  "evaluate": 1.7,
+  "evaluate": 1.64,
   "research": 2.71,
   "review": 0.89
  },
@@ -537,25 +531,25 @@
    "sweep": 8
   },
   "now": {
-   "read": 20,
-   "new": 51,
-   "out": 52,
-   "ready": 60,
+   "new": 45,
+   "out": 54,
+   "ready": 63,
+   "read": 19,
    "unread": 5,
    "no order": 1,
-   "looking": 3
+   "looking": 5
   },
   "empty": {
-   "size": 51,
-   "link": 35,
-   "settles": 8,
+   "size": 52,
+   "link": 36,
+   "settles": 11,
    "source": 4,
    "seen": 1,
    "against": 1
   },
-  "waiting": 73
+  "waiting": 76
  },
- "borrow_list": 18743,
+ "borrow_list": 18561,
  "borrow_lists_abroad": {
   "HK": 706,
   "T": 737,
@@ -563,7 +557,7 @@
  },
  "disk_free_gb": 88.3,
  "errors_since_start": {
-  "tradebot.collectors.rss:74 WARNING": 1220,
+  "tradebot.collectors.rss:74 WARNING": 1251,
   "tradebot.collectors._safe_page:327 WARNING": 25,
   "tradebot.telegram.listen_forever:487 ConnectError": 21,
   "tradebot.cash.flag:149 WARNING": 5,

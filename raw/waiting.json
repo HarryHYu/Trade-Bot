@@ -1627,6 +1627,87 @@
   "thesis": null
  },
  {
+  "id": 692,
+  "made": "2026-12-30 04:39:38.308666",
+  "ticker": "2634.TW",
+  "lean": "unclear",
+  "via": "free",
+  "surprise": 4,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "Taiwan navy's 280-drone tender (\u9060\u9d1e\u5c08\u6848, NT$35.97bn) was declared failed on 24 Dec 2026 after AIDC was the only bidder at the 23 Dec opening, though rules require three bidders.",
+   "source": "https://www.ctee.com.tw/news/20261224701829-430503",
+   "seen": "2026-12-24",
+   "link": "NOT FOUND, nobody got to look. The finder wrote, without a source that holds: ASSUMED: AIDC's bid is reported to be built on Shield AI's V-BAT, but the UpMedia report (https://www.upmedia.mg/tw/investigation/military/277723) gives only the Blue UAS and non-red supply chain rules and does not name AIDC or V-BAT. A bid document or the navy's award notice would have to show AIDC",
+   "size": "NT$35.97bn (about US$1.09bn) for the whole 2026-2029 programme, per chinatimes (https://www.chinatimes.com/realtimenews/20261225002544-260417). NT$4.8bn falls in 2026 and NT$13.76bn (about US$0.42bn, about 37% of AIDC's trailing sales of US$1.13bn) in 2027. The notes say the full figure overstates near-term exposure, and AIDC's share is not confirmed.",
+   "against": "The navy says it can award after a second opening even with one bidder, so this may be a delay. The 13 Dec V-BAT loss during a destroyer trial may matter, but no source links it to the delay. Coast Guard chose a rival (Quantum Systems via Yaoyao) on 29 Dec. The stock was flat on 30 Dec after rising 16% over 20 sessions.",
+   "settles": "NOT FOUND, nobody got to look. The finder wrote, without a source that holds: not found: press expected the second-round opening within about a week of 24 Dec, so early January 2027, but the date was not found. Check the Navy's procurement notice.",
+   "guess": "long"
+  },
+  "before": [],
+  "mission": 3625,
+  "lookup": null,
+  "lead": null,
+  "thesis": null
+ },
+ {
+  "id": 694,
+  "made": "2026-12-30 04:41:45.184516",
+  "ticker": "AVGO",
+  "lean": "unclear",
+  "via": "link",
+  "surprise": 3,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "Broadcom's 10-K and Oracle's 10-Q describe the same $15.7B secured delayed-draw facility, with dates matching to 2029-03-29 and no draws by 2026-11-30.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm and https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm",
+   "seen": "2026-12-15",
+   "link": "OWN EVENT: Broadcom is the lender, and the facility is in its 10-K as a commitment to a customer for AI rack purchases.",
+   "size": "$15.7B, about 14.7% of Broadcom's FY2026 revenue of $106.5B (https://observer.com/2026/12/hock-tan-broadcom-anthropic-chip-leases/) and about 0.83% of its roughly $1.9T market value (company tool). Undrawn as of 2026-11-01. Broadcom's FY2026 free cash flow was about $45.3B (Observer).",
+   "against": "Undrawn; secured on the equipment; Broadcom's exposure is to Oracle's credit and the racks, and Oracle is the borrower, not Broadcom.",
+   "settles": "NOT FOUND, nobody got to look. The finder wrote, without a source that holds: not found: Broadcom Q1 FY2027 results are expected early March 2027 (Barclays), exact date not found; whether any draw appears there.",
+   "guess": "short",
+   "also": [
+    "Broadcom's residual-value guarantees carry a combined ceiling of $72B with $1.5B exposure at 2026-11-01; the October SPV ceiling is $43B and press reports it backs Anthropic rack leases. https://www.sec.gov/Archives/edgar/data/1730168/000119312526434271/d148323d8k.htm 2026-10-27 (lean: unclear)",
+    "Broadcom named as a funding source for Oracle's OpenAI chip deal https://news.google.com/rss/articles/CBMiwAFBVV95cUxNTWdJWUZxamFnNmdYaEpOS2hQQmRqcTFfck9oTVhzaGtURG5QenNIY1paVDR2bHh4STJjbXhyeUhia1FzVkI5QzY5S1JPalZ1b09UX1poYlBUWEFPd1dmeTFfM0k4QjNXcFY2Qk5tSnBobGtyaEthWHZ0aF9TRmxhcTdpSFc0NnA0RHRUdF9HU0FwQzdxWkJNcnVKQnFrSEhrNzhtdzc5dXE3bFRwYU04a1ZFYzRhNUtZN18xRERMbjA 2026-12-30 (lean: unclear)",
+    "Oracle's 10-Q calls the $15.7B lender a supplier and Broadcom's 10-K calls the borrower a customer; both facilities are unnamed, secured, drawable to March 29, 2029, and undrawn at their last reporting dates. https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm 2026-12-15 (lean: unclear)",
+    "Jalape\u00f1o chip supply chain: Samsung, Ibiden, Broadcom. Mismatch: Oracle calls the lender a supplier and secures the loan on the financed equipment; Broadcom calls the borrower a customer and secures it on the racks. Neither filing names the chip; the Jalape\u00f1o link comes only from press reporting.  2026-12-29 (lean: unclear)"
+   ]
+  },
+  "before": [],
+  "mission": 3621,
+  "lookup": null,
+  "lead": null,
+  "thesis": null
+ },
+ {
+  "id": 695,
+  "made": "2026-12-30 04:41:45.504881",
+  "ticker": "ORCL",
+  "lean": "short",
+  "via": "link",
+  "surprise": 4,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "Oracle reports $263B of additional lease commitments with 15 to 19-year terms, not yet on balance sheet, while the $15.7B supplier loan it has borrowed is repayable over five years.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm",
+   "seen": "2026-12-15",
+   "link": "OWN EVENT: it happens to Oracle itself. Oracle carries the gap between a five-year loan and 15 to 19-year leases.",
+   "size": "NOT FOUND, nobody got to look. The finder wrote, without a source that holds: $263B is about 3.7 times Oracle's trailing sales of $71.8B (company tool) and about 169% of its $156B debt (company tool). The $15.7B loan is about 22% of trailing sales.",
+   "against": "Oracle's remaining performance obligations were $638B, and the leases are backed by contract revenues.",
+   "settles": "NOT FOUND, nobody got to look. The finder wrote, without a source that holds: not found: Oracle's Q3 FY2027 report is expected in March 2027, date not verified.",
+   "guess": "short"
+  },
+  "before": [],
+  "mission": 3621,
+  "lookup": null,
+  "lead": null,
+  "thesis": null
+ },
+ {
   "id": 698,
   "made": "2026-12-30 04:43:27.134072",
   "ticker": "GPRK",
