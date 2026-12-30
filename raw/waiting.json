@@ -720,6 +720,31 @@
   "thesis": null
  },
  {
+  "id": 616,
+  "made": "2026-12-29 20:39:30.361210",
+  "ticker": "COIN",
+  "lean": "short",
+  "via": "free",
+  "surprise": 2,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "A US federal judge preliminarily enjoined the CFTC's November 2026 approvals of single-stock perpetual futures, which Coinbase offers, with CFTC compliance due 5 January 2027.",
+   "source": "https://www.tradingview.com/news/newsbtc:b46e439ae094b:0-judge-blocks-coinbase-and-kalshi-stock-perps-what-happens-to-open-trades/",
+   "seen": "2026-12-29",
+   "link": "OWN EVENT: the injunction suspends the approvals under which Coinbase's stock-perp product was launched about 14 days before the ruling; the MSN/Yahoo article (https://www.msn.com/en-us/money/financial-regulation/judge-temporarily-halts-stock-perpetuals-finding-trump-s-cftc-likely-overstepped/ar-AA2kzael) names Coinbase as a party to the suit; the first-hand order was not opened.",
+   "size": "NOT FOUND, nobody got to look. The finder wrote, without a source that holds: Coinbase stock-perp revenue not found in any filing; COIN market value $25.4bn; yearly sales $5.44bn; COIN closed 96.03 on 29 Dec, -5.6% since 24 Dec, and -47.5% over 60 sessions before the ruling.",
+   "against": "The injunction is preliminary, not final; the CFTC plans an appeal (TokenPost headline, 29 Dec); an earlier challenge was denied for lack of evidence of harm (4 Nov); Coinbase's stock-perp revenue is undisclosed, so exposure may be small.",
+   "settles": "2027-01-05 the CFTC's deadline to comply, and whether it appeals.",
+   "guess": "short"
+  },
+  "before": [],
+  "mission": 3534,
+  "lookup": null,
+  "lead": null,
+  "thesis": null
+ },
+ {
   "id": 617,
   "made": "2026-12-29 20:39:30.367467",
   "ticker": "EL.PA",
@@ -794,6 +819,34 @@
   "before": [],
   "mission": 3531,
   "lookup": 3570,
+  "lead": null,
+  "thesis": null
+ },
+ {
+  "id": 624,
+  "made": "2026-12-29 20:41:52.355383",
+  "ticker": "SPWH",
+  "lean": "long",
+  "via": "security",
+  "surprise": 3,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "Great Outdoors Group launched a $3.05 per share all-cash tender for Sportsman's Warehouse on 2026-12-29, expiring 2027-01-12, while the stock closed at $2.86.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1132105/000119312526511410/d170337dsc14d9.htm",
+   "seen": "2026-12-29",
+   "link": "OWN EVENT: the tender is an offer by Great Outdoors Group for SPWH's own shares, and the stock trades below the offer price.",
+   "size": "NOT FOUND, nobody got to look. The finder wrote, without a source that holds: $119.6M equity value at $3.05 per share, about 107% of the $112M market value per desk data; the notes give no source address for the equity value; share of its yearly sales not found.",
+   "against": "The board unanimously recommends the offer, and the stock already trades about 6.6% below $3.05, so the market is pricing some risk; the buyer's reverse fee of $15.0M is payable in some antitrust cases and its 2020 deal was abandoned after FTC opposition.",
+   "settles": "2027-01-12: offer expiry, as stated in the 14D-9 (https://www.sec.gov/Archives/edgar/data/1132105/000119312526511410/d170337dsc14d9.htm)",
+   "guess": "long",
+   "also": [
+    "Sportsman's Warehouse's $3.05 cash tender from Great Outdoors' Summit Purchaser Sub has no HSR-clearance condition, so shares can be accepted and paid before any antitrust review finishes. https://www.sec.gov/Archives/edgar/data/1132105/000119312526511410/d170337dsc14d9.htm 2026-12-29 (lean: unclear)"
+   ]
+  },
+  "before": [],
+  "mission": 3529,
+  "lookup": null,
   "lead": null,
   "thesis": null
  },
@@ -1046,7 +1099,10 @@
    "size": "NOT FOUND, looked in: MarineLink/Reuters article; Flex 2025 20-F full-text search; SEC filings for FLNG since 2026-09-01 (6-K of 2026-11-12, Form 4); BW Magnolia ownership listings. Checked 2026-12-30.. The finder wrote, without a source that holds: About $18,750 per voyage: 1.5 days at Spark30S's ~$12,500/day (my arithmetic, secondary source), about 0.005% of Flex's $372m sales (12 months to Sep 2026; company tool). No share count involved.. The scout wrote: not found as a Flex amount. The $18,750 figure is 1.5 days times an unverified day rate of about $12,500 from an unchecked secondary source; the 1.5 days in the MarineLink article refers to Europe-bound carriers generally. If used only as a hypothetical, the company tool gives 0.005% of Flex's sales",
    "against": "The detour is small, the spot rate is near a low (Clarksons down 47% month on month), and Morningstar DBRS and analysts rate the risk as small.",
    "settles": "2027-01-05: House vote on a Cuba war-powers resolution (Politico, 2026-12-29; source not fetched). A freight-rate move would appear in the Spark/Baltic weekly prints the following week.",
-   "guess": "long"
+   "guess": "long",
+   "also": [
+    "Pearl LNG and BW Magnolia, two laden LNG carriers, turned from the Florida Straits toward the Yucatan Channel after the strikes, per Kpler tracking reported by Reuters. https://www.xindemarinenews.com/news/2138059257258749954 2026-12-29 (lean: unclear)"
+   ]
   },
   "before": [],
   "mission": 3558,
