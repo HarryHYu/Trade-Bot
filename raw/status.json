@@ -1,37 +1,36 @@
 {
- "at": "2026-12-30T01:33:45",
+ "at": "2026-12-30T02:03:45",
  "started": "2026-12-29T09:31:45",
  "code": "6e7d29c41a",
  "items_24h": {
-  "notices/KR": 366,
+  "notices/KR": 379,
   "news/consumer-heat": 262,
-  "notices/HK": 245,
-  "news/supply-shocks": 188,
+  "notices/HK": 244,
+  "news/supply-shocks": 187,
   "notices/TW": 187,
-  "news/Trump Media at-the-market": 159,
-  "news/oil-supply": 145,
-  "news/cyber": 143,
-  "news/Trump Media offering": 136,
-  "news/recalls": 136,
-  "news/chips": 128,
+  "news/Trump Media at-the-market": 160,
+  "news/cyber": 144,
+  "news/oil-supply": 144,
+  "news/Trump Media offering": 138,
+  "news/recalls": 135,
+  "news/chips": 130,
+  "news/datacenters": 125,
   "news/Hormuz LNG tanker": 120,
   "news/collapses": 113,
-  "news/Trump Media bitcoin sold": 111,
-  "notices/AU": 110,
-  "news/datacenters": 106,
+  "news/Trump Media bitcoin sold": 112,
   "news/Hormuz agreement Iran": 105,
   "news/animal-disease": 104,
+  "notices/AU": 102,
   "news/Oman Iran Hormuz deal reached": 97,
-  "news/plant-outages": 87,
+  "news/plant-outages": 88,
+  "news/activists": 86,
   "news/Hormuz agreement signed": 85,
-  "news/activists": 85,
   "news/Hormuz reopen agreement Iran US": 83,
-  "news/IREN financing": 82,
+  "news/IREN financing": 83,
   "news/trade-rules": 82
  },
  "leads_24h": {
-  "analysis/new": 1,
-  "analysis/reviewed": 19,
+  "analysis/reviewed": 20,
   "data/reviewed": 7,
   "emergency/dismissed": 2,
   "emergency/watch": 1,
@@ -41,8 +40,7 @@
   "evaluated/watch": 3,
   "filing/reviewed": 12,
   "news/reviewed": 6,
-  "official/new": 1,
-  "official/reviewed": 204,
+  "official/reviewed": 202,
   "recap_or_promo/reviewed": 21,
   "rumour/reviewed": 48,
   "witness/reviewed": 7
@@ -51,12 +49,12 @@
   "armed": 4,
   "armed_fired": 1,
   "card_asked": 11,
-  "card_joined": 34,
-  "card_made": 192,
+  "card_joined": 37,
+  "card_made": 203,
   "card_read": 40,
   "card_repeat": 12,
   "emergency_check": 5,
-  "evaluated": 43,
+  "evaluated": 44,
   "fast_lane": 3,
   "inbox_imported": 4,
   "lead_dismissed": 9,
@@ -66,7 +64,7 @@
   "proposed": 2,
   "read_twice": 39,
   "source_added": 22,
-  "submitted": 2,
+  "submitted": 1,
   "thesis_killed": 1,
   "thesis_opened": 16,
   "watch_rechecked": 1
@@ -77,20 +75,20 @@
    0.066
   ],
   "direct": [
-   10,
-   1.139
+   11,
+   1.245
   ],
   "direct_paper": [
    1,
    1.118
   ],
   "dossier": [
-   218,
-   0.346
+   226,
+   0.367
   ],
   "evaluate": [
-   43,
-   1.962
+   44,
+   2.01
   ],
   "evaluate_emergency": [
    5,
@@ -101,8 +99,8 @@
    0.001
   ],
   "explore": [
-   1739,
-   3.871
+   1855,
+   4.131
   ],
   "explore_lookup": [
    400,
@@ -110,7 +108,7 @@
   ],
   "outsider": [
    19,
-   0.172
+   0.162
   ],
   "plain": [
    1,
@@ -157,98 +155,90 @@
    0.124
   ],
   "triage": [
-   5839,
-   1.747
+   5864,
+   1.753
   ]
  },
  "items_1h": {
-  "notices/KR": 20,
-  "news/consumer-heat": 8,
-  "news/chips": 6,
-  "news/Micron guidance fiscal second quarter": 5,
-  "news/Trump Media offering": 4,
-  "reuters-business": 4,
-  "evaluator": 3,
-  "news/Bloom Energy order cancel": 3,
-  "news/Oman Iran Hormuz deal reached": 3,
-  "news/Trump Media bitcoin sold": 3,
-  "notices/HK": 3,
+  "notices/KR": 27,
+  "news/datacenters": 19,
+  "news/chips": 7,
+  "news/consumer-heat": 5,
+  "news/Micron guidance fiscal second quarter": 3,
+  "news/cyber": 3,
+  "reuters-business": 3,
   "news/Bloom Energy Oracle": 2,
   "news/FOMC December 9 hike": 2,
-  "news/GRAIL Galleri coverage insurer": 2,
+  "news/Hong Kong AI shares lock-up January 2027": 2,
+  "news/IREN financing": 2,
+  "news/Iran US ceasefire Qatar": 2,
   "news/Nvidia Taiwan export shipments": 2,
-  "news/Strategy 8-K preferred repurchase": 2,
+  "news/Super Micro indictment Megaspeed": 2,
   "news/Trump Media at-the-market": 2,
-  "news/UKMTO tanker struck": 2,
-  "news/biotech": 2,
-  "news/cyber": 2,
+  "news/Trump Media bitcoin sold": 2,
+  "news/Trump Media offering": 2,
+  "news/closures": 2,
+  "news/contracts": 2,
+  "news/critical-minerals": 2,
   "news/plant-outages": 2,
-  "news/recalls": 2,
   "news/trade-rules": 2,
   "gnews-oil": 1,
+  "gnews-roblox": 1,
   "news/Anthropic covered interest TeraWulf": 1
  },
  "leads_1h": {
-  "analysis/new": 1,
-  "analysis/reviewed": 1,
-  "evaluated/dismissed": 1,
-  "evaluated/filtered": 1,
-  "evaluated/new": 1,
-  "official/new": 1,
+  "analysis/reviewed": 2,
+  "official/reviewed": 1,
   "recap_or_promo/reviewed": 1
  },
  "decisions_1h": {
-  "card_joined": 6,
-  "card_made": 13,
+  "card_joined": 4,
+  "card_made": 12,
   "evaluated": 2,
-  "lead_dismissed": 3
+  "lead_dismissed": 1
  },
  "spend_1h": {
   "direct": [
    1,
-   0.103
+   0.106
   ],
   "dossier": [
-   15,
-   0.031
+   8,
+   0.021
   ],
   "evaluate": [
    2,
-   0.087
+   0.073
   ],
   "explore": [
-   159,
-   0.334
-  ],
-  "explore_lookup": [
-   8,
-   0.018
+   116,
+   0.26
   ],
   "outsider": [
    1,
    0.003
   ],
   "research": [
-   3,
-   2.832
+   1,
+   1.524
   ],
   "thesis_extract": [
-   3,
-   0.007
+   1,
+   0.002
   ],
   "triage": [
-   121,
+   128,
    0.035
   ]
  },
- "untriaged": 2,
+ "untriaged": 0,
  "missions_24h": {
-  "done": 217
+  "done": 225
  },
- "missions_waiting": 0,
+ "missions_waiting": 8,
  "opus_queue": {
   "waiting": 5,
-  "oldest_hours": 12.1,
+  "oldest_hours": 12.6,
   "in_work": 0
  },
  "health": {},
@@ -567,42 +557,43 @@
  ],
  "allowance_usd": {
   "day": 30.43,
-  "left": 25.14,
+  "left": 24.69,
   "readers": 9.13,
-  "explore": 7.22,
-  "evaluate": 2.59,
+  "explore": 6.83,
+  "evaluate": 2.54,
   "research": 3.84,
   "review": 0.91
  },
  "cards_24h": {
-  "made": 192,
+  "made": 203,
   "by": {
    "sonnet": 39,
-   "free": 82,
+   "free": 87,
    "event": 9,
    "chain": 26,
-   "sweep": 3,
-   "link": 18,
-   "security": 11,
+   "sweep": 6,
+   "link": 20,
+   "security": 12,
    "paper": 2,
    "theme": 2
   },
   "now": {
-   "ready": 32,
+   "ready": 38,
    "read": 30,
-   "out": 51,
+   "out": 54,
    "unread": 3,
-   "new": 75,
-   "no order": 1
+   "new": 73,
+   "no order": 1,
+   "looking": 4
   },
   "empty": {
-   "link": 30,
-   "size": 36,
-   "settles": 6,
-   "seen": 1,
-   "source": 1
+   "link": 33,
+   "size": 41,
+   "settles": 7,
+   "seen": 2,
+   "source": 3
   },
-  "waiting": 34
+  "waiting": 40
  },
  "borrow_list": 19052,
  "borrow_lists_abroad": {
@@ -612,7 +603,7 @@
  },
  "disk_free_gb": 88.4,
  "errors_since_start": {
-  "tradebot.collectors.rss:74 WARNING": 621,
+  "tradebot.collectors.rss:74 WARNING": 643,
   "tradebot.collectors._safe_page:327 WARNING": 17,
   "tradebot.telegram.listen_forever:487 ConnectError": 12,
   "tradebot.filings.work:277 WARNING": 3,
