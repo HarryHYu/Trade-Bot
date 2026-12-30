@@ -1,37 +1,37 @@
 {
- "at": "2026-12-30T05:03:45",
+ "at": "2026-12-30T05:33:45",
  "started": "2026-12-29T09:31:45",
  "code": "6e7d29c41a",
  "items_24h": {
-  "notices/KR": 426,
-  "news/consumer-heat": 264,
+  "notices/KR": 409,
+  "news/consumer-heat": 251,
   "notices/HK": 238,
-  "news/supply-shocks": 194,
-  "notices/TW": 187,
-  "news/Trump Media at-the-market": 163,
-  "news/cyber": 145,
-  "news/Trump Media offering": 143,
-  "news/oil-supply": 141,
-  "news/recalls": 133,
-  "news/chips": 129,
-  "news/Hormuz LNG tanker": 122,
-  "news/datacenters": 120,
-  "news/Trump Media bitcoin sold": 117,
-  "news/collapses": 116,
-  "news/Hormuz agreement Iran": 108,
-  "news/animal-disease": 103,
-  "news/Oman Iran Hormuz deal reached": 98,
-  "news/Hormuz agreement signed": 92,
-  "news/plant-outages": 89,
-  "news/activists": 88,
-  "news/Iran US agreement Qatar": 86,
-  "news/Hormuz reopen": 83,
-  "news/Hormuz reopen agreement Iran US": 83,
-  "news/agreed-deals": 81
+  "news/supply-shocks": 187,
+  "news/oil-supply": 128,
+  "news/recalls": 120,
+  "news/cyber": 118,
+  "news/chips": 111,
+  "notices/TW": 111,
+  "news/Trump Media at-the-market": 104,
+  "news/datacenters": 91,
+  "news/Trump Media offering": 90,
+  "news/collapses": 80,
+  "gnews-oil": 77,
+  "news/trade-rules": 67,
+  "news/animal-disease": 64,
+  "news/Trump Media bitcoin sold": 62,
+  "news/Hormuz LNG tanker": 60,
+  "news/plant-outages": 59,
+  "news/strikes": 55,
+  "notices/GB": 55,
+  "news/FOMC December 9 hike": 52,
+  "news/Hormuz agreement Iran": 51,
+  "news/box-office": 51,
+  "notices/AU": 51
  },
  "leads_24h": {
   "analysis/reviewed": 20,
-  "data/reviewed": 7,
+  "data/reviewed": 5,
   "emergency/dismissed": 1,
   "emergency/watch": 1,
   "evaluated/dismissed": 7,
@@ -40,24 +40,23 @@
   "evaluated/watch": 2,
   "filing/reviewed": 12,
   "news/reviewed": 6,
-  "official/new": 1,
-  "official/reviewed": 203,
+  "official/reviewed": 184,
   "recap_or_promo/reviewed": 21,
   "rumour/new": 1,
-  "rumour/reviewed": 48,
-  "witness/reviewed": 6
+  "rumour/reviewed": 44,
+  "witness/reviewed": 5
  },
  "decisions_24h": {
   "armed": 4,
   "armed_fired": 1,
   "card_asked": 11,
-  "card_joined": 34,
-  "card_made": 204,
+  "card_joined": 35,
+  "card_made": 205,
   "card_read": 40,
   "card_repeat": 9,
   "diary_sent": 1,
   "emergency_check": 4,
-  "evaluated": 46,
+  "evaluated": 47,
   "fast_lane": 2,
   "inbox_imported": 3,
   "lead_dismissed": 8,
@@ -89,8 +88,8 @@
    0.366
   ],
   "evaluate": [
-   46,
-   2.031
+   47,
+   2.061
   ],
   "evaluate_emergency": [
    4,
@@ -109,8 +108,8 @@
    0.931
   ],
   "outsider": [
-   14,
-   0.089
+   13,
+   0.087
   ],
   "plain": [
    1,
@@ -157,47 +156,46 @@
    0.124
   ],
   "triage": [
-   6032,
-   1.802
+   5749,
+   1.708
   ]
  },
  "items_1h": {
-  "notices/KR": 30,
-  "news/consumer-heat": 8,
-  "news/Hormuz agreement signed": 6,
-  "notices/HK": 6,
-  "news/IREN Microsoft financing": 5,
-  "news/oil-supply": 5,
-  "news/crop-weather": 4,
-  "news/Oracle OpenAI contract": 3,
+  "notices/KR": 37,
+  "news/Oracle OpenAI contract": 6,
+  "news/UKMTO tanker struck": 5,
+  "news/consumer-heat": 4,
+  "news/collapses": 3,
   "news/ebola": 3,
   "news/supply-shocks": 3,
   "evaluator": 2,
-  "news/Japan Tobacco Imperial": 2,
-  "news/Oracle third-party capacity": 2,
-  "news/TeraWulf notes pricing": 2,
   "news/UKMTO tanker Hormuz": 2,
   "news/UKMTO tanker struck Hormuz": 2,
-  "news/biotech": 2,
-  "news/chips": 2,
-  "news/collapses": 2,
-  "news/plant-outages": 2,
-  "news/trade-rules": 2,
-  "news/warnings": 2,
-  "roblox/top-earning": 2,
-  "roblox/top-playing-now": 2,
-  "steam/players": 2
+  "news/cyber": 2,
+  "news/oil-supply": 2,
+  "news/takeovers": 2,
+  "gnews-oil": 1,
+  "news/Affle Perion acquisition closing": 1,
+  "news/Bloom Energy Oracle": 1,
+  "news/CVR Energy Icahn shares sale": 1,
+  "news/Cogent Communications CCOI refinancing": 1,
+  "news/Hong Kong AI shares lock-up January 2027": 1,
+  "news/Hormuz agreement signed": 1,
+  "news/IREN prices offering": 1,
+  "news/Iran Oman Hormuz talks": 1,
+  "news/Japan Tobacco Imperial": 1,
+  "news/Nebius proposed offering": 1,
+  "news/Oracle 10-Q financing": 1
  },
  "leads_1h": {
   "evaluated/new": 2,
-  "official/new": 1,
-  "official/reviewed": 5,
-  "recap_or_promo/reviewed": 1,
-  "rumour/new": 1
+  "official/reviewed": 2,
+  "rumour/new": 1,
+  "rumour/reviewed": 2
  },
  "decisions_1h": {
-  "card_joined": 4,
-  "card_made": 21,
+  "card_joined": 5,
+  "card_made": 15,
   "card_repeat": 1,
   "evaluated": 2
  },
@@ -207,34 +205,30 @@
    0.086
   ],
   "dossier": [
-   17,
-   0.035
+   12,
+   0.027
   ],
   "evaluate": [
    2,
-   0.109
+   0.097
   ],
   "explore": [
-   183,
-   0.436
-  ],
-  "explore_lookup": [
-   6,
-   0.015
+   162,
+   0.313
   ],
   "triage": [
-   125,
-   0.037
+   105,
+   0.031
   ]
  },
- "untriaged": 2,
+ "untriaged": 0,
  "missions_24h": {
   "done": 228
  },
  "missions_waiting": 3,
  "opus_queue": {
   "waiting": 7,
-  "oldest_hours": 15.6,
+  "oldest_hours": 16.1,
   "in_work": 0
  },
  "health": {},
@@ -544,17 +538,17 @@
  ],
  "allowance_usd": {
   "day": 30.43,
-  "left": 23.58,
+  "left": 23.54,
   "readers": 9.13,
   "explore": 6.06,
-  "evaluate": 2.33,
+  "evaluate": 2.3,
   "research": 3.84,
   "review": 0.91
  },
  "cards_24h": {
-  "made": 204,
+  "made": 205,
   "by": {
-   "sonnet": 40,
+   "sonnet": 41,
    "link": 22,
    "free": 86,
    "security": 12,
@@ -565,7 +559,7 @@
    "sweep": 5
   },
   "now": {
-   "new": 79,
+   "new": 80,
    "out": 49,
    "read": 26,
    "ready": 43,
@@ -584,19 +578,19 @@
  },
  "borrow_list": 19010,
  "borrow_lists_abroad": {
-  "HK": 703,
+  "HK": 707,
   "T": 725,
   "AX": 199
  },
  "disk_free_gb": 88.3,
  "errors_since_start": {
-  "tradebot.collectors.rss:74 WARNING": 783,
+  "tradebot.collectors.rss:74 WARNING": 798,
   "tradebot.collectors._safe_page:327 WARNING": 20,
   "tradebot.telegram.listen_forever:487 ConnectError": 14,
+  "tradebot.cash.flag:149 WARNING": 3,
+  "tradebot.facts.no_buy:175 WARNING": 3,
   "tradebot.filings.work:277 WARNING": 3,
   "tradebot.earnings.calendar:67 ERROR": 2,
-  "tradebot.cash.flag:149 WARNING": 2,
-  "tradebot.facts.no_buy:175 WARNING": 2,
   "tradebot.newspaper.paper:136 WARNING": 1,
   "tradebot.notices.one:393 WARNING": 1,
   "apscheduler.scheduler._process_jobs:1199 WARNING": 1,
