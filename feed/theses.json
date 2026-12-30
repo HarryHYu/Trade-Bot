@@ -1254,7 +1254,7 @@
    ]
   },
   "cap_reasons": null,
-  "note": "I recommend **no trade now and keep CRWV on watch.** Credit stress at CoreWeave is real, but the market has already priced it, and the catalyst this week, the Meta-backed loan, will most likely go against a short. My research tools hit their usage limit before I could open a few sources, so some items below are marked as not checked.\n\n## 1. The driver as a mechanism\n\nCoreWeave borrows heavily to buy GPUs before it earns revenue from them. Investors in its unsecured bonds now demand about 18%, and 5-year credit default swaps (CDS, the cost of insuring the debt) are above 1,000bp. The idea is that this stress spreads to the shares through three channels:\n- **Cost of new money:** unsecured, convertible or equity funding becomes much more expensive.\n- **Dilution:** if debt is too dear, the company may sell more stock.\n- **Slower growth:** less funding means a slower build-out.\n\n**Size:** 2026 capex guidance is $37\u201339B. Debt at 30 Sep was $47.5B. The market value is roughly $23\u201324B, and Steve Eisman puts it near $24B ([TradingView](https://www.tradingview.com/news/tradingview:9e89290e16ef8:0-key-facts-eisman-puts-coreweave-at-24b-shares-fall-12/)). The $4.5B loan covers about 12% of one year's capex.\n\n**Timeline:** the only dated event in the window is the loan launch, expected the week of 30 Nov.\n\n## 2. What I could confirm\n\n- **Loan:** Morgan Stanley and MUFG are arranging a $4.5B delayed-draw term loan secured on the GPUs for Meta's Dalton, Georgia site. Early price talk is 7\u20137.5%, and investment-grade ratings are expected. As of 28 Nov it had not launched ([Yahoo/24-7](https://finance.yahoo.com/markets/stocks/articles/coreweave-now-borrow-7-meta-154820333.html), [stockanalysis](https://stockanalysis.com/news/coreweave-meta-backed-loan-7-percent/)). One outlet says $5B.\n- **Similar loans are already in place:** about $24B of committed delayed-draw loans, $15B of it drawn, still trade near par ([BigGo](https://finance.biggo.com/news/..), [Longbridge](https://longbridge.com/en/news/306837158)). The $8.5B loan from March was arranged by the same banks and carried an effective rate of about 7% at the end of September.\n- **Bond yields have climbed steadily:** about 11.3% in August, 15.5% in mid-October, 16.3% on 6 Nov, and about 18% by 24\u201326 Nov. The 9% notes due 2031 hit 76.6 cents. Each step was reported publicly as it happened ([Benzinga](https://www.benzinga.com/markets/tech/26/10/62470728/coreweave-bond-yields-15-5-percent-shares-17-month-lows), [FourWeekMBA](https://fourweekmba.com/ai-metas-2031-bonds-yield-5-85-coreweaves-trade-at-16-3/)).\n- **CDS:** 1,233bp on about 20 Nov ([aiweekly](https://aiweekly.co/alerts/coreweave-five-year-cds-blows-out-to-1233bp-as-ai-credit-trade-cracks-oracle)). The 1,314bp figure for 25 Nov is second-hand.\n\n## 3. Checking the driver against the company today\n\n| Check | Verdict |\n|---|---|\n| **real_and_size** | **Real**, but it matters for funding *future* capex, not for meeting obligations now. At 30 Sep the 10-Q shows $4.1B cash, $5.65B undrawn secured facilities ($9.8B total liquidity), full covenant compliance, and management saying funds suffice for 12 months. Debt principal due is $2.43B for the rest of 2026 and $10.97B in 2027, mostly loan amortization paid from contracted customer cash ([10-Q](https://www.sec.gov/Archives/edgar/data/0001769628/000176962826000465/crwv-20260930.htm)). Nothing forces an event within 6 weeks. |\n| **noticed** | **Fully noticed.** The shares are down 27% in 20 days and 45% in 60 days, and 68% below the 52-week high. Coverage is constant: Eisman on air, \"Lehman\" headlines, and Polymarket bankruptcy-by-2027 odds up from 12% to 21% ([Yahoo](https://finance.yahoo.com/markets/stocks/articles/coreweave-eyes-4-5b-loan-183008020.html)). This is not a mispricing the market has missed. |\n| **transmission** | **Indirect and slow.** Funding costs show up in reported numbers only through new raises (convertibles, equity, unsecured bonds) or capex cuts. None are dated inside 6 weeks. |\n| **reversal** | **Likely against the short within days.** A Meta-backed, investment-grade loan with reported demand matching the deal size, from repeat lenders, should launch cleanly. The lead names a clean launch as its kill condition. |\n| **override** | **Yes, AI and Nvidia sentiment swamp it.** The stock jumped about 25% to $60.77 on 23 Nov on the Nvidia CEO news, then fell 12% the next day. It was up 6.5% premarket on 27 Nov. Volatility is about 160% annualised. |\n| **reaction** | **A clean launch reads as \"funding still open.\"** It caused an equity relief rally on 26\u201327 Nov. A weak book would hurt, but the evidence points the other way. |\n\n**What the loan does and doesn't tell us:** a non-recourse, Meta-backed loan says almost nothing about the unsecured bonds. The bonds can stay at 76 cents while the loan prices at 7%. That gap is the long-term bear case, but it gives no short-term catalyst.\n\n## 4. Catalyst and kill criteria\n\n**Catalyst:** loan launch and pricing, week of 30 Nov.\n\nA short becomes interesting only if one of these happens:\n- the loan is pulled, delayed past mid-December, cut in size, or priced above about 8.5%;\n- an unsecured, convertible or equity raise lands at a discount;\n- a hyperscaler cuts capex or cancels contracts.\n\n**Kill (stay out):**\n- the loan prices at 7.5% or below and is oversubscribed;\n- the 2031 notes recover above 85;\n- CDS falls back below 1,000bp.\n\n## Diligence\n\n- **filings:** Since the last results:\n  - 10 Nov earnings 8-K and Q3 10-Q (read the liquidity and debt sections).\n  - Form 4s, all small and consistent with tax-withholding sales:\n    - CEO Intrator: 13,753 shares (~$0.58M), filed 24 Nov.\n    - EVP Goldberg: 9,053 shares at $42.28 on 20 Nov.\n    - CFO Agrawal: 10,550 shares at $42.28 on 20 Nov.\n    - Venturo also sold.\n  - No loan 8-K yet.\n  - 13D/13G: unverified.\n  - The co-founder's $30M bond purchase is second-hand only: unverified.\n- **earnings_quality:**\n  - Q3 revenu"
+  "note": ""
  },
  {
   "id": 16,
@@ -1333,7 +1333,7 @@
    ]
   },
   "cap_reasons": null,
-  "note": "# CRWV / NBIS: the neocloud financing wall\n\n**Verdict: no trade. Downgrade from tier 2 to watch.** The credit stress is real and getting worse. But it's widely known, the stocks have already fallen hard, and the one dated catalyst in the window, CoreWeave's Meta-backed loan, is more likely to squeeze shorts than break the stock.\n\n## 1. The driver\nCoreWeave's unsecured bonds trade around 74\u201377 cents and yield about 18%. Its 5-year credit default swaps (CDS, the price of insuring its debt against default) closed at a record 1,314bp on 25 Nov, which implies roughly a 68% chance of default within five years. The bear case runs like this: if lenders stop funding a $37\u201339bn capex year, CoreWeave has to slow growth, issue new shares or face refinancing stress. For Nebius, 2027 capex guidance is $40\u201345bn against revenue guidance of $12\u201313bn and expected customer prepayments of $17\u201320bn. That leaves a gap that is our own estimate, not company guidance, and it points to dilution or more secured debt.\n\n**This is a slow problem, not a six-week trigger.** CoreWeave owes $10.97bn of principal in 2027, mostly loan amortisation paid from contracted customer cash. Its next results are on 26 Feb 2027, outside our horizon. Nebius's $3.5bn Citi facility matures 16 Oct 2027.\n\n## 2. Corroboration\n- **Loan launch:** Bloomberg (via Benzinga/Yahoo and StockAnalysis) reports Morgan Stanley and MUFG could launch about $4.5bn as soon as the week of 30 Nov at 7\u20137.5%. Two details matter. The money sits in escrow and is drawn as Meta GPUs are bought for a Dalton, Georgia data centre. And investors have reportedly already shown interest matching the full deal size.\n- **Bonds and CDS:** prints come from Trace, Tradeweb and Reuters/S&P (24\u201326 Nov). Reuters, Seeking Alpha and Benzinga all covered the CDS record, so the market has seen it.\n- **Nebius:** the Citi facility is confirmed by the company's newsroom and the 6-K. The step-up terms and collateral package are still unverified in primary documents.\n- **Source error:** the lead's SEC link (CIK 1513845) is Nebius's Citi 6-K, not CoreWeave's 10-Q. CoreWeave's CIK is 1769628.\n\n## 3. Checks\n- **real_and_size: yes.** The stress is real. The $4.5bn loan is about 12% of 2026 capex.\n- **noticed: yes, heavily.** CRWV is down 45% over 60 days and 68% from its high. NBIS is down 48% in 20 days. CRWV closed last week at $44.15, up 11.7% off its 52-week low. It jumped more than 8% premarket on the loan news, then gave it back. (Our 5-day number of \u22121.7% uses a different window.) Short interest was about 25% of the free float in late October, so the trade is crowded.\n- **transmission: slow.** Higher funding costs show up in interest expense and capex pacing over quarters, not weeks.\n- **reversal: risk is to the upside.** The comparable deal, DDTL 5.0, priced 50bp inside its initial talk. The CFO has guided to a \"high investment-grade\" rating for this kind of facility. A clean deal would show lenders are still open to CoreWeave.\n- **override: yes.** The broader AI-credit tape (Oracle CDS at a record, the Bank of England's AI financing warning) and the new Commerce rules on Nvidia chips for Chinese renters drive both names more than one loan does.\n- **reaction: skews to relief.** If the loan prices at or inside talk, expect a squeeze. A ring-fenced special-purpose vehicle (SPV) structure only formalises what bondholders already know: they sit behind the asset-level debt.\n\n## 4. Catalyst and kill\n- **Catalyst:** the loan launches, syndicates and prices, probably 30 Nov to mid-Dec.\n- **Short trigger:** the deal is pulled, delayed past about 15 Dec, or prices wider than 7.5%, *and* CDS holds above 1,400bp.\n- **Kill the short idea:** the deal is oversubscribed and prices inside talk, and CDS drops below 1,000bp.\n\n## 5. Diligence\n- **Filings:** the Q3 10-Q is dated 12 Nov. Form 4s from 20 Nov (Intrator 13,753 shares at $42.28, plus Jain, Goldberg, Baker and McBee) were all tax-withholding sales on vesting stock, with no purchases. 13D/13G filings are unverified. No 8-K for the loan yet.\n- **Earnings quality:** Q3 revenue was $3.7bn, up 168% and above guidance. 2026 revenue guidance was raised to $13.0\u201313.3bn. Margins are still negative. Whether one-offs helped is unverified.\n- **Product scope:** GPU cloud capacity. The new Commerce restrictions tied to Chinese renters have an unverified impact on CoreWeave.\n- **Buyer channel:** Meta pays for the Dalton capacity under contract, and its payments are meant to service the loan.\n- **Materiality:** $4.5bn of loan against $37\u201339bn of 2026 capex and $10.97bn of 2027 principal. Market cap is unverified.\n- **Competition:** Nebius, IREN, Nscale and the hyperscalers compete for compute buyers. Peers backed by investment-grade leases (WULF, APLD) can raise money more cheaply.\n- **Consensus and guidance:** of 43 analysts, 31 rate it buy or overweight. Recent targets include Barclays $85, Evercore $80, Cantor $96 and Goldman $106. The average target of about $116 is far above $44. Guidance was set on 10 Nov, before the late-November credit leg.\n\n## 6. Monitor\n- **Searches:** \"CoreWeave delayed draw term loan priced\", \"CoreWeave CDS\", \"CoreWeave bonds cents\", \"Nebius asset-backed financing\", \"Nebius equity offering\".\n- **URLs:**\n  - CoreWeave filings: sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1769628\n  - Nebius filings: sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1513845\n  - nebius.com/newsroom\n  - polymarket.com/event/coreweave-announces-bankruptcy-by (currently 21% for bankruptcy by end-2027)\n  - chartexchange.com/symbol/nasdaq-crwv/borrow-fee/\n  - app.ortex.com/s/Nasdaq/CRWV/short-interest\n\n---\n**VERDICT**\n- **ticker:** CRWV (NBIS secondary)\n- **direction:** none now. Conditional short on a failed or wide loan deal.\n- **tier:** watch\n- **horizon_days:** 14 (loan syndication window)\n- **conviction:** low\n- **catalyst:** the Meta-backed loan launches and prices, week of 30 Nov\n- **kill:** the loan prices inside 7% with oversubscription a"
+  "note": ""
  },
  {
   "id": 17,
@@ -7760,7 +7760,7 @@
   "p": 0.0,
   "move": 0.0,
   "horizon": 0,
-  "status": "open",
+  "status": "closed",
   "driver": "A new BIS rule effective 19 Nov requires licences to ship advanced chips to Indonesia, Malaysia, Singapore, Thailand and Brazil, with an exclusion for U.S.-headquartered customers who report monthly to BIS from 1 December.",
   "mechanism": "Fewer server racks shipped by Taiwan ODMs and SMCI would lower monthly revenue, but only if the GPUs held back cannot be sold elsewhere. The note argues they can, because GPU supply is the market constraint.",
   "checks": [
@@ -9645,6 +9645,756 @@
    "Arbutus files a Schedule TO amendment withdrawing the tender, or resets its range at or below $3.15."
   ],
   "summary": "The ruling was public during the session and the stock fell 18% on 5.5x volume, so the 8-K adds little. The buyback, the Court of Federal Claims case and other patent litigation remain. Main risk is that the tender is withdrawn or repriced.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 135,
+  "opened": "2026-12-30 00:13:21.711954",
+  "ticker": "CSNA3.SA",
+  "type": "common-stock (ADR SID)",
+  "tier": "watch",
+  "source": "opus",
+  "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
+  "p": 0.3,
+  "move": 35.0,
+  "horizon": 14,
+  "status": "open",
+  "driver": "R$4.5\u20136bn bridge loan secured on the cement unit, to be advanced against the Huaxin sale proceeds; still unsigned, one-day deadline (30 Dec)",
+  "mechanism": "CSN (net debt about R$44.9bn) needs an advance on the R$12.74bn EV cement sale to Huaxin (CADE approved; Aneel and China pending) to stay under its 4.5x net debt/EBITDA bond covenant (4.23x in Q3; at least R$3.2bn needed by year-end). The loan may be built through an FIP holding the cement shares. If it is signed, the equity survives as a stub; if not, an extrajudicial recovery could dilute it. The stock (about R$4.2bn) is small against R$45bn of debt.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "Existential: the loan alone is about 111% of market value."
+   },
+   {
+    "name": "noticed",
+    "verdict": "concern",
+    "reasoning": "Loan talk lifted the stock +10.47% on 21 Dec, then it fell 3.27% to R$2.96; it closed 29 Dec at R$3.10, +4.38%, on the Reuters story. The fact sheet's R$3.20 and +15.5% five-day figure does not match and needs checking. The market is partly pricing a signing; one full session has closed since the Reuters story."
+   },
+   {
+    "name": "transmission",
+    "verdict": "pass",
+    "reasoning": "A fato relevante would reprice the stock at the next opening."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "A signing only buys time. Huaxin cash still depends on China, and Fitch's CCC says the capital structure does not hold up."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "The 4.5x bond covenant may only block new borrowing rather than trigger default. Unverified."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "Binary, not a coin flip. Four sources, named banks, collateral from a signed sale with CADE approval and R$750M of debentures just paid point to signing (about 60%). Steinbruch's advisers and creditor expectations keep an RE open (about 20\u201325% within six weeks). Leans toward signing."
+   }
+  ],
+  "catalysts": [
+   "Fato relevante announcing the signed loan or an RE filing (30 Dec \u2013 early Jan)",
+   "Huaxin Chinese approval",
+   "Stahlwerk Th\u00fcringen closing (no date found)"
+  ],
+  "kill": [
+   "Loan signed for R$4.5bn or more with maturity tied to the Huaxin closing",
+   "Bondholders grant a covenant waiver",
+   "Huaxin announces its Chinese approvals"
+  ],
+  "summary": "Watch, leaning short. No trade today. The R$4.5\u20136bn cement-backed bridge loan is unsigned with a 30 Dec deadline. Signing is more likely (about 60%) than an RE filing (about 20\u201325% within six weeks). The short lean applies only if the loan fails or an RE is filed. Next 5 sessions: long against the market at 0.53, +6%.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Reuters 29 Dec, Bloomberg 17 Dec, Fitch about 23 Dec, fato relevante about 28 Dec (steel sale). The 3Q26 6-K was not opened. No filings after the 29 Dec close were checked.",
+   "earnings_quality": "Q3 was a R$1.25bn loss.",
+   "product_scope": "Not applicable; this is a financing event.",
+   "buyer_channel": "Not applicable; this is a financing event.",
+   "materiality": "Loan of R$4.5\u20136bn is about 111% of market value (about R$4.2bn). Net debt about R$44.9bn.",
+   "competition": "Not applicable; this is a financing event.",
+   "consensus_and_guidance": "Not covered in the note.",
+   "unverified": [
+    "All CVM/SEC filings since 3Q26",
+    "Debt maturities for January\u2013February 2027",
+    "Whether the covenant is incurrence or maintenance, and the cross-default terms",
+    "Final loan amount and maturity",
+    "Cost of borrowing CSNA3 to short",
+    "Whether the Fitch CCC and Reuters details hold",
+    "Whether the 2027 maturities are covered by Q3 cash of R$12.2bn"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**CSN (CSNA3.SA): the R$4.5\u20136bn bridge loan secured on the cement unit is still unsigned, with a one-day deadline. Verdict: watch, leaning short. No trade today.**\n\nI ran out of search calls at the step meant to check whether anything had changed after the 29 Dec close. I could not confirm whether the loan was signed or an extrajudicial recovery (RE, Brazil's out-of-court debt restructuring) was filed. Check CSN's investor-relations and CVM (Brazil's securities regulator) filing pages before the B3 opening on 30 Dec. I also could not open the Pipeline article (blocked) or the 3Q26 6-K myself.\n\n**1. The driver as a mechanism**\n- **What:** CSN has net debt of about R$44.9bn. It sold its cement unit to Huaxin for an enterprise value of R$12.74bn. Brazil's competition authority (CADE) has approved the sale; Aneel (the power regulator) and China still have to. CSN wants an advance on that money now.\n- **The loan:** Reuters (29 Dec, 15:22 UTC, read in full on terra.com.br) says CSN is seeking R$5\u20136bn \"by Wednesday\", citing four sources. The banks are Ita\u00fa BBA, Santander and Morgan Stanley, possibly with XP. It was \"still unsigned as of Tuesday afternoon\".\n- **Structure:** Bloomberg (17 Dec) reported the loan would be built through an investment fund (FIP) holding the cement shares.\n- **Covenant:** CSN's bonds cap net debt at 4.5x EBITDA. Leverage was 4.23x in Q3. Pipeline, quoted by EBC, says CSN needs at least R$3.2bn by year-end to stay under that cap.\n- **Channel into the stock:** this decides whether the equity is a stub that survives or one that gets diluted in a restructuring. The stock is worth about R$4.2bn (\u2248US$756M) against R$45bn of debt.\n- **Timeline:** 30 Dec is the last B3 trading session of 2026. The covenant is measured on 31 Dec.\n\n**2. Corroboration (separate sources)**\n- **Reuters, 29 Dec:** loan sought by 30 Dec, unsigned.\n- **Bloomberg, 17 Dec:** R$5\u20136bn, the FIP structure, cement shares as collateral.\n- **Fitch:** cut CSN to CCC about 23 Dec. It noted R$750M of debenture principal paid around 20 Dec.\n- **Steinbruch (controlling shareholder):** is hiring his own advisers for a possible RE (plox.com.br, 28 Dec).\n- **Houlihan Lokey:** reported as CSN's \"plan B\" with creditors (mixvale, 10 Dec).\n- **JPMorgan:** says an RE could gain relevance (InfoMoney, about 16 Dec).\n- **CSN itself:** said on 10 Dec there were \"no initiatives\" to restructure debt with creditors.\n- **Steel-unit sale:** a fato relevante (material-fact notice) of about 28 Dec says CSN signed the sale of Stahlwerk Th\u00fcringen to Megasa/Bipadosa for \u20ac550M enterprise value. One regulatory approval is still pending (AVNews summary).\n\n**3. Checks**\n- **real_and_size: pass.** It is existential: the loan alone is about 111% of market value.\n- **noticed: concern.** Talk of the loan lifted the stock +10.47% on 21 Dec; it fell 3.27% to R$2.96 the next day. It closed 29 Dec at R$3.10, +4.38% (SBT), on the Reuters story. The fact sheet shows R$3.20 and +15.5% over five days; that does not match the R$3.10 close, so verify. So the market is partly pricing a signing. A full session has closed since the Reuters story.\n- **transmission: pass.** A fato relevante would reprice the stock at the next opening.\n- **reversal: concern.** A signing only buys time. The Huaxin cash still depends on China, and Fitch's CCC says the capital structure itself does not hold up.\n- **override: concern.** The 4.5x bond covenant may only block new borrowing rather than trigger default. If so, breaching it would not force a default. Unverified.\n- **reaction: binary.** It is not a coin flip:\n  - Four sources, named banks, collateral from a signed sale with CADE approval, and a debenture just paid all point to the loan being signed (I put it at about 60%).\n  - Steinbruch's advisers and creditor expectations keep the RE route open (about 20\u201325% within six weeks).\n\n**Desk's own count.** `hires_restructuring_advisers` fits best: the short made +1.5% before costs and \u22127.8% since 2023, with most of the fall coming before one can get in. Nothing here is different from those cases, so it is a watch, not a short. `funding_worry_already_covered` cannot be judged: Q3 cash was R$12.2bn, but I could not check the 2027 maturities.\n\n**Funding rule.** I have not shown that cash covers the debt, so I would avoid longs. If the loan is signed and the stock jumps, the \"buying after a big run\" lines also argue against chasing it.\n\n**Dated events in the next six weeks**\n- 30 Dec: deadline to sign the loan.\n- 31 Dec: covenant measured. It will only be reported with 4Q26 results, likely after the six weeks.\n- No dates found for: Huaxin's China and Aneel approvals, the Stahlwerk Th\u00fcringen closing, or Steinbruch/Vicunha moves.\n- What is new since the desk's 29 Dec rulings: only the 29 Dec close (+4.38%). There is no signing yet.\n\n**4. Catalyst and kill criteria**\n- **Catalyst:** a fato relevante announcing either the signed loan or an RE filing.\n- **Kill the short lean if any of these happen:**\n  - The loan is signed for R$4.5bn or more with maturity tied to the Huaxin closing.\n  - Bondholders grant a covenant waiver.\n  - Huaxin announces its Chinese approvals.\n\n**VERDICT**\n- **has_thesis:** watch\n- **ticker / type / direction:** CSNA3.SA, common stock (ADR SID), short (lean, only if the loan fails or an RE is filed)\n- **probability:** 0.3\n- **expected_move_pct:** \u221235\n- **horizon_days:** 14\n- **what should happen:** By 2027-01-15, CSN files a CVM fato relevante saying the R$4.5\u20136bn cement-backed advance is signed: chance 0.6. By 2027-02-10, CSN files for extrajudicial recovery: chance 0.2.\n- **what stops it:** odds. The loan is more likely to be signed than not: four sources, named banks, R$750M of debentures just paid. Talk alone gave +10.47% on 21 Dec and +4.38% to R$3.10 on 29 Dec.\n- **next 5 sessions:** long against the market, 0.53, +6%. The most likely outcome is a signing, but part of it is already in the price.\n- **checks:**\n  - real_and_size: pass\n  - noticed: concern"
+ },
+ {
+  "id": 136,
+  "opened": "2026-12-30 07:26:09.258424",
+  "ticker": "DFH",
+  "type": "January loser rebound",
+  "tier": "small",
+  "source": "readers",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.55,
+  "move": 9.0,
+  "horizon": 11,
+  "status": "open",
+  "driver": "Year-end tax-loss selling in a stock down over 40% in a month fades as the calendar turns; the 8-K itself is accounting detail.",
+  "mechanism": "The merger closed in October, so the filing adds little. Price has steadied at 6.15-6.55 after a collapse, and forced year-end sellers should finish. High leverage, 5% yields and the preferred resale registration keep the odds modest. / The 8-K is accounting detail on a closed deal, and the S-3 covers preferred resales, not new common shares. The stock has steadied above 6.15 after a collapse. High leverage and 5% yields keep the risk large.",
+  "checks": [],
+  "catalysts": [
+   "2027-01-08: Russell 2000 shares that fell over 50% in 2026 beat the IWM ETF on average from the Dec 31 close to the Jan 8 close, checkable from public price data."
+  ],
+  "kill": [
+   "The group of 2026's worst small-cap losers lags IWM in early January, or Dream Finders announces a dilutive common equity raise or covenant waiver.",
+   "The worst-decile 2026 losers in the Russell 2000 lag the index in early January, or Dream Finders announces a common share sale or covenant relief."
+  ],
+  "summary": "The merger closed in October, so the filing adds little. Price has steadied at 6.15-6.55 after a collapse, and forced year-end sellers should finish. High leverage, 5% yields and the preferred resale registration keep the odds modest.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 137,
+  "opened": "2026-12-30 07:26:09.285804",
+  "ticker": "UTI",
+  "type": "single company",
+  "tier": "small",
+  "source": "readers",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.545,
+  "move": 5.75,
+  "horizon": 11,
+  "status": "open",
+  "driver": "Coliseum, which has a board link, keeps buying large blocks in the open market, adding steady demand and a value signal.",
+  "mechanism": "Repeated purchases at rising prices, a higher broker target and strong volume support momentum, and shares remain far below the 51 high. The 54% run in 20 sessions and Tuesday's 6.6% jump limit the edge. / Repeated insider purchases through December, at prices up to the mid-20s, have supported a strong trend, and analysts are raising targets. After a 54% run in 20 sessions the edge is modest and a pullback is a real risk.",
+  "checks": [],
+  "catalysts": [
+   "2027-01-15: Coliseum files a new Form 4 or 13D amendment on SEC EDGAR showing at least $3M of further UTI open-market purchases made on or after Dec 29."
+  ],
+  "kill": [
+   "No further Coliseum purchases appear on EDGAR by mid-January, or a filing shows it selling shares.",
+   "Coliseum files no further purchases by mid-January, or a Form 4 or 13D amendment shows it selling UTI shares."
+  ],
+  "summary": "Repeated purchases at rising prices, a higher broker target and strong volume support momentum, and shares remain far below the 51 high. The 54% run in 20 sessions and Tuesday's 6.6% jump limit the edge.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 138,
+  "opened": "2026-12-30 07:26:09.366056",
+  "ticker": "DJT",
+  "type": "Tax-loss rebound",
+  "tier": "small",
+  "source": "readers",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.54,
+  "move": 15.0,
+  "horizon": 8,
+  "status": "open",
+  "driver": "Year-end tax-loss selling in one of 2026's worst losers ends on 31 December, removing forced supply after a 55% one-month collapse.",
+  "mechanism": "The merger filing is not new and the bad news is very public. Down 32% in five sessions at a record low, the stock is ripe for a January bounce. Dilution, cash burn and the court setback warrant small size. / The TAE merger is old news and already punished. The stock is at a record low on 2.4x volume just before tax selling stops. Merger-share supply, cash burn and the paid-access ruling are real risks, so keep size small.",
+  "checks": [],
+  "catalysts": [
+   "2027-01-08: The 20 worst-performing US-listed stocks of 2026 with market value above $300 million, equally weighted, beat the Russell 2000 by at least 3 points from the 31 December close to the 8 January close."
+  ],
+  "kill": [
+   "That basket of 2026's worst losers trails the Russell 2000 in early January, or Trump Media files to sell new shares.",
+   "The basket of 2026's worst small-cap losers lags IWM in early January, or Trump Media files to sell new shares or register large holder resales."
+  ],
+  "summary": "The merger filing is not new and the bad news is very public. Down 32% in five sessions at a record low, the stock is ripe for a January bounce. Dilution, cash burn and the court setback warrant small size.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 139,
+  "opened": "2026-12-30 07:27:47.901947",
+  "ticker": "SPWH",
+  "type": "merger arbitrage",
+  "tier": "small",
+  "source": "cards",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.775,
+  "move": 2.75,
+  "horizon": 14,
+  "status": "open",
+  "driver": "A $3.05 cash tender expiring 12 January, reportedly without an HSR condition, should pull the $2.88 stock toward the offer price.",
+  "mechanism": "The gap is 5.9% with about ten sessions to expiry and unanimous board support. At $119.6M, equity value looks below the HSR filing threshold, which fits the missing condition. The main risk is FTC action, with a fall toward $1.40, so keep the size small.",
+  "checks": [],
+  "catalysts": [
+   "2027-01-15: Great Outdoors announces that the minimum tender condition was met and that it has accepted all tendered Sportsman's Warehouse shares at $3.05, in a final Schedule TO amendment and press release."
+  ],
+  "kill": [
+   "The FTC or a state attorney general sues or obtains an order, or Great Outdoors extends the offer citing an antitrust review.",
+   "FTC, a state attorney general or a court moves to block the purchase, or Great Outdoors extends or terminates the offer because of antitrust or too few shares tendered."
+  ],
+  "summary": "The gap is 5.9% with about ten sessions to expiry and unanimous board support. At $119.6M, equity value looks below the HSR filing threshold, which fits the missing condition. The main risk is FTC action, with a fall toward $1.40, so keep the size small.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 140,
+  "opened": "2026-12-30 11:11:49.781284",
+  "ticker": "2634.TW",
+  "type": "ordinary share",
+  "tier": "watch",
+  "source": "opus",
+  "direction": "long",
+  "opened_as": [
+   "watch",
+   "long"
+  ],
+  "p": 0.35,
+  "move": 5.0,
+  "horizon": 45,
+  "status": "open",
+  "driver": "Navy NT$35.97bn vertical take-off drone re-tender, expected to be awarded to AIDC with Shield AI V-BAT",
+  "mechanism": "The first tender failed with only AIDC bidding below the legal minimum. A second tender can open a single bid. If AIDC passes qualification and a proof-of-concept test, the award to AIDC (with V-BAT via Shield AI) could come in early 2027, adding about NT$13.76bn of 2027 contract value, roughly 37% of trailing sales, though much of it passes through to Shield AI.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "Two outlets (ctee and China Times) report the failure; budget figures come from the MND budget book as reported by LTN. The procurement notice on PCC was not opened by the desk. 2027 tranche is NT$13.76bn, about 37% of sales."
+   },
+   {
+    "name": "noticed",
+    "verdict": "concern",
+    "reasoning": "Close was 56.1 on 24 Dec, 28 Dec and now: 0% over four sessions and -0.9% over five days, while the stock is up 15% over 20 sessions on the drone theme. Market reads it as a delay. China Times says the second round will go directly to V-BAT, so award to AIDC is the expected outcome, not a surprise."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "Sales arrive only as drones are delivered in 2027. AIDC's share of contract value net of Shield AI is not disclosed. At a 13% gross margin the 2027 slice adds about NT$1.8bn gross profit at most."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "Critics say the specification was written to fit one maker, which invites challenges. A V-BAT was lost in a Japanese destroyer trial on 13 Dec, with no link to this tender. Whether the legislature has passed the 2027 budget is unverified."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "The drone-theme rally is the bigger force on the stock. The 15 Jan opening of the NT$32.19bn five-type drone tender will swing sentiment more than this re-tender."
+   },
+   {
+    "name": "reaction",
+    "verdict": "pass",
+    "reasoning": "An award would confirm what is expected. Analysts already view AIDC positively (one positive broker note found). Reaction is small."
+   }
+  ],
+  "catalysts": [
+   "Navy publishes re-tender date (due within a week of 24 Dec)",
+   "Second opening, likely early to mid January",
+   "About 10 Jan: AIDC December monthly sales on MOPS",
+   "15 Jan: five-type drone tender opens (AIDC, Evergreen Aerospace, Air Asia, Coretronic and others possible)",
+   "About 10 Feb: January sales",
+   "Early February, before Lunar New Year: trade press expects the three drone tenders to be decided"
+  ],
+  "kill": [
+   "Tender cancelled or re-specified",
+   "Another bidder chosen",
+   "Budget frozen or cut by the legislature",
+   "PoC test fails or is postponed past February"
+  ],
+  "summary": "Watch, leaning long. The navy drone re-tender (NT$35.97bn) failed with only AIDC bidding. Award to AIDC is the expected outcome but the stock has not moved on the failure. Nothing to trade today; three event triggers armed. Desk probability 0.35 for the driver going through to price; 0.45 chance of award by 13 Feb 2027.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "MOPS not opened, so unverified. No EDGAR filings (not a US filer). Nine-month 2026 sales NT$26.26bn vs NT$24.49bn a year earlier; trailing sales about NT$37.2bn. 2025 sales NT$35.45bn.",
+   "earnings_quality": "Nine-month operating profit NT$2.51bn vs NT$0.67bn a year earlier. Part is recovery from the 2025 trainer-jet penalty and currency effects. Whether one-offs are included is unverified.",
+   "product_scope": "V-BAT, Blue UAS compliant. The tender bars any Chinese-made or Chinese-brand component.",
+   "buyer_channel": "The Navy, through MND's procurement office, with money in the 2027 budget book. Whether the 2027 budget has passed is unverified.",
+   "materiality": "2027 contract value NT$13.76bn vs trailing sales about NT$37.2bn and market value about NT$53bn (desk estimate, about 940m shares at 56.1).",
+   "competition": "Three or four Taiwanese teams prepared bids and backed off over non-red supply-chain rules. Quantum Systems (German, bidding via a local partner) is active with the Coast Guard.",
+   "consensus_and_guidance": "No broker targets found, so unverified. One positive broker note found.",
+   "unverified": [
+    "MOPS filings",
+    "Whether the 2027 budget has passed",
+    "AIDC's share of contract value net of Shield AI",
+    "One-offs in 2026 profit",
+    "Broker consensus",
+    "Official PCC tender notice (not opened by the desk; search limit reached)"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**AIDC (2634.TW): Taiwan navy drone tender failed, re-tender pending. Verdict: watch, leaning long. Nothing to trade today.**\n\n**What has changed since the desk's watch call this morning:** nothing that matters. The only new AIDC item is a hydrogen-bus MOU signed on 29 Dec. That is unrelated and immaterial. A piece today still says the drone tender's \n\"\u667a\u6167\u5782\u76f4\u8d77\u964d\u578b\u7121\u4eba\u6a5f\u6848\u9810\u7b97359.7\u5104\u5143\uff0c\u6700\u5feb\u660e\u5e74\u521d\u4e8c\u6b21\u958b\u6a19\u5f8c\u6c7a\u6a19\"\n (budget NT$35.97bn, award possible after a second opening early next year). As of the last search, no re-tender date had been published.\n\n**1. The driver**\n- **What happened:** the navy's NT$35.97bn tender for 280 vertical take-off drones was declared failed on 24 Dec. \nOnly AIDC bid, which is below the legal minimum, so the Ministry of Defence announced the failure on the 24th and will start a second tender\n. AIDC's bid is with Shield AI. When ctee asked, an AIDC manager \nwould not confirm whether the company had sent anyone to bid\n.\n- **Next step:** \nthe agency is no longer bound by the three-bidder rule, and a single bid can be opened. If it passes qualification and a proof-of-concept test, an award is possible in early 2027.\n The news was first published during the session on 24 Dec. The tender itself had been \ncorrected on the 18th and first opened on the 23rd\n.\n- **Size:** \n280 drones, 140 control systems and 82 transport vehicles; budget about NT$35.97bn, awarded as \"most advantageous tender\"; 110 drones planned for 2027 at about NT$13.76bn\n. It is one bid wins all.\n- **Against AIDC's business:**\n  - Sales were \nNT$35.45bn in 2025\n. The first nine months of 2026 were \nNT$26.26bn (NT$24.49bn a year earlier)\n, so trailing sales are about NT$37.2bn.\n  - The 2027 tranche is therefore about 37% of sales.\n  - The stock's market value is roughly NT$53bn at 56.1. That is my own estimate, assuming about 940m shares.\n  - AIDC acts as integrator for Shield AI's V-BAT, so much of the money passes straight through to Shield AI. At AIDC's 13% gross margin, the 2027 slice would add about NT$1.8bn of gross profit at most.\n- **Proof AIDC can win this kind of work:** \nin July 2026 AIDC and Shield AI won the Coast Guard fleet's shipborne drone tender with the V-BAT\n.\n\n**2. Checks**\n- **real_and_size: pass.** Two outlets (ctee and China Times) report it, and the budget figures come from the MND budget book as reported by LTN. I did not open the procurement notice on PCC myself.\n- **noticed: concern.** The close was 56.1 on 24 Dec, 56.1 on 28 Dec and 56.1 now. That is 0% over four full sessions, and -0.9% over five days, while the stock is still up 15% over 20 sessions on the drone-tender theme. The market reads this as a delay, which is the right reading. China Times' headline already says the second round \nwill \"go directly to the V-BAT\"\n, so an award to AIDC is the expected outcome, not a surprise.\n- **transmission: concern.** Sales arrive only once drones are delivered in 2027. AIDC's share of the contract value, net of Shield AI, is not disclosed.\n- **reversal: concern.** Possible spoilers:\n  - Critics say the specification was \nwritten to fit one maker\n, which invites challenges or questions from legislators.\n  - A V-BAT was lost in a Japanese destroyer trial on 13 Dec. Nothing links it to this tender.\n  - I could not verify whether the legislature has passed the 2027 budget.\n- **override: concern.** The drone-theme rally is the bigger force on the stock. The 15 Jan opening of the NT$32.19bn five-type drone tender will swing sentiment more than this re-tender.\n- **reaction: pass, but small.** An award would confirm what everyone expects. The desk's own count shows \nanalysts already view AIDC positively\n (one positive broker note found).\n\n**3. Desk's own count: \"government_contract\"** (+1.57% over 20 sessions, t 1.0, no effect). It fits in kind, though this is a Taiwan stock with about 2.5% daily swings. I have no fact that sets this case apart from those: the award is pre-announced and the price did not drop on the failure. So it stays a watch.\n\n**4. Dated events in the next six weeks**\n- Navy publishes the re-tender date: due \"within a week\" of 24 Dec.\n- Second opening: likely early to mid January.\n- About 10 Jan: AIDC's December monthly sales (filed on MOPS, Taiwan's company-filings site).\n- 15 Jan: the five-type drone tender opens. \nAIDC, Evergreen Aerospace, Air Asia, Coretronic and others\n are reported as possible bidders.\n- About 10 Feb: January sales.\n- Early February: Lunar New Year. Trade press expects the three drone tenders \nto be decided before it\n.\n- Biggest holder (the Ministry of Economic Affairs) and partner Shield AI (private): no dated events found.\n\n**5. Diligence**\n- **Filings:** MOPS not opened, so **unverified**. No EDGAR filings (not a US filer).\n- **Earnings quality:** nine-month operating profit was \nNT$2.51bn against NT$0.67bn a year earlier\n. Part of that is recovery from the 2025 trainer-jet penalty and currency effects. Whether one-offs are included is **unverified**.\n- **Product scope:** V-BAT, Blue UAS compliant. The tender \nbars any Chinese-made or Chinese-brand component\n.\n- **Buyer channel:** the Navy, through MND's procurement office, with money in the 2027 budget book. Whether the 2027 budget has passed is **unverified**.\n- **Materiality:** 2027 sales of NT$13.76bn against NT$37.2bn sales and about NT$53bn market value.\n- **Competition:** \nthree or four Taiwanese teams\n had prepared bids and backed off over the non-red supply-chain rules. Quantum Systems (a German drone maker, bidding through a local partner) is active with the Coast Guard.\n- **Consensus and guidance:** no broker targets found, so **unverified**.\n\nVERDICT\n- **has_thesis:** watch\n- **ticker / type / direction:** 2634.TW, ordinary share, long\n- **probability:** 0.35\n- **expected_move_pct:** 5\n- **horizon_days:** 45\n- **what should happen:** by 13 Feb 2027 the MND/Navy awards the \u667a\u6167\u5782\u76f4\u8d77\u964d\u578b\u7121\u4eba\u6a5f (smart vertical take-off drone) re-tender to AIDC, shown on PCC or MOPS. Chance 0.45. The chance of a published re-tender op"
+ },
+ {
+  "id": 141,
+  "opened": "2026-12-30 13:12:06.828320",
+  "ticker": "NRG",
+  "type": "power-generation-equity",
+  "tier": "watch",
+  "source": "opus",
+  "direction": "long",
+  "opened_as": [
+   "watch",
+   "long"
+  ],
+  "p": 0.4,
+  "move": 5.0,
+  "horizon": 30,
+  "status": "open",
+  "driver": "Signed 15-year PPA for the 1.2 GW Texas BYOP plant (two combined-cycle gas units near Donie, Texas), signed 29 December 2026, previously announced terms",
+  "mechanism": "Signing makes the previously disclosed project real; about $500M a year of Adjusted EBITDA and $375M of free cash flow at full operation from 2030, on $3.2B of investment at a 12-15% pre-tax unlevered return. Value created is plant value minus cost, roughly $0.6B today at 8x or $1.8B at 10x; the unpriced part is roughly $1-3.5 a share against about $3.4 already in the pre-market price.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "The contract is signed and the counterparty is investment grade, but the money starts in 2030 and is under 10% of EBITDA (about 9%)."
+   },
+   {
+    "name": "noticed",
+    "verdict": "concern",
+    "reasoning": "Economics were public from 4 August and the year-end signing was promised on 9 November. The stock rose 12% over 20 sessions into the signing and is +3.2% pre-market. No full session has closed, so it is a match, not a gap, and not called priced in."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "Nothing reaches reported numbers until late 2029. The near-term route is a re-rating and the 2.4 GW option."
+   },
+   {
+    "name": "reversal",
+    "verdict": "pass",
+    "reasoning": "A take-or-pay-style 15-year contract with an investment-grade buyer is unlikely to reverse in six weeks."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "Texas politics dominate: the data-centre interconnection pause and audit, a legislative session from January, a new governor, ERCOT prices about 40% below plan in 2026, leverage from the LS Power deal, and the stock is -41.5% from its 52-week high."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "The note marks this pass/concern. It removes the main doubt and should be read as positive, but the read happens at the open."
+   }
+  ],
+  "catalysts": [
+   "Start of the $1B accelerated share repurchase in early January 2027",
+   "Signing of the 2.4 GW second project with the same customer",
+   "Texas legislative session opens January 2027 and new governor inaugurated January 2027",
+   "GE Vernova (supplier) reports in late January 2027"
+  ],
+  "kill": [
+   "PPA is terminated or amended",
+   "Texas rules curtail co-located data-centre loads",
+   "Asset sale fails, which matters for funding the plant and buybacks",
+   "Stock closes below 104, meaning the gap is fully given back"
+  ],
+  "summary": "Watch, leaning long. The signed 15-year PPA for the 1.2 GW Texas BYOP plant is real and investment-grade backed but was largely public since August and the year-end promise; value to 2030 is roughly $0.6-1.8B, mostly absorbed by the +3.2% pre-market move. No trade at today's open; re-check on the buyback start, the 2.4 GW second project, or Texas data-centre rules.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Opened today's 8-K (accession 0001104659-26-141492) and Exhibit 99.1, and the 9 November Q3 release (2027 guidance, $4B asset sale). The 23 December and 4 December 2026 8-Ks are unverified (could not be opened). A Form 144/A dated 16 November (insider planned sale) was seen. No 13D seen.",
+   "earnings_quality": "Q3 Adjusted Net Income $983M vs GAAP Net Income $561M, a large gap. Q2 missed (adjusted EPS $1.49 vs about $1.82 expected). 2027 EPS guide $8.05-10.05, held down by higher interest and depreciation.",
+   "product_scope": "About 1 GW of data-centre load, with 200 MW spare for the ERCOT grid. Design meant to comply with Texas Senate Bill 6. Final permits and property-tax agreements still open. Equipment and construction from the existing GE Vernova/Kiewit venture.",
+   "buyer_channel": "An investment-grade hyperscaler, not named.",
+   "materiality": "$500M EBITDA is about 8.7% of the 2027 EBITDA guidance midpoint of $5.75B (about 9.5% after the pending 4.9 GW asset sale). The $3.2B spend is about 14% of a $22.6B market value.",
+   "competition": "Vistra, Constellation/Calpine and Talen all compete for hyperscaler contracts. Turbine slots are scarce; NRG has secured its own.",
+   "consensus_and_guidance": "The project was left out of guidance, which was set before the signing. Broker average target about $160 (TradingView), already far above the price.",
+   "unverified": [
+    "Contents of the 23 December and 4 December 2026 8-Ks",
+    "PPA price and take-or-pay terms (not disclosed in the 8-K or exhibit)",
+    "Hyperscaler's identity",
+    "How the $3.2B is split between debt and cash",
+    "Q4 results date"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**NRG: signed 15-year PPA for the 1.2 GW Texas BYOP plant. Verdict: watch, leaning long. No trade at today's open.**\n\nThe contract is real, but it is not a new driver. Management laid out this project's terms on 4 August and its economics after that, then promised on 9 November to sign by year-end. Today's filing says so itself: the 8-K calls it the \"previously announced 1.2 GW BYOP project\", and the guidance figures are \"based on NRG's previously disclosed financial expectations\". What's new is that the deal is now signed, not the numbers. The stock is +3.2% before the open (111 vs 107.6). That is about $0.7B of market value, close to what the signing is worth. NRG is a calm stock (36.7% annualised volatility, about 2.3% a day), so the desk's count says the move happens at the opening and nothing follows.\n\n**What I opened and what changed since the earlier ruling today**\n- **8-K** (accession 0001104659-26-141492): PPA signed on 29 December. NRG will build two combined-cycle gas units near Donie, Texas, \"targeting commercial operation in late 2029 and full contracted capacity by early 2030\". The 15-year term runs from commercial operation.\n- **Exhibit 99.1 (press release):**\n  - About $500M a year of Adjusted EBITDA and $375M of free cash flow, at full operation.\n  - About $3.2B of investment, with a 12\u201315% pre-tax unlevered return.\n  - The earnings come on top of the existing long-term targets.\n  - The $3B of buybacks for 2026\u201327 is unchanged, including a $1B accelerated buyback (a bank buys the block for NRG) \"in the coming days\".\n  - Talks continue with the same customer on another 2.4 GW at a separate site.\n  - The plant still needs \"ordinary business milestones\" and property-tax agreements.\n  - Equipment and construction capacity come from the existing GE Vernova/Kiewit venture.\n- **What's new since the earlier watch ruling today:** only the pre-market price of 111 (+3.2%).\n\n**Driver and mechanism**\n- The $500M is about 8.7% of the 2027 EBITDA guidance midpoint of $5.75B. It is closer to 9.5% after the pending 4.9 GW asset sale, which is worth about $500M of EBITDA at 8x.\n- None of it arrives before 2030.\n- The value it creates is what the plant is worth minus its cost. At the 8x that buyers just paid NRG for its plants, that is about $0.8B, or roughly $0.6B today (about $3 a share). If contracted capacity earns 10x, it is about $1.8B (about $7 a share).\n- The market had already given the signing a good chance (principal terms agreed since August, a year-end promise). The unpriced part is therefore roughly $1\u20133.5 a share, against $3.4 already in the pre-market price.\n\n**Checks**\n- **real_and_size: pass.** The contract is signed and the counterparty is investment grade, but the money starts in 2030 and is under 10% of EBITDA.\n- **noticed: concern.** The economics were public from August. The stock rose 12% over 20 sessions into the signing and is +3.2% pre-market. No full session has closed, so I am not calling it priced in. It is a match, not a gap.\n- **transmission: concern.** Nothing reaches reported numbers until late 2029. The near-term route is a re-rating and the 2.4 GW option.\n- **reversal: pass.** A take-or-pay-style 15-year contract with an investment-grade buyer is unlikely to reverse in six weeks.\n- **override: concern.** Texas politics dominate: the data-centre interconnection pause and audit, a legislative session from January, and a new governor. ERCOT prices were about 40% below plan in 2026, there is leverage from the LS Power deal, and the stock is -41.5% from its 52-week high.\n- **reaction: pass/concern.** This removes the main doubt and should be read as positive, but the read happens at the open.\n- **Desk count: ordinary_report_calm.** In stocks that swing under 6% a day, 8-K items 7.01 and 8.01 did nothing from the next opening. I have no fact here that was untrue of those cases: the signing was promised and dated, and the gap captures it. The accelerated buyback fits big_block_bought_back, a mild tailwind of about +1.1% over five sessions. $1B over months is a small share of daily trading.\n\n**Dated events in the next six weeks**\n- The $1B accelerated buyback should start in early January.\n- The Texas legislative session opens in January (second Tuesday) and the governor is inaugurated in January. Both carry data-centre policy risk.\n- GE Vernova, the supplier, reports in late January.\n- NRG's Q4 results are likely in late February, outside the window (not confirmed).\n- No dated events found for the hyperscaler or the largest (passive) holders.\n\n**Diligence**\n- **Filings:** I opened today's 8-K and exhibit and the 9 November Q3 release (2027 guidance, the $4B asset sale). The 23 December and 4 December 8-Ks are **unverified**: I could not open them. There was a Form 144/A on 16 November (an insider's planned sale). No 13D was seen.\n- **Earnings quality:** In Q3, Adjusted Net Income was $983M against GAAP Net Income of $561M, a large gap. Q2 was a miss (adjusted EPS $1.49 vs about $1.82 expected). The 2027 EPS guide is $8.05\u201310.05, held down by higher interest and depreciation.\n- **Product scope:** About 1 GW of data-centre load, with 200 MW spare for the ERCOT grid. The design is meant to comply with Texas Senate Bill 6. Final permits and the property-tax agreements are still open.\n- **Buyer channel:** An investment-grade hyperscaler, not named.\n- **Materiality:** $500M EBITDA against $5.75B guidance. The $3.2B of spending is about 14% of a $22.6B market value.\n- **Competition:** Vistra, Constellation/Calpine and Talen all compete for hyperscaler contracts. Turbine slots are scarce, and NRG has secured its own.\n- **Consensus and guidance:** The project was left out of guidance, which was set before the signing. Broker average target is about $160 (TradingView), already far above the price.\n\n**Catalysts:** the buyback starting, and a signed 2.4 GW second project.\n\n**Kill criteria:** the PPA is terminated or amended; Texas rules curtail co-located loads; the asset "
+ },
+ {
+  "id": 142,
+  "opened": "2026-12-30 13:41:08.768814",
+  "ticker": "SKHY",
+  "type": "AI memory cycle",
+  "tier": "small",
+  "source": "readers",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.535,
+  "move": 7.75,
+  "horizon": 11,
+  "status": "open",
+  "driver": "Oversold memory leader heading into Samsung's preliminary Q4 results, with a large DUV order signalling confidence in demand through 2028.",
+  "mechanism": "Down 11% in five sessions on CXMT and chip weakness, near the low end of its range. Early January brings Samsung's numbers and fresh allocations. Capex adds supply worry, and the premarket gain takes some of the bounce. / Down 11% in five sessions and 40% in 60, so CXMT and supply fears are widely known. Shares are reported higher premarket. Year-end selling ends and Samsung's numbers come soon. Extra capacity is a medium-term negative, so keep size small.",
+  "checks": [],
+  "catalysts": [
+   "2027-01-12: Samsung Electronics publishes preliminary Q4 2026 operating profit above the analyst consensus quoted by Reuters or Yonhap, crediting memory prices."
+  ],
+  "kill": [
+   "Samsung's preliminary Q4 operating profit misses consensus, or TrendForce forecasts falling Q1 2027 DRAM contract prices.",
+   "Samsung's preliminary profit misses consensus, or TrendForce forecasts falling first-quarter DRAM contract prices."
+  ],
+  "summary": "Down 11% in five sessions on CXMT and chip weakness, near the low end of its range. Early January brings Samsung's numbers and fresh allocations. Capex adds supply worry, and the premarket gain takes some of the bounce.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 143,
+  "opened": "2026-12-30 13:41:08.778800",
+  "ticker": "GDS",
+  "type": "tax-loss rebound",
+  "tier": "small",
+  "source": "readers",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.545,
+  "move": 7.0,
+  "horizon": 11,
+  "status": "open",
+  "driver": "Year-end tax selling in a stock down over 50% in 60 days ends December 31, removing forced supply near the low.",
+  "mechanism": "The management change is immaterial. The stock has held around 12.5 through repeated tests on light volume, and heavy 2026 losers often rebound in early January. China and data-center sentiment remain weak, so the edge is small. / The management change is neutral and orderly. The stock has held around 12.5 since early December, near its one-year low, with volume drying up. Tax sellers finish this week, so modest buying could lift it. China data-center sentiment remains the main risk.",
+  "checks": [],
+  "catalysts": [
+   "2027-01-08: US-listed stocks that fell most in 2026, including Chinese ADRs down over 40%, outperform SPY as a group from the December 31 close through January 8."
+  ],
+  "kill": [
+   "The group of largest 2026 losers underperforms SPY over the first five January sessions, showing selling was fundamental and not tax driven.",
+   "The group of 2026's biggest losers lags SPY in the first January week, or GDS announces an equity raise or guidance cut."
+  ],
+  "summary": "The management change is immaterial. The stock has held around 12.5 through repeated tests on light volume, and heavy 2026 losers often rebound in early January. China and data-center sentiment remain weak, so the edge is small.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 144,
+  "opened": "2026-12-30 13:41:08.815386",
+  "ticker": "NRG",
+  "type": "AI power demand",
+  "tier": "small",
+  "source": "readers",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.565,
+  "move": 4.75,
+  "horizon": 14,
+  "status": "open",
+  "driver": "First signed hyperscaler PPA under NRG's BYOP plan adds about $500M EBITDA, while a $1B accelerated buyback starts within days.",
+  "mechanism": "The signature removes execution doubt on a stock far below its high, and the buyback is around 4-5% of market value. Project economics were previously disclosed, so an opening gap may take much of the gain. / Stock is far below its 184 high and the contract is incremental to growth targets. The buyback equals almost three days of trading value, in thin holiday markets. Risks: an opening gap takes much of it, project terms were previously disclosed, and earnings are years away.",
+  "checks": [],
+  "catalysts": [
+   "2027-01-29: At least two named brokers raise NRG price targets or earnings estimates citing the signed 1.2 GW Texas hyperscaler project, as reported by MarketBeat, Investing.com or similar rating coverage."
+  ],
+  "kill": [
+   "Brokers say the contract was already in their numbers and keep or cut estimates, or NRG postpones the $1B accelerated repurchase.",
+   "NRG postpones or shrinks the $1 billion accelerated repurchase, or says the hyperscaler contract or the 2.4 GW follow-on talks have stalled."
+  ],
+  "summary": "The signature removes execution doubt on a stock far below its high, and the buyback is around 4-5% of market value. Project economics were previously disclosed, so an opening gap may take much of the gain.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 145,
+  "opened": "2026-12-30 13:42:42.992635",
+  "ticker": "MLYS",
+  "type": "January loser rebound",
+  "tier": "small",
+  "source": "cards",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.555,
+  "move": 8.0,
+  "horizon": 11,
+  "status": "open",
+  "driver": "Tax-loss selling in a stock down 45% in 60 days ends with the year, while launch doubts are already widely published.",
+  "mechanism": "The Jefferies caution is a week old and the price sits near its low. The case cites $625M of total cash, so the 1.7-quarter warning appears to count only cash equivalents. Year-end selling pressure should fade; launch and January conferences may draw buyers.",
+  "checks": [],
+  "catalysts": [
+   "2027-01-08: US biotechs worth $0.3-3 billion that fell over 40% in the final quarter of 2026 beat the XBI biotech fund on average over the first five January sessions, visible in public daily price data."
+  ],
+  "kill": [
+   "That group of beaten-down biotechs lags XBI in the first five January sessions, or Mineralys files a prospectus supplement for a discounted share sale.",
+   "That group of beaten-down biotechs lags XBI in early January, or Mineralys files a prospectus supplement for a large discounted share offering."
+  ],
+  "summary": "The Jefferies caution is a week old and the price sits near its low. The case cites $625M of total cash, so the 1.7-quarter warning appears to count only cash equivalents. Year-end selling pressure should fade; launch and January conferences may draw buyers.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 146,
+  "opened": "2026-12-30 17:11:03.565467",
+  "ticker": "NBIS",
+  "type": "AI neocloud washout",
+  "tier": "small",
+  "source": "readers",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.535,
+  "move": 10.0,
+  "horizon": 10,
+  "status": "open",
+  "driver": "Year-end selling in a neocloud down 62% in 60 sessions ends, and buyers return in January despite known capex and funding worries.",
+  "mechanism": "The $45B capex and 61% slide are old news repackaged. Prepayments ease part of the funding fear. Selling is well advanced after a downgrade, and year-end pressure lifts within a session. Momentum and high yields still argue for small size. / The 61% slide and spending plan are already known, and prepayments ease part of the funding worry. Low volume suggests fading selling pressure. OpenAI concerns, a downgrade and capital-raising risk keep this small.",
+  "checks": [],
+  "catalysts": [
+   "2027-01-08: Beaten-down AI infrastructure names (CoreWeave, IREN, Applied Digital, Nebius) as an equal-weighted group beat SMH from the December 31 close to the January 8 close, readable in public price data."
+  ],
+  "kill": [
+   "The neocloud group keeps lagging SMH in the first January week, or Nebius announces a dilutive multi-billion raise.",
+   "Nebius announces a multi-billion equity or convertible sale, or a major customer cuts or delays contracted capacity."
+  ],
+  "summary": "The $45B capex and 61% slide are old news repackaged. Prepayments ease part of the funding fear. Selling is well advanced after a downgrade, and year-end pressure lifts within a session. Momentum and high yields still argue for small size.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 147,
+  "opened": "2026-12-30 17:11:03.591078",
+  "ticker": "FRMI",
+  "type": "AI power campus",
+  "tier": "small",
+  "source": "readers",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.545,
+  "move": 14.0,
+  "horizon": 14,
+  "status": "open",
+  "driver": "First investment-grade hyperscaler sublease for 605 MW, plus removal of the December 31 lease deadline, cuts the risk of project failure.",
+  "mechanism": "A tenant was the missing piece for a stock down over 80% from its high, and the lease cliff is gone. But the sublease is terminable, much of the jump may come before entry, and a cash-hungry company may issue shares. / A first real tenant is meaningful for a stock far below its $11.79 high, and year-end tax selling is about to end. The subtenant's termination right through March 31, leadership departures and a possible equity raise cap conviction.",
+  "checks": [],
+  "catalysts": [
+   "2027-02-10: Fermi announces by 8-K or press release that additional sublease terms are agreed with the hyperscaler, or that project financing of at least $500 million tied to the lease is signed."
+  ],
+  "kill": [
+   "An 8-K reports the subtenant terminating, or Fermi prices a large discounted common stock offering.",
+   "Fermi discloses that the subtenant terminated or cut the sublease, or sells a large block of discounted common stock."
+  ],
+  "summary": "A tenant was the missing piece for a stock down over 80% from its high, and the lease cliff is gone. But the sublease is terminable, much of the jump may come before entry, and a cash-hungry company may issue shares.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 148,
+  "opened": "2026-12-30 17:11:03.626854",
+  "ticker": "6655.HK",
+  "type": "single company",
+  "tier": "small",
+  "source": "readers",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.55,
+  "move": 3.25,
+  "horizon": 14,
+  "status": "open",
+  "driver": "The CSN Cimentos purchase moves closer to completion at an unchanged price cap, with a collateralised, discounted advance payment supporting an existing uptrend.",
+  "mechanism": "The amendment came after the Hong Kong close, so it is untraded. Price is unchanged, antitrust clearance is reported and the advance earns a CDI-plus discount. The trend is strong. Risks are seller credit, thin liquidity and a 35% run in 60 sessions. / The amendment came after the Hong Kong close, so no session has priced it. Terms modestly favour the buyer, and the steady uptrend suggests persistent demand. Risks are seller credit, funding leverage, thin liquidity and a price near its yearly high.",
+  "checks": [],
+  "catalysts": [
+   "2027-02-10: Huaxin announces on HKEXnews that the CSN Cimentos acquisition has closed, or that it has exercised the Direct Purchase Right and taken ownership of the 99.99% stake."
+  ],
+  "kill": [
+   "Huaxin or CSN announces a delayed closing, termination, a refund claim on the advance, or a dilutive share issue to fund the deal.",
+   "Huaxin announces termination, a refund claim on the advance, a disputed collateral package, or new share issuance to finance the purchase."
+  ],
+  "summary": "The amendment came after the Hong Kong close, so it is untraded. Price is unchanged, antitrust clearance is reported and the advance earns a CDI-plus discount. The trend is strong. Risks are seller credit, thin liquidity and a 35% run in 60 sessions.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 149,
+  "opened": "2026-12-30 21:50:54.142668",
+  "ticker": "AESI",
+  "type": "AI onsite power",
+  "tier": "small",
+  "source": "readers",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.545,
+  "move": 8.25,
+  "horizon": 10,
+  "status": "open",
+  "driver": "AI-lab-backed reimbursement now covers the full 2027 Caterpillar allocation (328 MW), easing funding fears in a stock down 54% in 60 days.",
+  "mechanism": "Released after the close, so no session has traded on it. Customer-backed equipment funding cuts procurement risk, and year-end tax selling is ending. Thin cash and dilution risk, plus a likely opening gap, cap the edge. / The after-close release shows customer commitment and lender support for a stock down 54% in 60 days, with tax selling ending. Thin cash, more debt and the risk of a share sale into strength argue for a small, short trade.",
+  "checks": [],
+  "catalysts": [
+   "2027-02-10: Atlas announces in an 8-K or press release a signed definitive power purchase or energy services agreement with the AI lab, replacing a cost reimbursement agreement and stating megawatts and term."
+  ],
+  "kill": [
+   "Atlas files a prospectus supplement for new common shares or convertibles, or discloses that the AI lab terminated or reduced the reimbursement agreement.",
+   "Atlas launches an equity or convertible offering to fund the projects, or discloses that the AI lab terminated or shrank the reimbursement agreement."
+  ],
+  "summary": "Released after the close, so no session has traded on it. Customer-backed equipment funding cuts procurement risk, and year-end tax selling is ending. Thin cash and dilution risk, plus a likely opening gap, cap the edge.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 150,
+  "opened": "2026-12-30 21:50:54.150668",
+  "ticker": "LBRT",
+  "type": "AI onsite power",
+  "tier": "small",
+  "source": "readers",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.555,
+  "move": 6.25,
+  "horizon": 11,
+  "status": "open",
+  "driver": "Two new energy services agreements for about 600 MW with air permits issued add contracted power upside, though customers can withhold notice to proceed.",
+  "mechanism": "Filed after the close and follows the 2 GW West Texas joint venture headline. The stock is down 33% in 60 days and recovering from its low. Conditional terms and weaker oil limit the reaction. / The filing came after the close, so no session has reacted. 600 MW is large for a company down over 60% from its high, and year-end tax selling is ending. Customer discretion over notice to proceed and recent venture news limit the surprise.",
+  "checks": [],
+  "catalysts": [
+   "2027-02-10: Liberty discloses in an 8-K or its fourth-quarter results release or call that notice to proceed was issued on at least one of the two December agreements."
+  ],
+  "kill": [
+   "Liberty says a customer declined notice to proceed, an agreement terminated, or it is delaying or cutting its power deployment targets.",
+   "Liberty discloses that a customer declined notice to proceed, or cuts or delays its planned power deployment."
+  ],
+  "summary": "Filed after the close and follows the 2 GW West Texas joint venture headline. The stock is down 33% in 60 days and recovering from its low. Conditional terms and weaker oil limit the reaction.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 151,
+  "opened": "2026-12-30 21:50:54.198547",
+  "ticker": "ABEO",
+  "type": "small-cap activism",
+  "tier": "small",
+  "source": "readers",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.56,
+  "move": 8.5,
+  "horizon": 17,
+  "status": "open",
+  "driver": "A new 7.5% activist holder plus continued Funicular open-market buying puts pressure on a depressed biotech as tax-loss selling ends.",
+  "mechanism": "Two sizeable holders are engaged, and one was buying as recently as last week. The stock is down 46% in 60 days and gained only 1.5% on the filing day. Risks are weak product uptake, thin liquidity and dilution. / The stock is down 46% in 60 sessions and only 9% higher this week. Real open-market buying plus an activist demand gives support near the lows. Risks are the revenue-recognition probe, weak launch sales, dilution and thin liquidity.",
+  "checks": [],
+  "catalysts": [
+   "2027-01-22: Funicular files another Form 4 showing open-market purchases, or Kaufman files a 13D amendment showing a larger stake or specific board demands, readable on SEC EDGAR."
+  ],
+  "kill": [
+   "Form 4 or 13D/A filings show Funicular or Kaufman selling, or Abeona announces a discounted share offering.",
+   "Funicular or Kaufman files a stake reduction, or Abeona files a discounted equity raise or a restatement of revenue."
+  ],
+  "summary": "Two sizeable holders are engaged, and one was buying as recently as last week. The stock is down 46% in 60 days and gained only 1.5% on the filing day. Risks are weak product uptake, thin liquidity and dilution.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 152,
+  "opened": "2026-12-30 21:56:07.605585",
+  "ticker": "KRMN",
+  "type": "tax-loss rebound, missile suppliers",
+  "tier": "small",
+  "source": "cards",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.555,
+  "move": 8.5,
+  "horizon": 11,
+  "status": "open",
+  "driver": "Year-end tax selling ends in a stock about 69% below its high, while $950m of new missile agreements supports the demand story.",
+  "mechanism": "The nozzle contract is old news and small per year. The setup is a low-volume 13% fade from 41.5 back to the pre-21 December level, in a heavy 2026 loser as tax selling ends. The amended filings are harmless. High volatility calls for small size.",
+  "checks": [],
+  "catalysts": [
+   "2027-01-15: The Russell 2000 stocks that fell more than 50% in 2026, equal-weighted, beat the Russell 2000 by at least 3 points from the 31 December close to 15 January, checkable from public closing prices."
+  ],
+  "kill": [
+   "The basket of 2026's worst small-cap losers lags the Russell 2000 in the first ten January sessions, or Karman files a prospectus for a stock sale.",
+   "The group of heavily fallen 2026 losers lags IWM through mid-January, or Karman announces a share offering or guidance cut that explains the late-December slide."
+  ],
+  "summary": "The nozzle contract is old news and small per year. The setup is a low-volume 13% fade from 41.5 back to the pre-21 December level, in a heavy 2026 loser as tax selling ends. The amended filings are harmless. High volatility calls for small size.",
   "outcome": null,
   "failed_check": null,
   "diligence": null,

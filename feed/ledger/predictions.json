@@ -566,10 +566,13 @@
   "direction": null,
   "probability": 0.56,
   "notes": "",
-  "status": "open",
-  "actual": null,
-  "outcome": null,
-  "score": null,
+  "status": "resolved",
+  "actual": 26.219999313354492,
+  "outcome": "yes",
+  "score": {
+   "happened": true,
+   "brier": 0.1936
+  },
   "auto": {
    "symbol": "3317.HK",
    "op": "move_pct_le",
@@ -581,7 +584,8 @@
     "close": 43.13999938964844
    }
   },
-  "thesis_id": 112
+  "thesis_id": 112,
+  "resolved": "2026-12-30"
  },
  {
   "id": "P21",
@@ -659,10 +663,13 @@
   "direction": null,
   "probability": 0.56,
   "notes": "",
-  "status": "open",
-  "actual": null,
-  "outcome": null,
-  "score": null,
+  "status": "resolved",
+  "actual": 26.219999313354492,
+  "outcome": "yes",
+  "score": {
+   "happened": true,
+   "brier": 0.1936
+  },
   "auto": {
    "symbol": "3317.HK",
    "op": "move_pct_le",
@@ -674,7 +681,8 @@
     "close": 43.13999938964844
    }
   },
-  "thesis_id": 118
+  "thesis_id": 118,
+  "resolved": "2026-12-30"
  },
  {
   "id": "P24",
@@ -803,5 +811,98 @@
    }
   },
   "thesis_id": 131
+ },
+ {
+  "id": "P28",
+  "subject": "CSNA3.SA",
+  "question": "Falls 35% within 14 days (thesis #135, watch)",
+  "kind": "probability",
+  "made": "2026-12-30",
+  "resolve_by": "2027-01-13",
+  "low": null,
+  "high": null,
+  "point": null,
+  "consensus": null,
+  "direction": null,
+  "probability": 0.3,
+  "notes": "",
+  "status": "open",
+  "actual": null,
+  "outcome": null,
+  "score": null,
+  "auto": {
+   "symbol": "CSNA3.SA",
+   "op": "move_pct_le",
+   "level": 35.0,
+   "ref": 3.200000047683716,
+   "mode": "any",
+   "base": {
+    "day": "2026-12-29",
+    "close": 3.200000047683716
+   }
+  },
+  "thesis_id": 135
+ },
+ {
+  "id": "P29",
+  "subject": "2634.TW",
+  "question": "Rises 5% within 45 days (thesis #140, watch)",
+  "kind": "probability",
+  "made": "2026-12-30",
+  "resolve_by": "2027-02-13",
+  "low": null,
+  "high": null,
+  "point": null,
+  "consensus": null,
+  "direction": null,
+  "probability": 0.35,
+  "notes": "",
+  "status": "open",
+  "actual": null,
+  "outcome": null,
+  "score": null,
+  "auto": {
+   "symbol": "2634.TW",
+   "op": "move_pct_ge",
+   "level": 5.0,
+   "ref": 56.099998474121094,
+   "mode": "any",
+   "base": {
+    "day": "2026-12-30",
+    "close": 56.099998474121094
+   }
+  },
+  "thesis_id": 140
+ },
+ {
+  "id": "P30",
+  "subject": "NRG",
+  "question": "Rises 5% within 30 days (thesis #141, watch)",
+  "kind": "probability",
+  "made": "2026-12-30",
+  "resolve_by": "2027-01-29",
+  "low": null,
+  "high": null,
+  "point": null,
+  "consensus": null,
+  "direction": null,
+  "probability": 0.4,
+  "notes": "",
+  "status": "open",
+  "actual": null,
+  "outcome": null,
+  "score": null,
+  "auto": {
+   "symbol": "NRG",
+   "op": "move_pct_ge",
+   "level": 5.0,
+   "ref": 107.61000061035156,
+   "mode": "any",
+   "base": {
+    "day": "2026-12-29",
+    "close": 107.61000061035156
+   }
+  },
+  "thesis_id": 141
  }
 ]

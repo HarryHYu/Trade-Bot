@@ -3799,5 +3799,160 @@
   "created": "2026-12-29 14:03:33.637791",
   "fired": null,
   "note": ""
+ },
+ {
+  "id": 212,
+  "thesis": 135,
+  "ticker": "CSNA3.SA",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "csn",
+   "recupera\u00e7\u00e3o extrajudicial",
+   "pedido",
+   "protocola"
+  ],
+  "description": "CSN files for extrajudicial recovery (RE). Short trigger.",
+  "status": "armed",
+  "created": "2026-12-30 00:13:21.738217",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 213,
+  "thesis": 135,
+  "ticker": "CSNA3.SA",
+  "direction": "long",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "csn",
+   "assina",
+   "empr\u00e9stimo",
+   "adiantamento"
+  ],
+  "description": "CSN signs the loan. Sends the idea back for a fast check; no automatic trade.",
+  "status": "armed",
+  "created": "2026-12-30 00:13:21.738225",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 214,
+  "thesis": 140,
+  "ticker": "2634.TW",
+  "direction": "long",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "\u6f22\u7fd4",
+   "\u5782\u76f4\u8d77\u964d",
+   "\u6c7a\u6a19"
+  ],
+  "description": "Headline containing \u6f22\u7fd4 + \u5782\u76f4\u8d77\u964d + \u6c7a\u6a19 (AIDC + vertical take-off + award)",
+  "status": "armed",
+  "created": "2026-12-30 11:11:49.801606",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 215,
+  "thesis": 140,
+  "ticker": "2634.TW",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "\u667a\u6167\u5782\u76f4\u8d77\u964d",
+   "\u5ee2\u6a19",
+   "\u53d6\u6d88"
+  ],
+  "description": "Kill: \u667a\u6167\u5782\u76f4\u8d77\u964d + \u5ee2\u6a19 or \u53d6\u6d88 (tender scrapped or cancelled)",
+  "status": "armed",
+  "created": "2026-12-30 11:11:49.801612",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 216,
+  "thesis": 140,
+  "ticker": "2634.TW",
+  "direction": "long",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "\u6f22\u7fd4",
+   "\u6c89\u6d78\u5f0f",
+   "\u5f97\u6a19"
+  ],
+  "description": "AIDC wins the five-type drone tender (\u6c89\u6d78\u5f0f)",
+  "status": "armed",
+  "created": "2026-12-30 11:11:49.801613",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 217,
+  "thesis": 141,
+  "ticker": "NRG",
+  "direction": "long",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "nrg",
+   "2.4 gw",
+   "agreement"
+  ],
+  "description": "Signing of the 2.4 GW second project; long, fast re-check. This would be new and about twice the size.",
+  "status": "armed",
+  "created": "2026-12-30 13:12:06.860664",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 218,
+  "thesis": 141,
+  "ticker": "NRG",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "nrg",
+   "hyperscaler",
+   "terminated"
+  ],
+  "description": "Hyperscaler contract terminated; short.",
+  "status": "armed",
+  "created": "2026-12-30 13:12:06.860670",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 219,
+  "thesis": 141,
+  "ticker": "NRG",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "texas",
+   "data center",
+   "co-located",
+   "rule"
+  ],
+  "description": "Texas rule on data-centre co-located loads; re-check. Direction depends on the rule.",
+  "status": "armed",
+  "created": "2026-12-30 13:12:06.860672",
+  "fired": null,
+  "note": ""
  }
 ]
