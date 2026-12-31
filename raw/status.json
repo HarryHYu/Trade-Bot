@@ -1,45 +1,47 @@
 {
- "at": "2026-12-31T00:03:45",
+ "at": "2026-12-31T00:33:45",
  "started": "2026-12-29T09:31:45",
  "code": "6e7d29c41a",
  "items_24h": {
-  "notices/KR": 587,
-  "notices/HK": 278,
-  "news/consumer-heat": 186,
-  "news/supply-shocks": 128,
+  "notices/KR": 590,
+  "notices/HK": 279,
+  "news/consumer-heat": 184,
+  "news/supply-shocks": 132,
   "notices/TW": 100,
   "notices/NORDIC": 89,
+  "news/chips": 87,
   "news/oil-supply": 85,
-  "news/chips": 83,
   "news/trade-rules": 78,
-  "news/datacenters": 74,
+  "news/datacenters": 73,
   "news/cyber": 72,
-  "news/recalls": 69,
-  "news/animal-disease": 64,
+  "news/recalls": 71,
+  "news/animal-disease": 63,
   "news/FOMC December 9 hike": 62,
+  "news/Iran direct talks Vance": 61,
   "gnews-oil": 59,
-  "news/plant-outages": 55,
+  "news/plant-outages": 59,
   "news/ebola": 50,
   "gnews-roblox": 47,
-  "notices/JP": 45,
-  "news/Trump Media offering": 43,
-  "news/collapses": 43,
-  "news/outbreaks": 43,
-  "news/Oracle OpenAI contract": 42,
-  "news/Trump Media bitcoin sold": 42,
-  "news/IREN at-the-market increase": 41
+  "news/agreed-deals": 44,
+  "news/collapses": 44,
+  "news/outbreaks": 44,
+  "news/Riot Platforms offering": 43,
+  "news/Trump Media offering": 42,
+  "notices/JP": 42
  },
  "leads_24h": {
+  "analysis/new": 1,
   "analysis/reviewed": 18,
   "data/reviewed": 2,
   "evaluated/dismissed": 2,
   "evaluated/filtered": 8,
-  "evaluated/new": 10,
-  "evaluated/watch": 2,
+  "evaluated/new": 8,
+  "evaluated/watch": 3,
   "filing/reviewed": 5,
   "news/reviewed": 9,
-  "official/reviewed": 153,
-  "recap_or_promo/reviewed": 20,
+  "official/reviewed": 154,
+  "recap_or_promo/new": 1,
+  "recap_or_promo/reviewed": 19,
   "rumour/reviewed": 32,
   "witness/reviewed": 3
  },
@@ -47,7 +49,7 @@
   "armed": 3,
   "card_asked": 10,
   "card_joined": 46,
-  "card_made": 196,
+  "card_made": 191,
   "card_read": 40,
   "card_repeat": 7,
   "diary_sent": 1,
@@ -59,7 +61,7 @@
   "looked_back": 9,
   "proposal_blocked": 15,
   "read_twice": 40,
-  "source_added": 15,
+  "source_added": 14,
   "thesis_opened": 18,
   "watch_rechecked": 1
  },
@@ -77,12 +79,12 @@
    1.085
   ],
   "dossier": [
-   252,
-   0.392
+   244,
+   0.376
   ],
   "evaluate": [
    48,
-   2.017
+   1.986
   ],
   "evaluate_emergency": [
    5,
@@ -93,12 +95,12 @@
    0.0
   ],
   "explore": [
-   2345,
-   4.649
+   2275,
+   4.492
   ],
   "explore_lookup": [
-   384,
-   0.794
+   364,
+   0.764
   ],
   "outsider": [
    12,
@@ -130,7 +132,7 @@
   ],
   "research": [
    8,
-   5.943
+   5.858
   ],
   "thesis_extract": [
    8,
@@ -138,78 +140,99 @@
   ],
   "thesis_rest": [
    2,
-   0.066
+   0.054
   ],
   "triage": [
-   4749,
-   1.343
+   4773,
+   1.351
   ]
  },
  "items_1h": {
-  "news/box-office": 6,
+  "news/Iran direct talks Vance": 61,
+  "news/Iran seven conditions Hormuz": 26,
+  "news/supply-shocks": 8,
+  "notices/KR": 8,
+  "news/plant-outages": 6,
   "news/price-spikes": 6,
-  "news/supply-shocks": 6,
+  "news/Blaize restatement": 5,
+  "news/Blaize restatement amount": 5,
   "news/consumer-heat": 5,
+  "notices/HK": 5,
+  "news/Hormuz agreement Iran": 4,
+  "news/box-office": 4,
+  "news/chips": 4,
+  "web/www.nrg.com": 4,
+  "news/Blaize reverse split": 3,
+  "news/DHT fourth quarter 2026 results": 3,
   "news/Riot Platforms offering": 3,
   "news/agreed-deals": 3,
-  "news/datacenters": 3,
   "news/neocloud financing": 3,
   "news/recalls": 3,
   "news/trade-rules": 3,
-  "notices/KR": 3,
-  "web/www.nrg.com": 3,
-  "gnews-roblox": 2,
+  "news/Blaize 8-K": 2,
+  "news/CoreWeave CDS": 2,
   "news/CoreWeave equity offering": 2,
-  "news/CoreWeave loan pricing": 2,
-  "news/FOMC December 9 hike": 2,
-  "news/Hormuz reopen agreement Iran US": 2,
-  "news/IREN at-the-market increase": 2,
-  "news/Nscale financing": 2,
-  "news/Riot Morgan Stanley term loan amendment": 2,
-  "news/Trump Media offering": 2,
-  "news/activists": 2,
-  "news/animal-disease": 2,
-  "news/cyber": 2,
-  "news/plant-outages": 2
+  "news/CoreWeave loan closes / funded": 2
  },
  "leads_1h": {
+  "analysis/new": 1,
   "analysis/reviewed": 1,
-  "official/reviewed": 1
+  "evaluated/watch": 1,
+  "official/reviewed": 2,
+  "recap_or_promo/new": 1
  },
  "decisions_1h": {
-  "card_made": 2,
-  "evaluated": 2
+  "armed": 1,
+  "card_joined": 2,
+  "card_made": 7,
+  "evaluated": 2,
+  "lead_dismissed": 1,
+  "source_added": 4,
+  "thesis_opened": 1,
+  "watch_rechecked": 1
  },
  "spend_1h": {
   "dossier": [
-   4,
-   0.004
+   18,
+   0.016
   ],
   "evaluate": [
    2,
-   0.051
+   0.058
   ],
   "explore": [
-   28,
-   0.045
+   33,
+   0.059
   ],
   "explore_lookup": [
-   18,
-   0.027
+   67,
+   0.12
+  ],
+  "research": [
+   2,
+   1.113
+  ],
+  "thesis_extract": [
+   2,
+   0.004
+  ],
+  "thesis_rest": [
+   1,
+   0.023
   ],
   "triage": [
-   126,
-   0.035
+   160,
+   0.046
   ]
  },
  "untriaged": 0,
  "missions_24h": {
-  "done": 251
+  "done": 243
  },
- "missions_waiting": 8,
+ "missions_waiting": 0,
  "opus_queue": {
-  "waiting": 10,
-  "oldest_hours": 11.1,
+  "waiting": 8,
+  "oldest_hours": 11.6,
   "in_work": 0
  },
  "health": {
@@ -256,7 +279,12 @@
   "news/TDnet company search for code 2371": "never",
   "web/www.sc.mufg.jp": "never",
   "news/EDGAR filings for CIK 1132105: SC TO-T/A": "never",
-  "web/www.sec.gov": "never"
+  "web/www.sec.gov": "never",
+  "news/ri.csn.com.br and CVM/B3 fatos relevante": "never",
+  "news/SEC EDGAR 6-Ks for SID (CIK 1049659)": "never",
+  "news/Huaxin announcements in Shanghai and Hon": "never",
+  "news/Prices of CSN bonds and debentures": "never",
+  "news/CSN empr\u00e9stimo assinado": "never"
  },
  "newspaper": {
   "day": "2026-12-30",
@@ -293,15 +321,6 @@
   "orders_to_make": {}
  },
  "theses_24h": [
-  {
-   "id": 135,
-   "ticker": "CSNA3.SA",
-   "dir": "short",
-   "tier": "watch",
-   "p": 0.3,
-   "move": 35.0,
-   "source": "opus"
-  },
   {
    "id": 136,
    "ticker": "DFH",
@@ -454,6 +473,15 @@
    "p": 0.555,
    "move": 8.5,
    "source": "cards"
+  },
+  {
+   "id": 153,
+   "ticker": "INSW",
+   "dir": "short",
+   "tier": "watch",
+   "p": 0.2,
+   "move": 15.0,
+   "source": "opus"
   }
  ],
  "proposals_open": [
@@ -556,41 +584,40 @@
  ],
  "allowance_usd": {
   "day": 39.0,
-  "left": 38.93,
+  "left": 37.61,
   "readers": 11.7,
-  "explore": 10.45,
-  "evaluate": 3.51,
-  "research": 10.14,
+  "explore": 10.34,
+  "evaluate": 3.48,
+  "research": 9.0,
   "review": 1.17
  },
  "cards_24h": {
-  "made": 196,
+  "made": 191,
   "by": {
-   "link": 17,
-   "free": 101,
-   "security": 5,
-   "event": 10,
-   "chain": 31,
+   "free": 98,
+   "chain": 30,
+   "security": 4,
    "sonnet": 24,
-   "sweep": 8
+   "link": 15,
+   "sweep": 11,
+   "event": 9
   },
   "now": {
-   "read": 24,
-   "ready": 38,
-   "out": 54,
-   "new": 57,
-   "unread": 7,
-   "no order": 1,
-   "looking": 15
+   "ready": 48,
+   "read": 23,
+   "out": 52,
+   "unread": 8,
+   "new": 59,
+   "no order": 1
   },
   "empty": {
-   "link": 27,
-   "size": 37,
+   "link": 31,
+   "size": 45,
    "settles": 10,
-   "source": 3,
+   "source": 4,
    "seen": 1
   },
-  "waiting": 75
+  "waiting": 89
  },
  "borrow_list": 19104,
  "borrow_lists_abroad": {
@@ -600,7 +627,7 @@
  },
  "disk_free_gb": 88.3,
  "errors_since_start": {
-  "tradebot.collectors.rss:74 WARNING": 1654,
+  "tradebot.collectors.rss:74 WARNING": 1688,
   "tradebot.collectors._safe_page:327 WARNING": 37,
   "tradebot.telegram.listen_forever:487 ConnectError": 25,
   "tradebot.cash.flag:149 WARNING": 7,
