@@ -1,49 +1,48 @@
 {
- "at": "2026-12-31T06:33:45",
+ "at": "2026-12-31T07:03:45",
  "started": "2026-12-29T09:31:45",
  "code": "6e7d29c41a",
  "items_24h": {
-  "notices/KR": 620,
-  "notices/HK": 336,
+  "notices/KR": 608,
+  "notices/HK": 337,
   "news/consumer-heat": 196,
   "news/supply-shocks": 152,
   "news/trade-rules": 101,
   "notices/TW": 91,
   "news/Iran direct talks Vance": 88,
-  "news/chips": 87,
-  "notices/NORDIC": 86,
-  "news/cyber": 80,
-  "news/oil-supply": 74,
+  "notices/NORDIC": 88,
+  "news/chips": 86,
+  "news/cyber": 82,
+  "news/oil-supply": 78,
   "news/recalls": 72,
+  "news/RS Group data breach": 68,
   "news/animal-disease": 68,
-  "news/RS Group data breach": 67,
+  "news/FOMC December 9 hike": 67,
   "news/datacenters": 67,
-  "news/FOMC December 9 hike": 65,
-  "web/www.nrg.com": 63,
+  "web/www.nrg.com": 64,
   "gnews-roblox": 59,
-  "gnews-oil": 57,
-  "news/plant-outages": 57,
+  "news/plant-outages": 56,
   "news/agreed-deals": 52,
-  "news/asx-movers": 48,
-  "news/box-office": 48,
+  "news/box-office": 51,
+  "news/critical-minerals": 49,
+  "news/RS Group trading update": 48,
   "news/ebola": 48,
   "news/outbreaks": 48
  },
  "leads_24h": {
   "analysis/reviewed": 20,
-  "data/reviewed": 3,
+  "data/reviewed": 4,
   "evaluated/dismissed": 2,
   "evaluated/filtered": 8,
   "evaluated/new": 6,
   "evaluated/watch": 5,
   "filing/reviewed": 5,
   "news/reviewed": 9,
-  "official/new": 1,
-  "official/reviewed": 145,
-  "recap_or_promo/new": 1,
-  "recap_or_promo/reviewed": 25,
-  "rumour/new": 2,
-  "rumour/reviewed": 35,
+  "official/new": 3,
+  "official/reviewed": 142,
+  "recap_or_promo/reviewed": 26,
+  "rumour/reviewed": 39,
+  "witness/new": 1,
   "witness/reviewed": 3
  },
  "decisions_24h": {
@@ -88,7 +87,7 @@
   ],
   "evaluate": [
    48,
-   2.025
+   2.035
   ],
   "evaluate_emergency": [
    5,
@@ -151,71 +150,67 @@
    0.09
   ],
   "triage": [
-   5185,
-   1.44
+   5127,
+   1.424
   ]
  },
  "items_1h": {
-  "notices/KR": 61,
+  "notices/KR": 59,
   "notices/TW": 32,
-  "notices/HK": 17,
-  "news/Iran direct talks Vance": 10,
+  "notices/HK": 15,
+  "news/critical-minerals": 8,
   "news/datacenters": 8,
-  "news/trade-rules": 8,
-  "news/collapses": 7,
-  "news/IREN financing": 6,
-  "news/consumer-heat": 6,
-  "news/critical-minerals": 6,
+  "news/oil-supply": 8,
+  "news/Iran direct talks Vance": 6,
+  "news/trade-rules": 6,
   "news/Hormuz agreement Iran": 5,
   "news/Icahn Enterprises exchange offer": 5,
   "news/chips": 5,
-  "news/supply-shocks": 5,
-  "news/IREN Microsoft financing": 4,
-  "news/IREN at-the-market increase": 4,
-  "news/IREN offering": 4,
+  "news/consumer-heat": 5,
   "news/UKMTO tanker struck": 4,
-  "web/www.nrg.com": 4,
-  "news/CoreWeave term loan priced": 3,
-  "news/Hormuz reopen agreement Iran US": 3,
-  "news/IREN Horizon Microsoft accepted": 3,
-  "news/IREN Microsoft Horizon accepted": 3,
-  "news/agreed-deals": 3,
-  "news/animal-disease": 3
+  "news/box-office": 4,
+  "news/cyber": 4,
+  "news/warnings": 4,
+  "news/FOMC December 9 hike": 3,
+  "news/IREN at-the-market": 3,
+  "news/Oman Iran Hormuz deal reached": 3,
+  "news/plant-outages": 3,
+  "web/www.nrg.com": 3,
+  "news/Anthropic covered interest TeraWulf": 2,
+  "news/Fermi project financing Matador": 2,
+  "news/Hormuz agreement signed": 2,
+  "news/IREN Microsoft financing": 2
  },
  "leads_1h": {
-  "official/new": 1,
-  "official/reviewed": 7,
-  "recap_or_promo/new": 1,
-  "recap_or_promo/reviewed": 1,
-  "rumour/new": 2
+  "data/reviewed": 1,
+  "official/new": 3,
+  "official/reviewed": 6,
+  "recap_or_promo/reviewed": 2,
+  "rumour/reviewed": 4,
+  "witness/new": 1
  },
  "decisions_1h": {
-  "card_joined": 1,
   "card_made": 1,
   "evaluated": 2
  },
  "spend_1h": {
-  "direct": [
-   1,
-   0.091
-  ],
   "evaluate": [
    2,
-   0.067
+   0.077
   ],
   "triage": [
-   295,
-   0.083
+   259,
+   0.076
   ]
  },
  "untriaged": 0,
  "missions_24h": {
   "done": 257
  },
- "missions_waiting": 15,
+ "missions_waiting": 17,
  "opus_queue": {
   "waiting": 6,
-  "oldest_hours": 4.6,
+  "oldest_hours": 5.1,
   "in_work": 0
  },
  "health": {
@@ -594,33 +589,33 @@
  ],
  "allowance_usd": {
   "day": 39.0,
-  "left": 31.32,
+  "left": 31.25,
   "readers": 11.7,
   "explore": 7.84,
-  "evaluate": 2.96,
+  "evaluate": 2.92,
   "research": 6.1,
   "review": 1.16
  },
  "cards_24h": {
   "made": 213,
   "by": {
-   "sonnet": 24,
    "free": 105,
    "event": 15,
    "link": 16,
+   "sonnet": 24,
    "sweep": 12,
    "chain": 37,
    "security": 2,
    "theme": 2
   },
   "now": {
-   "out": 53,
-   "new": 78,
+   "out": 55,
+   "new": 74,
    "read": 13,
    "ready": 55,
    "unread": 10,
    "no order": 1,
-   "looking": 3
+   "looking": 5
   },
   "empty": {
    "link": 33,
@@ -633,15 +628,15 @@
  },
  "borrow_list": 18977,
  "borrow_lists_abroad": {
-  "HK": 717,
+  "HK": 726,
   "T": 389,
   "AX": 198
  },
  "disk_free_gb": 88.2,
  "errors_since_start": {
-  "tradebot.collectors.rss:74 WARNING": 1981,
-  "tradebot.collectors._safe_page:327 WARNING": 44,
-  "tradebot.telegram.listen_forever:487 ConnectError": 28,
+  "tradebot.collectors.rss:74 WARNING": 2012,
+  "tradebot.collectors._safe_page:327 WARNING": 45,
+  "tradebot.telegram.listen_forever:487 ConnectError": 29,
   "tradebot.cash.flag:149 WARNING": 7,
   "tradebot.facts.no_buy:175 WARNING": 7,
   "tradebot.filings.work:277 WARNING": 6,
