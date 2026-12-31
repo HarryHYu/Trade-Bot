@@ -1,29 +1,29 @@
 {
- "at": "2026-12-31T03:03:45",
+ "at": "2026-12-31T03:33:45",
  "started": "2026-12-29T09:31:45",
  "code": "6e7d29c41a",
  "items_24h": {
-  "notices/KR": 587,
+  "notices/KR": 599,
   "notices/HK": 280,
-  "news/consumer-heat": 189,
-  "news/supply-shocks": 150,
+  "news/consumer-heat": 194,
+  "news/supply-shocks": 152,
   "notices/TW": 100,
-  "news/trade-rules": 89,
+  "news/trade-rules": 91,
   "notices/NORDIC": 89,
-  "news/oil-supply": 82,
-  "news/chips": 79,
-  "news/cyber": 73,
-  "news/Iran direct talks Vance": 70,
+  "news/oil-supply": 83,
+  "news/chips": 80,
+  "news/cyber": 75,
+  "news/Iran direct talks Vance": 71,
   "news/recalls": 70,
-  "news/animal-disease": 64,
+  "news/animal-disease": 65,
+  "news/RS Group data breach": 64,
   "news/FOMC December 9 hike": 63,
-  "news/RS Group data breach": 61,
-  "gnews-roblox": 57,
-  "news/plant-outages": 57,
-  "news/datacenters": 56,
-  "gnews-oil": 51,
-  "news/ebola": 51,
-  "web/www.nrg.com": 49,
+  "news/datacenters": 58,
+  "gnews-roblox": 56,
+  "news/plant-outages": 56,
+  "gnews-oil": 54,
+  "web/www.nrg.com": 52,
+  "news/ebola": 50,
   "news/outbreaks": 47,
   "news/RS Group trading update": 46,
   "news/agreed-deals": 46,
@@ -38,8 +38,9 @@
   "evaluated/watch": 6,
   "filing/reviewed": 5,
   "news/reviewed": 9,
-  "official/reviewed": 154,
-  "recap_or_promo/reviewed": 22,
+  "official/reviewed": 152,
+  "recap_or_promo/reviewed": 23,
+  "rumour/new": 1,
   "rumour/reviewed": 36,
   "witness/reviewed": 3
  },
@@ -86,7 +87,7 @@
   ],
   "evaluate": [
    48,
-   2.023
+   2.015
   ],
   "evaluate_emergency": [
    5,
@@ -149,44 +150,44 @@
    0.09
   ],
   "triage": [
-   4854,
-   1.375
+   4928,
+   1.393
   ]
  },
  "items_1h": {
-  "notices/KR": 41,
-  "news/supply-shocks": 12,
-  "news/trade-rules": 11,
+  "notices/KR": 38,
+  "news/asx-movers": 19,
+  "news/trade-rules": 12,
+  "news/supply-shocks": 11,
+  "news/Blaize private placement": 8,
+  "news/consumer-heat": 7,
+  "gnews-oil": 6,
+  "news/CoreWeave equity offering": 6,
   "news/TeraWulf notes pricing": 6,
-  "news/asx-movers": 5,
-  "gnews-oil": 4,
-  "news/Blaize 8-K": 4,
-  "news/FOMC December 9 hike": 4,
-  "news/RS Group trading update": 4,
-  "web/www.nrg.com": 4,
-  "news/RS Group data breach": 3,
-  "news/bitcoin quantum OpenAI NSA": 3,
-  "news/box-office": 3,
-  "news/recalls": 3,
-  "news/sellouts": 3,
-  "news/CoreWeave equity offering": 2,
+  "news/cyber": 6,
+  "news/CoreWeave loan launch": 5,
+  "news/RS Group data breach": 5,
+  "web/www.nrg.com": 5,
+  "news/chips": 4,
+  "news/critical-minerals": 4,
+  "news/fda": 4,
+  "news/sellouts": 4,
+  "news/animal-disease": 3,
+  "news/Araghchi negotiations Washington": 2,
+  "news/Blaize 8-K": 2,
+  "news/CoreWeave bonds yield": 2,
   "news/CoreWeave loan pricing": 2,
-  "news/S&P Nvidia downgrade": 2,
-  "news/biotech": 2,
-  "news/chips": 2,
-  "news/critical-minerals": 2,
-  "news/cyber": 2,
-  "news/fda": 2,
-  "news/freight": 2,
-  "news/plant-outages": 2
+  "news/CoreWeave term loan priced": 2,
+  "news/Cycurion offering": 2,
+  "news/IREN prices offering": 2
  },
  "leads_1h": {
   "evaluated/new": 1,
   "official/reviewed": 1,
-  "rumour/reviewed": 1
+  "recap_or_promo/reviewed": 1,
+  "rumour/new": 1
  },
  "decisions_1h": {
-  "card_made": 4,
   "evaluated": 2
  },
  "spend_1h": {
@@ -194,31 +195,23 @@
    1,
    0.107
   ],
-  "dossier": [
-   1,
-   0.004
-  ],
   "evaluate": [
    2,
-   0.062
-  ],
-  "explore": [
-   17,
-   0.033
+   0.055
   ],
   "triage": [
-   166,
-   0.043
+   218,
+   0.056
   ]
  },
- "untriaged": 2,
+ "untriaged": 5,
  "missions_24h": {
   "done": 251
  },
  "missions_waiting": 14,
  "opus_queue": {
   "waiting": 3,
-  "oldest_hours": 1.1,
+  "oldest_hours": 1.6,
   "in_work": 0
  },
  "health": {
@@ -597,10 +590,10 @@
  ],
  "allowance_usd": {
   "day": 39.0,
-  "left": 32.93,
+  "left": 32.87,
   "readers": 11.7,
   "explore": 8.92,
-  "evaluate": 3.26,
+  "evaluate": 3.24,
   "research": 6.1,
   "review": 1.16
  },
@@ -640,9 +633,9 @@
   "T": 435,
   "AX": 197
  },
- "disk_free_gb": 88.3,
+ "disk_free_gb": 88.2,
  "errors_since_start": {
-  "tradebot.collectors.rss:74 WARNING": 1788,
+  "tradebot.collectors.rss:74 WARNING": 1812,
   "tradebot.collectors._safe_page:327 WARNING": 42,
   "tradebot.telegram.listen_forever:487 ConnectError": 27,
   "tradebot.cash.flag:149 WARNING": 7,
