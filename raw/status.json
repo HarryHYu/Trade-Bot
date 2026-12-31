@@ -1,69 +1,70 @@
 {
- "at": "2026-12-31T21:33:45",
+ "at": "2026-12-31T22:03:45",
  "started": "2026-12-29T09:31:45",
  "code": "6e7d29c41a",
  "items_24h": {
   "notices/HK": 370,
   "notices/KR": 337,
-  "news/consumer-heat": 179,
-  "news/supply-shocks": 179,
+  "news/consumer-heat": 182,
+  "news/supply-shocks": 178,
   "news/Iran direct talks Vance": 150,
-  "news/trade-rules": 145,
-  "news/recalls": 107,
-  "news/oil-supply": 101,
-  "news/cyber": 99,
-  "gnews-oil": 94,
+  "news/trade-rules": 148,
+  "notices/TW": 120,
+  "news/recalls": 111,
+  "news/oil-supply": 102,
+  "news/cyber": 96,
+  "gnews-oil": 93,
   "news/RS Group data breach": 93,
-  "notices/TW": 91,
+  "web/www.nrg.com": 91,
   "news/critical-minerals": 89,
-  "web/www.nrg.com": 89,
   "news/chips": 81,
   "news/Iran seven conditions Hormuz": 76,
-  "news/collapses": 73,
+  "news/collapses": 76,
   "news/plant-outages": 73,
   "news/RS Group trading update": 61,
-  "news/closures": 59,
-  "news/box-office": 54,
+  "news/closures": 60,
+  "news/box-office": 53,
   "gnews-roblox": 51,
-  "news/IREN at-the-market increase": 49,
+  "news/IREN at-the-market increase": 50,
   "news/sellouts": 49,
-  "news/Hormuz agreement signed": 48
+  "news/Araghchi negotiations Washington": 47
  },
  "leads_24h": {
-  "analysis/reviewed": 24,
-  "data/reviewed": 9,
+  "analysis/reviewed": 25,
+  "data/reviewed": 8,
   "evaluated/dismissed": 2,
+  "evaluated/expired": 1,
   "evaluated/filtered": 3,
-  "evaluated/new": 9,
+  "evaluated/new": 8,
   "evaluated/watch": 2,
-  "filing/reviewed": 4,
-  "news/reviewed": 8,
-  "official/new": 3,
-  "official/reviewed": 153,
-  "recap_or_promo/reviewed": 35,
-  "rumour/reviewed": 36,
+  "filing/reviewed": 5,
+  "news/reviewed": 5,
+  "official/new": 8,
+  "official/reviewed": 152,
+  "recap_or_promo/reviewed": 34,
+  "rumour/reviewed": 35,
   "witness/reviewed": 13
  },
  "decisions_24h": {
   "armed": 4,
-  "card_asked": 9,
+  "card_asked": 11,
   "card_joined": 69,
-  "card_made": 265,
+  "card_made": 271,
   "card_read": 40,
-  "card_repeat": 19,
+  "card_repeat": 20,
   "diary_sent": 1,
-  "emergency_check": 2,
+  "emergency_check": 1,
   "evaluated": 48,
   "inbox_imported": 1,
   "lead_dismissed": 4,
-  "looked_back": 9,
+  "looked_back": 4,
   "plain_words": 1,
-  "proposal_blocked": 13,
-  "proposed": 1,
+  "proposal_blocked": 11,
+  "proposed": 2,
   "read_twice": 33,
   "source_added": 19,
   "submitted": 1,
-  "thesis_opened": 18,
+  "thesis_opened": 17,
   "watch_rechecked": 1
  },
  "spend_24h": {
@@ -81,27 +82,27 @@
   ],
   "dossier": [
    292,
-   0.504
+   0.507
   ],
   "evaluate": [
    48,
    2.171
   ],
   "evaluate_emergency": [
-   2,
-   0.014
+   1,
+   0.007
   ],
   "evaluate_trigger": [
    1,
    0.0
   ],
   "explore": [
-   3011,
-   6.209
+   3043,
+   6.277
   ],
   "explore_lookup": [
-   416,
-   0.683
+   427,
+   0.695
   ],
   "outsider": [
    9,
@@ -113,15 +114,15 @@
   ],
   "reader_a": [
    7,
-   0.8
+   0.834
   ],
   "reader_b": [
    7,
-   0.818
+   0.841
   ],
   "reader_card_a": [
    21,
-   1.562
+   1.609
   ],
   "reader_card_a_again": [
    3,
@@ -129,11 +130,11 @@
   ],
   "reader_card_b": [
    5,
-   0.23
+   0.231
   ],
   "reader_choice": [
    4,
-   0.338
+   0.358
   ],
   "research": [
    8,
@@ -152,84 +153,117 @@
    0.059
   ],
   "triage": [
-   5109,
-   1.46
+   5100,
+   1.459
   ]
  },
  "items_1h": {
-  "news/trade-rules": 21,
-  "sec/8-K": 16,
-  "news/recalls": 14,
-  "news/supply-shocks": 13,
-  "news/collapses": 6,
-  "news/consumer-heat": 6,
-  "news/cyber": 6,
-  "sec/6-K": 6,
+  "notices/TW": 88,
+  "news/trade-rules": 24,
+  "sec/8-K": 20,
+  "news/supply-shocks": 14,
+  "news/recalls": 10,
+  "news/Iran US agreement Qatar": 9,
+  "news/consumer-heat": 8,
+  "sec/6-K": 8,
+  "news/collapses": 7,
+  "news/CoreWeave loan pricing": 5,
   "news/IREN financing": 5,
-  "news/oil-supply": 4,
-  "web/www.nrg.com": 4,
-  "news/Blaize restatement amount": 3,
-  "news/Hormuz agreement signed": 3,
-  "news/Hormuz reopening agreement": 3,
+  "news/Icahn Enterprises exchange offer": 5,
+  "news/OpenAI CoreWeave contract": 5,
+  "web/www.nrg.com": 5,
+  "news/agreed-deals": 4,
+  "news/cyber": 4,
   "news/IREN prices offering": 3,
+  "news/Nscale Monarch financing": 3,
+  "news/Strategy 8-K bitcoin sold": 3,
+  "news/animal-disease": 3,
   "news/biotech": 3,
-  "news/box-office": 3,
-  "news/IREN at-the-market increase": 2,
-  "news/Search: Nebius financing": 2,
-  "news/Strategy 8-K bitcoin sold": 2,
-  "news/agreed-deals": 2,
-  "news/animal-disease": 2,
-  "news/asx-movers": 2,
-  "news/closures": 2,
-  "news/datacenters": 2
+  "news/closures": 3,
+  "news/oil-supply": 3,
+  "news/Araghchi negotiations Washington": 2,
+  "news/Blaize restatement amount": 2
  },
  "leads_1h": {
+  "analysis/reviewed": 1,
   "evaluated/new": 1,
-  "official/new": 3,
-  "official/reviewed": 5,
-  "recap_or_promo/reviewed": 1
+  "filing/reviewed": 4,
+  "official/new": 8,
+  "official/reviewed": 18,
+  "recap_or_promo/reviewed": 2
  },
  "decisions_1h": {
-  "card_joined": 5,
-  "card_made": 13,
+  "card_asked": 3,
+  "card_joined": 4,
+  "card_made": 15,
+  "card_read": 4,
   "card_repeat": 1,
   "emergency_check": 1,
-  "evaluated": 2
+  "evaluated": 2,
+  "looked_back": 4,
+  "proposal_blocked": 2,
+  "proposed": 1,
+  "read_twice": 10,
+  "thesis_opened": 3
  },
  "spend_1h": {
   "direct": [
    1,
-   0.094
+   0.089
   ],
   "dossier": [
-   12,
-   0.024
+   16,
+   0.029
   ],
   "evaluate": [
    2,
-   0.091
+   0.131
   ],
   "evaluate_emergency": [
    1,
    0.007
   ],
   "explore": [
-   175,
-   0.259
+   186,
+   0.418
+  ],
+  "explore_lookup": [
+   14,
+   0.014
+  ],
+  "reader_a": [
+   2,
+   0.26
+  ],
+  "reader_b": [
+   2,
+   0.261
+  ],
+  "reader_card_a": [
+   3,
+   0.212
+  ],
+  "reader_card_b": [
+   1,
+   0.044
+  ],
+  "reader_choice": [
+   1,
+   0.08
   ],
   "triage": [
-   172,
-   0.051
+   270,
+   0.096
   ]
  },
- "untriaged": 7,
+ "untriaged": 26,
  "missions_24h": {
   "done": 290
  },
  "missions_waiting": 0,
  "opus_queue": {
-  "waiting": 9,
-  "oldest_hours": 19.6,
+  "waiting": 8,
+  "oldest_hours": 17.1,
   "in_work": 0
  },
  "health": {
@@ -301,14 +335,14 @@
  "scan": {
   "day": "2026-12-30",
   "tries": {
-   "2026-12-30": 6,
-   "next": "2026-12-31T00:17:45.989219-05:00",
-   "missing": 1
+   "2026-12-31": 2,
+   "next": "2026-12-31T17:16:46.099460-05:00",
+   "missing": 148
   },
-  "stocks": 5383,
-  "halted_last_month": 281,
-  "doubled_last_month": 3,
-  "filings_on_file": 76,
+  "stocks": 5403,
+  "halted_last_month": 287,
+  "doubled_last_month": 5,
+  "filings_on_file": 79,
   "hk_unlocks_seen": {
    "6651.HK": "2026-12-29: only 0 shares to borrow",
    "6600.HK": "2026-12-29: only 0 shares to borrow",
@@ -325,42 +359,6 @@
   "orders_to_make": {}
  },
  "theses_24h": [
-  {
-   "id": 149,
-   "ticker": "AESI",
-   "dir": "long",
-   "tier": "small",
-   "p": 0.545,
-   "move": 8.25,
-   "source": "readers"
-  },
-  {
-   "id": 150,
-   "ticker": "LBRT",
-   "dir": "long",
-   "tier": "small",
-   "p": 0.555,
-   "move": 6.25,
-   "source": "readers"
-  },
-  {
-   "id": 151,
-   "ticker": "ABEO",
-   "dir": "long",
-   "tier": "small",
-   "p": 0.56,
-   "move": 8.5,
-   "source": "readers"
-  },
-  {
-   "id": 152,
-   "ticker": "KRMN",
-   "dir": "long",
-   "tier": "small",
-   "p": 0.555,
-   "move": 8.5,
-   "source": "cards"
-  },
   {
    "id": 153,
    "ticker": "INSW",
@@ -486,9 +484,44 @@
    "p": 0.55,
    "move": 12.0,
    "source": "cards"
+  },
+  {
+   "id": 167,
+   "ticker": "OCUL",
+   "dir": "long",
+   "tier": "small",
+   "p": 0.555,
+   "move": 7.5,
+   "source": "readers"
+  },
+  {
+   "id": 168,
+   "ticker": "DFLI",
+   "dir": "short",
+   "tier": "small",
+   "p": 0.725,
+   "move": 25.5,
+   "source": "readers"
+  },
+  {
+   "id": 169,
+   "ticker": "FBK",
+   "dir": "long",
+   "tier": "small",
+   "p": 0.57,
+   "move": 3.7,
+   "source": "cards"
   }
  ],
  "proposals_open": [
+  {
+   "id": 20,
+   "symbol": "DFLI",
+   "side": "sell",
+   "state": "approved",
+   "notional": 85.1192015762329,
+   "fill": null
+  },
   {
    "id": 2,
    "symbol": "FLO",
@@ -596,41 +629,42 @@
  ],
  "allowance_usd": {
   "day": 39.0,
-  "left": 17.91,
-  "readers": 8.59,
-  "explore": 1.16,
-  "evaluate": 1.58,
+  "left": 16.34,
+  "readers": 7.73,
+  "explore": 0.62,
+  "evaluate": 1.48,
   "research": 4.83,
   "review": 1.11
  },
  "cards_24h": {
-  "made": 265,
+  "made": 271,
   "by": {
-   "free": 136,
-   "event": 24,
-   "link": 26,
-   "chain": 38,
+   "free": 138,
    "security": 4,
-   "sonnet": 15,
+   "event": 23,
+   "sonnet": 19,
    "sweep": 12,
-   "theme": 6,
+   "theme": 9,
+   "chain": 38,
+   "link": 24,
    "paper": 4
   },
   "now": {
-   "ready": 60,
-   "unread": 13,
-   "out": 59,
-   "new": 110,
-   "read": 23
+   "out": 55,
+   "ready": 54,
+   "read": 25,
+   "new": 124,
+   "unread": 12,
+   "no order": 1
   },
   "empty": {
-   "size": 54,
    "link": 42,
+   "size": 52,
    "settles": 8,
    "source": 3,
    "against": 2
   },
-  "waiting": 113
+  "waiting": 101
  },
  "borrow_list": 19117,
  "borrow_lists_abroad": {
@@ -640,14 +674,14 @@
  },
  "disk_free_gb": 88.1,
  "errors_since_start": {
-  "tradebot.collectors.rss:74 WARNING": 2559,
+  "tradebot.collectors.rss:74 WARNING": 2566,
   "tradebot.collectors._safe_page:327 WARNING": 57,
   "tradebot.telegram.listen_forever:487 ConnectError": 38,
   "tradebot.cash.flag:149 WARNING": 14,
   "tradebot.facts.no_buy:175 WARNING": 14,
-  "tradebot.filings.work:277 WARNING": 9,
+  "tradebot.filings.work:277 WARNING": 11,
   "tradebot.earnings.calendar:67 ERROR": 6,
-  "apscheduler.scheduler._process_jobs:1199 WARNING": 4,
+  "apscheduler.scheduler._process_jobs:1199 WARNING": 5,
   "tradebot.notices.one:393 WARNING": 3,
   "tradebot.telegram.listen_forever:473 WARNING": 2,
   "tradebot.telegram.listen_forever:487 ReadTimeout": 2,
