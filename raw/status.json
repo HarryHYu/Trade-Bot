@@ -1,54 +1,56 @@
 {
- "at": "2026-12-31T06:03:45",
+ "at": "2026-12-31T06:33:45",
  "started": "2026-12-29T09:31:45",
  "code": "6e7d29c41a",
  "items_24h": {
-  "notices/KR": 617,
-  "notices/HK": 323,
-  "news/consumer-heat": 193,
-  "news/supply-shocks": 153,
-  "notices/TW": 100,
-  "news/trade-rules": 97,
-  "news/chips": 88,
-  "notices/NORDIC": 88,
-  "news/Iran direct talks Vance": 82,
+  "notices/KR": 620,
+  "notices/HK": 336,
+  "news/consumer-heat": 196,
+  "news/supply-shocks": 152,
+  "news/trade-rules": 101,
+  "notices/TW": 91,
+  "news/Iran direct talks Vance": 88,
+  "news/chips": 87,
+  "notices/NORDIC": 86,
   "news/cyber": 80,
-  "news/oil-supply": 79,
+  "news/oil-supply": 74,
   "news/recalls": 72,
+  "news/animal-disease": 68,
   "news/RS Group data breach": 67,
-  "news/animal-disease": 66,
+  "news/datacenters": 67,
   "news/FOMC December 9 hike": 65,
-  "web/www.nrg.com": 61,
+  "web/www.nrg.com": 63,
   "gnews-roblox": 59,
-  "news/datacenters": 59,
   "gnews-oil": 57,
-  "news/plant-outages": 55,
-  "news/agreed-deals": 50,
+  "news/plant-outages": 57,
+  "news/agreed-deals": 52,
   "news/asx-movers": 48,
+  "news/box-office": 48,
   "news/ebola": 48,
-  "news/RS Group trading update": 47,
-  "news/box-office": 47
+  "news/outbreaks": 48
  },
  "leads_24h": {
-  "analysis/reviewed": 22,
+  "analysis/reviewed": 20,
   "data/reviewed": 3,
   "evaluated/dismissed": 2,
-  "evaluated/filtered": 9,
+  "evaluated/filtered": 8,
   "evaluated/new": 6,
   "evaluated/watch": 5,
   "filing/reviewed": 5,
   "news/reviewed": 9,
   "official/new": 1,
-  "official/reviewed": 157,
-  "recap_or_promo/reviewed": 24,
+  "official/reviewed": 145,
+  "recap_or_promo/new": 1,
+  "recap_or_promo/reviewed": 25,
+  "rumour/new": 2,
   "rumour/reviewed": 35,
-  "witness/reviewed": 4
+  "witness/reviewed": 3
  },
  "decisions_24h": {
   "armed": 6,
   "card_asked": 10,
   "card_joined": 52,
-  "card_made": 214,
+  "card_made": 213,
   "card_read": 40,
   "card_repeat": 12,
   "dividend": 1,
@@ -86,7 +88,7 @@
   ],
   "evaluate": [
    48,
-   2.072
+   2.025
   ],
   "evaluate_emergency": [
    5,
@@ -149,43 +151,43 @@
    0.09
   ],
   "triage": [
-   5157,
-   1.446
+   5185,
+   1.44
   ]
  },
  "items_1h": {
-  "notices/KR": 64,
-  "news/closures": 31,
-  "notices/HK": 20,
-  "news/asx-movers": 14,
-  "news/Iran direct talks Vance": 8,
-  "news/chips": 8,
-  "news/supply-shocks": 7,
-  "news/Iran US agreement Qatar": 6,
-  "news/collapses": 6,
-  "news/Hormuz reopen agreement Iran US": 5,
-  "news/IREN financing": 5,
-  "news/recalls": 5,
-  "news/warnings": 5,
-  "news/FOMC December 9 hike": 4,
+  "notices/KR": 61,
+  "notices/TW": 32,
+  "notices/HK": 17,
+  "news/Iran direct talks Vance": 10,
+  "news/datacenters": 8,
+  "news/trade-rules": 8,
+  "news/collapses": 7,
+  "news/IREN financing": 6,
+  "news/consumer-heat": 6,
+  "news/critical-minerals": 6,
+  "news/Hormuz agreement Iran": 5,
+  "news/Icahn Enterprises exchange offer": 5,
+  "news/chips": 5,
+  "news/supply-shocks": 5,
+  "news/IREN Microsoft financing": 4,
   "news/IREN at-the-market increase": 4,
-  "news/cyber": 4,
+  "news/IREN offering": 4,
+  "news/UKMTO tanker struck": 4,
   "web/www.nrg.com": 4,
   "news/CoreWeave term loan priced": 3,
-  "news/Entity List Malaysia Singapore AI server": 3,
+  "news/Hormuz reopen agreement Iran US": 3,
   "news/IREN Horizon Microsoft accepted": 3,
   "news/IREN Microsoft Horizon accepted": 3,
-  "news/IREN Microsoft financing": 3,
-  "news/IREN offering": 3,
-  "news/Nvidia receives Nasdaq notice": 3,
-  "news/bitcoin quantum OpenAI NSA": 3
+  "news/agreed-deals": 3,
+  "news/animal-disease": 3
  },
  "leads_1h": {
-  "evaluated/new": 1,
   "official/new": 1,
-  "official/reviewed": 8,
-  "rumour/reviewed": 1,
-  "witness/reviewed": 1
+  "official/reviewed": 7,
+  "recap_or_promo/new": 1,
+  "recap_or_promo/reviewed": 1,
+  "rumour/new": 2
  },
  "decisions_1h": {
   "card_joined": 1,
@@ -199,21 +201,21 @@
   ],
   "evaluate": [
    2,
-   0.07
+   0.067
   ],
   "triage": [
-   289,
-   0.08
+   295,
+   0.083
   ]
  },
- "untriaged": 1,
+ "untriaged": 0,
  "missions_24h": {
   "done": 257
  },
  "missions_waiting": 15,
  "opus_queue": {
   "waiting": 6,
-  "oldest_hours": 4.1,
+  "oldest_hours": 4.6,
   "in_work": 0
  },
  "health": {
@@ -592,17 +594,17 @@
  ],
  "allowance_usd": {
   "day": 39.0,
-  "left": 31.41,
+  "left": 31.32,
   "readers": 11.7,
   "explore": 7.84,
-  "evaluate": 2.99,
+  "evaluate": 2.96,
   "research": 6.1,
   "review": 1.16
  },
  "cards_24h": {
-  "made": 214,
+  "made": 213,
   "by": {
-   "sonnet": 25,
+   "sonnet": 24,
    "free": 105,
    "event": 15,
    "link": 16,
@@ -612,7 +614,7 @@
    "theme": 2
   },
   "now": {
-   "out": 54,
+   "out": 53,
    "new": 78,
    "read": 13,
    "ready": 55,
@@ -637,13 +639,13 @@
  },
  "disk_free_gb": 88.2,
  "errors_since_start": {
-  "tradebot.collectors.rss:74 WARNING": 1950,
+  "tradebot.collectors.rss:74 WARNING": 1981,
   "tradebot.collectors._safe_page:327 WARNING": 44,
   "tradebot.telegram.listen_forever:487 ConnectError": 28,
   "tradebot.cash.flag:149 WARNING": 7,
   "tradebot.facts.no_buy:175 WARNING": 7,
   "tradebot.filings.work:277 WARNING": 6,
-  "tradebot.earnings.calendar:67 ERROR": 4,
+  "tradebot.earnings.calendar:67 ERROR": 5,
   "apscheduler.scheduler._process_jobs:1199 WARNING": 4,
   "tradebot.notices.one:393 WARNING": 3,
   "tradebot.telegram.listen_forever:473 WARNING": 2,
