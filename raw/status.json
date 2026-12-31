@@ -1,32 +1,32 @@
 {
- "at": "2026-12-31T03:33:45",
+ "at": "2026-12-31T04:03:45",
  "started": "2026-12-29T09:31:45",
  "code": "6e7d29c41a",
  "items_24h": {
   "notices/KR": 599,
   "notices/HK": 280,
-  "news/consumer-heat": 194,
-  "news/supply-shocks": 152,
+  "news/consumer-heat": 195,
+  "news/supply-shocks": 150,
   "notices/TW": 100,
-  "news/trade-rules": 91,
+  "news/trade-rules": 94,
   "notices/NORDIC": 89,
-  "news/oil-supply": 83,
-  "news/chips": 80,
-  "news/cyber": 75,
+  "news/oil-supply": 87,
+  "news/chips": 79,
+  "news/cyber": 74,
   "news/Iran direct talks Vance": 71,
-  "news/recalls": 70,
+  "news/recalls": 71,
+  "news/RS Group data breach": 65,
   "news/animal-disease": 65,
-  "news/RS Group data breach": 64,
-  "news/FOMC December 9 hike": 63,
-  "news/datacenters": 58,
+  "news/FOMC December 9 hike": 62,
+  "news/datacenters": 59,
+  "gnews-oil": 56,
   "gnews-roblox": 56,
   "news/plant-outages": 56,
-  "gnews-oil": 54,
-  "web/www.nrg.com": 52,
-  "news/ebola": 50,
-  "news/outbreaks": 47,
+  "web/www.nrg.com": 53,
+  "news/ebola": 51,
+  "news/agreed-deals": 47,
   "news/RS Group trading update": 46,
-  "news/agreed-deals": 46,
+  "news/outbreaks": 46,
   "news/box-office": 43
  },
  "leads_24h": {
@@ -38,20 +38,20 @@
   "evaluated/watch": 6,
   "filing/reviewed": 5,
   "news/reviewed": 9,
-  "official/reviewed": 152,
-  "recap_or_promo/reviewed": 23,
-  "rumour/new": 1,
+  "official/new": 1,
+  "official/reviewed": 153,
+  "recap_or_promo/new": 1,
+  "recap_or_promo/reviewed": 24,
   "rumour/reviewed": 36,
   "witness/reviewed": 3
  },
  "decisions_24h": {
   "armed": 6,
   "card_asked": 10,
-  "card_joined": 44,
-  "card_made": 199,
+  "card_joined": 45,
+  "card_made": 200,
   "card_read": 40,
   "card_repeat": 11,
-  "diary_sent": 1,
   "dividend": 1,
   "emergency_check": 5,
   "evaluated": 48,
@@ -82,12 +82,12 @@
    1.085
   ],
   "dossier": [
-   251,
-   0.381
+   246,
+   0.379
   ],
   "evaluate": [
    48,
-   2.015
+   2.017
   ],
   "evaluate_emergency": [
    5,
@@ -98,12 +98,12 @@
    0.0
   ],
   "explore": [
-   2383,
-   4.897
+   2407,
+   4.914
   ],
   "explore_lookup": [
-   383,
-   0.783
+   367,
+   0.718
   ],
   "outsider": [
    12,
@@ -150,68 +150,79 @@
    0.09
   ],
   "triage": [
-   4928,
-   1.393
+   4947,
+   1.397
   ]
  },
  "items_1h": {
-  "notices/KR": 38,
-  "news/asx-movers": 19,
-  "news/trade-rules": 12,
-  "news/supply-shocks": 11,
-  "news/Blaize private placement": 8,
-  "news/consumer-heat": 7,
-  "gnews-oil": 6,
-  "news/CoreWeave equity offering": 6,
-  "news/TeraWulf notes pricing": 6,
-  "news/cyber": 6,
+  "notices/KR": 24,
+  "news/asx-movers": 14,
+  "news/consumer-heat": 9,
+  "news/Blaize private placement": 7,
+  "gnews-oil": 5,
   "news/CoreWeave loan launch": 5,
-  "news/RS Group data breach": 5,
-  "web/www.nrg.com": 5,
-  "news/chips": 4,
+  "news/cyber": 5,
+  "news/oil-supply": 5,
+  "news/supply-shocks": 5,
+  "news/trade-rules": 5,
+  "news/CoreWeave equity offering": 4,
+  "news/RS Group data breach": 4,
   "news/critical-minerals": 4,
   "news/fda": 4,
-  "news/sellouts": 4,
+  "news/neocloud financing": 4,
+  "reuters-business": 4,
+  "web/www.nrg.com": 4,
   "news/animal-disease": 3,
+  "news/chips": 3,
+  "news/datacenters": 3,
+  "news/sellouts": 3,
   "news/Araghchi negotiations Washington": 2,
-  "news/Blaize 8-K": 2,
+  "news/CoreWeave bond yield": 2,
   "news/CoreWeave bonds yield": 2,
-  "news/CoreWeave loan pricing": 2,
-  "news/CoreWeave term loan priced": 2,
-  "news/Cycurion offering": 2,
-  "news/IREN prices offering": 2
+  "news/CoreWeave lease termination": 2
  },
  "leads_1h": {
-  "evaluated/new": 1,
-  "official/reviewed": 1,
-  "recap_or_promo/reviewed": 1,
-  "rumour/new": 1
+  "official/new": 1,
+  "official/reviewed": 2,
+  "recap_or_promo/new": 1,
+  "recap_or_promo/reviewed": 2,
+  "rumour/reviewed": 1
  },
  "decisions_1h": {
+  "card_joined": 1,
+  "card_made": 1,
   "evaluated": 2
  },
  "spend_1h": {
-  "direct": [
-   1,
-   0.107
+  "dossier": [
+   4,
+   0.004
   ],
   "evaluate": [
    2,
-   0.055
+   0.049
+  ],
+  "explore": [
+   80,
+   0.127
+  ],
+  "explore_lookup": [
+   15,
+   0.018
   ],
   "triage": [
-   218,
-   0.056
+   196,
+   0.055
   ]
  },
- "untriaged": 5,
+ "untriaged": 2,
  "missions_24h": {
-  "done": 251
+  "done": 246
  },
- "missions_waiting": 14,
+ "missions_waiting": 7,
  "opus_queue": {
   "waiting": 3,
-  "oldest_hours": 1.6,
+  "oldest_hours": 2.1,
   "in_work": 0
  },
  "health": {
@@ -590,33 +601,33 @@
  ],
  "allowance_usd": {
   "day": 39.0,
-  "left": 32.87,
+  "left": 32.67,
   "readers": 11.7,
-  "explore": 8.92,
-  "evaluate": 3.24,
+  "explore": 8.77,
+  "evaluate": 3.21,
   "research": 6.1,
   "review": 1.16
  },
  "cards_24h": {
-  "made": 199,
+  "made": 200,
   "by": {
    "free": 97,
    "chain": 36,
    "sweep": 9,
    "link": 15,
    "sonnet": 24,
-   "event": 14,
+   "event": 15,
    "security": 2,
    "theme": 2
   },
   "now": {
    "read": 17,
-   "ready": 51,
-   "out": 54,
-   "new": 65,
+   "ready": 52,
+   "out": 55,
+   "new": 62,
    "unread": 9,
    "no order": 1,
-   "looking": 2
+   "looking": 4
   },
   "empty": {
    "size": 42,
@@ -629,13 +640,13 @@
  },
  "borrow_list": 19063,
  "borrow_lists_abroad": {
-  "HK": 703,
+  "HK": 701,
   "T": 435,
   "AX": 197
  },
  "disk_free_gb": 88.2,
  "errors_since_start": {
-  "tradebot.collectors.rss:74 WARNING": 1812,
+  "tradebot.collectors.rss:74 WARNING": 1832,
   "tradebot.collectors._safe_page:327 WARNING": 42,
   "tradebot.telegram.listen_forever:487 ConnectError": 27,
   "tradebot.cash.flag:149 WARNING": 7,
