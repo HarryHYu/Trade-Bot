@@ -3577,7 +3577,7 @@
   "status": "armed",
   "created": "2026-12-27 05:02:26.528326",
   "fired": null,
-  "note": "134958,142312"
+  "note": "134958,142312,149177"
  },
  {
   "id": 200,
@@ -3952,6 +3952,232 @@
   "description": "Texas rule on data-centre co-located loads; re-check. Direction depends on the rule.",
   "status": "armed",
   "created": "2026-12-30 13:12:06.860672",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 220,
+  "thesis": 153,
+  "ticker": "INSW",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "iran",
+   "blockade",
+   "lifted"
+  ],
+  "description": "Iran blockade lifted",
+  "status": "armed",
+  "created": "2026-12-31 00:11:39.602705",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 221,
+  "thesis": 153,
+  "ticker": "INSW",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "hormuz",
+   "transits",
+   "resume"
+  ],
+  "description": "Hormuz transits resume; fast check that UKMTO confirms the transits",
+  "status": "armed",
+  "created": "2026-12-31 00:11:39.602709",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 222,
+  "thesis": 153,
+  "ticker": "INSW",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "iran",
+   "direct talks",
+   "begin"
+  ],
+  "description": "Iran direct talks begin; fast check only",
+  "status": "armed",
+  "created": "2026-12-31 00:11:39.602711",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 223,
+  "thesis": 154,
+  "ticker": "CYCU",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "cycurion",
+   "offering"
+  ],
+  "description": "offering (priced or registered direct)",
+  "status": "armed",
+  "created": "2026-12-31 00:42:54.800110",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 224,
+  "thesis": 154,
+  "ticker": "CYCU",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "cycurion",
+   "registration",
+   "resale"
+  ],
+  "description": "registration, resale",
+  "status": "armed",
+  "created": "2026-12-31 00:42:54.800139",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 225,
+  "thesis": 154,
+  "ticker": "CYCU",
+  "direction": "short",
+  "kind": "price",
+  "op": "close_below",
+  "level": 1.4,
+  "keywords": [],
+  "description": "below $1.40 (a level a normal intraday dip shouldn't reach; small size)",
+  "status": "armed",
+  "created": "2026-12-31 00:42:54.800141",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 226,
+  "thesis": 155,
+  "ticker": "RS1.L",
+  "direction": "long",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "rs group",
+   "trading update",
+   "lower end"
+  ],
+  "description": "Event, long check: trading update at the lower end of guidance",
+  "status": "armed",
+  "created": "2026-12-31 01:11:35.639699",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 227,
+  "thesis": 155,
+  "ticker": "RS1.L",
+  "direction": "long",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "rs group",
+   "cyber",
+   "restored"
+  ],
+  "description": "Event, long check: cyber incident services restored",
+  "status": "armed",
+  "created": "2026-12-31 01:11:35.639704",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 228,
+  "thesis": 155,
+  "ticker": "RS1.L",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "rs group",
+   "ransomware",
+   "rs group",
+   "data",
+   "stolen"
+  ],
+  "description": "Event, short or kill check: ransomware claim or confirmed data theft",
+  "status": "armed",
+  "created": "2026-12-31 01:11:35.639706",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 229,
+  "thesis": 156,
+  "ticker": "FRMI",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "fermi",
+   "offering",
+   "shares"
+  ],
+  "description": "Share or convertible offering filing",
+  "status": "armed",
+  "created": "2026-12-31 01:14:35.331686",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 230,
+  "thesis": 156,
+  "ticker": "FRMI",
+  "direction": "short",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "fermi",
+   "default",
+   "loan"
+  ],
+  "description": "Default notice on loan, or sublease terminated",
+  "status": "armed",
+  "created": "2026-12-31 01:14:35.331696",
+  "fired": null,
+  "note": ""
+ },
+ {
+  "id": 231,
+  "thesis": 156,
+  "ticker": "FRMI",
+  "direction": "long",
+  "kind": "event",
+  "op": "",
+  "level": null,
+  "keywords": [
+   "fermi",
+   "financing",
+   "closes",
+   "matador"
+  ],
+  "description": "Closed Matador financing",
+  "status": "armed",
+  "created": "2026-12-31 01:14:35.331699",
   "fired": null,
   "note": ""
  }

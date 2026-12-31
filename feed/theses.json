@@ -7051,7 +7051,7 @@
   "p": 0.3,
   "move": 8.0,
   "horizon": 30,
-  "status": "open",
+  "status": "closed",
   "driver": "A verified Hormuz reopening, or a US\u2013Iran deal, removes the transit premium and caps Q1-27 bookings.",
   "mechanism": "Hormuz spot rates keep falling, or a verified reopening removes the transit premium. That cuts Q1-27 earnings, and the stocks drop back from their headline-driven 4\u20137% bounce.",
   "checks": [
@@ -10395,6 +10395,761 @@
    "The group of heavily fallen 2026 losers lags IWM through mid-January, or Karman announces a share offering or guidance cut that explains the late-December slide."
   ],
   "summary": "The nozzle contract is old news and small per year. The setup is a low-volume 13% fade from 41.5 back to the pre-21 December level, in a heavy 2026 loser as tax selling ends. The amended filings are harmless. High volatility calls for small size.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 153,
+  "opened": "2026-12-31 00:11:39.582604",
+  "ticker": "INSW",
+  "type": "US common stock",
+  "tier": "watch",
+  "source": "opus",
+  "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
+  "p": 0.2,
+  "move": 15.0,
+  "horizon": 30,
+  "status": "open",
+  "driver": "US-Iran agreement reopening the Strait of Hormuz",
+  "mechanism": "A US-Iran agreement with blockade relief reopens Hormuz, transits recover, and the VLCC Hormuz freight premium that has supported INSW fades",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "fail",
+    "reasoning": "There is no deal; the offers are conditional and attacks continue."
+   },
+   {
+    "name": "noticed",
+    "verdict": "concern",
+    "reasoning": "The stock is up 13% on escalation; the market prices war, not peace."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "Q4 earnings are locked in, and Q1 bookings won't be visible until February. INSW's product-tanker exposure softens the hit from VLCC rates."
+   },
+   {
+    "name": "reversal",
+    "verdict": "fail",
+    "reasoning": "Escalation risk is rising, not fading."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "Possible renewed US strikes would swamp everything else."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "The June deal collapsed fast, so a headline deal may be faded. Only verified transits would count."
+   }
+  ],
+  "catalysts": [],
+  "kill": [
+   "US announces renewed strikes on Iran.",
+   "UKMTO logs 8 or more tanker attacks in a week while Kpler shows TD3C VLCC rates rising again.",
+   "DHT's Q4 release shows Q1 VLCC bookings above $400k/day."
+  ],
+  "summary": "Watch, not trade: the Dec 21 trigger fired on a conditional offer, not a deal, and the deal has moved further away while INSW rose 13.1% against the short lean. The short stays armed with three event triggers and no trade today.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Dec 15 8-K not opened; Form 4 details not checked; desk count of insider sale filings says nothing on its own",
+   "earnings_quality": "Not assessed; Q4 results usually late February, outside the window; last dividend paid Dec 23",
+   "product_scope": "Not stated",
+   "buyer_channel": "Not stated",
+   "materiality": "Market cap about 5.97B; fleet mix and VLCC share of revenue not verified",
+   "competition": "Not stated",
+   "consensus_and_guidance": "Consensus Q1 TCE not verified; DHT Q1 VLCC bookings are the first hard sector number",
+   "unverified": [
+    "The Dec 15 8-K (officer/director change) was not opened",
+    "INSW fleet mix and VLCC share of revenue (from memory; 10-K not opened this session)",
+    "Form 4 details",
+    "Consensus Q1 TCE",
+    "DHT's results date"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**INSW re-check: the trigger did not hold. Keep it on watch with an armed short, but there is no trade today.**\n\nThe Dec 21 \"reopen agreement\" trigger fired on a conditional offer, not a deal. Since then the deal it needed has moved further away, and INSW has gained 13.1% ($103.10 \u2192 $116.59) in 7 sessions against our short lean.\n\n**What's new since Dec 21**\n- **Talks:**\n  - A US letter dated Dec 5, signed by Vance and Bessent and made public by Axios on Dec 27, proposed direct talks. It \nstated that the United States would cease communicating with Iran through intermediaries and ruled out immediate sanctions or naval blockade relief\n.\n  - Iran's reply was to \nreiterat[e] its seven preconditions\n, which include ending the blockade and releasing frozen assets.\n  - The WSJ (Dec 28) reported that \nIranian leaders expect continued Iranian attacks in the Strait of Hormuz to compel the United States to meet Iranian demands\n.\n- **Escalation, not easing:**\n  - On Dec 29 there was a report of \nTrump 'seriously considering renewing Iran war'\n.\n  - UKMTO logged more tankers hit on Dec 28\u201329, including one where \nthe attack caused a fire onboard the vessel\n.\n  - On Dec 30 \nIran's Guards report three tankers struck mines\n.\n  - Traffic is near zero: \n1 commercial ship has crossed the Strait of Hormuz today\u2026 and 5 yesterday\n.\n- **Freight vs. equities:** VLCC rates on the Gulf\u2013China route have faded even with the attacks going on. Kpler (about Dec 22) had \nVLCC TD3C down $8.44/bbl to $20.00/bbl\n and said \nan oversupplied shuttle fleet, now over 100 VLCCs, erased a month of rate gains\n. In the same week, \nUSG-UKC MR rates hit an annual high\n.\n  - That matters for INSW. My understanding, not checked against filings this session, is that INSW owns many more product tankers than FRO or DHT and fewer VLCCs. So a fading VLCC Hormuz premium hurts it least of the three: partly a wrong-company problem.\n- **Stock:** On Dec 29 \nINSW shares rose 6.1% to $118.14\n. The 52-week high is \n126.27\n, and the stock is now 6.8% below it. Our kill rule (\"new 52-week highs\") has not been hit. Market cap is about \n5.97B\n.\n- **Insider sales:** MarketBeat lists \nInsider Lois Zabrocky Sells 25,000 Shares\n. Our count of insider sale filings shows they say nothing on their own.\n\n**Dated events in the next 6 weeks**\n- No US\u2013Iran talks are scheduled.\n- Pending: Trump's decision on renewed strikes.\n- INSW Q4 results usually come in late February, outside the window. The last dividend was paid Dec 23.\n- DHT usually reports Q4 in early February (date not confirmed). Its Q1 VLCC bookings will be the first hard number for the sector.\n\n**Desk's count:** No line fits. A geopolitical deal is not in the list. \"unsigned_tariff_threat\" is the nearest analogue: announced political deals often fail or get delayed, and the June 2026 deal did exactly that. That argues against acting on a headline alone.\n\nVERDICT\n- has_thesis: watch\n- ticker: INSW, US common stock, direction: short (lean)\n- probability: 0.2\n- expected_move_pct: -15\n- horizon_days: 30\n- what should happen: By 11 Feb 2027, the US and Iran announce an agreement under which Hormuz reopens, and UKMTO or JMIC report transits back above about 40 a day for a week. Chance: 0.10.\n- what stops it: odds. The driver has moved the wrong way since Dec 21: Iran answered the US direct-talks letter with its seven preconditions (Dec 28), Trump is weighing renewed strikes (Dec 29), and tankers were struck on Dec 28\u201330. INSW is up 13.1% since Dec 18. Also partly wrong_company: INSW leans to product tankers, where MR rates hit an annual high in the week to about Dec 22.\n- next 5 sessions: short vs. market, 0.52, 3%. Close to no view: a steady run-up predicts nothing.\n- checks:\n  - real_and_size: **fail.** There is no deal; the offers are conditional and attacks continue.\n  - noticed: **concern.** The stock is up 13% on escalation; the market prices war, not peace.\n  - transmission: **concern.** Q4 earnings are locked in, and Q1 bookings won't be visible until February. INSW's product-tanker exposure softens the hit from VLCC rates.\n  - reversal: **fail.** Escalation risk is rising, not fading.\n  - override: **concern.** Possible renewed US strikes would swamp everything else.\n  - reaction: **concern.** The June deal collapsed fast, so a headline deal may be faded. Only verified transits would count.\n- catalysts: an announced US\u2013Iran agreement with blockade relief; UKMTO/JMIC-confirmed resumption of transits; DHT's Q4 release in early February showing Q1 bookings.\n- kill: attacks at 8 or more a week with TD3C back above $1m; US strikes renewed; INSW above $126.27 (new 52-week high); Q1 VLCC bookings above $400k/day.\n- triggers:\n  1. Event, short: \"Iran\" + \"blockade\" + \"lifted\"\n  2. Event, short: \"Hormuz\" + \"transits\" + \"resume\". Fast check that UKMTO confirms the transits.\n  3. Event, short: \"Iran\" + \"direct talks\" + \"begin\". Fast check only.\n\n  The old FRO price trigger stays dropped: a price level adds no edge here.\n- monitor:\n  - Searches: \"Iran seven conditions Hormuz\", \"Iran direct talks Vance\", \"UKMTO tanker struck Hormuz\", \"Kpler VLCC TD3C\", \"DHT fourth quarter 2026 results\"\n  - URLs:\n    - https://hormuz.now/traffic\n    - https://www.criticalthreats.org/analysis/\n    - https://www.kpler.com/blog\n    - https://www.ukmto.org/\n    - https://www.centcom.mil/MEDIA/PRESS-RELEASES/\n- unverified:\n  - The Dec 15 8-K (officer/director change) was not opened.\n  - INSW fleet mix and VLCC share of revenue (from memory; 10-K not opened this session).\n  - Form 4 details.\n  - Consensus Q1 TCE.\n  - DHT's results date."
+ },
+ {
+  "id": 154,
+  "opened": "2026-12-31 00:42:54.657877",
+  "ticker": "CYCU",
+  "type": "common stock",
+  "tier": "watch",
+  "source": "opus",
+  "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
+  "p": 0.62,
+  "move": 35.0,
+  "horizon": 30,
+  "status": "open",
+  "driver": "Medicaid advisory services renewal (about $7.8M over 2027-2029) and toxic financing dilution",
+  "mechanism": "The 132% jump came from a renewal, not new business. The new money is about $2.6M a year and is already in nine-month 2026 revenue of $12.4M. The Streeterville note converts at 88% of the lowest 7-session VWAP, so conversions would come in around $0.80 while the stock trades near $2.10. Cash is thin, there is going-concern doubt, and the company sells shares often.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "Shares that could be issued (about 2.8M from the note, up to roughly 20M from the line) are far more than 50% of the ~4.65M outstanding, and they are not yet delivered."
+   },
+   {
+    "name": "noticed",
+    "verdict": "pass",
+    "reasoning": "Up 113% since the dilution filing, so the dilution news is not priced in."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "The filing is near-certain, but the actual selling waits for registration."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "Squeeze risk with a float of about 4.6M shares and daily swings near 30%."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "Retail momentum and about $200M of turnover swamp the fundamentals in the short run."
+   },
+   {
+    "name": "reaction",
+    "verdict": "pass",
+    "reasoning": "Renewal pops in companies with under a quarter of cash usually fade."
+   }
+  ],
+  "catalysts": [
+   "resale S-1 filing",
+   "preliminary proxy (PRE 14A) for the issuance-cap vote",
+   "any new private placement or registered sale"
+  ],
+  "kill": [
+   "the stock holds above $2 for five sessions on falling volume",
+   "the note is repaid without new shares",
+   "a genuinely new contract worth more than $10M a year",
+   "no shares available to borrow"
+  ],
+  "summary": "Watch, leaning short on CYCU: toxic financing and a 132% renewal pop, but not tradable today; triggers armed for an offering, a resale registration, or a close below $1.40.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "8-K dated 17 Dec 2026 (Streeterville financing) filed 29 Dec; Medicaid release 30 Dec; Q3 2026 10-Q with going-concern doubt; Yield Point S-1 (July 2026); late auditor-change 8-K",
+   "earnings_quality": "Q3 loss $3.1M; cash $2.98M at 30 Sep; working-capital deficit $10.5M; nine-month 2026 revenue $12.4M; going-concern doubt",
+   "product_scope": "Advisory services under a Medicaid subcontract; exact scope and state not verified",
+   "buyer_channel": "Main contractor (name unverified) under a subcontract for Medicaid work; contract requires resale registration filing by about 1 Feb 2027",
+   "materiality": "About $7.8M over 2027-2029 (about $2.6M a year) vs nine-month 2026 revenue of $12.4M; $40M equity line about 4 times the ~$9.8M market value",
+   "competition": "not stated",
+   "consensus_and_guidance": "not stated",
+   "unverified": [
+    "whether the Yield Point equity line is still live",
+    "13D/13G holders",
+    "conversion terms of the remaining preferred stock (Series C, D, I)",
+    "cost of borrowing",
+    "name of the main contractor and the state behind the Medicaid work"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**CYCU (Cycurion): toxic financing plus a 132% jump on a contract renewal. Verdict: watch, leaning short.**\n\nThe short case is real, but I wouldn't trade it today. A share sale or a resale filing is likely within six weeks, so I've set triggers for it.\n\n**What's new since our 30 Dec watch call.** The financing 8-K is dated 17 Dec but was only filed on 29 Dec. The stock closed down 8.1% that day at $0.905. Then at 08:20 ET on 30 Dec the company put out the Medicaid release, and the stock closed up 132% at $2.10. About 106M shares traded that day, against roughly 4.65M outstanding. In after-hours it was $2.035. So the dilution news is not priced in. The stock is up about 113% since that news came out.\n\n**1. Driver (mechanism)**\n- **The jump came from a renewal, not new business.** The company's own release says Cycurion \"will continue providing\" advisory services. It also says the work \"builds on approximately four years\" with the main contractor.\n- **The money is small and mostly already counted.** About $7.8M over 2027\u20132029 is roughly $2.6M a year. Nine-month 2026 revenue was $12.4M, and this work is already in it, so new revenue is close to zero.\n- **The financing is toxic.** The Streeterville 8-K (17 Dec) includes a $2.21M note. It converts at 88% of the lowest daily average price (VWAP) of the prior seven sessions. That lookback still includes days near $0.90, so conversions would come in around $0.80 while the stock trades at $2.10.\n  - Streeterville already got 414,508 commitment shares plus 438,960 pre-delivery shares at $0.0001. Both were priced off the $0.965 close on 17 Dec.\n  - The equity line is $40M, about 4 times the ~$9.8M market value.\n- **Cash is thin.** Cash was $2.98M at 30 Sep, against a $3.1M loss in Q3. The working-capital deficit is $10.5M and the 10-Q carries going-concern doubt.\n- **The company sells shares often.** There have been two reverse splits (the warrants now carry a $345 exercise price), the stock is down 90% over the year, and there is a Yield Point equity line with its own resale registration (S-1, July 2026).\n\n**2. Timing problem.** Streeterville's shares are unregistered. Rule 144 doesn't free them until about June 2027. The contract requires a resale registration to be filed by about 1 Feb 2027 and declared effective within 90 days after that. So the forced selling comes later. Inside six weeks, the realistic sources of new supply are:\n- the resale registration filing itself;\n- a private share sale by the company;\n- the older Yield Point equity line, if it is still live (I couldn't confirm);\n- holders converting preferred stock (Series C, D and I) under earlier registrations.\n\n**3. Checks**\n- **real_and_size: pass.** Shares that could be issued (about 2.8M from the note, up to roughly 20M from the line) are far more than 50% of the ~4.65M outstanding, and they are not yet delivered.\n- **noticed: fail for the market, pass for us.** The market has priced the headline, not the terms of the deal.\n- **transmission: concern.** The filing is near-certain, but the actual selling waits for registration.\n- **reversal: concern.** Squeeze risk with a float of about 4.6M shares and daily swings near 30%.\n- **override: concern.** Retail momentum and ~$200M of turnover swamp the fundamentals in the short run.\n- **reaction: pass.** Renewal pops in companies with under a quarter of cash usually fade.\n\n**4. Our own counts**\n- **spike_of_a_company_without_cash fits:** a jump of 40%+ in five sessions with under two quarters of cash. Those lagged by 14.4% over 20 sessions (not proven).\n- **cash_under_two_quarters fits:** lagged by 3.8%.\n- **Lines that don't fit:** up_50_in_one_day and the halt line need a $5+ stock.\n- **new_shares_widest** (short +9.3% after costs) needs a fresh share-sale filing. The stock's range before the jump was only about 8%, but it is wide now. That filing is the trigger I'm arming.\n- Neither fitting line is an after-cost short, and borrowing will be scarce and expensive. That is why this is a watch and not a trade.\n\n**Dated events (next six weeks)**\n- 1 Jan: the Medicaid subcontract starts.\n- About 9 Jan: the 7-day VWAP lookback rolls past the sub-$1 days, so the conversion price rises.\n- About 1 Feb: deadline to file the resale registration (S-1).\n- By about 17 Mar: shareholder vote to lift the 19.99% issuance cap. The proxy should come out around January to February.\n- The Nasdaq panel monitor runs to Oct 2027.\n- The auditor-change 8-K was filed late, so S-3 eligibility is probably lost. That means the company has no quick shelf to sell from.\n\n**Kill criteria:** the stock holds above $2 for five sessions on falling volume; the note is repaid without new shares; a genuinely new contract worth more than $10M a year; no shares available to borrow.\n\nVERDICT\n- has_thesis: watch\n- ticker: CYCU, common stock, short\n- probability: 0.62\n- expected_move_pct: -35\n- horizon_days: 30\n- what should happen: by 2027-02-15, CYCU files a resale S-1 for the Streeterville shares, or announces a new share sale or unregistered (8-K item 3.02) issuance of 10%+ of the share count. Probability 0.75.\n- what stops it today: odds. The best-fitting lines measure lag, not an after-cost short. Borrowing is very likely unavailable after a day with about 23 times the float traded (30 Dec). The real supply (Streeterville resale) can't legally reach the market before registration, which runs past about 1 Feb.\n- next 5 sessions: short vs the market, 0.60, -15%\n- checks:\n  - real_and_size: pass\n  - noticed: pass (up 113% since the dilution filing)\n  - transmission: concern\n  - reversal: concern\n  - override: concern\n  - reaction: pass\n- catalysts: resale S-1 filing; preliminary proxy (PRE 14A) for the issuance-cap vote; any new private placement or registered sale.\n- kill: listed above.\n- triggers:\n  1. Event, short: \"Cycurion\", \"offering\" (priced or registered direct)\n  2. Event, short: \"Cycurion\", \"registration\", \"resale\"\n  3. Price, short: below $1.40 (a level a normal intrad"
+ },
+ {
+  "id": 155,
+  "opened": "2026-12-31 01:11:35.617675",
+  "ticker": "RS1.L",
+  "type": "equity, LSE ordinary shares",
+  "tier": "watch",
+  "source": "opus",
+  "direction": "long",
+  "opened_as": [
+   "watch",
+   "long"
+  ],
+  "p": 0.4,
+  "move": 6.0,
+  "horizon": 35,
+  "status": "open",
+  "driver": "Cyber security incident at EMEA and Asia Pacific operations and the resulting cut to full-year adjusted profit before tax guidance",
+  "mechanism": "One-off Q4 revenue loss (capped at about \u00a3100m) flows through to full-year profit (about \u00a330m before insurance), and the share has de-rated; the view is that it recovers if the next update keeps guidance at or above \u00a3242m and services are restored",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "Confirmed in the company's own statement; about \u00a330m of profit, 11% of the year."
+   },
+   {
+    "name": "noticed",
+    "verdict": "concern",
+    "reasoning": "Down 7.7% with heavy coverage. That fall is about 10 times the one-off value hit but matches the P/E view; holiday volume is thin."
+   },
+   {
+    "name": "transmission",
+    "verdict": "pass",
+    "reasoning": "Lost Q4 revenue goes straight to the full-year profit; insurance is upside that is not in the guidance."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "The phased recovery of services could stretch; data-theft and ransomware status are unknown."
+   },
+   {
+    "name": "override",
+    "verdict": "pass",
+    "reasoning": "No bigger force found; the first half was strong and the buyback is running."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "A clean update in late January would likely be read as relief, but any escalation would hit a stock that has just been de-rated."
+   }
+  ],
+  "catalysts": [
+   "Third-quarter trading update (around 20-30 January 2027)",
+   "Any statement that services are restored",
+   "Any insurance recovery figure"
+  ],
+  "kill": [
+   "Revenue impact raised above \u00a3100m, or profit guidance below \u00a3242m",
+   "Confirmation that data was stolen, or a ransomware claim",
+   "Services still not restored by the trading update"
+  ],
+  "summary": "Watch, leaning long, not tradeable today. The cyber incident's one-off Q4 hit (at most \u00a3100m revenue, about \u00a330m profit before insurance) looks small against a 7.7% share fall, but the desk's own count of hacker-attack reports says dips keep lagging. The edge would come from a confirmed cap at the January trading update, not from anything known today.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "UK stock exchange statements (RNS) since the 5 November results: buyback notices, voting-rights notice (467,182,360 shares), and the cyber statement of 30 December. None on EDGAR. 13D or Form 4 equivalents not checked.",
+   "earnings_quality": "First half was real: revenue grew 10% to GBP1.54 billion from GBP1.40 billion, ahead of consensus of GBP1.48 billion; like-for-like sales up 7%.",
+   "product_scope": "Maintenance and repair supplies to industrial customers; no licence limits. The Americas are not affected.",
+   "buyer_channel": "Industrial customers buy from RS; during the outage they can order from Farnell/Avnet, Mouser, Digi-Key, W\u00fcrth or Conrad.",
+   "materiality": "At most \u00a3100m of revenue, about 3% of consensus; about \u00a330m of profit before insurance, roughly 11% of this year's profit. Market value about \u00a33.5bn (467.2m shares at 742p).",
+   "competition": "Customers can order from Farnell/Avnet, Mouser, Digi-Key, W\u00fcrth or Conrad during the outage. Whether any of them win lasting share is unverified.",
+   "consensus_and_guidance": "Consensus confirmed at \u00a3271-273m; guidance of \u00a3242m set on the same day as the incident and already includes the worst case; Jefferies keeps Buy with an 885p target.",
+   "unverified": [
+    "Insurance policy limits",
+    "Whether data was taken",
+    "Exact trading-update date",
+    "Largest holder and its dates",
+    "Share of EMEA services revenue that is offline",
+    "13D or Form 4 equivalents",
+    "Partner and biggest holder"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**RS Group (RS1.L): verdict is watch, leaning long. I would not trade it today.**\n\n**What happened.** RS Group put out a stock exchange statement at 07:00 on 30 December. It found and contained \na cyber security incident impacting its EMEA and Asia Pacific operations\n. The web shops are back, but \nother Services & Solutions propositions in EMEA and Asia Pacific will be brought back online through a phased and secure recovery process over the coming weeks.\n The company says it has had \nno material trading impact to date, but expects ongoing Q4 customer disruption\n. It now sees full-year adjusted profit before tax \ntoward the lower end of the current \u00a3242m to \u00a3286m analyst forecast range, before any insurance recoveries.\n \nThe one-off revenue impact is unlikely to exceed \u00a3100m, and cyber security insurance including business interruption cover is in place.\n\n\n**How it reaches the numbers.** This is a one-off hit to fourth-quarter revenue and profit (January to March 2027), not a lasting one.\n- Before the warning, analysts expected \nprofits of \u00a3273 million on revenue of \u00a33.12 billion\n. The new guidance (\u00a3242m) means about \u00a330m less profit, roughly 11% of this year's profit.\n- Jefferies estimates about a 10% cut to profit and \nsees it as a \"worst-case scenario\", before any insurance payout.\n\n- In value terms: about \u00a330m before tax is roughly \u00a322m after tax, against a market value of about \u00a33.5bn (467.2m shares at 742p). That is about 0.6% of the company, before insurance.\n- The share fell 62p, about \u00a3290m. So the fall is roughly 10 times the value of the one-off hit, and about equal to a full year's 11% profit cut at an unchanged P/E.\n\n**Why it is a watch and not a trade.**\n1. **Our own count, line `hacker_attack_reported`**: after US companies report a hack, the share lagged similar shares by 1.2% in five sessions. The rule is \"do not buy the dip\". It fits in kind (a large company, calm share, about 31% annualised volatility).\n   - What is different here: the company put a cap on the damage and moved its guidance on the same day, its web shops are back, and all distribution centres are running.\n   - That is a real difference, but not a proven edge.\n2. **The open risk is that it gets worse.** The company has not said whether data was taken or whether it was ransomware. One security site \nfound no group that claims the attack\n. The company itself calls the year's outcome \nstill somewhat uncertain\n, and the services recovery runs into the same weeks we would hold.\n3. **Holiday trading.** Volume over the last five days was half its usual level. No full session has traded since the first reaction, so I cannot call it priced in yet. 31 December is a half-day.\n4. **What is new since the desk's ruling of 30 December:**\n   - Jefferies keeps Buy with an 885p target.\n   - Consensus is confirmed at \u00a3271\u2013273m.\n   - No attacker has claimed the attack.\n   - Nothing yet changes the readers' earlier rejection.\n\n**Dated events in the next six weeks**\n- 31 December: half-day session.\n- Daily buyback notices continue (the company is buying back its own shares).\n- The third-quarter trading update is the catalyst. It is not on the calendar yet, but past dates were 10 January 2023, 25 January 2024 and 28 January 2025. Expect roughly 20\u201330 January 2027.\n- Partner and biggest holder: not checked.\n\n**Diligence**\n- **Filings since the 5 November results:** UK stock exchange statements (RNS) only, none on EDGAR. I opened the buyback notices, the voting-rights notice (467,182,360 shares) and the cyber statement. I did not check for 13D or Form 4 equivalents: unverified.\n- **Earnings quality:** the first half was real. \nRevenue grew 10% to GBP1.54 billion from GBP1.40 billion, ahead of consensus of GBP1.48 billion. On a like-for-like basis, sales climbed 7%.\n\n- **Product scope and buyer channel:** RS sells maintenance and repair supplies to industrial customers; there are no licence limits. The Americas are not affected.\n- **Materiality:** at most \u00a3100m of revenue, about 3% of consensus; about \u00a330m of profit before insurance.\n- **Competition:** customers can order from Farnell/Avnet, Mouser, Digi-Key, W\u00fcrth or Conrad during the outage. Whether any of them win lasting share is unverified.\n- **Guidance:** set on the same day as the incident, and it already includes the worst case.\n\n**Monitor**\n- Searches: \"RS Group trading update\", \"RS Group cyber restored\", \"RS Group ransomware\", \"RS Group data breach\".\n- Pages:\n  - https://www.rsgroup.com/investors/results-reports-and-presentations/\n  - https://www.investegate.co.uk (RS1 announcements)\n  - ransomware.live, searching \"RS Group\" / \"RS Components\"\n  - uk.rs-online.com, for services status\n\nVERDICT\n- has_thesis: watch\n- ticker: RS1.L, ordinary shares (LSE), direction: long\n- probability: 0.40\n- expected_move_pct: 6\n- horizon_days: 35\n- what should happen: by 6 February 2027, RS Group publishes its third-quarter trading update or another statement that keeps full-year adjusted profit before tax at or above \u00a3242m (before insurance), says services are restored, and gives no larger revenue hit than \u00a3100m. Probability 0.70.\n- what stops it (watch): odds. The 7.7% fall (804 to 742 on 30 December) is about equal to the 11% profit cut at an unchanged P/E. Our `hacker_attack_reported` line says hack dips keep lagging (\u22121.2% in five sessions). The edge would come from a confirmed cap at the next update, not from anything known today.\n- next 5 sessions: long, 0.52, +1.5%\n- checks:\n  - real_and_size: pass. Confirmed in the company's own statement; about \u00a330m of profit, 11% of the year.\n  - noticed: concern. Down 7.7% with heavy coverage. That fall is about 10 times the one-off value hit but matches the P/E view; holiday volume is thin.\n  - transmission: pass. Lost Q4 revenue goes straight to the full-year profit; insurance is upside that is not in the guidance.\n  - reversal: concern. The phased recovery of services could stretch; data-theft and ransomware status are unknown.\n  - overrid"
+ },
+ {
+  "id": 156,
+  "opened": "2026-12-31 01:14:35.293074",
+  "ticker": "FRMI",
+  "type": "US common stock",
+  "tier": "watch",
+  "source": "opus",
+  "direction": "short",
+  "opened_as": [
+   "watch",
+   "short"
+  ],
+  "p": 0.4,
+  "move": 25.0,
+  "horizon": 42,
+  "status": "open",
+  "driver": "Funding stress around two loan deadlines, 31 Jan 2027 (Keystone Approved Customer Agreement) and 10 Feb 2027 (turbine-loan financing test)",
+  "mechanism": "The sublease is unfiled and the lender has not accepted it as qualifying. Missing the Keystone deadline forces about $77M of prepayment. Missing the turbine-loan test puts $444.9M into default unless a fully committed Phase 1 financing of at least 400 MW closes. Cash is not covering these, so the likely outcomes are a share or convertible sale, a paid waiver, or asset sales.",
+  "checks": [
+   {
+    "name": "real_and_size",
+    "verdict": "pass",
+    "reasoning": "Project Matador is essentially the whole company. The 10-Q says substantially all of the assets relate to its development."
+   },
+   {
+    "name": "noticed",
+    "verdict": "fail",
+    "reasoning": "The stock fell from 2.08 to 1.74 (-16.35%) in the session after the lease filing and is down 57% over 60 days. The move is already priced."
+   },
+   {
+    "name": "transmission",
+    "verdict": "concern",
+    "reasoning": "The price only moves again through a financing outcome by 31 Jan or 10 Feb. The lease exit clause does not bite until 31 Mar, beyond the horizon."
+   },
+   {
+    "name": "reversal",
+    "verdict": "concern",
+    "reasoning": "An investment-grade tenant, reportedly Amazon, prepaid 200M. That makes a closed project financing or a named tenant possible, and either would squeeze a short."
+   },
+   {
+    "name": "override",
+    "verdict": "concern",
+    "reasoning": "Macro backdrop is hostile: futures put an 85% chance on a Fed rate rise on 26-27 Jan and the 10-year yield is about 5.06%."
+   },
+   {
+    "name": "reaction",
+    "verdict": "concern",
+    "reasoning": "A paid waiver would probably be shrugged off. A share sale near 1.70 would hit the stock. A closed 400 MW financing would gap it up."
+   }
+  ],
+  "catalysts": [
+   "Keystone deadline 31 Jan 2027",
+   "Turbine-loan financing test 10 Feb 2027",
+   "Any share-sale filing"
+  ],
+  "kill": [
+   "An 8-K announcing a closed financing of at least 400 MW",
+   "The tenant named with firm terms and the 31 Mar exit right removed"
+  ],
+  "summary": "Watch, leaning short. The lease news is already priced (-16.35% on 30 Dec). The open driver is funding stress: the Keystone deadline on 31 Jan 2027 (about 77M prepayment if missed) and the turbine-loan financing test on 10 Feb 2027 (444.9M, default unless a 400 MW+ fully committed Phase 1 financing closes). Cash is not covering these, so a share sale, paid waiver, or default is more likely than a financing close. Not a trade today: no share-sale filing exists, and the 5-day direction is short with p 0.53.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": {
+   "filings_reviewed": "Two 30 Dec 2026 8-Ks (ground-lease item 1.01 and Keystone extension), the 28 Dec 8-K (Chief Site Development Officer departed 19 Dec with 5M severance and 160k shares, units vested in full), and the 23 Nov 8-K (confirms 200M prepayment funded). Q3 10-Q used for loan balances and going-concern warning. Not opened: 7 Dec 8-K, 13G/A, Form 4s.",
+   "earnings_quality": "No revenue. Q3 net loss was 141.6M.",
+   "product_scope": "605 MW of powered land, delivered in phases from Q3 2027 to Q2 2028. Sublease not filed, so rent, length and tenant are unpublished.",
+   "buyer_channel": "One unnamed investment-grade hyperscaler, reported as Amazon by the Financial Times. Sublease unfiled, so rent is unverified.",
+   "materiality": "The tenant is the whole business case.",
+   "competition": "Other powered-land and AI-hosting developers. Not checked for which could serve this tenant now.",
+   "consensus_and_guidance": "No revenue consensus found.",
+   "unverified": [
+    "Sublease rent, length and tenant exit terms (not filed)",
+    "How much of the 200M prepayment has been credited",
+    "Cash at year end (10-K not yet filed)",
+    "7 Dec 8-K, 13G/A and Form 4s",
+    "Borrow cost and availability for a short"
+   ]
+  },
+  "cap_reasons": null,
+  "note": "**FRMI (Fermi Inc.): watch, leaning short. The market has already priced the lease filing. The open driver is funding stress around two loan deadlines, on 31 Jan and 10 Feb.**\n\n**1. What the lead got wrong.** No full session had closed when the desk last looked. One has now, and the market has the news.\n- Fermi announced the deal at 08:38 ET on 30 Dec. The stock rose about 10% before the open, then fell below Tuesday's $2.08 close four minutes into trading (StockTitan live coverage).\n- It closed at $1.74, down 16.35%. The last after-hours trade was $1.75 (fact sheet).\n- So \"unpriced binary tenant risk\" is gone as a reason to act.\n\n**2. The driver, from the filings I opened**\n- **Ground-lease 8-K (filed 30 Dec), item 1.01.** The 31 Dec 2026 deadline for Texas Tech's go-ahead to build is deleted. The go-ahead now depends on Fermi handing over the signed sublease. The tenant \"may terminate if the parties do not agree to additional terms related to the Sublease by March 31, 2027\". If it does, Texas Tech may end the ground lease, and Fermi \"may be required to repay any uncredited amounts\" of the $200M prepayment.\n- **The sublease itself was not filed.** Rent, length and the tenant's name are all unpublished. The Financial Times named Amazon in November as the tenant behind the letter of intent.\n- **Exhibit 10.1 (the amended ground lease), as summarised by StockTitan.** Texas Tech may terminate if either side ends the sublease \"for any reason whatsoever\" before Phase One is substantially complete.\n- **Second 8-K (filed 30 Dec, dated 23 Dec), with lender Keystone.** Fermi paid $14.19M to have the deadline for delivering an \"Approved Customer Agreement\" moved from 31 Dec to 31 Jan 2027. If it misses, it must prepay about $77M of this high-voltage equipment loan ($91.5M outstanding at 30 Sep, less the $14.19M). The sublease was signed on 29 Dec, yet the date was still extended. So the lender has not yet accepted the sublease as qualifying.\n- **Q3 10-Q, turbine loan.** The loan had $444.9M outstanding at 30 Sep. It goes into default unless Fermi closes a fully committed Phase 1 financing for at least 400 MW by **10 Feb 2027**. None of Fermi's 8-Ks since the 10-Q reports such a financing.\n\n**3. Funding check (Q3 10-Q, the desk's funding-stress rule)**\n- Cash was $286.3M plus $29.2M restricted at 30 Sep, and the 10-Q carries a going-concern warning.\n- Cash used in nine months: $110.6M in operations plus $759.5M in spending on plant and equipment, about $290M a quarter.\n- Since then: +$200M prepayment (confirmed in the 23 Nov 8-K), \u2212$14.2M paid to Keystone, \u2212$9M into escrow for Texas Tech.\n- Against that sit $445M on the turbine loan and about $77M on the Keystone loan, both on near-term tests.\n- **Not covered.** Expect a share or convertible sale, a paid waiver, or asset sales. Avoid longs.\n- Market value is about $1.13B (647.0M shares \u00d7 $1.74). Debt was about $1.0B at 30 Sep, including $431M of convertible notes due 2031.\n\n**4. Checks**\n- **real_and_size: pass.** Project Matador is essentially the whole company. The 10-Q says \"substantially all of our assets relate to its development.\"\n- **noticed: fail for the lease news.** The stock went from $2.08 to $1.74 (\u221216.35%) in the session after the filing and is \u221257% over 60 days. Broker targets are very spread out: Cantor $0.50 (21 Dec), UBS $2.50, Mizuho $4, Stifel and Macquarie $7.\n- **transmission: concern.** The price only moves again through a financing outcome by 31 Jan / 10 Feb. The lease clause itself does not bite until 31 Mar, beyond our horizon.\n- **reversal: concern.** An investment-grade tenant, reportedly Amazon, prepaid $200M. That makes a closed project financing or a named tenant possible, and either would squeeze a short.\n- **override: concern.** The macro backdrop is hostile: futures put an 85% chance on a Fed rate rise on 26\u201327 Jan, and the 10-year yield is about 5.06%.\n- **reaction: concern.** Another paid waiver would probably be shrugged off. A share sale near $1.70 would hit the stock. A closed 400 MW financing would gap it up.\n\n**5. Desk count**\n- **cash_under_two_quarters fits.** Fermi has about 1\u20131.5 quarters of cash, trades well over $2M a day and swings about 8% a day. That line lagged by 3.8% over 20 sessions. It is a reason not to buy, not a proven short.\n- **ordinary_report_wild fits the lease 8-K.** That line lagged by 1\u20134%, but it is \"too uneven for a short.\"\n- The lines that pay as a short (new_shares_wild and new_shares_widest) need a $5+ stock and an actual share-sale filing. At $1.74 neither condition is met. Only the smaller-company part of private_sale_wild ($1+) would fit once Fermi actually sells shares privately.\n- So there is no fact here that the usual case lacked. The share sale itself would be the event. That makes this a watch.\n\n**6. What is new since the desk's 30 Dec watch call:** the \u221216.35% close, the Keystone extension to 31 Jan, and the confirmation that the sublease and its terms are unfiled.\n\n**7. Dated events in the next six weeks**\n- **31 Dec:** the $9M escrow payment to Texas Tech is due.\n- **26\u201327 Jan:** Fed meeting.\n- **31 Jan:** Keystone deadline for the Approved Customer Agreement, or about $77M prepayment.\n- **About early February:** Amazon's Q4 results and capex outlook. Amazon is the reported tenant; I did not confirm the date.\n- **10 Feb:** turbine-loan financing test ($444.9M).\n- **Beyond the window:** the 31 Mar sublease terms and the 10-K.\n- **Biggest holder:** co-founder Toby Neugebauer, whose million-share sale the desk noted on 29 Dec. I found no dated event for him.\n\n**Diligence**\n- **Filings since results:** I opened the two 30 Dec 8-Ks, the Dec 28 8-K and the 23 Nov 8-K.\n  - The Dec 28 8-K: the Chief Site Development Officer left on 19 Dec. He gets $5M severance and 160k shares, and his unvested units vested in full.\n  - The 23 Nov 8-K: confirms the prepayment was funded.\n  - I did not open the 7 Dec 8-K (another officer change) or the 13G/A, and I did not check Form 4s: **unve"
+ },
+ {
+  "id": 157,
+  "opened": "2026-12-31 07:26:08.671435",
+  "ticker": "APLD",
+  "type": "AI data-center financing",
+  "tier": "small",
+  "source": "readers",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.54,
+  "move": 10.5,
+  "horizon": 7,
+  "status": "open",
+  "driver": "A deeply sold AI landlord heads into its reported January 7 results with tax selling ending and tenant CoreWeave the subject of takeover talk.",
+  "mechanism": "The takeover article is only commentary, and the stock fell 6% that day. But the shares sit near their one-year low, the $1.49B notes have priced, and results are close. Expect a volatile rebound with a thin edge. / The takeover article is weak and the stock fell 6.4% anyway. The better case is a rebound: shares are down 56% in 60 days, near the low, with $1.49B of notes priced and results ahead. Volatility is extreme, so size small.",
+  "checks": [],
+  "catalysts": [
+   "2027-01-29: Applied Digital announces a newly signed hyperscaler or investment-grade lease, or an expansion of an existing one, in its January results release or a separate 8-K on sec.gov."
+  ],
+  "kill": [
+   "Applied Digital reports delayed building handovers or launches a large common-stock sale, or CoreWeave discloses cutbacks to its leased capacity.",
+   "Applied Digital reports no new lease, delays a campus delivery date, or launches a large common stock or convertible offering."
+  ],
+  "summary": "The takeover article is only commentary, and the stock fell 6% that day. But the shares sit near their one-year low, the $1.49B notes have priced, and results are close. Expect a volatile rebound with a thin edge.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 158,
+  "opened": "2026-12-31 07:26:08.687369",
+  "ticker": "FCX",
+  "type": "US copper tariff",
+  "tier": "small",
+  "source": "readers",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.55,
+  "move": 4.5,
+  "horizon": 10,
+  "status": "open",
+  "driver": "A 15% refined copper tariff from January 1 lifts the Comex premium, directly raising realised prices on Freeport's large US output.",
+  "mechanism": "The news appears to have come after the last close, and the reported 18% Comex jump suggests it was not fully expected. Freeport is the main US beneficiary. An opening gap and large US stockpiles limit the remaining upside. / The stock closed down 1.5% before the surge, so the open should gap up. The US premium could add meaningfully to earnings, and shares are 31% lower over 60 days. The gap captures much of it, and large US stockpiles could cause a fade.",
+  "checks": [],
+  "catalysts": [
+   "2027-01-08: Front-month Comex copper settles at least 10% above the LME three-month price on January 8, readable from CME and LME published settlement prices."
+  ],
+  "kill": [
+   "The White House or Commerce Department postpones the refined copper tariff or exempts major suppliers such as Chile, Canada and Peru.",
+   "The White House postpones the duty or exempts Chile, or the COMEX premium over LME falls below 5%."
+  ],
+  "summary": "The news appears to have come after the last close, and the reported 18% Comex jump suggests it was not fully expected. Freeport is the main US beneficiary. An opening gap and large US stockpiles limit the remaining upside.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 159,
+  "opened": "2026-12-31 07:26:08.695773",
+  "ticker": "HUBG",
+  "type": "single company",
+  "tier": "small",
+  "source": "readers",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.5700000000000001,
+  "move": 5.75,
+  "horizon": 14,
+  "status": "open",
+  "driver": "Nasdaq's extension and BDO's completed client acceptance remove the immediate delisting and no-auditor risks after a heavy selloff.",
+  "mechanism": "The release came after the close, with the stock at its one-year closing low. It removes a near-term tail risk as tax selling ends. The extension was requested publicly, and accounting doubts remain, so expect relief rather than recovery. / The 8-K came after the close, so there has been no session to react. The stock sits at its 1-year closing low after the EY exit. The extension was expected, but the tail risk shrinks. The unfinished 10-K and governance worries cap conviction.",
+  "checks": [],
+  "catalysts": [
+   "2027-01-29: Hub Group files its delayed 2025 Form 10-K with an EY audit opinion on sec.gov and publishes preliminary 2026 results and a 2027 forecast by the Nasdaq deadline."
+  ],
+  "kill": [
+   "Hub Group says it will miss the January 29 deadline, EY resigns from the 2025 audit, or the company discloses a wider restatement.",
+   "Hub Group files an 8-K saying the 2025 10-K will be late again, the restatement widens, or EY or BDO withdraws."
+  ],
+  "summary": "The release came after the close, with the stock at its one-year closing low. It removes a near-term tail risk as tax selling ends. The extension was requested publicly, and accounting doubts remain, so expect relief rather than recovery.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 160,
+  "opened": "2026-12-31 07:26:08.716545",
+  "ticker": "005930.KS",
+  "type": "memory price cycle",
+  "tier": "small",
+  "source": "readers",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.56,
+  "move": 4.0,
+  "horizon": 10,
+  "status": "open",
+  "driver": "Apple reportedly accepting a 30% mobile DRAM price rise contradicts the memory-peak fear behind Samsung's 34% quarterly fall.",
+  "mechanism": "The report came out while Korea was shut for year-end, so the January open is the first reaction. Sentiment is washed out and preliminary earnings are due within days. Samsung's heavy KOSPI weight limits relative gains, and price rises are a known theme. / The report came after the last Korean session of the year, so the shares have not reacted. Sentiment is washed out and preliminary results are due soon. Risks: unconfirmed wire story, known price-hike theme, continuing target cuts and AI doubts.",
+  "checks": [],
+  "catalysts": [
+   "2027-01-11: Samsung's preliminary Q4 2026 earnings release, on its investor relations site and the Korea Exchange, shows operating profit above the analyst consensus quoted by Yonhap or Reuters."
+  ],
+  "kill": [
+   "Samsung's preliminary operating profit misses consensus, or TrendForce forecasts first-quarter 2027 mobile DRAM contract prices flat or falling.",
+   "Samsung, Apple or credible supply-chain reports deny the 30% increase, or TrendForce reports first-quarter mobile DRAM contract prices flat or falling."
+  ],
+  "summary": "The report came out while Korea was shut for year-end, so the January open is the first reaction. Sentiment is washed out and preliminary earnings are due within days. Samsung's heavy KOSPI weight limits relative gains, and price rises are a known theme.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 161,
+  "opened": "2026-12-31 07:27:52.581637",
+  "ticker": "TROX",
+  "type": "tax-loss rebound",
+  "tier": "small",
+  "source": "cards",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.545,
+  "move": 11.5,
+  "horizon": 8,
+  "status": "open",
+  "driver": "Year-end tax selling in a stock down about 80% from its high ends on 31 December, against real Yanbu and leverage risk.",
+  "mechanism": "The Durban link is weak and force majeure was lifted. Yanbu risk is real but the shares already fell 12% in two sessions. Tax selling ends, and the CFO bought at $1.75. High leverage makes this a small position only.",
+  "checks": [],
+  "catalysts": [
+   "2027-01-08: US small caps priced under $5 that fell over 50% in 2026 beat the Russell 2000 ETF (IWM) as a group by at least 3 points from the 31 December close; readable in public price data."
+  ],
+  "kill": [
+   "That group of 2026 losers lags IWM in the first week of January, or Tronox files an 8-K on a Yanbu outage or debt restructuring.",
+   "The group of 2026's worst small-cap losers lags IWM through Jan 8, or Tronox announces a Yanbu halt, covenant trouble or a distressed debt exchange."
+  ],
+  "summary": "The Durban link is weak and force majeure was lifted. Yanbu risk is real but the shares already fell 12% in two sessions. Tax selling ends, and the CFO bought at $1.75. High leverage makes this a small position only.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 162,
+  "opened": "2026-12-31 07:29:19.366241",
+  "ticker": "WYFI",
+  "type": "year-end loser rebound",
+  "tier": "small",
+  "source": "cards",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.55,
+  "move": 14.0,
+  "horizon": 8,
+  "status": "open",
+  "driver": "Year-end tax selling ends while about 45% of the free float is short, after a 33% fall in six sessions.",
+  "mechanism": "The loan, cloud-goal withdrawal and share shelf are public and heavily sold. Shorts are crowded with costly borrow, and the share sale cannot start before effectiveness. The price is near November's low, which preceded a sharp rebound. Dilution and Nscale risk call for a small position.",
+  "checks": [],
+  "catalysts": [
+   "2027-01-08: An equal-weight group of 2026's heavily fallen, heavily shorted small-cap AI-hosting and bitcoin-mining shares, WhiteFiber excluded, beats the Russell 2000 from the 31 December close to 8 January, readable in public price data."
+  ],
+  "kill": [
+   "The beaten-down AI-hosting group lags the Russell 2000 in early January, or an SEC effectiveness notice and 424B prospectus open WhiteFiber's share sale immediately.",
+   "That group of 2026 losers lags IWM through 8 January, or an SEC effectiveness notice and WhiteFiber prospectus show share sales starting in the first week."
+  ],
+  "summary": "The loan, cloud-goal withdrawal and share shelf are public and heavily sold. Shorts are crowded with costly borrow, and the share sale cannot start before effectiveness. The price is near November's low, which preceded a sharp rebound. Dilution and Nscale risk call for a small position.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 163,
+  "opened": "2026-12-31 07:32:20.227918",
+  "ticker": "FRMI",
+  "type": "year-end loser rebound",
+  "tier": "small",
+  "source": "cards",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.545,
+  "move": 13.5,
+  "horizon": 10,
+  "status": "open",
+  "driver": "Tax-loss selling and the ex-CEO's 3M-share sale hit a stock that had just signed a 605 MW investment-grade tenant; that pressure eases after 31 December.",
+  "mechanism": "The termination clauses are real but conditional until 31 March. The stock lost 16% on a day that removed the notice-to-proceed deadline and brought a tenant. Year-end selling probably amplified it. Dilution and the loan deadlines keep the odds modest.",
+  "checks": [],
+  "catalysts": [
+   "2027-01-08: US small and mid caps down over 60% in 2026, as a group including Fermi, beat the Russell 2000 by at least 3 points over the first five January sessions, visible in public price data."
+  ],
+  "kill": [
+   "The group of 2026's worst US losers lags the Russell 2000 in early January, or Fermi files a prospectus supplement for a discounted equity raise.",
+   "2026's biggest small-cap losers lag IWM in early January, or Fermi files a prospectus supplement for a discounted share sale."
+  ],
+  "summary": "The termination clauses are real but conditional until 31 March. The stock lost 16% on a day that removed the notice-to-proceed deadline and brought a tenant. Year-end selling probably amplified it. Dilution and the loan deadlines keep the odds modest.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 164,
+  "opened": "2026-12-31 13:41:02.774545",
+  "ticker": "XEL",
+  "type": "utility data-center load",
+  "tier": "small",
+  "source": "readers",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.57,
+  "move": 2.1,
+  "horizon": 14,
+  "status": "open",
+  "driver": "A signed 20-year hyperscaler agreement adds about $8B of incremental capital, supporting faster rate-base and earnings growth.",
+  "mechanism": "Filed after the last close, so no session has traded it. $8B is material for a utility this size, and the customer bears incremental costs. Part will gap at the open; equity needs, 2027 approvals and a 5.1% ten-year yield limit follow-through. / Filed after the Dec 30 close, so no regular session has traded on it. The project is large relative to the company, and the stock is about 6% below its high. Opening gap, equity needs and high yields limit the upside.",
+  "checks": [],
+  "catalysts": [
+   "2027-01-22: At least two brokers publish higher Xcel price targets or earnings estimates that explicitly cite the 4,400 MW agreement or its $8B capital, reported on newswires or analyst-rating pages."
+  ],
+  "kill": [
+   "Xcel or analysts state the $8B was already in the published capital plan, or that equity dilution offsets the earnings benefit.",
+   "Xcel or analysts say the $8B was already in the existing capital plan, or Xcel announces a large common equity sale to fund it."
+  ],
+  "summary": "Filed after the last close, so no session has traded it. $8B is material for a utility this size, and the customer bears incremental costs. Part will gap at the open; equity needs, 2027 approvals and a 5.1% ten-year yield limit follow-through.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 165,
+  "opened": "2026-12-31 13:41:02.837226",
+  "ticker": "BNAI",
+  "type": "microcap spike dilution",
+  "tier": "small",
+  "source": "readers",
+  "direction": "short",
+  "opened_as": [
+   "small",
+   "short"
+  ],
+  "p": 0.625,
+  "move": 16.0,
+  "horizon": 14,
+  "status": "open",
+  "driver": "A nearly cashless company is selling small blocks of stock with full warrant coverage while a December speculative spike unwinds.",
+  "mechanism": "The placement is small but shows hand-to-mouth funding, with 0.4 quarters of cash and an open Nasdaq compliance issue. Momentum buyers are leaving on fading volume. The stock has already halved, so violent bounces are likely; keep size small. / The $528,000 raise covers little of the quarterly loss, so more share sales are likely. Base rates for halted, very volatile, cash-poor stocks favour further lag. The 50% fall already, the $9.60 placement price and borrow costs limit size.",
+  "checks": [],
+  "catalysts": [
+   "2027-02-10: Brand Engagement Network discloses on SEC EDGAR another sale of shares, warrants or convertibles, or files an S-1 or prospectus supplement for new or resale stock, beyond the December 29 placement."
+  ],
+  "kill": [
+   "The company announces non-dilutive cash of several million dollars, or a large prepaid customer contract, and files no further share sales.",
+   "The company discloses customer cash receipts or non-dilutive financing of several million dollars and files no new share sales."
+  ],
+  "summary": "The placement is small but shows hand-to-mouth funding, with 0.4 quarters of cash and an open Nasdaq compliance issue. Momentum buyers are leaving on fading volume. The stock has already halved, so violent bounces are likely; keep size small.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 166,
+  "opened": "2026-12-31 17:11:59.978425",
+  "ticker": "APLD",
+  "type": "AI landlord rebound",
+  "tier": "small",
+  "source": "cards",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.55,
+  "move": 12.0,
+  "horizon": 8,
+  "status": "open",
+  "driver": "Tax selling in a heavily sold AI landlord ends just before 7 January results, with CoreWeave takeover talk as extra support.",
+  "mechanism": "The notes are old news and fund a Meta-leased building. The stock is down over 55% in 60 sessions, near its low, and tax selling stops now. Results fall inside the window. Risks are weak AI sentiment, high yields and dilution.",
+  "checks": [],
+  "catalysts": [
+   "2027-01-08: From 4 to 8 January the 2026 AI-infrastructure losers (APLD, IREN and similar names down over 50%) on average beat 2026 winners such as Hut 8, measured from 31 December closes in public price data."
+  ],
+  "kill": [
+   "The beaten-down AI-infrastructure group lags the 2026 winners in the first January week, or Applied Digital reports building delays or new equity issuance on 7 January.",
+   "2026's worst decile lags its best decile through January 8, or Applied Digital reports construction delays, a cost overrun or a new share sale with its January 7 results."
+  ],
+  "summary": "The notes are old news and fund a Meta-leased building. The stock is down over 55% in 60 sessions, near its low, and tax selling stops now. Results fall inside the window. Risks are weak AI sentiment, high yields and dilution.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 167,
+  "opened": "2026-12-31 21:50:52.727886",
+  "ticker": "OCUL",
+  "type": "January loser rebound",
+  "tier": "small",
+  "source": "readers",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.555,
+  "move": 7.5,
+  "horizon": 11,
+  "status": "open",
+  "driver": "Tax-loss selling that pushed the stock to a 52-week low ends; the Oculis dry eye readout concerns a different company.",
+  "mechanism": "The item is a ticker mix-up with Oculis. Ocular fell 17% in 20 days to its low without evident bad news, while its AXPAXLI submission has begun. Year-end selling pressure lifts just before January's healthcare conference. / The Oculis dry-eye readout has almost no bearing on Ocular's wet AMD drug. The stock fell 29% in 60 sessions without visible bad news, though an FDA submission has begun. A modest rebound is plausible once tax selling stops, but the edge is small.",
+  "checks": [],
+  "catalysts": [
+   "2027-01-15: An equal-weight group of US biotechs under $3B that fell over 40% from their 2026 highs and closed the year within 10% of 52-week lows beats XBI over January's first ten sessions."
+  ],
+  "kill": [
+   "That group of year-end biotech losers lags XBI in early January, or Ocular discloses an FDA filing setback or discounted offering.",
+   "Biotechs near their lows lag XBI in early January, or Ocular discloses an FDA setback on AXPAXLI."
+  ],
+  "summary": "The item is a ticker mix-up with Oculis. Ocular fell 17% in 20 days to its low without evident bad news, while its AXPAXLI submission has begun. Year-end selling pressure lifts just before January's healthcare conference.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 168,
+  "opened": "2026-12-31 21:50:52.734469",
+  "ticker": "DFLI",
+  "type": "distressed spike fade",
+  "tier": "small",
+  "source": "readers",
+  "direction": "short",
+  "opened_as": [
+   "small",
+   "short"
+  ],
+  "p": 0.725,
+  "move": 25.5,
+  "horizon": 14,
+  "status": "open",
+  "driver": "A cash-starved company up about 250% on a procedural court ruling needs liquidity quickly and has every incentive to sell shares.",
+  "mechanism": "The ruling only keeps a lawsuit alive and brings no cash. The liquidity covenant jumps from $0.75M to $4M by January 31, and dividends are paid in kind. Equity issuance into the spike is likely; squeeze and borrow cost are the risks. / The ruling only keeps a lawsuit alive and brings no cash. The 8-K after the close shows a tiny loan, a rising liquidity covenant and dividends paid in kind. The incentive to sell stock into the spike is extreme. Squeeze and borrow cost are the main risks.",
+  "checks": [],
+  "catalysts": [
+   "2027-02-10: Dragonfly files a prospectus supplement or 8-K on SEC EDGAR disclosing sales of new common shares, warrants or convertibles, at-the-market sales included, raising at least $3M."
+  ],
+  "kill": [
+   "Dragonfly reports meeting the January 31 liquidity covenant through non-dilutive funding, such as a legal settlement, licensing payment or asset sale.",
+   "Dragonfly reports meeting the $4M January liquidity test through settlement cash, licensing income or lender relief, without issuing shares."
+  ],
+  "summary": "The ruling only keeps a lawsuit alive and brings no cash. The liquidity covenant jumps from $0.75M to $4M by January 31, and dividends are paid in kind. Equity issuance into the spike is likely; squeeze and borrow cost are the risks.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 169,
+  "opened": "2026-12-31 21:56:22.636255",
+  "ticker": "FBK",
+  "type": "year-end loser rebound",
+  "tier": "small",
+  "source": "cards",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.57,
+  "move": 3.7,
+  "horizon": 17,
+  "status": "open",
+  "driver": "Shares lost 4.8% after a disclosed one-off credit loss worth about 1.1% of market value, at a 52-week low on the final tax-selling day.",
+  "mechanism": "The after-tax loss of about $23M compares with roughly $105M of value lost since the filing, after a 17% slide in 20 sessions. Year-end selling pressure ends now. The main risk is that no wider loan review was disclosed.",
+  "checks": [],
+  "catalysts": [
+   "2027-01-21: FB Financial's Q4 earnings release (8-K on EDGAR) shows a total provision of no more than about $42M and names no new large problem borrower beyond the live-entertainment group."
+  ],
+  "kill": [
+   "FB Financial reports additional large charge-offs or a jump in nonperforming loans outside the live-entertainment group, or raises the $32M provision estimate materially.",
+   "FBK discloses another large impaired borrower, raises the loss beyond the $49M exposure, or reports a broad rise in non-performing loans."
+  ],
+  "summary": "The after-tax loss of about $23M compares with roughly $105M of value lost since the filing, after a 17% slide in 20 sessions. Year-end selling pressure ends now. The main risk is that no wider loan review was disclosed.",
   "outcome": null,
   "failed_check": null,
   "diligence": null,

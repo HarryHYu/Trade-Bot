@@ -857,10 +857,13 @@
   "direction": null,
   "probability": 0.35,
   "notes": "",
-  "status": "open",
-  "actual": null,
-  "outcome": null,
-  "score": null,
+  "status": "resolved",
+  "actual": 60.900001525878906,
+  "outcome": "yes",
+  "score": {
+   "happened": true,
+   "brier": 0.4225
+  },
   "auto": {
    "symbol": "2634.TW",
    "op": "move_pct_ge",
@@ -872,7 +875,8 @@
     "close": 56.099998474121094
    }
   },
-  "thesis_id": 140
+  "thesis_id": 140,
+  "resolved": "2026-12-31"
  },
  {
   "id": "P30",
@@ -904,5 +908,129 @@
    }
   },
   "thesis_id": 141
+ },
+ {
+  "id": "P31",
+  "subject": "INSW",
+  "question": "Falls 15% within 30 days (thesis #153, watch)",
+  "kind": "probability",
+  "made": "2026-12-31",
+  "resolve_by": "2027-01-30",
+  "low": null,
+  "high": null,
+  "point": null,
+  "consensus": null,
+  "direction": null,
+  "probability": 0.2,
+  "notes": "",
+  "status": "open",
+  "actual": null,
+  "outcome": null,
+  "score": null,
+  "auto": {
+   "symbol": "INSW",
+   "op": "move_pct_le",
+   "level": 15.0,
+   "ref": 116.58999633789062,
+   "mode": "any",
+   "base": {
+    "day": "2026-12-30",
+    "close": 116.58999633789062
+   }
+  },
+  "thesis_id": 153
+ },
+ {
+  "id": "P32",
+  "subject": "CYCU",
+  "question": "Falls 35% within 30 days (thesis #154, watch)",
+  "kind": "probability",
+  "made": "2026-12-31",
+  "resolve_by": "2027-01-30",
+  "low": null,
+  "high": null,
+  "point": null,
+  "consensus": null,
+  "direction": null,
+  "probability": 0.62,
+  "notes": "",
+  "status": "open",
+  "actual": null,
+  "outcome": null,
+  "score": null,
+  "auto": {
+   "symbol": "CYCU",
+   "op": "move_pct_le",
+   "level": 35.0,
+   "ref": 2.0999999046325684,
+   "mode": "any",
+   "base": {
+    "day": "2026-12-30",
+    "close": 2.0999999046325684
+   }
+  },
+  "thesis_id": 154
+ },
+ {
+  "id": "P33",
+  "subject": "RS1.L",
+  "question": "Rises 6% within 35 days (thesis #155, watch)",
+  "kind": "probability",
+  "made": "2026-12-31",
+  "resolve_by": "2027-02-04",
+  "low": null,
+  "high": null,
+  "point": null,
+  "consensus": null,
+  "direction": null,
+  "probability": 0.4,
+  "notes": "",
+  "status": "open",
+  "actual": null,
+  "outcome": null,
+  "score": null,
+  "auto": {
+   "symbol": "RS1.L",
+   "op": "move_pct_ge",
+   "level": 6.0,
+   "ref": 742.0,
+   "mode": "any",
+   "base": {
+    "day": "2026-12-30",
+    "close": 742.0
+   }
+  },
+  "thesis_id": 155
+ },
+ {
+  "id": "P34",
+  "subject": "FRMI",
+  "question": "Falls 25% within 42 days (thesis #156, watch)",
+  "kind": "probability",
+  "made": "2026-12-31",
+  "resolve_by": "2027-02-11",
+  "low": null,
+  "high": null,
+  "point": null,
+  "consensus": null,
+  "direction": null,
+  "probability": 0.4,
+  "notes": "",
+  "status": "open",
+  "actual": null,
+  "outcome": null,
+  "score": null,
+  "auto": {
+   "symbol": "FRMI",
+   "op": "move_pct_le",
+   "level": 25.0,
+   "ref": 1.7400000095367432,
+   "mode": "any",
+   "base": {
+    "day": "2026-12-30",
+    "close": 1.7400000095367432
+   }
+  },
+  "thesis_id": 156
  }
 ]

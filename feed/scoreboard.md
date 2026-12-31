@@ -1,1 +1,1 @@
-Reader skill: 0 ideas scored so far, 30 needed for a first look.
+Reader skill: 19 ideas scored so far, 30 needed for a first look.
