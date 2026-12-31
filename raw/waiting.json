@@ -2784,5 +2784,55 @@
   "lookup": 3977,
   "lead": null,
   "thesis": null
+ },
+ {
+  "id": 1004,
+  "made": "2026-12-31 14:40:53.789578",
+  "ticker": "CRWV",
+  "lean": "unclear",
+  "via": "chain",
+  "surprise": 4,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "CoreWeave's bond spread narrowed to 928bp as of the Dec 29 five-day median, from a peak over 1,200bp (Carson Investment Research).",
+   "source": "https://www.kucoin.com/news/flash/coreweave-credit-spread-narrows-to-928-basis-points-amid-funding-relief",
+   "seen": "2026-12-30",
+   "link": "OWN EVENT - the spread is CoreWeave's own credit spread as reported by Carson Investment Research through one data provider; no contract with Oracle is shown.",
+   "size": "Not a cash amount by itself; the spread narrowing moves no money. Two filed CoreWeave transactions tie to it. (1) Equity and warrant offering, net about $2,960.4 million, closed 2026-12-09 per 8-K Item 8.01 at https://www.sec.gov/Archives/edgar/data/1769628/000176962826000490/crwv-20261207.htm: 7,000,000 common shares plus 43,000,000 pre-funded warrants at $60 per unit, plus 50,000,000 detachable warrants (exercise $95). That is 30% of trailing sales of $9.89B (to 2026-09-30), 10% of market value of $29.1B, about 1.2 days of ordinary trading. (2) Delayed-draw term loan 'DDTL 4.5' of $4.347 billion, entered about 2026-12-11 per 8-K Items 1.01, 2.03, 7.01 at https://www.sec.gov/Archives/edgar/data/1769628/000176962826000496/crwv-20261211.htm: SOFR+3.00%, commitment to 2027-09-30, maturity 2032-12-11. It is a facility, not cash received; drawn amount not disclosed. That is 44% of trailing s",
+   "against": "The spread is a five-day median from one data provider, and the same article's funding figures conflict ($30B and $43.5B headline versus $3B and $4.35B body).",
+   "settles": "none known",
+   "guess": "long"
+  },
+  "before": [],
+  "mission": 3989,
+  "lookup": 3998,
+  "lead": null,
+  "thesis": null
+ },
+ {
+  "id": 1005,
+  "made": "2026-12-31 14:41:16.976517",
+  "ticker": "MOS",
+  "lean": "unclear",
+  "via": "free",
+  "surprise": 4,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "Seven Paraguayan river terminals are out of service and Villeta has passed its historic maximum, with logistics costs up 15-20%.",
+   "source": "https://infonegocios.com.py/nota-principal/el-rio-pone-en-jaque-al-comercio-exterior-siete-puertos-inoperativos-y-riesgo-de-sobrecostos-de-hasta-20",
+   "seen": "2026-12-29",
+   "link": "NOT FOUND, looked in: own_store (Villeta, Paraguay r\u00edo puertos, Mosaic); sec_search (Paraguay River port, Villeta, Paraguay port terminal fertilizer); Mosaic 10-Q and 10-K; Bunge 10-K; AB InBev 20-F; infonegocios articles;. The finder wrote, without a source that holds: ASSUMED: no paper found tying a listed company to the Paraguayan river port closures; a filing by an exporter, importer or terminal operator naming a Paraguayan river terminal would have to show it.. The scout wrote: ASSUMED: Mosaic's FY2025 10-K (https://www.sec.gov/Archives/edgar/data/1285785/000128578526000017/mos-20251231.htm, filed 2026-02-27) says its Mosaic Fertilizantes segment runs port terminals and warehouses in Brazil and Paraguay, including one blending plant and port in Paraguay. The infonegocios a",
+   "size": "NOT FOUND, looked in: own_store (Villeta, Paraguay r\u00edo puertos, Mosaic); sec_search (Paraguay River port, Villeta, Paraguay port terminal fertilizer); Mosaic 10-Q and 10-K; Bunge 10-K; AB InBev 20-F; infonegocios articles;. The scout wrote: not found for this event. No amount is attached to the closures in the article or in Mosaic's filings. Whole-country context only: 2025 Paraguay net sales of $148.0 million (10-K, https://www.sec.gov/Archives/edgar/data/1285785/000128578526000017/mos-20251231.htm, geographic table), about 1.2% of 12",
+   "against": "No paper places Mosaic's port among the closed terminals. The article says Villeta is still operating and that the named terminals are private ones at Mariano Roque Alonso. Paraguay is about 1% of Mosaic's sales, and the 10-K treats its Paraguay operations as part of the business rather than a fundamental exposure to the river.",
+   "settles": "2027-01-05 INC Villeta restart; this is a state company's report and will not settle a listed question",
+   "guess": "short"
+  },
+  "before": [],
+  "mission": 3990,
+  "lookup": 3997,
+  "lead": null,
+  "thesis": null
  }
 ]
