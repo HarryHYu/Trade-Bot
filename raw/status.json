@@ -1,60 +1,60 @@
 {
- "at": "2026-12-31T12:33:45",
+ "at": "2026-12-31T13:03:45",
  "started": "2026-12-29T09:31:45",
  "code": "6e7d29c41a",
  "items_24h": {
-  "notices/HK": 387,
+  "notices/HK": 382,
   "notices/KR": 337,
-  "news/consumer-heat": 201,
-  "news/supply-shocks": 147,
-  "news/Iran direct talks Vance": 116,
-  "news/trade-rules": 97,
-  "news/cyber": 94,
+  "news/consumer-heat": 194,
+  "news/supply-shocks": 148,
+  "news/Iran direct talks Vance": 117,
+  "news/cyber": 96,
+  "news/trade-rules": 96,
+  "news/oil-supply": 92,
   "notices/TW": 91,
-  "news/oil-supply": 88,
-  "web/www.nrg.com": 86,
-  "news/RS Group data breach": 84,
-  "news/plant-outages": 81,
-  "gnews-oil": 79,
-  "news/chips": 79,
+  "web/www.nrg.com": 88,
+  "news/RS Group data breach": 85,
+  "news/plant-outages": 82,
+  "gnews-oil": 81,
+  "news/chips": 81,
   "news/recalls": 71,
-  "news/datacenters": 68,
-  "news/FOMC December 9 hike": 64,
-  "news/animal-disease": 62,
-  "news/critical-minerals": 59,
-  "news/Iran seven conditions Hormuz": 56,
-  "news/box-office": 55,
+  "news/datacenters": 65,
+  "news/animal-disease": 61,
+  "news/critical-minerals": 60,
+  "gnews-roblox": 59,
+  "news/Iran seven conditions Hormuz": 59,
+  "news/FOMC December 9 hike": 55,
+  "news/box-office": 54,
   "news/RS Group trading update": 53,
-  "gnews-roblox": 52,
-  "news/agreed-deals": 50,
-  "news/closures": 49
+  "news/Riot Platforms offering": 51,
+  "news/closures": 51
  },
  "leads_24h": {
-  "analysis/reviewed": 18,
+  "analysis/reviewed": 17,
   "data/reviewed": 7,
   "evaluated/dismissed": 4,
   "evaluated/filtered": 7,
   "evaluated/new": 2,
-  "evaluated/watch": 5,
+  "evaluated/watch": 3,
   "filing/reviewed": 5,
   "news/reviewed": 10,
   "official/new": 1,
-  "official/reviewed": 153,
+  "official/reviewed": 151,
   "recap_or_promo/reviewed": 28,
-  "rumour/new": 1,
-  "rumour/reviewed": 38,
+  "rumour/reviewed": 39,
+  "witness/new": 1,
   "witness/reviewed": 9
  },
  "decisions_24h": {
   "armed": 5,
   "card_asked": 12,
-  "card_joined": 50,
-  "card_made": 223,
+  "card_joined": 52,
+  "card_made": 235,
   "card_read": 40,
   "card_repeat": 11,
   "diary_sent": 1,
   "dividend": 1,
-  "emergency_check": 5,
+  "emergency_check": 4,
   "evaluated": 48,
   "inbox_imported": 1,
   "lead_dismissed": 4,
@@ -71,32 +71,32 @@
    0.003
   ],
   "direct": [
-   15,
-   1.473
+   16,
+   1.572
   ],
   "direct_paper": [
    1,
    1.121
   ],
   "dossier": [
-   275,
-   0.447
+   283,
+   0.463
   ],
   "evaluate": [
    48,
-   2.084
+   2.088
   ],
   "evaluate_emergency": [
-   5,
-   0.033
+   4,
+   0.026
   ],
   "evaluate_trigger": [
    1,
    0.0
   ],
   "explore": [
-   2687,
-   5.512
+   2794,
+   5.69
   ],
   "explore_lookup": [
    430,
@@ -147,87 +147,79 @@
    0.059
   ],
   "triage": [
-   5051,
-   1.417
+   5045,
+   1.413
   ]
  },
  "items_1h": {
-  "notices/HK": 27,
-  "news/Araghchi negotiations Washington": 9,
+  "notices/HK": 23,
+  "gnews-roblox": 10,
+  "news/oil-supply": 10,
+  "news/closures": 9,
   "news/consumer-heat": 9,
-  "news/supply-shocks": 8,
-  "news/Iran direct talks Vance": 7,
-  "news/Iran seven conditions Hormuz": 7,
-  "news/closures": 7,
-  "news/oil-supply": 7,
+  "news/Araghchi negotiations Washington": 7,
+  "news/Iran US agreement Qatar": 7,
+  "news/cyber": 7,
   "news/sellouts": 7,
-  "news/IREN financing data center loan": 6,
-  "news/Nvidia receives Nasdaq notice": 6,
-  "news/cyber": 6,
+  "news/supply-shocks": 7,
+  "news/Iran seven conditions Hormuz": 6,
+  "news/critical-minerals": 6,
   "news/neocloud financing": 6,
-  "news/trade-rules": 6,
+  "news/Iran direct talks Vance": 5,
   "news/recalls": 5,
-  "news/CoreWeave loan launch": 4,
-  "news/CoreWeave loan pricing": 4,
-  "news/critical-minerals": 4,
-  "web/www.nrg.com": 4,
-  "gnews-oil": 3,
-  "news/CoreWeave equity offering": 3,
-  "news/CoreWeave lease termination": 3,
-  "news/CoreWeave term loan priced": 3,
-  "news/Hormuz reopen": 3,
-  "news/Iran US agreement Qatar": 3
+  "web/www.nrg.com": 5,
+  "gnews-oil": 4,
+  "notices/NORDIC": 4,
+  "news/CoreWeave bond yield": 3,
+  "news/CoreWeave loan launch": 3,
+  "news/Iran Oman Hormuz talks": 3,
+  "news/Nvidia receives Nasdaq notice": 3,
+  "news/Riot Platforms offering": 3,
+  "news/chips": 3,
+  "news/contracts": 3
  },
  "leads_1h": {
   "official/new": 1,
-  "official/reviewed": 9,
-  "rumour/new": 1,
-  "rumour/reviewed": 1
+  "official/reviewed": 7,
+  "rumour/reviewed": 1,
+  "witness/new": 1
  },
  "decisions_1h": {
   "card_joined": 5,
-  "card_made": 8,
+  "card_made": 15,
   "diary_sent": 1,
   "evaluated": 2
  },
  "spend_1h": {
   "direct": [
    1,
-   0.1
+   0.099
   ],
   "dossier": [
-   16,
-   0.025
+   11,
+   0.022
   ],
   "evaluate": [
    2,
-   0.098
+   0.09
   ],
   "explore": [
-   156,
-   0.288
-  ],
-  "explore_lookup": [
-   18,
-   0.017
-  ],
-  "outsider": [
-   1,
-   0.003
+   118,
+   0.197
   ],
   "triage": [
-   258,
-   0.075
+   247,
+   0.07
   ]
  },
- "untriaged": 5,
+ "untriaged": 10,
  "missions_24h": {
-  "done": 273
+  "done": 281
  },
- "missions_waiting": 0,
+ "missions_waiting": 6,
  "opus_queue": {
   "waiting": 2,
-  "oldest_hours": 10.6,
+  "oldest_hours": 11.1,
   "in_work": 0
  },
  "health": {
@@ -629,21 +621,21 @@
  ],
  "allowance_usd": {
   "day": 39.0,
-  "left": 24.49,
+  "left": 24.12,
   "readers": 10.45,
-  "explore": 4.47,
-  "evaluate": 2.4,
+  "explore": 4.18,
+  "evaluate": 2.35,
   "research": 4.83,
   "review": 1.14
  },
  "cards_24h": {
-  "made": 223,
+  "made": 235,
   "by": {
-   "sonnet": 20,
-   "free": 111,
-   "link": 19,
+   "free": 118,
+   "sonnet": 21,
+   "link": 20,
    "security": 3,
-   "event": 13,
+   "event": 16,
    "chain": 38,
    "sweep": 12,
    "theme": 3,
@@ -651,11 +643,12 @@
   },
   "now": {
    "ready": 66,
-   "new": 67,
-   "out": 60,
+   "new": 72,
+   "out": 64,
    "no order": 3,
    "read": 15,
-   "unread": 12
+   "unread": 13,
+   "looking": 2
   },
   "empty": {
    "size": 53,
@@ -665,9 +658,9 @@
    "seen": 1,
    "against": 1
   },
-  "waiting": 115
+  "waiting": 116
  },
- "borrow_list": 19082,
+ "borrow_list": 18605,
  "borrow_lists_abroad": {
   "HK": 710,
   "T": 402,
@@ -675,8 +668,8 @@
  },
  "disk_free_gb": 88.1,
  "errors_since_start": {
-  "tradebot.collectors.rss:74 WARNING": 2286,
-  "tradebot.collectors._safe_page:327 WARNING": 49,
+  "tradebot.collectors.rss:74 WARNING": 2299,
+  "tradebot.collectors._safe_page:327 WARNING": 50,
   "tradebot.telegram.listen_forever:487 ConnectError": 32,
   "tradebot.cash.flag:149 WARNING": 9,
   "tradebot.facts.no_buy:175 WARNING": 9,
