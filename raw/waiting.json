@@ -346,7 +346,7 @@
   "ticker": "BG",
   "lean": "unclear",
   "via": "free",
-  "surprise": 3,
+  "surprise": 4,
   "status": "ready",
   "result": "",
   "boxes": {
@@ -357,7 +357,10 @@
    "size": "NOT FOUND, looked in: own_store (Bunge; Argentina corn), the La Nacion article, the Bunge 10-Q and 10-K, and the SEC word search. own_store hits were Bunge insider forms and a Nestle/Bunge no-buy notice on a palm oil firm,. The finder wrote, without a source that holds: US$9bn is the whole sector's corn exports, not Bunge's; Bunge's Argentine share not found. Against Bunge's total, US$9bn would be about 9.6% of trailing sales and 53% of market value, but this overstates the exposure without the Argentine share.. The scout wrote: not found. The US$9bn in the card is the whole sector's corn export value, not Bunge's money, so it is not used as Bunge's exposure. Bunge's Argentine share of sales, corn volumes or profit is not disclosed in the filings opened; the Argentine references concern soybeans. For scale only, at trailing",
    "against": "The sales are already registered, so the volume is largely sold; the 0.25-point duty cut is small and cannot explain much of the rush.",
    "settles": "2027-01-01 first duty step takes effect; the February close of the cycle, when the registration total is published, would show whether the rush held (exact February day not found).",
-   "guess": "short"
+   "guess": "short",
+   "also": [
+    "China extends suspended 100% duties on Canadian rapeseed meal and peas and the extra 25% on lobster and crab through 31 December 2028, from 1 January 2027. https://www.aol.com/articles/china-extends-tariff-suspensions-canadian-031651000.html 2026-12-31 (lean: unclear)"
+   ]
   },
   "before": [],
   "mission": 3549,
@@ -2459,6 +2462,31 @@
   "thesis": null
  },
  {
+  "id": 886,
+  "made": "2026-12-31 04:04:43.734990",
+  "ticker": "002074.SZ",
+  "lean": "unclear",
+  "via": "free",
+  "surprise": 3,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "VW ID. Polo LFP Trend waits of up to 21 months, with cells trucked from Germany because the Gotion-backed Sagunto plant now starts only in H2 2027.",
+   "source": "https://www.expansion.com/empresas/motor/2026/12/30/volkswagen-encara-alianza-gotion-lastre-90-millones.html",
+   "seen": "2026-12-27",
+   "link": "PAPER. Gotion High-tech (002074.SZ) agreed to buy 49% of the Sagunto plant from VW in September for about EUR 1.1bn, per https://www.expansion.com/empresas/motor/2026/12/30/volkswagen-encara-alianza-gotion-lastre-90-millones.html. The plant is now delayed to H2 2027, so Gotion's cash goes in before any output. Ara ties the Martorell cell shortage to the same plant: https://en.ara.cat/cars/the-sagunt-battery-plant-limits-the-growth-of-seat-martorell_1_5954873.html",
+   "size": "NOT FOUND, nobody got to look. The finder wrote, without a source that holds: EUR 1.1bn, about USD 1.27bn at an assumed 1.15 USD per EUR (my conversion); 14% of Gotion's yearly sales of USD 9.15bn, 22% of market value of USD 5.90bn, about 43% of USD 2.96bn cash (to 30 Sep 2026); source: company tool, no web address given.",
+   "against": "The sale was announced in September and is known; the share is down 30.8% over 60 sessions and 19.1% since 24 Sep, so part may be priced in. The EUR 90m loss belongs to PowerCo Battery Spain, not Gotion.",
+   "settles": "none known: JV testing phase planned for H1 2027 (Ara); VW's 5.3% Gotion sale still needs exchange confirmation, no date given.",
+   "guess": "short"
+  },
+  "before": [],
+  "mission": 3862,
+  "lookup": null,
+  "lead": null,
+  "thesis": null
+ },
+ {
   "id": 888,
   "made": "2026-12-31 04:06:34.860589",
   "ticker": "ICL",
@@ -2480,6 +2508,31 @@
   "before": [],
   "mission": 3865,
   "lookup": 3903,
+  "lead": null,
+  "thesis": null
+ },
+ {
+  "id": 892,
+  "made": "2026-12-31 04:07:12.262096",
+  "ticker": "AADI.JK",
+  "lean": "short",
+  "via": "chain",
+  "surprise": 2,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "DSI 0.5% export toll on FOB value of coal, palm oil and ferroalloy declarations from 1 January 2027, with a legal challenge now in public.",
+   "source": "https://www.msn.com/en-us/news/other/indonesias-danantara-puts-05-toll-on-coal-palm-oil-and-ferroalloy-exports/ar-AA2klLh2",
+   "seen": "2026-12-22",
+   "link": "NOT FOUND, nobody got to look. The finder wrote, without a source that holds: ASSUMED: the toll falls on coal export declarations; AADI is a coal company with $5.26bn sales, but no paper found shows its export share, which the desk would need.",
+   "size": "NOT FOUND, nobody got to look. The finder wrote, without a source that holds: 0.5% of $5.26bn sales is about $26.3m a year, a ceiling if all sales were exports (derived from company tool, not sourced); about 0.73% of its $3.62bn market value.",
+   "against": "SMM says exporters keep their buyers and contracts; the ministry says exports carry on as before.",
+   "settles": "2027-01-01: NADI filing starts for coal.",
+   "guess": "short"
+  },
+  "before": [],
+  "mission": 3861,
+  "lookup": null,
   "lead": null,
   "thesis": null
  },
@@ -2530,6 +2583,31 @@
   "before": [],
   "mission": 3859,
   "lookup": 3901,
+  "lead": null,
+  "thesis": null
+ },
+ {
+  "id": 898,
+  "made": "2026-12-31 04:09:28.419512",
+  "ticker": "MSFT",
+  "lean": "unclear",
+  "via": "chain",
+  "surprise": 3,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "Two campaigns in the same week used stolen Entra credentials to reach customer tenants: Ivanti/Storm-3429 via stored client secrets, and Dicker via TAP-based MFA bypass.",
+   "source": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+   "seen": "2026-12-22",
+   "link": "NOT FOUND, nobody got to look. The finder wrote, without a source that holds: ASSUMED that the two are related. Paper that would have to show it: a Microsoft attribution of the Dicker intrusion to Storm-3429.",
+   "size": "NOT FOUND, nobody got to look. The finder wrote, without a source that holds: Size not found for any company's direct exposure. Microsoft market value $3.43tn; no loss reported.",
+   "against": "Dicker's TTPs differ from Storm-3429's documented client-secret sign-ins, and Microsoft's blog does not mention Dicker.",
+   "settles": "none known.",
+   "guess": "short"
+  },
+  "before": [],
+  "mission": 3857,
+  "lookup": null,
   "lead": null,
   "thesis": null
  },
@@ -2753,7 +2831,11 @@
    "size": "US$4.1m (RMB30m), drawable until 2027-01-30, per https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1231/2026123101302.pdf; 1.3% of trailing sales of US$327m (to 2026-06-30) and 0.5% of market value of US$820m, per desk tool; about 0.8 days of ordinary trading at US$5.0m a day.",
    "against": "Funded from internal resources; group cash and time deposits were RMB1,599.3m at 2026-09-30; the board says the terms are at market; the loan is reported under connected-transaction rules but is below the 5% thresholds, so no shareholder vote is needed. The filing calls him CEO and executive director, not founder.",
    "settles": "2027-01-30: last drawdown date for the loan under the agreement in the same HKEX filing.",
-   "guess": "short"
+   "guess": "short",
+   "also": [
+    "RoboSense has lent up to RMB30m (about US$4.1m) to CEO Qiu Chunchao for personal tax, after RMB10m-each tax loans to chairman Qiu Chunxin and director Liu Letian on 21 Oct 2026, while founder-controlled Xiyuan bought its robot unit for RMB59.878m. https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1231/2026123101302.pdf 2026-12-31 (lean: unclear)",
+    "RoboSense signed a framework supply deal with Xiyuan on 17 Dec 2026 with caps of RMB19m for 2026 and RMB55m for 2027, totalling RMB74m, after selling its robot unit to Xiyuan for RMB59.878m. https://finance.sina.com.cn/roll/2026-12-18/doc-inkephqs6143581.shtml 2026-12-17 (lean: unclear)"
+   ]
   },
   "before": [],
   "mission": 3931,
@@ -2811,6 +2893,32 @@
   "before": [],
   "mission": 3935,
   "lookup": 3938,
+  "lead": null,
+  "thesis": null
+ },
+ {
+  "id": 964,
+  "made": "2026-12-31 11:16:30.066948",
+  "ticker": "036460.KS",
+  "lean": "short",
+  "via": "paper",
+  "surprise": 3,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "KNOC, the merger partner, is fully capital-impaired: consolidated debt of 21.97 trillion won exceeded assets of 19.44 trillion won at end-2025, equity was minus 2.529 trillion won, and its UK subsidiary Dana Petroleum lent it US$150m in June 2026.",
+   "source": "https://www.jabon.co.kr/news/articleView.html",
+   "seen": "2026-12-28",
+   "link": "NOT FOUND, looked in: Jabon article (fetched 2026-12-31); news_search on KNOC/KOGAS merger (KED Global, SBS, Chosun Biz, Energy Intelligence); own_store for KOGAS and KNOC; sec_search for KNOC/KOGAS merger (KOGAS is not an. The finder wrote, without a source that holds: ASSUMED: KOGAS is the listed company it would touch. No paper yet shows KOGAS money flowing to KNOC or Dana before the merger terms are set. The paper that would show this is the 2027 merger design, or KOGAS's June 2027 re-disclosure.. The scout wrote: ASSUMED. The only paper that names both companies in the same context is the merger reporting (for example KED Global, 2026-09-03/04, and SBS, 2026-09-03, found via news_search). None of it shows KOGAS money flowing to KNOC or Dana. The Jabon article itself says only that the merger terms could affe",
+   "size": "NOT FOUND, looked in: Jabon article (fetched 2026-12-31); news_search on KNOC/KOGAS merger (KED Global, SBS, Chosun Biz, Energy Intelligence); own_store for KOGAS and KNOC; sec_search for KNOC/KOGAS merger (KOGAS is not an. The finder wrote, without a source that holds: KNOC consolidated debt of 21.97 trillion won (about US$16.5bn by the tool's conversion) equals 61% of KOGAS's yearly sales of US$26.9bn and about 699% of its US$2.36bn market value. This is a consolidation effect, not a payment. Source: jabon.co.kr/news/articleView.html?idxno=10638 and company tool.",
+   "against": "KNOC's debts are already public and the market has priced the merger since September; KOGAS says nothing is decided.",
+   "settles": "2027-06-30 KOGAS re-disclosure deadline; also 2027-07-08 Dana Petroleum loan maturity, which would show whether KNOC can repay.",
+   "guess": "short",
+   "symbol": "KOGAS was named, but there is no such symbol"
+  },
+  "before": [],
+  "mission": 3946,
+  "lookup": 3962,
   "lead": null,
   "thesis": null
  },
