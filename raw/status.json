@@ -1,55 +1,57 @@
 {
- "at": "2026-12-31T14:03:45",
+ "at": "2026-12-31T14:33:45",
  "started": "2026-12-29T09:31:45",
  "code": "6e7d29c41a",
  "items_24h": {
-  "notices/HK": 370,
+  "notices/HK": 371,
   "notices/KR": 337,
   "news/consumer-heat": 195,
-  "news/supply-shocks": 147,
+  "news/supply-shocks": 151,
   "news/Iran direct talks Vance": 122,
-  "news/trade-rules": 102,
-  "news/cyber": 101,
-  "news/oil-supply": 94,
-  "news/plant-outages": 94,
+  "news/trade-rules": 104,
+  "news/cyber": 99,
+  "news/oil-supply": 96,
+  "news/plant-outages": 93,
   "notices/TW": 91,
-  "web/www.nrg.com": 89,
+  "web/www.nrg.com": 90,
   "news/RS Group data breach": 86,
-  "gnews-oil": 83,
-  "news/chips": 80,
-  "news/recalls": 69,
-  "news/critical-minerals": 65,
-  "news/datacenters": 65,
-  "news/Iran seven conditions Hormuz": 62,
-  "gnews-roblox": 60,
+  "gnews-oil": 81,
+  "news/chips": 79,
+  "news/recalls": 70,
+  "news/critical-minerals": 68,
+  "news/Iran seven conditions Hormuz": 66,
+  "news/datacenters": 64,
+  "news/animal-disease": 60,
   "news/collapses": 60,
-  "news/animal-disease": 59,
+  "gnews-roblox": 59,
   "news/FOMC December 9 hike": 55,
   "news/RS Group trading update": 55,
-  "news/agreed-deals": 54,
-  "news/box-office": 53
+  "news/box-office": 54,
+  "news/closures": 54
  },
  "leads_24h": {
-  "analysis/reviewed": 19,
+  "analysis/reviewed": 20,
   "data/reviewed": 7,
   "evaluated/dismissed": 3,
   "evaluated/filtered": 7,
-  "evaluated/new": 2,
+  "evaluated/new": 3,
   "evaluated/watch": 2,
   "filing/reviewed": 4,
   "news/reviewed": 9,
-  "official/reviewed": 145,
-  "recap_or_promo/reviewed": 28,
-  "rumour/reviewed": 38,
+  "official/new": 4,
+  "official/reviewed": 141,
+  "recap_or_promo/reviewed": 29,
+  "rumour/reviewed": 36,
+  "witness/new": 1,
   "witness/reviewed": 9
  },
  "decisions_24h": {
   "armed": 4,
   "card_asked": 11,
   "card_joined": 53,
-  "card_made": 239,
+  "card_made": 238,
   "card_read": 40,
-  "card_repeat": 11,
+  "card_repeat": 12,
   "diary_sent": 1,
   "dividend": 1,
   "emergency_check": 2,
@@ -62,6 +64,7 @@
   "proposed": 1,
   "read_twice": 40,
   "source_added": 19,
+  "submitted": 1,
   "thesis_opened": 20,
   "watch_rechecked": 1
  },
@@ -79,12 +82,12 @@
    1.121
   ],
   "dossier": [
-   283,
-   0.466
+   282,
+   0.465
   ],
   "evaluate": [
    48,
-   2.06
+   2.065
   ],
   "evaluate_emergency": [
    2,
@@ -95,12 +98,12 @@
    0.0
   ],
   "explore": [
-   2819,
-   5.735
+   2818,
+   5.733
   ],
   "explore_lookup": [
-   414,
-   0.772
+   410,
+   0.769
   ],
   "outsider": [
    11,
@@ -151,64 +154,68 @@
    0.059
   ],
   "triage": [
-   5017,
-   1.408
+   5055,
+   1.421
   ]
  },
  "items_1h": {
-  "notices/HK": 21,
+  "notices/HK": 28,
   "news/collapses": 20,
-  "news/plant-outages": 13,
-  "news/consumer-heat": 9,
-  "news/cyber": 8,
-  "news/agreed-deals": 6,
-  "news/critical-minerals": 6,
-  "news/trade-rules": 6,
-  "gnews-oil": 5,
+  "news/Strategy 8-K bitcoin sold": 14,
+  "news/plant-outages": 12,
+  "news/critical-minerals": 9,
+  "news/oil-supply": 9,
+  "news/supply-shocks": 9,
+  "news/Hormuz reopen agreement Iran US": 7,
+  "news/Hormuz reopen": 6,
+  "news/Strategy 8-K preferred repurchase": 6,
+  "news/consumer-heat": 6,
+  "news/Entity List Malaysia Singapore AI server": 5,
   "news/Iran direct talks Vance": 5,
+  "news/Iran seven conditions Hormuz": 5,
   "news/Megaspeed indictment": 5,
-  "news/Strategy 8-K bitcoin sold": 5,
-  "news/oil-supply": 5,
+  "news/agreed-deals": 5,
+  "news/cyber": 5,
+  "news/recalls": 5,
+  "news/sellouts": 5,
+  "news/trade-rules": 5,
+  "gnews-oil": 4,
   "news/Araghchi negotiations Washington": 4,
-  "news/Strategy 8-K preferred repurchase": 4,
-  "news/chips": 4,
-  "news/supply-shocks": 4,
-  "news/upgrades": 4,
-  "gnews-roblox": 3,
-  "news/Hong Kong AI shares lock-up January 2027": 3,
-  "news/Hormuz reopen": 3,
-  "news/Hormuz reopening agreement": 3,
-  "news/Iran seven conditions Hormuz": 3,
-  "news/fda": 3,
-  "news/sellouts": 3
+  "news/Japan Tobacco Imperial": 4,
+  "news/Nebius prepayment": 4,
+  "news/fda": 4
  },
  "leads_1h": {
   "analysis/reviewed": 2,
+  "evaluated/new": 1,
   "news/reviewed": 2,
-  "official/reviewed": 4,
-  "recap_or_promo/reviewed": 3,
-  "rumour/reviewed": 1
+  "official/new": 4,
+  "official/reviewed": 6,
+  "recap_or_promo/reviewed": 2,
+  "rumour/reviewed": 1,
+  "witness/new": 1
  },
  "decisions_1h": {
   "card_asked": 2,
-  "card_joined": 1,
-  "card_made": 4,
+  "card_made": 6,
   "card_read": 12,
+  "card_repeat": 1,
   "evaluated": 2,
   "plain_words": 1,
   "proposal_blocked": 1,
   "proposed": 1,
   "read_twice": 10,
+  "submitted": 1,
   "thesis_opened": 2
  },
  "spend_1h": {
   "dossier": [
-   11,
-   0.008
+   12,
+   0.011
   ],
   "evaluate": [
    2,
-   0.066
+   0.079
   ],
   "explore": [
    46,
@@ -243,18 +250,18 @@
    0.089
   ],
   "triage": [
-   238,
-   0.067
+   294,
+   0.086
   ]
  },
  "untriaged": 3,
  "missions_24h": {
-  "done": 281
+  "done": 280
  },
  "missions_waiting": 0,
  "opus_queue": {
-  "waiting": 2,
-  "oldest_hours": 12.1,
+  "waiting": 3,
+  "oldest_hours": 12.6,
   "in_work": 0
  },
  "health": {
@@ -533,14 +540,6 @@
  ],
  "proposals_open": [
   {
-   "id": 19,
-   "symbol": "BNAI",
-   "side": "sell",
-   "state": "approved",
-   "notional": 62.893656501770025,
-   "fill": null
-  },
-  {
    "id": 2,
    "symbol": "FLO",
    "side": "buy",
@@ -635,50 +634,57 @@
    "state": "filled",
    "notional": 14.483699405193327,
    "fill": 3.9317628520913463
+  },
+  {
+   "id": 19,
+   "symbol": "BNAI",
+   "side": "sell",
+   "state": "filled",
+   "notional": 62.893656501770025,
+   "fill": 7.970424504691799
   }
  ],
  "allowance_usd": {
   "day": 39.0,
-  "left": 22.68,
+  "left": 22.59,
   "readers": 9.31,
   "explore": 4.02,
-  "evaluate": 2.29,
+  "evaluate": 2.25,
   "research": 4.83,
   "review": 1.14
  },
  "cards_24h": {
-  "made": 239,
+  "made": 238,
   "by": {
-   "free": 121,
-   "sonnet": 22,
+   "free": 119,
    "link": 20,
    "security": 3,
-   "event": 16,
+   "event": 19,
    "chain": 38,
+   "sonnet": 20,
    "sweep": 12,
    "theme": 3,
    "paper": 4
   },
   "now": {
-   "ready": 58,
-   "new": 72,
-   "out": 64,
+   "out": 65,
    "no order": 3,
+   "new": 72,
    "read": 25,
-   "unread": 13,
-   "looking": 4
+   "ready": 60,
+   "unread": 13
   },
   "empty": {
-   "size": 54,
+   "size": 56,
    "source": 3,
-   "link": 44,
+   "link": 45,
    "settles": 6,
    "seen": 1,
    "against": 1
   },
-  "waiting": 106
+  "waiting": 109
  },
- "borrow_list": 18605,
+ "borrow_list": 18863,
  "borrow_lists_abroad": {
   "HK": 710,
   "T": 402,
@@ -686,8 +692,8 @@
  },
  "disk_free_gb": 88.1,
  "errors_since_start": {
-  "tradebot.collectors.rss:74 WARNING": 2345,
-  "tradebot.collectors._safe_page:327 WARNING": 51,
+  "tradebot.collectors.rss:74 WARNING": 2372,
+  "tradebot.collectors._safe_page:327 WARNING": 52,
   "tradebot.telegram.listen_forever:487 ConnectError": 32,
   "tradebot.cash.flag:149 WARNING": 9,
   "tradebot.facts.no_buy:175 WARNING": 9,
