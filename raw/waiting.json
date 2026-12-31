@@ -1878,7 +1878,10 @@
    "size": "NOT FOUND, looked in: own store; who_depends_on (Fronius); company (S92.DE); pv magazine article; English and German news searches; SMA annual report not opened. The scout wrote: not found. No amount ties this event to SMA. SMA's company figures (market value about $1.99 billion, twelve-month sales about $1.63 billion) are not the size of this event. No paper names Fronius as an SMA customer, supplier or lender, so no share of SMA's business hangs on it.",
    "against": "Fronius says products and central services are operational and customer data is unaffected; Wasp listing is unverified. SMA fell 4.2% on Dec 30 with no stated cause, and a market note found no trigger.",
    "settles": "2027-01-10, Wasp's stated deadline; Fronius has promised further updates but gave no date.",
-   "guess": "long"
+   "guess": "long",
+   "also": [
+    "Fronius ransomware attack. Fronius said in a statement that it has contained a limited ransomware attack and a related extortion attempt, is analysing systems with external providers and authorities, and that its products and central services remain available and operational; no customer data is affected (as reported by pv magazine). https://www.pv-magazine.com/2026/12/30/fronius-confirms-limited-ransomware-attack-and-extortion-attempt/ 2026-12-30 (lean: unclear)"
+   ]
   },
   "before": [],
   "mission": 3741,
@@ -1965,6 +1968,31 @@
   "thesis": null
  },
  {
+  "id": 796,
+  "made": "2026-12-30 17:40:04.570383",
+  "ticker": "AVO",
+  "lean": "unclear",
+  "via": "free",
+  "surprise": 4,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "Mexico's tomato price index rose 167.81% year on year in the first half of December 2026, and retailers agreed with Hacienda to sell tomatoes at cost until the second half of January 2027.",
+   "source": "https://elceo.com/economia/walmart-chedraui-la-comer-y-mas-tiendas-no-tendran-ganancias-por-vender-jitomate-en-las-proximas-3-semanas-tras-acuerdo-con-hacienda/ (second-hand)",
+   "seen": "2026-12-24",
+   "link": "NOT FOUND, nobody got to look. The finder wrote, without a source that holds: ASSUMED. Mission Produce (AVO) owns 50% of Agricola Don Memo, a Mexican tomato farm. A paper showing Don Memo's sales or margins moving with the Mexican spike would have to exist; none found.",
+   "size": "Don Memo's sales of $8.9m are 0.66% of AVO's yearly sales and 0.94% of its market value (company tool; https://www.sec.gov/Archives/edgar/data/1802974/000180297426000055/avo-20261031.htm).",
+   "against": "The retailers' margin loss is trivial for their size, prices were already falling by 28 December, and the government attributes the spike to US tariffs rather than weather.",
+   "settles": "2027-01-31 (approximate): end of the second half of January 2027 zero-margin window; no exact day found.",
+   "guess": "long"
+  },
+  "before": [],
+  "mission": 3764,
+  "lookup": null,
+  "lead": null,
+  "thesis": null
+ },
+ {
   "id": 797,
   "made": "2026-12-30 17:40:29.358171",
   "ticker": "TROX",
@@ -2017,6 +2045,81 @@
   "before": [],
   "mission": 3755,
   "lookup": 3765,
+  "lead": null,
+  "thesis": null
+ },
+ {
+  "id": 800,
+  "made": "2026-12-30 17:42:42.398215",
+  "ticker": "CAT",
+  "lean": "short",
+  "via": "event",
+  "surprise": 2,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "WV DEP confirmed on 2026-12-26 that part of Nscale's Monarch steel trestle collapsed on 6 December; DEP says the incident is outside its authority for the site.",
+   "source": "https://thenextweb.com/news/nscale-data-centre-collapse-anthropic-monarch",
+   "seen": "2026-12-27",
+   "link": "NOT FOUND, nobody got to look. The finder wrote, without a source that holds: ASSUMED: the collapse ties to Caterpillar only if its generators or the damaged crane tie in; no paper shows that.",
+   "size": "Baird's up-to-$1.4bn backlog estimate (second-hand, https://www.briefs.co/news/nscale-pause-puts-1-4-billion-of-caterpillar-backlog-at-risk/); company tool: 1.8% of CAT trailing sales ($77.8bn) and 0.53% of market value.",
+   "against": "Nscale says the pause is financing-driven, and a source close to Monarch told WCHS the collapse and pause are unrelated (per TNW).",
+   "settles": "2027-01-04, public comment on the pipeline permit closes; this is not a test of CAT.",
+   "guess": "short"
+  },
+  "before": [],
+  "mission": 3754,
+  "lookup": null,
+  "lead": null,
+  "thesis": null
+ },
+ {
+  "id": 801,
+  "made": "2026-12-30 17:43:10.153225",
+  "ticker": "VOW3.DE",
+  "lean": "short",
+  "via": "free",
+  "surprise": 2,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "IG Metall peace obligation at VW ends 31 Dec 2026; union says it will call warning strikes from January; third bargaining round 7 Jan in Hannover; VW wants 35-hour weeks without pay compensation and zero rises for 2027 and 2028, IG Metall wants 5%.",
+   "source": "https://www.deraktionaer.de/artikel/aktien/volkswagen-warnstreiks-ab-januar-wahrscheinlich-20481364.html",
+   "seen": "2026-12-29",
+   "link": "OWN EVENT: warning strikes would hit VW itself, but the effect is small.",
+   "size": "NOT FOUND, nobody got to look. The finder wrote, without a source that holds: Market value about $37.1bn. A hypothetical 1bn dollar strike day would be 2.7% of market value; not material on its own.",
+   "against": "Mercedes settled in early December with a similar deal, and VW's plants have a 2024 agreement to keep them open.",
+   "settles": "2027-01-07: third bargaining round in Hannover.",
+   "guess": "short"
+  },
+  "before": [],
+  "mission": 3753,
+  "lookup": null,
+  "lead": null,
+  "thesis": null
+ },
+ {
+  "id": 803,
+  "made": "2026-12-30 17:43:57.043330",
+  "ticker": "WYFI",
+  "lean": "short",
+  "via": "chain",
+  "surprise": 3,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "WhiteFiber's Enovum NC-1 Bidco received $200M of initial term-loan funding on 22 Dec 2026 at Term SOFR plus 6%, maturing 30 Jul 2031, with a further $100M undrawn, while its sole contracted tenant Nscale is short of financing.",
+   "source": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026131969/ea0316357-8k_whitefiber.htm (8-K, 22 Dec 2026); https://www.sec.gov/Archives/edgar/data/2042022/000121390026117728/ea0310427-10q_whitefiber.htm (10-Q naming Nscale as sole tenant)",
+   "seen": "2026-12-22",
+   "link": "NOT FOUND, nobody got to look. The finder wrote, without a source that holds: PAPER. The 10-Q names Nscale as the sole contracted tenant at NC-1 and records an initial $865M, 10-year service order billing since 15 Aug 2026. If Nscale cannot finance or pay, the NC-1 cash flow that services the new loan is at risk.",
+   "size": "$200M equals 42% of WhiteFiber's $304M market value (company tool). The $865M contract is about $86.5M a year (own arithmetic), against $96.9M trailing sales; not a reported share. Amortisation begins with the quarter ending 31 Mar 2027 at 2.5% of initial funding (8-K). Source: https://www.sec.gov/Archives/edgar/data/2042022/000121390026131969/ea0316357-8k_whitefiber.htm",
+   "against": "Morgan Stanley funded the loan after the Nscale pause was public (9\u201311 Dec). Billing has run since August; the pause involved Monarch in West Virginia, not Madison NC; Nscale's contract has not been reported as terminated.",
+   "settles": "2027-03-31 is the first WhiteFiber loan amortisation; February 2027 is the reported Anthropic\u2013Nscale financing deadline (second-hand, FT via TheStreet).",
+   "guess": "short"
+  },
+  "before": [],
+  "mission": 3757,
+  "lookup": null,
   "lead": null,
   "thesis": null
  },
