@@ -1,36 +1,38 @@
 {
- "at": "2026-12-31T04:03:45",
+ "at": "2026-12-31T04:33:45",
  "started": "2026-12-29T09:31:45",
  "code": "6e7d29c41a",
  "items_24h": {
   "notices/KR": 599,
-  "notices/HK": 280,
-  "news/consumer-heat": 195,
-  "news/supply-shocks": 150,
+  "notices/HK": 277,
+  "news/consumer-heat": 192,
+  "news/supply-shocks": 148,
   "notices/TW": 100,
-  "news/trade-rules": 94,
+  "news/trade-rules": 95,
   "notices/NORDIC": 89,
-  "news/oil-supply": 87,
-  "news/chips": 79,
-  "news/cyber": 74,
-  "news/Iran direct talks Vance": 71,
-  "news/recalls": 71,
+  "news/oil-supply": 83,
+  "news/chips": 81,
+  "news/cyber": 77,
+  "news/Iran direct talks Vance": 73,
+  "news/recalls": 70,
+  "news/animal-disease": 67,
   "news/RS Group data breach": 65,
-  "news/animal-disease": 65,
-  "news/FOMC December 9 hike": 62,
-  "news/datacenters": 59,
-  "gnews-oil": 56,
-  "gnews-roblox": 56,
+  "news/FOMC December 9 hike": 63,
+  "news/datacenters": 60,
+  "gnews-oil": 58,
+  "gnews-roblox": 57,
   "news/plant-outages": 56,
-  "web/www.nrg.com": 53,
+  "web/www.nrg.com": 56,
   "news/ebola": 51,
   "news/agreed-deals": 47,
+  "news/outbreaks": 47,
   "news/RS Group trading update": 46,
-  "news/outbreaks": 46,
-  "news/box-office": 43
+  "news/box-office": 45
  },
  "leads_24h": {
-  "analysis/reviewed": 20,
+  "analysis/new": 1,
+  "analysis/reviewed": 21,
+  "data/new": 1,
   "data/reviewed": 2,
   "evaluated/dismissed": 2,
   "evaluated/filtered": 10,
@@ -38,9 +40,7 @@
   "evaluated/watch": 6,
   "filing/reviewed": 5,
   "news/reviewed": 9,
-  "official/new": 1,
-  "official/reviewed": 153,
-  "recap_or_promo/new": 1,
+  "official/reviewed": 149,
   "recap_or_promo/reviewed": 24,
   "rumour/reviewed": 36,
   "witness/reviewed": 3
@@ -48,10 +48,10 @@
  "decisions_24h": {
   "armed": 6,
   "card_asked": 10,
-  "card_joined": 45,
-  "card_made": 200,
+  "card_joined": 51,
+  "card_made": 211,
   "card_read": 40,
-  "card_repeat": 11,
+  "card_repeat": 13,
   "dividend": 1,
   "emergency_check": 5,
   "evaluated": 48,
@@ -82,12 +82,12 @@
    1.085
   ],
   "dossier": [
-   246,
-   0.379
+   255,
+   0.404
   ],
   "evaluate": [
    48,
-   2.017
+   2.039
   ],
   "evaluate_emergency": [
    5,
@@ -98,12 +98,12 @@
    0.0
   ],
   "explore": [
-   2407,
-   4.914
+   2505,
+   5.126
   ],
   "explore_lookup": [
-   367,
-   0.718
+   379,
+   0.715
   ],
   "outsider": [
    12,
@@ -150,79 +150,80 @@
    0.09
   ],
   "triage": [
-   4947,
-   1.397
+   4946,
+   1.394
   ]
  },
  "items_1h": {
-  "notices/KR": 24,
-  "news/asx-movers": 14,
-  "news/consumer-heat": 9,
-  "news/Blaize private placement": 7,
-  "gnews-oil": 5,
-  "news/CoreWeave loan launch": 5,
-  "news/cyber": 5,
-  "news/oil-supply": 5,
-  "news/supply-shocks": 5,
-  "news/trade-rules": 5,
-  "news/CoreWeave equity offering": 4,
-  "news/RS Group data breach": 4,
+  "notices/KR": 15,
+  "news/trade-rules": 6,
+  "news/chips": 5,
+  "gnews-oil": 4,
+  "news/animal-disease": 4,
+  "news/consumer-heat": 4,
   "news/critical-minerals": 4,
-  "news/fda": 4,
-  "news/neocloud financing": 4,
-  "reuters-business": 4,
+  "news/cyber": 4,
+  "news/oil-supply": 4,
   "web/www.nrg.com": 4,
-  "news/animal-disease": 3,
-  "news/chips": 3,
-  "news/datacenters": 3,
-  "news/sellouts": 3,
-  "news/Araghchi negotiations Washington": 2,
+  "news/CoreWeave loan pricing": 3,
+  "news/fda": 3,
+  "news/freight": 3,
+  "reuters-business": 3,
   "news/CoreWeave bond yield": 2,
-  "news/CoreWeave bonds yield": 2,
-  "news/CoreWeave lease termination": 2
+  "news/CoreWeave lease termination": 2,
+  "news/FOMC December 9 hike": 2,
+  "news/Hormuz agreement Iran": 2,
+  "news/IREN financing": 2,
+  "news/Iran direct talks Vance": 2,
+  "news/Search: Nebius financing": 2,
+  "news/Strategy 8-K bitcoin sold": 2,
+  "news/agreed-deals": 2,
+  "news/biotech": 2,
+  "news/box-office": 2
  },
  "leads_1h": {
-  "official/new": 1,
-  "official/reviewed": 2,
-  "recap_or_promo/new": 1,
-  "recap_or_promo/reviewed": 2,
-  "rumour/reviewed": 1
+  "analysis/new": 1,
+  "analysis/reviewed": 1,
+  "data/new": 1,
+  "official/reviewed": 3,
+  "recap_or_promo/reviewed": 2
  },
  "decisions_1h": {
-  "card_joined": 1,
-  "card_made": 1,
+  "card_joined": 7,
+  "card_made": 19,
+  "card_repeat": 2,
   "evaluated": 2
  },
  "spend_1h": {
   "dossier": [
-   4,
-   0.004
+   18,
+   0.037
   ],
   "evaluate": [
    2,
-   0.049
+   0.093
   ],
   "explore": [
-   80,
-   0.127
+   199,
+   0.462
   ],
   "explore_lookup": [
-   15,
-   0.018
+   33,
+   0.03
   ],
   "triage": [
-   196,
-   0.055
+   145,
+   0.043
   ]
  },
- "untriaged": 2,
+ "untriaged": 0,
  "missions_24h": {
-  "done": 246
+  "done": 254
  },
- "missions_waiting": 7,
+ "missions_waiting": 0,
  "opus_queue": {
   "waiting": 3,
-  "oldest_hours": 2.1,
+  "oldest_hours": 2.6,
   "in_work": 0
  },
  "health": {
@@ -601,52 +602,51 @@
  ],
  "allowance_usd": {
   "day": 39.0,
-  "left": 32.67,
+  "left": 32.21,
   "readers": 11.7,
-  "explore": 8.77,
-  "evaluate": 3.21,
+  "explore": 8.39,
+  "evaluate": 3.14,
   "research": 6.1,
   "review": 1.16
  },
  "cards_24h": {
-  "made": 200,
+  "made": 211,
   "by": {
-   "free": 97,
-   "chain": 36,
-   "sweep": 9,
-   "link": 15,
+   "free": 103,
+   "sweep": 11,
+   "link": 16,
+   "chain": 38,
    "sonnet": 24,
    "event": 15,
    "security": 2,
    "theme": 2
   },
   "now": {
-   "read": 17,
-   "ready": 52,
    "out": 55,
-   "new": 62,
+   "read": 16,
+   "new": 77,
+   "ready": 53,
    "unread": 9,
-   "no order": 1,
-   "looking": 4
+   "no order": 1
   },
   "empty": {
-   "size": 42,
-   "source": 4,
+   "size": 41,
    "link": 32,
    "settles": 9,
+   "source": 3,
    "seen": 1
   },
-  "waiting": 99
+  "waiting": 98
  },
- "borrow_list": 19063,
+ "borrow_list": 19064,
  "borrow_lists_abroad": {
   "HK": 701,
-  "T": 435,
-  "AX": 197
+  "T": 388,
+  "AX": 198
  },
  "disk_free_gb": 88.2,
  "errors_since_start": {
-  "tradebot.collectors.rss:74 WARNING": 1832,
+  "tradebot.collectors.rss:74 WARNING": 1858,
   "tradebot.collectors._safe_page:327 WARNING": 42,
   "tradebot.telegram.listen_forever:487 ConnectError": 27,
   "tradebot.cash.flag:149 WARNING": 7,
