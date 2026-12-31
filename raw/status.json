@@ -1,68 +1,68 @@
 {
- "at": "2026-12-31T00:33:45",
+ "at": "2026-12-31T01:03:45",
  "started": "2026-12-29T09:31:45",
  "code": "6e7d29c41a",
  "items_24h": {
-  "notices/KR": 590,
-  "notices/HK": 279,
-  "news/consumer-heat": 184,
-  "news/supply-shocks": 132,
+  "notices/KR": 586,
+  "notices/HK": 280,
+  "news/consumer-heat": 186,
+  "news/supply-shocks": 138,
   "notices/TW": 100,
   "notices/NORDIC": 89,
-  "news/chips": 87,
-  "news/oil-supply": 85,
-  "news/trade-rules": 78,
-  "news/datacenters": 73,
-  "news/cyber": 72,
-  "news/recalls": 71,
+  "news/chips": 86,
+  "news/oil-supply": 84,
+  "news/trade-rules": 77,
+  "news/cyber": 73,
+  "news/datacenters": 72,
+  "news/recalls": 70,
+  "news/Iran direct talks Vance": 64,
   "news/animal-disease": 63,
-  "news/FOMC December 9 hike": 62,
-  "news/Iran direct talks Vance": 61,
-  "gnews-oil": 59,
-  "news/plant-outages": 59,
-  "news/ebola": 50,
-  "gnews-roblox": 47,
+  "gnews-oil": 62,
+  "news/FOMC December 9 hike": 61,
+  "news/plant-outages": 58,
+  "gnews-roblox": 57,
+  "news/ebola": 51,
   "news/agreed-deals": 44,
-  "news/collapses": 44,
   "news/outbreaks": 44,
   "news/Riot Platforms offering": 43,
-  "news/Trump Media offering": 42,
-  "notices/JP": 42
+  "news/collapses": 43,
+  "web/www.nrg.com": 43,
+  "news/Oracle OpenAI contract": 42
  },
  "leads_24h": {
-  "analysis/new": 1,
-  "analysis/reviewed": 18,
+  "analysis/new": 2,
+  "analysis/reviewed": 19,
   "data/reviewed": 2,
   "evaluated/dismissed": 2,
-  "evaluated/filtered": 8,
-  "evaluated/new": 8,
-  "evaluated/watch": 3,
+  "evaluated/filtered": 9,
+  "evaluated/new": 3,
+  "evaluated/watch": 4,
   "filing/reviewed": 5,
   "news/reviewed": 9,
-  "official/reviewed": 154,
-  "recap_or_promo/new": 1,
-  "recap_or_promo/reviewed": 19,
+  "official/reviewed": 156,
+  "recap_or_promo/reviewed": 20,
+  "rumour/new": 1,
   "rumour/reviewed": 32,
   "witness/reviewed": 3
  },
  "decisions_24h": {
-  "armed": 3,
+  "armed": 4,
   "card_asked": 10,
   "card_joined": 46,
-  "card_made": 191,
+  "card_made": 194,
   "card_read": 40,
-  "card_repeat": 7,
+  "card_repeat": 9,
   "diary_sent": 1,
   "dividend": 1,
   "emergency_check": 5,
   "evaluated": 48,
   "inbox_imported": 1,
-  "lead_dismissed": 5,
+  "lead_dismissed": 4,
   "looked_back": 9,
   "proposal_blocked": 15,
   "read_twice": 40,
-  "source_added": 14,
-  "thesis_opened": 18,
+  "source_added": 19,
+  "thesis_opened": 19,
   "watch_rechecked": 1
  },
  "spend_24h": {
@@ -70,17 +70,21 @@
    2,
    0.046
   ],
+  "check_promise": [
+   4,
+   0.003
+  ],
   "direct": [
    13,
-   1.287
+   1.294
   ],
   "direct_paper": [
    1,
    1.085
   ],
   "dossier": [
-   244,
-   0.376
+   243,
+   0.374
   ],
   "evaluate": [
    48,
@@ -95,12 +99,12 @@
    0.0
   ],
   "explore": [
-   2275,
-   4.492
+   2320,
+   4.718
   ],
   "explore_lookup": [
-   364,
-   0.764
+   368,
+   0.767
   ],
   "outsider": [
    12,
@@ -132,7 +136,7 @@
   ],
   "research": [
    8,
-   5.858
+   5.801
   ],
   "thesis_extract": [
    8,
@@ -143,96 +147,110 @@
    0.054
   ],
   "triage": [
-   4773,
-   1.351
+   4792,
+   1.356
   ]
  },
  "items_1h": {
-  "news/Iran direct talks Vance": 61,
-  "news/Iran seven conditions Hormuz": 26,
-  "news/supply-shocks": 8,
-  "notices/KR": 8,
-  "news/plant-outages": 6,
-  "news/price-spikes": 6,
-  "news/Blaize restatement": 5,
-  "news/Blaize restatement amount": 5,
-  "news/consumer-heat": 5,
-  "notices/HK": 5,
+  "news/Iran direct talks Vance": 64,
+  "news/Iran seven conditions Hormuz": 27,
+  "notices/KR": 13,
+  "gnews-roblox": 10,
+  "news/supply-shocks": 10,
+  "news/consumer-heat": 9,
+  "notices/HK": 7,
+  "news/Blaize restatement": 6,
+  "news/Blaize restatement amount": 6,
+  "news/Cycurion Streeterville": 6,
+  "news/Blaize reverse split": 5,
+  "web/www.nrg.com": 5,
   "news/Hormuz agreement Iran": 4,
-  "news/box-office": 4,
+  "news/agreed-deals": 4,
   "news/chips": 4,
-  "web/www.nrg.com": 4,
-  "news/Blaize reverse split": 3,
+  "news/plant-outages": 4,
+  "gnews-oil": 3,
+  "news/CoreWeave CDS": 3,
   "news/DHT fourth quarter 2026 results": 3,
-  "news/Riot Platforms offering": 3,
-  "news/agreed-deals": 3,
-  "news/neocloud financing": 3,
-  "news/recalls": 3,
-  "news/trade-rules": 3,
-  "news/Blaize 8-K": 2,
-  "news/CoreWeave CDS": 2,
-  "news/CoreWeave equity offering": 2,
-  "news/CoreWeave loan closes / funded": 2
+  "news/Hormuz reopen": 3,
+  "news/box-office": 3,
+  "news/cyber": 3,
+  "notices/FR": 3,
+  "news/Anthropic covered interest TeraWulf": 2,
+  "news/Blaize 8-K": 2
  },
  "leads_1h": {
-  "analysis/new": 1,
+  "analysis/new": 2,
   "analysis/reviewed": 1,
   "evaluated/watch": 1,
-  "official/reviewed": 2,
-  "recap_or_promo/new": 1
+  "official/reviewed": 4,
+  "recap_or_promo/reviewed": 1,
+  "rumour/new": 1
  },
  "decisions_1h": {
-  "armed": 1,
-  "card_joined": 2,
-  "card_made": 7,
+  "armed": 2,
+  "card_joined": 7,
+  "card_made": 20,
+  "card_repeat": 2,
   "evaluated": 2,
-  "lead_dismissed": 1,
-  "source_added": 4,
-  "thesis_opened": 1,
+  "lead_dismissed": 2,
+  "source_added": 9,
+  "thesis_opened": 2,
   "watch_rechecked": 1
  },
  "spend_1h": {
+  "check_promise": [
+   4,
+   0.003
+  ],
+  "direct": [
+   1,
+   0.11
+  ],
   "dossier": [
-   18,
-   0.016
+   28,
+   0.041
   ],
   "evaluate": [
    2,
-   0.058
+   0.096
   ],
   "explore": [
-   33,
-   0.059
+   209,
+   0.574
   ],
   "explore_lookup": [
-   67,
-   0.12
+   61,
+   0.115
+  ],
+  "outsider": [
+   1,
+   0.003
   ],
   "research": [
-   2,
-   1.113
+   4,
+   2.363
   ],
   "thesis_extract": [
-   2,
-   0.004
+   4,
+   0.009
   ],
   "thesis_rest": [
    1,
    0.023
   ],
   "triage": [
-   160,
-   0.046
+   178,
+   0.051
   ]
  },
- "untriaged": 0,
+ "untriaged": 6,
  "missions_24h": {
   "done": 243
  },
  "missions_waiting": 0,
  "opus_queue": {
-  "waiting": 8,
-  "oldest_hours": 11.6,
+  "waiting": 3,
+  "oldest_hours": 12.1,
   "in_work": 0
  },
  "health": {
@@ -482,6 +500,15 @@
    "p": 0.2,
    "move": 15.0,
    "source": "opus"
+  },
+  {
+   "id": 154,
+   "ticker": "CYCU",
+   "dir": "short",
+   "tier": "watch",
+   "p": 0.62,
+   "move": 35.0,
+   "source": "opus"
   }
  ],
  "proposals_open": [
@@ -584,37 +611,39 @@
  ],
  "allowance_usd": {
   "day": 39.0,
-  "left": 37.61,
+  "left": 35.54,
   "readers": 11.7,
-  "explore": 10.34,
-  "evaluate": 3.48,
-  "research": 9.0,
-  "review": 1.17
+  "explore": 9.61,
+  "evaluate": 3.41,
+  "research": 7.75,
+  "review": 1.16
  },
  "cards_24h": {
-  "made": 191,
+  "made": 194,
   "by": {
-   "free": 98,
+   "sonnet": 25,
+   "free": 95,
+   "link": 17,
+   "security": 3,
+   "sweep": 12,
    "chain": 30,
-   "security": 4,
-   "sonnet": 24,
-   "link": 15,
-   "sweep": 11,
-   "event": 9
+   "event": 10,
+   "theme": 2
   },
   "now": {
-   "ready": 48,
-   "read": 23,
-   "out": 52,
+   "ready": 45,
+   "out": 50,
+   "read": 20,
+   "new": 68,
    "unread": 8,
-   "new": 59,
-   "no order": 1
+   "no order": 1,
+   "looking": 2
   },
   "empty": {
-   "link": 31,
-   "size": 45,
-   "settles": 10,
+   "link": 27,
+   "size": 41,
    "source": 4,
+   "settles": 8,
    "seen": 1
   },
   "waiting": 89
@@ -627,8 +656,8 @@
  },
  "disk_free_gb": 88.3,
  "errors_since_start": {
-  "tradebot.collectors.rss:74 WARNING": 1688,
-  "tradebot.collectors._safe_page:327 WARNING": 37,
+  "tradebot.collectors.rss:74 WARNING": 1707,
+  "tradebot.collectors._safe_page:327 WARNING": 38,
   "tradebot.telegram.listen_forever:487 ConnectError": 25,
   "tradebot.cash.flag:149 WARNING": 7,
   "tradebot.facts.no_buy:175 WARNING": 7,
