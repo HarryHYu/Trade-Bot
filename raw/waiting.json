@@ -1,30 +1,5 @@
 [
  {
-  "id": 753,
-  "made": "2026-12-30 14:04:10.558978",
-  "ticker": "042660.KS",
-  "lean": "unclear",
-  "via": "free",
-  "surprise": 4,
-  "status": "ready",
-  "result": "",
-  "boxes": {
-   "what": "Hanwha Ocean stopped its Geoje shipyard for about nine hours on 28 Dec after a fatal fall, and the filing's 12.08 trillion won halted-segment figure is the yard's full-year 2025 revenue, not the value lost.",
-   "source": "DART filings 20261228800750, 20261229800819, 20261230800162 (DART pages closed to tools, not opened); press: https://www.newsworker.co.kr/news/articleView.html",
-   "seen": "2026-12-28",
-   "link": "OWN EVENT: the stop happened to Hanwha Ocean itself at its Geoje shipyard; the press reports the 12.08 trillion won figure as if it were the loss, which it is not.",
-   "size": "About 33.1bn won (about $24.8M) for one day of the yard's average revenue, from the 12.08 trillion won segment figure in the DART filing (press: https://www.newsworker.co.kr/news/articleView.html), dated 28 Dec; 0.22% of yearly sales ($11.3bn) and 0.2% of market value ($12.2bn), about 0.8 days of ordinary trading. Hanwha said only that there could be some disruption, with no figure.",
-   "against": "The stop lasted about nine hours and the yard restarted within about two days; shares rose 1.3% from 24 Dec to 30 Dec, so the market has not priced a loss.",
-   "settles": "2027-01-29 (estimated, not confirmed): Hanwha Ocean Q4 and full-year 2026 earnings release. Placeholder date; the real release could fall in late January or early February 2027. A weak test, since a one-day Geoje stop is unlikely to show as a separate line.",
-   "guess": "long"
-  },
-  "before": [],
-  "mission": 3681,
-  "lookup": 3718,
-  "lead": null,
-  "thesis": null
- },
- {
   "id": 764,
   "made": "2026-12-30 14:41:17.296265",
   "ticker": "TTE",
@@ -3145,6 +3120,30 @@
   "mission": 4186,
   "lookup": 4192,
   "lead": null,
+  "thesis": null
+ },
+ {
+  "id": 1159,
+  "made": "2027-01-01 12:01:45.764465",
+  "ticker": "GAIL.NS",
+  "lean": "short",
+  "via": "sonnet",
+  "surprise": 3,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "Petronet's Qatar force majeure (renewed 31 Dec 2026) plus QatarEnergy's cut of Petronet's 2027 supply by a third. GAIL takes 60% of Petronet's Qatar volume, about 1.5 MTPA of the 2.5 MTPA cut. The explorer estimates this at about $1.40bn a year, 8.2% of sales and 11% of market value, but that rests on an assumed $18/MMBtu and is likely overstated.",
+   "source": "https://www.thehindu.com/business/Economy/petronet-lng-declares-force-majeure-for-supplies-to-iocl-bpcl-and-gail/article71876467.ece",
+   "seen": "2026-12-31",
+   "link": "PAPER. The cut hits Petronet LNG, but a paper names GAIL's share of that contract. The Hindu says <https://www.thehindu.com/business/Economy/petronet-lng-declares-force-majeure-for-supplies-to-iocl-bpcl-and-gail/article71876467.ece> (31 Dec 2026): \"Supplies under the agreement are allocated among GAIL (60%), Indian Oil (30%) and BPCL (10%).\" MSN/Financial Express (14 Dec 2026), <https://www.msn.com/en-in/news/other/qatarenergy-to-slash-lng-supplies-to-petronet-by-a-third-in-2027/ar-AA2jxaUq>, gives the volume: the 7.5 million tonne annual contract falls to 5 million tonnes in 2027, a 2.5 Mt cut. The chain: QatarEnergy sells to Petronet; Petronet sells regasified LNG to its off-takers, GAIL among them. Less Petronet supply means less gas GAIL can sell, and less it must pay Petronet for. The force majeure notice was addressed to GAIL directly, which is why this is a contract tie rather tha",
+   "size": "NOT FOUND, looked in: The Hindu (31 Dec 2026); MSN/Financial Express (14 Dec 2026); own_store for Petronet and GAIL (last 30 days); company tool for GAIL.NS; who_depends_on \"Petronet LNG\". Blocked (403): Business Standard;. The finder wrote, without a source that holds: Gross value of GAIL's lost volume, about 1.5 Mt (60% of 2.5 Mt) a year. The tonnes-to-MMBtu factor (about 52 MMBtu per tonne) is a standard conversion used by the notes, not from a source. At the card's assumed $18/MMBtu: about $1.40bn, 8.2% of sales and 11% of market value (company tool, amount_usd",
+   "against": "Petronet says it is offsetting the loss by \"providing additional slots/regasification capacity\" to its off-takers, and it \"cannot estimate\" the material impact (Hindu, 31 Dec 2026). That is a company statement, not a denial, but it caps the loss. Petronet has asked QatarEnergy to restore full volumes once Hormuz normalises (MSN, 14 Dec 2026), so the buyer describes the cut as temporary, though no date is given. The $1.40bn and $2.1bn are gross, and GAIL would not pay for gas it never receives under the same contract, so the net effect on profit is smaller than either figure. No GAIL or Petronet paper found quantifies the margin.",
+   "settles": "PPAC data for January 2027, published by about 2027-02-25, shows India's LNG imports down year on year and GAIL's Q3 FY27 results (by 2027-02-14) show lower gas-marketing volumes."
+  },
+  "before": [],
+  "mission": null,
+  "lookup": 4203,
+  "lead": 3564,
   "thesis": null
  }
 ]
