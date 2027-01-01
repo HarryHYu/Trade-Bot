@@ -1,33 +1,33 @@
 {
- "at": "2027-01-01T03:33:45",
+ "at": "2027-01-01T04:03:45",
  "started": "2026-12-29T09:31:45",
  "code": "6e7d29c41a",
  "items_24h": {
   "notices/HK": 347,
-  "notices/KR": 234,
-  "news/consumer-heat": 176,
-  "news/supply-shocks": 164,
-  "news/trade-rules": 159,
-  "news/recalls": 122,
+  "notices/KR": 229,
+  "news/consumer-heat": 177,
+  "news/supply-shocks": 168,
+  "news/trade-rules": 156,
+  "news/recalls": 120,
   "notices/TW": 120,
   "news/oil-supply": 104,
   "news/critical-minerals": 97,
-  "news/cyber": 93,
-  "web/www.nrg.com": 92,
+  "news/cyber": 95,
+  "web/www.nrg.com": 93,
   "news/collapses": 89,
-  "news/Iran direct talks Vance": 83,
-  "gnews-oil": 82,
+  "news/Iran direct talks Vance": 84,
   "news/chips": 82,
+  "gnews-oil": 80,
   "news/closures": 72,
-  "news/plant-outages": 65,
+  "news/plant-outages": 66,
   "news/Iran seven conditions Hormuz": 62,
-  "news/Iran US agreement Qatar": 54,
+  "news/Iran US agreement Qatar": 56,
   "gnews-roblox": 51,
-  "news/Araghchi negotiations Washington": 48,
   "news/IREN at-the-market increase": 48,
   "news/sellouts": 48,
-  "news/box-office": 45,
-  "news/datacenters": 45
+  "news/Araghchi negotiations Washington": 47,
+  "news/datacenters": 46,
+  "news/box-office": 45
  },
  "leads_24h": {
   "analysis/reviewed": 20,
@@ -39,18 +39,18 @@
   "evaluated/new": 6,
   "filing/reviewed": 5,
   "news/reviewed": 5,
-  "official/reviewed": 162,
-  "recap_or_promo/reviewed": 33,
+  "official/reviewed": 161,
+  "recap_or_promo/reviewed": 31,
   "rumour/reviewed": 35,
   "witness/reviewed": 12
  },
  "decisions_24h": {
   "card_asked": 11,
-  "card_joined": 65,
-  "card_made": 253,
+  "card_joined": 64,
+  "card_made": 254,
   "card_read": 40,
   "card_repeat": 16,
-  "diary_sent": 1,
+  "diary_sent": 2,
   "emergency_check": 4,
   "evaluated": 45,
   "fast_lane": 1,
@@ -75,24 +75,28 @@
    1.121
   ],
   "dossier": [
-   274,
-   0.476
+   282,
+   0.481
   ],
   "evaluate": [
    45,
-   2.088
+   2.09
   ],
   "evaluate_emergency": [
    4,
    0.025
   ],
+  "evaluate_trigger": [
+   1,
+   0.0
+  ],
   "explore": [
-   2855,
-   5.894
+   2793,
+   5.79
   ],
   "explore_lookup": [
-   406,
-   0.798
+   445,
+   0.927
   ],
   "outsider": [
    9,
@@ -139,63 +143,80 @@
    0.014
   ],
   "triage": [
-   4868,
-   1.418
+   4871,
+   1.419
   ]
  },
  "items_1h": {
-  "news/IREN financing prepayment": 8,
-  "news/IREN Microsoft contract": 7,
-  "news/IREN financing data center loan": 6,
-  "news/Iran US ceasefire Qatar": 6,
-  "news/supply-shocks": 6,
-  "news/Hormuz reopen": 5,
-  "news/IREN at-the-market": 5,
-  "news/IREN financing": 5,
-  "web/www.nrg.com": 5,
-  "news/IREN proposed offering": 4,
-  "news/Iran US agreement Qatar": 4,
-  "news/oil-supply": 4,
-  "news/Affle Perion acquisition closing": 3,
-  "news/Perion Network Affle merger shareholder ": 3,
+  "news/IREN at-the-market": 10,
+  "news/Hormuz reopen": 8,
+  "news/supply-shocks": 7,
+  "news/Iran US agreement Qatar": 6,
+  "news/IREN Microsoft contract": 5,
+  "news/IREN financing prepayment": 5,
+  "news/oil-supply": 5,
+  "news/Blaize 8-K": 4,
+  "news/IREN financing": 4,
+  "news/Iran US ceasefire Qatar": 4,
+  "news/consumer-heat": 4,
+  "news/cyber": 4,
+  "web/www.nrg.com": 4,
+  "news/Iran Oman Hormuz talks": 3,
+  "news/UKMTO tanker Hormuz": 3,
   "news/UKMTO tanker struck Hormuz": 3,
-  "news/sellouts": 3,
-  "news/trade-rules": 3,
-  "news/IREN Microsoft financing": 2,
-  "news/Nscale financing": 2,
-  "news/UKMTO tanker struck": 2,
-  "news/box-office": 2,
-  "news/consumer-heat": 2,
+  "news/datacenters": 3,
+  "news/Hormuz reopen agreement Iran US": 2,
+  "news/Oman Iran Hormuz deal reached": 2,
+  "news/TeraWulf notes pricing": 2,
   "news/critical-minerals": 2,
+  "news/sellouts": 2,
   "news/strikes": 2,
+  "news/upgrades": 2,
   "gnews-roblox": 1
  },
  "leads_1h": {
-  "official/reviewed": 3,
-  "recap_or_promo/reviewed": 2
+  "official/reviewed": 2,
+  "recap_or_promo/reviewed": 1
  },
  "decisions_1h": {
-  "card_made": 1,
+  "card_made": 3,
+  "diary_sent": 1,
   "evaluated": 2
  },
  "spend_1h": {
+  "dossier": [
+   12,
+   0.009
+  ],
   "evaluate": [
    2,
    0.056
   ],
+  "evaluate_trigger": [
+   1,
+   0.0
+  ],
+  "explore": [
+   18,
+   0.023
+  ],
+  "explore_lookup": [
+   54,
+   0.146
+  ],
   "triage": [
-   132,
-   0.039
+   142,
+   0.043
   ]
  },
- "untriaged": 1,
+ "untriaged": 0,
  "missions_24h": {
-  "done": 272
+  "done": 280
  },
- "missions_waiting": 8,
+ "missions_waiting": 0,
  "opus_queue": {
   "waiting": 6,
-  "oldest_hours": 13.1,
+  "oldest_hours": 13.6,
   "in_work": 0
  },
  "health": {
@@ -533,46 +554,46 @@
  ],
  "allowance_usd": {
   "day": 17.26,
-  "left": 14.06,
+  "left": 13.83,
   "readers": 5.18,
-  "explore": 3.92,
-  "evaluate": 1.38,
+  "explore": 3.74,
+  "evaluate": 1.35,
   "research": 2.35,
   "review": 0.51
  },
  "cards_24h": {
-  "made": 253,
+  "made": 254,
   "by": {
-   "event": 18,
    "free": 130,
    "sweep": 12,
    "chain": 34,
    "link": 26,
-   "sonnet": 18,
+   "sonnet": 20,
    "theme": 8,
    "security": 3,
+   "event": 17,
    "paper": 4
   },
   "now": {
-   "out": 67,
-   "ready": 77,
-   "new": 73,
+   "ready": 80,
+   "new": 72,
    "read": 19,
+   "out": 67,
    "unread": 8,
    "no order": 1,
-   "looking": 8
+   "looking": 7
   },
   "empty": {
-   "link": 58,
-   "size": 73,
+   "link": 59,
+   "size": 74,
    "source": 8,
    "against": 2,
    "settles": 14,
    "seen": 2
   },
-  "waiting": 125
+  "waiting": 128
  },
- "borrow_list": 19093,
+ "borrow_list": 19098,
  "borrow_lists_abroad": {
   "HK": 707,
   "T": 398,
@@ -580,7 +601,7 @@
  },
  "disk_free_gb": 88.0,
  "errors_since_start": {
-  "tradebot.collectors.rss:74 WARNING": 2695,
+  "tradebot.collectors.rss:74 WARNING": 2702,
   "tradebot.collectors._safe_page:327 WARNING": 62,
   "tradebot.telegram.listen_forever:487 ConnectError": 39,
   "tradebot.cash.flag:149 WARNING": 14,
