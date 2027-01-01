@@ -1,31 +1,31 @@
 {
- "at": "2027-01-01T23:33:45",
- "started": "2026-12-29T09:31:45",
- "code": "6e7d29c41a",
+ "at": "2027-01-01T23:42:37",
+ "started": "2027-01-01T23:40:37",
+ "code": "1bf68f3de4",
  "items_24h": {
-  "news/consumer-heat": 168,
+  "news/consumer-heat": 167,
   "news/trade-rules": 128,
-  "news/supply-shocks": 119,
+  "news/supply-shocks": 117,
   "web/www.nrg.com": 93,
   "news/chips": 75,
   "news/cyber": 66,
-  "news/Iran US agreement Qatar": 64,
+  "news/Iran US agreement Qatar": 65,
   "news/oil-supply": 64,
-  "news/Iran Oman Hormuz talks": 60,
-  "news/Hormuz LNG tanker": 58,
-  "news/recalls": 58,
+  "news/Hormuz LNG tanker": 63,
+  "news/Iran Oman Hormuz talks": 61,
+  "news/recalls": 56,
   "notices/TW": 56,
   "news/collapses": 54,
-  "news/strikes": 53,
+  "news/strikes": 52,
   "news/box-office": 49,
   "news/datacenters": 48,
-  "news/Iran seven conditions Hormuz": 45,
   "news/IREN financing": 44,
+  "news/Iran seven conditions Hormuz": 44,
   "news/sellouts": 43,
   "news/critical-minerals": 41,
   "news/Iran US ceasefire Qatar": 40,
-  "news/closures": 40,
   "news/UKMTO tanker Hormuz": 39,
+  "news/closures": 39,
   "news/Hormuz agreement Iran": 37,
   "news/UKMTO tanker struck Hormuz": 37
  },
@@ -38,7 +38,7 @@
   "evaluated/filtered": 3,
   "evaluated/new": 1,
   "news/reviewed": 2,
-  "official/new": 5,
+  "official/new": 6,
   "official/reviewed": 52,
   "recap_or_promo/new": 3,
   "recap_or_promo/reviewed": 28,
@@ -117,62 +117,70 @@
    7,
    5.018
   ],
+  "selftest": [
+   7,
+   0.061
+  ],
   "thesis_extract": [
    7,
    0.016
   ],
   "triage": [
-   3307,
-   0.973
+   3302,
+   0.974
   ]
  },
  "items_1h": {
-  "news/activists": 11,
+  "news/activists": 13,
+  "gnews-oil": 7,
+  "news/Hormuz LNG tanker": 7,
   "news/Iran Oman Hormuz talks": 6,
   "news/DHT fourth quarter 2026 results": 4,
   "news/Hong Kong AI shares lock-up January 2027": 4,
   "news/collapses": 4,
-  "news/consumer-heat": 4,
   "news/datacenters": 4,
-  "news/trade-rules": 4,
   "web/www.nrg.com": 4,
   "news/Iran US ceasefire Qatar": 3,
   "news/UKMTO tanker Hormuz": 3,
   "news/UKMTO tanker struck Hormuz": 3,
-  "news/strikes": 3,
+  "news/consumer-heat": 3,
   "news/supply-shocks": 3,
+  "news/trade-rules": 3,
   "news/warnings": 3,
-  "gnews-roblox": 2,
-  "news/Hormuz LNG tanker": 2,
   "news/Hormuz agreement Iran": 2,
+  "news/Iran US agreement Qatar": 2,
   "news/Iran seven conditions Hormuz": 2,
   "news/Nscale financing": 2,
   "news/Nvidia 10-Q filed": 2,
   "news/Nvidia files 10-Q": 2,
+  "news/UKMTO tanker struck": 2,
   "news/White House Islamabad memorandum Iran": 2,
-  "news/critical-minerals": 2,
-  "news/diesel crack spread": 2
+  "news/oil-supply": 2
  },
  "leads_1h": {
   "data/new": 1,
-  "official/new": 1,
+  "official/new": 2,
   "recap_or_promo/new": 1
  },
  "decisions_1h": {},
  "spend_1h": {
+  "selftest": [
+   7,
+   0.061
+  ],
   "triage": [
-   123,
-   0.035
+   127,
+   0.037
   ]
  },
- "untriaged": 0,
+ "untriaged": 7,
  "missions_24h": {
   "done": 156
  },
  "missions_waiting": 5,
  "opus_queue": {
   "waiting": 1,
-  "oldest_hours": 3.1,
+  "oldest_hours": 3.3,
   "in_work": 0
  },
  "health": {
@@ -251,6 +259,7 @@
   "papers": 2811,
   "finds": 5
  },
+ "hunch": {},
  "scan": {
   "day": "2026-12-31",
   "tries": {
@@ -503,11 +512,12 @@
  ],
  "allowance_usd": {
   "day": 17.26,
-  "left": 0.74,
-  "readers": 0.74,
+  "left": 0.67,
+  "readers": 0.67,
   "explore": -0.24,
   "evaluate": 0.0,
-  "research": -0.55,
+  "research": -1.75,
+  "hunch": 0.0,
   "review": 0.0
  },
  "cards_24h": {
@@ -544,25 +554,11 @@
  "borrow_lists_abroad": {
   "HK": 305,
   "T": 393,
-  "AX": 197
+  "AX": "0 rows, whole, BHP/CBA/CSL/WBC/NAB/RIO/WES missing"
  },
- "disk_free_gb": 88.0,
+ "disk_free_gb": 88.1,
  "errors_since_start": {
-  "tradebot.collectors.rss:74 WARNING": 3235,
-  "tradebot.collectors._safe_page:327 WARNING": 78,
-  "tradebot.telegram.listen_forever:487 ConnectError": 44,
-  "tradebot.borrow.load:112 WARNING": 24,
-  "tradebot.cash.flag:149 WARNING": 14,
-  "tradebot.facts.no_buy:175 WARNING": 14,
-  "tradebot.filings.work:277 WARNING": 11,
-  "tradebot.notices.one:393 WARNING": 9,
-  "tradebot.earnings.calendar:67 ERROR": 8,
-  "apscheduler.scheduler._process_jobs:1199 WARNING": 5,
-  "tradebot.telegram.listen_forever:473 WARNING": 4,
-  "tradebot.telegram.listen_forever:487 ReadTimeout": 4,
-  "tradebot.filings.collect:292 WARNING": 3,
-  "tradebot.newspaper.paper:136 WARNING": 1,
-  "tradebot.brain.triage_pending:85 WARNING": 1,
-  "tradebot.evaluate.run:312 Unknown": 1
+  "tradebot.collectors.rss:74 WARNING": 7,
+  "tradebot.borrow.load:112 WARNING": 1
  }
 }
