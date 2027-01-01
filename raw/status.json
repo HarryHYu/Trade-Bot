@@ -1,36 +1,36 @@
 {
- "at": "2027-01-01T01:03:45",
+ "at": "2027-01-01T01:33:45",
  "started": "2026-12-29T09:31:45",
  "code": "6e7d29c41a",
  "items_24h": {
   "notices/HK": 347,
-  "notices/KR": 318,
-  "news/consumer-heat": 184,
-  "news/supply-shocks": 174,
-  "news/trade-rules": 157,
+  "notices/KR": 311,
+  "news/consumer-heat": 186,
+  "news/supply-shocks": 172,
+  "news/trade-rules": 164,
   "news/recalls": 122,
   "notices/TW": 120,
-  "news/oil-supply": 100,
-  "news/cyber": 99,
-  "news/critical-minerals": 97,
-  "news/RS Group data breach": 95,
-  "gnews-oil": 91,
-  "web/www.nrg.com": 91,
-  "news/collapses": 89,
+  "news/critical-minerals": 100,
+  "news/oil-supply": 99,
+  "news/cyber": 98,
+  "web/www.nrg.com": 92,
+  "gnews-oil": 89,
   "news/Iran direct talks Vance": 88,
+  "news/collapses": 88,
   "news/chips": 83,
   "news/closures": 69,
-  "news/plant-outages": 69,
-  "news/RS Group trading update": 61,
-  "news/Iran seven conditions Hormuz": 60,
+  "news/plant-outages": 68,
+  "news/Iran seven conditions Hormuz": 61,
   "gnews-roblox": 51,
   "news/Araghchi negotiations Washington": 51,
   "news/Iran US agreement Qatar": 50,
   "news/sellouts": 50,
-  "news/IREN at-the-market increase": 48
+  "news/IREN at-the-market increase": 48,
+  "news/box-office": 45,
+  "reuters-business": 44
  },
  "leads_24h": {
-  "analysis/reviewed": 22,
+  "analysis/reviewed": 21,
   "data/reviewed": 10,
   "emergency/dismissed": 1,
   "evaluated/dismissed": 5,
@@ -39,15 +39,15 @@
   "evaluated/new": 6,
   "filing/reviewed": 5,
   "news/reviewed": 5,
-  "official/reviewed": 161,
-  "recap_or_promo/reviewed": 33,
+  "official/reviewed": 160,
+  "recap_or_promo/new": 1,
+  "recap_or_promo/reviewed": 30,
   "rumour/reviewed": 37,
   "witness/reviewed": 12
  },
  "decisions_24h": {
-  "armed": 2,
   "card_asked": 11,
-  "card_joined": 66,
+  "card_joined": 67,
   "card_made": 270,
   "card_read": 40,
   "card_repeat": 18,
@@ -62,9 +62,8 @@
   "proposal_blocked": 11,
   "proposed": 2,
   "read_twice": 33,
-  "source_added": 10,
   "submitted": 1,
-  "thesis_opened": 15,
+  "thesis_opened": 13,
   "watch_rechecked": 1
  },
  "spend_24h": {
@@ -82,7 +81,7 @@
   ],
   "evaluate": [
    46,
-   2.154
+   2.149
   ],
   "evaluate_emergency": [
    4,
@@ -129,68 +128,60 @@
    0.358
   ],
   "research": [
-   7,
-   4.987
+   5,
+   3.399
   ],
   "research_fast": [
    1,
    0.581
   ],
   "thesis_extract": [
-   8,
-   0.018
-  ],
-  "thesis_numbers": [
-   1,
-   0.018
-  ],
-  "thesis_rest": [
-   1,
-   0.037
+   6,
+   0.014
   ],
   "triage": [
-   5075,
-   1.463
+   5003,
+   1.442
   ]
  },
  "items_1h": {
-  "gnews-roblox": 12,
-  "news/collapses": 12,
-  "news/trade-rules": 8,
-  "news/Iran seven conditions Hormuz": 6,
-  "news/consumer-heat": 6,
-  "news/closures": 5,
+  "news/trade-rules": 12,
+  "news/collapses": 10,
+  "news/consumer-heat": 5,
   "news/critical-minerals": 5,
-  "news/supply-shocks": 5,
-  "news/recalls": 4,
-  "web/www.nrg.com": 4,
-  "news/animal-disease": 3,
-  "news/oil-supply": 3,
-  "reuters-business": 3,
+  "web/www.nrg.com": 5,
+  "news/Iran Oman Hormuz talks": 4,
+  "news/animal-disease": 4,
+  "news/chips": 3,
   "evaluator": 2,
   "gnews-oil": 2,
   "news/Araghchi negotiations Washington": 2,
   "news/Hong Kong AI shares lock-up January 2027": 2,
   "news/Hormuz reopen": 2,
-  "news/IREN at-the-market": 2,
   "news/Iran US agreement Qatar": 2,
+  "news/Iran seven conditions Hormuz": 2,
+  "news/Micron guidance fiscal second quarter": 2,
   "news/Nscale financing closes": 2,
-  "news/Nvidia Taiwan export shipments": 2,
-  "news/Raylan Finance notes": 2,
-  "news/agreed-deals": 2,
-  "news/chips": 2
+  "news/UKMTO tanker struck Hormuz": 2,
+  "news/closures": 2,
+  "news/crop-weather": 2,
+  "news/cyber": 2,
+  "news/recalls": 2,
+  "news/Anthropic covered interest TeraWulf": 1,
+  "news/CoreWeave bond yield": 1,
+  "news/CoreWeave bonds yield": 1
  },
  "leads_1h": {
-  "evaluated/dismissed": 1,
   "evaluated/new": 2,
-  "official/reviewed": 3
+  "official/reviewed": 2,
+  "recap_or_promo/new": 1,
+  "rumour/reviewed": 2
  },
  "decisions_1h": {
   "card_joined": 4,
   "card_made": 11,
-  "evaluated": 1,
-  "lead_dismissed": 3,
-  "watch_rechecked": 1
+  "evaluated": 2,
+  "lead_dismissed": 1
  },
  "spend_1h": {
   "direct": [
@@ -198,46 +189,42 @@
    0.104
   ],
   "dossier": [
-   23,
-   0.03
+   12,
+   0.022
   ],
   "evaluate": [
-   1,
-   0.064
+   2,
+   0.091
   ],
   "explore": [
    157,
    0.345
-  ],
-  "explore_lookup": [
-   42,
-   0.193
   ],
   "outsider": [
    1,
    0.003
   ],
   "research": [
-   3,
-   2.131
+   1,
+   0.802
   ],
   "thesis_extract": [
-   3,
-   0.007
+   1,
+   0.003
   ],
   "triage": [
-   127,
-   0.037
+   118,
+   0.035
   ]
  },
- "untriaged": 2,
+ "untriaged": 0,
  "missions_24h": {
   "done": 288
  },
  "missions_waiting": 2,
  "opus_queue": {
   "waiting": 6,
-  "oldest_hours": 10.6,
+  "oldest_hours": 11.1,
   "in_work": 0
  },
  "health": {
@@ -299,7 +286,11 @@
   "news/web.pcc.gov.tw (tender search: \u570b\u9632\u90e8\u570b\u9632\u63a1\u8cfc\u5ba4,": "never",
   "web/interchange.puc.texas.gov": "never",
   "news/Kpler VLCC TD3C": "never",
-  "news/Nasdaq Reg SHO threshold list and tradin": "never"
+  "news/Nasdaq Reg SHO threshold list and tradin": "never",
+  "web/www.rsgroup.com": "never",
+  "news/EDGAR filings for CIK 2071778: https://w": "never",
+  "news/The 30 Dec ground-lease filing index: ht": "never",
+  "news/Fermi MUFG waiver": "never"
  },
  "newspaper": {
   "day": "2026-12-31",
@@ -312,8 +303,8 @@
  "scan": {
   "day": "2026-12-30",
   "tries": {
-   "2026-12-31": 4,
-   "next": "2026-12-31T20:16:45.990058-05:00",
+   "2026-12-31": 5,
+   "next": "2027-01-01T00:16:46.026947-05:00",
    "missing": 148
   },
   "stocks": 5403,
@@ -336,24 +327,6 @@
   "orders_to_make": {}
  },
  "theses_24h": [
-  {
-   "id": 155,
-   "ticker": "RS1.L",
-   "dir": "long",
-   "tier": "watch",
-   "p": 0.4,
-   "move": 6.0,
-   "source": "opus"
-  },
-  {
-   "id": 156,
-   "ticker": "FRMI",
-   "dir": "short",
-   "tier": "watch",
-   "p": 0.4,
-   "move": 25.0,
-   "source": "opus"
-  },
   {
    "id": 157,
    "ticker": "APLD",
@@ -588,10 +561,10 @@
  ],
  "allowance_usd": {
   "day": 17.26,
-  "left": 14.27,
+  "left": 14.23,
   "readers": 5.18,
   "explore": 3.92,
-  "evaluate": 1.49,
+  "evaluate": 1.46,
   "research": 2.35,
   "review": 0.51
  },
@@ -625,7 +598,7 @@
    "source": 5,
    "seen": 2
   },
-  "waiting": 117
+  "waiting": 116
  },
  "borrow_list": 19114,
  "borrow_lists_abroad": {
@@ -635,8 +608,8 @@
  },
  "disk_free_gb": 88.1,
  "errors_since_start": {
-  "tradebot.collectors.rss:74 WARNING": 2646,
-  "tradebot.collectors._safe_page:327 WARNING": 59,
+  "tradebot.collectors.rss:74 WARNING": 2655,
+  "tradebot.collectors._safe_page:327 WARNING": 60,
   "tradebot.telegram.listen_forever:487 ConnectError": 39,
   "tradebot.cash.flag:149 WARNING": 14,
   "tradebot.facts.no_buy:175 WARNING": 14,
@@ -644,8 +617,8 @@
   "tradebot.earnings.calendar:67 ERROR": 6,
   "apscheduler.scheduler._process_jobs:1199 WARNING": 5,
   "tradebot.notices.one:393 WARNING": 3,
-  "tradebot.telegram.listen_forever:473 WARNING": 2,
-  "tradebot.telegram.listen_forever:487 ReadTimeout": 2,
+  "tradebot.telegram.listen_forever:473 WARNING": 3,
+  "tradebot.telegram.listen_forever:487 ReadTimeout": 3,
   "tradebot.filings.collect:292 WARNING": 2,
   "tradebot.newspaper.paper:136 WARNING": 1,
   "tradebot.brain.triage_pending:85 WARNING": 1,
