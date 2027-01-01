@@ -1,33 +1,33 @@
 {
- "at": "2027-01-01T19:33:45",
+ "at": "2027-01-01T20:03:45",
  "started": "2026-12-29T09:31:45",
  "code": "6e7d29c41a",
  "items_24h": {
-  "news/consumer-heat": 164,
-  "news/trade-rules": 156,
+  "news/consumer-heat": 165,
+  "news/trade-rules": 151,
   "notices/TW": 140,
-  "news/supply-shocks": 131,
-  "web/www.nrg.com": 96,
-  "news/recalls": 93,
-  "news/chips": 86,
+  "news/supply-shocks": 135,
+  "web/www.nrg.com": 95,
+  "news/recalls": 91,
+  "news/chips": 83,
   "news/cyber": 71,
   "news/oil-supply": 68,
-  "news/Iran US agreement Qatar": 63,
+  "news/Iran US agreement Qatar": 62,
+  "news/collapses": 52,
   "news/Iran Oman Hormuz talks": 51,
-  "news/box-office": 49,
-  "news/collapses": 49,
-  "news/Hormuz LNG tanker": 47,
-  "news/strikes": 46,
-  "news/datacenters": 45,
-  "news/IREN financing": 44,
+  "news/box-office": 51,
+  "news/IREN financing": 49,
+  "news/Hormuz LNG tanker": 48,
+  "news/strikes": 48,
   "news/Iran seven conditions Hormuz": 44,
+  "news/datacenters": 44,
+  "news/UKMTO tanker Hormuz": 43,
   "news/sellouts": 43,
-  "news/UKMTO tanker Hormuz": 42,
   "news/critical-minerals": 42,
-  "gnews-oil": 41,
-  "news/CoreWeave loan pricing": 38,
-  "news/IREN at-the-market": 38,
-  "news/fda": 38
+  "news/UKMTO tanker struck Hormuz": 38,
+  "news/fda": 38,
+  "news/CoreWeave loan pricing": 37,
+  "news/IREN at-the-market": 37
  },
  "leads_24h": {
   "analysis/reviewed": 18,
@@ -38,20 +38,20 @@
   "evaluated/new": 3,
   "filing/reviewed": 4,
   "news/reviewed": 1,
-  "official/reviewed": 95,
+  "official/reviewed": 94,
   "recap_or_promo/reviewed": 30,
-  "rumour/reviewed": 21,
+  "rumour/reviewed": 19,
   "witness/reviewed": 3
  },
  "decisions_24h": {
   "card_asked": 16,
   "card_joined": 31,
-  "card_made": 106,
+  "card_made": 107,
   "card_read": 40,
   "card_repeat": 4,
   "diary_sent": 1,
   "emergency_check": 4,
-  "evaluated": 44,
+  "evaluated": 43,
   "fast_lane": 1,
   "lead_dismissed": 6,
   "looked_back": 4,
@@ -72,12 +72,12 @@
    0.959
   ],
   "dossier": [
-   172,
-   0.239
+   176,
+   0.243
   ],
   "evaluate": [
-   44,
-   1.61
+   43,
+   1.577
   ],
   "evaluate_emergency": [
    4,
@@ -88,12 +88,12 @@
    0.0
   ],
   "explore": [
-   1235,
-   2.656
+   1321,
+   2.767
   ],
   "explore_lookup": [
-   426,
-   1.069
+   439,
+   1.111
   ],
   "outsider": [
    10,
@@ -136,68 +136,74 @@
    0.013
   ],
   "triage": [
-   3576,
-   1.077
+   3567,
+   1.074
   ]
  },
  "items_1h": {
-  "news/datacenters": 15,
-  "news/consumer-heat": 8,
-  "news/supply-shocks": 8,
+  "news/datacenters": 14,
+  "news/consumer-heat": 9,
+  "news/supply-shocks": 9,
+  "news/IREN financing": 7,
   "gnews-roblox": 6,
-  "news/recalls": 5,
-  "news/Iran direct talks Vance": 4,
-  "news/box-office": 4,
-  "web/www.nrg.com": 4,
-  "news/CoreWeave equity offering": 3,
-  "news/IREN at-the-market": 3,
-  "news/Oman Iran Hormuz deal reached": 3,
-  "news/animal-disease": 3,
-  "news/outbreaks": 3,
-  "news/trade-rules": 3,
-  "news/war risk premium Hormuz falls": 3,
-  "news/Hormuz LNG tanker": 2,
-  "news/Hormuz agreement signed": 2,
-  "news/Hormuz reopen": 2,
-  "news/IREN Microsoft financing": 2,
-  "news/IREN financing": 2,
-  "news/Oracle bond offering": 2,
-  "news/Trump Media margin call": 2,
-  "news/fda": 2,
-  "news/plant-outages": 2,
-  "news/upgrades": 2
+  "news/box-office": 5,
+  "web/www.nrg.com": 5,
+  "news/recalls": 4,
+  "news/collapses": 3,
+  "news/plant-outages": 3,
+  "news/strikes": 3,
+  "news/CoreWeave equity offering": 2,
+  "news/CoreWeave loan pricing": 2,
+  "news/CoreWeave term loan priced": 2,
+  "news/IREN at-the-market": 2,
+  "news/IREN at-the-market increase": 2,
+  "news/IREN prices offering": 2,
+  "news/Iran direct talks Vance": 2,
+  "news/Nscale financing": 2,
+  "news/Nscale financing close": 2,
+  "news/Nvidia Taiwan export shipments": 2,
+  "news/UKMTO tanker Hormuz": 2,
+  "news/animal-disease": 2,
+  "news/cyber": 2,
+  "news/ebola": 2
  },
  "leads_1h": {
-  "analysis/reviewed": 1,
-  "official/reviewed": 2,
-  "rumour/reviewed": 3
+  "rumour/reviewed": 1
  },
  "decisions_1h": {
-  "card_made": 2,
-  "evaluated": 2
+  "card_made": 1,
+  "evaluated": 1
  },
  "spend_1h": {
-  "evaluate": [
-   2,
-   0.062
+  "dossier": [
+   6,
+   0.005
   ],
-  "outsider": [
+  "evaluate": [
    1,
-   0.003
+   0.029
+  ],
+  "explore": [
+   86,
+   0.111
+  ],
+  "explore_lookup": [
+   23,
+   0.065
   ],
   "triage": [
-   122,
-   0.034
+   133,
+   0.036
   ]
  },
  "untriaged": 0,
  "missions_24h": {
-  "done": 172
+  "done": 176
  },
- "missions_waiting": 17,
+ "missions_waiting": 5,
  "opus_queue": {
   "waiting": 3,
-  "oldest_hours": 18.6,
+  "oldest_hours": 19.1,
   "in_work": 0
  },
  "health": {
@@ -546,17 +552,17 @@
  ],
  "allowance_usd": {
   "day": 17.26,
-  "left": 4.16,
+  "left": 3.96,
   "readers": 1.64,
-  "explore": 0.67,
+  "explore": 0.49,
   "evaluate": 0.35,
   "research": 1.0,
   "review": 0.46
  },
  "cards_24h": {
-  "made": 106,
+  "made": 107,
   "by": {
-   "free": 48,
+   "free": 49,
    "theme": 5,
    "link": 9,
    "chain": 13,
@@ -567,23 +573,22 @@
    "paper": 1
   },
   "now": {
-   "out": 36,
-   "new": 19,
+   "out": 37,
+   "new": 20,
    "read": 17,
-   "ready": 25,
-   "unread": 3,
-   "no order": 2,
-   "looking": 4
+   "ready": 27,
+   "unread": 4,
+   "no order": 2
   },
   "empty": {
-   "size": 30,
-   "link": 28,
-   "settles": 4,
+   "size": 31,
+   "link": 30,
+   "settles": 5,
    "source": 4,
    "against": 2,
    "seen": 2
   },
-  "waiting": 104
+  "waiting": 106
  },
  "borrow_list": 18970,
  "borrow_lists_abroad": {
@@ -593,10 +598,10 @@
  },
  "disk_free_gb": 88.0,
  "errors_since_start": {
-  "tradebot.collectors.rss:74 WARNING": 3195,
-  "tradebot.collectors._safe_page:327 WARNING": 75,
+  "tradebot.collectors.rss:74 WARNING": 3198,
+  "tradebot.collectors._safe_page:327 WARNING": 76,
   "tradebot.telegram.listen_forever:487 ConnectError": 44,
-  "tradebot.borrow.load:112 WARNING": 16,
+  "tradebot.borrow.load:112 WARNING": 17,
   "tradebot.cash.flag:149 WARNING": 14,
   "tradebot.facts.no_buy:175 WARNING": 14,
   "tradebot.filings.work:277 WARNING": 11,
