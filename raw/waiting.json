@@ -1,58 +1,5 @@
 [
  {
-  "id": 712,
-  "made": "2026-12-30 08:40:54.950990",
-  "ticker": "JIOFIN.NS",
-  "lean": "unclear",
-  "via": "free",
-  "surprise": 3,
-  "status": "ready",
-  "result": "",
-  "boxes": {
-   "what": "Jio Payments Bank, a subsidiary, had a vendor-system incident in which \u20b93.63 crore was reported stolen; detected 19 December, disclosed 29-30 December 2026.",
-   "source": "NOT FOUND, nobody got to look",
-   "seen": "2026-12-26",
-   "link": "OWN EVENT: the incident happened at Jio Payments Bank, whose parent Jio Financial filed the disclosure; the notes do not give the ownership percentage. The vendor that runs the affected system is not identified, so no further link is shown.",
-   "size": "NOT FOUND, nobody got to look. The finder wrote, without a source that holds: \u20b93.63 crore, about $0.4m at an unchecked rate, about 0.07% of Jio Financial's roughly $565m sales; company says no material impact.",
-   "against": "The company itself says the incident had no material impact, and the amount is tiny against parent sales.",
-   "settles": "NOT FOUND, nobody got to look",
-   "guess": "short"
-  },
-  "before": [],
-  "mission": 3644,
-  "lookup": null,
-  "lead": null,
-  "thesis": null
- },
- {
-  "id": 713,
-  "made": "2026-12-30 08:41:33.102999",
-  "ticker": "AMZN",
-  "lean": "unclear",
-  "via": "link",
-  "surprise": 4,
-  "status": "ready",
-  "result": "",
-  "boxes": {
-   "what": "AWS excluded new AI-compute reservations (Capacity Blocks and Flexible Training Plans, launched on or after 1 Dec) from customers' negotiated discounts; the 72-GPU Rubin system lists at about $350,000 a week, so a 15% discount would be worth about $52,500 a week.",
-   "source": "https://thenextweb.com/news/aws-discounts-new-ai-chip-bookings-capacity-blocks",
-   "seen": "2026-12-28",
-   "link": "OWN EVENT: the discount exclusion applies to AWS's own pricing for new AI-compute reservations; size is small, so the link to AMZN earnings is weak.",
-   "size": "Not disclosed. The only figure is an illustrative example from https://thenextweb.com/news/aws-discounts-new-ai-chip-bookings-capacity-blocks (published 2026-12-29): about $52,500 a week per Vera Rubin system for a hypothetical 15% discount, not a reported amount. Annualised on that example, about $2.73 million a year, which is 0.00034% of Amazon's trailing twelve-month sales of $797 billion (company tool, 2026-12-30). Payment timing not stated. No shares sold, issued or freed.",
-   "against": "The exclusion covers only new reservations, not existing ones. Customer discounts are unknown and many buyers may pay list. The change is already widely covered (The Register, TNW and others).",
-   "settles": "none known",
-   "guess": "long",
-   "also": [
-    "GPU rental indices fell in December (H200 index reported down 25.7%) while AWS raised reserved AI-compute prices and Crusoe raised H100 rents 15%. https://www.ainvest.com/news/the-h200-rental-index-fell-25-point-7-percent-in-december-the-contracts-behind-ais-debt-fell-30-40-percent-2612/ 2026-12-28 (lean: unclear)"
-   ]
-  },
-  "before": [],
-  "mission": 3645,
-  "lookup": 3672,
-  "lead": null,
-  "thesis": null
- },
- {
   "id": 720,
   "made": "2026-12-30 09:38:42.543226",
   "ticker": "015760.KS",
@@ -1975,6 +1922,38 @@
   "thesis": null
  },
  {
+  "id": 986,
+  "made": "2026-12-31 12:56:59.700099",
+  "ticker": "PETRONET.NS",
+  "lean": "short",
+  "via": "sonnet",
+  "surprise": 4,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "Petronet renews force majeure on Qatari LNG supply",
+   "source": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQUVg5eFlOR1FiT3MzVzdVN0U3Q0ZuMlpxdERSZmt3Wng3S01FVkJPck5SSlFHMWdIeE90X21FcjlWRkgxMDdzbXBWSGZvWE5sT1R6MmlGY2JzTXQ3ZVh6OTRPdUtJVTFWWFVvUHZXLUN0blU4U1dpVDZrcnl1aHdycGYyWm9RYkFwcWN2R2hYbEkzNEFnSlp2SDN1TTVQYm0ta09FZk00bDYta1E2UVNHYWd3",
+   "seen": "2026-12-31",
+   "link": "OWN EVENT: QatarEnergy's force majeure and volume cut hit Petronet's supply, and Petronet passes the force majeure on to GAIL, IOCL and BPCL under their gas sale agreements.",
+   "size": "NOT FOUND, nobody got to look. The finder wrote, without a source that holds: The 2027 cut is 2.5 MTPA (7.5 to 5 MTPA); money at stake not found. Petronet market value $5.25bn and sales $3.55bn (to 2026-09-30) per company tool; no share sale or issue found.",
+   "against": "Rejected today as unproven: the flag gives no cargo volume or share of Petronet's sales. Close 337 on 2026-12-31 and no full session has traded since the 12:12 UTC publication.",
+   "settles": "Petronet's Q3 FY27 results or an exchange filing giving the Qatar volume shortfall in tonnes, by 2027-02-15.",
+   "also": [
+    "Petronet renews force majeure to QatarEnergy over delayed LNG cargoes https://news.google.com/rss/articles/CBMizgFBVV95cUxNSF9VejFnbHRVMDBxNzZJNzVQODJQVlpOU0tPYkJwYUVqXzJUcmtoZVotdUpQanUyYmtnQU1DdWtPTzNRekkzSHE5SFFEMXBzaDZUQ3gzNE9XUGo5NUhDSFNMLWNodE9xdmdhcHl3VUJzZ0VPenMwejV0OXprU1FURmRvX3p5cUFQcHRMWTBSWDlpM3FTS01PQmpEWExISXROcFQ3d0NHMGhBa2VSUF9jMEY3dGRTM2Qtb2pvSXRLeERiak9tX1ViMDROQjcyZw 2026-12-31 (lean: unclear)",
+    "Petronet LNG fresh force majeure notice on QatarEnergy tanker arrangements https://news.google.com/rss/articles/CBMi8wFBVV95cUxPQ1lMckVERk03bEJqUkZfNmF2YWRueUM1cUxVOWM0MHgtTE90RUUyVWM1eVBNQ0RjNTZhVEFZM3h0Qy1kcHFLZVF1X0F2b2ZwZHdIWEFoUHQwOEZXVnhSZ2FKdmZ4dzhTYl9CaEdYS2xqZ1Y0Wlo3WEZ3Rmd5WnAtOTdhOEVuNVdmWkhmZUt3cGhoZ3RXMWZJNjZLZzNMODA5aHpKMU1iMmtLVER5dktBbEswOGhCWnJ3UDRLM0VOWGJ6UEtVMERIZXZ4eWZTTFlZbEQ3dEhZXzg3bzQ5VWhPYmJmaXBRXzctSWExcEpSalZzbjQ 2026-12-31 (lean: short)",
+    "Petronet LNG re-issued its force majeure notice to QatarEnergy on 31 Dec and declared force majeure to GAIL, IOC and BPCL; the financial impact is not quantified. https://kalkinemedia.com/in/news/announcements/petronet-lng-nsepetronet-declares-force-majeure-on-qatarenergy-supplies-amid-strait-of-hormuz-disruptions 2026-12-31 (lean: short)",
+    "Petronet LNG renews force majeure on Qatar LNG cargoes over Hormuz disruption https://news.google.com/rss/articles/CBMixgFBVV95cUxPcS1weFlmWTA2eEFDVC1XRUl3WE9vLVZQd0MtVnR1a2ZneWZ2elQ5ZlRmTEZZcmgyZFRSa0k2SFdmY2NnREFSREt2M0tGZUlybVhXTFdUVFpLMXktLTI5Z09XdlFpbFRPWmUzRW9pMFNyUkQ1V3owN2dvcUViVWFzODFBRlBnd2o5RTZGQmpHbHhyZFFGNG9uT1MyWUF3OXFoUGNLbVQ5WEV6NmdQYW1zZ3RsNDBGTUNJQWpJbFdKRTJsbmxIT3c 2026-12-31 (lean: unclear)",
+    "Petronet's force majeure cascaded to GAIL, IOC and BPCL effective 31 Dec 2026, with no January 2027 delivery schedule from Qatar, after QatarEnergy cut its 2027 volume from 7.5 to about 5 MTPA. https://kalkinemedia.com/in/news/announcements/petronet-lng-nsepetronet-issues-force-majeure-on-qatarenergy-supplies-amid-strait-of-hormuz-disruptions 2026-12-31 (lean: short)",
+    "Qatar regained India's top LNG supplier position in December at nearly 40% of imports, and spot LNG is easing toward $20/MMBtu. https://www.tribuneindia.com/news/business/indias-gas-demand-may-recover-gradually-as-qatar-supplies-return-lng-prices-ease-report/ 2026-12-30 (lean: unclear)"
+   ]
+  },
+  "before": [],
+  "mission": null,
+  "lookup": null,
+  "lead": 3517,
+  "thesis": null
+ },
+ {
   "id": 992,
   "made": "2026-12-31 14:03:50.060594",
   "ticker": "FRO",
@@ -3355,6 +3334,31 @@
   "before": [],
   "mission": 4150,
   "lookup": 4152,
+  "lead": null,
+  "thesis": null
+ },
+ {
+  "id": 1150,
+  "made": "2027-01-01 08:41:59.896808",
+  "ticker": "SNAP",
+  "lean": "long",
+  "via": "free",
+  "surprise": 3,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "Snap's 30 Dec 2026 settlement with US state attorneys general is headlined as up to $500m, but the signed Exhibit 1 schedules eight payments totalling $337,380,734.97.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1564408/000119312526514090/d194242dex101.htm",
+   "seen": "2026-12-30",
+   "link": "OWN EVENT. Snap itself pays the settlement in eight instalments, starting with $42.4m due 30 days after the effective date. The $500m is a cap that shrinks by the share of any state that does not join (Section X.A.1); the roughly $163m gap is likely the share of the non-settling states Florida, Kansas, Louisiana, Utah and Arkansas, which is an inference from that clause, not a statement in the filing.",
+   "size": "$337.4m per the filing's schedule, 5.5% of Snap's twelve-month sales ($6.13bn) and 3.5% of its market value ($9.72bn), about 2.2 days of ordinary trading; first instalment $42.4m is about 0.4% of market value, paid from about 2027-03-03 (tool: company, amount_usd 337380735; source: https://www.sec.gov/Archives/edgar/data/1564408/000119312526514090/d194242dex101.htm).",
+   "against": "The $337m figure has been in a 31 Dec headline, so part of the gap is public; Snap's shares rose on the announcement and then fell 4.1% on 31 Dec; payments run over eight years so present value is lower; a parity clause (Section IX.C) could raise the total if Snap settles with other states on better terms within 12 months.",
+   "settles": "2027-02-01 when the agreement takes effect (Section I.BB); first $42.4m falls due within 30 days, about 2027-03-03. Watch how many non-suing states join.",
+   "guess": "long"
+  },
+  "before": [],
+  "mission": 4168,
+  "lookup": null,
   "lead": null,
   "thesis": null
  }
