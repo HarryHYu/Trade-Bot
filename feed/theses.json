@@ -7520,7 +7520,7 @@
   "p": 0.0,
   "move": 0.0,
   "horizon": 42,
-  "status": "open",
+  "status": "closed",
   "driver": "VLCC spot rate decline (Baltic TD3C) from the Hormuz-driven rate spike",
   "mechanism": "Spot VLCC rates fell sharply (TD3C down about 15% on the week to under WS686, roundtrip TCE about $717K/day, from about $1.05M/day on 4 Dec) as a shuttle tanker overhang and declining Hormuz and Gulf of Oman crude flows added tonnage. The note argues the rate unwind would pressure DHT and FRO, but Q4 is already booked at high rates, so the short is not taken now.",
   "checks": [
@@ -11150,6 +11150,402 @@
    "FBK discloses another large impaired borrower, raises the loss beyond the $49M exposure, or reports a broad rise in non-performing loans."
   ],
   "summary": "The after-tax loss of about $23M compares with roughly $105M of value lost since the filing, after a 17% slide in 20 sessions. Year-end selling pressure ends now. The main risk is that no wider loan review was disclosed.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 170,
+  "opened": "2027-01-01 07:26:06.131650",
+  "ticker": "GM",
+  "type": "US auto tariff relief",
+  "tier": "small",
+  "source": "readers",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.555,
+  "move": 3.2,
+  "horizon": 21,
+  "status": "open",
+  "driver": "Lower tariff rates for automakers expanding US production cut GM's import costs, as it has large announced US capacity investment.",
+  "mechanism": "The news broke after the last close, so it is untraded. GM has a multibillion tariff bill and US expansion plans, plus strong relative momentum. Risks are that rivals such as Toyota or Hyundai benefit more, and weak quarterly sales. / The story surfaced after the last close, so Monday is the first full session to react. GM imports heavily and is already adding US capacity. Strong relative strength helps; it sits near its high and some policy news may have leaked.",
+  "checks": [],
+  "catalysts": [
+   "2027-02-05: GM, or a broker note or major news outlet citing it, states that GM qualifies for the reduced rate or will have lower 2027 tariff costs, readable in Reuters, Automotive News or GM's earnings release."
+  ],
+  "kill": [
+   "The proclamation text or GM itself shows GM does not qualify, or that the relief mainly lowers costs for foreign rivals.",
+   "GM says the relief does not materially reduce its 2027 tariff bill, or the rule text limits it to new entrants or foreign makers."
+  ],
+  "summary": "The news broke after the last close, so it is untraded. GM has a multibillion tariff bill and US expansion plans, plus strong relative momentum. Risks are that rivals such as Toyota or Hyundai benefit more, and weak quarterly sales.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 171,
+  "opened": "2027-01-01 07:26:06.171481",
+  "ticker": "ORCL",
+  "type": "January loser rebound",
+  "tier": "small",
+  "source": "readers",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.555,
+  "move": 5.25,
+  "horizon": 10,
+  "status": "open",
+  "driver": "Year-end tax-loss selling in one of 2026's worst large caps ends, while the Broadcom loan story has already traded for two sessions.",
+  "mechanism": "The stock fell from 120 to 111 on light volume as loan, debt and tax-loss stories piled up. The loan was reported by December 30, so it is not new. Selling pressure should ease in January, though AI credit worries and 5.2% yields cap conviction. / The Broadcom loan story was public by December 30, so the market has had two sessions to react. Selling came on light volume with tax pressure ending. High yields, weak semiconductors and OpenAI credit worries limit the odds.",
+  "checks": [],
+  "catalysts": [
+   "2027-01-11: The 20 worst-performing S&P 500 stocks of 2026, equally weighted, beat the S&P 500 by at least 1 point from the December 31 close to the January 11 close, checkable from public price data."
+  ],
+  "kill": [
+   "The 2026 loser group lags the S&P 500 in early January, or Oracle announces new equity issuance or receives a credit downgrade to junk.",
+   "The basket of 2026's worst S&P 500 losers lags SPY over the first five January sessions, showing tax selling was not the pressure."
+  ],
+  "summary": "The stock fell from 120 to 111 on light volume as loan, debt and tax-loss stories piled up. The loan was reported by December 30, so it is not new. Selling pressure should ease in January, though AI credit worries and 5.2% yields cap conviction.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 172,
+  "opened": "2027-01-01 07:29:27.480753",
+  "ticker": "MGA",
+  "type": "Canada auto tariffs",
+  "tier": "small",
+  "source": "cards",
+  "direction": "short",
+  "opened_as": [
+   "small",
+   "short"
+  ],
+  "p": 0.59,
+  "move": 3.9,
+  "horizon": 11,
+  "status": "open",
+  "driver": "A new 35% US tariff on non-US content in Canadian core auto parts ends the USMCA exemption that protected Magna's Canadian plants.",
+  "mechanism": "The shares had recovered from 57.4 on hopes of delay. The signed action now covers parts, not just cars. A 1% fall on half the usual volume suggests little is priced. Pass-through to carmakers and US content limit the damage.",
+  "checks": [],
+  "catalysts": [
+   "2027-01-22: Commerce publishes a Federal Register notice putting the 35% tariff on Canadian core auto parts into effect, with USMCA-compliant parts charged on their non-US content and no general exemption."
+  ],
+  "kill": [
+   "The White House or Commerce suspends the parts tariff or exempts USMCA parts, or Magna states its exposure is immaterial or fully recovered from customers.",
+   "The White House or Commerce postpones the parts tariff, exempts USMCA parts again, or announces a Canada auto deal; or Magna says its exposure is immaterial."
+  ],
+  "summary": "The shares had recovered from 57.4 on hopes of delay. The signed action now covers parts, not just cars. A 1% fall on half the usual volume suggests little is priced. Pass-through to carmakers and US content limit the damage.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 173,
+  "opened": "2027-01-01 13:40:59.960287",
+  "ticker": "ASTS",
+  "type": "tax-loss rebound",
+  "tier": "small",
+  "source": "readers",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.54,
+  "move": 11.0,
+  "horizon": 11,
+  "status": "open",
+  "driver": "Year-end tax-loss selling in a stock down about 66% in 2026 ends, letting beaten-down space and growth names bounce.",
+  "mechanism": "The shipment news is stale, but the stock has given back its whole carrier-deal rally on fading volume and sits near its low. Forced selling ends with the year. Dilution and SpaceX competition cap the odds. / The stock has given back its carrier-deal rally and sits just above the 22.98 low after heavy public bad news. Tax selling pressure should lift in January. SpaceX competition, dilution risk and weak risk appetite keep the edge small.",
+  "checks": [],
+  "catalysts": [
+   "2027-01-08: US small and mid caps that fell over 50% in 2026, as an equal-weighted group, beat the S&P 500 by at least 3 points over the first five January sessions, checkable from public prices."
+  ],
+  "kill": [
+   "The group of big 2026 losers lags the S&P 500 in the first January week, or AST files a new share or convertible offering.",
+   "AST postpones its next launch or sells new stock, or 2026's other heavily sold space losers keep lagging SPY through mid-January."
+  ],
+  "summary": "The shipment news is stale, but the stock has given back its whole carrier-deal rally on fading volume and sits near its low. Forced selling ends with the year. Dilution and SpaceX competition cap the odds.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 174,
+  "opened": "2027-01-01 13:41:00.013670",
+  "ticker": "CCJ",
+  "type": "uranium new-year rebound",
+  "tier": "small",
+  "source": "readers",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.545,
+  "move": 4.35,
+  "horizon": 14,
+  "status": "open",
+  "driver": "Year-end tax-loss selling ends in a stock down about half from its January high, while the long-term uranium price holds at US$99.",
+  "mechanism": "The US$99 print is a hold, not news. The setup is a 2026 loser that has based at 62-68 since early December, with firm contract prices and tax selling finished. High yields and weak AI sentiment limit the edge. / The $99 print is routine and only supportive. The better case is a depressed 2026 loser that has stabilised above its November low, with selling pressure easing and uranium funds often buying in January. Weak AI sentiment is the main risk.",
+  "checks": [],
+  "catalysts": [
+   "2027-01-15: Uranium miners that fell in 2026 rebound as a group: the URNM ETF beats SPY by at least 2 points from the December 31 close to the January 15 close, readable in public price data."
+  ],
+  "kill": [
+   "URNM lags SPY through mid-January, or UxC or TradeTech reports a lower long-term uranium price.",
+   "Cameco's published January spot or long-term uranium price falls from December, or Cameco cuts its 2027 delivery or production outlook."
+  ],
+  "summary": "The US$99 print is a hold, not news. The setup is a 2026 loser that has based at 62-68 since early December, with firm contract prices and tax selling finished. High yields and weak AI sentiment limit the edge.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 175,
+  "opened": "2027-01-01 13:42:25.816876",
+  "ticker": "AMKR",
+  "type": "year-end tax-loss rebound",
+  "tier": "small",
+  "source": "cards",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.55,
+  "move": 7.5,
+  "horizon": 10,
+  "status": "open",
+  "driver": "Year-end tax-loss and window-dressing selling ends in a chip stock down 45% in 60 sessions; the Gwangju contract itself is known capex.",
+  "mechanism": "The plant contract is immaterial news. Amkor closed the year near its 52-week low, still profitable, with $1.6bn cash and a reported China stake sale as a possible catalyst. Early January often relieves such losers, though chip sentiment is weak.",
+  "checks": [],
+  "catalysts": [
+   "2027-01-08: US chip stocks that fell most in the fourth quarter of 2026 (bottom fifth of SOX members and mid-cap peers) beat SMH on average from 4 to 8 January, as seen in public daily closing prices."
+  ],
+  "kill": [
+   "The fourth quarter's worst chip stocks lag SMH as a group from 4 to 8 January, or Amkor or a major customer cuts first-quarter guidance.",
+   "The group of chip stocks down over 40% trails SMH over the first five January sessions, or Amkor or a major customer publishes a cut to its outlook."
+  ],
+  "summary": "The plant contract is immaterial news. Amkor closed the year near its 52-week low, still profitable, with $1.6bn cash and a reported China stake sale as a possible catalyst. Early January often relieves such losers, though chip sentiment is weak.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 176,
+  "opened": "2027-01-01 13:44:35.989160",
+  "ticker": "NRG",
+  "type": "AI power demand",
+  "tier": "small",
+  "source": "cards",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.56,
+  "move": 4.5,
+  "horizon": 17,
+  "status": "open",
+  "driver": "A $1B accelerated buyback due within days, plus a signed hyperscaler PPA, meets a stock sold down into year-end.",
+  "mechanism": "The PPA adds about $500M of EBITDA, yet the stock is below its pre-news close. The buyback is about 4.5% of market value and had not started. Year-end selling of a big 2026 loser should also fade.",
+  "checks": [],
+  "catalysts": [
+   "2027-01-22: NRG files an 8-K or issues a release saying it has signed and started the roughly $1B accelerated share repurchase, with the initial share delivery stated; readable on SEC EDGAR."
+  ],
+  "kill": [
+   "NRG says the accelerated buyback is postponed, reduced or dependent on the LS Power sale closing later.",
+   "NRG says the accelerated buyback is postponed, reduced or cancelled, or that the LS Power transaction funding it is delayed."
+  ],
+  "summary": "The PPA adds about $500M of EBITDA, yet the stock is below its pre-news close. The buyback is about 4.5% of market value and had not started. Year-end selling of a big 2026 loser should also fade.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 177,
+  "opened": "2027-01-01 13:44:36.004011",
+  "ticker": "XEL",
+  "type": "AI power demand",
+  "tier": "small",
+  "source": "cards",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.56,
+  "move": 1.75,
+  "horizon": 21,
+  "status": "open",
+  "driver": "Signed 20-year, 4,400 MW hyperscaler agreement adds about $8B of capital on top of the $70B plan, lifting rate-base growth.",
+  "mechanism": "The $8B is about 11% on top of a plan that excludes future large loads, yet the stock closed down 0.4% in thin holiday trade. Estimate revisions may follow. High yields, equity funding, pending approval and unknown timing limit the gain.",
+  "checks": [],
+  "catalysts": [
+   "2027-02-11: Xcel's fourth-quarter results release or slides, on its investor site or in an 8-K, show 2027-2031 capital spending above the $70B base plan, explicitly including generation for this hyperscaler agreement."
+  ],
+  "kill": [
+   "Xcel states that most of the $8B is spent after 2031, or the customer withdraws, or regulators reject the agreement's terms.",
+   "Xcel's 8-K or earnings call says the $8B is mostly post-2031, already in the plan, or funded mainly by new shares."
+  ],
+  "summary": "The $8B is about 11% on top of a plan that excludes future large loads, yet the stock closed down 0.4% in thin holiday trade. Estimate revisions may follow. High yields, equity funding, pending approval and unknown timing limit the gain.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 178,
+  "opened": "2027-01-01 17:10:56.272974",
+  "ticker": "TSM",
+  "type": "AI chip demand",
+  "tier": "small",
+  "source": "readers",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.55,
+  "move": 4.65,
+  "horizon": 13,
+  "status": "open",
+  "driver": "December sales and the January 14 earnings call should confirm AI demand, pricing power and higher 2027 capex after a steep derating.",
+  "mechanism": "The price-hike news is old, but the ADR is down 30% in 60 sessions while reported capex and pricing point upward. Monthly sales and earnings are due within two weeks, favoring a pre-results recovery. Weak semiconductor momentum is the main risk. / The wafer-price and Goldman news is stale. The case is a 30% drop in 60 sessions, holding above the mid-December low, year-end selling finished and two company catalysts close. Weak semiconductor momentum and rising yields keep the odds modest.",
+  "checks": [],
+  "catalysts": [
+   "2027-01-15: On its fourth-quarter call, expected January 14, TSMC guides 2027 capital spending to a midpoint of at least $75 billion and forecasts another year of strong dollar revenue growth; readable on its investor-relations site."
+  ],
+  "kill": [
+   "TSMC guides 2027 capex below $70 billion, forecasts first-quarter revenue below consensus, or says AI customers are cutting or delaying orders.",
+   "TSMC guides 2027 dollar revenue growth below 25%, or sets capex well under $70B citing softer AI customer demand."
+  ],
+  "summary": "The price-hike news is old, but the ADR is down 30% in 60 sessions while reported capex and pricing point upward. Monthly sales and earnings are due within two weeks, favoring a pre-results recovery. Weak semiconductor momentum is the main risk.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 179,
+  "opened": "2027-01-01 17:12:17.459355",
+  "ticker": "ORCL",
+  "type": "tax-loss rebound",
+  "tier": "small",
+  "source": "cards",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.55,
+  "move": 6.0,
+  "horizon": 10,
+  "status": "open",
+  "driver": "Year-end tax-loss selling in a heavily sold 2026 loser ends, after the supplier-loan story was already public and traded.",
+  "mechanism": "The loan was in the 15 December 10-Q, and the stock has since fallen from 121 to 111. Tax-motivated supply stops with the new year. Against it: semiconductors are weak, yields are 5.2%, and light volume does not prove forced selling.",
+  "checks": [],
+  "catalysts": [
+   "2027-01-08: The 20 worst-performing S&P 500 stocks of 2026, equally weighted, beat SPY by at least 1 point from the 31 December close to the 8 January close, checkable from public closing prices."
+  ],
+  "kill": [
+   "The basket of 2026's worst S&P 500 losers trails SPY through 8 January, showing that tax selling was not what weighed on these shares.",
+   "The 20 worst S&P 500 stocks of 2026 as a group match or lag RSP from 31 December to 8 January, showing no relief from tax selling."
+  ],
+  "summary": "The loan was in the 15 December 10-Q, and the stock has since fallen from 121 to 111. Tax-motivated supply stops with the new year. Against it: semiconductors are weak, yields are 5.2%, and light volume does not prove forced selling.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 180,
+  "opened": "2027-01-01 17:14:37.470236",
+  "ticker": "MU",
+  "type": "memory oversold rebound",
+  "tier": "small",
+  "source": "cards",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.56,
+  "move": 7.5,
+  "horizon": 10,
+  "status": "open",
+  "driver": "Nine straight losses on a CXMT listing change that moves no money, while contract DRAM prices are largely flat and earnings are at a record.",
+  "mechanism": "The stock is down 21% in nine sessions on a list removal that is not a purchase. It trades near four times annualised earnings. Year-end selling ends and Samsung's early-January figures could help. The 9.8% DDR5 chip price drop is the real risk.",
+  "checks": [],
+  "catalysts": [
+   "2027-01-12: Samsung Electronics publishes preliminary fourth-quarter 2026 operating profit above the analyst consensus quoted by Reuters or Yonhap that day, driven by memory prices."
+  ],
+  "kill": [
+   "Samsung's preliminary profit falls short because of memory, or TrendForce forecasts falling first-quarter conventional DRAM contract prices.",
+   "Samsung's preliminary profit misses consensus because of memory, or TrendForce lowers its first-quarter 2027 conventional DRAM contract forecast to flat or falling."
+  ],
+  "summary": "The stock is down 21% in nine sessions on a list removal that is not a purchase. It trades near four times annualised earnings. Year-end selling ends and Samsung's early-January figures could help. The 9.8% DDR5 chip price drop is the real risk.",
+  "outcome": null,
+  "failed_check": null,
+  "diligence": null,
+  "cap_reasons": null,
+  "note": ""
+ },
+ {
+  "id": 181,
+  "opened": "2027-01-01 21:50:55.023323",
+  "ticker": "2474.TW",
+  "type": "single company",
+  "tier": "small",
+  "source": "readers",
+  "direction": "long",
+  "opened_as": [
+   "small",
+   "long"
+  ],
+  "p": 0.555,
+  "move": 2.8,
+  "horizon": 14,
+  "status": "open",
+  "driver": "Catcher's own share repurchases, above NT$300 million by December 28, give steady demand in a thinly traded, cash-rich, low-beta stock.",
+  "mechanism": "The guarantee filing is routine and has no value as a signal. The buyback matters more: turnover is only about $15M a day, volume is up and the stock is beating the index. US chip weakness could hurt the TAIEX more than Catcher. / The guarantee filing is routine. The buyback is the real driver: it is sizeable against roughly NT$500 million of daily turnover, and volume is elevated. Low beta helps if weak US chips drag the index. The recent 8.7% gain limits the edge.",
+  "checks": [],
+  "catalysts": [
+   "2027-01-29: Catcher files a further buyback notice on Taiwan's MOPS site showing cumulative repurchases of at least NT$600 million, or a completion report showing most of the planned shares bought."
+  ],
+  "kill": [
+   "Catcher's MOPS filings show the programme ended or expired with little bought after December 28.",
+   "Catcher ends or completes the buyback early with little further buying, or files no additional repurchase notice by late January."
+  ],
+  "summary": "The guarantee filing is routine and has no value as a signal. The buyback matters more: turnover is only about $15M a day, volume is up and the stock is beating the index. US chip weakness could hurt the TAIEX more than Catcher.",
   "outcome": null,
   "failed_check": null,
   "diligence": null,
