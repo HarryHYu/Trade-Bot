@@ -836,13 +836,16 @@ def _no_price(n: int) -> list[str]:
     return [f"- {n} older ideas not counted: Yahoo has no price for them (often bought up or bankrupt, so look at them by hand)"] if n else []
 
 
+SLOW = "hunch"           # bets for months: ten sessions say nothing about them (hunch.line counts them against the index for as long as they are held)
+
+
 def source_summary(today: str | None = None) -> str:
     """Directional hit rate and average edge of ideas over their ten sessions, split by who produced them (sonnet shortlist, opus thesis, manual)."""
     today = today or _today()
     groups: dict[str, list[tuple[dict[str, Any], dict[str, Any]]]] = {}
     lost = 0
     for lead in load("leads"):
-        if not sign_of(lead) or lead["stance"] == "rejected":
+        if not sign_of(lead) or lead["stance"] == "rejected" or lead.get("source") == SLOW:
             continue
         try:
             s = _lead_score(lead, today)
@@ -860,7 +863,7 @@ def picked_or_not(today: str, enough: int = 20, settled: bool = False) -> list[s
     for lead in sorted(load("leads"), key=lambda x: x["flagged"]):
         kept = lead["stance"] != "rejected" and lead.get("tier") != "watch"          # Opus's "watch" is not bought: until 29 December 2026 such ideas stood here as thrown away. Sonnet's picks are called watch_long too, and have no tier
         side = sign_of(lead) * (-1 if lead["stance"] == "rejected" else 1)
-        if not side:
+        if not side or lead.get("source") == SLOW:
             continue
         if case := cases.get((lead["ticker"], side)):
             if (dt.date.fromisoformat(lead["flagged"]) - dt.date.fromisoformat(case[0])).days <= 3 and (kept or lead.get("tier") == "watch" or lead.get("stage") in ("claude_code", "opus", "risk")):

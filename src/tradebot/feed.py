@@ -16,7 +16,7 @@ from typing import Any
 import httpx
 from sqlalchemy import func
 
-from . import ledger, lookback, newspaper, scoreboard
+from . import hunch, ledger, lookback, newspaper, scoreboard
 from .config import get_settings
 from .db import ApiUsage, ArmedOrder, Card, Decision, Lead, Mission, Proposal, Thesis, kv_get, rules_todo, select, session, utcnow
 
@@ -76,7 +76,7 @@ def bundle(days: int = 30) -> dict[str, str | bytes]:
     files["scoreboard.md"] = scoreboard.summary() + "\n"
     with session() as db:
         files["movers.json"] = _j(json.loads(kv_get(db, "scan_movers") or "{}"))      # the last session's biggest moves, and whether we had a lead on them
-    for name in ("trades", "predictions", "leads", "reads", "equity", newspaper.FILE):
+    for name in ("trades", "predictions", "leads", "reads", "equity", newspaper.FILE, hunch.FILE):
         files[f"ledger/{name}.json"] = _j(ledger.load(name))
     daily = Path(ledger._dir()) / "DAILY.md"
     if daily.exists():
@@ -331,6 +331,7 @@ def status() -> dict[str, Any]:
         out["health"] = json.loads(kv_get(db, "health", "{}"))
         out["sources_that_bring_nothing"] = health.never()
         out["newspaper"] = json.loads(kv_get(db, newspaper.KEY, "{}"))
+        out["hunch"] = json.loads(kv_get(db, hunch.KEY, "{}"))
         size = lambda key: len(json.loads(kv_get(db, key, "null")) or [])
         out["scan"] = {"day": kv_get(db, "scan_day"), "tries": json.loads(kv_get(db, "scan_tries", "{}")), "stocks": (json.loads(kv_get(db, "scan_movers", "null")) or {}).get("stocks"),
                        "halted_last_month": size("scan_halts"), "doubled_last_month": size("scan_doubled"), "filings_on_file": size("newshares_seen"),

@@ -7,6 +7,7 @@ import logging
 import re
 import threading
 import time
+import urllib.parse
 from collections.abc import Callable
 from typing import Any
 
@@ -147,12 +148,72 @@ def developers(where: str = "") -> str:
     return "\n".join(out)
 
 
+def interest(where: str = "") -> str:
+    """How many people looked a thing up, month by month over two years. One day's list shows what is loud today; whether a toy or a game has been growing since spring only shows here."""
+    m = re.fullmatch(r"(?s)([A-Za-z]{2,3}):(.+)", where.strip())          # "Star Wars: Andor" is a title, "ja:ちいかわ" has its language in front
+    lang, title = (m[1].lower(), m[2]) if m else ("en", where)
+    title = title.strip().replace(" ", "_")
+    if not title:
+        raise LookupError("say which page: where = Labubu, or ja:ちいかわ")
+    now = dt.datetime.now(dt.UTC).date()
+    url = f"https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/{lang}.wikipedia/all-access/user/{urllib.parse.quote(title[:1].upper() + title[1:], safe='')}/daily/{now - dt.timedelta(days=760):%Y%m%d}/{now:%Y%m%d}"
+    try:
+        days = {i["timestamp"][:8]: i["views"] for i in _get(url).json()["items"]}
+    except httpx.HTTPStatusError as e:
+        if e.response.status_code != 404:
+            raise
+        return f"{lang}.wikipedia has no page called '{title}', or nobody opened it: try another spelling, the maker's name or another language. That says nothing about the thing itself."
+    months: dict[str, list[int]] = {}
+    for d, v in sorted(days.items()):
+        months.setdefault(f"{d[:4]}-{d[4:6]}", []).append(v)
+    return f"{lang}.wikipedia, '{title}', views a day on average, by month (the last one is not over): " + ", ".join(f"{m} {sum(v) / len(v):,.0f}" for m, v in months.items())
+
+
+CPC = "https://ftp.cpc.ncep.noaa.gov/htdocs/degree_days/weighted/"
+
+
+def _us_days(path: str) -> dict[str, float]:
+    rows = [x.strip().split("|") for x in _get(CPC + path).text.splitlines() if "|" in x]
+    head, us = (next(r for r in rows if r[0] == name) for name in ("Region", "CONUS"))
+    return {d: float(v) for d, v in zip(head[1:], us[1:], strict=False) if d.isdigit() and v.strip()}
+
+
+def weather(where: str = "") -> str:
+    """The American weather agency's own seven days ahead, weighted by where gas is burned for heating (in summer by where people live, for cooling), against normal and against its forecast of five days ago."""
+    today = dt.datetime.now(dt.UTC).date()
+    what = "UtilityGas.Heating" if today.month in (10, 11, 12, 1, 2, 3, 4) else "Population.Cooling"
+    normal = _us_days(f"daily_data/climatology/1981-2010/{what}.txt")
+    usual = lambda d: normal.get(d[4:], normal.get("0228", 0.0))
+
+    def ahead(day: dt.date) -> dict[str, float]:
+        return _us_days(f"daily_forecasts_7day/{day:%Y/%m/%d}/{what}.txt")
+    for back in range(3):
+        try:
+            made, now = today - dt.timedelta(days=back), ahead(today - dt.timedelta(days=back))
+            break
+        except httpx.HTTPStatusError as e:
+            if e.response.status_code != 404:   # 404: it comes out at about 15:00 UTC
+                raise
+    else:
+        raise LookupError("no forecast")
+    off = lambda f: 100 * (sum(f.values()) / max(sum(map(usual, f)), 1) - 1)
+    try:
+        before = f"; the forecast of five days earlier said {off(ahead(made - dt.timedelta(days=5))):+.0f}% for its own seven days"
+    except Exception:
+        before = ""
+    need = "heating" if "Heating" in what else "cooling"
+    return (f"United States, need for {need} in the seven days from {made}, forecast of the weather agency: {off(now):+.0f}% against the normal of 1981 to 2010 (the last ten winters were about 7% milder than that){before}. Day by day, and the "
+            "normal: " + ", ".join(f"{d[4:6]}/{d[6:]} {v:.0f} ({usual(d):.0f})" for d, v in now.items())
+            + ".\nTested on 13 winters (2014 to 2026): buying the gas fund UNG when this forecast turned cold, or betting against it when it turned mild, was right 46 to 50% of the time and made nothing in 1, 5 or 10 sessions: the "
+              "price has it within hours. So the forecast alone is no reason. With something others do not put beside it (low stores, a pipe or export plant that is down, wells that freeze, a cold that stays for weeks) it may be.")
+
+
 def _ago(days: int) -> str:
     return (dt.date.today() - dt.timedelta(days=days)).isoformat()
 
 
 LISTS: dict[str, Callable[[str], str]] = {"wikipedia": wikipedia, "searches": searches, "apps": apps, "games": games, "bets": bets, "shortages": shortages,
-                                          "disasters": disasters, "developers": developers}
+                                          "disasters": disasters, "developers": developers, "interest": interest, "weather": weather}
 
 
 PAUSE, KEEP, KEEP_BAD = 4.0, 1800, 300           # seconds
@@ -165,7 +226,7 @@ def whats_moving(what: str, where: str = "") -> str:
     """Kept for half an hour: six explorers at once would otherwise ask the same free source the same thing until it refuses."""
     if what not in LISTS:
         return f"unknown list, choose one of: {', '.join(LISTS)}"
-    key = (what, where.strip().lower() or {"wikipedia": "en"}.get(what, "us"))
+    key = (what, where.strip() if what == "interest" else where.strip().lower() or {"wikipedia": "en"}.get(what, "us"))
     with _lock:
         mine = _locks.setdefault(key, threading.Lock())
     with mine:                                  # one list that is slow keeps nobody from the others
@@ -183,5 +244,6 @@ def whats_moving(what: str, where: str = "") -> str:
 TOOL = {"name": "whats_moving",
         "description": "What people are doing right now, counted at the source: 'wikipedia' (pages suddenly looked up; where = language such as en, de, ja, id), 'searches' (Google searches rising; where = "
                        "country such as US, ID, BR), 'apps' (App Store charts; where = country), 'games' (Steam climbers), 'bets' (prediction markets), 'shortages' (US drug shortages and food recalls), "
-                       "'disasters' (disasters and outbreaks), 'developers' (what engineers pass around). A place to begin, not a finding.",
+                       "'disasters' (disasters and outbreaks), 'developers' (what engineers pass around), 'weather' (US need for heating or cooling in the seven days ahead). A place to begin, not a finding. And one thing over "
+                       "two years: 'interest' (how often a Wikipedia page was looked up, month by month; where = its title, with a language in front if not English: Labubu, ja:ちいかわ).",
         "input_schema": {"type": "object", "properties": {"what": {"type": "string", "enum": list(LISTS)}, "where": {"type": "string"}}, "required": ["what"]}}

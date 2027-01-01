@@ -131,7 +131,8 @@ def _not_worth_its_costs(th: Thesis, src: str | None, notional: float, price: fl
     gain = abs(th.expected_move_pct) * (1.5 * th.probability - .5)          # the move if we are right, half of it back if we are wrong
     cost, least = 100 * simbroker.round_trip(th.ticker, notional, price), load_yaml("risk.yaml").get("min_gain_after_costs_pct", 1.5)
     # A trigger's chance was given for the time before it fired, when it was no trade yet. The readers are in a live test whose terms were fixed on 24 December: only what nobody can trade sensibly stays out of it.
-    if (th.meta or {}).get("armed_fired") or src == "readers":
+    # A slow bet is a guess with a far end: its chance is that of an event, not of a move.
+    if (th.meta or {}).get("armed_fired") or src in ("readers", "hunch"):
         return [f"not worth its costs: they take {cost:.1f}% of ${notional:,.0f}"] if cost > 2 * least else []
     return [f"not worth its costs: they take {cost:.1f}% of ${notional:,.0f}, and the idea is good for {gain:.1f}%"] if gain - cost < least else []
 
@@ -193,7 +194,7 @@ def _propose(thesis_id: int) -> list[int]:
         # A rule that sells at a fixed opening decides the evening before: what leaves at that same opening takes up no place (what should have left long ago, a halted share, does).
         gone = leaves if src in ("hk_unlock", "hk_dividend") else set()
         n = sum((x.meta or {}).get("source") == src and x.id not in gone for x in live)
-        room = {"readers": load_yaml("risk.yaml").get("max_reader_positions", 12), "cards": (load_yaml("flow.yaml").get("cards") or {}).get("max_open", 5)} | {k: (load_yaml("strategy.yaml").get(k) or {}).get("max_open", 5) for k in RULES}
+        room = {"readers": load_yaml("risk.yaml").get("max_reader_positions", 12), "cards": (load_yaml("flow.yaml").get("cards") or {}).get("max_open", 5)} | {k: (load_yaml("strategy.yaml").get(k) or {}).get("max_open", 5) for k in (*RULES, "hunch")}
         risk = load_yaml("risk.yaml")
         # Shorts of the readers in cheap or little traded shares have places of their own: behind eight open buys, which never showed an edge, not one would have got in.
         thin = lambda x: (x.meta or {}).get("source") == "readers" and x.direction == "short" and bool((x.meta or {}).get("thin_short"))

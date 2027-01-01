@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 
 from sqlalchemy import func
 
-from . import borrow, budget, cards, happened, hedge, ledger, lookback, market, newspaper, outsider, plain, review, scoreboard
+from . import borrow, budget, cards, happened, hedge, hunch, ledger, lookback, market, newspaper, outsider, plain, review, scoreboard
 from .broker import get_broker
 from .db import ApiUsage, Card, Decision, Item, Proposal, Thesis, select, session, utcnow
 
@@ -22,7 +22,7 @@ log = logging.getLogger(__name__)
 BRANCH = "desk-page"
 MORE = "MORE.md"
 ENOUGH = 30          # finished trades before anybody may say whether it can pick stocks
-SPEND = {"readers": "Two readers", "explore": "Explorers", "evaluate": "Sonnet's shortlist", "research": "Opus's research", "review": "Lessons"}
+SPEND = {"readers": "Two readers", "explore": "Explorers", "evaluate": "Sonnet's shortlist", "research": "Opus's research", "hunch": "The slow bets", "review": "Lessons"}
 
 
 def _t(x: Any, n: int = 160, whole: bool = False) -> str:
@@ -163,7 +163,8 @@ def _owns() -> list[str]:
     for x, _, th, said, claim in held:
         q, val = float(x["qty"]), at(x)
         right = (said or {}).get("right_if") or claim.get("should")
-        out.append(_entry(f"**{_when(claim['by']) + ': ' if claim.get('by') else ''}{_t(market.called(x['symbol']))}**, ${abs(val):,.0f} that it {_bet(q < 0)}, now {_plus(_made(x))}",
+        slow = " (a slow bet, for months)" if th and (th.meta or {}).get("source") == hunch.SOURCE else ""
+        out.append(_entry(f"**{_when(claim['by']) + ': ' if claim.get('by') else ''}{_t(market.called(x['symbol']))}**, ${abs(val):,.0f} that it {_bet(q < 0)}, now {_plus(_made(x))}{slow}",
                           _t(said["why"] if said else (th.driver if th else ""), 220),
                           (f"Right if {_half(right)}" if right and _half(right) else "") + (f" {claim['p_happens']:.0%} sure." if claim.get("p_happens") else ""),
                           f"Did this kind of reason work before? **{_cap(_t(plain.verdict(said)[1]))}**" if said else ""))
@@ -204,6 +205,16 @@ def _soon() -> list[str]:
     return [*(out or ["No order is waiting.", ""]), *_fell_through(), ""]
 
 
+def _watching(n: int = 6) -> list[str]:
+    """The notebook of the slow bets: what it has seen growing, with the first number and the last."""
+    said, out = hunch.line(), []
+    for r in hunch.watching()[:n]:
+        seen = r["seen"]
+        then = f" On {_when(seen[0]['day'])}: {_t(seen[0]['number'], 110)}." if len(seen) > 1 else ""
+        out.append(f"- **{_cap(_t(r['thing'], 80))}**" + (f" ({_t(r['company'], 50)})" if r["company"] else "") + (f": {_half(seen[-1]['number'], 130)}{then}" if seen else ""))
+    return [*([f"{_t(said, 200)}.", ""] if said else []), *(out or ["Nothing yet. Once a day it looks for things that more and more people want, and writes down their numbers here."]), ""]
+
+
 def _dates() -> list[str]:
     """Only the days themselves; what is decided on them stands on the long page."""
     from . import diary
@@ -212,7 +223,7 @@ def _dates() -> list[str]:
     return [*(out or ["Nothing in the next ten days."]), ""]
 
 
-SHORT: tuple[tuple[str, Callable[[], list[str]]], ...] = (("", _now), ("Is any of it good?", _good), ("What it owns, and why", _owns), ("Bets that start at the next opening", _soon), ("Dates it waits for", _dates))
+SHORT: tuple[tuple[str, Callable[[], list[str]]], ...] = (("", _now), ("Is any of it good?", _good), ("What it owns, and why", _owns), ("Bets that start at the next opening", _soon), ("What it is watching for a slow bet", _watching), ("Dates it waits for", _dates))
 
 
 # ---------- the long page ----------
@@ -361,7 +372,7 @@ def _money() -> list[str]:
 
 
 PARTS: tuple[tuple[str, Callable[[], list[str]]], ...] = (
-    ("", _account), ("What we hold", _holding), ("Closed in the last two weeks", _closed), ("Were our reasons right?", _reasons), ("Dates we are waiting for", _diary), ("What the scouts found lately", _found), ("Ideas of this week", _ideas),
+    ("", _account), ("What we hold", _holding), ("Closed in the last two weeks", _closed), ("Were our reasons right?", _reasons), ("Dates we are waiting for", _diary), ("What the scouts found lately", _found), ("Ideas of this week", _ideas), ("The notebook of the slow bets", lambda: _watching(40)),
     ("Thrown away lately, and why", _thrown), ("Seen too late", _late), ("Is any of it working?", _working), ("What it costs", _money))
 
 

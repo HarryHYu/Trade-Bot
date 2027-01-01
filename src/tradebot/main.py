@@ -252,10 +252,11 @@ def run() -> None:
     _safe(execution.recover)()
     sch.add_job(_safe(_job("direct", explore.direct)), "interval", minutes=60, max_instances=1,
                 next_run_time=now + dt.timedelta(minutes=4))
-    from . import diary, lookback, newspaper
+    from . import diary, hunch, lookback, newspaper
     sch.add_job(_safe(_job("explore", lookback.run)), "interval", minutes=15, max_instances=1, next_run_time=now + dt.timedelta(minutes=6))   # why did yesterday's biggest movers move, and who could have known?
     sch.add_job(_safe(_job("explore", diary.run)), "interval", minutes=15, max_instances=1, next_run_time=now + dt.timedelta(minutes=5))      # decisions that have their day today
     sch.add_job(_safe(_job("explore", newspaper.run)), "interval", minutes=15, max_instances=1, next_run_time=now + dt.timedelta(minutes=9))      # once a day: the whole day's news in one head
+    sch.add_job(_safe(_job("explore", hunch.run)), "interval", minutes=15, max_instances=1, next_run_time=now + dt.timedelta(minutes=12))      # once a day: the slow bets
     sch.add_job(_safe(_job("explore", explore.dispatch)), "interval", minutes=1, max_instances=1)
     sch.add_job(_safe(_job("explore", cards.advance)), "interval", minutes=3, max_instances=1)          # what they find: boxes filled, empty ones sent back
     # Sonnet shortlists for Opus every hour, after the explorers have had time to file

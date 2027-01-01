@@ -140,7 +140,8 @@ def exit_decision(side: str, entry: float, stop: float, target: float | None, pe
     if best_r >= st.get("breakeven_at_r", 0.75):
         new_stop = max(new_stop, entry) if sign > 0 else min(new_stop, entry)
     if best_r >= st.get("trail_activate_r", 1.0):
-        trail = peak - sign * st.get("trail_atr_mult", 1.0) * atr
+        # In per cent of the best price for what is held for months: a fixed distance in dollars is a third of the price at the start and a few days' noise after the share has tripled.
+        trail = peak * (1 - sign * st["trail_pct"] / 100) if st.get("trail_pct") else peak - sign * st.get("trail_atr_mult", 1.0) * atr
         new_stop = max(new_stop, trail) if sign > 0 else min(new_stop, trail)
     if not thesis_alive:
         return "thesis_killed", new_stop, peak

@@ -19,7 +19,8 @@ GROUPS: dict[str, tuple[float, tuple[str, ...]]] = {
     "readers": (0.30, ("reader_",)),
     "explore": (0.27, ("explore", "dossier", "direct")),
     "evaluate": (0.09, ("evaluate",)),       # 0.07 until 29 December 2026: a ranking costs 4 cents by now (2.5 in mid-December), and 32 of them a day more than a January day gives
-    "research": (0.26, ("research", "thesis_", "diligence", "earnings")),
+    "research": (0.19, ("research", "thesis_", "diligence", "earnings")),      # 0.26 until 2 January 2027
+    "hunch": (0.07, ("hunch",)),             # the slow bets (hunch.py), once a day: taken from research, so nothing more is spent
     "review": (0.03, ("post_mortem", "weekly_review", "collate", "outsider", "check_promise")),       # nothing of it was spent in December
 }
 

@@ -19,7 +19,7 @@ from .llm import spend_by_key
 log = logging.getLogger(__name__)
 
 
-WHO = {"claude_code": "Claude Code", "readers": "two readers", "cards": "the card readers", "new_shares": "rule: new shares", "doubled": "rule: doubled", "halted": "rule: halted", "insiders": "rule: insiders", "hk_unlock": "rule: Hong Kong, first year over",
+WHO = {"claude_code": "Claude Code", "readers": "two readers", "cards": "the card readers", "hunch": "the slow bets", "new_shares": "rule: new shares", "doubled": "rule: doubled", "halted": "rule: halted", "insiders": "rule: insiders", "hk_unlock": "rule: Hong Kong, first year over",
        "special_dividend": "rule: special dividend", "after_payout": "rule: after a large dividend", "hk_dividend": "rule: Hong Kong, before a dividend", "fund_rights": "rule: fund selling new shares to its holders"}
 RULES = ("doubled", "halted", "new_shares", "insiders", "hk_unlock", "special_dividend", "after_payout", "hk_dividend", "fund_rights")
 
@@ -138,6 +138,9 @@ def build(hours: int = 24) -> str:
     lines.append("Ideas over their ten sessions, by who picked them (without stops and costs: judge the rules by their trades, below):\n" + ledger.source_summary(today))
     lines.append("Rejected ideas over their ten sessions (a minus means we threw away winners):\n" + ledger.rejection_summary(today))
     lines.append(scoreboard.summary())
+    from . import hunch
+    if slow := hunch.line():
+        lines.append(slow)
     if rec := rule_record():
         lines.append(rec)
 

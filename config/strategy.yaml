@@ -28,6 +28,14 @@ fast_lane:
 # and all 44 reviews ended with "only watch". Without it no idea of the research model gets more than the smallest size, which is what every untested idea gets anyway.
 full_diligence: {enabled: false}
 
+# The slow bets (hunch.py): one free thinker a day, no rule book, no proof asked, held for months. Its exits are guesses and not tested: nothing here was ever held longer than thirty sessions.
+# Room for a real trend: Pop Mart fell 15% at most from a high in 2024, when it rose more than fourfold, and 44% in 2025. A dead one is sold when the weeks it was given are over.
+hunch:
+  enabled: true
+  max_open: 10
+  max_new_a_day: 2
+  exits: {stop_pct: 30, breakeven_at_r: 99, trail_activate_r: 1.0, trail_pct: 35, target_r_min: 99, risk_multiplier: 1.5}   # about 2.5% of the account each; once 30% ahead it is sold 35% below its best price, never at a target
+
 # Tradability floor before any Opus research (2026-11-28 review: 12/12 theses were untradable micro-caps; BZAI researched 6x).
 research_filter:
   min_price: 1.0                 # in the security's own currency (pence for .L: 1.0 = 1p)
