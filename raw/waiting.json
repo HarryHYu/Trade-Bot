@@ -2898,6 +2898,30 @@
   "thesis": null
  },
  {
+  "id": 1151,
+  "made": "2027-01-01 08:59:51.329850",
+  "ticker": "ENAV.MI",
+  "lean": "short",
+  "via": "sonnet",
+  "surprise": 3,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "24-hour Italian air-traffic strike on 15 January 2027",
+   "source": "NOT FOUND, nobody got to look",
+   "seen": "NOT FOUND, nobody got to look",
+   "link": "NOT FOUND, nobody got to look. The finder wrote, without a source that holds: ENAV (Italy air-traffic control): 24-hour strike on 15 January 2027 could cancel flights; scout judged fee income barely touched; size not found",
+   "size": "NOT FOUND, nobody got to look",
+   "against": "The scout judged fee income barely touched by a 24-hour strike. Size not found.",
+   "settles": "NOT FOUND, nobody got to look"
+  },
+  "before": [],
+  "mission": null,
+  "lookup": null,
+  "lead": null,
+  "thesis": null
+ },
+ {
   "id": 1153,
   "made": "2027-01-01 11:04:31.080026",
   "ticker": "3350.T",
@@ -2994,6 +3018,56 @@
   "mission": null,
   "lookup": 4203,
   "lead": 3564,
+  "thesis": null
+ },
+ {
+  "id": 1166,
+  "made": "2027-01-01 14:38:45.958644",
+  "ticker": "CRUS",
+  "lean": "short",
+  "via": "chain",
+  "surprise": 4,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "Apple's 2026 10-K shows $89.7bn of manufacturing purchase obligations and $14.5bn of inventory, while the reported 30% Samsung DRAM price deal is unconfirmed.",
+   "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+   "seen": "2026-12-30",
+   "link": "NOT FOUND, looked in: Cirrus 10-Q (2026-09-26), Apple 10-K (2026), desk news store (Cirrus, Apple), SEC full-text search, who_depends_on tool for Cirrus. The finder wrote, without a source that holds: ASSUMED: Apple's 10-K and 10-Q show a dependency of Cirrus on Apple, and PAPER supports the Apple side, but no paper shows Apple pushing memory costs onto Cirrus pricing.. The scout wrote: ASSUMED: Apple is Cirrus's largest customer, about 93% of Q1 net sales per the 10-Q (https://www.sec.gov/Archives/edgar/data/772406/000077240626000054/crus-20260926.htm, quarter ended 2026-09-26), and Apple's 10-K (https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm) ",
+   "size": "Cirrus's Apple share was 92% of six-month net sales (10-Q, https://www.sec.gov/Archives/edgar/data/772406/000077240626000054/crus-20260926.htm). 1% of Cirrus sales is $20.5m.",
+   "against": "Apple's memory cost increases are disclosed as a gross-margin headwind; Cirrus's own gross margin rose to 53.7% in the quarter, so it is not yet under visible pressure.",
+   "settles": "none known. Watch Cirrus's next 10-Q for any change in Apple pricing language.",
+   "guess": "short"
+  },
+  "before": [],
+  "mission": 4217,
+  "lookup": 4219,
+  "lead": null,
+  "thesis": null
+ },
+ {
+  "id": 1167,
+  "made": "2027-01-01 14:38:45.964400",
+  "ticker": "MU",
+  "lean": "short",
+  "via": "chain",
+  "surprise": 3,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "The US removed Chinese DRAM maker CXMT from the Pentagon's 1260H list on 28-29 December; press reports say Apple wants CXMT chips.",
+   "source": "https://www.federalregister.gov (Defense Department notice, document 2026-26493, published 2026-12-29; not opened, docket number only). Press coverage: https://qz.com/pentagon-removes-cxmt-chinese-military-list-122926 (2026-12-29)",
+   "seen": "2026-12-28",
+   "link": "NOT FOUND, looked in: Federal Register docket 2026-26493 (not reachable), qz.com coverage, Micron FY2026 10-K on sec.gov, TipRanks headline, company tool.. The finder wrote, without a source that holds: ASSUMED: CXMT is a DRAM rival of Micron; the paper that would show it is an Apple supply contract naming CXMT.. The scout wrote: ASSUMED. No paper opened shows CXMT supplying Micron's customers or Micron's money in a contract. Micron's FY2026 10-K (https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm, filed 2026-10-09) names CXMT as a competitor and as a state-backed player whose investment may br",
+   "size": "NOT FOUND, looked in: Federal Register docket 2026-26493 (not reachable), qz.com coverage, Micron FY2026 10-K on sec.gov, TipRanks headline, company tool.. The scout wrote: not found. The notice moves no money for Micron. The 10-K (https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm, Note 20 table) gives FY2026 revenue of $133.188 billion and no revenue share or dollar figure tied to CXMT. For context only: market value $769 billion, price",
+   "against": "The CXMT move is a listing change, not a purchase.",
+   "settles": "none known",
+   "guess": "short"
+  },
+  "before": [],
+  "mission": 4217,
+  "lookup": 4222,
+  "lead": null,
   "thesis": null
  }
 ]
