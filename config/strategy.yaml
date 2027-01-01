@@ -34,6 +34,7 @@ hunch:
   enabled: true
   max_open: 10
   max_new_a_day: 2
+  min_dollar_volume_usd: 300000      # the others need 2 million a day; $250 that stay for months do not (Fastned trades for 0.6 million)
   exits: {stop_pct: 30, breakeven_at_r: 99, trail_activate_r: 1.0, trail_pct: 35, target_r_min: 99, risk_multiplier: 1.5}   # about 2.5% of the account each; once 30% ahead it is sold 35% below its best price, never at a target
 
 # Tradability floor before any Opus research (2026-11-28 review: 12/12 theses were untradable micro-caps; BZAI researched 6x).

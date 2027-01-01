@@ -57,7 +57,7 @@ def world(tmp_path, monkeypatch):
     monkeypatch.setattr(brain, "claude", lambda: fake)
     monkeypatch.setattr(evaluate, "claude", lambda: fake)
     monkeypatch.setattr(brain, "diligence_budget_left", lambda: False)
-    monkeypatch.setattr(brain, "untradable", lambda t, since=None: None)
+    monkeypatch.setattr(brain, "untradable", lambda t, since=None, least=None: None)
     monkeypatch.setattr(brain, "no_prices_at_all", lambda: False)
     prices = {"XYZ": 100.0, "SPY": 500.0}
     monkeypatch.setattr(simbroker, "quote", lambda sym: prices[sym])
@@ -248,7 +248,7 @@ def test_untradable_filters_illiquid_and_repeats(world, monkeypatch):
     monkeypatch.setattr(simbroker, "fx_to_usd", lambda s: 1.0)
     monkeypatch.setattr(market, "bars", lambda s, r="3mo": [dict(c=0.5 if s == "PENNY" else 50, v=10_000 if s == "THIN" else 1_000_000)] * 30)
     assert "below floor" in brain.untradable("PENNY")
-    assert "illiquid" in brain.untradable("THIN")
+    assert "illiquid" in brain.untradable("THIN") and brain.untradable("THIN", least=1) is None
     assert brain.untradable("BIG") is None
     with db.session() as s:
         s.add(db.Thesis(ticker="BIG", driver="d", mechanism="m", direction="long", probability=0.5, expected_move_pct=10,

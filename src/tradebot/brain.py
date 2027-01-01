@@ -743,8 +743,8 @@ def clean_ticker(raw: str, fallback: list[str] | None = None) -> str:
     return (fallback or ["UNKNOWN"])[0].upper()
 
 
-def untradable(ticker: str, since: dt.datetime | None = None) -> str | None:
-    """Why a ticker should not get Opus research: researched in the last days (or after `since`), or too small/illiquid to trade.
+def untradable(ticker: str, since: dt.datetime | None = None, least: float | None = None) -> str | None:
+    """Why a ticker should not get Opus research: researched in the last days (or after `since`), or too small/illiquid to trade (`least` = dollars a day, if not the usual ones).
     Raises when prices are missing for another reason than that the symbol does not exist: that says nothing about the idea."""
     from .config import load_yaml as _ly
     from . import market
@@ -770,7 +770,7 @@ def untradable(ticker: str, since: dt.datetime | None = None) -> str | None:
     except Exception:
         k = 1.0
     dv = sum(x["c"] * x["v"] for x in b[-20:]) / 20 * k
-    if dv < cfg.get("min_dollar_volume_usd", 2_000_000):
+    if dv < (least or cfg.get("min_dollar_volume_usd", 2_000_000)):
         return f"illiquid: ~${dv / 1e6:.1f}M traded a day"
     return None
 

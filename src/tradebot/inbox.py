@@ -1,6 +1,6 @@
 """Imports what the Claude Code sessions (on the Ultra plan) decide: since 24 December 2026 they are the desk's main brain.
 The thinking happens there; here we only validate, apply hard caps, and hand the idea to the normal flow. A file opens an idea,
-or, with "close", ends one, or, with "promise", says what must be seen if its reason is right, or, with "plain", explains it in everyday words, or, with "rejected" or "read", lists what was looked at and thrown away. The format is in inbox/README.md."""
+or, with "close", ends one, or, with "promise", says what must be seen if its reason is right, or, with "plain", explains it in everyday words, or, with "rejected" or "read", lists what was looked at and thrown away, or, with "notebook", adds notes to the notebook of the slow bets. The format is in inbox/README.md."""
 from __future__ import annotations
 
 import datetime as dt
@@ -154,6 +154,14 @@ def _seen(name: str, raw: dict) -> None:
         log_decision(db, "inbox_imported", name, cards=sum(cards.read_by_hand(db, cid, why, only_read=True) for cid, why in rows))
 
 
+def _notes(name: str, raw: dict) -> None:
+    """Things seen by hand, for the notebook of the slow bets (hunch.py)."""
+    from . import hunch
+    things = hunch.jot(raw["notebook"])
+    with session() as db:
+        log_decision(db, "inbox_imported", name, notebook=things)
+
+
 def import_inbox() -> list[int]:
     if not INBOX.exists():
         return []
@@ -180,6 +188,9 @@ def import_inbox() -> list[int]:
                 continue
             if "read" in raw:
                 _seen(f.name, raw)
+                continue
+            if "notebook" in raw:
+                _notes(f.name, raw)
                 continue
             plan, triggers, card = _plan(raw), [Trigger(**x) for x in raw.get("triggers", [])], int(raw.get("card") or 0)
             out = ThesisOut(has_thesis=True, ticker=raw["ticker"], security_type=raw.get("security_type", "_default"),

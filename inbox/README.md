@@ -81,3 +81,6 @@ The short page and the daily message explain each trade in everyday words. The s
 
 An open idea that only names a share price as its proof can be given a better one, before the day: `{"promise": [{"ticker": "FLO", "should": "what somebody will see if the reason is right, not the price",
 "by": "2027-01-20", "p": 0.35}]}`. It is shown on the page, and on its day the daily report asks whether it happened.
+
+Something seen by hand goes into the notebook of the slow bets (`src/tradebot/hunch.py`), and the one who makes them finds it there the next day: `{"notebook": [{"thing": "Labubu dolls", "day": "2027-01-02",
+"number": "12 shops in Sydney sold out", "source": "https://...", "company": "Pop Mart", "ticker": "9992.HK"}]}`. The number may have 160 characters; source, company and ticker may be empty. SEEN or READ at its end says whether the page was opened.

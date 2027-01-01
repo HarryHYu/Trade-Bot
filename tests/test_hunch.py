@@ -146,7 +146,7 @@ def test_another_company_is_not_bought_and_it_is_told_why(desk, monkeypatch):
     desk["page"]["bets"] = [bet(should="The share closes above $90")]
     hunch.run()
     assert "no share found under 'Roblox' AAA" in desk["asked"][2][3] and "nothing but the price" in state()["refused"][0]
-    monkeypatch.setattr(brain, "untradable", lambda t, since=None: "illiquid: ~$0.1M traded a day")
+    monkeypatch.setattr(brain, "untradable", lambda t, since=None, least=None: "illiquid: ~$0.1M traded a day")
     desk["now"] += dt.timedelta(days=1)
     desk["page"]["bets"] = [bet(), bet(company="Pop Mart", ticker="POP.HK"), bet(company="Triple A", ticker="AAA")]
     hunch.run()
@@ -163,7 +163,7 @@ def test_what_it_says_is_put_into_bounds(desk):
 
 
 def test_no_more_than_its_places(desk, monkeypatch):
-    monkeypatch.setattr(hunch, "_cfg", lambda: dict(enabled=True, max_open=1, max_new_a_day=2, exits={"stop_pct": 30}))
+    monkeypatch.setattr(hunch, "_cfg", lambda: dict(enabled=True, max_open=1, max_new_a_day=2, min_dollar_volume_usd=3e5, exits={"stop_pct": 30}))
     desk["page"]["bets"] = [bet(), bet(company="Pop Mart", ticker="POP.HK")]
     assert hunch.run() == 1 and state()["refused"] == ["Pop Mart: all 1 places are taken"]
     monkeypatch.setattr(hunch, "_cfg", lambda: dict(enabled=False))
@@ -252,6 +252,25 @@ def test_the_notebook_remembers_merges_and_forgets(desk):
     for d in range(61, 64):
         hunch._note(hunch.Page(seen=[dict(thing=f"more{d}x{i} other{d}x{i}", number=str(i)) for i in range(20)]), day(d))
     assert len(hunch.watching()) == hunch.ROOM
+
+
+def test_notes_put_in_by_hand(desk, monkeypatch, tmp_path):
+    from tradebot import inbox
+    hunch._note(hunch.Page(seen=[dict(thing="Labubu dolls", number="19 shops sold out")]), "2027-01-04")
+    monkeypatch.setattr(inbox, "INBOX", tmp_path)
+    (tmp_path / "1-notebook.json").write_text(json.dumps({"notebook": [dict(thing="labubu dolls", day="2026-12-20", number="12 shops sold out", source="https://a.example", company="Pop Mart", ticker="pop.hk"), dict(thing="Glue", day="2027-01-01", number="3 weeks' wait")]}))
+    (tmp_path / "2-notebook.json").write_text(json.dumps({"notebook": [dict(thing="Good", day="2027-01-01", number="1"), dict(thing="Bad", day="2027-03-01", number="1")]}))
+    assert inbox.import_inbox() == [] and inbox.import_inbox() == []
+    assert [hunch._told(r) for r in hunch.watching()] == ["Labubu dolls [Pop Mart POP.HK], since 2026-12-20: 2026-12-20: 12 shops sold out; 2027-01-04: 19 shops sold out", "Glue, since 2027-01-01: 2027-01-01: 3 weeks' wait"]
+    assert any("2-notebook.json was invalid" in x for x in desk["said"])                        # all of a file or none
+    hunch.run()
+    assert "- Glue, since 2027-01-01" in desk["asked"][0][3]
+
+
+def test_a_little_traded_share_will_do(desk, monkeypatch):
+    asked = []
+    monkeypatch.setattr(brain, "untradable", lambda t, since=None, least=None: asked.append(least))
+    assert hunch.run() == 1 and asked == [300_000]
 
 
 def test_the_money_stands_beside_the_market(desk, monkeypatch):
