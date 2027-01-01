@@ -1,17 +1,17 @@
 {
- "at": "2027-01-01T23:42:37",
- "started": "2027-01-01T23:40:37",
- "code": "1bf68f3de4",
+ "at": "2027-01-01T23:52:34",
+ "started": "2027-01-01T23:50:34",
+ "code": "b0c2574a6a",
  "items_24h": {
-  "news/consumer-heat": 167,
+  "news/consumer-heat": 164,
   "news/trade-rules": 128,
-  "news/supply-shocks": 117,
-  "web/www.nrg.com": 93,
+  "news/supply-shocks": 115,
+  "web/www.nrg.com": 94,
   "news/chips": 75,
-  "news/cyber": 66,
+  "news/cyber": 67,
   "news/Iran US agreement Qatar": 65,
+  "news/Hormuz LNG tanker": 64,
   "news/oil-supply": 64,
-  "news/Hormuz LNG tanker": 63,
   "news/Iran Oman Hormuz talks": 61,
   "news/recalls": 56,
   "notices/TW": 56,
@@ -22,15 +22,15 @@
   "news/IREN financing": 44,
   "news/Iran seven conditions Hormuz": 44,
   "news/sellouts": 43,
-  "news/critical-minerals": 41,
-  "news/Iran US ceasefire Qatar": 40,
-  "news/UKMTO tanker Hormuz": 39,
+  "news/Iran US ceasefire Qatar": 41,
+  "news/UKMTO tanker Hormuz": 40,
+  "news/critical-minerals": 40,
   "news/closures": 39,
-  "news/Hormuz agreement Iran": 37,
+  "news/Hormuz agreement Iran": 38,
   "news/UKMTO tanker struck Hormuz": 37
  },
  "leads_24h": {
-  "analysis/new": 2,
+  "analysis/new": 3,
   "analysis/reviewed": 14,
   "data/new": 1,
   "data/reviewed": 6,
@@ -38,11 +38,11 @@
   "evaluated/filtered": 3,
   "evaluated/new": 1,
   "news/reviewed": 2,
-  "official/new": 6,
+  "official/new": 7,
   "official/reviewed": 52,
   "recap_or_promo/new": 3,
   "recap_or_promo/reviewed": 28,
-  "rumour/new": 2,
+  "rumour/new": 3,
   "rumour/reviewed": 17,
   "witness/reviewed": 2
  },
@@ -126,41 +126,43 @@
    0.016
   ],
   "triage": [
-   3302,
-   0.974
+   3314,
+   0.978
   ]
  },
  "items_1h": {
-  "news/activists": 13,
+  "news/activists": 14,
   "gnews-oil": 7,
   "news/Hormuz LNG tanker": 7,
-  "news/Iran Oman Hormuz talks": 6,
+  "news/Iran Oman Hormuz talks": 5,
   "news/DHT fourth quarter 2026 results": 4,
   "news/Hong Kong AI shares lock-up January 2027": 4,
+  "news/Iran US ceasefire Qatar": 4,
+  "news/UKMTO tanker Hormuz": 4,
   "news/collapses": 4,
   "news/datacenters": 4,
+  "news/trade-rules": 4,
   "web/www.nrg.com": 4,
-  "news/Iran US ceasefire Qatar": 3,
-  "news/UKMTO tanker Hormuz": 3,
+  "news/Hormuz agreement Iran": 3,
+  "news/Oracle OpenAI contract": 3,
   "news/UKMTO tanker struck Hormuz": 3,
   "news/consumer-heat": 3,
+  "news/plant-outages": 3,
   "news/supply-shocks": 3,
-  "news/trade-rules": 3,
   "news/warnings": 3,
-  "news/Hormuz agreement Iran": 2,
+  "news/Hormuz reopen agreement Iran US": 2,
   "news/Iran US agreement Qatar": 2,
-  "news/Iran seven conditions Hormuz": 2,
   "news/Nscale financing": 2,
   "news/Nvidia 10-Q filed": 2,
   "news/Nvidia files 10-Q": 2,
-  "news/UKMTO tanker struck": 2,
-  "news/White House Islamabad memorandum Iran": 2,
-  "news/oil-supply": 2
+  "news/UKMTO tanker struck": 2
  },
  "leads_1h": {
+  "analysis/new": 1,
   "data/new": 1,
-  "official/new": 2,
-  "recap_or_promo/new": 1
+  "official/new": 3,
+  "recap_or_promo/new": 1,
+  "rumour/new": 1
  },
  "decisions_1h": {},
  "spend_1h": {
@@ -169,18 +171,18 @@
    0.061
   ],
   "triage": [
-   127,
-   0.037
+   133,
+   0.04
   ]
  },
- "untriaged": 7,
+ "untriaged": 0,
  "missions_24h": {
   "done": 156
  },
  "missions_waiting": 5,
  "opus_queue": {
   "waiting": 1,
-  "oldest_hours": 3.3,
+  "oldest_hours": 3.4,
   "in_work": 0
  },
  "health": {
@@ -512,8 +514,8 @@
  ],
  "allowance_usd": {
   "day": 17.26,
-  "left": 0.67,
-  "readers": 0.67,
+  "left": 0.66,
+  "readers": 0.66,
   "explore": -0.24,
   "evaluate": 0.0,
   "research": -1.75,
@@ -558,7 +560,7 @@
  },
  "disk_free_gb": 88.1,
  "errors_since_start": {
-  "tradebot.collectors.rss:74 WARNING": 7,
+  "tradebot.collectors.rss:74 WARNING": 3,
   "tradebot.borrow.load:112 WARNING": 1
  }
 }
