@@ -1,34 +1,5 @@
 [
  {
-  "id": 992,
-  "made": "2026-12-31 14:03:50.060594",
-  "ticker": "FRO",
-  "lean": "short",
-  "via": "event",
-  "surprise": 4,
-  "status": "ready",
-  "result": "",
-  "boxes": {
-   "what": "Spot MEG-China VLCC rate fell from $28.44/bbl (10 Dec) to $20.00/bbl (17 Dec) and the index was about 51% below its October peak on 21 Dec, while tanker equities FRO, DHT, INSW and TNK rose 4-7% from 24 to 30 Dec.",
-   "source": "https://www.kpler.com/blog/meg-vlccs-slide-to-pre-petroline-attack-levels-as-usg-mrs-hit-fresh-peaks",
-   "seen": "2026-12-17",
-   "link": "NOT FOUND, nobody got to look. The finder wrote, without a source that holds: ASSUMED: no paper shows that spot tanker rates drive FRO's earnings in the period; the paper that would have to show it is FRO's quarterly voyage revenue for Q4 2026 against the spot TD3C series.",
-   "size": "NOT FOUND, nobody got to look. The finder wrote, without a source that holds: FRO market value $12.0bn (price tool, unverified); 1% of market value is about $120m. Share of FRO's yearly sales: not found.",
-   "against": "Kpler attributed the spot fall to an oversupplied shuttle market; equities may be pricing a 2027 floor, per Kpler's Matthew Wright, who says rates will likely retreat from the 2026 peak.",
-   "settles": "none known",
-   "guess": "short",
-   "also": [
-    "Iran says 13 ships hit mines over two nights; JMIC's latest advisory I could read (27 Dec) lists projectile strikes only. https://www.ukmto.org/-/media/ukmto/products/..-dec.pdf 2026-12-31 (lean: unclear)",
-    "VLCC Gulf-to-China spot rates fell to WS700 on 21 Dec, about 51% below the October peak of WS1423, while Frontline rose 12.7% over 20 sessions to 31 Dec. https://www.imarinenews.com/42347.html 2026-12-29 (lean: short)"
-   ]
-  },
-  "before": [],
-  "mission": 3966,
-  "lookup": null,
-  "lead": null,
-  "thesis": null
- },
- {
   "id": 996,
   "made": "2026-12-31 14:38:11.333741",
   "ticker": "0285.HK",
@@ -1544,6 +1515,109 @@
   "before": [],
   "mission": 4326,
   "lookup": 4351,
+  "lead": null,
+  "thesis": null
+ },
+ {
+  "id": 1267,
+  "made": "2027-01-02 11:05:52.264592",
+  "ticker": "MSFT",
+  "lean": "unclear",
+  "via": "free",
+  "surprise": 4,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "Travis CI will no longer be available after June 30, 2027; Wikipedia views rose to 326 a day in early January 2027 from 9 a day in December 2026.",
+   "source": "https://news.ycombinator.com/item",
+   "seen": "2027-01-01",
+   "link": "NOT FOUND, looked in: Our own store (Travis, Idera); who_depends_on (no Travis CI customer or sales report; Idera only as BDC debt issuer); sec_search 'Travis CI' over 400 days; web search on the shutdown coverage. Microso. The finder wrote, without a source that holds: ASSUMED: Travis CI is owned by Idera, which is private; open-source maintainers may move to GitHub Actions, GitLab CI, CircleCI or self-hosted runners. A paper that would show it: a listed vendor's filing naming Travis CI migrations as a revenue driver.. The scout wrote: ASSUMED: Travis CI's parent is private (founded in Berlin in 2011, acquired by Idera in 2019), so no listed filer is directly touched. Alternatives named in coverage include GitHub Actions, CircleCI, or GitLab CI; GitHub belongs to Microsoft, so users moving to GitHub Actions would be a possible tie",
+   "size": "NOT FOUND, looked in: Our own store (Travis, Idera); who_depends_on (no Travis CI customer or sales report; Idera only as BDC debt issuer); sec_search 'Travis CI' over 400 days; web search on the shutdown coverage. Microso. The scout wrote: not found: no amount of money tied to this event appears in any paper opened. The notice gives only the date: the online platform will no longer be available after June 30, 2027 (https://starsling.dev/migrate-from/travis-ci, 2027-01-01; first posted on Hacker News, https://news.ycombinator.com/item",
+   "against": "The migration would be spread across many vendors, and the window runs to mid-2027, so no revenue effect is likely within this quarter.",
+   "settles": "2027-06-30: Travis CI hosted platform shutdown date, the test of the thread.",
+   "guess": "long"
+  },
+  "before": [],
+  "mission": 4342,
+  "lookup": 4364,
+  "lead": null,
+  "thesis": null
+ },
+ {
+  "id": 1270,
+  "made": "2027-01-02 11:08:09.256165",
+  "ticker": "MRSH",
+  "lean": "unclear",
+  "via": "chain",
+  "surprise": 4,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "Marsh reportedly says underwriters have cut quote validity for Hormuz war cover to 24 hours, from seven days.",
+   "source": "https://eng.insurancenewsbd.com/article/news/7219",
+   "seen": "2027-01-02",
+   "link": "NOT FOUND, looked in: Insurancenewsbd article; Marsh 10-Q to 2026-09-30; SEC full-text search of 10-Q, 10-K and 8-K filings; own-store Marsh and Hormuz items; desk company tool. Checked 2027-01-02.. The finder wrote, without a source that holds: ASSUMED: no listed insurer is shown as the underwriter; a Marsh client note or a Lloyd's Joint War Committee circular would have to show the quote-window change and its link to Marsh revenue.. The scout wrote: ASSUMED: Marsh is the broker and the quote-window change could touch its placement business, but no paper shows the tie. The only source for the 24-hour quote-validity point is https://eng.insurancenewsbd.com/article/news/7219 (dated 2027-01-02), which attributes it to Marsh without a Marsh note or ",
+   "size": "NOT FOUND, looked in: Insurancenewsbd article; Marsh 10-Q to 2026-09-30; SEC full-text search of 10-Q, 10-K and 8-K filings; own-store Marsh and Hormuz items; desk company tool. Checked 2027-01-02.. The scout wrote: not found as Marsh revenue. No paper gives the amount Marsh earns on Hormuz war cover, and the 10-Q does not break out war-risk revenue. The only amount in https://eng.insurancenewsbd.com/article/news/7219 (dated 2027-01-02) is premium paid to underwriters: three to ten million dollars for one 100-m",
+   "against": "Second-hand; no other source found for the 24-hour point, and the seven-day comparison is unsourced in the notes.",
+   "settles": "none known",
+   "guess": "long"
+  },
+  "before": [],
+  "mission": 4340,
+  "lookup": 4363,
+  "lead": null,
+  "thesis": null
+ },
+ {
+  "id": 1271,
+  "made": "2027-01-02 11:08:09.261644",
+  "ticker": "EE",
+  "lean": "unclear",
+  "via": "chain",
+  "surprise": 4,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "Excelerate Energy has a 2018 fifteen-year sale-leaseback financing of $220.0m with the Nakilat JV, while Qatari LNG carriers were struck repeatedly in December.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1888447/000119312526078407/ee-20251231.htm",
+   "seen": "2027-01-02",
+   "link": "PAPER: https://www.sec.gov/Archives/edgar/data/1888447/000119312526078407/ee-20251231.htm says 'the company entered into a sale leaseback agreement with the Nakilat JV to provide $220.0 million of financing via a fifteen-year lease agreement'; not shown that the struck ships are leased to Excelerate.",
+   "size": "$220.0m original 2018 financing, about 16% of EE's $1.38bn sales; current balance not found; source https://www.sec.gov/Archives/edgar/data/1888447/000119312526078407/ee-20251231.htm",
+   "against": "The lease is fixed-rate and dates from 2018; the $220m is the original amount, not current exposure.",
+   "settles": "none known: no Q1 2027 results date has been announced. Early May 2027 is an estimate from last year's pattern (Q1 2026 date announced 2026-04-07 at https://excelerateenergy.com/news/feed/; results released 2026-05-06 at https://s29.q4cdn.com/254994371/files/doc_earnings/2026/q1/earnings-result/EE-1Q26-Earnings-Press-Release.pdf). It is not a published date.",
+   "guess": "short"
+  },
+  "before": [],
+  "mission": 4340,
+  "lookup": 4362,
+  "lead": null,
+  "thesis": null
+ },
+ {
+  "id": 1277,
+  "made": "2027-01-02 12:11:23.273380",
+  "ticker": "HUBG",
+  "lean": "long",
+  "via": "diary",
+  "surprise": 2,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "Nasdaq's Hearings Panel granted Hub Group an exception through 2027-02-26 in a written decision dated 2026-12-30, and BDO was engaged the same day; the stock closed at $17.92 on 2026-12-31, 30-39% below its early-October reference.",
+   "source": "https://www.sec.gov/Archives/edgar/data/940942/000119312526515442/d193496d8k.htm",
+   "seen": "2026-12-30",
+   "link": "OWN EVENT. The panel's extension lets the company avoid suspension and delisting while it files the late reports, which removes the near-term trading-halt risk that drove the decline, so holders of the shares keep their listing value. The 8-K describes this as the company's own event, not a payment from another party.",
+   "size": "NOT FOUND, looked in: Form 8-K filing at sec.gov; company tool; company 8-K exhibit list; own-desk news store. The finder wrote, without a source that holds: Market value is about $1.10bn, so 1% is about $11.0m (company tool). Sales are about $3.73bn, with the tool's most recent 12-month figures to 2025-09-30. No amount is at stake beyond the listing itself.. The scout wrote: not found: the 8-K at https://www.sec.gov/Archives/edgar/data/940942/000119312526515442/d193496d8k.htm (dated and filed 2026-12-30) states no money amount, fee, penalty or payment; no shares are sold, issued or freed; no customer, supplier or lender share of sales is named. Company tool figures: mar",
+   "against": "The extension is conditional and can be revoked. The 2025 10-K and 2026 forecast are both due by 2027-01-29, and the 8-K says the company cannot be sure it will meet the conditions. The 1 January 2027 Stocktwits headline, if accurate, points the other way. Restatement risk remains, as the company has not filed its 2025 10-K or any 2026 10-Qs.",
+   "settles": "2027-01-29: the 2025 10-K and preliminary 2026 results and 2027 forecast are due, per the panel's conditions in the 8-K. The final deadline is 2027-02-26.",
+   "guess": "long",
+   "also": [
+    "OUR OWN RULE for this day, written beforehand: Long HUBG only if the panel grants more time in writing AND the auditor has signed AND the share is still 25% or more below its price of early October. Short only if removal from the exchange is announced and the share still costs $5 or more. Otherwise watch."
+   ]
+  },
+  "before": [],
+  "mission": 4366,
+  "lookup": 4367,
   "lead": null,
   "thesis": null
  }
