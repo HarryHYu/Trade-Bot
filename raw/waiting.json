@@ -1597,7 +1597,10 @@
    "size": "NOT FOUND, looked in: FDA Drug Shortages database; SEC full-text search (Corvert, ibutilide; 400 days); who_depends_on (Corvert, Pfizer); own_store (ibutilide, Pfizer); company tool for PFE, context only",
    "against": "A generic ibutilide label from Heritage/Avet is still live on DailyMed (https://dailymed.nlm.nih.gov/dailymed/search.cfm), so supply is not gone.",
    "settles": "none known",
-   "guess": "short"
+   "guess": "short",
+   "also": [
+    "FDA shortage list marks Pfizer's Xeljanz XR 22 mg tablet (NDC 0069-0502-30) as To Be Discontinued, first posted 2026-12-22. https://www.accessdata.fda.gov/scripts/drugshortages/Drugshortages.cfm 2026-12-22 (lean: unclear)"
+   ]
   },
   "before": [],
   "mission": 4258,
@@ -1786,7 +1789,7 @@
   "ticker": "BE",
   "lean": "short",
   "via": "theme",
-  "surprise": 3,
+  "surprise": 4,
   "status": "ready",
   "result": "",
   "boxes": {
@@ -1799,7 +1802,8 @@
    "settles": "2027-05-17: pipeline in-service date (Energy Transfer FERC filing).",
    "guess": "short",
    "also": [
-    "Why are ORCL and BE falling today (Stocktwits recap) https://news.google.com/rss/articles/CBMi0gFBVV95cUxNU2F3eE1IbnktdFctRHg1UmNReUVqdzltRUpqRzZ1TklQWUk2X3N5NnN6Z2g2X2lMaW1ib2Y4Q1BmZW5zY2lQTGlKempNdnpTOTZLdThjemtqY1V0dG0zcTdvWHpkR1pfd19jTkFCNHhVVERhMUlPdDlLYVVQQVgydHJRM01QZ1NMZTQxZTBVSlZmZG1xMGdweGNwbDJrUlpGeWtZMm9JN0txbFNVVVB1TDlQWk9zTUswTTI1YXhQb3JEUUVZLTVCU0JzNXgtbjQtOVE 2027-01-01 (lean: unclear)"
+    "Why are ORCL and BE falling today (Stocktwits recap) https://news.google.com/rss/articles/CBMi0gFBVV95cUxNU2F3eE1IbnktdFctRHg1UmNReUVqdzltRUpqRzZ1TklQWUk2X3N5NnN6Z2g2X2lMaW1ib2Y4Q1BmZW5zY2lQTGlKempNdnpTOTZLdThjemtqY1V0dG0zcTdvWHpkR1pfd19jTkFCNHhVVERhMUlPdDlLYVVQQVgydHJRM01QZ1NMZTQxZTBVSlZmZG1xMGdweGNwbDJrUlpGeWtZMm9JN0txbFNVVVB1TDlQWk9zTUswTTI1YXhQb3JEUUVZLTVCU0JzNXgtbjQtOVE 2027-01-01 (lean: unclear)",
+    "Bloom Energy's 10-Q documents 14 Energy Server systems sold under an Oracle arrangement tied to an Oracle warrant exercised 1 May 2026 at fair value of $323.9M, with Oracle's share of revenue not disclosed. https://www.sec.gov/Archives/edgar/data/1664703/000162828026066931/be-20260930.htm 2026-10-22 (lean: unclear)"
    ]
   },
   "before": [],
@@ -1928,6 +1932,134 @@
   "before": [],
   "mission": 4333,
   "lookup": 4337,
+  "lead": null,
+  "thesis": null
+ },
+ {
+  "id": 1250,
+  "made": "2027-01-02 08:59:52.265634",
+  "ticker": "066970.KS",
+  "lean": "unclear",
+  "via": "link",
+  "surprise": 3,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "L&F agreed to buy 40% of Indonesian NCM precursor maker Huaneng New Materials for US$59.8m to serve major US customers.",
+   "source": "https://biz.heraldcorp.com/article/10984747",
+   "seen": "2026-12-30",
+   "link": "PAPER: the Korea Herald article at https://biz.heraldcorp.com/article/10984747 names the Huaneng stake, its purpose of serving major US customers, and the put option tied to supply-chain eligibility rules.",
+   "size": "US$59.8m (about KRW 79.7bn) for a 40% stake in Huaneng New Materials, per https://biz.heraldcorp.com/article/10984747 (seen 2027-01-02). TipRanks gives KRW 79,701,440,000 with completion expected 2027-12-30, per https://www.tipranks.com/news/company-announcements/lf-decides-on-79701440000-acquisition-for-40-stake-completion-expected-december-30-2027 (dated 2026-12-29). Paid in instalments during 2027 from operating cash flow; no start date given. Equals 2.5% of L&F's 12-month sales of US$2.35bn and 2.7% of its market value of US$2.24bn (company tool), about 2.8 days of ordinary trading. No shares sold, issued or freed.",
+   "against": "The precursor plant is Chinese-owned (Huayou Cobalt subsidiary), and the put option protects L&F if eligibility rules change.",
+   "settles": "2027-12-30, final investment completion date in the filing",
+   "guess": "long"
+  },
+  "before": [],
+  "mission": 4330,
+  "lookup": 4356,
+  "lead": null,
+  "thesis": null
+ },
+ {
+  "id": 1252,
+  "made": "2027-01-02 09:01:14.232202",
+  "ticker": "TSLA",
+  "lean": "unclear",
+  "via": "free",
+  "surprise": 3,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "Tesla paused Model 3 Premium orders in Canada citing exhausted import quota, while Global Affairs Canada data shows 20,868 of 49,000 quota spots used and 28,132 open.",
+   "source": "https://teslanorth.com/2026/10/12/tesla-canada-model-3-premium-orders-paused-2027/",
+   "seen": "2026-12-31",
+   "link": "OWN EVENT: the pause happens to Tesla's own Canadian order book. Tesla's configurator banner gives the import quota as the reason and says ordering resumes if the federal government issues more quota, expected March 2027 (https://teslanorth.com/2026/10/12/tesla-canada-model-3-premium-orders-paused-2027/, read 2027-01-02). The tie to the national quota rests on Tesla's stated reason, not on any filing; Tesla's Q3 2026 10-Q (https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm) never mentions Canada or a Canadian quota. The card's own numbers cut against the national-quota reading: if 28,132 of 49,000 spots are open, the national quota is not exhausted, so the pause looks more like a company-level allocation. Only a Tesla disclosure of Canadian volumes or a government allocation by company would settle it.",
+   "size": "NOT FOUND, looked in: Source article, Tesla Q3 2026 10-Q revenue by geography, SEC filing list for TSLA, desk's own store (nothing on Tesla Canada beyond the article); who_depends_on check returned no report naming Tesla C. The finder wrote, without a source that holds: Tesla sales about $104bn and market value about $1,541bn (twelve months to 2026-09-30), so 1% of sales is about $1.04bn. The Premium pause is a tiny fraction; no dollar figure found. No web address for the market data in the notes.. The scout wrote: not found. No paper gives the money this pause moves. The Premium price in the banner (from $483 a month) is a monthly lease-style figure and has not been converted to a sales amount. The Q3 2026 10-Q (https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm) breaks reven",
+   "against": "Already connected by Eletric Vehicles (5 Dec) and The Walrus (22 Dec), and the pause may be a company-level allocation rather than the national quota.",
+   "settles": "2027-02-28 unused quota spots lapse; expected March 2027 reopening of Tesla Premium orders.",
+   "guess": "long"
+  },
+  "before": [],
+  "mission": 4325,
+  "lookup": 4355,
+  "lead": null,
+  "thesis": null
+ },
+ {
+  "id": 1254,
+  "made": "2027-01-02 09:02:50.281204",
+  "ticker": "5021.T",
+  "lean": "unclear",
+  "via": "chain",
+  "surprise": 3,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "Japan's PM says the new law funds extra shipping costs from switching crude routes away from Hormuz, and that the Diet passed it in an extraordinary session.",
+   "source": "https://www.trend.az/world/4263454.html",
+   "seen": "2027-01-02",
+   "link": "PAPER. The PM's post links the subsidy to route-switching costs, and Reuters (10 Dec, https://www.msn.com/en-us/news/other/japan-deepens-middle-east-oil-ties-despite-iran-war-risks/ar-AA2jfKa3) says Cosmo and Idemitsu are ready to restore Mideast buying once Hormuz normalises. Cosmo is the listed name most exposed to that choice.",
+   "size": "NOT FOUND, looked in: Desk store; PM post; Safety4sea; Reuters via MSN; search headlines (Kyodo, Japan Times, Anadolu, BizzBuzz). The finder wrote, without a source that holds: Cosmo Energy (5021.T): market value $3.51bn; sales $17.9bn for the 12 months to 2026-09-30; 1% of sales = $179m. The subsidy amount for Cosmo: size not found.. The scout wrote: not found: the notes give no yen or dollar amount tied to Cosmo or this law. The PM post (https://www.trend.az/world/4263454.html, 2 Jan 2027) names no sum, and Safety4sea (https://safety4sea.com/japan-passes-law-to-subsidize-oil-shipments-bypassing-strait-of-hormuz/, 2 Dec 2026) gives no amounts.",
+   "against": "The subsidy itself covers the extra cost of switching routes, so it reduces Cosmo's exposure. It also points to a policy bias toward keeping Mideast supply in Japan, as opposed to a cut.",
+   "settles": "none known",
+   "guess": "short",
+   "also": [
+    "Asian refiners short Gulf crude after the Hormuz terminal ban (Cosmo Energy 5021.T, S-Oil 010950.KS). IRGC told tankers they are barred from docking at Persian Gulf and Gulf of Oman oil terminals from Saturday 2 Jan; reports say crude rose about 8% on the weekend. https://www.msn.com/en-us/news/other/japan-deepens-middle-east-oil-ties-despite-iran-war-risks/ar-AA2jfKa3 2027-01-02 (lean: unclear)"
+   ]
+  },
+  "before": [],
+  "mission": 4326,
+  "lookup": 4352,
+  "lead": null,
+  "thesis": null
+ },
+ {
+  "id": 1255,
+  "made": "2027-01-02 09:02:50.291805",
+  "ticker": "010950.KS",
+  "lean": "unclear",
+  "via": "chain",
+  "surprise": 4,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "Korea's industry ministry met on 2 Jan and said January crude is mostly arriving on schedule and little of next month's crude departs from inside Hormuz, with a second check meeting set for 3 Jan.",
+   "source": "https://www.newspim.com/news/view/20270102000137",
+   "seen": "2027-01-02",
+   "link": "PAPER, for the ministry statement. The 68% Gulf share (IntelliNews, 30 Dec, https://www.intellinews.com/south-korea-turns-back-to-gulf-crude-as-japan-sustains-us-wti-imports/) is a national figure and does not name S-Oil. The S-Oil link is ASSUMED: no paper I found gives S-Oil's own Aramco share. Which paper would show it: S-Oil's DART filing or an Aramco supply agreement disclosure.",
+   "size": "NOT FOUND, looked in: own_store, news_search, DART notice 20261230800737, who_depends_on, company tool 010950.KS. The finder wrote, without a source that holds: S-Oil (010950.KS): market value $8.73bn; sales $30.9bn for the 12 months to 2026-09-30; 1% of sales = $309m. S-Oil's Gulf-crude share: size not found.. The scout wrote: not found: the ministry statement (https://www.newspim.com/news/view/20270102000137, 2 Jan 2027) gives volumes and schedules but no dollar amount for the crude event. S-Oil's DART crude-supply filing could not be opened. The Aramco refined-products deal is a different event and is excluded. No share",
+   "against": "The ministry's own statement is that January arrivals are largely on schedule. The desk already holds S-Oil's Shaheen commissioning delay (to 30 Sep 2027), which is a separate, non-crude issue.",
+   "settles": "2027-01-03, the ministry's second check meeting on crude supply (Newspim, 2 Jan).",
+   "guess": "long"
+  },
+  "before": [],
+  "mission": 4326,
+  "lookup": 4351,
+  "lead": null,
+  "thesis": null
+ },
+ {
+  "id": 1269,
+  "made": "2027-01-02 11:06:19.668779",
+  "ticker": "CORZ",
+  "lean": "unclear",
+  "via": "link",
+  "surprise": 2,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "Core Scientific drew the full $1.125B delayed-draw bridge by 18 Dec 2026, agented by Morgan Stanley Senior Funding, equal to 190% of trailing sales.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1839341/000183934126000037/core-20261218.htm",
+   "seen": "2026-12-21",
+   "link": "OWN EVENT: Core Scientific itself borrowed the $1.125B bridge under an agreement dated 23 Nov 2026, with Morgan Stanley Senior Funding as administrative and collateral agent; the Oracle loan is not linked to this bridge in any paper found.",
+   "size": "$1.125B (https://www.sec.gov/Archives/edgar/data/1839341/000183934126000037/core-20261218.htm), fully drawn by 18 Dec 2026; 190% of trailing sales ($592M) and 33% of market value ($3.43B), company tool 31 Dec 2026.",
+   "against": "Morgan Stanley is agent, not necessarily holder of the risk; syndicate shares not seen.",
+   "settles": "none known",
+   "guess": "short"
+  },
+  "before": [],
+  "mission": 4346,
+  "lookup": null,
   "lead": null,
   "thesis": null
  }
