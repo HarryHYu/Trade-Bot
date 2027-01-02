@@ -66,9 +66,8 @@ WHAT YOU DO NEED
   of screws in Minnesota.
 - A page that is closed to programs stays closed: look for somebody else who tells it.
 
-YOUR NOTEBOOK is your memory: you know nothing of yesterday but what stands there. Write down what you noticed, also without a company and without a bet, always with a number and under the same short name as before. New
-things: ten a day at most, and only what may still be growing in three months. When you
-come back to it a week later the two numbers together say more than any article. A day on which you only add numbers to old things is a good day.
+YOUR NOTEBOOK is your memory: you know nothing of yesterday but what stands there. Write down what you noticed, also without a company and without a bet, always with a number and under the same short name as before (what stands
+behind it in [ ] is the company and no part of the name). New things: ten a day at most, and only what may still be growing in three months. When you come back to it a week later the two numbers together say more than any article. A day on which you only add numbers to old things is a good day.
 
 ANSWER with these parts, in plain words:
 1. SEEN TODAY: for each thing its short name (the same as in the notebook if it is there), the number, what it counts and for which month or week, SEEN or READ, the web address, the company if there is one.
@@ -125,21 +124,52 @@ def _cfg() -> dict[str, Any]:
 
 # ---------- the notebook ----------
 
+_FORMS = re.compile(r"(?i)\b(co|ltd|limited|inc|corp|corporation|plc|asa|ab|ag|se|sa|nv|group|holdings?)\b|[.,]|\([^)]*\)")       # what stands behind a company's name
+
+
+def _name(thing: str) -> str:
+    """The short name alone: the notebook shows the company in brackets behind it, and on its first day the thinker took them for a part of the name."""
+    return " ".join(re.sub(r"\[[^\]]*\]?", " ", thing).split())[:80]
+
+
 def _same(a: str, b: str) -> bool:
     """"Labubu" and "Labubu dolls" are one thing; "Labubu resale prices in Japan" is the same craze too, but another number."""
     x, y = (set(re.findall(r"\w+", t.casefold())) for t in (a, b))
     return bool(x) and bool(y) and (x == y or len(x & y) >= max(len(x), len(y)) * .6)
 
 
+def _one(a: dict[str, Any], b: dict[str, Any]) -> bool:
+    """The same line of the notebook: the same name, or the same company and nearly the same words ("Zaptec home chargers", "Home chargers for electric cars")."""
+    if _same(a["thing"], b["thing"]):
+        return True
+    x, y = (set(re.findall(r"\w+", r["thing"].casefold())) for r in (a, b))
+    who = a["ticker"] and a["ticker"] == b["ticker"] or a["company"] and b["company"] and _same(re.sub(_FORMS, " ", a["company"]), re.sub(_FORMS, " ", b["company"]))
+    return bool(who) and len(x & y) > .5 * min(len(x), len(y))
+
+
+def _tidy(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """One line for one thing. Crossed-out lines stay as they are."""
+    out: list[dict[str, Any]] = []
+    for r in rows:
+        r["thing"] = _name(r["thing"]) or r["thing"]
+        old = None if r.get("out") else next((x for x in out if not x.get("out") and _one(x, r)), None)
+        if old is None:
+            out.append(r)
+            continue
+        old["first"], old["company"], old["ticker"] = min(old["first"], r["first"]), old["company"] or r["company"], old["ticker"] or r["ticker"]
+        old["seen"] = sorted(old["seen"] + [x for x in r["seen"] if x not in old["seen"]], key=lambda x: x["day"])[-40:]
+    return out
+
+
 def _put(rows: list[dict[str, Any]], thing: str, number: str, day: str, source: str = "", company: str = "", ticker: str = "") -> None:
-    thing, number = " ".join(thing.split())[:80], " ".join(number.split())[:160]
+    thing, number, symbol = _name(thing), " ".join(number.split())[:160], cards._symbol(ticker)
     if not thing:
         return
-    row = next((r for r in rows if not r.get("out") and _same(r["thing"], thing)), None)
+    row = next((r for r in rows if not r.get("out") and _one(r, {"thing": thing, "company": company.strip(), "ticker": symbol})), None)
     if row is None:
         row = {"thing": thing, "first": day, "company": "", "ticker": "", "seen": []}
         rows.append(row)
-    row["company"], row["ticker"] = company.strip()[:80] or row["company"], cards._symbol(ticker) or row["ticker"]
+    row["company"], row["ticker"] = company.strip()[:80] or row["company"], symbol or row["ticker"]
     if number:
         row["seen"] = [*(x for x in row["seen"] if x["day"] != day or x["number"] != number), {"day": day, "number": number, "source": source if source.startswith("http") else ""}][-40:]
 
@@ -152,7 +182,7 @@ def watching(rows: list[dict[str, Any]] | None = None) -> list[dict[str, Any]]:
 
 def _note(page: Page, today: str) -> None:
     with ledger.LOCK:
-        rows = ledger.load(FILE)
+        rows = _tidy(ledger.load(FILE))
         for s in page.seen[:20]:
             _put(rows, s.thing, s.number, today, s.source, s.company, s.ticker)
         for b in page.bets:
@@ -178,7 +208,7 @@ def jot(rows: list[dict[str, Any]]) -> list[str]:
             raise ValueError(f"{thing or 'a note'}: needs a name, a number and a day that is not in the future")
         clean.append((thing, number, day, str(x.get("source", "")), str(x.get("company", "")), str(x.get("ticker", ""))))
     with ledger.LOCK:
-        book = ledger.load(FILE)
+        book = _tidy(ledger.load(FILE))
         for c in sorted(clean, key=lambda c: c[2]):
             _put(book, *c)
         for r in book:

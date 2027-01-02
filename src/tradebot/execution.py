@@ -131,9 +131,9 @@ def _not_worth_its_costs(th: Thesis, src: str | None, notional: float, price: fl
     gain = abs(th.expected_move_pct) * (1.5 * th.probability - .5)          # the move if we are right, half of it back if we are wrong
     cost, least = 100 * simbroker.round_trip(th.ticker, notional, price), load_yaml("risk.yaml").get("min_gain_after_costs_pct", 1.5)
     # A trigger's chance was given for the time before it fired, when it was no trade yet. The readers are in a live test whose terms were fixed on 24 December: only what nobody can trade sensibly stays out of it.
-    # A slow bet is a guess with a far end: its chance is that of an event, not of a move.
+    # A slow bet is a guess with a far end: its chance is that of an event, not of a move. It pays once for months and aims at 40% or more.
     if (th.meta or {}).get("armed_fired") or src in ("readers", "hunch"):
-        return [f"not worth its costs: they take {cost:.1f}% of ${notional:,.0f}"] if cost > 2 * least else []
+        return [f"not worth its costs: they take {cost:.1f}% of ${notional:,.0f}"] if cost > (5 if src == "hunch" else 2 * least) else []
     return [f"not worth its costs: they take {cost:.1f}% of ${notional:,.0f}, and the idea is good for {gain:.1f}%"] if gain - cost < least else []
 
 
@@ -168,7 +168,8 @@ def _propose(thesis_id: int) -> list[int]:
     try:
         rcfg = load_yaml("risk.yaml")
         meta = th.meta or {}           # the readers' shorts of the two tested kinds paid whatever the index did, and halved once more they would only pay fees (cheap_shorts.md)
-        by_test = src in RULES or meta.get("rule") in RULES or (src == "readers" and th.direction == "short" and ((meta.get("swing") or 0) >= 4 or meta.get("thin_short")))
+        # A slow bet is held for up to a year: whether the index stands above its 50-day average this week says nothing about that.
+        by_test = src in (*RULES, "hunch") or meta.get("rule") in RULES or (src == "readers" and th.direction == "short" and ((meta.get("swing") or 0) >= 4 or meta.get("thin_short")))
         mult, why = (1.0, "") if by_test else regime_multiplier(   # tested in rising and falling markets alike
             th.direction, br.daily_bars(rcfg.get("regime", {}).get("index", "SPY")), rcfg)
     except Exception:

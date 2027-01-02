@@ -17,10 +17,10 @@ from .db import ApiUsage, select, session, utcnow
 # 7 longs -2.7%); the readers are the only step whose skill passed tests (1,134 old cases both wanted: +1.3%), and up to 40 finds and 40 filings a day need about $4.80.
 GROUPS: dict[str, tuple[float, tuple[str, ...]]] = {
     "readers": (0.30, ("reader_",)),
-    "explore": (0.27, ("explore", "dossier", "direct")),
+    "explore": (0.24, ("explore", "dossier", "direct")),      # 0.27 until 2 January 2027
     "evaluate": (0.09, ("evaluate",)),       # 0.07 until 29 December 2026: a ranking costs 4 cents by now (2.5 in mid-December), and 32 of them a day more than a January day gives
-    "research": (0.19, ("research", "thesis_", "diligence", "earnings")),      # 0.26 until 2 January 2027
-    "hunch": (0.07, ("hunch",)),             # the slow bets (hunch.py), once a day: taken from research, so nothing more is spent
+    "research": (0.17, ("research", "thesis_", "diligence", "earnings")),      # 0.26 until 2 January 2027
+    "hunch": (0.12, ("hunch",)),             # the slow bets (hunch.py), once a day, $2.20 on the first one: taken from research and the scouts, so nothing more is spent
     "review": (0.03, ("post_mortem", "weekly_review", "collate", "outsider", "check_promise")),       # nothing of it was spent in December
 }
 

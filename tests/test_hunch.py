@@ -254,6 +254,37 @@ def test_the_notebook_remembers_merges_and_forgets(desk):
     assert len(hunch.watching()) == hunch.ROOM
 
 
+def test_one_thing_has_one_line(desk):
+    """The first day of the notebook: the thinker took the company in brackets for a part of the name, and a bet wrote its thing down a second time."""
+    old = [dict(thing="Home chargers for electric cars [Zaptec ZAP.OL]", first="2027-01-02", company="Zaptec", ticker="", seen=[dict(day="2027-01-02", number="sales +39%", source="")]),
+           dict(thing="Zaptec home chargers", first="2027-01-01", company="Zaptec ASA", ticker="ZAP.OL", seen=[dict(day="2027-01-01", number="orders NOK 288 million", source="")]),
+           dict(thing="Labubu dolls", first="2027-01-02", company="Pop Mart", ticker="POP.HK", seen=[]), dict(thing="Labubu resale prices in Japan", first="2027-01-02", company="Pop Mart", ticker="POP.HK", seen=[]),
+           dict(thing="Zaptec home chargers", first="2026-01-01", company="Zaptec", ticker="ZAP.OL", seen=[], out="2026-05-01", why="turned out to be nothing")]
+    ledger.save(hunch.FILE, old)
+    hunch._note(hunch.Page(seen=[dict(thing="Power sold by Fastned's fast chargers", number="67 GWh", company="Fastned", ticker="FAST.AS"), dict(thing="Fastned fast-charger power [Fastned FAST.AS]", number="margin down", company="Fastned")]), "2027-01-03")
+    rows = {r["thing"]: r for r in hunch.watching()}
+    assert set(rows) == {"Home chargers for electric cars", "Labubu dolls", "Labubu resale prices in Japan", "Power sold by Fastned's fast chargers"} and len(ledger.load(hunch.FILE)) == 5
+    z, f = rows["Home chargers for electric cars"], rows["Power sold by Fastned's fast chargers"]
+    assert (z["first"], z["ticker"], [x["number"] for x in z["seen"]]) == ("2027-01-01", "ZAP.OL", ["orders NOK 288 million", "sales +39%"]) and [x["number"] for x in f["seen"]] == ["67 GWh", "margin down"]
+
+
+def test_neither_a_weak_market_nor_a_dear_exchange_stops_it(desk, monkeypatch):
+    """Both did on the first day: half the size because the index stood below its average, and then the fees were too much for the half."""
+    monkeypatch.setattr(risk, "regime_multiplier", lambda *a, **k: (.5, "index below 50-day average: size cut"))
+    monkeypatch.setattr(simbroker, "round_trip", lambda symbol, notional, px: .045)
+    hunch.run()
+    buy()
+    with db.session() as s:
+        p = s.scalars(db.select(db.Proposal)).one()
+        assert 240 < p.qty * p.entry_ref_price < 260
+    monkeypatch.setattr(simbroker, "round_trip", lambda symbol, notional, px: .055)
+    desk["now"] += dt.timedelta(days=1)
+    desk["page"]["bets"] = [bet(company="Pop Mart", ticker="POP.HK")]
+    hunch.run()
+    buy()
+    assert "they take 5.5%" in hunch.bets()[1]["why_not"]
+
+
 def test_notes_put_in_by_hand(desk, monkeypatch, tmp_path):
     from tradebot import inbox
     hunch._note(hunch.Page(seen=[dict(thing="Labubu dolls", number="19 shops sold out")]), "2027-01-04")
