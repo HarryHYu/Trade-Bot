@@ -1,45 +1,47 @@
 {
- "at": "2027-01-02T12:22:34",
- "started": "2027-01-01T23:50:34",
- "code": "b0c2574a6a",
+ "at": "2027-01-02T12:52:31",
+ "started": "2027-01-02T12:50:31",
+ "code": "2f64d2b9bc",
  "items_24h": {
-  "news/consumer-heat": 146,
-  "news/trade-rules": 101,
-  "news/oil-supply": 95,
-  "web/www.nrg.com": 93,
-  "news/Iran US agreement Qatar": 87,
+  "news/consumer-heat": 142,
+  "news/trade-rules": 100,
+  "news/oil-supply": 96,
+  "web/www.nrg.com": 94,
+  "news/Iran US agreement Qatar": 91,
   "news/supply-shocks": 83,
-  "news/Iran US ceasefire Qatar": 71,
-  "news/freight": 70,
-  "news/Iran direct talks Vance": 67,
+  "news/Iran US ceasefire Qatar": 77,
+  "news/freight": 71,
+  "news/Iran direct talks Vance": 70,
   "news/strikes": 64,
-  "news/cyber": 56,
-  "news/Iran Oman Hormuz talks": 55,
-  "news/plant-outages": 55,
-  "news/Trump Media bitcoin sold": 53,
+  "news/plant-outages": 63,
+  "news/Iran Oman Hormuz talks": 62,
+  "news/cyber": 57,
+  "news/Trump Media bitcoin sold": 55,
+  "news/Hormuz LNG tanker": 53,
+  "news/Oman Iran Hormuz deal reached": 53,
   "gnews-oil": 52,
-  "news/Hormuz LNG tanker": 52,
-  "news/Oman Iran Hormuz deal reached": 52,
-  "news/UKMTO tanker struck Hormuz": 51,
-  "news/White House Islamabad memorandum Iran": 51,
-  "news/box-office": 51,
-  "news/recalls": 51,
+  "news/White House Islamabad memorandum Iran": 52,
+  "news/UKMTO tanker struck Hormuz": 50,
+  "news/box-office": 49,
+  "news/recalls": 48,
   "news/IREN financing": 47,
+  "news/RS Group data breach": 46,
   "news/UKMTO tanker struck": 45,
-  "news/chips": 45,
-  "news/datacenters": 45
+  "news/chips": 45
  },
  "leads_24h": {
-  "analysis/reviewed": 17,
+  "analysis/reviewed": 16,
   "data/reviewed": 3,
   "evaluated/dismissed": 3,
   "evaluated/filtered": 2,
   "evaluated/watch": 2,
   "news/reviewed": 1,
-  "official/new": 4,
-  "official/reviewed": 68,
-  "recap_or_promo/reviewed": 25,
-  "rumour/reviewed": 29,
+  "official/new": 6,
+  "official/reviewed": 67,
+  "recap_or_promo/new": 1,
+  "recap_or_promo/reviewed": 24,
+  "rumour/new": 4,
+  "rumour/reviewed": 28,
   "witness/reviewed": 3
  },
  "decisions_24h": {
@@ -51,9 +53,10 @@
   "card_repeat": 8,
   "diary_sent": 2,
   "emergency_check": 2,
-  "evaluated": 37,
+  "evaluated": 36,
   "inbox_imported": 1,
   "lead_dismissed": 3,
+  "plain_words": 1,
   "proposal_blocked": 11,
   "proposed": 1,
   "read_twice": 35,
@@ -80,8 +83,8 @@
    0.249
   ],
   "evaluate": [
-   37,
-   1.347
+   36,
+   1.319
   ],
   "evaluate_emergency": [
    2,
@@ -106,6 +109,10 @@
   "outsider": [
    7,
    0.06
+  ],
+  "plain": [
+   1,
+   0.003
   ],
   "reader_a": [
    7,
@@ -136,57 +143,56 @@
    3.852
   ],
   "selftest": [
-   7,
-   0.061
+   14,
+   0.123
   ],
   "thesis_extract": [
    5,
    0.011
   ],
   "triage": [
-   3229,
-   0.977
+   3288,
+   0.996
   ]
  },
  "items_1h": {
-  "news/White House Islamabad memorandum Iran": 13,
+  "news/Times of Israel liveblog": 25,
+  "news/RS Group data breach": 10,
+  "news/plant-outages": 10,
   "news/strikes": 10,
-  "news/Iran direct talks Vance": 7,
-  "news/oil-supply": 7,
-  "news/Hormuz transits resume": 6,
-  "news/Iran US agreement Qatar": 6,
-  "gnews-oil": 5,
-  "news/TeraWulf notes priced": 5,
-  "news/consumer-heat": 5,
-  "news/Oman Iran Hormuz deal reached": 4,
-  "news/freight": 4,
+  "news/Iran US agreement Qatar": 8,
+  "news/Iran US ceasefire Qatar": 8,
+  "news/Iran Oman Hormuz talks": 7,
+  "news/freight": 5,
+  "news/consumer-heat": 4,
+  "news/oil-supply": 4,
+  "news/supply-shocks": 4,
+  "news/trade-rules": 4,
   "web/www.nrg.com": 4,
-  "news/Iran US ceasefire Qatar": 3,
-  "news/Nebius prepayment financing": 3,
-  "news/Trump Media offering": 3,
-  "news/box-office": 3,
+  "news/Hormuz transits resume": 3,
+  "news/Iran direct talks Vance": 3,
+  "news/Iran seven conditions Hormuz": 3,
+  "news/Nebius Microsoft terminate": 3,
+  "news/Oracle OpenAI contract": 3,
   "news/datacenters": 3,
+  "news/neocloud financing": 3,
   "news/outbreaks": 3,
-  "news/plant-outages": 3,
   "news/short-reports": 3,
-  "news/strategy.com/press": 3,
-  "news/Hormuz agreement signed": 2,
-  "news/IREN financing": 2,
-  "news/Iran Oman Hormuz talks": 2,
-  "news/cyber": 2
+  "news/Araghchi negotiations Washington": 2,
+  "news/Hormuz LNG tanker": 2,
+  "news/Oman Iran Hormuz deal reached": 2
  },
  "leads_1h": {
-  "evaluated/watch": 1,
-  "official/new": 4,
-  "official/reviewed": 1,
-  "recap_or_promo/reviewed": 1
+  "official/new": 5,
+  "recap_or_promo/new": 1,
+  "rumour/new": 4
  },
  "decisions_1h": {
   "armed": 1,
-  "card_made": 2,
+  "card_made": 1,
   "diary_sent": 2,
   "emergency_check": 1,
-  "evaluated": 1,
+  "plain_words": 1,
   "proposal_blocked": 1,
   "proposed": 1,
   "slow_bets": 1,
@@ -195,20 +201,16 @@
  },
  "spend_1h": {
   "dossier": [
-   3,
-   0.006
-  ],
-  "evaluate": [
-   1,
-   0.043
+   2,
+   0.004
   ],
   "evaluate_emergency": [
    1,
    0.006
   ],
   "explore": [
-   15,
-   0.022
+   14,
+   0.017
   ],
   "hunch": [
    11,
@@ -218,20 +220,28 @@
    1,
    0.003
   ],
+  "plain": [
+   1,
+   0.003
+  ],
   "research": [
    1,
    0.838
+  ],
+  "selftest": [
+   7,
+   0.062
   ],
   "thesis_extract": [
    1,
    0.002
   ],
   "triage": [
-   137,
-   0.042
+   160,
+   0.048
   ]
  },
- "untriaged": 0,
+ "untriaged": 1,
  "missions_24h": {
   "done": 173
  },
@@ -605,12 +615,12 @@
  ],
  "allowance_usd": {
   "day": 17.28,
-  "left": 7.44,
+  "left": 7.35,
   "readers": 4.37,
-  "explore": 1.59,
+  "explore": 1.07,
   "evaluate": 0.68,
-  "research": 0.96,
-  "hunch": -1.0,
+  "research": 0.62,
+  "hunch": -0.13,
   "review": 0.48
  },
  "cards_24h": {
@@ -641,22 +651,17 @@
    "settles": 6,
    "source": 1
   },
-  "waiting": 75
+  "waiting": 71
  },
- "borrow_list": 18965,
+ "borrow_list": 18969,
  "borrow_lists_abroad": {
   "HK": 298,
   "T": 393,
   "AX": "0 rows, whole, BHP/CBA/CSL/WBC/NAB/RIO/WES missing"
  },
- "disk_free_gb": 87.9,
+ "disk_free_gb": 88.0,
  "errors_since_start": {
-  "tradebot.collectors.rss:74 WARNING": 574,
-  "tradebot.borrow.load:112 WARNING": 26,
-  "tradebot.collectors._safe_page:327 WARNING": 21,
-  "tradebot.telegram.listen_forever:487 ConnectError": 3,
-  "tradebot.earnings.calendar:67 ERROR": 3,
-  "tradebot.telegram.listen_forever:473 WARNING": 1,
-  "tradebot.telegram.listen_forever:487 ReadTimeout": 1
+  "tradebot.collectors.rss:74 WARNING": 8,
+  "tradebot.borrow.load:112 WARNING": 1
  }
 }
