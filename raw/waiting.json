@@ -1,30 +1,5 @@
 [
  {
-  "id": 943,
-  "made": "2026-12-31 08:59:59.376597",
-  "ticker": "000983.SZ",
-  "lean": "unclear",
-  "via": "free",
-  "surprise": 4,
-  "status": "ready",
-  "result": "",
-  "boxes": {
-   "what": "Chinese Shanxi coking-coal mines halted in number 64 (Mysteel, 28 Dec 2026), with restarts still in review, after a reported 275 Mt cut in national coking-coal output (24 Dec 2026 headline).",
-   "source": "https://news.metal.com/newscontent/..-smm-coking-coal-and-coke-daily-brief-20261231",
-   "seen": "2026-12-24",
-   "link": "NOT FOUND, looked in: own_store (Shanxi; coking; Coking Coal Energy), news_search (several phrasings), who_depends_on (Shanxi coking coal: no hits), sec_search (fund holdings only), SMM daily brief 2026-12-31. Mining.com a. The finder wrote, without a source that holds: ASSUMED: Coking coal feeds Chinese steel, so a supply cut could lift coking-coal prices and any listed producer's sales. No paper found naming a listed company's customer, supplier or plant tied to Shanxi coking coal; a paper would have to show a listed company naming a Shanxi coking-coal supplier, . The scout wrote: ASSUMED. No paper opened ties the Shanxi coking-coal halts to this company's sales, customers or suppliers. The SMM brief of 2026-12-31 describes year-end production completions, more production halts and stricter safety supervision among coking-coal mines, but does not name this company or mine 64.",
-   "size": "NOT FOUND, looked in: own_store (Shanxi; coking; Coking Coal Energy), news_search (several phrasings), who_depends_on (Shanxi coking coal: no hits), sec_search (fund holdings only), SMM daily brief 2026-12-31. Mining.com a",
-   "against": "The desk's China thermal-coal squeeze item already covers the Chinese coal price story, so coking coal may be part of it. The halt count may also be a normal winter or safety rhythm rather than a shock.",
-   "settles": "none known",
-   "guess": "long"
-  },
-  "before": [],
-  "mission": 3913,
-  "lookup": 4158,
-  "lead": null,
-  "thesis": null
- },
- {
   "id": 944,
   "made": "2026-12-31 09:37:52.672303",
   "ticker": "ICE",
@@ -520,7 +495,10 @@
    "size": "Not a cash amount by itself; the spread narrowing moves no money. Two filed CoreWeave transactions tie to it. (1) Equity and warrant offering, net about $2,960.4 million, closed 2026-12-09 per 8-K Item 8.01 at https://www.sec.gov/Archives/edgar/data/1769628/000176962826000490/crwv-20261207.htm: 7,000,000 common shares plus 43,000,000 pre-funded warrants at $60 per unit, plus 50,000,000 detachable warrants (exercise $95). That is 30% of trailing sales of $9.89B (to 2026-09-30), 10% of market value of $29.1B, about 1.2 days of ordinary trading. (2) Delayed-draw term loan 'DDTL 4.5' of $4.347 billion, entered about 2026-12-11 per 8-K Items 1.01, 2.03, 7.01 at https://www.sec.gov/Archives/edgar/data/1769628/000176962826000496/crwv-20261211.htm: SOFR+3.00%, commitment to 2027-09-30, maturity 2032-12-11. It is a facility, not cash received; drawn amount not disclosed. That is 44% of trailing s",
    "against": "The spread is a five-day median from one data provider, and the same article's funding figures conflict ($30B and $43.5B headline versus $3B and $4.35B body).",
    "settles": "none known",
-   "guess": "long"
+   "guess": "long",
+   "also": [
+    "Desk-reported six-year GPU-backed loan of $4.35bn at 98.75, tied to a Meta contract, for the Dalton, Georgia site CoreWeave runs with Core Scientific; Stocktwits reported a $4.5B version on 2 January 2027.  2027-01-01 (lean: unclear)"
+   ]
   },
   "before": [],
   "mission": 3989,
@@ -1619,7 +1597,10 @@
    "size": "$11.0bn of APLD's $36.2bn contracted lease value is the Polaris Forge 1 CoreWeave portfolio, about 30 percent (our arithmetic), per https://www.sec.gov/Archives/edgar/data/1144879/000114487926000048/apld-20260531.htm. Market value $3.18bn (desk tool). Share issuance: not found.",
    "against": "The DDTL 4.0 is non-recourse and not guaranteed by CoreWeave Inc. The CoreWeave leases are take-or-pay and non-cancellable per the APLD 10-K, which limits the downside to APLD.",
    "settles": "2027-01-07 APLD earnings (desk and press calendar, not verified against the company announcement); 2027-06-30 DDTL 4.0 commitment ends, per the CoreWeave 10-Q.",
-   "guess": "short"
+   "guess": "short",
+   "also": [
+    "Applied Digital's $8.5bn non-recourse delayed-draw facility is tied to the ELN-03 CoreWeave lease, with CoreWeave agreements to enhance tenant credit at Polaris Forge 1. https://www.sec.gov/Archives/edgar/data/1144879/000114487926000029/apldq326earningsrelease.htm 2026-03-30 (lean: unclear)"
+   ]
   },
   "before": [],
   "mission": 4236,
@@ -2031,6 +2012,56 @@
   "before": [],
   "mission": null,
   "lookup": 4321,
+  "lead": null,
+  "thesis": null
+ },
+ {
+  "id": 1237,
+  "made": "2027-01-02 08:04:30.131980",
+  "ticker": "028300.KQ",
+  "lean": "unclear",
+  "via": "free",
+  "surprise": 4,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "FDA closed out a July 2024 warning letter on Hengrui's Lianyungang plant (FEI 3007373503) in a letter dated 15 Dec 2026, a site not among the three rejections of the HLB partners' liver-cancer combo.",
+   "source": "https://www.koreabiomed.com/news/articleView.html https://www.medicopharma.co.kr/news/articleView.html",
+   "seen": "2026-12-30",
+   "link": "NOT FOUND, looked in: KBR article; FDA close-out and warning letter text; Fierce Pharma and Lentotech notes (to 2026-12-30); HLB and Elevar logs (to 2026-12-29); SEC full-text search for 'Lianyungang' (400 days); company a. The finder wrote, without a source that holds: PAPER, weak. HLB (028300.KQ) and its US subsidiary Elevar hold the rights to the rivoceranib/camrelizumab combo. Per KBR, the close-out covers a site not publicly linked to any of the three rejections, which were at the camrelizumab plant in Suzhou (May 2024 and March 2025) and the rivoceranib API p. The scout wrote: ASSUMED. No paper found shows the Lianyungang Huanghe Road plant making rivoceranib or camrelizumab, or any other HLB/Elevar combo product. The assumed chain is: the plant supplies the combo's drug product, the close-out lifts a US supply bar, and so the refiled application's odds or timing improve.",
+   "size": "NOT FOUND, looked in: KBR article; FDA close-out and warning letter text; Fierce Pharma and Lentotech notes (to 2026-12-30); HLB and Elevar logs (to 2026-12-29); SEC full-text search for 'Lianyungang' (400 days); company a. The finder wrote, without a source that holds: HLB market value about $3.02bn; 1% about $30.2m (company tool); daily trading about $7.8m. No dollar figure found for the close-out itself. Elevar licence carries up to $600m in sales milestones plus royalties, per KBR; no amount found attributable to this event.. The scout wrote: not found. No dollar amount attaches to this close-out; it is a regulatory status letter, and the papers give no fee, milestone or payment tied to it. Context only, not this event: HLB market value about $3.02bn (price on 2026-12-30), so 1% is about $30.2m; trailing sales $76.4m; daily trading about",
+   "against": "The close-out does not touch the rejection sites, and KBR says the plant is not linked to the combo's rejections. FDA said it will keep assessing Hengrui and may act again on new violations.",
+   "settles": "2027-04-09, FDA target action date for the refiled application, per Elevar as reported by KBR. Whether the close-out changes that date is the test.",
+   "guess": "long"
+  },
+  "before": [],
+  "mission": 4302,
+  "lookup": 4338,
+  "lead": null,
+  "thesis": null
+ },
+ {
+  "id": 1242,
+  "made": "2027-01-02 08:57:15.852014",
+  "ticker": "603722.SS",
+  "lean": "short",
+  "via": "free",
+  "surprise": 4,
+  "status": "ready",
+  "result": "",
+  "boxes": {
+   "what": "\u963f\u79d1\u529b's 10,000-tonne polyetheramine line, stopped since 29 August 2026, has its restart postponed again by a further 60 days, after a first postponement on 30 October 2026.",
+   "source": "https://www.sse.com.cn/ (SSE disclosure page for 603722, best first-hand address; not opened, as both SSE and CNINFO pages returned nothing on the line and the SSE address failed to connect; the notice wording came via news copies, checked 2027-01-02)",
+   "seen": "2026-12-30",
+   "link": "OWN EVENT: the company itself keeps its polyetheramine line stopped, so its output of that product is lost for longer. Buyers must source elsewhere; this customer side is ASSUMED, as no paper identifies the buyers.",
+   "size": "NOT FOUND, looked in: SSE, CNINFO, Eastmoney, Ifeng, Sohu, Tencent, TradingView, Securities Star, 21 Finance, ChemNet, Webull, company tool, who_depends_on, internal papers. The finder wrote, without a source that holds: not found for the line's share of sales. Company sales were $88.3m over the twelve months to 30 September 2026 and market value about $305m (company tool, no web address). 1% of sales is about $0.88m, illustrative only.. The scout wrote: not found (no amount for this line, no share count, and no share of business hanging on it in the notes; the whole-company sales and market value figures are not this event's size, and the 1%-of-sales figure is illustrative only)",
+   "against": "The company chose the delay itself, citing seasonal demand, so it is not forced. The stock has already fallen about 25% over 60 sessions.",
+   "settles": "2027-02-28 (60 days after 30 December 2026, my arithmetic, not a date from the notice), when the company should say whether the line has restarted.",
+   "guess": "short"
+  },
+  "before": [],
+  "mission": 4333,
+  "lookup": 4337,
   "lead": null,
   "thesis": null
  }
